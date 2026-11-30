@@ -476,7 +476,7 @@ The torsion subgroup $`T` is the product of at most $`2g` cyclic groups, where $
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[]
 :::
 
-:::definition "ag.plane_model"
+:::definition "ag.plane_model" (lean := "AlgebraicGeometry.Scheme.PlaneModel, AlgebraicGeometry.Scheme.PlaneModel.IsSingular, AlgebraicGeometry.Scheme.PlaneModel.IsSmooth, TauCeti.AlgebraicGeometry.projectivePlaneCurve, AlgebraicGeometry.Scheme.BirationalOver, AlgebraicGeometry.Scheme.PlaneModel.toProjectivePlane, AlgebraicGeometry.Scheme.PlaneModel.isAlgebraicCurveOver, AlgebraicGeometry.Scheme.PlaneModel.IsSmooth.smoothOfRelativeDimension")
 *Plane model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.plane_model))
 
 A *plane model* of a smooth projective curve $`X` is a closed curve $`f(x,y,z)=0` in $`\mathbb{P}^2` that is birational to $`X`.  Such a model is *singular* if the zero locus of $`f` and its partial derivatives is non-empty, otherwise it is *smooth*.

@@ -2556,7 +2556,7 @@ Any weight function takes constant value on each {bpref "group.division"}[ration
 Depends on: {uses "group.division"}[]
 :::
 
-:::definition "group.weyl_group"
+:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOf_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
 *Weyl group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.weyl_group))
 
 The *Weyl group* associated to a {bpref "group.subgroup"}[subgroup] $`H \subseteq G` is the quotient $`W = N_G(H) / Z_G(H)` of the {bpref "group.subgroup.normalizer"}[normalizer] of $`H` by the {bpref "group.centralizer"}[centralizer] of $`H`.  The terminology is taken from the theory of Lie groups, where there is a unique conjugacy class of maximal tori in a Lie group $`G` and if $`T` is any such maximal torus then $`Z_G(T) = T` has finite {bpref "group.subgroup.index"}[index] in $`N_G(T)`.  In that context we may thus speak of the Weyl group of $`G`.

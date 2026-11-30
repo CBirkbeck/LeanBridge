@@ -244,7 +244,7 @@ Tau Ceti Review: [`TauCeti.iSup_inf_cuspFormsNew_cuspFormCharSpace`](https://tau
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "cmf.newform"}[]
 :::
 
-:::definition "cmf.decomposition.old.gamma0chi"
+:::definition "cmf.decomposition.old.gamma0chi" (lean := "TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace, TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace, TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace, TauCeti.cuspFormsNew_inf_cuspFormCharSpace, TauCeti.cuspFormsOld_inf_cuspFormCharSpace_eq_iSup, DirichletCharacter.conductor_dvd_and_eq_changeLevel_primitiveCharacter_toUnitHom, TauCeti.CuspForm.levelRaise_mem_cuspFormCharSpace_of_dvd, TauCeti.CuspForm.levelRaise_apply")
 *Oldspace decomposition for newform space.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.decomposition.old.gamma0chi))
 
 There are natural inclusion maps from lower level; the old subspace is the span of their images.  For $`M` dividing the level $`N` and divisible by $`\operatorname{cond}(\chi)`, for $`\chi_M` of modulus $`M` inducing $`\chi`, and for $`d \mid (N/M)`, the maps
@@ -259,7 +259,7 @@ $$`\begin{aligned}
 $$`S_k(\Gamma_0(N), \chi) \cong \bigoplus_{M,d} \alpha_{M,d}\left(S_k^{\mathrm{new}}(\Gamma_0(M), \chi_M)\right).`
 :::
 
-:::definition "cmf.decomposition.old.gamma1"
+:::definition "cmf.decomposition.old.gamma1" (lean := "TauCeti.isInternal_map_levelRaiseₗ_cuspFormsNew, TauCeti.iSup_map_levelRaiseₗ_cuspFormsNew_eq_top, TauCeti.iSupIndep_map_levelRaiseₗ_cuspFormsNew, HeckeRing.GL2.Newform.levelRaiseBasis, TauCeti.cuspFormsOld, TauCeti.cuspFormsNew, TauCeti.CuspForm.levelRaiseₗ, TauCeti.CuspForm.levelRaise_apply")
 *Oldspace decomposition for Gamma1(N).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.decomposition.old.gamma1))
 
 There are natural inclusion maps from lower level; the old subspace is the span of their images.  For $`M` dividing the level $`N`, and for $`t` dividing $`\frac{N}{M}`, the maps
@@ -272,6 +272,8 @@ $$`\begin{aligned}
   induce an isomorphism
 
 $$`S_k(\Gamma_1(N)) \cong \bigoplus_{M,t} \alpha_{M,t}\left(S_k^{\mathrm{new}}(\Gamma_1(M))\right).`
+
+Tau Ceti Review: [`TauCeti.cuspFormsOld`](https://taucetiproject.org/review/#/d/TauCeti.cuspFormsOld), [`TauCeti.cuspFormsNew`](https://taucetiproject.org/review/#/d/TauCeti.cuspFormsNew).
 :::
 
 :::definition "cmf.defining_polynomial" (lean := "TauCeti.CoefficientField, HeckeRing.GL2.Newform.numberField_coefficientField")
@@ -437,7 +439,7 @@ The *new subspace* $`E_k^{\rm new}(N,\chi)` is the subspace spanned by the {bpre
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.induce"}[] {uses "character.dirichlet.modulus"}[] {uses "cmf"}[] {uses "cmf.character"}[] {uses "cmf.eisenstein_form"}[] {uses "cmf.eisenstein_series"}[] {uses "cmf.level"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.eisenstein_series"
+:::definition "cmf.eisenstein_series" (lean := "EisensteinSeries.charEisensteinSeries, EisensteinSeries.charEisensteinCoeff, EisensteinSeries.hasSum_charEisensteinSeries, EisensteinSeries.charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF, EisensteinSeries.charEisensteinSeries_one_eq_normalizedCharE1MF, EisensteinSeries.charEisensteinSeries_two_eq_normalizedCharG2MF, EisensteinSeries.charEisensteinSeries_two_one_one, EisensteinSeries.charEisensteinSeries_two_one_one_slash_S_ne")
 *Holomorphic Eisenstein series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_series))
 
 Let $`k, N_1, N_2` be positive integers, and let $`\chi_1, \chi_2` be {bpref "character.dirichlet.primitive"}[primitive] {bpref "character.dirichlet"}[Dirichlet characters] modulo $`N_1` and $`N_2` respectively.
@@ -860,7 +862,7 @@ A newform is the *largest* newform in its ambient subspace if its {bpref "cmf.di
 Depends on: {uses "cmf.character"}[] {uses "cmf.dimension"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.newform"}[]
 :::
 
-:::definition "cmf.minimal"
+:::definition "cmf.minimal" (lean := "HeckeRing.GL2.Newform.IsMinimal, HeckeRing.GL2.Newform.isMinimal_iff_not_exists_isTwistBy, HeckeRing.GL2.Newform.IsTwistBy, HeckeRing.GL2.Newform.IsTwistBy.weight_eq, HeckeRing.GL2.Newform.isTwistEquivalent_iff_exists_isTwistBy, HeckeRing.GL2.Newform.isMinimal_iff_isTwistMinimal")
 *Minimal modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.minimal))
 
 A modular form is *minimal* if it is not a twist of a form of lower level.
@@ -1294,7 +1296,7 @@ associated to the Galois orbit $`[\chi]`; rather, it applies to each direct summ
 Depends on: {uses "cmf.character"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound_gamma1"
+:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBound, ModularForm.sturmBound_le_sturmBoundGamma1, ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1")
 *Sturm bound for Gamma1(N).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound_gamma1))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space must differ.
@@ -1368,7 +1370,7 @@ The graphical plot displayed in the properties box on the home page of each newf
 Depends on: {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[]
 :::
 
-:::definition "cmf.twist"
+:::definition "cmf.twist" (lean := "HeckeRing.GL2.Newform.IsTwistBy, HeckeRing.GL2.Newform.isTwistBy_primitiveTwist, HeckeRing.GL2.Newform.IsTwistBy.sigma_eq, HeckeRing.GL2.Newform.equivalence_exists_isTwistBy, HeckeRing.GL2.Newform.mem_twistClass_iff_exists_isTwistBy, HeckeRing.GL2.Newform.IsOrbitTwistBy, HeckeRing.GL2.NewformOrbit.twistClass, HeckeRing.GL2.Newform.exists_one_lt_twistMultiplicity")
 *Twist.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.twist))
 
 Associated to each {bpref "cmf.newform"}[newform] $`f` and {bpref "character.dirichlet.primitive"}[primitive] {bpref "character.dirichlet"}[Dirichlet character] $`\psi`, there is a unique newform $`g:=f\otimes\psi`, the *twist* of $`f` by $`\psi`, that satisfies

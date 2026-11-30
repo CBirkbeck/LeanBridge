@@ -1849,7 +1849,7 @@ Tau Ceti Review: [`WeierstrassCurve.HasSplitMultiplicativeReduction`](https://ta
 Depends on: {uses "ec"}[] {uses "nf"}[]
 :::
 
-:::definition "ec.tamagawa_number"
+:::definition "ec.tamagawa_number" (lean := "WeierstrassCurve.tamagawaNumberAt, WeierstrassCurve.tamagawaNumber, WeierstrassCurve.tamagawaProduct, WeierstrassCurve.tamagawaNumberAt_pos, WeierstrassCurve.tamagawaNumberAt_eq_one_of_hasGoodReduction, WeierstrassCurve.exists_isTateTerminal, WeierstrassCurve.tamagawaNumber_eq_tateLocalIndex, WeierstrassCurve.tamagawaProduct_pos")
 *Tamagawa number.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.tamagawa_number))
 
 The *Tamagawa number* of an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] at a prime $`\mathfrak{p}` of $`K` is the index $`[E(K_{\mathfrak{p}}):E^0(K_{\mathfrak{p}})]`, where $`K_{\mathfrak{p}}` is the completion of $`K` at $`\mathfrak{p}` and $`E^0(K_{\mathfrak{p}})` is the subgroup of $`E(K_{\mathfrak{p}})` consisting of all points whose reduction modulo $`\mathfrak{p}` is smooth.

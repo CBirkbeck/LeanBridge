@@ -104,7 +104,7 @@ Conditions (1) and (2) imply that $`B(\cdot,y)` is a linear map in the first var
 Tau Ceti Review: [`LinearMap.BilinForm`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm), [`LinearMap.BilinForm.IsSymm`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm.IsSymm).
 :::
 
-:::definition "alg.symplectic_isomorphism"
+:::definition "alg.symplectic_isomorphism" (lean := "LinearEquiv.IsSymplectic, rootsOfUnity.exteriorSquareEquivPairing, WeierstrassCurve.weilPairingExteriorEquiv, rootsOfUnity.detSymplecticEquiv, LinearEquiv.IsGaloisSymplectic, AlgebraicGeometry.Scheme.IsSymplecticIso, AlgebraicGeometry.Scheme.IsSymplecticPairing, AlgebraicGeometry.Scheme.IsEtaleLocallyZModSq")
 *Symplectic isomorphism.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/alg.symplectic_isomorphism))
 
 Let $`N \ge 1`.  Let $`\mu_N` be the group of $`N`th roots of unity in some algebraically closed field of characteristic not dividing $`N`.  Let $`M` be a free rank $`2` $`\Z/N\Z`-module together with an isomorphism $`\alpha \colon \bigwedge^2 M \stackrel{\sim}\to \mu_N`, or equivalently with a nondegenerate alternating pairing $`M \times M \to \mu_N`.  For example, $`M` could be $`E[N]` for an elliptic curve $`E`, together with the Weil pairing.  Or $`M` could be $`\Z/N\Z \times \mu_N` with the "determinant" pairing $`(a,\gamma),(b,\delta) \mapsto \delta^a/\gamma^b`.

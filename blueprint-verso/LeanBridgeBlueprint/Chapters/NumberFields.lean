@@ -123,7 +123,7 @@ Tau Ceti Review: [`NumberField.ComplexEmbedding.IsReal`](https://taucetiproject.
 Depends on: {uses "nf"}[] {uses "nf.minimal_polynomial"}[]
 :::
 
-:::definition "nf.conductor"
+:::definition "nf.conductor" (lean := "NumberField.abelianConductor, NumberField.exists_nonempty_algHom_cyclotomicField, TauCeti.ClassFieldTheory.kroneckerWeber, NumberField.abelianConductor_pos, NumberField.isLeast_abelianConductor, NumberField.abelianConductor_pos_iff_isAbelianGalois, NumberField.nonempty_algHom_cyclotomicField_iff, NumberField.abelianConductor_eq_absNorm_finitePart")
 *Conductor of an abelian number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.conductor))
 
 If a {bpref "nf"}[number field] $`K` is {bpref "nf.abelian"}[abelian], then $`K\subseteq \Q(\zeta_n)` for some positive integer $`n`.  The minimum such $`n` is the *conductor* of $`K`.
@@ -172,12 +172,14 @@ This is also defined in mathlib as 'finrank ℚ K', where $`K` is the number fie
 Tau Ceti Review: [`Module.finrank`](https://taucetiproject.org/review/#/d/Module.finrank).
 :::
 
-:::definition "nf.dirichlet_group"
+:::definition "nf.dirichlet_group" (lean := "NumberField.dirichletCharacterGroup, NumberField.abelianConductor_pos, IsCyclotomicExtension.Rat.galEquivZMod, MulChar.mulEquivToUnitHom, NumberField.restrictCyclotomic_surjective, NumberField.range_dualToDirichletCharacter, NumberField.dualMulEquivDirichletCharacterGroup, NumberField.dirichletCharacterGroup_eq")
 *Dirichlet group of an Abelian number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.dirichlet_group))
 
 If $`K` is an {bpref "nf.abelian"}[abelian number field], then $`K\subseteq \Q(\zeta_n)` for some positive integer $`n`.  Take the minimal such $`n`, i.e., the {bpref "nf.conductor"}[conductor] of $`K`.
 
 The Galois group $`\Gal(\Q(\zeta_n)/\Q)` is canonically isomorphic to $`\Z_n^\times`.  The {bpref "character.dirichlet"}[Dirichlet characters] modulo $`n` form the dual group of homomorphisms $`\chi:\Z_n^\times\to\C^\times`.  Since $`\Gal(K/\Q)` is a quotient group of $`\Gal(\Q(\zeta_n)/\Q)`, its dual group is a subgroup of the group of Dirichlet characters modulo $`n`, called the *Dirichlet character group* of $`K`.
+
+Tau Ceti Review: [`IsCyclotomicExtension.Rat.galEquivZMod`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension.Rat.galEquivZMod).
 
 Depends on: {uses "character.dirichlet"}[] {uses "nf.abelian"}[] {uses "nf.conductor"}[]
 :::

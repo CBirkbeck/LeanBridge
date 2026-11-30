@@ -19,7 +19,7 @@ The *$`(a,b,c)` triple* for a Belyi map is obtained by taking the orders of the 
 Depends on: {uses "belyi.permutation_triple"}[]
 :::
 
-:::definition "belyi.base_field"
+:::definition "belyi.base_field" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver, TauCeti.AlgebraicBelyiPair.Model, TauCeti.AlgebraicBelyiPair.IsoClass.fieldOfModuli, TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le, TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver, TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli")
 *Base field of a Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.base_field))
 
 The *base field* of a {bpref "belyi.galmap"}[Belyi map] $`\phi:X\to\mathbb{P}^1` is the field $`X` and $`\phi` are defined over.
@@ -28,24 +28,30 @@ The *base field* of a {bpref "belyi.galmap"}[Belyi map] $`\phi:X\to\mathbb{P}^1`
 Depends on: {uses "belyi.galmap"}[]
 :::
 
-:::definition "belyi.degree"
+:::definition "belyi.degree" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.degree, TauCeti.AlgebraicBelyiPair.IsoClass.degree_mk, TauCeti.IsAlgebraicBelyiPair, TauCeti.AnalyticBelyiPair, TauCeti.RiemannSurface.degree")
 *Degree of a Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.degree))
 
 The *degree* of a {bpref "belyi.galmap"}[Belyi map] $`\phi:X\to\mathbb{P}^1` is the degree of $`\phi` as a finite map of curves.
 
+Tau Ceti Review: [`TauCeti.IsAlgebraicBelyiPair`](https://taucetiproject.org/review/#/d/TauCeti.IsAlgebraicBelyiPair).
+
 Depends on: {uses "belyi.galmap"}[]
 :::
 
-:::definition "belyi.galmap"
+:::definition "belyi.galmap" (lean := "TauCeti.IsAlgebraicBelyiPair, TauCeti.isAlgebraicBelyiPair_iff, TauCeti.Place.zeroOneInfty, TauCeti.AnalyticBelyiPair")
 *Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.galmap))
 
 A *Belyi map* over a field $`K` of characteristic zero is a finite morphism $`\phi\colon X\to\mathbb{P}^1` of (smooth, projective, geometrically irreducible) curves over $`K` that is unramified outside $`\{0,1,\infty\}`.
+
+Tau Ceti Review: [`TauCeti.IsAlgebraicBelyiPair`](https://taucetiproject.org/review/#/d/TauCeti.IsAlgebraicBelyiPair).
 :::
 
-:::definition "belyi.genus"
+:::definition "belyi.genus" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.genus, TauCeti.AlgebraicBelyiPair.IsoClass.genus_mk, TauCeti.genus, TauCeti.IsAlgebraicBelyiPair")
 *Genus of a Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.genus))
 
 The *genus* of a {bpref "belyi.galmap"}[Belyi map] $`\phi:X\to\mathbb{P}^1` is the genus of the source $`X`.
+
+Tau Ceti Review: [`TauCeti.genus`](https://taucetiproject.org/review/#/d/TauCeti.genus), [`TauCeti.IsAlgebraicBelyiPair`](https://taucetiproject.org/review/#/d/TauCeti.IsAlgebraicBelyiPair).
 
 Depends on: {uses "belyi.galmap"}[]
 :::
@@ -88,7 +94,7 @@ A {bpref "belyi.passport"}[passport] decomposes as a disjoint union of $`k` Galo
 Depends on: {uses "belyi.passport"}[]
 :::
 
-:::definition "belyi.orbit_size"
+:::definition "belyi.orbit_size" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_eq_index, TauCeti.AlgebraicBelyiPair.IsoClass.finite_orbit, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_pos, TauCeti.AlgebraicBelyiPair.IsoClass.finrank_fieldOfModuli_eq_trueOrbitSize, TauCeti.AlgebraicBelyiPair.conj")
 *Orbit size.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.orbit_size))
 
 The *orbit size* is the number of isomorphism classes of {bpref "belyi.galmap"}[Belyi maps] contained in a given Galois orbit.
@@ -136,7 +142,7 @@ Given a Belyi map $`\phi` the primitivization of $`\phi` is the subcover of mini
 Depends on: {uses "belyi.group"}[]
 :::
 
-:::definition "belyi.ramification_type"
+:::definition "belyi.ramification_type" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.weightedRamificationPartition, TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_of_isAlgClosed, TauCeti.Place.map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition, TauCeti.Place.markedPlace, TauCeti.Place.weightedRamificationPartition")
 *Ramification type.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.ramification_type))
 
 The *ramification type* of a Belyi map $`\phi \colon X \to \mathbb{P}^1` is the triple of partitions $`\lambda_0,\lambda_1,\lambda_{\infty}` giving the ramification orders of the preimages of $`0,1,\infty`, respectively.

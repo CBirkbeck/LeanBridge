@@ -966,7 +966,7 @@ $`(p-1)s_k=pm_k-m_{k-1}` for $`1\le k\le w`.
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[]
 :::
 
-:::definition "lf.newton_polygon"
+:::definition "lf.newton_polygon" (lean := "Polynomial.newtonPolygon, TauCeti.lowerConvexEnvelope, Polynomial.isLowerConvexEnvelope_newtonPolygon, Polynomial.newtonPolygon_apply_zero, Polynomial.isConvexSeq_newtonPolygon")
 *Newton polygon of a polynomial.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.newton_polygon))
 
 Let $`K` be a {bpref "lf.local_field"}[nonarchimedean local field] with discrete valuation $`v_K`, and $`f \in K[x]`, given by
@@ -986,7 +986,7 @@ In the context of isogeny classes of abelian varieties over finite fields, the c
 Depends on: {uses "lf.local_field"}[]
 :::
 
-:::definition "lf.newton_slopes"
+:::definition "lf.newton_slopes" (lean := "Polynomial.newtonSlopes, TauCeti.FiniteSlopeData, Polynomial.exists_finiteSlopeData_heights_eq_iff, Polynomial.newtonSlopes_eq_slopeMultiset, Polynomial.count_newtonSlopes_of_isFiniteFace")
 *Slopes of the Newton polygon of a polynomial.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.newton_slopes))
 
 Given a polynomial $`f` defined over a {bpref "lf.local_field"}[nonarchimedean local field] $`K`, the *slopes* of its {bpref "lf.newton_polygon"}[Newton polygon] are a list of increasing numbers $`[s_1,s_2,s_3, \ldots]` such that the Newton polygon of $`f` is given by a line segment of width 1 with slope $`s_1`, followed by a line segment of width 1 with slope $`s_2`, etc. Note that it is possible for a slope to appear multiple times if the Newton polygon has the same slope for a width of more than 1.

@@ -31,7 +31,7 @@ Tau Ceti Review: [`DirichletCharacter.conductor`](https://taucetiproject.org/rev
 Depends on: {uses "character.dirichlet"}[]
 :::
 
-:::definition "character.dirichlet.conrey"
+:::definition "character.dirichlet.conrey" (lean := "TauCeti.conreyCharacter, DirichletCharacter.bijective_conreyCharacter_unitOfCoprime, DirichletCharacter.range_conreyCharacter_subset, DirichletCharacter.isLeast_conreyGenerator, DirichletCharacter.conreyCharacter_prime_pow_apply_of_eq_pow, DirichletCharacter.conreyCharacter_two_pow_apply, DirichletCharacter.conreyCharacter_mul_apply, DirichletCharacter.localFactor_prod_changeLevel")
 *Conrey label of Dirichlet characters.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey))
 
 We use the notation $`\chi_{q}(n,\cdot)` to identify {bpref "character.dirichlet"}[Dirichlet characters] $`\Z\to \C`, where $`q` is the
@@ -77,7 +77,7 @@ For general $`q`, the function $`\chi_q(n, m)` is defined multiplicatively: $`\c
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conrey.conductor"}[] {uses "character.dirichlet.conrey.index"}[] {uses "character.dirichlet.conrey.parity"}[] {uses "character.dirichlet.conrey.primitive_generator"}[] {uses "character.dirichlet.group"}[] {uses "character.dirichlet.induce"}[]
 :::
 
-:::definition "character.dirichlet.conrey.conductor"
+:::definition "character.dirichlet.conrey.conductor" (lean := "DirichletCharacter.localFactor_conreyCharacter, DirichletCharacter.conductor_conreyCharacter_eq_prod, DirichletCharacter.unitsPowRangeEquiv, DirichletCharacter.conreyCharacter_unitsPowRangeEquiv, DirichletCharacter.conductor_conreyCharacter_one, DirichletCharacter.conductor_conreyCharacter_prime_pow, DirichletCharacter.conductor_conreyCharacter_four, DirichletCharacter.conductor_conreyCharacter_two_pow")
 *Conductor of a Dirichlet character from its Conrey label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.conductor))
 
 Let
@@ -105,7 +105,7 @@ For $`p=2` the conductor of $`\chi_{p^e}(n,\cdot)` is
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conductor"}[]
 :::
 
-:::definition "character.dirichlet.conrey.index"
+:::definition "character.dirichlet.conrey.index" (lean := "DirichletCharacter.lmfdbConreyIndex, DirichletCharacter.lmfdbConreyIndex_pos, DirichletCharacter.lmfdbConreyIndex_lt_max, DirichletCharacter.natCast_lmfdbConreyIndex, DirichletCharacter.conreyCharacter_eq_of_coe_eq, DirichletCharacter.bijective_conreyCharacter_unitOfCoprime, TauCeti.conreyCharacter, TauCeti.conreyCharacter_apply")
 *Conrey index of a Dirichlet character.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.index))
 
 The *Conrey index* (or *index*) of a {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of {bpref "character.dirichlet.modulus"}[modulus] $`q` is the unique positive integer $`n < \max(q,2)` for which $`\chi = \chi_q(n,\cdot)` in the {bpref "character.dirichlet.conrey"}[Conrey labeling system].
@@ -121,7 +121,7 @@ A {bpref "character.dirichlet.galois_orbit"}[Galois orbit] of {bpref "character.
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[]
 :::
 
-:::definition "character.dirichlet.conrey.order"
+:::definition "character.dirichlet.conrey.order" (lean := "TauCeti.conreyCharacter, MulEquiv.orderOf_eq, map_pow, MulChar.pow_apply'")
 *Order of a Dirichlet character from its label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.order))
 
 Since $`\chi_q(m^r,n)=\chi_q(m,n)^r,` a {bpref "character.dirichlet"}[Dirichlet character] of {bpref "character.dirichlet.conrey"}[Conrey index] $`m`
@@ -130,7 +130,7 @@ has {bpref "character.dirichlet.order"}[order] $`r`, where $`r` is the multiplic
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conrey"}[] {uses "character.dirichlet.order"}[]
 :::
 
-:::definition "character.dirichlet.conrey.parity"
+:::definition "character.dirichlet.conrey.parity" (lean := "DirichletCharacter.Even, DirichletCharacter.localFactor_conreyCharacter, DirichletCharacter.conreyCharacter_apply_neg_one, DirichletCharacter.odd_conreyCharacter_iff, DirichletCharacter.even_conreyCharacter_prime_pow_iff, DirichletCharacter.even_localFactor_conreyCharacter_iff, DirichletCharacter.even_conreyCharacter_two_pow_iff, DirichletCharacter.even_conreyCharacter_two")
 *Parity of a Dirichlet character from its Conrey label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.parity))
 
 Let
@@ -142,6 +142,8 @@ $$`\chi_q(n,\cdot)=\prod_{p|q}\chi_{p^e}(n,\cdot)`
 - for $`p=2` and $`e>1` the character $`\chi_{p^e}(n,\cdot)` is even if and only if $`n` is a square modulo $`4`.
 
 - for $`p=2` and $`e=1` the character $`\chi_{p^e}(n,\cdot)=\chi_2(1,\cdot)` is even.
+
+Tau Ceti Review: [`DirichletCharacter.Even`](https://taucetiproject.org/review/#/d/DirichletCharacter.Even).
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.parity"}[]
 :::

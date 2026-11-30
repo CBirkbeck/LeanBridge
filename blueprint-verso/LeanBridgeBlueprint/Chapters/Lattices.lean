@@ -63,10 +63,12 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.Isometry`](https://taucetiproject.org
 Depends on: {uses "lattice.definition"}[] {uses "lattice.isometry"}[] {uses "lattice.positive_definite"}[]
 :::
 
-:::definition "lattice.class_number"
+:::definition "lattice.class_number" (lean := "TauCeti.IntegralLattice.classNumber, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsPosDef.finite_genusClasses")
 *Class number of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.class_number))
 
 For an {bpref "lattice.definition"}[integral lattice], $`L`, the number of {bpref "lattice.isometry"}[isometry] classes in the {bpref "lattice.genus"}[genus] of $`L` is the *class number* of $`L`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.classNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.classNumber), [`TauCeti.IntegralLattice.genusClasses`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.genusClasses).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.genus"}[] {uses "lattice.isometry"}[]
 :::
@@ -81,7 +83,7 @@ For a complete description of the Conway symbol, see Conway-Sloane, Chapter 15.
 Depends on: {uses "lattice.definition"}[] {uses "lattice.genus"}[] {uses "lattice.signature"}[]
 :::
 
-:::definition "lattice.covering_radius"
+:::definition "lattice.covering_radius" (lean := "ZLattice.inhomogeneousMinimum, ZLattice.coveringRadius, ZLattice.isLeast_inhomogeneousMinimum, ZLattice.half_successiveMin_le_inhomogeneousMinimum, ZLattice.inhomogeneousMinimum_le_half_sum_successiveMin, ZLattice.half_sum_successiveMin_le_mul_successiveMin, ZLattice.successiveMin, ZLattice.coveringRadius_eq")
 *Covering radius.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.covering_radius))
 
 *Covering radius* (also known as *inhomogeneous minimum*) of a convex $`\boldsymbol 0`-symmetric set $`K` in $`\mathbb{R}^n` with respect to a full-rank lattice $`L \subset \mathbb{R}^n` is $`\mu = \min \{ t > 0 : \bigcup_{\boldsymbol x \in L} (\boldsymbol x + tK) = \mathbb{R}^n \}`. Covering radius satisfies Jarnik's inequality:
@@ -428,7 +430,7 @@ This is related to the {bpref "group.exponent"}[exponent] $`e` of the {bpref "la
 Depends on: {uses "group.exponent"}[] {uses "lattice.conway_genus_symbol"}[] {uses "lattice.definition"}[] {uses "lattice.discriminant"}[] {uses "lattice.discriminant_group"}[] {uses "lattice.dual"}[]
 :::
 
-:::definition "lattice.mass"
+:::definition "lattice.mass" (lean := "TauCeti.IntegralLattice.mass, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsPosDef.finite_genusClasses, TauCeti.IntegralLattice.Isometry, TauCeti.IntegralLattice.IsPosDef.finite_isometry")
 *Mass of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.mass))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L`, the *mass* of $`L` is the weighted sum
@@ -436,6 +438,8 @@ For an {bpref "lattice.definition"}[integral lattice] $`L`, the *mass* of $`L` i
 $$`\sum_{\Lambda} \frac{1}{\# \text{Aut} (\Lambda)}`
 
 where the sum runs over all isometry classes of lattices $`\Lambda` in the same {bpref "lattice.genus"}[genus] as $`L`.  Here $`\text{Aut}(\Lambda)` denotes the {bpref "lattice.automorphism_group"}[automorphism group] of $`\Lambda`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.genusClasses`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.genusClasses), [`TauCeti.IntegralLattice.Isometry`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.Isometry), [`TauCeti.IntegralLattice.IsPosDef.finite_isometry`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsPosDef.finite_isometry).
 
 Depends on: {uses "lattice.automorphism_group"}[] {uses "lattice.definition"}[] {uses "lattice.genus"}[]
 :::
@@ -514,7 +518,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.minimum`](https://taucetiproject.org/
 Depends on: {uses "lattice.definition"}[] {uses "lattice.minimal_vector"}[]
 :::
 
-:::definition "lattice.orthogonal_decomposition"
+:::definition "lattice.orthogonal_decomposition" (lean := "TauCeti.IntegralLattice.IsOrthogonalDecomposition, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable, TauCeti.IntegralLattice.IsOrthogonalDecomposition.gramMatrix_collectedBasis, TauCeti.IntegralLattice.isOrthogonalDecomposition_of_gramMatrix_eq_blockDiagonal', TauCeti.IntegralLattice.exists_isOrthogonalDecomposition_isOrthogonallyIndecomposable, LinearMap.BilinForm.eq_orthComponents_iff, TauCeti.IntegralLattice.IsOrthogonalDecomposition.exists_equiv_eq, TauCeti.IntegralLattice.not_exists_equiv_isometry_hyperbolicSumOne")
 *Orthogonal decomposition of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.orthogonal_decomposition))
 
 Let $`L` be an integral lattice, with bilinear form $`B : L \times L \to \Z`. An *orthogonal decomposition* of $`L` is a direct sum decomposition
@@ -566,12 +570,14 @@ We denote the $`p`-neighborhood relation as $`L \sim_p M`.  This is a symmetric 
 Tau Ceti Review: [`TauCeti.IntegralLattice.IsNeighbor`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor), [`TauCeti.IntegralLattice.IsNeighbor.symm`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.symm), [`TauCeti.IntegralLattice.isNeighbor_one_iff`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.isNeighbor_one_iff), [`TauCeti.IntegralLattice.IsNeighbor.sameGenus`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.sameGenus).
 :::
 
-:::definition "lattice.pneighbor_adjacency"
+:::definition "lattice.pneighbor_adjacency" (lean := "TauCeti.IntegralLattice.neighborAdjacencyMatrix, TauCeti.IntegralLattice.neighborCount, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsNeighbor, TauCeti.IntegralLattice.finite_setOf_isNeighbor, TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply, TauCeti.IntegralLattice.not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23, TauCeti.IntegralLattice.neighborAdjacencyMatrix_binaryDeterminant23_det23_det23")
 *p-Neighbor adjacency matrix of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.pneighbor_adjacency))
 
 Let $`\mathcal{G}` be a {bpref "lattice.genus"}[genus]  of {bpref "lattice.definition"}[integral lattices], with {bpref "lattice.class_number"}[class number] $`h` and with representatives $`\{L_1, L_2, \dots, L_h\}`.  The *p-neighbor adjacency graph* of $`\mathcal{G}` is the weighted directed graph with $`h` vertices  $`\{L_1, L_2, \dots, L_h\}`, and with a directed edge from $`L_i` to $`L_j`, where the edge weight is the number of {bpref "lattice.pneighbor"}[$`p`-neighbors] of $`L_i` which are {bpref "lattice.isometry"}[isometric] to $`L_j`.
 
 The *$`p`-neighbor adjacency matrix* is the adjacency matrix of the $`p`-neighbor adjacency graph.  In general, the $`p`-neighbor adjacency matrix does not need to be symmetric, and can contain self-edges.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.genusClasses`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.genusClasses), [`TauCeti.IntegralLattice.IsNeighbor`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor).
 
 Depends on: {uses "lattice.class_number"}[] {uses "lattice.definition"}[] {uses "lattice.genus"}[] {uses "lattice.isometry"}[] {uses "lattice.pneighbor"}[]
 :::
@@ -723,7 +729,7 @@ There are several special named sublattices of $`L`:
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[] {uses "lattice.minimal_vector"}[] {uses "lattice.norm"}[]
 :::
 
-:::definition "lattice.successive_minima"
+:::definition "lattice.successive_minima" (lean := "ZLattice.successiveMin, ZLattice.successiveMin_le_iff_finrank, ZLattice.successiveMin_isLeast, ZLattice.successiveMin_pos, ZLattice.monotone_successiveMin, ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measure, ZLattice.prod_successiveMin_mul_measure_le_two_pow_mul_covolume, ConvexBody.closedBall")
 *Successive minima.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.successive_minima))
 
 *Successive minima* $`\lambda_1,\dots,\lambda_n` of a $`\boldsymbol 0`-symmetric convex body $`K \subset \mathbb{R}^n` with respect to a full-rank lattice $`L \subset \mathbb{R}^n` is defined as $`\lambda_i = \min \{ t > 0 : \text{dim}_{\mathbb{R}} \text{span}_{\mathbb{R}}(tK \cap L) \geq i \}`. Then $`0 < \lambda_1 \leq \dots \leq \lambda_n`, and
