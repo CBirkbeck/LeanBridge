@@ -200,9 +200,9 @@ lemma exists_cuspTranslationSubmodule_eq_span (h𝔑 : 𝔑 ≠ ⊥) :
     rw [SpecialLinearGroup.SL2_inv_expl]
     rfl
   have hX₀₁ : X 0 1 = g 0 0 ^ 2 := by
-    simp [X, hinv, mul_apply, sq]
+    simp [X, hinv, Matrix.mul_apply, sq]
   have hX₁₀ : X 1 0 = -(g 1 0 ^ 2) := by
-    simp [X, hinv, mul_apply, sq]
+    simp [X, hinv, Matrix.mul_apply, sq]
   have he : ∃ e : K, e ≠ 0 ∧ ∀ a ∈ cuspTranslationSubmodule g 𝔑, ∃ z : 𝓞 K, (z : K) = a * e := by
     by_cases hr : g 1 0 = 0
     · have hp : g 0 0 ≠ 0 := fun hp ↦ by simp [hp, hr] at hg

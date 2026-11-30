@@ -68,16 +68,16 @@ def sympAdj : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R :=
 variable (i j : Fin n)
 
 lemma sympAdj_inl_inl : sympAdj M (.inl i) (.inl j) = M (.inr j) (.inr i) := by
-  simp [sympAdj, J, Matrix.mul_apply, one_apply]
+  simp [sympAdj, J, Matrix.mul_apply, Matrix.one_apply]
 
 lemma sympAdj_inl_inr : sympAdj M (.inl i) (.inr j) = -M (.inl j) (.inr i) := by
-  simp [sympAdj, J, Matrix.mul_apply, one_apply]
+  simp [sympAdj, J, Matrix.mul_apply, Matrix.one_apply]
 
 lemma sympAdj_inr_inl : sympAdj M (.inr i) (.inl j) = -M (.inr j) (.inl i) := by
-  simp [sympAdj, J, Matrix.mul_apply, one_apply]
+  simp [sympAdj, J, Matrix.mul_apply, Matrix.one_apply]
 
 lemma sympAdj_inr_inr : sympAdj M (.inr i) (.inr j) = M (.inl j) (.inl i) := by
-  simp [sympAdj, J, Matrix.mul_apply, one_apply]
+  simp [sympAdj, J, Matrix.mul_apply, Matrix.one_apply]
 
 variable {M} {r : R}
 
@@ -112,7 +112,7 @@ lemma mul_apply_inr_of_col_inl (hM : sympAdj M * M = r • 1)
     have e : (sympAdj M * M) u (.inl i) = (r • (1 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ)) u
         (.inl i) := by
       rw [hM]
-    simpa [Matrix.mul_apply, hc, Pi.single_apply, one_apply] using e
+    simpa [Matrix.mul_apply, hc, Pi.single_apply, Matrix.one_apply] using e
   rcases v with l | l
   · have e : sympAdj M (.inr l) (.inl i) * c = if (.inr l : Fin n ⊕ Fin n) = .inl i then r else 0 :=
       h (.inr l)
@@ -132,7 +132,7 @@ lemma mul_apply_inl_of_col_inr (hM : sympAdj M * M = r • 1)
     have e : (sympAdj M * M) u (.inr i) = (r • (1 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ)) u
         (.inr i) := by
       rw [hM]
-    simpa [Matrix.mul_apply, hc, Pi.single_apply, one_apply] using e
+    simpa [Matrix.mul_apply, hc, Pi.single_apply, Matrix.one_apply] using e
   rcases v with l | l
   · have e : sympAdj M (.inr l) (.inr i) * c = if (.inr l : Fin n ⊕ Fin n) = .inr i then r else 0 :=
       h (.inr l)
@@ -153,7 +153,7 @@ lemma mul_apply_inr_of_row_inl (hM : M * sympAdj M = r • 1)
     rw [hM]
   rw [Matrix.mul_apply, Fintype.sum_sum_type] at e
   simp only [sympAdj_inl_inr, sympAdj_inr_inr, hc, Pi.single_apply] at e
-  simpa [one_apply, mul_comm] using e
+  simpa [Matrix.one_apply, mul_comm] using e
 
 end Integral
 
@@ -184,10 +184,10 @@ def lowFix (k : ℕ) : Subgroup (symplecticGroup (Fin n) ℤ) where
   mul_mem' {g h} hg hh m v hmv := by
     rw [Submonoid.coe_mul, Matrix.mul_apply]
     rcases hmv with hm | hv
-    · simp only [hg m _ (.inl hm), one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
+    · simp only [hg m _ (.inl hm), Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
         Finset.mem_univ]
       exact hh m v (.inl hm)
-    · simp only [hh _ v (.inr hv), one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+    · simp only [hh _ v (.inr hv), Matrix.one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
         Finset.mem_univ]
       exact hg m v (.inr hv)
   one_mem' _ _ _ := rfl
@@ -195,13 +195,13 @@ def lowFix (k : ℕ) : Subgroup (symplecticGroup (Fin n) ℤ) where
     rw [SymplecticGroup.coe_inv]
     rcases m with i | i <;> rcases v with j | j <;> simp only [plane_inl, plane_inr] at hmv
     · rw [← sympAdj, sympAdj_inl_inl, hg _ _ (by simpa using hmv.symm)]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
     · rw [← sympAdj, sympAdj_inl_inr, hg _ _ (by simpa using hmv.symm)]
       simp
     · rw [← sympAdj, sympAdj_inr_inl, hg _ _ (by simpa using hmv.symm)]
       simp
     · rw [← sympAdj, sympAdj_inr_inr, hg _ _ (by simpa using hmv.symm)]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
 
 variable {p δ k : ℕ} {a : Fin n → ℕ} {g g' : symplecticGroup (Fin n) ℤ}
   {N : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ}
@@ -215,7 +215,7 @@ lemma le_plane_of_apply_ne_zero_right (hg : g ∈ lowFix n k) {i : ℕ} (hik : i
     {m l : Fin n ⊕ Fin n} (hm : i ≤ plane m)
     (h : (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ) m l ≠ 0) : i ≤ plane l := by
   by_contra hl
-  rw [apply_of_mem_lowFix hg (.inr (lt_of_lt_of_le (not_le.mp hl) hik)), one_apply] at h
+  rw [apply_of_mem_lowFix hg (.inr (lt_of_lt_of_le (not_le.mp hl) hik)), Matrix.one_apply] at h
   split_ifs at h with hml
   · exact hl (hml ▸ hm)
   · exact h rfl
@@ -224,7 +224,7 @@ lemma le_plane_of_apply_ne_zero_left (hg : g ∈ lowFix n k) {i : ℕ} (hik : i 
     {l v : Fin n ⊕ Fin n} (hv : i ≤ plane v)
     (h : (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ) l v ≠ 0) : i ≤ plane l := by
   by_contra hl
-  rw [apply_of_mem_lowFix hg (.inl (lt_of_lt_of_le (not_le.mp hl) hik)), one_apply] at h
+  rw [apply_of_mem_lowFix hg (.inl (lt_of_lt_of_le (not_le.mp hl) hik)), Matrix.one_apply] at h
   split_ifs at h with hlv
   · exact hl (hlv ▸ hv)
   · exact h rfl
@@ -253,7 +253,7 @@ lemma mul_mul_apply_of_col (hg : g ∈ lowFix n k) (hg' : g' ∈ lowFix n k) {u 
       (Pi.single u c : Fin n ⊕ Fin n → ℤ) m := by
   rw [Matrix.mul_apply, Finset.sum_eq_single u, apply_of_mem_lowFix hg' (.inr hu), one_apply_eq,
     mul_one, Matrix.mul_apply, Finset.sum_eq_single u, hc, Pi.single_eq_same,
-    apply_of_mem_lowFix hg (.inr hu), one_apply, Pi.single_apply]
+    apply_of_mem_lowFix hg (.inr hu), Matrix.one_apply, Pi.single_apply]
   · split_ifs <;> simp
   · intro l _ hl
     rw [hc, Pi.single_eq_of_ne hl, mul_zero]
@@ -270,10 +270,10 @@ lemma mem_lowFix_of_fromBlocks {A B C D : Matrix (Fin n) (Fin n) ℤ}
     (hD : ∀ i j : Fin n, (i : ℕ) < k ∨ (j : ℕ) < k → D i j = (1 : Matrix (Fin n) (Fin n) ℤ) i j) :
     g ∈ lowFix n k := by
   rintro (i | i) (j | j) hij <;> rw [hg] <;> simp only [plane_inl, plane_inr] at hij
-  · simpa [one_apply] using hA i j hij
+  · simpa [Matrix.one_apply] using hA i j hij
   · simpa using hB i j hij
   · simpa using hC i j hij
-  · simpa [one_apply] using hD i j hij
+  · simpa [Matrix.one_apply] using hD i j hij
 
 lemma transpose_mul_J_mul_eq_of_mem {γ γ' : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ}
     (hγ : γ ∈ symplecticGroup (Fin n) ℤ) (hγ' : γ' ∈ symplecticGroup (Fin n) ℤ) {r : ℤ}
@@ -317,17 +317,17 @@ lemma shortEmbedSp_mem_lowFix {c₁ c₂ : Fin n} (h : c₁ ≠ c₂) (hc₁ : k
     fun i j hij ↦ ?_
   · rcases hij with hi | hj
     · rw [pairBlock_apply_of_ne_left h _ (Fin.ne_of_val_ne (by omega))
-        (Fin.ne_of_val_ne (by omega)), one_apply]
+        (Fin.ne_of_val_ne (by omega)), Matrix.one_apply]
     · rw [pairBlock_apply_of_ne_right h _ (Fin.ne_of_val_ne (by omega))
-        (Fin.ne_of_val_ne (by omega)), one_apply]
+        (Fin.ne_of_val_ne (by omega)), Matrix.one_apply]
   · rw [transpose_apply]
     rcases hij with hi | hj
     · rw [pairBlock_apply_of_ne_right h _ (Fin.ne_of_val_ne (by omega))
         (Fin.ne_of_val_ne (by omega))]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
     · rw [pairBlock_apply_of_ne_left h _ (Fin.ne_of_val_ne (by omega))
         (Fin.ne_of_val_ne (by omega))]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
 
 lemma exists_mem_lowFix_mulVec_eq_of_inr (hk : k < n) (t : ℕ) (w : Fin n ⊕ Fin n → ℤ)
     (hw : ∀ c, w (.inr c) = 0) (hw' : ∀ c : Fin n, (c : ℕ) < k ∨ t ≤ c → w (.inl c) = 0) :
@@ -616,7 +616,7 @@ lemma IsSplit.exists_row (hs : IsSplit p δ k a N) (hk : k < n) {e : ℕ}
       (N * L) m (.inl j) = N m (.inl j) + N m (.inl ⟨k, hk⟩) * A ⟨k, hk⟩ j := by
     have hsum : ∑ l, N m (.inl l) * A l j = N m (.inl ⟨k, hk⟩) * A ⟨k, hk⟩ j :=
       Finset.sum_eq_single _ (fun l _ hl ↦ by rw [hA l j fun h ↦ hl h.1, mul_zero]) (by simp)
-    simp [L, Matrix.mul_apply, mul_add, Finset.sum_add_distrib, one_apply, hsum]
+    simp [L, Matrix.mul_apply, mul_add, Finset.sum_add_distrib, Matrix.one_apply, hsum]
   have h₁k (m : Fin n ⊕ Fin n) : (N * L) m (.inl ⟨k, hk⟩) = N m (.inl ⟨k, hk⟩) := by
     rw [h₁, hA _ _ fun h ↦ lt_irrefl _ h.2, mul_zero, add_zero]
   have h₁r (j : Fin n) :
@@ -662,7 +662,7 @@ lemma IsSplit.exists_row (hs : IsSplit p δ k a N) (hk : k < n) {e : ℕ}
       simp [hjk, not_le.mpr hj]
   have h₂ (m : Fin n ⊕ Fin n) (j : Fin n) : (N * (L * T)) m (.inl j) = (N * L) m (.inl j) := by
     rw [← Matrix.mul_assoc, Matrix.mul_apply, Fintype.sum_sum_type]
-    simp [T, one_apply]
+    simp [T, Matrix.one_apply]
   have h₂' (j : Fin n) : (N * (L * T)) (.inl ⟨k, hk⟩) (.inr j) = 0 := by
     have e₁ : (N * (L * T)) (.inl ⟨k, hk⟩) (.inr j) =
         (p : ℤ) ^ e * d j + (N * L) (.inl ⟨k, hk⟩) (.inr j) := by
@@ -670,7 +670,7 @@ lemma IsSplit.exists_row (hs : IsSplit p δ k a N) (hk : k < n) {e : ℕ}
       simp only [h₁r]
       rw [Finset.sum_eq_single ⟨k, hk⟩ (fun l _ hl ↦ by rw [Pi.single_eq_of_ne hl, zero_mul])
         (by simp), Pi.single_eq_same]
-      simp [T, B, one_apply]
+      simp [T, B, Matrix.one_apply]
     rw [e₁]
     by_cases hj : k ≤ (j : ℕ)
     · simp only [d, hj, ite_true]

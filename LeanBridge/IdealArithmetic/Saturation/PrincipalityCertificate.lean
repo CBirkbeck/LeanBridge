@@ -44,12 +44,7 @@ structure IsOrderOf {G : Type*} [Monoid G] (x : G) (n : ℕ) where
 
 lemma orderOf_of_IsOrderOf {G : Type*} [Monoid G] {x : G} {n : ℕ} (h : IsOrderOf x n) :
   orderOf x = n := by
-  refine orderOf_eq_of_pow_and_pow_div_prime ?_ h.hid ?_
-  · rw [← h.hm]
-    simp only [CanonicallyOrderedAdd.prod_pos, Finset.mem_univ, forall_const]
-    intro i
-    apply Nat.pow_pos
-    exact Nat.Prime.pos (h.hP i)
+  refine orderOf_eq_of_pow_and_pow_div_prime h.hid ?_
   · intro p hp hpdvd
     rw [← h.hm, Prime.dvd_finsetProd_iff (Nat.prime_iff.mp hp)] at hpdvd
     choose a hau hadvd using hpdvd

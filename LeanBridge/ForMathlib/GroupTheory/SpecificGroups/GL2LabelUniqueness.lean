@@ -478,7 +478,7 @@ lemma ne_two_of_hasSutherlandClass_Nn (hS : HasSutherlandClass p H .Nn) : p ≠ 
   have hker : ∀ {K : Subgroup (GL (Fin 2) (ZMod 2))}, Nat.card K = 6 → det.ker ≤ K := by
     intro K hK x _
     have htop : K = ⊤ := Subgroup.eq_top_of_card_eq _ <| by
-      rw [hK, natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card]
+      rw [hK, natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod]
       rfl
     rw [htop]
     exact Subgroup.mem_top x
@@ -487,7 +487,7 @@ lemma ne_two_of_hasSutherlandClass_Nn (hS : HasSutherlandClass p H .Nn) : p ≠ 
     exact K.card_map_dvd ProjGenLinGroup.mk
   have h6 : Nat.card K ∣ 6 := by
     have h₁ : Nat.card K ∣ Nat.card (GL (Fin 2) (ZMod 2)) := Subgroup.card_subgroup_dvd_card K
-    rwa [natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card] at h₁
+    rwa [natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod] at h₁
   have hle : Nat.card K ≤ 6 := Nat.le_of_dvd (by norm_num) h6
   have hge : 4 ≤ Nat.card K := by
     have h₁ : 2 * n ≤ Nat.card K := Nat.le_of_dvd Nat.card_pos hcard

@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import TauCeti.LinearAlgebra.BilinearForm.Multilinear
+import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.RepresentationTheory.ExteriorPower
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SymplecticIsomorphism

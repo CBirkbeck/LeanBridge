@@ -40,7 +40,7 @@ private lemma tendsto_schurSucc :
     Tendsto schurSucc (𝓝 (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜)) (𝓝 1) := by
   have h1 : schurSucc (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) = 1 := by
     ext i j
-    simp [schurSucc, one_apply]
+    simp [schurSucc, Matrix.one_apply]
   refine h1 ▸ tendsto_pi_nhds.2 fun i ↦ tendsto_pi_nhds.2 fun j ↦ ?_
   have h (a b : Fin (n + 1)) : Continuous fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜 ↦ M a b :=
     continuous_id.matrix_elem a b
@@ -96,7 +96,7 @@ lemma eventually_exists_eq_mul_diagonal_mul : ∀ᶠ M in 𝓝 (1 : Matrix (Fin 
       | zero => simpa using hM0
       | succ i => simpa using hd i
     · ext i j
-      rw [mul_apply, Fin.sum_univ_succ]
+      rw [Matrix.mul_apply, Fin.sum_univ_succ]
       induction i using Fin.cases with
       | zero =>
         induction j using Fin.cases with
@@ -108,7 +108,7 @@ lemma eventually_exists_eq_mul_diagonal_mul : ∀ᶠ M in 𝓝 (1 : Matrix (Fin 
         | succ j =>
           have h : M i.succ j.succ - M i.succ 0 * M 0 j.succ / M 0 0 = (L * diagonal d * U) i j :=
             congrFun (congrFun hLU i) j
-          rw [mul_apply] at h
+          rw [Matrix.mul_apply] at h
           simp only [mul_diagonal] at h
           simp only [mul_diagonal, of_apply, Fin.cons_succ, Fin.cons_zero, div_mul_cancel₀ _ hM0]
           linear_combination h

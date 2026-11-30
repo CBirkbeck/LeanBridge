@@ -167,7 +167,7 @@ lemma reverse_cyclotomicProd :
 lemma isUnit_coeff_zero_cyclotomicProd : IsUnit (c.cyclotomicProd.coeff 0) := by
   have h : c.cyclotomicProd.reverse.coeff 0 =
       (C (c.cyclotomicProd.coeff 0) * c.cyclotomicProd).coeff 0 :=
-    congrArg (coeff · 0) c.reverse_cyclotomicProd
+    congrArg (·.coeff 0) c.reverse_cyclotomicProd
   rw [coeff_zero_reverse, c.monic_cyclotomicProd.leadingCoeff, coeff_C_mul] at h
   exact .of_mul_eq_one _ h.symm
 

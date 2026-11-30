@@ -23,11 +23,11 @@ For a nontrivial Dirichlet character `ψ` modulo a prime `r`, the Gauss sum iden
   `τ(ψ⁻¹)` times the exponential sum of the twisted sequence.
 -/
 
+open UpperHalfPlane hiding I I_re I_im
+
 open Complex DirichletCharacter TauCeti
 
 open scoped Real Manifold ModularForm
-
-open UpperHalfPlane hiding I I_re I_im
 
 open Matrix GeneralLinearGroup
 

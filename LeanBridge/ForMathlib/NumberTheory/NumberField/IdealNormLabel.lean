@@ -33,6 +33,8 @@ the labels identify the ideals (`Ideal.normLabel_injective`) and take exactly th
   ideal.
 -/
 
+open Ring
+
 namespace Ideal
 
 variable {S : Type*} [CommRing S] [IsDedekindDomain S] [Infinite S] [Module.Free ℤ S]
@@ -56,8 +58,9 @@ noncomputable def normLabel : ℕ × ℕ :=
 lemma ncard_lt_ncard_setOf_absNorm_eq {s : Set (Ideal S)}
     (hs : s ⊆ {J : Ideal S | absNorm J = absNorm I}) (hI : I ∉ s) :
     s.ncard < {J : Ideal S | absNorm J = absNorm I}.ncard :=
+  have : HasFiniteQuotients S := .of_module_finite ℤ S
   Set.ncard_lt_ncard ((Set.ssubset_iff_of_subset hs).mpr ⟨I, rfl, hI⟩)
-    (finite_setOfPred_absNorm_eq (absNorm I))
+    (HasFiniteQuotients.finite_absNorm_eq (absNorm I))
 
 variable {I} in
 lemma normLabelIndex_lt_normLabelIndex (hN : absNorm I = absNorm J) (hIJ : r I J) :
@@ -65,8 +68,9 @@ lemma normLabelIndex_lt_normLabelIndex (hN : absNorm I = absNorm J) (hIJ : r I J
   have hsub : {K : Ideal S | absNorm K = absNorm I ∧ r K I} ⊆
       {K : Ideal S | absNorm K = absNorm J ∧ r K J} :=
     fun K hK ↦ ⟨hK.1.trans hN, IsTrans.trans _ _ _ hK.2 hIJ⟩
+  have : HasFiniteQuotients S := .of_module_finite ℤ S
   have hfin : {K : Ideal S | absNorm K = absNorm J ∧ r K J}.Finite :=
-    (finite_setOfPred_absNorm_eq (absNorm J)).subset fun K hK ↦ hK.1
+    (HasFiniteQuotients.finite_absNorm_eq (absNorm J)).subset fun K hK ↦ hK.1
   exact Nat.add_lt_add_right (Set.ncard_lt_ncard ((Set.ssubset_iff_of_subset hsub).mpr
     ⟨I, ⟨hN, hIJ⟩, fun h ↦ irrefl I h.2⟩) hfin) 1
 

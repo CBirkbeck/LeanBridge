@@ -132,7 +132,7 @@ lemma isAddFundamentalDomain_image_mul_add (hP : IsAddFundamentalDomain Λ P vol
       simp only [mulAddEquiv, Equiv.coe_fn_symm_mk]
       ring1
     rw [h₁]
-    refine ⟨(measurableEmbedding_mul_add hτ' _).measurable, ?_⟩
+    refine ⟨(measurableEmbedding_mul_add hτ' _).measurable.aemeasurable, ?_⟩
     rw [map_mul_add_volume hτ']
     exact Measure.smul_absolutelyContinuous
   refine hP.image_of_equiv (mulAddEquiv hτ b) hq e fun l x ↦ ?_
@@ -187,7 +187,7 @@ lemma setIntegral_iUnion_vadd [Countable Λ] (hP : IsAddFundamentalDomain Λ P v
     (hP.vadd_of_comm (r i)).nullMeasurableSet
   have hd : Pairwise (Function.onFun (AEDisjoint volume) fun i ↦ r i +ᵥ P) := fun i j hij ↦ by
     have hne' : (⟨r i, hr i⟩ : Λ) ≠ ⟨r j, hr j⟩ := fun he ↦ hij (hne (congrArg Subtype.val he))
-    exact hP.aedisjoint hne'
+    simpa only [AddSubgroup.vadd_def] using hP.aedisjoint hne'
   have hi (i : ι) : ∫ x in r i +ᵥ P, h x = ∫ x in P, h x :=
     (hP.vadd_of_comm (r i)).setIntegral_eq hP fun l x ↦ hper l l.2 x
   rw [integral_iUnion_ae hm hd hh, tsum_fintype, Finset.sum_congr rfl fun i _ ↦ hi i,

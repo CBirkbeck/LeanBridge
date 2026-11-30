@@ -866,7 +866,7 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
        ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul ,  ofList_convolve_eq_mul] at this
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul,
          one_mul, C_0, zero_add, mul_one] at this
-       exact this
+       rwa [← sub_eq_add_neg] at this
      hmul := by
        intro i j
        erw [← ofList_convolve_eq_mul, ← ofList_dropTrailingZeros_eq_ofList,
@@ -875,7 +875,7 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
        ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul, ofList_convolve_eq_mul, ofList_pow_eq_pow,
        ofList_convolve_eq_mul, ofList_pow_eq_pow]
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul, one_mul]
-       rfl }
+       exact (sub_eq_add_neg _ _).symm }
 
 /-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`.
 This is the version of `CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges through
@@ -947,7 +947,7 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList' {p n t s : ℕ} [Fa
        ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul ,  ofList_convolve_eq_mul] at this
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul,
         one_mul, C_0, zero_add, mul_one] at this
-       exact this
+       rwa [← sub_eq_add_neg] at this
      hmul := by
        intro i j
        erw [← ofList_convolve_eq_mul, ← ofList_dropTrailingZeros_eq_ofList,
@@ -956,7 +956,7 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList' {p n t s : ℕ} [Fa
        ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul, ofList_convolve_eq_mul, ofList_pow_eq_pow,
        ofList_convolve_eq_mul, ofList_pow_eq_pow]
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul, one_mul]
-       rfl }
+       exact (sub_eq_add_neg _ _).symm }
 
 /-- List version of the fact that linear polynomials over a field are irreducible.  -/
 lemma irreducible_ofList_of_linear {R : Type u} [Field R] [DecidableEq R] (l : List R)

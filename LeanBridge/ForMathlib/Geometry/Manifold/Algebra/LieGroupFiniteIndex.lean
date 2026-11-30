@@ -48,7 +48,7 @@ lemma LieGroup.connectedComponentOfOne_le_of_finiteIndex (I : ModelWithCorners �
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     connectedComponentOfOne G ≤ K := by
   have _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
-  have _ : T2Space G := t2Space_of_lieGroup (I := I) (n := ∞)
+  have _ : T2Space G := I.t2Space_of_lieGroup ∞
   have _ : BoundarylessManifold I G := ContMDiffMul.boundarylessManifold
   rw [← closure_range_lieExp_eq_connectedComponentOfOne (I := I)]
   refine ((Subgroup.closure_le _).mpr ?_).trans K.normalCore_le
@@ -64,7 +64,7 @@ variable {K : Subgroup G}
 manifold modelled on its Lie algebra, a real normed space, by the closed-subgroup theorem. -/
 lemma locallyPathConnectedSpace_of_isClosed (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G]
     (hK : IsClosed (K : Set G)) : LocallyPathConnectedSpace K := by
-  have _ : T2Space G := t2Space_of_lieGroup (I := I) (n := ∞)
+  have _ : T2Space G := I.t2Space_of_lieGroup ∞
   have _ : BoundarylessManifold I G := ContMDiffMul.boundarylessManifold
   rcases nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed (I := I) hK with ⟨D⟩
   let _ : ChartedSpace (lieSubalgebraOfSubgroup (I := I) K).toSubmodule K := D.chartedSpace
@@ -77,7 +77,7 @@ lemma connectedComponentOfOne_le_of_isClosed (I : ModelWithCorners ℝ E H) [Lie
     (hK : IsClosed (K : Set G)) (L : Subgroup K) [L.FiniteIndex] :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     connectedComponentOfOne K ≤ L := by
-  have _ : T2Space G := t2Space_of_lieGroup (I := I) (n := ∞)
+  have _ : T2Space G := I.t2Space_of_lieGroup ∞
   have _ : BoundarylessManifold I G := ContMDiffMul.boundarylessManifold
   rcases nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed (I := I) hK with ⟨D⟩
   let _ : ChartedSpace (lieSubalgebraOfSubgroup (I := I) K).toSubmodule K := D.chartedSpace

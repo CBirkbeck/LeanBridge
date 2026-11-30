@@ -67,7 +67,7 @@ private lemma heckeLower_mem_doubleCoset (hϖ : algebraMap (𝓞 K) K p = ϖ) {u
       (mem_bianchiGammaZero_iff _).mpr ⟨γ₂, 𝔑.neg_mem hn, rfl⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeLower, heckeDiagonal, ← hϖ, he₁, he₂, mul_apply]
+    simp [heckeLower, heckeDiagonal, ← hϖ, he₁, he₂, Matrix.mul_apply]
   · linear_combination -algebraMap (𝓞 K) K p * h'
   · ring1
   · linear_combination -h'

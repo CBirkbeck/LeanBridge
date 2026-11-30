@@ -730,7 +730,7 @@ lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjectiv
     push Not at hz
     have := Polynomial.eq_C_of_degree_le_zero hz
     unfold Monic at hm
-    erw [this, Polynomial.leadingCoeff_C (coeff T 0)] at hm
+    erw [this, Polynomial.leadingCoeff_C (T.coeff 0)] at hm
     rw [this, hm] at hp
     simp only [map_one, not_prime_one] at hp
   have hmm: (T mod π).Monic := Monic.map q hm

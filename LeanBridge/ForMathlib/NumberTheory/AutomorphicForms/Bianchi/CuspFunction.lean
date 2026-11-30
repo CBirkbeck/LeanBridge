@@ -245,7 +245,7 @@ lemma exists_eq_toGL_mul_heckeUpper :
   refine ⟨g', GeneralLinearGroup.det β, g' 1 1 * β.val 0 1 - g' 0 1 * β.val 1 1, Units.ext ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeUpper, mul_apply, det_fin_two, h₀₀, h₁₀]
+    simp [heckeUpper, Matrix.mul_apply, det_fin_two, h₀₀, h₁₀]
   · linear_combination (-β.val 0 1) * hg'
   · linear_combination (-β.val 1 1) * hg'
 

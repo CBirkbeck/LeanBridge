@@ -34,7 +34,7 @@ lemma relDiscr_eq_top_of_ramificationIdx_eq_one
   by_contra hne
   rcases Ideal.exists_le_maximal _ hne with ⟨p, hp, hle⟩
   have hp0 : p ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField hp (RingOfIntegers.not_isField K)
-  rcases (NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx hp0).mp
+  rcases NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx.mp
     (Ideal.dvd_iff_le.mpr hle) with ⟨P, hP⟩
   exact hP.ne' <| h P <| P.2.1.isMaximal <| Ideal.ne_bot_of_liesOver_of_ne_bot hp0 P.1
 

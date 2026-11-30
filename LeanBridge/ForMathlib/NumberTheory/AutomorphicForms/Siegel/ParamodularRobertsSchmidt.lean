@@ -169,7 +169,7 @@ lemma rsSlash_eq_zpow_smul : rsSlash k g F = ((multiplier (submonoidToGSpPlus g)
     congr 1
     ring1
   simp only [rsSlash, LinearMap.coe_mk, AddHom.coe_mk, Pi.smul_apply, heckeMonoidSlash, gspSlash,
-    slashExponent_detPowerRep, TauCeti.detPowerRep_apply, map_inv, inv_zpow', zpow_neg,
+    slashExponent_detPowerRep, ↓TauCeti.detPowerRep_apply, map_inv, inv_zpow', zpow_neg,
     Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply,
     coe_gspDenomGL, e]
   ring1

@@ -173,7 +173,7 @@ lemma injective_oddCharHom : Function.Injective oddCharHom := by
       rw [← quadChar_charAct, h]
   have h1 : M⁻¹.1 = 1 := by
     ext i j
-    simpa [Pi.single_apply, one_apply] using congrFun (hx (Pi.single j 1)) i
+    simpa [Pi.single_apply, Matrix.one_apply] using congrFun (hx (Pi.single j 1)) i
   exact inv_eq_one.mp (Subtype.ext h1)
 
 lemma symplecticTransvection_mem :

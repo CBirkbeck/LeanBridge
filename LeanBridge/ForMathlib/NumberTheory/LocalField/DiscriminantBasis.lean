@@ -204,17 +204,8 @@ lemma exists_discr_eq_sq_mul_discr [NeZero (2 : K)] (E : Type*) [Field E] [Algeb
   rcases IsAlgClosed.exists_pow_nat_eq (algebraMap K E (minpoly K x').discr) two_pos with
     ⟨δ', hδ'⟩
   rw [discrField_eq_adjoin_simple hδ, discrField_eq_adjoin_simple hδ'] at hroot
-  have hDD : IsSquare ((minpoly K x).discr * (minpoly K x').discr) := by
-    by_cases hδb : δ ∈ (⊥ : IntermediateField K E)
-    · have hδ'b : δ' ∈ (⊥ : IntermediateField K E) := IntermediateField.adjoin_simple_eq_bot_iff.1
-        (hroot ▸ IntermediateField.adjoin_simple_eq_bot_iff.2 hδb)
-      rcases IntermediateField.mem_bot.1 hδb with ⟨r, hr⟩
-      rcases IntermediateField.mem_bot.1 hδ'b with ⟨r', hr'⟩
-      refine ⟨r * r', (algebraMap K E).injective ?_⟩
-      simp only [map_mul]
-      rw [← hδ, ← hδ', ← hr, ← hr']
-      ring1
-    · exact IntermediateField.isSquare_mul_of_adjoin_simple_eq hδ hδ' hδb hroot
+  have hDD : IsSquare ((minpoly K x).discr * (minpoly K x').discr) :=
+    IntermediateField.isSquare_mul_of_adjoin_simple_eq hδ hδ' hroot
   rcases isSquare_algebraMap_discr_mul_discr_minpoly K L b hx with ⟨s, hs⟩
   rcases isSquare_algebraMap_discr_mul_discr_minpoly K L' b' hx' with ⟨s', hs'⟩
   rcases hDD with ⟨t, ht⟩

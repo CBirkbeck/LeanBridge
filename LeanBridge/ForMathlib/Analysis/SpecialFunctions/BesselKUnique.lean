@@ -115,7 +115,7 @@ lemma eq_div_mul_besselK_of_ode (r : ℝ) (hu : ∀ x, 0 < x → HasDerivAt u (u
     field_simp
     linear_combination (-besselK (r : ℂ) y) * hode y hy
   have hconst (y : ℝ) (hy : 0 < y) : W y = W 1 :=
-    isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+    (isOpen_Ioi (a := 0)).is_const_of_deriv_eq_zero isPreconnected_Ioi
       (fun z hz ↦ (hW z hz).differentiableAt.differentiableWithinAt)
       (fun z hz ↦ (hW z hz).deriv) hy (mem_Ioi.mpr one_pos)
   have hC : 0 ≤ C := by
@@ -181,7 +181,7 @@ lemma eq_div_mul_besselK_of_ode (r : ℝ) (hu : ∀ x, 0 < x → HasDerivAt u (u
     rw [div_eq_zero_iff]
     exact Or.inl (by linear_combination -hw)
   have hRc : u x / besselK (r : ℂ) x = u 1 / besselK (r : ℂ) 1 :=
-    isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+    (isOpen_Ioi (a := 0)).is_const_of_deriv_eq_zero isPreconnected_Ioi
       (fun z hz ↦ (hR z hz).differentiableAt.differentiableWithinAt)
       (fun z hz ↦ (hR z hz).deriv) hx (mem_Ioi.mpr one_pos)
   rw [← hRc, div_mul_cancel₀ _ (besselK_ofReal_ne_zero r hx)]

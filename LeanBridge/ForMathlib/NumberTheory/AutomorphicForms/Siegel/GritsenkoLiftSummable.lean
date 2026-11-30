@@ -100,8 +100,8 @@ lemma summable_mul_liftExp_of_norm_le (hN : 0 < N) (hC : 0 ≤ C)
   have hg : Summable fun p : ℤ × ℤ × ℤ ↦ rexp (-(π * decay Ω / 2 * |(p.1 : ℝ)|)) *
       (rexp (-(π * decay Ω / 2 * |(p.2.1 : ℝ)|)) *
         rexp (-(π * decay Ω / 2 * |(p.2.2 : ℝ)|))) :=
-    hc.mul_of_nonneg (hc.mul_of_nonneg hc (fun _ ↦ Real.exp_nonneg _) fun _ ↦ Real.exp_nonneg _)
-      (fun _ ↦ Real.exp_nonneg _) fun _ ↦ by positivity
+    (hc.mul_of_nonneg (hc.mul_of_nonneg hc (fun _ ↦ Real.exp_nonneg _) fun _ ↦ Real.exp_nonneg _)
+      (fun _ ↦ Real.exp_nonneg _) fun _ ↦ by positivity :)
   refine (hg.mul_left (C * (B.factorial / (π * decay Ω) ^ B) * rexp (π * decay Ω))).of_norm_bounded
     fun p ↦ ?_
   by_cases hp : IsLiftSupport N p
@@ -265,8 +265,10 @@ private lemma hasFDerivAt_tsum_liftTerm (hb₀ : ∀ p, ¬IsLiftSupport N p → 
   have hε : 0 < decay ⟨symmetrize W₀, transpose_symmetrize W₀, hW₀⟩ := decay_pos _
   have hε4 : 0 < decay ⟨symmetrize W₀, transpose_symmetrize W₀, hW₀⟩ / 4 := by
     positivity
-  refine hasFDerivAt_tsum_of_isPreconnected (((summable_norm_mul_rexp hs hε4).mul_left
-    (8 / decay ⟨symmetrize W₀, transpose_symmetrize W₀, hW₀⟩)).congr fun p ↦ ?_)
+  refine hasFDerivAt_tsum_of_isPreconnected
+    (f' := fun p W ↦ b p • cexp (2 * π * I * liftForm N p W) • (2 * π * I) • liftForm N p)
+    (((summable_norm_mul_rexp hs hε4).mul_left
+      (8 / decay ⟨symmetrize W₀, transpose_symmetrize W₀, hW₀⟩)).congr fun p ↦ ?_)
     Metric.isOpen_ball (convex_ball _ _).isPreconnected (fun p W _ ↦ hasFDerivAt_liftTerm p W)
     (fun p W hW ↦ norm_fderiv_liftTerm_le p W hb₀ hW₀ ?_) (Metric.mem_ball_self hε4)
     ((hs ⟨symmetrize W₀, transpose_symmetrize W₀, hW₀⟩).congr fun p ↦ ?_)

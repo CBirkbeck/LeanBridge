@@ -199,7 +199,7 @@ lemma MatrixLogProd_def {S ι τ : Type*} (p : ℕ) [Fintype ι] [Fintype τ] (F
 
 end LogMatrix
 
-open Matrix
+open Matrix hiding zpow_add zpow_mul zpow_neg zpow_sub
 
 /-- For a collection of elements `x₁, …, xₘ` in `S`, if the  `MatrixLogProd` is of full rank,
   then if `∏ i, xᵢ ^ eᵢ` is a `p`-th power, this implies that `p` divides `eᵢ`. -/

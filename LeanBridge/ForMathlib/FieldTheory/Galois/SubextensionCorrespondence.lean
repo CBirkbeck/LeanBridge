@@ -11,30 +11,11 @@ read in `Ω`. This file states the Galois correspondence of `N / F` in these ter
 `[E : F]` is the index of the group of `E`, the group of the fixed field of `J` is `J`, and the
 fixed field of `J` lies in an intermediate field `L ⊆ N` when `J` contains the group of `L`, and
 contains `E` when `J` lies in the group of `E`. It also shows that an intermediate field inside a
-finite, or separable, one is finite, or separable, over `F`, that in a tower `N / E / F` with
-`N / F` finite Galois the image of `Gal(N / E)` in `Gal(N / F)` has index `[E : F]`, that for
-intermediate fields `L ⊆ E` the group of `L` in `Aut(E / F)` is the image of `Aut(E / L)`, and that
-an `F`-isomorphism `L ≃ L'`, for `Ω / F` normal, conjugates the groups of `L` and `L'` in
-`Aut(N / F)` for every normal `N`.
+finite, or separable, one is finite, or separable, over `F`, that for intermediate fields `L ⊆ E`
+the group of `L` in `Aut(E / F)` is the image of `Aut(E / L)`, and that an `F`-isomorphism
+`L ≃ L'`, for `Ω / F` normal, conjugates the groups of `L` and `L'` in `Aut(N / F)` for every normal
+`N`.
 -/
-
-namespace AlgEquiv
-
-lemma index_range_restrictScalarsHom (F E N : Type*) [Field F] [Field E] [Field N] [Algebra F E]
-    [Algebra E N] [Algebra F N] [IsScalarTower F E N] [FiniteDimensional F N] [IsGalois F N] :
-    (restrictScalarsHom (S := E) F : (N ≃ₐ[E] N) →* N ≃ₐ[F] N).range.index =
-      Module.finrank F E := by
-  have hE : IsGalois E N := IsGalois.tower_top_of_isGalois F E N
-  have hf : FiniteDimensional E N := .of_restrictScalars_finite F E N
-  set φ : (N ≃ₐ[E] N) →* N ≃ₐ[F] N := restrictScalarsHom F
-  have h₁ : φ.range.index * Nat.card φ.range = Nat.card (N ≃ₐ[F] N) := φ.range.index_mul_card
-  have h₂ : Nat.card φ.range = Nat.card (N ≃ₐ[E] N) :=
-    (Nat.card_congr (Equiv.ofInjective _ (restrictScalars_injective F))).symm
-  rw [h₂, IsGalois.card_aut_eq_finrank, IsGalois.card_aut_eq_finrank,
-    ← Module.finrank_mul_finrank F E N] at h₁
-  exact Nat.eq_of_mul_eq_mul_right Module.finrank_pos h₁
-
-end AlgEquiv
 
 variable {F Ω : Type*} [Field F] [Field Ω] [Algebra F Ω] {L E N : IntermediateField F Ω}
 

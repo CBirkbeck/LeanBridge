@@ -54,7 +54,7 @@ lemma borelNF_transpose_mul_J_mul (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) :
     (borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁)ᵀ * J (Fin 2) ℚ * borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ =
       r • J (Fin 2) ℚ := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [borelNF, J, mul_apply] <;> field_simp <;> ring1
+    simp [borelNF, J, Matrix.mul_apply] <;> field_simp <;> ring1
 
 lemma det_borelNF (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) :
     (borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁).det = r ^ 2 := by
@@ -85,18 +85,18 @@ lemma borelNF_eq_of_mul_eq {d₀' d₁' c' x₀₀' x₀₁' x₁₁' : ℚ} (hr
   have e₂ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 1) (.inl 0) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 1) (.inl 0) :=
     e (.inr 1) (.inl 0)
-  simp [borelNF, mul_apply, hr, hd₀'.ne'] at e₁ e₂
+  simp [borelNF, Matrix.mul_apply, hr, hd₀'.ne'] at e₁ e₂
   have e₃ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 0) (.inl 1) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 0) (.inl 1) :=
     e (.inr 0) (.inl 1)
   have e₄ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 1) (.inl 1) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 1) (.inl 1) :=
     e (.inr 1) (.inl 1)
-  simp [borelNF, mul_apply, hr, hd₁'.ne', e₁, e₂] at e₃ e₄
+  simp [borelNF, Matrix.mul_apply, hr, hd₁'.ne', e₁, e₂] at e₃ e₄
   have e₅ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 0) (.inr 1) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 0) (.inr 1) :=
     e (.inr 0) (.inr 1)
-  simp [borelNF, mul_apply, hd₁'.ne', e₁, e₃] at e₅
+  simp [borelNF, Matrix.mul_apply, hd₁'.ne', e₁, e₃] at e₅
   have e₆ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 0) (.inr 0) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 0) (.inr 0) :=
     e (.inr 0) (.inr 0)
@@ -106,8 +106,8 @@ lemma borelNF_eq_of_mul_eq {d₀' d₁' c' x₀₀' x₀₁' x₁₁' : ℚ} (hr
   have e₈ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inr 1) (.inr 0) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inr 1) (.inr 0) :=
     e (.inr 1) (.inr 0)
-  simp [borelNF, mul_apply, e₁, e₂, e₃, e₄, e₅] at e₆ e₇
-  simp [borelNF, mul_apply, e₂, e₄] at e₈
+  simp [borelNF, Matrix.mul_apply, e₁, e₂, e₃, e₄, e₅] at e₆ e₇
+  simp [borelNF, Matrix.mul_apply, e₂, e₄] at e₈
   have hJ (a b : Fin 2 ⊕ Fin 2) : ∑ c, (γ (.inr c) a * γ (.inl c) b - γ (.inl c) a * γ (.inr c) b) =
       J (Fin 2) ℤ a b := by
     rw [← transpose_mul_J_mul_apply_eq_sum, SymplecticGroup.mem_iff'.mp hγ]
@@ -168,7 +168,7 @@ lemma borelNF_eq_of_mul_eq {d₀' d₁' c' x₀₀' x₀₁' x₁₁' : ℚ} (hr
   have f₃ : (γ.map ((↑) : ℤ → ℚ) * borelNF r d₀' d₁' c' x₀₀' x₀₁' x₁₁') (.inl 0) (.inr 0) =
       borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ (.inl 0) (.inr 0) :=
     e (.inl 0) (.inr 0)
-  simp [borelNF, mul_apply, hg₀', hg₁', hg₂, j₄, e₆, e₇, e₈] at f₁ f₂ f₃
+  simp [borelNF, Matrix.mul_apply, hg₀', hg₁', hg₂, j₄, e₆, e₇, e₈] at f₁ f₂ f₃
   have k₁' : (γ (.inl 0) (.inr 1) : ℚ) * d₁ = (x₀₁ - x₀₁') * d₁ := by
     linear_combination f₁
   have k₂' : (γ (.inl 1) (.inr 1) : ℚ) * d₁ = (x₁₁ - x₁₁') * d₁ := by
@@ -193,25 +193,25 @@ lemma embedFirst_neg_one_mul_borelNF :
     ((embedFirst (-1 : SL(2, ℤ)) : Mℤ).map (↑)) * borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ =
       borelNF r (-d₀) d₁ c x₀₀ (-x₀₁) x₁₁ := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [borelNF, embedFirst, mul_apply, div_neg, add_comm]
+    simp [borelNF, embedFirst, Matrix.mul_apply, div_neg, add_comm]
 
 lemma embedSecond_neg_one_mul_borelNF :
     ((embedSecond (-1 : SL(2, ℤ)) : Mℤ).map (↑)) * borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ =
       borelNF r d₀ (-d₁) (-c) x₀₀ (-x₀₁) x₁₁ := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [borelNF, embedSecond, mul_apply, neg_div, div_neg, add_comm]
+    simp [borelNF, embedSecond, Matrix.mul_apply, neg_div, div_neg, add_comm]
 
 lemma rotation_mul_borelNF (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) (u : ℤ) :
     ((rotation (upperUnipotent u) : Mℤ).map (↑)) * borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ =
       borelNF r d₀ d₁ (c - u * d₀) (x₀₀ + 2 * u * x₀₁ + u ^ 2 * x₁₁) (x₀₁ + u * x₁₁) x₁₁ := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [borelNF, rotation, upperUnipotent, mul_apply] <;> field_simp <;> ring1
+    simp [borelNF, rotation, upperUnipotent, Matrix.mul_apply] <;> field_simp <;> ring1
 
 lemma translation_mul_borelNF (s₀₀ s₀₁ s₁₁ : ℤ) :
     (fromBlocks 1 !![s₀₀, s₀₁; s₀₁, s₁₁] 0 1 : Mℤ).map (↑) * borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ =
       borelNF r d₀ d₁ c (x₀₀ + s₀₀) (x₀₁ + s₀₁) (x₁₁ + s₁₁) := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
-    simp [borelNF, mul_apply] <;> ring1
+    simp [borelNF, Matrix.mul_apply] <;> ring1
 
 lemma translation_mem (s₀₀ s₀₁ s₁₁ : ℤ) :
     (fromBlocks 1 !![s₀₀, s₀₁; s₀₁, s₁₁] 0 1 : Mℤ) ∈ symplecticGroup (Fin 2) ℤ := by

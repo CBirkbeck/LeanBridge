@@ -682,7 +682,7 @@ import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Algebra.GroupWithZero.Associated
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.Lattice.Full
 import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Mathlib.Algebra.MonoidAlgebra.Defs
 import Mathlib.Algebra.Notation.Prod
@@ -876,7 +876,8 @@ import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Algebraic.Defs
 import Mathlib.RingTheory.ClassGroup.Basic
 import Mathlib.RingTheory.Conductor
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import Mathlib.RingTheory.Etale.Basic
 import Mathlib.RingTheory.Etale.Field
@@ -1003,7 +1004,7 @@ import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
-import TauCeti.GroupTheory.SpecificGroups.Heisenberg
+import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Ideals
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
@@ -1090,7 +1091,6 @@ import TauCeti.NumberTheory.NumberField.Index.Basic
 import TauCeti.NumberTheory.NumberField.Index.CommonIndexDivisor
 import TauCeti.NumberTheory.NumberField.Index.Discriminant
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
-import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 import TauCeti.NumberTheory.NumberField.Monogenic
 import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
@@ -1105,11 +1105,13 @@ import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Realizability
 import TauCeti.RepresentationTheory.CharacterTable.Kernel
 import TauCeti.RepresentationTheory.CharacterTable.Table
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
+import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 import TauCeti.RepresentationTheory.Compact.Finite
 import TauCeti.RepresentationTheory.Induction.ClassFunction
 import TauCeti.RepresentationTheory.RealForm
 import TauCeti.RepresentationTheory.Simple.Basic
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.Topology.Algebra.Group.Connected

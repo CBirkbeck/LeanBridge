@@ -1,5 +1,5 @@
 import Mathlib.GroupTheory.QuotientGroup.Basic
-import TauCeti.GroupTheory.SpecificGroups.Heisenberg
+import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import LeanBridge.ForMathlib.GroupTheory.Complete
 
 /-!

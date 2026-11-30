@@ -493,7 +493,7 @@ private lemma hasSum_fourierSeries_finTwo (hf : ContDiff ℝ ∞ f)
   refine (dualFrequencyEquiv B).hasSum_iff.mp (hsum.congr_fun fun q ↦ ?_)
   simp only [Function.comp_apply, dualFrequencyEquiv_apply]
   rw [dualFrequency_mul_add_conj, inv_mul_setIntegral_fundamentalDomain B (by fun_prop), mul_comm]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ ?_
   · refine intervalIntegral.integral_congr fun s _ ↦ intervalIntegral.integral_congr fun t _ ↦ ?_
     simp only [dualFrequency_mul_add_conj, repr_smul_add_smul_zero, repr_smul_add_smul_one]
     norm_cast

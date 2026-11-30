@@ -40,17 +40,16 @@ open Matrix Module QuaternionAlgebra Submodule
 
 namespace Module.Basis
 
-variable {R K V κ : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-  [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V] {M : Submodule R V}
-  [IsLattice K M] [Fintype κ]
+variable {R K V κ : Type*} [CommRing R] [Field K] [Algebra R K] [AddCommGroup V] [Module R V]
+  [Module K V] [IsScalarTower R K V] {M : Submodule R V} [IsFullLattice K M] [Fintype κ]
 
 variable (K) in
 /-- **The coordinates of a vector of a lattice in the extended basis are those in the basis of the
-lattice**: for a basis `b` of an `R`-lattice `M` of a `K`-vector space `V`, the `K`-basis
-`b.extendOfIsLattice K` of `V` gives `v ∈ M` the coordinates of `v` in `b`, mapped to `K`. -/
+lattice**: for a basis `b` of an `R`-lattice `M` spanning a `K`-vector space `V`, the `K`-basis
+`b.extendOfIsFullLattice K` of `V` gives `v ∈ M` the coordinates of `v` in `b`, mapped to `K`. -/
 lemma extendOfIsLattice_repr (b : Basis κ R M) (v : M) (k : κ) :
-    (b.extendOfIsLattice K).repr v k = algebraMap R K (b.repr v k) :=
-  b.repr_coe_eq_algebraMap (b.extendOfIsLattice_apply K) v k
+    (b.extendOfIsFullLattice K).repr v k = algebraMap R K (b.repr v k) :=
+  b.repr_coe_eq_algebraMap (b.extendOfIsFullLattice_apply K) v k
 
 end Module.Basis
 
@@ -105,14 +104,18 @@ lemma exists_le_map_conj_range_mapMatrix (hO : O.IsQuaternionOrder) :
       exact zero_mem L
     · rw [mulVec_add]
       exact add_mem hv hw
-  have _ : IsLattice ℚ L := by
-    refine ⟨fg_iSup _ fun k ↦ hO.fg.map _, eq_top_iff.mpr <|
-      (Pi.basisFun ℚ (Fin 2)).span_eq.symm.trans_le <| span_mono ?_⟩
+  have _ : IsFullLattice ℚ L := by
+    refine
+      { toIsLattice := .of_fg ℚ (fg_iSup _ fun k ↦ hO.fg.map _)
+        span_eq_top := eq_top_iff.mpr <| (Pi.basisFun ℚ (Fin 2)).span_eq.symm.trans_le <|
+          span_mono ?_ }
     rintro _ ⟨k, rfl⟩
     exact mem_iSup_of_mem k ⟨1, one_mem O, by rw [hf, one_mulVec, Pi.basisFun_apply]⟩
+  have _ : Free ℤ L := IsLattice.free ℚ L
+  have _ : Module.Finite ℤ L := IsLattice.finite ℚ L
   let b : Basis (Fin 2) ℤ L :=
     finBasisOfFinrankEq ℤ L (by rw [IsLattice.finrank_of_pi ℚ L, Fintype.card_fin])
-  let c : Basis (Fin 2) ℚ (Fin 2 → ℚ) := b.extendOfIsLattice ℚ
+  let c : Basis (Fin 2) ℚ (Fin 2 → ℚ) := b.extendOfIsFullLattice ℚ
   let P : Matrix (Fin 2) (Fin 2) ℚ := (Pi.basisFun ℚ (Fin 2)).toMatrix c
   let Q : Matrix (Fin 2) (Fin 2) ℚ := c.toMatrix (Pi.basisFun ℚ (Fin 2))
   have hPQ : P * Q = 1 := (Pi.basisFun ℚ (Fin 2)).toMatrix_mul_toMatrix_flip c

@@ -115,7 +115,7 @@ lemma satoTateForm_four : satoTateForm 4 = pairBlock (satoTateForm 2) (satoTateF
 variable (P) in
 lemma transpose_mul_satoTateForm_two_mul : Pᵀ * satoTateForm 2 * P = P.det • satoTateForm 2 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [satoTateForm, mul_apply, det_fin_two] <;> ring1
+  fin_cases i <;> fin_cases j <;> simp [satoTateForm, Matrix.mul_apply, det_fin_two] <;> ring1
 
 lemma pairBlock_mem_unitaryGroup (hP : P ∈ unitaryGroup (Fin 2) ℂ)
     (hQ : Q ∈ unitaryGroup (Fin 2) ℂ) : pairBlock P Q ∈ unitaryGroup (Fin 4) ℂ := by
@@ -162,7 +162,7 @@ of a CM elliptic curve. -/
 def diagonalTorus : Subgroup SU₂ where
   carrier := {X | (X : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0 ∧ (X : Matrix (Fin 2) (Fin 2) ℂ) 1 0 = 0}
   mul_mem' {X Y} hX hY := by
-    simp [mul_apply, hX.1, hX.2, hY.1, hY.2]
+    simp [Matrix.mul_apply, hX.1, hX.2, hY.1, hY.2]
   one_mem' := by
     simp
   inv_mem' {X} hX := by
@@ -192,7 +192,7 @@ lemma mem_diagonalTorus_iff {X : SU₂} : X ∈ diagonalTorus ↔ ∃ u : ℂ, �
     (X : Matrix (Fin 2) (Fin 2) ℂ) = diagonal ![u, conj u] := by
   refine ⟨fun hX ↦ ?_, ?_⟩
   · have hu : X.1 0 0 * conj (X.1 0 0) = 1 := by
-      simpa [mul_apply, hX.1] using
+      simpa [Matrix.mul_apply, hX.1] using
         congrFun (congrFun (mem_unitaryGroup_iff.mp (mem_specialUnitaryGroup_iff.mp X.2).1) 0) 0
     have hd : X.1 0 0 * X.1 1 1 = 1 := by
       simpa [det_fin_two, hX.2] using (mem_specialUnitaryGroup_iff.mp X.2).2

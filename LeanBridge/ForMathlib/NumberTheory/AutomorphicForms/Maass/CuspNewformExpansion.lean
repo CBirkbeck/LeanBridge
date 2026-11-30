@@ -187,8 +187,9 @@ lemma fourierCoeff_eq_div_mul_sqrt_mul_besselK_of_integrableOn
   have hκ : 0 < 2 * π * |(n : ℝ)| := by
     have h : (0 : ℝ) < |(n : ℝ)| := abs_pos.mpr (Int.cast_ne_zero.mpr hn)
     positivity
-  refine Complex.eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn hκ
-    (fun _ ↦ hasDerivAt_integral_comp_add_mul_I hf he)
+  refine Complex.eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn
+    (v := fun s : ℝ ↦ ∫ t in (0 : ℝ)..1, Complex.exp (-(2 * π * Complex.I * n) * t) *
+      f (t + s * Complex.I)) hκ (fun _ ↦ hasDerivAt_integral_comp_add_mul_I hf he)
     (fun _ ↦ hasDerivAt_integral_comp_add_mul_I (contDiffOn_fderiv_apply Complex.I hf) he)
     (fun x hx ↦ ?_) hint hy₀ hK hy
   have hsq : ((2 * π * |(n : ℝ)| * x : ℝ) : ℂ) ^ 2 = ((2 * π * n * x : ℝ) : ℂ) ^ 2 := by

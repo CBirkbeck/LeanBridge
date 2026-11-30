@@ -53,20 +53,6 @@ namespace Subgroup
 
 variable {Γ : Subgroup PSL(2, ℝ)} {g g' : PSL(2, ℝ)}
 
-lemma compactifiedQuotientConj_of_mem (hg : g ∈ Γ) (h : ConjAct.toConjAct g • Γ = Γ) :
-    compactifiedQuotientConj h = id := by
-  funext x
-  cases x with
-  | ofQuotient p =>
-    induction p using Quotient.inductionOn with
-    | h z =>
-      rw [compactifiedQuotientConj_ofQuotient, quotientConjHomeomorph_mk]
-      exact congrArg CompactifiedQuotient.ofQuotient (Quotient.sound ⟨⟨g, hg⟩, rfl⟩)
-  | ofCusp C =>
-    rcases cuspOrbitMk_surjective C with ⟨c, rfl⟩
-    rw [compactifiedQuotientConj_ofCusp, cuspOrbitConjEquiv_cuspOrbitMk]
-    exact congrArg CompactifiedQuotient.ofCusp ((cuspOrbitMk_eq_iff _ _).mpr ⟨⟨g, hg⟩, rfl⟩)
-
 lemma compactifiedQuotientConj_congr (hgg : g = g') (h : ConjAct.toConjAct g • Γ = Γ)
     (h' : ConjAct.toConjAct g' • Γ = Γ) :
     compactifiedQuotientConj h = compactifiedQuotientConj h' := by
@@ -150,10 +136,10 @@ lemma mem_normalizer (hQN : Q ∣ N) :
     hM.toPSL2R hQ ∈ Subgroup.normalizer ((Gamma0 N).map sl2zToPSL2R : Set PSL(2, ℝ)) := by
   refine Subgroup.mem_normalizer_iff.mpr fun x ↦ ⟨?_, fun hx ↦ ?_⟩
   · rintro ⟨γ, hγ, rfl⟩
-    rcases hM.exists_mem_Gamma0_mul_eq_mul_left hQ hQN hγ with ⟨δ, hδ, h⟩
+    rcases hM.exists_mem_Gamma0_mul_eq_mul_left hQN hγ with ⟨δ, hδ, h⟩
     exact ⟨δ, hδ, by rw [hM.toPSL2R_mul_sl2zToPSL2R hQ h, mul_inv_cancel_right]⟩
   · rcases hx with ⟨δ, hδ, hδx⟩
-    rcases hM.exists_mem_Gamma0_mul_eq_mul_right hQ hQN hδ with ⟨γ, hγ, h⟩
+    rcases hM.exists_mem_Gamma0_mul_eq_mul_right hQN hδ with ⟨γ, hγ, h⟩
     refine ⟨γ, hγ, mul_left_cancel (a := hM.toPSL2R hQ) ?_⟩
     rw [hM.toPSL2R_mul_sl2zToPSL2R hQ h.symm, hδx, inv_mul_cancel_right]
 
@@ -187,7 +173,7 @@ lemma atkinLehnerX0_ofQuotient (hQN : Q ∣ N) :
 lemma atkinLehnerX0_apply_atkinLehnerX0 (hQN : Q ∣ N)
     (x : ((Gamma0 N).map sl2zToPSL2R).CompactifiedQuotient) :
     hM.atkinLehnerX0 hQ hQN (hM.atkinLehnerX0 hQ hQN x) = x := by
-  rcases hM.exists_mem_Gamma0_mul_self hQ hQN with ⟨γ, hγ, h⟩
+  rcases hM.exists_mem_Gamma0_mul_self with ⟨γ, hγ, h⟩
   have hmem : hM.toPSL2R hQ * hM.toPSL2R hQ ∈ (Gamma0 N).map sl2zToPSL2R :=
     hM.toPSL2R_mul_self hQ h ▸ Subgroup.mem_map_of_mem _ hγ
   exact (congrFun (Subgroup.compactifiedQuotientConj_comp (hM.conjAct_toPSL2R_smul hQ hQN)

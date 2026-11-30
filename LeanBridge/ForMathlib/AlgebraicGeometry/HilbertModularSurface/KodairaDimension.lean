@@ -6,7 +6,7 @@ import Mathlib.Topology.KrullDimension
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
-import TauCeti.AlgebraicGeometry.Modules.TensorProduct
+import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 
 /-!
 # The Kodaira dimension of a variety

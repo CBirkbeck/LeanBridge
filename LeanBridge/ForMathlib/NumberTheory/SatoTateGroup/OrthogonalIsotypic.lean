@@ -45,8 +45,7 @@ lemma isotypicMatrix_mul_self : (isotypicMatrix χ : Matrix (P → Fin d) (P →
     isotypicMatrix χ = isotypicMatrix χ := by
   refine mulVec_injective (funext fun f ↦ ?_)
   have h₁ : (ambientProjector (P := P) χ).comp (ambientProjector χ) = ambientProjector χ :=
-    ContRepresentation.isotypicProjector_idempotent _ _ isUnitary_ambientTensorRep _ _
-      χ.model.isIrreducible
+    ContRepresentation.isotypicProjector_idempotent _ _ _ _ χ.model.isIrreducible
   have h₂ : ambientProjector χ (ambientProjector χ (WithLp.toLp 2 f)) =
       ambientProjector χ (WithLp.toLp 2 f) :=
     congrArg (fun R : ContIntertwiningMap (ambientTensorRep (w := w) (d := d) (P := P))
@@ -98,7 +97,6 @@ lemma isotypicMatrix_mul_eq_zero (h : χ ≠ χ') :
     (isotypicMatrix χ : Matrix (P → Fin d) (P → Fin d) ℂ) * isotypicMatrix χ' = 0 := by
   let ρ : ContRepresentation ℂ (ambientGroup w d) (EuclideanSpace ℂ (P → Fin d)) := ambientTensorRep
   have hρ : Continuous ρ := continuous_ambientTensorRep
-  have hu : ContRepresentation.IsUnitary ρ := isUnitary_ambientTensorRep
   let C : Submodule ℂ[ambientGroup w d] ρ.toRepresentation.asModule :=
     isotypicComponent ℂ[ambientGroup w d] ρ.toRepresentation.asModule
       χ'.model.rep.toRepresentation.asModule
@@ -134,7 +132,7 @@ lemma isotypicMatrix_mul_eq_zero (h : χ ≠ χ') :
           χ'.model.continuous_rep).toIntertwiningMap.range.asSubmodule :=
       (Subrepresentation.mem_asSubmodule_iff (σ := (ContRepresentation.isotypicProjector ρ hρ
         χ'.model.rep χ'.model.continuous_rep).toIntertwiningMap.range)).mpr h₂
-    rwa [ContRepresentation.range_isotypicProjector ρ hρ hu χ'.model.rep χ'.model.continuous_rep
+    rwa [ContRepresentation.range_isotypicProjector ρ hρ χ'.model.rep χ'.model.continuous_rep
       χ'.model.isIrreducible] at h₃
   have h₂ : ambientProjector χ (ambientProjector χ' (WithLp.toLp 2 f)) = 0 := hC _ h₁
   have h₃ : (ambientProjector χ (ambientProjector χ' (WithLp.toLp 2 f))).ofLp = 0 :=
@@ -408,7 +406,7 @@ lemma tensorRep_mulVec_cupMap (hpq : p ≠ q) {A : Matrix I I ℂ} (hA : A * A�
   funext a
   have h₁ (x y' : I) : ∑ c, A x c * A y' c = if x = y' then 1 else 0 := by
     have h₂ : (A * Aᵀ) x y' = ∑ c, A x c * A y' c := Matrix.mul_apply
-    rw [← h₂, hA, one_apply]
+    rw [← h₂, hA, Matrix.one_apply]
   have h₂ : (tensorRep A *ᵥ cupMap p q y) a = ∑ b, cupMap p q y b * ∏ r, A (a r) (b r) :=
     Finset.sum_congr rfl fun b _ ↦ mul_comm _ _
   have h₃ (a' : {r : P // r ≠ p ∧ r ≠ q} → I) : ∑ c, ∏ r, A (a r) (cupEquiv hpq ((c, c), a') r) =

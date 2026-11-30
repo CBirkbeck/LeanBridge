@@ -107,8 +107,8 @@ variable {h}
 lemma apply_T_zpow_smul (hh : ∀ w : ℍ, h (T • w) = h w) (m : ℤ) (w : ℍ) : h (T ^ m • w) = h w := by
   induction m using Int.induction_on generalizing w with
   | zero => simp
-  | succ m ih => rw [zpow_add_one, mul_smul, ih, hh]
-  | pred m ih => rw [zpow_sub_one, mul_smul, ih, ← hh (T⁻¹ • w), smul_inv_smul]
+  | succ m ih => rw [zpow_add_one T, mul_smul, ih, hh]
+  | pred m ih => rw [zpow_sub_one T, mul_smul, ih, ← hh (T⁻¹ • w), smul_inv_smul]
 
 lemma averageTerm_T_zpow_mul (hh : ∀ w : ℍ, h (T • w) = h w) (m : ℤ) (γ : SL(2, ℤ)) :
     averageTerm h k z (T ^ m * γ) = averageTerm h k z γ := by
@@ -123,7 +123,7 @@ lemma averageTerm_eq_of_rightRel (hh : ∀ w : ℍ, h (T • w) = h w) {γ γ' :
 
 lemma averageTerm_neg (γ : SL(2, ℤ)) : averageTerm h k z (-γ) = (-1) ^ k * averageTerm h k z γ := by
   rw [averageTerm, averageTerm, SL_neg_smul, SL_denom_neg, neg_eq_neg_one_mul (denom _ _), mul_zpow,
-    zpow_neg, ← inv_zpow, inv_neg_one]
+    ← inv_zpow' (-1 : ℂ), inv_neg_one]
   ring1
 
 variable (h) in
@@ -334,7 +334,7 @@ private lemma zpow_neg_mul_zpow_neg_le {U V W : ℝ} (hU : 0 < U) (hW : 0 < W) (
   have hUW : 0 < U * W / 3 := by
     positivity
   have h1 : V ^ (-q) ≤ (U * W / 3) ^ (-q) := by
-    rw [zpow_neg, zpow_neg]
+    rw [zpow_neg V, zpow_neg (U * W / 3)]
     exact inv_anti₀ (zpow_pos hUW q) (zpow_le_zpow_left₀ hq hUW.le (by linarith))
   refine (mul_le_mul_of_nonneg_left h1 (zpow_nonneg hU.le _)).trans_eq ?_
   rw [div_zpow, mul_zpow, zpow_neg 3 q, div_inv_eq_mul, neg_add, zpow_add₀ hU.ne']

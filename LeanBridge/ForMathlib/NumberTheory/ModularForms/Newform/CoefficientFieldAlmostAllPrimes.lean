@@ -43,8 +43,8 @@ lemma eq_of_eventually_coeff_eq (h : ∀ᶠ p in Filter.cofinite, p.Prime →
       (qExpansion 1 f.toCuspForm).coeff p)}.Finite := Filter.eventually_cofinite.mp h
   refine eq_of_forall_prime_notMem_eigenvalue_eq (S := hfin.toFinset) ?_ fun p hp hpN hpS ↦ ?_
   · simpa using comp_unitsMap_eq_of_eventually_coeff_eq f g dvd_rfl dvd_rfl h
-  · rw [← f.qExpansion_coeff_eq_eigenvalue f.isNorm ⟨p, hp.pos⟩ hpN,
-      ← g.qExpansion_coeff_eq_eigenvalue g.isNorm ⟨p, hp.pos⟩ hpN]
+  · rw [← f.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN,
+      ← g.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN]
     by_contra hne
     exact hpS (hfin.mem_toFinset.mpr fun h' ↦ hne (h' hp).symm)
 

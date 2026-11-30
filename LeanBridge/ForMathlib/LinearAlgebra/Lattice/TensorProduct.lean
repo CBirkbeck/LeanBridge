@@ -102,8 +102,8 @@ lemma tensorProduct_carrier : (L.tensorProduct M).carrier = Submodule.span ℤ
   rw [tensorProduct, ofBasis_carrier,
     funext (Basis.tensorProduct_apply' L.rationalBasis M.rationalBasis), ← Set.image2_range]
   refine (Submodule.map₂_span_span ℤ f _ _).symm.trans ?_
-  rw [rationalBasis, rationalBasis, Basis.span_range_extendOfIsLattice,
-    Basis.span_range_extendOfIsLattice, Submodule.map₂_eq_span_image2]
+  rw [rationalBasis, rationalBasis, Basis.span_range_extendOfIsFullLattice,
+    Basis.span_range_extendOfIsFullLattice, Submodule.map₂_eq_span_image2]
   rfl
 
 /-- **The rank of `L ⊗ M` is the product of the ranks of `L` and `M`.** -/
@@ -197,7 +197,7 @@ lemma piTensorProduct_carrier : (piTensorProduct Λ).carrier = Submodule.span �
     exact ⟨fun i ↦ Free.chooseBasis ℤ (Λ i) (p i), by simp⟩
   · rintro _ ⟨v, rfl⟩
     have hv (i : ι) : (v i : U i) ∈ Submodule.span ℤ (Set.range (Λ i).rationalBasis) := by
-      rw [rationalBasis, Basis.span_range_extendOfIsLattice]
+      rw [rationalBasis, Basis.span_range_extendOfIsFullLattice]
       exact (v i).2
     simp_rw [Finsupp.mem_span_range_iff_exists_finsupp] at hv
     choose c hc using hv

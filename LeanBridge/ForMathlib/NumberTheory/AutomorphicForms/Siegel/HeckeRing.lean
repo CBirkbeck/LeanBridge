@@ -148,7 +148,7 @@ private lemma one_add_smul_of_mem_Gamma {d : ℤ} {γ : symplecticGroup l ℤ}
       congrFun (congrFun (SymplecticGroup.mem_Gamma_iff.mp hγ) i) j
     rw [map_apply] at hγ'
     rw [hγ', sub_eq_zero]
-    rcases eq_or_ne i j with rfl | hij <;> simp [one_apply, *]
+    rcases eq_or_ne i j with rfl | hij <;> simp [*]
   refine ⟨(Int.castRingHom ℚ).mapMatrix (of fun i j ↦
     ((γ : Matrix (l ⊕ l) (l ⊕ l) ℤ) i j - (1 : Matrix _ _ ℤ) i j) / d), ⟨_, rfl⟩, ?_⟩
   ext i j
@@ -156,7 +156,7 @@ private lemma one_add_smul_of_mem_Gamma {d : ℤ} {γ : symplecticGroup l ℤ}
       (1 : Matrix (l ⊕ l) (l ⊕ l) ℚ) i j + d * (((γ : Matrix (l ⊕ l) (l ⊕ l) ℤ) i j -
         (1 : Matrix _ _ ℤ) i j) / d : ℤ) := by
     rw [← Int.cast_mul, Int.mul_ediv_cancel' (h i j)]
-    rcases eq_or_ne i j with rfl | hij' <;> simp [one_apply, *]
+    rcases eq_or_ne i j with rfl | hij' <;> simp [*]
   simpa [spToGL] using hq
 
 private lemma mul_mul_mem_symplecticGroup {X Y Z : Matrix (l ⊕ l) (l ⊕ l) ℚ} {s t : ℚ}

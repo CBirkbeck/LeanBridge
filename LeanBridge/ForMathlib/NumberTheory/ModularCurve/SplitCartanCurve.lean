@@ -102,7 +102,7 @@ lemma relIndex_adelicSplitCartan_adelicExtendedSplitCartan :
 
 lemma index_diagonalTorus_zmod : (diagonalTorus (ZMod p) 2).index = p * (p + 1) :=
   index_eq_of_natCard_eq_mul (pow_pos (Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt) 2)
-    (by rw [natCard_diagonalTorus, Nat.card_zmod]) (by rw [natCard_GL_fin_two, ZMod.card])
+    (by rw [natCard_diagonalTorus, Nat.card_zmod]) (by rw [natCard_GL_fin_two, Nat.card_zmod])
 
 /-- **The group of `X_sp(p)` has index `p (p + 1)`** in `GL₂(ℤ̂)`, for a prime `p`. -/
 lemma index_adelicSplitCartan : (adelicSplitCartan p).index = p * (p + 1) :=

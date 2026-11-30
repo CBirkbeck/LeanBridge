@@ -221,7 +221,7 @@ lemma algorithmicOggExponent_eq_two [IsDiscreteValuationRing R] [PerfectField (R
   have key : (E.algorithmicOggExponent R : ℤ) =
       (E.reductionSymbol R).algorithmicOggExponent (E.localMinimalDiscriminantValuation R) :=
     E.natCast_algorithmicOggExponent
-  rw [ReductionSymbol.algorithmicOggExponent_eq] at key
+  rw [ReductionSymbol.algorithmicOggExponent_def] at key
   norm_cast at hlow hup
   omega
 

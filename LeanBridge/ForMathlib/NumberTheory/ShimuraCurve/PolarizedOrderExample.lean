@@ -1,6 +1,6 @@
 import TauCeti.Algebra.Quaternion.BaseChange
 import TauCeti.Algebra.Quaternion.SplittingCriterion
-import TauCeti.NumberTheory.QuadraticForm.Global.TernaryObstruction
+import TauCeti.NumberTheory.QuadraticForm.Global.Ternary.Obstruction
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderConjugate
 
 /-!

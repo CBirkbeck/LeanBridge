@@ -154,8 +154,10 @@ lemma isPrimitive_χ₃ : χ₃.IsPrimitive :=
 `τ(χ₃) = e ^ (2πi / 3) - e ^ (4πi / 3) = √3 i`. -/
 lemma gaussSum_χ₃ : gaussSum χ₃ stdAddChar = √3 * I := by
   have h (f : ZMod 3 → ℂ) : ∑ a, f a = f 0 + f 1 + f 2 := Fin.sum_univ_three f
-  have h₁ : stdAddChar (1 : ZMod 3) = cexp (2 * π * I * 1 / 3) := mod_cast stdAddChar_coe 1
-  have h₂ : stdAddChar (2 : ZMod 3) = cexp (2 * π * I * 2 / 3) := mod_cast stdAddChar_coe 2
+  have h₁ : stdAddChar (1 : ZMod 3) = cexp (2 * π * I * 1 / 3) := by
+    simpa using stdAddChar_coe (N := 3) 1
+  have h₂ : stdAddChar (2 : ZMod 3) = cexp (2 * π * I * 2 / 3) := by
+    simpa using stdAddChar_coe (N := 3) 2
   rw [gaussSum, h, χ₃_apply_zero, map_one, χ₃_apply_two, h₁, h₂,
     (by ring1 : (2 * π * I * 1 / 3 : ℂ) = (π - π / 3) * I),
     (by ring1 : (2 * π * I * 2 / 3 : ℂ) = (π / 3 + π) * I), exp_mul_I, exp_mul_I, cos_pi_sub,

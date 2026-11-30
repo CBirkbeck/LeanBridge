@@ -164,7 +164,7 @@ lemma mem_branchPlaces_iff (hF : IsFunctionField k F) {P : Place k (fixedField G
     P ∈ G.branchPlaces ↔ {Q : Place k F | Q.restrict k (fixedField G) = P}.ncard < Nat.card G := by
   rcases Place.restrict_surjective_of_finiteDimensional (hF.fixedField G) hF P with ⟨P', rfl⟩
   rw [branchPlaces, Set.mem_ofPred_eq, Place.ramificationIdxIn_eq_ramificationIdx rfl,
-    ← finrank_fixedField_eq_natCard G,
+    ← G.finrank_fixedField_eq_card,
     ← Place.ncard_mul_ramificationIdx_mul_relativeDegree_eq_finrank P',
     G.relativeDegree_fixedField_eq_one P' hF, mul_one]
   exact (lt_mul_iff_one_lt_right (G.ncard_setOf_restrict_eq_pos P')).symm
@@ -197,7 +197,7 @@ lemma two_mul_genus_sub_two_eq (hF : IsFunctionField k F) : 2 * (genus k F : ℚ
     refine congrArg Multiset.sum (Multiset.map_congr rfl fun P _ ↦ ?_)
     rw [P.degree_eq_one_of_isAlgClosed_of_isFunctionField hFG]
     simp
-  rw [hhur, hbranch, hsum, finrank_fixedField_eq_natCard G]
+  rw [hhur, hbranch, hsum, G.finrank_fixedField_eq_card]
   ring1
 
 end Subgroup

@@ -230,7 +230,7 @@ lemma longBlock_longEmbed (u : SL(2, ℤ)) :
 
 lemma longBlock_one : longBlock j₀ 1 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [longBlock, one_apply]
+  fin_cases i <;> fin_cases j <;> simp [longBlock, Matrix.one_apply]
 
 lemma map_longBlockZ (hx : x ∈ (Int.castRingHom ℚ).mapMatrix.range) :
     (longBlockZ j₀ x).map (Int.castRingHom ℚ) = longBlock j₀ x := by
@@ -450,8 +450,8 @@ lemma padicValRat_borelMultiplier_eq {b : siegelBorel n}
       (.inr j₀) (.inr j₀)).num ≠ 0 :=
     fun h ↦ pow_ne_zero a' (Fact.out : p.Prime).ne_zero (by rw [← ha', h, Int.natAbs_zero])
   rw [← borelDiag_mul_apply_inr, ← hA, ← hD, ← Int.cast_mul, padicValRat.of_int,
-    padicValInt.mul hA₀ hD₀]
-  rfl
+    padicValInt.mul hA₀ hD₀, padicValInt, padicValInt, Rat.num_intCast, Rat.num_intCast,
+    Nat.padicValNat_def, Nat.padicValNat_def, Nat.cast_add]
 
 lemma padicValRat_borelDiag_eq_padicValNat {b : siegelBorel n}
     (hb : (b : GL (Fin n ⊕ Fin n) ℚ) ∈ heckeMonoidAt (Fin n) p) (j : Fin n) :
@@ -461,8 +461,7 @@ lemma padicValRat_borelDiag_eq_padicValNat {b : siegelBorel n}
   rcases exists_natAbs_num_borelDiag hb j with ⟨-, -, hj⟩
   have h :
       padicValRat p ((borelDiag b j).num : ℚ) = padicValNat p (borelDiag b j).num.natAbs := by
-    rw [padicValRat.of_int]
-    rfl
+    rw [padicValRat.of_int, padicValInt, Nat.padicValNat_def]
   rwa [hj] at h
 
 lemma longOutWeight_satakeValuation_eq (hj₀ : (j₀ : ℕ) + 1 = n) {b b' c₁ : GL (Fin n ⊕ Fin n) ℚ}

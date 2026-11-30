@@ -108,7 +108,7 @@ lemma det_commutator_of_trace_eq_zero {A B : Matrix (Fin 2) (Fin 2) (ZMod p)} (h
   rw [trace_fin_two] at hA
   have h₁₁ : A 1 1 = -A 0 0 := by
     linear_combination hA
-  simp only [det_fin_two, trace_fin_two, sub_apply, mul_apply, Fin.sum_univ_two, h₁₁]
+  simp only [det_fin_two, trace_fin_two, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, h₁₁]
   ring1
 
 private lemma detCenterIndex_eq_one_of_lifts (hgen : Subgroup.closure ({s, t} : Set T) = ⊤)
@@ -232,6 +232,8 @@ private lemma closure_eq_top_of_orders {x y : alternatingGroup (Fin 5)} (hx : or
   · exact Subgroup.index_eq_one.mp hi
   · have hnormal : (Subgroup.closure ({x, y} : Set (alternatingGroup (Fin 5)))).Normal :=
       Subgroup.normal_of_index_eq_two hi
+    have : IsSimpleGroup (alternatingGroup (Fin 5)) :=
+      alternatingGroup.isSimpleGroup (Nat.card_fin 5).ge
     rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal
       (Subgroup.closure ({x, y} : Set (alternatingGroup (Fin 5)))) with hbot | htop
     · rw [hbot] at hxm

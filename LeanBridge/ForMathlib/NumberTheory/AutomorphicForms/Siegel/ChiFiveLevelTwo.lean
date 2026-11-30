@@ -134,7 +134,7 @@ private lemma chi5_smul_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 
   rw [chi5_eq_prod, chi5_eq_prod,
     Finset.prod_congr rfl fun v _ ↦ thetaConstant_liftChar_smul Ω p hp, Finset.prod_mul_distrib,
     Finset.prod_mul_distrib, chi5Factor, mul_assoc]
-  congr 2
+  refine congrArg _ (congrArg _ ?_)
   exact Finset.prod_nbij' _ _ (fun v hv ↦ charMap_mem_evenChars hDA hS' hv)
     (fun w hw ↦ charMapInv_mem_evenChars hDA hS' hw) (fun v _ ↦ charMapInv_charMap v hDA)
       (fun w _ ↦ charMap_charMapInv w hDA) fun v _ ↦ rfl
@@ -224,7 +224,7 @@ lemma chi5_smul_of_mem_siegelParabolic_of_eq (hp : p ∈ siegelParabolic (Fin 2)
   rw [chi5_eq_prod, chi5_eq_prod, Finset.prod_congr rfl fun v _ ↦
     thetaConstant_smul_of_mem_siegelParabolic_of_eq Ω hp hA hT hN _ _, Finset.prod_mul_distrib,
     ← Complex.exp_sum]
-  congr 1
+  refine congrArg (· * _) ?_
   refine Complex.exp_eq_exp_iff_exists_int.mpr ⟨N 0 1 + N 1 0 +
     (![0, 1] ⬝ᵥ p.1.toBlocks₂₂ᵀ *ᵥ (T *ᵥ ![0, 1] + T.diag)) +
       (![1, 0] ⬝ᵥ p.1.toBlocks₂₂ᵀ *ᵥ (T *ᵥ ![1, 0] + T.diag)) +

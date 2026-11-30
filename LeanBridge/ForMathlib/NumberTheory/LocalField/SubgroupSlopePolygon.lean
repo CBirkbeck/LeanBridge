@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.Analysis.Convex.LowerHullVertices
 import LeanBridge.ForMathlib.FieldTheory.Galois.SubextensionCorrespondence
 import LeanBridge.ForMathlib.GroupTheory.Index
 import LeanBridge.ForMathlib.NumberTheory.LocalField.RamsDiscriminantExponent
+import TauCeti.FieldTheory.Galois.Restriction
 
 /-!
 # The slope polygon of the subextensions of a Galois extension of local fields
@@ -487,7 +488,7 @@ lemma index_sup_lowerRamificationGroup_add_two :
   have h₂ : (H ⊔ lowerRamificationGroup K M (i + 2 : ℕ)).index * ringChar 𝓀[K] ^ b = H.index := by
     rw [← hb]
     exact index_sup_mul_relIndex H (i + 2 : ℕ)
-  rw [ha, hb, Nat.pow_div hba hp.pos, padicValNat.prime_pow]
+  rw [ha, hb, Nat.pow_div hba hp.pos, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   refine Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos b) ?_
   rw [h₂, ← h₁, mul_assoc, ← pow_add, Nat.sub_add_cancel hba]
 

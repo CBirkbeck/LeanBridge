@@ -71,7 +71,7 @@ divisor of a chosen nonzero Weil differential, a divisor in the canonical class
 `TauCeti.canonicalClass` (`divisorClass_canonicalDivisor`). -/
 noncomputable def canonicalDivisor : Divisor k F :=
   haveI h : ∃ ω ∈ weilDifferentialSpace k F, ω ≠ 0 :=
-    (Submodule.ne_bot_iff _).mp (weilDifferentialSpace_ne_bot hF hex)
+    (Submodule.ne_bot_iff _).mp (weilDifferentialSpace_ne_bot hF)
   weilDifferentialDivisor hF hex h.choose_spec.1 h.choose_spec.2
 
 /-- **A canonical divisor represents the canonical class.** -/

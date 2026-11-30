@@ -96,7 +96,7 @@ of `X³ - 2`, the Galois group of the sextic Galois closure of `ℚ(∛2)`, is t
 `S₃`. -/
 noncomputable def galMinpolySplittingFieldXPowThreeSubTwoMulEquiv (hy : ℚ⟮y⟯ = ⊤) :
     (minpoly ℚ y).Gal ≃* Equiv.Perm (Fin 3) :=
-  (TauCeti.galEquivNormalClosure y).trans <|
+  (TauCeti.galEquivNormalClosure (.of_finite ℚ y) (Normal.splits' y)).trans <|
     ((equivOfEq <| top_unique <| hy.ge.trans <| le_normalClosure _).trans topEquiv).autCongr.trans
       galXPowThreeSubTwoMulEquiv
 

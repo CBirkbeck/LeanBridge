@@ -169,8 +169,7 @@ lemma analyticL_eulerProduct (hk : 0 < k) (hs : 3 / 2 < s.re) : ∏' p : Nat.Pri
     (1 - f.analyticCoeff p.val * (p.val : ℂ) ^ (-s) +
       f.dirichletLift p.val * (p.val : ℂ) ^ (-2 * s))⁻¹ = f.analyticL hk s := by
   rw [analyticL, ← f.L_eulerProduct_tprod hk (half_add_one_lt_re_add hs)]
-  congr
-  funext p
+  refine tprod_congr fun p ↦ ?_
   have hp : (p.val : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr p.prop.ne_zero
   have h₁ : (p.val : ℂ) ^ (-(s + ((k : ℂ) - 1) / 2)) =
       (p.val : ℂ) ^ (-s) / (p.val : ℂ) ^ (((k : ℂ) - 1) / 2) := by
@@ -199,7 +198,7 @@ lemma analyticCompletedL_eq_cpow_mul_Gammaℂ_mul_analyticL (hk : 0 < k)
 
 /-- **The completed L-function is entire.** -/
 lemma differentiable_analyticCompletedL (hk : 0 < k) : Differentiable ℂ f.analyticCompletedL :=
-  (f.toCuspForm.differentiable_frickeCompletedL _ hk).comp (differentiable_id.add_const _)
+  (f.toCuspForm.differentiable_frickeCompletedL _).comp (differentiable_id.add_const _)
   |>.const_mul _
 
 variable (s) in
@@ -219,7 +218,7 @@ lemma analyticCompletedL_eq_rootNumber_mul_conj (hk : 0 < k) :
           (1 - s + ((k : ℂ) - 1) / 2)) := by
     rw [← CuspForm.frickeCompletedL_smul,
       ← f.normalizedFrickeOperatorCusp_eq_frickePseudoEigenvalue_smul,
-      ← f.toCuspForm.frickeCompletedL_functional_equation_gamma1 hk]
+      ← f.toCuspForm.frickeCompletedL_functional_equation_gamma1]
     congr 1
     ring1
   rw [analyticCompletedL, analyticCompletedL, h, rootNumber]

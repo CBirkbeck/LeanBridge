@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1Index
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralCuspBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaMultiplier
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma1
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.One
 import TauCeti.NumberTheory.ModularForms.Norm.Valence
 
 /-!

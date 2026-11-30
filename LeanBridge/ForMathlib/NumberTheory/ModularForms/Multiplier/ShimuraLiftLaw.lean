@@ -372,11 +372,11 @@ lemma expSum_shimuraCoeff_smul_of_mem (hg : g ∈ halfIntegralWeightCuspSpace χ
   let j : ℤ := -u * (γ 0 1 + i * γ 1 1)
   let γ' : SL(2, ℤ) := T ^ i * γ * T ^ j
   have h10 : γ' 1 0 = γ 1 0 := by
-    simp [γ', mul_apply, coe_T_zpow, vecMul, dotProduct]
+    simp [γ', Matrix.mul_apply, coe_T_zpow, vecMul, dotProduct]
   have h11 : γ' 1 1 = γ 1 0 * j + γ 1 1 := by
-    simp [γ', mul_apply, coe_T_zpow, vecMul, dotProduct]
+    simp [γ', Matrix.mul_apply, coe_T_zpow, vecMul, dotProduct]
   have h01 : γ' 0 1 = (γ 0 0 + i * γ 1 0) * j + (γ 0 1 + i * γ 1 1) := by
-    simp [γ', mul_apply, coe_T_zpow, vecMul, dotProduct]
+    simp [γ', Matrix.mul_apply, coe_T_zpow, vecMul, dotProduct]
   have hγ' : γ' ∈ Gamma0 (N / 2) := by
     rw [Gamma0_mem, h10]
     exact Gamma0_mem.mp hγ

@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Card
 import LeanBridge.ForMathlib.GroupTheory.Perm.MulAut
 import LeanBridge.ForMathlib.LinearAlgebra.Projectivization.ProjGenLinAction
 import LeanBridge.ForMathlib.NumberTheory.NumberField.SexticTwin.OuterAutomorphism

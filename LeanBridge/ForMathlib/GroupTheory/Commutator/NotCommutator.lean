@@ -118,7 +118,7 @@ lemma plucker_vecMulVec_sub_vecMulVec (x y : Fin 4 → R) :
     (vecMulVec x y - vecMulVec y x) 0 1 * (vecMulVec x y - vecMulVec y x) 2 3 -
       (vecMulVec x y - vecMulVec y x) 0 2 * (vecMulVec x y - vecMulVec y x) 1 3 +
       (vecMulVec x y - vecMulVec y x) 0 3 * (vecMulVec x y - vecMulVec y x) 1 2 = 0 := by
-  simp only [sub_apply, vecMulVec_apply]
+  simp only [Matrix.sub_apply, vecMulVec_apply]
   ring1
 
 variable (R) in

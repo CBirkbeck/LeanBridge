@@ -86,7 +86,7 @@ lemma mk_mem_projectiveZeroLocus_iff_of_forall_isHomogeneous
   rcases Projectivization.exists_smul_eq_mk_rep L v hv with ⟨a, ha⟩
   refine forall₂_congr fun f hf ↦ ?_
   rcases hS f hf with ⟨n, hn⟩
-  rw [← ha, Units.smul_def, hn.eval_smul, smul_eq_mul, mul_eq_zero, or_iff_right]
+  rw [← ha, Units.smul_def, hn.eval_smul, mul_eq_zero, or_iff_right]
   exact pow_ne_zero n a.ne_zero
 
 include hI in

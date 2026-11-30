@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularForm
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
-import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower
+import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 
 /-!
 # Siegel cusp forms of degree 2

@@ -326,10 +326,10 @@ lemma sum_range_shiftedEsymm_mul_sub {y : ℂ} (hy : y ≠ 0)
   rw [← h₁]
   refine Finset.sum_congr rfl fun b _ ↦ ?_
   have h₂ : y ^ (-((b : ℤ) + 1)) = y⁻¹ ^ (b + 1) := by
-    rw [zpow_neg, inv_pow]
+    rw [zpow_neg y, inv_pow]
     norm_cast
   have h₃ : y⁻¹ ^ (-((b : ℤ) + 1)) = y ^ (b + 1) := by
-    rw [zpow_neg, inv_zpow, inv_inv]
+    rw [zpow_neg y⁻¹, inv_zpow y, inv_inv]
     norm_cast
   have h₄ : y ^ ((b : ℤ) + 1) = y ^ (b + 1) := by
     norm_cast

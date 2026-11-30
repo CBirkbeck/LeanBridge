@@ -37,7 +37,7 @@ database convention that is not formalised. -/
 def gamma0GL : Subgroup (GL (Fin 2) R) where
   carrier := {g | (g : Matrix (Fin 2) (Fin 2) R) 1 0 ∈ N}
   mul_mem' {g h} hg hh := by
-    simp only [Set.mem_ofPred_eq, Units.val_mul, mul_apply, Fin.sum_univ_two] at hg hh ⊢
+    simp only [Set.mem_ofPred_eq, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two] at hg hh ⊢
     exact N.add_mem (N.mul_mem_right _ hg) (N.mul_mem_left _ hh)
   one_mem' := by simp
   inv_mem' {g} hg := by

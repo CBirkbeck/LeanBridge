@@ -281,7 +281,7 @@ lemma residualPolynomials_neg_cbrtThree_ne :
   intro h
   have h₁ : (C 2 + X : 𝓀[PadicRadical 3 3][X]).coeff 0 = (1 + X : 𝓀[PadicRadical 3 3][X]).coeff 0 :=
     congrArg (fun A ↦ A.coeff 0) (List.singleton_injective h)
-  simp only [coeff_add, coeff_C_zero, coeff_X_zero, coeff_one_zero] at h₁
+  simp only [coeff_add, coeff_C_zero, coeff_X_zero, AddMonoidAlgebra.coeff_one_zero] at h₁
   have h₂ : (1 : 𝓀[PadicRadical 3 3]) = 0 := by
     linear_combination h₁
   exact one_ne_zero h₂

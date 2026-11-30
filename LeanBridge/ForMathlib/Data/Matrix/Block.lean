@@ -16,16 +16,16 @@ variable {l m n o p q α : Type*} [Fintype l] [Fintype m] [NonUnitalNonAssocSemi
 lemma toBlocks₁₁_mul :
     (M * N).toBlocks₁₁ = M.toBlocks₁₁ * N.toBlocks₁₁ + M.toBlocks₁₂ * N.toBlocks₂₁ := by
   ext i k
-  simp [toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, mul_apply]
+  simp [toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, Matrix.mul_apply]
 
 lemma toBlocks₂₁_mul :
     (M * N).toBlocks₂₁ = M.toBlocks₂₁ * N.toBlocks₁₁ + M.toBlocks₂₂ * N.toBlocks₂₁ := by
   ext i k
-  simp [toBlocks₂₁, toBlocks₁₁, toBlocks₂₂, mul_apply]
+  simp [toBlocks₂₁, toBlocks₁₁, toBlocks₂₂, Matrix.mul_apply]
 
 lemma toBlocks₂₂_mul :
     (M * N).toBlocks₂₂ = M.toBlocks₂₁ * N.toBlocks₁₂ + M.toBlocks₂₂ * N.toBlocks₂₂ := by
   ext i k
-  simp [toBlocks₂₂, toBlocks₂₁, toBlocks₁₂, mul_apply]
+  simp [toBlocks₂₂, toBlocks₂₁, toBlocks₁₂, Matrix.mul_apply]
 
 end Matrix

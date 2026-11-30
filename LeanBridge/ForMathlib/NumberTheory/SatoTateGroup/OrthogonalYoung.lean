@@ -149,7 +149,7 @@ lemma exists_youngSymmetrizer_mul_self :
 variable {μ : m.Partition}
 
 variable {ν} in
-lemma columnOp_mul_mul_rowOp_eq_zero_of_not_dominates (h : ¬Dominates μ ν)
+lemma columnOp_mul_mul_rowOp_eq_zero_of_not_dominates (h : ¬μ.Dominates ν)
     (z : MonoidAlgebra ℂ (Perm (Fin m))) :
     columnOp ρ (partitionCol μ) * ρ.asAlgebraHom z * rowOp ρ (partitionRow ν) = 0 := by
   rw [ρ.asAlgebraHom_eq_sum z, Finset.mul_sum, Finset.sum_mul]
@@ -166,7 +166,7 @@ lemma columnOp_mul_mul_rowOp_eq_zero_of_not_dominates (h : ¬Dominates μ ν)
     columnOp_mul_mul_rowOp_eq_zero ρ σ ((partitionLabel ν).injective.ne hxy) h₁ h₂, smul_zero]
 
 variable {ν} in
-lemma rowOp_mul_mul_columnOp_eq_zero_of_not_dominates (h : ¬Dominates μ ν)
+lemma rowOp_mul_mul_columnOp_eq_zero_of_not_dominates (h : ¬μ.Dominates ν)
     (z : MonoidAlgebra ℂ (Perm (Fin m))) :
     rowOp ρ (partitionRow ν) * ρ.asAlgebraHom z * columnOp ρ (partitionCol μ) = 0 := by
   rw [ρ.asAlgebraHom_eq_sum z, Finset.mul_sum, Finset.sum_mul]
@@ -198,7 +198,7 @@ lemma asAlgebraHom_youngSymmetrizer_mul_mul_eq_zero (h : ν ≠ μ)
           columnOp ρ (partitionCol μ) := by
     simp only [mul_assoc]
   rw [h₁]
-  by_cases hd : Dominates ν μ
+  by_cases hd : ν.Dominates μ
   · have h₂ : columnOp ρ (partitionCol ν) * ρ.asAlgebraHom z * rowOp ρ (partitionRow μ) =
         ρ.asAlgebraHom (subgroupCharSum ((Units.coeHom ℂ).comp (signLinearCharacter ℂ (Fin m)))
           (fiberSubgroup (partitionCol ν)) * z *
@@ -215,7 +215,7 @@ variable [FiniteDimensional ℂ M] {P : End ℂ M}
 acts nontrivially while those of the partitions strictly dominated by `μ` vanish.** -/
 lemma asAlgebraHom_youngSymmetrizer_mul_ne_zero (hP : ∀ σ, Commute P (ρ σ))
     (h₁ : columnOp ρ (partitionCol μ) * P ≠ 0)
-    (h₂ : ∀ ν : m.Partition, Dominates μ ν → ν ≠ μ → columnOp ρ (partitionCol ν) * P = 0) :
+    (h₂ : ∀ ν : m.Partition, μ.Dominates ν → ν ≠ μ → columnOp ρ (partitionCol ν) * P = 0) :
     ρ.asAlgebraHom (μ.youngSymmetrizer ℂ) * P ≠ 0 := by
   intro h₀
   have hgen (ν : m.Partition) (r : MonoidAlgebra ℂ (Perm (Fin m))) (v : M) :
@@ -225,7 +225,7 @@ lemma asAlgebraHom_youngSymmetrizer_mul_ne_zero (hP : ∀ σ, Commute P (ρ σ))
     · subst hν
       have h₃ : ρ.asAlgebraHom (ν.youngSymmetrizer ℂ) (P v) = 0 := LinearMap.congr_fun h₀ v
       rw [h₃, map_zero, map_zero]
-    · by_cases hd : Dominates μ ν
+    · by_cases hd : μ.Dominates ν
       · have h₃ : columnOp ρ (partitionCol ν) (P v) = 0 := LinearMap.congr_fun (h₂ ν hd hν) v
         have h₄ : ρ.asAlgebraHom (ν.youngSymmetrizer ℂ) (P v) =
             rowOp ρ (partitionRow ν) (columnOp ρ (partitionCol ν) (P v)) := by

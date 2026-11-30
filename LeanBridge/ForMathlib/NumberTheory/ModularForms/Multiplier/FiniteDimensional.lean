@@ -102,10 +102,6 @@ lemma pow_twelve_eq_one {w : ℤ} (hF0 : F ≠ 0) {c : SL(2, ℤ) → Circle}
       exact map_T_pow_twelve χ
   exact congrFun (congrArg DFunLike.coe h12) γ
 
-variable (F) in
-lemma pow_slash_SL2 (n : ℕ) : (F ^ n) ∣[k * n] γ = (F ∣[k] γ) ^ n := by
-  simpa [Finset.prod_const] using prod_slash_SL2 (k := k) γ (Finset.range n) (fun _ ↦ F)
-
 lemma isBoundedAtImInfty_pow (hF : IsBoundedAtImInfty F) (n : ℕ) : IsBoundedAtImInfty (F ^ n) := by
   have h : BoundedAtFilter atImInfty (∏ _i ∈ Finset.range n, F) :=
     BoundedAtFilter.prod _ fun _ _ ↦ hF
@@ -178,7 +174,7 @@ lemma finiteDimensional_multiplierCuspSpace :
     simp only [Pi.smul_apply, Pi.mul_apply]
     ring1
   have hpow (γ : SL(2, ℤ)) : (F₀ ^ 11) ∣[wF * 11] γ = (F₀ ∣[wF] γ) ^ 11 := by
-    simpa using pow_slash_SL2 (k := wF) F₀ γ 11
+    simpa [mul_comm] using pow_slash_SL2 11 wF γ F₀
   have hH : MDiff (g₀ * F₀ ^ 11) := (hhol _).mul ((hhol _).pow 11)
   have hzero (f : ℍ → ℂ) (hf : f ∈ multiplierCuspSpace k (multiplierMapGL v))
       {c' : OnePoint ℝ} (hc' : IsCusp c' (G.map (mapGL ℝ))) :

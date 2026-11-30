@@ -2,7 +2,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexP
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod
+import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
 
 /-!
 # The global period of an elliptic curve over a number field

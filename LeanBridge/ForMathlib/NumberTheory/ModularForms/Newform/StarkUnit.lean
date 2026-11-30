@@ -106,7 +106,7 @@ lemma hasEntireExtension_galoisConjCoeff
     LSeries.HasEntireExtension (f.galoisConjCoeff α) := by
   rw [← funext hg]
   simpa only [CongruenceSubgroup.strictWidthInfty_Gamma1] using
-    CuspForm.hasEntireExtension_qExpansion_coeff one_pos g.toCuspForm
+    CuspForm.hasEntireExtension_qExpansion_coeff g.toCuspForm
 
 /-- **`L(s, f^α)` is the L-function of `f^α` when `f^α` is a newform**: if a newform `g` of weight
 one has the coefficients `α(aₙ)`, then `L(s, f^α)` is the entire L-function of `g`. -/
@@ -117,10 +117,15 @@ lemma galoisConjLFunction_eq_L
   rw [galoisConjLFunction, dite_eq_left h]
   refine (CuspForm.eq_strictWidthInfty_cpow_mul_L g.toCuspForm one_pos
     h.exists_extension.choose_spec.1 fun {s} hs ↦ ?_).trans ?_
-  · have hab :
-        LSeries.abscissaOfAbsConv (f.galoisConjCoeff α) ≤ (((1 : ℤ) / 2 : ℝ) : EReal) + 1 := by
+  · have hab' :
+        LSeries.abscissaOfAbsConv (f.galoisConjCoeff α) ≤ ((((1 : ℤ) : ℝ) + 1) / 2 : ℝ) := by
       simpa only [CongruenceSubgroup.strictWidthInfty_Gamma1, funext hg] using
         CuspForm.abscissaOfAbsConv_qExpansion_coeff_le g.toCuspForm
+    have hab :
+        LSeries.abscissaOfAbsConv (f.galoisConjCoeff α) ≤ (((1 : ℤ) / 2 : ℝ) : EReal) + 1 := by
+      refine hab'.trans ?_
+      rw [← EReal.coe_one, ← EReal.coe_add, EReal.coe_le_coe_iff]
+      norm_num
     simp only [CongruenceSubgroup.strictWidthInfty_Gamma1, funext hg]
     exact h.exists_extension.choose_spec.2 <| hab.trans_lt <| by exact_mod_cast hs
   · simp

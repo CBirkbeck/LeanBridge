@@ -853,6 +853,6 @@ lemma associatedInertia_dvd_inertiaDegree (hKL : IsTotallyRamified K L) (hα : I
     Multiset.mem_toFinset.mp hq
   exact Irreducible.natDegree_dvd_finrank (irreducible_of_normalized_factor q hq')
     ((splits_map_residualPolynomial M hKL hα hkl).of_dvd (Polynomial.map_ne_zero hA)
-      (map_dvd (mapRingHom _) (dvd_of_mem_normalizedFactors hq')))
+      (Polynomial.map_dvd _ (dvd_of_mem_normalizedFactors hq')))
 
 end IsNonarchimedeanLocalField

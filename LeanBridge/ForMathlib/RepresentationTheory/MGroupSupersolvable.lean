@@ -115,20 +115,21 @@ lemma exists_character_eq_indClassFun_of_isSupersolvable_quotient [Simple W] (N 
       W.ρ.commutatorElement_mem_ker_iff.mp <| (mem_upperCentralSeriesStep _ z).mp hz g
     have hNZ : N ≤ Z := by
       rcases ‹Group.IsSolvable N›.solvable with ⟨d, hd⟩
-      have key (j : ℕ) : j ≤ d → (derivedSeries N (d - j)).map N.subtype ≤ Z := by
+      have key (j : ℕ) : j ≤ d → (Subgroup.derivedSeries N (d - j)).map N.subtype ≤ Z := by
         induction j with
         | zero => exact fun _ ↦ by simp [hd]
         | succ j ih =>
           intro hj
-          have hM : ⁅(derivedSeries N (d - (j + 1))).map N.subtype,
-              (derivedSeries N (d - (j + 1))).map N.subtype⁆ ≤ Z := by
-            rw [← map_commutator, ← derivedSeries_succ, show d - (j + 1) + 1 = d - j by omega]
+          have hM : ⁅(Subgroup.derivedSeries N (d - (j + 1))).map N.subtype,
+              (Subgroup.derivedSeries N (d - (j + 1))).map N.subtype⁆ ≤ Z := by
+            rw [← map_commutator, ← Subgroup.derivedSeries_succ,
+              show d - (j + 1) + 1 = d - j by omega]
             exact ih <| by omega
-          have : IsAGroup ((derivedSeries N (d - (j + 1))).map N.subtype) :=
+          have : IsAGroup ((Subgroup.derivedSeries N (d - (j + 1))).map N.subtype) :=
             IsAGroup.of_injective <| inclusion_injective <| map_subtype_le _
           exact hZ fun a b ↦ W.ρ.commutatorElement_mem_ker_iff.mp <|
             IsAGroup.commutatorElement_mem_of_forall_commutatorElement_mem
-              (W.ρ.comp ((derivedSeries N (d - (j + 1))).map N.subtype).subtype).ker
+              (W.ρ.comp ((Subgroup.derivedSeries N (d - (j + 1))).map N.subtype).subtype).ker
               (fun a b c ↦ (MonoidHom.commutatorElement_mem_ker_iff _).mpr <|
                 hZc (hM <| commutator_mem_commutator a.2 b.2) c) a b
       simpa [← MonoidHom.range_eq_map] using key d le_rfl

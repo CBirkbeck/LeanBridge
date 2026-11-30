@@ -101,7 +101,7 @@ private lemma fromBlocks_of_mem_symplecticGroup (B : SpecialLinearGroup (Fin 2) 
     rw [← det_fin_two]
     exact B.2
   refine fromBlocks_mem_iff.mpr ⟨?_, ?_, ?_⟩ <;> ext i j <;>
-    simp [Matrix.mul_apply, one_apply, Subsingleton.elim i j, mul_comm]
+    simp [Matrix.mul_apply, Matrix.one_apply, Subsingleton.elim i j, mul_comm]
   linear_combination h
 
 lemma toSL_surjective : Function.Surjective (toSL R) := fun B ↦

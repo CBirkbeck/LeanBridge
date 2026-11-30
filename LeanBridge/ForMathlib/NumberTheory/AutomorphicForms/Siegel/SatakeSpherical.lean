@@ -120,7 +120,7 @@ noncomputable def sphericalMap (hB : ∀ x ∈ Δ, ∃ γ ∈ Γ, γ * x ∈ B)
       exact one_mem B
     rw [HeckeCosetModule.one_def, rightCosetSumLinear_single, one_smul, rightCosetSum,
       Fintype.sum_subsingleton _ v, borelValue_eq hχ (inv_mem (rightCosetRep_one_mem v)) hB₁]
-    exact congrArg Units.val ((congrArg χ (Subtype.ext (inv_mul_cancel _))).trans (map_one χ))
+    exact congrArg Units.val ((congrArg χ (Subtype.ext (inv_mul_cancel _))).trans χ.map_one)
   map_mul' := (rightCosetSumLinear (borelValue Γ χ) k).map_mul_of_basis fun D₁ D₂ ↦ by
     rw [rightCosetSumLinear_single_mul_single D₁ D₂ _ k fun _ hγ _ ↦ borelValue_mul_left hχ hγ,
       sum_borelValue_mul hB hχ, rightCosetSumLinear_single, rightCosetSumLinear_single, one_smul,

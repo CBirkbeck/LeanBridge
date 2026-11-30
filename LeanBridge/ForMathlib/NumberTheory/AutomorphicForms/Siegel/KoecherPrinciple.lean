@@ -193,7 +193,7 @@ private lemma map_unipotent_pow_pow :
     have hu : (unipotent hxy).val = 1 + vecMulVec x y := rfl
     rw [Units.val_pow_eq_pow_val, hu, one_add_pow hE]
     ext i j
-    simp [vecMulVec, one_apply]
+    simp [vecMulVec, Matrix.one_apply]
   rw [hm, one_add_pow hq, smul_smul]
 
 variable (T) in

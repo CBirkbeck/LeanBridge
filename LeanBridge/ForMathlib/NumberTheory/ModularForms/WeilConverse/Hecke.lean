@@ -39,11 +39,11 @@ integrals of the shift are truncated.
   112 (1936), 664–699.
 -/
 
+open UpperHalfPlane hiding I I_re I_im
+
 open Complex Filter Function Topology Set MeasureTheory TauCeti
 
 open scoped Real Manifold ModularForm
-
-open UpperHalfPlane hiding I I_re I_im
 
 namespace ModularForm
 
@@ -344,7 +344,7 @@ lemma resToImagAxis_expSum_eq_of_functional_equation (hC : ∀ n : ℕ, n ≠ 0 
   have hshift : Tendsto (fun T : ℝ ↦
       (∫ t in -T..T, (y : ℂ) ^ (-((σ : ℂ) + t * I)) * E (σ + t * I)) -
         ∫ t in -T..T, (y : ℂ) ^ (-((a : ℂ) + t * I)) * E (a + t * I)) atTop (𝓝 0) :=
-    tendsto_sub_intervalIntegral_vertical hH hab.le hHdec
+    (tendsto_sub_intervalIntegral_vertical hH hab.le hHdec :)
   have ha0 : a ≠ 0 := by linarith
   have haκ : a ≠ κ := by linarith
   have hσ0 : σ ≠ 0 := by linarith
@@ -528,7 +528,7 @@ lemma expSum_slash_frickeGL_eq_of_functional_equation (hc : HasPolyGrowth c) (hd
   have h₁ : resToImagAxis (expSum c ∣[κ] frickeGL ℝ N) (y * Real.sqrt N / Real.sqrt N) =
       ((Real.sqrt N : ℝ) : ℂ) ^ (κ - 2) * I ^ (-κ) * ((y * Real.sqrt N : ℝ) : ℂ) ^ (-κ) *
         resToImagAxis (expSum c) (1 / (y * Real.sqrt N) / Real.sqrt N) :=
-    UpperHalfPlane.resToImagAxis_slash_frickeGL (N := N) (k := κ) (expSum c) (mul_pos hy hQ)
+    UpperHalfPlane.resToImagAxis_slash_frickeGL (N := N) (k := κ) (expSum c)
   have e₁ : y * Real.sqrt N / Real.sqrt N = y := mul_div_cancel_right₀ y hQ.ne'
   have e₂ : 1 / (y * Real.sqrt N) / Real.sqrt N = 1 / ((N : ℝ) * y) := by
     rw [div_div, mul_assoc, hQ2, mul_comm]

@@ -190,9 +190,8 @@ private lemma sum_stdAddChar_complete_square (k : ℤ) (h : ((4 * b * c : ℤ) :
     linear_combination ((r : ZMod a) * k + (b : ZMod a) * k ^ 2) * h
   simp only [hs, AddChar.map_add_eq_mul]
   rw [← Finset.mul_sum, ZMod.quadraticGaussSum]
-  congr 1
-  exact Equiv.sum_comp (Equiv.addRight ((2 * b * k : ℤ) : ZMod a))
-    fun r ↦ ZMod.stdAddChar (((-c : ℤ) : ZMod a) * r ^ 2)
+  exact congrArg (_ * ·) (Equiv.sum_comp (Equiv.addRight ((2 * b * k : ℤ) : ZMod a))
+    fun r ↦ ZMod.stdAddChar (((-c : ℤ) : ZMod a) * r ^ 2))
 
 private lemma cpow_half_mul_eq_sqrt {A B : ℂ} {r : ℝ} (hA : 0 < A.re) (hB : 0 < B.re)
     (hw : 0 < w.im) (hr : 0 < r) (h : A * B * w = r) :

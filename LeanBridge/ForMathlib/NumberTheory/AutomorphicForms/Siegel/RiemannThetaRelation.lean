@@ -281,7 +281,7 @@ private lemma thetaConstant_liftChar_smul_pow_four (m n : Fin 2 → ZMod 2)
         (liftChar m ⬝ᵥ S.diag : ℤ) / 2))) ^ 4 *
           thetaConstant (liftChar w.1) (liftChar w.2) Ω ^ 4 := by
   rw [thetaConstant_smul_of_mem_siegelParabolic _ _ Ω hp, mul_pow]
-  congr 1
+  refine congrArg _ ?_
   refine congrFun (IgusaLevelTwo.thetaConstant_pow_four_eq_of_cast_eq (fun i ↦ ?_) fun i ↦ ?_) Ω
   · rw [congrFun (intCast_liftChar _) i, charMap, intCast_mulVec_apply _ (intCast_liftChar m),
       transpose_map]

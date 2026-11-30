@@ -50,7 +50,8 @@ lemma normalizedValuation_primeUnit_ne_one : normalizedValuation K (primeUnit p)
   rw [primeUnit, normalizedValuation_natCast, Ne, ← ofAdd_zero,
     Multiplicative.ofAdd.injective.eq_iff,
     natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat K p p (NeZero.ne p),
-    padicValNat_self, mul_one, Nat.cast_eq_zero]
+    Nat.padicValNat_def, Nat.multiplicity_self (Fact.out : p.Prime).one_lt, mul_one,
+    Nat.cast_eq_zero]
   exact (absoluteRamificationIndex_pos K p).ne'
 
 lemma exists_iwasawaLogExponent : ∃ M : ℕ, M ≠ 0 ∧ ∀ u : Kˣ, ∃ w ∈ unitFiltration K

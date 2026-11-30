@@ -371,9 +371,10 @@ private lemma eq_one_of_smul_mem_parabolicDomain {t : ℝ}
     fin_cases i <;> fin_cases j <;> simp [h₀, h₁, h₂, h₃]
   · rw [not_or] at hU
     have h₁ : parabolicWeight a < parabolicWeight (leviR U • a) := ha.2.2.2 U hU.1 hU.2
-    have h₂ : parabolicWeight (SymplecticGroup.map (Int.castRingHom ℝ) (symTranslation S hS) •
-        leviR U • a) < parabolicWeight (leviR U⁻¹ • SymplecticGroup.map (Int.castRingHom ℝ)
-          (symTranslation S hS) • leviR U • a) :=
+    generalize hX : SymplecticGroup.map (Int.castRingHom ℝ) (symTranslation S hS) • leviR U • a =
+      X at hb'
+    have h₂ : parabolicWeight X <
+        parabolicWeight (SymplecticGroup.map (Int.castRingHom ℝ) (levi (Fin 2) ℤ U⁻¹) • X) :=
       hb'.2.2.2 U⁻¹ (fun h ↦ hU.1 (inv_eq_one.mp h)) fun h ↦ hU.2 (by
         rw [← inv_inv U, h, inv_neg, inv_one])
     have h₃ : parabolicWeight (SymplecticGroup.map (Int.castRingHom ℝ) (symTranslation S hS) •
@@ -385,7 +386,7 @@ private lemma eq_one_of_smul_mem_parabolicDomain {t : ℝ}
       parabolicWeight_leviR_smul_congr U⁻¹ (im_map_symTranslation_smul S hS)
     have h₅ : leviR U⁻¹ • leviR U • a = a := by
       rw [← mul_smul, ← leviR_mul, inv_mul_cancel, leviR_one, one_smul]
-    rw [h₃, h₄, h₅] at h₂
+    rw [← hX, h₃, h₄, h₅] at h₂
     exact absurd h₁ (not_lt.mpr h₂.le)
 
 /-- **`parabolicDomain t` is a fundamental domain of the Siegel parabolic subgroup of `Sp(4, ℤ)`**,
@@ -399,9 +400,10 @@ lemma isFundamentalDomain_parabolicDomain (t : ℝ) :
     rcases exists_forall_parabolicWeight_le Z with ⟨V, hV⟩
     have hZ₁ (U : GL (Fin 2) ℤ) (h₁ : U ≠ 1) (h₂ : U ≠ -1) :
         parabolicWeight (leviR V • Z) < parabolicWeight (leviR U • leviR V • Z) := by
-      refine lt_of_le_of_ne ?_ (hZ U V h₁ h₂).symm
       have h₃ : parabolicWeight (leviR V • Z) ≤ parabolicWeight (leviR (U * V) • Z) := hV (U * V)
-      rwa [leviR_mul, mul_smul] at h₃
+      rw [leviR_mul, mul_smul] at h₃
+      rw [← not_le]
+      exact fun h ↦ hZ U V h₁ h₂ (le_antisymm h h₃)
     generalize hZ₂ : leviR V • Z = Z₁ at hZ₁
     let S : Matrix (Fin 2) (Fin 2) ℤ := !![-⌊(Z₁.val 0 0).re⌋, -⌊(Z₁.val 0 1).re⌋;
       -⌊(Z₁.val 0 1).re⌋, -⌊(Z₁.val 1 1).re - t⌋]
@@ -447,7 +449,9 @@ lemma isFundamentalDomain_parabolicDomain (t : ℝ) :
 lemma cornerTranslation_smul_parabolicDomain (u : ℝ) :
     cornerTranslation u • parabolicDomain 0 = parabolicDomain u := by
   have hweight (τ : SiegelUpperHalfSpace (Fin 2)) (v : ℝ) (U : GL (Fin 2) ℤ) :
-      parabolicWeight (leviR U • cornerTranslation v • τ) = parabolicWeight (leviR U • τ) :=
+      parabolicWeight (SymplecticGroup.map (Int.castRingHom ℝ) (levi (Fin 2) ℤ U) •
+        cornerTranslation v • τ) =
+          parabolicWeight (SymplecticGroup.map (Int.castRingHom ℝ) (levi (Fin 2) ℤ U) • τ) :=
     parabolicWeight_leviR_smul_congr U (im_cornerTranslation_smul v τ)
   have hweight₀ (τ : SiegelUpperHalfSpace (Fin 2)) (v : ℝ) :
       parabolicWeight (cornerTranslation v • τ) = parabolicWeight τ :=
@@ -463,8 +467,8 @@ lemma cornerTranslation_smul_parabolicDomain (u : ℝ) :
     · simpa [hre] using ha.1
     · simpa [hre] using ha.2.1
     · simpa [hre] using ha.2.2.1
-    · rw [hweight₀]
-      exact (ha.2.2.2 U h₁ h₂).trans_eq (hweight a u U).symm
+    · rw [hweight₀, hweight a u U]
+      exact ha.2.2.2 U h₁ h₂
   · intro hZ
     have hinv : cornerTranslation u • cornerTranslation (-u) • Z = Z := by
       refine SiegelUpperHalfSpace.ext ?_
@@ -477,7 +481,7 @@ lemma cornerTranslation_smul_parabolicDomain (u : ℝ) :
     · have h₁ := hZ.2.2.1
       simp only [hre]
       simpa [sub_eq_add_neg] using h₁
-    · rw [hweight₀]
-      exact (hZ.2.2.2 U h₁ h₂).trans_eq (hweight Z (-u) U).symm
+    · rw [hweight₀, hweight Z (-u) U]
+      exact hZ.2.2.2 U h₁ h₂
 
 end SiegelUpperHalfSpace

@@ -40,7 +40,7 @@ variable (p e : ℕ) [Fact p.Prime] [NeZero e]
 /-- **`ℚ_p(p^{1/e})` has ramification index `e`** over `ℚ_p`. -/
 lemma ramificationIndex_eq : ramificationIndex ℚ_[p] (PadicRadical p e) = e :=
   (ramificationIndex_eq_natDegree_of_eisenstein_adjoin_eq_top _ (isEisensteinAt p e) _
-    (isRoot_integerRoot p e) (adjoin_root_eq_top p e)).trans natDegree_X_pow_sub_C
+    (isRoot_integerRoot p e) (adjoin_root_eq_top p e)).trans (natDegree_X_pow_sub_C _)
 
 /-- **`ℚ_p(p^{1/e})` has residue degree `1`** over `ℚ_p`. -/
 lemma inertiaDegree_eq_one : inertiaDegree ℚ_[p] (PadicRadical p e) = 1 :=

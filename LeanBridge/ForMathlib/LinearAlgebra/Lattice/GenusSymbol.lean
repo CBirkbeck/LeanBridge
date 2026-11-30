@@ -18,7 +18,8 @@ trains, oddity fusion and sign walking) which make it a genus invariant.
 
 Only part of the symbol is formalised here: the type, the signature and the ranks `n_q`, which
 Tau Ceti shows not to depend on the Jordan decomposition. All three are genus invariants
-(`TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`). The signs `ε_q` and the dyadic
+(`TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`; for the type, this is Tau Ceti's
+`TauCeti.IntegralLattice.SameGenus.isEven_iff`). The signs `ε_q` and the dyadic
 types, oddities, compartments and trains are not: their independence of the Jordan decomposition is
 not available. Nor is the theorem that the symbol and the signature determine the genus.
 
@@ -34,8 +35,6 @@ not available. Nor is the theorem that the symbol and the signature determine th
 ## Main results
 
 * `TauCeti.IntegralLattice.jordanRank_eq`: the Jordan ranks can be read off any Jordan splitting.
-* `TauCeti.IntegralLattice.SameGenus.isEven_iff`: lattices in the same genus are both even or both
-  odd.
 * `TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`: the type, signature and Jordan
   ranks are genus invariants.
 -/
@@ -84,15 +83,6 @@ structure ConwayGenusSymbolCore where
   /-- The rank `n_q` of the constituent of scale `q = p ^ k` of the `p`-adic Jordan
   decompositions. -/
   jordanRank : Nat.Primes → ℕ → ℕ
-
-variable {L M} in
-/-- **Lattices in the same genus are both even or both odd**: evenness is read off the norm ideal
-of the dyadic localization. -/
-lemma SameGenus.isEven_iff (h : L.SameGenus M) : L.IsEven ↔ M.IsEven := by
-  rcases h.localIntegralForm_equivalent 2 with ⟨e⟩
-  have hideal : L.localNormIdeal 2 = M.localNormIdeal 2 :=
-    le_antisymm e.normIdeal_le e.symm.normIdeal_le
-  rw [isEven_iff_localNormIdeal_le_span_two, isEven_iff_localNormIdeal_le_span_two, hideal]
 
 variable [L.IsNondegenerate] [M.IsNondegenerate] (p : ℕ) [Fact p.Prime] (k : ℕ)
 

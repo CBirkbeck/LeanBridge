@@ -59,11 +59,11 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
 /-- **A local absolute Galois group has finitely many continuous homomorphisms to a finite group**:
 for a finite extension `K` of `ℚ_p` and a finite Hausdorff group `G`, there are finitely many
 continuous homomorphisms `Gal(K̄/K) → G`, as `Gal(K̄/K)` is topologically finitely generated (Tau
-Ceti's `TauCeti.isTopologicallyFinitelyGenerated_absoluteGaloisGroup`). -/
+Ceti's `TauCeti.isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup`). -/
 lemma finite_continuousMonoidHom_absoluteGaloisGroup (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] K]
     [Module.Finite ℚ_[p] K] [ValuativeExtension ℚ_[p] K] (G : Type*) [Group G] [TopologicalSpace G]
     [T2Space G] [Finite G] : Finite (Field.absoluteGaloisGroup K →ₜ* G) :=
-  (isTopologicallyFinitelyGenerated_absoluteGaloisGroup p K).finite_continuousMonoidHom G
+  (isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup p K).finite_continuousMonoidHom G
 
 /-- **A finite extension of `ℚ_p` has finitely many extensions of a given degree**: for a finite
 extension `K` of `ℚ_p` and `n ≠ 0`, finitely many intermediate fields of `K̄/K` have degree `n` over
@@ -74,7 +74,7 @@ lemma finite_setOf_finrank_eq (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] K] [Modu
     {L : IntermediateField K (AlgebraicClosure K) | Module.finrank K L = n}.Finite := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective
   have : Finite {U : OpenSubgroup (Field.absoluteGaloisGroup K) // U.toSubgroup.index = n} :=
-    isTopologicallyFinitelyGenerated_absoluteGaloisGroup p K
+    isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup p K
       |>.finite_openSubgroup_index_eq_of_ne_zero n hn
   let g : {L : IntermediateField K (AlgebraicClosure K) // Module.finrank K L = n} →
       {U : OpenSubgroup (Field.absoluteGaloisGroup K) // U.toSubgroup.index = n} := fun L ↦

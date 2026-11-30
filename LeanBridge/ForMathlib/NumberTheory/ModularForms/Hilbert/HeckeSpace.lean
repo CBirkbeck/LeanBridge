@@ -264,11 +264,12 @@ endomorphism of the space of Hilbert modular forms of weight `k` and level `𝔑
 noncomputable def heckeTSpace : Module.End ℂ (space k 𝔑 𝔟) where
   toFun f := ⟨fun c ↦ (heckeTEnd k 𝔟 c π hπ ⟨f.1 c, (f.2 c).2.2⟩ :
       ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ),
-    fun c ↦ ⟨(f.2 c).1.hecke, (f.2 c).2.1.hecke, (heckeTEnd k 𝔟 c π hπ _).2⟩⟩
-  map_add' f f' := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
-    map_add (heckeTEnd k 𝔟 c π hπ) ⟨f.1 c, (f.2 c).2.2⟩ ⟨f'.1 c, (f'.2 c).2.2⟩
-  map_smul' a f := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
-    map_smul (heckeTEnd k 𝔟 c π hπ) a ⟨f.1 c, (f.2 c).2.2⟩
+    fun c ↦ ⟨(f.2 c).1.hecke, IsBoundedAtCusps.hecke (φ := ⟨f.1 c, (f.2 c).2.2⟩) (f.2 c).2.1,
+      (heckeTEnd k 𝔟 c π hπ _).2⟩⟩
+  map_add' f f' := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
+    map_add (heckeTEnd k 𝔟 c π hπ) ⟨f.1 c, (f.2 c).2.2⟩ ⟨f'.1 c, (f'.2 c).2.2⟩ :)
+  map_smul' a f := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
+    map_smul (heckeTEnd k 𝔟 c π hπ) a ⟨f.1 c, (f.2 c).2.2⟩ :)
 
 lemma coe_heckeTSpace_toFun :
     (heckeTSpace π hπ ⟨ψ.toFun, ψ.toFun_mem_space⟩ : NarrowClassGroup F →

@@ -102,7 +102,7 @@ noncomputable def adelicArith (N : ℕ) [NeZero N] : Subgroup (∀ ℓ : Nat.Pri
 lemma index_arithSubgroup_zmod : (arithSubgroup (ZMod p)).index = p * (p ^ 2 - 1) :=
   index_eq_of_natCard_eq_mul (Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt)
     (by rw [natCard_arithSubgroup, Nat.card_units, Nat.card_zmod]) <| by
-      rw [natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card]
+      rw [natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod]
       ring1
 
 /-- **The group of `X_arith(p)` has index `p (p² - 1)`** in `GL₂(ℤ̂)`, for a prime `p`, the order of

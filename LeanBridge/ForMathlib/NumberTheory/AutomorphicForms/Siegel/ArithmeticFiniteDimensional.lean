@@ -202,7 +202,7 @@ private lemma norm_dual_le_of_forall_shiftedPoint' (hΓ : IsArithmetic Γ)
     · simp [hn]
     rw [fourierExp_shiftedPoint', fourierExp_shiftedPoint', natCast_traceFreq hΓ (hpsd n hn),
       mul_right_comm]
-    congr 1
+    refine congrArg (· * ψ (a n)) ?_
     rw [mul_assoc, ← Complex.exp_add]
     congr 2
     push_cast

@@ -30,7 +30,7 @@ lemma extend_of_mem (u : SiegelUpperHalfSpace l → ℂ) (hZ : Z ∈ symmetrizeP
 variable (Z) in
 lemma symmetrize_two_smul : symmetrize ((2 : ℂ) • Z) = (2 : ℂ) • symmetrize Z := by
   ext i j
-  simp [symmetrize]
+  simp [symmetrize, Function.swap]
   ring1
 
 variable [Fintype l] {f g : SiegelUpperHalfSpace l → ℂ}

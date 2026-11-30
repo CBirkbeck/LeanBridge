@@ -115,7 +115,8 @@ lemma contDiffOn_comp_smul (hb : 0 < b.det.val)
     ContDiffOn ℝ n ((fun τ ↦ F (b • τ)) ∘ ofComplex) {w | 0 < w.im} := by
   rw [comp_smul_eq_comp]
   refine fun w hw ↦ ContDiffAt.contDiffWithinAt ?_
-  exact (hF.contDiffAt <| isOpen_upperHalfPlaneSet.mem_nhds (b • ofComplex w).im_pos).comp w
+  exact ContDiffAt.comp w
+    (hF.contDiffAt <| isOpen_upperHalfPlaneSet.mem_nhds (b • ofComplex w).im_pos)
     ((analyticAt_coe_smul_ofComplex hb hw).contDiffAt.restrict_scalars ℝ)
 
 /-- **The hyperbolic Laplacian commutes with `GL(2, ℝ)⁺`**: for `b ∈ GL(2, ℝ)` with `det b > 0` and

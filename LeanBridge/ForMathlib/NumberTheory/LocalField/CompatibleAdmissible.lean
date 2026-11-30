@@ -195,8 +195,8 @@ lemma IsCompatible.isAdmissible (h : I.IsCompatible e₀) : I.IsAdmissible e₀ 
       have hi₀ : p ^ (I.w - (k + 1)) * A % I.ramificationIndex ≠ 0 :=
         fun h₀ ↦ hndvd (h₀ ▸ dvd_zero _)
       have hval : padicValNat p (p ^ (I.w - (k + 1)) * A % I.ramificationIndex) = I.w - (k + 1) :=
-        ((padicValNat_dvd_iff_le hi₀).mp hdvd).antisymm' <| Nat.le_of_lt_succ <| not_le.mp
-          fun hle ↦ hndvd <| (padicValNat_dvd_iff_le hi₀).mpr hle
+        Nat.padicValNat_def.trans <| ((multiplicity_dvd_iff_le hi₀).mp hdvd).antisymm' <|
+          Nat.le_of_lt_succ <| not_le.mp fun hle ↦ hndvd <| (multiplicity_dvd_iff_le hi₀).mpr hle
       refine ⟨p ^ (I.w - (k + 1)) * A, by rw [hA, Nat.cast_mul, Nat.cast_pow], ?_⟩
       rw [pointIndex, padicValNat_gcd_pow hi₀, hval, min_eq_left (Nat.sub_le _ _)]
       omega

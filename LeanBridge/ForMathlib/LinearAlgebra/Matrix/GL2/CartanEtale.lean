@@ -417,10 +417,10 @@ def diagonalOrAntidiagonal : Subgroup (GL (Fin 2) R) where
   one_mem' := Or.inl ⟨by simp, by simp⟩
   mul_mem' := by
     rintro g h (⟨hg₁, hg₂⟩ | ⟨hg₁, hg₂⟩) (⟨hh₁, hh₂⟩ | ⟨hh₁, hh₂⟩)
-    · exact Or.inl ⟨by simp [mul_apply, hg₁, hh₁], by simp [mul_apply, hg₂, hh₂]⟩
-    · exact Or.inr ⟨by simp [mul_apply, hg₁, hh₁], by simp [mul_apply, hg₂, hh₂]⟩
-    · exact Or.inr ⟨by simp [mul_apply, hg₁, hh₂], by simp [mul_apply, hg₂, hh₁]⟩
-    · exact Or.inl ⟨by simp [mul_apply, hg₁, hh₂], by simp [mul_apply, hg₂, hh₁]⟩
+    · exact Or.inl ⟨by simp [Matrix.mul_apply, hg₁, hh₁], by simp [Matrix.mul_apply, hg₂, hh₂]⟩
+    · exact Or.inr ⟨by simp [Matrix.mul_apply, hg₁, hh₁], by simp [Matrix.mul_apply, hg₂, hh₂]⟩
+    · exact Or.inr ⟨by simp [Matrix.mul_apply, hg₁, hh₂], by simp [Matrix.mul_apply, hg₂, hh₁]⟩
+    · exact Or.inl ⟨by simp [Matrix.mul_apply, hg₁, hh₂], by simp [Matrix.mul_apply, hg₂, hh₁]⟩
   inv_mem' := by
     rintro g (⟨hg₁, hg₂⟩ | ⟨hg₁, hg₂⟩)
     · exact Or.inl ⟨by simp [inv_def, adjugate_fin_two, hg₁],

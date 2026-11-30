@@ -192,7 +192,7 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [
 variable (K L M) [ValuativeExtension K L] in
 lemma isScalarTower_integerRing : IsScalarTower 𝒪[K] 𝒪[L] 𝒪[M] :=
   IsScalarTower.of_algebraMap_eq fun x ↦ Subtype.ext <| by
-    simp only [coe_algebraMap_integerRing]
+    push_cast
     exact IsScalarTower.algebraMap_apply K L M (x : K)
 
 variable [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Module.Finite K M] (σ : M ≃ₐ[K] M)
@@ -351,7 +351,7 @@ lemma addVal_smul_algebraMap_sub_eq_sum (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) 
     rcases IsInvariant.isInvariant (A := 𝒪[L]) (G := M ≃ₐ[L] M)
       ((MulSemiringAction.charpoly (M ≃ₐ[L] M) x).coeff n)
       (MulSemiringAction.smul_coeff_charpoly x n) with ⟨w, hw⟩
-    rw [coeff_sub, coeff_smul, ← hw]
+    rw [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, ← hw]
     exact smul_sub_dvd_smul_algebraMap_sub σ hy w
   have h₂ : (σ • MulSemiringAction.charpoly (M ≃ₐ[L] M) x).eval x ∣
       algebraMap 𝒪[L] 𝒪[M] y - σ • algebraMap 𝒪[L] 𝒪[M] y := by
@@ -676,7 +676,7 @@ lemma mean_pointIndex_le (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K])
     (ringChar 𝓀[K] ^ (herbrandInvariantOfTower K M L).w)) with ⟨q, hq, hgcd⟩
   have hk :
       (herbrandInvariantOfTower K M L).pointIndex i = (herbrandInvariantOfTower K M L).w - q := by
-    rw [pointIndex, hgcd, padicValNat.prime_pow]
+    rw [pointIndex, hgcd, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   rw [hk]
   rcases eq_or_ne q (herbrandInvariantOfTower K M L).w with hqw | hqw
   · rw [hqw, Nat.sub_self, mean, Icc_eq_empty (by omega), sum_empty]

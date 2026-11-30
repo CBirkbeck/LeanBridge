@@ -101,7 +101,7 @@ noncomputable def iwasawaStructure :
   is_comm p := by
     have hSL : IsMulCommutative (SpecialLinearGroup.lineStab p.submodule) := by
       rw [← Projectivization.mk_rep p, Projectivization.submodule_mk]
-      exact SpecialLinearGroup.lineStab_isMulCommutative_of_span p.rep p.rep_nonzero
+      exact SpecialLinearGroup.lineStab_isMulCommutative_of_span p.rep
     exact Subgroup.map_isMulCommutative _ _
   is_conj g p := by
     rcases QuotientGroup.mk_surjective g with ⟨g, rfl⟩

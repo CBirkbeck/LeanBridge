@@ -103,7 +103,7 @@ lemma ideleInfiniteCoord_ideleCongrOneOfFiniteIdele (w : InfinitePlace K) :
     w.ideleInfiniteCoord (ideleCongrOneOfFiniteIdele 𝔪 a) = 1 := by
   simp [ideleCongrOneOfFiniteIdele]
 
-lemma toFractionalIdeal_ideleCongrOneOfFiniteIdele (ha : a ∈ adicOrdAway 𝔪.support) :
+lemma toFractionalIdeal_ideleCongrOneOfFiniteIdele (ha : a ∈ finiteIdelesAway K 𝔪.support) :
     toFractionalIdeal (IdeleGroup.toFiniteIdele (𝓞 K) K (ideleCongrOneOfFiniteIdele 𝔪 a)) =
       toFractionalIdeal a := by
   classical
@@ -115,7 +115,7 @@ lemma toFractionalIdeal_ideleCongrOneOfFiniteIdele (ha : a ∈ adicOrdAway 𝔪.
     split_ifs with hv
     · rw [Units.val_inv_eq_inv_val, map_inv₀, inv_eq_one, HeightOneSpectrum.coe_ideleFiniteCoord,
         ← IdeleGroup.coe_toFiniteIdele, IdeleGroup.toFiniteIdele_ofFiniteIdele]
-      exact adicOrd_eq_zero_iff.mp ((mem_adicOrdAway_iff _ a).mp ha v hv)
+      exact adicOrd_eq_zero_iff.mp ((mem_finiteIdelesAway_iff _ a).mp ha v hv)
     · simp
   rw [ideleCongrOneOfFiniteIdele, map_mul, map_mul, hz, mul_one,
     IdeleGroup.toFiniteIdele_ofFiniteIdele]
@@ -261,17 +261,17 @@ lemma idealCharacter_comp_heckeCharacter : hχ.heckeCharacter.idealCharacter.com
       (ideleCongrOneOfFiniteIdele 𝔪 a)) = toFractionalIdeal a :=
     toFractionalIdeal_ideleCongrOneOfFiniteIdele ha
   have ha' : IdeleGroup.toFiniteIdele (𝓞 K) K (ideleCongrOneOfFiniteIdele 𝔪 a) ∈
-      adicOrdAway (⟨hχ.heckeCharacter.finiteConductor, hχ.heckeCharacter.finiteConductor_ne_bot,
-        ∅⟩ : Modulus K).support := by
-    refine (mem_adicOrdAway_iff _ _).mpr fun v hv ↦ adicOrd_eq_zero_iff.mpr ?_
+      finiteIdelesAway K (⟨hχ.heckeCharacter.finiteConductor,
+        hχ.heckeCharacter.finiteConductor_ne_bot, ∅⟩ : Modulus K).support := by
+    refine (mem_finiteIdelesAway_iff _ _).mpr fun v hv ↦ adicOrd_eq_zero_iff.mpr ?_
     rw [IdeleGroup.coe_toFiniteIdele, ← HeightOneSpectrum.coe_ideleFiniteCoord,
       hyf v (hχ.support_finiteConductor_heckeCharacter_subset hv)]
     simp
   have hI : NumberFieldArithmetic.idealsAwayInclusion K
-      hχ.support_finiteConductor_heckeCharacter_subset (toIdealsAway 𝔪.support ⟨a, ha⟩) =
-        toIdealsAway _ ⟨_, ha'⟩ :=
-    Subtype.ext (by rw [NumberFieldArithmetic.coe_idealsAwayInclusion, toIdealsAway_apply,
-      toIdealsAway_apply, hideal])
+      hχ.support_finiteConductor_heckeCharacter_subset (toIdealsAway K 𝔪.support ⟨a, ha⟩) =
+        toIdealsAway K _ ⟨_, ha'⟩ :=
+    Subtype.ext (by rw [NumberFieldArithmetic.coe_idealsAwayInclusion, coe_toIdealsAway,
+      coe_toIdealsAway, hideal])
   have hyfin : IdeleGroup.ofFiniteIdele (𝓞 K) K (IdeleGroup.toFiniteIdele (𝓞 K) K
       (ideleCongrOneOfFiniteIdele 𝔪 a)) = ideleCongrOneOfFiniteIdele 𝔪 a :=
     IdeleGroup.ext (fun w ↦ by rw [InfinitePlace.ideleInfiniteCoord_ofFiniteIdele, hyi])
@@ -283,7 +283,7 @@ lemma idealCharacter_comp_heckeCharacter : hχ.heckeCharacter.idealCharacter.com
     idealHeckeCongrOne_apply, idealHeckeInfinitePart_apply]
   simp only [hyi, map_one, Finset.prod_const_one, inv_one, mul_one]
   refine congrArg χ (Subtype.ext ?_)
-  rw [toIdealsAway_apply]
+  rw [coe_toIdealsAway]
   exact hideal
 
 end IsIdealHeckeCharacter

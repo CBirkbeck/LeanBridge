@@ -113,7 +113,7 @@ lemma wronskian_besselK_eq (hv : ∀ x, 0 < x → HasDerivAt v (v' x) x)
     simp only [Pi.mul_apply, Pi.sub_apply, id, ofReal_one]
     field_simp
     linear_combination (-besselK ν t) * hode t ht
-  exact isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+  exact (isOpen_Ioi (a := 0)).is_const_of_deriv_eq_zero isPreconnected_Ioi
     (fun t ht ↦ (hW t ht).differentiableAt.differentiableWithinAt) (fun t ht ↦ (hW t ht).deriv)
     hx hy
 
@@ -330,7 +330,7 @@ lemma eq_div_mul_sqrt_mul_besselK_of_ode (hκ : 0 < κ) (hv : ∀ x, 0 < x → H
     rw [norm_mul, norm_mul]
     nlinarith [norm_nonneg (v (t / κ)), norm_nonneg (v' (t / κ)), inv_nonneg.mpr hκ.le,
       norm_nonneg ((-ρ t / (2 * t) : ℝ) : ℂ), norm_nonneg ((ρ t / κ : ℝ) : ℂ)]
-  exact eq_div_mul_besselK_of_ode_of_ne_zero hu hu' hode' hb₁ hb₂ (mul_pos hκ hx₀) hK
-    (mul_pos hκ hx)
+  exact (eq_div_mul_besselK_of_ode_of_ne_zero hu hu' hode' hb₁ hb₂ (mul_pos hκ hx₀) hK
+    (mul_pos hκ hx) :)
 
 end Complex

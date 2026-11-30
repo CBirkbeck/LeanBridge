@@ -288,17 +288,17 @@ def symmetrizePreimage : Set (l → l → ℂ) :=
 omit [DecidableEq l] in
 lemma isOpen_symmetrizePreimage : IsOpen (symmetrizePreimage l) := by
   have h : symmetrizePreimage l = (fun Z ↦ (symmetrize Z).map im) ⁻¹'
-      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < x ⬝ᵥ M *ᵥ x} := by
+      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < RCLike.re (star x ⬝ᵥ M *ᵥ x)} := by
     ext Z
     have hH : ((symmetrize Z).map im).IsHermitian := by
       rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, ← transpose_map,
         transpose_symmetrize]
     simp only [symmetrizePreimage, Set.mem_ofPred_eq, Set.mem_preimage,
-      posDef_iff_dotProduct_mulVec, star_trivial, hH, true_and]
+      posDef_iff_dotProduct_mulVec, star_trivial, RCLike.re_to_real, hH, true_and]
   rw [h]
-  refine TauCeti.isOpen_setOfPred_dotProduct_mulVec_pos.preimage <|
+  refine TauCeti.isOpen_setOfPred_re_dotProduct_pos.preimage <|
     continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
-  simp only [map_apply]
+  simp only [map_apply, symmetrize]
   fun_prop
 
 open scoped Classical in

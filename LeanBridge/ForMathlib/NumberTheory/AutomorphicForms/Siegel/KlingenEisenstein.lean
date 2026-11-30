@@ -77,7 +77,7 @@ lemma klingenParabolic_submatrix_mem :
       J (l ⊕ m) R (Sum.map .inl .inl x) (Sum.map .inl .inl y) :=
     congrFun (congrFun (mem_iff'.mp γ.1.2) _) _
   rcases x with x | x <;> rcases y with y | y <;>
-    simpa [J, Matrix.mul_apply, one_apply, (γ.2 _).1, (γ.2 _).2.1] using h
+    simpa [J, Matrix.mul_apply, Matrix.one_apply, (γ.2 _).1, (γ.2 _).2.1] using h
 
 variable (l m R) in
 /-- The projection `γ ↦ γ*` from the Klingen parabolic subgroup of `Sp(2n, R)` to `Sp(2r, R)`: for
@@ -86,7 +86,7 @@ def klingenProj : klingenParabolic l m R →* symplecticGroup l R where
   toFun γ := ⟨_, klingenParabolic_submatrix_mem γ⟩
   map_one' := Subtype.ext <| by
     ext x y
-    rcases x with x | x <;> rcases y with y | y <;> simp [one_apply]
+    rcases x with x | x <;> rcases y with y | y <;> simp [Matrix.one_apply]
   map_mul' γ δ := Subtype.ext <| by
     ext x y
     rcases x with x | x <;> rcases y with y | y <;>
@@ -98,7 +98,7 @@ def klingenV : Matrix m m R :=
 
 lemma transpose_mul_klingenV : (γ.1.1.submatrix (.inl ∘ .inr) (.inl ∘ .inr))ᵀ * klingenV γ = 1 := by
   ext j j'
-  simpa [klingenV, J, Matrix.mul_apply, one_apply, (γ.2 _).2.2.1, (γ.2 _).2.2.2] using
+  simpa [klingenV, J, Matrix.mul_apply, Matrix.one_apply, (γ.2 _).2.2.1, (γ.2 _).2.2.2] using
     congrFun (congrFun (mem_iff'.mp γ.1.2) (.inl (.inr j))) (.inr (.inr j'))
 
 variable (l m) in

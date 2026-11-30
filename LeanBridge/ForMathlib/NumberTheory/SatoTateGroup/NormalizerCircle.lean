@@ -36,7 +36,7 @@ def satoTateJ : unitaryGroup (Fin 2) ℂ :=
   ⟨!![0, 1; -1, 0], by
     rw [mem_unitaryGroup_iff]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [mul_apply]⟩
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩
 
 lemma isSatoTateAntidiagonalMatrix_satoTateJ : IsSatoTateAntidiagonalMatrix satoTateJ :=
   ⟨rfl, rfl, by simp [satoTateJ]⟩

@@ -90,7 +90,7 @@ lemma coe_inv_apply_inl_inl (b : siegelBorel n) (a c : Fin n) :
           J (Fin n) ℚ) := by
     rw [Subgroup.coe_inv, coe_units_inv, inv_eq_left_inv hleft]
   rw [hinv]
-  simp [J, Matrix.mul_apply, one_apply]
+  simp [J, Matrix.mul_apply, Matrix.one_apply]
 
 lemma borelDiag_mul_apply_inr (b : siegelBorel n) (j : Fin n) :
     borelDiag b j * ((b : GL (Fin n ⊕ Fin n) ℚ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ)
@@ -166,7 +166,7 @@ lemma pairBlock_apply_of_ne_left {a : Fin n} (hak : a ≠ k) (hak' : a ≠ k') (
   · by_cases hbk' : b = k'
     · rw [hbk', pairEquiv_symm_right]
       simp [hak']
-    · simp [pairEquiv_symm_other hkk' hbk hbk', one_apply]
+    · simp [pairEquiv_symm_other hkk' hbk hbk', Matrix.one_apply]
 
 lemma pairBlock_apply_of_ne_right {b : Fin n} (hbk : b ≠ k) (hbk' : b ≠ k') (a : Fin n) :
     pairBlock hkk' h a b = if a = b then 1 else 0 := by
@@ -177,7 +177,7 @@ lemma pairBlock_apply_of_ne_right {b : Fin n} (hbk : b ≠ k) (hbk' : b ≠ k') 
   · by_cases hak' : a = k'
     · rw [hak', pairEquiv_symm_right]
       simp [Ne.symm hbk']
-    · simp [pairEquiv_symm_other hkk' hak hak', one_apply]
+    · simp [pairEquiv_symm_other hkk' hak hak', Matrix.one_apply]
 
 lemma pairBlock_mul : pairBlock hkk' (h * h') = pairBlock hkk' h * pairBlock hkk' h' := by
   rw [pairBlock, pairBlock, pairBlock, reindex_apply, reindex_apply, reindex_apply,
@@ -340,7 +340,7 @@ lemma shortBlock_shortEmbed (hkk' : k ≠ k') (u : SL(2, ℤ)) :
 
 lemma shortBlock_one (hkk' : k ≠ k') : shortBlock k k' 1 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [shortBlock, one_apply, hkk', hkk'.symm]
+  fin_cases i <;> fin_cases j <;> simp [shortBlock, Matrix.one_apply, hkk', hkk'.symm]
 
 variable (k k') in
 /-- The **integral `2 × 2` block at `(k, k')`** of an integral matrix (LMFDB `mf.siegel.lift`,
@@ -636,8 +636,7 @@ lemma satakeValuation_eq_shortOutWeight_mul (hk : (k' : ℕ) = k + 1) {b : siege
     rcases exists_natAbs_num_borelDiag hb j with ⟨-, -, hj⟩
     have h :
         padicValRat p ((borelDiag b j).num : ℚ) = padicValNat p (borelDiag b j).num.natAbs := by
-      rw [padicValRat.of_int]
-      rfl
+      rw [padicValRat.of_int, padicValInt, Nat.padicValNat_def]
     rwa [hj] at h
   rcases exists_natAbs_num_borelDiag hb k with ⟨a, ha, -⟩
   have h0 : ((b : GL (Fin n ⊕ Fin n) ℚ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ)

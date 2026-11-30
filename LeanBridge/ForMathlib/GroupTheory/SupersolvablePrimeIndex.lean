@@ -114,8 +114,7 @@ lemma exists_ne_zero_apply_eq_smul_of_pow_eq_one {f : End (ZMod p) W} (hf : f ^ 
   have hspl : (X ^ p - X : (ZMod p)[X]).Splits := by
     simpa using FiniteField.splits_X_pow_card_sub_X p (K := ZMod p)
   have hmin : (minpoly (ZMod p) f).Splits :=
-    hspl.of_dvd (FiniteField.X_pow_card_sub_X_ne_zero _ (Fact.out : p.Prime).one_lt)
-      (minpoly.dvd _ _ hp)
+    hspl.of_dvd (X_pow_sub_X_ne_zero (Fact.out : p.Prime).one_lt) (minpoly.dvd _ _ hp)
   rcases hmin.exists_eval_eq_zero (by
     rw [degree_eq_natDegree (minpoly.ne_zero hint)]
     exact_mod_cast (minpoly.natDegree_pos hint).ne') with ⟨μ, hμ⟩

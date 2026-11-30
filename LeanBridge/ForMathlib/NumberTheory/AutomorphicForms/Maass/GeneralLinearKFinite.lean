@@ -197,11 +197,11 @@ lemma isKFiniteMaassForm_sign_det (hΓ : ∀ γ ∈ Γ, (γ : Matrix n n ℤ).de
     IsKFiniteMaassForm Γ (fun g ↦ (SignType.sign (of g).det : ℂ)) 0 := by
   refine ⟨⟨fun γ hγ g ↦ ?_, ?_, isCenterFinite_of_forall_lie_eq_zero _ lie_sign_det_eq_zero,
     fun t ht g ↦ ?_, 1, 0, fun g _ ↦ ?_⟩, contDiffOn_sign_det, fun g _ ↦ ?_⟩
-  · simp [← Int.cast_det, hΓ γ hγ]
+  · simp [← Int.cast_det, hΓ γ hγ, -symm_of]
   · refine Submodule.finiteDimensional_of_le (S₂ := ℂ ∙ fun g ↦ (SignType.sign (of g).det : ℂ)) <|
       Submodule.span_le.mpr <| Set.range_subset_iff.mpr fun k ↦ Submodule.mem_span_singleton.mpr
         ⟨SignType.sign (k : Matrix n n ℝ).det, funext fun g ↦ ?_⟩
-    simp [rightTranslate, sign_mul, mul_comm]
+    simp [rightTranslate, sign_mul, mul_comm, -symm_of]
   · simp only [← smul_of, det_smul, sign_mul, sign_pos (pow_pos ht (Fintype.card n)), one_mul]
   · rcases lt_trichotomy (of g).det 0 with h | h | h
     · simp [sign_neg h]
@@ -222,6 +222,6 @@ lemma not_isMaassForm_sign_det :
     congr 1
     funext i
     split_ifs <;> norm_num
-  exact absurd (hK _ hk (of.symm 1)) <| by norm_num
+  exact absurd (hK _ hk (of.symm 1)) <| by norm_num [-symm_of]
 
 end Matrix.GeneralLinearGroup

@@ -126,13 +126,13 @@ def valueStrs (row : Json) (items : Array (String × String)) : Array String := 
     out := out.push s!"{items[i]!.1} = {rowStr row s!"c{i}"}"
   return out
 
-open ProofWidgets in
 /-- Render a counterexample row as interactive HTML with a clickable LMFDB link. The infoview
 doesn't linkify a bare or markdown URL in `MessageData`, so we build an actual `<a>` element and
 embed it via `MessageData.ofHtml`. -/
-def reportHtml (info : TableInfo) (row : Json) (items : Array (String × String)) : Html :=
+def reportHtml (info : TableInfo) (row : Json) (items : Array (String × String)) :
+    ProofWidgets.Html :=
   let label := rowStr row "label"
-  Html.element "div" #[] #[
+  ProofWidgets.Html.element "div" #[] #[
     .text "the statement is false, LMFDB has a counterexample.",
     .element "br" #[] #[],
     .text (info.describe row),

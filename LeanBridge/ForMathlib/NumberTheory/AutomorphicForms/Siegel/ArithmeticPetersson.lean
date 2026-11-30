@@ -87,7 +87,7 @@ lemma slash_mem_modularForms_map
   refine (mem_modularForms_iff_slash ρ _ _ 1).mpr ⟨hρ _ _ hF.1, ?_⟩
   rintro ⟨_, δ, hδ, rfl⟩
   have h₁ : slash ρ (SymplecticGroup.map (Int.castRingHom ℝ) (γ * δ * γ⁻¹)) F = F :=
-    mem_intSlashInvariants_of_mem_modularForms _ _ hF _ (Normal.conj_mem ‹_› δ hδ γ)
+    mem_intSlashInvariants_of_mem_modularForms _ _ hF _ (Normal.conj_mem δ hδ γ)
   rw [map_algebraMap_map_intCast, ← slash_mul, ← map_mul,
     ← inv_mul_cancel_right (γ * δ) γ, map_mul _ (γ * δ * γ⁻¹) γ, slash_mul, h₁]
   simp
@@ -115,7 +115,7 @@ lemma exists_smul_eq_out_smul_of_normal (τ : SiegelUpperHalfSpace (Fin 2)) : �
     QuotientGroup.eq.mp (QuotientGroup.out_eq' _)
   generalize hg : (QuotientGroup.mk γ⁻¹ : symplecticGroup (Fin 2) ℤ ⧸ H).out = g at hq
   have hh : g * γ ∈ H := by
-    have h₁ : g * (g⁻¹ * γ⁻¹) * g⁻¹ ∈ H := Normal.conj_mem ‹_› _ hq g
+    have h₁ : g * (g⁻¹ * γ⁻¹) * g⁻¹ ∈ H := Normal.conj_mem _ hq g
     have h₂ : g * (g⁻¹ * γ⁻¹) * g⁻¹ = (g * γ)⁻¹ := by
       group
     rw [h₂] at h₁

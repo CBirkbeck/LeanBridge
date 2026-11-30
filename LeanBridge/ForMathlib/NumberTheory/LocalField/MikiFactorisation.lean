@@ -1,5 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.LocalField.JumpFiltration
 import LeanBridge.ForMathlib.NumberTheory.LocalField.JumpSet
+import Mathlib.Data.Nat.Choose.Dvd
+import TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic
 
 /-!
 # The jump set of a `p`-adic field: Miki's existence and Pagano's independence theorems
@@ -782,14 +784,16 @@ lemma exists_isJumpBase_pow_mul (hζ : IsPrimitiveRoot ζ p) :
     rw [h, mul_zero] at he
     exact (absoluteRamificationIndex_pos K p).ne he
   have hval : rK = padicValNat p (rootLevel K p) := by
-    rw [← he, padicValNat.mul hpos.ne' hne, padicValNat.eq_zero_of_not_dvd
-      (Nat.not_dvd_of_pos_of_lt hpos (Nat.sub_lt hp.pos one_pos)), zero_add]
+    rw [← he, Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_mul hpos.ne' hne,
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hpos (Nat.sub_lt hp.pos one_pos)),
+      zero_add]
   rw [hval]
-  rcases pow_padicValNat_dvd (p := p) (n := rootLevel K p) with ⟨m, hm⟩
+  rcases pow_dvd_of_le_multiplicity (Nat.padicValNat_def (p := p) (n := rootLevel K p)).le with
+    ⟨m, hm⟩
   have hmul : p ^ padicValNat p (rootLevel K p) * m = rootLevel K p :=
     hm.symm
-  refine ⟨m, ⟨fun hd ↦ pow_succ_padicValNat_not_dvd (p := p) hne ?_, ?_⟩, hmul⟩
-  · rw [pow_succ]
+  refine ⟨m, ⟨fun hd ↦ pow_succ_multiplicity_not_dvd (p := p) hne ?_, ?_⟩, hmul⟩
+  · rw [pow_succ, ← Nat.padicValNat_def]
     conv_rhs => rw [← hmul]
     exact mul_dvd_mul_left _ hd
   · have hle : m ≤ rootLevel K p :=

@@ -19,12 +19,12 @@ The primes `𝔓` of the knowl are the maximal ideals of `R` ("a maximal ideal, 
 prime ideals being the kernels of its maps to the factors of `K`. The invertibility criterion holds
 with all prime ideals as well.
 
-The orders here are the subrings `R` of `K` whose additive group is a lattice, finitely generated
-and spanning `K` over `ℚ` (`Submodule.IsLattice`). Then `K` is the total ring of fractions of `R`
-and `R` is Noetherian, so the fractional ideals of `R` in Mathlib's sense (`FractionalIdeal`) are
-its finitely generated `R`-submodules of `K`; the LMFDB's fractional ideals are those containing a
-non-zero-divisor of `K`, which is then a unit of `K`. The instances `Module.Finite ℤ R`,
-`IsFractionRing R K` and `IsNoetherianRing R` of
+The orders here are the subrings `R` of `K` whose additive group is a full lattice, finitely
+generated and spanning `K` over `ℚ` (`Submodule.IsFullLattice`). Then `K` is the total ring of
+fractions of `R` and `R` is Noetherian, so the fractional ideals of `R` in Mathlib's sense
+(`FractionalIdeal`) are its finitely generated `R`-submodules of `K`; the LMFDB's fractional ideals
+are those containing a non-zero-divisor of `K`, which is then a unit of `K`. The instances
+`Module.Finite ℤ R`, `IsFractionRing R K` and `IsNoetherianRing R` of
 `LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.OrderIndex` record these facts; that
 file says when instance search finds them.
 
@@ -48,7 +48,8 @@ open scoped nonZeroDivisors
 
 namespace Subalgebra
 
-variable {K : Type*} [CommRing K] [Algebra ℚ K] (R : Subalgebra ℤ K) [(toSubmodule R).IsLattice ℚ]
+variable {K : Type*} [CommRing K] [Algebra ℚ K] (R : Subalgebra ℤ K)
+  [(toSubmodule R).IsFullLattice ℚ]
 
 /-- **The residue fields of an order are finite** (LMFDB `av.fq.singular_dimensions`): a maximal
 ideal `𝔓` of an order `R` contains a nonzero integer `n`, and `R / 𝔓` is a finitely generated
@@ -67,7 +68,7 @@ end Subalgebra
 namespace FractionalIdeal
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K] {R : Subalgebra ℤ K}
-  [(Subalgebra.toSubmodule R).IsLattice ℚ] {I : FractionalIdeal R⁰ K} (𝔓 : Ideal R)
+  [(Subalgebra.toSubmodule R).IsFullLattice ℚ] {I : FractionalIdeal R⁰ K} (𝔓 : Ideal R)
 
 lemma exists_isUnit_mem_of_isLattice (hI : ∃ x ∈ I, x ∈ K⁰) : ∃ u ∈ I, IsUnit u := by
   rcases hI with ⟨u, hu, hu'⟩

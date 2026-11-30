@@ -1,5 +1,5 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EigenvalueReal
-import TauCeti.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-!
 # Radial kernels whose radial Laplacian is a difference of two bumps
@@ -50,8 +50,8 @@ noncomputable def radialProfile : ℝ :=
   ∫ u in Icc (0 : ℝ) 1, smoothTransition (2 - (1 + u) * x)
 
 lemma contDiff_radialProfile : ContDiff ℝ ∞ radialProfile :=
-  contDiff_integral_Icc_of_contDiff ⊤ (fun x u ↦ smoothTransition (2 - (1 + u) * x))
-    (smoothTransition.contDiff.comp (by fun_prop))
+  ContDiff.parametric_integral (f := fun x u ↦ smoothTransition (2 - (1 + u) * x)) isCompact_Icc
+    subset_rfl measure_Icc_lt_top.ne (smoothTransition.contDiff.comp (by fun_prop))
 
 variable (x) in
 lemma radialProfile_nonneg : 0 ≤ radialProfile x :=

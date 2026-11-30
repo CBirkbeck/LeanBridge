@@ -122,6 +122,8 @@ def icosahedralHom : TriangleGroup 2 3 5 →* PSL(2, ZMod 5) :=
     (coe_pow_eq_one (by decide)) (coe_mul_mul_eq_one (by decide))
 
 lemma injective_icosahedralHom : Function.Injective icosahedralHom := by
+  have : IsSimpleGroup (alternatingGroup (Fin 5)) :=
+    alternatingGroup.isSimpleGroup (Nat.card_fin 5).ge
   have : IsSimpleGroup (TriangleGroup 2 3 5) := TriangleGroup.equivIcosahedral.isSimpleGroup
   refine icosahedralHom.ker_eq_bot_iff.mp <|
     (IsSimpleGroup.eq_bot_or_eq_top_of_normal icosahedralHom.ker).resolve_right fun h ↦ ?_

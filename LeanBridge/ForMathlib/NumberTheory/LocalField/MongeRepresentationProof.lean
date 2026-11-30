@@ -412,7 +412,7 @@ lemma exists_adjoin_of_isInvariantOf (hp : ringChar 𝓀[K] = p) (hFE : F ≤ E)
     { (algebraMap E (AlgebraicClosure K)).comp (algebraMap 𝒪[E] E) with
       commutes' := fun r ↦ by
         have h₁ : ((algebraMap 𝒪[F] 𝒪[E] r : 𝒪[E]) : E) = algebraMap F E (r : F) :=
-          coe_algebraMap_integerRing r
+          rfl
         exact congrArg (algebraMap E (AlgebraicClosure K)) h₁ }
   have hφ : Function.Injective φ := fun a b hab ↦
     Subtype.ext ((algebraMap E (AlgebraicClosure K)).injective hab)
@@ -613,7 +613,7 @@ lemma isInvariantOf_of_mem_mongeSemicanonicalPolynomials (hp : ringChar 𝓀[K] 
     { (algebraMap E (AlgebraicClosure K)).comp (algebraMap 𝒪[E] E) with
       commutes' := fun r ↦ by
         have h₁ : ((algebraMap 𝒪[F] 𝒪[E] r : 𝒪[E]) : E) = algebraMap F E (r : F) :=
-          coe_algebraMap_integerRing r
+          rfl
         exact congrArg (algebraMap E (AlgebraicClosure K)) h₁ }
   have hφ : Function.Injective φ := fun a b hab ↦
     Subtype.ext ((algebraMap E (AlgebraicClosure K)).injective hab)
@@ -667,7 +667,7 @@ lemma mongeRepresentation : I.MongeRepresentation K := by
   have hfin : Module.finrank K (unramifiedExtension K (AlgebraicClosure K) I.f) = I.f :=
     finrank_unramifiedExtension hf₀
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension hf₀
+    isUnramified_unramifiedExtension
   intro hp hne ϖ hϖ C c
   refine ⟨?_, ?_⟩
   · rintro ⟨E, hE, rfl⟩

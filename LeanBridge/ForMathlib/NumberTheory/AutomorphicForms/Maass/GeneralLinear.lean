@@ -72,7 +72,7 @@ lemma mulRightCLM_apply : mulRightCLM A g = of.symm (of g * A) :=
 
 omit [DecidableEq n] in
 lemma mulRightCLM_mulRightCLM : mulRightCLM B (mulRightCLM A g) = mulRightCLM (A * B) g := by
-  simp [mulRightCLM_apply, Matrix.mul_assoc]
+  simp only [mulRightCLM_apply, Equiv.apply_symm_apply, Matrix.mul_assoc]
 
 omit [DecidableEq n] in
 lemma mulRightCLM_add : mulRightCLM (A + B) g = mulRightCLM A g + mulRightCLM B g := by

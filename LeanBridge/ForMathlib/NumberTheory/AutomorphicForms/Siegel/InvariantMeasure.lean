@@ -99,15 +99,15 @@ variable [Fintype l]
 
 lemma isOpen_coordSet : IsOpen (coordSet l) := by
   have hc : coordSet l = (fun h ↦ (ofSymCoords h).map im) ⁻¹'
-      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < x ⬝ᵥ M *ᵥ x} := by
+      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < RCLike.re (star x ⬝ᵥ M *ᵥ x)} := by
     ext h
     have hH : ((ofSymCoords h).map im).IsHermitian := by
       rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, ← transpose_map,
         transpose_ofSymCoords]
     simp only [coordSet, mem_ofPred_eq, mem_preimage, posDef_iff_dotProduct_mulVec, star_trivial,
-      hH, true_and]
+      RCLike.re_to_real, hH, true_and]
   rw [hc]
-  refine TauCeti.isOpen_setOfPred_dotProduct_mulVec_pos.preimage <|
+  refine TauCeti.isOpen_setOfPred_re_dotProduct_pos.preimage <|
     continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
   simp only [map_apply]
   fun_prop

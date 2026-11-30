@@ -226,7 +226,7 @@ lemma exists_eq_pow_pow (hf : f.natDegree = m) (hx : aeval x f = 0) (hxo : order
 include hn in
 lemma natDegree_minpoly_of_orderOf_eq (hx : orderOf x = p ^ n - 1) :
     (minpoly (ZMod p) x).natDegree = n := by
-  have hcop : p.Coprime (p ^ n - 1) := Nat.coprime_pow_sub_one p n hp.out.one_lt hn.ne'
+  have hcop : p.Coprime (p ^ n - 1) := Nat.coprime_pow_sub_one hp.out.ne_zero hn.ne'
   have hdvd : minpoly (ZMod p) x ∣ cyclotomic (p ^ n - 1) (ZMod p) := by
     refine minpoly.dvd _ _ ?_
     rw [aeval_def, eval₂_eq_eval_map, map_cyclotomic]
@@ -248,7 +248,7 @@ lemma exists_orderOf_eq_pow_eq : ∃ ξ : K, orderOf ξ = p ^ n - 1 ∧
   classical
   have : NeZero ((p ^ n - 1 : ℕ) : ZMod p) :=
     ⟨by rw [Ne, CharP.cast_eq_zero_iff (ZMod p) p]
-        exact hp.out.coprime_iff_not_dvd.mp (Nat.coprime_pow_sub_one p n hp.out.one_lt hn.ne')⟩
+        exact hp.out.coprime_iff_not_dvd.mp (Nat.coprime_pow_sub_one hp.out.ne_zero hn.ne')⟩
   rcases HasEnoughRootsOfUnity.exists_isPrimitiveRoot K (p ^ n - 1) with ⟨γ, hγ⟩
   -- `γ ^ ((p ^ n - 1) / (p ^ m - 1))` generates the `(p ^ m - 1)`-th roots of unity, and `η m` is
   -- its `c m`-th power.
@@ -343,7 +343,7 @@ lemma exists_aeval_eq_zero_pow_eq (hc : ∀ m ∈ n.properDivisors, (c m).natDeg
   refine ⟨x ^ p ^ i, ?_, ?_, fun m hm ↦ ?_⟩
   · rw [aeval_pow_pow, hx, zero_pow (pow_ne_zero _ hp.out.ne_zero)]
   · have hcop : (orderOf x).Coprime (p ^ i) :=
-      hxo ▸ ((Nat.coprime_pow_sub_one p n hp.out.one_lt hn.ne').pow_left i).symm
+      hxo ▸ ((Nat.coprime_pow_sub_one hp.out.ne_zero hn.ne').pow_left i).symm
     rw [hcop.orderOf_pow, hxo]
   · rw [pow_right_comm, ← hj m hm, ← pow_mul, ← pow_add]
     refine ((pow_pow_eq_pow_pow_iff (b := 0) (Nat.pos_of_mem_properDivisors hm)

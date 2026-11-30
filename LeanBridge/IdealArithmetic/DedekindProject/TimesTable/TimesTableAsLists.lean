@@ -311,8 +311,8 @@ lemma table_nPow_sq_table_eq_pow {S : Type*} [Semiring S] [Module R S] [SMulComm
   have nataux2 : ∀ n , n ≠ 0 → n % 2 = 0 → 2 ≤ n :=
     fun n hnp hnt => Nat.le_of_dvd (Nat.pos_of_ne_zero hnp) (Nat.dvd_of_mod_eq_zero hnt)
   induction m using Nat.case_strong_induction_on with
-  | hz => contradiction
-  | hi m hm =>
+  | zero => contradiction
+  | succ m hm =>
     by_cases h : m = 0
     · simp_rw [h]
       intro c hc

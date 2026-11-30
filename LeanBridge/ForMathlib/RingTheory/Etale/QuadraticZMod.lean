@@ -281,7 +281,7 @@ lemma isUnit_discr_nonsplitAtCoeffA :
   · simp [QuadraticAlgebra.discr_def]
 
 instance : Algebra.Etale (ZMod N) (NonsplitAtAlgebra N S) :=
-  QuadraticAlgebra.etale_of_isUnit_discr isUnit_discr_nonsplitAtCoeffA
+  QuadraticAlgebra.etale_iff_isUnit_discr.mpr isUnit_discr_nonsplitAtCoeffA
 
 variable [Fact p.Prime] in
 lemma isNonsplitAt_nonsplitAtAlgebra (hpN : p ∈ N.primeFactors) (hp : p ∈ S) :

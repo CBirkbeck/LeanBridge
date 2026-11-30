@@ -46,6 +46,8 @@ A `ℤ`-basis `(b_k)` of `O` gives the bijection `(z_k) ↦ ∑_k b_k z_k`, `ℤ
 
 open Algebra Module OreLocalization TauCeti TensorProduct
 
+open Submodule (IsFullLattice IsLattice)
+
 open scoped TensorProduct
 
 /-- The ring **`ℤ̂`** of profinite integers, Tau Ceti's `Additive zHat`. -/
@@ -344,7 +346,9 @@ over `ℚ`: a `ℤ`-basis `(b_k)` of `O` writes every element of `B ⊗_ℤ ℤ�
 with image `(∑_k b_k z_k) / n`, and `Ô = lim_N O/NO` has no torsion. -/
 lemma tensorZHatToFiniteAdelicAlgebra_bijective :
     Function.Bijective (tensorZHatToFiniteAdelicAlgebra hO) := by
-  have : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  have : Free ℤ (toSubmodule O) := IsLattice.free ℚ (toSubmodule O)
+  have : Module.Finite ℤ (toSubmodule O) := IsLattice.finite ℚ (toSubmodule O)
   let c : Basis (Free.ChooseBasisIndex ℤ (toSubmodule O)) ℤ (toSubmodule O) :=
     Free.chooseBasis ℤ (toSubmodule O)
   refine ⟨(injective_iff_map_eq_zero _).mpr fun t ht ↦ ?_, fun y ↦ ?_⟩
@@ -391,7 +395,9 @@ noncomputable def orderTensorZHatToTensorZHat : O ⊗[ℤ] ℤ̂ →ₗ[ℤ] B �
 lemma mem_completedOrderSubalgebra_iff_exists_tensor (y : O.FiniteAdelicAlgebra) : y ∈
     O.completedOrderSubalgebra ↔ ∃ t : O ⊗[ℤ] ℤ̂,
       tensorZHatEquivFiniteAdelicAlgebra hO (O.orderTensorZHatToTensorZHat t) = y := by
-  have : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  have : Free ℤ (toSubmodule O) := IsLattice.free ℚ (toSubmodule O)
+  have : Module.Finite ℤ (toSubmodule O) := IsLattice.finite ℚ (toSubmodule O)
   let c : Basis (Free.ChooseBasisIndex ℤ (toSubmodule O)) ℤ (toSubmodule O) :=
     Free.chooseBasis ℤ (toSubmodule O)
   refine ⟨fun hy ↦ ?_, ?_⟩

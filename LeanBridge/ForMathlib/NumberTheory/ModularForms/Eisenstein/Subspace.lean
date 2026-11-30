@@ -31,7 +31,7 @@ amounts to the Petersson orthogonality of Eisenstein series and cusp forms, is n
   `M_k(N, χ) = E_k(N, χ) ⊕ S_k(N, χ)`.
 -/
 
-open MeasureTheory Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup CongruenceSubgroup
+open MeasureTheory Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups ModularForm Pointwise
 
 namespace ModularForm

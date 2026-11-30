@@ -177,7 +177,7 @@ lemma mul_of_mul_companionMatrix (h : ∀ j < n, (B ^ j) *ᵥ v = (A ^ j) *ᵥ v
       (B * of fun i j : Fin n ↦ ((A ^ (j : ℕ)) *ᵥ v) i) i j = ((B ^ ((j : ℕ) + 1)) *ᵥ v) i := by
     rw [pow_succ', ← mulVec_mulVec, h j j.is_lt]
     rfl
-  rw [hl, mul_apply]
+  rw [hl, Matrix.mul_apply]
   simp only [Polynomial.companionMatrix_apply]
   split_ifs with hj
   · rw [hj, pow_card_mulVec]
@@ -243,7 +243,7 @@ lemma linearIndependent_pow_mulVec (hAB : IsCoprime A.charpoly B.charpoly) (hv :
       ← mulVec_mulVec, hgA, mulVec_zero] at h
     exact hv h.symm
   intro i
-  simpa [p, Fin.val_inj] using congrArg (coeff · i) hp
+  simpa [p, Fin.val_inj] using congrArg (·.coeff i) hp
 
 lemma inv_mul_mul_eq_of_mul_eq (h : M * (P : Matrix (Fin n) (Fin n) K) = P * N) :
     (↑P⁻¹ : Matrix (Fin n) (Fin n) K) * M * P = N := by

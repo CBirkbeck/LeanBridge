@@ -168,8 +168,9 @@ lemma one_lt_absNorm_algorithmicConductor (E : WeierstrassCurve ℚ) [E.IsEllipt
   rw [Int.isUnit_iff_natAbs_eq]
   by_contra hne
   rcases Nat.exists_prime_and_dvd hne with ⟨p, hp, hpΔ⟩
-  have hpN : p ∣ Ideal.absNorm (algorithmicConductor ℤ E) := hN ▸
-    (hmin.dvd_absNorm_algorithmicConductor_iff (baseChange_integralModel_eq ℤ _) hp).mpr
+  have hpN : p ∣ Ideal.absNorm (algorithmicConductor ℤ E) := by
+    rw [hN]
+    exact (hmin.dvd_absNorm_algorithmicConductor_iff (baseChange_integralModel_eq ℤ _) hp).mpr
       (Int.natCast_dvd.mpr hpΔ)
   exact hp.one_lt.not_ge ((Nat.le_of_dvd (by omega) hpN).trans hle)
 

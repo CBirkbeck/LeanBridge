@@ -45,12 +45,12 @@ def gl : Subgroup (GL n R) where
   carrier := {k | ∀ i j, (k : Matrix n n R) i j ∈ O ∧ ((k⁻¹ : GL n R) : Matrix n n R) i j ∈ O}
   mul_mem' {a b} ha hb i j := by
     refine ⟨?_, ?_⟩
-    · rw [Units.val_mul, mul_apply]
+    · rw [Units.val_mul, Matrix.mul_apply]
       exact sum_mem fun l _ ↦ mul_mem (ha i l).1 (hb l j).1
-    · rw [mul_inv_rev, Units.val_mul, mul_apply]
+    · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
       exact sum_mem fun l _ ↦ mul_mem (hb i l).2 (ha l j).2
   one_mem' i j := by
-    rw [inv_one, Units.val_one, one_apply]
+    rw [inv_one, Units.val_one, Matrix.one_apply]
     split_ifs
     · exact ⟨one_mem _, one_mem _⟩
     · exact ⟨zero_mem _, zero_mem _⟩
@@ -173,7 +173,7 @@ lemma mul_mem_heckeSet {k y : GL (Fin 2) L} (hk : k ∈ O.gl2) (hy : y ∈ O.hec
   have hd : (k : Matrix (Fin 2) (Fin 2) L).det ∈ O := Subring.det_mem_of_mem_gl hk
   have hd' : (k : Matrix (Fin 2) (Fin 2) L).det⁻¹ ∈ O := det_gl2_inv_mem hk
   refine ⟨fun i j ↦ ?_, ?_, ?_⟩
-  · rw [Units.val_mul, mul_apply]
+  · rw [Units.val_mul, Matrix.mul_apply]
     exact sum_mem fun l _ ↦ O.mul_mem _ _ (hk i l).1 (hy.1 l j)
   · rw [Units.val_mul, det_mul, mul_left_comm]
     exact O.mul_mem _ _ hd hy.2.1
@@ -222,9 +222,9 @@ private lemma IsUniformizer.eq_of_heckeRep_inv_mul_mem (hϖ : O.IsUniformizer ϖ
     cases o' with
     | some j =>
       have h₀₁ : (ϖ : L)⁻¹ * r i + -((ϖ : L)⁻¹ * r j) ∈ O := by
-        simpa only [Units.val_mul, heckeRep, Units.inv_mk, mul_apply, Fin.sum_univ_two, of_apply,
-          cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, Units.val_inv_eq_inv_val,
-          mul_one] using hentry 0 1
+        simpa only [Units.val_mul, heckeRep, Units.inv_mk, Matrix.mul_apply, Fin.sum_univ_two,
+          of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+          Units.val_inv_eq_inv_val, mul_one] using hentry 0 1
       refine congrArg some <| hr.eq_of_inv_mul_sub_mem ?_
       have he : (ϖ : L)⁻¹ * (r i - r j) = (ϖ : L)⁻¹ * r i + -((ϖ : L)⁻¹ * r j) := by
         ring1
@@ -232,17 +232,17 @@ private lemma IsUniformizer.eq_of_heckeRep_inv_mul_mem (hϖ : O.IsUniformizer ϖ
       exact h₀₁
     | none =>
       have h₁₁ : (ϖ : L)⁻¹ ∈ O := by
-        simpa only [Units.val_mul, heckeRep, Units.inv_mk, mul_apply, Fin.sum_univ_two, of_apply,
-          cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, Units.val_inv_eq_inv_val,
-          mul_one, zero_mul, zero_add] using hentry 1 1
+        simpa only [Units.val_mul, heckeRep, Units.inv_mk, Matrix.mul_apply, Fin.sum_univ_two,
+          of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+          Units.val_inv_eq_inv_val, mul_one, zero_mul, zero_add] using hentry 1 1
       exact absurd h₁₁ hϖ.inv_notMem
   | none =>
     cases o' with
     | some j =>
       have h₀₀ : (ϖ : L)⁻¹ ∈ O := by
-        simpa only [Units.val_mul, heckeRep, Units.inv_mk, mul_apply, Fin.sum_univ_two, of_apply,
-          cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, Units.val_inv_eq_inv_val,
-          mul_one, mul_zero, add_zero] using hentry 0 0
+        simpa only [Units.val_mul, heckeRep, Units.inv_mk, Matrix.mul_apply, Fin.sum_univ_two,
+          of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+          Units.val_inv_eq_inv_val, mul_one, mul_zero, add_zero] using hentry 0 0
       exact absurd h₀₀ hϖ.inv_notMem
     | none => rfl
 
@@ -279,7 +279,7 @@ lemma IsUniformizer.existsUnique_heckeRep (hϖ : O.IsUniformizer ϖ) (hr : O.IsR
   · refine ⟨none, ?_, fun o ho ↦ hu o none ho ?_⟩ <;>
     · refine mem_gl2_of_apply_mem_of_det (fun a b ↦ ?_) (hd₃ none)
       fin_cases a <;> fin_cases b <;>
-        simp [heckeRep, mul_apply, hα, hβ, hγ, hδ, hαO, hβO, hc.1, hc.2]
+        simp [heckeRep, Matrix.mul_apply, hα, hβ, hγ, hδ, hαO, hβO, hc.1, hc.2]
   · have ht : ∃ t ∈ O, (ϖ : L)⁻¹ * (α - t * γ) ∈ O ∧ (ϖ : L)⁻¹ * (β - t * δ) ∈ O := by
       by_cases hc₁ : (ϖ : L)⁻¹ * δ ∈ O
       · have hc₂ : (ϖ : L)⁻¹ * γ ∉ O := fun h ↦ hc ⟨h, hc₁⟩
@@ -335,7 +335,7 @@ lemma IsUniformizer.existsUnique_heckeRep (hϖ : O.IsUniformizer ϖ) (hr : O.IsR
     refine ⟨some i, ?_, fun o ho ↦ hu o (some i) ho ?_⟩ <;>
     · refine mem_gl2_of_apply_mem_of_det (fun a b ↦ ?_) (hd₃ (some i))
       fin_cases a <;> fin_cases b <;>
-        simp [heckeRep, mul_apply, hα, hβ, hγ, hδ, hγO, hδO, he₁, he₂, hi₁, hi₂]
+        simp [heckeRep, Matrix.mul_apply, hα, hβ, hγ, hδ, hγO, hδO, he₁, he₂, hi₁, hi₂]
 
 private lemma sum_eq_sum_of_cosetSystems {G α β : Type*} [Group G] [Fintype α] [Fintype β]
     {K : Subgroup G} {S : Set G} {x : α → G} {x' : β → G}

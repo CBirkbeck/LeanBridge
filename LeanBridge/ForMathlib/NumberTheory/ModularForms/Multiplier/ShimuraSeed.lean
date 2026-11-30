@@ -211,7 +211,7 @@ private lemma natCast_dvd_apply_one_zero (hγ : γ ∈ Gamma0 N) : (N : ℤ) ∣
 
 private lemma mul_inv_apply_one_zero (A B : SL(2, ℤ)) :
     (A * B⁻¹) 1 0 = A 1 0 * B 1 1 - A 1 1 * B 1 0 := by
-  simp [mul_apply, adjugate_fin_two]
+  simp [Matrix.mul_apply, adjugate_fin_two, -adjugate_fin_two_eq_trace_smul_one_sub]
   ring1
 
 private lemma rel_of_mul_sub_eq_zero (q q' : Gamma0InfCosets N)

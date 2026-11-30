@@ -554,9 +554,9 @@ lemma contDiffAt_explicitFun (hf : MDiff f) {M : Fin 2 → Fin 2 → ℝ}
       (((M 0 0 : ℂ) * Complex.I + M 0 1) / ((M 1 0 : ℂ) * Complex.I + M 1 1)) :=
     (((UpperHalfPlane.mdifferentiable_iff.mp hf).contDiffOn hopen).contDiffAt
       (hopen.mem_nhds (im_div_denom_pos hM))).restrict_scalars ℝ
-  exact (((contDiffAt_zpow_complex k hs₀).comp M hs).mul
-    ((contDiffAt_zpow_complex (-k) (denom_ne_zero_of_pos hM)).comp M hD.contDiffAt)).mul
-      (hF.comp M hq)
+  exact ((ContDiffAt.comp M (contDiffAt_zpow_complex k hs₀) hs).mul
+    (ContDiffAt.comp M (contDiffAt_zpow_complex (-k) (denom_ne_zero_of_pos hM))
+      hD.contDiffAt)).mul (ContDiffAt.comp (g := f ∘ ofComplex) M hF hq)
 
 lemma contDiffAt_extendGL_of_pos (hf : MDiff f) (h₀ : GL (Fin 2) ℝ)
     {m₀ : Fin 2 → Fin 2 → mixedSpace ℚ} (hm₀ : IsUnit (of m₀))

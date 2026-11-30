@@ -85,7 +85,7 @@ lemma fg_span_integralClosure : (span R (integralClosure ℤ K : Set K)).FG := b
   rw [← span_span_of_tower ℤ, hs]
   rfl
 
-variable [(toSubmodule R).IsLattice ℚ]
+variable [(toSubmodule R).IsFullLattice ℚ]
 
 lemma mem_integralClosure_of_mem_span {n : K} (hn : n ∈ span R (integralClosure ℤ K : Set K)) :
     n ∈ integralClosure ℤ K := by
@@ -95,7 +95,7 @@ lemma mem_integralClosure_of_mem_span {n : K} (hn : n ∈ span R (integralClosur
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul r x _ hx =>
     rw [Algebra.smul_def]
-    exact mul_mem (le_integralClosure_of_fg IsLattice.fg r.2) hx
+    exact mul_mem (le_integralClosure_of_fg (IsLattice.fg ℚ _) r.2) hx
 
 lemma mul_mem_smul_span_integralClosure (𝔞 : Ideal R) {n x : K} (hn : n ∈ integralClosure ℤ K)
     (hx : x ∈ 𝔞 • span R (integralClosure ℤ K : Set K)) :
@@ -108,7 +108,7 @@ lemma mul_mem_smul_span_integralClosure (𝔞 : Ideal R) {n x : K} (hn : n ∈ i
 
 open Ideal in
 lemma isIntegral_mk {𝔐 : MaximalSpectrum K} (m : R) : IsIntegral ℤ ((m : K) : K ⧸ 𝔐.asIdeal) :=
-  (le_integralClosure_of_fg IsLattice.fg m.2).map (Quotient.mkₐ ℤ 𝔐.asIdeal)
+  (le_integralClosure_of_fg (IsLattice.fg ℚ _) m.2).map (Quotient.mkₐ ℤ 𝔐.asIdeal)
 
 lemma exists_intCast_mem (𝔪 : Ideal R) [𝔪.IsMaximal] : ∃ n : ℤ, n ≠ 0 ∧ (n : R) ∈ 𝔪 := by
   have hmax : (𝔪.under ℤ).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal 𝔪
@@ -122,7 +122,7 @@ lemma mem_integralClosure_of_forall_mul_mem (𝔪 : Ideal R) [𝔪.IsMaximal] {w
   let F : Submodule ℤ K := (𝔪.restrictScalars ℤ).map R.val.toLinearMap
   have hmemF {x : K} : x ∈ F ↔ ∃ m ∈ 𝔪, (m : K) = x := by
     simp [F]
-  have hF : F.FG := (IsLattice.fg (M := toSubmodule R)).of_le fun x hx ↦ by
+  have hF : F.FG := (IsLattice.fg ℚ (toSubmodule R)).of_le fun x hx ↦ by
     rcases hmemF.mp hx with ⟨m, -, rfl⟩
     exact m.2
   have hnK : IsUnit (n : K) := by
@@ -259,7 +259,7 @@ lemma not_isUnit_of_relativeConductor_le {𝔪 : Ideal R} [𝔪.IsMaximal]
     exact hr ▸ r.2
   let F : Submodule ℤ K := toSubmodule R ⊓
     ⨅ o ∈ integralClosure ℤ K, (toSubmodule R).comap (LinearMap.mulRight ℤ o)
-  have hF : F.FG := (IsLattice.fg (M := toSubmodule R)).of_le inf_le_left
+  have hF : F.FG := (IsLattice.fg ℚ (toSubmodule R)).of_le inf_le_left
   have hmemF {c : K} : c ∈ F ↔ c ∈ R ∧ ∀ o ∈ integralClosure ℤ K, c * o ∈ R := by
     simp [F]
   have hNF : (R.maximalOrderIndex : K) ∈ F :=
@@ -298,9 +298,9 @@ lemma isUnit_of_not_relativeConductor_le {𝔪 : Ideal R} [h𝔪 : 𝔪.IsMaxima
       have h1 : (r : K) * c + a = 1 := congrArg Subtype.val hra
       linear_combination (-z) * h1
     rw [hz1]
-    exact add_mem (mul_mem (le_integralClosure_of_fg IsLattice.fg r.2) hw) (hz a ha)
+    exact add_mem (mul_mem (le_integralClosure_of_fg (IsLattice.fg ℚ _) r.2) hw) (hz a ha)
   rcases hm0 with ⟨m₀, hm₀, hm₀𝔪⟩
-  rcases R.exists_natCast_mul_mem_of_span_eq_top (IsLattice.span_eq_top (M := toSubmodule R))
+  rcases R.exists_natCast_mul_mem_of_span_eq_top (IsFullLattice.span_eq_top (M := toSubmodule R))
     ((c : K) * z) with ⟨N, hN0, hN⟩
   have hJ : IsFractional R⁰ (span R {1, (c : K) * z}) := by
     refine ⟨(N : R), R.natCast_mem_nonZeroDivisors hN0, fun b hb ↦ ?_⟩

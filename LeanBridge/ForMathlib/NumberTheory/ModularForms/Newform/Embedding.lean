@@ -79,9 +79,8 @@ variable (f) in
 /-- **The orbit `q`-expansion recovers the `q`-expansion of `f`** through the embedding
 `ℚ(f) ⊆ ℂ`. -/
 lemma map_orbitQExpansion :
-    PowerSeries.map (CoefficientField f).val f.orbitQExpansion = qExpansion 1 f.toCuspForm := by
-  ext n
-  simp
+    PowerSeries.map (CoefficientField f).val f.orbitQExpansion = qExpansion 1 f.toCuspForm :=
+  PowerSeries.ext fun n ↦ (PowerSeries.coeff_map _ _ _).trans (f.coe_coeff_orbitQExpansion n)
 
 section
 

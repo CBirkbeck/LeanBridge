@@ -84,8 +84,8 @@ lemma eq_zero_of_euler_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivAt v (
       (y : ℂ) ^ s * v y * hs
   have hconst (y : ℝ) (hy : 0 < y) : W y = W 1 :=
     isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
-      (fun z hz ↦ (hW z hz).differentiableAt.differentiableWithinAt)
-      (fun z hz ↦ (hW z hz).deriv) hy (mem_Ioi.mpr one_pos)
+      (fun z hz ↦ (hW z (mem_Ioi.mp hz)).differentiableAt.differentiableWithinAt)
+      (fun z hz ↦ (hW z (mem_Ioi.mp hz)).deriv) hy (mem_Ioi.mpr one_pos)
   have hW₁ : W 1 = 0 := by
     let I₂ : ℝ := ∫ y in Ioi 1, ‖v y‖ ^ 2 / y ^ 2
     have hI₂ : 0 ≤ I₂ := setIntegral_nonneg measurableSet_Ioi fun y _ ↦ by positivity
@@ -130,7 +130,13 @@ lemma eq_zero_of_euler_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivAt v (
           (hasDerivAt_ofReal_cpow hy0).continuousAt
         have hlog : ContinuousAt Real.log y := Real.continuousAt_log hy0.ne'
         have hy1 : y ≠ 0 := hy0.ne'
-        fun_prop (disch := first | exact hy1 | exact pow_ne_zero 2 hy1)
+        have hφ : ContinuousAt φ y :=
+          (hlog.mul (continuousAt_const.sub hlog)).div₀ continuousAt_id hy1
+        have hφ' : ContinuousAt φ' y := ((continuousAt_const.sub (hlog.const_mul 2)).sub
+          (hlog.mul (continuousAt_const.sub hlog))).div₀ (continuousAt_id.pow 2) (pow_ne_zero 2 hy1)
+        exact (hv0.mul ((((hu1.const_mul s).const_mul 2).mul
+          (continuous_ofReal.continuousAt.comp hφ)).add
+          (hu0.mul (continuous_ofReal.continuousAt.comp hφ')))).neg
       have hFTC : ∫ y in (1 : ℝ)..rexp L, g y = W 1 * ((L ^ 3 / 6 : ℝ) : ℂ) := by
         rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hH hg]
         simp only [H, φ, Real.log_exp, Real.log_one]
@@ -198,7 +204,7 @@ lemma eq_zero_of_euler_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivAt v (
         gcongr
         rw [intervalIntegral.integral_of_le hB]
         exact setIntegral_mono_set hint ((ae_restrict_iff' measurableSet_Ioi).mpr
-          (.of_forall fun y _ ↦ by positivity)) Ioc_subset_Ioi_self.eventuallyLE
+          (.of_forall fun y _ ↦ by positivity)) Ioc_subset_Ioi_self.eventuallySubset
       have h : ‖∫ y in (1 : ℝ)..rexp L, g y‖ ≤ L ^ 2 * (‖s‖ + 1) * (T * I₂ + T⁻¹ * L) :=
         (intervalIntegral.norm_integral_le_of_norm_le hB hpt hbI).trans hle
       have hT0 : 0 < T := one_pos.trans_le hT
@@ -227,8 +233,8 @@ lemma eq_zero_of_euler_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivAt v (
     ring1
   have hGc (y : ℝ) (hy : 0 < y) : G y = G 1 :=
     isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
-      (fun z hz ↦ (hG z hz).differentiableAt.differentiableWithinAt)
-      (fun z hz ↦ (hG z hz).deriv) hy (mem_Ioi.mpr one_pos)
+      (fun z hz ↦ (hG z (mem_Ioi.mp hz)).differentiableAt.differentiableWithinAt)
+      (fun z hz ↦ (hG z (mem_Ioi.mp hz)).deriv) hy (mem_Ioi.mpr one_pos)
   have hvy (y : ℝ) (hy : 0 < y) : v y = v 1 * (y : ℂ) ^ s := by
     have hy' : (y : ℂ) ≠ 0 := ofReal_ne_zero.mpr hy.ne'
     have hp : (y : ℂ) ^ s ≠ 0 := cpow_ne_zero_iff.mpr (Or.inl hy')

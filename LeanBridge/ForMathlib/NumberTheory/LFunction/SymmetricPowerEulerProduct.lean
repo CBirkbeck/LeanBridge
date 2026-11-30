@@ -70,7 +70,7 @@ lemma mk_prod_prime_pow (hp : p.Prime) (s : Finset ι) (f : ι → ArithmeticFun
   induction s using Finset.induction_on with
   | empty =>
     ext k
-    simp [one_apply, hp.ne_one]
+    simp [ArithmeticFunction.one_apply, hp.ne_one]
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, ← ih, ← mk_convolution_prime_pow hp,
       ArithmeticFunction.coe_mul]

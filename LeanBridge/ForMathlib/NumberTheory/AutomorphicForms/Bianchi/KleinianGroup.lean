@@ -100,8 +100,9 @@ lemma not_compactSpace_quotient_of_height (hΓ : ∀ γ ∈ Γ, ∀ z : Hyperbol
   have hco : Continuous fun z : HyperbolicThreeSpace ↦ z.height :=
     isOpenEmbedding_coords.continuous.snd
   have hUo (n : ℕ) : IsOpen (π '' U n) :=
-    isOpenQuotientMap_quotientMk.isOpenMap _ ((isOpen_lt continuous_const hco).inter
-      (isOpen_lt hco continuous_const))
+    isOpenQuotientMap_quotientMk.isOpenMap _
+      ((isOpen_lt (continuous_const (y := ((n : ℝ) + 1)⁻¹)) hco).inter
+        (isOpen_lt hco (continuous_const (y := (n : ℝ) + 1))))
   have hmono : Monotone fun n ↦ π '' U n := by
     intro m n hmn
     have h : (m + 1 : ℝ) ≤ n + 1 := by
@@ -159,7 +160,7 @@ lemma continuous_smul_left : Continuous fun γ : PSL(2, ℂ) ↦ γ • z := by
     unfold moebiusDenom
     fun_prop
   refine Continuous.prodMk ?_ (continuous_const.div hc hN)
-  exact Continuous.div (by fun_prop) (Complex.continuous_ofReal.comp hc)
+  exact Continuous.div₀ (by fun_prop) (Complex.continuous_ofReal.comp hc)
     fun g ↦ Complex.ofReal_ne_zero.mpr (hN g)
 
 /-- **A subgroup of `PSL(2, ℂ)` cocompact in `PSL(2, ℂ)` acts cocompactly on `ℋ₃`**: if

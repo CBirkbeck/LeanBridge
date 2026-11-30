@@ -163,7 +163,7 @@ lemma IsRationalCharacter.character_pow_eq (hY : Y.IsRationalCharacter)
     Complex.isPrimitiveRoot_exp _ hx
   rcases hζ.exists_algEquiv_complex_apply_eq_pow hj with ⟨σ, hσ⟩
   rcases hY x with ⟨q, hq⟩
-  rw [← map_character_eq_character_pow Y hx (pow_orderOf_eq_one x) σ.toRingEquiv.toRingHom
+  rw [← map_character_eq_character_pow Y (pow_orderOf_eq_one x) σ.toRingEquiv.toRingHom
     fun μ hμ ↦ hζ.map_eq_pow _ hσ hμ, hq]
   exact map_ratCast σ q
 
@@ -224,9 +224,8 @@ lemma sum_algEquiv_character_mul_eq {V : Type} [AddCommGroup V] [Module ℂ V]
       exact hk.symm.coprime_dvd_right (orderOf_dvd_natCard g⁻¹)
     · rw [zpow_natCast, inv_pow]
   rw [powCoprime_apply, hfg]
-  exact congrArg (· * _) <| Representation.map_character_eq_character_pow ρ
-    (Nat.cast_ne_zero.mpr hN) pow_card_eq_one' σ.toRingEquiv.toRingHom
-    fun μ hμ ↦ hζ.map_eq_pow _ (hζ.autToPow_spec ℚ σ).symm hμ
+  exact congrArg (· * _) <| Representation.map_character_eq_character_pow ρ pow_card_eq_one'
+    σ.toRingEquiv.toRingHom fun μ hμ ↦ hζ.map_eq_pow _ (hζ.autToPow_spec ℚ σ).symm hμ
 
 /-- **A rational valued function constant on the rational classes is a `ℚ`-linear combination of
 the irreducible rational characters**: its coefficients `⟨χ, f⟩` in the basis of irreducible

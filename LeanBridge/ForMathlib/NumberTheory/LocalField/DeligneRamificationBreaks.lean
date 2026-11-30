@@ -144,8 +144,8 @@ lemma eq_pow_sum_padicValNat_div (p : ℕ) [hp : Fact p.Prime] (a : ℕ → ℕ)
     rcases h₁ j hj with ⟨k, hk⟩
     rcases h₁ (j + 1) (by omega) with ⟨l, hl⟩
     have hlk : l ≤ k := (Nat.pow_le_pow_iff_right hp.out.one_lt).mp (hk ▸ hl ▸ h₂ j)
-    rw [hk, hl, Nat.pow_div hlk hp.out.pos, padicValNat.prime_pow, ← pow_add,
-      Nat.add_sub_of_le hlk]
+    rw [hk, hl, Nat.pow_div hlk hp.out.pos, Nat.padicValNat_def, Nat.multiplicity_prime_pow,
+      ← pow_add, Nat.add_sub_of_le hlk]
 
 lemma countP_le_eq_count_add_countP_le {U : Multiset ℝ} {a b : ℝ} (hab : a < b)
     (hU : ∀ x ∈ U, a < x → b ≤ x) : U.countP (a ≤ ·) = U.count a + U.countP (b ≤ ·) := by
@@ -529,7 +529,8 @@ lemma card_swanSlopesOfSubgroup : Multiset.card (swanSlopesOfSubgroup K M H) =
     lowerRamificationGroup_antitone K M zero_le_one
   have hG : Nat.card ↥(lowerRamificationGroup K M 1) =
       ringChar 𝓀[K] ^ (Nat.card ↥(lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) := by
-    rw [natCard_lowerRamificationGroup_one, natCard_lowerRamificationGroup_zero]
+    rw [natCard_lowerRamificationGroup_one, natCard_lowerRamificationGroup_zero,
+      wildRamificationExponent_def]
   have hI : (H ⊓ lowerRamificationGroup K M 1).relIndex (H ⊓ lowerRamificationGroup K M 0) *
       Nat.card ↥(H ⊓ lowerRamificationGroup K M 1) =
         Nat.card ↥(H ⊓ lowerRamificationGroup K M 0) := by
@@ -627,6 +628,7 @@ lemma natCard_lowerRamificationGroup_succ_div :
   generalize ordCompl[ringChar 𝓀[K]] (H.relIndex (lowerRamificationGroup K M 0)) = E at he ⊢
   rw [← h₁, ← h₀, ← he, relIndex_lowerRamificationGroup_eq_pow_sum K M H (j := t + 1) (by omega),
     ← hs, pow_add]
+  have hp : (ringChar 𝓀[K] : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (CharP.prime_ringChar 𝓀[K]).ne_zero
   push_cast
   field_simp
 
@@ -998,7 +1000,7 @@ Galois, the rams of `L / K` computed in `M` are the rams of the Galois extension
 lemma ramsOfSubgroup_range_restrictScalarsHom_of_isGalois :
     ramsOfSubgroup K M (AlgEquiv.restrictScalarsHom (S := L) K).range =
       (ramsOfIsGalois K L).map (↑) := by
-  have h : ValuativeExtension L L := ⟨fun _ _ ↦ Iff.rfl⟩
+  have h : ValuativeExtension L L := ⟨Iff.rfl⟩
   rw [ramsOfSubgroup_range_restrictScalarsHom_eq K L M L,
     MonoidHom.range_eq_bot_iff.mpr (Subsingleton.elim _ _), ramsOfSubgroup_bot]
 

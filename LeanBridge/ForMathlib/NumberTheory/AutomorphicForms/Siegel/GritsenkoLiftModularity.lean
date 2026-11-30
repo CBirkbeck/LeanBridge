@@ -108,7 +108,7 @@ lemma indexRaising_S_of_index (hN : 0 < N) (hφ : ∀ (γ : SL(2, ℤ)) x,
     field_simp
   rw [h₁, h₂] at h
   rw [h]
-  congr 1
+  refine congrArg (· * indexRaising k φ m x) ?_
   rw [jacobiFactor, jacobiFactor]
   dsimp only
   congr 2

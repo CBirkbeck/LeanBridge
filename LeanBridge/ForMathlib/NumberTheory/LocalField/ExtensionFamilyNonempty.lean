@@ -118,7 +118,7 @@ lemma isInvariantOf_of_eval₂_specialisation_eq_zero (F E : IntermediateField K
     adjoin_eq_top_of_eq_restrictScalars hFE hE
   have hcomp : ((algebraMap E (AlgebraicClosure K)).comp (algebraMap 𝒪[E] E)).comp
       (algebraMap 𝒪[F] 𝒪[E]) = (algebraMap F (AlgebraicClosure K)).comp (algebraMap 𝒪[F] F) :=
-    RingHom.ext fun r ↦ congrArg (algebraMap E (AlgebraicClosure K)) (coe_algebraMap_integerRing r)
+    RingHom.ext fun _ ↦ rfl
   have hinj : Function.Injective ((algebraMap E (AlgebraicClosure K)).comp (algebraMap 𝒪[E] E)) :=
     (algebraMap E (AlgebraicClosure K)).injective.comp Subtype.val_injective
   have hroot : ((I.specialisation ϖ f).map (algebraMap 𝒪[F] 𝒪[E])).IsRoot ⟨⟨α, hαE⟩, hmem⟩ := by
@@ -146,7 +146,7 @@ lemma IsAdmissible.family_nonempty (hp : ringChar 𝓀[K] = p) (he₀ : addVal �
   have hfact : Fact p.Prime := ⟨hp ▸ CharP.prime_ringChar _⟩
   have hf₀ : I.f ≠ 0 := I.f_pos.ne'
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension hf₀
+    isUnramified_unramifiedExtension
   have he : addVal 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]
       (p : 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]) = e₀ := by
     rw [← map_natCast (algebraMap 𝒪[K] 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]),

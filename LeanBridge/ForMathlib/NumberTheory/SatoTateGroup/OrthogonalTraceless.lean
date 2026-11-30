@@ -184,7 +184,7 @@ lemma tensorRep_mulVec_mem_traceless {A : Matrix I I ℂ} (hA : Aᵀ * A = 1) (h
   refine fun p q hpq a ↦ ?_
   have h₁ (x y : I) : ∑ c, A c x * A c y = if x = y then 1 else 0 := by
     have h₂ : (Aᵀ * A) x y = ∑ c, A c x * A c y := Matrix.mul_apply
-    rw [← h₂, hA, one_apply]
+    rw [← h₂, hA, Matrix.one_apply]
   let y : ({r : P // r ≠ p ∧ r ≠ q} → I) → ℂ :=
     fun b' ↦ ∏ r : {r : P // r ≠ p ∧ r ≠ q}, A (a r.1) (b' r)
   have h₂ (b : P → I) : ∑ c, ∏ r, A (update (update a p c) q c r) (b r) = cupMap p q y b := by

@@ -155,11 +155,11 @@ private noncomputable def piPowerBasis :
     PowerBasis (v₀.adicCompletion F)
       ((w : {w : HeightOneSpectrum (𝓞 K) // w.asIdeal.LiesOver v₀.asIdeal}) →
         w.1.adicCompletion K) :=
-  (tensorPowerBasis v₀ pb).map (TauCeti.semilocalEquiv K v₀)
+  (tensorPowerBasis v₀ pb).map (v₀.adicCompletionSemilocalEquiv F (𝓞 K) K)
 
 private lemma piPowerBasis_gen :
     (piPowerBasis v₀ pb).gen w₀ = algebraMap K (w₀.1.adicCompletion K) pb.gen := by
-  simp only [piPowerBasis, PowerBasis.map_gen, tensorPowerBasis, TauCeti.semilocalEquiv_tmul,
+  simp only [piPowerBasis, PowerBasis.map_gen, tensorPowerBasis, adicCompletionSemilocalEquiv_tmul,
     map_one, one_mul]
 
 private lemma minpoly_dvd_map (x : K) :

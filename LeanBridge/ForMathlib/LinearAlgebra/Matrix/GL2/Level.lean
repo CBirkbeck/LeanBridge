@@ -97,8 +97,8 @@ lemma exists_toZModPow_eq_imp_mem {x : ℤ_[ℓ]} {V : Set ℤ_[ℓ]} (hV : V �
   refine ⟨e, fun y hy ↦ hball ?_⟩
   have hmem : y - x ∈ Ideal.span {(ℓ : ℤ_[ℓ]) ^ e} := by
     rw [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, hy, sub_self]
-  have hle : ‖y - x‖ ≤ (ℓ : ℝ) ^ (-(e : ℤ)) := (PadicInt.norm_le_pow_iff_mem_span_pow _ e).mpr hmem
-  rw [zpow_neg, zpow_natCast, ← inv_pow] at hle
+  have hle : ‖y - x‖ ≤ (ℓ : ℝ)⁻¹ ^ e := by
+    simpa using (PadicInt.norm_le_pow_iff_mem_span_pow _ e).mpr hmem
   rw [Metric.mem_ball, dist_eq_norm]
   exact lt_of_le_of_lt hle he
 

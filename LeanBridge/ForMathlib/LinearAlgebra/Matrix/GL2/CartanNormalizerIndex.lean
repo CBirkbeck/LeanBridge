@@ -330,7 +330,8 @@ lemma isNonsplitCartanNormalizer_iff_exists_relIndex_eq_two : IsNonsplitCartanNo
 lemma exists_map_conj_eq_of_natCard_eq_two {K K' : Subgroup (GL (Fin 2) (ZMod 2))}
     (hK : Nat.card K = 2) (hK' : Nat.card K' = 2) :
     ∃ g : GL (Fin 2) (ZMod 2), K.map (MulAut.conj g).toMonoidHom = K' := by
-  have hG : Nat.card (GL (Fin 2) (ZMod 2)) = 6 := natCard_GL_fin_two_of_card_eq_two (ZMod.card 2)
+  have hG : Nat.card (GL (Fin 2) (ZMod 2)) = 6 :=
+    natCard_GL_fin_two_of_card_eq_two (Nat.card_zmod 2)
   have hindex (L : Subgroup (GL (Fin 2) (ZMod 2))) (hL : Nat.card L = 2) : ¬2 ∣ L.index := by
     have h : Nat.card L * L.index = Nat.card (GL (Fin 2) (ZMod 2)) := L.card_mul_index
     rw [hL, hG] at h
@@ -377,7 +378,8 @@ lemma IsNonsplitCartanNormalizer.eq_top (hH : IsNonsplitCartanNormalizer H) (hp 
   subst hp
   rcases hH with ⟨C, hC, h⟩
   rw [ite_eq_left rfl] at h
-  have hG : Nat.card (GL (Fin 2) (ZMod 2)) = 6 := natCard_GL_fin_two_of_card_eq_two (ZMod.card 2)
+  have hG : Nat.card (GL (Fin 2) (ZMod 2)) = 6 :=
+    natCard_GL_fin_two_of_card_eq_two (Nat.card_zmod 2)
   have hCH : 2 * Nat.card C = Nat.card H := by
     have h' : C.relIndex H * Nat.card (C ⊓ H : Subgroup (GL (Fin 2) (ZMod 2))) = Nat.card H :=
       C.relIndex_mul_card H

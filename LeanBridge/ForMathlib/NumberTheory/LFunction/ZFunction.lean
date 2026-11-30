@@ -89,8 +89,7 @@ lemma eqOn_completed {U : Set ℂ} (hU : IsOpen U) (hUc : Convex ℝ U) (hU₀ :
       (L.differentiableAt_completingFactor (hU₀ hs)).mul ?_) hU
     exact L.differentiableOn_toFun.differentiableAt <| isOpen_compl_singleton.mem_nhds
       fun h ↦ hU₁ (h ▸ hs)
-  · filter_upwards [(continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds
-      (mem_Ioi.mpr hz₁ : z ∈ re ⁻¹' Ioi 1)] with s hs
+  · filter_upwards [(continuous_re.isOpen_preimage (Ioi 1) isOpen_Ioi).mem_nhds hz₁] with s hs
     exact L.completed_eq hs
 
 /-- The completion of an analytic L-function is `Λ(s) = γ(s) L(s)` for `re s > 0`, `s ≠ 1`, where
@@ -101,13 +100,13 @@ lemma completed_eq_of_re_pos (hs : 0 < s.re) (hs₁ : s ≠ 1) :
   · exact L.completed_eq h
   rcases lt_or_ge (s.re - 1) s.im with h' | h'
   · refine L.eqOn_completed (U := {z | 0 < z.re} ∩ {z | -1 < z.im - z.re})
-      ((continuous_re.isOpen_preimage _ isOpen_Ioi).inter <|
+      ((isOpen_lt continuous_const continuous_re).inter <|
         isOpen_lt continuous_const (continuous_im.sub continuous_re))
       ((convex_halfSpace_re_gt (r := 0)).inter <|
         convex_halfSpace_gt (.mk (fun x y ↦ by simp; ring1) fun c x ↦ by simp; ring1) _)
       (fun z hz ↦ hz.1) (by simp) (z := 2 + 2 * I) (by norm_num) (by norm_num) ⟨hs, by grind⟩
   · refine L.eqOn_completed (U := {z | 0 < z.re} ∩ {z | z.im + z.re < 1})
-      ((continuous_re.isOpen_preimage _ isOpen_Ioi).inter <|
+      ((isOpen_lt continuous_const continuous_re).inter <|
         isOpen_lt (continuous_im.add continuous_re) continuous_const)
       ((convex_halfSpace_re_gt (r := 0)).inter <|
         convex_halfSpace_lt (.mk (fun x y ↦ by simp; ring1) fun c x ↦ by simp; ring1) _)
@@ -162,15 +161,17 @@ lemma norm_zFunctionAux : ‖L.zFunctionAux t‖ = ‖L.toFun (centralPoint + t 
 lemma continuous_zFunctionAux : Continuous L.zFunctionAux := by
   have hs : Continuous fun t : ℝ ↦ centralPoint + t * I := by
     fun_prop
-  refine (continuous_const.mul ?_).div (continuous_ofReal.comp <| continuous_norm.comp ?_)
-    fun t ↦ ofReal_ne_zero.mpr <| norm_ne_zero_iff.mpr <| L.completingFactor_ne_zero <| by simp
-  · refine continuous_iff_continuousAt.mpr fun t ↦ ContinuousAt.comp (g := L.completed) ?_
+  have hΛ : Continuous fun t : ℝ ↦ L.completed (centralPoint + t * I) := by
+    refine continuous_iff_continuousAt.mpr fun t ↦ ContinuousAt.comp (g := L.completed) ?_
       hs.continuousAt
     exact (L.differentiableOn_completed.differentiableAt <|
       (toFinite {0, 1}).isClosed.isOpen_compl.mem_nhds <| by
         simp [centralPoint_add_mul_I_ne_zero, centralPoint_add_mul_I_ne_one]).continuousAt
-  · exact continuous_iff_continuousAt.mpr fun t ↦ ContinuousAt.comp (g := L.completingFactor)
+  have hγ : Continuous fun t : ℝ ↦ L.completingFactor (centralPoint + t * I) :=
+    continuous_iff_continuousAt.mpr fun t ↦ ContinuousAt.comp (g := L.completingFactor)
       (L.differentiableAt_completingFactor <| by simp).continuousAt hs.continuousAt
+  exact (continuous_const.mul hΛ).div (continuous_ofReal.comp <| continuous_norm.comp hγ)
+    fun t ↦ ofReal_ne_zero.mpr <| norm_ne_zero_iff.mpr <| L.completingFactor_ne_zero <| by simp
 
 open scoped Classical in
 /-- The sign `±1` that makes the Z-function positive for small `t > 0`: `1` when

@@ -161,7 +161,7 @@ lemma besselK_sub_besselK (hx : 0 < x) :
   have h : ∫ t in Ioi 0, (ν * besselKIntegrand ν x t -
       (x / 2 : ℂ) * (besselKIntegrand (ν + 1) x t - besselKIntegrand (ν - 1) x t)) = 0 := by
     simpa only [mul_one, mul_zero, add_zero, sub_zero] using
-      integral_Ioi_deriv_mul_eq_sub (u := besselKPrimitive ν x) (v := fun _ ↦ (1 : ℂ))
+      integral_Ioi_deriv_mul_eq_sub (u := besselKPrimitive ν x) (v := fun _ ↦ (1 : ℂ)) (a := 0)
         (v' := fun _ ↦ 0) (a' := 0) (b' := 0) (fun t ht ↦ hasDerivAt_besselKPrimitive ν ht)
         (fun t _ ↦ hasDerivAt_const t 1) (by simpa [Pi.mul_def, Pi.add_def] using hu')
         (by simpa [Pi.mul_def] using tendsto_besselKPrimitive_zero ν hx)

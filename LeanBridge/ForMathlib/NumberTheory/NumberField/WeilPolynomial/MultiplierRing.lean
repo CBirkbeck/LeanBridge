@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.Lattice.Full
 import Mathlib.Tactic.LinearCombination
 import LeanBridge.ForMathlib.Algebra.Algebra.NatCast
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquivalence
@@ -7,7 +7,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquival
 # Weakly equivalent fractional ideals have the same multiplier ring
 
 Let `R` be an order in an étale `ℚ`-algebra `K`, a subring whose additive group is finitely
-generated and spans `K` over `ℚ` (`Submodule.IsLattice`). The multiplier ring of a fractional
+generated and spans `K` over `ℚ` (`Submodule.IsFullLattice`). The multiplier ring of a fractional
 `R`-ideal `I` is `(I : I) = {x ∈ K | xI ⊆ I}`. If `I` and `J` are weakly equivalent, their
 localisations `I_𝔭` and `J_𝔭` being isomorphic `R_𝔭`-modules at every maximal ideal `𝔭`
 (`FractionalIdeal.WeaklyEquivalent`), then `(I : I) = (J : J)` (LMFDB `av.weak_equivalence_class`).
@@ -104,7 +104,7 @@ lemma exists_mem_primeCompl_mul_mem {𝔭 : Ideal R} [𝔭.IsPrime]
   rw [h5]
   simpa [Subalgebra.smul_def] using (J : Submodule R K).smul_mem (v : R) j.2
 
-variable [Algebra ℚ K] [(Subalgebra.toSubmodule R).IsLattice ℚ]
+variable [Algebra ℚ K] [(Subalgebra.toSubmodule R).IsFullLattice ℚ]
 
 lemma WeaklyEquivalent.div_self_le (h : I.WeaklyEquivalent J) :
     (I : Submodule R K) / I ≤ (J : Submodule R K) / J := by
@@ -112,7 +112,7 @@ lemma WeaklyEquivalent.div_self_le (h : I.WeaklyEquivalent J) :
   rw [mem_div_iff_forall_mul_mem] at hx ⊢
   intro y hy
   rcases R.exists_natCast_mul_mem_of_span_eq_top
-    (IsLattice.span_eq_top (M := Subalgebra.toSubmodule R)) x with ⟨n, hn, hnx⟩
+    (IsFullLattice.span_eq_top (M := Subalgebra.toSubmodule R)) x with ⟨n, hn, hnx⟩
   by_contra hxy
   have htop : (J : Submodule R K).colon {x * y} ≠ ⊤ := fun htop ↦ hxy <| by
     simpa using mem_colon_singleton.mp ((Ideal.eq_top_iff_one _).mp htop)

@@ -535,7 +535,7 @@ lemma exists_root_of_pow_dvd (hst : IsMongeStage g π) (hP : I.IsRamificationPol
     rw [hπ.maximalIdeal_eq, Ideal.mem_span_singleton]
     have h₁ : π ^ N * H.coeff 0 = E.coeff 0 := by
       have h₂ : (mongeShift q π m₀).coeff 0 = (C (π ^ N) * H).coeff 0 :=
-        congrArg (fun P ↦ coeff P 0) hH
+        congrArg (fun P : 𝒪[L][X] ↦ P.coeff 0) hH
       simp only [coeff_C_mul, hshift, coeff_add, coeff_mongeShift_zero h, zero_add] at h₂
       exact h₂.symm
     have h₂ : π ^ (N + 1) ∣ E.coeff 0 :=
@@ -546,16 +546,16 @@ lemma exists_root_of_pow_dvd (hst : IsMongeStage g π) (hP : I.IsRamificationPol
     rcases hE' 1 with ⟨t, ht⟩
     have h₁ : H.coeff 1 = c + π * t := by
       have h₂ : (mongeShift q π m₀).coeff 1 = (C (π ^ N) * H).coeff 1 :=
-        congrArg (fun P ↦ coeff P 1) hH
+        congrArg (fun P : 𝒪[L][X] ↦ P.coeff 1) hH
       simp only [coeff_C_mul, hshift, coeff_add, hcoeff, ht] at h₂
       refine mul_left_cancel₀ hpN ?_
       rw [← h₂, pow_succ]
       ring1
     exact h₁ ▸ isUnit_add_mul hπ hc t
-  rcases HenselianLocalRing.exists_isRoot_sub_mem_maximalIdeal H
+  rcases exists_isRoot_sub_mem (J := maximalIdeal 𝒪[L]) H
     (by rwa [← coeff_zero_eq_eval_zero]) (by
       rw [← coeff_zero_eq_eval_zero, coeff_derivative]
-      simpa using hH₁) with ⟨Y₀, hY₀, -⟩
+      simpa using hH₁.map (Ideal.Quotient.mk (maximalIdeal 𝒪[L]))) with ⟨Y₀, hY₀, -⟩
   refine ⟨Y₀, ?_⟩
   rw [← eval_mongeShift, hH, eval_mul, hY₀.eq_zero, mul_zero]
 

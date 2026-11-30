@@ -2,7 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParabolicDecom
 import Mathlib.Algebra.Group.Nat.Range
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import TauCeti.LinearAlgebra.Matrix.Divisibility
-import TauCeti.LinearAlgebra.Matrix.SmithNormalForm
+import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
 
 /-!
 # The rank-one count behind the Weyl invariance of the Satake map
@@ -266,7 +266,7 @@ lemma hnfData_hnfMat (ht : t.2.2 < p ^ t.2.1) : hnfData p (hnfMat p t) = t := by
   have hj : ((t.2.2 : ℤ) % ((p ^ t.2.1 : ℕ) : ℤ)) = t.2.2 :=
     Int.emod_eq_of_lt (Nat.cast_nonneg _) (by exact_mod_cast ht)
   simp only [upperData, hnfMat, of_apply, cons_val', cons_val_zero, cons_val_one, Int.natAbs_pow,
-    Int.natAbs_natCast, padicValNat.prime_pow]
+    Int.natAbs_natCast, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   rw [Int.sign_eq_one_of_pos (pow_pos (Nat.cast_pos.mpr (Fact.out : p.Prime).pos) _), one_mul, hj,
     Int.toNat_natCast]
 
@@ -312,9 +312,9 @@ lemma exists_mul_eq_hnfMat_of_upper {e₁ e₂ : ℕ} (hN : N 1 0 = 0) (h₁ : (
       ((N 1 1).natAbs : ℤ) * (((N 0 0).sign * N 0 1) / ((N 1 1).natAbs : ℤ)) := by
     rw [Int.toNat_of_nonneg (Int.emod_nonneg _ hd), Int.emod_def]
   have hA : (p : ℤ) ^ padicValNat p (N 0 0).natAbs = ((N 0 0).natAbs : ℤ) := by
-    rw [h₁, padicValNat.prime_pow, Nat.cast_pow]
+    rw [h₁, Nat.padicValNat_def, Nat.multiplicity_prime_pow, Nat.cast_pow]
   have hB : (p : ℤ) ^ padicValNat p (N 1 1).natAbs = ((N 1 1).natAbs : ℤ) := by
-    rw [h₂, padicValNat.prime_pow, Nat.cast_pow]
+    rw [h₂, Nat.padicValNat_def, Nat.multiplicity_prime_pow, Nat.cast_pow]
   have hmat : hnfMat p (upperData p N) = !![((N 0 0).natAbs : ℤ), (N 0 0).sign * N 0 1 -
       ((N 1 1).natAbs : ℤ) * (((N 0 0).sign * N 0 1) / ((N 1 1).natAbs : ℤ));
         0, ((N 1 1).natAbs : ℤ)] := by
@@ -342,14 +342,14 @@ lemma hnfData_snd_snd_lt {K : ℕ} (hm : m.det.natAbs = p ^ K) :
   rcases exists_natAbs_eq_pow p hm (exists_GL_mul_apply_one_zero m).choose_spec _ rfl with
     ⟨e₁, e₂, -, h₂, -⟩
   have hd : (0 : ℤ) < (p ^ e₂ : ℕ) := Nat.cast_pos.mpr (pow_pos (Fact.out : p.Prime).pos _)
-  simp only [hnfData, upperData, h₂, padicValNat.prime_pow]
+  simp only [hnfData, upperData, h₂, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   exact (Int.toNat_lt (Int.emod_nonneg _ hd.ne')).mpr (Int.emod_lt_of_pos _ hd)
 
 lemma hnfData_fst_add {K : ℕ} (hm : m.det.natAbs = p ^ K) :
     (hnfData p m).1 + (hnfData p m).2.1 = K := by
   rcases exists_natAbs_eq_pow p hm (exists_GL_mul_apply_one_zero m).choose_spec _ rfl with
     ⟨e₁, e₂, h₁, h₂, h⟩
-  simp only [hnfData, upperData, h₁, h₂, padicValNat.prime_pow, h]
+  simp only [hnfData, upperData, h₁, h₂, Nat.padicValNat_def, Nat.multiplicity_prime_pow, h]
 
 lemma hnfContent_mul_mul {K : ℕ} (hm : m.det.natAbs = p ^ K) (V W : GL (Fin 2) ℤ) :
     hnfContent p (hnfData p ((V : Matrix (Fin 2) (Fin 2) ℤ) * m * W)) =

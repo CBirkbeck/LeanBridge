@@ -13,7 +13,7 @@ positive integer with `discrd(O)² = disc(O)` (LMFDB `shimcurve.disco`,
 these definitions meaningful.
 
 * An order has a `ℤ`-basis of four elements: it is a free `ℤ`-module of rank `4`, and a `ℤ`-basis
-  of it is a `ℚ`-basis of `B` (Mathlib's `Module.Basis.extendOfIsLattice`).
+  of it is a `ℚ`-basis of `B` (Mathlib's `Module.Basis.extendOfIsFullLattice`).
 * The reduced trace is an integer on an order: for `x ∈ O`, integral over `ℤ`, the minimal
   polynomial `X² - trd(x) X + nrd(x)` over `ℚ` (when `x ∉ ℚ`) divides a monic integer polynomial, so
   it has integer coefficients by Gauss's lemma. So `disc(O)` is an integer.
@@ -48,7 +48,7 @@ open Module Matrix Polynomial QuaternionAlgebra
 
 open LinearMap (BilinForm)
 
-open Submodule (IsLattice)
+open Submodule (IsLattice IsFullLattice)
 
 open scoped Quaternion
 
@@ -141,7 +141,7 @@ lemma exists_two_mul_re_eq_intCast {a b : ℚ} {q : ℍ[ℚ,a,b]} (hq : IsIntegr
   rw [(minpoly.monic hint).leadingCoeff, C_1, mul_one, hmin] at hg
   refine ⟨-g.coeff 1, ?_⟩
   have h : (g.coeff 1 : ℚ) = -(2 * q.re) := by
-    simpa using congrArg (coeff · 1) hg
+    simpa using congrArg (·.coeff 1) hg
   rw [Int.cast_neg, h, neg_neg]
 
 end QuaternionAlgebra
@@ -172,15 +172,17 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] {O : Subalgebra ℤ B}
 `shimcurve.disco`): it is a free `ℤ`-module of rank `4`. -/
 lemma nonempty_basis_of_isQuaternionOrder (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     Nonempty (Basis (Fin 4) ℤ O) := by
-  have : IsLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  have : Module.Free ℤ (toSubmodule O) := IsLattice.free ℚ (toSubmodule O)
+  have : Module.Finite ℤ (toSubmodule O) := IsLattice.finite ℚ (toSubmodule O)
   have hr : finrank ℤ (toSubmodule O) = 4 := by
-    rw [← h4, finrank, finrank, IsLattice.rank' ℚ (toSubmodule O)]
+    rw [← h4, finrank, finrank, IsFullLattice.rank_eq ℚ (toSubmodule O)]
   exact ⟨(Module.finBasisOfFinrankEq ℤ (toSubmodule O) hr).map O.toSubmoduleEquiv⟩
 
 lemma exists_basis_coe_eq (hO : O.IsQuaternionOrder) (x : Basis (Fin 4) ℤ O) :
     ∃ c : Basis (Fin 4) ℚ B, ∀ k, c k = x k := by
-  have : IsLattice ℚ (toSubmodule O) := hO
-  exact ⟨_, (x.map O.toSubmoduleEquiv.symm).extendOfIsLattice_apply ℚ⟩
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  exact ⟨_, (x.map O.toSubmoduleEquiv.symm).extendOfIsFullLattice_apply ℚ⟩
 
 lemma repr_coe_eq_intCast {x : Basis (Fin 4) ℤ O} {c : Basis (Fin 4) ℚ B} (hc : ∀ k, c k = x k)
     (v : O) (k : Fin 4) : c.repr v k = x.repr v k :=

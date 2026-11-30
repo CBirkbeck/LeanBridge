@@ -48,10 +48,6 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 
 open Subgroup (connectedComponentOfOne)
 
-lemma Unitary.continuous_toUnits {R : Type*} [Monoid R] [StarMul R] [TopologicalSpace R]
-    [ContinuousStar R] : Continuous (toUnits : unitary R → Rˣ) :=
-  Units.continuous_iff.mpr ⟨continuous_subtype_val, continuous_subtype_val.star⟩
-
 namespace SatoTateGroup
 
 variable (G : SatoTateGroup)

@@ -259,11 +259,11 @@ lemma hasDerivAt_mul_apply (g : SL(2, ℂ)) : HasDerivAt
         (g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * M 0 j +
           g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * M 1 j) := by
     funext t
-    simp only [SpecialLinearGroup.coe_mul, mul_apply, Fin.sum_univ_two]
+    simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
     ring1
   rw [e]
   refine (((h 0 0).add (h 0 1)).add ((h 1 0).add (h 1 1))).congr_deriv ?_
-  simp only [mul_apply, Fin.sum_univ_two]
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
   ring1
 
 lemma lieDerivOne_mul_apply :
@@ -775,8 +775,11 @@ lemma contDiff_fYr_comp {γ : ℝ × ℝ → SL(2, ℂ)}
   have hN (st : ℝ × ℝ) : normSq ((γ st : Matrix (Fin 2) (Fin 2) ℂ) 1 0) +
       normSq ((γ st : Matrix (Fin 2) (Fin 2) ℂ) 1 1) ≠ 0 :=
     (inv_pos.mp (fYr_pos (γ st))).ne'
+  have h : ContDiff ℝ 2 fun st ↦ normSq ((γ st : Matrix (Fin 2) (Fin 2) ℂ) 1 0) +
+      normSq ((γ st : Matrix (Fin 2) (Fin 2) ℂ) 1 1) := by
+    fun_prop
   simp only [fYr]
-  exact ContDiff.inv (by fun_prop) hN
+  exact h.inv hN
 
 lemma isLieSmooth_comp_fYr (hρ : ContDiffOn ℝ 2 ρ (Set.Ioi 0)) : IsLieSmooth (ρ ∘ fYr) :=
   isLieSmooth_of_contDiff fun γ hγ ↦ hρ.comp_contDiff (contDiff_fYr_comp hγ) fun st ↦ fYr_pos (γ st)
@@ -1209,7 +1212,7 @@ lemma sum_choose_mul_symPowMatrix (A : Matrix (Fin 2) (Fin 2) ℂ) (j : Fin (k +
         (A 0 0 * w₁ + A 1 0 * w₂) ^ (k - l : ℕ) * (A 0 1 * w₁ + A 1 1 * w₂) ^ (l : ℕ) else 0) =
           0 := by
     simpa only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero]
-      using congrArg (Polynomial.coeff · (k - j : ℕ)) hp
+      using congrArg (·.coeff (k - j : ℕ)) hp
   rw [Finset.sum_eq_single j (fun l _ hl ↦ ite_eq_right fun e ↦ hl (Fin.ext (by omega)))
     (by simp), ite_eq_left rfl] at hc
   exact sub_eq_zero.mp hc
@@ -1228,7 +1231,7 @@ lemma eq_zero_of_sum_choose_mul {v : Fin (k + 1) → ℂ}
   funext j
   have hc : (∑ l : Fin (k + 1), if (j : ℕ) = l then (k.choose l : ℂ) * v l else 0) = 0 := by
     simpa only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero]
-      using congrArg (Polynomial.coeff · (j : ℕ)) hp
+      using congrArg (·.coeff (j : ℕ)) hp
   rw [Finset.sum_eq_single j (fun l _ hl ↦ ite_eq_right fun e ↦ hl (Fin.ext e.symm)) (by simp),
     ite_eq_left rfl] at hc
   have hj : (k.choose j : ℂ) ≠ 0 :=
@@ -1451,7 +1454,8 @@ lemma casimirTwo_bianchiLift_bianchiWhittakerFunction (hμ : μ ≠ 0) :
       (L ∘ casimirOne (bianchiLift k (bianchiWhittakerFunction μ k) ∘ conjSL)) (conjSL g) :=
     congrFun (casimirOne_clm_comp L
       (isLieSmooth_bianchiLift_bianchiWhittakerFunction μ k).comp_conjSL) (conjSL g)
-  rw [h₁, casimirOne_whittakerGen w₂ (-w₁) (conj μ) k _ ((map_ne_zero _).mpr hμ)
+  rw [h₁, casimirOne_whittakerGen w₂ (-w₁) (conj μ) k
+    (fun j ↦ whittakerCoeff μ k (k - j) * (-1) ^ j) ((map_ne_zero _).mpr hμ)
     (whittakerCoeff_reflect μ k _ (whittakerCoeff_succ μ k hμ)), Pi.smul_apply, ← h₁,
     casimirOne_comp_conjSL] at h₂
   simp only [Function.comp_apply, conjSL_conjSL, hL] at h₂

@@ -2,7 +2,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.LinearAlgebra.SymplecticGroup
 import Mathlib.RingTheory.Polynomial.Vieta
-import TauCeti.Geometry.Lie.Subgroup.Unitary
+import TauCeti.Geometry.Lie.Subgroup.Unitary.Basic
 import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Topology.Algebra.UnitaryGroup
 
@@ -66,8 +66,8 @@ lemma reindex_J_eq_satoTateForm (g : ℕ) :
     simp only [reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_castAdd,
       finSumFinEquiv_symm_apply_natAdd, J, fromBlocks_apply₁₁, fromBlocks_apply₁₂,
       fromBlocks_apply₂₁, fromBlocks_apply₂₂] <;>
-    simp only [satoTateForm, h, of_apply, neg_apply, one_apply, Fin.val_castAdd, Fin.val_natAdd,
-      Fin.ext_iff] <;>
+    simp only [satoTateForm, h, of_apply, Matrix.neg_apply, Matrix.one_apply, Fin.val_castAdd,
+      Fin.val_natAdd, Fin.ext_iff] <;>
     split_ifs <;> first | omega | simp
 
 end Matrix

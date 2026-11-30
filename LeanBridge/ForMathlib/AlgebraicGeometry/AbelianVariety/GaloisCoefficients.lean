@@ -147,7 +147,7 @@ lemma PointCoeff.isOpen_stabilizer :
     rw [hU.range_fromSpec]
     rintro - ⟨y, rfl⟩
     rwa [Subsingleton.elim y (IsLocalRing.closedPoint (SeparableClosure L))]
-  rcases exists_spec_map_comp_eq_of_range_subset (R := K) hU.fromSpec p hrange with ⟨φ, hφ⟩
+  rcases existsUnique_spec_map_comp_eq_of_range_subset (R := K) hU.fromSpec p hrange with ⟨φ, hφ, -⟩
   have hft : Algebra.FiniteType K Γ(A.toScheme, U) :=
     (HasRingHomProperty.appLE @LocallyOfFiniteType A.toOver.hom inferInstance
       ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ le_top).comp <| .of_surjective _

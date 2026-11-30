@@ -39,7 +39,7 @@ namespace Submonoid
 lemma coe_closure_range_eq_range_listProd {ι M : Type*} [Monoid M] (g : ι → M) :
     (closure (Set.range g) : Set M) = Set.range fun l : List ι ↦ (l.map g).prod := by
   rw [← FreeMonoid.mrange_lift, MonoidHom.coe_mrange,
-    ← FreeMonoid.toList.symm.surjective.range_comp]
+    ← FreeMonoid.toListEquiv.symm.surjective.range_comp]
   exact congrArg Set.range <| funext fun l ↦ FreeMonoid.lift_apply g _
 
 end Submonoid

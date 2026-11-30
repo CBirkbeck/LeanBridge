@@ -121,12 +121,12 @@ lemma relfinrank_fixedField_lowerRamificationGroup_one :
     (unramifiedExtension K L (inertiaDegree K L)).relfinrank
       (fixedField (lowerRamificationGroup K L 1)) = tameDegree K L := by
   refine Nat.eq_of_mul_eq_mul_right (pow_pos (CharP.prime_ringChar 𝓀[K]).pos
-    ((ramificationIndex K L).factorization (ringChar 𝓀[K]))) ?_
+    (wildRamificationExponent K L)) ?_
   rw [← natCard_lowerRamificationGroup_one, ← finrank_fixedField_eq_card,
     relfinrank_mul_finrank_top ((fixedField_lowerRamificationGroup_zero K L).symm.le.trans
       (fixedField_antitone (lowerRamificationGroup_antitone K L zero_le_one))),
-    finrank_fixedField_eq_card, natCard_lowerRamificationGroup_one, mul_comm,
-    ordProj_mul_tameDegree]
+    finrank_fixedField_eq_card, natCard_lowerRamificationGroup_one, wildRamificationExponent_def,
+    mul_comm, ordProj_mul_tameDegree]
 
 variable (E : Type*) [Field E] [Algebra K E] [FiniteDimensional K E] [Algebra.IsSeparable K E]
 

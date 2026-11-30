@@ -18,8 +18,8 @@ the definition.
 
 The automorphism `x ↦ ζx` of the rational function field `K(x)` has order three and fixed field
 `K(x³)`: the fixed field contains `x³`, and both have degree three under `K(x)` (Tau Ceti's
-`IntermediateField.finrank_fixedField_eq_natCard` and Mathlib's `RatFunc.finrank_eq_max_natDegree`),
-while `K(x³) ≅ K(x)` since `x³` is transcendental. Through Tau Ceti's anti-equivalence between
+`Subgroup.finrank_fixedField_eq_card` and Mathlib's `RatFunc.finrank_eq_max_natDegree`), while
+`K(x³) ≅ K(x)` since `x³` is transcendental. Through Tau Ceti's anti-equivalence between
 regular proper curves and function fields, `x ↦ ζx` comes from an automorphism `σ` of `ℙ¹_K`, and
 the quotient of `ℙ¹_K` by `⟨σ⟩`, the regular proper curve with function field
 `K(x)^⟨σ⟩ = K(x³)` (`TauCeti.AlgebraicGeometry.RegularProperCurveCat.quotient`), is a quotient curve
@@ -120,9 +120,6 @@ lemma orderOf_smulXAlgEquiv : orderOf (smulXAlgEquiv (hζ.ne_zero three_ne_zero)
 lemma fixedField_zpowers_smulXAlgEquiv : fixedField
     (Subgroup.zpowers (smulXAlgEquiv (hζ.ne_zero three_ne_zero))) =
       adjoin K {(X : RatFunc K) ^ 3} := by
-  have hfin : Finite (Subgroup.zpowers (smulXAlgEquiv (hζ.ne_zero three_ne_zero))) :=
-    Nat.finite_of_card_ne_zero <|
-      ne_of_eq_of_ne ((Nat.card_zpowers _).trans (orderOf_smulXAlgEquiv hζ)) three_ne_zero
   have hX : (X : RatFunc K) ^ 3 ∈ fixedField
       (Subgroup.zpowers (smulXAlgEquiv (hζ.ne_zero three_ne_zero))) := by
     rw [mem_fixedField_zpowers_iff, map_pow, smulXAlgEquiv_X, mul_pow, ← map_pow, hζ.pow_eq_one,
@@ -135,7 +132,7 @@ lemma fixedField_zpowers_smulXAlgEquiv : fixedField
     rfl
   have h₂ : Module.finrank (fixedField (Subgroup.zpowers
       (smulXAlgEquiv (hζ.ne_zero three_ne_zero)))) (RatFunc K) = 3 := by
-    rw [finrank_fixedField_eq_natCard, Nat.card_zpowers, orderOf_smulXAlgEquiv hζ]
+    rw [Subgroup.finrank_fixedField_eq_card, Nat.card_zpowers, orderOf_smulXAlgEquiv hζ]
   have : FiniteDimensional (adjoin K {(X : RatFunc K) ^ 3}) (RatFunc K) :=
     Module.finite_of_finrank_pos (lt_of_lt_of_eq three_pos h₁.symm)
   exact (eq_of_le_of_finrank_eq' (adjoin_simple_le_iff.mpr hX) (h₁.trans h₂.symm)).symm

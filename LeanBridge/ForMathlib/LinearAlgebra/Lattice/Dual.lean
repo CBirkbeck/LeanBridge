@@ -105,7 +105,7 @@ positive rescaling of `B` for which `L^#` is a primitive integral lattice
 noncomputable def rescaledDual : IntegralLattice V where
   carrier := L.dualCarrier
   form := (L.dualScale : ℚ) • L.form
-  isLattice := inferInstance
+  isFullLattice := inferInstance
   isSymm := L.isSymm.smul _
   le_dual x hx := (BilinForm.mem_dualSubmodule _).mpr fun y hy ↦ by
     rw [LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]

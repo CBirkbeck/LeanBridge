@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImage
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.AdelicPreimage
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Card
 
 /-!
 # The modular curve `X_{S₄}(ℓ)`

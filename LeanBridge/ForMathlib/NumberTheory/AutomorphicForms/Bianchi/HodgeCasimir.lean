@@ -257,7 +257,7 @@ lemma not_isBianchiHarmonic_nonClosedHarmonicFunction :
 
 private lemma eventuallyEq_weightTwoOneForm {q : ℂ × ℝ} (hq : 0 < q.2) :
     (weightTwoOneForm · nonClosedHarmonicFunction) =ᶠ[nhds q] fun r ↦ ![(r.1.im : ℂ), 0, 0] := by
-  filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hq] with r hr
+  filter_upwards [(continuous_snd.tendsto _).eventually_const_lt hq] with r hr
   have hy : (r.2 : ℂ) ≠ 0 := ofReal_ne_zero.mpr hr.ne'
   ext i
   fin_cases i

@@ -101,7 +101,7 @@ lemma subsingleton_squareClassGroup_of_ringChar_eq_two {F : Type*} [Field F] [Fi
     (hF : ringChar F = 2) : Subsingleton (SquareClassGroup F) := by
   have h0 (x : SquareClassGroup F) : x = 0 := by
     rw [← squareClass_toMul_out x, squareClass_eq_zero_iff]
-    exact isSquare_units_val_iff.mp (FiniteField.isSquare_of_char_two hF _)
+    exact Units.isSquare_coe_iff.mp (FiniteField.isSquare_of_char_two hF _)
   exact ⟨fun x y ↦ (h0 x).trans (h0 y).symm⟩
 
 end TauCeti

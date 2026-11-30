@@ -137,7 +137,7 @@ lemma conj_coeff_eq_inv_mul {p : ℕ} (hp : p.Prime) (hpN : p.Coprime N) :
     conj ((qExpansion 1 f.toCuspForm).coeff p) =
       (f.χ (ZMod.unitOfCoprime p hpN) : ℂ)⁻¹ * (qExpansion 1 f.toCuspForm).coeff p := by
   have h : (qExpansion 1 f.toCuspForm).coeff p = f.eigenvalue ⟨p, hp.pos⟩ hpN :=
-    f.qExpansion_coeff_eq_eigenvalue f.isNorm ⟨p, hp.pos⟩ hpN
+    f.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN
   rw [eq_inv_mul_iff_mul_eq₀ (Units.ne_zero _), h]
   exact (f.toEigenformAwayFromLevel.eigenvalue_eq_mul_conj hp hpN).symm
 

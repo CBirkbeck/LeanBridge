@@ -220,7 +220,8 @@ lemma coeff_X_pow_mul_comp_residualPolynomial_eq_zero (hKL : IsTotallyRamified K
       have hs : coeffVal ρ (ringChar 𝓀[K] ^ padicValNat (ringChar 𝓀[K]) r) ≤ coeffVal ρ r :=
         coeffVal_pow_padicValNat_le hKL hα hr₀ hρr
       have hsr : ringChar 𝓀[K] ^ padicValNat (ringChar 𝓀[K]) r < r :=
-        (Nat.le_of_dvd (Nat.pos_of_ne_zero hr₀) pow_padicValNat_dvd).lt_of_ne fun h ↦ hr _ h.symm
+        (Nat.le_of_dvd (Nat.pos_of_ne_zero hr₀)
+          (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le)).lt_of_ne fun h ↦ hr _ h.symm
       have hline : (coeffVal ρ kl.1 : ℚ) -
           sl * (((ringChar 𝓀[K] ^ padicValNat (ringChar 𝓀[K]) r : ℕ) : ℚ) - kl.1) ≤
             coeffVal ρ (ringChar 𝓀[K] ^ padicValNat (ringChar 𝓀[K]) r) :=

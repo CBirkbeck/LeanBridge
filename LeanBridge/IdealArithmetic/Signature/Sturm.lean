@@ -650,7 +650,7 @@ lemma no_consecutive_zero1 [IsStrictOrderedRing R] (P : List R[X]) (p q : R[X])
   have hin : ∀ j, ∀ hj : i + j < P.length , P[i + j].eval a = 0 := by
     intro j hj
     induction j using Nat.strong_induction_on with
-    | h j hjin =>
+    | ind j hjin =>
       match j with
       | 0 => exact heval2
       | 1 => exact heval1
@@ -1051,7 +1051,7 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
   rw [signChanges_eq_signChanges' _ hzL2 , signChanges_eq_signChanges' _ hzL1]
   revert L₁ L₂
   induction n using Nat.strong_induction_on with
-  | h n hn =>
+  | ind n hn =>
     by_cases hnz : n < 1
     · simp at hnz
       intro L₁ L₂ hzL1 hzL2 hlenn hlen hlast hi
@@ -1544,7 +1544,7 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
     exact zero_not_member hs this
   revert a b
   induction n using Nat.case_strong_induction_on with
-  | hz =>
+  | zero =>
     intro a b hab ha hb hnr
     rw [Finset.card_eq_zero] at hnr
     have aux : ∀ i , ∀ h : i < P.length , Finset.filter
@@ -1576,7 +1576,7 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
       rw [aux i (by omega)] at hsroot
       simp at hsroot
     · simp
-  | hi n hn =>
+  | succ n hn =>
     intro a b hab ha hb hnr
     have hsubs : ∀ (a b : F) , (Multiset.toFinset p.roots).filter (fun x => x ∈ Icc a b)
       ≤ (Multiset.toFinset (P.prod).roots).filter (fun x => x ∈ Icc a b) := by

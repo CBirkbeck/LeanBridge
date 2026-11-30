@@ -164,7 +164,7 @@ lemma isUnit_discr_nonsplitCartanAlgebraPow : IsUnit (QuadraticAlgebra.discr
       ZMod.natCast_zmod_val] using discr_nonsplitCartanA_ne_zero
 
 instance : Algebra.Etale (ZMod (p ^ e)) (NonsplitCartanAlgebraPow p e) :=
-  QuadraticAlgebra.etale_of_isUnit_discr isUnit_discr_nonsplitCartanAlgebraPow
+  QuadraticAlgebra.etale_iff_isUnit_discr.mpr isUnit_discr_nonsplitCartanAlgebraPow
 
 instance : Finite (NonsplitCartanAlgebraPow p e) :=
   Module.finite_of_finite (ZMod (p ^ e))

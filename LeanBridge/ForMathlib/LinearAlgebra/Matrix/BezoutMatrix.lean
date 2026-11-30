@@ -1,6 +1,7 @@
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import TauCeti.GroupTheory.Perm.Inversion
 
 /-!
 # The Bézout matrix of two polynomials
@@ -31,7 +32,6 @@ upper triangular Toeplitz blocks, the upper ones commute, so its determinant is 
   `(-1)^(n(n-1)/2)` times the resultant `Polynomial.resultant f g n n`.
 * `Matrix.det_fromBlocks_of_commute`: `det [[A, B], [C, D]] = det (A D - B C)` when `C` and `D`
   commute.
-* `Fin.sign_revPerm`: the reversal of `Fin n` has sign `(-1)^(n(n-1)/2)`.
 -/
 
 open Equiv Finset Polynomial
@@ -77,25 +77,6 @@ lemma det_fromBlocks_of_commute : (fromBlocks A B C D).det = (A * D - B * C).det
     ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, e, e, e, eD] at key
 
 end Matrix
-
-open Perm in
-/-- **The reversal of `Fin n` has sign `(-1)^(n(n-1)/2)`**: up to a cycle of length `n + 1`, the
-reversal of `Fin (n + 1)` is that of `Fin n` on the last `n` elements. -/
-lemma Fin.sign_revPerm (n : ℕ) : sign (revPerm : Perm (Fin n)) = (-1) ^ n.choose 2 := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    have h : finRotate (n + 1) * revPerm = decomposeFin.symm (0, revPerm) := by
-      ext x
-      cases x using Fin.cases with
-      | zero => simp
-      | succ k => simp [rev_succ]
-    have h' : sign (finRotate (n + 1) * revPerm) = sign (decomposeFin.symm (0, revPerm)) :=
-      congrArg sign h
-    rw [Perm.sign_mul, decomposeFin.symm_sign, ite_eq_left rfl, one_mul, ih, sign_finRotate,
-      Nat.succ_sub_one] at h'
-    rw [Nat.choose_succ_succ, Nat.choose_one_right, pow_add, ← h', ← mul_assoc, ← pow_add,
-      ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
 
 namespace Polynomial
 

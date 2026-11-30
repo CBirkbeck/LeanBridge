@@ -98,7 +98,7 @@ lemma frickeCompletedL_sub_eq_of_level_one (hk : 0 < k) :
     f.frickeCompletedL 1 ((k : ℂ) - s) = I ^ k * f.frickeCompletedL 1 s := by
   have h : f.frickeCompletedL 1 ((k : ℂ) - s) =
       I ^ k * (TauCeti.normalizedFrickeOperatorCusp k f).frickeCompletedL 1 s :=
-    f.frickeCompletedL_functional_equation_gamma1 hk s
+    f.frickeCompletedL_functional_equation_gamma1 s
   rwa [normalizedFrickeOperatorCusp_eq_self] at h
 
 end CuspForm

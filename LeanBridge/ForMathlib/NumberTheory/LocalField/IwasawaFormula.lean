@@ -100,8 +100,8 @@ variable [Fact p.Prime] [FinitePadicExtension K p]
 
 lemma valuation_natCast_prime_lt_one : valuation K (p : K) < 1 := by
   rcases IsDiscreteValuationRing.exists_irreducible 𝒪[K] with ⟨π, hπ⟩
-  rw [valuation_natCast_eq_pow_mul_padicValNat p hπ (Fact.out : p.Prime).ne_zero, padicValNat_self,
-    mul_one]
+  rw [valuation_natCast_eq_pow_mul_padicValNat p hπ (Fact.out : p.Prime).ne_zero,
+    Nat.padicValNat_def, Nat.multiplicity_self (Fact.out : p.Prime).one_lt, mul_one]
   exact pow_lt_one₀ zero_le (Valuation.integer.v_irreducible_lt_one hπ)
     (absoluteRamificationIndex_pos K p).ne'
 
@@ -169,6 +169,7 @@ lemma log_mul_of_mem_unitFiltration_one (hu : u ∈ unitFiltration K 1)
   have : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.char_is_prime 𝓀[K] _⟩
   let _ : FinitePadicExtension K (ringChar 𝓀[K]) :=
     finitePadicExtension K _ (natCast_ringChar_mem_maximalIdeal K)
+  rw [← Units.val_mul]
   exact tendsto_nhds_unique (tendsto_pow_sub_one_div (ringChar 𝓀[K]) (mul_mem hu hw))
     (tendsto_mul_pow_sub_one_div (ringChar 𝓀[K]) hu hw)
 

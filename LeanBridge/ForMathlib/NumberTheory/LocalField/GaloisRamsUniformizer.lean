@@ -78,7 +78,7 @@ lemma mem_ramsOfIsGalois_iff : n ∈ ramsOfIsGalois K L ↔
     rw [Subgroup.relIndex_bot_left, Nat.cast_add, Nat.cast_one] at ha
     rw [ha] at hdvd
     rcases (Nat.dvd_prime_pow hp).mp hdvd with ⟨m, -, hm⟩
-    rw [hm, padicValNat.prime_pow]
+    rw [hm, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
     refine not_congr ⟨fun h₀ ↦ hle.antisymm <| Subgroup.relIndex_eq_one.mp <| by
       rw [hm, h₀, pow_zero], fun heq ↦ ?_⟩
     have h₁ : ringChar 𝓀[K] ^ m = 1 := hm ▸ Subgroup.relIndex_eq_one.mpr heq.ge

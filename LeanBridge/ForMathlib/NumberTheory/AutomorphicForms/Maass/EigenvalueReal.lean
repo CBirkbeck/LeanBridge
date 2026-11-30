@@ -109,9 +109,7 @@ lemma integrable_kernel_mul_norm_sq_fst (hF : F ∈ maassSpace N χ eigenvalue) 
   have h1 (z : ℍ) :
       ∫ w, ‖φ (dist z w).cosh * ‖F z‖ ^ 2‖ = (∫ w, |φ (dist I w).cosh|) * ‖F z‖ ^ 2 := by
     simp only [norm_mul, Real.norm_eq_abs, norm_pow, abs_norm]
-    rw [integral_mul_const]
-    congr 1
-    exact integral_kernel_eq (φ := fun c ↦ |φ c|) z I
+    rw [integral_mul_const, integral_kernel_eq (φ := fun c ↦ |φ c|) z I]
   simp only [h1]
   exact (integrableOn_norm_sq_of_mem_maassSpace hF).const_mul _
 

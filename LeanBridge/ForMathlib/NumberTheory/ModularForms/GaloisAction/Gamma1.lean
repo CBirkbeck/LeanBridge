@@ -104,8 +104,11 @@ lemma exists_modularForm_Gamma1_qExpansion_eq_map (f : ModularForm ((Gamma1 N).m
       rowForm hK ((u : ZMod N) * 1 * (((g : SL(2, ℤ)) 1 1 : ℤ) : ZMod N)) :=
     rowForm_slash ((u : ZMod N) * 1) hK g.2
   rw [hF, hf]
-  refine hδ g (hf ▸ (isForm_coe _).hasQExpansion h1) (hθ₁ ▸ (isForm_coe _).hasQExpansion h1)
-    (hθ₂ ▸ (isForm_coe _).hasQExpansion h1) (hF ▸ (isForm_coe _).hasQExpansion h1) ?_
+  refine hδ g (hf ▸ (isForm_coe _).hasQExpansion h1) ?_ ?_ (hF ▸ (isForm_coe _).hasQExpansion h1) ?_
+  · rw [hθ₁]
+    exact (isForm_coe _).hasQExpansion h1
+  · rw [hθ₂]
+    exact (isForm_coe _).hasQExpansion h1
   rw [hθ₁, hθ₂, map_qExpansion_rowForm _ hK σ hu, mul_assoc]
 
 /-- **The conjugate of a cusp form of level `Γ₁(N)`.** For a field endomorphism `σ` of `ℂ` and a

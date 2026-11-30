@@ -231,7 +231,7 @@ private lemma mem_dualLattice_of_tubeFourierCoeff_ne_zero (hN : N ≠ 0)
     refine ⟨m, ?_⟩
     have h : (((s * of fun i j ↦ (k (i, j) : ℚ) / (2 * N)).trace : ℚ) : ℝ) = m := by
       rw [← hm, Fintype.sum_prod_type]
-      simp only [trace, diag_apply, mul_apply, of_apply]
+      simp only [trace, diag_apply, Matrix.mul_apply, of_apply]
       push_cast
       refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
       rw [symm_of_tubeFourierCoeff_ne_zero hΓ hu hc b a]
@@ -286,7 +286,7 @@ private lemma exists_hasSum_fourierExp (hN : N ≠ 0)
     exact_mod_cast h₂
   · have e : ((n : Matrix l l ℚ).map ((↑) : ℚ → ℂ) * τ.val).trace = ∑ p, (κ n p : ℂ) * z p := by
       rw [Fintype.sum_prod_type]
-      simp only [trace, diag_apply, mul_apply, map_apply]
+      simp only [trace, diag_apply, Matrix.mul_apply, map_apply]
       refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
       have hκ' : (κ n (a, b) : ℂ) = 2 * N * ((n : Matrix l l ℚ) a b : ℂ) := by
         exact_mod_cast hκ n (a, b)

@@ -167,7 +167,7 @@ lemma eq_div_mul_besselK_of_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivA
         refine mul_le_mul_of_nonneg_left ?_ hM
         rw [intervalIntegral.integral_of_le (by linarith)]
         refine setIntegral_mono_set hint' ?_
-          (Ioc_subset_Ioi_self.trans (Ioi_subset_Ioi haA.le)).eventuallyLE
+          (Ioc_subset_Ioi_self.trans (Ioi_subset_Ioi haA.le)).eventuallySubset
         exact (ae_restrict_iff' measurableSet_Ioi).mpr (.of_forall fun y hy ↦
           div_nonneg (norm_nonneg _) (pow_nonneg ((le_max_right a 0).trans (mem_Ioi.mp hy).le) k))
       have h : ‖∫ y in A..A + 1, g y‖ ≤ M * I :=
@@ -225,7 +225,7 @@ lemma eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn (hκ : 0 < κ)
       simp only [u]
       rw [norm_mul, norm_real, Real.norm_of_nonneg hρ0]
       exact mul_le_of_le_one_left (norm_nonneg _) hρ1
-  exact eq_div_mul_besselK_of_ode_of_integrableOn hu hu' hode' hU (mul_pos hκ hx₀) hK
-    (mul_pos hκ hx)
+  exact (eq_div_mul_besselK_of_ode_of_integrableOn hu hu' hode' hU (mul_pos hκ hx₀) hK
+    (mul_pos hκ hx) :)
 
 end Complex

@@ -82,7 +82,7 @@ lemma commutatorElement_mem_of_forall_commutatorElement_mem [Finite G] [IsAGroup
     rw [map_commutatorElement, map_commutatorElement] at h1
     exact (commutatorElement_eq_one_iff_commute.mp h1).eq.symm
   have : Group.IsNilpotent (G ⧸ K) :=
-    isNilpotent_of_ker_le_center Abelianization.of <| by rwa [Abelianization.ker_of]
+    isNilpotent_of_ker_le_center Group.Abelianization.of <| by rwa [Group.Abelianization.ker_of]
   have : IsMulCommutative (G ⧸ K) := isMulCommutative_of_isNilpotent
   have h1 : QuotientGroup.mk' K ⁅a, b⁆ = 1 := by
     rw [map_commutatorElement, commutatorElement_eq_one_iff_commute]

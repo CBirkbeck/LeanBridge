@@ -18,13 +18,13 @@ generated abelian group: `K` is reduced and finite-dimensional, hence the produc
 rings of integers, which are finitely generated.
 
 An order `R` of `K` is a subring whose additive group is free of rank `dim_ℚ K`, that is, finitely
-generated and spanning `K` over `ℚ`: a lattice (`Submodule.IsLattice`). It is integral over `ℤ`,
-so it lies in `𝒪_K`, which is then a lattice too, and the index `[𝒪_K : R]` of `R` in `𝒪_K` is a
-finite positive integer (LMFDB `av.fq.index_of_order`), by Tau Ceti's comparison of nested
-lattices.
+generated and spanning `K` over `ℚ`: a full lattice (`Submodule.IsFullLattice`). It is integral
+over `ℤ`, so it lies in `𝒪_K`, which is then a full lattice too, and the index `[𝒪_K : R]` of `R`
+in `𝒪_K` is a finite positive integer (LMFDB `av.fq.index_of_order`), by Tau Ceti's comparison of
+nested lattices.
 
-For a subring `R` of a commutative `ℚ`-algebra `K` whose additive group is a lattice, `K` is the
-total ring of fractions of `R` and `R` is Noetherian. The instances `Module.Finite ℤ R`,
+For a subring `R` of a commutative `ℚ`-algebra `K` whose additive group is a full lattice, `K` is
+the total ring of fractions of `R` and `R` is Noetherian. The instances `Module.Finite ℤ R`,
 `IsFractionRing R K` and `IsNoetherianRing R` record these facts. Instance search finds them when
 the `ℤ`-algebra structure of `K` is `Ring.toIntAlgebra`, as for a variable `K`; for a concrete `K`
 with another one, such as `Fin n → ℚ` or an `AdjoinRoot`, they apply by name.
@@ -32,11 +32,11 @@ with another one, such as `Fin n → ℚ` or an `AdjoinRoot`, they apply by name
 ## Main results
 
 * The instances `Module.Finite ℤ R`, `IsFractionRing R K` and `IsNoetherianRing R`, for a subring
-  `R` of a commutative `ℚ`-algebra `K` whose additive group is a lattice.
+  `R` of a commutative `ℚ`-algebra `K` whose additive group is a full lattice.
 * The instance `Module.Finite ℤ (integralClosure ℤ K)`: the maximal order of an étale `ℚ`-algebra
   is a finitely generated abelian group.
 * `Subalgebra.isLattice_integralClosure`: the maximal order of an étale `ℚ`-algebra with an order
-  is a lattice.
+  is a full lattice.
 * `Subalgebra.maximalOrderIndex_pos` (LMFDB `av.fq.index_of_order`): the index `[𝒪_K : R]` of an
   order `R` of an étale `ℚ`-algebra `K` is a finite positive integer.
 -/
@@ -51,13 +51,13 @@ variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 namespace Submodule
 
-lemma isArtinianRing_of_isLattice (M : Submodule ℤ K) [M.IsLattice ℚ] : IsArtinianRing K := by
-  rcases IsLattice.fg (M := M) with ⟨T, hT⟩
+lemma isArtinianRing_of_isLattice (M : Submodule ℤ K) [M.IsFullLattice ℚ] : IsArtinianRing K := by
+  rcases IsLattice.fg ℚ M with ⟨T, hT⟩
   have : Module.Finite ℚ K :=
-    ⟨⟨T, by rw [← span_span_of_tower ℤ, hT]; exact IsLattice.span_eq_top⟩⟩
+    ⟨⟨T, by rw [← span_span_of_tower ℤ, hT]; exact IsFullLattice.span_eq_top⟩⟩
   exact isArtinian_of_tower ℚ inferInstance
 
-lemma isUnit_of_mem_nonZeroDivisors_of_isLattice (M : Submodule ℤ K) [M.IsLattice ℚ] {x : K}
+lemma isUnit_of_mem_nonZeroDivisors_of_isLattice (M : Submodule ℤ K) [M.IsFullLattice ℚ] {x : K}
     (hx : x ∈ K⁰) : IsUnit x :=
   have : IsArtinianRing K := isArtinianRing_of_isLattice M
   IsArtinianRing.isUnit_of_mem_nonZeroDivisors hx
@@ -72,13 +72,14 @@ lemma natCast_mem_nonZeroDivisors {n : ℕ} (hn : n ≠ 0) : (n : R) ∈ R⁰ :=
   mem_nonZeroDivisors_iff_right.mpr fun r hr ↦ Subtype.ext <|
     (isUnit_natCast_of_ne_zero hn).mul_left_eq_zero.mp (by simpa using congrArg Subtype.val hr)
 
-variable [(toSubmodule R).IsLattice ℚ]
+variable [(toSubmodule R).IsFullLattice ℚ]
 
 instance : Module.Finite ℤ R :=
+  have : Module.Finite ℤ (toSubmodule R) := IsLattice.finite ℚ _
   .equiv R.toSubmoduleEquiv
 
 instance : IsFractionRing R K := by
-  have hR : span ℚ (R : Set K) = ⊤ := IsLattice.span_eq_top (M := toSubmodule R)
+  have hR : span ℚ (R : Set K) = ⊤ := IsFullLattice.span_eq_top (M := toSubmodule R)
   have : IsArtinianRing K := isArtinianRing_of_isLattice (toSubmodule R)
   refine (isLocalization_iff _ _).mpr
     ⟨fun y ↦ ?_, fun z ↦ ?_, fun {x y} h ↦ ⟨1, by rw [Subtype.ext h]⟩⟩
@@ -121,20 +122,21 @@ namespace Subalgebra
 
 variable (R : Subalgebra ℤ K)
 
-/-- **The maximal order of an étale `ℚ`-algebra with an order is a lattice**: the integral closure
-`𝒪_K` of `ℤ` in `K` is finitely generated, and it spans `K` over `ℚ` as it contains an order. -/
-lemma isLattice_integralClosure [(toSubmodule R).IsLattice ℚ] :
-    (toSubmodule (integralClosure ℤ K)).IsLattice ℚ where
-  fg := (Finite.iff_fg (N := toSubmodule (integralClosure ℤ K))).mp <|
+/-- **The maximal order of an étale `ℚ`-algebra with an order is a full lattice**: the integral
+closure `𝒪_K` of `ℤ` in `K` is finitely generated, and it spans `K` over `ℚ` as it contains an
+order. -/
+lemma isLattice_integralClosure [(toSubmodule R).IsFullLattice ℚ] :
+    (toSubmodule (integralClosure ℤ K)).IsFullLattice ℚ :=
+  IsFullLattice.of_le_of_fg ℚ
+    (toSubmodule.monotone <| le_integralClosure_of_fg <| IsLattice.fg ℚ (toSubmodule R)) <|
+    (Finite.iff_fg (N := toSubmodule (integralClosure ℤ K))).mp <|
     .equiv (integralClosure ℤ K).toSubmoduleEquiv.symm
-  span_eq_top := eq_top_iff.mpr <| (IsLattice.span_eq_top (M := toSubmodule R)).ge.trans <|
-    span_mono <| le_integralClosure_of_fg IsLattice.fg
 
 /-- **The index `[𝒪_K : R]` of an order `R` of an étale `ℚ`-algebra `K` is a finite positive
 integer** (LMFDB `av.fq.index_of_order`): an order, a subring whose additive group is finitely
 generated and spans `K` over `ℚ`, has finite index in the maximal order `𝒪_K`. -/
-lemma maximalOrderIndex_pos [(toSubmodule R).IsLattice ℚ] : 0 < R.maximalOrderIndex := by
-  have hO : (toSubmodule (integralClosure ℤ K)).IsLattice ℚ := R.isLattice_integralClosure
-  exact Nat.pos_of_ne_zero <| IsLattice.relIndex_ne_zero <| le_integralClosure_of_fg IsLattice.fg
+lemma maximalOrderIndex_pos [(toSubmodule R).IsFullLattice ℚ] : 0 < R.maximalOrderIndex := by
+  have hO : (toSubmodule (integralClosure ℤ K)).IsFullLattice ℚ := R.isLattice_integralClosure
+  exact Nat.pos_of_ne_zero IsFullLattice.relIndex_ne_zero
 
 end Subalgebra

@@ -3,7 +3,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalMap
 import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Rank
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
-import TauCeti.AlgebraicGeometry.VectorBundle.Determinant
+import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Basic
 
 /-!
 # The Kodaira dimension through the pluricanonical rational maps

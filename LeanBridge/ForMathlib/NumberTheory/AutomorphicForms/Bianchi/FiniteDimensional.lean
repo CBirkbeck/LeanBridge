@@ -37,7 +37,7 @@ lemma mul_glUpper_mul_inv_mem_gamma0GL (r : GL (Fin 2) (𝓞 K)) (a : 𝓞 K) :
   have h : (r * glUpper ((N : 𝓞 K) * a) * r⁻¹).val 1 0 =
       ((GeneralLinearGroup.det r)⁻¹ : (𝓞 K)ˣ).val * (N : 𝓞 K) * (-(r.val 1 0 ^ 2) * a) := by
     rw [Units.val_mul, Units.val_mul, coe_glUpper, coe_inv_gl]
-    simp [mul_apply]
+    simp [Matrix.mul_apply]
     ring1
   rw [h]
   exact Dvd.dvd.mul_right (Dvd.intro_left _ rfl) _
@@ -47,7 +47,7 @@ lemma heckeLower_mul_glUpper (a : 𝓞 K) : heckeLower (bianchiUnit N) *
       GeneralLinearGroup.map (algebraMap (𝓞 K) K) (glUpper ((N : 𝓞 K) * a)) *
         heckeLower (bianchiUnit N) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeLower, coe_glUpper, mul_apply, coe_bianchiUnit]
+  fin_cases i <;> fin_cases j <;> simp [heckeLower, coe_glUpper, Matrix.mul_apply, coe_bianchiUnit]
 
 /-- **`F ∣ r ∣ (N, 0; 0, 1)` is periodic for `σ(𝒪_K)`**, for `F` invariant under `Γ₀(N)` and
 `r ∈ GL₂(𝒪_K)`, in even weight: `(N, 0; 0, 1) (1, a; 0, 1) = (1, Na; 0, 1) (N, 0; 0, 1)`, and

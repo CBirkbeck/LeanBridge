@@ -33,7 +33,7 @@ variable {M A : Matrix (Fin 2) (Fin 2) ℚ}
 lemma trace_eq_zero_of_mul_self_eq_neg_one (h : M * M = -1) : M.trace = 0 := by
   have h00 : (M * M) 0 0 = (-1 : Matrix (Fin 2) (Fin 2) ℚ) 0 0 := congrFun (congrFun h 0) 0
   have h01 : (M * M) 0 1 = (-1 : Matrix (Fin 2) (Fin 2) ℚ) 0 1 := congrFun (congrFun h 0) 1
-  simp [mul_apply] at h00 h01
+  simp [Matrix.mul_apply] at h00 h01
   rw [trace_fin_two]
   by_contra hs
   have hb : M 0 1 = 0 :=
@@ -56,7 +56,7 @@ lemma sq_eq_neg_one_of_pow_four_eq_one (h4 : A ^ 4 = 1) (h2 : A ^ 2 ≠ 1) : A ^
     congrFun (congrFun hzz 1) 0
   have e11 : (A ^ 2 * A ^ 2) 1 1 = (1 : Matrix (Fin 2) (Fin 2) ℚ) 1 1 :=
     congrFun (congrFun hzz 1) 1
-  simp only [mul_apply, Fin.sum_univ_two, one_apply_eq, one_apply_ne zero_ne_one,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, one_apply_eq, one_apply_ne zero_ne_one,
     one_apply_ne one_ne_zero] at e00 e01 e10 e11
   rw [det_fin_two] at hdet
   have hs : (A ^ 2) 0 0 + (A ^ 2) 1 1 ≠ 0 := fun hs ↦ by
@@ -114,7 +114,7 @@ lemma not_injective_rat_of_lt_three {n : ℕ} (hn : n < 3) (ρ : QuaternionGroup
     ext i j
     fin_cases i
     fin_cases j
-    simp [mul_apply, mul_comm]
+    simp [Matrix.mul_apply, mul_comm]
   · exact not_injective_rat_two ρ hρ
 
 /-- **`lin_ℚ(Q₈) ≥ 3`** (LMFDB `group.min_faithful_linear`): the quaternion group has no faithful

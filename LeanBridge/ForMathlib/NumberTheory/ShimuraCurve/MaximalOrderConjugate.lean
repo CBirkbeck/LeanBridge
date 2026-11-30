@@ -63,8 +63,9 @@ lemma isQuaternionOrder_range_liftHom (h : Submodule.span ℚ {1, q.i, q.j, q.k}
     ext
     simp only [Subalgebra.mem_toSubmodule, AlgHom.mem_range, Submodule.mem_map, Submodule.mem_top,
       true_and, AlgHom.toLinearMap_apply]
-  refine ⟨hr ▸ Finite.fg_top.map _,
-    eq_top_iff.mpr <| h.symm.trans_le <| Submodule.span_mono ?_⟩
+  refine
+    { toIsLattice := .of_fg ℚ (hr ▸ Finite.fg_top.map _)
+      span_eq_top := eq_top_iff.mpr <| h.symm.trans_le <| Submodule.span_mono ?_ }
   rw [range_liftHom]
   rintro x (rfl | rfl | rfl | rfl)
   · exact one_mem (Algebra.adjoin ℤ {q.i, q.j, q.k})
@@ -80,7 +81,9 @@ variable {B C : Type*} [Ring B] [Algebra ℚ B] [Ring C] [Algebra ℚ C] (e : B 
 /-- **An isomorphism of `ℚ`-algebras maps orders to orders.** -/
 lemma IsQuaternionOrder.map (hO : O.IsQuaternionOrder) :
     (O.map ((e : B →ₐ[ℚ] C).restrictScalars ℤ)).IsQuaternionOrder := by
-  refine ⟨by rw [map_toSubmodule]; exact hO.fg.map _, ?_⟩
+  refine
+    { toIsLattice := .of_fg ℚ (by rw [map_toSubmodule]; exact hO.fg.map _)
+      span_eq_top := ?_ }
   have h : (toSubmodule (O.map ((e : B →ₐ[ℚ] C).restrictScalars ℤ)) : Set C) =
       e.toLinearMap '' (toSubmodule O : Set B) := by
     simp

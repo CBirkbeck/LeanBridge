@@ -323,7 +323,7 @@ lemma abs_det_eq_sqrt_pow (hk : 0 < k) (hψ : ∀ v w, ⟪ψ v, ψ w⟫_ℝ = k 
       ← LinearEquiv.coe_coe ψ, ← hP, toLpLin_apply, toLpLin_apply, WithLp.ofLp_toLp,
       WithLp.ofLp_toLp, PiLp.ofLp_single, PiLp.ofLp_single, star_trivial, star_trivial,
       mulVec_single_one, mulVec_single_one] at h
-    simpa [mul_apply, dotProduct, one_apply, Pi.single_apply, eq_comm] using h
+    simpa [Matrix.mul_apply, dotProduct, Matrix.one_apply, Pi.single_apply, eq_comm] using h
   have hdet2 : (Pᵀ * P).det = P.det ^ 2 := by
     rw [det_mul, det_transpose, sq]
   have hsq : P.det ^ 2 = (√k ^ Fintype.card ι) ^ 2 := by

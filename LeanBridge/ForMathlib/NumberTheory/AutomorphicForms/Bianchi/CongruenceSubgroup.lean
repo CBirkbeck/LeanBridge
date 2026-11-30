@@ -62,7 +62,7 @@ lemma mem_gammaSL_iff : g ∈ 𝔑.gammaSL ↔ ∀ i j, g i j - (1 : Matrix (Fin
   refine (mem_gammaSL 𝔑 g).trans <| (SpecialLinearGroup.ext_iff _ _).trans <|
     forall₂_congr fun i j ↦ ?_
   rw [← Quotient.eq]
-  by_cases h : i = j <;> simp [one_apply, h]
+  by_cases h : i = j <;> simp [Matrix.one_apply, h]
 
 /-- The **principal congruence subgroup** `Γ(𝔑)` (LMFDB `mf.bianchi.bianchicongruencesubgroup`) of
 `PSL₂(R)` of level `𝔑`: the image in `PSL₂(R) = SL₂(R) / Z(SL₂(R))` of the kernel of the reduction

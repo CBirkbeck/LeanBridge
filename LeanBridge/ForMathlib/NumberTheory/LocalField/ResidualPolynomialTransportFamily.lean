@@ -256,7 +256,7 @@ lemma IsInvariantOf.surjective_residueFieldHom : Function.Surjective
   have hs : IsScalarTower K (unramifiedExtension K (AlgebraicClosure K) I.f) E :=
     .of_algebraMap_eq fun _ ↦ rfl
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension I.f_pos.ne'
+    isUnramified_unramifiedExtension
   have htr : IsTotallyRamified (unramifiedExtension K (AlgebraicClosure K) I.f) E :=
     (IsUnramified.isTotallyRamified_iff_finrank_eq K _ E).mpr
       ((finrank_unramifiedExtension I.f_pos.ne').trans hE.1.symm)

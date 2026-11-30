@@ -33,7 +33,7 @@ lemma torusU1_eq_satoTateU1 : torusU1 = satoTateU1 := by
       have hstar : (star (U : Matrix (Fin 2) (Fin 2) ℂ) * U) 0 0 = 1 := by
         rw [Unitary.star_mul_self_of_mem U.2, one_apply_eq]
       have hu : ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 0‖ = 1 := by
-        simp [mul_apply, h10, Complex.conj_mul'] at hstar
+        simp [Matrix.mul_apply, h10, Complex.conj_mul'] at hstar
         rcases hstar with h | h
         · exact_mod_cast h
         · have h' : ‖(U : Matrix (Fin 2) (Fin 2) ℂ) 0 0‖ = -1 := mod_cast h

@@ -219,7 +219,7 @@ lemma L_eq_LSeries (hk : 0 < k) (hs : ((k : ℝ) + 1) / 2 < s.re) :
     hab.trans_lt (by exact_mod_cast hz)) (convex_halfSpace_re_gt _).isPreconnected
     (z₀ := (((k : ℝ) / 2 + 2 : ℝ) : ℂ)) (by simp; linarith) ?_ hs
   filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-    (by simp : (k : ℝ) / 2 + 1 < (((k : ℝ) / 2 + 2 : ℝ) : ℂ).re)] with z hz
+    (by simp : (((k : ℝ) / 2 + 2 : ℝ) : ℂ) ∈ {b : ℂ | (k : ℝ) / 2 + 1 < b.re})] with z hz
   simpa using (CuspForm.LSeries_qExpansion_coeff_eq hk f.toCuspForm hz).symm
 
 /-- **The L-function of a newform is its Dirichlet series** for `re s > 1`:

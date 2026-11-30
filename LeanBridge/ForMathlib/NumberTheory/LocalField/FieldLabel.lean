@@ -75,7 +75,7 @@ lemma ringChar_residueField_eq : ringChar 𝓀[K] = p := by
   have hp : p.Prime := Fact.out
   refine (TauCeti.natCastValuation_ne_zero_iff_ringChar_eq K hp (NeZero.ne _)).mp ?_
   rw [TauCeti.natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat K p p hp.ne_zero,
-    padicValNat_self, Nat.mul_one]
+    Nat.padicValNat_def, Nat.multiplicity_self hp.one_lt, Nat.mul_one]
   exact (TauCeti.absoluteRamificationIndex_pos K p).ne'
 
 private lemma isSeparable_padic : Algebra.IsSeparable ℚ_[p] K :=

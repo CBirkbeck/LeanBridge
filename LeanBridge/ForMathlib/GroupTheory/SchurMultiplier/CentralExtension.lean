@@ -124,8 +124,9 @@ lemma coe_centralFactorSetChain_mem_ker (x : G × G →₀ ℤ) : ((θ₀ x).toM
     simpa [centralFactorSetChain_single] using zpow_mem (centralFactorSet_mem_ker π hπ σ hσ p) n
 
 lemma ofMul_of_centralFactorSetChain (x : G × G →₀ ℤ) :
-    Additive.ofMul (Abelianization.of ((θ₀ x).toMul : C)) = linearCombination ℤ
-      (fun g ↦ Additive.ofMul (Abelianization.of (σ g))) ((d₂₁ (Rep.trivial ℤ G ℤ)).hom x) := by
+    Additive.ofMul (Group.Abelianization.of ((θ₀ x).toMul : C)) = linearCombination ℤ
+      (fun g ↦ Additive.ofMul (Group.Abelianization.of (σ g)))
+      ((d₂₁ (Rep.trivial ℤ G ℤ)).hom x) := by
   induction x using Finsupp.induction_linear with
   | zero => simp
   | add x y hx hy => simp only [map_add, toMul_add, coe_mul, map_mul, ofMul_mul, hx, hy]
@@ -135,7 +136,7 @@ lemma ofMul_of_centralFactorSetChain (x : G × G →₀ ℤ) :
 
 lemma coe_centralFactorSetChain_mem_commutator {x : G × G →₀ ℤ}
     (hx : x ∈ cycles₂ (Rep.trivial ℤ G ℤ)) : ((θ₀ x).toMul : C) ∈ commutator C := by
-  rw [← Abelianization.ker_of, mem_ker, ← ofMul_eq_zero, ofMul_of_centralFactorSetChain,
+  rw [← Group.Abelianization.ker_of, mem_ker, ← ofMul_eq_zero, ofMul_of_centralFactorSetChain,
     LinearMap.mem_ker.mp hx, map_zero]
 
 lemma exists_H2ToCenter_eq {z : center C} (hz : (z : C) ∈ π.ker ⊓ commutator C) :

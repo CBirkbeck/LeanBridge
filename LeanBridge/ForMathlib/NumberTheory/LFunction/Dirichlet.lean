@@ -127,7 +127,7 @@ lemma completedLFunction_conj (hs : s ≠ 1) :
     DifferentiableOn.analyticOnNhd (fun z hz ↦ (differentiableAt_completedLFunction χ⁻¹ z (.inr hN)
       (.inl hz)).differentiableWithinAt) isOpen_compl_singleton
   have hfg : (conj ∘ completedLFunction χ ∘ conj) =ᶠ[𝓝 2] completedLFunction χ⁻¹ := by
-    filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
+    filter_upwards [(continuous_re.tendsto _).eventually_const_lt
       (by simp : (1 : ℝ) < (2 : ℂ).re)] with z hz
     have hz' : 1 < (conj z).re := by
       rwa [conj_re]

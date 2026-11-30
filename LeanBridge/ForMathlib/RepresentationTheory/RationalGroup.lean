@@ -94,9 +94,9 @@ lemma isRational_iff_forall_isConj_pow :
         (by rw [← map_pow, pow_orderOf_eq_one, map_one])).tower_top fun σ ↦ ?_
     rcases isConj_iff.mp (h g _ (ZMod.val_coe_unit_coprime (hζ.autToPow ℚ σ))) with ⟨c, hc⟩
     rw [← FDRep.character_ρ]
-    exact (Representation.map_character_eq_character_pow_of_isPrimitiveRoot X.ρ hζ
-      (Nat.cast_ne_zero.mpr hN) pow_card_eq_one' σ.toRingEquiv.toRingHom
-      (hζ.autToPow_spec ℚ σ).symm).trans (by rw [← hc, Representation.char_conj])
+    exact (Representation.map_character_eq_character_pow_of_isPrimitiveRoot X.ρ hζ pow_card_eq_one'
+      σ.toRingEquiv.toRingHom (hζ.autToPow_spec ℚ σ).symm).trans
+      (by rw [← hc, Representation.char_conj])
 
 end Group
 
@@ -129,7 +129,7 @@ namespace Matrix
 lemma false_of_trace_quaternion {A B : Matrix (Fin 2) (Fin 2) ℚ} (h1 : A.trace = 0)
     (h2 : B.trace = 0) (h3 : (A * A).trace = -2) (h4 : (B * B).trace = -2)
     (h5 : (A * B).trace = 0) : False := by
-  simp only [trace_fin_two, mul_apply, Fin.sum_univ_two] at h1 h2 h3 h4 h5
+  simp only [trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] at h1 h2 h3 h4 h5
   have hE1 : A 0 0 ^ 2 + A 0 1 * A 1 0 + 1 = 0 := by
     linear_combination (1 / 2 : ℚ) * h3 - (1 / 2 : ℚ) * (A 1 1 - A 0 0) * h1
   have hE2 : B 0 0 ^ 2 + B 0 1 * B 1 0 + 1 = 0 := by

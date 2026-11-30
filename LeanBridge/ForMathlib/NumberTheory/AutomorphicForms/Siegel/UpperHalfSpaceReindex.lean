@@ -53,7 +53,7 @@ variable {l m : Type*} [DecidableEq l] [Fintype l] [DecidableEq m] [Fintype m] {
 lemma reindex_mem {M : Matrix (l ⊕ l) (l ⊕ l) R} (hM : M ∈ symplecticGroup l R) :
     M.reindex (e.sumCongr e) (e.sumCongr e) ∈ symplecticGroup m R := by
   have hJ : (J l R).reindex (e.sumCongr e) (e.sumCongr e) = J m R := by
-    ext (i | i) (j | j) <;> simp [J, one_apply]
+    ext (i | i) (j | j) <;> simp [J, Matrix.one_apply]
   rw [mem_iff, ← hJ, transpose_reindex, reindex_apply, reindex_apply, reindex_apply,
     submatrix_mul_equiv, submatrix_mul_equiv, mem_iff.mp hM]
 

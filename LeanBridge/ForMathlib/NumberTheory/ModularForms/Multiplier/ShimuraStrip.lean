@@ -43,7 +43,7 @@ lemma integrable_tsum_of_summable_integral_norm {α ι : Type*} [MeasurableSpace
       (.of_forall fun a ↦ (hF a).hasSum)
   refine ⟨hm, ?_⟩
   have h1 (i : ι) : ∫⁻ a, ‖F i a‖ₑ ∂μ = ‖∫ a, ‖F i a‖ ∂μ‖ₑ := by
-    dsimp [enorm]
+    dsimp [eNorm]
     rw [lintegral_coe_eq_integral _ (hF_int i).norm, ENNReal.coe_nnreal_eq, coe_nnnorm,
       Real.norm_of_nonneg (integral_nonneg (fun a ↦ norm_nonneg (F i a)))]
     simp only [coe_nnnorm]
@@ -167,9 +167,9 @@ lemma continuous_shimuraKernelTerm (w : ℍ) (C μ b : ℤ) (l : ℕ) :
   have h0 (z : ℍ) : (4 * (z.im : ℂ)) ≠ 0 :=
     mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr z.im_ne_zero)
   have hq : Continuous fun z : ℍ ↦ (w.im : ℂ) / (4 * (z.im : ℂ)) :=
-    continuous_const.div (continuous_const.mul him) h0
+    continuous_const.div₀ (continuous_const.mul him) h0
   have hq' : Continuous fun z : ℍ ↦ (π : ℂ) * (w.im : ℂ) ^ 2 / (4 * (z.im : ℂ)) :=
-    continuous_const.div (continuous_const.mul him) h0
+    continuous_const.div₀ (continuous_const.mul him) h0
   have hτ : Continuous fun z : ℍ ↦ (C : ℂ) * z + μ := (continuous_const.mul hz).add continuous_const
   have hτb : Continuous fun z : ℍ ↦ (C : ℂ) * conj (z : ℂ) + μ :=
     (continuous_const.mul hc).add continuous_const
@@ -180,7 +180,7 @@ lemma continuous_shimuraKernelTerm (w : ℍ) (C μ b : ℤ) (l : ℕ) :
     continuous_const.mul (continuous_const.sub (hq.mul hτb))
   have hβ : Continuous fun z : ℍ ↦ ((shimuraKernelBeta z w : ℝ) : ℂ) := by
     unfold shimuraKernelBeta
-    refine continuous_ofReal.comp (continuous_const.div (continuous_const.mul continuous_im)
+    refine continuous_ofReal.comp (continuous_const.div₀ (continuous_const.mul continuous_im)
       fun z ↦ ?_)
     have hp : 0 < π := Real.pi_pos
     exact (mul_pos (mul_pos (by norm_num) hp) z.im_pos).ne'

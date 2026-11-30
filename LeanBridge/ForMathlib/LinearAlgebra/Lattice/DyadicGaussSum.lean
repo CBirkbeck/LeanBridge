@@ -613,7 +613,7 @@ lemma isPerfPair_restrict_of_isCompl (hC : C.IsPerfPair) (hST : IsCompl S T)
       (S.prodEquivOfIsCompl T hST)) C).det :=
     isUnit_det_toMatrix₂_of_isPerfPair _ hC
   rw [C.toMatrix₂_map_prodEquivOfIsCompl _ _ hST horth horth', det_fromBlocks_zero₂₁] at h
-  exact (finBasis ℤ_[2] T).isPerfPair_of_isUnit_det _ (isUnit_of_mul_isUnit_right h)
+  exact (finBasis ℤ_[2] T).isPerfPair_of_isUnit_det _ _ (isUnit_of_mul_isUnit_right h)
 
 lemma dyadicOddity_eq_add_of_isCompl (hC : C.IsPerfPair) (hCs : C.IsSymm)
     (hS : (C.restrict S).IsPerfPair) (hT : (C.restrict T).IsPerfPair) (hST : IsCompl S T)
@@ -809,9 +809,7 @@ lemma dyadicGaussSum_of_eq_two_or_eq_three (hk : k = 2 ∨ k = 3) (hC : C.IsPerf
         (finBasisOfFinrankEq ℤ_[2] K hn) C).det :=
       isUnit_det_toMatrix₂_of_isPerfPair _ hC
     exact absurd ⟨_, by simpa using hdet⟩ hodd
-  rcases hCs.exists_binary_isPerfPair_isCompl_orthogonal _ (finBasisOfFinrankEq ℤ_[2] K hn) heven
-    (mem_nonunits_iff.mp PadicInt.p_nonunit) (isUnit_det_toMatrix₂_of_isPerfPair _ hC) with
-    ⟨S, hS2, hSperf, hST⟩
+  rcases hCs.exists_binary_isPerfPair_isCompl_orthogonal _ (by omega) with ⟨S, hS2, hSperf, hST⟩
   have hrank : finrank ℤ_[2] S + finrank ℤ_[2] (C.orthogonal S) = finrank ℤ_[2] K :=
     finrank_add_finrank_of_isCompl hST
   refine C.dyadicGaussSum_of_isCompl_orthogonal k hC hCs hST ?_ ?_

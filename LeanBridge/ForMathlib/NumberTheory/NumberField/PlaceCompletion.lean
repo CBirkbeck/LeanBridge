@@ -53,17 +53,22 @@ noncomputable def IsEquiv.uniformEquiv (h : v.IsEquiv w) : WithAbs v ≃ᵤ With
 extension of the identity of `K` (`IsEquiv.completionRingEquiv_coe`), a homeomorphism
 (`IsEquiv.isHomeomorph_completionRingEquiv`). -/
 noncomputable def IsEquiv.completionRingEquiv (h : v.IsEquiv w) : v.Completion ≃+* w.Completion :=
-  Completion.mapRingEquiv (WithAbs.congr v w (.refl K)) h.continuous_congr h.symm.continuous_congr
+  (Completion.equiv v).trans <| (Completion.mapRingEquiv (WithAbs.congr v w (.refl K))
+    h.continuous_congr h.symm.continuous_congr).trans (Completion.equiv w).symm
 
-lemma IsEquiv.completionRingEquiv_coe (h : v.IsEquiv w) (x : K) : h.completionRingEquiv x = x :=
-  Completion.mapRingHom_coe h.continuous_congr _
+lemma IsEquiv.completionRingEquiv_coe (h : v.IsEquiv w) (x : K) :
+    h.completionRingEquiv (WithAbs.toAbs v x) = WithAbs.toAbs w x :=
+  congrArg Completion.ofCompletion <| Completion.mapRingHom_coe h.continuous_congr _
 
 /-- **Equivalent absolute values have homeomorphic completions**: the isomorphism of completions
 extending the identity of `K` is a homeomorphism. -/
 lemma IsEquiv.isHomeomorph_completionRingEquiv (h : v.IsEquiv w) :
     IsHomeomorph h.completionRingEquiv :=
-  (Homeomorph.mk h.completionRingEquiv.toEquiv Completion.continuous_map
-    Completion.continuous_map).isHomeomorph
+  (Homeomorph.mk h.completionRingEquiv.toEquiv
+    ((Completion.continuous_ofCompletion w).comp <| Completion.uniformContinuous_map.continuous.comp
+      (Completion.continuous_toCompletion v))
+    ((Completion.continuous_ofCompletion v).comp <| Completion.uniformContinuous_map.continuous.comp
+      (Completion.continuous_toCompletion w))).isHomeomorph
 
 namespace Place
 
@@ -100,7 +105,8 @@ noncomputable def completionRingEquiv (hp : mk v hv = p) : p.Completion ≃+* v.
 /-- **The completion at a place does not depend on the absolute value, compatibly with `K`**: the
 isomorphism between `K_v` and the completion at an absolute value in `v` restricts to the identity
 of `K`. -/
-lemma completionRingEquiv_coe (hp : mk v hv = p) (x : K) : completionRingEquiv hp x = x :=
+lemma completionRingEquiv_coe (hp : mk v hv = p) (x : K) :
+    completionRingEquiv hp (WithAbs.toAbs p.absoluteValue x) = WithAbs.toAbs v x :=
   IsEquiv.completionRingEquiv_coe _ x
 
 /-- **The completion at a place does not depend on the absolute value, as a topological field**:

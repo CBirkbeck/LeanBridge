@@ -102,7 +102,7 @@ lemma mul_mem_shimuraHeckeSet (h𝔟 : 𝔟 ≠ 0) {α γ : GL (Fin 2) F}
     rw [h]
     exact 𝔑.mul_mem_left z hn₂
   refine ⟨mul_mem_heckeSet h𝔟 hα hγ, r * s + n₁, ?_, ?_⟩
-  · rw [map_add, map_mul, hr, hs, hn₁', Units.val_mul, mul_apply, Fin.sum_univ_two]
+  · rw [map_add, map_mul, hr, hs, hn₁', Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   · rw [map_add, Ideal.Quotient.eq_zero_iff_mem.mpr hn₁, add_zero, map_mul]
     exact hu.mul (.of_mul_eq_one _ hst)
 
@@ -214,13 +214,14 @@ noncomputable def shimuraHeckeSpace : Module.End ℂ (space k 𝔑 𝔟) where
   toFun f := ⟨fun c ↦ (shimuraHeckeOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
       ⟨f.1 (c * (NarrowClassGroup.mk0 𝔞)⁻¹), (f.2 _).2.2⟩ :
         ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ),
-    fun _ ↦ ⟨(f.2 _).1.shimuraHecke, (f.2 _).2.1.shimuraHecke, Subtype.prop _⟩⟩
-  map_add' f f' := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
+    fun c ↦ ⟨(f.2 _).1.shimuraHecke, IsBoundedAtCusps.shimuraHecke
+      (φ := ⟨f.1 (c * (NarrowClassGroup.mk0 𝔞)⁻¹), (f.2 _).2.2⟩) (f.2 _).2.1, Subtype.prop _⟩⟩
+  map_add' f f' := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
     map_add (shimuraHeckeOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹)))
-      ⟨f.1 _, (f.2 _).2.2⟩ ⟨f'.1 _, (f'.2 _).2.2⟩
-  map_smul' a f := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
+      ⟨f.1 _, (f.2 _).2.2⟩ ⟨f'.1 _, (f'.2 _).2.2⟩ :)
+  map_smul' a f := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
     map_smul (shimuraHeckeOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))) a
-      ⟨f.1 _, (f.2 _).2.2⟩
+      ⟨f.1 _, (f.2 _).2.2⟩ :)
 
 variable {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c} (ψ : HilbertModularForm 𝔑 k 𝔟 h𝔟)
 
@@ -230,7 +231,9 @@ noncomputable def shimuraHeckeForm : HilbertModularForm 𝔑 k 𝔟 h𝔟 where
   toFun c := shimuraHeckeOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
     ⟨ψ.toFun _, ψ.toFun_mem_slashInvariants _⟩
   isHolomorphic _ := (ψ.isHolomorphic _).shimuraHecke
-  isBoundedAtCusps _ := (ψ.isBoundedAtCusps _).shimuraHecke
+  isBoundedAtCusps c := IsBoundedAtCusps.shimuraHecke
+    (φ := ⟨ψ.toFun (c * (NarrowClassGroup.mk0 𝔞)⁻¹), ψ.toFun_mem_slashInvariants _⟩)
+    (ψ.isBoundedAtCusps _)
   smul_eq c γ hγ z := (mem_slashInvariants_iff fun _ ↦ isTotallyPositive_det_of_mem_gammaZero).mp
     (shimuraHeckeOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
       ⟨ψ.toFun _, ψ.toFun_mem_slashInvariants _⟩).2 γ hγ z

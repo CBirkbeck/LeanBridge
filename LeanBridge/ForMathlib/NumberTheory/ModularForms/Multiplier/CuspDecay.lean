@@ -29,10 +29,10 @@ Mathlib's `CuspFormClass.petersson_bounded_left` does for the trivial multiplier
   a subgroup of finite index of `SL(2, ℤ)`, `y^k |f(z)|²` is bounded on `ℍ`.
 -/
 
+open UpperHalfPlane hiding I
+
 open Filter Asymptotics Function Complex Matrix SpecialLinearGroup ModularGroup TauCeti ConjAct
   Subgroup OnePoint
-
-open UpperHalfPlane hiding I
 
 open scoped Topology Real ModularForm Manifold MatrixGroups Pointwise
 

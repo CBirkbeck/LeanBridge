@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational
 import TauCeti.LinearAlgebra.Trace.Idempotent
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character
 import TauCeti.RepresentationTheory.Compact.Finite
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
 
 /-!
 # The rational Sato–Tate groups of weight `0` and degree `1`
@@ -63,7 +64,7 @@ lemma character_rationalWeylRep_fin_one (l : DominantWeight 1) (g : GL (Fin 1) �
       simp
   have hW : Representation.character (V := (weylModuleOfShape ℂ 1 l.detShiftShape).toSubmodule)
       (weylRepOfShape ℂ 1 l.detShiftShape) g = 1 := by
-    rw [← hg, char_weylRepOfShape_diagonal_of_colLen_le_one ℂ 1 _ (hcol.trans_le zero_le_one),
+    rw [← hg, char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly ℂ 1,
       diagramSchurPoly_eq_hsymm_of_colLen_le_one (hcol.trans_le zero_le_one), hcard,
       MvPolynomial.hsymm_zero, map_one]
   rw [char_rationalWeylRep, hW, mul_one]

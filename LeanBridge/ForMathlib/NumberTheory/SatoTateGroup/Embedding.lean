@@ -108,7 +108,7 @@ lemma charpolyDistribution_conj (g : unitaryGroup (Fin G.degree) ℂ) (hg : g �
   have hHaar : haarProb (G.conj g hg).toSubgroup = (haarProb G.toSubgroup).map φ := by
     have _ : ((haarProb G.toSubgroup).map φ).IsHaarMeasure :=
       Measure.isHaarMeasure_map_of_isFiniteMeasure _ φ.toMonoidHom hφ φ.surjective
-    exact (eq_haarProb_of_isHaarMeasure_of_isProbabilityMeasure _ _).symm
+    exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
   have hcomp : (fun x (i : ℕ) ↦ (G.conj g hg).charpolyCoeff i x) ∘ φ =
       fun x i ↦ G.charpolyCoeff i x := by
     funext x i

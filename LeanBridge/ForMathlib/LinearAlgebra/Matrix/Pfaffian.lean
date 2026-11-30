@@ -77,7 +77,7 @@ lemma prod_update_inr_eq_mkPiAlgebra :
 variable (l) in
 /-- The multilinear form `v ↦ ∏ i, β (v (inl i)) (v (inr i))` on `M ^ (l ⊕ l)` attached to a
 bilinear form `β`, pairing the arguments `inl i` and `inr i`. -/
-def pairProd : MultilinearMap R (fun _ : l ⊕ l ↦ M) R where
+def pairProd : (l ⊕ l → M) →ₘₗ[R] R where
   toFun v := ∏ i, β (v (.inl i)) (v (.inr i))
   map_update_add' v j x y := by
     rcases j with k | k
@@ -131,7 +131,7 @@ lemma pfaffianSum_transpose_mul_mul : pfaffianSum (Bᵀ * A * B) = B.det * pfaff
 /-- The multilinear form `C ↦ ∑ σ, sign σ • ∏ i, C i (σ (inl i)) (σ (inr i))` in a family of
 matrices indexed by the pairs `(inl i, inr i)`, which is `pfaffianSum A` on the constant family
 `A`. -/
-def pfaffianSumMultilinear : MultilinearMap R (fun _ : l ↦ Matrix (l ⊕ l) (l ⊕ l) R) R :=
+def pfaffianSumMultilinear : (l → Matrix (l ⊕ l) (l ⊕ l) R) →ₘₗ[R] R :=
   ∑ σ : Perm (l ⊕ l), Perm.sign σ • (MultilinearMap.mkPiAlgebra R l R).compLinearMap
     fun i ↦ entryLinearMap R R (σ (.inl i)) (σ (.inr i))
 
@@ -187,7 +187,7 @@ lemma pfaffianSum_fromBlocks_zero_one_zero_zero :
       have hi : (fromBlocks 0 1 0 0 : Matrix (l ⊕ l) (l ⊕ l) R) (σ (.inl i)) (σ (.inr i)) ≠ 0 :=
         fun h0 ↦ hne (by rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, smul_zero])
       rcases ha : σ (.inl i) with a | a <;> rcases hb : σ (.inr i) with b | b <;>
-        rw [ha, hb] at hi <;> simp [one_apply] at hi
+        rw [ha, hb] at hi <;> simp [Matrix.one_apply] at hi
       exact ⟨a, rfl, by rw [hi.1]⟩
     choose f hf using h
     have hinj : Injective f := fun i i' hii' ↦ Sum.inl_injective <| σ.injective <|

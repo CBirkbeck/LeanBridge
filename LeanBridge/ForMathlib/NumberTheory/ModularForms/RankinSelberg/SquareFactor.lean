@@ -48,8 +48,7 @@ lemma eq_tsum_mul_tsum_of_hasSum (hσ : 1 ≤ σ) (hX : Summable fun m : 𝓜 �
   have hy' :
       HasSum (fun z : 𝓜 × 𝓣 ↦ (A z.1 : ℂ) * (u z.2 * (((z.2 : ℕ) : ℝ) ^ (-(2 * σ)) : ℝ))) y := by
     rwa [hcomp] at hy₁
-  exact hy'.unique <| HasSum.mul (g := fun t : 𝓣 ↦ u t * (((t : ℕ) : ℝ) ^ (-(2 * σ)) : ℝ)) hX' hZ
-    hy'.summable
+  exact hy'.unique (hX'.mul hZ hy'.summable :)
 
 /-- **Comparing two Dirichlet series differing only at square factors.** Let `A ≥ 0` be supported on
 the products `m t ^ 2` of two families `𝓜`, `𝓣` of integers, with `A(m t ^ 2) = A(m) t ^ (-2σ)`,

@@ -161,13 +161,13 @@ lemma coe_zpow_smul_of_coe_smul {A : SL(2, ℤ)} {c : ℝ} (hA : ∀ u : ℍ, (�
   induction j generalizing z with
   | zero => simp
   | succ i ih =>
-    rw [zpow_add_one, mul_smul, ih, hA]
+    rw [zpow_add_one A, mul_smul, ih, hA]
     push_cast
     ring1
   | pred i ih =>
     have h : (↑(A⁻¹ • z) : ℂ) = z - c := by
       rw [eq_sub_iff_add_eq, ← hA, smul_inv_smul]
-    rw [zpow_sub_one, mul_smul, ih, h]
+    rw [zpow_sub_one A, mul_smul, ih, h]
     push_cast
     ring1
 
@@ -399,7 +399,7 @@ lemma setIntegral_petersson_poincareSeries_psl
   have : Countable PSL(2, ℤ) :=
     inferInstanceAs (Countable (Quotient (QuotientGroup.leftRel (Subgroup.center SL(2, ℤ)))))
   simp_rw [petersson_poincareSeries_eq_tsum γ v k n w _ hf]
-  refine hD.setIntegral_tsum_smul_eq hF (bijective_mk_inv_subgroupMap_out γ) (fun h x ↦ ?_) hφ
+  refine (hD.setIntegral_tsum_smul_eq hF (bijective_mk_inv_subgroupMap_out γ) (fun h x ↦ ?_) hφ :)
   rcases h with ⟨_, h, hh, rfl⟩
   have hx : (⟨_, h, hh, rfl⟩ : pslCuspStabilizer G γ) • x = ((h : G) : SL(2, ℤ)) • x :=
     rfl

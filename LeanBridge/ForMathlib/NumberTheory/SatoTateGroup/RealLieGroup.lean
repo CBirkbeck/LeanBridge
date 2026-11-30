@@ -88,7 +88,7 @@ open scoped Matrix.Norms.Operator in
 attribute [local instance] Matrix.linftyOpTopologicalSpace in
 instance : FiniteDimensional ℝ G.LieModel := by
   have _ : T2Space (GL (Fin G.degree) ℂ) :=
-    t2Space_of_lieGroup (I := 𝓘(ℝ, Matrix (Fin G.degree) (Fin G.degree) ℂ)) (n := ∞)
+    ModelWithCorners.t2Space_of_lieGroup 𝓘(ℝ, Matrix (Fin G.degree) (Fin G.degree) ℂ) ∞
   have _ : FiniteDimensional ℝ (LeftInvariantDerivation 𝓘(ℝ, Matrix (Fin G.degree) (Fin G.degree) ℂ)
       (GL (Fin G.degree) ℂ)) :=
     finiteDimensional_leftInvariantDerivation BoundarylessManifold.isInteriorPoint

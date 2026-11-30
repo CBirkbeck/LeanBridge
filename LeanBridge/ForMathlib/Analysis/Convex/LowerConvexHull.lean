@@ -282,9 +282,9 @@ lemma natCast_untop₀_mem_convexHull_heightPoints (ha : {n | a n ≠ ⊤}.Finit
   have hle : G n ≤ lowerConvexEnvelope a n := le_lowerConvexEnvelope hGconv hGa n
   have hge :
       (lowerConvexEnvelope a n).untop₀ ≤ sInf {y | ((n : ℝ), y) ∈ convexHull ℝ (heightPoints a)} :=
-    (linearInterpolate_natCast _ n).symm.trans_le <|
-      linearInterpolate_le_of_mem_convexHull_heightPoints hadm (hmem n hne) <|
-        natCast_mem_interpolationDomain.mpr hn
+    (linearInterpolate_natCast _ n).symm.trans_le
+      (linearInterpolate_le_of_mem_convexHull_heightPoints hadm (hmem n hne) <|
+        natCast_mem_interpolationDomain.mpr hn :)
   rw [hG n hne, ← WithTop.coe_untop₀_of_ne_top hn, WithTop.coe_le_coe] at hle
   exact hle.antisymm hge ▸ hmem n hne
 

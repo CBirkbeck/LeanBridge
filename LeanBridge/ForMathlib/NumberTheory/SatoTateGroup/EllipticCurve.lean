@@ -66,25 +66,25 @@ lemma IsSatoTateTorusMatrix.mul (hA : IsSatoTateTorusMatrix A) (hB : IsSatoTateT
     IsSatoTateTorusMatrix (A * B) := by
   rcases hA with ⟨hA₁, hA₂, hA₃⟩
   rcases hB with ⟨hB₁, hB₂, hB₃⟩
-  refine ⟨?_, ?_, ?_⟩ <;> simp [mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
 
 lemma IsSatoTateTorusMatrix.mul_antidiagonal (hA : IsSatoTateTorusMatrix A)
     (hB : IsSatoTateAntidiagonalMatrix B) : IsSatoTateAntidiagonalMatrix (A * B) := by
   rcases hA with ⟨hA₁, hA₂, hA₃⟩
   rcases hB with ⟨hB₁, hB₂, hB₃⟩
-  refine ⟨?_, ?_, ?_⟩ <;> simp [mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
 
 lemma IsSatoTateAntidiagonalMatrix.mul_torus (hA : IsSatoTateAntidiagonalMatrix A)
     (hB : IsSatoTateTorusMatrix B) : IsSatoTateAntidiagonalMatrix (A * B) := by
   rcases hA with ⟨hA₁, hA₂, hA₃⟩
   rcases hB with ⟨hB₁, hB₂, hB₃⟩
-  refine ⟨?_, ?_, ?_⟩ <;> simp [mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
 
 lemma IsSatoTateAntidiagonalMatrix.mul (hA : IsSatoTateAntidiagonalMatrix A)
     (hB : IsSatoTateAntidiagonalMatrix B) : IsSatoTateTorusMatrix (A * B) := by
   rcases hA with ⟨hA₁, hA₂, hA₃⟩
   rcases hB with ⟨hB₁, hB₂, hB₃⟩
-  refine ⟨?_, ?_, ?_⟩ <;> simp [mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, hA₁, hA₂, hA₃, hB₁, hB₂, hB₃]
 
 lemma IsSatoTateTorusMatrix.star (hA : IsSatoTateTorusMatrix A) :
     IsSatoTateTorusMatrix (star A) := by
@@ -128,7 +128,7 @@ lemma det_eq_one_of_isSatoTateTorusMatrix (hU : IsSatoTateTorusMatrix U) :
     rw [Unitary.star_mul_self_of_mem U.2]
   rcases hU with ⟨hU₁, hU₂, hU₃⟩
   rw [det_fin_two, hU₁, hU₃, zero_mul, sub_zero]
-  simpa [mul_apply, hU₂, mul_comm] using h
+  simpa [Matrix.mul_apply, hU₂, mul_comm] using h
 
 lemma det_eq_one_of_isSatoTateAntidiagonalMatrix (hU : IsSatoTateAntidiagonalMatrix U) :
     (U : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
@@ -136,7 +136,7 @@ lemma det_eq_one_of_isSatoTateAntidiagonalMatrix (hU : IsSatoTateAntidiagonalMat
     rw [Unitary.star_mul_self_of_mem U.2]
   rcases hU with ⟨hU₁, hU₂, hU₃⟩
   rw [det_fin_two, hU₁, hU₃, zero_mul, zero_sub, mul_neg, neg_neg]
-  simpa [mul_apply, hU₂, mul_comm] using h
+  simpa [Matrix.mul_apply, hU₂, mul_comm] using h
 
 variable (U) in
 private lemma mem_ambientGroup_one_two_iff :
@@ -212,7 +212,7 @@ lemma isSatoTateTorusMatrix_or_isSatoTateAntidiagonalMatrix (hA : A * star A = 1
     simpa [adjugate_fin_two, neg_eq_iff_eq_neg] using (congrFun (congrFun h' 1) 0).symm
   have h₀₁ : (A * diagonal ![I, starRingEnd ℂ I] * star A) 0 1 =
       -(A 0 0 * I * A 0 1) + -(A 0 1 * I * A 0 0) := by
-    simp [mul_apply, h₁₁, h₁₀]
+    simp [Matrix.mul_apply, h₁₁, h₁₀]
   have h₂ : A 0 0 * A 0 1 = 0 := by
     linear_combination (I / 2) * (h₀₁.symm.trans h) + A 0 0 * A 0 1 * I_sq
   rcases mul_eq_zero.mp h₂ with h | h

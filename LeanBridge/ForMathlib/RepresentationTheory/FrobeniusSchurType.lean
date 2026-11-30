@@ -76,7 +76,7 @@ exactly when it is of complex type** (LMFDB `group.representation.type`), that i
 character value is not real. -/
 lemma frobeniusSchurIndicator_eq_zero_iff_isComplexType :
     frobeniusSchurIndicator ρ = 0 ↔ ρ.IsComplexType := by
-  have : FiniteDimensional ℂ V := IsIrreducible.finiteDimensional ‹_›
+  have : FiniteDimensional ℂ V := ρ.asModuleEquiv.finiteDimensional
   rcases exists_irreducibleCharacter_eq ℂ (character_mem_irreducibleCharacters ρ) with ⟨i, hi⟩
   have hν : frobeniusSchurIndicator ρ = frobeniusSchurIndicatorRow ℂ i := by
     rw [frobeniusSchurIndicatorRow_def, frobeniusSchurIndicator_def, frobeniusSchurIndicator_def,
@@ -91,7 +91,7 @@ exactly when it is of quaternionic type** (LMFDB `group.representation.type`), t
 character values are real but it is not realizable over `ℝ`. -/
 lemma frobeniusSchurIndicator_eq_neg_one_iff_isQuaternionicType :
     frobeniusSchurIndicator ρ = -1 ↔ ρ.IsQuaternionicType := by
-  have : FiniteDimensional ℂ V := IsIrreducible.finiteDimensional ‹_›
+  have : FiniteDimensional ℂ V := ρ.asModuleEquiv.finiteDimensional
   have h :
       ρ.IsQuaternionicType ↔ frobeniusSchurIndicator ρ ≠ 0 ∧ frobeniusSchurIndicator ρ ≠ 1 := by
     rw [IsQuaternionicType, ne_eq, ne_eq, frobeniusSchurIndicator_eq_zero_iff_isComplexType,

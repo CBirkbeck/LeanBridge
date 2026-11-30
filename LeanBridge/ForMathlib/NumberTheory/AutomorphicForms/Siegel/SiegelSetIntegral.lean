@@ -93,8 +93,8 @@ private lemma integrable_stripBound {c : ℝ} (hc : 0 < c) : Integrable (stripBo
   have h₂ : Integrable fun y : ℝ ↦ rexp (-c * |y|) :=
     integrable_comp_abs (f := fun y ↦ rexp (-c * y))
       (exp_neg_integrableOn_Ioi 0 hc)
-  exact (Complex.volume_preserving_equiv_real_prod.integrable_comp_emb
-    Complex.measurableEquivRealProd.measurableEmbedding).mpr (h₁.mul_prod h₂)
+  exact ((Complex.volume_preserving_equiv_real_prod.integrable_comp_emb
+    Complex.measurableEquivRealProd.measurableEmbedding).mpr (h₁.mul_prod h₂) :)
 
 variable {c : ℝ}
 

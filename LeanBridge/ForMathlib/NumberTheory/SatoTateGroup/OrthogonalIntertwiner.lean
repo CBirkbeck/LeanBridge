@@ -185,7 +185,7 @@ lemma exists_isotypicProjector_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary)
   let P : ContIntertwiningMap ρ ρ :=
     ContRepresentation.isotypicProjector ρ hρ χ.model.rep χ.model.continuous_rep
   have h₁ (v : τ.toSubmodule) : P (v : V) = v :=
-    ContRepresentation.isotypicProjector_apply_subtype_of_equiv ρ hρ hu _ _ hτ he' v
+    ContRepresentation.isotypicProjector_apply_subtype_of_equiv ρ hρ _ _ hτ he' v
   have h₂ : ∀ v ∈ σ.toSubmodule, P v = 0 := fun v hv ↦ by
     induction hv using Submodule.span_induction with
     | mem y hy =>

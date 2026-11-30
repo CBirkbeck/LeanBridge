@@ -73,9 +73,9 @@ lemma pow_dvd_iff_le_addVal (hπ : Irreducible π) {n : ℕ} {y : S} :
 lemma pow_dvd_of_pow_dvd_sum (hπ : Irreducible π) {A : Finset ι} (x : ι → S)
     (hx : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → addVal S (x i) = addVal S (x j) → x i = 0) {k : ℕ}
     (hk : π ^ k ∣ ∑ i ∈ A, x i) {i : ι} (hi : i ∈ A) : π ^ k ∣ x i := by
-  rw [pow_dvd_iff_le_addVal hπ, ← sum_coe_sort, addVal_sum_eq_iInf_of_ne (fun j : A ↦ x j)
-    fun a b hab ha _ h ↦ ha (hx a a.2 b b.2 (Subtype.coe_ne_coe.mpr hab) h)] at hk
-  exact (pow_dvd_iff_le_addVal hπ).mpr (hk.trans (iInf_le (fun j : A ↦ addVal S (x j)) ⟨i, hi⟩))
+  rw [pow_dvd_iff_le_addVal hπ, (addVal S).map_sum_eq_inf_of_ne A x fun a ha b hb hab hta _ h ↦
+    hta (addVal_eq_top_iff.mpr (hx a ha b hb hab h))] at hk
+  exact (pow_dvd_iff_le_addVal hπ).mpr (hk.trans (Finset.inf_le hi))
 
 variable [Fact p.Prime] in
 lemma coprime_choose_pow_mul (l : ℕ) {u : ℕ} (hu : p.Coprime u) :
@@ -197,10 +197,10 @@ lemma pow_dvd_coeff_mongeShift_zero {k : ℕ} (h : IsMongeRoot g π p) [Fact p.P
     π ^ k ∣ (mongeShift g π 0).coeff r := by
   have hp : p.Prime :=
     Fact.out
-  rcases pow_padicValNat_dvd (p := p) (n := r) with ⟨u, hu⟩
+  rcases pow_dvd_of_le_multiplicity (Nat.padicValNat_def (p := p) (n := r)).le with ⟨u, hu⟩
   have hcop : p.Coprime u := by
-    refine hp.coprime_iff_not_dvd.mpr fun hd ↦ pow_succ_padicValNat_not_dvd (p := p) hr ?_
-    rw [pow_succ]
+    refine hp.coprime_iff_not_dvd.mpr fun hd ↦ pow_succ_multiplicity_not_dvd (p := p) hr ?_
+    rw [pow_succ, ← Nat.padicValNat_def]
     conv_rhs => rw [hu]
     exact mul_dvd_mul_left _ hd
   have hq : p ^ padicValNat p r ≠ 0 :=
@@ -224,7 +224,7 @@ lemma pow_dvd_coeff_mongeShift_zero {k : ℕ} (h : IsMongeRoot g π p) [Fact p.P
       (i.choose (p ^ padicValNat p r) : ℕ) *
         ((i - p ^ padicValNat p r).choose (r - p ^ padicValNat p r) : ℕ) := by
     rw [← Nat.cast_mul, ← Nat.cast_mul, Nat.choose_mul (Nat.le_of_dvd (Nat.pos_of_ne_zero hr)
-      pow_padicValNat_dvd)]
+      ⟨u, hu⟩)]
   refine (hw.dvd_mul_left).mp ?_
   have heq : ((r.choose (p ^ padicValNat p r) : ℕ) : S) *
       (algebraMap R S ((i.choose r : R) * g.coeff i) * π ^ i) =
@@ -243,7 +243,7 @@ lemma pow_succ_dvd_coeff_mongeShift (h : IsMongeRoot g π p) [Fact p.Prime] (hm 
     π ^ (N + 1) ∣ (mongeShift g π m).coeff r := by
   have hp : p.Prime :=
     Fact.out
-  rcases pow_padicValNat_dvd (p := p) (n := r) with ⟨u, hu⟩
+  rcases pow_dvd_of_le_multiplicity (Nat.padicValNat_def (p := p) (n := r)).le with ⟨u, hu⟩
   have hu₀ : u ≠ 0 := by
     rintro rfl
     exact hr (hu.trans (mul_zero _))

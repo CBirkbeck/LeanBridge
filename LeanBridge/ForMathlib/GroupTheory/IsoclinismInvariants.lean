@@ -59,10 +59,12 @@ lemma not_forall_nat_card_eq_of_isIsoclinic : ¬∀ (G H : Type) [Group G] [Grou
   absurd (h Unit (Multiplicative (ZMod 2)) (isIsoclinic_of_isMulCommutative _ _)) (by simp)
 
 lemma map_subtype_derivedSeries_commutator (n : ℕ) :
-    (derivedSeries (commutator G) n).map (commutator G).subtype = derivedSeries G (n + 1) := by
+    (Subgroup.derivedSeries (commutator G) n).map (commutator G).subtype =
+      Subgroup.derivedSeries G (n + 1) := by
   induction n with
-  | zero => rw [derivedSeries_zero, ← MonoidHom.range_eq_map, range_subtype, derivedSeries_one]
-  | succ n ih => rw [derivedSeries_succ, map_commutator, ih, ← derivedSeries_succ]
+  | zero => rw [Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map, range_subtype,
+      Subgroup.derivedSeries_one]
+  | succ n ih => rw [Subgroup.derivedSeries_succ, map_commutator, ih, ← Subgroup.derivedSeries_succ]
 
 namespace IsIsoclinic
 
@@ -93,12 +95,13 @@ lemma nilpotencyClass_eq [Nontrivial G] [Nontrivial H] (h : IsIsoclinic G H) :
       nilpotencyClass_of_not_nilpotent (mt h.isNilpotent_iff.mpr hG)]
 
 lemma derivedSeries_succ_eq_bot_iff (h : IsIsoclinic G H) (n : ℕ) :
-    derivedSeries G (n + 1) = ⊥ ↔ derivedSeries H (n + 1) = ⊥ := by
+    Subgroup.derivedSeries G (n + 1) = ⊥ ↔ Subgroup.derivedSeries H (n + 1) = ⊥ := by
   rcases h with ⟨e⟩
   rw [← map_subtype_derivedSeries_commutator, ← map_subtype_derivedSeries_commutator,
     map_eq_bot_iff_of_injective _ (subtype_injective _),
     map_eq_bot_iff_of_injective _ (subtype_injective _),
-    ← map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom) e.commutatorEquiv.surjective n,
+    ← Subgroup.map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom)
+      e.commutatorEquiv.surjective n,
     map_eq_bot_iff_of_injective _ e.commutatorEquiv.injective]
 
 /-- **Solvability is an isoclinism invariant** (LMFDB `group.isoclinism`). -/
@@ -106,9 +109,9 @@ lemma isSolvable_iff (h : IsIsoclinic G H) : IsSolvable G ↔ IsSolvable H := by
   simp only [isSolvable_def]
   constructor <;> rintro ⟨n, hn⟩ <;> refine ⟨n + 1, ?_⟩
   · exact (h.derivedSeries_succ_eq_bot_iff n).mp
-      (eq_bot_iff.mpr ((derivedSeries_antitone G n.le_succ).trans hn.le))
+      (eq_bot_iff.mpr ((Subgroup.derivedSeries_antitone G n.le_succ).trans hn.le))
   · exact (h.derivedSeries_succ_eq_bot_iff n).mpr
-      (eq_bot_iff.mpr ((derivedSeries_antitone H n.le_succ).trans hn.le))
+      (eq_bot_iff.mpr ((Subgroup.derivedSeries_antitone H n.le_succ).trans hn.le))
 
 end IsIsoclinic
 

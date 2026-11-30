@@ -232,7 +232,7 @@ the cosets `G_s g` being unchanged (`cuspStabilizer_neg`): for odd `k` the serie
 choice of `γ_s` also when `w ∣ n`, up to sign. -/
 lemma poincareTerm_neg : poincareTerm (-γ) v k n w z g = (-1) ^ k * poincareTerm γ v k n w z g := by
   rw [poincareTerm_eq_denom, poincareTerm_eq_denom, inv_neg, neg_mul, SL_neg_smul, SL_denom_neg,
-    neg_eq_neg_one_mul (denom _ _), mul_zpow, zpow_neg, ← inv_zpow, inv_neg_one]
+    neg_eq_neg_one_mul (denom _ _), mul_zpow, ← inv_zpow' (-1 : ℂ), inv_neg_one]
   ring1
 
 variable {k n} in

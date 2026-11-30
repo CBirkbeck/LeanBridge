@@ -48,10 +48,9 @@ lemma halfIntegralPetersson_shimuraTheta (hg : g ∈ halfIntegralWeightCuspSpace
   rw [halfIntegralPetersson]
   simp_rw [integrand_shimuraTheta_eq_tsum h4 hg.1 w]
   rw [integral_const_mul, ← setIntegral_shimuraSeed w l hg h4 hl]
-  congr 1
-  refine isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter (Gamma0 N)
+  refine congrArg (_ * ·) (isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter (Gamma0 N)
     |>.setIntegral_tsum_smul_eq hF (bijective_mk_inv_subgroupMap_out 1) (fun h x ↦ ?_)
-      (integrableOn_shimuraSeed _ w l hg h4)
+      (integrableOn_shimuraSeed _ w l hg h4) :)
   rcases h with ⟨_, h, hh, rfl⟩
   have hx : (⟨_, h, hh, rfl⟩ : pslCuspStabilizer (Gamma0 N) (1 : SL(2, ℤ))) • x =
       ((h : Gamma0 N) : SL(2, ℤ)) • x :=

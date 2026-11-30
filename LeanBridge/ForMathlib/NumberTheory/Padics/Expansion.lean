@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.NumberTheory.Padics.RingHoms
+import TauCeti.NumberTheory.Padics.RingHoms
 
 /-!
 # The `p`-adic expansion
@@ -124,13 +125,9 @@ lemma sum_digit_mul_pow (N : ℕ) : ∑ n ∈ range N, x.digit n * p ^ n = x.app
   | zero => rfl
   | succ N ih => rw [sum_range_succ, ih, appr_succ]
 
-lemma norm_sub_appr_le (N : ℕ) : ‖x - x.appr N‖ ≤ (p : ℝ)⁻¹ ^ N := by
+lemma norm_sub_appr_le_inv_pow (N : ℕ) : ‖x - x.appr N‖ ≤ (p : ℝ)⁻¹ ^ N := by
   rw [inv_pow, ← zpow_natCast, ← zpow_neg]
   exact (norm_le_pow_iff_mem_span_pow _ N).2 (appr_spec N x)
-
-lemma tendsto_appr : Tendsto (fun N ↦ (x.appr N : ℤ_[p])) atTop (𝓝 x) :=
-  tendsto_iff_norm_sub_tendsto_zero.2 <| squeeze_zero (fun _ ↦ norm_nonneg _)
-    (fun N ↦ (norm_sub_rev _ _).trans_le (x.norm_sub_appr_le N)) (tendsto_inv_natCast_pow p)
 
 lemma summable_norm_natCast_mul_pow (a : ℕ → ℕ) : Summable fun n ↦ ‖(a n : ℤ_[p]) * p ^ n‖ := by
   refine (summable_geometric_of_lt_one (by positivity) (inv_natCast_lt_one p)).of_nonneg_of_le
@@ -185,7 +182,7 @@ lemma hasSum_iff_eq_digit {a : ℕ → ℕ} (ha : ∀ n, a n < p) :
 
 lemma appr_one_ne_zero (hx : ‖x‖ = 1) : x.appr 1 ≠ 0 := by
   intro h
-  have hle : ‖x - x.appr 1‖ ≤ (p : ℝ)⁻¹ ^ 1 := x.norm_sub_appr_le 1
+  have hle : ‖x - x.appr 1‖ ≤ (p : ℝ)⁻¹ ^ 1 := x.norm_sub_appr_le_inv_pow 1
   rw [h, Nat.cast_zero, sub_zero, hx, pow_one] at hle
   exact (inv_natCast_lt_one p).not_ge hle
 
@@ -262,7 +259,7 @@ lemma appr_sqrtTwo_six : sqrtTwo.appr 6 = 38181 := by
       Int.cast_ofNat, ← sub_add_sub_cancel _ sqrtTwo]
     refine (nonarchimedean _ _).trans_lt (max_lt ?_ norm_sqrtTwo_sub_three_lt_one)
     rw [norm_sub_rev]
-    exact (sqrtTwo.norm_sub_appr_le 6).trans_lt <|
+    exact (sqrtTwo.norm_sub_appr_le_inv_pow 6).trans_lt <|
       pow_lt_one₀ (by positivity) (inv_natCast_lt_one 7) (by norm_num)
   have h7 : Prime (7 : ℤ) := by
     exact_mod_cast Nat.prime_iff_prime_int.1 Nat.prime_seven

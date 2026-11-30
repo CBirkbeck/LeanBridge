@@ -317,7 +317,8 @@ lemma re_kernelPair_radialGreen_neg (hF : F ∈ maassSpace N χ (l : ℂ))
     have h1 : ∫ w : ℍ, 1 / 12 * coshDistBump (8 * n + 7) (dist I w).cosh ≤
         ∫ w, -radialGreen n (dist I w).cosh :=
       integral_mono ((integrable_kernel I contDiff_coshDistBump.continuous
-        fun _ hc ↦ coshDistBump_eq_zero hc).const_mul _) (integrable_kernel I hψ hψ0)
+        fun _ hc ↦ coshDistBump_eq_zero hc).const_mul _)
+        (integrable_kernel (φ := fun c ↦ -radialGreen n c) I hψ hψ0)
         fun w ↦ coshDistBump_le_neg_radialGreen n (Real.one_le_cosh _)
     rw [integral_const_mul, ← bumpMass, bumpMass_eight_mul_add_seven, bumpMass_two_mul_add_one]
       at h1

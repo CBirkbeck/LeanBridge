@@ -158,12 +158,11 @@ lemma tendsto_im_portraitMoebius_I_mul :
     Tendsto (fun t : ℝ ↦ (portraitMoebius (Complex.I * t)).im) (𝓝[<] 1) atTop := by
   simp only [im_portraitMoebius_I_mul]
   have h1 : Tendsto (fun t : ℝ ↦ 1 + t) (𝓝[<] 1) (𝓝 2) := by
-    refine ((continuous_const.add continuous_id).tendsto' 1 2 ?_).mono_left nhdsWithin_le_nhds
+    refine ((continuous_const_add 1).tendsto' 1 2 ?_).mono_left nhdsWithin_le_nhds
     norm_num
   have h2 : Tendsto (fun t : ℝ ↦ 1 - t) (𝓝[<] 1) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-    · exact ((continuous_const.sub continuous_id).tendsto' 1 0 (by simp)).mono_left
-        nhdsWithin_le_nhds
+    · exact ((continuous_sub_left 1).tendsto' 1 0 (by simp)).mono_left nhdsWithin_le_nhds
     · exact eventually_nhdsWithin_of_forall fun t ht ↦ mem_Ioi.mpr (sub_pos.mpr ht)
   exact h1.pos_mul_atTop two_pos (tendsto_inv_nhdsGT_zero.comp h2)
 
@@ -203,7 +202,7 @@ lemma bijOn_portraitMoebius_ball (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
   refine ⟨fun z hz ↦ (dist_lt_iff_lt_im_portraitMoebius hr₀ (hne (hsub hz))).mp hz,
     bijOn_portraitMoebius.injOn.mono hsub, fun w hw ↦ ?_⟩
   have hw' : w ∈ upperHalfPlaneSet :=
-    (div_nonneg (by linarith) hr₀.le).trans_lt hw
+    (div_nonneg (sub_nonneg.mpr hr₁) hr₀.le).trans_lt hw
   rcases bijOn_portraitMoebius.surjOn hw' with ⟨z, hz, rfl⟩
   exact ⟨z, (dist_lt_iff_lt_im_portraitMoebius hr₀ (hne hz)).mpr hw, rfl⟩
 

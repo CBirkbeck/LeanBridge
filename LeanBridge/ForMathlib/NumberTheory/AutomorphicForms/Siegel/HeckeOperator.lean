@@ -301,7 +301,7 @@ lemma isHeckeEigenform_const_of_mem {v : V} (hv : v ≠ 0)
   have hτ : ((I • 1 : Matrix (Fin n) (Fin n) ℂ).map im).PosDef := by
     convert PosDef.one (n := Fin n) (R := ℝ)
     ext i j
-    rcases eq_or_ne i j with rfl | hij <;> simp [one_apply, *]
+    rcases eq_or_ne i j with rfl | hij <;> simp [*]
   have h (α : gspPlus (Fin n)) :
       gspSlash (Representation.trivial ℂ (GL (Fin n) ℂ) V) α (Function.const _ v) =
         ((multiplier α : ℂ) ^ slashExponent (Representation.trivial ℂ (GL (Fin n) ℂ) V)) •

@@ -76,7 +76,7 @@ lemma maassHeckeOperator_eq_heckeSlashSum [NeZero N] (hp : p.Prime) (hpN : p.Cop
       doubleCoset_natDiagGL_Gamma0_eq_iUnion_rightCosets_of_prime hp
         (gamma0Twist_apply_one_zero hpN) (gamma0Twist_apply_one_one hpN)
   rw [heckeSlashSum_eq_sum_of_rightCosets 0 _ _ hcover
-    (op_primeRep_smul_injective (G := Gamma0 N) hp.one_lt (gamma0Twist_apply_one_one hpN)) _ hF,
+    (op_primeRep_smul_injective (G := Gamma0 N) hp.one_lt) _ hF,
     Fintype.sum_option]
   simp only [primeRep_some, primeRep_none, SlashAction.slash_mul,
     hF _ (Subgroup.mem_map_of_mem _ (gamma0Twist_mem_Gamma0 hpN))]

@@ -30,8 +30,8 @@ variable {G : Type*} [Group G]
 /-- **The inclusions of the derived series below the derived length are proper** (LMFDB
 `group.derived_series`): `G⁽ⁱ⁺¹⁾ < G⁽ⁱ⁾` for `i < k`. -/
 lemma derivedSeries_succ_lt_of_lt_derivedLength {i : ℕ} (hi : i < derivedLength G) :
-    derivedSeries G (i + 1) < derivedSeries G i :=
-  (derivedSeries_antitone G i.le_succ).lt_of_ne <| Nat.notMem_of_lt_sInf hi
+    Subgroup.derivedSeries G (i + 1) < Subgroup.derivedSeries G i :=
+  (Subgroup.derivedSeries_antitone G i.le_succ).lt_of_ne <| Nat.notMem_of_lt_sInf hi
 
 namespace Group
 
@@ -42,14 +42,16 @@ lemma isSolvable_iff_exists_subnormalSeries :
     IsSolvable G ↔ ∃ s : SubnormalSeries G, ∀ i : Fin s.length, IsMulCommutative (s.factor i) := by
   constructor
   · rintro ⟨n, hn⟩
-    refine ⟨⟨⟨n, fun j ↦ derivedSeries G j.rev, fun i ↦ ?_⟩, hn, ?_⟩, fun i ↦ ?_⟩
+    refine ⟨⟨⟨n, fun j ↦ Subgroup.derivedSeries G j.rev, fun i ↦ ?_⟩, hn, ?_⟩, fun i ↦ ?_⟩
     · rw [Fin.rev_castSucc, Fin.rev_succ, Fin.val_succ, Fin.val_castSucc]
-      exact ⟨derivedSeries_antitone G (Nat.le_succ _), (derivedSeries_normal G _).subgroupOf _⟩
+      exact ⟨Subgroup.derivedSeries_antitone G (Nat.le_succ _),
+        (Subgroup.derivedSeries_normal G _).subgroupOf _⟩
     · simp [RelSeries.last]
     · refine Normal.quotient_commutative_iff_commutator_le.mpr ?_
       rw [subgroupOf, ← map_le_iff_le_comap, map_subtype_commutator]
       dsimp only
-      rw [Fin.rev_castSucc, Fin.rev_succ, Fin.val_succ, Fin.val_castSucc, derivedSeries_succ]
+      rw [Fin.rev_castSucc, Fin.rev_succ, Fin.val_succ, Fin.val_castSucc,
+        Subgroup.derivedSeries_succ]
   · rintro ⟨s, hs⟩
     have key (j : Fin (s.length + 1)) : IsSolvable (s j) := by
       induction j using Fin.induction with
@@ -70,17 +72,17 @@ lemma isSolvable_iff_exists_subnormalSeries :
 /-- **A group is solvable if and only if `G⁽ᵏ⁾ = 1` for its derived length `k`** (LMFDB
 `group.derived_series`). -/
 lemma isSolvable_iff_derivedSeries_derivedLength_eq_bot :
-    IsSolvable G ↔ derivedSeries G (derivedLength G) = ⊥ := by
+    IsSolvable G ↔ Subgroup.derivedSeries G (derivedLength G) = ⊥ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨⟨_, h⟩⟩⟩
   rw [derivedLength_eq_sInf_eq_bot]
-  exact Nat.sInf_mem (s := {k | derivedSeries G k = ⊥}) h.solvable
+  exact Nat.sInf_mem (s := {k | Subgroup.derivedSeries G k = ⊥}) h.solvable
 
 /-- **A group has a subnormal series with abelian factors if and only if `G⁽ᵏ⁾ = 1` for its
 derived length `k`** (LMFDB `group.derived_series`, with solvability as in LMFDB
 `group.solvable`). -/
 lemma exists_subnormalSeries_iff_derivedSeries_derivedLength_eq_bot :
     (∃ s : SubnormalSeries G, ∀ i : Fin s.length, IsMulCommutative (s.factor i)) ↔
-      derivedSeries G (derivedLength G) = ⊥ :=
+      Subgroup.derivedSeries G (derivedLength G) = ⊥ :=
   isSolvable_iff_exists_subnormalSeries.symm.trans isSolvable_iff_derivedSeries_derivedLength_eq_bot
 
 end Group

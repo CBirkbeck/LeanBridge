@@ -274,7 +274,7 @@ def partialInversion : symplecticGroup (Fin 2) ℤ :=
   ⟨fromBlocks !![0, 0; 0, 1] !![-1, 0; 0, 0] !![1, 0; 0, 0] !![0, 0; 0, 1], by
     rw [mem_iff, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_multiply]
     simp only [fromBlocks_inj]
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [vecMul]⟩
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [vecHead, vecTail]⟩
 
 lemma siegelParabolic_le_Gamma0 {l : Type*} [Fintype l] [DecidableEq l] {N : ℕ} :
     siegelParabolic l ℤ ≤ Gamma0 l N :=
@@ -412,7 +412,7 @@ lemma thetaConstant_eq_partialInversion : thetaConstant μ ν Ω =
   refine tsum_congr fun m ↦ ?_
   rw [jacobiTheta₂_term, mul_assoc (1 / _) (cexp _) (cexp _),
     mul_assoc (1 / _) (cexp _) (cexp _), mul_left_comm]
-  congr 1
+  refine congrArg _ ?_
   rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
   congr 1
   simp [dotProduct, mulVec]
@@ -548,9 +548,11 @@ private lemma hasFDerivAt_tsum_thetaTerm (hZ₀ : Z₀ ∈ symmetrizePreimage (F
     rw [← Real.exp_add]
     congr 1
     ring1
-  refine hasFDerivAt_tsum_of_isPreconnected (hg.mul_left (8 / ε)) Metric.isOpen_ball
-    (convex_ball _ _).isPreconnected (fun n Z _ ↦ hasFDerivAt_thetaTerm μ ν n Z) (fun n Z hZ ↦ ?_)
-    (Metric.mem_ball_self hε4) ?_ (Metric.mem_ball_self hε4)
+  refine hasFDerivAt_tsum_of_isPreconnected
+    (f' := fun n Z ↦ thetaTerm μ ν n Z • (π * I) • quadForm fun i ↦ n i + μ i / 2)
+    (hg.mul_left (8 / ε)) Metric.isOpen_ball (convex_ball _ _).isPreconnected
+    (fun n Z _ ↦ hasFDerivAt_thetaTerm μ ν n Z) (fun n Z hZ ↦ ?_) (Metric.mem_ball_self hε4) ?_
+    (Metric.mem_ball_self hε4)
   · rw [Metric.mem_ball, dist_eq_norm] at hZ
     rw [norm_smul, norm_smul, norm_mul, norm_I, mul_one, Complex.norm_real, Real.norm_of_nonneg
       Real.pi_pos.le, ← hexp]

@@ -105,8 +105,7 @@ lemma prod_embedding_unitF [IsTotallyReal F] (hu : IsTotallyPositive (unitF u : 
   have h : ∏ w : InfinitePlace F, w (unitF u : F) ^ mult w =
       ((|Algebra.norm ℚ (unitF u : F)| : ℚ) : ℝ) :=
     prod_eq_abs_norm (unitF u : F)
-  have hn : |(RingOfIntegers.norm ℚ (u : 𝓞 F) : ℚ)| = 1 := isUnit_iff_norm.mp u.isUnit
-  rw [RingOfIntegers.coe_norm] at hn
+  have hn : |Algebra.norm ℚ ((u : 𝓞 F) : F)| = 1 := Units.norm F u
   rw [← (Equiv.subtypeUnivEquiv IsTotallyReal.isReal).prod_comp] at h
   refine Eq.trans ?_ (h.trans ((congrArg ((↑) : ℚ → ℝ) hn).trans Rat.cast_one))
   refine Finset.prod_congr rfl fun w _ ↦ ?_

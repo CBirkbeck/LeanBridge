@@ -61,11 +61,11 @@ Shimura's Hecke operator `T_{p²}` on `S_{k/2}(N, χ)` itself is not defined her
   49–117.
 -/
 
-open Complex CongruenceSubgroup Matrix SpecialLinearGroup HeckeRing GL2
+open UpperHalfPlane hiding I I_re I_im
+
+open Complex CongruenceSubgroup Matrix SpecialLinearGroup HeckeRing GL2 TauCeti
 
 open scoped Real MatrixGroups Manifold ModularForm NumberTheorySymbols Nat
-
-open UpperHalfPlane hiding I I_re I_im
 
 namespace ModularForm
 

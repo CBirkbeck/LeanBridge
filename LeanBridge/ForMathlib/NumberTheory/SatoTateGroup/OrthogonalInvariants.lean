@@ -157,7 +157,7 @@ lemma tensorRep_mulVec_matchingTensor {g : Matrix I I ℂ} (hg : g * gᵀ = 1) (
   funext a
   have h₁ (x y : I) : ∑ c, g x c * g y c = if x = y then 1 else 0 := by
     have h₂ : (g * gᵀ) x y = ∑ c, g x c * g y c := Matrix.mul_apply
-    rw [← h₂, hg, one_apply]
+    rw [← h₂, hg, Matrix.one_apply]
   have h₂ :
       (tensorRep g *ᵥ matchingTensor π) a = ∑ b : P → I, matchingTensor π b * ∏ p, g (a p) (b p) :=
     Finset.sum_congr rfl fun b _ ↦ mul_comm _ _
@@ -187,7 +187,7 @@ variable {S I : Type*} [Fintype S] [DecidableEq S] [Fintype I] [DecidableEq I]
 lemma eq_zero_of_forall_sum_mul_prod {F : (S → I) → ℂ} (hF : ∀ (σ : Perm S) a, F (a ∘ σ) = F a)
     (h : ∀ y : I → ℝ, ∑ a, F a * ∏ p, (y (a p) : ℂ) = 0) : F = 0 := by
   funext a₀
-  let f : MultilinearMap ℂ (fun _ : S ↦ I → ℂ) ℂ :=
+  let f : (S → I → ℂ) →ₘₗ[ℂ] ℂ :=
     ∑ a, F a • (MultilinearMap.mkPiAlgebra ℂ S ℂ).compLinearMap fun p ↦ LinearMap.proj (a p)
   have hf (m : S → I → ℂ) : f m = ∑ a, F a * ∏ p, m p (a p) := by
     simp [f]
@@ -377,7 +377,7 @@ lemma columnMoment_mem_span (hw : Even w) (i₀ : Fin d) :
         have h₄ : (n : Matrix (Fin d) (Fin d) ℂ) = -1 := by
           rw [hn]
           ext i j
-          simp [one_apply, apply_ite]
+          simp [Matrix.one_apply, apply_ite]
         simp only [h₃, h₄, Matrix.neg_mul, Matrix.one_mul, Matrix.neg_apply]
         rw [Finset.prod_neg, Finset.card_univ, hk.neg_one_pow, neg_one_mul]
       exact CharZero.eq_neg_self_iff.mp h₂

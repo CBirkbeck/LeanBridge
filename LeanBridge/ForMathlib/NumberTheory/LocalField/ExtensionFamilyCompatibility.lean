@@ -89,7 +89,7 @@ lemma IsInvariantOf.isAdmissible (hp : ringChar 𝓀[K] = p) (hE : I.IsInvariant
     (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀) : I.IsAdmissible e₀ := by
   have hf₀ : I.f ≠ 0 := I.f_pos.ne'
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension hf₀
+    isUnramified_unramifiedExtension
   have he : addVal 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]
       (p : 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]) = e₀ := by
     rw [← map_natCast (algebraMap 𝒪[K] 𝒪[unramifiedExtension K (AlgebraicClosure K) I.f]),

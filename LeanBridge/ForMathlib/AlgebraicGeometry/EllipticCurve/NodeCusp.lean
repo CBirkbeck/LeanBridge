@@ -150,7 +150,7 @@ lemma isTangentSlope_iff (h : W.IsSingular x₀ y₀) :
   exact ⟨fun hd ↦ by simpa only [coeff_C_mul_X_pow, ↓reduceIte] using hd 2 (by norm_num),
     fun hc d hd ↦ by simp [hc]⟩
 
-lemma c₄_eq_of_isSingular (h : W.IsSingular x₀ y₀) : W.c₄ = (W.b₂ + 12 * x₀) ^ 2 := by
+lemma c₄_eq_sq_of_isSingular (h : W.IsSingular x₀ y₀) : W.c₄ = (W.b₂ + 12 * x₀) ^ 2 := by
   rcases (isSingular_iff' W x₀ y₀).mp h with ⟨-, hX, hY⟩
   rw [c₄, b₂, b₄]
   linear_combination (-24 * W.a₁) * hY + 48 * hX
@@ -177,7 +177,7 @@ lemma sq_two_mul_add_a₁_of_isTangentSlope (h : W.IsSingular x₀ y₀) (hm : W
 difference of the two tangent slopes `m` and `-a₁ - m`. -/
 lemma c₄_eq_of_isTangentSlope (h : W.IsSingular x₀ y₀) (hm : W.IsTangentSlope x₀ y₀ m) :
     W.c₄ = (2 * m + W.a₁) ^ 4 := by
-  rw [c₄_eq_of_isSingular h, ← sq_two_mul_add_a₁_of_isTangentSlope h hm]
+  rw [c₄_eq_sq_of_isSingular h, ← sq_two_mul_add_a₁_of_isTangentSlope h hm]
   ring1
 
 lemma isTangentSlope_neg_sub (h : W.IsSingular x₀ y₀) (hm : W.IsTangentSlope x₀ y₀ m) :
@@ -253,7 +253,7 @@ lemma isSingular_of_isSingular_map {L : Type*} [Field L] (φ : F →+* L) {x y :
   subst hx
   have hb : φ (W.b₂ + 12 * x₀) ≠ 0 := by
     rw [map_add, map_mul, map_ofNat, ← map_b₂]
-    exact fun h0 ↦ hc₄' <| by rw [← map_c₄, c₄_eq_of_isSingular h, h0, zero_pow two_ne_zero]
+    exact fun h0 ↦ hc₄' <| by rw [← map_c₄, c₄_eq_sq_of_isSingular h, h0, zero_pow two_ne_zero]
   have hy : (φ W.b₂ + 12 * φ x₀) * y = φ W.a₁ * φ W.a₄ - 2 * φ W.a₂ * φ W.a₃ -
       3 * φ W.a₁ * φ x₀ ^ 2 - 6 * φ W.a₃ * φ x₀ := by
     simpa only [map_b₂, map_a₁, map_a₄, map_a₂, map_a₃] using b₂_add_mul_y_of_isSingular h

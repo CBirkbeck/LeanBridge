@@ -124,7 +124,7 @@ lemma jacobiCoeff_add_of_mem_jacobiFormSpace (hf : f ∈ jacobiFormSpace k N) :
       (jacobiCoeff f ∘ (shear a).symm) := fun x ↦
     (shear a).hasSum_iff.mp <| (hc (x.1, x.2 + a * x.1)).congr_fun fun p ↦ by
       simp only [Function.comp_apply, Equiv.symm_apply_apply]
-      congr 1
+      refine congrArg _ ?_
       simp only [jacobiFourierExp, shear, Equiv.coe_fn_mk]
       congr 1
       push_cast

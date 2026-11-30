@@ -215,7 +215,8 @@ lemma exists_mem_ball_dist_lt_comp_portraitMoebius_eq (hf : ∀ τ : ℍ, f ((1 
     | zero => rw [Nat.cast_zero, zero_vadd]
     | succ n ih => rw [Nat.cast_succ, add_comm, add_vadd, hf, ih]
   rcases exists_nat_gt (2 / δ - τ.re) with ⟨n, hnδ⟩
-  rcases bijOn_portraitMoebius.surjOn ((n : ℝ) +ᵥ τ).im_pos with ⟨z, hz, hzw⟩
+  have hτ : (↑((n : ℝ) +ᵥ τ) : ℂ) ∈ upperHalfPlaneSet := ((n : ℝ) +ᵥ τ).im_pos
+  rcases bijOn_portraitMoebius.surjOn hτ with ⟨z, hz, hzw⟩
   refine ⟨z, hz, ?_, by rw [hzw, ofComplex_apply, hn]⟩
   have hzi : z - Complex.I ≠ 0 := by
     rintro h

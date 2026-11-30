@@ -138,7 +138,9 @@ lemma isQuaternionOrder_range_mapMatrix :
   have h : toSubmodule f.range = Submodule.map f.toLinearMap ⊤ := by
     ext
     simp
-  refine ⟨h ▸ Finite.fg_top.map _, Submodule.eq_top_iff'.mpr fun M ↦ ?_⟩
+  refine
+    { toIsLattice := .of_fg ℚ (h ▸ Finite.fg_top.map _)
+      span_eq_top := Submodule.eq_top_iff'.mpr fun M ↦ ?_ }
   rw [M.matrix_eq_sum_single]
   refine Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦ ?_
   have hs : f (Matrix.single i j 1) = Matrix.single i j 1 :=

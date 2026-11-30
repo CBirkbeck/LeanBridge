@@ -531,7 +531,7 @@ lemma qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq (hq : q.Prime)
     congrArg _ hform
   rw [map_smul, map_sub, map_add, map_smul, map_smul, CuspForm.qExpansionCoeffₗ_apply,
     CuspForm.qExpansionCoeffₗ_apply, CuspForm.qExpansionCoeffₗ_apply, hRF,
-    CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _) h1,
+    CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _),
     CuspForm.qExpansion_twist_coeff,
     ite_eq_right fun hd ↦ (Nat.one_lt_pow two_ne_zero hq.one_lt).ne' (Nat.dvd_one.mp hd)] at hco
   have : Fact q.Prime := ⟨hq⟩

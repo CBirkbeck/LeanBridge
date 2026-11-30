@@ -48,11 +48,11 @@ obtained need not be a cusp form, even if `a₀ = b₀ = 0`, since these only co
 * H. Iwaniec, *Topics in Classical Automorphic Forms*, Theorem 7.8.
 -/
 
+open UpperHalfPlane hiding I I_re I_im
+
 open Complex TauCeti CongruenceSubgroup
 
 open scoped Real Manifold ModularForm MatrixGroups
-
-open UpperHalfPlane hiding I I_re I_im
 
 open Matrix GeneralLinearGroup SpecialLinearGroup
 

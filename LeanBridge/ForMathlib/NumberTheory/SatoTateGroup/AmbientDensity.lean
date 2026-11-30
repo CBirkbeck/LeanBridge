@@ -331,8 +331,8 @@ lemma integral_trace_pow_mul_conj_ne_zero (χ : IrrepClass ℂ (ambientGroup w d
   have hf : IsIdempotentElem f := by
     refine LinearMap.ext fun v ↦ ?_
     exact congrArg (fun R : ContIntertwiningMap ambientTensorRep ambientTensorRep ↦ R v)
-      (ContRepresentation.isotypicProjector_idempotent _ continuous_ambientTensorRep
-        isUnitary_ambientTensorRep _ _ χ.model.isIrreducible)
+      (ContRepresentation.isotypicProjector_idempotent _ continuous_ambientTensorRep _ _
+        χ.model.isIrreducible)
   have hne : f ≠ 0 := by
     intro h₀
     have h₂ : ambientProjector χ (EuclideanSpace.single b 1) = 0 := LinearMap.congr_fun h₀ _

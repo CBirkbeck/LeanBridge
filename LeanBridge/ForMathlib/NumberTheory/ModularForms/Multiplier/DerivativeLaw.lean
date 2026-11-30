@@ -380,11 +380,9 @@ lemma zpow_div_zpow_slash (hf : f ∈ multiplierSpace k v) (hg : g ∈ multiplie
 private lemma derivOfComplex_smul_mul_of_slash_eq (hα : α.det = 1) (hf : f ∣[(0 : ℤ)] α = u • f)
     (hd : DifferentiableAt ℂ (f ∘ ofComplex) ↑(α • z)) :
     derivOfComplex f (α • z) * denom α z ^ (-2 : ℤ) = u * derivOfComplex f z := by
-  have hd' : HasDerivAt (f ∘ ofComplex) (deriv (f ∘ ofComplex) ↑(α • z)) ↑(α • ofComplex (z : ℂ)) :=
-    (ofComplex_apply z).symm ▸ hd.hasDerivAt
   have hc : HasDerivAt (fun w ↦ (f ∘ ofComplex) ↑(α • ofComplex w))
       (deriv (f ∘ ofComplex) ↑(α • z) * denom α z ^ (-2 : ℤ)) z :=
-    hd'.comp (z : ℂ) (hasDerivAt_smul_coe z hα)
+    hd.hasDerivAt.comp_of_eq (z : ℂ) (hasDerivAt_smul_coe z hα) (by rw [ofComplex_apply])
   have he :
       (fun w ↦ u * (f ∘ ofComplex) w) =ᶠ[nhds ↑z] fun w ↦ (f ∘ ofComplex) ↑(α • ofComplex w) := by
     filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds z.im_pos] with w hw

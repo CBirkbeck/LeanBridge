@@ -141,7 +141,7 @@ lemma valuativeExtension_padicToField :
     letI : Algebra ℚ_[p] K := (padicToField K p hp).toAlgebra
     ValuativeExtension ℚ_[p] K := by
   let : Algebra ℚ_[p] K := (padicToField K p hp).toAlgebra
-  refine ⟨fun a b ↦ ?_⟩
+  refine ⟨fun {a b} ↦ ?_⟩
   rcases eq_or_ne b 0 with rfl | hb
   · rw [map_zero, vle_zero_iff, vle_zero_iff, RingHom.algebraMap_toAlgebra,
       map_eq_zero_iff _ (padicToField K p hp).injective]

@@ -49,7 +49,7 @@ private lemma snd_one_apply (e : A ≃+* R × S) (i j : n) :
 variable [Fintype n]
 
 /-- For a ring isomorphism `A ≃ R × S`, the isomorphism `GL_n(A) ≃ GL_n(R) × GL_n(S)`. -/
-def prodEquiv (e : A ≃+* R × S) : GL n A ≃* GL n R × GL n S where
+def prodEquivOfRingEquiv (e : A ≃+* R × S) : GL n A ≃* GL n R × GL n S where
   toFun g := (map ((RingHom.fst R S).comp e) g, map ((RingHom.snd R S).comp e) g)
   invFun p :=
     { val := of fun i j ↦ e.symm (p.1 i j, p.2 i j)
@@ -61,8 +61,8 @@ def prodEquiv (e : A ≃+* R × S) : GL n A ≃* GL n R × GL n S where
           rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
         have h₂ : ((p.2 : Matrix n n S) * (p.2⁻¹ : GL n S)) i j = (1 : Matrix n n S) i j := by
           rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-        rw [mul_apply] at h₁ h₂
-        simp only [mul_apply, of_apply, map_sum, map_mul, RingEquiv.apply_symm_apply]
+        rw [Matrix.mul_apply] at h₁ h₂
+        simp only [Matrix.mul_apply, of_apply, map_sum, map_mul, RingEquiv.apply_symm_apply]
         refine Prod.ext ?_ ?_
         · rw [fst_one_apply]
           simpa [Prod.fst_sum] using! h₁
@@ -75,8 +75,8 @@ def prodEquiv (e : A ≃+* R × S) : GL n A ≃* GL n R × GL n S where
           rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
         have h₂ : (((p.2⁻¹ : GL n S) : Matrix n n S) * p.2) i j = (1 : Matrix n n S) i j := by
           rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-        rw [mul_apply] at h₁ h₂
-        simp only [mul_apply, of_apply, map_sum, map_mul, RingEquiv.apply_symm_apply]
+        rw [Matrix.mul_apply] at h₁ h₂
+        simp only [Matrix.mul_apply, of_apply, map_sum, map_mul, RingEquiv.apply_symm_apply]
         refine Prod.ext ?_ ?_
         · rw [fst_one_apply]
           simpa [Prod.fst_sum] using! h₁
@@ -111,7 +111,7 @@ noncomputable def adeleEquiv : 𝔸[F] ≃+* mixedSpace F × 𝔸ᶠ[F] :=
 /-- The decomposition **`GL₂(𝔸_F) ≃ GL₂(E) × GL₂(𝔸_F^f)`** into the archimedean and the finite
 factor, where `E = ℝ^{r₁} × ℂ^{r₂}` is the mixed space of `F`. -/
 noncomputable def split : AdelicGL2 F ≃* GL (Fin 2) (mixedSpace F) × GL (Fin 2) 𝔸ᶠ[F] :=
-  prodEquiv (adeleEquiv F)
+  prodEquivOfRingEquiv (adeleEquiv F)
 
 /-- The archimedean component `GL₂(𝔸_F) → GL₂(E)`. -/
 noncomputable def toInf : AdelicGL2 F →* GL (Fin 2) (mixedSpace F) :=

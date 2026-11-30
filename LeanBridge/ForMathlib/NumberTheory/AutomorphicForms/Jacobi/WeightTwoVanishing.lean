@@ -175,7 +175,8 @@ lemma mdifferentiable_jacobiSecondDeriv (hφ : φ ∈ jacobiFormSpace k N) :
   have hU : IsOpen {w : ℂ | z.im / 2 < w.im} := isOpen_lt continuous_const continuous_im
   have hd : DifferentiableOn ℂ (fun w ↦ ∑' p : ℤ × ℤ, jacobiCoeff φ p * (2 * π * I * p.2) *
       (2 * π * I * p.2) * cexp (2 * π * I * (p.1 * w))) {w : ℂ | z.im / 2 < w.im} := by
-    refine differentiableOn_tsum_of_summable_norm hs (fun p ↦ by fun_prop) hU fun p w hw ↦ ?_
+    refine differentiableOn_tsum_of_summable_norm hs (fun p ↦ by fun_prop) hU
+      fun p w (hw : z.im / 2 < w.im) ↦ ?_
     by_cases hc : jacobiCoeff φ p = 0
     · simp [hc]
     rw [norm_mul (jacobiCoeff φ p * _ * _), norm_mul (jacobiCoeff φ p * _ * _),

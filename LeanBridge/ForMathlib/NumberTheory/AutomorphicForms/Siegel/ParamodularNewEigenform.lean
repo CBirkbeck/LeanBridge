@@ -106,7 +106,7 @@ lemma isHolomorphic_gspSlash_detPowerRep (β : gspPlus (Fin 2))
         ((√(multiplier β : ℝ) : ℂ) ^ 2) ^ (-k)) • slash (TauCeti.detPowerRep ℂ 2 k) (toSp β) f := by
     funext τ
     rw [Pi.smul_apply, slash_detPowerRep_apply, gspSlash]
-    simp only [gspSmul, TauCeti.detPowerRep_apply, map_inv, inv_zpow', zpow_neg,
+    simp only [gspSmul, ↓TauCeti.detPowerRep_apply, map_inv, inv_zpow', zpow_neg,
       Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply,
       coe_gspDenomGL, gspDenom_eq, Complex.coe_smul, det_smul_of_tower, Fintype.card_fin,
       Complex.real_smul, Complex.ofReal_pow]

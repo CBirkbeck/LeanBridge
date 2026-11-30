@@ -309,8 +309,8 @@ lemma inv_gammaFactor_dual_mul_eq (hL : ∀ n ≠ 0, conj (L.coeff n) = L.coeff 
       (by norm_num)).mono_left nhdsWithin_le_nhds, eventually_nhdsWithin_of_forall
       fun z hz h ↦ hz <| mem_singleton_iff.mpr <| by linear_combination -mem_singleton_iff.mp h⟩
   have hstrip : ∀ᶠ z in 𝓝[≠] (1 / 2 : ℂ), 0 < z.re ∧ z.re < 1 :=
-    nhdsWithin_le_nhds <| ((continuous_re.isOpen_preimage _ isOpen_Ioi).inter
-      (continuous_re.isOpen_preimage _ isOpen_Iio)).mem_nhds (by norm_num)
+    nhdsWithin_le_nhds <| ((continuous_re.tendsto _).eventually_const_lt (by norm_num)).and
+      ((continuous_re.tendsto _).eventually_lt_const (by norm_num))
   refine sub_eq_zero.mp (AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero
     (fun z _ ↦ hF.analyticAt z) isPreconnected_univ (mem_univ (1 / 2)) ?_ (mem_univ s))
   refine ((hstrip.and (hL₁.and (ht.eventually hL₁))).mono fun z hz ↦ ?_).frequently

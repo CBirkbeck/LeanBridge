@@ -95,14 +95,17 @@ lemma localAlgebraToCompletion_surjective :
     Function.Surjective (localAlgebraToCompletion L ℓ e w) := by
   classical
   intro y
-  rcases semilocalHom_surjective (K := ℚ) L v (Pi.single ⟨w, ‹_›⟩ y) with ⟨t, ht⟩
-  -- The tensor product of `semilocalHom` is taken for the `ℚ`-algebra structure of `ℚ_v` as a
-  -- completion of `ℚ`, which is not the one found by instance search; we pass it explicitly.
+  rcases v.adicCompletionSemilocalHom_surjective (K := ℚ) (Pi.single ⟨w, ‹_›⟩ y) with ⟨t, ht⟩
+  -- The tensor product of `adicCompletionSemilocalHom` is taken for the `ℚ`-algebra structure of
+  -- `ℚ_v` as a completion of `ℚ`, which is not the one found by instance search; we pass it
+  -- explicitly.
   rcases @TensorProduct.inductionOn ℚ _ _ _ _ _
     (HeightOneSpectrum.instAlgebraAdicCompletion (𝓞 ℚ) ℚ v).toModule _
-    (fun t ↦ ∃ s, localAlgebraToCompletion L ℓ e w s = semilocalHom L v t ⟨w, ‹_›⟩) t
+    (fun t ↦ ∃ s, localAlgebraToCompletion L ℓ e w s =
+      v.adicCompletionSemilocalHom ℚ (𝓞 L) L t ⟨w, ‹_›⟩) t
     (fun a x ↦ ⟨e.symm a ⊗ₜ x, by
-      rw [localAlgebraToCompletion_tmul, semilocalHom_tmul, RingEquiv.apply_symm_apply]⟩)
+      rw [localAlgebraToCompletion_tmul, HeightOneSpectrum.adicCompletionSemilocalHom_tmul,
+        RingEquiv.apply_symm_apply]⟩)
     (fun _ _ ⟨s₁, hs₁⟩ ⟨s₂, hs₂⟩ ↦ ⟨s₁ + s₂, by rw [map_add, map_add, Pi.add_apply, hs₁, hs₂]⟩)
     with ⟨s, hs⟩
   exact ⟨s, by rw [hs, ht, Pi.single_eq_same]⟩
@@ -214,12 +217,13 @@ lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] 
   let Φ : ℚ_[ℓ] ⊗[ℚ] L →ₐ[ℚ_[ℓ]] ∀ w : W, w.1.adicCompletion L := AlgHom.pi ψ
   have hsurj : Function.Surjective Φ := by
     intro y
-    rcases semilocalHom_surjective (K := ℚ) L v y with ⟨t, ht⟩
-    -- The tensor product of `semilocalHom` is taken for the `ℚ`-algebra structure of `ℚ_v` as a
-    -- completion of `ℚ`, which is not the one found by instance search; we pass it explicitly.
+    rcases v.adicCompletionSemilocalHom_surjective (K := ℚ) y with ⟨t, ht⟩
+    -- The tensor product of `adicCompletionSemilocalHom` is taken for the `ℚ`-algebra structure
+    -- of `ℚ_v` as a completion of `ℚ`, which is not the one found by instance search; we pass it
+    -- explicitly.
     rcases @TensorProduct.inductionOn ℚ _ _ _ _ _
       (HeightOneSpectrum.instAlgebraAdicCompletion (𝓞 ℚ) ℚ v).toModule _
-      (fun t ↦ ∃ s, Φ s = semilocalHom L v t) t
+      (fun t ↦ ∃ s, Φ s = v.adicCompletionSemilocalHom ℚ (𝓞 L) L t) t
       (fun a x ↦ ⟨e.symm a ⊗ₜ x, funext fun w ↦ by
         simp [Φ, ψ, localAlgebraToCompletion_tmul]⟩)
       (fun _ _ ⟨s₁, hs₁⟩ ⟨s₂, hs₂⟩ ↦ ⟨s₁ + s₂, by rw [map_add, map_add, hs₁, hs₂]⟩)
@@ -234,7 +238,7 @@ lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] 
   have hdim : Module.finrank ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L) =
       Module.finrank ℚ_[ℓ] (∀ w : W, w.1.adicCompletion L) := by
     rw [Module.finrank_baseChange, Module.finrank_pi_fintype,
-      ← sum_finrank_adicCompletion_eq_finrank (K := ℚ) L v]
+      ← v.sum_finrank_adicCompletion_of_finite (K := ℚ) (B := 𝓞 L)]
     refine Finset.sum_congr rfl fun w _ ↦ ?_
     rw [← Module.finrank_mul_finrank ℚ_[ℓ] (v.adicCompletion ℚ), h1, one_mul]
   have hinj : Function.Injective Φ :=

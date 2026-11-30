@@ -165,7 +165,7 @@ lemma det_upperRightHom_one_mul (hx : (x : Matrix (Fin 2) (Fin 2) R).det = 1) :
 lemma upperRightHom_one_mul_apply_zero_zero :
     ((upperRightHom 1 * x : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 =
       (x : Matrix (Fin 2) (Fin 2) R) 0 0 + (x : Matrix (Fin 2) (Fin 2) R) 1 0 := by
-  simp [mul_apply]
+  simp [Matrix.mul_apply]
 
 variable [IsLocalRing R] in
 lemma isUnit_upperRightHom_one_mul_apply_zero_zero (hx : (x : Matrix (Fin 2) (Fin 2) R).det = 1)
@@ -222,10 +222,10 @@ lemma exists_eq_prod_commutatorElement (ht : IsUnit (1 + t))
   have hs : t * s = 1 := htu.mul_val_inv
   have h01 : ((upperRightHom 1 * x : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 =
       (x : Matrix (Fin 2) (Fin 2) R) 0 1 + (x : Matrix (Fin 2) (Fin 2) R) 1 1 := by
-    simp [mul_apply]
+    simp [Matrix.mul_apply]
   have h10 : ((upperRightHom 1 * x : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 =
       (x : Matrix (Fin 2) (Fin 2) R) 1 0 := by
-    simp [mul_apply]
+    simp [Matrix.mul_apply]
   rcases exists_eq_prod_commutatorElement_of_isUnit ht (det_upperRightHom_one_mul hx)
     (isUnit_upperRightHom_one_mul_apply_zero_zero hx hunit) (m := (
     (x : Matrix (Fin 2) (Fin 2) R) 0 0 + (x : Matrix (Fin 2) (Fin 2) R) 1 0 - 1) * s ^ 4)

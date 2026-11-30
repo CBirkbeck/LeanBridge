@@ -34,7 +34,7 @@ private lemma quarter_add_mul_I_ne_neg_natCast (u : ℝ) (m : ℕ) : (1 / 4 + u 
 
 lemma continuousAt_digamma {z : ℂ} (hz : 0 < z.re) : ContinuousAt digamma z := by
   have hU : IsOpen {z : ℂ | 0 < z.re} :=
-    continuous_re.isOpen_preimage _ isOpen_Ioi
+    isOpen_lt continuous_const continuous_re
   have hΓ : DifferentiableOn ℂ Gamma {z : ℂ | 0 < z.re} := fun z hz ↦
     (differentiableAt_Gamma z fun m h ↦ by
       have h : z.re = (-(m : ℂ)).re := congrArg re h
@@ -60,7 +60,7 @@ lemma hasDerivAt_Gammaℝ_half_add_mul_I (t : ℝ) : HasDerivAt (fun u : ℝ ↦
     generalize (1 / 4 + t * I / 2 : ℂ) = z at hΓ ⊢
     field_simp
     ring1
-  convert hh.comp t hg using 1
+  convert hh.comp_of_eq t hg rfl using 1
   · ext u
     rw [Function.comp_apply, Gammaℝ_def]
     congr 2 <;> ring1

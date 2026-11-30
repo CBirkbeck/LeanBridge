@@ -267,7 +267,6 @@ lemma class_order_of_not_principal {S : Type*} [CommRing S] [IsDomain S] [IsDede
     (hdvd : ∀ p, Nat.Prime p → p ∣ n → ¬ ∃ b, I ^ (n / p) = Ideal.span {b}) :
     orderOf (ClassGroup.mk0 I') = n := by
   apply orderOf_eq_of_pow_and_pow_div_prime
-  · exact Nat.pos_of_neZero n
   · rw [← map_pow, ClassGroup.mk0_eq_one_iff, SubmonoidClass.coe_pow, hI']
     use α
   · intro p hp hpdvd hc

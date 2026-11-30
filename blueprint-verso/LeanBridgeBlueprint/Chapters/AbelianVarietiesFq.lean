@@ -166,13 +166,13 @@ Moreover, $`A` is isogenous to an abelian subvariety of $`B` if and only $`P_A(t
 Depends on: {uses "ag.abelian_variety"}[] {uses "av.fq.weil_polynomial"}[] {uses "nf.weil_polynomial"}[]
 :::
 
-:::definition "av.fq.index_of_order" (lean := "Subalgebra.maximalOrderIndex, Subalgebra.maximalOrderIndex_pos, Subalgebra.isLattice_integralClosure, Submodule.IsLattice, integralClosure, AddSubgroup.relIndex")
+:::definition "av.fq.index_of_order" (lean := "Subalgebra.maximalOrderIndex, Subalgebra.maximalOrderIndex_pos, Subalgebra.isLattice_integralClosure, Submodule.IsFullLattice, integralClosure, AddSubgroup.relIndex")
 *Index of an order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.index_of_order))
 
 Let $`R` be an {bpref "av.fq.order"}[order] in an étale algebra $`K` with maximal order $`\mathcal{O}_K`.
 Then the *index* $`[\mathcal{O}_K:R]` is a finite positive integer.
 
-Tau Ceti Review: [`Submodule.IsLattice`](https://taucetiproject.org/review/#/d/Submodule.IsLattice), [`integralClosure`](https://taucetiproject.org/review/#/d/integralClosure), [`AddSubgroup.relIndex`](https://taucetiproject.org/review/#/d/AddSubgroup.relIndex).
+Tau Ceti Review: [`integralClosure`](https://taucetiproject.org/review/#/d/integralClosure), [`AddSubgroup.relIndex`](https://taucetiproject.org/review/#/d/AddSubgroup.relIndex).
 
 Depends on: {uses "av.fq.order"}[]
 :::

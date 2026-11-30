@@ -86,7 +86,7 @@ lemma lt_swanSlope_of_pointType (hT : I.pointType σ = .A ∨ I.pointType σ = .
   rcases hT with hT | hT <;>
   · rw [pointType] at hT
     split_ifs at hT with h₁ h₂ h₃ h₄
-    all_goals exact h₃
+    exact h₃
 
 variable [Fact p.Prime]
 
@@ -255,7 +255,7 @@ lemma polygon_le_of_isAdmissible (hadm : I.IsAdmissible e₀) (he₀ : addVal R 
   have hmul₀ : (0 : ℚ) ≤ I.ramificationIndex * b :=
     mul_nonneg he.le hb₀
   have hdvd : p ^ padicValNat p r ≤ r :=
-    Nat.le_of_dvd (Nat.pos_of_ne_zero hr) pow_padicValNat_dvd
+    Nat.le_of_dvd (Nat.pos_of_ne_zero hr) (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le)
   rcases le_or_gt a (padicValNat p r) with hcase | hcase
   · have hpr : ((p ^ a : ℕ) : ℚ) ≤ r := by
       exact_mod_cast (Nat.pow_le_pow_right hp.pos hcase).trans hdvd

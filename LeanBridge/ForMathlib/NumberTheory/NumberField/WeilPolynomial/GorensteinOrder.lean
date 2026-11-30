@@ -80,19 +80,24 @@ lemma traceForm_nondegenerate_of_etale [Algebra.Etale ℚ K] : (traceForm ℚ K)
 
 namespace Submodule
 
-variable [Algebra.Etale ℚ K] (M : Submodule ℤ K) [M.IsLattice ℚ]
+variable [Algebra.Etale ℚ K] (M : Submodule ℤ K) [M.IsFullLattice ℚ]
 
 lemma dualSubmodule_dualSubmodule_traceForm :
     (traceForm ℚ K).dualSubmodule ((traceForm ℚ K).dualSubmodule M) = M := by
-  rw [← Basis.span_range_extendOfIsLattice (Free.chooseBasis ℤ M)]
+  have : Module.Free ℤ M := IsLattice.free ℚ M
+  have : Module.Finite ℤ M := IsLattice.finite ℚ M
+  rw [← Basis.span_range_extendOfIsFullLattice (K := ℚ) (Free.chooseBasis ℤ M)]
   exact (traceForm ℚ K).dualSubmodule_dualSubmodule_of_basis (traceForm_nondegenerate_of_etale K)
     (Algebra.traceForm_isSymm ℚ) _
 
-instance : ((traceForm ℚ K).dualSubmodule M).IsLattice ℚ := by
+instance : ((traceForm ℚ K).dualSubmodule M).IsFullLattice ℚ := by
   classical
-  rw [← Basis.span_range_extendOfIsLattice (Free.chooseBasis ℤ M),
+  have : Module.Free ℤ M := IsLattice.free ℚ M
+  have : Module.Finite ℤ M := IsLattice.finite ℚ M
+  rw [← Basis.span_range_extendOfIsFullLattice (K := ℚ) (Free.chooseBasis ℤ M),
     (traceForm ℚ K).dualSubmodule_span_of_basis (traceForm_nondegenerate_of_etale K)]
-  exact ⟨fg_span (Set.finite_range _), by rw [span_span_of_tower, Basis.span_eq]⟩
+  exact { toIsLattice := IsLattice.of_fg ℚ (fg_span (Set.finite_range _))
+          span_eq_top := by rw [span_span_of_tower, Basis.span_eq] }
 
 end Submodule
 
@@ -119,9 +124,9 @@ lemma traceDual_div_eq_traceDualSubmodule : R.traceDual / I = R.traceDualSubmodu
   · rw [mul_assoc]
     exact h _ (by rw [mul_comm]; exact I.smul_mem (⟨r, hr⟩ : R) hy)
 
-variable [Algebra.Etale ℚ K] [(I.restrictScalars ℤ).IsLattice ℚ]
+variable [Algebra.Etale ℚ K] [(I.restrictScalars ℤ).IsFullLattice ℚ]
 
-instance : ((R.traceDualSubmodule I).restrictScalars ℤ).IsLattice ℚ := by
+instance : ((R.traceDualSubmodule I).restrictScalars ℤ).IsFullLattice ℚ := by
   rw [restrictScalars_traceDualSubmodule]
   infer_instance
 
@@ -158,11 +163,11 @@ lemma traceDual_div_traceDual_div : R.traceDual / (R.traceDual / I) = I := by
 
 end TraceDualSubmodule
 
-variable [(toSubmodule R).IsLattice ℚ]
+variable [(toSubmodule R).IsFullLattice ℚ]
 
 lemma isLocalization_algebraMapSubmonoid_of_isLattice :
     IsLocalization (Algebra.algebraMapSubmonoid R ℤ⁰) K := by
-  have hR : span ℚ (R : Set K) = ⊤ := IsLattice.span_eq_top (M := toSubmodule R)
+  have hR : span ℚ (R : Set K) = ⊤ := IsFullLattice.span_eq_top (M := toSubmodule R)
   refine (isLocalization_iff _ _).mpr
     ⟨fun y ↦ ?_, fun z ↦ ?_, fun {x y} h ↦ ⟨1, by rw [Subtype.ext h]⟩⟩
   · rcases y with ⟨-, n, hn, rfl⟩
@@ -173,6 +178,7 @@ lemma isLocalization_algebraMapSubmonoid_of_isLattice :
     exact ⟨⟨⟨n * z, hnz⟩, ⟨algebraMap ℤ R n, n, hn', rfl⟩⟩, by simp [mul_comm]⟩
 
 lemma trace_mem_range_of_isLattice (x : R) : Algebra.trace ℚ K x ∈ (algebraMap ℤ ℚ).range := by
+  have : Module.Free ℤ (toSubmodule R) := IsLattice.free ℚ _
   have : Module.Free ℤ R := .of_equiv R.toSubmoduleEquiv
   have : IsLocalization (Algebra.algebraMapSubmonoid R ℤ⁰) K :=
     R.isLocalization_algebraMapSubmonoid_of_isLattice
@@ -187,22 +193,23 @@ lemma one_mem_traceDual_of_isLattice : (1 : K) ∈ R.traceDual :=
   R.one_le_traceDual_of_isLattice (mem_one.mpr ⟨1, map_one _⟩)
 
 lemma isLattice_restrictScalars_of_isUnit {N : Submodule R K} (hN : N.FG) {u : K} (hu : u ∈ N)
-    (hu' : IsUnit u) : (N.restrictScalars ℤ).IsLattice ℚ := by
-  refine ⟨hN.restrictScalars, eq_top_iff.mpr fun k _ ↦ ?_⟩
+    (hu' : IsUnit u) : (N.restrictScalars ℤ).IsFullLattice ℚ := by
+  refine { toIsLattice := IsLattice.of_fg ℚ hN.restrictScalars
+           span_eq_top := eq_top_iff.mpr fun k _ ↦ ?_ }
   have hle : span ℚ (R : Set K) ≤ (span ℚ (N : Set K)).comap (LinearMap.mulRight ℚ u) :=
     span_le.mpr fun r hr ↦ subset_span (N.smul_mem (⟨r, hr⟩ : R) hu)
   have hk : k * ↑hu'.unit⁻¹ ∈ span ℚ (R : Set K) :=
-    (IsLattice.span_eq_top (M := toSubmodule R)).symm ▸ mem_top
+    (IsFullLattice.span_eq_top (A := ℚ) (M := toSubmodule R)).symm ▸ mem_top
   simpa [mul_assoc] using hle hk
 
-instance : ((1 : Submodule R K).restrictScalars ℤ).IsLattice ℚ :=
+instance : ((1 : Submodule R K).restrictScalars ℤ).IsFullLattice ℚ :=
   R.isLattice_restrictScalars_of_isUnit (by rw [one_eq_span]; exact fg_span_singleton 1)
     (mem_one.mpr ⟨1, map_one _⟩) isUnit_one
 
 variable [Algebra.Etale ℚ K] (𝔩 : Ideal R) [𝔩.IsMaximal]
 
 lemma fg_traceDual_of_isLattice : R.traceDual.FG :=
-  FG.of_restrictScalars ℤ (IsLattice.fg (M := (R.traceDualSubmodule 1).restrictScalars ℤ))
+  FG.of_restrictScalars ℤ (IsLattice.fg ℚ ((R.traceDualSubmodule 1).restrictScalars ℤ))
 
 /-- The trace dual `Rᵗ = {x ∈ K | Tr(xR) ⊆ ℤ}` of an order `R` in an étale `ℚ`-algebra `K`, as a
 fractional ideal of `R` (`Subalgebra.traceDual`). -/
@@ -250,7 +257,7 @@ gives `I Iᵗ = Rᵗ`, which is invertible when `R` is Gorenstein. -/
 lemma IsGorenstein.isUnit_of_div_self_eq_one (hR : R.IsGorenstein) {I : FractionalIdeal R⁰ K}
     (hI : ∃ x ∈ I, x ∈ K⁰) (hII : (I : Submodule R K) / I = 1) : IsUnit I := by
   rcases FractionalIdeal.exists_isUnit_mem_of_isLattice hI with ⟨u, hu, hu'⟩
-  have hIL : ((I : Submodule R K).restrictScalars ℤ).IsLattice ℚ :=
+  have hIL : ((I : Submodule R K).restrictScalars ℤ).IsFullLattice ℚ :=
     R.isLattice_restrictScalars_of_isUnit (FractionalIdeal.fg_coe_of_isNoetherianRing I) hu hu'
   rcases I.isFractional with ⟨a, ha, hIa⟩
   have haJ : algebraMap R K a ∈ R.traceDualSubmodule I := mem_traceDualSubmodule.mpr fun y hy ↦ by
@@ -258,8 +265,8 @@ lemma IsGorenstein.isUnit_of_div_self_eq_one (hR : R.IsGorenstein) {I : Fraction
     rw [← Algebra.smul_def, ← hc]
     exact R.trace_mem_range_of_isLattice c
   have haK : IsUnit (algebraMap R K a) := IsLocalization.map_units K ⟨a, ha⟩
-  have hJ : (R.traceDualSubmodule I).FG := FG.of_restrictScalars ℤ IsLattice.fg
-  have : (((I : Submodule R K) * R.traceDualSubmodule I).restrictScalars ℤ).IsLattice ℚ :=
+  have hJ : (R.traceDualSubmodule I).FG := FG.of_restrictScalars ℤ (IsLattice.fg ℚ _)
+  have : (((I : Submodule R K) * R.traceDualSubmodule I).restrictScalars ℤ).IsFullLattice ℚ :=
     R.isLattice_restrictScalars_of_isUnit ((FractionalIdeal.fg_coe_of_isNoetherianRing I).mul hJ)
       (mul_mem_mul hu haJ) (hu'.mul haK)
   have hmul : (I : Submodule R K) * R.traceDualSubmodule I = R.traceDual := by
@@ -317,8 +324,9 @@ namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] (O : NumberFieldOrder K) (𝔩 : Ideal O.toSubalgebra)
 
-lemma isLattice_toSubalgebra : (Subalgebra.toSubmodule O.toSubalgebra).IsLattice ℚ :=
-  ⟨Finite.iff_fg.mp (.equiv O.toSubalgebra.toSubmoduleEquiv.symm), O.spans⟩
+lemma isLattice_toSubalgebra : (Subalgebra.toSubmodule O.toSubalgebra).IsFullLattice ℚ where
+  toIsLattice := IsLattice.of_fg ℚ (Finite.iff_fg.mp (.equiv O.toSubalgebra.toSubmoduleEquiv.symm))
+  span_eq_top := O.spans
 
 attribute [local instance] NumberField.etale_rat isLattice_toSubalgebra
 

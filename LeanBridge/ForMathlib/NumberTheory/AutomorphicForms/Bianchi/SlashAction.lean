@@ -116,7 +116,7 @@ lemma eq_of_mulVec_monomialVector {M M' : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ
     simp [Polynomial.eval_finsetSum, sub_mul, hx]
   have hc : (∑ j : Fin (k + 1), if k - l = k - j then M i j - M' i j else 0) = 0 := by
     simpa only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero]
-      using congrArg (Polynomial.coeff · (k - l : ℕ)) hp
+      using congrArg (·.coeff (k - l : ℕ)) hp
   rw [Finset.sum_eq_single l (fun j _ hj ↦ ite_eq_right fun e ↦ hj (Fin.ext (by omega))) (by simp),
     ite_eq_left rfl] at hc
   exact sub_eq_zero.mp hc
@@ -127,7 +127,7 @@ lemma symPowMatrix_mul : symPowMatrix k (A * B) = symPowMatrix k A * symPowMatri
   refine eq_of_mulVec_monomialVector fun x ↦ ?_
   rw [← mulVec_mulVec, symPowMatrix_mulVec_monomialVector, symPowMatrix_mulVec_monomialVector,
     symPowMatrix_mulVec_monomialVector]
-  simp only [mul_apply, Fin.sum_univ_two]
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
   congr 1 <;> ring1
 
 lemma symPowMatrix_one : symPowMatrix k 1 = 1 := by
@@ -190,7 +190,7 @@ and `z = (x, y)` with `y > 0`. -/
 lemma automorphyFactor_mul (hp : 0 < p.2) :
     automorphyFactor (g * h) p = automorphyFactor g (moebius h p) * automorphyFactor h p := by
   rw [automorphyFactor_eq_quatMatrix g, quatMatrix_moebius_mul _ _ h hp]
-  simp [automorphyFactor_eq_quatMatrix, mul_apply]
+  simp [automorphyFactor_eq_quatMatrix, Matrix.mul_apply]
 
 lemma quatMatrix_one_zero_moebius_mul (hp : 0 < p.2) :
     quatMatrix 1 0 (moebius h p) * automorphyFactor h p = quatMatrix (h 0 0) (h 0 1) p := by
@@ -206,7 +206,7 @@ lemma moebius_mul (hp : 0 < p.2) : moebius (g * h) p = moebius g (moebius h p) :
       quatMatrix 1 0 (moebius g (moebius h p)) * automorphyFactor (g * h) p := by
     rw [quatMatrix_one_zero_moebius_mul _ hp, automorphyFactor_mul g h hp, ← mul_assoc,
       quatMatrix_one_zero_moebius_mul _ (moebius_snd_pos h hp), quatMatrix_moebius_mul _ _ h hp]
-    simp [mul_apply]
+    simp [Matrix.mul_apply]
   have h₂ : quatMatrix 1 0 (moebius (g * h) p) = quatMatrix 1 0 (moebius g (moebius h p)) := by
     simpa only [mul_nonsing_inv_cancel_right _ _ hJ] using
       congrArg (· * (automorphyFactor (g * h) p)⁻¹) h₁

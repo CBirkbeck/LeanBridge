@@ -344,7 +344,7 @@ private lemma isUnipotentC2_bianchiLift
 
 private lemma sl2Exp_one_mul_apply_one (j : Fin 2) : (sl2Exp 1 t * g : SL(2, ℂ)) 1 j = g 1 j := by
   rw [SpecialLinearGroup.coe_mul]
-  simp [sl2Exp, mul_apply]
+  simp [sl2Exp, Matrix.mul_apply]
 
 private lemma automorphyFactor_sl2Exp_one_mul (p : ℂ × ℝ) :
     automorphyFactor (sl2Exp 1 t * g) p = automorphyFactor g p := by
@@ -667,13 +667,15 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion (hF : IsBianchiModularFo
   have he (α : {α : 𝓞 K // α ≠ 0}) : bianchiFourierMode (σ α.1 / δ)
       (bianchiFourierCoeff P (σ α.1 / δ) F) (.mk (WithLp.toLp 2 p) hp) =
         bianchiWhittakerTerm σ δ k (fun α ↦ bianchiFourierCoeff P (σ α / δ) F 1 0 /
-          bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0) p α :=
-    bianchiFourierMode_eq_bianchiWhittakerTerm hk hδ α.2
+          bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0) p α := by
+    refine (bianchiFourierMode_eq_bianchiWhittakerTerm hk hδ α.2
       (by exact_mod_cast contDiffOn_bianchiFourierCoeff hF.analyticAt hPb 2)
       (hF.growth.exists_norm_le.imp fun _ ↦ Exists.imp fun _ hC _ hy ↦
         norm_bianchiFourierCoeff_le hPb hC hy)
       (isBianchiHarmonic_bianchiFourierMode_bianchiFourierCoeff Λ hF.analyticAt hF.harmonic hP hPb
-        (fun _ hl ↦ hF.invariant.extend_add_eq (hΛ hl)) (hdual α)) _
+        (fun _ hl ↦ hF.invariant.extend_add_eq (hΛ hl)) (hdual α)) _).trans ?_
+    unfold bianchiWhittakerTerm
+    rfl
   rw [extend, dite_eq_left hp]
   simpa only [he] using hsum (.mk (WithLp.toLp 2 p) hp)
 

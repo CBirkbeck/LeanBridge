@@ -251,7 +251,8 @@ lemma tsum_exp_neg_mul_add_sq_le (ht : 0 < t) :
   have h₂ : Summable fun n : ℕ ↦ Real.exp (-t * (((-((n : ℤ) + 1) : ℤ) : ℝ) + Int.fract ξ) ^ 2) :=
     Summable.of_nonneg_of_le (fun n ↦ (Real.exp_pos _).le)
       (fun n ↦ exp_nat_le_of_le ht (abs_neg_natCast_add_fract ξ n)) hG.summable
-  rw [e, (HasSum.of_nat_of_neg_add_one h₁.hasSum h₂.hasSum).tsum_eq]
+  rw [e, (HasSum.of_nat_of_neg_add_one
+    (f := fun n : ℤ ↦ Real.exp (-t * ((n : ℝ) + Int.fract ξ) ^ 2)) h₁.hasSum h₂.hasSum).tsum_eq]
   have h3 : ∑' n : ℕ, Real.exp (-t * (((n : ℤ) : ℝ) + Int.fract ξ) ^ 2) ≤ (1 - Real.exp (-t))⁻¹ :=
     hG.tsum_eq ▸ Summable.tsum_le_tsum (fun n ↦ exp_nat_le_of_le ht (abs_natCast_add_fract ξ n)) h₁
       hG.summable

@@ -72,7 +72,7 @@ lemma trace_toEuclideanCLM_dualSymmMatrix :
     LinearMap.trace ℝ (EuclideanSpace ℝ ι) (toEuclideanCLM (𝕜 := ℝ) (dualSymmMatrix f)) = f 1 := by
   rw [coe_toEuclideanCLM_eq_toEuclideanLin, toEuclideanLin_eq_toLin_orthonormal, trace_toLin_eq,
     apply_eq_sum_dualSymmMatrix f isSymm_one]
-  simp [Matrix.trace, one_apply]
+  simp [Matrix.trace, Matrix.one_apply]
 
 variable {f} in
 lemma toEuclideanCLM_dualSymmMatrix_ne_zero (hA : A.IsSymm) (hfA : f A ≠ 0) :

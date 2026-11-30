@@ -82,9 +82,10 @@ lemma isBoundedAtImInfty_of_tendsto_mul_qParam (hh : 0 < h) (hfper : Periodic (f
     IsBoundedAtImInfty f := by
   have hd : DifferentiableOn ℂ (cuspFunction h f) (Metric.ball 0 1 \ {0}) := by
     rintro q ⟨hq, hq0⟩
-    exact (Periodic.qParam_right_inv hh.ne' hq0 ▸ hfper.differentiableAt_cuspFunction hh.ne' <|
-      UpperHalfPlane.mdifferentiableAt_iff.mp <| hfhol ⟨_, Periodic.im_invQParam_pos_of_norm_lt_one
-        hh (mem_ball_zero_iff.mp hq) hq0⟩).differentiableWithinAt
+    rw [← Periodic.qParam_right_inv hh.ne' hq0]
+    exact (hfper.differentiableAt_cuspFunction hh.ne' <| UpperHalfPlane.mdifferentiableAt_iff.mp <|
+      hfhol ⟨_, Periodic.im_invQParam_pos_of_norm_lt_one hh (mem_ball_zero_iff.mp hq)
+        hq0⟩).differentiableWithinAt
   have ho : cuspFunction h f =o[𝓝[≠] 0] fun q ↦ q⁻¹ := by
     refine isLittleO_iff_tendsto' (eventually_nhdsWithin_of_forall fun q hq h0 ↦
       absurd (inv_eq_zero.mp h0) hq) |>.mpr <| (hf.comp <|

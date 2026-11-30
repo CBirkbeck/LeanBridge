@@ -358,7 +358,7 @@ structure SubalgebraBuilder
     [IsScalarTower R Q K] [IsFractionRing R Q] (T : R[X]) where
   (d : R)
   (hdeg : T.natDegree = n)
-  (hm : coeff T n = 1)
+  (hm : T.coeff n = 1)
   (B : Fin n →  R[X])
   (a : Fin n → Fin n → Fin n → R)
   (s : Fin n → Fin n → R[X])
@@ -571,7 +571,7 @@ lemma root_in_subalgebra_lists [DecidableEq R](T : R[X])(l : List R)
   simp only [ofList_cons, ofList_nil, mul_zero, add_zero, map_zero,
    map_one, mul_one, zero_add, map_neg, neg_mul,
     one_mul]
-  rfl
+  exact sub_eq_add_neg _ _
 
 --------------------------------------------------------------------------------
 -- Results on the discriminant of the subalgebra constructed with `SubalgebraBuilder` -/

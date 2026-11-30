@@ -58,7 +58,7 @@ def klingenParabolicTwo : Subgroup (symplecticGroup (Fin 2) ℤ) where
     refine ⟨v * w, fun x ↦ ?_⟩
     rw [Submonoid.coe_mul, mul_apply_of_row hv, hw, Units.val_mul]
     split_ifs <;> simp
-  one_mem' := ⟨1, fun x ↦ by simp [one_apply, eq_comm]⟩
+  one_mem' := ⟨1, fun x ↦ by simp [Matrix.one_apply, eq_comm]⟩
   inv_mem' {γ} := by
     rintro ⟨v, hv⟩
     refine ⟨v⁻¹, fun x ↦ ?_⟩
@@ -66,7 +66,7 @@ def klingenParabolicTwo : Subgroup (symplecticGroup (Fin 2) ℤ) where
       have e : (γ * γ⁻¹).1 (.inr 1) x = (v : ℤ) * (γ⁻¹).1 (.inr 1) x := by
         rw [Submonoid.coe_mul, mul_apply_of_row hv]
       rw [← e, mul_inv_cancel]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
     have hv₁ : (((v⁻¹ : ℤˣ) : ℤ)) * (v : ℤ) = 1 := by
       rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
     have e₁ : (γ⁻¹).1 (.inr 1) x = ((v⁻¹ : ℤˣ) : ℤ) * ((v : ℤ) * (γ⁻¹).1 (.inr 1) x) := by
@@ -114,7 +114,7 @@ lemma mul_inv_mem_of_bottomRow_eq (h : bottomRow δ = bottomRow γ) :
       congrFun h a
     simp only [Submonoid.coe_mul, Matrix.mul_apply, e₁]
   rw [e, mul_inv_cancel]
-  simp [one_apply, eq_comm]
+  simp [Matrix.one_apply, eq_comm]
 
 lemma mem_klingenParabolicTwo_of_row {d : ℤ}
     (h : ∀ x, δ.1 (.inr 1) x = if x = .inr 1 then d else 0) : δ ∈ klingenParabolicTwo := by

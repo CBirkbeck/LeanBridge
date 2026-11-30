@@ -212,7 +212,7 @@ lemma columnExponent_diagramColumns_eq (hD : D.colLen 0 ≤ d)
   highestWeight_injective (funext fun i ↦
     (highestWeight_columnExponent_diagramColumns hD i).trans (h i))
 
-lemma toLex_rowLen_lt (hd : Dominates μ ν) (hne : ν ≠ μ) (hμ : (ofPartition μ).colLen 0 ≤ d)
+lemma toLex_rowLen_lt (hd : μ.Dominates ν) (hne : ν ≠ μ) (hμ : (ofPartition μ).colLen 0 ≤ d)
     (x y : Fin d → ℕ) (hx : ∀ i : Fin d, x i = (ofPartition ν).rowLen i)
     (hy : ∀ i : Fin d, y i = (ofPartition μ).rowLen i) : toLex x < toLex y := by
   have hsum (D : YoungDiagram) (k : ℕ) :
@@ -221,7 +221,7 @@ lemma toLex_rowLen_lt (hd : Dominates μ ν) (hne : ν ≠ μ) (hμ : (ofPartiti
   have hdom (k : ℕ) : ∑ i ∈ Finset.range k, (ofPartition ν).rowLen i ≤
       ∑ i ∈ Finset.range k, (ofPartition μ).rowLen i := by
     rw [← hsum, ← hsum, rowLens_ofPartition_eq_sort_parts, rowLens_ofPartition_eq_sort_parts]
-    exact dominates_iff.mp hd k
+    exact hd k
   have hex : ∃ i, (ofPartition ν).rowLen i ≠ (ofPartition μ).rowLen i := by
     by_contra h
     push Not at h
@@ -296,7 +296,7 @@ lemma esymm_sub_mul_det (hA : A * Aᵀ = 1) (hj : j ≤ d) :
     rw [← pow_add, Nat.sub_add_cancel hj]
   have h₁ : A.charpoly.coeff j =
       ((-1) ^ Fintype.card (Fin d) * C (Ring.inverse A.det) * A.charpoly.reverse).coeff j :=
-    congrArg (fun p ↦ coeff p j) hP
+    congrArg (·.coeff j) hP
   rw [Fintype.card_fin, ← C_1, ← C_neg, ← C_pow, ← C_mul, coeff_C_mul, hrev, h₂, hv hj, h₆] at h₁
   linear_combination ((-1 : ℂ) ^ (d - j) * A.det) * h₁ -
     A.charpoly.roots.esymm (d - j) * A.det * h₅ +
@@ -395,7 +395,7 @@ lemma HasOrthogonalMonomial.columnOp_mul_ne_zero (hc : HasOrthogonalMonomial χ 
 
 lemma HasOrthogonalMonomial.columnOp_mul_eq_zero (hc : HasOrthogonalMonomial χ c)
     (hμ₀ : (ofPartition μ).colLen 0 ≤ d)
-    (hμ : ∀ i : Fin d, (ofPartition μ).rowLen i = highestWeight c i) (hd : Dominates μ ν)
+    (hμ : ∀ i : Fin d, (ofPartition μ).rowLen i = highestWeight c i) (hd : μ.Dominates ν)
     (hne : ν ≠ μ) : columnOp (slotRep (Fin m) (Fin d)) (partitionCol ν) *
       (isotypicMatrix χ : Matrix (Fin m → Fin d) (Fin m → Fin d) ℂ).mulVecLin = 0 := by
   rw [columnOp_mul_isotypicMatrix_eq_zero_iff_partition]

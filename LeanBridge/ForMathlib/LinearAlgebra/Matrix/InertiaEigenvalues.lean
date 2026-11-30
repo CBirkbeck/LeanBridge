@@ -61,7 +61,7 @@ lemma exists_isUnit_det_mul_mul_transpose_eq_diagonal {K : Type*} [Field K] [Inv
   have h : (((Pi.basisFun K ι).toMatrix w)ᵀ * A * ((Pi.basisFun K ι).toMatrix w)ᵀᵀ) j k =
       toLinearMap₂' K A (w j) (w k) := by
     rw [toLinearMap₂'_apply', dotProduct_mulVec]
-    simp [mul_apply, Basis.toMatrix_apply, dotProduct, vecMul]
+    simp [Matrix.mul_apply, Basis.toMatrix_apply, dotProduct, vecMul]
   rw [h, diagonal_apply]
   split_ifs with hjk
   · rw [hjk]

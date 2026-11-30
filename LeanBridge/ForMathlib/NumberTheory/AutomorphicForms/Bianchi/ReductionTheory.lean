@@ -226,7 +226,7 @@ lemma exists_finite_gamma0GL_cosets {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ �
       ((GeneralLinearGroup.det (g ⟨f γ, γ, rfl⟩))⁻¹ : (𝓞 K)ˣ).val *
         (γ.val 1 0 * (g ⟨f γ, γ, rfl⟩).val 1 1 - γ.val 1 1 * (g ⟨f γ, γ, rfl⟩).val 1 0) := by
     rw [Units.val_mul, coe_inv_gl]
-    simp [mul_apply]
+    simp [Matrix.mul_apply]
     ring1
   have h₃ : quotientMk 𝔑 ((g ⟨f γ, γ, rfl⟩).val 1 0) = quotientMk 𝔑 (γ.val 1 0) :=
     (Prod.ext_iff.mp h).1

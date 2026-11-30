@@ -105,7 +105,7 @@ lemma IsIntegralQuotient.exists_mdifferentiable_mul_eq (h : IsIntegralQuotient �
     (B := fun τ ↦ 1 + ∑ j ∈ Finset.range d, ‖c (j + 1) τ‖) ?_
     fun τ hτ ↦ norm_le_of_sum_mul_pow_eq_zero (b := fun j ↦ c j τ)
       (congrFun h.coeff_zero τ) (h.sum_mul_pow_eq_zero hτ)
-  exact continuous_const.add <| continuous_finsetSum _ fun j _ ↦
+  exact continuous_const.add <| continuous_finsetSum (Finset.range d) fun j _ ↦
     (h.isForm_coeff (j + 1)).mdifferentiable.continuous.norm
 
 lemma IsIntegralQuotient.sum_mul_pow_eq_zero_of_mul_eq (h : IsIntegralQuotient 𝒢 w k d c A D)
@@ -159,7 +159,7 @@ lemma IsForm.isBoundedAtImInfty (ha : IsForm 𝒮ℒ w a) : IsBoundedAtImInfty a
 lemma IsIntegralQuotient.isBoundedAtImInfty_slash (h : IsIntegralQuotient 𝒢 w k d c A D)
     (hF : MDiff F) (hDF : ∀ τ, D τ * F τ = A τ) (γ : SL(2, ℤ)) : IsBoundedAtImInfty (F ∣[k] γ) := by
   have hc : IsBoundedAtImInfty fun τ ↦ 1 + ∑ j ∈ Finset.range d, ‖c (j + 1) τ‖ :=
-    (const_boundedAtFilter _ _).add <| .fun_sum fun j _ ↦
+    (const_boundedAtFilter _ _).add <| .fun_sum (s := Finset.range d) fun j _ ↦
       (h.isForm_coeff (j + 1)).isBoundedAtImInfty.norm_left
   refine (IsBigO.of_bound 1 (Eventually.of_forall fun τ ↦ ?_)).trans hc
   have h₀ : (∑ j ∈ Finset.range (d + 1), ((-1) ^ j : ℂ) • (c j * (F ∣[k] γ) ^ (d - j))) τ =

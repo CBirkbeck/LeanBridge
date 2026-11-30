@@ -26,7 +26,7 @@ at a time.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_coprime`: a cusp form of `S_k(Γ₁(N), χ)`
+* `TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime`: a cusp form of `S_k(Γ₁(N), χ)`
   supported on the multiples of a prime `ℓ ∤ N` is zero.
 * `TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`: a cusp form of
   `S_k(Γ₁(N), χ)` whose coefficients vanish at every index coprime to some `L ≠ 0` has
@@ -106,7 +106,7 @@ lemma exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_coprime (hℓ 
 `F ∈ S_k(Γ₁(N), χ)` has `a_n(F) = 0` at every `n` prime to a prime `ℓ ∤ N`, then `F = 0`. The
 forms `V_{ℓ^m} F` all lie in `S_k(Γ₁(N), χ)` and vanish to order at least `ℓ^m` at `∞`, so the
 Sturm bound kills them. -/
-lemma eq_zero_of_qExpansionSupportedOnDvd_of_coprime (hℓ : ℓ.Prime) (hℓN : ℓ.Coprime N)
+lemma eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime (hℓ : ℓ.Prime) (hℓN : ℓ.Coprime N)
     (hF : F ∈ cuspFormCharSpace k χ) (hsupp : QExpansionSupportedOnDvd ℓ F) : F = 0 := by
   -- `V_{ℓ^(m+1)} F` lies in `S_k(Γ₁(N), χ)` for every `m`
   have hV : ∀ m : ℕ, ∃ H ∈ cuspFormCharSpace k χ, ∀ n, (qExpansion 1 H).coeff n =
@@ -162,7 +162,7 @@ lemma eq_zero_of_forall_coprime_prod_qExpansion_coeff_eq_zero {S : Finset ℕ} (
     rcases hS with ⟨hℓ, hS⟩
     rcases hSN with ⟨hℓN, hSN⟩
     have : NeZero (S.prod id) := ⟨Finset.prod_ne_zero_iff.mpr fun q hq ↦ (hS q hq).ne_zero⟩
-    have : NeZero ((S.prod id).primeFactors.prod id) :=
+    have : NeZero (∏ q ∈ (S.prod id).primeFactors, q) :=
       ⟨ne_zero_of_dvd_ne_zero (NeZero.ne _) (Nat.prod_primeFactors_dvd _)⟩
     have hℓP : ℓ.Coprime (S.prod id) := Nat.coprime_prod_right_iff.mpr fun q hq ↦
       (Nat.coprime_primes hℓ (hS q hq)).mpr fun h ↦ hℓS (h ▸ hq)
@@ -171,7 +171,7 @@ lemma eq_zero_of_forall_coprime_prod_qExpansion_coeff_eq_zero {S : Finset ℕ} (
     rcases exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd _
       (CuspForm.restrict_mem_cuspFormCharSpace χ (dvd_mul_left N (S.prod id)) hF) hℓ
       (Nat.primeFactors_mono (dvd_mul_right _ N) (NeZero.ne _)) hvan with ⟨g, hg, hgsupp, hgF⟩
-    have hg0 : g = 0 := eq_zero_of_qExpansionSupportedOnDvd_of_coprime hℓ
+    have hg0 : g = 0 := eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime hℓ
       ((hℓP.coprime_dvd_right (Nat.prod_primeFactors_dvd _)).mul_right (hℓP.mul_right hℓN)) hg
       hgsupp
     refine ih hS hSN fun n hn ↦ ?_
@@ -186,9 +186,7 @@ dividing `N`, and such a form is zero. -/
 lemma qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero (hL : L ≠ 0)
     (hF : F ∈ cuspFormCharSpace k χ) (hvan : ∀ n, n.Coprime L → (qExpansion 1 F).coeff n = 0)
     {n : ℕ} (hn : n.Coprime N) : (qExpansion 1 F).coeff n = 0 := by
-  have : NeZero (N.primeFactors.prod id) :=
-    ⟨ne_zero_of_dvd_ne_zero (NeZero.ne N) N.prod_primeFactors_dvd⟩
-  rcases exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime χ hF subset_rfl with
+  rcases exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_coprime_mul χ hF subset_rfl with
     ⟨g, hg, hgF⟩
   have hg0 : g = 0 := by
     refine eq_zero_of_forall_coprime_prod_qExpansion_coeff_eq_zero
@@ -199,7 +197,7 @@ lemma qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero (hL : 
       have hq' : q.Coprime N :=
         (Nat.prime_of_mem_primeFactors hqL).coprime_iff_not_dvd.mpr fun h ↦
           hqN (Nat.mem_primeFactors.mpr ⟨Nat.prime_of_mem_primeFactors hqL, h, NeZero.ne N⟩)
-      exact (hq'.coprime_dvd_right (Nat.prod_primeFactors_dvd N)).mul_right hq'
+      exact hq'.mul_right hq'
     · rw [hgF m]
       split_ifs with hmN
       · refine hvan m (Nat.coprime_of_dvd fun q hq hqm hqL ↦ ?_)

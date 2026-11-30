@@ -117,7 +117,8 @@ lemma exists_det_lt_zero (ι : B →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hB : f
     simp [f, h]
   have hdense : DenseRange (Pi.map fun (_ : Fin 4) (q : ℚ) ↦ (q : ℝ)) :=
     DenseRange.piMap fun _ ↦ Rat.denseRange_cast
-  rcases hdense.exists_mem_open (isOpen_lt hf continuous_const) ⟨_, hmem⟩ with ⟨q, hq⟩
+  have hs : IsOpen {r : Fin 4 → ℝ | f r < 0} := isOpen_lt hf continuous_const
+  rcases hdense.exists_mem_open hs ⟨_, hmem⟩ with ⟨q, hq⟩
   exact ⟨∑ i, q i • e i, by simpa [f, Rat.cast_smul_eq_qsmul] using hq⟩
 
 end AlgHom
@@ -278,7 +279,7 @@ lemma isQuaternionOrder_adelicOrder : (adelicOrder hO b).IsQuaternionOrder := by
     ⟨n₁, hn₁, h₁⟩
   rcases O.exists_natCast_mul_mem_completedOrderSubalgebra (↑b⁻¹ : O.FiniteAdelicAlgebra) with
     ⟨n₂, hn₂, h₂⟩
-  have : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O) := hO
   let a : ℚˣ := Units.mk0 ((n₁ * n₂ : ℕ) : ℚ) (Nat.cast_ne_zero.mpr (mul_ne_zero hn₁ hn₂))
   have hsmul (x : B) : a • x = ((n₁ * n₂ : ℕ) : B) * x := by
     rw [Units.smul_def, Units.val_mk0, Algebra.smul_def, map_natCast]
@@ -304,6 +305,7 @@ lemma isQuaternionOrder_adelicOrder : (adelicOrder hO b).IsQuaternionOrder := by
     rw [e]
     exact mul_mem (mul_mem h₁ hx) h₂
   have hfg : (toSubmodule (adelicOrder hO b)).FG := by
+    have : Module.Finite ℤ ↥(a⁻¹ • toSubmodule O) := IsLattice.finite ℚ _
     have : IsNoetherian ℤ (toSubmodule (adelicOrder hO b)) := isNoetherian_of_le hup
     exact Finite.iff_fg.mp inferInstance
   exact IsLattice.of_le_of_isLattice_of_fg ℚ hlow hfg

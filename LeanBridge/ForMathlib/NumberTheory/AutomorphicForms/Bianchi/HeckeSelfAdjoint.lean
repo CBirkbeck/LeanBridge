@@ -102,7 +102,7 @@ lemma exists_mem_gamma0Upper_heckeUpper_mul_eq
   · refine Units.ext ?_
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [heckeUpper, mul_apply, hc, coe_bianchiUnit, mul_comm, mul_left_comm]
+      simp [heckeUpper, Matrix.mul_apply, hc, coe_bianchiUnit, mul_comm, mul_left_comm]
 
 lemma dvd_of_heckeUpper_mul_map_eq
     (h : heckeUpper (bianchiUnit q) 0 * GeneralLinearGroup.map (algebraMap (𝓞 K) K) δ =
@@ -113,7 +113,7 @@ lemma dvd_of_heckeUpper_mul_map_eq
         ((GeneralLinearGroup.map (algebraMap (𝓞 K) K) δ' * heckeUpper (bianchiUnit q) 0 :
           GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 1 := by
     rw [h]
-  simp [heckeUpper, mul_apply, coe_bianchiUnit] at h₁
+  simp [heckeUpper, Matrix.mul_apply, coe_bianchiUnit] at h₁
   refine ⟨δ'.val 0 1, RingOfIntegers.coe_injective ?_⟩
   simpa [mul_comm] using h₁
 
@@ -133,7 +133,7 @@ lemma heckeLower_mul_map_eq_of_mem (hδ : δ ∈ (Ideal.span {((M * q : (𝓞 K)
   refine ⟨GeneralLinearGroup.mk'' _ hdet, mem_gamma0GL_span_iff.mpr (Dvd.intro _ rfl), ?_⟩
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeLower, mul_apply, hc, coe_bianchiUnit, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [heckeLower, Matrix.mul_apply, hc, coe_bianchiUnit, mul_comm]
   ring1
 
 lemma dvd_of_heckeLower_mul_map_eq (hδ' : δ' ∈ (Ideal.span {(M : 𝓞 K)}).gamma0GL)
@@ -145,7 +145,7 @@ lemma dvd_of_heckeLower_mul_map_eq (hδ' : δ' ∈ (Ideal.span {(M : 𝓞 K)}).g
         ((GeneralLinearGroup.map (algebraMap (𝓞 K) K) δ' * heckeLower (bianchiUnit q) :
           GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 := by
     rw [h]
-  simp [heckeLower, mul_apply, coe_bianchiUnit] at h₁
+  simp [heckeLower, Matrix.mul_apply, coe_bianchiUnit] at h₁
   rcases mem_gamma0GL_span_iff.mp hδ' with ⟨c, hc⟩
   refine mem_gamma0GL_span_iff.mpr ⟨c, RingOfIntegers.coe_injective ?_⟩
   rw [Submonoid.coe_mul]
@@ -258,7 +258,7 @@ lemma isRightTransversal_gamma0_mul (hq : Prime (q : 𝓞 K)) {w : GL (Fin 2) (�
     have h : (w * γ⁻¹).val 1 0 = ((GeneralLinearGroup.det γ)⁻¹ : (𝓞 K)ˣ).val *
         ((M : 𝓞 K) * (γ.val 1 1 - (q : 𝓞 K) * c)) := by
       rw [Units.val_mul, coe_inv_gl, hc]
-      simp [mul_apply, hw₁, hw₂]
+      simp [Matrix.mul_apply, hw₁, hw₂]
       ring1
     rw [mem_gamma0GL_span_iff, h, IsUnit.dvd_mul_left (Units.isUnit _), Submonoid.coe_mul,
       mul_dvd_mul_iff_left hM₀, ← Ideal.mem_span_singleton, ← Quotient.eq_zero_iff_mem,
@@ -526,9 +526,9 @@ lemma setIntegral_bianchiPairing_sum_glSlash [Fintype ι] [Countable (Γ.map (gl
     rw [e]
     exact h₁.symm
   simp only [bianchiPairing_sum_glSlash fun i ↦ hB _ (hr.1 i)]
-  exact hs.setIntegral_tsum_smul_eq (isFundamentalDomain_subgroupOf_iUnion_smul hsc hr hs)
+  exact (hs.setIntegral_tsum_smul_eq (isFundamentalDomain_subgroupOf_iUnion_smul hsc hr hs)
     (bijective_mk_inv_glToPSL hsc hr) hφ
-    (integrableOn_bianchiPairing_of_le hcA hcB hC hC' hfinU)
+    (integrableOn_bianchiPairing_of_le hcA hcB hC hC' hfinU) :)
 
 lemma bianchiLevelLower_bianchiLevelRaise (hk : Even k) :
     bianchiLevelLower σ k q (bianchiLevelRaise σ k q F) = F := by

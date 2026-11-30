@@ -169,7 +169,8 @@ lemma quotMapInt.ideal_span_eq_span (d : ℤ[X]) :
 
 variable  [IsDomain S] [CharZero S]
 
-noncomputable def quotMapEquivInt (d : ℤ[X]) (d' : (ZMod p) [X]) (hdeq : d' = d.map (algebraMap ℤ (ZMod p)))
+noncomputable def quotMapEquivInt (d : ℤ[X]) (d' : (ZMod p)[X])
+  (hdeq : d' = d.map (algebraMap ℤ (ZMod p)))
   (hd : d' ∣ (minpoly ℤ x).map (algebraMap ℤ (ZMod p))) :
   S ⧸ Ideal.span {↑p, d.aeval x} ≃+* (ZMod p)[X] ⧸ span {d'} := by
   rw [hdeq] at hd
@@ -195,7 +196,7 @@ noncomputable def quotMapEquivInt (d : ℤ[X]) (d' : (ZMod p) [X]) (hdeq : d' = 
 
 include hx hx'
 
-lemma ideal_span_pair_maximal_int [Fact $ Nat.Prime p] (d : ℤ[X]) (d' : (ZMod p) [X])
+lemma ideal_span_pair_maximal_int [Fact $ Nat.Prime p] (d : ℤ[X]) (d' : (ZMod p)[X])
   (hdeq : d' = d.map (algebraMap ℤ (ZMod p))) (hd : d' ∣ (minpoly ℤ x).map (algebraMap ℤ (ZMod p)))
   (hdirr : Irreducible d') : IsMaximal (span {↑p, (aeval x) d}) := by
   rw [quotMapInt.ideal_span_eq_span]
@@ -209,7 +210,7 @@ lemma ideal_span_pair_maximal_int [Fact $ Nat.Prime p] (d : ℤ[X]) (d' : (ZMod 
     simp only [mapEquiv_apply, Polynomial.map_map]
     exact hdeq ▸ hdirr
 
-lemma card_quot_span [Fact $ Nat.Prime p]  (d : ℤ[X]) (d' : (ZMod p) [X])
+lemma card_quot_span [Fact $ Nat.Prime p]  (d : ℤ[X]) (d' : (ZMod p)[X])
   (hdeq : d' = d.map (algebraMap ℤ (ZMod p)))
   (hd : d' ∣ (minpoly ℤ x).map (algebraMap ℤ (ZMod p))) :
   Nat.card (S ⧸ Ideal.span {↑p, d.aeval x}) = p ^ d'.natDegree := by

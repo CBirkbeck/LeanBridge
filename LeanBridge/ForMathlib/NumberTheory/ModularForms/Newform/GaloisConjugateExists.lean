@@ -56,8 +56,8 @@ lemma exists_mem_cuspFormsOld_qExpansion_eq_map {x : CuspForm ((Gamma1 N).map (m
   rcases exists_cuspForm_Gamma1_qExpansion_eq_map σ g with ⟨g', hg', -⟩
   refine ⟨CuspForm.levelRaise d (Gamma1_map_le_conjAct_scaleGL_of_dvd h) g',
     levelRaise_mem_cuspFormsOld h hM k g', ?_⟩
-  rw [CuspForm.qExpansion_levelRaise (one_mem_strictPeriods_Gamma1_map M) h1,
-    CuspForm.qExpansion_levelRaise (one_mem_strictPeriods_Gamma1_map M) h1, hg',
+  rw [CuspForm.qExpansion_levelRaise (one_mem_strictPeriods_Gamma1_map M),
+    CuspForm.qExpansion_levelRaise (one_mem_strictPeriods_Gamma1_map M), hg',
     PowerSeries.map_expand]
 
 end TauCeti.GaloisAction

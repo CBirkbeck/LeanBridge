@@ -79,7 +79,7 @@ lemma MinkowskiBound_isFactorBaseBound (K : Type*) [Field K] [NumberField K] :
   refine le_antisymm (le_top) ?_
   intro C hC
   obtain ⟨J , hJC, hJnorm⟩ := exists_ideal_in_class_of_norm_le C
-  have hJp := prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero J)
+  have hJp := Ideal.prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero J)
   have hJn := Ideal.absNorm_pos_iff_mem_nonZeroDivisors.2 J.2
   have hPf : ∀ p, p ∈ UniqueFactorizationMonoid.normalizedFactors
     (↑J : Ideal (RingOfIntegers K)) → p.IsPrime ∧ J ≤ p :=
@@ -955,7 +955,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate {B r : ℕ}
       · use finCongr (heql).symm j
         simp only [finCongr_apply, List.get_eq_getElem, Fin.val_cast, List.getElem_zip,
           List.getElem_ofFn, Fin.eta, hj]
-      · rw [← A.hN i j, hj]
+      · rw [← A.hN i j, hj, ← Ideal.absNorm_eq_natCard]
         exact hx
   intro x
   rw [Set.mem_range, ← List.mem_ofFn]
@@ -1009,7 +1009,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_lt {B r : ℕ}
       · use finCongr (heql).symm j
         simp only [finCongr_apply, List.get_eq_getElem, Fin.val_cast, List.getElem_zip,
           List.getElem_ofFn, Fin.eta, hj]
-      · rw [← A.hN i j, hj]
+      · rw [← A.hN i j, hj, ← Ideal.absNorm_eq_natCard]
         exact hx
   intro x
   rw [Set.mem_range, ← List.mem_ofFn]
@@ -1055,7 +1055,9 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate'{O : Type*} [CommRing
     (A : PrimesBelowBoundCertificate O B)
     (h : List.flatten (List.ofFn A.Il) ⊆ List.ofFn g) :
     {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < B} ⊆ Set.range g := by
+  simp only [Ideal.absNorm_eq_natCard]
   refine primes_below_bound_of_equiv φ B ?_
+  simp only [← Ideal.absNorm_eq_natCard]
   let A' : PrimesBelowBoundCertificate Oκ B :=
   { m := A.m
     g := A.g
@@ -1099,7 +1101,9 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_le' {O : Type*} [Comm
     (A : PrimesBelowBoundCertificate' O B)
     (h : List.flatten (List.ofFn A.Il) ⊆ List.ofFn g) :
     {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < B} ⊆ Set.range g := by
+  simp only [Ideal.absNorm_eq_natCard]
   refine primes_below_bound_of_equiv φ B ?_
+  simp only [← Ideal.absNorm_eq_natCard]
   let A' : PrimesBelowBoundCertificate' Oκ B :=
   { m := A.m
     g := A.g

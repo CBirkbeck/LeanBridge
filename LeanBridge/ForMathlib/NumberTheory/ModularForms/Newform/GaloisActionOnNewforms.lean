@@ -238,9 +238,9 @@ lemma finrank_cuspFormsNew_inf_cuspFormCharSpace_comp : finrank ℂ
 variable (f) in
 lemma qExpansion_coeff_mem_algebraicClosure (n : ℕ) :
     (qExpansion 1 f.toCuspForm).coeff n ∈ algebraicClosure ℚ ℂ :=
-  mem_algebraicClosure_iff.mpr <|
-    (isAlgebraic_algHom_iff (CoefficientField f).val Subtype.val_injective).mpr <|
-      IsAlgebraic.isAlgebraic (⟨_, f.qExpansion_coeff_mem_coefficientField n⟩ : CoefficientField f)
+  mem_algebraicClosure_iff.mpr ((isAlgebraic_algHom_iff (CoefficientField f).val
+    Subtype.val_injective).mpr <| IsAlgebraic.isAlgebraic
+      (⟨_, f.qExpansion_coeff_mem_coefficientField n⟩ : CoefficientField f) :)
 
 instance : Countable (algebraicClosure ℚ ℂ) := by
   rw [← Cardinal.mk_le_aleph0_iff]

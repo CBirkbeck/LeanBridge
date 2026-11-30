@@ -7,7 +7,7 @@ import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 The LMFDB's Sturm bound of the space `M_k(N, χ)` is `⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₀(N)]`:
 two forms of `M_k(N, χ)` whose `q`-expansions agree up to that index are equal. Tau Ceti proves
-this for `Γ₀(N)`, that is for the trivial character (`TauCeti.ModularForm.eq_of_sturm_bound`), and
+this for `Γ₀(N)`, that is for the trivial character (`ModularForm.eq_of_sturm_bound`), and
 for a general character only the weaker bound of `Γ₁(N)`. Here it is proved for every character
 `χ` by the classical argument: if `h ∈ M_k(N, χ)` vanishes at `∞` to order greater than
 `k m / 12`, then `h^r`, for `r` the order of `(ℤ/Nℤ)ˣ`, has trivial character, weight `r k` and

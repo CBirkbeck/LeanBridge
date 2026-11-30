@@ -251,7 +251,7 @@ lemma pow_dvd_of_pointIndex : p ^ (I.w - I.pointIndex (σ % I.ramificationIndex)
     (Nat.gcd_pos_of_pos_right _ (pow_pos hp.pos _)).ne'
   have hd : p ^ padicValNat p ((σ % I.ramificationIndex).gcd (p ^ I.w)) ∣
       (σ % I.ramificationIndex).gcd (p ^ I.w) :=
-    pow_padicValNat_dvd
+    pow_dvd_of_le_multiplicity Nat.padicValNat_def.le
   have hw : padicValNat p ((σ % I.ramificationIndex).gcd (p ^ I.w)) ≤ I.w :=
     (Nat.pow_dvd_pow_iff_le_right hp.one_lt).mp (hd.trans (Nat.gcd_dvd_right _ _))
   rw [pointIndex, Nat.sub_sub_self hw]

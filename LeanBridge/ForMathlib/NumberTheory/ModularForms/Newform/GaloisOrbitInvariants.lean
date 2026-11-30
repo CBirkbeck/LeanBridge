@@ -53,10 +53,10 @@ variable (g) in
 lemma abscissaOfAbsConv_coeff_lt_top :
     abscissaOfAbsConv (fun n ↦ (qExpansion 1 g.toCuspForm).coeff n) < ⊤ := by
   have h : abscissaOfAbsConv (fun n ↦ (qExpansion ((Gamma1 N).map (mapGL ℝ)).strictWidthInfty
-      g.toCuspForm).coeff n) ≤ (((k : ℝ) / 2 : ℝ) : EReal) + 1 :=
+      g.toCuspForm).coeff n) ≤ ((((k : ℝ) + 1) / 2 : ℝ) : EReal) :=
     CuspForm.abscissaOfAbsConv_qExpansion_coeff_le g.toCuspForm
   rw [strictWidthInfty_Gamma1] at h
-  exact h.trans_lt (EReal.add_lt_top (EReal.coe_ne_top _) (EReal.coe_ne_top 1))
+  exact h.trans_lt (EReal.coe_lt_top _)
 
 /-- **Distinct newforms of a given level and weight have distinct `L`-functions**
 (LMFDB `cmf.embedding`). -/

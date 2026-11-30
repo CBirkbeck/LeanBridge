@@ -36,7 +36,8 @@ closures, whose choice does not matter (`mem_sha_iff`). Its order `#Ш` is
 noncomputable def sha : AddSubgroup (H1 (AbsoluteGaloisGroup K) W.PointCoeff) :=
   W.shafarevichTateGroup (L := fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K)
     (fun _ ↦ IsSepClosed.lift) ⊓
-    W.shafarevichTateGroup (L := fun v : InfinitePlace K ↦ v.Completion) fun _ ↦ IsSepClosed.lift
+    @shafarevichTateGroup _ _ W _ (fun v : InfinitePlace K ↦ v.Completion) (fun _ ↦ inferInstance)
+      (fun _ ↦ inferInstance) fun _ ↦ IsSepClosed.lift
 
 /-- A class lies in the Tate–Shafarevich group exactly when its restrictions to the completions of
 `K` at all its finite and infinite places vanish, for any choice of embeddings of separable
@@ -46,8 +47,13 @@ lemma mem_sha_iff (τ : ∀ v : HeightOneSpectrum (𝓞 K), SeparableClosure K �
     (σ : ∀ v : InfinitePlace K, SeparableClosure K →ₐ[K] SeparableClosure v.Completion)
     {c : H1 (AbsoluteGaloisGroup K) W.PointCoeff} :
     c ∈ W.sha ↔ (∀ v, W.pointRes (τ v) c = 0) ∧ ∀ v, W.pointRes (σ v) c = 0 := by
+  -- At the infinite places the instances of the completions are given pointwise, as in `sha` and
+  -- in the statement: synthesised for the whole family, they reach `CommSemiring K` through
+  -- `CommRing` instead of `Semifield`, and comparing the two paths unfolds the completions.
   rw [sha, AddSubgroup.mem_inf, W.shafarevichTateGroup_eq_shafarevichTateGroup _ τ,
-    W.shafarevichTateGroup_eq_shafarevichTateGroup _ σ, mem_shafarevichTateGroup_iff,
-    mem_shafarevichTateGroup_iff]
+    @shafarevichTateGroup_eq_shafarevichTateGroup _ _ W _ (fun v : InfinitePlace K ↦ v.Completion)
+      (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) _ σ, mem_shafarevichTateGroup_iff,
+    @mem_shafarevichTateGroup_iff _ _ W _ (fun v : InfinitePlace K ↦ v.Completion)
+      (fun _ ↦ inferInstance) (fun _ ↦ inferInstance)]
 
 end WeierstrassCurve

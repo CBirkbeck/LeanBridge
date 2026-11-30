@@ -90,9 +90,8 @@ lemma qExpansion_coeff_eq_of_eventually_coeff_eq (hfh : ∀ᶠ p in Filter.cofin
   have hcoeff (m : ℕ) : (qExpansion 1 ⇑D).coeff m =
       (qExpansion 1 h.toCuspForm).coeff m - (qExpansion 1 f.toCuspForm).coeff m := by
     rw [FunLike.coe_sub, ModularForm.qExpansion_sub one_pos (one_mem_strictPeriods_Gamma1_map _),
-      map_sub, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _)
-        (one_mem_strictPeriods_Gamma1_map _), CuspForm.qExpansion_levelRaise_coeff
-        (one_mem_strictPeriods_Gamma1_map _) (one_mem_strictPeriods_Gamma1_map _),
+      map_sub, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _),
+      CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _),
       ite_eq_left (one_dvd m), ite_eq_left (one_dvd m), Nat.div_one]
   have hvan :
       ∀ m : ℕ, m.Coprime (N * N' * ∏ q ∈ hfin.toFinset, q) → (qExpansion 1 ⇑D).coeff m = 0 := by
@@ -109,8 +108,8 @@ lemma qExpansion_coeff_eq_of_eventually_coeff_eq (hfh : ∀ᶠ p in Filter.cofin
         exact hp.ne_one <| Nat.eq_one_of_dvd_coprimes hpT dvd_rfl <| dvd_mul_of_dvd_right
           (Finset.dvd_prod_of_mem (fun q ↦ q) (hfin.mem_toFinset.mpr fun h' ↦ hne (h' hp))) _
       have heig : h.eigenvalue ⟨p, hp.pos⟩ hpN' = f.eigenvalue ⟨p, hp.pos⟩ hpN := by
-        rw [← h.qExpansion_coeff_eq_eigenvalue h.isNorm ⟨p, hp.pos⟩ hpN',
-          ← f.qExpansion_coeff_eq_eigenvalue f.isNorm ⟨p, hp.pos⟩ hpN]
+        rw [← h.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN',
+          ← f.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN]
         exact hap
       rw [map_sub, h.heckeTCuspNat_levelRaise_eq_eigenvalue_smul h₂ hp hpNN,
         f.heckeTCuspNat_levelRaise_eq_eigenvalue_smul h₁ hp hpNN, heig, smul_sub]

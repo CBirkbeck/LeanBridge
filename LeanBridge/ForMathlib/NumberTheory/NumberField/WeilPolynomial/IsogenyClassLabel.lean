@@ -176,7 +176,7 @@ lemma pow_mul_coeff (hh : h.IsWeilPolynomial q) {k : ℕ} (hk : k ≤ h.natDegre
   have h₁ : (h.coeff k : ℂ) * q ^ k = h.coeff 0 * h.coeff (h.natDegree - k) := by
     simpa only [coeff_reflect, revAt_le (Nat.sub_le _ _), Nat.sub_sub_self hk, comp_C_mul_X_coeff,
       coeff_C_mul, coeff_map, eq_intCast] using
-      congr_arg (coeff · (h.natDegree - k)) hh.reflect_comp_C_mul_X
+      congr_arg (·.coeff (h.natDegree - k)) hh.reflect_comp_C_mul_X
   exact_mod_cast (mul_comm _ _).trans h₁
 
 /-- **The L-polynomial of a Weil polynomial has the LMFDB's shape**: for a Weil `q`-polynomial `h`
@@ -208,7 +208,7 @@ lemma eq_of_weilLabelCoeffs_eq (hh : h.IsWeilPolynomial q) (hh' : h'.IsWeilPolyn
     rw [weilLabelCoeffs, weilLabelCoeffs, hn, hn', List.map_inj_left] at ha
     exact ha i (List.mem_range.mpr (by omega))
   have h₂ : h.reverse = h'.reverse := by
-    ext i
+    refine AddMonoidAlgebra.ext <| Finsupp.ext fun i ↦ ?_
     rcases le_or_gt i g with hi | hi
     · exact h₁ i hi
     rcases le_or_gt i (2 * g) with hi' | hi'

@@ -110,7 +110,7 @@ lemma mem_gammaPMOneSubgroup_iff :
     g ∈ gammaPMOneSubgroup R ↔ (g 0 0 = 1 ∨ g 0 0 = -1) ∧ g 1 0 = 0 := by
   rw [gammaPMOneSubgroup, Subgroup.mem_adjoinNegOne_iff, mem_gammaOneSubgroup_iff,
     mem_gammaOneSubgroup_iff]
-  simp only [Units.val_neg, neg_apply, neg_eq_iff_eq_neg, neg_zero]
+  simp only [Units.val_neg, Matrix.neg_apply, neg_eq_iff_eq_neg, neg_zero]
   tauto
 
 lemma gammaOneSubgroup_le_gammaPMOneSubgroup : gammaOneSubgroup R ≤ gammaPMOneSubgroup R :=

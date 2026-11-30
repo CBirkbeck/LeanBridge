@@ -129,7 +129,7 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] (O : Subalgebra ℤ B)
 /-- A subring `O` of a quaternion algebra `B` over `ℚ` is an **order** (LMFDB `shimcurve.order`) if
 it is a `ℤ`-lattice in `B`: a finitely generated `ℤ`-module that spans `B` over `ℚ`. -/
 def IsQuaternionOrder : Prop :=
-  Submodule.IsLattice ℚ (toSubmodule O)
+  Submodule.IsFullLattice ℚ (toSubmodule O)
 
 /-- The **discriminant** `|det (trd(x_i x_j))_{i,j}|` of a `ℤ`-basis `x₁, …, x₄` of an order `O`. -/
 noncomputable def quaternionDiscOfBasis (x : Module.Basis (Fin 4) ℤ O) : ℚ :=

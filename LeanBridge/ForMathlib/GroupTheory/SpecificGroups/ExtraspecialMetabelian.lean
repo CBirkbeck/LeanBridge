@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.GroupTheory.RankFrattini
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.MetabelianExamples
-import TauCeti.GroupTheory.SpecificGroups.Heisenberg
+import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 
 /-!
 # Extraspecial `p`-groups are metabelian

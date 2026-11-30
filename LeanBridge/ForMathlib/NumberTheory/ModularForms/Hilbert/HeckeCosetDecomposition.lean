@@ -146,13 +146,13 @@ lemma val_mul_inv_heckeUpper : (α * (heckeUpper π β)⁻¹).val =
       α.val 1 0, (π : F)⁻¹ * (α.val 1 1 - α.val 1 0 * β)] := by
   rw [Units.val_mul, val_inv_eq, det_heckeUpper]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeUpper, mul_apply] <;> ring1
+  fin_cases i <;> fin_cases j <;> simp [heckeUpper, Matrix.mul_apply] <;> ring1
 
 lemma val_mul_inv_heckeLower : (α * (heckeLower π)⁻¹).val =
     !![(π : F)⁻¹ * α.val 0 0, α.val 0 1; (π : F)⁻¹ * α.val 1 0, α.val 1 1] := by
   rw [Units.val_mul, val_inv_eq, det_heckeLower]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeLower, mul_apply] <;> ring1
+  fin_cases i <;> fin_cases j <;> simp [heckeLower, Matrix.mul_apply] <;> ring1
 
 lemma det_mul_inv_heckeUpper : (α * (heckeUpper π β)⁻¹).det.val = α.det.val * (π : F)⁻¹ := by
   rw [map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, det_heckeUpper]

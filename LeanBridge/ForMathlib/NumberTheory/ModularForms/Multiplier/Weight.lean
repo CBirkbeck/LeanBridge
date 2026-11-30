@@ -34,7 +34,7 @@ both cases a nonzero `f` determines `k`.
 * N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., GTM 97, Chapter IV.
 -/
 
-open Complex UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup
+open Complex UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups ModularForm
 
 namespace ModularForm

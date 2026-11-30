@@ -91,8 +91,8 @@ lemma trace_mulLeftRight_fin_two (A C : Matrix (Fin 2) (Fin 2) R) :
   rw [LinearMap.trace_eq_matrix_trace R (stdBasis R (Fin 2) (Fin 2))]
   simp only [Matrix.trace, diag, Fintype.sum_prod_type, LinearMap.toMatrix_apply,
     stdBasis_eq_single, LinearMap.mulLeftRight_apply, stdBasis_repr_apply]
-  simp only [single, mul_apply, of_apply, Fin.sum_univ_two, true_and, zero_ne_one, false_and,
-    ↓reduceIte, one_ne_zero]
+  simp only [single, Matrix.mul_apply, of_apply, Fin.sum_univ_two, true_and, zero_ne_one,
+    false_and, ↓reduceIte, one_ne_zero]
   ring1
 
 end Matrix
@@ -324,14 +324,14 @@ of a quaternion algebra `B` over `ℚ`, for a `ℚ`-algebra map `ι : B → M₂
 matrices (`AlgHom.linearIndependent_real_comp_basis`), so that `O` is a lattice in
 `B ⊗ ℝ ≅ M₂(ℝ)`. -/
 noncomputable def realBasis : Basis κ ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
-  haveI : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  haveI : Submodule.IsFullLattice ℚ (toSubmodule O) := hO
   basisOfLinearIndependentOfCardEqFinrank' _
     (ι.linearIndependent_real_comp_basis (b.extendOfIsLattice ℚ)) <| by
       rw [← finrank_eq_card_basis (b.extendOfIsLattice ℚ), hB, finrank_matrix]
       simp
 
 lemma realBasis_apply : O.realBasis ι hB hO b k = ι (b k) := by
-  have : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  have : Submodule.IsFullLattice ℚ (toSubmodule O) := hO
   simp only [realBasis, coe_basisOfLinearIndependentOfCardEqFinrank']
   exact congrArg ι (b.extendOfIsLattice_apply ℚ k)
 

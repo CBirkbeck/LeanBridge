@@ -758,7 +758,7 @@ lemma bianchiGLSlash_frickeMatrix_bianchiUpOperator (hK : finrank ℚ K = 2) (hk
       ← bianchiGLSlash_mul hk, ← bianchiGLSlash_mul hk, ← bianchiGLSlash_mul hk]
     refine bianchiGLSlash_of_coe_eq_smul hk (c := -((N : 𝓞 K) : K)) ?_ (neg_ne_zero.mpr hN₀)
     ext i j
-    simp only [Units.val_mul, mul_apply, Matrix.smul_apply]
+    simp only [Units.val_mul, Matrix.mul_apply, Matrix.smul_apply]
     fin_cases i <;> fin_cases j <;> simp [frickeMatrix, heckeUpper, heckeLower, coe_glUpper,
       coe_glLower, mul_comm]
   have hC : bianchiLevelRaise σ k d G ∈

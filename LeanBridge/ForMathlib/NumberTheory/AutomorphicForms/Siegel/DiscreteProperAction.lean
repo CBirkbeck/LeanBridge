@@ -48,7 +48,9 @@ lemma coe_negOne : (negOne l R : Matrix (l ⊕ l) (l ⊕ l) R) = -1 :=
 variable [TopologicalSpace R] [IsTopologicalRing R]
 
 instance : ContinuousInv (symplecticGroup l R) where
-  continuous_inv := continuous_induced_rng.mpr (by fun_prop)
+  continuous_inv := continuous_induced_rng.mpr <| by
+    simp only [Function.comp_def, SymplecticGroup.coe_inv]
+    fun_prop
 
 instance : IsTopologicalGroup (symplecticGroup l R) where
 

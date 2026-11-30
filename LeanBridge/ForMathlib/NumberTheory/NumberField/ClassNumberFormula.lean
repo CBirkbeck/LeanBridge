@@ -34,7 +34,7 @@ lemma exists_tendsto_sub_one_mul_dedekindZeta : ∃ F : ℂ → ℂ, Differentia
     dedekindZeta K s) ∧ Tendsto (fun s ↦ (s - 1) * F s) (𝓝[≠] 1) (𝓝 (dedekindZeta_residue K)) := by
   rcases TauCeti.exists_differentiableOn_eq_dedekindZeta_sub K with ⟨G, hG, hGζ⟩
   refine ⟨fun s ↦ G s + dedekindZeta_residue K / (s - 1), (hG.mono Set.sdiff_subset).add <|
-    (differentiableOn_const _).div (differentiableOn_id.sub_const 1) fun _ hs ↦
+    (differentiableOn_const _).fun_div (differentiableOn_id.sub_const 1) fun _ hs ↦
     sub_ne_zero.mpr hs.2, fun s hs ↦ (congrArg (· + _) (hGζ s hs)).trans (sub_add_cancel _ _), ?_⟩
   have h1 : (1 : ℂ) ∈ {s : ℂ | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} :=
     TauCeti.setOf_one_le_re_subset_setOf_one_sub_one_div_finrank_lt_re K (by simp)

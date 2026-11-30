@@ -206,7 +206,7 @@ private lemma eq_mul_besselK_of_radial (hα : 0 < α) (hR : ContDiffOn ℝ 2 R�
     linear_combination 4 * e.resolve_right (pow_ne_zero _ ht')
   have key (x : ℝ) (hx : 0 < x) : radialQuot k R₀ (x / α) =
       radialQuot k R₀ (1 / α) / besselK (-(k / 2 : ℝ) : ℝ) 1 * besselK (-(k / 2 : ℝ) : ℝ) x :=
-    eq_div_mul_besselK_of_ode _ hu hu' hode' hb₀ hb₁ hx
+    eq_div_mul_besselK_of_ode (u := fun x ↦ radialQuot k R₀ (x / α)) _ hu hu' hode' hb₀ hb₁ hx
   have h₁ : radialQuot k R₀ 1 =
       radialQuot k R₀ (1 / α) / besselK (-(k / 2 : ℝ) : ℝ) 1 * besselK (-(k / 2 : ℝ) : ℝ) α := by
     simpa only [div_self hα.ne'] using key α hα

@@ -75,7 +75,7 @@ lemma isP1Parametrized_iff (hF : IsFunctionField k F) (hex : IsIntegrallyClosedI
     rw [IsP1Parametrized] at h
     omega
   · have h₁ : (1 : F) ∈ riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F) :=
-      one_mem_riemannRochSpace_iff.mpr (WeilDivisor.zero_le_ofPoint P)
+      one_mem_riemannRochSpace_iff.mpr (WeilDivisor.ofPoint_nonneg P)
     have hli : LinearIndependent k
         ![(⟨1, h₁⟩ : riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F)), ⟨f, hf⟩] := by
       refine LinearIndependent.pair_iff.mpr fun s t hst ↦ ?_

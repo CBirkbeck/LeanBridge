@@ -109,7 +109,8 @@ lemma frickeMatrix_inv_mul_mul (x : GL (Fin 2) K) :
   have h : x * (frickeMatrix n * frickeMatrix n) = frickeMatrix n * frickeMatrix n * x := by
     refine Units.ext ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [frickeMatrix, mul_apply, mul_comm, Algebra.smul_def]
+    fin_cases i <;> fin_cases j <;>
+      simp [frickeMatrix, Matrix.mul_apply, mul_comm, Algebra.smul_def]
   rw [eq_mul_inv_iff_mul_eq, mul_assoc, mul_assoc, inv_mul_eq_iff_eq_mul, h, mul_assoc]
 
 lemma frickeMatrix_mul_heckeDiagonal_mul_inv (ϖ : Kˣ) (hϖ : IsTotallyPositive (ϖ : K)) :
@@ -162,7 +163,7 @@ lemma bianchiSlash_frickeMatrix_unit_mul (u : (𝓞 K)ˣ) [NeZero ((u : 𝓞 K) 
     (isSLRepresentative_slRepresentative _) (isSLRepresentative_slRepresentative _)
   rw [eq_mul_inv_iff_mul_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [frickeMatrix, mul_apply]
+  fin_cases i <;> fin_cases j <;> simp [frickeMatrix, Matrix.mul_apply]
 
 /-- `W_n` maps a fundamental domain of `Γ₀(n)` to a fundamental domain of `Γ₀(n)`. -/
 lemma isFundamentalDomain_frickeMatrix_smul {s : Set HyperbolicThreeSpace}

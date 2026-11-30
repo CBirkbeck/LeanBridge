@@ -64,7 +64,7 @@ lemma eulerPoly_comp_mul_mk {x : ℕ → ℂ} (h₀ : x 0 = 1) (h₁ : x 1 = 0) 
 
 lemma eulerPoly_ne_zero : eulerPoly A E ≠ 0 := by
   intro h
-  have h₁ : (eulerPoly A E).coeff 0 = (0 : ℂ[X]).coeff 0 := congrArg (fun q ↦ coeff q 0) h
+  have h₁ : (eulerPoly A E).coeff 0 = (0 : ℂ[X]).coeff 0 := congrArg (·.coeff 0) h
   simp [eulerPoly] at h₁
 
 lemma natDegree_eulerPoly_of_ne_zero (hE : E ≠ 0) : (eulerPoly A E).natDegree = 2 := by

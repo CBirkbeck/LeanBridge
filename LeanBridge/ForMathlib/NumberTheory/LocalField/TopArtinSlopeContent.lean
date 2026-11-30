@@ -84,11 +84,11 @@ lemma padicValNat_relIndex_ne_zero (h : lowerRamificationGroup K L 1 ≠ ⊥) :
   rw [h1, h2, lowerRamificationGroup_eq_bot_of_largestLowerJump_lt (lt_add_one _),
     Subgroup.relIndex_bot_left]
   have hdvd : Nat.card (lowerRamificationGroup K L (largestLowerJump K L)) ∣
-      ringChar 𝓀[K] ^ (ramificationIndex K L).factorization (ringChar 𝓀[K]) := by
+      ringChar 𝓀[K] ^ wildRamificationExponent K L := by
     rw [← natCard_lowerRamificationGroup_one K L]
     exact Subgroup.card_dvd_of_le (lowerRamificationGroup_antitone K L hT)
   rcases (Nat.dvd_prime_pow hp.out).mp hdvd with ⟨m, -, hm⟩
-  rw [hm, padicValNat.prime_pow]
+  rw [hm, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   rintro rfl
   rw [pow_zero, Subgroup.card_eq_one] at hm
   exact lowerRamificationGroup_largestLowerJump_ne_bot K L hm
@@ -141,8 +141,8 @@ lemma wildArtinSlopesOfIsGalois_eq_zero_iff :
 
 lemma tameDegree_eq_natCard (h : lowerRamificationGroup K L 1 = ⊥) :
     tameDegree K L = Nat.card (lowerRamificationGroup K L 0) := by
-  rw [tameDegree, ← natCard_lowerRamificationGroup_one, h, Subgroup.card_bot, Nat.div_one,
-    natCard_lowerRamificationGroup_zero]
+  rw [tameDegree, ← wildRamificationExponent_def, ← natCard_lowerRamificationGroup_one, h,
+    Subgroup.card_bot, Nat.div_one, natCard_lowerRamificationGroup_zero]
 
 lemma topArtinSlopeOfIsGalois_eq_one (h : wildArtinSlopesOfIsGalois K L = 0)
     (ht : 1 < tameDegree K L) : topArtinSlopeOfIsGalois K L = 1 := by

@@ -86,7 +86,7 @@ lemma not_two_dvd_addOrderOf : ¬2 ∣ addOrderOf P := by
   let v : HeightOneSpectrum ℤ := .ofPrime <| Ideal.prime_span_singleton_iff.mpr Int.prime_three
   have : (integralModel (v.valuation ℚ).valuationSubring (curve11a3.baseChange ℚ)).IsElliptic :=
     curve11a3.isElliptic_integralModel_baseChange v <| Ideal.mem_span_singleton.not.mpr <| by decide
-  exact fun h2 ↦ (by decide : ¬2 ∣ 5) <| (Point.dvd_addOrderOf_reductionHom v hP Nat.prime_two
+  exact fun h2 ↦ (by decide : ¬2 ∣ 5) <| (Point.dvd_addOrderOf_reductionHom v hP
     (Ideal.mem_span_singleton.not.mpr (by decide)) h2).trans <| addOrderOf_dvd_of_nsmul_eq_zero <|
     card_point_zmod_three ▸ curve11a3.card_nsmul_reductionHom_baseChange_eq_zero v 3 rfl P
 

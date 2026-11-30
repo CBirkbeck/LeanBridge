@@ -52,7 +52,7 @@ variable {K : Type*} [Field K] (n : ℕ) (a : K) {c : K}
 /-- **The dimension of `K[X] ⧸ (Xⁿ - a)`** is the degree `n` of `Xⁿ - a`, by Mathlib's
 `finrank_quotient_span_eq_natDegree`. -/
 lemma finrank_X_pow_sub_C : finrank K (AdjoinRoot (X ^ n - C a)) = n :=
-  finrank_quotient_span_eq_natDegree.trans natDegree_X_pow_sub_C
+  finrank_quotient_span_eq_natDegree.trans (natDegree_X_pow_sub_C a)
 
 /-- **Rescaling the root**: for `c ≠ 0`, the algebras `K[X] ⧸ (Xⁿ - a)` and `K[X] ⧸ (Xⁿ - cⁿ a)`
 are isomorphic, the root of `Xⁿ - a` going to `c⁻¹` times the root of `Xⁿ - cⁿ a`. -/
@@ -149,7 +149,8 @@ lemma bijective_adjoinRootToCenter (hQl : ∀ v ∈ l, Q v ≠ 0) :
   have : FiniteDimensional K (Subalgebra.center K (CliffordAlgebra Q)) :=
     .of_finrank_pos <| hcenter ▸ two_pos
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    ((AdjoinRoot.finrank_X_pow_sub_C 2 _).trans hcenter.symm)
+    ((AdjoinRoot.finrank_X_pow_sub_C 2 ((-1 : K) ^ l.length.choose 2 * (l.map Q).prod)).trans
+      hcenter.symm)
     (f := (adjoinRootToCenter hl hlen hspan).toLinearMap)).mpr hsurj, hsurj⟩
 
 variable [NeZero (2 : K)] in

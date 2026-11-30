@@ -116,7 +116,6 @@ noncomputable def FractionalIdeal.map_map {R S P : Type*} [CommRing R] [CommRing
     have : Submodule.span S (↑(x * y) : Set P) =
       Submodule.span S ((coeToSubmodule x) * (coeToSubmodule y)) := by
      congr 1
-     rw [FractionalIdeal.mul_def] ; rfl
     rw [this, Submodule.mul_def, Submodule.span_span_of_tower,
       ← Submodule.span_mul_span] ; rfl
     · exact coeToSubmodule_injective

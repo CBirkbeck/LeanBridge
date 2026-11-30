@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.CyclicIndexTwoClassification
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.NumberTheory.Multiplicity
-import TauCeti.GroupTheory.SpecificGroups.Heisenberg
+import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 
 /-!
@@ -33,8 +33,6 @@ so `e ≡ 1` modulo `p`.
 
 * `ZMod.onePlusUnit`: the unit `1 + p` of `ZMod (p ^ 2)`.
 * `ModularPCubedGroup` (LMFDB `group.heisenberg`): the modular group `M_{p³} = C_{p²} ⋊ C_p`.
-* `TauCeti.HeisenbergGroup.toMatrix`: the unitriangular matrix of an element of the Heisenberg
-  group.
 * `TauCeti.HeisenbergGroup.mulEquivUpperUnitriangularGroup` (LMFDB `group.heisenberg`): the
   Heisenberg group is the group of `3 × 3` unitriangular matrices.
 
@@ -184,14 +182,9 @@ lemma not_isMulCommutative {R : Type*} [Ring R] [Nontrivial R] :
 
 variable {R : Type*} [CommRing R] (w : HeisenbergGroup R)
 
-/-- The unitriangular matrix `[[1, x, z], [0, 1, y], [0, 0, 1]]` of an element `(x, y, z)` of the
-Heisenberg group. -/
-def toMatrix : Matrix (Fin 3) (Fin 3) R :=
-  !![1, w.x, w.z; 0, 1, w.y; 0, 0, 1]
-
 lemma isUpperUnitriangular_toMatrix : (toMatrix w).IsUpperUnitriangular := by
   refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩ <;> fin_cases i <;> (try fin_cases j) <;>
-    simp_all [toMatrix]
+    simp_all [toMatrix_apply]
 
 /-- **The Heisenberg group is the group of `3 × 3` unitriangular matrices** (LMFDB
 `group.heisenberg`): `(x, y, z) ↦ [[1, x, z], [0, 1, y], [0, 0, 1]]` is an isomorphism onto Tau
@@ -204,14 +197,14 @@ noncomputable def mulEquivUpperUnitriangularGroup :
     ((g : GL (Fin 3) R) : Matrix (Fin 3) (Fin 3) R) 1 2,
     ((g : GL (Fin 3) R) : Matrix (Fin 3) (Fin 3) R) 0 2⟩
   left_inv a := by
-    ext <;> simp [toMatrix]
+    ext <;> simp [toMatrix_apply]
   right_inv g := by
     refine UpperUnitriangularGroup.ext fun i j hij ↦ ?_
-    fin_cases i <;> fin_cases j <;> simp_all [toMatrix]
+    fin_cases i <;> fin_cases j <;> simp_all [toMatrix_apply]
   map_mul' a b := by
     refine UpperUnitriangularGroup.ext fun i j hij ↦ ?_
-    fin_cases i <;> fin_cases j <;> simp_all [toMatrix, Matrix.mul_apply, Fin.sum_univ_three] <;>
-      ring1
+    fin_cases i <;> fin_cases j <;>
+      simp_all [toMatrix_apply, Matrix.mul_apply, Fin.sum_univ_three] <;> ring1
 
 end TauCeti.HeisenbergGroup
 

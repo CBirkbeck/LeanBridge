@@ -57,7 +57,7 @@ lemma transpose_mul_J_mul_apply_eq_sum {R : Type*} [CommRing R]
     {M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) R} (a b : Fin 2 ⊕ Fin 2) :
     (Mᵀ * J (Fin 2) R * M) a b =
       ∑ c, (M (.inr c) a * M (.inl c) b - M (.inl c) a * M (.inr c) b) := by
-  simp [J, mul_apply]
+  simp [J, Matrix.mul_apply]
   ring1
 
 variable {c : Fin 2 ⊕ Fin 2 → ℤ} {r : ℤ} {M : Mℤ}
@@ -130,7 +130,7 @@ lemma EntriesDvd.mul (hx : EntriesDvd p k x) (hy : EntriesDvd p l y) :
   rcases hx with ⟨M, hM, hMk⟩
   rcases hy with ⟨N, hN, hNl⟩
   refine ⟨M * N, by rw [map_mul, hM, hN, Units.val_mul], fun i j ↦ ?_⟩
-  rw [mul_apply, pow_add]
+  rw [Matrix.mul_apply, pow_add]
   exact Finset.dvd_sum fun m _ ↦ mul_dvd_mul (hMk i m) (hNl m j)
 
 private lemma minor_mul (M N : Mℤ) (i i' j j' : Fin 2 ⊕ Fin 2) :
@@ -147,7 +147,7 @@ private lemma minor_mul (M N : Mℤ) (i i' j j' : Fin 2 ⊕ Fin 2) :
           (N (.inl 1) j * N (.inr 1) j' - N (.inl 1) j' * N (.inr 1) j) +
         (M i (.inr 0) * M i' (.inr 1) - M i (.inr 1) * M i' (.inr 0)) *
           (N (.inr 0) j * N (.inr 1) j' - N (.inr 0) j' * N (.inr 1) j) := by
-  simp only [mul_apply, Fintype.sum_sum_type, Fin.sum_univ_two]
+  simp only [Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_two]
   ring1
 
 lemma MinorsDvd.mul (hx : MinorsDvd p k x) (hy : MinorsDvd p l y) :

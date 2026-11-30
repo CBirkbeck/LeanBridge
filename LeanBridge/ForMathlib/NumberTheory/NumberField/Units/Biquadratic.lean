@@ -134,7 +134,7 @@ lemma isFundamentalUnit_fundSystem (h : rank K = 1) :
   rw [← QuotientGroup.mk_zpow, hu, QuotientGroup.mk_mul_of_mem _ ζ.2]
 
 instance : IsMulTorsionFree ((𝓞 K)ˣ ⧸ torsion K) :=
-  QuotientGroup.instIsMulTorsionFree _
+  inferInstanceAs <| IsMulTorsionFree <| (𝓞 K)ˣ ⧸ CommGroup.torsion (𝓞 K)ˣ
 
 variable {K} {ε ε' : (𝓞 K)ˣ}
 

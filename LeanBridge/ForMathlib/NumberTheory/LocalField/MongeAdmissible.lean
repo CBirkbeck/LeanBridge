@@ -95,20 +95,17 @@ lemma addVal_algebraMap_mul_pow (h : IsMongeRoot g π p) (c : R) :
 lemma exists_mem_Icc_addVal_coeff_taylor_add_eq (h : IsMongeRoot g π p) (hr : r ≠ 0) :
     ∃ i ∈ Icc 1 g.natDegree, addVal S ((taylor π (g.map (algebraMap R S))).coeff r) + r =
       addVal S (algebraMap R S ((i.choose r : R) * g.coeff i) * π ^ i) := by
-  have hne : Nonempty (Icc 1 g.natDegree) :=
-    ⟨⟨1, mem_Icc.mpr ⟨le_rfl, h.natDegree_pos⟩⟩⟩
   have hval : addVal S ((taylor π (g.map (algebraMap R S))).coeff r) + r =
       addVal S (∑ i ∈ Icc 1 g.natDegree,
         algebraMap R S ((i.choose r : R) * g.coeff i) * π ^ i) := by
     rw [← coeff_taylor_mul_pow h hr, addVal_mul, addVal_pow, addVal_uniformizer h.irreducible,
       nsmul_one]
-  rw [← sum_coe_sort, addVal_sum_eq_iInf_of_ne] at hval
-  · rcases ENat.exists_eq_iInf fun i : Icc 1 g.natDegree ↦ addVal S
-      (algebraMap R S ((i.1.choose r : R) * g.coeff i.1) * π ^ i.1) with ⟨i, hi⟩
-    exact ⟨i.1, i.2, hval.trans hi.symm⟩
-  · intro a b hab ha _ hv
-    exact ha (addVal_term_ne h (a := fun i ↦ (i.choose r : R) * g.coeff i)
-      (not_modEq_of_mem_Icc a.2 b.2 (Subtype.coe_ne_coe.mpr hab)) hv)
+  rw [(addVal S).map_sum_eq_inf_of_ne _ _ fun a ha b hb hab hta _ hv ↦
+    hta <| addVal_eq_top_iff.mpr <| addVal_term_ne h (a := fun i ↦ (i.choose r : R) * g.coeff i)
+      (not_modEq_of_mem_Icc ha hb hab) hv] at hval
+  rcases exists_mem_eq_inf (Icc 1 g.natDegree) ⟨1, mem_Icc.mpr ⟨le_rfl, h.natDegree_pos⟩⟩
+    fun i ↦ addVal S (algebraMap R S ((i.choose r : R) * g.coeff i) * π ^ i) with ⟨i, hi, hinf⟩
+  exact ⟨i, hi, hval.trans hinf⟩
 
 lemma exists_natCast_of_natCast_eq_nsmul_add {n v : ℕ} {x y : ℕ∞} (hn : n ≠ 0)
     (h : (v : ℕ∞) = n • (x + y) + i) : ∃ a b : ℕ, x = a ∧ y = b ∧ v = n * (a + b) + i := by
@@ -288,8 +285,9 @@ lemma padicValNat_le_padicValNat_choose_add (hri : r ≤ i) (hr : r ≠ 0) :
     omega
   have h : emultiplicity p i ≤ emultiplicity p (i.choose r) + emultiplicity p r :=
     (Fact.out : p.Prime).emultiplicity_le_emultiplicity_choose_add i r
-  rw [← padicValNat_eq_emultiplicity hi, ← padicValNat_eq_emultiplicity hr,
-    ← padicValNat_eq_emultiplicity (Nat.choose_ne_zero hri)] at h
+  rw [← multiplicity_eq_emultiplicity hi, ← multiplicity_eq_emultiplicity hr,
+    ← multiplicity_eq_emultiplicity (Nat.choose_ne_zero hri)] at h
+  simp only [Nat.padicValNat_def]
   exact_mod_cast h
 
 lemma padicValNat_choose_pow (hi : i ≠ 0) (hℓ : ℓ ≤ padicValNat p i) :
@@ -299,21 +297,22 @@ lemma padicValNat_choose_pow (hi : i ≠ 0) (hℓ : ℓ ≤ padicValNat p i) :
   have hle : p ^ ℓ ≤ p ^ padicValNat p i :=
     Nat.pow_le_pow_right hp.pos hℓ
   have hle' : p ^ padicValNat p i ≤ i :=
-    Nat.le_of_dvd (Nat.pos_of_ne_zero hi) pow_padicValNat_dvd
+    Nat.le_of_dvd (Nat.pos_of_ne_zero hi) (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le)
   have hlower : padicValNat p i ≤ padicValNat p (i.choose (p ^ ℓ)) + padicValNat p (p ^ ℓ) :=
     padicValNat_le_padicValNat_choose_add (hle.trans hle') (pow_ne_zero ℓ hp.ne_zero)
-  rw [padicValNat.prime_pow] at hlower
+  rw [Nat.padicValNat_def (n := p ^ ℓ), Nat.multiplicity_prime_pow] at hlower
   have h₁ : padicValNat p (i.choose (p ^ padicValNat p i)) = 0 := by
     have h₂ : p.Coprime ((p ^ padicValNat p i * i.divMaxPow p).choose (p ^ padicValNat p i)) :=
       coprime_choose_pow_mul _ (hp.coprime_iff_not_dvd.mpr (Nat.not_dvd_divMaxPow hp.one_lt hi))
-    rw [Nat.pow_padicValNat_mul_divMaxPow] at h₂
-    exact padicValNat.eq_zero_of_not_dvd (hp.coprime_iff_not_dvd.mp h₂)
+    rw [mul_comm (p ^ padicValNat p i), Nat.divMaxPow_mul_pow_padicValNat] at h₂
+    exact Nat.padicValNat_def.trans (multiplicity_eq_zero_of_not_dvd (hp.coprime_iff_not_dvd.mp h₂))
   have h₃ : padicValNat p ((p ^ padicValNat p i).choose (p ^ ℓ)) = padicValNat p i - ℓ := by
     have h₂ : emultiplicity p ((p ^ padicValNat p i).choose (p ^ ℓ)) + emultiplicity p (p ^ ℓ) =
         (padicValNat p i : ℕ∞) :=
       hp.emultiplicity_choose_prime_pow_add_emultiplicity hle (pow_ne_zero ℓ hp.ne_zero)
-    rw [← padicValNat_eq_emultiplicity (Nat.choose_ne_zero hle),
-      ← padicValNat_eq_emultiplicity (pow_ne_zero ℓ hp.ne_zero), padicValNat.prime_pow] at h₂
+    rw [← multiplicity_eq_emultiplicity (Nat.choose_ne_zero hle),
+      ← multiplicity_eq_emultiplicity (pow_ne_zero ℓ hp.ne_zero), Nat.multiplicity_prime_pow,
+      ← Nat.padicValNat_def] at h₂
     have h₄ : padicValNat p ((p ^ padicValNat p i).choose (p ^ ℓ)) + ℓ = padicValNat p i := by
       exact_mod_cast h₂
     omega
@@ -322,8 +321,11 @@ lemma padicValNat_choose_pow (hi : i ≠ 0) (hℓ : ℓ ≤ padicValNat p i) :
     congrArg (padicValNat p) (Nat.choose_mul hle)
   have hchoose : (i - p ^ ℓ).choose (p ^ padicValNat p i - p ^ ℓ) ≠ 0 :=
     Nat.choose_ne_zero (by omega)
-  rw [padicValNat.mul (Nat.choose_ne_zero hle') (Nat.choose_ne_zero hle),
-    padicValNat.mul (Nat.choose_ne_zero (hle.trans hle')) hchoose, h₁, h₃] at h₄
+  have hmul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+      padicValNat p (a * b) = padicValNat p a + padicValNat p b := by
+    simpa only [Nat.padicValNat_def] using Nat.multiplicity_mul ha hb
+  rw [hmul (Nat.choose_ne_zero hle') (Nat.choose_ne_zero hle),
+    hmul (Nat.choose_ne_zero (hle.trans hle')) hchoose, h₁, h₃] at h₄
   omega
 
 lemma addVal_natCast_eq (h : IsMongeRoot g π p) (he₀ : addVal R (p : R) = e₀) {m : ℕ} (hm : m ≠ 0) :
@@ -332,10 +334,10 @@ lemma addVal_natCast_eq (h : IsMongeRoot g π p) (he₀ : addVal R (p : R) = e�
     Fact.out
   have hcop : p.Coprime (m.divMaxPow p) :=
     hp.coprime_iff_not_dvd.mpr (Nat.not_dvd_divMaxPow hp.one_lt hm)
-  conv_lhs => rw [← Nat.pow_padicValNat_mul_divMaxPow p m]
+  conv_lhs => rw [← Nat.pow_multiplicity_mul_divMaxPow p m]
   rw [Nat.cast_mul, Nat.cast_pow, addVal_mul, addVal_pow, he₀, addVal_natCast_of_coprime h hcop,
     add_zero]
-  simp
+  simp [Nat.padicValNat_def]
 
 lemma exists_addVal_natCast_choose_pow (h : IsMongeRoot g π p) (he₀ : addVal R (p : R) = e₀)
     (hi : i ∈ Icc 1 g.natDegree) (hj : addVal R (g.coeff i) = j) (hℓ : ℓ ≤ padicValNat p i) :
@@ -347,25 +349,27 @@ lemma exists_addVal_natCast_choose_pow (h : IsMongeRoot g π p) (he₀ : addVal 
     (Nat.lt_of_lt_of_le one_pos (mem_Icc.mp hi).1).ne'
   have hle : p ^ ℓ ≤ i :=
     (Nat.pow_le_pow_right hp.pos hℓ).trans (Nat.le_of_dvd (Nat.pos_of_ne_zero hi₀)
-      pow_padicValNat_dvd)
+      (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le))
   refine exists_addVal_coeff_taylor_add_le h (pow_ne_zero ℓ hp.ne_zero) hi ?_ hj
   rw [addVal_natCast_eq h he₀ (Nat.choose_ne_zero hle), padicValNat_choose_pow hi₀ hℓ]
 
 lemma padicValNat_ramificationIndex : padicValNat p I.ramificationIndex = I.w := by
   have hp : p.Prime :=
     Fact.out
-  rw [ramificationIndex, padicValNat.mul I.ε_pos.ne' (pow_ne_zero _ hp.ne_zero),
-    padicValNat.eq_zero_of_not_dvd I.not_dvd_ε, zero_add, padicValNat.prime_pow]
+  rw [ramificationIndex, Nat.padicValNat_def,
+    Nat.multiplicity_mul I.ε_pos.ne' (pow_ne_zero _ hp.ne_zero),
+    multiplicity_eq_zero_of_not_dvd I.not_dvd_ε, zero_add, Nat.multiplicity_prime_pow]
 
 lemma pointIndex_zero : I.pointIndex 0 = 0 := by
-  rw [pointIndex, Nat.gcd_zero_left, padicValNat.prime_pow, Nat.sub_self]
+  rw [pointIndex, Nat.gcd_zero_left, Nat.padicValNat_def, Nat.multiplicity_prime_pow, Nat.sub_self]
 
 lemma padicValNat_gcd_pow {w : ℕ} (hi : i ≠ 0) :
     padicValNat p (i.gcd (p ^ w)) = min (padicValNat p i) w := by
   have hp : p.Prime :=
     Fact.out
-  rw [← Nat.factorization_def _ hp, Nat.factorization_gcd hi (pow_ne_zero _ hp.ne_zero),
-    Finsupp.inf_apply, hp.factorization_pow, Finsupp.single_eq_same, Nat.factorization_def _ hp]
+  simp only [Nat.padicValNat_def, ← Nat.factorization_def _ hp]
+  rw [Nat.factorization_gcd hi (pow_ne_zero _ hp.ne_zero), Finsupp.inf_apply, hp.factorization_pow,
+    Finsupp.single_eq_same]
 
 variable {I}
 
@@ -454,7 +458,7 @@ lemma exists_vertex_term (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π
     nlinarith
   have hle : p ^ (I.w - k) ≤ i :=
     (Nat.pow_le_pow_right hp.pos hple).trans (Nat.le_of_dvd (Nat.pos_of_ne_zero hi₀)
-      pow_padicValNat_dvd)
+      (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le))
   rw [addVal_natCast_eq h he₀ (Nat.choose_ne_zero hle), padicValNat_choose_pow hi₀ hple] at hb
   have hb' : (padicValNat p i - (I.w - k)) * e₀ = b := by
     exact_mod_cast hb
@@ -516,7 +520,7 @@ lemma exists_natCast_eq_mul_mean (he₀ : addVal R (p : R) = e₀) (h : IsMongeR
     rw [hP.natDegree_eq, ramificationIndex]
     exact (pow_dvd_pow p (Nat.sub_le _ _)).mul_left _
   have hi' : p ^ (I.w - k) ∣ i :=
-    (pow_dvd_pow p hple).trans pow_padicValNat_dvd
+    (pow_dvd_pow p hple).trans (pow_dvd_of_le_multiplicity Nat.padicValNat_def.le)
   have hge : g.natDegree ≤ g.natDegree * ((padicValNat p i - (I.w - k)) * e₀ + j) + i := by
     have h₁ : ((g.natDegree : ℕ) : ℚ) ≤
         ((g.natDegree * ((padicValNat p i - (I.w - k)) * e₀ + j) + i : ℕ) : ℚ) := by
@@ -579,7 +583,7 @@ lemma smallRam_ne_den_of_padicValNat_eq (he₀ : addVal R (p : R) = e₀) (h : I
   have hpow : I.w - k = padicValNat p i + 1 := by
     omega
   rw [hpow] at hdvd'
-  exact pow_succ_padicValNat_not_dvd hi hdvd'
+  exact pow_succ_multiplicity_not_dvd (p := p) hi (by rwa [← Nat.padicValNat_def])
 
 lemma smallRam_eq_of_lt_padicValNat (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π p)
     (hP : I.IsRamificationPolygon g π) (hk : k < I.w) (hi : i ∈ Icc 1 g.natDegree)

@@ -23,14 +23,15 @@ variable (G : Type*) [Group G]
   isMulCommutative_commutator : IsMulCommutative (commutator G)
 
 /-- A group is metabelian if and only if the second term of its derived series is trivial. -/
-lemma isMetabelian_iff_derivedSeries_two : IsMetabelian G ↔ derivedSeries G 2 = ⊥ := by
-  rw [isMetabelian_iff, derivedSeries_succ, derivedSeries_one, Subgroup.commutator_self_eq_bot_iff]
+lemma isMetabelian_iff_derivedSeries_two : IsMetabelian G ↔ Subgroup.derivedSeries G 2 = ⊥ := by
+  rw [isMetabelian_iff, Subgroup.derivedSeries_succ, Subgroup.derivedSeries_one,
+    Subgroup.commutator_self_eq_bot_iff]
 
 /-- A group is metabelian if and only if it has an abelian normal subgroup with abelian quotient. -/
 lemma isMetabelian_iff_exists_normal : IsMetabelian G ↔
     ∃ (N : Subgroup G) (_ : N.Normal), IsMulCommutative N ∧ IsMulCommutative (G ⧸ N) := by
   refine ⟨fun h ↦ ⟨commutator G, inferInstance, h.1, ?_⟩, fun ⟨N, hN, hN1, hN2⟩ ↦ ⟨?_⟩⟩
-  · have hA : IsMulCommutative (Abelianization G) := inferInstance
+  · have hA : IsMulCommutative (Group.Abelianization G) := inferInstance
     exact hA
   · have hle : commutator G ≤ N := by
       refine Subgroup.commutator_le.mpr fun g₁ _ g₂ _ ↦ ?_

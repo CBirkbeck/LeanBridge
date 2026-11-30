@@ -115,8 +115,7 @@ lemma IsGaloisConjugateBy.unique {g' : Newform N' k'} (hfg : f.IsGaloisConjugate
 lemma IsGaloisConjugateBy.eigenvalue (hfg : f.IsGaloisConjugateBy σ g) {n : ℕ+}
     (hn : n.val.Coprime N) (hn' : n.val.Coprime N') :
     g.eigenvalue n hn' = σ (f.eigenvalue n hn) := by
-  rw [← g.qExpansion_coeff_eq_eigenvalue g.isNorm n hn',
-    ← f.qExpansion_coeff_eq_eigenvalue f.isNorm n hn, hfg.coeff]
+  rw [← g.qExpansion_coeff_eq_eigenvalue n hn', ← f.qExpansion_coeff_eq_eigenvalue n hn, hfg.coeff]
 
 /-- **`σ` maps the coefficient field of `f` onto that of `σ(f)`.** -/
 lemma IsGaloisConjugateBy.map_coefficientField (hfg : f.IsGaloisConjugateBy σ g) :

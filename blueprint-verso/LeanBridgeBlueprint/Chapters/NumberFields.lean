@@ -524,7 +524,7 @@ Tau Ceti Review: [`TensorProduct`](https://taucetiproject.org/review/#/d/TensorP
 Depends on: {uses "nf"}[] {uses "nf.separable_algebra"}[]
 :::
 
-:::definition "nf.max_p" (lean := "NumberField.ramifiedPrimes, NumberField.finite_ramifiedPrimes, NumberField.ramifiedPrimes_rat, NumberField.ramifiedPrimes_nonempty")
+:::definition "nf.max_p" (lean := "NumberField.ramifiedPrimes, NumberField.finite_ramifiedPrimes, NumberField.ramifiedPrimes_rat, NumberField.ramifiedPrimes_nonempty_iff")
 *Maximum ramified prime.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.max_p))
 
 If $`K` is a {bpref "nf"}[number field], the *maximum ramified prime* is simply the largest prime {bpref "nf.ramified_primes"}[ramified] in $`K`.  By convention, we take this to be $`0` for $`\Q`, the unique unramified extension of $`\Q`.
@@ -655,7 +655,7 @@ Tau Ceti Review: [`TauCeti.GlobalNumberFields.NumberFieldOrder`](https://tauceti
 Depends on: {uses "nf"}[]
 :::
 
-:::definition "nf.padic_completion" (lean := "IsDedekindDomain.HeightOneSpectrum.adicCompletion, IsDedekindDomain.HeightOneSpectrum.isFractionRing_adicCompletion, IsDedekindDomain.HeightOneSpectrum.dist_toAbs_adicAbv, IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv, IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv_coe, NumberField.adjoinRootEquivCompletion, NumberField.exists_eq_minpoly_algebraMap, TauCeti.semilocalEquiv, IsDedekindDomain.HeightOneSpectrum.valuation")
+:::definition "nf.padic_completion" (lean := "IsDedekindDomain.HeightOneSpectrum.adicCompletion, IsDedekindDomain.HeightOneSpectrum.isFractionRing_adicCompletion, IsDedekindDomain.HeightOneSpectrum.dist_toAbs_adicAbv, IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv, IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv_coe, NumberField.adjoinRootEquivCompletion, NumberField.exists_eq_minpoly_algebraMap, IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv, IsDedekindDomain.HeightOneSpectrum.valuation")
 *$`p`-adic completion of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.padic_completion))
 
 Let $`K` be a {bpref "nf"}[number field], $`\mathcal{O}_K` its {bpref "lf.ring_of_integers"}[ring of integers], $`\mathfrak{P}` a non-zero {bpref "nf.prime"}[prime ideal] of $`\mathcal{O}_K`, and $`p\in \Z\cap \mathfrak{P}`.
@@ -679,7 +679,7 @@ If $`K=\Q(a)`, and $`f\in\Q[x]` is the monic {bpref "ring.irreducible"}[irreduci
 
 Finally, the {bpref "nf.local_algebra"}[local algebra] of $`K`, $`\prod_{j=1}^g K_j` is a product of the $`p`-adic completions of $`K`.  The $`p`-adic completions of $`K` correspond to the nonarchimedian {bpref "nf.place"}[places] of $`K`.
 
-Tau Ceti Review: [`IsDedekindDomain.HeightOneSpectrum.adicCompletion`](https://taucetiproject.org/review/#/d/IsDedekindDomain.HeightOneSpectrum.adicCompletion), [`TauCeti.semilocalEquiv`](https://taucetiproject.org/review/#/d/TauCeti.semilocalEquiv), [`IsDedekindDomain.HeightOneSpectrum.valuation`](https://taucetiproject.org/review/#/d/IsDedekindDomain.HeightOneSpectrum.valuation).
+Tau Ceti Review: [`IsDedekindDomain.HeightOneSpectrum.adicCompletion`](https://taucetiproject.org/review/#/d/IsDedekindDomain.HeightOneSpectrum.adicCompletion), [`IsDedekindDomain.HeightOneSpectrum.valuation`](https://taucetiproject.org/review/#/d/IsDedekindDomain.HeightOneSpectrum.valuation).
 
 Depends on: {uses "lf.ring_of_integers"}[] {uses "nf"}[] {uses "nf.local_algebra"}[] {uses "nf.prime"}[] {uses "ring.dedekind_domain"}[] {uses "ring.field_of_fractions"}[] {uses "ring.fractional_ideal"}[] {uses "ring.integral_domain"}[] {uses "ring.irreducible"}[]
 :::

@@ -132,7 +132,7 @@ lemma IsInvariantOf.isRamificationPolygon_minpoly (hp : ringChar 𝓀[K] = p)
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩
   have hf₀ : I.f ≠ 0 := I.f_pos.ne'
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension hf₀
+    isUnramified_unramifiedExtension
   have hs : I.HasSameRams (herbrandInvariantOfTower K (Algebra.galoisClosure K E) E) := by
     rw [← visibleHerbrandInvariant_eq_herbrandInvariantOfTower E]
     exact hasSameRams_of_isInvariantOf hE (isInvariantOf_visibleHerbrandInvariant E)

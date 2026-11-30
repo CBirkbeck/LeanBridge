@@ -202,8 +202,7 @@ lemma linearIndependent_levelRaise (h : CrossLevelMultiplicityOne N k) :
     simp only [LinearMap.coe_comp, Function.comp_apply]
     rw [ModularForm.qExpansionLinearMap_apply, CuspForm.toModularFormₗ_eq_coe,
       ModularFormClass.coe_modularForm, CuspForm.qExpansion_levelRaise
-        (one_mem_strictPeriods_Gamma1_map _) (one_mem_strictPeriods_Gamma1_map _),
-      (Prod.mk_inj.mp (hsame x)).2]
+        (one_mem_strictPeriods_Gamma1_map _), (Prod.mk_inj.mp (hsame x)).2]
   have hfib : LinearIndependent ℂ fun ji : Σ s, {j // sig j = s} ↦ v ji.2.1 :=
     linearIndependent_iUnion_finite (ιs := fun s ↦ {j // sig j = s})
       (f := fun s (x : {j // sig j = s}) ↦ v x.1) hindep hd

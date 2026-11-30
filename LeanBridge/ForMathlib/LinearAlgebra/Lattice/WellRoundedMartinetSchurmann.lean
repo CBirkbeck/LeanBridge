@@ -107,8 +107,8 @@ def msGenerator : Option (Fin 10 ⊕ Fin k) → Fin 10 ⊕ Fin k → ℚ
 def msCarrier : Submodule ℤ (Fin 10 ⊕ Fin k → ℚ) :=
   Submodule.span ℤ (Set.range (msGenerator k))
 
-instance : (msCarrier k).IsLattice ℚ where
-  fg := Submodule.fg_span (Set.finite_range _)
+instance : (msCarrier k).IsFullLattice ℚ where
+  toIsLattice := .of_fg ℚ (Submodule.fg_span (Set.finite_range _))
   span_eq_top := by
     rw [msCarrier, Submodule.span_span_of_tower, eq_top_iff, ← (Pi.basisFun ℚ _).span_eq]
     exact Submodule.span_mono (Set.range_subset_iff.mpr fun j ↦ ⟨some j, by simp [msGenerator]⟩)
@@ -268,7 +268,7 @@ lemma exists_coe_eq_msGenerator (hx : (martinetSchurmannLattice k).integralNorm 
   have hw : 0 ≤ ∑ l, w l ^ 2 := Finset.sum_nonneg fun l _ ↦ sq_nonneg _
   rcases msT_eq_of_msQuad_le z a (by omega) with h0 | hc | hc | ⟨i, hi | hi⟩
   · rw [h0, msQuad_zero] at h25
-    rcases exists_eq_single_or_neg_single_of_sum_sq_eq_one w (by omega) with ⟨l, hl | hl⟩
+    rcases (sum_sq_eq_one_iff (z := w)).mp (by omega) with ⟨l, hl | hl⟩
     · refine ⟨some (.inr l), Or.inl (hzaw.trans (funext fun j ↦ ?_))⟩
       rcases j with i | l'
       · simp [msPoint, msGenerator, h0]

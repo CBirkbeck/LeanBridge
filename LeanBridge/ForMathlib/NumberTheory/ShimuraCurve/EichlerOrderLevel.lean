@@ -83,8 +83,8 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] {O O' O₁ O₂ : Subalgebra ℤ B
 lemma isQuaternionOrder_inf (h4 : finrank ℚ B = 4) (h₁ : O₁.IsQuaternionOrder)
     (h₂ : O₂.IsQuaternionOrder) : (O₁ ⊓ O₂).IsQuaternionOrder := by
   have : FiniteDimensional ℚ B := .of_finrank_pos (by omega)
-  have : IsLattice ℚ (toSubmodule O₁) := h₁
-  have : IsLattice ℚ (toSubmodule O₂) := h₂
+  have : IsFullLattice ℚ (toSubmodule O₁) := h₁
+  have : IsFullLattice ℚ (toSubmodule O₂) := h₂
   rw [IsQuaternionOrder, Algebra.inf_toSubmodule]
   infer_instance
 
@@ -108,8 +108,8 @@ lemma quaternionDisc_eq_relIndex_sq_mul (h4 : finrank ℚ B = 4) (hO : O.IsQuate
     (hO' : O'.IsQuaternionOrder) (h : O ≤ O') : O.quaternionDisc =
       ((toSubmodule O).toAddSubgroup.relIndex (toSubmodule O').toAddSubgroup : ℚ) ^ 2 *
         O'.quaternionDisc := by
-  have : IsLattice ℚ (toSubmodule O) := hO
-  have : IsLattice ℚ (toSubmodule O') := hO'
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O') := hO'
   rcases nonempty_basis_of_isQuaternionOrder h4 hO with ⟨x⟩
   rcases nonempty_basis_of_isQuaternionOrder h4 hO' with ⟨x'⟩
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
@@ -122,8 +122,8 @@ lemma quaternionDisc_eq_relIndex_sq_mul (h4 : finrank ℚ B = 4) (hO : O.IsQuate
   have hidx : ((toSubmodule O).toAddSubgroup.relIndex (toSubmodule O').toAddSubgroup : ℚ) =
       |c'.det c| :=
     AddSubgroup.relIndex_eq_abs_det _ _ (fun _ hz ↦ h hz) c c'
-      (IsLattice.toAddSubgroup_eq_closure_range_extendOfIsLattice y)
-      (IsLattice.toAddSubgroup_eq_closure_range_extendOfIsLattice y')
+      y.toAddSubgroup_eq_closure_range_extendOfIsFullLattice
+      y'.toAddSubgroup_eq_closure_range_extendOfIsFullLattice
   rw [quaternionDisc_eq_quaternionDiscOfBasis h4 hO x, quaternionDiscOfBasis_eq_sq e hc,
     quaternionDisc_eq_quaternionDiscOfBasis h4 hO' x', quaternionDiscOfBasis_eq_sq e hc', hidx,
     sq_abs]

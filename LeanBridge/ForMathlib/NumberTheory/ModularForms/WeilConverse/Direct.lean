@@ -158,7 +158,7 @@ noncomputable def weakFEPairOfSlash (ha : HasPolyGrowth a) (hb : HasPolyGrowth b
     have h1 : resToImagAxis (expSum a ∣[k] frickeGL ℝ A) (x / Real.sqrt A / Real.sqrt A) =
         ((Real.sqrt A : ℝ) : ℂ) ^ (k - 2) * I ^ (-k) * ((x / Real.sqrt A : ℝ) : ℂ) ^ (-k) *
           resToImagAxis (expSum a) (1 / (x / Real.sqrt A) / Real.sqrt A) :=
-      UpperHalfPlane.resToImagAxis_slash_frickeGL _ (div_pos hx' hs)
+      UpperHalfPlane.resToImagAxis_slash_frickeGL _
     have e1 : x / Real.sqrt A / Real.sqrt A = x / A := by
       rw [div_div, hss]
     have e2 : 1 / (x / Real.sqrt A) / Real.sqrt A = 1 / x := by

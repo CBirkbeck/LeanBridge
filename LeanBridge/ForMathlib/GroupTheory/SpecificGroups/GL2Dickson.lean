@@ -711,7 +711,7 @@ lemma exists_holds : ∃ S : SutherlandClass, S.Holds p H := by
   rcases eq_or_ne p 2 with rfl | hp
   · have h6 : Nat.card H ∣ 6 := by
       have h₁ : Nat.card H ∣ Nat.card (GL (Fin 2) (ZMod 2)) := Subgroup.card_subgroup_dvd_card H
-      rwa [natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card] at h₁
+      rwa [natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod] at h₁
     have hcard : Nat.card H = 1 ∨ Nat.card H = 3 := by
       have hle : Nat.card H ≤ 6 := Nat.le_of_dvd (by norm_num) h6
       interval_cases hc : Nat.card H <;> simp_all
@@ -723,7 +723,7 @@ lemma exists_holds : ∃ S : SutherlandClass, S.Holds p H := by
       · exact ⟨.Cs, hCs⟩
       refine ⟨.Cn, ⟨H, mem_orbit_self H, ?_⟩, hCs⟩
       have hcard : Nat.card H * H.index = 6 := by
-        rw [Subgroup.card_mul_index, natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card]
+        rw [Subgroup.card_mul_index, natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod]
         rfl
       rw [h₃] at hcard
       rw [labelCn_two_eq_of_index_eq_two (by omega : H.index = 2)]

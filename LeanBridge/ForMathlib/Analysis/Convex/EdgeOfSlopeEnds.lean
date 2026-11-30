@@ -99,7 +99,7 @@ lemma exists_lt_of_sInf_slopeIndices (hh : IsConvexSeq h) (hs : s ∈ unitSlope 
   have hright (σ : ℝ) (hσ : σ < s) (n : ℕ) (hKn : K < n) (hn : h n ≠ ⊤) :
       (h K).untop₀ + σ * ((n : ℝ) - K) < (h n).untop₀ := by
     have h₁ : ((n - K : ℕ) : ℝ) * unitSlope h K ≤ (h n).untop₀ - (h K).untop₀ :=
-      hh.mul_slope_le_sub hK.1.1 hn hK.1.1 hK.1.2 hKn.le le_rfl
+      hh.mul_slope_le_sub hn hK.1.1 hKn.le le_rfl
     rw [hK.2, Nat.cast_sub hKn.le] at h₁
     have h₂ : (0 : ℝ) < n - K :=
       sub_pos.mpr (Nat.cast_lt.mpr hKn)
@@ -114,7 +114,7 @@ lemma exists_lt_of_sInf_slopeIndices (hh : IsConvexSeq h) (hs : s ∈ unitSlope 
     refine ⟨(unitSlope h j + s) / 2, fun n hnK hn ↦ ?_⟩
     rcases lt_or_gt_of_ne hnK with hnK | hnK
     · have h₁ : (h K).untop₀ - (h n).untop₀ ≤ ((K - n : ℕ) : ℝ) * unitSlope h j :=
-        hh.sub_le_mul_slope hn hK.1.1 hjE.1 hjE.2 hnK.le (by omega)
+        hh.sub_le_mul_slope hn hjE.2 hnK.le (by omega)
       rw [Nat.cast_sub hnK.le] at h₁
       have h₂ : (0 : ℝ) < K - n :=
         sub_pos.mpr (Nat.cast_lt.mpr hnK)
@@ -136,7 +136,7 @@ lemma exists_lt_of_sSup_slopeIndices_add_one (hh : IsConvexSeq h) (hfin : {n | h
   have hleft (σ : ℝ) (hσ : s < σ) (n : ℕ) (hnU : n < U + 1) (hn : h n ≠ ⊤) :
       (h (U + 1)).untop₀ + σ * ((n : ℝ) - (U + 1 : ℕ)) < (h n).untop₀ := by
     have h₁ : (h (U + 1)).untop₀ - (h n).untop₀ ≤ ((U + 1 - n : ℕ) : ℝ) * unitSlope h U :=
-      hh.sub_le_mul_slope hn hU.1.2 hU.1.1 hU.1.2 hnU.le le_rfl
+      hh.sub_le_mul_slope hn hU.1.2 hnU.le le_rfl
     rw [hU.2, Nat.cast_sub hnU.le] at h₁
     have h₂ : (0 : ℝ) < (U + 1 : ℕ) - n :=
       sub_pos.mpr (Nat.cast_lt.mpr hnU)
@@ -157,7 +157,7 @@ lemma exists_lt_of_sSup_slopeIndices_add_one (hh : IsConvexSeq h) (hfin : {n | h
     · exact hleft _ (by linarith) n hnU hn
     · have h₁ : ((n - (U + 1) : ℕ) : ℝ) * unitSlope h (U + 1) ≤
           (h n).untop₀ - (h (U + 1)).untop₀ :=
-        hh.mul_slope_le_sub hR.1 hn hR.1 hR.2 hnU.le le_rfl
+        hh.mul_slope_le_sub hn hR.1 hnU.le le_rfl
       rw [Nat.cast_sub hnU.le] at h₁
       have h₂ : (0 : ℝ) < n - (U + 1 : ℕ) :=
         sub_pos.mpr (Nat.cast_lt.mpr hnU)

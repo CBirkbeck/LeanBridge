@@ -315,7 +315,7 @@
     "Subalgebra.maximalOrderIndex": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.EndomorphismRingNotation",
     "Subalgebra.maximalOrderIndex_pos": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.OrderIndex",
     "Subalgebra.isLattice_integralClosure": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.OrderIndex",
-    "Submodule.IsLattice": "Mathlib.Algebra.Module.Lattice",
+    "Submodule.IsFullLattice": "Mathlib.Algebra.Module.Lattice.Full",
     "integralClosure": "Mathlib.RingTheory.IntegralClosure.Algebra.Basic",
     "AddSubgroup.relIndex": "Mathlib.GroupTheory.Index"
   },
@@ -617,7 +617,7 @@
   },
   "cmf.character": {
     "HeckeRing.GL2.Newform.dirichletLift": "TauCeti.NumberTheory.ModularForms.Newforms.Newform",
-    "modFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
+    "TauCeti.modFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
   },
   "cmf.cm_form": {
     "HeckeRing.GL2.Newform.HasCM": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist",
@@ -865,7 +865,7 @@
   "cmf.newspace": {
     "TauCeti.cuspFormsNew": "TauCeti.NumberTheory.ModularForms.Newforms.Basic",
     "TauCeti.cuspFormsOld": "TauCeti.NumberTheory.ModularForms.Newforms.Basic",
-    "cuspFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
+    "TauCeti.cuspFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
   },
   "cmf.newspaces": {
     "TauCeti.cuspFormsNew": "TauCeti.NumberTheory.ModularForms.Newforms.Basic",
@@ -962,8 +962,8 @@
     "HeckeRing.GL2.NewformOrbit.traceSeq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbitLabel"
   },
   "cmf.space": {
-    "cuspFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators",
-    "modFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
+    "TauCeti.cuspFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators",
+    "TauCeti.modFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators"
   },
   "cmf.space_trace_form": {
     "HeckeRing.GL2.Newform": "TauCeti.NumberTheory.ModularForms.Newforms.Newform",
@@ -2004,7 +2004,7 @@
     "TauCeti.haarProb_singleton": "TauCeti.RepresentationTheory.Compact.Finite"
   },
   "group.heisenberg": {
-    "TauCeti.HeisenbergGroup": "TauCeti.GroupTheory.SpecificGroups.Heisenberg",
+    "TauCeti.HeisenbergGroup": "TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic",
     "TauCeti.HeisenbergGroup.mulEquivUpperUnitriangularGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.HeisenbergClassification",
     "TauCeti.HeisenbergGroup.natCard_zmod": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.HeisenbergClassification",
     "TauCeti.HeisenbergGroup.not_isMulCommutative": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.HeisenbergClassification",
@@ -2868,7 +2868,7 @@
     "LinearMap.BilinForm.isArithmeticLattice_of_apply_self_eq": "LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear"
   },
   "lattice.automorphism_group": {
-    "TauCeti.BilinForm.isometryGroup": "TauCeti.LinearAlgebra.BilinearForm.Isometry",
+    "LinearMap.BilinForm.isometryGroup": "TauCeti.LinearAlgebra.BilinearForm.Isometry",
     "TauCeti.IntegralLattice.Isometry": "TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic",
     "TauCeti.IntegralLattice.specialOrthogonalGroup": "TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group",
     "TauCeti.IntegralLattice.IsPosDef.finite_isometry": "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite"
@@ -4639,7 +4639,7 @@
     "NumberField.ramifiedPrimes": "TauCeti.NumberTheory.NumberField.RamifiedPrimes",
     "NumberField.finite_ramifiedPrimes": "TauCeti.NumberTheory.NumberField.RamifiedPrimes",
     "NumberField.ramifiedPrimes_rat": "TauCeti.NumberTheory.NumberField.RamifiedPrimes",
-    "NumberField.ramifiedPrimes_nonempty": "TauCeti.NumberTheory.NumberField.RamifiedPrimes"
+    "NumberField.ramifiedPrimes_nonempty_iff": "TauCeti.NumberTheory.NumberField.RamifiedPrimes"
   },
   "nf.maximal_cm_subfield": {
     "NumberField.maximalCMSubfield": "LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield",
@@ -4691,15 +4691,15 @@
     "TauCeti.GlobalNumberFields.maximalNumberFieldOrder": "TauCeti.NumberTheory.NumberField.Global.Orders.Basic"
   },
   "nf.padic_completion": {
-    "IsDedekindDomain.HeightOneSpectrum.adicCompletion": "Mathlib.RingTheory.DedekindDomain.AdicValuation",
+    "IsDedekindDomain.HeightOneSpectrum.adicCompletion": "Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion",
     "IsDedekindDomain.HeightOneSpectrum.isFractionRing_adicCompletion": "LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicCompletionInverseLimit",
     "IsDedekindDomain.HeightOneSpectrum.dist_toAbs_adicAbv": "LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicAbvCompletion",
     "IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv": "LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicAbvCompletion",
     "IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv_coe": "LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicAbvCompletion",
     "NumberField.adjoinRootEquivCompletion": "LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField",
     "NumberField.exists_eq_minpoly_algebraMap": "LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField",
-    "TauCeti.semilocalEquiv": "TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic",
-    "IsDedekindDomain.HeightOneSpectrum.valuation": "Mathlib.RingTheory.DedekindDomain.AdicValuation"
+    "IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv": "TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal",
+    "IsDedekindDomain.HeightOneSpectrum.valuation": "Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation"
   },
   "nf.padic_completion.search": {
     "AbsoluteValue.Place": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
@@ -4982,7 +4982,7 @@
     "Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem",
     "TauCeti.rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational",
     "TauCeti.isIrreducible_rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational",
-    "TauCeti.isRationalRep_rationalWeylRep": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem",
+    "TauCeti.isRationalRep_rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality",
     "TauCeti.nonempty_equiv_rationalWeylRep_iff": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight"
   },
   "ring.a-field": {

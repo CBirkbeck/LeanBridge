@@ -108,8 +108,11 @@ lemma LSeries_shimuraCoeff {s : ℂ}
     simp_rw [neg_sub]
   have hs : s + 1 - (((k - 1) / 2 : ℤ) : ℂ) = s + (1 - (((k - 1) / 2 : ℤ) : ℂ)) := by
     ring1
-  rw [shimuraCoeff, LSeries_convolution' _ h₂, h, LSeries_mul_natCast_cpow_neg, hs]
-  rwa [h, LSeriesSummable, funext (term_mul_natCast_cpow_neg _ _ s), ← hs]
+  have hf : LSeriesSummable
+      (fun d : ℕ ↦ shimuraCharacter χ k t d * (d : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1)) s := by
+    rw [h, LSeriesSummable_mul_natCast_cpow_neg_iff, ← hs]
+    exact h₁
+  rw [shimuraCoeff, LSeries_convolution' hf h₂, h, LSeries_mul_natCast_cpow_neg, hs]
 
 /-- **The Shimura correspondence is additive.** -/
 lemma shimuraCoeff_add :

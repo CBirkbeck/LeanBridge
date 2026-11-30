@@ -99,11 +99,11 @@ lemma rootPowers_two_of_quadratic (a b : ℂ) (hb : b ≠ 0) :
   have ha : a = α + β := by
     simpa only [coeff_add, coeff_sub, coeff_one, coeff_C_mul_X, coeff_C_mul_X_pow, one_ne_zero,
       OfNat.one_ne_ofNat, ↓reduceIte, zero_sub, add_zero, neg_inj]
-      using congrArg (coeff · 1) (he.trans hm)
+      using congrArg (·.coeff 1) (he.trans hm)
   have hb' : b = α * β := by
     simpa only [coeff_add, coeff_sub, coeff_one, coeff_C_mul_X, coeff_C_mul_X_pow,
       OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte, sub_zero, zero_add]
-      using congrArg (coeff · 2) (he.trans hm)
+      using congrArg (·.coeff 2) (he.trans hm)
   rw [he, rootPowers_mul α β hα hβ, ha, hb']
   simp only [map_sub, map_mul, map_pow, map_add, map_ofNat]
   ring1

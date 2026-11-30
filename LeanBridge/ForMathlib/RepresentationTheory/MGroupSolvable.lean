@@ -123,17 +123,17 @@ representations of degree at most `n`. -/
 lemma IsMGroup.isSolvable [IsMGroup G] : Group.IsSolvable G := by
   let _ : Invertible (Nat.card G : ℂ) :=
     invertibleOfNonzero <| Nat.cast_ne_zero.mpr Nat.card_pos.ne'
-  have key (n : ℕ) : ∀ i, characterDegree ℂ i ≤ n → ∀ g ∈ derivedSeries G n,
+  have key (n : ℕ) : ∀ i, characterDegree ℂ i ≤ n → ∀ g ∈ Subgroup.derivedSeries G n,
       irreducibleCharacter ℂ i g = characterDegree ℂ i := by
     induction n with
     | zero => exact fun i hi ↦ absurd hi (characterDegree_pos ℂ i).not_ge
     | succ n ih =>
       intro i hi g hg
       rcases hi.lt_or_eq with hi | hi
-      · exact ih i (Nat.lt_succ_iff.mp hi) g <| derivedSeries_antitone G n.le_succ hg
+      · exact ih i (Nat.lt_succ_iff.mp hi) g <| Subgroup.derivedSeries_antitone G n.le_succ hg
       rcases exists_irreducibleCharacter_eq_indClassFun i with ⟨H, χ, hχ⟩
       have hidx : H.index = n + 1 := (index_eq_characterDegree hχ).trans hi
-      have hH : derivedSeries G n ≤ H := fun x hx ↦ by
+      have hH : Subgroup.derivedSeries G n ≤ H := fun x hx ↦ by
         let _ : Fintype (G ⧸ H) := Fintype.ofFinite _
         let A : FDRep ℂ G := FDRep.of (augmentationSubrepresentation ℂ G (G ⧸ H)).toRepresentation
         have hA : finrank ℂ A = n :=
@@ -153,7 +153,7 @@ lemma IsMGroup.isSolvable [IsMGroup G] : Group.IsSolvable G := by
       rw [hχ, hi, ← hidx]
       refine indClassFun_eq_index_of_forall_conj _ fun x ↦ ?_
       have hx : x⁻¹ * g * x ∈ ⁅H, H⁆ :=
-        commutator_mono hH hH <| (derivedSeries_normal G (n + 1)).conj_mem' g hg x
+        commutator_mono hH hH <| (Subgroup.derivedSeries_normal G (n + 1)).conj_mem' g hg x
       rw [← map_subtype_commutator, mem_map] at hx
       rcases hx with ⟨y, hy, hyx⟩
       exact ⟨y, hyx, by

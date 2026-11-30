@@ -90,7 +90,7 @@ def siegelParabolic : Subgroup (symplecticGroup l R) where
   inv_mem' {B} hB := by
     ext i j
     have hB' : (B : Matrix (l ⊕ l) (l ⊕ l) R) (.inr j) (.inl i) = 0 := congrFun (congrFun hB j) i
-    simp [toBlocks₂₁, coe_inv, J, Matrix.mul_apply, one_apply, hB']
+    simp [toBlocks₂₁, coe_inv, J, Matrix.mul_apply, Matrix.one_apply, hB']
 
 lemma eq_fromBlocks_of_mem_siegelParabolic (hg : g ∈ siegelParabolic l R) :
     g.1 = fromBlocks g.1.toBlocks₁₁ g.1.toBlocks₁₂ 0 g.1.toBlocks₂₂ := by

@@ -64,7 +64,7 @@ variable {R : Type*} [CommSemiring R] {p : ℕ} {ι : Type*} (f : ι → Arithme
 
 lemma mul_apply_prime (hp : p.Prime) (g h : ArithmeticFunction R) :
     (g * h) p = g 1 * h p + g p * h 1 := by
-  rw [mul_apply, Nat.sum_divisorsAntidiagonal fun a b ↦ g a * h b, hp.divisors,
+  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal fun a b ↦ g a * h b, hp.divisors,
     Finset.sum_pair hp.one_lt.ne, Nat.div_one, Nat.div_self hp.pos]
 
 lemma prod_apply_one (hf : ∀ i, f i 1 = 1) (s : Finset ι) : (∏ i ∈ s, f i) 1 = 1 := by
@@ -182,11 +182,12 @@ end LocalField
 lemma frobeniusTrace_map_of_bijective {F F' : Type*} [Field F] [Field F'] [Finite F] [Finite F']
     {φ : F →+* F'} (hφ : Function.Bijective φ) (V : WeierstrassCurve F) :
     (V.map φ).frobeniusTrace = V.frobeniusTrace := by
+  let e : {p : F × F // V.toAffine.Equation p.1 p.2} ≃
+      {q : F' × F' // (V.map φ).toAffine.Equation q.1 q.2} :=
+    ((Equiv.ofBijective φ hφ).prodCongr (Equiv.ofBijective φ hφ)).subtypeEquiv fun p ↦
+      (Affine.map_equation V hφ.1 p.1 p.2).symm
   rw [frobeniusTrace_def, frobeniusTrace_def, pointCount_def, pointCount_def,
-    Nat.card_congr (Equiv.ofBijective φ hφ), Nat.card_congr <|
-      ((Equiv.ofBijective φ hφ).prodCongr (Equiv.ofBijective φ hφ)).subtypeEquiv
-        (q := fun q ↦ (V.map φ).toAffine.Equation q.1 q.2) fun p ↦
-          (Affine.map_equation V hφ.1 p.1 p.2).symm]
+    Nat.card_congr (Equiv.ofBijective φ hφ), Nat.card_congr e]
 
 /-- **The Frobenius trace of the reduction at a prime is the same over the completion**: for an
 elliptic curve `E` over a number field and a prime `v`, a minimal equation of `E` over the local

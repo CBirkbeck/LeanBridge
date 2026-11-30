@@ -29,7 +29,7 @@ nonzero function satisfying that law, since `-I` fixes every point of `ℍ` and 
   `χ` is a multiplier system of weight `k` exactly when `χ(-1) = (-1) ^ k`.
 -/
 
-open Matrix.SpecialLinearGroup
+open Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups ModularForm UpperHalfPlane
 
 namespace MonoidHom
@@ -53,7 +53,7 @@ lemma isMultiplierSystem_of_slash_eq_smul {f : ℍ → ℂ} (hf : f ≠ 0)
     (h : ∀ γ : Γ, f ∣[k] (γ : GL (Fin 2) ℝ) = (v γ : ℂ) • f) : v.IsMultiplierSystem k :=
   fun h1 ↦ Circle.ext <| by
     rw [Circle.coe_zpow, Circle.coe_neg, Circle.coe_one]
-    exact smul_left_injective ℂ hf <| (h ⟨-1, h1⟩).symm.trans <| ModularForm.slash_neg_one k f
+    exact smul_left_injective ℂ hf <| (h ⟨-1, h1⟩).symm.trans <| ModularForm.slash_neg_one f k
 
 lemma IsMultiplierSystem.mul (hv : v.IsMultiplierSystem k) (hw : w.IsMultiplierSystem l) :
     (v * w).IsMultiplierSystem (k + l) :=

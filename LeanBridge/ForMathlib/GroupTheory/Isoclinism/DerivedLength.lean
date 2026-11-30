@@ -35,16 +35,18 @@ namespace Group.IsIsoclinic
 variable {G H : Type*} [Group G] [Group H]
 
 lemma derivedSeries_add_two_eq_iff (h : IsIsoclinic G H) (n : ℕ) :
-    derivedSeries G (n + 2) = derivedSeries G (n + 1) ↔
-      derivedSeries H (n + 2) = derivedSeries H (n + 1) := by
+    Subgroup.derivedSeries G (n + 2) = Subgroup.derivedSeries G (n + 1) ↔
+      Subgroup.derivedSeries H (n + 2) = Subgroup.derivedSeries H (n + 1) := by
   rcases h with ⟨e⟩
   rw [← map_subtype_derivedSeries_commutator (G := G) (n + 1),
     ← map_subtype_derivedSeries_commutator (G := G) n,
     ← map_subtype_derivedSeries_commutator (G := H) (n + 1),
     ← map_subtype_derivedSeries_commutator (G := H) n,
     (map_injective (subtype_injective _)).eq_iff, (map_injective (subtype_injective _)).eq_iff,
-    ← map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom) e.commutatorEquiv.surjective,
-    ← map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom) e.commutatorEquiv.surjective,
+    ← Subgroup.map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom)
+      e.commutatorEquiv.surjective,
+    ← Subgroup.map_derivedSeries_eq (f := e.commutatorEquiv.toMonoidHom)
+      e.commutatorEquiv.surjective,
     (map_injective e.commutatorEquiv.injective).eq_iff]
 
 /-- **The derived length is an isoclinism invariant of the groups that are both perfect or both not

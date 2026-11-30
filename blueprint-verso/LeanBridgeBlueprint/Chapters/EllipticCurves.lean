@@ -2043,31 +2043,31 @@ For prime conductors, completeness relies on the work of Bennett, Gherga and Rec
 </ul>
 *Individual curve data*
 
-####Equation
+*Equation*
 The $`c_4` and $`c_6`-invariants of the {bpref "ec.q.optimal"}[optimal] curve in each isogeny class were computed from numerical approximations obtained using modular symbols.  See J. E. Cremona [Algorithms for modular elliptic curves](http://homepages.warwick.ac.uk/staff/J.E.Cremona/book/amec.html), 2nd edn., Cambridge 1997.
 
 For additional justification that the equations obtained are rigorously correct, see J. E. Cremona, Appendix to a paper by Amod Agashe, Ken Ribet and William Stein:  \*The {bpref "ec.q.manin_constant"}[Manin Constant]\*, Pure and Applied Mathematics Quarterly, Vol. 2 no.2 (2006), pp. 617-636, supplemented for conductors over $`130000` by [updated notes](https://raw.githubusercontent.com/JohnCremona/ecdata/master/doc/manin.txt).  Note  that for conductors greater than $`270000` we have not always identified the optimal curve in each class rigorously, but expect that it is always the curve whose {bpref "ec.q.cremona_label"}[Cremona label] number is 1.
 
-####{bpref "ec.q.conductor"}[Conductor] , {bpref "ec.local_data"}[local data] and basic invariants
+*{bpref "ec.q.conductor"}[Conductor] , {bpref "ec.local_data"}[local data] and basic invariants*
 These are rigorously computed.
 
-####{bpref "ec.mordell_weil_group"}[Mordell-Weil group] and {bpref "group.generators"}[generators], and {bpref "ec.q.bsdconjecture"}[BSD invariants]
+*{bpref "ec.mordell_weil_group"}[Mordell-Weil group] and {bpref "group.generators"}[generators], and {bpref "ec.q.bsdconjecture"}[BSD invariants]*
 The analytic {bpref "ec.rank"}[rank] $`r_{an}` is computed using modular symbols and is rigorous for $`r_{an}\le3` and {bpref "ec.q.conductor"}[conductor] $`N\le500000`.  When $`r_{an}\le1`, it is a theorem that $`r_{an}` equals the {bpref "ag.mordell_weil"}[Mordell-Weil rank] $`r` of the curve.  When $`r=1` the generator is obtained from <tt>mwrank</tt> or using Heegner points.  When $`r_{an}\ge2`, the Mordell-Weil rank and generators are obtained from <tt>mwrank</tt>.  When $`r_{an}\ge4` we cannot compute the exact value, and when we claim that $`r_{an}=4` we only know rigorously that $`r_{an}\in\{2,4\}`.
 
 The {bpref "ec.q.torsion_subgroup"}[torsion subgroup] and generators are obtained using standard rigorous algorithms, based on Mazur's classification.
 
 The heights of generators of infinite {bpref "group.element_order"}[order] are given approximately; currently we do not guarantee the precision.  Similarly for the {bpref "ec.q.regulator"}[regulator], the {bpref "ec.q.real_period"}[real period] and the special L-value. The {bpref "ec.analytic_sha_order"}[analytic order of $`\Sha`] was computed exactly for curves of rank $`0`, where the quotient of the special L-value $`L(E,1)` and the real period is a positive rational number, that was computed using modular symbols for curves with {bpref "ec.q.conductor"}[conductor] $`N\le500000` and using a rigorous algorithm of William Stein for larger conductors.  For curves of positive rank the analytic order of $`\Sha` was computed approximately and rounded.  Note that for rank $`1` curves, while it is possible in principal to compute the analytic order of $`\Sha` exactly, this has only been done for conductors less than $`5000`.  For curves of rank greater than 1, the quantity predicted by the {bpref "ec.q.bsdconjecture"}[BSD conjecture] to be the order of $`\Sha` is not even known to be rational and can only be computed as a floating point approximation.
 
-####{bpref "ec.q.integral_points"}[Integral points]
+*{bpref "ec.q.integral_points"}[Integral points]*
 These were computed rigorously, using independent implementations in Magma and SageMath which were compared as a consistency check.
 
-####{bpref "ec.galois_rep"}[Galois representations]
+*{bpref "ec.galois_rep"}[Galois representations]*
 The images of the mod-$`\ell` and $`\ell`-adic Galois representations were computed rigorously.  In particular, for the mod-$`\ell` representations a variant of Sutherland's algorithm  was used to rigorously compute the image of the mod-$`\ell` representation for all primes $`\ell<1000`, and for elliptic curves over $`\Q` without {bpref "ec.complex_multiplication"}[complex multiplication] Zywina's algorithm  was used to verify the surjectivity of the mod $`\ell` representation for all primes $`\ell \ge 1000`.
 
-####{bpref "ec.iwasawa_invariants"}[Iwasawa invariants]
+*{bpref "ec.iwasawa_invariants"}[Iwasawa invariants]*
 These were computed rigorously.
 
-####{bpref "ec.q.torsion_growth"}[Torsion growth]
+*{bpref "ec.q.torsion_growth"}[Torsion growth]*
 The torsion growth data was computed rigorously.
 
 Depends on: {uses "ag.mordell_weil"}[] {uses "character.dirichlet.principal"}[] {uses "cmf"}[] {uses "cmf.character"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.weight"}[] {uses "ec"}[] {uses "ec.analytic_sha_order"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "ec.isogeny"}[] {uses "ec.iwasawa_invariants"}[] {uses "ec.local_data"}[] {uses "ec.mordell_weil_group"}[] {uses "ec.q.bsdconjecture"}[] {uses "ec.q.conductor"}[] {uses "ec.q.cremona_label"}[] {uses "ec.q.integral_points"}[] {uses "ec.q.manin_constant"}[] {uses "ec.q.optimal"}[] {uses "ec.q.real_period"}[] {uses "ec.q.regulator"}[] {uses "ec.q.torsion_growth"}[] {uses "ec.q.torsion_subgroup"}[] {uses "ec.rank"}[] {uses "group.element_order"}[] {uses "group.generators"}[]

@@ -202,8 +202,6 @@ lemma peterssonIntegrand_gspSlash (hadm : IsAdmissibleForm ρ b)
       rw [Units.coe_star, GeneralLinearGroup.coe_scalar, star_eq_conjTranspose, scalar_apply,
         diagonal_conjTranspose]
       congr 1
-      funext i
-      simp
   have hτ : toSp β' • toSp β • τ = τ := by
     rw [← mul_smul, hδ, one_smul]
   have hj : denomGL (toSp β') (toSp β • τ) = (denomGL (toSp β) τ)⁻¹ := by
@@ -373,8 +371,6 @@ private lemma coe_eq_smul_of_toSp_eq {A B : gspPlus (Fin 2)} (hm : multiplier A 
   dsimp only
   rw [← h₁, h, h₂, smul_comm]
   congr 1
-  ext a c
-  simp
 
 private lemma toSp_mul_ofSp (y : gspPlus (Fin 2)) :
     toSp (y * ofSp (SymplecticGroup.map (Int.castRingHom ℚ) g)) =

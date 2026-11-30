@@ -95,13 +95,10 @@ lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
           cexp (2 * π * I * k * ((((r : ℕ) : ℂ) + ν) / N) -
             π * I * (k : ℂ) ^ 2 / (I * κ * (N : ℂ) ^ 2))) := by
     rw [← inv_inj.mpr hP, ← one_div, ← tsum_cexp_add_sq hτ, ← tsum_mul_left]
-    refine tsum_congr fun q ↦ ?_
-    congr 1
-    · congr 1
-      push_cast
+    refine tsum_congr fun q ↦ congrArg₂ (· * ·) (congrArg φ ?_) (congrArg cexp ?_)
+    · push_cast
       simp
-    · congr 1
-      push_cast
+    · push_cast
       field_simp
       linear_combination (-((q : ℂ) * N + ((r : ℕ) : ℂ) + ν) ^ 2) * I_sq
   have hτ₂ : 0 < (-1 / (I * (κ : ℂ) * (N : ℂ) ^ 2)).im := by
@@ -112,8 +109,7 @@ lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
       π * I * (k : ℂ) ^ 2 / (I * κ * (N : ℂ) ^ 2)) := by
     refine ((summable_jacobiTheta₂_term_iff α _).mpr hτ₂).congr fun k ↦ ?_
     rw [jacobiTheta₂_term]
-    congr 1
-    ring1
+    exact congrArg cexp (by ring1)
   have hk (k : ℤ) : ∑ r : Fin N, φ ((r : ℕ) : ZMod N) * cexp (2 * π * I * k *
       ((((r : ℕ) : ℂ) + ν) / N) - π * I * (k : ℂ) ^ 2 / (I * κ * (N : ℂ) ^ 2)) =
         ZMod.dft φ ((-k : ℤ) : ZMod N) * cexp (-(2 * π * I * (-k : ℤ) * ν / N) -
@@ -130,7 +126,7 @@ lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
           cexp (2 * π * I * (((r : ℕ) * k : ℤ) : ℂ) / N) * cexp (-(2 * π * I * (-k : ℤ) * ν / N) -
             π * ((-k : ℤ) : ℂ) ^ 2 / (κ * (N : ℂ) ^ 2)) := by
       rw [← Complex.exp_add]
-      congr 1
+      refine congrArg cexp ?_
       push_cast
       field_simp
       ring1
@@ -150,8 +146,7 @@ lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
     ring1
   rw [h1]
   simp_rw [hk]
-  congr 1
-  exact (Equiv.neg ℤ).tsum_eq fun n : ℤ ↦ ZMod.dft φ (n : ZMod N) *
+  exact congrArg (_ * ·) <| (Equiv.neg ℤ).tsum_eq fun n : ℤ ↦ ZMod.dft φ (n : ZMod N) *
     cexp (-(2 * π * I * n * ν / N) - π * (n : ℂ) ^ 2 / (κ * (N : ℂ) ^ 2))
 
 end Poisson

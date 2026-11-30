@@ -368,10 +368,10 @@ lemma jacobiTheta₂_two_mul_smul (hγ : γ ∈ Gamma0 4) : jacobiTheta₂ (ξ /
       exact mul_pos two_pos (γ • z).im_pos
     have hsm : Continuous fun z : ℍ ↦ ((γ • z : ℍ) : ℂ) := by
       simp only [coe_smul_eq_div γ]
-      exact Continuous.div (by fun_prop) (by fun_prop) fun z ↦ denomZ_ne_zero γ z
+      exact Continuous.div₀ (by fun_prop) (by fun_prop) fun z ↦ denomZ_ne_zero γ z
     have hpair : ContinuousAt (fun z : ℍ ↦ (ξ / denom γ z, 2 * ((γ • z : ℍ) : ℂ))) z := by
       refine ContinuousAt.prodMk ?_ (continuous_const.mul hsm).continuousAt
-      refine continuousAt_const.div ?_ (denom_ne_zero γ z)
+      refine continuousAt_const.div₀ ?_ (denom_ne_zero γ z)
       simp only [hd]
       fun_prop
     exact ContinuousAt.comp (f := fun z : ℍ ↦ (ξ / denom γ z, 2 * ((γ • z : ℍ) : ℂ)))
@@ -386,7 +386,7 @@ lemma jacobiTheta₂_two_mul_smul (hγ : γ ∈ Gamma0 4) : jacobiTheta₂ (ξ /
       exact mul_pos two_pos z.im_pos
     have h1 :
         ContinuousAt (fun z : ℍ ↦ cexp (2 * π * I * (γ 1 0 : ℂ) * ξ ^ 2 / (4 * denom γ z))) z := by
-      refine Complex.continuous_exp.continuousAt.comp (continuousAt_const.div ?_ ?_)
+      refine Complex.continuous_exp.continuousAt.comp (continuousAt_const.div₀ ?_ ?_)
       · simp only [hd]
         fun_prop
       · exact mul_ne_zero (by norm_num) (denom_ne_zero γ z)

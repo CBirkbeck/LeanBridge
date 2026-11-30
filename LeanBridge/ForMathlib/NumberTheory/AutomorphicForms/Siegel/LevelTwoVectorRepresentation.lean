@@ -64,6 +64,7 @@ lemma dual_tprod_mulVec (M : Matrix (Fin 2) (Fin 2) ℂ) (m : Fin j → Fin 2 �
   rw [funext fun i ↦ pi_eq_sum_univ' (M *ᵥ m i), MultilinearMap.map_sum, map_sum]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   rw [MultilinearMap.map_smul_univ, map_smul, smul_eq_mul]
+  simp only [RingHom.id_apply]
 
 lemma differentiable_symmetricPower_map :
     Differentiable ℂ fun M : Fin 2 → Fin 2 → ℂ ↦ φ (SymmetricPower.map (mulVecLin (of M)) v) := by

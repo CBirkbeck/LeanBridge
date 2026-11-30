@@ -95,7 +95,7 @@ lemma liftExp_gspSmul_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x�
   have h10 : Z.val 1 0 = Z.val 0 1 := Z.val_one_zero
   rw [liftExp, borelExp, ← Complex.exp_add, gspSmul_val_of_eq_borelNF Z h hd₀ hd₁]
   congr 1
-  simp [gspNum, h, borelNF, mul_apply, h10]
+  simp [gspNum, h, borelNF, Matrix.mul_apply, h10]
   field_simp
   ring1
 
@@ -116,7 +116,7 @@ lemma heckeMonoidSlash_apply_of_eq_borelNF {x : Δ}
   have hβ : ((submonoidToGSpPlus x : gspPlus (Fin 2)) : M₄) = borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁ :=
     h
   simp only [heckeMonoidSlash, LinearMap.coe_mk, AddHom.coe_mk, gspSlash, slashExponent_detPowerRep,
-    multiplier_of_eq_borelNF hβ hd₀ hd₁, TauCeti.detPowerRep_apply, map_inv,
+    multiplier_of_eq_borelNF hβ hd₀ hd₁, ↓TauCeti.detPowerRep_apply, map_inv,
     Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val, GeneralLinearGroup.val_det_apply,
     coe_gspDenomGL, gspDenom_of_eq_borelNF Z hβ, det_fin_two_of, smul_eq_mul]
   rw [zero_mul, sub_zero, inv_zpow', Rat.cast_mul, mul_assoc]

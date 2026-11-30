@@ -170,7 +170,7 @@ example :
 /-! ## Sturm-bound certified named lemmas
 
 We package the three Sturm-bound certificates as named lemmas, then use them with
-`ModularForm.eq_of_sturm_bound` to prove the uniqueness theorem below. -/
+`ModularForm.eq_of_sturm_bound_levelOne` to prove the uniqueness theorem below. -/
 
 lemma lmfdb_1_24_a_a_qExpansion_coeff_zero :
     (PowerSeries.coeff (R := ℂ) 0) (qExpansion 1 (lmfdb_1_24_a_a : ℍ → ℂ)) = 0 := by
@@ -202,13 +202,13 @@ lemma lmfdb_1_24_a_a_qExpansion_coeff_two :
 /-- **Uniqueness theorem**. Any level-1 weight-24 modular form `f` whose first three
 q-coefficients are `[0, 1, α_24]` (the Sturm-bound-many published values for `1.24.a.a`)
 is equal to our explicit construction `lmfdb_1_24_a_a`. Proven via
-`ModularForm.eq_of_sturm_bound` (Sturm bound for level-1 modular forms). -/
+`ModularForm.eq_of_sturm_bound_levelOne` (Sturm bound for level-1 modular forms). -/
 theorem identifies_lmfdb_1_24_a_a (f : ModularForm 𝒮ℒ 24)
     (h_0 : (PowerSeries.coeff (R := ℂ) 0) (qExpansion 1 (f : ℍ → ℂ)) = 0)
     (h_1 : (PowerSeries.coeff (R := ℂ) 1) (qExpansion 1 (f : ℍ → ℂ)) = 1)
     (h_2 : (PowerSeries.coeff (R := ℂ) 2) (qExpansion 1 (f : ℍ → ℂ)) = α_24) :
     f = lmfdb_1_24_a_a := by
-  apply ModularForm.eq_of_sturm_bound
+  apply ModularForm.eq_of_sturm_bound_levelOne
   intro i hi
   -- 12 * i ≤ 24 means i ∈ {0, 1, 2}
   have : i ≤ 2 := by omega

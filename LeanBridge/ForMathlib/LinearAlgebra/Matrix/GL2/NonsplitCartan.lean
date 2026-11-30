@@ -190,7 +190,7 @@ lemma natCard_labelCn : Nat.card (labelCn p) = p ^ 2 - 1 := by
 lemma index_labelCn : (labelCn p).index = p * (p - 1) := by
   have h₂ : 2 ≤ p := (Fact.out : p.Prime).two_le
   have hcard : Nat.card (labelCn p) * (labelCn p).index = (p ^ 2 - 1) * (p * (p - 1)) := by
-    rw [Subgroup.card_mul_index, natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card]
+    rw [Subgroup.card_mul_index, natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod]
   rw [natCard_labelCn] at hcard
   exact Nat.eq_of_mul_eq_mul_left (Nat.sub_pos_of_lt (Nat.one_lt_pow two_ne_zero h₂)) hcard
 
@@ -207,7 +207,7 @@ lemma labelCn_two_eq_of_index_eq_two {H : Subgroup (GL (Fin 2) (ZMod 2))} (hH : 
       rw [← pow_mul, pow_succ, h₃, one_mul]
     exact h₄ ▸ Subgroup.sq_mem_of_index_two hH _
   have hcard : Nat.card H * H.index = Nat.card (GL (Fin 2) (ZMod 2)) := Subgroup.card_mul_index H
-  rw [hH, natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card] at hcard
+  rw [hH, natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod] at hcard
   refine (Subgroup.eq_of_le_of_card_ge hle ?_).symm
   rw [natCard_labelCn]
   omega

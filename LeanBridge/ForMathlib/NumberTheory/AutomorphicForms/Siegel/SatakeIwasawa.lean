@@ -84,7 +84,7 @@ private lemma pairEmbed_apply_other (hcj : c ≠ j) (hci : c ≠ i) (a : Fin n) 
     · subst hai
       simp [pairEmbed, pairEquiv_symm_right, pairEquiv_symm_other hji hcj hci, Ne.symm hci]
     · simp [pairEmbed, pairEquiv_symm_other hji haj hai, pairEquiv_symm_other hji hcj hci,
-        one_apply]
+        Matrix.one_apply]
 
 private lemma pairEmbed_apply_pairEquiv (a : Fin n) (x : Fin 2 ⊕ {c : Fin n // c ≠ j ∧ c ≠ i}) :
     (pairEmbed hji M : Matrix (Fin n) (Fin n) ℤ) a (pairEquiv hji x) =
@@ -102,7 +102,7 @@ private lemma sum_pairEmbed_other (hcj : c ≠ j) (hci : c ≠ i) :
     ∑ m, ((pairEmbed hji M : Matrix (Fin n) (Fin n) ℤ) c m : ℚ) * b m = b c := by
   rw [← (pairEquiv hji).sum_comp, Fintype.sum_sum_type, Fin.sum_univ_two]
   simp only [pairEmbed_apply_pairEquiv, pairEquiv_symm_other hji hcj hci]
-  simp [pairEquiv, one_apply]
+  simp [pairEquiv, Matrix.one_apply]
 
 end Pair
 
@@ -112,8 +112,8 @@ private lemma sum_mul_SL_apply (P : SL(n, ℤ)) (c : Fin n) :
     ∑ m, (((P * U : SL(n, ℤ)) : Matrix (Fin n) (Fin n) ℤ) c m : ℚ) * a m =
       ∑ l, ((P : Matrix (Fin n) (Fin n) ℤ) c l : ℚ) *
         ∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) l m : ℚ) * a m := by
-  simp only [SpecialLinearGroup.coe_mul, mul_apply, Int.cast_sum, Int.cast_mul, Finset.sum_mul,
-    Finset.mul_sum, mul_assoc]
+  simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Int.cast_sum, Int.cast_mul,
+    Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
 private lemma exists_SL_fix_mulVec_eq_zero (j : Fin n) : ∃ U : SL(n, ℤ),
@@ -127,7 +127,8 @@ private lemma exists_SL_fix_mulVec_eq_zero (j : Fin n) : ∃ U : SL(n, ℤ),
     exact ⟨U, hU, fun c hc ↦ hUa c hc c.2⟩
   intro t
   induction t with
-  | zero => exact ⟨1, fun k _ c ↦ by simp [one_apply], fun c _ hc ↦ absurd hc (Nat.not_lt_zero _)⟩
+  | zero =>
+    exact ⟨1, fun k _ c ↦ by simp [Matrix.one_apply], fun c _ hc ↦ absurd hc (Nat.not_lt_zero _)⟩
   | succ t ih =>
     rcases ih with ⟨U, hU, hUa⟩
     by_cases ht : ∃ h : t < n, j < ⟨t, h⟩
@@ -136,7 +137,7 @@ private lemma exists_SL_fix_mulVec_eq_zero (j : Fin n) : ∃ U : SL(n, ℤ),
       rcases SymplecticGroup.exists_SL2Z (∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) j m : ℚ) * a m)
         (∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) ⟨t, htn⟩ m : ℚ) * a m) with ⟨M, hM⟩
       refine ⟨pairEmbed hji M * U, fun k hk c ↦ ?_, fun c hjc hct ↦ ?_⟩
-      · rw [SpecialLinearGroup.coe_mul, mul_apply, Finset.sum_eq_single k, hU k hk k,
+      · rw [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Finset.sum_eq_single k, hU k hk k,
           ite_eq_left rfl, mul_one, pairEmbed_apply_other hji M hk.ne (hk.trans hjt).ne]
         · intro m _ hmk
           rw [hU k hk m, ite_eq_right hmk, mul_zero]
@@ -195,25 +196,25 @@ private lemma diagSL_mul_apply_inl (c : Fin n) :
     ((diagSL N).map (Int.castRingHom ℚ) * y) (.inl c) s =
       ((N c : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℚ) * y (.inl c) s +
         ((N c : Matrix (Fin 2) (Fin 2) ℤ) 0 1 : ℚ) * y (.inr c) s := by
-  simp [diagSL, mul_apply, diagonal_apply]
+  simp [diagSL, Matrix.mul_apply, diagonal_apply]
 
 private lemma diagSL_mul_apply_inr (c : Fin n) :
     ((diagSL N).map (Int.castRingHom ℚ) * y) (.inr c) s =
       ((N c : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℚ) * y (.inl c) s +
         ((N c : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℚ) * y (.inr c) s := by
-  simp [diagSL, mul_apply, diagonal_apply]
+  simp [diagSL, Matrix.mul_apply, diagonal_apply]
 
 private lemma rotSL_mul_apply_inl (c : Fin n) : ((rotSL U).map (Int.castRingHom ℚ) * y) (.inl c) s =
     ∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) c m : ℚ) * y (.inl m) s := by
-  simp [rotSL, mul_apply]
+  simp [rotSL, Matrix.mul_apply]
 
 private lemma rotSL_mul_apply_inr (c : Fin n) : ((rotSL U).map (Int.castRingHom ℚ) * y) (.inr c) s =
     ∑ m, ((U⁻¹ : SL(n, ℤ)) m c : ℚ) * y (.inr m) s := by
-  simp [rotSL, mul_apply]
+  simp [rotSL, Matrix.mul_apply]
 
 private lemma transpose_mul_J_mul_apply (q : Fin n ⊕ Fin n) : (yᵀ * J (Fin n) ℚ * y) q s =
     ∑ c, (y (.inr c) q * y (.inl c) s - y (.inl c) q * y (.inr c) s) := by
-  simp [J, mul_apply, one_apply]
+  simp [J, Matrix.mul_apply, Matrix.one_apply]
   exact (sub_eq_add_neg _ _).symm
 
 /-- The columns `e_k`, `k < j`, of the left half of `y` are those of an element of the Borel
@@ -255,7 +256,7 @@ private lemma diag_ne_zero_of_isBorelPrefix (hy : yᵀ * J (Fin n) ℚ * y = r �
   have hJ (a c : Fin n) :
       (yᵀ * J (Fin n) ℚ * y) (.inl a) (.inr c) = -(r * if a = c then 1 else 0) := by
     rw [hy]
-    simp [J, one_apply]
+    simp [J, Matrix.one_apply]
   suffices h : ∀ k : ℕ, ∀ hkn : k < n, k < j → y (.inl ⟨k, hkn⟩) (.inl ⟨k, hkn⟩) ≠ 0 from
     fun k hk ↦ h k k.2 hk
   intro k

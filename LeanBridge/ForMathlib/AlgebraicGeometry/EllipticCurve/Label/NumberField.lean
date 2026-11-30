@@ -52,7 +52,7 @@ open IsDedekindDomain IsLocalRing NumberField
 
 namespace WeierstrassCurve
 
-variable (O : Type*) [CommRing O] [IsDedekindDomain O] [Infinite O]
+variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   [∀ v : HeightOneSpectrum O, PerfectField (ResidueField (Localization.AtPrime v.asIdeal))]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K] (W : WeierstrassCurve K) [W.IsElliptic]
 
@@ -68,7 +68,7 @@ noncomputable def conductorNorm : ℕ :=
 lemma conductorNorm_smul (C : VariableChange K) : (C • W).conductorNorm O = W.conductorNorm O := by
   rw [conductorNorm, conductorNorm, algorithmicConductor_smul]
 
-variable [Module.Free ℤ O] [Module.Finite ℤ O] in
+variable [Ring.HasFiniteQuotients O] in
 lemma conductorNorm_pos : 0 < W.conductorNorm O :=
   Nat.pos_of_ne_zero <| Ideal.absNorm_eq_zero_iff.not.mpr <| algorithmicConductor_ne_bot O W
 

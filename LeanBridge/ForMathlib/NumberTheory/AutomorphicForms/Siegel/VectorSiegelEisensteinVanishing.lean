@@ -48,7 +48,7 @@ private lemma dehomLinear_apply (u : Fin 2 → ℂ) : dehomLinear u = C (u 0) + 
 variable (j : ℕ)
 
 /-- The multilinear map `(u₁, …, u_j) ↦ ∏ᵢ (uᵢ₀ + uᵢ₁ X)`. -/
-private noncomputable def dehomMultilinear : MultilinearMap ℂ (fun _ : Fin j ↦ Fin 2 → ℂ) ℂ[X] :=
+private noncomputable def dehomMultilinear : (Fin j → Fin 2 → ℂ) →ₘₗ[ℂ] ℂ[X] :=
   (MultilinearMap.mkPiAlgebra ℂ (Fin j) ℂ[X]).compLinearMap fun _ ↦ dehomLinear
 
 private lemma dehomMultilinear_apply (m : Fin j → Fin 2 → ℂ) :
@@ -115,9 +115,9 @@ lemma symDehomogenize_injective : Function.Injective (symDehomogenize j) := by
     rw [Finsupp.linearCombination_apply, Finsupp.sum, map_sum]
     refine Finset.sum_congr rfl fun t _ ↦ ?_
     rw [map_smul, symDehomogenize_basis, smul_eq_C_mul]
-  have hc : coeff (∑ t ∈ (b.repr v).support, C (b.repr v t) * X ^ (t : Multiset (Fin 2)).count 1)
-      ((s : Multiset (Fin 2)).count 1) = coeff 0 ((s : Multiset (Fin 2)).count 1) :=
-    congrArg (fun p ↦ coeff p ((s : Multiset (Fin 2)).count 1)) (h.symm.trans hv)
+  have hc : (∑ t ∈ (b.repr v).support, C (b.repr v t) * X ^ (t : Multiset (Fin 2)).count 1).coeff
+      ((s : Multiset (Fin 2)).count 1) = (0 : ℂ[X]).coeff ((s : Multiset (Fin 2)).count 1) :=
+    congrArg (·.coeff ((s : Multiset (Fin 2)).count 1)) (h.symm.trans hv)
   simp only [finsetSum_coeff, coeff_C_mul] at hc
   rw [Finset.sum_eq_single s] at hc
   · simpa using hc
@@ -226,8 +226,8 @@ lemma eq_zero_of_isGLIntInvariant (hj : j ≠ 0) (hv : IsGLIntInvariant (rhoKJ k
     simp [symDehomogenize_tprod]
   rw [map_smul, map_smul, h₀, h₁] at h₂
   have h₃ : c = 0 := by
-    have e₂ : coeff (c • X ^ j : ℂ[X]) j = coeff (c • (1 : ℂ[X])) j :=
-      congrArg (fun p ↦ coeff p j) h₂
+    have e₂ : (c • X ^ j : ℂ[X]).coeff j = (c • (1 : ℂ[X])).coeff j :=
+      congrArg (·.coeff j) h₂
     simpa [coeff_one, hj] using e₂
   rw [hv₀, h₃, zero_smul]
 

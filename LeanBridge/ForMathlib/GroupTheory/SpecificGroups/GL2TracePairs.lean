@@ -35,12 +35,12 @@ variable {F : Type*} [Field F] {A A' B B' X Y : Matrix (Fin 2) (Fin 2) F}
 
 variable (X Y) in
 lemma det_add_fin_two : (X + Y).det = X.det + Y.det + X.trace * Y.trace - (X * Y).trace := by
-  simp only [det_fin_two, trace_fin_two, add_apply, mul_apply, Fin.sum_univ_two]
+  simp only [det_fin_two, trace_fin_two, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two]
   ring1
 
 variable (X) in
 lemma det_smul_one_sub (ν : F) : (ν • 1 - X).det = ν * ν - ν * X.trace + X.det := by
-  simp only [det_fin_two, trace_fin_two, sub_apply, smul_apply, one_apply_eq,
+  simp only [det_fin_two, trace_fin_two, Matrix.sub_apply, Matrix.smul_apply, one_apply_eq,
     one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)]
   ring1
 
@@ -52,7 +52,7 @@ lemma mul_add_mul_eq_of_trace_eq_zero (hX : X.trace = 0) (hY : Y.trace = 0) :
   have hY' : Y 1 1 = -Y 0 0 := by
     linear_combination hY
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [mul_apply, trace_fin_two, hX', hY'] <;> ring1
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, trace_fin_two, hX', hY'] <;> ring1
 
 lemma exists_mul_eq_companion (h2 : (2 : F) ≠ 0) (hA : A.trace = 0) (hdet : A.det ≠ 0) :
     ∃ Q : GL (Fin 2) F, A * Q.val = Q.val * companionFinTwo 0 A.det := by
@@ -183,7 +183,7 @@ lemma exists_mul_eq_mul_of_trace_eq_of_same_left (h2 : (2 : F) ≠ 0) (hA : A.tr
       have ht : t = 0 := by
         have h₃ : (-((t * t * A.det) • (1 : Matrix (Fin 2) (Fin 2) F))) 0 0 = 0 :=
           congrFun (congrFun hgg 0) 0
-        simp only [neg_apply, smul_apply, one_apply_eq, smul_eq_mul, mul_one,
+        simp only [Matrix.neg_apply, Matrix.smul_apply, one_apply_eq, smul_eq_mul, mul_one,
           neg_eq_zero] at h₃
         rcases mul_eq_zero.mp h₃ with h₄ | h₄
         · exact mul_self_eq_zero.mp h₄

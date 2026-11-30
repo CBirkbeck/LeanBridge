@@ -178,7 +178,8 @@ lemma one_div_sub_one_div_eq_tameDegree : 1 / (g 1) - 1 / (g 0) = ((tameDegree K
       ringChar 𝓀[K] ^ (ramificationIndex K L).factorization (ringChar 𝓀[K]) * tameDegree K L := by
     exact_mod_cast (Nat.ordProj_mul_ordCompl_eq_self _ _).symm
   rw [card_wildArtinSlopesOfIsGalois, Nat.cast_one, Nat.cast_zero,
-    natCard_lowerRamificationGroup_one, natCard_lowerRamificationGroup_zero, he]
+    natCard_lowerRamificationGroup_one, wildRamificationExponent_def,
+    natCard_lowerRamificationGroup_zero, he]
   push_cast
   field_simp
 

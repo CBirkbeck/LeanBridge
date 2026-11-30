@@ -254,7 +254,7 @@ lemma ncard_specialisations_unramifiedExtension :
   have hKF : ValuativeExtension K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
     finiteIntermediateField_valuativeExtension K _ _
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) I.f) :=
-    isUnramified_unramifiedExtension I.f_pos.ne'
+    isUnramified_unramifiedExtension
   have hq : C.reps.ncard = Nat.card 𝓀[K] ^ I.f := by
     refine (C.ncard_reps.trans (natCard_residueField K
       (unramifiedExtension K (AlgebraicClosure K) I.f))).trans ?_

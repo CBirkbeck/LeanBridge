@@ -177,9 +177,9 @@ def gamma0Upper : Subgroup (GL (Fin 2) (𝓞 K)) where
   carrier := {γ | (M : 𝓞 K) ∣ γ.val 1 0 ∧ (q : 𝓞 K) ∣ γ.val 0 1}
   mul_mem' {x y} hx hy := by
     refine ⟨?_, ?_⟩
-    · simp only [Units.val_mul, mul_apply, Fin.sum_univ_two]
+    · simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
       exact dvd_add (hx.1.mul_right _) (hy.1.mul_left _)
-    · simp only [Units.val_mul, mul_apply, Fin.sum_univ_two]
+    · simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
       exact dvd_add (hy.2.mul_left _) (hx.2.mul_right _)
   one_mem' := by simp
   inv_mem' {x} hx := by
@@ -305,7 +305,8 @@ lemma heckeUpper_mul_map_eq_of_mem (hδ : δ ∈ gamma0Upper M q) :
     exact mul_dvd_mul_left _ hδ.1
   · refine Units.ext ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [heckeUpper, mul_apply, hb', coe_bianchiUnit, mul_comm]
+    fin_cases i <;> fin_cases j <;>
+      simp [heckeUpper, Matrix.mul_apply, hb', coe_bianchiUnit, mul_comm]
 
 /-- **`F ∣ (1, 0; 0, q)` is invariant under `Γ₀(M) ∩ Γ⁰(q)`** for `F` invariant under `Γ₀(qM)`:
 `(1, 0; 0, q)` conjugates `Γ₀(M) ∩ Γ⁰(q)` to `Γ₀(qM)`, as
@@ -328,7 +329,7 @@ lemma glSlash_glLower_bianchiLevelRaise (hk : Even k) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeLower, coe_glLower, mul_apply, coe_bianchiUnit, mul_comm]
+    simp [heckeLower, coe_glLower, Matrix.mul_apply, coe_bianchiUnit, mul_comm]
 
 variable (N) in
 lemma ne_bot_span : Ideal.span {(N : 𝓞 K)} ≠ ⊥ := by
@@ -588,7 +589,7 @@ lemma bianchiPeriodAverage_eq (hk : Even k) : bianchiPeriodAverage σ k q F =
     (bianchiUnit q).ne_zero).symm
   ext i l
   fin_cases i <;> fin_cases l <;>
-    simp [heckeUpper, heckeLower, coe_glUpper, mul_apply, mul_div_cancel₀]
+    simp [heckeUpper, heckeLower, coe_glUpper, Matrix.mul_apply, mul_div_cancel₀]
 
 lemma bianchiLevelTrace_eq_self
     (hF : IsBianchiSlashInvariant σ (Ideal.span {(M : 𝓞 K)}).gamma0GL k F) :
@@ -754,7 +755,8 @@ lemma bianchiLevelRaise_mem_bianchiCuspForms (hK : finrank ℚ K = 2) (hk : Even
       GeneralLinearGroup.map (algebraMap (𝓞 K) K) γ' * heckeLower (bianchiUnit d) := by
     refine Units.ext ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [heckeLower, γ', mul_apply, hc, coe_bianchiUnit, mul_comm]
+    fin_cases i <;> fin_cases j <;>
+      simp [heckeLower, γ', Matrix.mul_apply, hc, coe_bianchiUnit, mul_comm]
     ring1
   rw [bianchiLevelRaise, glSlash, ← bianchiGLSlash_mul hk, hmat, bianchiGLSlash_mul hk]
   exact congrArg _ (h₂.glSlash_eq hγ')

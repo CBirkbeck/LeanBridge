@@ -64,7 +64,7 @@ def checkerboardThreeRoot (i : Fin 3) : Fin 3 → ℚ :=
 
 lemma checkerboardThreeRoot_mem_checkerboardCarrier (i : Fin 3) :
     checkerboardThreeRoot i ∈ checkerboardCarrier 3 :=
-  mem_checkerboardCarrier_of (checkerboardThreeRootInt i) (fun _ ↦ rfl) <| by
+  mem_checkerboardCarrier_of_even_sum (checkerboardThreeRootInt i) (fun _ ↦ rfl) <| by
     fin_cases i <;> decide
 
 lemma linearIndependent_checkerboardThreeRoot : LinearIndependent ℤ checkerboardThreeRoot := by

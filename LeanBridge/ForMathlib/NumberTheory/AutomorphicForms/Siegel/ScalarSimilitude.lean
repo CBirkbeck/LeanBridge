@@ -83,7 +83,7 @@ lemma heckeMonoidSlash_scalarGSp (F : SiegelUpperHalfSpace (Fin 2) → ℂ) :
   ext τ
   simp only [heckeMonoidSlash, LinearMap.coe_mk, AddHom.coe_mk, gspSlash, slashExponent_detPowerRep,
     multiplier_scalarGSp, Rat.cast_pow, Rat.cast_natCast, gspSmul_scalarGSp,
-    TauCeti.detPowerRep_apply, map_inv, Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val,
+    ↓TauCeti.detPowerRep_apply, map_inv, Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val,
     GeneralLinearGroup.val_det_apply, coe_gspDenomGL, gspDenom_scalarGSp, det_smul,
     Fintype.card_fin, det_one, mul_one, smul_eq_mul]
   rw [inv_zpow', ← mul_assoc, ← zpow_add₀ hs]

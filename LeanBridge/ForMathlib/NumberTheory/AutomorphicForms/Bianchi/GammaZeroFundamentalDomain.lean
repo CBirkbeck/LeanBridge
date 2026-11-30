@@ -277,8 +277,9 @@ lemma properlyDiscontinuousSMul_of_finite (hΓ : ∀ C : ℝ, {γ : PSL(2, ℂ) 
     rcases QuotientGroup.mk_surjective γ' with ⟨g, rfl⟩
     have hzA : z ∈ A ∪ B := Or.inl hz
     have hzB : g • z ∈ A ∪ B := Or.inr hz'
+    have hgz : (g • z).coords = moebius g z.coords := rfl
     exact ⟨hγ', g, rfl, norm_apply_le_of_moebius g hR (coords_snd_pos z) (hx hzA) (hy' hzA)
-      (hy hzA) (hx hzB) (hy' hzB) (hy hzB)⟩
+      (hy hzA) (hgz ▸ hx hzB) (hgz ▸ hy' hzB) (hgz ▸ hy hzB)⟩
 
 lemma countable_of_finite (hΓ : ∀ C : ℝ, {γ : PSL(2, ℂ) | γ ∈ Γ ∧ ∃ g : SL(2, ℂ),
     (QuotientGroup.mk g : PSL(2, ℂ)) = γ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite) : Countable Γ :=

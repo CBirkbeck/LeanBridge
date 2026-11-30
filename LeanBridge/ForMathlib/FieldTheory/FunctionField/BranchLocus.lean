@@ -66,7 +66,7 @@ lemma two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one (hex : IsIntegr
     (Divisor.tameDifferent_eq_different_iff k F _).mpr fun P ↦ Place.isTame_of_charZero k _ P
   rw [hurwitz_genus_formula_ratFunc hex, ← hT, add_right_inj, eq_comm,
     degree_filter_eq_degree_iff (isFunctionField_iff_functionField.mpr inferInstance)
-      (Divisor.zero_le_tameDifferent k F _)]
+      (Divisor.tameDifferent_nonneg k F _)]
   refine forall_congr' fun P ↦ ?_
   have h₁ : Divisor.tameDifferent k F (IsFunctionField.ratFunc k) P =
       (Place.ramificationIdx (RatFunc k) P : ℤ) - 1 :=

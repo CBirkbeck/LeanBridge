@@ -41,7 +41,7 @@ def spConj (v : Fin g ⊕ Fin g → ℂ) : Fin g ⊕ Fin g → ℂ :=
 
 lemma conjTranspose_J : (J (Fin g) ℂ)ᴴ = -J (Fin g) ℂ := by
   rw [← J_transpose]
-  ext (i | i) (j | j) <;> simp [J, one_apply]
+  ext (i | i) (j | j) <;> simp [J, Matrix.one_apply]
 
 lemma star_spConj_dotProduct (u v : Fin g ⊕ Fin g → ℂ) :
     star (spConj u) ⬝ᵥ v = -(u ⬝ᵥ J (Fin g) ℂ *ᵥ v) := by
@@ -96,12 +96,12 @@ lemma IsSpFrame.isUsp {u : Fin g → Fin g ⊕ Fin g → ℂ} (hu : IsSpFrame u)
     IsUsp (frameMatrix u) := by
   refine ⟨?_, ?_⟩
   · ext (i | i) (j | j)
-    · exact (hu.orthonormal i j).trans (by simp [one_apply])
+    · exact (hu.orthonormal i j).trans (by simp [Matrix.one_apply])
     · exact (hu.orthogonal i j).trans (by simp)
     · exact (hu.star_spConj_dotProduct i j).trans (by simp)
     · refine (star_spConj_dotProduct_spConj (u i) (u j)).trans ?_
       rw [hu.orthonormal]
-      simp [one_apply, eq_comm]
+      simp [Matrix.one_apply, eq_comm]
   · have h₁ (x y : Fin g ⊕ Fin g → ℂ) (c : ℂ) (h : star (spConj x) ⬝ᵥ y = -c) :
         x ⬝ᵥ J (Fin g) ℂ *ᵥ y = c := by
       rw [SatoTateGroup.star_spConj_dotProduct, neg_inj] at h
@@ -119,11 +119,11 @@ lemma IsSpFrame.isUsp {u : Fin g → Fin g ⊕ Fin g → ℂ} (hu : IsSpFrame u)
     · rw [h₂]
       refine h₁ _ _ _ ?_
       rw [Sum.elim_inl, Sum.elim_inr, star_spConj_dotProduct_spConj, hu.orthonormal]
-      simp [J, one_apply, eq_comm]
+      simp [J, Matrix.one_apply, eq_comm]
     · rw [h₂]
       refine h₁ _ _ _ ?_
       rw [Sum.elim_inr, Sum.elim_inl, spConj_spConj, star_neg, neg_dotProduct, hu.orthonormal]
-      simp [J, one_apply]
+      simp [J, Matrix.one_apply]
     · rw [h₂]
       refine h₁ _ _ _ ?_
       rw [Sum.elim_inr, Sum.elim_inr, spConj_spConj, star_neg, neg_dotProduct, hu.orthogonal]

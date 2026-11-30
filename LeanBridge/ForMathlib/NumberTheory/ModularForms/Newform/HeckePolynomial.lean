@@ -64,8 +64,7 @@ noncomputable def oldformOne : CuspForm ((Gamma1 (p * N)).map (mapGL ℝ)) k :=
 
 lemma qExpansion_coeff_oldformOne :
     (qExpansion 1 (f.oldformOne p)).coeff n = (qExpansion 1 f.toCuspForm).coeff n := by
-  rw [oldformOne, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map N)
-    (one_mem_strictPeriods_Gamma1_map _)]
+  rw [oldformOne, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map N)]
   simp
 
 variable [Fact p.Prime]
@@ -82,8 +81,7 @@ noncomputable def pOldSpace : Submodule ℂ (CuspForm ((Gamma1 (p * N)).map (map
 
 lemma qExpansion_coeff_oldformP : (qExpansion 1 (f.oldformP p)).coeff n =
     if p ∣ n then (qExpansion 1 f.toCuspForm).coeff (n / p) else 0 := by
-  rw [oldformP, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map N)
-    (one_mem_strictPeriods_Gamma1_map _)]
+  rw [oldformP, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map N)]
 
 lemma heckeTCuspNat_oldformP : heckeTCuspNat k p (f.oldformP p) = f.oldformOne p := by
   rw [oldformP, oldformOne]

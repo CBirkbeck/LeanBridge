@@ -128,7 +128,7 @@ lemma analyticAt_extend_bianchiSlash
   have hp : 0 < z.coords.2 := coords_snd_pos z
   have heq : extend (bianchiSlash k g F) =ᶠ[𝓝 z.coords] fun q ↦
       symPowMatrix k (automorphyFactor g q)⁻¹ *ᵥ extend F (moebius g q) := by
-    filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hp] with q hq
+    filter_upwards [(continuous_snd.tendsto _).eventually_const_lt hp] with q hq
     exact extend_bianchiSlash_of_pos g hq
   refine .congr ?_ heq.symm
   have hE : AnalyticAt ℝ (fun q ↦ extend F (moebius g q)) z.coords := by
@@ -269,13 +269,13 @@ lemma HasPolynomialGrowthAtCusps.bianchiSlash (hF : HasPolynomialGrowthAtCusps �
     rfl
   have h₁ : ((SpecialLinearGroup.map σ g')⁻¹ * (M * SpecialLinearGroup.map σ g) : SL(2, ℂ)) 1 0 =
       0 := by
-    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, mul_apply, Fin.sum_univ_two,
+    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply, Fin.sum_univ_two,
       adjugate_fin_two, hent, hent]
     simp [h₀₀, h₁₀]
     ring1
   have h₂ : ((SpecialLinearGroup.map σ g')⁻¹ * (M * SpecialLinearGroup.map σ g) : SL(2, ℂ)) 1 1 =
       σ (m : K)⁻¹ * s := by
-    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, mul_apply, Fin.sum_univ_two,
+    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply, Fin.sum_univ_two,
       adjugate_fin_two, hent, hent]
     simp [h₀₀, h₁₀]
     rw [map_sub, map_mul, map_mul] at hs2

@@ -182,8 +182,8 @@ lemma IsAdmissible.exists_mul_mean_eq_of_smallRam_ne (hadm : I.IsAdmissible e₀
     (pow_dvd_pow p (by omega)).mul_left I.ε
   rcases hdvd with ⟨A, rfl⟩
   refine ⟨A, by rw [← hσ, Nat.cast_mul, Nat.cast_pow],
-    fun hA ↦ pow_succ_padicValNat_not_dvd (p := p) hi₀ ?_⟩
-  rw [hvp]
+    fun hA ↦ pow_succ_multiplicity_not_dvd (p := p) hi₀ ?_⟩
+  rw [← Nat.padicValNat_def, hvp]
   exact (Nat.dvd_mod_iff he).mpr <| pow_succ p _ ▸ mul_dvd_mul_left _ hA
 
 lemma IsAdmissible.exists_pow_sub_one_mul_eq (hadm : I.IsAdmissible e₀) (hcd : c + d ≤ I.w)

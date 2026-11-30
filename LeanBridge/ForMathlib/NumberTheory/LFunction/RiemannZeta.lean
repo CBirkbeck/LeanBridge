@@ -19,8 +19,6 @@ the sense of the LMFDB is Mathlib's `RiemannHypothesis`.
 
 ## Main results
 
-* `riemannZeta_eq_zero_iff_of_re_nonpos`: in the half-plane `re s ≤ 0`, the zeros of `ζ` are its
-  trivial zeros `-2 (n + 1)`.
 * `riemannHypothesis_iff_zeta`: Mathlib's `RiemannHypothesis` is the Riemann hypothesis for the
   analytic L-function `AnalyticLFunction.zeta`.
 -/
@@ -109,47 +107,6 @@ lemma one_notMem_zeros_zeta : 1 ∉ zeta.zeros := by
   simp [zeros, h]
 
 end AnalyticLFunction
-
-/-- In the half-plane `re s ≤ 0`, the zeros of the Riemann zeta function are its trivial zeros
-`-2 (n + 1)`. -/
-lemma riemannZeta_eq_zero_iff_of_re_nonpos {s : ℂ} (hre : s.re ≤ 0) :
-    riemannZeta s = 0 ↔ ∃ n : ℕ, s = -2 * (n + 1) := by
-  refine ⟨fun hs ↦ ?_, fun ⟨n, hn⟩ ↦ hn ▸ riemannZeta_neg_two_mul_nat_add_one n⟩
-  have h₀ : s ≠ 0 := by
-    rintro rfl
-    norm_num [riemannZeta_zero] at hs
-  have hre₁ : 1 ≤ (1 - s).re := by
-    rw [sub_re, one_re]
-    linarith
-  have hn (n : ℕ) : 1 - s ≠ -n := by
-    intro hn
-    have h : (1 - s).re = (-n : ℂ).re :=
-      congrArg re hn
-    simp only [neg_re, natCast_re] at h
-    linarith [n.cast_nonneg (α := ℝ)]
-  have hπ : (π : ℂ) ≠ 0 :=
-    ofReal_ne_zero.mpr Real.pi_ne_zero
-  have hcos : cos (π * (1 - s) / 2) = 0 := by
-    simpa [hs, Gamma_ne_zero_of_re_pos (by linarith : 0 < (1 - s).re),
-      riemannZeta_ne_zero_of_one_le_re hre₁] using
-      (riemannZeta_one_sub hn (by simpa using h₀)).symm
-  rcases cos_eq_zero_iff.mp hcos with ⟨k, hk⟩
-  have hsk : s = -2 * k := by
-    linear_combination -(mul_left_cancel₀ hπ (by linear_combination 2 * hk) : 1 - s = 2 * k + 1)
-  have hk₀ : 0 < k := by
-    rcases lt_trichotomy k 0 with hk' | rfl | hk'
-    · have h : s.re = (-2 * k : ℂ).re :=
-        congrArg re hsk
-      simp at h
-      linarith [(Int.cast_lt_zero.mpr hk' : (k : ℝ) < 0)]
-    · simp [hsk] at h₀
-    · exact hk'
-  lift k to ℕ using hk₀.le
-  rcases Nat.exists_eq_succ_of_ne_zero (by exact_mod_cast hk₀.ne' : k ≠ 0) with ⟨n, rfl⟩
-  refine ⟨n, ?_⟩
-  rw [hsk]
-  push_cast
-  ring1
 
 /-- Mathlib's `RiemannHypothesis` is the Riemann hypothesis (LMFDB `lfunction.rh`) for the Riemann
 zeta function as an analytic L-function. -/

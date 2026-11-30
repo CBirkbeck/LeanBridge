@@ -170,7 +170,7 @@ private lemma natCard_parabolicForm_apply_eq [Fintype F] : Nat.card {v // parabo
     ∑ z : F, Nat.card {h // hyperbolicForm F m h = a - z * z} := by
   rw [← Nat.card_sigma]
   exact Nat.card_congr ((Equiv.subtypeEquivRight fun v ↦ by
-    simp only [parabolicForm, prod_apply, sq_apply]
+    simp only [parabolicForm, QuadraticMap.prod_apply, sq_apply]
     exact ⟨fun h ↦ by rw [← h]; ring1, fun h ↦ by rw [h]; ring1⟩).trans
       (Equiv.subtypeProdEquivSigmaSubtype fun (z : F) (h : Fin m → F × F) ↦
         hyperbolicForm F m h = a - z * z))
@@ -263,7 +263,7 @@ private lemma equivalent_anisotropicPlane_of_pair (hV : finrank F V = 2) {e f : 
 private lemma exists_apply_eq_one (hQ : Q.Anisotropic) (hV : finrank F V = 2) : ∃ e, Q e = 1 := by
   rcases (not_anisotropic_iff_exists _).mp (not_anisotropic_of_three_le_finrank
     (Q.prod (-QuadraticMap.sq)) (by simp [hV])) with ⟨⟨v, t⟩, hne, h0⟩
-  simp only [prod_apply, neg_apply, sq_apply] at h0
+  simp only [QuadraticMap.prod_apply, neg_apply, sq_apply] at h0
   have ht : t ≠ 0 := fun ht ↦ hne <| by
     rw [ht, mul_zero, neg_zero, add_zero] at h0
     rw [hQ v h0, ht, Prod.mk_zero_zero]

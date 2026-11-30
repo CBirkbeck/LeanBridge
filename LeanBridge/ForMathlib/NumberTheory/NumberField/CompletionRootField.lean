@@ -78,16 +78,17 @@ variable {K : Type*} [Field K] [NumberField K] {L : Type*} [Field L] [NumberFiel
   (w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal})
 
 lemma semilocalEquiv_baseChange_gen :
-    semilocalEquiv L v (pb.baseChange (v.adicCompletion K)).gen w =
+    v.adicCompletionSemilocalEquiv K (𝓞 L) L (pb.baseChange (v.adicCompletion K)).gen w =
       algebraMap L (w.1.adicCompletion L) pb.gen := by
-  rw [PowerBasis.baseChange_gen, semilocalEquiv_tmul, map_one, one_mul]
+  rw [PowerBasis.baseChange_gen, HeightOneSpectrum.adicCompletionSemilocalEquiv_tmul, map_one,
+    one_mul]
 
 lemma adjoin_algebraMap_eq_top :
     Algebra.adjoin (v.adicCompletion K) {algebraMap L (w.1.adicCompletion L) pb.gen} = ⊤ := by
   let φ : v.adicCompletion K ⊗[K] L →ₐ[v.adicCompletion K] w.1.adicCompletion L :=
-    (Pi.evalAlgHom _ _ w).comp (semilocalEquiv L v).toAlgHom
+    (Pi.evalAlgHom _ _ w).comp (v.adicCompletionSemilocalEquiv K (𝓞 L) L).toAlgHom
   have hφ : Function.Surjective φ :=
-    (Function.surjective_eval w).comp (semilocalEquiv L v).surjective
+    (Function.surjective_eval w).comp (v.adicCompletionSemilocalEquiv K (𝓞 L) L).surjective
   have himage : φ '' {(pb.baseChange (v.adicCompletion K)).gen} =
       {algebraMap L (w.1.adicCompletion L) pb.gen} := by
     rw [Set.image_singleton, ← semilocalEquiv_baseChange_gen]
@@ -134,15 +135,17 @@ lemma exists_eq_minpoly_algebraMap {q : (v.adicCompletion K)[X]} (hq : Irreducib
       minpoly (v.adicCompletion K) (algebraMap L (w.1.adicCompletion L) pb.gen) := by
   by_contra! h
   rcases hdvd with ⟨r, hr⟩
-  have hα : minpoly (v.adicCompletion K) (semilocalEquiv L v (pb.baseChange _).gen) =
+  have hα : minpoly (v.adicCompletion K)
+      (v.adicCompletionSemilocalEquiv K (𝓞 L) L (pb.baseChange _).gen) =
       (minpoly K pb.gen).map (algebraMap K (v.adicCompletion K)) := by
     rw [minpoly.algEquiv_eq, PowerBasis.minpoly_baseChange_gen]
-  have hunit : IsUnit (aeval (semilocalEquiv L v (pb.baseChange _).gen) q) := by
+  have hunit :
+      IsUnit (aeval (v.adicCompletionSemilocalEquiv K (𝓞 L) L (pb.baseChange _).gen) q) := by
     refine Pi.isUnit_iff.2 fun w ↦ isUnit_iff_ne_zero.2 fun h₀ ↦ h w ?_
     rw [aeval_pi_apply₂, semilocalEquiv_baseChange_gen] at h₀
     exact minpoly.eq_of_irreducible_of_monic hq h₀ hqm
-  have hr₀ : aeval (semilocalEquiv L v (pb.baseChange _).gen) r = 0 := by
-    have hf : aeval (semilocalEquiv L v (pb.baseChange _).gen)
+  have hr₀ : aeval (v.adicCompletionSemilocalEquiv K (𝓞 L) L (pb.baseChange _).gen) r = 0 := by
+    have hf : aeval (v.adicCompletionSemilocalEquiv K (𝓞 L) L (pb.baseChange _).gen)
         ((minpoly K pb.gen).map (algebraMap K (v.adicCompletion K))) = 0 :=
       hα ▸ minpoly.aeval _ _
     rwa [hr, map_mul, hunit.mul_right_eq_zero] at hf

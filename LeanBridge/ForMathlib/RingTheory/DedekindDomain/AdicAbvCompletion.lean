@@ -42,7 +42,7 @@ absolute value.
   homeomorphism.
 -/
 
-open FractionalIdeal Metric UniformSpace WithAbs WithZero WithZeroMulInt
+open AbsoluteValue FractionalIdeal Metric UniformSpace WithAbs WithZero WithZeroMulInt
 
 open scoped NNReal nonZeroDivisors
 
@@ -143,14 +143,16 @@ completion `K_𝔓` of `K` for the `𝔓`-adic valuation. It extends the identit
 (`IsDedekindDomain.HeightOneSpectrum.isHomeomorph_adicAbvCompletionRingEquiv`). -/
 noncomputable def adicAbvCompletionRingEquiv :
     (v.adicAbv (K := K) hb).Completion ≃+* v.adicCompletion K :=
-  (Completion.mapRingEquiv (adicAbvRingEquiv K v hb) (continuous_adicAbvRingEquiv K v hb)
-    (continuous_adicAbvRingEquiv_symm K v hb)).trans (adicCompletion.equiv K v).symm
+  (Completion.equiv _).trans <| (Completion.mapRingEquiv (adicAbvRingEquiv K v hb)
+    (continuous_adicAbvRingEquiv K v hb) (continuous_adicAbvRingEquiv_symm K v hb)).trans
+    (adicCompletion.equiv K v).symm
 
 variable {K}
 
 /-- **The completion of `K` for the metric of `adicAbv` is `K_𝔓` over `K`**: the isomorphism of
 completions extends the identity of `K`. -/
-lemma adicAbvCompletionRingEquiv_coe (x : K) : adicAbvCompletionRingEquiv K v hb x = x :=
+lemma adicAbvCompletionRingEquiv_coe (x : K) :
+    adicAbvCompletionRingEquiv K v hb (toAbs (v.adicAbv hb) x) = x :=
   congrArg adicCompletion.ofCompletion <|
     Completion.mapRingHom_coe (continuous_adicAbvRingEquiv K v hb) _
 
@@ -159,7 +161,11 @@ variable (K) in
 isomorphism of completions is a homeomorphism. -/
 lemma isHomeomorph_adicAbvCompletionRingEquiv : IsHomeomorph (adicAbvCompletionRingEquiv K v hb) :=
   (Homeomorph.mk (adicAbvCompletionRingEquiv K v hb).toEquiv
-    ((adicCompletion.continuous_ofCompletion K v).comp Completion.continuous_map)
-    (Completion.continuous_map.comp (adicCompletion.continuous_toCompletion K v))).isHomeomorph
+    ((adicCompletion.continuous_ofCompletion K v).comp <|
+      Completion.uniformContinuous_map.continuous.comp
+        (Completion.continuous_toCompletion (v.adicAbv hb)))
+    ((Completion.continuous_ofCompletion (v.adicAbv hb)).comp <|
+      Completion.uniformContinuous_map.continuous.comp
+        (adicCompletion.continuous_toCompletion K v))).isHomeomorph
 
 end IsDedekindDomain.HeightOneSpectrum

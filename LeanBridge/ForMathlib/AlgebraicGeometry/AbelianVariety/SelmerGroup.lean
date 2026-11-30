@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 import TauCeti.FieldTheory.GaloisCohomology.EmbeddingIndependence
-import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure
+import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisCoefficients
 
 /-!
@@ -151,7 +151,8 @@ noncomputable def numberFieldSelmerGroup :
     AddSubgroup (H1 (AbsoluteGaloisGroup K) (A.TorsionCoeff K m)) :=
   A.selmerGroup (F := fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K) m
     (fun _ ↦ IsSepClosed.lift) ⊓
-    A.selmerGroup (F := fun v : InfinitePlace K ↦ v.Completion) m fun _ ↦ IsSepClosed.lift
+    @selmerGroup _ _ A m _ (fun v : InfinitePlace K ↦ v.Completion) (fun _ ↦ inferInstance)
+      (fun _ ↦ inferInstance) fun _ ↦ IsSepClosed.lift
 
 /-- A class of `H¹(G_K, A[m])` lies in `Sel_m(A / K)` exactly when its restrictions to the
 completions of `K` at all its finite and infinite places lie in the images of the local Kummer
@@ -161,8 +162,15 @@ lemma mem_numberFieldSelmerGroup_iff (ρ : ∀ v : HeightOneSpectrum (𝓞 K), S
     SeparableClosure v.Completion) : c ∈ A.numberFieldSelmerGroup m ↔
     (∀ v, A.torsionRes m (ρ v) c ∈ A.kummerCondition (v.adicCompletion K) m) ∧
     ∀ v, A.torsionRes m (ρ' v) c ∈ A.kummerCondition v.Completion m := by
+  -- At the infinite places the instances of the completions are given pointwise, as in
+  -- `numberFieldSelmerGroup` and in the statement: synthesised for the whole family, they reach
+  -- `CommSemiring K` through `CommRing` instead of `Semifield`, and comparing the two paths
+  -- unfolds the completions.
   rw [numberFieldSelmerGroup, AddSubgroup.mem_inf, A.selmerGroup_eq_selmerGroup m _ ρ,
-    A.selmerGroup_eq_selmerGroup m _ ρ', mem_selmerGroup_iff, mem_selmerGroup_iff]
+    @selmerGroup_eq_selmerGroup _ _ A m _ (fun v : InfinitePlace K ↦ v.Completion)
+      (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) _ ρ', mem_selmerGroup_iff,
+    @mem_selmerGroup_iff _ _ A m _ (fun v : InfinitePlace K ↦ v.Completion)
+      (fun _ ↦ inferInstance) (fun _ ↦ inferInstance)]
 
 noncomputable instance : Module (ZMod 2) (A.numberFieldSelmerGroup 2) :=
   AddCommGroup.zmodModule fun c ↦ Subtype.ext <| A.nsmul_eq_zero_of_torsionCoeff 2 c.1

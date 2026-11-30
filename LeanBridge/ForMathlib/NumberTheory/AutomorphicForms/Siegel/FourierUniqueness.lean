@@ -70,11 +70,11 @@ private noncomputable def torusPoint (x : l × l → ℝ) : SiegelUpperHalfSpace
   val := of (fun i j ↦ ((N * (x (i, j) + x (j, i)) : ℝ) : ℂ)) + I • 1
   transpose_val := by
     ext i j
-    simp [one_apply, eq_comm, add_comm]
+    simp [Matrix.one_apply, eq_comm, add_comm]
   posDef_im := by
     convert PosDef.one (n := l) (R := ℝ)
     ext i j
-    simp [one_apply, apply_ite]
+    simp [Matrix.one_apply, apply_ite]
 
 private lemma exp_trace_torusPoint (x : l × l → ℝ) {n : Matrix l l ℚ} (hn : nᵀ = n)
     {k : l × l → ℤ} (hk : ∀ p, (k p : ℚ) = 2 * N * n p.1 p.2) :
@@ -85,7 +85,7 @@ private lemma exp_trace_torusPoint (x : l × l → ℝ) {n : Matrix l l ℚ} (hn
   simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply, ← Complex.exp_sum,
     ← Complex.exp_add]
   congr 1
-  simp [torusPoint, trace, mul_apply, hk', Fintype.sum_prod_type, mul_add, Finset.mul_sum,
+  simp [torusPoint, trace, Matrix.mul_apply, hk', Fintype.sum_prod_type, mul_add, Finset.mul_sum,
     Finset.sum_add_distrib]
   have h1 : ∑ a, ∑ b, 2 * π * I * ((n a b : ℂ) * (N * x (b, a))) =
       ∑ a, ∑ b, 2 * π * I * ((n a b : ℂ) * (N * x (a, b))) := by

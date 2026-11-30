@@ -88,9 +88,9 @@ lemma inv_apply_one_zero_mem (hg : g ∈ gl 𝔟) (hc : g.val 1 0 ∈ 𝔑 • (
     MulOpposite.unop_op] at h₂
   have h : (g⁻¹).val * g.val = 1 := g.inv_mul
   have e₀ : (g⁻¹).val 0 0 * g.val 0 0 + (g⁻¹).val 0 1 * g.val 1 0 = 1 := by
-    simpa [mul_apply] using congrFun (congrFun h 0) 0
+    simpa [Matrix.mul_apply] using congrFun (congrFun h 0) 0
   have e₁ : (g⁻¹).val 1 0 * g.val 0 0 + (g⁻¹).val 1 1 * g.val 1 0 = 0 := by
-    simpa [mul_apply] using congrFun (congrFun h 1) 0
+    simpa [Matrix.mul_apply] using congrFun (congrFun h 1) 0
   have e : (g⁻¹).val 1 0 = -((g⁻¹).val 0 0 * ((g⁻¹).val 1 1 * g.val 1 0)) +
       (g⁻¹).val 0 1 * (g⁻¹).val 1 0 * g.val 1 0 := by
     linear_combination (-(g⁻¹).val 1 0) * e₀ + (g⁻¹).val 0 0 * e₁

@@ -347,7 +347,7 @@ lemma fixingSubgroup_unramifiedExtension :
   have hKfL : unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L) ≤ L :=
     unramifiedExtension_inertiaDegree_le L
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L)) :=
-    isUnramified_unramifiedExtension inertiaDegree_pos.ne'
+    isUnramified_unramifiedExtension
   have hG : lowerRamificationGroup K (Algebra.galoisClosure K L) 0 ≤
       fixingSubgroup (Algebra.galoisClosure K L ≃ₐ[K] Algebra.galoisClosure K L)
         (((↑) : Algebra.galoisClosure K L → AlgebraicClosure K) ⁻¹'
@@ -451,7 +451,7 @@ lemma relfinrank_mul_intermediateMean (hL' : L' ≤ L) :
       Algebra.IsSeparable (unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L)) L' :=
     Algebra.isSeparable_tower_top_of_isSeparable K _ L'
   have hur : IsUnramified K (unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L)) :=
-    isUnramified_unramifiedExtension inertiaDegree_pos.ne'
+    isUnramified_unramifiedExtension
   have hm : intermediateMean h =
       extensionMean (unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L)) L' :=
     rfl

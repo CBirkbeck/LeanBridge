@@ -120,14 +120,14 @@ lemma commutator_series_le (k : Fin s.length) : ⁅s.series k, s.series k⁆ ≤
     Normal.quotient_commutative_iff_commutator_le.mp (s.isCyclic_quotient k).isMulCommutative
   rwa [subgroupOf, ← map_le_iff_le_comap, map_subtype_commutator] at hle
 
-lemma derivedSeries_le_series (i : ℕ) : derivedSeries G i ≤ s.series i := by
+lemma derivedSeries_le_series (i : ℕ) : Subgroup.derivedSeries G i ≤ s.series i := by
   induction i with
-  | zero => rw [derivedSeries_zero, s.series_zero]
+  | zero => rw [Subgroup.derivedSeries_zero, s.series_zero]
   | succ i ih =>
     rcases lt_or_ge i s.length with h | h
     · exact (commutator_mono ih ih).trans (s.commutator_series_le ⟨i, h⟩)
     · rw [s.series_of_le (by omega)]
-      exact (derivedSeries_antitone G i.le_succ).trans (ih.trans (s.series_of_le h).le)
+      exact (Subgroup.derivedSeries_antitone G i.le_succ).trans (ih.trans (s.series_of_le h).le)
 
 end PolycyclicSequence
 
@@ -142,11 +142,11 @@ lemma PolycyclicSequence.rank_lt_length_perm_fin_four (s : PolycyclicSequence (P
     rw [Finset.coe_insert, Finset.coe_singleton]
     exact closure_cycle_adjacent_swap isCycle_finRotate support_finRotate 0
   refine hrank.trans_lt <| not_le.mp fun hs ↦ ?_
-  have h : derivedSeries (Perm (Fin 4)) 2 = ⊥ := le_bot_iff.mp <|
-    (derivedSeries_antitone _ hs).trans <| (s.derivedSeries_le_series _).trans <|
+  have h : Subgroup.derivedSeries (Perm (Fin 4)) 2 = ⊥ := le_bot_iff.mp <|
+    (Subgroup.derivedSeries_antitone _ hs).trans <| (s.derivedSeries_le_series _).trans <|
       (s.series_of_le le_rfl).le
   have hmem : ⁅⁅swap (0 : Fin 4) 1, swap (1 : Fin 4) 2⁆, ⁅swap (1 : Fin 4) 2, swap (2 : Fin 4) 3⁆⁆ ∈
-      derivedSeries (Perm (Fin 4)) 2 :=
+      Subgroup.derivedSeries (Perm (Fin 4)) 2 :=
     commutator_mem_commutator (commutator_mem_commutator (mem_top _) (mem_top _))
       (commutator_mem_commutator (mem_top _) (mem_top _))
   rw [h, mem_bot] at hmem

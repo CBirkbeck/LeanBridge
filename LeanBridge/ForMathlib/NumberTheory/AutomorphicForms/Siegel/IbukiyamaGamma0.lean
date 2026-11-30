@@ -80,7 +80,7 @@ lemma val_embedFirst_upperUnipotent_smul :
   rw [val_smul_of_mem_siegelParabolic Ω (embedFirst_upperUnipotent_mem c)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedFirst, upperUnipotent, Matrix.mul_apply, vecMul]
+    simp [embedFirst, upperUnipotent, Matrix.mul_apply, vecHead]
 
 lemma thetaConstant_embedFirst_upperUnipotent_smul :
     thetaConstant μ ν (map (Int.castRingHom ℝ) (embedFirst (upperUnipotent (2 * k))) • Ω) =
@@ -636,7 +636,7 @@ private lemma thetaConstant_liftChar_smul_sq (hp : p ∈ siegelParabolic (Fin 2)
               (p.1.toBlocks₂₂.map (Int.castRingHom (ZMod 2))) (S.map (Int.castRingHom (ZMod 2)))
                 v).2) Ω ^ 2 := by
   rw [thetaConstant_smul_of_mem_siegelParabolic _ _ Ω hp, mul_pow]
-  congr 1
+  refine congrArg _ ?_
   refine thetaConstant_sq_eq_of_cast_eq Ω (fun i ↦ ?_) fun i ↦ ?_
   · rw [congrFun (intCast_liftChar _) i, charMap, intCast_mulVec_apply _ (intCast_liftChar v.1),
       transpose_map]
@@ -661,7 +661,7 @@ lemma K_smul_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 2) ℤ) :
       (p.1.toBlocks₁₂ * p.1.toBlocks₁₁ᵀ).map (Int.castRingHom (ZMod 2)) := by
     rw [← transpose_map, hS]
   rw [K_eq_prod, K_eq_prod]
-  congr 1
+  refine congrArg (· / (4096 : ℂ)) ?_
   rw [Finset.prod_congr rfl fun v _ ↦ thetaConstant_liftChar_smul_sq Ω v hp,
     Finset.prod_mul_distrib, prod_phase hS, one_mul]
   exact Finset.prod_nbij' _ _ (fun v hv ↦ charMap_mem_sixChars hDA hS' hv)

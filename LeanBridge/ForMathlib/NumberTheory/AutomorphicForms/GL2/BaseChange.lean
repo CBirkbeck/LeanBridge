@@ -135,7 +135,7 @@ lemma isBaseChangeOf_arithmetic_iff (w : ℤ) :
       ((Real.sqrt (Ideal.absNorm (v.under (𝓞 F)).asIdeal) ^ w : ℝ) : ℂ) ^
         v.asIdeal.inertiaDeg (𝓞 F) := by
     rw [absNorm_eq_pow F v, ← Complex.ofReal_pow, Nat.cast_pow, sqrt_pow_eq (by positivity),
-      ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm]
+      ← zpow_natCast, ← zpow_natCast, ← zpow_mul (_ : ℝ), ← zpow_mul (_ : ℝ), mul_comm]
   have hu : 𝔮.comap (algebraMap (𝓞 F) (𝓞 K)) = (v.under (𝓞 F)).asIdeal := rfl
   have hv : 𝔮 = v.asIdeal := rfl
   rw [hu, hv, arithmeticEulerFactorOfIdeal_eq, arithmeticEulerFactorOfIdeal_eq,

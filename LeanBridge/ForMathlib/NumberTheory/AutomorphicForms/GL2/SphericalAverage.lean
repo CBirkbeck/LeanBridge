@@ -121,7 +121,7 @@ lemma haarMean_comp_homeomorph (τ : C ≃ₜ C) (hτ : ∀ a b, τ (a * b) = τ
     { toIsMulLeftInvariant := hl
       toIsOpenPosMeasure := τ.continuous.isOpenPosMeasure_map τ.surjective }
   have he : (haarProb C).map τ = haarProb C :=
-    eq_haarProb_of_isHaarMeasure_of_isProbabilityMeasure C _
+    Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
   rw [haarMean, ← τ.measurableEmbedding.integral_map, he, haarMean]
 
 variable {U : Subgroup C} {f}
@@ -227,10 +227,9 @@ lemma sphericalAverage_comm (hK : IsOpen (K : Set G)) (hψ : ∀ x, ∀ k ∈ K,
       group
     rw [← hΘ, he, sphericalAverage_mul_mem hψ hb₂, sphericalAverage_mem_mul ha₁]
   simp only [h₁]
-  exact (haarMean_comp_homeomorph (fun k ↦ f (⟨a₂, ha₂⟩ * k * ⟨b₁, hb₁⟩)) τ fun a b ↦
-    Subtype.ext <| by rw [hτ, coe_mul, hσ, coe_mul, hτ, hτ]).trans <|
-      (haarMean_mul_left (fun k ↦ f (k * ⟨b₁, hb₁⟩)) ⟨a₂, ha₂⟩).trans <|
-        haarMean_mul_right f ⟨b₁, hb₁⟩
+  rw [haarMean_comp_homeomorph (fun k ↦ f (⟨a₂, ha₂⟩ * k * ⟨b₁, hb₁⟩)) τ fun a b ↦
+      Subtype.ext <| by rw [hτ, coe_mul, hσ, coe_mul, hτ, hτ],
+    haarMean_mul_left (fun k ↦ f (k * ⟨b₁, hb₁⟩)) ⟨a₂, ha₂⟩, haarMean_mul_right f ⟨b₁, hb₁⟩]
 
 lemma haarMean_inv_mul_eq_zero (hψ : ∀ x, ∀ k ∈ K, ψ (x * k) = ψ x) (ρ : K →* ℂˣ) {t t' : K}
     (ht : ρ t ≠ 1) (hy : (t : G) * y = y * t') :

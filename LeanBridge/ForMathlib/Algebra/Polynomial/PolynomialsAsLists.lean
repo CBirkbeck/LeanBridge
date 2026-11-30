@@ -23,6 +23,8 @@ polynomials -/
 
 open Polynomial BigOperators
 
+open AddMonoidAlgebra (coeff)
+
 universe u
 
 variable {R : Type*}
@@ -37,7 +39,7 @@ def Finsupp.ofList {R : Type*} [DecidableEq R] [Zero R] (xs : List R) : ℕ →�
 
 /-- Sends the list `[a₀, …, aₙ]` to the polynomial `a₀ + … + aₙ * X ^ n`.  -/
 def Polynomial.ofList {R : Type*} [Semiring R] [DecidableEq R] (xs : List R) : R[X] :=
-  ⟨.ofCoeff (Finsupp.ofList xs)⟩
+  .ofCoeff (Finsupp.ofList xs)
 
 @[simp] lemma Polynomial.coeff_ofList {R : Type*} [Semiring R] [DecidableEq R] (xs : List R)
     (n : ℕ) : (ofList xs).coeff n = xs.getD n 0 := by
@@ -533,7 +535,7 @@ lemma ofList_sub {S : Type*} [CommRing S][DecidableEq S] (l₁ l₂ : List S) :
     ofList (l₁ - l₂) = ofList (l₁) - ofList (l₂) := by
     erw [ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul]
     simp
-    rfl
+    exact (sub_eq_add_neg _ _).symm
 
 /-- `ofList` respects powers. -/
 @[simp]
@@ -611,7 +613,7 @@ lemma ofList_comp_toList (p : Polynomial R) :
       intro f hfrg
       simp only [toList, List.ofFn_succ, Fin.val_zero, Fin.val_succ,
         ofList_dropTrailingZeros_eq_ofList, ofList_cons]
-      obtain ⟨q, hq⟩ := (Polynomial.X_dvd_iff (f := Polynomial.erase 0 f)).2 (erase_same _ _)
+      obtain ⟨q, hq⟩ := (Polynomial.X_dvd_iff (f := f.erase 0)).2 (by simp)
       have heq : f = C (coeff f 0) + X * q := by
         rw [← hq]
         exact (Polynomial.monomial_add_erase f 0).symm

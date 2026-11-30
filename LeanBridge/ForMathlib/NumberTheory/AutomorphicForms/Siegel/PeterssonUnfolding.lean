@@ -130,7 +130,7 @@ lemma exists_units_eq_of_mem_ker {γ : symplecticGroup (Fin 2) ℤ}
           (r • 1 : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ) x y :=
       congrFun (congrFun hr x) y
     rw [SymplecticGroup.coe_map_apply] at h₃
-    simpa [one_apply] using h₃
+    simpa [Matrix.one_apply] using h₃
   have h₄ (x y : Fin 2 ⊕ Fin 2) : γ.1 x y = if x = y then γ.1 (.inl 0) (.inl 0) else 0 := by
     have h₅ : ((γ.1 x y : ℤ) : ℝ) = if x = y then r else 0 := h₂ x y
     have h₆ :

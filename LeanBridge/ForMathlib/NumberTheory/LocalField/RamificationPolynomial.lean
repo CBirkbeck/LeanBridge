@@ -122,7 +122,7 @@ lemma map_mongeShift_zero (hg : g.Monic) (hπ : π ≠ 0) :
   have hα : (π : L) ≠ 0 := fun h ↦ hπ <| Subtype.ext h
   have hmap :
       (algebraMap 𝒪[L] L).comp (algebraMap 𝒪[F] 𝒪[L]) = (algebraMap F L).comp (algebraMap 𝒪[F] F) :=
-    RingHom.ext coe_algebraMap_integerRing
+    RingHom.ext fun _ ↦ rfl
   rw [ramificationPolynomial, hg.natDegree_map, ← mul_assoc, ← C_mul, ← mul_pow,
     mul_inv_cancel₀ hα, one_pow, C_1, one_mul, HerbrandInvariant.mongeShift, map_comp, map_map,
     map_map, hmap, Polynomial.map_add, Polynomial.map_mul, map_C, map_C, map_X, zero_add, pow_one,

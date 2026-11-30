@@ -512,13 +512,14 @@ noncomputable def heckeIdealSpace : Module.End ℂ (space k 𝔑 𝔟) where
   toFun f := ⟨fun c ↦ (heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
       ⟨f.1 (c * (NarrowClassGroup.mk0 𝔞)⁻¹), (f.2 _).2.2⟩ :
         ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ),
-    fun _ ↦ ⟨(f.2 _).1.heckeIdeal, (f.2 _).2.1.heckeIdeal, Subtype.prop _⟩⟩
-  map_add' f f' := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
+    fun c ↦ ⟨(f.2 _).1.heckeIdeal, IsBoundedAtCusps.heckeIdeal
+      (φ := ⟨f.1 (c * (NarrowClassGroup.mk0 𝔞)⁻¹), (f.2 _).2.2⟩) (f.2 _).2.1, Subtype.prop _⟩⟩
+  map_add' f f' := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
     map_add (heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹)))
-      ⟨f.1 _, (f.2 _).2.2⟩ ⟨f'.1 _, (f'.2 _).2.2⟩
-  map_smul' a f := Subtype.ext <| funext fun c ↦ congrArg Subtype.val <|
+      ⟨f.1 _, (f.2 _).2.2⟩ ⟨f'.1 _, (f'.2 _).2.2⟩ :)
+  map_smul' a f := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
     map_smul (heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))) a
-      ⟨f.1 _, (f.2 _).2.2⟩
+      ⟨f.1 _, (f.2 _).2.2⟩ :)
 
 variable {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c} (ψ : HilbertModularForm 𝔑 k 𝔟 h𝔟)
 
@@ -528,7 +529,8 @@ noncomputable def heckeIdealForm : HilbertModularForm 𝔑 k 𝔟 h𝔟 where
   toFun c := heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
     ⟨ψ.toFun _, ψ.toFun_mem_slashInvariants _⟩
   isHolomorphic _ := (ψ.isHolomorphic _).heckeIdeal
-  isBoundedAtCusps _ := (ψ.isBoundedAtCusps _).heckeIdeal
+  isBoundedAtCusps c := IsBoundedAtCusps.heckeIdeal (φ := ⟨ψ.toFun (c * (NarrowClassGroup.mk0 𝔞)⁻¹),
+    ψ.toFun_mem_slashInvariants _⟩) (ψ.isBoundedAtCusps _)
   smul_eq c γ hγ z := (mem_slashInvariants_iff fun _ ↦ isTotallyPositive_det_of_mem_gammaZero).mp
     (heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
       ⟨ψ.toFun _, ψ.toFun_mem_slashInvariants _⟩).2 γ hγ z

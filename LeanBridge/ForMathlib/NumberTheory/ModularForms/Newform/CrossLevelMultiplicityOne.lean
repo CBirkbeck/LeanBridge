@@ -103,9 +103,8 @@ lemma eq_of_dvd_of_forall_prime_eigenvalue_eq {M₁ M₂ : ℕ} [NeZero M₁] [N
   have hD1 : (qExpansion 1 ⇑(g₂.toCuspForm - CuspForm.levelRaise 1
       (Gamma1_map_le_conjAct_scaleGL_of_dvd h1) g₁.toCuspForm)).coeff 1 = 0 := by
     rw [FunLike.coe_sub, ModularForm.qExpansion_sub one_pos (one_mem_strictPeriods_Gamma1_map _),
-      map_sub, g₂.isNorm, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _)
-        (one_mem_strictPeriods_Gamma1_map _), ite_eq_left (one_dvd 1), Nat.div_one, g₁.isNorm,
-      sub_self]
+      map_sub, g₂.isNorm, CuspForm.qExpansion_levelRaise_coeff (one_mem_strictPeriods_Gamma1_map _),
+      ite_eq_left (one_dvd 1), Nat.div_one, g₁.isNorm, sub_self]
   have hvan : ∀ n, n.Coprime N → (qExpansion 1 ⇑(g₂.toCuspForm - CuspForm.levelRaise 1
       (Gamma1_map_le_conjAct_scaleGL_of_dvd h1) g₁.toCuspForm)).coeff n = 0 :=
     qExpansion_coeff_eq_zero_of_forall_prime_heckeRingHomCusp_of_one_eq_zero_of_coprime
@@ -310,8 +309,7 @@ lemma linearIndependent_levelRaise_of_incomparableLevelMultiplicityOneChar
     simp only [LinearMap.coe_comp, Function.comp_apply]
     rw [ModularForm.qExpansionLinearMap_apply, CuspForm.toModularFormₗ_eq_coe,
       ModularFormClass.coe_modularForm, CuspForm.qExpansion_levelRaise
-        (one_mem_strictPeriods_Gamma1_map _) (one_mem_strictPeriods_Gamma1_map _),
-      (Prod.mk_inj.mp (hsame x)).2]
+        (one_mem_strictPeriods_Gamma1_map _), (Prod.mk_inj.mp (hsame x)).2]
   have hfib : LinearIndependent ℂ fun ji : Σ s, {j // sig j = s} ↦ v ji.2.1 :=
     linearIndependent_iUnion_finite (ιs := fun s ↦ {j // sig j = s})
       (f := fun s (x : {j // sig j = s}) ↦ v x.1) hindep hd

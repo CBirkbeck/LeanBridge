@@ -636,8 +636,10 @@ private lemma continuousAt_siegelK {Z₀ : Fin 2 → Fin 2 → ℂ}
     (hZ₀ : Z₀ ∈ symmetrizePreimage (Fin 2)) :
     ContinuousAt (fun Z : Fin 2 → Fin 2 → ℂ ↦ siegelK (symmetrize Z)) Z₀ := by
   have hy (a b : Fin 2) : Continuous fun Z : Fin 2 → Fin 2 → ℂ ↦ (symmetrize Z a b).im := by
+    simp only [symmetrize]
     fun_prop
   have hx (a b : Fin 2) : Continuous fun Z : Fin 2 → Fin 2 → ℂ ↦ (symmetrize Z a b).re := by
+    simp only [symmetrize]
     fun_prop
   have hdet : (symmetrize Z₀ 0 0).im * (symmetrize Z₀ 1 1).im - (symmetrize Z₀ 0 1).im ^ 2 ≠ 0 := by
     have h₁ : (symmetrize Z₀ 0 0).im * (symmetrize Z₀ 1 1).im - (symmetrize Z₀ 0 1).im ^ 2 =

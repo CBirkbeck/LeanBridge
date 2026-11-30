@@ -152,8 +152,8 @@ lemma padicValNat_relIndex_div_eq_add (h : H' ≤ H) (i : ℕ) : padicValNat (ri
     rw [hd, hb, hb', ← pow_add] at h₂
     exact (Nat.pow_right_injective hp.two_le h₂).symm
   rw [ha, hb, ha', hb', hc, hd, Nat.pow_div hba hp.pos, Nat.pow_div hdc hp.pos,
-    Nat.pow_div (by omega) hp.pos, padicValNat.prime_pow, padicValNat.prime_pow,
-    padicValNat.prime_pow]
+    Nat.pow_div (by omega) hp.pos]
+  simp only [Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   omega
 
 /-- **The Swan slopes of the fixed field of a larger subgroup**: for subgroups `H' ⊆ H` of the

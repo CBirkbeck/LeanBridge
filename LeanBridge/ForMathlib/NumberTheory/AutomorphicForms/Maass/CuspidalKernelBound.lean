@@ -231,8 +231,8 @@ lemma norm_integral_kernel_mul_le {u : ℍ → ℂ} (hN : 0 < N) (hφ : ContDiff
   have hcoord : IntegrableOn (fun p : ℝ × ℝ ↦ ((p.2 ^ 2)⁻¹ : ℝ) •
       ((φ (dist z (ofComplex (p.1 + p.2 * Complex.I))).cosh : ℂ) *
         u (ofComplex (p.1 + p.2 * Complex.I)))) (univ ×ˢ Ioi 0) :=
-    (integrableOn_re_im_mem_prod_iff MeasurableSet.univ measurableSet_Ioi subset_rfl).mp
-      (by rw [hset]; exact hG.integrableOn)
+    (integrableOn_re_im_mem_prod_iff (g := fun w ↦ (φ (dist z w).cosh : ℂ) * u w)
+      MeasurableSet.univ measurableSet_Ioi subset_rfl).mp (by rw [hset]; exact hG.integrableOn)
   rw [Measure.volume_eq_prod] at hcoord
   have hfub : ∫ w : ℍ, (φ (dist z w).cosh : ℂ) * u w = ∫ v in Ioi (0 : ℝ),
       ((v ^ 2)⁻¹ : ℝ) • ∫ t : ℝ, (φ (c v t) : ℂ) * u (ofComplex ((t : ℂ) + v * Complex.I)) := by
@@ -361,7 +361,7 @@ lemma setIntegral_norm_sq_smul_fdo_le (hg : g ∈ maassCuspidalSpace N χ) :
   rw [mul_smul, setIntegral_sl_smul_eq k fun u ↦ by
     rw [norm_smul_eq_of_mem_maassCuspidalSpace hg hk]]
   exact setIntegral_mono_set hg.2.2.1 (.of_forall fun u ↦ by positivity)
-    (out_inv_smul_fdo_subset q).eventuallyLE
+    (out_inv_smul_fdo_subset q).eventuallySubset
 
 lemma integrableOn_norm_sq_comp_sl_smul (hg : g ∈ maassCuspidalSpace N χ) :
     IntegrableOn (fun w ↦ ‖g (σ • w)‖ ^ 2) (τ • ModularGroup.fdo) := by
@@ -445,7 +445,7 @@ lemma integrableOn_norm_sq_rectangle (hg : g ∈ maassCuspidalSpace N χ) :
 lemma setIntegral_norm_sq_rectangle_le (hg : g ∈ maassCuspidalSpace N χ) :
     ∫ w in maassRectangle j, ‖g (σ • w)‖ ^ 2 ≤ ∫ u in gammaZeroDomain N, ‖g u‖ ^ 2 :=
   (setIntegral_mono_set (integrableOn_norm_sq_comp_sl_smul σ _ hg)
-    (.of_forall fun u ↦ by positivity) (rectangle_subset_smul_fdo j).eventuallyLE).trans
+    (.of_forall fun u ↦ by positivity) (rectangle_subset_smul_fdo j).eventuallySubset).trans
       (setIntegral_norm_sq_comp_smul_le σ _ hg)
 
 lemma integrableOn_norm_rectangle (hg : g ∈ maassCuspidalSpace N χ) :
@@ -460,8 +460,7 @@ lemma sq_setIntegral_norm_rectangle_le (hg : g ∈ maassCuspidalSpace N χ) :
     (∫ w in maassRectangle j, ‖g (σ • w)‖) ^ 2 ≤
       volume.real ModularGroup.fd * ∫ u in gammaZeroDomain N, ‖g u‖ ^ 2 := by
   refine (sq_setIntegral_le_measureReal_mul_setIntegral_sq _ _
-    (volume_rectangle_lt_top j).ne (integrableOn_norm_rectangle σ j hg)
-    (integrableOn_norm_sq_rectangle σ j hg)).trans ?_
+    (volume_rectangle_lt_top j).ne (integrableOn_norm_sq_rectangle σ j hg)).trans ?_
   exact mul_le_mul (ENNReal.toReal_mono ModularGroup.volume_fd_lt_top.ne (volume_rectangle_le j))
     (setIntegral_norm_sq_rectangle_le σ j hg) (integral_nonneg fun u ↦ by positivity)
     ENNReal.toReal_nonneg
@@ -598,7 +597,7 @@ lemma sq_norm_integral_kernel_mul_le_of_subset {B : ℝ} (hK : IsCompact K)
     exact mul_le_mul_of_nonneg_right (hB _ (Real.one_le_cosh _)) (norm_nonneg _)
   rw [integral_const_mul] at h2
   have h3 : (∫ w in K, ‖g w‖) ^ 2 ≤ volume.real K * ∫ w in K, ‖g w‖ ^ 2 :=
-    sq_setIntegral_le_measureReal_mul_setIntegral_sq _ K hK.measure_lt_top.ne hgn hgs
+    sq_setIntegral_le_measureReal_mul_setIntegral_sq _ K hK.measure_lt_top.ne hgs
   have h4 : ‖∫ w in K, (φ (dist z w).cosh : ℂ) * g w‖ ^ 2 ≤ (B * ∫ w in K, ‖g w‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) h2 2
   rw [mul_pow] at h4

@@ -105,7 +105,7 @@ lemma frickeMatrix_mul_mul_inv_mem {x : GL (Fin 2) K}
   · exact Ideal.mem_span_singleton'.mpr ⟨-γ.val 0 1, by simp; ring1⟩
   · rw [eq_mul_inv_iff_mul_eq]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [frickeMatrix, mul_apply, ← hc, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [frickeMatrix, Matrix.mul_apply, ← hc, mul_comm]
 
 lemma bianchiSlash_frickeMatrix_mem
     (hG : G ∈ bianchiSlashInvariants σ k (bianchiGammaZero (Ideal.span {n}))) :

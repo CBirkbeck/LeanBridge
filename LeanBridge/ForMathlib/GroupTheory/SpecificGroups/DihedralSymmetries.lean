@@ -80,8 +80,7 @@ lemma extremePoints_regularPolygon (hn : n ≠ 0) :
   refine extremePoints_convexHull_subset.antisymm fun z hz ↦
     inter_extremePoints_subset_extremePoints_of_subset
       (convexHull_min (fun w hw ↦ ?_) (convex_closedBall 0 1))
-      ⟨subset_convexHull ℝ _ hz, StrictConvexSpace.sphere_subset_extremePoints_closedBall 0
-        one_ne_zero ?_⟩
+      ⟨subset_convexHull ℝ _ hz, StrictConvexSpace.sphere_subset_extremePoints_closedBall 0 1 ?_⟩
   · exact mem_closedBall_zero_iff.mpr (norm_eq_one_of_pow_eq_one hw hn).le
   · exact mem_sphere_zero_iff_norm.mpr (norm_eq_one_of_pow_eq_one hz hn)
 

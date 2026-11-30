@@ -136,7 +136,7 @@ Tau Ceti Review: [`Nat.primeFactors`](https://taucetiproject.org/review/#/d/Nat.
 Depends on: {uses "cmf"}[] {uses "cmf.level"}[]
 :::
 
-:::definition "cmf.character" (lean := "HeckeRing.GL2.Newform.dirichletLift, modFormCharSpace")
+:::definition "cmf.character" (lean := "HeckeRing.GL2.Newform.dirichletLift, TauCeti.modFormCharSpace")
 *Character of a modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.character))
 
 The *character* of an {bpref "cmf"}[elliptic modular form] $`f`
@@ -918,7 +918,7 @@ Every {bpref "cmf.newspace"}[newspace] has a canonical decomposition into newfor
 Depends on: {uses "cmf.newform"}[] {uses "cmf.newspace"}[]
 :::
 
-:::definition "cmf.newspace" (lean := "TauCeti.cuspFormsNew, TauCeti.cuspFormsOld, cuspFormCharSpace")
+:::definition "cmf.newspace" (lean := "TauCeti.cuspFormsNew, TauCeti.cuspFormsOld, TauCeti.cuspFormCharSpace")
 *New subspace.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.newspace))
 
 The space $`S_k(N,\chi)` of {bpref "cmf.cusp_form"}[cuspidal] {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -1224,7 +1224,7 @@ If a specific sort key is chosen, results will be sorted first on that key and t
 Depends on: {uses "character.dirichlet.galois_orbit_label"}[] {uses "cmf.hecke_galois_orbit"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.space" (lean := "cuspFormCharSpace, modFormCharSpace")
+:::definition "cmf.space" (lean := "TauCeti.cuspFormCharSpace, TauCeti.modFormCharSpace")
 *Spaces of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.space))
 
 The *space* of {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` is denoted $`M_k(N,\chi)`.

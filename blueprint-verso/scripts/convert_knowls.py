@@ -150,8 +150,9 @@ def transform_body(body):
             url = 'https://beta.lmfdb.org' + url
         return tok(f'[{m.group(2)}]({url})')
     body = re.sub(r'<a\s+href="?([^"\s>]+)"?[^>]*>([^<]*)</a>', html_link, body)
-    # --- Markdown headings, which Verso does not allow inside a definition, become bold lines ---
-    body = re.sub(r'(?m)^[ \t]*#{1,6}[ \t]+(.+?)[ \t]*$', r'\\textbf{\1}', body)
+    # --- Markdown headings, which Verso does not allow inside a definition, become bold lines. As in the
+    # LMFDB's Markdown, the space after the hashes is optional (rcs.rigor.ec.q writes `####Equation`) ---
+    body = re.sub(r'(?m)^[ \t]*#{1,6}[ \t]*([^#\s].*?)[ \t]*$', r'\\textbf{\1}', body)
 
     # --- math -> tokens ---
     def stash_math(content, display):

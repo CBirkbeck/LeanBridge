@@ -146,14 +146,14 @@ lemma IsCartanSubgroup.natCard_eq_one_or_eq_three (hC : IsCartanSubgroup C) (hp 
     rcases hC with ⟨A, _, _, _, b, rfl⟩
     exact not_dvd_orderOf_of_mem_cartanSubgroup b x.2 (by rw [Subgroup.orderOf_coe, hx])
   have hdvd : Nat.card C ∣ 6 :=
-    natCard_GL_fin_two_of_card_eq_two (ZMod.card 2) ▸ Subgroup.card_subgroup_dvd_card C
+    natCard_GL_fin_two_of_card_eq_two (Nat.card_zmod 2) ▸ Subgroup.card_subgroup_dvd_card C
   have hle : Nat.card C ≤ 6 := Nat.le_of_dvd (by norm_num) hdvd
   interval_cases h : Nat.card C <;> simp_all
 
 lemma index_eq_two_of_natCard_eq_three {K : Subgroup (GL (Fin 2) (ZMod 2))} (h : Nat.card K = 3) :
     K.index = 2 := by
   have h' : Nat.card K * K.index = Nat.card (GL (Fin 2) (ZMod 2)) := K.card_mul_index
-  rw [h, natCard_GL_fin_two_of_card_eq_two (ZMod.card 2)] at h'
+  rw [h, natCard_GL_fin_two_of_card_eq_two (Nat.card_zmod 2)] at h'
   omega
 
 /-- **For `p = 2`, every Cartan subgroup of `GL₂(𝔽₂)` is normal** (LMFDB `gl2.normalizer_cartan`,
@@ -346,7 +346,7 @@ lemma natCard_labelNn : Nat.card (labelNn p) = 2 * (p ^ 2 - 1) := by
   exact h.symm
 
 lemma natCard_GL_fin_two_zmod : Nat.card (GL (Fin 2) (ZMod p)) = (p ^ 2 - 1) * (p * (p - 1)) := by
-  rw [natCard_GL_fin_two_eq_sq_sub_one_mul, ZMod.card]
+  rw [natCard_GL_fin_two_eq_sq_sub_one_mul, Nat.card_zmod]
 
 lemma exists_mem_labelNs_pow_notMem_center (hp : 7 ≤ p) :
     ∃ x ∈ labelNs p, ∀ k, 0 < k → k ≤ 5 → x ^ k ∉ Subgroup.center (GL (Fin 2) (ZMod p)) := by

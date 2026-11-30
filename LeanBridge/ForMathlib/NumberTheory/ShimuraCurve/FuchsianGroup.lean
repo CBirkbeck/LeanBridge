@@ -47,6 +47,8 @@ trivial in `PSL₂(ℝ)`.
 
 open Algebra Matrix Module MulAction TauCeti UpperHalfPlane
 
+open Submodule (IsFullLattice IsLattice)
+
 open scoped MatrixGroups
 
 lemma glPosToSL2R_mul_mul_inv (g : GL(2, ℝ)⁺) (M : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -141,7 +143,9 @@ lemma ker_shimuraGammaPlusToPSL : (O.shimuraGammaPlusToPSL μ H ι).ker =
 `ℚ`-algebra map `ι : B → M₂(ℝ)`. -/
 lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     DiscreteTopology (O.shimuraFuchsianGroup μ H ι) := by
-  have : Submodule.IsLattice ℚ (toSubmodule O) := hO
+  have : IsFullLattice ℚ (toSubmodule O) := hO
+  have : Free ℤ (toSubmodule O) := IsLattice.free ℚ (toSubmodule O)
+  have : Module.Finite ℤ (toSubmodule O) := IsLattice.finite ℚ (toSubmodule O)
   let b : Basis (Free.ChooseBasisIndex ℤ (toSubmodule O)) ℤ (toSubmodule O) :=
     Free.chooseBasis ℤ (toSubmodule O)
   let bR : Basis (Free.ChooseBasisIndex ℤ (toSubmodule O)) ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
@@ -197,7 +201,7 @@ lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQ
     refine Subtype.ext <| (QuotientGroup.eq_one_iff _).mpr <|
       SpecialLinearGroup.mem_center_of_forall_basis_mul_mul_inv_eq bR fun j ↦ bR.ext_elem fun i ↦ ?_
     exact (congrFun (congrFun hΦ1 i) j).trans (hΦone i j)
-  · exact ⟨1, Metric.mem_ball_self (by norm_num),
+  · exact ⟨1, Set.mem_preimage.mpr (Metric.mem_ball_self (by norm_num)),
       (QuotientGroup.mk_one _).trans (congrArg Subtype.val h).symm⟩
 
 /-- **The elliptic points of the Shimura curve `X_H` are the elliptic orbits of its Fuchsian group**

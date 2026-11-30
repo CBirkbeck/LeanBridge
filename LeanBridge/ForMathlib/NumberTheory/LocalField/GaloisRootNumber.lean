@@ -1,5 +1,5 @@
 import LeanBridge.ForMathlib.NumberTheory.LocalField.TateLocalConstant
-import TauCeti.NumberTheory.ClassFieldTheory.Local.Conductor
+import TauCeti.NumberTheory.ClassFieldTheory.Local.Conductor.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ExplicitCyclotomicSymbol.ArtinMap
 
 /-!

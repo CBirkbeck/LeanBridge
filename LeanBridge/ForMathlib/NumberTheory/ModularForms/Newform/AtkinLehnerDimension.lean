@@ -55,7 +55,7 @@ lemma eigenspace_eq_bot_of_mul_self_eq_one (hg : g * g = 1) (hμ₁ : μ ≠ 1) 
   rw [mem_eigenspace_iff] at hv
   have h : (μ ^ 2 - 1) • v = 0 := by
     have hv' : g (g v) = v := by
-      rw [← mul_apply, hg, one_apply]
+      rw [← mul_apply_eq_comp, hg, one_apply_eq_self]
     rw [hv, map_smul, hv, smul_smul] at hv'
     rw [sub_smul, one_smul, sq, hv', sub_self]
   have hμ : μ ^ 2 - 1 ≠ 0 := by

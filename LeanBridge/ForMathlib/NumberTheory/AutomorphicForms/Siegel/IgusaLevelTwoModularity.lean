@@ -190,12 +190,14 @@ lemma thetaConstant_pow_four_eq_of_cast_eq (hμ : ∀ i, (μ i : ZMod 2) = μ' i
 lemma map_toBlocks₁₁_eq_one_of_mem_Gamma_two (hp : p ∈ SymplecticGroup.Gamma (Fin 2) 2) :
     p.1.toBlocks₁₁.map (Int.castRingHom (ZMod 2)) = 1 := by
   ext i j
-  simpa [toBlocks₁₁, one_apply] using congrFun (congrFun (mem_Gamma_iff.mp hp) (.inl i)) (.inl j)
+  simpa [toBlocks₁₁, Matrix.one_apply] using congrFun (congrFun (mem_Gamma_iff.mp hp) (.inl i))
+    (.inl j)
 
 lemma map_toBlocks₂₂_eq_one_of_mem_Gamma_two (hp : p ∈ SymplecticGroup.Gamma (Fin 2) 2) :
     p.1.toBlocks₂₂.map (Int.castRingHom (ZMod 2)) = 1 := by
   ext i j
-  simpa [toBlocks₂₂, one_apply] using congrFun (congrFun (mem_Gamma_iff.mp hp) (.inr i)) (.inr j)
+  simpa [toBlocks₂₂, Matrix.one_apply] using congrFun (congrFun (mem_Gamma_iff.mp hp) (.inr i))
+    (.inr j)
 
 lemma map_mul_transpose_eq_zero_of_mem_Gamma_two (hp : p ∈ SymplecticGroup.Gamma (Fin 2) 2) :
     (p.1.toBlocks₁₂ * p.1.toBlocks₁₁ᵀ).map (Int.castRingHom (ZMod 2)) = 0 := by

@@ -67,7 +67,7 @@ namespace ModularGroup
 variable (χ : SL(2, ℤ) →* Circle)
 
 lemma S_mul_S_eq_neg_one : S * S = -1 :=
-  Subtype.ext S_mul_S_eq
+  S_mul_S_eq
 
 lemma coe_map_S_pow_four : (χ S : ℂ) ^ 4 = 1 := by
   have h : χ (S * S * (S * S)) = 1 := by

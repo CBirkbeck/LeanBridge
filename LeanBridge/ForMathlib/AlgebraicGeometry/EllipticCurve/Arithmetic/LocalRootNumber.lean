@@ -140,6 +140,6 @@ lemma IsAssociatedNewform.frickeCompletedL_two_sub (s : ℂ) :
           CuspForm.frickeCompletedL f.toCuspForm (M.toPNat (NeZero.pos M)) s := by
   simpa only [← f.prod_atkinLehnerSign_primePow_eq_frickeSign hf.χ_eq_one, Int.cast_ofNat,
     zpow_ofNat, Complex.I_sq, neg_one_mul, localRootNumber] using
-    f.frickeCompletedL_sub_eq hf.χ_eq_one (by norm_num) s
+    f.frickeCompletedL_sub_eq hf.χ_eq_one s
 
 end WeierstrassCurve

@@ -136,7 +136,7 @@ lemma norm_exp_mul_norm_denom_zpow_le (hk : 3 ≤ k) (hn : 0 ≤ n) (hz : z ∈ 
     have him : (δ • z).im = z.im := by
       rw [ModularGroup.im_smul_eq_div_normSq, Complex.normSq_eq_norm_sq, hden]
       simp
-    rw [hden, him, hnorm, one_zpow, mul_one, Real.one_rpow, mul_one]
+    rw [hden, him, hnorm, (one_zpow (-k) : (1 : ℝ) ^ (-k) = 1), mul_one, Real.one_rpow, mul_one]
     exact le_add_of_nonneg_right <| mul_nonneg (Real.rpow_nonneg hy.le _)
       (Real.rpow_nonneg (r_pos _).le _)
   · have hexp1 : Real.exp (-(2 * Real.pi * (n / w) * (δ • z).im)) ≤ 1 := by
@@ -221,7 +221,7 @@ lemma isZeroAtImInfty_poincareSeries_slash (hk : 3 ≤ k) (hn : 0 < n) (hw : 0 <
       simpa [← sub_eq_add_neg] using abs_sub_round z.re
     have hslash : (poincareSeries γ v k n w ∣[k] δ) z =
         (poincareSeries γ v k n w ∣[k] (δ * T ^ round z.re)) (T ^ (-round z.re) • z) := by
-      rw [SlashAction.slash_mul, SL_slash_apply _ (T ^ round z.re), ← mul_smul, ← zpow_add,
+      rw [SlashAction.slash_mul, SL_slash_apply _ (T ^ round z.re), ← mul_smul, ← zpow_add T,
         add_neg_cancel, zpow_zero, one_smul, ModularGroup.denom_apply]
       simp [coe_T_zpow]
     rw [hslash, ← him]

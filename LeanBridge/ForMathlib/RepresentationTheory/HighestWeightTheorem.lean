@@ -24,9 +24,10 @@ matrix, and if `ψ` is the coordinate of the `λ`-weight component with `ψ v = 
 contracts it to `1` along a polynomial curve. So for highest weight vectors `v` of `ρ` and `w` of
 `σ` of the same weight, `g ↦ ψ (ρ g v) - ψ' (σ g w)` vanishes, and the span of the pairs
 `(ρ g v, σ g w)` is the graph of an isomorphism `ρ ≃ σ` sending `v` to `w`. The rational Weyl
-module `V_λ` is rational (`TauCeti.isRationalRep_rationalWeylRep`) and has a highest weight vector
-of weight `λ`, which gives the isomorphism with `V_λ`; Schur's lemma gives the uniqueness of the
-line, and the dominance order on the weights of `V_λ` the uniqueness of the weight.
+module `V_λ` is rational (Tau Ceti's `TauCeti.isRationalRep_rationalWeylRep`) and has a highest
+weight vector of weight `λ`, which gives the isomorphism with `V_λ`; Schur's lemma gives the
+uniqueness of the line, and the dominance order on the weights of `V_λ` the uniqueness of the
+weight.
 
 As stated in the LMFDB, the uniqueness in `repn.highest.weight` fails, and the bijection in
 `repn.irrep.gl` is wrong: `ρ` must be rational (`|det|` is irreducible with no weight at all) and
@@ -35,7 +36,6 @@ satisfy the knowl's condition, with the dominant weights `(2, 0)` and `(1, 1)`).
 
 ## Main results
 
-* `TauCeti.isRationalRep_rationalWeylRep`: the rational Weyl module `V_λ` is rational.
 * `Matrix.GeneralLinearGroup.eq_zero_of_forall_mul_diagGL_mul`: a rational function on
   `GL(n, ℂ)` vanishing on the big cell is zero.
 * `Representation.apply_eq_self_of_isUpperTriangular`: a vector fixed by the upper unitriangular
@@ -93,7 +93,7 @@ lemma apply_apply_eq_zero_pow_mul (h : IsRationalRep ρ) (hv : v ∈ weightSpace
     have hχ (ν : Fin n → ℤ) :
         weightChar ℂ ν t = Units.mk0 s hs ^ ∑ i : Fin n, ((i : ℕ) : ℤ) * ν i := by
       rw [weightChar_apply, torusCharacter_def, ← Finset.prod_zpow_eq_zpow_sum]
-      exact Finset.prod_congr rfl fun i _ ↦ by rw [zpow_mul, zpow_natCast]
+      exact Finset.prod_congr rfl fun i _ ↦ by rw [zpow_mul (Units.mk0 s hs), zpow_natCast]
     have hc : ((diagGL t * g * (diagGL t)⁻¹ : GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ) = N s := by
       ext i j
       rw [← map_inv, Units.val_mul, Units.val_mul, diagGL_coe, diagGL_coe, mul_diagonal,
@@ -119,8 +119,8 @@ lemma apply_apply_eq_zero_pow_mul (h : IsRationalRep ρ) (hv : v ∈ weightSpace
         (k : ℤ) + ∑ i : Fin n, ((i : ℕ) : ℤ) * l' i + -∑ i : Fin n, ((i : ℕ) : ℤ) * l i = 0 := by
       simp only [mul_sub, Finset.sum_sub_distrib] at hk
       linarith
-    rw [hsk, ← Units.val_mul, ← Units.val_mul, ← zpow_natCast, ← zpow_add, ← zpow_neg, ← zpow_add,
-      hab, zpow_zero, Units.val_one]
+    rw [hsk, ← Units.val_mul, ← Units.val_mul, ← zpow_natCast, ← zpow_add (Units.mk0 s hs),
+      ← zpow_neg (Units.mk0 s hs), ← zpow_add (Units.mk0 s hs), hab, zpow_zero, Units.val_one]
   have hc : Continuous fun s ↦ s ^ k * MvPolynomial.eval (fun p ↦ N s p.1 p.2) P :=
     (continuous_pow k).mul <| (MvPolynomial.continuous_eval P).comp <| continuous_pi fun p ↦
       (continuous_pow _).mul continuous_const
@@ -192,16 +192,6 @@ lemma charTwist (h : IsRationalRep ρ) (m : ℤ) :
     ((isRationalRep_iff_forall_mem_rationalFunctions b).1 h i j)
 
 end TauCeti.IsRationalRep
-
-variable (μ) in
-/-- **The rational Weyl module `V_λ` is rational**: it is the twist by `det ^ λₙ` of a
-subrepresentation of a tensor power of the standard representation, and the matrix coefficients
-of a subrepresentation and of a twist by a power of the determinant are rational functions. -/
-lemma TauCeti.isRationalRep_rationalWeylRep :
-    IsRationalRep (W := (weylModuleOfShape ℂ n μ.detShiftShape).toSubmodule)
-      (rationalWeylRep ℂ n μ) := by
-  rw [rationalWeylRep_def]
-  exact ((isPolynomialRep_tensorPowerRep n _).isRationalRep.toRepresentation _).charTwist _
 
 namespace Matrix.GeneralLinearGroup
 
@@ -440,10 +430,14 @@ lemma nonempty_equiv_rationalWeylRep_iff_eq_highestWeight (h : IsRationalRep ρ)
   have : Nontrivial (weylModuleOfShape ℂ n μ.detShiftShape).toSubmodule :=
     (isIrreducible_rationalWeylRep ℂ n μ).nontrivial
   rcases exists_isGLHighestWeightVector_highestWeight h with ⟨v, hv⟩
-  rcases exists_isGLHighestWeightVector_highestWeight (isRationalRep_rationalWeylRep μ) with
-    ⟨w, hw⟩
-  rw [highestWeight_rationalWeylRep, hμ] at hw
-  exact nonempty_equiv_of_isGLHighestWeightVector h (isRationalRep_rationalWeylRep μ) hv hw
+  have hw : ∃ w, IsGLHighestWeightVector (W := (weylModuleOfShape ℂ n μ.detShiftShape).toSubmodule)
+      (rationalWeylRep ℂ n μ) w μ.1 := by
+    rw [← highestWeight_rationalWeylRep μ]
+    exact exists_isGLHighestWeightVector_highestWeight (isRationalRep_rationalWeylRep n μ)
+  rcases hw with ⟨w, hw⟩
+  rw [hμ] at hw
+  refine nonempty_equiv_of_isGLHighestWeightVector h ?_ hv hw
+  exact isRationalRep_rationalWeylRep n μ
 
 /-- **The classification of the irreducible rational representations of `GL(n, ℂ)`** (LMFDB
 `repn.irrep.gl`): each is isomorphic to the rational Weyl module `V_μ` for exactly one dominant

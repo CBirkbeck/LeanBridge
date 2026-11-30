@@ -62,7 +62,8 @@ Satake's theorem): `det (A B) = ∑_g (∏_i B_{g(i), i}) det (A_{·, g})` over 
 expansion behind the Cauchy–Binet formula. -/
 lemma det_mul_eq_sum_det_submatrix (A : Matrix (Fin k) ι R) (B : Matrix ι (Fin k) R) :
     (A * B).det = ∑ g : Fin k → ι, (∏ i, B (g i) i) * (A.submatrix id g).det := by
-  simp only [det_apply', mul_apply, submatrix_apply, id_eq, Finset.prod_univ_sum, Finset.mul_sum]
+  simp only [det_apply', Matrix.mul_apply, submatrix_apply, id_eq, Finset.prod_univ_sum,
+    Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun g _ ↦ Finset.sum_congr rfl fun σ _ ↦ ?_
   rw [Finset.prod_mul_distrib]

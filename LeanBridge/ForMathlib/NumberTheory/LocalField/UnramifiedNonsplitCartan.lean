@@ -42,7 +42,7 @@ of integers `𝒪` of `TauCeti.unramifiedExtension ℚ_[p] Ω 2` is its maximal 
 lemma isPrime_span_natCast_integerRing_unramifiedExtension :
     (Ideal.span {(p : 𝒪[unramifiedExtension ℚ_[p] Ω 2])}).IsPrime := by
   have : IsUnramified ℚ_[p] (unramifiedExtension ℚ_[p] Ω 2) :=
-    isUnramified_unramifiedExtension two_ne_zero
+    isUnramified_unramifiedExtension
   have h : Irreducible (algebraMap 𝒪[ℚ_[p]] 𝒪[unramifiedExtension ℚ_[p] Ω 2] p) :=
     IsUnramified.irreducible_algebraMap (Padic.irreducible_natCast_self p)
   rw [map_natCast, IsDiscreteValuationRing.irreducible_iff_uniformizer] at h
