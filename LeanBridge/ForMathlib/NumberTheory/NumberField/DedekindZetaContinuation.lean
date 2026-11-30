@@ -7,8 +7,10 @@ import Mathlib.Analysis.Meromorphic.Order
 The LMFDB's analytic class number formula asserts that the Dedekind zeta function `ζ_K` of a
 number field `K` continues meromorphically to the whole complex plane with a single pole, of order
 `1`, at `s = 1`, and that its residue there is `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)`. The continuation
-to `ℂ` is Hecke's theorem, which is not available; this file states the full assertion. The residue
-formula for the continuation near `s = 1` is proved in
+to `ℂ` is Hecke's theorem; this file states the full assertion, proved as
+`LeanBridge.classNumberFormula` with Tau Ceti's `TauCeti.LFunctions.dedekindZetaC K` as the
+continuation (in `LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke`). The residue
+formula for the continuation to `Re s > 1 - 1 / [K : ℚ]` only is
 `NumberField.exists_tendsto_sub_one_mul_dedekindZeta`.
 
 ## Main definitions

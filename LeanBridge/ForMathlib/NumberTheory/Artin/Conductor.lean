@@ -14,7 +14,10 @@ does not depend on the choice of `Q`, and the conductor of `ρ` is `∏_p p^f(ρ
 
 Artin's theorem that the exponents are integers is not proved here, so the exponents are rational
 numbers and the conductor is a real number. Neither is the independence of the conductor from the
-Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)` factors.
+Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)` factors. For a
+one-dimensional representation and an abelian `K`, both are proved in
+`LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor`: the conductor is then that of the
+abelian field cut out by the representation.
 
 ## Main definitions
 

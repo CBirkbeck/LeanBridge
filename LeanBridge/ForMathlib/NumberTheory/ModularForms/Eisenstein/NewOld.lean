@@ -29,11 +29,13 @@ intersection with `cuspFormCharSpace k χ`.
 
 The new Eisenstein subspace is defined here only from Tau Ceti's Eisenstein series `E_k^{χ₁, χ₂}`
 in weight at least `3` (`TauCeti.EisensteinSeries.CharIndex.form`) and the corrected series
-`E₂(z) - t E₂(tz)` in weight `2` (`TauCeti.EisensteinSeries.correctedE2`); Tau Ceti's series of
-weights `1` and `2`, `TauCeti.EisensteinSeries.CharIndex.weightOneForm` and
-`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`, are not used here. The decomposition
-`E_k(N, χ) = E_k^old ⊕ E_k^new`, which needs the Petersson orthogonality of Eisenstein series and
-cusp forms and the linear independence of the Eisenstein series, is not proved.
+`E₂(z) - t E₂(tz)` in weight `2` (`TauCeti.EisensteinSeries.correctedE2`). With the Eisenstein
+subspace read as the span of the Eisenstein series, the old and new Eisenstein subspaces in every
+weight and the decomposition `E_k(N, χ) = E_k^old ⊕ E_k^new` are in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld`
+(`ModularForm.eisensteinSpanOld`, `ModularForm.eisensteinSpanNew`). For the Petersson-orthogonal
+complement of the cusp forms the decomposition also needs the Petersson orthogonality of
+Eisenstein series and cusp forms, which is not proved.
 
 ## Main definitions
 
@@ -118,7 +120,9 @@ the images of the Eisenstein subspaces `E_k(M, ψ)` (`eisensteinFormSubmodule` a
 `modFormCharSpace`) under the level-raising maps `V_d : M_k(M, ψ) → M_k(N, χ)`, `f(z) ↦ f(dz)`, over
 the proper divisors `M` of `N`, the divisors `d` of `N / M` and the characters `ψ` modulo `M` that
 induce `χ`. The LMFDB regards it as a subspace of `E_k(N, χ)`; that the maps `V_d` preserve
-Eisenstein forms is not proved here. -/
+Eisenstein forms is not proved here. With the Eisenstein subspace read as the span of the
+Eisenstein series, the old Eisenstein subspace is `ModularForm.eisensteinSpanOld`, and the maps
+preserve the span (`ModularForm.levelRaise_mem_eisensteinSpan`). -/
 noncomputable def eisensteinFormsOld : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   ⨆ (M : ℕ) (d : ℕ) (h : d * M ∣ N ∧ M ≠ N) (ψ : (ZMod M)ˣ →* ℂˣ)
     (_ : χ = ψ.comp (ZMod.unitsMap ((Dvd.intro_left d rfl).trans h.1))),
@@ -144,9 +148,9 @@ variable (k : ℕ) (χ : (ZMod N)ˣ →* ℂˣ) (hk : 3 ≤ (k : ℤ))
 the pairs of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂` with `N₁ N₂ = N`,
 `χ₁ χ₂ = χ` and the parity of weight `k`, not raised to a higher level. It lies in `M_k(N, χ)`
 (`eisensteinFormsNew_le_modFormCharSpace`); that it lies in `E_k(N, χ)` is the Petersson
-orthogonality of Eisenstein series and cusp forms, not proved here. In weights `1` and `2` the
-Eisenstein series are Tau Ceti's `TauCeti.EisensteinSeries.CharIndex.weightOneForm` and
-`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`, not used here. -/
+orthogonality of Eisenstein series and cusp forms, not proved here. It is the new subspace of the
+span of the Eisenstein series, `ModularForm.eisensteinSpanNew`, defined in every weight
+(`ModularForm.eisensteinSpanNew_eq_eisensteinFormsNew`). -/
 noncomputable def eisensteinFormsNew : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ
     {f | ∃ a : CharIndex N k, a.nebentypus = χ ∧ a.t = 1 ∧ a.u * a.v = N ∧ a.form hk = f}
@@ -175,7 +179,8 @@ restricted to `Γ₁(p)`), and otherwise it is zero.
 This is the part of `E_2^new(N, 1)` coming from `E₂ = E_2^{1, 1}`, and all of it only when `N` is
 not the square of the conductor `m` of a nontrivial primitive character, that is of an integer
 `m > 1` with `m ≢ 2 mod 4`: the series `E_2^{ψ, ψ⁻¹}` for the primitive characters `ψ ≠ 1` modulo
-such an `m` also lie in `E_2^new(m², 1)`, a case that the LMFDB's description omits. -/
+such an `m` also lie in `E_2^new(m², 1)`, a case that the LMFDB's description omits. The whole of
+`E_2^new(N, 1)` is `ModularForm.eisensteinSpanNew 2 1` (`ModularForm.eisensteinSpanNew_two_one`). -/
 noncomputable def eisensteinFormsNewWeightTwo :
     Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) 2) :=
   ⨆ _ : N.Prime, ℂ ∙ (correctedE2 N).restrict (Gamma1_map_le_Gamma0_map N)

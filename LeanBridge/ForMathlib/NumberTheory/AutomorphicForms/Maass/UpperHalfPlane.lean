@@ -48,10 +48,11 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} {f : ℂ → ℂ} {z : ℂ} {a b R S :
 variable (f z) in
 /-- The **hyperbolic Laplacian** (LMFDB `mf.maass.mwf.laplacian`) `Δ = y² (∂²/∂x² + ∂²/∂y²)` of a
 function `f` on the upper half-plane at `z = x + iy`: the Laplace–Beltrami operator of the metric
-`(dx² + dy²) / y²`, with the sign making it negative semi-definite, as in the LMFDB's equation
-`(Δ + λ) f = 0` with `λ ≥ 0`. The knowl `mf.maass.mwf.laplacian` writes `Δ` with a minus sign,
-which is incompatible with that equation; this is its negative. The function is given on `ℂ`; only
-its values near `z` matter. -/
+`(dx² + dy²) / y²` (`UpperHalfPlane.hyperbolicLaplacian_eq_laplaceBeltrami`, for `C²` functions),
+with the sign making it negative semi-definite, as in the LMFDB's equation `(Δ + λ) f = 0` with
+`λ ≥ 0`. The knowl `mf.maass.mwf.laplacian` writes `Δ` with a minus sign, which is incompatible
+with that equation; this is its negative. The function is given on `ℂ`; only its values near `z`
+matter. -/
 noncomputable def hyperbolicLaplacian : ℂ :=
   (z.im ^ 2 : ℝ) * (fderiv ℝ (fun w ↦ fderiv ℝ f w 1) z 1 +
     fderiv ℝ (fun w ↦ fderiv ℝ f w Complex.I) z Complex.I)

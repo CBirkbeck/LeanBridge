@@ -78,10 +78,12 @@ variable [NumberField K] in
 order of `K`: its endomorphism ring over `K` is larger than `ℤ` (`WeierstrassCurve.HasCM`, LMFDB
 `ec.complex_multiplication`). Over an imaginary quadratic field `K` this is complex multiplication
 by an order of `K` itself, as the endomorphism ring over `K` acts on the invariant differentials,
-a `K`-vector space of dimension one, which embeds its fraction field, the CM field, into `K` (not
-formalised here). Isogenous curves share this property (not formalised here either), so that the
-prefix belongs to the isogeny class. The Bianchi modular forms conjecturally attached to these
-curves are not cuspidal, which is why the LMFDB marks them. -/
+a `K`-vector space of dimension one: this embeds the endomorphism ring into `K` (in characteristic
+zero, `WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`), and with it its fraction
+field, the CM field; that the image is an order of `K` is not formalised. Isogenous curves share
+this property (not formalised here either), so that the prefix belongs to the isogeny class. The
+Bianchi modular forms conjecturally attached to these curves are not cuspidal, which is why the
+LMFDB marks them. -/
 def HasCMLabelPrefix : Prop :=
   IsTotallyComplex K ∧ Module.finrank ℚ K = 2 ∧ W.HasCM
 

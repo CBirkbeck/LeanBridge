@@ -107,6 +107,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplicati
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImageGenus
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic
@@ -114,6 +115,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.EllAdicIm
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.EllAdicImageReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModule
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllDeterminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImageCanonicalLabel
@@ -130,6 +132,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDual
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.QCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.JacobianCriterion
@@ -454,6 +457,7 @@ import LeanBridge.ForMathlib.NumberTheory.ArithmeticFunction.DivisorFunction
 import LeanBridge.ForMathlib.NumberTheory.Artin.Basic
 import LeanBridge.ForMathlib.NumberTheory.Artin.Conductor
 import LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOne
+import LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor
 import LeanBridge.ForMathlib.NumberTheory.Artin.GaloisOrbit
 import LeanBridge.ForMathlib.NumberTheory.Artin.GaloisOrbitCharacter
 import LeanBridge.ForMathlib.NumberTheory.Artin.LFunction
@@ -582,6 +586,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HeckeSquareInte
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HolomorphicSlashConvention
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.KernelPair
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Label
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LaplaceBeltrami
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LaplacianMoebius
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LevelOperators
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.MainLemma
@@ -769,12 +774,14 @@ import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyFactorisation
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyLabellingFacts
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyParity
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.FixedField
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitIndexSucc
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaussSumPortrait
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Generators
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GroupStructure
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Induced
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.KloostermanSum
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.KroneckerSymbolReal
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Minimal
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.MinimalTrivial
@@ -975,6 +982,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewOld
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Normalisations
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Series
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SeriesWeightOneTwo
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanModularNewOld
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.CharPoly
@@ -1072,6 +1081,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.DistinguishingPri
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.DistinguishingPrimesSingleton
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.EigenformLFunction
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Embedding
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.EmbeddingLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.FrickeDimension
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisActionOnNewforms
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisConjugate
@@ -1085,11 +1095,13 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.HeckeKernel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.HeckePolynomial
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Level
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LmfdbLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Maximal
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NebentypusRigidity
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewformSubspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewspaceDecomposition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.OldSpaceDecomposition
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.OldSpaceMultiplicity
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RationalHeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RationalStructure
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder
@@ -1143,6 +1155,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerW
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ClassNumberFormula
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation
+import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EmbeddingGenerator
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FieldIndex
@@ -1169,6 +1182,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexFieldGalois
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexFieldInverseType
+import LeanBridge.ForMathlib.NumberTheory.NumberField.RelativeClassNumber
 import LeanBridge.ForMathlib.NumberTheory.NumberField.RootDiscrUnramified
 import LeanBridge.ForMathlib.NumberTheory.NumberField.SerreOdlyzkoBound
 import LeanBridge.ForMathlib.NumberTheory.NumberField.SerreOdlyzkoInequality

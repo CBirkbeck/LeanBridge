@@ -21,8 +21,8 @@ by a multiple.
 By the Kronecker–Weber theorem (`TauCeti.ClassFieldTheory.kroneckerWeber`), every one-dimensional
 Artin representation is trivial on `ker χ_n` for some `n`, so that `χ_ρ` is defined for all of them;
 the results here assume it for the given `n`. The LMFDB takes `n` to be the conductor of `ρ`, at
-which `χ_ρ` is primitive; that the Artin conductor of `ρ` is the conductor of `χ_ρ` is a further
-consequence of class field theory, not proved here.
+which `χ_ρ` is primitive: by class field theory, the Artin conductor of `ρ` is the conductor of
+`χ_ρ`. Both facts are proved in `LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor`.
 
 ## Main definitions
 

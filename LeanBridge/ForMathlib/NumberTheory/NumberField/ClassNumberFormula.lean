@@ -16,7 +16,8 @@ as a statement about the residue of the meromorphic continuation of `ζ_K` at `s
   to `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)` as the complex number `s` tends to `1`.
 
 The continuation of `ζ_K` to the whole complex plane, which the LMFDB knowl also asserts, is
-Hecke's theorem and is not available.
+Hecke's theorem, proved as `LeanBridge.classNumberFormula` in
+`LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke`.
 -/
 
 open Filter Topology

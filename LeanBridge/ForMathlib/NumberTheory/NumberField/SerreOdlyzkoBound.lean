@@ -6,8 +6,8 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 Let `C_n` be the least root discriminant of a number field of degree `n`. Assuming the generalized
 Riemann hypothesis, Odlyzko's analytic lower bounds for discriminants give `limsup C_n ≥ Ω`, for the
 constant `Ω = 8 π e ^ γ` introduced by Serre. This file defines `Ω`; the conditional bound needs the
-generalized Riemann hypothesis for Dedekind zeta functions, whose statement is not available, as
-`NumberField.dedekindZeta` is not continued to the whole complex plane.
+generalized Riemann hypothesis (`GeneralizedRiemannHypothesis`, used by
+`NumberField.SerreOdlyzkoInequality`) and Odlyzko's analytic bounds, which are not available.
 
 ## Main definitions
 

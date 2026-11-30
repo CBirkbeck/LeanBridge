@@ -11,10 +11,13 @@ product, and its elements as the Eisenstein forms; the Eisenstein forms of level
 `χ` are those in `M_k(N, χ)`. This file makes these definitions in every weight, and proves that
 `M_k(Γ) = E_k(Γ) ⊕ S_k(Γ)` and `M_k(N, χ) = E_k(N, χ) ⊕ S_k(N, χ)`.
 
-Tau Ceti defines, in weight at least `3`, Eisenstein subspaces as spans of Eisenstein series
-(`TauCeti.eisensteinSubspace`, `TauCeti.EisensteinSeries.congruenceEisensteinSubspace`). These are
-also complements of the cusp forms, but their equality with the orthogonal complement, which
-amounts to the Petersson orthogonality of Eisenstein series and cusp forms, is not proved here.
+Tau Ceti defines Eisenstein subspaces as spans of Eisenstein series in every weight
+(`TauCeti.eisensteinSubspace` for weight at least `3`, `TauCeti.weightTwoEisensteinSubspace`,
+`TauCeti.weightOneEisensteinSubspace`, `TauCeti.EisensteinSeries.congruenceEisensteinSubspace`),
+put together in LeanBridge's `ModularForm.eisensteinSpan`. These are also complements of the cusp
+forms, and they equal the orthogonal complement exactly when the Eisenstein series are
+Petersson-orthogonal to the cusp forms
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), which is not proved here.
 
 ## Main definitions
 

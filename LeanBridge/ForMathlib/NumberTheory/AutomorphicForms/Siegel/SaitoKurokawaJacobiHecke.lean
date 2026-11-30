@@ -20,9 +20,9 @@ where `(-N/p)` is the Kronecker symbol (`ModularForm.negKronecker`) and `c(N/p²
 `φ_{10,1}` (`k = 9`, `f = Δ E₆`) at `p = 2, 3, 5, 7` and `N < 200`. At `p = 2` it fails for
 `N ≡ 1, 2 (mod 4)`, where `c(N) = 0` but `c(4N)` need not vanish (`c(4) = -2` for `φ_{10,1}`).
 
-The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`) because the pinned Tau
-Ceti has none; Tau Ceti's main has it as `TauCeti.kroneckerSym (-N) p` (`kroneckerSym_two_right`,
-`kroneckerSym_eq_legendreSym`), which should replace it after the bump.
+The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`). Tau Ceti's
+`TauCeti.kroneckerSym (-N) p`, at the pin since the v4.36.0 bump (`kroneckerSym_two_right`,
+`kroneckerSym_eq_legendreSym`), should replace it.
 
 ## Main definitions
 
