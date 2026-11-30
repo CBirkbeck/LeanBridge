@@ -15,13 +15,14 @@ distinguishes the embeddings with the same character.
 The label `x` follows an ordering of the Galois orbits of Siegel newforms that the knowl does not
 specify (it links to a knowl `mf.siegel.hecke_galois_orbit` that does not exist), and `i` follows
 an LMFDB ordering of the embeddings: they are database numberings, with nothing to formalise in
-them. The Conrey index `n` is a mathematical function of the character, but Conrey labels are not
-available in the pinned Tau Ceti, so it is not formalised; nor are Siegel newforms, outside the
-spaces of forms. The mathematically defined part `g.F.N.k₁…k_d.a` of the label depends only on the
-space `S_k^new(Γ_F(N), χ)` that contains `f`, and on `χ` only through its Galois orbit: the letters
-`a` encode the orbit index of `χ` (`DirichletCharacter.orbitIndex`), which determines the
-orbit (`SiegelUpperHalfSpace.newformLabel_eq_newformLabel_iff`). The knowl does not say how the
-families are written in the label, so the family is recorded as such.
+them. The Conrey index `n` is a mathematical function of the character, formalised with the labels
+of the embedded forms in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EmbeddedLabel`;
+Siegel newforms are not formalised, outside the spaces of forms. The mathematically defined part
+`g.F.N.k₁…k_d.a` of the label depends only on the space `S_k^new(Γ_F(N), χ)` that contains `f`, and
+on `χ` only through its Galois orbit: the letters `a` encode the orbit index of `χ`
+(`DirichletCharacter.orbitIndex`), which determines the orbit
+(`SiegelUpperHalfSpace.newformLabel_eq_newformLabel_iff`). The knowl does not say how the families
+are written in the label, so the family is recorded as such.
 
 In degree `2`, the weight `(k, j)` is that of the representation `det^k ⊗ Sym^j`
 (`SiegelUpperHalfSpace.rhoKJ`), and the groups of the three families are `Γ(N)`, `Γ₀(N)` and the

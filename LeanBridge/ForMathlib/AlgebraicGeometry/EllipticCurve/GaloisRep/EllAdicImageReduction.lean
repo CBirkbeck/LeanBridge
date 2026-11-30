@@ -11,9 +11,11 @@ here: an open `H` is the inverse image of its projection to `GL₂(ℤ/ℓⁿℤ
 determines `H`; and two subgroups that are the inverse images of their reductions modulo `ℓⁿ` are
 conjugate as soon as their reductions are, invertible matrices modulo `ℓⁿ` lifting to `GL₂(ℤ_ℓ)`.
 The projections in two bases of the Tate module are conjugate, so the conjugacy class of the
-projection depends only on the curve. The label itself, whose last component is a numbering of the
-subgroups of `GL₂(ℤ/ℓⁿℤ)` of given level, index and genus, is not formalised; its level and index
-are `WeierstrassCurve.tateModuleGaloisImageLevel` and `WeierstrassCurve.tateModuleGaloisImageIndex`.
+projection depends only on the curve. The mathematically defined part of the label is
+`Matrix.GeneralLinearGroup.rszbLabelOfZMod`; its last component, a numbering of the subgroups of
+`GL₂(ℤ/ℓⁿℤ)` of given level, index and genus, is not formalised. The level and the index of the
+image are `WeierstrassCurve.tateModuleGaloisImageLevel` and
+`WeierstrassCurve.tateModuleGaloisImageIndex`.
 That the image is open when the curve has no complex multiplication (Serre's open image theorem),
 and the description of the image for curves with complex multiplication, are not proved.
 

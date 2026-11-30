@@ -1,5 +1,6 @@
 import Mathlib.FieldTheory.Galois.Basic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Sibling
+import TauCeti.FieldTheory.Galois.GaloisClosure
 
 /-!
 # Siblings of a transitive permutation group
@@ -19,12 +20,13 @@ actions of `G` then correspond to the sibling fields of `L ^ H`.
 
 * `IntermediateField.nonempty_algEquiv_fixedField_iff`: the fixed fields of two subgroups of
   `Gal(L/K)` are isomorphic exactly when the subgroups are conjugate.
-* `IntermediateField.normalClosure_fixedField`: the normal closure of the fixed field of `H` is the
-  fixed field of the normal core of `H`.
 * `IntermediateField.isSibling_fixedField_iff`: the fixed fields of `H` and `H'` are sibling fields
   exactly when `H` and `H'` are not conjugate and have the same normal core.
 * `IntermediateField.isSibling_fixedField_iff_isSibling`: if the normal core of `H` is trivial, the
   fixed fields of `H` and `H'` are sibling fields exactly when `H'` is a sibling of `H`.
+
+The normal closure of the fixed field of `H` is the fixed field of the normal core of `H`: this is
+Tau Ceti's `IntermediateField.normalClosure_fixedField`.
 -/
 
 open Subgroup
@@ -74,16 +76,6 @@ lemma nonempty_algEquiv_fixedField_iff :
     rwa [hmap, fixingSubgroup_fixedField, fixingSubgroup_fixedField, eq_comm] at h
   · rw [← IsGalois.fixedField_fixingSubgroup ((fixedField H).map _), IsGalois.map_fixingSubgroup,
       fixingSubgroup_fixedField, hσ]
-
-/-- **The normal closure of the fixed field of a subgroup is the fixed field of its normal core.**
--/
-lemma normalClosure_fixedField : normalClosure K (fixedField H) L = fixedField H.normalCore := by
-  refine le_antisymm (normalClosure_le_iff_of_normal.mpr <| fixedField_le H.normalCore_le) ?_
-  rw [← IsGalois.fixedField_fixingSubgroup (normalClosure K (fixedField H) L)]
-  refine fixedField_le <| Subgroup.normal_le_normalCore.mpr ?_
-  have h : (normalClosure K (fixedField H) L).fixingSubgroup ≤ (fixedField H).fixingSubgroup :=
-    fixingSubgroup_le (le_normalClosure (fixedField H))
-  rwa [fixingSubgroup_fixedField] at h
 
 lemma nonempty_algEquiv_normalClosure_fixedField_iff :
     Nonempty (normalClosure K (fixedField H) L ≃ₐ[K] normalClosure K (fixedField H') L) ↔

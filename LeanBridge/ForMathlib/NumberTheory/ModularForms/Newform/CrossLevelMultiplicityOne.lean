@@ -14,21 +14,23 @@ hypothesis under which the old-space decompositions (LMFDB `cmf.decomposition.ol
 `cmf.decomposition.old.gamma0chi`) are direct.
 
 This file proves it whenever one of the two levels divides the other, with agreement asked only at
-the primes not dividing `N`; the pinned Tau Ceti has that case only with agreement at every prime
-prime to the larger level (`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`).
+the primes not dividing `N`; Tau Ceti's
+`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq` asks for agreement at every
+prime prime to the larger level.
 For `M₁ ∣ M₂`, the difference `g₂ - g₁` at level `M₂` is a good Hecke eigenvector with `a₁ = 0`,
 so its coefficients vanish at every index coprime to `N`, hence (Main Lemma away from the level,
 `TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) at every index
 coprime to `M₂`, and it is old. If `M₁ ≠ M₂`, `g₁` is old at level `M₂`, so `g₂` is old and new,
 which is absurd; if `M₁ = M₂`, the difference is also new, hence zero.
 
-So `CrossLevelMultiplicityOne N k` is equivalent to its case of two levels neither of which
-divides the other, `HeckeRing.GL2.Newform.IncomparableLevelMultiplicityOne N k`, which stays
-open: it needs the local theory of Atkin–Lehner and Li (or Rankin–Selberg). When `N` is a prime
-power, the divisors of `N` form a chain, and the old-space decompositions are unconditional.
-For `S_k(N, χ)` only the newforms whose nebentypus induces `χ` matter, hence only the levels
-through which `χ` factors: the decomposition rests on the case of the incomparable-level statement
-for `χ` alone, and is unconditional when those levels form a chain.
+So `CrossLevelMultiplicityOne N k` is equivalent to its case of two levels neither of which divides
+the other, `HeckeRing.GL2.Newform.IncomparableLevelMultiplicityOne N k`, which this file does not
+prove; the Tau Ceti pin `aa3cfad1` proves strong multiplicity one across all levels
+(`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`), on which this file is to be
+rebased. When `N` is a prime power, the divisors of `N` form a chain, and the old-space
+decompositions are unconditional. For `S_k(N, χ)` only the newforms whose nebentypus induces `χ`
+matter, hence only the levels through which `χ` factors: the decomposition rests on the case of the
+incomparable-level statement for `χ` alone, and is unconditional when those levels form a chain.
 
 ## Main definitions
 

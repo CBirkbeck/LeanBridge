@@ -18,7 +18,7 @@ The construction is a bijection between the one-dimensional representations triv
 up to isomorphism, and the Dirichlet characters modulo `n`, and it is compatible with replacing `n`
 by a multiple.
 
-By the Kronecker–Weber theorem, which is in neither Mathlib nor Tau Ceti, every one-dimensional
+By the Kronecker–Weber theorem (`TauCeti.ClassFieldTheory.kroneckerWeber`), every one-dimensional
 Artin representation is trivial on `ker χ_n` for some `n`, so that `χ_ρ` is defined for all of them;
 the results here assume it for the given `n`. The LMFDB takes `n` to be the conductor of `ρ`, at
 which `χ_ρ` is primitive; that the Artin conductor of `ρ` is the conductor of `χ_ρ` is a further
@@ -177,7 +177,7 @@ canonical isomorphism `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/nℤ)ˣ`, and `χ_ρ` is the 
 On a one-dimensional space, `ρ(σ)` is multiplication by `χ_ρ(χ_n(σ))`
 (`Representation.apply_eq_dirichletCharacter_smul`).
 
-By the Kronecker–Weber theorem, not available, every one-dimensional Artin representation is
+By the Kronecker–Weber theorem, proved in Tau Ceti, every one-dimensional Artin representation is
 trivial on `Gal(ℚ̄/ℚ(ζ_n))` for some `n`. The LMFDB takes for `n` the conductor of `ρ`; here `n` is
 any modulus for which the hypothesis holds, and changing it to a multiple changes the level of `χ_ρ`
 (`Representation.dirichletCharacter_changeLevel`). -/

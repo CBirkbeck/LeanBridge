@@ -21,7 +21,9 @@ holds by induction on the rank, and uniqueness holds for definite lattices, but 
 ones: with `U` the hyperbolic plane, which is indecomposable, `U ⊕ ⟨-1⟩ ≅ ⟨1⟩ ⊕ ⟨-1⟩ ⊕ ⟨-1⟩`.
 Existence and the block diagonal Gram matrices are proved in
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExistence`; uniqueness for
-definite lattices (Eichler's theorem) and the indefinite example are not formalised.
+definite lattices (Eichler's theorem) and the indefinite example, as its negative
+`U ⊕ ⟨1⟩ ≅ ⟨-1⟩ ⊕ ⟨1⟩ ⊕ ⟨1⟩` of signature `(2, 1)`, in
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness`.
 
 ## Main definitions
 

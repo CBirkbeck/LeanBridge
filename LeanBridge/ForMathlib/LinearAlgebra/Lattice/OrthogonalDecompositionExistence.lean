@@ -18,10 +18,10 @@ of the summands, and conversely the blocks of such a basis span the summands of 
 decomposition.
 
 The uniqueness of the decomposition into indecomposable summands, up to the order of the summands,
-holds for positive definite lattices (Eichler's theorem, with Kneser's proof; it fails for
-indefinite lattices, see `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition`). It
-is not proved here: it is `LinearMap.BilinForm.eq_orthComponents_iff` on Tau Ceti's main, which
-the pinned Tau Ceti lacks.
+holds for definite lattices (Eichler's theorem, with Kneser's proof; it fails for indefinite
+lattices, see `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition`). Both are
+proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness`, the
+first from Tau Ceti's `LinearMap.BilinForm.eq_orthComponents_iff`.
 
 ## Main definitions
 

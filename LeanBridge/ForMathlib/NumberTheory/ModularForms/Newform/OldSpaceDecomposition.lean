@@ -17,14 +17,15 @@ modulo `M` inducing `χ`.
 
 That the images span is Tau Ceti's `HeckeRing.GL2.Newform.span_levelRaise_eq_top`. That the sum is
 direct rests on strong multiplicity one across levels (Atkin–Lehner, Li; Miyake, Theorem 4.6.19):
-two newforms of levels dividing `N`, with the same character and the same eigenvalues at the
-primes not dividing `N`, are equal. This is not in the pinned Tau Ceti, which has it when one of
-the two levels divides the other and the eigenvalues agree at every prime prime to the larger
-level (`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`); it enters here as
-the explicit hypothesis `HeckeRing.GL2.Newform.CrossLevelMultiplicityOne`. Everything else is
-proved: eigenvectors of the good Hecke operators and of the diamond operators with different
-eigenvalues are independent, and the forms `f(q^t)` attached to one newform `f` are independent
-by their `q`-expansions.
+two newforms of levels dividing `N`, with the same character and the same eigenvalues at the primes
+not dividing `N`, are equal. It enters here as the explicit hypothesis
+`HeckeRing.GL2.Newform.CrossLevelMultiplicityOne`. The Tau Ceti pin `aa3cfad1` proves it
+(`HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_comp_unitsMap_eq`), and both decompositions with no
+hypothesis (`TauCeti.isInternal_map_levelRaiseₗ_cuspFormsNew`,
+`TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`), on which this file
+is to be rebased. Everything else is proved here: eigenvectors of the good Hecke operators and of
+the diamond operators with different eigenvalues are independent, and the forms `f(q^t)` attached to
+one newform `f` are independent by their `q`-expansions.
 
 ## Main definitions
 

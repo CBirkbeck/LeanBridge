@@ -16,8 +16,11 @@ multiplicity* (LMFDB `cmf.inner_twist_multiplicity`).
 
 The newforms are Tau Ceti's `HeckeRing.GL2.Newform`, and Galois conjugacy is
 `HeckeRing.GL2.Newform.IsGaloisConjugate`, through automorphisms of `ℂ`. Galois conjugate newforms
-have the same level and weight, which is not proved here, and the Galois conjugates of `f` are
-taken in its Galois orbit, among the newforms of its level and weight. An inner twist of `f` is
+have the same level and weight, which is not proved here (the weight would follow from the
+recurrence of `a_{p²}`, as in `HeckeRing.GL2.Newform.IsTwistBy.weight_eq`, and then the level from
+Tau Ceti's `HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_qExpansion_coeff_eq`), and
+the Galois conjugates of `f` are taken in its Galois orbit, among the newforms of its level and
+weight. An inner twist of `f` is
 recorded here as the pair `(χ, g)` of the primitive character `χ` and the Galois conjugate `g` of
 `f`, rather than as the pair `(χ, σ)`. The newform `g` corresponds to `σ` through the embedding of
 the coefficient field of `f` that it defines, and the two descriptions agree by Ribet's theorem

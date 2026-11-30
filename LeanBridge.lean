@@ -9,6 +9,7 @@ import LeanBridge.ForMathlib.Algebra.Group.Subgroup.InducedOperation
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Arithmetic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadius
+import LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadiusJarnik
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Extreme
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ExtremeHexagonal
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.MinimalVectors
@@ -30,6 +31,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.Cyclic
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.LPolynomialCoeff
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.Ordinary
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.PRank
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.Supersingular
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.WeilPolynomial
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GL2Type
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisCoefficients
@@ -65,6 +67,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyRiemannSurface
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyTransitive
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.NodalReduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.ProjectiveLineCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Quotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.QuotientExistence
@@ -163,6 +166,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MaximalGaloisImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MumfordRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CanonicalSelfIntersection
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComponentIdeal
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CongruenceSubgroup
@@ -229,6 +233,7 @@ import LeanBridge.ForMathlib.FieldTheory.GaloisGroupCubeRootTwo
 import LeanBridge.ForMathlib.FieldTheory.GenericPolynomial
 import LeanBridge.ForMathlib.FieldTheory.GenericPolynomialRatFunc
 import LeanBridge.ForMathlib.FieldTheory.IsAlgClosureMinimal
+import LeanBridge.ForMathlib.Geometry.Lie.MaximalTorusWeylGroup
 import LeanBridge.ForMathlib.Geometry.Manifold.Algebra.ClosedSubgroupExp
 import LeanBridge.ForMathlib.Geometry.Manifold.Algebra.LieGroupFiniteIndex
 import LeanBridge.ForMathlib.Geometry.Manifold.Algebra.LieGroupIdentityComponent
@@ -378,13 +383,17 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Label
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.LabelClassNumber
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.MartinetSchurmannForm
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.MinkowskiSuccessiveMinima
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.NamedLattices
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Neighbor
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.NeighborAdjacency
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.NeighborAdjacencyDeterminant23
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.NormalizedMinimalVector
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExistence
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.PackingDensity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootSublattice
@@ -627,6 +636,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWeigh
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWitt
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DiscreteProperAction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EisensteinSubspace
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EmbeddedLabel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierExistence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierExpansion
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierLevi
@@ -754,6 +764,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorSiegelEi
 import LeanBridge.ForMathlib.NumberTheory.BernoulliRadius
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.LeastLevel
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.MaximalRealSubfieldAdjoin
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyConductor
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyFactorisation
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyLabellingFacts
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyParity
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.FixedField
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaussSumPortrait
@@ -761,6 +775,7 @@ import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Generators
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GroupStructure
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Induced
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.KloostermanSum
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Minimal
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.MinimalTrivial
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector
@@ -797,6 +812,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalStrip
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Dirichlet
 import LeanBridge.ForMathlib.NumberTheory.LFunction.EulerProduct
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Label
+import LeanBridge.ForMathlib.NumberTheory.LFunction.LabelConreyIndex
 import LeanBridge.ForMathlib.NumberTheory.LFunction.LowestZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.NontrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.NontrivialZeroCriticalLine
@@ -816,6 +832,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZeroOrder
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunctionZeros
+import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletBernoulli
 import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletModThree
 import LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AbsoluteGaloisGroupHom
@@ -943,6 +960,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.MinimalTwist
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Necklace
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.NonsplitCartanCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.PSL2Index
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.RSZBLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.S4Curve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.S4CurveDeterminant
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.SL2Level
@@ -956,6 +974,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.CuspClasses
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewOld
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Normalisations
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Series
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SeriesWeightOneTwo
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.CharPoly
@@ -969,6 +988,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Holomorphic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.LevelOne
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Trace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1Index
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GrowthCondition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.HeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.BaseChange
@@ -1095,12 +1115,15 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistAutGroup
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistGroup
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistRibet
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Minimal
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.MinimalAcrossWeights
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Multiplicity
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.MultiplicityExample
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwistConductor
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwistField
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwistQuadratic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.TraceOfTwist
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Uniqueness
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.WeilConverse.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.WeilConverse.Direct
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.WeilConverse.EllipticInvariance
@@ -1116,6 +1139,7 @@ import LeanBridge.ForMathlib.NumberTheory.MulChar.FieldOfValues
 import LeanBridge.ForMathlib.NumberTheory.MulChar.GaloisAction
 import LeanBridge.ForMathlib.NumberTheory.MulChar.Order
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductor
+import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerWeber
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ClassNumberFormula
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation

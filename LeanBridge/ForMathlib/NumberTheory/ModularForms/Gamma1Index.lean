@@ -10,9 +10,10 @@ right entry, so `[Γ₀(N) : Γ₁(N)] = φ(N)` and `[SL₂(ℤ) : Γ₁(N)] = [
 `N ≥ 1`. With Tau Ceti's `[SL₂(ℤ) : Γ₀(pᵏ)] = p ^ (k - 1) (p + 1)`, this gives the index
 `[SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)` in the LMFDB's Sturm bound
 `⌊k [SL₂(ℤ) : Γ₁(N)] / 12⌋` (LMFDB `cmf.sturm_bound_gamma1`) at prime power levels `N = pᵏ`. At
-the other levels it follows in the same way from Dedekind's formula
-`[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`, which is on Tau Ceti's main
-(`CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`) but not at LeanBridge's pin of Tau Ceti.
+every level it follows from Dedekind's formula `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`
+(Tau Ceti's `CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`):
+`CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod`, in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound`.
 
 ## Main results
 

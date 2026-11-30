@@ -21,8 +21,10 @@ level `N₁ N₂` and character `χ₁ χ₂`
 (`charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`). Tau Ceti identifies the nonconstant
 Fourier coefficients of its series; the constant term, which Tau Ceti leaves as a lattice sum, is
 identified here with `½ δ_{χ₁ = 1} L(1 - k, χ₂)` through the functional equation of Dirichlet
-`L`-functions and the product of the Gauss sums of `χ₂` and `χ₂⁻¹`. The modularity of the series
-in weights `1` and `2` is not proved.
+`L`-functions and the product of the Gauss sums of `χ₂` and `χ₂⁻¹`. In weights `1` and `2` the
+series is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` and, apart from
+`E₂^{1, 1} = -E₂ / 24`, `TauCeti.EisensteinSeries.normalizedCharG2MF`
+(`LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SeriesWeightOneTwo`).
 
 ## Main definitions
 

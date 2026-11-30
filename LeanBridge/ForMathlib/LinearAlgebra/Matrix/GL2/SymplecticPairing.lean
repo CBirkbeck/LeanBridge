@@ -32,11 +32,12 @@ In the Galois-module variant a group `G`, such as an absolute Galois group, acts
 `μ_N`, hence on `⋀²M` (Tau Ceti's `Representation.exteriorPower`); a symplectic structure is then
 `G`-equivariant, and a symplectic isomorphism of Galois modules is a `G`-equivariant isomorphism
 that is symplectic (`LinearEquiv.IsGaloisSymplectic`), `-1` for instance. The variant in which `M`
-is a finite étale group scheme that is `(ℤ/Nℤ)²` étale locally is not formalised. Tau Ceti has
-commutative group schemes as group objects over a base, constant group schemes, finite étale
-schemes over an affine base and the group scheme `μ_N` (`TauCeti.RootsOfUnityGroup.groupScheme`),
-but neither tree has the second exterior power of a group scheme, or alternating pairings of group
-schemes with values in `μ_N`, nor the notion of a group scheme that is `(ℤ/Nℤ)²` étale locally.
+is a finite étale group scheme that is `(ℤ/Nℤ)²` étale locally is formalised through nondegenerate
+alternating pairings `G ×_S G ⟶ μ_N` of group schemes (Tau Ceti's
+`TauCeti.CategoryTheory.IsBilinear` and `TauCeti.CategoryTheory.IsAlternating`), in the module
+`LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism`
+(`AlgebraicGeometry.Scheme.IsSymplecticPairing`, `AlgebraicGeometry.Scheme.IsSymplecticIso`); the
+second exterior power of a group scheme is in neither tree.
 
 ## Main definitions
 

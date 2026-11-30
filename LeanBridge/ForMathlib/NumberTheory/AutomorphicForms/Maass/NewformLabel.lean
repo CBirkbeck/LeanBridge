@@ -30,10 +30,11 @@ data, all the components are functions of the form:
 The knowl's "there are only finitely many Maass newforms" with a given eigenvalue needs this
 normalisation, since a nonzero multiple of a newform is a newform.
 
-Not available here: the Conrey labels `N.a` of the other characters (`TauCeti.conreyCharacter`, on
-Tau Ceti's main but not at the pinned version), the coefficients of the newforms with a nontrivial
-character, and the Maass newforms of weight `k ≠ 0`, for which `UpperHalfPlane.IsMaassFormOfWeight`
-has no new space. For them the label is `UpperHalfPlane.maassLabel`, from its components.
+Not available here: the coefficients of the newforms with a nontrivial character (whose Conrey
+labels `N.a` are given by `DirichletCharacter.lmfdbConreyIndex`, built on `TauCeti.conreyCharacter`,
+at the pin since the v4.36.0 bump; neither is used here), and the Maass newforms of weight `k ≠ 0`,
+for which `UpperHalfPlane.IsMaassFormOfWeight` has no new space. For them the label is
+`UpperHalfPlane.maassLabel`, from its components.
 Classically a newform of trivial character is even or odd, and an even and an odd newform never
 have the same normalised coefficients, which are not proved here either. So the index `d`
 determines the newform among those with the same eigenvalue and parity, and a cusp newform neither

@@ -11,12 +11,13 @@ and valuation ring `O_𝔭`. The Tamagawa number of `E` at `𝔭` (LMFDB `ec.tam
 index `c_𝔭(E) = [E(K_𝔭) : E⁰(K_𝔭)]`, where `E⁰(K_𝔭)` is the subgroup of points whose reduction
 modulo `𝔭` is a nonsingular point, the reduction being taken on a minimal Weierstrass equation over
 `O_𝔭`. Here the minimal equation is Mathlib's chosen one, `WeierstrassCurve.minimal`, and `E⁰(K_𝔭)`
-is Tau Ceti's `WeierstrassCurve.Affine.nonsingularReduction`. That the index does not depend on
-the minimal equation, that it is finite (so positive), and that Tate's algorithm computes it
-(Tau Ceti's `WeierstrassCurve.tateLocalIndex`) are not formalised here; an infinite index would
-have the value `0` of `AddSubgroup.index`. The Tamagawa number is `1` at every prime of good
-reduction, so only finitely many of them differ from `1`, and their product over all primes is the
-Tamagawa product.
+is Tau Ceti's `WeierstrassCurve.Affine.nonsingularReduction`. That the index does not depend on the
+minimal equation, that it is finite (so positive), and that Tate's algorithm computes it are proved
+at the Tau Ceti pin for the same index, `WeierstrassCurve.tamagawaNumberAt` with `R = 𝓞 K`, on which
+this file is to be rebased; they are not formalised here, where an infinite index would have the
+value `0` of `AddSubgroup.index`. The Tamagawa number is `1` at every prime of good reduction, so
+only finitely many of them differ from `1`, and their product over all primes is the Tamagawa
+product.
 
 ## Main definitions
 
@@ -51,7 +52,8 @@ open scoped Classical in
 Weierstrass curve `W` over a number field `K` at a prime `𝔭`, where `E(K_𝔭)` is the group of points
 of Mathlib's chosen minimal equation, over the valuation ring of the completion `K_𝔭`, of the base
 change of `W` to `K_𝔭`, and `E⁰(K_𝔭)` is its subgroup of points whose reduction modulo `𝔭` is
-nonsingular. An infinite index would read `0`; the index is finite, but that is not formalised. -/
+nonsingular. An infinite index would read `0`; the index is finite, as Tau Ceti's
+`WeierstrassCurve.tamagawaNumberAt_pos` proves for the same index, but not here. -/
 noncomputable def numberFieldTamagawaNumber : ℕ :=
   (((W⁄(p.adicCompletion K)).minimal (p.adicCompletionIntegers K)).toAffine.nonsingularReduction
     Valued.v).index

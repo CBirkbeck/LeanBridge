@@ -19,13 +19,16 @@ so their difference is a good Hecke eigenvector with `a₁ = 0`. It therefore va
 prime to `N N'` and to the exceptional primes, and the Main Lemma away from the level
 (`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) removes the
 exceptional primes. So `a_n(h) = a_n(f)` at every `n` prime to `N N'`. Strong multiplicity one
-across levels is not used, and it is not proved here: the equality says nothing at the `n` sharing
-a prime factor with `N N'`, nor that `N = N'`. This is why the converse of
-`HeckeRing.GL2.Newform.IsTwistBy.isTwistAtAlmostAllPrimes` is stated for `g` of the level and weight
-of `f`: then the indices prime to the level of `f` and the modulus of `ψ` are prime to the level of
-the twist `f ⊗ ψ` (`HeckeRing.GL2.Newform.exists_isTwistBy`) and to the level of `g`. For `g` of
-another level it is not proved here, and neither is it proved that twist equivalent newforms have
-the same weight.
+across levels is not used here: the equality says nothing at the `n` sharing a prime factor with
+`N N'`, nor that `N = N'`. This is why the converse of
+`HeckeRing.GL2.Newform.IsTwistBy.isTwistAtAlmostAllPrimes` is stated here for `g` of the level and
+weight of `f`: then the indices prime to the level of `f` and the modulus of `ψ` are prime to the
+level of the twist `f ⊗ ψ` (`HeckeRing.GL2.Newform.exists_isTwistBy`) and to the level of `g`. For
+`g` of the weight of `f` and of any level it is
+`HeckeRing.GL2.Newform.isTwistBy_iff_isTwistAtAlmostAllPrimes`, in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Uniqueness`, through Tau Ceti's strong
+multiplicity one across levels, and a twist `f ⊗ ψ` has the weight of `f`
+(`HeckeRing.GL2.Newform.IsTwistBy.weight_eq`).
 
 The clauses of `cmf.self_twist` that a nontrivial self twist character has order `2` and is the
 Kronecker character of a quadratic field are

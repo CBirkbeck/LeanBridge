@@ -39,9 +39,10 @@ variable {N N' : ℕ} [NeZero N] [NeZero N'] {k : ℤ} {f : Newform N k} {g : Ne
 
 variable (f) in
 /-- A newform `f` of level `N` is **minimal** (LMFDB `cmf.minimal`) if it is not a twist of a
-newform of lower level, i.e. if no newform of level less than `N` is twist equivalent to it. Twist
-equivalent newforms have the same weight, a theorem that is not proved here, so the newforms of
-lower level are taken of the weight of `f`. -/
+newform of lower level, i.e. if no newform of level less than `N` is twist equivalent to it. The
+newforms of lower level are taken of the weight of `f`: with the LMFDB's twists `g ⊗ ψ` of the
+newforms of all lower levels and all weights this is `isMinimal_iff_not_exists_isTwistBy`, in
+`Twist/MinimalAcrossWeights.lean`. -/
 def IsMinimal : Prop :=
   ¬∃ (L : ℕ+) (g : Newform L k), (L : ℕ) < N ∧ g.IsTwistEquivalent f
 

@@ -16,8 +16,8 @@ genus of `L`. Every lattice in the genus of `L` has the rank of `L`, so it is is
 in the ambient space `V` of `L` (not proved here), and the classes are counted among the lattices
 in `V`. The class number is a cardinality, `0` when the genus contains infinitely many classes; it
 is finite for nondegenerate lattices, in particular for the positive definite lattices of the
-LMFDB (not proved here). Tau Ceti's `main` branch has the same definition, as
-`TauCeti.IntegralLattice.classNumber`, which is not in the pinned version.
+LMFDB (Tau Ceti's `TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`). It is Tau Ceti's
+`TauCeti.IntegralLattice.classNumber` (`TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`).
 
 ## Main definitions
 
@@ -42,8 +42,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L M : IntegralLattice V}
 
 variable (V) in
 /-- **Isometry** of integral lattices in `V`, as an equivalence relation: `L` and `M` are related
-when there is an isometry from `L` to `M`. Tau Ceti's `main` branch has it as
-`TauCeti.IntegralLattice.isometrySetoid`. -/
+when there is an isometry from `L` to `M`. It is Tau Ceti's
+`TauCeti.IntegralLattice.isometrySetoid`, by definition. -/
 def isometricSetoid : Setoid (IntegralLattice V) where
   r L M := Nonempty (Isometry L M)
   iseqv := ⟨fun L ↦ ⟨.refl L⟩, fun ⟨e⟩ ↦ ⟨e.symm⟩, fun ⟨e⟩ ⟨f⟩ ↦ ⟨e.trans f⟩⟩
@@ -52,9 +52,9 @@ variable (L) in
 /-- The **class number** (LMFDB `lattice.class_number`) of an integral lattice `L` in `V`: the
 number of isometry classes of integral lattices in the genus of `L`, counted among the lattices in
 `V`, which contain a representative of every class of the genus. It is `0` when the genus contains
-infinitely many classes. This is the definition of `TauCeti.IntegralLattice.classNumber` in Tau
-Ceti's `main` branch, which the pinned Tau Ceti lacks; it is a stopgap, to be replaced by that
-declaration when the pin is bumped. -/
+infinitely many classes. It is Tau Ceti's `TauCeti.IntegralLattice.classNumber` by definition
+(`TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`), a stopgap from before the bump, to
+be replaced by it. -/
 noncomputable def genusClassNumber : ℕ :=
   Nat.card (Quotient.mk (isometricSetoid V) '' {M | L.SameGenus M})
 

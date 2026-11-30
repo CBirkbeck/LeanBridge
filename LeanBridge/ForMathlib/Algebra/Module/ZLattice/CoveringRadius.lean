@@ -3,11 +3,12 @@ import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 /-!
 # The covering radius of a lattice
 
-The covering radius, or inhomogeneous minimum, of a convex `0`-symmetric set `K` with respect to a
+The covering radius, or inhomogeneous minimum, of a `0`-symmetric convex body `K` with respect to a
 lattice `L` in `ℝⁿ` is the least `t > 0` such that the translates `x + t K`, `x ∈ L`, cover `ℝⁿ`.
 The covering radius of `L` is that of the closed unit ball: the least `t` such that every point
-lies at distance at most `t` from `L`. Jarník's inequalities `λₙ / 2 ≤ μ ≤ (λ₁ + ⋯ + λₙ) / 2`, which
-need the successive minima of `K` with respect to `L`, are not formalised.
+lies at distance at most `t` from `L`. That the infimum is attained, and Jarník's inequalities
+`λₙ / 2 ≤ μ ≤ (λ₁ + ⋯ + λₙ) / 2 ≤ (n / 2) λₙ`, are proved in
+`LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadiusJarnik`.
 
 ## Main definitions
 
@@ -30,9 +31,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule �
 /-- The **covering radius** or **inhomogeneous minimum** (LMFDB `lattice.covering_radius`)
 `μ(K, L)` of a set `K` with respect to a lattice `L` in a real normed space `E`: the infimum of the
 `t > 0` such that the translates `x + t K`, `x ∈ L`, cover `E`. The LMFDB takes `E = ℝⁿ`, a full
-lattice `L` and a convex `0`-symmetric set `K`; for a compact convex body `K` with `0` in its
-interior the infimum is attained, so it is the LMFDB's minimum. If no `t` works, as for a lattice
-that is not full, the value is the junk value `0`. -/
+lattice `L` and a `0`-symmetric convex body `K` (the knowl says "convex `0`-symmetric set", to be
+corrected); for such `K` the infimum is attained (`ZLattice.isLeast_inhomogeneousMinimum`), so it
+is the LMFDB's minimum. If no `t` works, as for a lattice that is not full, the value is the junk
+value `0`. -/
 noncomputable def inhomogeneousMinimum (K : Set E) : ℝ :=
   sInf {t | 0 < t ∧ ⋃ x ∈ L, x +ᵥ t • K = univ}
 

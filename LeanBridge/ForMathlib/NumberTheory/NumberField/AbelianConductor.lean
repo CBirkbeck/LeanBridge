@@ -12,11 +12,12 @@ the Dirichlet character group of `K`; Mathlib's
 `IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` is this correspondence for the
 subfields of `ℚ(ζ_n)`.
 
-The Kronecker–Weber theorem is not available (Tau Ceti proves the multiquadratic case), so the
-conductor is defined as an infimum over the levels `n` of the cyclotomic fields into which `K`
-embeds, with the junk value `0` when there is none, which by the Kronecker–Weber theorem happens
-exactly when `K` is not abelian. Every statement below is proved for the fields that do embed in a
-cyclotomic field.
+The conductor is defined as an infimum over the levels `n` of the cyclotomic fields into which `K`
+embeds, with the junk value `0` when there is none, which by the Kronecker–Weber theorem (Tau
+Ceti's `TauCeti.ClassFieldTheory.kroneckerWeber`) happens exactly when `K` is not abelian
+(`NumberField.abelianConductor_pos_iff_isAbelianGalois`, in
+`LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerWeber`). Every statement
+below is proved for the fields that do embed in a cyclotomic field.
 
 ## Main definitions
 
@@ -48,8 +49,9 @@ variable (K : Type*) [Field K] [NumberField K] {n d : ℕ} (N : ℕ) [NeZero N]
 /-- The **conductor** of an abelian number field `K` (LMFDB `nf.conductor`): the least positive
 integer `n` such that `K` embeds in the cyclotomic field `ℚ(ζ_n)`.
 
-By the Kronecker–Weber theorem, which is not available, such an `n` exists exactly when `K` is
-abelian; when there is none the conductor takes the junk value `0`. -/
+By the Kronecker–Weber theorem, such an `n` exists exactly when `K` is abelian
+(`NumberField.abelianConductor_pos_iff_isAbelianGalois`); when there is none the conductor takes
+the junk value `0`. -/
 noncomputable def abelianConductor : ℕ :=
   sInf {n | 0 < n ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ)}
 

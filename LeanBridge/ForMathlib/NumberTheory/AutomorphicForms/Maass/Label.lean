@@ -21,9 +21,9 @@ which `UpperHalfPlane.maassNewformSpectralIndexLabel` is the spectral index; and
 character, whose Conrey label is `N.1`, the even and odd cusp newforms with a given eigenvalue,
 normalised by `a(1) = 1`, have finitely many coefficient sequences
 (`UpperHalfPlane.finite_maassNewformCoeffSet`), and their label is
-`UpperHalfPlane.maassNewformLabel`. Not available: the Conrey labels of the nontrivial characters,
-at the pinned Mathlib and Tau Ceti; the coefficients of the newforms with a nontrivial character;
-and the new space in weight `k ≠ 0`. The lexicographic order on the sequences
+`UpperHalfPlane.maassNewformLabel`. Not available: the coefficients of the newforms with a
+nontrivial character, whose Conrey index `a` is `DirichletCharacter.lmfdbConreyIndex`, and the new
+space in weight `k ≠ 0`. The lexicographic order on the sequences
 `(Re a(n), Im a(n))_{n ≥ 1}` is Mathlib's on `Lex (ℕ+ → Lex (ℝ × ℝ))`.
 
 ## Main definitions
@@ -78,8 +78,7 @@ normalised newform and the set `F` of those of the normalised newforms of level 
 and eigenvalue `λ`. In weight `0`, `S` is read as the spectrum of the Maass cusp newforms, with `m`
 written as `UpperHalfPlane.maassNewformSpectralIndexLabel N χ λ`, and for the trivial character the
 label of an even or odd cusp newform is `UpperHalfPlane.maassNewformLabel`. The Conrey index `a` is
-given, the Conrey labels of the nontrivial characters not being available at the pinned Mathlib and
-Tau Ceti. -/
+given; for a character `χ` it is `χ.lmfdbConreyIndex` (`DirichletCharacter.lmfdbConreyIndex`). -/
 def maassLabel (N : ℕ) (k : ℤ) (a : ℕ) (m : String) (d : ℕ) : String :=
   if k = 0 ∧ a = 1 ∧ d = 1 then s!"{N}.{m}" else s!"{N}.{k}.{a}.{m}.{d}"
 

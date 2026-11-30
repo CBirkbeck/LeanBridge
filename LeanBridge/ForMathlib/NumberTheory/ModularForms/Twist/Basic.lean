@@ -14,20 +14,24 @@ The newforms are Tau Ceti's `HeckeRing.GL2.Newform`, of level `Γ₁(N)` with a 
 twists cusp forms coefficientwise (`CuspForm.twist`), into level `M · lcm(N, M)` for a character
 of modulus `M`, and attaches to the twist of a newform a newform with the same eigenvalues at the
 primes not dividing that level. The Hecke recursion of the coefficients of newforms identifies it
-as the twist `f ⊗ ψ` in the sense of the LMFDB, which proves that the twist exists. Its uniqueness
-is strong multiplicity one across levels, which is not proved here.
+as the twist `f ⊗ ψ` in the sense of the LMFDB, which proves that the twist exists. That it has the
+weight of `f` and is unique among the newforms of all levels and weights, by strong multiplicity
+one across levels, is proved in `LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Uniqueness`
+(`HeckeRing.GL2.Newform.IsTwistBy.weight_eq`, `HeckeRing.GL2.Newform.IsTwistBy.sigma_eq`).
 
 Twist equivalence is defined through the condition `a_p(g) = ψ(p) a_p(f)` at all but finitely
 many primes `p`, the form in which the LMFDB states self twists and inner twists, for which it is
 an equivalence relation without further theory. By strong multiplicity one, `g` satisfies this
 condition for a character `ψ` of positive modulus exactly when `g = f ⊗ ψ'` for the primitive
 character `ψ'` inducing `ψ`, so this is the LMFDB relation. The direction from `g = f ⊗ ψ'` is
-proved here. The converse is proved for `g` of the level and weight of `f`
-(`HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.isTwistBy`, in
-`LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes`); for `g` of another level
-it is strong multiplicity one across levels, which is not proved here. The relations are stated
-between newforms of any levels and weights. Twist equivalent newforms have the same weight, a
-theorem that is not proved here, and twist classes are taken among the newforms of a given weight.
+proved here. The converse is proved for `g` of the weight of `f` and of any level
+(`HeckeRing.GL2.Newform.isTwistBy_iff_isTwistAtAlmostAllPrimes`, in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Uniqueness`, by strong multiplicity one
+across levels). The relations are stated between newforms of any levels and weights. A twist
+`f ⊗ ψ` has the weight of `f` (`HeckeRing.GL2.Newform.IsTwistBy.weight_eq`), so the LMFDB's twist
+classes lie in one weight, and twist classes are taken among the newforms of a given weight. That
+newforms of different weights are never twist equivalent in the sense of `a_p` at almost all
+primes is not proved here.
 
 ## Main definitions
 
@@ -64,8 +68,8 @@ for all but finitely many primes `p`. This is the condition through which the LM
 twists and inner twists (`cmf.self_twist`, `cmf.inner_twist`). For a primitive `ψ` of positive
 modulus it holds exactly when `g` is the twist `f ⊗ ψ` (`IsTwistBy`), by strong multiplicity one.
 One direction is `IsTwistBy.isTwistAtAlmostAllPrimes`. The converse is
-`IsTwistAtAlmostAllPrimes.isTwistBy`, in `Twist/AlmostAllPrimes.lean`, for `g` of the level and
-weight of `f`; for `g` of another level it is not proved here. -/
+`isTwistBy_iff_isTwistAtAlmostAllPrimes`, in `Twist/Uniqueness.lean`, for `g` of the weight of `f`
+and of any level; for `g` of another weight it is not proved here. -/
 def IsTwistAtAlmostAllPrimes : Prop :=
   ∀ᶠ p in Filter.cofinite, p.Prime → (qExpansion 1 g.toCuspForm).coeff p = ψ p *
     (qExpansion 1 f.toCuspForm).coeff p
@@ -76,8 +80,9 @@ Dirichlet character `ψ` of modulus `M` (LMFDB `cmf.twist`) if `aₙ(g) = ψ(n) 
 coprime to `N` and to the conductor `M` of `ψ`. Both are cusp forms, so it is the same to ask it for
 `n ≥ 1` as the LMFDB does. Dirichlet characters have positive modulus in the LMFDB, and the
 modulus `M = 0`, for which Mathlib's `DirichletCharacter.IsPrimitive` always holds, is excluded.
-The twist exists (`exists_isTwistBy`); that it is unique is strong multiplicity one across levels,
-which is not proved here. -/
+The twist exists (`exists_isTwistBy`), has the weight of `f` (`IsTwistBy.weight_eq`) and is unique
+among the newforms of all levels and weights (`IsTwistBy.sigma_eq`), both in
+`Twist/Uniqueness.lean`. -/
 def IsTwistBy : Prop :=
   M ≠ 0 ∧ ψ.IsPrimitive ∧ ∀ n : ℕ, n.Coprime (N * M) → (qExpansion 1 g.toCuspForm).coeff n = ψ n *
     (qExpansion 1 f.toCuspForm).coeff n
@@ -88,9 +93,10 @@ by a Dirichlet character `ψ` of positive modulus, in the sense that `a_p(g) = �
 but finitely many primes `p`. The character can be taken primitive
 (`isTwistEquivalent_iff_exists_isPrimitive`), and then by strong multiplicity one this holds
 exactly when `g` is the twist `f ⊗ ψ` (`IsTwistBy`), which is the LMFDB definition. One direction
-is `IsTwistBy.isTwistEquivalent`. The converse is `IsTwistAtAlmostAllPrimes.isTwistBy`, in
-`Twist/AlmostAllPrimes.lean`, for `g` of the level and weight of `f`; for `g` of another level it
-is not proved here. -/
+is `IsTwistBy.isTwistEquivalent`. The converse is `isTwistEquivalent_iff_exists_isTwistBy`, in
+`Twist/Uniqueness.lean`, for `g` of the weight of `f` and of any level. A twist `f ⊗ ψ` has the
+weight of `f` (`IsTwistBy.weight_eq`); that a newform of another weight is never twist equivalent
+to `f` in this sense is not proved here. -/
 def IsTwistEquivalent : Prop :=
   ∃ (M : ℕ+) (ψ : DirichletCharacter ℂ M), f.IsTwistAtAlmostAllPrimes ψ g
 
@@ -266,8 +272,9 @@ def twistEquivalence : Setoid (Σ L : ℕ+, Newform L k) where
 
 variable (f) in
 /-- The **twist class** of a newform `f` of weight `k` (LMFDB `cmf.twist`): the set of newforms of
-weight `k`, of all levels, that are twist equivalent to `f`. Twist equivalent newforms have the
-same weight, a theorem that is not proved here, so this is the LMFDB twist class. -/
+weight `k`, of all levels, that are twist equivalent to `f`. These are the twists `f ⊗ ψ`
+(`mem_twistClass_iff_exists_isTwistBy`), and every twist of `f` has the weight of `f`
+(`IsTwistBy.weight_eq`), both in `Twist/Uniqueness.lean`, so this is the LMFDB twist class. -/
 def twistClass : Set (Σ L : ℕ+, Newform L k) :=
   {x | f.IsTwistEquivalent x.2}
 

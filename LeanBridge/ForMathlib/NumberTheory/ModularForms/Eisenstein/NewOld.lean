@@ -27,12 +27,13 @@ Tau Ceti's `TauCeti.cuspFormsOld`, `TauCeti.cuspFormsNew` and
 `TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace`, at a fixed character by
 intersection with `cuspFormCharSpace k χ`.
 
-Tau Ceti constructs the Eisenstein series `E_k^{χ₁, χ₂}` only in weight at least `3`
-(`TauCeti.EisensteinSeries.CharIndex.form`), and the corrected series `E₂(z) - t E₂(tz)` in weight
-`2` (`TauCeti.EisensteinSeries.correctedE2`), so the new Eisenstein subspace is defined here in
-these cases only. The decomposition `E_k(N, χ) = E_k^old ⊕ E_k^new`, which needs the Petersson
-orthogonality of Eisenstein series and cusp forms and the linear independence of the Eisenstein
-series, is not proved.
+The new Eisenstein subspace is defined here only from Tau Ceti's Eisenstein series `E_k^{χ₁, χ₂}`
+in weight at least `3` (`TauCeti.EisensteinSeries.CharIndex.form`) and the corrected series
+`E₂(z) - t E₂(tz)` in weight `2` (`TauCeti.EisensteinSeries.correctedE2`); Tau Ceti's series of
+weights `1` and `2`, `TauCeti.EisensteinSeries.CharIndex.weightOneForm` and
+`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`, are not used here. The decomposition
+`E_k(N, χ) = E_k^old ⊕ E_k^new`, which needs the Petersson orthogonality of Eisenstein series and
+cusp forms and the linear independence of the Eisenstein series, is not proved.
 
 ## Main definitions
 
@@ -144,7 +145,8 @@ the pairs of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂
 `χ₁ χ₂ = χ` and the parity of weight `k`, not raised to a higher level. It lies in `M_k(N, χ)`
 (`eisensteinFormsNew_le_modFormCharSpace`); that it lies in `E_k(N, χ)` is the Petersson
 orthogonality of Eisenstein series and cusp forms, not proved here. In weights `1` and `2` the
-Eisenstein series are not available. -/
+Eisenstein series are Tau Ceti's `TauCeti.EisensteinSeries.CharIndex.weightOneForm` and
+`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`, not used here. -/
 noncomputable def eisensteinFormsNew : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ
     {f | ∃ a : CharIndex N k, a.nebentypus = χ ∧ a.t = 1 ∧ a.u * a.v = N ∧ a.form hk = f}

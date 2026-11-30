@@ -14,11 +14,10 @@ For an analytic L-function (`AnalyticLFunction`) we formalise the prefix `d-N-q`
 of the primitive character `χ.primitiveCharacter` inducing the central character `χ`
 (`AnalyticLFunction.IsCentralCharacter`; `χ` is induced from it by
 `DirichletCharacter.changeLevel_primitiveCharacter`) is the conductor of `χ`. The Conrey index
-`k` is not formalised: the Conrey labelling of Dirichlet characters is not available in the
-pinned versions of Mathlib, Tau Ceti and LeanBridge. The index `i` is a numbering of the database,
-which the knowl does not specify, and is not formalised either. The conductor is written in
-decimal; the knowl's abbreviation `men` of some perfect powers `N = m ^ n`, a display convention,
-is not reproduced.
+`k` and the whole label, with the index `i` as an argument (a numbering of the database, which the
+knowl does not specify), are in `LeanBridge.ForMathlib.NumberTheory.LFunction.LabelConreyIndex`.
+The conductor is written in decimal; the knowl's abbreviation `men` of some perfect powers
+`N = m ^ n`, a display convention, is not reproduced.
 
 ## Main definitions
 
@@ -60,7 +59,7 @@ noncomputable def centralCharacterConductor : ℕ :=
 degree `d`, its conductor `N` and the modulus `q` of the primitive character inducing its central
 character (`centralCharacterConductor`), in decimal and separated by hyphens. The LMFDB label of
 `L` is `d-N-q.k-x-y-i`, where `x-y` is the spectral label `AnalyticLFunction.spectralLabel`, `k`
-is the Conrey index of the primitive character, which is not formalised, and `i` is an index of
+is the Conrey index `centralCharacterConreyIndex` of the primitive character, and `i` is an index of
 the database, which the knowl does not specify. -/
 noncomputable def labelPrefix : String :=
   toString L.degree ++ "-" ++ toString L.conductor ++ "-" ++ toString L.centralCharacterConductor
