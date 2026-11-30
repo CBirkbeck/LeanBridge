@@ -20,18 +20,19 @@ Tamagawa product.
 
 ## Main definitions
 
-* `WeierstrassCurve.tamagawaNumber`: the Tamagawa number `c_𝔭(E)` (LMFDB `ec.tamagawa_number`).
-* `WeierstrassCurve.tamagawaProduct`: the Tamagawa product `∏_𝔭 c_𝔭(E)`
+* `WeierstrassCurve.numberFieldTamagawaNumber`: the Tamagawa number `c_𝔭(E)` (LMFDB
+  `ec.tamagawa_number`).
+* `WeierstrassCurve.numberFieldTamagawaProduct`: the Tamagawa product `∏_𝔭 c_𝔭(E)`
   (LMFDB `ec.tamagawa_number`).
 
 ## Main results
 
-* `WeierstrassCurve.tamagawaNumber_eq_one_of_hasGoodReduction`: `c_𝔭(E) = 1` when `E` has good
-  reduction at `𝔭`.
-* `WeierstrassCurve.tamagawaNumber_eq_one_of_Δ_notMem`: `c_𝔭(E) = 1` when `E` has an integral
-  equation over the ring of integers whose discriminant is not in `𝔭`.
-* `WeierstrassCurve.hasFiniteMulSupport_tamagawaNumber`: `c_𝔭(E) = 1` for all but finitely many
-  primes `𝔭`, so the Tamagawa product is a finite product.
+* `WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction`: `c_𝔭(E) = 1` when `E`
+  has good reduction at `𝔭`.
+* `WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_Δ_notMem`: `c_𝔭(E) = 1` when `E` has an
+  integral equation over the ring of integers whose discriminant is not in `𝔭`.
+* `WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber`: `c_𝔭(E) = 1` for all but
+  finitely many primes `𝔭`, so the Tamagawa product is a finite product.
 -/
 
 open IsDedekindDomain HeightOneSpectrum NumberField
@@ -51,33 +52,34 @@ Weierstrass curve `W` over a number field `K` at a prime `𝔭`, where `E(K_𝔭
 of Mathlib's chosen minimal equation, over the valuation ring of the completion `K_𝔭`, of the base
 change of `W` to `K_𝔭`, and `E⁰(K_𝔭)` is its subgroup of points whose reduction modulo `𝔭` is
 nonsingular. An infinite index would read `0`; the index is finite, but that is not formalised. -/
-noncomputable def tamagawaNumber : ℕ :=
+noncomputable def numberFieldTamagawaNumber : ℕ :=
   (((W⁄(p.adicCompletion K)).minimal (p.adicCompletionIntegers K)).toAffine.nonsingularReduction
     Valued.v).index
 
 /-- The **Tamagawa product** `∏_𝔭 c_𝔭(E)` (LMFDB `ec.tamagawa_number`) of a Weierstrass curve over
 a number field: the product of its Tamagawa numbers over all primes, a finite product for an
-elliptic curve (`WeierstrassCurve.hasFiniteMulSupport_tamagawaNumber`). -/
-noncomputable def tamagawaProduct : ℕ :=
-  ∏ᶠ p : HeightOneSpectrum (𝓞 K), W.tamagawaNumber p
+elliptic curve (`WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber`). -/
+noncomputable def numberFieldTamagawaProduct : ℕ :=
+  ∏ᶠ p : HeightOneSpectrum (𝓞 K), W.numberFieldTamagawaNumber p
 
 /-- **The Tamagawa number is `1` at good reduction**: if Mathlib's chosen minimal equation of `W`
 over the valuation ring of `K_𝔭` has good reduction, then every point of `E(K_𝔭)` has nonsingular
 reduction, and `c_𝔭(E) = 1`. -/
-lemma tamagawaNumber_eq_one_of_hasGoodReduction (h : ((W⁄(p.adicCompletion K)).minimal
+lemma numberFieldTamagawaNumber_eq_one_of_hasGoodReduction (h : ((W⁄(p.adicCompletion K)).minimal
     (p.adicCompletionIntegers K)).HasGoodReduction (p.adicCompletionIntegers K)) :
-    W.tamagawaNumber p = 1 := by
+    W.numberFieldTamagawaNumber p = 1 := by
   classical
   have : (integralModel (Valued.v : Valuation (p.adicCompletion K) _).valuationSubring
       ((W⁄(p.adicCompletion K)).minimal (p.adicCompletionIntegers K))).IsElliptic :=
     ⟨(hasGoodReduction_iff_isUnit_integralModel_Δ _ _).mp h⟩
-  rw [tamagawaNumber, Affine.nonsingularReduction_eq_top, AddSubgroup.index_top]
+  rw [numberFieldTamagawaNumber, Affine.nonsingularReduction_eq_top, AddSubgroup.index_top]
 
 /-- **The Tamagawa number is `1` at a prime not dividing an integral discriminant**: if `C • W` is
 the base change of an equation `W₀` over the ring of integers whose discriminant is not in `𝔭`,
 then `W` has good reduction at `𝔭` and `c_𝔭(E) = 1`. -/
-lemma tamagawaNumber_eq_one_of_Δ_notMem {W₀ : WeierstrassCurve (𝓞 K)} (C : VariableChange K)
-    (hC : C • W = W₀⁄K) (hΔ : W₀.Δ ∉ p.asIdeal) : W.tamagawaNumber p = 1 := by
+lemma numberFieldTamagawaNumber_eq_one_of_Δ_notMem {W₀ : WeierstrassCurve (𝓞 K)}
+    (C : VariableChange K) (hC : C • W = W₀⁄K) (hΔ : W₀.Δ ∉ p.asIdeal) :
+    W.numberFieldTamagawaNumber p = 1 := by
   have : IsIntegral (𝓞 K) (C • W) := ⟨⟨W₀, hC⟩⟩
   have hRS : (algebraMap (p.adicCompletionIntegers K) (p.adicCompletion K)).comp
       (algebraMap (𝓞 K) (p.adicCompletionIntegers K)) = (algebraMap K (p.adicCompletion K)).comp
@@ -89,20 +91,22 @@ lemma tamagawaNumber_eq_one_of_Δ_notMem {W₀ : WeierstrassCurve (𝓞 K)} (C :
     rw [hasGoodReduction_iff_isUnit_integralModel_Δ, integralModel_baseChange hRS, map_Δ,
       integralModel_eq_of_baseChange_eq hC.symm]
     simp [adicCompletionIntegers.isUnit_iff_valued_eq_one, hΔ]
-  refine W.tamagawaNumber_eq_one_of_hasGoodReduction p
+  refine W.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction p
     ((hasGoodReduction_minimal_smul_iff _ (C.baseChange (p.adicCompletion K)) _).mp ?_)
   rw [VariableChange.baseChange, baseChange, map_variableChange]
   exact hgood.hasGoodReduction_minimal
 
 /-- **Only finitely many Tamagawa numbers differ from `1`**, as `c_𝔭(E) = 1` at every prime of good
 reduction. -/
-lemma hasFiniteMulSupport_tamagawaNumber [W.IsElliptic] : W.tamagawaNumber.HasFiniteMulSupport := by
+lemma hasFiniteMulSupport_numberFieldTamagawaNumber [W.IsElliptic] :
+    W.numberFieldTamagawaNumber.HasFiniteMulSupport := by
   rcases exists_smul_isIntegral (𝓞 K) W with ⟨C, hC⟩
   have hΔ : (integralModel (𝓞 K) (C • W)).Δ ≠ 0 :=
     fun h0 ↦ (C • W).isUnit_Δ.ne_zero <| by rw [← integralModel_Δ_eq (𝓞 K) (C • W), h0, map_zero]
   refine (Ideal.finite_factors (Ideal.span_singleton_eq_bot.not.mpr hΔ)).subset fun p hp ↦ ?_
   rw [Set.mem_ofPred_eq, Ideal.dvd_span_singleton]
   by_contra hΔp
-  exact hp (W.tamagawaNumber_eq_one_of_Δ_notMem p C (baseChange_integralModel_eq _ _).symm hΔp)
+  exact hp <| W.numberFieldTamagawaNumber_eq_one_of_Δ_notMem p C
+    (baseChange_integralModel_eq _ _).symm hΔp
 
 end WeierstrassCurve

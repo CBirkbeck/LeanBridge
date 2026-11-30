@@ -182,7 +182,7 @@ lemma not_isMulCommutative {R : Type*} [Ring R] [Nontrivial R] :
 
 variable {R : Type*} [CommRing R] (w : HeisenbergGroup R)
 
-lemma isUpperUnitriangular_toMatrix : (toMatrix w).IsUpperUnitriangular := by
+lemma isUpperUnitriangular_toMatrix_of_commRing : (toMatrix w).IsUpperUnitriangular := by
   refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩ <;> fin_cases i <;> (try fin_cases j) <;>
     simp_all [toMatrix_apply]
 
@@ -191,7 +191,7 @@ lemma isUpperUnitriangular_toMatrix : (toMatrix w).IsUpperUnitriangular := by
 Ceti's `TauCeti.upperUnitriangularGroup (Fin 3) R`. -/
 noncomputable def mulEquivUpperUnitriangularGroup :
     HeisenbergGroup R ≃* upperUnitriangularGroup (Fin 3) R where
-  toFun a := ⟨(isUpperUnitriangular_toMatrix a).toGL,
+  toFun a := ⟨(isUpperUnitriangular_toMatrix_of_commRing a).toGL,
     UpperUnitriangularGroup.toGL_mem_upperUnitriangularGroup _⟩
   invFun g := ⟨((g : GL (Fin 3) R) : Matrix (Fin 3) (Fin 3) R) 0 1,
     ((g : GL (Fin 3) R) : Matrix (Fin 3) (Fin 3) R) 1 2,

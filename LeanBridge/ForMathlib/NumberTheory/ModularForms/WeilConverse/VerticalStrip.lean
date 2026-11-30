@@ -2,19 +2,19 @@ import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical
 
 /-!
 # Entire functions on vertical strips
 
 Analytic facts behind Hecke's and Weil's converse theorems: the bound
-`|Γ(s)| ≤ Γ(σ + 2) / (|s| |s + 1|)` for `σ = Re s > 0`, which needs no Stirling formula; the
-upgrade, by Phragmén–Lindelöf, of a bound by `1 / |s - a + 1|` on the two edges of a strip to the
-whole strip, for a function bounded on the strip; and the resulting comparison of the integrals over
-two vertical lines.
+`|Γ(s)| ≤ Γ(σ + 2) / (|s| |s + 1|)` for `σ = Re s > 0`, which needs no Stirling formula (from Tau
+Ceti's `Complex.norm_Gamma_le_Gamma_re`, `|Γ(s)| ≤ Γ(Re s)`); the upgrade, by Phragmén–Lindelöf,
+of a bound by `1 / |s - a + 1|` on the two edges of a strip to the whole strip, for a function
+bounded on the strip; and the resulting comparison of the integrals over two vertical lines.
 
 ## Main results
 
-* `Complex.norm_Gamma_le_Gamma_re`: `|Γ(s)| ≤ Γ(Re s)` for `Re s > 0`.
 * `Complex.norm_Gamma_le_div`: `|Γ(s)| ≤ Γ(Re s + 2) / (|s| |s + 1|)` for `Re s > 0`.
 * `Complex.norm_mul_abs_im_le_of_strip`: the decay `1 / |t|` on a strip, from its edges.
 * `Complex.tendsto_sub_intervalIntegral_vertical`: the shift of a vertical line of integration.
@@ -27,16 +27,6 @@ open scoped Real
 namespace Complex
 
 variable {s : ℂ}
-
-/-- **The Gamma function on a vertical line is largest on the real axis**: `|Γ(s)| ≤ Γ(Re s)` for
-`Re s > 0`. -/
-lemma norm_Gamma_le_Gamma_re (hs : 0 < s.re) : ‖Gamma s‖ ≤ Real.Gamma s.re := by
-  rw [Gamma_eq_integral hs, GammaIntegral, Real.Gamma_eq_integral hs]
-  refine (norm_integral_le_integral_norm _).trans_eq (setIntegral_congr_fun measurableSet_Ioi ?_)
-  intro x hx
-  have hx' : (0 : ℝ) < x := hx
-  simp only [norm_mul, norm_real, Real.norm_eq_abs, Real.abs_exp,
-    norm_cpow_eq_rpow_re_of_pos hx', sub_re, one_re]
 
 /-- **The decay of the Gamma function on a vertical line**, in the weak form that integrability
 needs: `|Γ(s)| ≤ Γ(Re s + 2) / (|s| |s + 1|)` for `Re s > 0`. -/

@@ -1036,6 +1036,7 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Borel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Center
+import TauCeti.LinearAlgebra.Projectivization.PSL.Simple
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 import TauCeti.NumberTheory.AbcConjecture
 import TauCeti.NumberTheory.Cyclotomic.Adjoin

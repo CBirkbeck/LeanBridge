@@ -27,8 +27,8 @@ that tuple in the lexicographic order of the tuples in `ℤ^q` arising from the 
 * `DirichletCharacter.length_intTraceVector`: the trace vector has `q` entries.
 * `DirichletCharacter.intTraceVector_eq_iff`: the trace vector in `ℤ^q` depends only on the Galois
   orbit and determines it.
-* `DirichletCharacter.galoisOrbitIndex_eq_ncard_intTraceVector`: the orbit index is the position of
-  the trace vector in the lexicographic order of the trace vectors in `ℤ^q` of modulus `q`.
+* `DirichletCharacter.orbitIndex_eq_ncard_intTraceVector`: the orbit index is the position of the
+  trace vector in the lexicographic order of the trace vectors in `ℤ^q` of modulus `q`.
 -/
 
 open IntermediateField
@@ -93,7 +93,7 @@ variable (χ) in
 /-- **The orbit index is the position of the trace vector in `ℤ^q`** (LMFDB
 `character.dirichlet.galois_orbit_index`): it is one more than the number of trace vectors in
 `ℤ^q` of the characters of modulus `q` that are lexicographically smaller than that of `χ`. -/
-lemma galoisOrbitIndex_eq_ncard_intTraceVector : χ.galoisOrbitIndex =
+lemma orbitIndex_eq_ncard_intTraceVector : χ.orbitIndex =
     {t | t ∈ Set.range (intTraceVector (q := q)) ∧ t < χ.intTraceVector}.ncard + 1 := by
   have h : {t | t ∈ Set.range (galoisOrbitTraceVector (q := q)) ∧ t < χ.galoisOrbitTraceVector} =
       List.map ((↑) : ℤ → ℚ) ''
@@ -106,7 +106,6 @@ lemma galoisOrbitIndex_eq_ncard_intTraceVector : χ.galoisOrbitIndex =
     · rintro ⟨_, ⟨⟨ρ, rfl⟩, hρ⟩, rfl⟩
       rw [map_intCast_intTraceVector]
       exact ⟨⟨ρ, rfl⟩, intTraceVector_lt_intTraceVector_iff.mp hρ⟩
-  rw [galoisOrbitIndex, h,
-    Set.ncard_image_of_injective _ (List.map_injective_iff.mpr Int.cast_injective)]
+  rw [orbitIndex, h, Set.ncard_image_of_injective _ (List.map_injective_iff.mpr Int.cast_injective)]
 
 end DirichletCharacter

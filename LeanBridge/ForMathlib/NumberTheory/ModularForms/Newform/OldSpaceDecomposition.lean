@@ -39,8 +39,8 @@ by their `q`-expansions.
 
 * `HeckeRing.GL2.Newform.iSup_newformLevelRaise`: the images `α_{M,t}(S_k^new(Γ₁(M)))` span
   `S_k(Γ₁(N))`.
-* `HeckeRing.GL2.Newform.linearIndependent_levelRaise`: the forms `f(q^t)` are linearly
-  independent, given strong multiplicity one across levels.
+* `HeckeRing.GL2.Newform.linearIndependent_levelRaise_of_crossLevelMultiplicityOne`: the forms
+  `f(q^t)` are linearly independent, given strong multiplicity one across levels.
 * `HeckeRing.GL2.Newform.iSupIndep_newformLevelRaise`,
   `HeckeRing.GL2.Newform.isInternal_newformLevelRaise`: the decomposition of `S_k(Γ₁(N))`, given
   strong multiplicity one across levels.
@@ -138,7 +138,8 @@ levels (Diamond–Shurman, Theorem 5.8.3): the forms `f(q^t)`, for the newforms 
 good Hecke operators and of the diamond operators with different eigenvalues are independent;
 those with the same eigenvalues come from a single newform `f`, and the `f(q^t)` are independent
 by their `q`-expansions. -/
-lemma linearIndependent_levelRaise (h : CrossLevelMultiplicityOne N k) :
+lemma linearIndependent_levelRaise_of_crossLevelMultiplicityOne
+    (h : CrossLevelMultiplicityOne N k) :
     LinearIndependent ℂ fun j : Σ i : LevelRaiseIndex N, Newform i.1.1 k ↦
       CuspForm.levelRaise j.1.1.2 (Gamma1_map_le_conjAct_scaleGL_of_dvd j.1.2) j.2.toCuspForm := by
   classical
@@ -221,8 +222,9 @@ lemma newformLevelRaise_le_span : newformLevelRaise N k i ≤ Submodule.span ℂ
 across levels. -/
 lemma iSupIndep_newformLevelRaise (h : CrossLevelMultiplicityOne N k) :
     iSupIndep (newformLevelRaise N k) := by
-  refine iSupIndep_def.mpr fun i ↦ ((linearIndependent_levelRaise h).disjoint_span_image
-    (s := {j | j.1 = i}) (t := {j | j.1 ≠ i}) ?_).mono (newformLevelRaise_le_span i)
+  refine iSupIndep_def.mpr fun i ↦
+    ((linearIndependent_levelRaise_of_crossLevelMultiplicityOne h).disjoint_span_image
+      (s := {j | j.1 = i}) (t := {j | j.1 ≠ i}) ?_).mono (newformLevelRaise_le_span i)
       (iSup₂_le fun i' hi' ↦ (newformLevelRaise_le_span i').trans (Submodule.span_mono ?_))
   · exact Set.disjoint_left.mpr fun j hj hj' ↦ hj' hj
   · rintro _ ⟨j, hj, rfl⟩

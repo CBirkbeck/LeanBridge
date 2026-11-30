@@ -113,7 +113,7 @@ The *Conrey index* (or *index*) of a {bpref "character.dirichlet"}[Dirichlet cha
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.modulus"}[]
 :::
 
-:::definition "character.dirichlet.conrey.orbit_label" (lean := "DirichletCharacter.galoisOrbitLabel, DirichletCharacter.orbitLabelVector, DirichletCharacter.letterCode, DirichletCharacter.galoisOrbitLabel_eq, DirichletCharacter.galoisOrbitIndex_eq_ncard_orbitLabelVector, DirichletCharacter.orbitLabelVector_lt_orbitLabelVector_iff, DirichletCharacter.orbitLabelVector_eq_iff, DirichletCharacter.valueTrace_one, DirichletCharacter.galoisOrbitIndex, DirichletCharacter.galoisOrbitTraceVector")
+:::definition "character.dirichlet.conrey.orbit_label" (lean := "DirichletCharacter.galoisOrbitLabel, DirichletCharacter.orbitLabelVector, DirichletCharacter.letterCode, DirichletCharacter.galoisOrbitLabel_eq, DirichletCharacter.orbitIndex_eq_ncard_orbitLabelVector, DirichletCharacter.orbitLabelVector_lt_orbitLabelVector_iff, DirichletCharacter.orbitLabelVector_eq_iff, DirichletCharacter.valueTrace_one, DirichletCharacter.orbitIndex, DirichletCharacter.galoisOrbitTraceVector")
 *Labels for Galois orbits of Dirichlet Characters.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.orbit_label))
 
 A {bpref "character.dirichlet.galois_orbit"}[Galois orbit] of {bpref "character.dirichlet"}[Dirichlet characters] is labelled as $`\texttt{q.A}`, where $`\texttt{q}` is the modulus of the characters in the orbit, and $`\texttt{A}` is a lower-case letter which corresponds to the lexicographic ordering of the Galois-invariant vector $`\left( \textup{Order}(\chi), \mathrm{Tr}(\chi(2)), \cdots, \mathrm{Tr}(\chi(\texttt{q} - 1) \right)`, for $`\chi` any Dirichlet character in the orbit. See Section 3.3 of  for more details.
@@ -195,7 +195,7 @@ Tau Ceti Review: [`MulChar.galoisOrbit`](https://taucetiproject.org/review/#/d/M
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.modulus"}[] {uses "character.dirichlet.order"}[] {uses "character.dirichlet.value_field"}[] {uses "nf.galois_group"}[]
 :::
 
-:::definition "character.dirichlet.galois_orbit_index" (lean := "DirichletCharacter.galoisOrbitIndex, DirichletCharacter.intTraceVector, DirichletCharacter.galoisOrbitTraceVector, DirichletCharacter.intCast_num_valueTrace, DirichletCharacter.length_intTraceVector, DirichletCharacter.intTraceVector_eq_iff, DirichletCharacter.galoisOrbitIndex_eq_ncard_intTraceVector, DirichletCharacter.galoisOrbitIndex_one, DirichletCharacter.galoisOrbitIndex_eq_iff, DirichletCharacter.galoisOrbitTraceVector_eq_iff")
+:::definition "character.dirichlet.galois_orbit_index" (lean := "DirichletCharacter.orbitIndex, DirichletCharacter.intTraceVector, DirichletCharacter.galoisOrbitTraceVector, DirichletCharacter.intCast_num_valueTrace, DirichletCharacter.length_intTraceVector, DirichletCharacter.intTraceVector_eq_iff, DirichletCharacter.orbitIndex_eq_ncard_intTraceVector, DirichletCharacter.orbitIndex_one, DirichletCharacter.orbitIndex_eq_iff, DirichletCharacter.galoisOrbitTraceVector_eq_iff")
 *Orbit index of a Dirichlet character.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.galois_orbit_index))
 
 The {bpref "character.dirichlet.galois_orbit"}[Galois orbits] of {bpref "character.dirichlet"}[Dirichlet characters] of {bpref "character.dirichlet.modulus"}[modulus] $`q` are ordered as follows.

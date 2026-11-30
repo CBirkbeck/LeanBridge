@@ -1,4 +1,5 @@
 import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZero
+import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 
 /-!
 # The completed L-function as a product on the whole plane
@@ -8,14 +9,13 @@ The completed L-function of an analytic L-function `L` of conductor `N` is
 factor. The axioms of `AnalyticLFunction` record `Λ` as a function, holomorphic away from
 `s = 0, 1`, that equals this product for `re s > 1`. The gamma factor is analytic and nonzero away
 from its poles `AnalyticLFunction.SelbergData.gammaPoles`, where Mathlib's `Γ` takes the junk value
-`0`. The set of poles is countable, so its complement with `0` and `1` removed is connected, and the
-identity theorem extends the product formula from the half-plane `re s > 1` to every `s ≠ 0, 1`
-that is not a pole of the gamma factor.
+`0`: `Γ_ℂ(s)` takes it exactly at the non-positive integers (Tau Ceti's
+`Complex.Gammaℂ_eq_zero_iff`). The set of poles is countable, so its complement with `0` and `1`
+removed is connected, and the identity theorem extends the product formula from the half-plane
+`re s > 1` to every `s ≠ 0, 1` that is not a pole of the gamma factor.
 
 ## Main results
 
-* `Complex.Gammaℂ_eq_zero_iff`: `Γ_ℂ(s)` takes Mathlib's junk value `0` exactly at its poles, the
-  non-positive integers.
 * `AnalyticLFunction.SelbergData.gammaFactor_eq_zero_iff`: the gamma factor vanishes exactly at its
   poles.
 * `AnalyticLFunction.SelbergData.analyticAt_gammaFactor`: the gamma factor is analytic away from
@@ -28,11 +28,6 @@ that is not a pole of the gamma factor.
 open Complex Filter Set
 
 open scoped Topology
-
-/-- `Γ_ℂ(s) = 2 (2π) ^ (-s) Γ(s)` takes Mathlib's junk value `0` exactly at the poles of `Γ`, the
-non-positive integers. -/
-lemma Complex.Gammaℂ_eq_zero_iff {s : ℂ} : Gammaℂ s = 0 ↔ ∃ n : ℕ, s = -n := by
-  simp [Gammaℂ_def, Gamma_eq_zero_iff]
 
 namespace AnalyticLFunction.SelbergData
 

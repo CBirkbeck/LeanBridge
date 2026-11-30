@@ -29,8 +29,8 @@ two vectors order the characters of modulus `q` in the same way: the formal labe
   the trace vectors.
 * `DirichletCharacter.orbitLabelVector_eq_iff`: the knowl's vector depends only on the Galois orbit
   and determines it.
-* `DirichletCharacter.galoisOrbitIndex_eq_ncard_orbitLabelVector`: the orbit index is the position
-  of the knowl's vector in the lexicographic order of the knowl's vectors of modulus `q`.
+* `DirichletCharacter.orbitIndex_eq_ncard_orbitLabelVector`: the orbit index is the position of the
+  knowl's vector in the lexicographic order of the knowl's vectors of modulus `q`.
 * `DirichletCharacter.galoisOrbitLabel_eq`: the label of the Galois orbit is the knowl's.
 
 ## References
@@ -106,7 +106,7 @@ variable (χ)
 `character.dirichlet.conrey.orbit_label`): it is one more than the number of vectors
 `(ord ψ, Tr ψ(2), …, Tr ψ(q - 1))` of the characters `ψ` of modulus `q` that are lexicographically
 smaller than that of `χ`. -/
-lemma galoisOrbitIndex_eq_ncard_orbitLabelVector : χ.galoisOrbitIndex =
+lemma orbitIndex_eq_ncard_orbitLabelVector : χ.orbitIndex =
     {t | t ∈ Set.range (orbitLabelVector (q := q)) ∧ t < χ.orbitLabelVector}.ncard + 1 := by
   have h : {t | t ∈ Set.range (orbitLabelVector (q := q)) ∧ t < χ.orbitLabelVector} =
       (List.eraseIdx · 1) ''
@@ -119,7 +119,7 @@ lemma galoisOrbitIndex_eq_ncard_orbitLabelVector : χ.galoisOrbitIndex =
     · rintro ⟨_, ⟨⟨ρ, rfl⟩, hρ⟩, rfl⟩
       simp only [eraseIdx_galoisOrbitTraceVector]
       exact ⟨⟨ρ, rfl⟩, orbitLabelVector_lt_orbitLabelVector_iff.mpr hρ⟩
-  rw [galoisOrbitIndex, h, InjOn.ncard_image]
+  rw [orbitIndex, h, InjOn.ncard_image]
   rintro _ ⟨⟨ρ, rfl⟩, -⟩ _ ⟨⟨ρ', rfl⟩, -⟩ hρ
   simp only [eraseIdx_galoisOrbitTraceVector] at hρ
   exact orbitLabelVector_eq_orbitLabelVector_iff.mp hρ
@@ -130,6 +130,6 @@ the label of the orbit of `χ` is `q.A`, where `A` is the letter code of the num
 smaller than that of `χ`. -/
 lemma galoisOrbitLabel_eq : χ.galoisOrbitLabel = toString q ++ "." ++
     letterCode {t | t ∈ Set.range (orbitLabelVector (q := q)) ∧ t < χ.orbitLabelVector}.ncard := by
-  rw [galoisOrbitLabel, galoisOrbitIndex_eq_ncard_orbitLabelVector, Nat.add_sub_cancel]
+  rw [galoisOrbitLabel, orbitIndex_eq_ncard_orbitLabelVector, Nat.add_sub_cancel]
 
 end DirichletCharacter

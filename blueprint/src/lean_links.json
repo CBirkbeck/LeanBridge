@@ -398,11 +398,11 @@
     "DirichletCharacter.orbitLabelVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
     "DirichletCharacter.letterCode": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
     "DirichletCharacter.galoisOrbitLabel_eq": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
-    "DirichletCharacter.galoisOrbitIndex_eq_ncard_orbitLabelVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
+    "DirichletCharacter.orbitIndex_eq_ncard_orbitLabelVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
     "DirichletCharacter.orbitLabelVector_lt_orbitLabelVector_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
     "DirichletCharacter.orbitLabelVector_eq_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
     "DirichletCharacter.valueTrace_one": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.OrbitLabelVector",
-    "DirichletCharacter.galoisOrbitIndex": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
+    "DirichletCharacter.orbitIndex": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
     "DirichletCharacter.galoisOrbitTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel"
   },
   "character.dirichlet.degree": {
@@ -428,15 +428,15 @@
     "IsPrimitiveRoot.isCyclotomicExtension_adjoin_nth_roots": "TauCeti.NumberTheory.Cyclotomic.Adjoin"
   },
   "character.dirichlet.galois_orbit_index": {
-    "DirichletCharacter.galoisOrbitIndex": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
+    "DirichletCharacter.orbitIndex": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
     "DirichletCharacter.intTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
     "DirichletCharacter.galoisOrbitTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
     "DirichletCharacter.intCast_num_valueTrace": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
     "DirichletCharacter.length_intTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
     "DirichletCharacter.intTraceVector_eq_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
-    "DirichletCharacter.galoisOrbitIndex_eq_ncard_intTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
-    "DirichletCharacter.galoisOrbitIndex_one": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
-    "DirichletCharacter.galoisOrbitIndex_eq_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
+    "DirichletCharacter.orbitIndex_eq_ncard_intTraceVector": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.TraceVectorIntegral",
+    "DirichletCharacter.orbitIndex_one": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
+    "DirichletCharacter.orbitIndex_eq_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
     "DirichletCharacter.galoisOrbitTraceVector_eq_iff": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel"
   },
   "character.dirichlet.galois_orbit_label": {
@@ -1063,9 +1063,9 @@
     "WeierstrassCurve.not_isBaseChangeCurve_x_cube_add_one_add_sqrt_two": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BaseChangeCurve"
   },
   "ec.bsdconjecture": {
-    "WeierstrassCurve.BirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.WeakBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.birchSwinnertonDyer_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.strongBirchSwinnertonDyer_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
     "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic"
   },
@@ -1299,10 +1299,10 @@
     "WeierstrassCurve.algorithmicConductor": "TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Conductor"
   },
   "ec.q.tamagawa_numbers": {
-    "WeierstrassCurve.tamagawaNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
+    "WeierstrassCurve.numberFieldTamagawaNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
     "WeierstrassCurve.Affine.nonsingularReduction": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularReduction",
-    "WeierstrassCurve.tamagawaNumber_eq_one_of_hasGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
-    "WeierstrassCurve.hasFiniteMulSupport_tamagawaNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa"
+    "WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
+    "WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa"
   },
   "ec.q.weil_height": {
     "WeierstrassCurve.Affine.Point.naiveHeight": "Mathlib.NumberTheory.Height.EllipticCurve",
@@ -2528,7 +2528,7 @@
     "Matrix.ProjectiveSpecialLinearGroup": "Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup",
     "Matrix.SpecialLinearGroup.mem_center_iff": "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup",
     "Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_fin": "LeanBridge.ForMathlib.LinearAlgebra.Projectivization.PSLSimple",
-    "Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_of_three_le_card": "LeanBridge.ForMathlib.LinearAlgebra.Projectivization.PSLSimple",
+    "Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_of_three_le_card": "TauCeti.LinearAlgebra.Projectivization.PSL.Simple",
     "GaloisField": "Mathlib.FieldTheory.Finite.GaloisField"
   },
   "group.spinor_norm": {
@@ -5112,7 +5112,7 @@
   },
   "shimcurve.nrdmu": {
     "PolarizedQuaternionOrder.polarizationDegree": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
-    "Rat.squarefreePart": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
+    "Rat.natSquarefreePart": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
     "PolarizedQuaternionOrder.isSquare_div_polarizationDegree": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
     "PolarizedQuaternionOrder.eq_polarizationDegree_of_isSquare": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
     "PolarizedQuaternionOrder.squarefree_polarizationDegree": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",

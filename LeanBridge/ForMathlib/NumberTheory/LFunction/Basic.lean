@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.NumberTheory.LSeries.Injectivity
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.RingTheory.PowerSeries.Basic
+import TauCeti.Analysis.SpecialFunctions.Gamma.LogDeriv
 import TauCeti.NumberTheory.LSeries.Twist
 
 /-!
@@ -71,12 +72,6 @@ structure AnalyticLFunction.SelbergData where
   re_eq_zero_or_one_of_mem_μ : ∀ x ∈ μ, x.re = 0 ∨ x.re = 1
   exists_two_mul_re_eq_of_mem_ν : ∀ x ∈ ν, ∃ k : ℕ, 0 < k ∧ 2 * x.re = k
   im_sum_add_two_mul_sum : (μ.sum + 2 * ν.sum).im = 0
-
-lemma Complex.Gammaℂ_ne_zero_of_re_pos {s : ℂ} (hs : 0 < s.re) : Gammaℂ s ≠ 0 := by
-  have h2π : (2 * Real.pi : ℂ) ≠ 0 := mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)
-  rw [Gammaℂ_def]
-  exact mul_ne_zero (mul_ne_zero two_ne_zero (cpow_ne_zero_iff.mpr (Or.inl h2π)))
-    (Gamma_ne_zero_of_re_pos hs)
 
 lemma DifferentiableAt.multiset_prod {ι : Type*} {u : Multiset ι} {f : ι → ℂ → ℂ} {s : ℂ}
     (h : ∀ i ∈ u, DifferentiableAt ℂ (f i) s) :

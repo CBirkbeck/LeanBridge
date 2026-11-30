@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Complement
 import Mathlib.GroupTheory.GroupExtension.Basic
+import TauCeti.GroupTheory.GroupExtension.Splitting
 
 /-!
 # Complements of the kernel of a group extension and splittings
@@ -117,19 +118,6 @@ lemma range_splittingOfIsComplement' (hK : S.inl.range.IsComplement' K) :
   · rintro ⟨g, rfl⟩
     exact ((S.complementMulEquiv hK).symm g).2
   · simp [splittingOfIsComplement']
-
-variable {S} in
-lemma Splitting.isComplement'_range (s : S.Splitting) :
-    S.inl.range.IsComplement' s.toMonoidHom.range := by
-  refine isComplement'_of_disjoint_and_mul_eq_univ ?_ <| Set.eq_univ_of_forall fun e ↦
-    Set.mem_mul.mpr ⟨e * (s (S.rightHom e))⁻¹, ?_, s (S.rightHom e), ⟨_, rfl⟩,
-      inv_mul_cancel_right _ _⟩
-  · rw [disjoint_def]
-    rintro _ hx ⟨g, rfl⟩
-    rw [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker] at hx
-    rw [(s.rightHom_splitting g).symm.trans hx, map_one]
-  · rw [SetLike.mem_coe, S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_mul, map_inv,
-      s.rightHom_splitting, mul_inv_cancel]
 
 /-- **The complements of `N` are the ranges of the splittings** (LMFDB `group.nonsplit_product`):
 for an extension `1 → N → E → G → 1`, a subgroup `K` of `E` is a complement of the image of `N` if

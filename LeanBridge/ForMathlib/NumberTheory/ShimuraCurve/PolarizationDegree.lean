@@ -23,15 +23,15 @@ number `q` is the square-free part of `|num(q)| den(q)`, which lies in the squar
 ## Main definitions
 
 * `Nat.squarefreePart`: the square-free part `∏_p p ^ (v_p(n) mod 2)` of a natural number.
-* `Rat.squarefreePart`: the square-free part of a rational number.
+* `Rat.natSquarefreePart`: the square-free part of a rational number, a natural number.
 * `PolarizedQuaternionOrder.polarizationDegree` (LMFDB `shimcurve.nrdmu`): the polarization degree
   `deg(μ)`, the square-free part of the rational number `nrd(μ) / discrd(O)`.
 
 ## Main results
 
-* `Rat.isSquare_abs_div_squarefreePart`, `Rat.eq_squarefreePart_of_isSquare`: the square-free part
-  of a nonzero rational number `q` is the unique square-free natural number `d` such that `|q| / d`
-  is a square.
+* `Rat.isSquare_abs_div_natSquarefreePart`, `Rat.eq_natSquarefreePart_of_isSquare`: the square-free
+  part of a nonzero rational number `q` is the unique square-free natural number `d` such that
+  `|q| / d` is a square.
 * `PolarizedQuaternionOrder.reducedNorm_pos`: the reduced norm of a polarization is positive.
 * `PolarizedQuaternionOrder.isSquare_div_polarizationDegree`,
   `PolarizedQuaternionOrder.eq_polarizationDegree_of_isSquare` (LMFDB `shimcurve.nrdmu`):
@@ -101,45 +101,47 @@ namespace Rat
 
 variable (q : ℚ)
 
-/-- The **square-free part** of a rational number `q`: the square-free part of the natural number
-`|num(q)| den(q)`, which lies in the square class of `|q| = |num(q)| den(q) / den(q)²`. For
-`q ≠ 0` it is the unique square-free natural number `d` such that `|q| / d` is the square of a
-rational number (`Rat.isSquare_abs_div_squarefreePart`, `Rat.eq_squarefreePart_of_isSquare`). -/
-def squarefreePart : ℕ :=
+/-- The **square-free part** of a rational number `q`, as a natural number: the square-free part of
+the natural number `|num(q)| den(q)`, which lies in the square class of
+`|q| = |num(q)| den(q) / den(q)²`. For `q ≠ 0` it is the unique square-free natural number `d` such
+that `|q| / d` is the square of a rational number (`Rat.isSquare_abs_div_natSquarefreePart`,
+`Rat.eq_natSquarefreePart_of_isSquare`). -/
+def natSquarefreePart : ℕ :=
   (q.num.natAbs * q.den).squarefreePart
 
-lemma squarefree_squarefreePart : Squarefree q.squarefreePart :=
+lemma squarefree_natSquarefreePart : Squarefree q.natSquarefreePart :=
   Nat.squarefree_squarefreePart _
 
 variable {q}
 
 /-- **The square-free part of a rational number lies in its square class**: for `q ≠ 0`, `|q| / d`
 is the square of a rational number, `d` the square-free part of `q`. -/
-lemma isSquare_abs_div_squarefreePart (hq : q ≠ 0) : IsSquare (|q| / q.squarefreePart) := by
+lemma isSquare_abs_div_natSquarefreePart (hq : q ≠ 0) : IsSquare (|q| / q.natSquarefreePart) := by
   let N : ℕ := q.num.natAbs * q.den
   let s : ℕ := ∏ p ∈ N.primeFactors, p ^ (N.factorization p / 2)
   have hN : N ≠ 0 := Nat.mul_ne_zero (Int.natAbs_ne_zero.mpr (num_ne_zero.mpr hq)) q.den_ne_zero
   have h : (N.squarefreePart : ℚ) * (s : ℚ) ^ 2 = N := by
     exact_mod_cast Nat.squarefreePart_mul_sq hN
-  have hd : (q.squarefreePart : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (squarefree_squarefreePart q).ne_zero
+  have hd : (q.natSquarefreePart : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (squarefree_natSquarefreePart q).ne_zero
   have hden : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_ne_zero
   refine ⟨s / q.den, ?_⟩
-  rw [abs_def, divInt_eq_div, Int.cast_natCast, div_eq_iff hd, squarefreePart]
+  rw [abs_def, divInt_eq_div, Int.cast_natCast, div_eq_iff hd, natSquarefreePart]
   push_cast [N] at h ⊢
   field_simp
   linear_combination -h
 
 /-- **The square-free part of a rational number is unique**: a square-free natural number `d` such
 that `|q| / d` is the square of a rational number, for `q ≠ 0`, is the square-free part of `q`. -/
-lemma eq_squarefreePart_of_isSquare (hq : q ≠ 0) {d : ℕ} (hd : Squarefree d)
-    (h : IsSquare (|q| / d)) : d = q.squarefreePart := by
+lemma eq_natSquarefreePart_of_isSquare (hq : q ≠ 0) {d : ℕ} (hd : Squarefree d)
+    (h : IsSquare (|q| / d)) : d = q.natSquarefreePart := by
   rcases h with ⟨r, hr⟩
-  rcases isSquare_abs_div_squarefreePart hq with ⟨s, hs⟩
+  rcases isSquare_abs_div_natSquarefreePart hq with ⟨s, hs⟩
   have hd₀ : (d : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne_zero
-  have hs₀ : (q.squarefreePart : ℚ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (squarefree_squarefreePart q).ne_zero
+  have hs₀ : (q.natSquarefreePart : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (squarefree_natSquarefreePart q).ne_zero
   have hq₀ : |q| ≠ 0 := abs_ne_zero.mpr hq
-  refine Nat.eq_of_squarefree_of_mul_sq_eq hd (squarefree_squarefreePart q) (r₁ := r) (r₂ := s)
+  refine Nat.eq_of_squarefree_of_mul_sq_eq hd (squarefree_natSquarefreePart q) (r₁ := r) (r₂ := s)
     (fun h0 ↦ hq₀ ?_) (fun h0 ↦ hq₀ ?_) ?_
   · rwa [h0, mul_zero, div_eq_zero_iff, or_iff_left hd₀] at hr
   · rwa [h0, mul_zero, div_eq_zero_iff, or_iff_left hs₀] at hs
@@ -147,8 +149,8 @@ lemma eq_squarefreePart_of_isSquare (hq : q ≠ 0) {d : ℕ} (hd : Squarefree d)
     rw [div_eq_iff hs₀] at hs
     linear_combination hs - hr
 
-lemma squarefreePart_intCast (n : ℤ) : (n : ℚ).squarefreePart = n.natAbs.squarefreePart := by
-  rw [squarefreePart, num_intCast, den_intCast, mul_one]
+lemma natSquarefreePart_intCast (n : ℤ) : (n : ℚ).natSquarefreePart = n.natAbs.squarefreePart := by
+  rw [natSquarefreePart, num_intCast, den_intCast, mul_one]
 
 end Rat
 
@@ -182,10 +184,10 @@ natural number `d` such that `nrd(μ) / (discrd(O) d)` is the square of a ration
 an integer, which it need not be; when it is, `deg(μ)` is the square-free part of that integer
 (`PolarizedQuaternionOrder.polarizationDegree_eq_degree`). -/
 noncomputable def polarizationDegree : ℕ :=
-  (reducedNorm B O.polarization / O.order.quaternionDiscrd).squarefreePart
+  (reducedNorm B O.polarization / O.order.quaternionDiscrd).natSquarefreePart
 
 lemma squarefree_polarizationDegree : Squarefree O.polarizationDegree :=
-  Rat.squarefree_squarefreePart _
+  Rat.squarefree_natSquarefreePart _
 
 /-- **The reduced norm of a polarization is positive**: `nrd(μ) = (trd(μ)² - trd(μ²)) / 2` is at
 least `-μ² > 0`, for `B` of dimension `4`. -/
@@ -202,7 +204,7 @@ the square-free part `∏_p p ^ (v_p(n) mod 2)` of that integer `n`,
 lemma polarizationDegree_eq_degree {n : ℤ}
     (h : reducedNorm B O.polarization / O.order.quaternionDiscrd = n) :
     O.polarizationDegree = O.degree := by
-  rw [polarizationDegree, degree, h, Rat.squarefreePart_intCast, Rat.num_intCast]
+  rw [polarizationDegree, degree, h, Rat.natSquarefreePart_intCast, Rat.num_intCast]
   rfl
 
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B]
@@ -217,7 +219,7 @@ quaternion algebra over `ℚ`. -/
 lemma isSquare_div_polarizationDegree (h4 : finrank ℚ B = 4) :
     IsSquare (reducedNorm B O.polarization / O.order.quaternionDiscrd / O.polarizationDegree) := by
   rw [← abs_of_pos (O.div_quaternionDiscrd_pos h4)]
-  exact Rat.isSquare_abs_div_squarefreePart (O.div_quaternionDiscrd_pos h4).ne'
+  exact Rat.isSquare_abs_div_natSquarefreePart (O.div_quaternionDiscrd_pos h4).ne'
 
 /-- **The polarization degree is the square-free part of `nrd(μ) / discrd(O)`** (LMFDB
 `shimcurve.nrdmu`): a square-free natural number `d` such that `nrd(μ) / (discrd(O) d)` is the
@@ -226,6 +228,6 @@ lemma eq_polarizationDegree_of_isSquare (h4 : finrank ℚ B = 4) {d : ℕ} (hd :
     (h : IsSquare (reducedNorm B O.polarization / O.order.quaternionDiscrd / d)) :
     d = O.polarizationDegree := by
   rw [← abs_of_pos (O.div_quaternionDiscrd_pos h4)] at h
-  exact Rat.eq_squarefreePart_of_isSquare (O.div_quaternionDiscrd_pos h4).ne' hd h
+  exact Rat.eq_natSquarefreePart_of_isSquare (O.div_quaternionDiscrd_pos h4).ne' hd h
 
 end PolarizedQuaternionOrder

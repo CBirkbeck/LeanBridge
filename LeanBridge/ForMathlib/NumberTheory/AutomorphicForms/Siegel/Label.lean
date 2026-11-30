@@ -19,7 +19,7 @@ them. The Conrey index `n` is a mathematical function of the character, but Conr
 available in the pinned Tau Ceti, so it is not formalised; nor are Siegel newforms, outside the
 spaces of forms. The mathematically defined part `g.F.N.k₁…k_d.a` of the label depends only on the
 space `S_k^new(Γ_F(N), χ)` that contains `f`, and on `χ` only through its Galois orbit: the letters
-`a` encode the orbit index of `χ` (`DirichletCharacter.galoisOrbitIndex`), which determines the
+`a` encode the orbit index of `χ` (`DirichletCharacter.orbitIndex`), which determines the
 orbit (`SiegelUpperHalfSpace.newformLabel_eq_newformLabel_iff`). The knowl does not say how the
 families are written in the label, so the family is recorded as such.
 
@@ -94,7 +94,7 @@ noncomputable def newformLabel : NewformLabel where
   family := F
   level := N
   weight := k
-  characterOrbitIndex := χ.galoisOrbitIndex
+  characterOrbitIndex := χ.orbitIndex
 
 variable [NeZero N] in
 /-- **The label determines the Galois orbit of the character**: for the same degree, family, level
@@ -102,6 +102,6 @@ and weight, the characters `ψ` and `χ` give the same label exactly when they a
 so that the Galois conjugates of a newform share the part `g.F.N.k₁…k_d.a` of their labels. -/
 lemma newformLabel_eq_newformLabel_iff :
     newformLabel g F N k ψ = newformLabel g F N k χ ↔ ψ ∈ χ.galoisOrbit := by
-  simp [newformLabel, DirichletCharacter.galoisOrbitIndex_eq_iff]
+  simp [newformLabel, DirichletCharacter.orbitIndex_eq_iff]
 
 end SiegelUpperHalfSpace

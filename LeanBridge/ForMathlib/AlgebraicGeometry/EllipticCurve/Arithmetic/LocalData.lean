@@ -12,9 +12,9 @@ the valuation `ord_𝔭(j)₋` of the denominator of the `j`-invariant. This fil
 but the local root number, the sign of the local functional equation, whose definition (the
 `ε`-factor of the local Galois representation) is out of reach.
 
-The Tamagawa number is `WeierstrassCurve.tamagawaNumber`, read on the completion at `𝔭`. The other
-data are read over the localisation `O_𝔭` of the ring of integers at `𝔭`, as for Tau Ceti's
-`WeierstrassCurve.algorithmicConductor`: the Kodaira symbol is Tau Ceti's
+The Tamagawa number is `WeierstrassCurve.numberFieldTamagawaNumber`, read on the completion at `𝔭`.
+The other data are read over the localisation `O_𝔭` of the ring of integers at `𝔭`, as for Tau
+Ceti's `WeierstrassCurve.algorithmicConductor`: the Kodaira symbol is Tau Ceti's
 `WeierstrassCurve.reductionSymbol`, the symbol at which Tate's algorithm stops, the conductor
 valuation is Tau Ceti's `WeierstrassCurve.algorithmicOggExponent`, which is the conductor exponent
 by Ogg's formula, an identification not formalised there, and the discriminant valuation is Tau
@@ -114,7 +114,7 @@ Tate's algorithm stops, the reduction type, the algorithmic Ogg exponent `ord_�
 `ord_𝔭(𝔇)` of the minimal discriminant, and the valuation `ord_𝔭(j)₋ = max 0 (-ord_𝔭(j))` of the
 denominator of the `j`-invariant. -/
 noncomputable def localData : LocalData where
-  tamagawaNumber := W.tamagawaNumber p
+  tamagawaNumber := W.numberFieldTamagawaNumber p
   kodairaSymbol := W.reductionSymbol (Localization.AtPrime p.asIdeal)
   reductionType := W.reductionType (Localization.AtPrime p.asIdeal)
   conductorValuation := W.algorithmicOggExponent (Localization.AtPrime p.asIdeal)

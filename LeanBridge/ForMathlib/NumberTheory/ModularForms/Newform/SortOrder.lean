@@ -47,10 +47,9 @@ orbit, which does not depend on the newform, as Galois conjugate newforms have G
 nebentypus. It is the character key of the LMFDB's sort order. -/
 noncomputable def NewformOrbit.characterOrbitIndex {N : ℕ} [NeZero N] {k : ℤ}
     (O : NewformOrbit N k) : ℕ :=
-  Quotient.lift (fun f : Newform N k ↦ f.dirichletLift.galoisOrbitIndex)
+  Quotient.lift (fun f : Newform N k ↦ f.dirichletLift.orbitIndex)
     (fun (f g : Newform N k) (h : f.IsGaloisConjugate g) ↦ h.elim fun _ hσ ↦
-      (DirichletCharacter.galoisOrbitIndex_eq_of_mem_galoisOrbit
-        hσ.dirichletLift_mem_galoisOrbit).symm) O
+      (DirichletCharacter.orbitIndex_eq_of_mem_galoisOrbit hσ.dirichletLift_mem_galoisOrbit).symm) O
 
 /-- The **newform orbits of all levels and weights** (LMFDB `cmf.sort_order`: "the set of all
 newforms"): the triples of a level `N ≥ 1`, a weight `k` and a newform orbit of level `N` and

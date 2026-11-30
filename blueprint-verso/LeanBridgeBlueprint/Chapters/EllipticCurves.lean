@@ -171,7 +171,7 @@ Tau Ceti Review: [`WeierstrassCurve.baseChange`](https://taucetiproject.org/revi
 Depends on: {uses "ec.j_invariant"}[]
 :::
 
-:::definition "ec.bsdconjecture" (lean := "WeierstrassCurve.BirchSwinnertonDyer, WeierstrassCurve.WeakBirchSwinnertonDyer, WeierstrassCurve.birchSwinnertonDyer_iff, WeierstrassCurve.globalPeriod, WeierstrassCurve.Affine.regulator")
+:::definition "ec.bsdconjecture" (lean := "WeierstrassCurve.StrongBirchSwinnertonDyer, WeierstrassCurve.WeakBirchSwinnertonDyer, WeierstrassCurve.strongBirchSwinnertonDyer_iff, WeierstrassCurve.globalPeriod, WeierstrassCurve.Affine.regulator")
 *Birch Swinnerton-Dyer conjecture.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.bsdconjecture))
 
 The *Birch and Swinnerton-Dyer* conjecture (*BSD*) is one of the Millennium Prize Problems listed by the Clay Mathematics Institute. It relates the order of vanishing (or {bpref "lfunction.analytic_rank"}[analytic rank]) and the {bpref "lfunction.leading_coeff"}[leading coefficient] of  the {bpref "lfunction"}[L-function] associated to an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` at the {bpref "lfunction.central_point"}[central point] $`s=1` to certain arithmetic data, the *BSD invariants* of $`E`.
@@ -1641,7 +1641,7 @@ Tau Ceti Review: [`WeierstrassCurve.algorithmicSzpiroRatio`](https://taucetiproj
 Depends on: {uses "ec"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.q.conductor"}[] {uses "ec.q.j_invariant"}[]
 :::
 
-:::definition "ec.q.tamagawa_numbers" (lean := "WeierstrassCurve.tamagawaNumber, WeierstrassCurve.Affine.nonsingularReduction, WeierstrassCurve.tamagawaNumber_eq_one_of_hasGoodReduction, WeierstrassCurve.hasFiniteMulSupport_tamagawaNumber")
+:::definition "ec.q.tamagawa_numbers" (lean := "WeierstrassCurve.numberFieldTamagawaNumber, WeierstrassCurve.Affine.nonsingularReduction, WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction, WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber")
 *Tamagawa numbers for an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.tamagawa_numbers))
 
 If $`E` is an elliptic curve defined over the $`p`-adic field $`\mathbb{Q}_p,` its Tamagawa number is the finite index

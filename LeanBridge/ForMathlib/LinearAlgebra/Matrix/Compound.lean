@@ -17,13 +17,13 @@ eigenvalues of `A`.
 
 ## Main definitions
 
-* `Matrix.compound`: the `n`th compound matrix, as a monoid homomorphism.
+* `Matrix.compoundMonoidHom`: the `n`th compound matrix, as a monoid homomorphism.
 
 ## Main results
 
-* `Matrix.trace_compound_eq_sum`: the trace of `Cₙ(A)` is the sum of the principal `n × n` minors
-  of `A`.
-* `Matrix.trace_compound`: it is the coefficient of `Xⁿ` in `det(1 + X A)`.
+* `Matrix.trace_compoundMonoidHom_eq_sum`: the trace of `Cₙ(A)` is the sum of the principal
+  `n × n` minors of `A`.
+* `Matrix.trace_compoundMonoidHom`: it is the coefficient of `Xⁿ` in `det(1 + X A)`.
 -/
 
 open Module Polynomial Set powersetCard
@@ -37,7 +37,8 @@ namespace Matrix
 ordered type `I`: the matrix of the map induced by `A` on the `n`th exterior power, in the basis of
 the wedges of the standard basis vectors indexed by the `n`-element subsets of `I`. Its entries are
 the `n × n` minors of `A`. -/
-noncomputable def compound : Matrix I I R →* Matrix (powersetCard I n) (powersetCard I n) R where
+noncomputable def compoundMonoidHom :
+    Matrix I I R →* Matrix (powersetCard I n) (powersetCard I n) R where
   toFun M := LinearMap.toMatrix ((Pi.basisFun R I).exteriorPower n)
     ((Pi.basisFun R I).exteriorPower n) (exteriorPower.map n (toLin' M))
   map_one' := by
@@ -46,32 +47,34 @@ noncomputable def compound : Matrix I I R →* Matrix (powersetCard I n) (powers
     rw [toLin'_mul, exteriorPower.map_comp,
       LinearMap.toMatrix_comp _ ((Pi.basisFun R I).exteriorPower n)]
 
-lemma compound_apply : compound n A s t =
+lemma compoundMonoidHom_apply : compoundMonoidHom n A s t =
     (of fun i j : Fin n ↦ A (ofFinEmbEquiv.symm s j) (ofFinEmbEquiv.symm t i)).det := by
-  rw [compound, MonoidHom.coe_mk, OneHom.coe_mk, Basis.toMatrix_exteriorPower_map,
+  rw [compoundMonoidHom, MonoidHom.coe_mk, OneHom.coe_mk, Basis.toMatrix_exteriorPower_map,
     LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
 
-lemma compound_apply_self :
-    compound n A s s = (A.submatrix (Subtype.val : s.val → I) Subtype.val).det := by
-  rw [compound_apply, ← det_transpose,
+lemma compoundMonoidHom_apply_self :
+    compoundMonoidHom n A s s = (A.submatrix (Subtype.val : s.val → I) Subtype.val).det := by
+  rw [compoundMonoidHom_apply, ← det_transpose,
     ← det_submatrix_equiv_self (s.val.orderIsoOfFin s.prop).toEquiv, submatrix_submatrix]
   rfl
 
 /-- **The trace of the `n`th compound matrix of `A` is the sum of the principal `n × n` minors of
 `A`.** -/
-lemma trace_compound_eq_sum : (compound n A).trace =
+lemma trace_compoundMonoidHom_eq_sum : (compoundMonoidHom n A).trace =
     ∑ s ∈ Finset.univ.powersetCard n, (A.submatrix (Subtype.val : s → I) Subtype.val).det := by
   rw [Finset.sum_subtype (Finset.univ.powersetCard n) (p := (· ∈ powersetCard I n))
     (fun s ↦ by simp)]
-  exact Finset.sum_congr rfl fun s _ ↦ compound_apply_self n A s
+  exact Finset.sum_congr rfl fun s _ ↦ compoundMonoidHom_apply_self n A s
 
 /-- **The trace of the `n`th compound matrix of `A` is the coefficient of `Xⁿ` in `det(1 + X A)`**,
 the `n`th elementary symmetric function of the eigenvalues of `A`. -/
-lemma trace_compound : (compound n A).trace = (det (1 + (X : R[X]) • A.map C)).coeff n := by
-  rw [trace_compound_eq_sum, coeff_det_one_add_X_smul_eq_sum_minors]
+lemma trace_compoundMonoidHom :
+    (compoundMonoidHom n A).trace = (det (1 + (X : R[X]) • A.map C)).coeff n := by
+  rw [trace_compoundMonoidHom_eq_sum, coeff_det_one_add_X_smul_eq_sum_minors]
 
-lemma trace_compound_neg : (compound n (-A)).trace = (-1) ^ n * (compound n A).trace := by
-  rw [trace_compound_eq_sum, trace_compound_eq_sum, Finset.mul_sum]
+lemma trace_compoundMonoidHom_neg :
+    (compoundMonoidHom n (-A)).trace = (-1) ^ n * (compoundMonoidHom n A).trace := by
+  rw [trace_compoundMonoidHom_eq_sum, trace_compoundMonoidHom_eq_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun s hs ↦ ?_
   simp only [submatrix_neg, Pi.neg_apply, det_neg, Fintype.card_coe,
     (Finset.mem_powersetCard.mp hs).2]
@@ -79,8 +82,8 @@ lemma trace_compound_neg : (compound n (-A)).trace = (-1) ^ n * (compound n A).t
 end Matrix
 
 variable [TopologicalSpace R] [IsTopologicalRing R] in
-lemma Continuous.matrix_compound {X : Type*} [TopologicalSpace X] {M : X → Matrix I I R}
-    (hM : Continuous M) : Continuous fun x ↦ Matrix.compound n (M x) := by
+lemma Continuous.matrix_compoundMonoidHom {X : Type*} [TopologicalSpace X] {M : X → Matrix I I R}
+    (hM : Continuous M) : Continuous fun x ↦ Matrix.compoundMonoidHom n (M x) := by
   refine continuous_matrix fun s t ↦ ?_
-  simp_rw [Matrix.compound_apply]
+  simp_rw [Matrix.compoundMonoidHom_apply]
   exact (continuous_matrix fun i j ↦ hM.matrix_elem _ _).matrix_det

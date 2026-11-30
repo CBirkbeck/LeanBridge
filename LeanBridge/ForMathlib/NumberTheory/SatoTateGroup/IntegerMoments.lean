@@ -16,8 +16,8 @@ proves it for every Sato–Tate group, a closed subgroup of `U(d)`, with no furt
 The function `eᵢ` is the character of the `i`th exterior power `⋀ⁱ ℂ^d` of the standard
 representation: in the basis of the wedges of the standard basis vectors, `g` acts on it by its
 `i`th compound matrix `Cᵢ(g)`, whose trace is the coefficient of `Xⁱ` in `det(1 + X g)`
-(`Matrix.trace_compound`). Hence `eᵢⁿ` is the character of `(⋀ⁱ ℂ^d)^{⊗n}`, and `E[eᵢⁿ]` is the
-dimension of the invariants of `G` in that representation, the multiplicity of the trivial
+(`Matrix.trace_compoundMonoidHom`). Hence `eᵢⁿ` is the character of `(⋀ⁱ ℂ^d)^{⊗n}`, and `E[eᵢⁿ]`
+is the dimension of the invariants of `G` in that representation, the multiplicity of the trivial
 representation (Tau Ceti's `ContRepresentation.integral_character_eq_finrank_invariants`), while
 `E[aᵢⁿ] = (-1)^{in} E[eᵢⁿ]`. Here `aᵢ` is the coefficient of `x^{d-i}`, as in the LMFDB's data; the
 coefficient of `xⁱ`, the knowl's `aᵢ`, is `a_{d-i}`, so its moments are integers as well.
@@ -186,11 +186,12 @@ lemma continuous_matrixHom : Continuous G.matrixHom :=
   continuous_subtype_val.comp continuous_subtype_val
 
 lemma charpolyCoeff_eq_neg_one_pow_mul_trace :
-    G.charpolyCoeff i g = (-1) ^ i * (compound i (G.matrix g)).trace := by
+    G.charpolyCoeff i g = (-1) ^ i * (compoundMonoidHom i (G.matrix g)).trace := by
   rw [charpolyCoeff, reverse_charpoly, charpolyRev, sub_eq_add_neg, ← smul_neg,
-    ← Matrix.map_neg _ (map_neg Polynomial.C), ← trace_compound, trace_compound_neg]
+    ← Matrix.map_neg _ (map_neg Polynomial.C), ← trace_compoundMonoidHom,
+    trace_compoundMonoidHom_neg]
 
-lemma esymmEigen_eq_trace : G.esymmEigen i g = (compound i (G.matrix g)).trace := by
+lemma esymmEigen_eq_trace : G.esymmEigen i g = (compoundMonoidHom i (G.matrix g)).trace := by
   rcases le_or_gt i G.degree with hi | hi
   · rw [G.esymmEigen_eq hi, charpolyCoeff_eq_neg_one_pow_mul_trace, ← mul_assoc, ← mul_pow,
       neg_one_mul, neg_neg, one_pow, one_mul]
@@ -211,21 +212,21 @@ power of its `i`th compound matrix `Cᵢ(g)`, on the functions on the `n`-tuples
 subsets of `Fin d`. -/
 noncomputable def exteriorTensorHom : G.toSubgroup →*
     Matrix (Fin n → powersetCard (Fin G.degree) i) (Fin n → powersetCard (Fin G.degree) i) ℂ where
-  toFun g := tensorRep (P := Fin n) (compound i (G.matrixHom g))
+  toFun g := tensorRep (P := Fin n) (compoundMonoidHom i (G.matrixHom g))
   map_one' := by
     rw [map_one, map_one, tensorRep_one]
   map_mul' g h := by
     rw [map_mul, map_mul, tensorRep_mul]
 
 lemma exteriorTensorHom_apply (a b : Fin n → powersetCard (Fin G.degree) i) :
-    G.exteriorTensorHom i n g a b = ∏ p, compound i (G.matrixHom g) (a p) (b p) :=
+    G.exteriorTensorHom i n g a b = ∏ p, compoundMonoidHom i (G.matrixHom g) (a p) (b p) :=
   rfl
 
 lemma continuous_exteriorTensorHom : Continuous (G.exteriorTensorHom i n) := by
   refine continuous_matrix fun a b ↦ ?_
   simp only [exteriorTensorHom_apply]
   exact continuous_finsetProd _ fun p _ ↦
-    (G.continuous_matrixHom.matrix_compound i).matrix_elem (a p) (b p)
+    (G.continuous_matrixHom.matrix_compoundMonoidHom i).matrix_elem (a p) (b p)
 
 /-- **The moment `E[eᵢⁿ]` is the dimension of the invariants of `G` in `(⋀ⁱ ℂ^d)^{⊗n}`** (LMFDB
 `st_group.moments`), the multiplicity of the trivial representation, a nonnegative integer: `eᵢⁿ`
@@ -250,8 +251,9 @@ lemma moment_charpolyCoeff_eq_finrank_invariants : G.moment (G.charpolyCoeff i) 
   rw [mul_pow, ← pow_mul]
 
 lemma esymmEigen_mem_matrixCharacters : G.esymmEigen i ∈ matrixCharacters G.toSubgroup :=
-  ⟨powersetCard (Fin G.degree) i, inferInstance, inferInstance, (compound i).comp G.matrixHom,
-    G.continuous_matrixHom.matrix_compound i, fun g ↦ (G.esymmEigen_eq_trace i g).symm⟩
+  ⟨powersetCard (Fin G.degree) i, inferInstance, inferInstance,
+    (compoundMonoidHom i).comp G.matrixHom, G.continuous_matrixHom.matrix_compoundMonoidHom i,
+    fun g ↦ (G.esymmEigen_eq_trace i g).symm⟩
 
 lemma esymmEigen_mem_virtualCharacterRing :
     G.esymmEigen i ∈ virtualCharacterRing G.toSubgroup :=

@@ -30,7 +30,7 @@ open Subgroup (connectedComponentOfOne)
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
-lemma ModelWithCorners.locallyPathConnectedSpace (I : ModelWithCorners ℝ E H) :
+lemma ModelWithCorners.locallyPathConnectedSpace_real (I : ModelWithCorners ℝ E H) :
     LocallyPathConnectedSpace H :=
   have : LocallyPathConnectedSpace (Set.range I) := I.convex_range.locallyPathConnectedSpace
   I.isClosedEmbedding.isEmbedding.toHomeomorph.symm.locallyPathConnectedSpace
@@ -43,7 +43,7 @@ variable [IsTopologicalGroup G]
 corners is open**, the group being locally path-connected. -/
 lemma isOpen_connectedComponentOfOne (I : ModelWithCorners ℝ E H) :
     IsOpen (connectedComponentOfOne G : Set G) :=
-  have : LocallyPathConnectedSpace H := I.locallyPathConnectedSpace
+  have : LocallyPathConnectedSpace H := I.locallyPathConnectedSpace_real
   have : LocallyPathConnectedSpace G := ChartedSpace.locallyPathConnectedSpace H G
   isOpen_connectedComponent
 

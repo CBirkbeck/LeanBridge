@@ -2,6 +2,7 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import LeanBridge.ForMathlib.NumberTheory.Padics.HeightOneSpectrum
+import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Curve
@@ -160,9 +161,6 @@ variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : 
 lemma constantCoeff_localPolynomial : (W.localPolynomial R).coeff 0 = 1 := by
   rw [localPolynomial]
   split_ifs <;> simp
-
-lemma constantCoeff_localPowerSeries : PowerSeries.constantCoeff (W.localPowerSeries R) = 1 := by
-  simp [localPowerSeries]
 
 /-- **The coefficient of `T` in the local power series is the Frobenius trace** of the reduction of
 a minimal equation, the local `a(p)` (`1`, `-1` or `0` at split multiplicative, non-split
