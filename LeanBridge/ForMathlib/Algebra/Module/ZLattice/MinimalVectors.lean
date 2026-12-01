@@ -8,10 +8,11 @@ import Mathlib.Topology.Algebra.OpenSubgroup
 The minimal vectors of a lattice `L` in a real inner product space `E` are its nonzero vectors of
 least norm. The lattice is eutactic if `⟪v, v⟫ = ∑ₓ cₓ ⟪v, x⟫²` for all `v ∈ E` and positive
 coefficients `cₓ` indexed by its minimal vectors `x`, and strongly eutactic if the coefficients can
-be taken equal. The finiteness of the similarity classes of eutactic lattices and the arithmeticity
-of strongly eutactic lattices are not formalised. Unlike `TauCeti.IntegralLattice.minimalVectors`,
-for integral lattices in rational spaces, these lattices need not be integral, as eutaxy and
-perfection require.
+be taken equal. The finiteness of the similarity classes of eutactic lattices (Ash) and the
+arithmeticity of strongly eutactic lattices are proved in later files
+(`ZLattice.finite_quotient_eutacticSimilaritySetoid`, `ZLattice.IsStronglyEutactic.isArithmetic`).
+Unlike `TauCeti.IntegralLattice.minimalVectors`, for integral lattices in rational spaces, these
+lattices need not be integral, as eutaxy and perfection require.
 
 The minimum bounds the norms of the nonzero vectors of `L` from below, and that of the image of `L`
 under an invertible map is bounded by the norms of the images; a positive minimum makes `L`

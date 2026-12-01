@@ -10,6 +10,8 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Arithmetic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadius
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadiusJarnik
+import LeanBridge.ForMathlib.Algebra.Module.ZLattice.EutacticArithmetic
+import LeanBridge.ForMathlib.Algebra.Module.ZLattice.EutacticFinite
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Extreme
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ExtremeHexagonal
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.MinimalVectors
