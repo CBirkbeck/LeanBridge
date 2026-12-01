@@ -12,12 +12,13 @@ and they are the ramification groups of `K_Q/ℚ_p` in the lower numbering. The 
 conductor at `p` is `f(ρ, p) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`, with `g_i = |G_i|`; it
 does not depend on the choice of `Q`, and the conductor of `ρ` is `∏_p p^f(ρ, p)`.
 
-Artin's theorem that the exponents are integers is not proved here, so the exponents are rational
-numbers and the conductor is a real number. Neither is the independence of the conductor from the
-Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)` factors. For a
-one-dimensional representation and an abelian `K`, both are proved in
-`LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor`: the conductor is then that of the
-abelian field cut out by the representation.
+The exponents are defined as rational numbers and the conductor as a real number. Artin's theorem
+that the exponents are natural numbers, so that the conductor is a positive integer, is proved in
+`LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality`, and the independence of the
+conductor from the Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)`
+factors in `LeanBridge.ForMathlib.NumberTheory.Artin.ConductorInflation`. For a one-dimensional
+representation and an abelian `K`, `LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor`
+identifies the conductor with that of the abelian field cut out by the representation.
 
 ## Main definitions
 
@@ -53,7 +54,8 @@ noncomputable def finrankInvariants : ℕ :=
 
 lemma finrankInvariants_bot : ρ.finrankInvariants ⊥ = finrank ℂ V := by
   have h : invariants (ρ.comp (⊥ : Subgroup G).subtype) = ⊤ := eq_top_iff.mpr fun v _ g ↦ by
-    rw [MonoidHom.comp_apply, Subgroup.coe_subtype, Subgroup.mem_bot.mp g.2, map_one, End.one_apply]
+    rw [MonoidHom.comp_apply, Subgroup.coe_subtype, Subgroup.mem_bot.mp g.2, map_one,
+      one_apply_eq_self]
   rw [finrankInvariants, h, finrank_top]
 
 lemma finrankInvariants_map_conj (g : G) :
@@ -61,7 +63,7 @@ lemma finrankInvariants_map_conj (g : G) :
   let e : V ≃ₗ[ℂ] V := LinearEquiv.ofLinearMap (ρ g) (ρ g⁻¹)
     (LinearMap.ext fun x ↦ ρ.self_inv_apply g x) (LinearMap.ext fun x ↦ ρ.inv_self_apply g x)
   have hρ (h : G) (v : V) : ρ (g * h * g⁻¹) v = ρ g (ρ h (ρ g⁻¹ v)) := by
-    rw [map_mul, map_mul, End.mul_apply, End.mul_apply]
+    rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]
   have h : invariants (ρ.comp (H.map (MulAut.conj g)).subtype) = (invariants (ρ.comp H.subtype)).map
       (e : V →ₗ[ℂ] V) := by
     ext v
@@ -89,7 +91,7 @@ lemma finrankInvariants_lt (hρ : Function.Injective ρ) (hH : H ≠ ⊥) :
   rcases (Subgroup.ne_bot_iff_exists_ne_one).mp hH with ⟨h, hh⟩
   refine hh (Subtype.ext (hρ (LinearMap.ext fun v ↦ ?_)))
   have hv : v ∈ invariants (ρ.comp H.subtype) := htop ▸ Submodule.mem_top
-  rw [Subgroup.coe_one, map_one, End.one_apply]
+  rw [Subgroup.coe_one, map_one, one_apply_eq_self]
   exact hv h
 
 end Invariants
@@ -124,9 +126,9 @@ noncomputable def artinConductorExponent : ℚ :=
   ρ.artinConductorExponentAt (Classical.arbitrary (Ideal.primesOver (Ideal.span {(p : ℤ)}) (𝓞 K))).1
 
 /-- The **conductor** of a representation `ρ` of `Gal(K/ℚ)` on a finite-dimensional complex vector
-space (LMFDB `artin.conductor`): the product `∏_p p^f(ρ, p)` over the prime numbers. Artin's
-theorem that the exponents `f(ρ, p)` are integers, so that the conductor is a positive integer, is
-not proved here: the exponents are rational numbers, and the conductor is a real number. -/
+space (LMFDB `artin.conductor`): the product `∏_p p^f(ρ, p)` over the prime numbers. It is defined
+as a real number; by Artin's theorem the exponents `f(ρ, p)` are natural numbers, almost all zero,
+and the conductor is a positive integer (`Representation.artinConductor_eq_natCast`). -/
 noncomputable def artinConductor : ℝ :=
   ∏ᶠ p : Nat.Primes, (p : ℝ) ^ (ρ.artinConductorExponent p : ℝ)
 

@@ -479,6 +479,8 @@ import LeanBridge.ForMathlib.MeasureTheory.Group.FundamentalDomainUnfolding
 import LeanBridge.ForMathlib.NumberTheory.ArithmeticFunction.DivisorFunction
 import LeanBridge.ForMathlib.NumberTheory.Artin.Basic
 import LeanBridge.ForMathlib.NumberTheory.Artin.Conductor
+import LeanBridge.ForMathlib.NumberTheory.Artin.ConductorInflation
+import LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality
 import LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOne
 import LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor
 import LeanBridge.ForMathlib.NumberTheory.Artin.GaloisOrbit
@@ -871,6 +873,9 @@ import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletBernoulli
 import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletModThree
 import LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AbsoluteGaloisGroupHom
+import LeanBridge.ForMathlib.NumberTheory.LocalField.ArtinConductorCharacter
+import LeanBridge.ForMathlib.NumberTheory.LocalField.ArtinConductorInflation
+import LeanBridge.ForMathlib.NumberTheory.LocalField.ArtinConductorIntegrality
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AssociatedInertia
 import LeanBridge.ForMathlib.NumberTheory.LocalField.CompatibleAdmissible
 import LeanBridge.ForMathlib.NumberTheory.LocalField.DeligneRamificationBreaks
@@ -896,6 +901,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisMeanSlope
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisRamsUniformizer
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisRootNumber
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel
+import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModelWang
 import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantCompatibility
 import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantFamily
 import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantRams
@@ -1193,6 +1199,7 @@ import LeanBridge.ForMathlib.NumberTheory.MulChar.GaloisAction
 import LeanBridge.ForMathlib.NumberTheory.MulChar.Order
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductor
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerWeber
+import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ClassNumberFormula
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation
@@ -1201,6 +1208,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.EmbeddingGenerator
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FieldIndex
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FrobeniusCycleType
+import LeanBridge.ForMathlib.NumberTheory.NumberField.GassmannSplitting
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacter
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacterIdelic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.IdealLabelHMF
@@ -1215,6 +1223,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MinimalSibling
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MonomialOrder
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski
+import LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Place
 import LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Polredabs
@@ -1251,6 +1260,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.MazurUllomType
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.SignatureRank
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.SignatureRankQuadratic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.SignatureZMod2
+import LeanBridge.ForMathlib.NumberTheory.NumberField.WangTheorem
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeightFunction
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeight
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightMachine
@@ -1411,6 +1421,7 @@ import LeanBridge.ForMathlib.RingTheory.Trace.NondegenerateReduced
 import LeanBridge.ForMathlib.RingTheory.TwoSidedIdeal.Homogeneous
 import LeanBridge.ForMathlib.RingTheory.Valuation.IsEquivRpow
 import LeanBridge.ForMathlib.RingTheory.WittVector.NonsplitCartanAlgebra
+import LeanBridge.ForMathlib.RingTheory.ZMod.EighthPowerSixteen
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ConnectedComponents
 import LeanBridge.ForMathlib.Topology.Algebra.Group.GL2ZHat
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ProfiniteOpenSubgroup

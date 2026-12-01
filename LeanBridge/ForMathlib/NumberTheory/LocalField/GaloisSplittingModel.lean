@@ -8,7 +8,8 @@ import Mathlib.RingTheory.AdjoinRoot
 A Galois splitting model of a finite extension `K` of `ℚ_p` is an irreducible polynomial
 `f ∈ ℚ[x]` with `K ≅ ℚ_p[x]/(f)` whose Galois groups over `ℚ` and over `ℚ_p` are isomorphic. The
 Galois group of `f` over `ℚ_p` always embeds in its Galois group over `ℚ`, by restriction to the
-splitting field of `f` over `ℚ`; the condition says that this embedding is onto.
+splitting field of `f` over `ℚ`; the condition says that this embedding is onto. Not every
+`p`-adic field has one: `Polynomial.not_isGaloisSplittingModel_unramifiedExtension`.
 
 ## Main definitions
 

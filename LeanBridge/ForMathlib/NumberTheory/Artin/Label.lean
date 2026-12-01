@@ -19,9 +19,9 @@ We formalise the prefix `A.B.d`, for a representation of the Galois group of a f
 extension `K / ℚ` through which an Artin representation factors: its dimension, its conductor
 (LeanBridge's `Representation.artinConductor`) and the degree `d` of a smallest permutation
 representation containing it (LeanBridge's `Representation.minPermutationDegree`). LeanBridge's
-conductor is the real number `∏_p p ^ f(ρ, p)`, as Artin's theorem that the exponents `f(ρ, p)`
-are integers is not proved, so the prefix is a relation: `s` is the prefix of `ρ` when it is
-`A.B.d` for a natural number whose cast is the conductor, which then determines it
+conductor is the real number `∏_p p ^ f(ρ, p)`, the cast of a natural number by Artin's theorem
+(`Representation.artinConductor_eq_natCast`), and the prefix is a relation: `s` is the prefix of
+`ρ` when it is `A.B.d` for a natural number whose cast is the conductor, which then determines it
 (`Representation.IsArtinLabelPrefix.eq`). The factored form of the conductor lists the primes in
 increasing order and omits the exponents `1`, as in the knowl's example, and writes `1` for the
 conductor `1`.
@@ -73,12 +73,12 @@ group of a finite Galois extension `K / ℚ`, through which an Artin representat
 the dimension of `ρ`, `B` the factored form (`Nat.lmfdbFactoredForm`) of its conductor `N`, and
 `d` the smallest degree of a permutation representation containing `ρ`
 (`Representation.minPermutationDegree`), separated by dots. The conductor `N` is a positive
-integer by Artin's theorem, which is not proved here, where it is the real number
-`Representation.artinConductor`: `s` is the prefix when it is `A.B.d` for a natural number `N`
-whose cast is the conductor. The prefix is then unique (`IsArtinLabelPrefix.eq`). The LMFDB label
-continues with the T-number of the permutation representation, when its degree is small enough,
-and with two indices, which are database orderings that the knowl does not specify and are not
-formalised. -/
+integer by Artin's theorem (`Representation.artinConductor_eq_natCast`), whose cast is the real
+number `Representation.artinConductor`: `s` is the prefix when it is `A.B.d` for a natural number
+`N` whose cast is the conductor. The prefix is then unique (`IsArtinLabelPrefix.eq`). The LMFDB
+label continues with the T-number of the permutation representation, when its degree is small
+enough, and with two indices, which are database orderings that the knowl does not specify and are
+not formalised. -/
 def IsArtinLabelPrefix : Prop :=
   ∃ N : ℕ, (N : ℝ) = ρ.artinConductor ∧ s = toString (Module.finrank ℂ V) ++ "." ++
     N.lmfdbFactoredForm ++ "." ++ toString ρ.minPermutationDegree

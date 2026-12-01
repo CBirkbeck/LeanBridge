@@ -142,14 +142,14 @@ lemma apply_eq_frobeniusInertiaInvariants (hσ : IsArithFrobAt R σ Q) (w : ρ.i
   have h : ρ (σ * (arithFrobAt R G Q)⁻¹) (ρ (arithFrobAt R G Q) w) = ρ (arithFrobAt R G Q) w :=
     ρ.apply_mem_inertiaInvariants Q (IsArithFrobAt.arithFrobAt R G Q).mem_stabilizer w.2
       ⟨_, hσ.mul_inv_mem_inertia (.arithFrobAt R G Q)⟩
-  rwa [← End.mul_apply, ← map_mul, inv_mul_cancel_right] at h
+  rwa [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel_right] at h
 
 lemma coe_frobeniusInertiaInvariants_pow_apply (n : ℕ) (w : ρ.inertiaInvariants Q) :
     ((ρ.frobeniusInertiaInvariants R Q ^ n) w : V) = ρ (arithFrobAt R G Q ^ n) w := by
   induction n generalizing w with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, End.mul_apply, ih, pow_succ, map_mul, End.mul_apply]
+    rw [pow_succ, mul_apply_eq_comp, ih, pow_succ, map_mul, mul_apply_eq_comp]
     rfl
 
 lemma frobeniusInertiaInvariants_pow_card : ρ.frobeniusInertiaInvariants R Q ^ Nat.card G = 1 :=
@@ -200,7 +200,7 @@ lemma norm_eq_one_of_mem_roots_charpoly {μ : ℂ}
     (isRoot_of_mem_roots hμ)).exists_hasEigenvector with ⟨w, hw⟩
   refine Complex.norm_eq_one_of_pow_eq_one (smul_left_injective ℂ hw.2
     (?_ : μ ^ Nat.card G • w = (1 : ℂ) • w)) Nat.card_pos.ne'
-  rw [← hw.pow_apply, frobeniusInertiaInvariants_pow_card, End.one_apply, one_smul]
+  rw [← hw.pow_apply, frobeniusInertiaInvariants_pow_card, one_apply_eq_self, one_smul]
 
 lemma norm_inv_eval_eulerPolynomialAt_sub_one_le {y : ℂ} (hy : ‖y‖ ≤ 1 / 2) :
     ‖((ρ.eulerPolynomialAt R Q).eval y)⁻¹ - 1‖ ≤ 4 ^ finrank ℂ V * ‖y‖ := by

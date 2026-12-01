@@ -18,9 +18,10 @@ fixed field of `H₂` is arithmetically equivalent to `K` (same Dedekind zeta fu
 `|H₁ ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. So the number of fields
 arithmetically equivalent to `K`, other than `K` and up to isomorphism, is the number of conjugacy
 classes of subgroups of `G` Gassmann equivalent to `H₁`, other than that of `H₁`: a function of the
-permutation group `G`, independent of the chosen point since `G` is transitive. Perlis's theorem,
-which needs the Chebotarev density theorem and the Artin formalism of zeta functions, is not
-formalised; the count is defined group-theoretically, as the LMFDB computes it.
+permutation group `G`, independent of the chosen point since `G` is transitive. The count is
+defined group-theoretically, as the LMFDB computes it. Perlis's theorem, proved with the Chebotarev
+density theorem and no Artin formalism in `LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis`,
+identifies it with the number of fields (`NumberField.arithmeticallyEquivalentFieldCount_eq`).
 
 ## Main definitions
 
@@ -90,7 +91,8 @@ subgroup `H` of a group `G`: the conjugacy classes of subgroups `H₂` of `G`, o
 of `G`. Gassmann equivalence does not depend on the representative `H₂` of its class
 (`isGassmannEquivalent_conjAct_smul`). For `G` the Galois group of the Galois closure of a number
 field `F` and `H` the stabiliser of an embedding of `F`, they are the isomorphism classes of the
-number fields arithmetically equivalent to `F`, other than `F` (Perlis's theorem, not formalised).
+number fields arithmetically equivalent to `F`, other than `F`, by Perlis's theorem
+(`NumberField.bijOn_fixedFieldClass`).
 -/
 def arithmeticallyEquivalentSiblings : Set (orbitRel.Quotient (ConjAct G) (Subgroup G)) :=
   {c | c ≠ Quotient.mk _ H ∧ ∃ H₂ : Subgroup G, Quotient.mk _ H₂ = c ∧ H₂.IsGassmannEquivalent H}
@@ -118,8 +120,8 @@ number of conjugacy classes of subgroups of `G` Gassmann equivalent to the stabi
 other than that of `H₁` (`Subgroup.arithmeticallyEquivalentSiblings`), and `0` if there are
 infinitely many. For a transitive group `G ≤ S_n` it does not depend on `x`
 (`arithmeticallyEquivalentCount_eq`); for the Galois group of the Galois closure of a number field
-`F` of degree `n` it is, by Perlis's theorem (not formalised), the number of fields arithmetically
-equivalent to `F`, not including `F`, up to isomorphism. -/
+`F` of degree `n` it is, by Perlis's theorem, the number of fields arithmetically equivalent to
+`F`, not including `F`, up to isomorphism (`NumberField.arithmeticallyEquivalentFieldCount_eq`). -/
 noncomputable def arithmeticallyEquivalentCount : ℕ :=
   (stabilizer G x).arithmeticallyEquivalentSiblings.ncard
 
