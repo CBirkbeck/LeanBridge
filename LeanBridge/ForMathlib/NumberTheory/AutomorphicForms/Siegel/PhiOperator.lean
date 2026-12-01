@@ -72,9 +72,15 @@ def HasSiegelPhi : Prop :=
 open scoped Classical in
 /-- The **Siegel `Φ` operator** (LMFDB `mf.siegel.phi`) `Φ(f)(τ) = lim_{t → ∞} f(diag(τ, it))`,
 sending `f : ℋ_g → V` to a function on `ℋ_{g-1}`. The limit is taken coordinatewise, through every
-linear form on `V`, and `Φ(f)(τ)` is `0` where it does not exist. That it exists, and that `Φ` sends
-Siegel modular forms of degree `g` to Siegel modular forms of degree `g - 1`, is a theorem which is
-not proved here for general `g`. In degree `2` on `Sp(4, ℤ)`, with `ℋ₂` indexed by `Fin 2`,
+linear form on `V`, and `Φ(f)(τ)` is `0` where it does not exist. On a Siegel modular form of
+degree `g ≥ 2` and trivial character on an arithmetic subgroup, with values in a finite-dimensional
+space, the limit exists (`SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi`) and `Φ` is a linear map to
+the Siegel modular forms of degree `g - 1` (`SiegelUpperHalfSpace.siegelPhiLinearMap`; for `g = 2`
+and a holomorphic weight, with the growth condition of degree `1`,
+`SiegelUpperHalfSpace.siegelPhiDegreeOneLinearMap`), in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms` and
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne`. In degree `2`
+on `Sp(4, ℤ)`, with `ℋ₂` indexed by `Fin 2`,
 `F(diag(τ', it))` tends to `u(τ') e₁^j` for `F ∈ M_{k,j}(Sp(4, ℤ))`, where `u` is a modular form of
 weight `k + j` on `SL(2, ℤ)` (`SiegelUpperHalfSpace.siegelOperatorKJ`,
 `SiegelUpperHalfSpace.tendsto_dual_diagPoint_siegelOperatorKJ`, in

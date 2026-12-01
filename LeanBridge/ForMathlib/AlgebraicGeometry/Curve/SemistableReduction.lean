@@ -241,7 +241,9 @@ multiplicity. The first condition is Tau Ceti's criterion
 subscheme unramified over `F`. Reducedness is not a separate condition, since it is part of this
 criterion: a syntomic scheme over a field has no embedded points, and the generic point of a
 component that is not generically reduced would lie in the singular subscheme, which is discrete
-over `F`. That implication is not proved here (its Cohen--Macaulay input is on Tau Ceti's main). -/
+over `F`. That implication is proved in
+`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced` (`IsSemistableOver.isReduced` and
+`IsSemistableOver.geometricallyReduced`, from Tau Ceti's lemmas at the pin). -/
 structure IsSemistableOver : Prop where
   /-- The curve has at most nodal singularities. -/
   nodal : AffineAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of F))

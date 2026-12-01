@@ -572,8 +572,11 @@ variable {N} in
 /-- The **Hecke operator** `T_p` with character `χ` on functions `φ` on the upper half-plane,
 given on `ℂ`: `(T_p φ)(z) = p^{-1/2} (χ(p) φ(pz) + ∑_{j < p} φ((z + j)/p))`, the LMFDB's
 normalisation of `maassHeckeOperator` (for which the `p`-th coefficient of a normalised eigenform
-is its eigenvalue) with the factor `χ(p)` of the nebentypus. It is meant for primes `p ∤ N`; for
-the trivial character it is `maassHeckeOperator` (`maassHeckeOperatorChar_one`). -/
+is its eigenvalue) with the factor `χ(p)` of the nebentypus. For the trivial character it is
+`maassHeckeOperator` at the primes `p ∤ N` (`maassHeckeOperatorChar_one`) and, at the primes
+`p ∣ N`, where `χ(p) = 0`, the operator `U_p φ(z) = p^{-1/2} ∑_{j < p} φ((z + j)/p)`
+(`maassHeckeOperatorChar_one_of_dvd`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue`). -/
 noncomputable def maassHeckeOperatorChar (φ : ℂ → ℂ) (z : ℂ) : ℂ :=
   ((√p)⁻¹ : ℝ) * (χ p * φ (p * z) + ∑ j ∈ Finset.range p, φ ((z + j) / p))
 

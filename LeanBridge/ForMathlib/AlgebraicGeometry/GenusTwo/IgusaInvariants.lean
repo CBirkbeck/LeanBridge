@@ -21,7 +21,9 @@ sextic `f = c ∏ (x - xᵢ)` the roots are `(c x₁ : c)` and `(xᵢ : 1)`, whi
 
 For a genus two curve `y² + h(x)y = f(x)` these are the invariants of the sextic `4f + h²` of its
 simplified equation, taken in the splitting field of `4f + h²`. That they lie in the base field (as
-symmetric functions of the roots) is not proved here.
+symmetric functions of the roots) is not proved here; that they are invariants of the geometric
+isomorphism class (weighted projective ones for `I` and `J`, absolute ones for `g`) is proved in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants`.
 
 ## Main definitions
 

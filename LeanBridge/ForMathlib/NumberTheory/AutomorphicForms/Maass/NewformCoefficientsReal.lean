@@ -18,9 +18,12 @@ At every level `N ≠ 0`, `a(1) ≠ 0` and `a(n) / a(1)` is real for every `n`, 
 (`UpperHalfPlane.IsMaassNewform.coeff_one_ne_zero_of_cosine`,
 `UpperHalfPlane.IsMaassNewform.conj_coeff_div_of_cosine` and the sine versions, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner`), by the Main Lemma
-of Atkin and Lehner for Maass forms. That a newform is an eigenfunction of the operators `U_p`,
-`p ∣ N`, with real eigenvalues `0` or `±p^{-1/2}` for trivial character, is not proved and not
-needed; the definition `IsMaassNewform` only asks for the `T_p`, `p ∤ N`.
+of Atkin and Lehner for Maass forms. That a newform with a cosine or sine expansion is an
+eigenfunction of the operators `U_p`, `p ∣ N`, with eigenvalue `a(p) / a(1)`, is proved in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue`
+(`UpperHalfPlane.IsMaassNewform.smul_maassUpOperator_eq_of_cosine` and the sine version); that this
+eigenvalue is `0` or `±p^{-1/2}` is not proved. Neither is needed here: the definition
+`IsMaassNewform` only asks for the `T_p`, `p ∤ N`.
 
 ## Main results
 

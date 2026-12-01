@@ -78,6 +78,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientIsQuotientCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientUniversal
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Signature
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian
@@ -129,6 +130,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.SerreInva
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneModuli
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
@@ -152,6 +154,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemistableNodal
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ShortModelReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SplitCartanStructure
@@ -167,6 +170,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GaloisImageLabel
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Label
@@ -190,6 +194,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.StrongAppro
 import LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.FiniteFieldPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.GeometricComponent
+import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularSmooth
 import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.PointClosure
 import LeanBridge.ForMathlib.AlgebraicGeometry.SemiabelianVariety.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Affine
@@ -270,6 +276,7 @@ import LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups
 import LeanBridge.ForMathlib.GroupTheory.GroupAction.ProjectiveLineCoprime
 import LeanBridge.ForMathlib.GroupTheory.GroupAction.TwoFixedPoints
 import LeanBridge.ForMathlib.GroupTheory.GroupExtension.Complement
+import LeanBridge.ForMathlib.GroupTheory.Hyperelementary
 import LeanBridge.ForMathlib.GroupTheory.Index
 import LeanBridge.ForMathlib.GroupTheory.InternalDirectProduct
 import LeanBridge.ForMathlib.GroupTheory.Isoclinism
@@ -617,6 +624,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ReflectionAutom
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.SpectralIndex
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.SpectralParameterReal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.TrivialCharacter
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorNewSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Weight
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticCuspDecay
@@ -734,6 +743,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonRhoKJ
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonSiegelEisenstein
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonUnfolding
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperator
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PluckerQuadricSum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ProperDiscontinuity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.QuotientSlashRepresentation
@@ -769,6 +780,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelParaboli
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelReduction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelSetIntegral
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SlashHolomorphy
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SymmetricCongruence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaTransformation
@@ -1201,6 +1213,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Place
 import LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Polredabs
 import LeanBridge.ForMathlib.NumberTheory.NumberField.PrimeIdealOrder
+import LeanBridge.ForMathlib.NumberTheory.NumberField.PrimeInIdealClass
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexFieldGalois
@@ -1368,6 +1381,7 @@ import LeanBridge.ForMathlib.RepresentationTheory.RationalCharacterTable
 import LeanBridge.ForMathlib.RepresentationTheory.RationalGroup
 import LeanBridge.ForMathlib.RepresentationTheory.SchurIndex
 import LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiple
+import LeanBridge.ForMathlib.RepresentationTheory.SolomonInduction
 import LeanBridge.ForMathlib.RepresentationTheory.SpechtDegreesSix
 import LeanBridge.ForMathlib.RingTheory.Artinian.Module
 import LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicAbvCompletion
@@ -1381,6 +1395,7 @@ import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipal
 import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipalInvertible
 import LeanBridge.ForMathlib.RingTheory.Ideal.GoingUp
 import LeanBridge.ForMathlib.RingTheory.IsAdjoinRootPrimitive
+import LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion
 import LeanBridge.ForMathlib.RingTheory.NullstellensatzMaximalSpectrum
 import LeanBridge.ForMathlib.RingTheory.Polynomial.Eisenstein.Irreducible
 import LeanBridge.ForMathlib.RingTheory.Polynomial.EisensteinForm
@@ -1397,7 +1412,8 @@ import LeanBridge.ForMathlib.Topology.Instances.Matrix
 /- LMFDB elliptic-curve knowls formalized in Tau Ceti, which LeanBridge uses instead of its own
 copies:
 * `ec.global_minimal_model`, `ec.semi_global_minimal_model`: `WeierstrassCurve.IsGlobalMinimal`,
-  `WeierstrassCurve.IsSemiGlobalMinimal`.
+  `WeierstrassCurve.IsSharpSemiGlobalMinimalAt` (the excess of exactly `12` that the knowl states;
+  `WeierstrassCurve.IsSemiGlobalMinimal` allows any excess at the exceptional prime).
 * `ec.q.minimal_weierstrass_equation`: `WeierstrassCurve.IsReducedMinimal`, and the reduced
   minimal model itself, `WeierstrassCurve.reducedMinimalModel`.
 * `ec.local_minimal_discriminant`: `WeierstrassCurve.localMinimalDiscriminant`.
