@@ -66,7 +66,7 @@ Tau Ceti Review: [`Module.finrank`](https://taucetiproject.org/review/#/d/Module
 Depends on: {uses "artin"}[]
 :::
 
-:::definition "artin.dimensionone"
+:::definition "artin.dimensionone" (lean := "Representation.dirichletCharacter, Representation.IsArtin.isAbelianGalois_artinField, Rat.exists_ker_cyclotomicCharacterMod_le_fixingSubgroup, Representation.IsArtin.exists_ker_cyclotomicCharacterMod_le, Rat.surjective_cyclotomicCharacterMod, Representation.dirichletCharacter_eq_iff, Representation.IsArtin.artinConductor_eq_conductor_dirichletCharacter, Representation.IsArtin.isPrimitive_dirichletCharacter")
 *Dirichlet character associated with a 1-dimensional Artin representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/artin.dimensionone))
 
 A one-dimensional {bpref "artin"}[Artin representation] $`\rho:\Gal(\overline{\Q}/\Q)\to \GL_1(\C)\cong \C^\times`.  Since the image is abelian and every Artin representation factors through the Galois group of a number field, we can view $`\rho` as a map $`\Gal(K/\Q)\to \C^\times` for an {bpref "nf.abelian"}[abelian] number field $`K`.

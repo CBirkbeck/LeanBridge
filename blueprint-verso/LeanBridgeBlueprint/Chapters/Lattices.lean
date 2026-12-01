@@ -227,7 +227,7 @@ Tau Ceti Review: [`Matrix.gram`](https://taucetiproject.org/review/#/d/Matrix.gr
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.positive_definite"}[]
 :::
 
-:::definition "lattice.eutactic"
+:::definition "lattice.eutactic" (lean := "ZLattice.IsEutactic, ZLattice.IsStronglyEutactic, ZLattice.minimalVectors, ZLattice.IsEutactic.relIndex_span_minimalVectors_ne_zero, ZLattice.eutacticSimilaritySetoid, ZLattice.finite_quotient_eutacticSimilaritySetoid, ZLattice.IsStronglyEutactic.isArithmetic, ZLattice.IsStronglyEutactic.exists_isIntegralLattice_isSimilarLattice")
 *Eutactic lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.eutactic))
 
 A lattice $`L` in $`\mathbb{R}^n` is called *eutactic* if there exist positive real numbers $`c_1,\dots,c_m` such that for every $`v \in \mathbb{R}^n`, the inner product
@@ -420,12 +420,14 @@ where N is a counter enumerating lattices for which the first four parameters ar
 Depends on: {uses "lattice.class_number"}[] {uses "lattice.determinant"}[] {uses "lattice.dimension"}[] {uses "lattice.level"}[]
 :::
 
-:::definition "lattice.level"
+:::definition "lattice.level" (lean := "TauCeti.IntegralLattice.level, TauCeti.IntegralLattice.isLeast_level_dualCarrier, TauCeti.IntegralLattice.highestDyadicIndex, TauCeti.IntegralLattice.level_eq_exponent_or_eq_two_mul_exponent, TauCeti.IntegralLattice.level_eq_two_mul_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_of_isEven_of_odd_determinant, TauCeti.IntegralLattice.level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant")
 *Level of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.level))
 
 For an {bpref "lattice.definition"}[integral lattice], $`L`, the *level* is the smallest integer, $`N`, such that $`N\cdot B(\vec{v},\vec{v})\in 2\mathbb{Z}` for all $`\vec{v}` in the {bpref "lattice.dual"}[dual] of $`L`.
 
 This is related to the {bpref "group.exponent"}[exponent] $`e` of the {bpref "lattice.discriminant_group"}[discriminant group]: either $`N = e` or $`N = 2e`.  You can determine when the second case occurs using the {bpref "lattice.conway_genus_symbol"}[Conway genus symbol]: the level will be $`2e` when the highest $`2`-adic block is of type I, and it will be $`e` when the highest $`2`-adic block is of type II (or if $`2` does not divide the {bpref "lattice.discriminant"}[discriminant]).
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.level`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.level).
 
 Depends on: {uses "group.exponent"}[] {uses "lattice.conway_genus_symbol"}[] {uses "lattice.definition"}[] {uses "lattice.discriminant"}[] {uses "lattice.discriminant_group"}[] {uses "lattice.dual"}[]
 :::
@@ -631,7 +633,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.norm`](https://taucetiproject.org/rev
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[] {uses "lattice.parity"}[]
 :::
 
-:::definition "lattice.root_lattice"
+:::definition "lattice.root_lattice" (lean := "IsEuclideanRootSystem, EuclideanRootSystem.rootLattice, IsEuclideanRootSystem.prod, IsEuclideanRootSystem.isomorphic_iff_dynkinType_eq, TauCeti.DynkinType.dynkinType_euclideanRootSystem, RootPairing.Base.hasCartanType_D_three_iff, EuclideanRootSystem.rootLattice_rootsD₃_eq_rootLattice_rootsC₃, IsEuclideanRootSystem.weylGroupToRootLatticeAut_injective")
 *Root lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.root_lattice))
 
 A *root system* is a finite set $`\Phi` of nonzero vectors (called *roots*) in a Euclidean space $`E` satisfying the following conditions.

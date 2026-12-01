@@ -320,7 +320,7 @@ Tau Ceti Review: [`CategoryTheory.IsIsomorphic`](https://taucetiproject.org/revi
 Depends on: {uses "ag.base_change"}[] {uses "ag.base_field"}[] {uses "ag.curve"}[]
 :::
 
-:::definition "g2c.geometric_invariants"
+:::definition "g2c.geometric_invariants" (lean := "HyperellipticEquation.igusaClebsch, HyperellipticEquation.igusa, HyperellipticEquation.g2Invariants, HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv, HyperellipticEquation.exists_igusa_eq_of_algEquiv, HyperellipticEquation.g2Invariants_eq_of_algEquiv, Polynomial.igusaClebsch_eq_of_map_eq, Polynomial.sexticOrbitSum_igusaClebschGraph_eq_of_prod_eq")
 *Geometric invariants.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.geometric_invariants))
 
 The geometric invariants of a {bpref "ag.curve.genus"}[genus] two curve include the {bpref "g2c.igusa_invariants"}[Igusa invariants], the {bpref "g2c.igusa_clebsch_invariants"}[Igusa-Clebsch invariants], and the {bpref "g2c.g2_invariants"}[G2-invariants].

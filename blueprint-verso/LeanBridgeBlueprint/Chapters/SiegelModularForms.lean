@@ -1088,7 +1088,7 @@ The *new subspace* $`S_{k,j}^{\rm new}(K(N),\chi)` is the orthogonal complement 
 Depends on: {uses "mf.siegel.character"}[] {uses "mf.siegel.level"}[] {uses "mf.siegel.newform"}[] {uses "mf.siegel.weight_k_j"}[]
 :::
 
-:::definition "mf.siegel.phi"
+:::definition "mf.siegel.phi" (lean := "SiegelUpperHalfSpace.siegelPhi, SiegelUpperHalfSpace.HasSiegelPhi, SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi, SiegelUpperHalfSpace.siegelPhiLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularForms, SiegelUpperHalfSpace.isArithmetic_phiSubgroup, SiegelUpperHalfSpace.siegelPhiDegreeOneLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne")
 *Siegel $`\Phi` operator.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.phi))
 
 The *Siegel $`\Phi` operator* is a linear map that sends {bpref "mf.siegel.degree"}[degree] $`g` Siegel modular forms to degree $`g-1` ones; it is defined by

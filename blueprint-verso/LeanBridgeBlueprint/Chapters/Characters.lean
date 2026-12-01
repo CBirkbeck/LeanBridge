@@ -341,7 +341,7 @@ Tau Ceti Review: [`ZMod.stdAddChar`](https://taucetiproject.org/review/#/d/ZMod.
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.gauss_sum"}[]
 :::
 
-:::definition "character.dirichlet.kronecker_symbol"
+:::definition "character.dirichlet.kronecker_symbol" (lean := "TauCeti.kroneckerSym, TauCeti.kroneckerSym_neg_one_right, TauCeti.kroneckerSym_two_right, TauCeti.kroneckerSym_zero_right, TauCeti.kroneckerSym_eq_legendreSym, LeanBridge.kroneckerSym_eq_sign_mul_prod, TauCeti.kroneckerSym_eq_jacobiSym, DirichletCharacter.exists_kroneckerSym_iff_range_subset")
 *Kronecker symbol.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.kronecker_symbol))
 
 The *Kronecker symbol* $`\displaystyle\left(\frac{a}{n}\right)` is the multiplicative extension of the {bpref "character.dirichlet.jacobi_symbol"}[Jacobi symbol] $`\displaystyle\left(\frac{a}{m}\right)`, which is defined on all positive odd integers $`m`, to all integers $`n\in\mathbb{Z}` as follows.

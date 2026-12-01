@@ -17,7 +17,7 @@ This section lists the LMFDB definitions in the category `shimcurve`. Each defin
 The discriminant of a Shimura curve is the discriminant of the associated quaternion algebra.
 :::
 
-:::definition "sh.level"
+:::definition "sh.level" (lean := "Subalgebra.eichlerLevel, Subalgebra.IsEichlerOrderOfLevel, Subalgebra.IsEichlerOrder, PolarizedQuaternionOrder.IsStandardShimuraCurve, Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel, Subalgebra.IsEichlerOrderOfLevel.eichlerLevel_eq, Subalgebra.IsEichlerOrderOfLevel.unique, PolarizedQuaternionOrder.IsStandardShimuraCurve.eichlerLevel_eq")
 *Level of a Shimura curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/sh.level))
 
 The level of a Shimura curve is the level of the associated Eichler order.
@@ -159,7 +159,7 @@ $$`\operatorname{discrd}(O)^2 = \operatorname{disc}(O).`
 Depends on: {uses "shimcurve.order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
-:::definition "shimcurve.eichler"
+:::definition "shimcurve.eichler" (lean := "Subalgebra.IsEichlerOrder, Subalgebra.IsEichlerOrderOfLevel, Subalgebra.eichlerLevel, Subalgebra.IsMaximalQuaternionOrder, Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel, Subalgebra.IsEichlerOrderOfLevel.unique, Subalgebra.IsEichlerOrder.isQuaternionOrder, Subalgebra.isMaximalQuaternionOrder_iff_isMaximalOrder")
 *Eichler Orders.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.eichler))
 
 An *Eichler {bpref "shimcurve.order"}[order]* $`O` inside a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] $`B` is the intersection of two (not necessarily distinct) maximal orders. Over $`\Q`, the {bpref "shimcurve.disco"}[reduced discriminant] of an Eichler order $`O` is of the form $`\mathrm{disc}(O)=D\cdot M` with $`\gcd(D,M)=1`, in which case we say $`O` is *Eichler of level $`M`*.

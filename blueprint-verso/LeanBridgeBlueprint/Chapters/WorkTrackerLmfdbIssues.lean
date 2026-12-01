@@ -7,9 +7,9 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-598 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+615 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
-# Background › Algebraic geometry (1–15 of 35)
+# Background › Algebraic geometry (1–15 of 36)
 
 * [`ag.bielliptic_curve`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___bielliptic_curve_FLQQ_--statement) — Bielliptic curve. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -203,6 +203,22 @@ open Verso.Genre.Manual
   by torsion-free arithmetic subgroups (congruence subgroups, for connected Shimura varieties in Deligne's sense) of the group of automorphisms of the domain.
   ```
 
+* [`ag.singular_point`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___singular_point_FLQQ_--statement) — Non-singular point (definition). Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AU (AU2\_smooth, review). The Jacobian matrix must be evaluated at P: read as a matrix of polynomials, its rank would make the cusp of y\^2 = x\^3 non-singular.
+
+  Old:
+
+  ```
+  \left( \frac{\partial f_i}{\partial X_j} \right)_{ij}$ has the same rank
+  ```
+
+  New:
+
+  ```
+  \left( \frac{\partial f_i}{\partial X_j}(P) \right)_{ij}$ has the same rank
+  ```
+
 * [`ag.variety`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___variety_FLQQ_--statement) — Algebraic variety. Kind: Errors in the text. Category: Error found while formalising.
 
   ℙⁿ has the n + 1 homogeneous coordinates x₀, …, xₙ ('ag.projective\_space').
@@ -247,11 +263,11 @@ open Verso.Genre.Manual
 
   Duplicates 'modcurve.x0': same curve. — Suggested recategorisation: The modular curve X\_0(N); duplicates modcurve.x0.
 
+# Background › Algebraic geometry (16–30 of 36)
+
 * [`ag.modcurve.x1`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___modcurve___x1_FLQQ_--statement) — Modular curve \$X\_1(N)\$. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: modcurve.
 
   Duplicates 'modcurve.x1': same curve. — Suggested recategorisation: The modular curve X\_1(N); duplicates modcurve.x1.
-
-# Background › Algebraic geometry (16–30 of 35)
 
 * [`ag.simple`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___simple_FLQQ_--statement) — Simple. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
@@ -309,11 +325,11 @@ open Verso.Genre.Manual
 
   Real geometric endomorphism algebra of an abelian variety.
 
+# Background › Algebraic geometry (31–36 of 36)
+
 * [`ag.real_multiplication`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___real_multiplication_FLQQ_--statement) — Real multiplication. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Real multiplication of an abelian variety.
-
-# Background › Algebraic geometry (31–35 of 35)
 
 * [`ag.regulator`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___regulator_FLQQ_--statement) — Regulator of an abelian variety. Kind: Suggested recategorisations. Category: Suggested category: av.
 
@@ -481,7 +497,7 @@ open Verso.Genre.Manual
 
 * [`gl2.label`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___label_FLQQ_--statement) — Label of a subgroup \$\\GL\_2(\\widehat\{\\Z\})\$. Kind: Errors in the text. Category: Error or typo.
 
-  The subgroups are ordered inside GL₂(ℤ/Nℤ), N being the level; n is the label's last component.
+  The subgroups are ordered inside GL₂(ℤ/Nℤ), N being the level; n is the label's last component. Also: Found in round AQ (AQ4\_labels, review). RSZB (arXiv:2106.11141, Remark 2.4.2, and their Magma code groups/gl2.m: GL2RelativeLevel, GL1Label) take both the level N and the index i relative to the inverse image of det(H), and order only the open subgroups of GL\_1(Z\^) of level M and index d, by the increasing lists of Conrey indices of the characters whose kernels contain them; the knowl says the first only of i and omits the second.
 
   Old:
 
@@ -493,6 +509,30 @@ open Verso.Genre.Manual
 
   ```
   by ordering the subgroups of $\GL_2(\Z/N\Z)$
+  ```
+
+  Old:
+
+  ```
+  In this case the index $i$ is taken relative to the inverse image of $\det(H)$ in $\GL_2(\widehat \Z)$.
+  ```
+
+  New:
+
+  ```
+  In this case the level $N$ and the index $i$ are taken relative to the inverse image of $\det(H)$ in $\GL_2(\widehat \Z)$.
+  ```
+
+  Old:
+
+  ```
+  defined by ordering the open subgroups of $\GL_1(\widehat \Z)$ via the lexicographic ordering of the Conrey labels in the corresponding group of Dirichlet characters of modulus $M$
+  ```
+
+  New:
+
+  ```
+  defined by ordering the open subgroups of $\GL_1(\widehat \Z)$ of level $M$ and index $d$ via the lexicographic ordering of the increasing lists of Conrey indices $a$ of the Dirichlet characters $\chi_M(a,\cdot)$ of modulus $M$ whose kernels contain them
   ```
 
 * [`gl2.nonsplit_cartan`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___nonsplit_cartan_FLQQ_--statement) — Non-split Cartan subgroup. Kind: Errors in the text. Category: Error or typo.
@@ -617,7 +657,7 @@ open Verso.Genre.Manual
 
   The definition of a profinite group is entirely general (GL2(Zhat) is only an example) and is also cited by shimcurve.enhanced\_group, so it belongs in general group theory; gl2 is the alternative because gl2.open and gl2.index build on it. Another possible category: 'gl2'. Confidence: medium.
 
-# Fields › Local fields (1–15 of 31)
+# Fields › Local fields (1–15 of 32)
 
 * [`lf.associated_inertia`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___associated_inertia_FLQQ_--statement) — Associated inertia. Kind: Errors in the text. Category: Error or typo.
 
@@ -1049,7 +1089,23 @@ open Verso.Genre.Manual
   together with $p$ and the residue field degree of $K$ determines the structure of the 1-units of $K$ as a
   ```
 
-# Fields › Local fields (16–30 of 31)
+# Fields › Local fields (16–30 of 32)
+
+* [`lf.local_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___local_field_FLQQ_--statement) — Local field. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AV (AV2\_localfield, author and review). A pure typo: the last sentence ends with two periods.
+
+  Old:
+
+  ```
+  {{KNOWL('lf.residue_field', 'residue field')}} of $K$..
+  ```
+
+  New:
+
+  ```
+  {{KNOWL('lf.residue_field', 'residue field')}} of $K$.
+  ```
 
 * [`lf.local_height_function`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___local_height_function_FLQQ_--statement) — Local height function. Kind: Errors in the text. Category: Error or typo.
 
@@ -1353,6 +1409,8 @@ open Verso.Genre.Manual
   with {{ KNOWL('lf.slope_content', 'Artin slope content') }} $[s_1, \ldots, s_k]_t^u$.
   ```
 
+# Fields › Local fields (31–32 of 32)
+
 * [`lf.visible_slopes`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___visible_slopes_FLQQ_--statement) — Visible slopes. Kind: Errors in the text. Category: Error or typo.
 
   "The set" contradicts "(as multisets)": with a set, the Galois slopes \[2, 2, 3\] and the visible ones \[2, 3\] would leave nothing hidden instead of \[2\]. And "all slopes" are the wild slopes of the Galois closure, the list of the sentence before; in the wider sense of lf.slopes they would include its slopes 0 and 1, which are never visible. Proved in LeanBridge (round AN: hiddenArtinSlopes\_eq\_wildArtinSlopes\_sub). Also: Pure typos: the first sentence is a fragment and "\$c\_E\$ its" lacks a verb; the index k of \[s\_1,…,s\_k\] is already the multiplicity of one slope in the sentence before (round AN).
@@ -1392,8 +1450,6 @@ open Verso.Genre.Manual
   ```
   If $[s_1,\ldots,s_w]$ are the visible Artin slopes, then the **visible Swan slopes** are $[s_1-1,\ldots,s_w-1]$.
   ```
-
-# Fields › Local fields (31–31 of 31)
 
 * [`lf.automorphism_group`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___automorphism_group_FLQQ_--statement) — Automorphism group of a field extension. Kind: Suggested recategorisations. Category: Suggested category: ring.
 
@@ -1945,7 +2001,7 @@ open Verso.Genre.Manual
 
   Weil q-polynomials and their relation to the characteristic polynomials of simple abelian varieties over 𝔽\_q are Honda–Tate theory, like 'av.fq.weil\_polynomial'.
 
-# Groups › Abstract groups (1–15 of 72)
+# Groups › Abstract groups (1–15 of 73)
 
 * [`group.abelian_invariants`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___abelian_invariants_FLQQ_--statement) — Abelian invariants. Kind: Errors in the text. Category: Error or typo.
 
@@ -2211,7 +2267,7 @@ open Verso.Genre.Manual
   and $\gamma\in\textrm{SL}_2(\mathbb{Z})$ such that $\gamma\infty=x$
   ```
 
-# Groups › Abstract groups (16–30 of 72)
+# Groups › Abstract groups (16–30 of 73)
 
 * [`group.fuchsian.fundamental_domain`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian___fundamental_domain_FLQQ_--statement) — Fundamental domain. Kind: Errors in the text, Suggested recategorisations. Category: Error found while formalising; Suggested category: cmf.
 
@@ -2259,6 +2315,22 @@ open Verso.Genre.Manual
 
   ```
   is a nonzero Radon measure on $G$ (a countably additive measure that is finite on compact sets) which is invariant under left translation on $G$. If $G$ is compact (or, more generally, unimodular), such a measure is also invariant under right translation on $G$.
+  ```
+
+* [`group.hyperelementary`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___hyperelementary_FLQQ_--statement) — Hyperelementary group. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AU (AU4\_solomon, review). For the trivial group no prime divides \|G\| = 1, so the parenthesis allows no subgroup and the combination is 0, not the trivial character 1; read prime by prime the statement is false (S\_3, p = 3: the coefficient would be -1/2), so "various primes" is right. The same correction as round AC0's for group.elementary.
+
+  Old:
+
+  ```
+  (for various primes dividing the {{KNOWL('group.order', 'order')}} of $G$)
+  ```
+
+  New:
+
+  ```
+  (for various primes dividing the {{KNOWL('group.order', 'order')}} of $G$, when $G$ is nontrivial)
   ```
 
 * [`group.isoclinism`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___isoclinism_FLQQ_--statement) — Isoclinism. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
@@ -2569,6 +2641,8 @@ open Verso.Genre.Manual
   quasidihedral group of order $n=2^k$ with $k \geq 4$.
   ```
 
+# Groups › Abstract groups (31–45 of 73)
+
 * [`group.nonsplit_product`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___nonsplit_product_FLQQ_--statement) — Split and non-split extension of groups. Kind: Errors in the text. Category: Error or typo.
 
   Every surjection of groups has a set-theoretic section, so the existence of a section is no condition; the equivalence with a complement holds for a homomorphic section (a splitting). Also "a extension" should be "an extension".
@@ -2596,8 +2670,6 @@ open Verso.Genre.Manual
   ```
   then $G$ is an **extension** of $Q$ by $N$
   ```
-
-# Groups › Abstract groups (31–45 of 72)
 
 * [`group.omega`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___omega_FLQQ_--statement) — Omega (Lie group). Kind: Errors in the text. Category: Typo; Error or typo.
 
@@ -2919,6 +2991,8 @@ open Verso.Genre.Manual
   For $k \geq 4$, the **semi-dihedral group** $\SD_{2^k}$ is one of the four non-abelian groups
   ```
 
+# Groups › Abstract groups (46–60 of 73)
+
 * [`group.special_linear`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___special_linear_FLQQ_--statement) — Special linear group. Kind: Errors in the text. Category: Error or typo.
 
   PSL(1, q) is trivial, hence not simple, so the range 'n \> 2 or q \> 3' is wrong for n = 1. PSL(n, q) is simple for n \> 2, and for n = 2 when q \> 3 (proved in LeanBridge: Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup\_of\_three\_le\_card and isSimpleGroup\_fin).
@@ -2934,8 +3008,6 @@ open Verso.Genre.Manual
   ```
   If either $n > 2$, or $n = 2$ and $q > 3$, then
   ```
-
-# Groups › Abstract groups (46–60 of 72)
 
 * [`group.spinor_norm`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___spinor_norm_FLQQ_--statement) — Spinor norm. Kind: Errors in the text. Category: Error or typo.
 
@@ -3185,11 +3257,11 @@ open Verso.Genre.Manual
 
   Duplicates 'cmf.congruence\_subgroup': Γ(N) defined twice. — Suggested recategorisation: The principal congruence subgroup Gamma(N) of SL(2,Z) is also defined inside cmf.congruence\_subgroup and is cited by cmf, cmf.level and mf.maass.mwf.level, so it belongs with the congruence subgroups of classical modular forms. Another possible category: 'mf'. Confidence: medium.
 
+# Groups › Abstract groups (61–73 of 73)
+
 * [`group.fuchsian.cusps`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian___cusps_FLQQ_--statement) — Cusps of a subgroup of the modular group. Kind: Suggested recategorisations. Category: Suggested category: cmf.
 
   Despite the id, this defines the cusps of a subgroup of the modular group SL(2,Z) and is cited mostly by classical modular form knowls (cmf, cmf.cusp\_form, cmf.q-expansion, cmf.fouriercoefficients), with the cusps of the modular curve X\_Gamma as the alternative view. Another possible category: 'modcurve'. Confidence: medium.
-
-# Groups › Abstract groups (61–72 of 72)
 
 * [`group.galois.absolute`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___galois___absolute_FLQQ_--statement) — Absolute Galois group. Kind: Suggested recategorisations. Category: Suggested category: gg.
 
@@ -3397,11 +3469,27 @@ open Verso.Genre.Manual
 
   Defines the order, cyclicity, commutativity, solvability and character table of an abstract group, duplicating group.order, group.cyclic, group.abelian and group.solvable; the gg prefix only records that Galois-group pages display them under this heading. Another possible category: 'gg'. Confidence: medium.
 
-# Groups › Lattices (1–15 of 29)
+# Groups › Lattices (1–15 of 31)
 
 * [`lattice.algebraic`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___algebraic_FLQQ_--statement) — Algebraic lattice. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   The knowl says neither which bilinear form the number field K carries nor whether the ℤ-module must have rank \[K : ℚ\], and the choices give different notions: with the twisted trace forms Tr\_\{K/ℚ\}(αxy), α totally positive, every ⟨a⟩ with a \> 0 is algebraic (ℤ ⊂ ℚ with α = a), while with the trace form Tr\_\{K/ℚ\}(xy), ⟨2⟩ is algebraic as ℤ·1 ⊂ ℚ(√2) if any rank is allowed but not if full rank is required. The editors should name the form (for example Tr\_\{K/ℚ\}(αxy), or Tr\_\{K/ℚ\}(xȳ) for CM fields) and say whether the module must have full rank.
+
+* [`lattice.covering_radius`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___covering_radius_FLQQ_--statement) — Covering radius. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AQ (AQ2\_lattices). The infimum is a minimum, and the successive minima are defined, only for a convex body (compact, with nonempty interior): for an open K there is no minimum, for an empty interior no covering, and for an unbounded K the successive minima are not defined. Proved for a 0-symmetric convex body (isLeast\_inhomogeneousMinimum and Jarnik's inequalities).
+
+  Old:
+
+  ```
+  of a convex $\boldsymbol 0$-symmetric set $K$ in $\mathbb R^n$
+  ```
+
+  New:
+
+  ```
+  of a $\boldsymbol 0$-symmetric convex body $K$ in $\mathbb R^n$
+  ```
 
 * [`lattice.density`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___density_FLQQ_--statement) — Density of an integral lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -3767,6 +3855,8 @@ open Verso.Genre.Manual
   (or if $2$ does not divide the {{ KNOWL("lattice.discriminant", "discriminant")}} and $L$ is {{KNOWL("lattice.parity", "even")}})
   ```
 
+# Groups › Lattices (16–30 of 31)
+
 * [`lattice.minimal_vector`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___minimal_vector_FLQQ_--statement) — Minimum. Kind: Errors in the text, Duplicates. Category: Error or typo (for the editors to decide); Duplicate.
 
   The same text as 'lattice.minimum': m(L) is called a length, but minimal vectors are defined by Q(v) = m(L), so m(L) is a norm (2 for E₈, not √2). — Duplicate: Duplicates 'lattice.minimum': identical text.
@@ -3782,8 +3872,6 @@ open Verso.Genre.Manual
   ```
   is the smallest {{KNOWL('lattice.norm', 'norm')}} $Q(\vec{v})$ of a non-zero vector $\vec{v}$ in $L$.
   ```
-
-# Groups › Lattices (16–29 of 29)
 
 * [`lattice.minimum`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___minimum_FLQQ_--statement) — Minimum. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -4033,6 +4121,34 @@ open Verso.Genre.Manual
   **Max diag sublattice** - a maximal sublattice whose {{KNOWL('lattice.gram', 'Gram matrix')}} is diagonal (it need not be unique).
   ```
 
+* [`lattice.successive_minima`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___successive_minima_FLQQ_--statement) — Successive minima. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AQ (AQ0\_links, review). The LMFDB defines det(L) as the Gram determinant, the square of the covolume, and with that meaning Minkowski's inequality is false: for L = 2Z and K = \[-1, 1\] the lower bound reads 4 \<= 2. Minkowski's second theorem holds with covol(L) = sqrt(det(L)).
+
+  Old:
+
+  ```
+  $$\frac{2^n \text{det}(L)}{n! \text{Vol}(K)} \leq \lambda_1 \cdots \lambda_n \leq \frac{2^n \text{det}(L)}{\text{Vol}(K)},$$
+  ```
+
+  New:
+
+  ```
+  $$\frac{2^n \text{covol}(L)}{n! \text{Vol}(K)} \leq \lambda_1 \cdots \lambda_n \leq \frac{2^n \text{covol}(L)}{\text{Vol}(K)},$$
+  ```
+
+  Old:
+
+  ```
+  by Minkowski's Successive Minima Theorem.
+  ```
+
+  New:
+
+  ```
+  by Minkowski's Successive Minima Theorem, where $\text{covol}(L) = \sqrt{\det(L)}$ is the volume of a fundamental parallelotope of $L$.
+  ```
+
 * [`lattice.tensor_decomposition`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___tensor_decomposition_FLQQ_--statement) — Tensor decomposition of a lattice. Kind: Errors in the text. Category: Error or typo.
 
   As written every lattice is decomposable, since L ≅ L ⊗ ⟨1⟩; a factor of rank 1 only rescales the form, L ⊗ ⟨a⟩ being L with its form multiplied by a.
@@ -4064,6 +4180,8 @@ open Verso.Genre.Manual
   ```
   is equal to $\pm 1$.
   ```
+
+# Groups › Lattices (31–31 of 31)
 
 * [`lattice.positive_definite`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___positive_definite_FLQQ_--statement) — Positive definite lattice. Kind: Duplicates. Category: Duplicate.
 
@@ -5563,7 +5681,7 @@ open Verso.Genre.Manual
   the larger spaces of forms of level
   ```
 
-# Modular forms › Classical (1–15 of 37)
+# Modular forms › Classical (1–15 of 44)
 
 * [`cmf.atkin-lehner`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___atkin-lehner_FLQQ_--statement) — Atkin-Lehner involution \$w\_Q\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -5755,6 +5873,38 @@ open Verso.Genre.Manual
   of newforms in $S_k^\mathrm{new}(N,\chi)$ when this space is nonzero, and we obtain the empty sequence
   ```
 
+* [`cmf.eisenstein_form`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_form_FLQQ_--statement) — Holomorphic Eisenstein modular form. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AQ (AQ5\_cmf, review). E\_2\^\{1,1\}(d tau) is holomorphic (it is -E\_2(d tau)/24, and E\_2 is holomorphic, Mathlib's E2\_mdifferentiable) but not modular; the non-holomorphic weight-2 series is E\_2 - 3/(pi y).
+
+  Old:
+
+  ```
+  in which case $E_2^{1,1}(d \tau)$ is not holomorphic
+  ```
+
+  New:
+
+  ```
+  in which case $E_2^{1,1}(d \tau)$ is not a modular form
+  ```
+
+* [`cmf.eisenstein_label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_label_FLQQ_--statement) — Label of a classical Eisenstein modular form. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AS (AS3\_eisenstein, review). As for cmf.label: the n of the label is the Conrey index of the character of the embedded form, the composite of chi with the embedding of its values into C, which is a Galois conjugate of chi; the same wording as round AR's entry for cmf.label.
+
+  Old:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character \(\chi\);
+  ```
+
+  New:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character of the embedded form, a Galois conjugate of \(\chi\);
+  ```
+
 * [`cmf.eisenstein_newspace`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_newspace_FLQQ_--statement) — New Eisenstein subspace. Kind: Errors in the text. Category: Error found while formalising.
 
   The exception is false when N = m² with m \> 1 the conductor of a primitive character ψ: then E₂\^(ψ,ψ̄) is holomorphic of weight 2, level N and trivial character, and new by the knowl's own rule (N₁N₂ = N). For example, E₂(Γ₀(9)) has dimension 3 and its old part, spanned by E₂(τ) − 3E₂(3τ) and E₂(3τ) − 3E₂(9τ), has dimension 2, so E₂\^new(9) is spanned by E₂\^(ψ,ψ) for the quadratic character ψ modulo 3.
@@ -5773,7 +5923,7 @@ open Verso.Genre.Manual
 
 * [`cmf.eisenstein_series`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_series_FLQQ_--statement) — Holomorphic Eisenstein series. Kind: Errors in the text. Category: Error or typo.
 
-  Without the parity condition χ₁(−1)χ₂(−1) = (−1)\^k the series is not a modular form of weight k: for k = 3 and χ₁ = χ₂ = 1 it is Σσ₂(n)qⁿ ≠ 0, while M₃(SL₂(ℤ)) = 0. With it the series is a modular form of level N₁N₂ and character χ₁χ₂, except E₂\^\{1,1\} = −1/24 + Σσ₁(n)qⁿ, which is only quasimodular and which cmf.eisenstein\_form already treats separately.
+  Without the parity condition χ₁(−1)χ₂(−1) = (−1)\^k the series is not a modular form of weight k: for k = 3 and χ₁ = χ₂ = 1 it is Σσ₂(n)qⁿ ≠ 0, while M₃(SL₂(ℤ)) = 0. With it the series is a modular form of level N₁N₂ and character χ₁χ₂, except E₂\^\{1,1\} = −1/24 + Σσ₁(n)qⁿ, which is only quasimodular and which cmf.eisenstein\_form already treats separately. Updated in round AQ (AQ5\_cmf review, 2026-11-30): the corrected text also names that exception, so that every claim of it is proved (LeanBridge's charEisensteinSeries\_one\_eq\_normalizedCharE1MF, charEisensteinSeries\_two\_eq\_normalizedCharG2MF, charEisensteinSeries\_two\_one\_one).
 
   Old:
 
@@ -5784,7 +5934,7 @@ open Verso.Genre.Manual
   New:
 
   ```
-  modulo $N_1$ and $N_2$ respectively, such that $\chi_1(-1)\chi_2(-1)=(-1)^k$.
+  modulo $N_1$ and $N_2$ respectively, such that $\chi_1(-1)\chi_2(-1)=(-1)^k$. Except for $E_2^{1,1}$, the series $E_k^{\chi_1, \chi_2}$ defined below is a modular form of weight $k$, level $N_1N_2$ and character $\chi_1\chi_2$.
   ```
 
 * [`cmf.embedding_format`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___embedding_format_FLQQ_--statement) — Embedding Format. Kind: Errors in the text. Category: Error or typo.
@@ -5813,6 +5963,34 @@ open Verso.Genre.Manual
 
   ```
   Let $f$ be a {{KNOWL('cmf.newform', 'newform')}}
+  ```
+
+* [`cmf.embedding_label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___embedding_label_FLQQ_--statement) — Complex embedding label. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR1\_cmf\_labels). A missing "of a", and the short form of the label is c.j (the Conrey index of the character and the index j), not a.j: the LMFDB's embedding\_label field is c.j (web\_newform.py splits it into the character and j), and within the newform orbit c and j determine the embedding (IsEmbedding.algHom\_eq\_of\_lmfdbConreyIndex\_eq).
+
+  Old:
+
+  ```
+  The **label** complex embedded
+  ```
+
+  New:
+
+  ```
+  The **label** of a complex embedded
+  ```
+
+  Old:
+
+  ```
+  (sometimes shortened as \( a.j\) )
+  ```
+
+  New:
+
+  ```
+  (sometimes shortened as \( c.j\) )
   ```
 
 * [`cmf.fouriercoefficients`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___fouriercoefficients_FLQQ_--statement) — Fourier coefficients of a modular form. Kind: Errors in the text. Category: Error or typo.
@@ -5854,6 +6032,8 @@ open Verso.Genre.Manual
   ```
   it is understood
   ```
+
+# Modular forms › Classical (16–30 of 44)
 
 * [`cmf.fricke`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___fricke_FLQQ_--statement) — Fricke involution. Kind: Errors in the text. Category: Typo.
 
@@ -5914,8 +6094,6 @@ open Verso.Genre.Manual
   ```
   {\rm tr}_{K/\Q}(a_3)
   ```
-
-# Modular forms › Classical (16–30 of 37)
 
 * [`cmf.hecke_kernels`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___hecke_kernels_FLQQ_--statement) — Hecke kernel. Kind: Errors in the text. Category: Error or typo.
 
@@ -6030,6 +6208,50 @@ open Verso.Genre.Manual
   When $\sigma=1$ is the trivial automorphism
   ```
 
+* [`cmf.label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___label_FLQQ_--statement) — Label of a classical modular form. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR1\_cmf\_labels, review). The n of the label N.k.a.x.n.i is the Conrey index of the character of the embedded form, the composite of chi with the embedding of its values into C, which is a Galois conjugate of chi; chi itself takes values in the coefficient field and has no Conrey label until it is embedded. The same wording as round AQ's entry for mf.siegel.label.
+
+  Old:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character \(\chi\);
+  ```
+
+  New:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character of the embedded form, a Galois conjugate of \(\chi\);
+  ```
+
+* [`cmf.labels`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___labels_FLQQ_--statement) — Label of a classical modular form. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AS (AS3\_eisenstein, review). As for cmf.label: the n of the label is the Conrey index of the character of the embedded form, the composite of chi with the embedding of its values into C, which is a Galois conjugate of chi; the same wording as round AR's entry for cmf.label. Also a missing noun: the label is that of a newform or an Eisenstein newform in the new subspace, not of any f in it (the LMFDB defines exactly these two kinds of newform, cmf.newform and cmf.eisenstein\_newform).
+
+  Old:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character \(\chi\);
+  ```
+
+  New:
+
+  ```
+  \(n\) determines the {{KNOWL('character.dirichlet.conrey','Conrey label')}} \(N.n\) of the Dirichlet character of the embedded form, a Galois conjugate of \(\chi\);
+  ```
+
+  Old:
+
+  ```
+  The **label** of a {{KNOWL('cmf.new_subspaces', '$f\in M_k^{\\rm new}(N,\chi)$')}} has the format
+  ```
+
+  New:
+
+  ```
+  The **label** of a {{KNOWL('cmf.newform', 'newform')}} or {{KNOWL('cmf.eisenstein_newform', 'Eisenstein newform')}} {{KNOWL('cmf.new_subspaces', '$f\in M_k^{\\rm new}(N,\chi)$')}} has the format
+  ```
+
 * [`cmf.lfunction`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___lfunction_FLQQ_--statement) — L-function of a classical modular form. Kind: Errors in the text. Category: Error or typo.
 
   The root number of a newform with nontrivial character has absolute value 1 but need not be a root of unity: the twist of 11.2.a.a by a cubic character χ of conductor 7 is a newform in S\_2\^new(539, χ²) with ε = χ(11)τ(χ)²/7 ≈ 0.3865 + 0.9223i (Iwaniec–Kowalski, Prop. 14.20; checked numerically from the functional equation). Its cube ε³ = (−13 − 3√−3)/14 is a root of 7x² + 13x + 7, so ε is not an algebraic integer and hence not a root of unity.
@@ -6118,6 +6340,22 @@ open Verso.Genre.Manual
   is the space $S_k^{\rm new}(N,\chi)$ of
   ```
 
+* [`cmf.oldspace`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___oldspace_FLQQ_--statement) — Old subspace of modular forms. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR1\_cmf\_labels, review). Typo: a stray "of".
+
+  Old:
+
+  ```
+  Each space of $S_k(N,\chi)$ of
+  ```
+
+  New:
+
+  ```
+  Each space $S_k(N,\chi)$ of
+  ```
+
 * [`cmf.projective_image`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___projective_image_FLQQ_--statement) — Projective image. Kind: Errors in the text. Category: Error found while formalising.
 
   ρ is the linear representation in 'cmf.artin\_image'; the projective one is ρ̄, as in 'cmf.projective\_field'.
@@ -6133,6 +6371,8 @@ open Verso.Genre.Manual
   ```
   $\bar\rho\colon \Gal(\overline\Q/\Q)\to \PGL_2(\C)$
   ```
+
+# Modular forms › Classical (31–44 of 44)
 
 * [`cmf.relative_dimension`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___relative_dimension_FLQQ_--statement) — Relative dimension. Kind: Errors in the text. Category: Error or typo (for the editors to decide); Typo.
 
@@ -6278,7 +6518,21 @@ open Verso.Genre.Manual
   $S_k^{\rm new}(N,[\chi])$, the sum of the spaces $S_k^{\rm new}(N,\sigma(\chi))$ over the Galois conjugates $\sigma(\chi)$ of $\chi$,
   ```
 
-# Modular forms › Classical (31–37 of 37)
+* [`cmf.subspaces`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___subspaces_FLQQ_--statement) — Subspaces of modular forms. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR2\_cmf\_eisenstein, review). "Characters of conductor N" must mean a pair whose conductors have product N (with chi\_1 chi\_2 = chi): read as cond(chi\_1 chi\_2) = N it misses E\_2\^\{psi,psi\} at N = 9, which is new. And in weight 2 with trivial character at a prime level p the text gives E\^new = 0 = E\^old, while E\_2(p, 1) is spanned by E\_2(tau) - p E\_2(p tau), which is not zero: the decomposition E = E\^new + E\^old then fails. The corrected span agrees with the LMFDB's own dimension count (QDimensionNewEisensteinForms in web\_space.py, after Buzzard), and E\_2\^\{1,1\} itself is not modular (the entry for cmf.eisenstein\_series).
+
+  Old:
+
+  ```
+  where $E_k^{\rm new}(N,\chi)$ is the span of those Eisenstein series attached to a pair $(\chi_1,\chi_2)$ of (primitive) characters of {{KNOWL('character.dirichlet.conductor', 'conductor')}} $N$.
+  ```
+
+  New:
+
+  ```
+  where $E_k^{\rm new}(N,\chi)$ is the span of those Eisenstein series attached to a pair $(\chi_1,\chi_2)$ of (primitive) characters with $\chi_1\chi_2 = \chi$ whose {{KNOWL('character.dirichlet.conductor', 'conductors')}} have product $N$, other than $E_2^{1,1}$, together with $E_2^{1,1}(\tau) - p E_2^{1,1}(p\tau)$ when $k = 2$, $\chi = 1$ and $N = p$ is prime (see {{KNOWL('cmf.eisenstein_newspace', 'new Eisenstein subspace')}}).
+  ```
 
 * [`cmf.trace_bound`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___trace_bound_FLQQ_--statement) — Trace bound. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -6729,7 +6983,7 @@ open Verso.Genre.Manual
 
 * [`mf.maass.mwf.fourierexpansion`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___mwf___fourierexpansion_FLQQ_--statement) — Fourier expansion of Maass form. Kind: Errors in the text. Category: Error or typo.
 
-  The n = 0 term K\_\{ir\}(0) is undefined: the expansion is that of cusp forms (a non-cuspidal form has the constant term a(0) y\^\{1/2+ir\} + b(0) y\^\{1/2-ir\}), so the sum runs over n != 0.
+  The n = 0 term K\_\{ir\}(0) is undefined: the expansion is that of cusp forms (a non-cuspidal form has the constant term a(0) y\^\{1/2+ir\} + b(0) y\^\{1/2-ir\}), so the sum runs over n != 0. Also: Found in round AU (AU6\_maassup, review). For an eigenform that is not normalised, c(p) is the Hecke eigenvalue times c(1); the sentence holds for the normalisation c(1) = 1 (logged likewise for mf.maass.mwf.coefficients and mf.maass.label).
 
   Old:
 
@@ -6741,6 +6995,18 @@ open Verso.Genre.Manual
 
   ```
   \sum_{n\in\Z\smallsetminus\{0\}}a(n)\sqrt{y}K_{ir}(2\pi|n|y)
+  ```
+
+  Old:
+
+  ```
+  For a prime $p$ the coefficient $c(p)$ equals the corresponding Hecke eigenvalue.
+  ```
+
+  New:
+
+  ```
+  If the form is normalised so that $c(1) = 1$, then for a prime $p$ the coefficient $c(p)$ equals the corresponding Hecke eigenvalue.
   ```
 
 * [`mf.maass.mwf.laplacian`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___mwf___laplacian_FLQQ_--statement) — Laplace-Beltrami operator (hyperbolic). Kind: Errors in the text. Category: Error or typo.
@@ -8945,6 +9211,22 @@ open Verso.Genre.Manual
 
 # Representations › Artin representations
 
+* [`artin.dimensionone`](https://cbirkbeck.github.io/LeanBridge/Representations/Artin-representations/#--informal-preview-_FLQQ_artin___dimensionone_FLQQ_--statement) — Dirichlet character associated with a 1-dimensional Artin representation. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR5\_analysis, review). The modulus of the character is any n with K inside Q(zeta\_n): for the trivial representation with K = Q(i) and n = 4 it is the principal character modulo 4, while the conductor of the representation is 1. What agrees with the representation is the conductor of the character, for every such n (Representation.IsArtin.artinConductor\_eq\_conductor\_dirichletCharacter).
+
+  Old:
+
+  ```
+  whose modulus is the same as that of the one-dimensional Artin representation
+  ```
+
+  New:
+
+  ```
+  whose conductor is the same as that of the one-dimensional Artin representation
+  ```
+
 * [`artin.galois_orbit`](https://cbirkbeck.github.io/LeanBridge/Representations/Artin-representations/#--informal-preview-_FLQQ_artin___galois_orbit_FLQQ_--statement) — Galois orbit of an Artin representation. Kind: Errors in the text. Category: Error or typo.
 
   Galois automorphisms act on the values of a representation (composition with σ on matrix entries), not by pre-composition.
@@ -9003,6 +9285,34 @@ open Verso.Genre.Manual
   for all $n$, and $\chi(n)=0$ if and only if $(n,q)>1$. If $(n,q)=1$, then $\chi(n)$ is a root of unity.
   ```
 
+* [`character.dirichlet.conrey.conductor`](https://cbirkbeck.github.io/LeanBridge/Representations/Dirichlet-characters/#--informal-preview-_FLQQ_character___dirichlet___conrey___conductor_FLQQ_--statement) — Conductor of a Dirichlet character from its Conrey label. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AQ (AQ1\_characters). The case lists hold only when read in order: for n = 1 modulo p\^e the second odd-p case gives p (with f = 1) and for n = 1 modulo 2\^e the third p = 2 case gives 4 (with epsilon = 1, f = 0), but the conductor is 1. Also a typo: \\epsilon for \\varepsilon.
+
+  Old:
+
+  ```
+  $p^f$ if $n^{p-1}$ has order $p^{f-1}$ modulo $p^e$.
+  ```
+
+  New:
+
+  ```
+  $p^f$ if $n\not\equiv 1\bmod p^e$ and $n^{p-1}$ has order $p^{f-1}$ modulo $p^e$.
+  ```
+
+  Old:
+
+  ```
+  $2^{f+2}$ if $e\geq3$ and $\varepsilon n$ has order $2^f$ modulo $2^e$, where $\varepsilon\in\{-1,1\}$ satisfies $n\equiv \epsilon\bmod 4$.
+  ```
+
+  New:
+
+  ```
+  $2^{f+2}$ if $e\geq3$, $n\not\equiv 1\bmod 2^e$ and $\varepsilon n$ has order $2^f$ modulo $2^e$, where $\varepsilon\in\{-1,1\}$ satisfies $n\equiv \varepsilon\bmod 4$.
+  ```
+
 * [`character.dirichlet.conrey.orbit_label`](https://cbirkbeck.github.io/LeanBridge/Representations/Dirichlet-characters/#--informal-preview-_FLQQ_character___dirichlet___conrey___orbit_label_FLQQ_--statement) — Labels for Galois orbits of Dirichlet Characters. Kind: Errors in the text. Category: Error or typo.
 
   A modulus with more than 26 Galois orbits has orbit labels of several letters (the 27th orbit is q.ba, as character.dirichlet.galois\_orbit\_label says), so A is not always a single letter. The last entry of the vector also lacks a closing parenthesis.
@@ -9033,7 +9343,7 @@ open Verso.Genre.Manual
 
 * [`character.dirichlet.galois_orbit_index`](https://cbirkbeck.github.io/LeanBridge/Representations/Dirichlet-characters/#--informal-preview-_FLQQ_character___dirichlet___galois_orbit_index_FLQQ_--statement) — Orbit index of a Dirichlet character. Kind: Errors in the text. Category: Error found while formalising.
 
-  The orbits being ordered are those of modulus q, and the first is the orbit of the principal character of modulus q, the only character of order 1 (LeanBridge proves this: 'DirichletCharacter.galoisOrbitIndex\_one'). The tuple has q entries, as "∈ ℤ\^q" and the later "q-tuple" say.
+  The orbits being ordered are those of modulus q, and the first is the orbit of the principal character of modulus q, the only character of order 1 (LeanBridge proves this: 'DirichletCharacter.orbitIndex\_one'). The tuple has q entries, as "∈ ℤ\^q" and the later "q-tuple" say.
 
   Old:
 
@@ -9073,6 +9383,22 @@ open Verso.Genre.Manual
 
   ```
   $C_{n_1}\times C_{n_2}\times\cdots\times C_{n_r}$ with $n_1|n_2|\cdots |n_r$ and $n_1>1$
+  ```
+
+* [`character.dirichlet.kronecker_symbol`](https://cbirkbeck.github.io/LeanBridge/Representations/Dirichlet-characters/#--informal-preview-_FLQQ_character___dirichlet___kronecker_symbol_FLQQ_--statement) — Kronecker symbol. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR4\_fields). The symbol is not multiplicative in n on all of Z: (-1/0\*3) = (-1/0) = 1 but (-1/0)(-1/3) = -1. It is multiplicative on the nonzero integers (Tau Ceti's kroneckerSym\_mul\_right); the definition the knowl displays is unchanged.
+
+  Old:
+
+  ```
+  is the multiplicative extension of the {{ KNOWL('character.dirichlet.jacobi_symbol') }} \(\displaystyle\left(\frac{a}{m}\right)\), which is defined on all positive odd integers \(m\), to all integers \(n\in\mathbb{Z}\) as follows.
+  ```
+
+  New:
+
+  ```
+  is the extension of the {{ KNOWL('character.dirichlet.jacobi_symbol') }} \(\displaystyle\left(\frac{a}{m}\right)\), which is defined on all positive odd integers \(m\), to all integers \(n\in\mathbb{Z}\), multiplicative in \(n\) on the nonzero integers, defined as follows.
   ```
 
 * [`character.dirichlet.minimal`](https://cbirkbeck.github.io/LeanBridge/Representations/Dirichlet-characters/#--informal-preview-_FLQQ_character___dirichlet___minimal_FLQQ_--statement) — Minimal Dirichlet character. Kind: Errors in the text. Category: Error found while formalising; Typo.
@@ -9329,7 +9655,7 @@ open Verso.Genre.Manual
   $K\otimes\Q_{\ell}$
   ```
 
-# Varieties › Abelian varieties over 𝔽\_q (1–15 of 19)
+# Varieties › Abelian varieties over 𝔽\_q (1–15 of 20)
 
 * [`av.fq.class_number_1`](https://cbirkbeck.github.io/LeanBridge/Varieties/Abelian-varieties-over-Fq/#--informal-preview-_FLQQ_av___fq___class_number_1_FLQQ_--statement) — Function fields of class number 1. Kind: Errors in the text. Category: Error or typo.
 
@@ -9551,6 +9877,22 @@ open Verso.Genre.Manual
   is a **singular prime** if it contains the {{KNOWL('av.fq.conductor', 'conductor')}}
   ```
 
+* [`av.fq.supersingular`](https://cbirkbeck.github.io/LeanBridge/Varieties/Abelian-varieties-over-Fq/#--informal-preview-_FLQQ_av___fq___supersingular_FLQQ_--statement) — Supersingular abelian variety. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AQ (AQ3\_geometry, review). The slopes are 1/2 only for the p-adic valuation normalised so that v(q) = 1 (the LMFDB's isog\_class.py: newton\_plot ends at (2g, g), is\_supersingular tests every slope 1/2); with the usual v(p) = 1 a supersingular class over F\_\{p\^r\} has slopes r/2.
+
+  Old:
+
+  ```
+  have value $1/2$.
+  ```
+
+  New:
+
+  ```
+  have value $1/2$, for the $p$-adic valuation normalised so that $v(q) = 1$.
+  ```
+
 * [`av.fq.weak_equivalence_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Abelian-varieties-over-Fq/#--informal-preview-_FLQQ_av___fq___weak_equivalence_class_FLQQ_--statement) — Weak equivalence class. Kind: Errors in the text, Suggested recategorisations. Category: Typo; Suggested category: nf.
 
   Weak equivalence classes are also called local isomorphism classes or genera (compare 'av.weak\_equivalence\_class': "locally isomorphic or in the same genus"). — Suggested recategorisation: Weak equivalence of fractional ideals of an order: general order theory, duplicating av.weak\_equivalence\_class. Another possible category: 'av.fq'. Confidence: medium.
@@ -9675,11 +10017,11 @@ open Verso.Genre.Manual
 
   Conductor of an order in an etale Q-algebra: general order theory beside nf.order; the LMFDB uses it only for Frobenius orders. Another possible category: 'av.fq'. Confidence: medium.
 
+# Varieties › Abelian varieties over 𝔽\_q (16–20 of 20)
+
 * [`av.fq.group_structure`](https://cbirkbeck.github.io/LeanBridge/Varieties/Abelian-varieties-over-Fq/#--informal-preview-_FLQQ_av___fq___group_structure_FLQQ_--statement) — Group of points. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   States that A(k) is an abelian group for an abelian variety over any field k; nothing specific to finite fields. Another possible category: 'av.fq'. Confidence: medium.
-
-# Varieties › Abelian varieties over 𝔽\_q (16–19 of 19)
 
 * [`av.fq.index_of_order`](https://cbirkbeck.github.io/LeanBridge/Varieties/Abelian-varieties-over-Fq/#--informal-preview-_FLQQ_av___fq___index_of_order_FLQQ_--statement) — Index of an order. Kind: Suggested recategorisations. Category: Suggested category: nf.
 
@@ -9731,7 +10073,7 @@ open Verso.Genre.Manual
   around the branch points on the preimages of a base point
   ```
 
-# Varieties › Elliptic curves (1–15 of 43)
+# Varieties › Elliptic curves (1–15 of 44)
 
 * [`dq.ecnf.reliability`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___reliability_FLQQ_--statement) — Reliability of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
 
@@ -9997,7 +10339,7 @@ open Verso.Genre.Manual
   {{DEFINES("local minimal model", mathlib="AlgebraicGeometry/EllipticCurve/Reduction.html#WeierstrassCurve.IsMinimal")}}
   ```
 
-# Varieties › Elliptic curves (16–30 of 43)
+# Varieties › Elliptic curves (16–30 of 44)
 
 * [`ec.maximal_galois_rep`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___maximal_galois_rep_FLQQ_--statement) — Maximal Galois representation. Kind: Errors in the text. Category: Error or typo.
 
@@ -10187,6 +10529,22 @@ open Verso.Genre.Manual
   {{KNOWL('ec.q.optimal', '$\Gamma_0(N)$-optimal')}} curve, except in class 990h, where the optimal curve is 990h3 (that curve number 1 is optimal has been proved for all conductors up to 400000 and in many other cases, but not yet in general).
   ```
 
+* [`ec.q.endomorphism_ring`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___endomorphism_ring_FLQQ_--statement) — Endomorphism ring of an elliptic curve. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AR (AR3\_ec, review). Typo: the field K is used ("defined over K") but never introduced; the wording of ec.endomorphism\_ring.
+
+  Old:
+
+  ```
+  of an {{ KNOWL('ec', 'elliptic curve') }} \(E\) is the ring of all
+  ```
+
+  New:
+
+  ```
+  of an {{ KNOWL('ec', 'elliptic curve') }} \(E\) over a field $K$ is the ring of all
+  ```
+
 * [`ec.q.frey`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___frey_FLQQ_--statement) — Frey curve. Kind: Errors in the text. Category: Error or typo.
 
   The roots 0, A and −B of x(x − A)(x + B) are distinct exactly when A, B and C = A + B are nonzero (the discriminant is 16A²B²C²). For A = 0 and B = C = 1 the equation is y² = x²(x + 1), a nodal cubic, not an elliptic curve.
@@ -10235,11 +10593,11 @@ open Verso.Genre.Manual
   is minimal among all integral Weierstrass models for the same curve.
   ```
 
+# Varieties › Elliptic curves (31–44 of 44)
+
 * [`ec.q.naive_height`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___naive_height_FLQQ_--statement) — Naive height. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   As a quantity of the curve, max(4\|a₄\|³, 27\|a₆\|²) depends on the short equation: the change of variables x = u²x′, y = u³y′ replaces (a₄, a₆) by (u⁻⁴a₄, u⁻⁶a₆) and divides it by u¹², so every curve has rational short equations of arbitrarily small height. The knowl should say which equation is meant; the usual one (as in Balakrishnan, Ho, Kaplan, Spicer, Stein and Weigandt) is the unique short equation with a₄, a₆ ∈ ℤ and no prime p such that p⁴ \| a₄ and p⁶ \| a₆.
-
-# Varieties › Elliptic curves (31–43 of 43)
 
 * [`ec.q.reduction_type`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___reduction_type_FLQQ_--statement) — Reduction type of an elliptic curve over \$\\mathbb Q\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -12017,7 +12375,7 @@ open Verso.Genre.Manual
 
 * [`shimcurve.eichler`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___eichler_FLQQ_--statement) — Eichler Orders. Kind: Errors in the text. Category: Error or typo.
 
-  The knowl links the reduced discriminant (shimcurve.disco) but writes it disc(O), the notation shimcurve.disco uses for its square, and it never defines D. LeanBridge formalises the corrected reading (since round ZX2) and proves it when B is ramified at no prime (round AJ). Noted in round T8, not recorded until now.
+  The knowl links the reduced discriminant (shimcurve.disco) but writes it disc(O), the notation shimcurve.disco uses for its square, and it never defines D. LeanBridge formalises the corrected reading (since round ZX2) and proves it when B is ramified at no prime (round AJ), and for every quaternion algebra over ℚ (round AS). Noted in round T8, not recorded until now.
 
   Old:
 

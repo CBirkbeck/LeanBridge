@@ -578,12 +578,14 @@ Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/T
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.geom_endomorphism_ring"}[] {uses "ec.endomorphism_ring"}[]
 :::
 
-:::definition "ec.global_minimal_model"
+:::definition "ec.global_minimal_model" (lean := "WeierstrassCurve.IsGlobalMinimal, WeierstrassCurve.IsGlobalMinimal.isIntegral, WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one, WeierstrassCurve.globalMinimalityClass, WeierstrassCurve.globalMinimalityClass_eq_one_iff, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.classGroupMk_eq_globalMinimalityClass")
 *Global minimal model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.global_minimal_model))
 
 A *global minimal model* for an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` is a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation] for $`E` which is {bpref "ec.integral_model"}[integral] and is a {bpref "ec.local_minimal_model"}[local minimal model] at all primes of $`K`.
 
 When $`K` has {bpref "nf.class_number"}[class number] $`1` all elliptic curves over $`K` have global minimal models.  In general, there is an {bpref "ec.obstruction_class"}[obstruction] to the existence of a global minimal model for each elliptic curve $`E` defined over $`K`, which is an {bpref "nf.ideal_class_group"}[ideal class] of $`K`.  In case this class is nontrivial for $`E`, there is a {bpref "ec.semi_global_minimal_model"}[semi-global minimal model] for $`E`, which is minimal at all primes except one, the ideal class of that one prime being the {bpref "ec.obstruction_class"}[obstruction class].
+
+Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.globalMinimalityClass`](https://taucetiproject.org/review/#/d/WeierstrassCurve.globalMinimalityClass).
 
 Depends on: {uses "ec"}[] {uses "ec.integral_model"}[] {uses "ec.local_minimal_model"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.ideal_class_group"}[]
 :::
@@ -882,7 +884,7 @@ For an elliptic curve defined over $`\Q`, the root number at a prime $`p` is als
 Depends on: {uses "cmf"}[] {uses "cmf.atkin-lehner"}[] {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.good_reduction"}[] {uses "ec.nonsplit_multiplicative_reduction"}[] {uses "ec.split_multiplicative_reduction"}[] {uses "nf"}[] {uses "nf.prime"}[]
 :::
 
-:::definition "ec.maximal_elladic_galois_rep"
+:::definition "ec.maximal_elladic_galois_rep" (lean := "WeierstrassCurve.IsMaximalTateModuleGaloisRepresentation, WeierstrassCurve.tateModuleGeometricEndCentralizer, WeierstrassCurve.tateModuleGaloisRepresentation, WeierstrassCurve.GeometricEnd, WeierstrassCurve.tateModuleGeometricEndAction, WeierstrassCurve.isMaximalTateModuleGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.range_tateModuleGaloisRepresentation_le_tateModuleGeometricEndCentralizer, WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_adjoin_I_le")
 *Maximal $`l`-adic Galois representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.maximal_elladic_galois_rep))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] over a {bpref "nf"}[number field] $`K`, let $`\ell` be prime, and let
@@ -895,10 +897,12 @@ If $`E` does not have {bpref "ec.complex_multiplication"}[potential complex mult
 
 In general, let $`\mathcal{O}` be the {bpref "ec.geom_endomorphism_ring"}[geometric endomorphism ring] of $`E`.  Then $`E[\ell^\infty]` is an $`\mathcal{O}`-module, and we view $`\Aut_{\mathcal{O}}(E[\ell^\infty])` as a subgroup of $`\Aut(E[\ell^\infty]) \simeq \GL_2(\Z_{\ell})` that contains the image of $`\rho_{E,\ell}` whenever $`K` contains $`\mathcal O`.  We say that $`\rho_{E,\ell}` is *maximal* if its image contains $`\SL_2(\Z_{\ell}) \cap \Aut_{\mathcal{O}}(E[\ell^\infty])`, in which case we call $`\ell` a *maximal prime* for $`E`.
 
+Tau Ceti Review: [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation), [`WeierstrassCurve.GeometricEnd`](https://taucetiproject.org/review/#/d/WeierstrassCurve.GeometricEnd).
+
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "ec.geom_endomorphism_ring"}[] {uses "nf"}[]
 :::
 
-:::definition "ec.maximal_galois_rep"
+:::definition "ec.maximal_galois_rep" (lean := "WeierstrassCurve.IsMaximalModGaloisRepresentation, WeierstrassCurve.isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.modGaloisImageGL_eq_top_of_not_hasGeometricCM, WeierstrassCurve.isSplitIn_or_isInertIn_or_isRamifiedIn_geometricEnd, WeierstrassCurve.isSplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.isNonsplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus, WeierstrassCurve.isBorelSubgroup_modGaloisImageGL_iff")
 *Maximal Galois representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.maximal_galois_rep))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] over a {bpref "nf"}[number field] $`K`, let $`\ell` be prime, and let
@@ -1275,7 +1279,7 @@ Tau Ceti Review: [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetipr
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.q.minimal_weierstrass_equation"}[]
 :::
 
-:::definition "ec.q.endomorphism_ring"
+:::definition "ec.q.endomorphism_ring" (lean := "TauCeti.Isogeny.Hom, WeierstrassCurve.GeometricEnd, WeierstrassCurve.intRingEquivOfRat, WeierstrassCurve.bijective_intCast_of_rat, WeierstrassCurve.pointMap_intRingEquivOfRat, TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny, WeierstrassCurve.not_hasCM_of_rat, WeierstrassCurve.Affine.invariantDifferentialScalarHom")
 *Endomorphism ring of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.endomorphism_ring))
 
 The *endomorphism ring* $`\End(E)` of an {bpref "ec"}[elliptic curve] $`E` is the ring of all {bpref "ec.endomorphism"}[endomorphisms] of $`E` defined over $`K`.  For endomorphisms defined over extensions, we speak of the {bpref "ec.geom_endomorphism_ring"}[geometric endomorphism ring] of $`E`.
@@ -1283,6 +1287,8 @@ The *endomorphism ring* $`\End(E)` of an {bpref "ec"}[elliptic curve] $`E` is th
 For elliptic curves defined over $`\Q`, this ring is always isomorphic to $`\Z` consisting of the multiplication-by-$`m` maps $`[m] \colon E\to E` for $`m \in \Z`.
 
 This is a special case of the {bpref "ag.endomorphism_ring"}[endomorphism ring] of an {bpref "ag.abelian_variety"}[abelian variety].
+
+Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom), [`WeierstrassCurve.GeometricEnd`](https://taucetiproject.org/review/#/d/WeierstrassCurve.GeometricEnd).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.geom_endomorphism_ring"}[]
 :::
@@ -1799,10 +1805,12 @@ The Rouse label associated with an elliptic curve is the label given to the modu
 An *elliptic scheme* over a scheme $`S` is a smooth proper morphism $`E \to S` whose fibers are elliptic curves.
 :::
 
-:::definition "ec.semi_global_minimal_model"
+:::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal")
 *Semi-global minimal model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.semi_global_minimal_model))
 
 An {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` of {bpref "nf.class_number"}[class number] $`h(K)` greater than $`1` may not have a {bpref "ec.global_minimal_model"}[global minimal model].  In this case there still exist *semi-global minimal models* for $`E` which are {bpref "ec.local_minimal_model"}[local minimal models] at all except one prime.  At this prime, the {bpref "ec.discriminant"}[discriminant] valuation exceeds that of the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] by $`12`.
+
+Tau Ceti Review: [`WeierstrassCurve.IsSharpSemiGlobalMinimalAt`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsSharpSemiGlobalMinimalAt).
 
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.local_minimal_model"}[] {uses "ec.minimal_discriminant"}[] {uses "nf"}[] {uses "nf.class_number"}[]
 :::

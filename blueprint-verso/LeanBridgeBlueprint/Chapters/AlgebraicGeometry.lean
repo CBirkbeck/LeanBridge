@@ -209,10 +209,12 @@ The quantity defined above is sometimes also called the *algebraic genus* or the
 Depends on: {uses "ag.riemann_surface"}[]
 :::
 
-:::definition "ag.curve.smooth"
+:::definition "ag.curve.smooth" (lean := "AlgebraicGeometry.Scheme.IsGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.geometricBaseChange, AlgebraicGeometry.Scheme.IsAlgebraicCurveOver, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_smooth, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isClosed, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isNonsingularAt, AlgebraicGeometry.Smooth")
 *Smoothness of an algebraic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.curve.smooth))
 
 Let $`C` be an {bpref "ag.curve"}[algebraic curve] over a perfect field $`k`. Then $`C` is called *smooth* if the extension of $`C` to the algebraic closure of $`k` is {bpref "ag.singular_point"}[non-singular] at all of its points.
+
+Tau Ceti Review: [`AlgebraicGeometry.Smooth`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Smooth).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.singular_point"}[]
 :::
@@ -627,7 +629,7 @@ An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero an
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "ag.singular_point"
+:::definition "ag.singular_point" (lean := "AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk, AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus, AlgHom.jacobianAt, AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq, AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq, MvPolynomial.mem_freeLocus_of_rank_jacobian_eq, MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq")
 *Non-singular point (definition).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.singular_point))
 
 Let $`V` be a variety over a perfect field $`F`. A point $`P` of $`V` is *non-singular* if the module of differentials of $`V` is locally free at $`P`.  According to the Jacobian criterion, if $`V` is defined in a neighborhood of $`P` by affine polynomial equations $`f_1(X_1, \ldots, X_n) = \ldots =f_r(X_1, \ldots, X_n)=0`, then $`V` is non-singular at $`P` if the Jacobian matrix $`\left( \frac{\partial f_i}{\partial X_j} \right)_{ij}` has the same rank as the codimension of $`V` in $`\mathbb{A}^n`.

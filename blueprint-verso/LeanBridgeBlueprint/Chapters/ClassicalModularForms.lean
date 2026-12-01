@@ -393,7 +393,7 @@ The space $`E_k(N, \chi)` is spanned by the {bpref "cmf.eisenstein_series"}[$`E_
 Depends on: {uses "character.dirichlet"}[] {uses "cmf"}[] {uses "cmf.cusp_form"}[] {uses "cmf.eisenstein_series"}[] {uses "cmf.petersson_scalar_product"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[]
 :::
 
-:::definition "cmf.eisenstein_label"
+:::definition "cmf.eisenstein_label" (lean := "ModularForm.EisensteinNewformOrbit.lmfdbLabel, ModularForm.EisensteinNewform.lmfdbLabel, ModularForm.eisensteinEmbeddedLabelString, ModularForm.EisensteinNewform.exists_isEmbedding, ModularForm.EisensteinNewform.galoisOrbitLabel_dirichletLift, ModularForm.EisensteinNewformOrbit.letterLabel_eq_iff, ModularForm.EisensteinNewform.image_lmfdbEmbeddingIndex, ModularForm.EisensteinNewform.injective_lmfdbLabel_sigma")
 *Label of a classical Eisenstein modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_label))
 
 The *label* of an {bpref "cmf.eisenstein_newform"}[Eisenstein newform] $`f\in E_k^{\rm new}(N,\chi)` has the format $`N.k.E.a.x`, where
@@ -415,7 +415,7 @@ For each {bpref "cmf.embedding"}[embedding] of the {bpref "cmf.coefficient_field
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "character.dirichlet.galois_orbit_label"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.eisenstein_newform"}[] {uses "cmf.embedding"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.level"}[] {uses "cmf.relative_dimension"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.eisenstein_newform"
+:::definition "cmf.eisenstein_newform" (lean := "ModularForm.EisensteinNewform, ModularForm.EisensteinNewform.basis, ModularForm.EisensteinNewform.coe_basis_apply, ModularForm.EisensteinNewform.linearIndependent_toModularForm, ModularForm.EisensteinNewform.span_toModularForm, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.EisensteinNewform.exists_eq_ofCharIndex, ModularForm.heckeTNat_charIndexSeries")
 *Eisenstein newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_newform))
 
 An *Eisenstein newform* is an Eisenstein form $`f\in E_k^{\rm new}(N,\chi)` in the {bpref "cmf.eisenstein_newspace"}[Eisenstein new subspace] that is also an eigenform of all {bpref "cmf.hecke_operator"}[Hecke operators], normalized so that the {bpref "cmf.fouriercoefficients"}[$`q`-expansion]  $`f(z)=\sum a_n q^n`, where $`q=e^{2\pi i z}`, has coefficient $`a_1=1`.  The Eisenstein newforms are a basis for the Eisenstein new subspace.
@@ -423,7 +423,7 @@ An *Eisenstein newform* is an Eisenstein form $`f\in E_k^{\rm new}(N,\chi)` in t
 Depends on: {uses "cmf.eisenstein_newspace"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.hecke_operator"}[]
 :::
 
-:::definition "cmf.eisenstein_newspace"
+:::definition "cmf.eisenstein_newspace" (lean := "ModularForm.eisensteinSpanOld, ModularForm.eisensteinSpanNew, ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.eisensteinSpanNew_two_one_eq_sup, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
 *New Eisenstein subspace.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_newspace))
 
 The space $`E_k(N,\chi)` of {bpref "cmf.eisenstein_form"}[Eisenstein] {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -494,7 +494,7 @@ The stored values are the approximations to 53 bits of $`\iota(a_n)` initially c
 Depends on: {uses "cmf.character"}[] {uses "cmf.embedding_label"}[] {uses "cmf.hecke_operator"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.satake_angles"}[] {uses "cmf.satake_parameters"}[] {uses "cmf.weight"}[] {uses "nf.embedding"}[]
 :::
 
-:::definition "cmf.embedding_label"
+:::definition "cmf.embedding_label" (lean := "HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.EmbeddedLabel.toLmfdbString, HeckeRing.GL2.Newform.embeddingSortKey, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingIndex_eq, HeckeRing.GL2.Newform.IsEmbedding.χ_apply, HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_eq_iff, HeckeRing.GL2.Newform.IsEmbedding.algHom_eq_of_lmfdbConreyIndex_eq")
 *Complex embedding label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.embedding_label))
 
 The *label* complex embedded holomorphic {bpref "cmf.cusp_form"}[cusp form] $`f` is $`N.k.a.x.c.j` (sometimes shortened as $`a.j` ), where
@@ -771,7 +771,7 @@ The set of inner twists listed for a newform in the LMFDB is always guaranteed t
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[] {uses "cmf.sturm_bound"}[]
 :::
 
-:::definition "cmf.label"
+:::definition "cmf.label" (lean := "HeckeRing.GL2.NewformOrbit.lmfdbLabel, HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.Label.toLmfdbString, HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift, DirichletCharacter.natCast_lmfdbConreyIndex, HeckeRing.GL2.Newform.image_lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex_eq_iff, HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel")
 *Label of a classical modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.label))
 
 The *label* of a {bpref "cmf.newform"}[newform] $`f\in S_k^{\rm new}(N,\chi)` has the format $`N.k.a.x`, where
@@ -793,7 +793,7 @@ For each {bpref "cmf.embedding"}[embedding] of the {bpref "cmf.coefficient_field
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "character.dirichlet.galois_orbit_label"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.embedding"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.relative_dimension"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.labels"
+:::definition "cmf.labels" (lean := "ModularForm.ClassicalNewformOrbit.lmfdbLabel, ModularForm.ClassicalNewform.lmfdbLabel, ModularForm.AutomorphicType.letter, ModularForm.TypedLabel.toLmfdbString, ModularForm.TypedEmbeddedLabel.toLmfdbString, ModularForm.TypedEmbeddedLabel.toShortString, ModularForm.ClassicalNewformOrbit.injective_lmfdbLabel_sigma, ModularForm.ClassicalNewform.injective_lmfdbLabel_sigma")
 *Label of a classical modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.labels))
 
 The *label* of a {bpref "cmf.new_subspaces"}[$`f\in M_k^{\\rm new}(N,\chi)`] has the format $`N.k.A.a.x`, where
@@ -888,7 +888,7 @@ Tau Ceti Review: [`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`
 Depends on: {uses "cmf.fricke"}[]
 :::
 
-:::definition "cmf.new_subspaces"
+:::definition "cmf.new_subspaces" (lean := "ModularForm.modFormsNew, ModularForm.modFormsOld, ModularForm.eisensteinSpanOld_sup_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanOld_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanNew_cuspFormsNewCharSpace, ModularForm.modFormsOld_sup_modFormsNew, ModularForm.disjoint_modFormsOld_modFormsNew, ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
 *New subspaces of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.new_subspaces))
 
 The space $`M_k(N,\chi)` of {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -970,7 +970,7 @@ An {bpref "cmf.inner_twist"}[inner twist] is *nontrivial* if it is not the {bpre
 Depends on: {uses "cmf.inner_twist"}[] {uses "cmf.self_twist"}[]
 :::
 
-:::definition "cmf.oldspace"
+:::definition "cmf.oldspace" (lean := "TauCeti.cuspFormsOld, HeckeRing.GL2.OldSpace.inducedChar, HeckeRing.GL2.OldSpace.comp_unitsMap_eq_iff, HeckeRing.GL2.OldSpace.levelRaise, HeckeRing.GL2.OldSpace.levelRaise_injective, HeckeRing.GL2.OldSpace.cuspFormCharSpaceEquiv, HeckeRing.GL2.OldSpace.card_index_fst_eq, HeckeRing.GL2.OldSpace.oldSpaceEquiv")
 *Old subspace of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.oldspace))
 
 Each space of $`S_k(N,\chi)` of {bpref "cmf.cusp_form"}[cuspidal] {bpref "cmf"}[modular forms] of {bpref "cmf.weight"}[weight] $`k`, {bpref "cmf.level"}[level] $`N`, and {bpref "cmf.character"}[character] $`\chi` contains an *old* subspace $`S_k^{\rm old}(N,\chi)` that can be expressed as a direct sum of {bpref "cmf.newspace"}[spaces of newforms] $`S_k^{\rm new}(N_i,\chi_i)`, where each $`N_i` is a proper divisor of $`N` divisible by the {bpref "character.dirichlet.conductor"}[conductor] of $`\chi`, and each $`\chi_i` is the unique character of modulus $`N_i` {bpref "character.dirichlet.induce"}[induced] by the {bpref "character.dirichlet.primitive"}[primitive character] that induces $`\chi`.
@@ -987,6 +987,8 @@ that exist for each divisor $`d` of $`N/N_i`.  The image of each $`\iota_d` is i
 $$`S_k(N,\chi)\simeq\!\!\!\! \bigoplus_{\mathrm{cond}(\chi)|N_i|N}\!\!\!\! S_k^{\rm new}(N_i,\chi_i)^{\oplus m_i},`
 
 where $`m_i` is the number of divisors of $`N/N_i`.  Restricting the direct sum to proper divisors $`N_i` of $`N` yields a decomposition for $`S_k^{\rm old}(N,\chi)`.
+
+Tau Ceti Review: [`TauCeti.cuspFormsOld`](https://taucetiproject.org/review/#/d/TauCeti.cuspFormsOld).
 
 Depends on: {uses "character.dirichlet.conductor"}[] {uses "character.dirichlet.induce"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf"}[] {uses "cmf.character"}[] {uses "cmf.cusp_form"}[] {uses "cmf.level"}[] {uses "cmf.newspace"}[] {uses "cmf.weight"}[]
 :::
@@ -1270,7 +1272,7 @@ In the case where the coefficients of $`\text{Tr}(bf)` are in $`\mathbb{Z}`, Chi
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound"
+:::definition "cmf.sturm_bound" (lean := "ModularForm.sturmBound, ModularForm.sturmBound_eq, ModularForm.eq_of_sturmBound, HeckeRing.GL2.Newform.eq_of_sturmBound, HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBound, HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five, HeckeRing.GL2.not_forall_eq_of_sturmBound_cuspFormsNewGaloisOrbit_five, CuspForm.eq_of_sturmBound")
 *Sturm bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space $`M_k(N,\chi)` must differ.
@@ -1316,7 +1318,7 @@ The Sturm bound applies, in particular, to {bpref "cmf.newform"}[newforms] of th
 Depends on: {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.subspaces"
+:::definition "cmf.subspaces" (lean := "ModularForm.eisensteinSpan, ModularForm.isCompl_comap_eisensteinSpan, ModularForm.eisensteinFormCharSpace, ModularForm.modFormsOld, TauCeti.cuspFormsNew_inf_cuspFormCharSpace, ModularForm.eisensteinSpanNew, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
 *Subspaces of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.subspaces))
 
 The {bpref "cmf.space"}[space] $`M_k(N,\chi)` of {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed as

@@ -837,10 +837,12 @@ Tau Ceti Review: [`MonoidHom`](https://taucetiproject.org/review/#/d/MonoidHom),
 Depends on: {uses "group"}[]
 :::
 
-:::definition "group.hyperelementary"
+:::definition "group.hyperelementary" (lean := "TauCeti.IsHyperelementary, TauCeti.IsPHyperelementary, isHyperelementary_iff_exists_mulEquiv_semidirectProduct, isPHyperelementary_iff_exists_mulEquiv_semidirectProduct, one_mem_closure_indClassFun_one_isHyperelementary, one_mem_closure_character_ind_trivial_isHyperelementary, one_mem_closure_indClassFun_one_isPHyperelementary, one_mem_permCharSpan_isHyperelementary")
 *Hyperelementary group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.hyperelementary))
 
 A finite {bpref "group"}[group] $`G` is *hyperelementary* if it is an {bpref "group.nonsplit_product"}[extension] $`G \simeq C \rtimes P` of a {bpref "group.pgroup"}[$`p`-group] $`P` by a {bpref "group.cyclic"}[cyclic] group $`C` of order prime to $`p`.  Solomon's induction theorem states that the trivial {bpref "group.representation.character"}[character] is an integer linear combination of inductions of trivial characters from hyperelementary subgroups of $`G` (for various primes dividing the {bpref "group.order"}[order] of $`G`).
+
+Tau Ceti Review: [`TauCeti.IsHyperelementary`](https://taucetiproject.org/review/#/d/TauCeti.IsHyperelementary), [`TauCeti.IsPHyperelementary`](https://taucetiproject.org/review/#/d/TauCeti.IsPHyperelementary).
 
 Depends on: {uses "group"}[] {uses "group.cyclic"}[] {uses "group.nonsplit_product"}[] {uses "group.order"}[] {uses "group.pgroup"}[] {uses "group.representation.character"}[]
 :::
@@ -1898,12 +1900,14 @@ Tau Ceti Review: [`ModularGroup.fd`](https://taucetiproject.org/review/#/d/Modul
 Depends on: {uses "group.fuchsian.fundamental_domain"}[]
 :::
 
-:::definition "group.sl2z.genus_subgroup"
+:::definition "group.sl2z.genus_subgroup" (lean := "ModularGroup.riemannSurfaceGenus, Subgroup.CompactifiedQuotient, Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R, TauCeti.RiemannSurface.genus, ModularGroup.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus, ModularGroup.riemannSurfaceGenus_eq_genus, ModularGroup.genus")
 *Genus of a subgroup of the modular group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.sl2z.genus_subgroup))
 
 The *genus* of a finite index subgroup $`G` of the {bpref "group.sl2z"}[modular group] is the genus of the corresponding compact {bpref "ag.riemann_surface"}[Riemann surface] arising from the compactification of $`G\backslash\mathcal{H},` which is obtained by adjoining the {bpref "group.fuchsian.cusps"}[cusps] of $`G`.
 
 Here $`\mathcal{H}` denotes the complex upper halfplane  on which $`G` acts by linear fractional transformations, and $`G\backslash \mathcal{H}` denotes the quotient of $`\mathcal{H}` by this action (points of $`G\backslash\mathcal{H}` correspond to $`G`-orbits in $`\mathcal{H}`).
+
+Tau Ceti Review: [`Subgroup.CompactifiedQuotient`](https://taucetiproject.org/review/#/d/Subgroup.CompactifiedQuotient).
 
 Depends on: {uses "ag.riemann_surface"}[] {uses "group.fuchsian.cusps"}[] {uses "group.sl2z"}[]
 :::

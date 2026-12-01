@@ -89,12 +89,14 @@ Tau Ceti Review: [`NumberField.classNumber`](https://taucetiproject.org/review/#
 Depends on: {uses "nf"}[] {uses "nf.ideal_class_group"}[]
 :::
 
-:::definition "nf.class_number_formula"
+:::definition "nf.class_number_formula" (lean := "NumberField.ClassNumberFormula, LeanBridge.classNumberFormula, TauCeti.LFunctions.dedekindZetaC, LeanBridge.dedekindZetaC_eq_dedekindZeta, LeanBridge.analyticAt_dedekindZetaC, LeanBridge.meromorphicOrderAt_dedekindZetaC_one, LeanBridge.tendsto_sub_one_mul_dedekindZetaC, NumberField.dedekindZeta_residue")
 *Analytic class number formula.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.class_number_formula))
 
 If $`K` is a {bpref "nf"}[number field] with {bpref "nf.signature"}[signature] $`(r_1, r_2)`, {bpref "nf.discriminant"}[discriminant] $`D`, {bpref "nf.regulator"}[regulator] $`R`, {bpref "nf.class_number"}[class number] $`h`, containing $`w` roots of unity, and Dedekind $`\zeta`-function $`\zeta_K`, then $`\zeta_K` has a meromorphic continuation to the whole complex plane with a single pole at $`s=1`, which is of order $`1`.  The *analytic class number formula* gives the residue at this pole:
 
 $$`\lim_{s\to 1}\ (s-1)\zeta_K(s) = \frac{2^{r_1}\cdot (2\pi)^{r_2}\cdot R\cdot  h}{w\cdot\sqrt{|D|}} .`
+
+Tau Ceti Review: [`NumberField.dedekindZeta_residue`](https://taucetiproject.org/review/#/d/NumberField.dedekindZeta_residue).
 
 Depends on: {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.discriminant"}[] {uses "nf.regulator"}[] {uses "nf.signature"}[]
 :::
@@ -880,11 +882,13 @@ Tau Ceti Review: [`NumberField.Units.regulator`](https://taucetiproject.org/revi
 Depends on: {uses "nf"}[] {uses "nf.fundamental_units"}[]
 :::
 
-:::definition "nf.relative_class_number"
+:::definition "nf.relative_class_number" (lean := "LeanBridge.relativeClassNumber, NumberField.IsCMField, NumberField.maximalRealSubfield, NumberField.isTotallyReal_maximalRealSubfield, NumberField.classNumber, LeanBridge.classNumber_maximalRealSubfield_dvd, LeanBridge.classNumber_maximalRealSubfield_mul_relativeClassNumber, LeanBridge.classNumber_dvd_of_isQuadraticExtension")
 *Relative class number of a CM field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.relative_class_number))
 
 If $`K` is a {bpref "nf"}[number field] with {bpref "nf.cm_field"}[CM] with {bpref "nf.class_number"}[class number] $`h`, and $`K^+` is its maximal {bpref "nf.totally_real"}[totally real] subfield with class number $`h^+`, then $`h^+` divides $`h` and the *relative class number* is
 $`h/h^+`.
+
+Tau Ceti Review: [`NumberField.IsCMField`](https://taucetiproject.org/review/#/d/NumberField.IsCMField), [`NumberField.maximalRealSubfield`](https://taucetiproject.org/review/#/d/NumberField.maximalRealSubfield), [`NumberField.isTotallyReal_maximalRealSubfield`](https://taucetiproject.org/review/#/d/NumberField.isTotallyReal_maximalRealSubfield), [`NumberField.classNumber`](https://taucetiproject.org/review/#/d/NumberField.classNumber).
 
 Depends on: {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.cm_field"}[] {uses "nf.totally_real"}[]
 :::

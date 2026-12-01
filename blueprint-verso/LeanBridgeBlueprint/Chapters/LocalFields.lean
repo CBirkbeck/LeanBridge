@@ -11,10 +11,12 @@ open Informal
 
 This section lists the LMFDB definitions in the category `lf`. Each definition links back to its LMFDB knowl.
 
-:::definition "lf"
+:::definition "lf" (lean := "AbsoluteValue.IsLocalField, IsNonarchimedeanLocalField, TauCeti.FinitePadicExtension, AbsoluteValue.IsLocalField.exists_ringEquiv_real_or_complex, AbsoluteValue.IsLocalField.finiteDimensional_padicHom, AbsoluteValue.IsLocalField.nonempty_finitePadicExtension, AbsoluteValue.IsLocalField.finiteDimensional_laurentSeriesHom, AbsoluteValue.ringChar_residueField_eq")
 *$`p`-adic field (local number field).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf))
 
 {bpref "lf.local_field"}[]
+
+Tau Ceti Review: [`IsNonarchimedeanLocalField`](https://taucetiproject.org/review/#/d/IsNonarchimedeanLocalField), [`TauCeti.FinitePadicExtension`](https://taucetiproject.org/review/#/d/TauCeti.FinitePadicExtension).
 
 Depends on: {uses "lf.local_field"}[]
 :::
@@ -871,7 +873,7 @@ $`\rho(x)=\min\{px,x+e\}`.
 Depends on: {uses "lf.padic_field"}[]
 :::
 
-:::definition "lf.local_field" (lean := "IsNonarchimedeanLocalField")
+:::definition "lf.local_field" (lean := "IsNonarchimedeanLocalField, AbsoluteValue.IsLocalField, AbsoluteValue.IsLocalField.exists_ringEquiv_real_or_complex, AbsoluteValue.IsLocalField.finiteDimensional_padicHom, AbsoluteValue.IsLocalField.isModuleTopology_padicHom, AbsoluteValue.IsLocalField.finiteDimensional_laurentSeriesHom, AbsoluteValue.IsLocalField.isModuleTopology_laurentSeriesHom, AbsoluteValue.ringChar_residueField_eq, AbsoluteValue.ringChar_residueField_eq_of_charP")
 *Local field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.local_field))
 
 A *local field* is a {bpref "ring.field"}[field] $`K` with a non-trivial {bpref "nf.absolute_value"}[absolute value] $`|\ |` that is locally compact in the topology induced by the distance metric $`d(x,y):=|x-y|`.
