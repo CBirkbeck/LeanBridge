@@ -151,7 +151,7 @@ lemma canonicalInvolutionGL_mul_unitsLeftMulMatrix_mul (u : Aˣ) : canonicalInvo
   have h : canonicalInvolution R A * Algebra.lmul R A (u : A) * canonicalInvolution R A =
       Algebra.lmul R A (canonicalInvolution R A u) := by
     refine LinearMap.ext fun z ↦ ?_
-    simp only [End.mul_apply, Algebra.coe_lmul_eq_mul, LinearMap.mul_apply',
+    simp only [mul_apply_eq_comp, Algebra.coe_lmul_eq_mul, LinearMap.mul_apply',
       canonicalInvolution_mul b, canonicalInvolution_canonicalInvolution b]
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_canonicalInvolutionGL, coe_unitsLeftMulMatrix,

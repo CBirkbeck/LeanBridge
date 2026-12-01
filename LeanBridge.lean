@@ -116,8 +116,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.EllAdicImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.EllAdicImageReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModule
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllCMTorsion
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllDeterminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImageCanonicalLabel
@@ -133,6 +135,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDual
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.EndomorphismCharZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix
@@ -418,6 +421,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.BigCell
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.Compound
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Borel
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.BorelMaximal
+import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.BorelPlusMinus
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Cartan
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.CartanConjugate
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.CartanEtale
@@ -1372,6 +1376,7 @@ import LeanBridge.ForMathlib.RingTheory.Derivation.RankinCohen
 import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZMod
 import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZModPow
 import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZModPowQuotient
+import LeanBridge.ForMathlib.RingTheory.Etale.SplitInertRamified
 import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipal
 import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipalInvertible
 import LeanBridge.ForMathlib.RingTheory.Ideal.GoingUp
