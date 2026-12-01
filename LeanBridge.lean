@@ -279,6 +279,7 @@ import LeanBridge.ForMathlib.GroupTheory.Label.ConjClass
 import LeanBridge.ForMathlib.GroupTheory.Label.Group
 import LeanBridge.ForMathlib.GroupTheory.Label.Subgroup
 import LeanBridge.ForMathlib.GroupTheory.MinimalNormal
+import LeanBridge.ForMathlib.GroupTheory.ModularGroupEulerCharacteristic
 import LeanBridge.ForMathlib.GroupTheory.ModularGroupGenus
 import LeanBridge.ForMathlib.GroupTheory.ModularGroupRamification
 import LeanBridge.ForMathlib.GroupTheory.NilpotentSupersolvable
@@ -363,6 +364,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineGroup
 import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineSemilinear
 import LeanBridge.ForMathlib.LinearAlgebra.CliffordAlgebra.CenterDiscriminant
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelExponent
+import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
@@ -448,6 +450,11 @@ import LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.DicksonInvariant
 import LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.FiniteFieldClassification
 import LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.SpinorNormReflection
 import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.Crystal
+import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.Euclidean
+import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.EuclideanClassification
+import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.EuclideanIrreducible
+import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.EuclideanRootLatticeExample
+import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.EuclideanWeylGroup
 import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.LittelmannPath
 import LeanBridge.ForMathlib.LinearAlgebra.RootSystem.LittelmannPathCrystal
 import LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup
@@ -981,6 +988,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.Petersson
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.PeterssonRestrict
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.Satake
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundLevelFive
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.CuspClasses
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.EisensteinNewform
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewOld

@@ -15,9 +15,9 @@ only over the images of `i`, of `e^{2πi/3}` and of the cusp `∞`, with monodro
 
 where `c(σ)` is the number of orbits of `σ` on the cosets. This is the genus of the permutation
 triple `(S, (S T)⁻¹, T)`, Tau Ceti's `PermutationTriple.genus`, which we take as the definition.
-Tau Ceti defines the genus of a function field and of a scheme, but not of a compact Riemann
-surface, and does not identify `X(Γ)` with an algebraic curve, so the identification of this
-number with the topological genus of `X(Γ)` is not proved here.
+It is the genus of the compact Riemann surface `X(Γ)`, Tau Ceti's Euler-characteristic genus
+`TauCeti.RiemannSurface.genus` (`ModularGroup.riemannSurfaceGenus_eq_genus`, in
+`LeanBridge.ForMathlib.GroupTheory.ModularGroupEulerCharacteristic`).
 
 ## Main definitions
 
@@ -91,9 +91,9 @@ lemma isConnected_cosetPermutationTriple : (cosetPermutationTriple Γ).IsConnect
 Riemann–Hurwitz formula from the action of `S`, `S T` and `T` on the cosets of `±Γ`
 (`ModularGroup.two_sub_two_mul_genus`).
 
-This formula is the definition here. Its identification with the topological genus of `X(Γ)`, the
-Riemann surface Tau Ceti builds as `Subgroup.CompactifiedQuotient`, needs the genus of a compact
-Riemann surface and the Riemann–Hurwitz theorem, which are not available. -/
+This formula is the definition here. It is the topological genus of the Riemann surface `X(Γ)` that
+Tau Ceti builds as `Subgroup.CompactifiedQuotient`, read off its Euler characteristic
+(`ModularGroup.riemannSurfaceGenus_eq_genus`). -/
 noncomputable def genus : ℕ :=
   (cosetPermutationTriple Γ).genus
 

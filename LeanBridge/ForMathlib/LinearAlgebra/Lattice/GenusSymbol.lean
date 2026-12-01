@@ -19,9 +19,14 @@ trains, oddity fusion and sign walking) which make it a genus invariant.
 Only part of the symbol is formalised here: the type, the signature and the ranks `n_q`, which
 Tau Ceti shows not to depend on the Jordan decomposition. All three are genus invariants
 (`TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`; for the type, this is Tau Ceti's
-`TauCeti.IntegralLattice.SameGenus.isEven_iff`). The signs `ε_q` and the dyadic
-types, oddities, compartments and trains are not: their independence of the Jordan decomposition is
-not available. Nor is the theorem that the symbol and the signature determine the genus.
+`TauCeti.IntegralLattice.SameGenus.isEven_iff`). The signs `ε_q` at the odd primes and the dyadic
+types are genus invariants by `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign`, and so
+are the oddities of the compartments and the signs of the trains of the canonical `2`-adic symbol
+(`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolCanonical`,
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign` and
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`). That the symbol and the
+signature determine the genus is proved at the odd primes
+(`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`), not at `2`.
 
 ## Main definitions
 

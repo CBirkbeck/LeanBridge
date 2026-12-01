@@ -33,9 +33,10 @@ The numbers of compartments and of trains and the product of the signs of the tr
 Jacobi symbol `(2 | m)` of the odd part `m` of the determinant, are proved to be genus invariants,
 and so is the whole `2`-adic symbol of a lattice whose dyadic localization is modular (for instance
 of odd determinant). The signs of the individual trains are proved to be genus invariants in
-`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign`. The invariance of the oddities of
-the individual compartments, the rest of Conway and Sloane's theorem that the canonical symbol is a
-genus invariant, is not proved, nor that the symbol determines the dyadic localization.
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign`, and the oddities of the
+individual compartments in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`, so
+that the canonical symbol is a genus invariant (Conway and Sloane's theorem). That the symbol
+determines the dyadic localization is not proved.
 
 ## Main definitions
 

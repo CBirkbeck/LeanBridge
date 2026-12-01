@@ -24,9 +24,12 @@ mention the splitting.
 
 At `p = 2`, Conway and Sloane's signs `ε_q = (2 | det f_q)` and the oddities of the constituents
 depend on the decomposition; only the oddity of each compartment and the sign of each train of the
-canonical `2`-adic symbol are invariants (oddity fusion and sign walking), which is not formalised.
-That the symbol and the signature determine the genus is proved at the odd primes in
-`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`.
+canonical `2`-adic symbol are invariants (oddity fusion and sign walking). These are defined in
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolCanonical` and proved to be genus
+invariants in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign` (the signs of the
+trains) and `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum` (the oddities of the
+compartments). That the symbol and the signature determine the genus is proved at the odd primes
+in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`.
 
 ## Main definitions
 
@@ -343,11 +346,12 @@ lemma SameGenus.dyadicJordanType_eq (h : L.SameGenus M) :
     M.form_nondegenerate).choose_spec.forall_mem_pow_succ_dvd_iff (M.isSymm_localIntegralForm 2)]
   exact if_congr ⟨e.forall_pow_succ_dvd_imp, e.symm.forall_pow_succ_dvd_imp⟩ rfl rfl
 
-/-- The part of the **Conway genus symbol** (LMFDB `lattice.conway_genus_symbol`) formalised in
-LeanBridge: `ConwayGenusSymbolCore` (the type `I` or `II`, the signature `(r, s)` and the Jordan
+/-- The part of the **Conway genus symbol** (LMFDB `lattice.conway_genus_symbol`) recorded in this
+structure: `ConwayGenusSymbolCore` (the type `I` or `II`, the signature `(r, s)` and the Jordan
 ranks `n_q`) together with the signs `ε_q` of the Jordan constituents at the odd primes and the
-types of the dyadic Jordan constituents. Missing are the oddities of the compartments and the signs
-of the trains of Conway and Sloane's canonical `2`-adic symbol. -/
+types of the dyadic Jordan constituents. The oddities of the compartments and the signs of the
+trains of Conway and Sloane's canonical `2`-adic symbol are
+`TauCeti.IntegralLattice.compartmentOddities` and `TauCeti.IntegralLattice.trainSigns`. -/
 @[ext]
 structure ConwayGenusSymbolSigned extends ConwayGenusSymbolCore where
   /-- The sign `ε_q` of the constituent of scale `q = p ^ k`, for an odd prime `p` (`1` at `2`). -/

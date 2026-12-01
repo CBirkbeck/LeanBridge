@@ -39,8 +39,9 @@ level `N` and weight `k`: the integer `⌊k m / 12⌋`, where `m = [SL₂(ℤ) :
 depend on the character `χ`, and two forms of `M_k(N, χ)` whose `q`-expansions agree up to it are
 equal (`ModularForm.eq_of_sturmBound`).
 
-The LMFDB also writes `m = N ∏_{p ∣ N} (1 + 1/p)`; that closed form is not used here. The weight
-of an LMFDB space is positive; for `k ≤ 0` the definition gives `0`. -/
+The LMFDB also writes `m = N ∏_{p ∣ N} (1 + 1/p)` (`CongruenceSubgroup.index_Gamma0_eq_mul_prod`),
+so that `B = ⌊k N ∏_{p ∣ N} (1 + 1/p) / 12⌋` in weight `k ≥ 0` (`ModularForm.sturmBound_eq`). The
+weight of an LMFDB space is positive; for `k ≤ 0` the definition gives `0`. -/
 noncomputable def sturmBound : ℕ :=
   (k * (Gamma0 N).index).toNat / 12
 

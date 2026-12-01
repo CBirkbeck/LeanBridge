@@ -21,10 +21,10 @@ only ramify above the images of `i`, of `ρ = e^{2πi/3}` and of the cusp `∞`,
 Hence the combinatorial genus `ModularGroup.genus` of LMFDB `group.sl2z.genus_subgroup` satisfies
 the Riemann–Hurwitz formula `2 g - 2 = -2 μ + R` for `X(Γ) → X(1)`, the sphere `X(1)` having Euler
 characteristic `2`. This is the combinatorial half of the identification of `ModularGroup.genus`
-with the topological genus of `X(Γ)`. The topological half, the Riemann–Hurwitz theorem for Euler
-characteristics and `H₂(X(Γ), ℤ) ≅ ℤ`, is not at the pinned Tau Ceti. Tau Ceti's main has both, but
-its Riemann–Hurwitz theorem assumes that `X(Γ)`, `X(1)` and `X(1)` minus the branch values have
-finite CW type, which is not proved there either.
+with the topological genus of `X(Γ)`. The topological half, Tau Ceti's Riemann–Hurwitz theorem for
+Euler characteristics with the finite CW types it assumes, is
+`ModularGroup.riemannSurfaceGenus_eq_genus` in
+`LeanBridge.ForMathlib.GroupTheory.ModularGroupEulerCharacteristic`.
 
 ## Main definitions
 

@@ -29,15 +29,15 @@ compactness criterion `Subgroup.CompactifiedQuotient.compactSpace_of_compact_tru
 Ceti, which already gives the level-one case.
 
 The genus of `Γ` is then the genus of the compact Riemann surface `X(Γ)`, its topological genus,
-half the rank of `H¹(X(Γ), ℤ)` (`TopCat.topologicalGenus`). The Riemann–Hurwitz count
-`ModularGroup.genus` computes it from the covering `X(Γ) → X(1)`, whose degree we identify with the
-number `μ` of cosets of `±Γ`; the identification of the two genera, which needs the Euler
-characteristic of a triangulated compact surface and the classification of surfaces, is not
-proved.
+which `ModularGroup.riemannSurfaceGenus` reads off the Euler characteristic and which equals the
+Riemann–Hurwitz count `ModularGroup.genus` (`ModularGroup.riemannSurfaceGenus_eq_genus`). The
+covering `X(Γ) → X(1)` has degree the number `μ` of cosets of `±Γ`. This file also defines half the
+rank of `H¹(X(Γ), ℤ)` (`ModularGroup.topologicalGenus`); its identification with that genus,
+through the universal coefficient theorem and flat base change, is not proved.
 
 ## Main definitions
 
-* `ModularGroup.topologicalGenus` (LMFDB `group.sl2z.genus_subgroup`): the genus of `X(Γ)`.
+* `ModularGroup.topologicalGenus`: half the rank of `H¹(X(Γ), ℤ)`.
 
 ## Main results
 
@@ -136,12 +136,12 @@ lemma degree_compactifiedQuotientMap_eq_natCard_cosets :
     ⟨(relIndex_map_sl2zToPSL2R Γ).trans_ne Nat.card_pos.ne'⟩
   rw [degree_compactifiedQuotientMap, ← relIndex, relIndex_map_sl2zToPSL2R]
 
-/-- The **genus** (LMFDB `group.sl2z.genus_subgroup`) of a finite-index subgroup `Γ` of the modular
-group: the genus of the compact Riemann surface `X(Γ)` obtained by adjoining the cusps of `Γ` to
-`Γ \ ℍ` (compact by `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`), that is, its
-topological genus, half the rank of `H¹(X(Γ), ℤ)`. The Riemann–Hurwitz formula identifies it with
-the combinatorial count `ModularGroup.genus`, `1 + μ/12 - ν₂/4 - ν₃/3 - ν∞/2`; this identification
-is not formalised. -/
+/-- Half the rank of `H¹(X(Γ), ℤ)` for a finite-index subgroup `Γ` of the modular group, where
+`X(Γ)` is the compact Riemann surface obtained by adjoining the cusps of `Γ` to `Γ \ ℍ` (compact by
+`Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`). The genus of `X(Γ)` (LMFDB
+`group.sl2z.genus_subgroup`) is `ModularGroup.riemannSurfaceGenus`, and `H₁(X(Γ); ℚ)` has dimension
+twice it; the identification of this number with it, through the universal coefficient theorem and
+flat base change (both at the Tau Ceti pin), is not formalised. -/
 noncomputable def topologicalGenus : ℕ :=
   (TopCat.of (Γ.map sl2zToPSL2R).CompactifiedQuotient).topologicalGenus
 
