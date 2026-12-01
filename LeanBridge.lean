@@ -905,6 +905,10 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.IwasawaLogarithm
 import LeanBridge.ForMathlib.NumberTheory.LocalField.JumpFiltration
 import LeanBridge.ForMathlib.NumberTheory.LocalField.JumpSet
 import LeanBridge.ForMathlib.NumberTheory.LocalField.LocalHeight
+import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompact
+import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactArchimedean
+import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactLaurent
+import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactPadic
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MikiFactorisation
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdditive
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdmissible
