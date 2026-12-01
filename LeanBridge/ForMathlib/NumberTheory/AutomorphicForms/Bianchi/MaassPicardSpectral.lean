@@ -6,7 +6,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicard
 
 A Maass form `f` on `PSL(2, ℤ[i])` satisfies `(Δ + λ) f = 0`; the LMFDB calls `λ` the true
 eigenvalue and the spectral parameter `r`, with `λ = r² + 1`, the eigenvalue. Its Fourier expansion
-is `f(x, y) = Σ_{n ∈ ℤ[i]} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}`.
+is `f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` for a Maass cusp form.
 
 ## Main definitions
 
@@ -74,14 +74,14 @@ noncomputable def picardFourierTerm (r : ℂ) (a : GaussianInt → ℂ) (p : ℂ
   a n * p.2 * besselK (I * r) (2 * π * ‖(n : ℂ)‖ * p.2) * exp (2 * π * I * ((n : ℂ) * p.1).re)
 
 /-- A function `f` on `ℋ₃` has the **Fourier expansion** (LMFDB `mf.maass.picard.fourierexpansion`)
-`f(x, y) = Σ_{n ∈ ℤ[i]} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` with spectral parameter `r` and
-coefficients `a`, the series converging (unconditionally) at every point of `ℋ₃`.
+`f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` with spectral parameter `r`
+and coefficients `a`, the series converging (unconditionally) at every point of `ℋ₃`.
 
 The term `n = 0` of the LMFDB's sum is undefined, as `K_{ir}(0)` diverges, so the sum runs over
 `n ≠ 0` and `a(0)` plays no role: this is the expansion of a Maass cusp form, whose constant term
-vanishes. The Maass forms on `PSL(2, ℤ[i])` that are not cusp forms are the constants, which have
-no expansion of this shape. That every Maass cusp form with spectral parameter `r` has such an
-expansion is a theorem, not proved here. -/
+vanishes (`HasPicardFourierExpansion.integral_eq_zero`), so that the constant Maass form `1` has
+no such expansion. Every Maass cusp form with spectral parameter `r` has one, with the coefficients
+`picardMaassCoeff f r` (`IsPicardMaassCuspForm.hasPicardFourierExpansion`). -/
 def HasPicardFourierExpansion (f : ℂ × ℝ → ℂ) (r : ℂ) (a : GaussianInt → ℂ) : Prop :=
   ∀ p : ℂ × ℝ, 0 < p.2 →
     HasSum (fun n : {n : GaussianInt // n ≠ 0} ↦ picardFourierTerm r a p n) (f p)
