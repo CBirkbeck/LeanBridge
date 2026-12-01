@@ -400,6 +400,8 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.IndefiniteUnimodular
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Label
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.LabelClassNumber
@@ -1289,6 +1291,7 @@ import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree
 import LeanBridge.ForMathlib.NumberTheory.Padics.Expansion
 import LeanBridge.ForMathlib.NumberTheory.Padics.HeightOneSpectrum
+import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.HasseMinkowski
 import LeanBridge.ForMathlib.NumberTheory.RamificationInertia.AbsoluteGaloisInertia
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AmbientDensity
