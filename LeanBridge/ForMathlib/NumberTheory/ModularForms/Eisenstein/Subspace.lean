@@ -17,7 +17,11 @@ Tau Ceti defines Eisenstein subspaces as spans of Eisenstein series in every wei
 put together in LeanBridge's `ModularForm.eisensteinSpan`. These are also complements of the cusp
 forms, and they equal the orthogonal complement exactly when the Eisenstein series are
 Petersson-orthogonal to the cusp forms
-(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), which is not proved here.
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`). They are in weight at least
+`3` (`ModularForm.charIndexSeries_mem_eisensteinFormSubmodule`), so that there the two subspaces
+are equal (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`,
+`ModularForm.congruenceEisensteinSubspace_Gamma1_eq_eisensteinFormSubmodule`); in weights `1` and
+`2` this is not proved.
 
 ## Main definitions
 

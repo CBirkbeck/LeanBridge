@@ -10,12 +10,14 @@ A hyperelliptic curve over a field `K` is a smooth projective algebraic curve ov
 least two that admits a 2-to-1 map to the projective line over an algebraic closure `K̄` of `K`.
 
 A curve over `K` is proper if and only if it is projective, so projectivity is stated as
-properness. A 2-to-1 map `X_K̄ ⟶ ℙ¹` from the base change `X_K̄` of `X` to `K̄` is the same as a
-rational function `x` on `X_K̄` with `[K̄(X_K̄) : K̄(x)] = 2`, and the genus of `X` is the genus of
-the function field `K̄(X_K̄)` over `K̄`; these standard facts about curves are not formalised
-here. So the last two conditions say that `K̄(X_K̄)` is a hyperelliptic function field in the sense
-of Tau Ceti's `TauCeti.IsHyperellipticFunctionField`, whose separability condition holds
-automatically over the perfect field `K̄`.
+properness. A 2-to-1 map `X_K̄ ⟶ ℙ¹` from the base change `X_K̄` of `X` to `K̄`, a dominant morphism
+of degree two, is the same as a rational function `x` on `X_K̄` with `[K̄(X_K̄) : K̄(x)] = 2` (for
+smooth `X`: `AlgebraicGeometry.Scheme.functionFieldDegree_eq_finrank_adjoin` and
+`AlgebraicGeometry.Scheme.toProjectiveLineOfTranscendental`), and the genus of `X` is the genus of
+the function field `K̄(X_K̄)` over `K̄`, a standard fact about curves not formalised here. So the
+last two conditions say that `K̄(X_K̄)` is a hyperelliptic function field in the sense of Tau Ceti's
+`TauCeti.IsHyperellipticFunctionField`, whose separability condition holds automatically over the
+perfect field `K̄`.
 
 The function field `K(X)` itself is hyperelliptic over `K`, in Tau Ceti's sense, when the 2-to-1 map
 is defined over `K`; away from characteristic two it then has a Weierstrass model `y² = f(x)`,

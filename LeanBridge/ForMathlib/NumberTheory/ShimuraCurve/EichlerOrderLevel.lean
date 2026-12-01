@@ -18,10 +18,9 @@ Over `ℚ`, LMFDB `shimcurve.eichler` states that the reduced discriminant of an
 `disc(B) M` with `M` coprime to `disc(B)`, the level `M` of the order. The level is unique when it
 exists, and it exists exactly when every prime at which `B` ramifies divides `discrd(O)` exactly
 once, as `disc(B)` is the product of the ramified primes. That every Eichler order has this
-property, from the local structure of Eichler orders (maximal at the ramified primes, where
-`B ⊗ ℚ_p` is a division algebra with a unique maximal order of reduced discriminant `p`), is not
-proved here. When no prime ramifies, as for `M₂(ℚ)`, every Eichler order has a level, its reduced
-discriminant.
+property is proved in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence`
+(`Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel`). When no prime ramifies, as for
+`M₂(ℚ)`, every Eichler order has a level, its reduced discriminant, by a direct argument here.
 
 ## Main results
 
@@ -115,10 +114,10 @@ lemma quaternionDisc_eq_relIndex_sq_mul (h4 : finrank ℚ B = 4) (hO : O.IsQuate
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
   let y : Basis (Fin 4) ℤ (toSubmodule O) := x.map O.toSubmoduleEquiv.symm
   let y' : Basis (Fin 4) ℤ (toSubmodule O') := x'.map O'.toSubmoduleEquiv.symm
-  let c : Basis (Fin 4) ℚ B := y.extendOfIsLattice ℚ
-  let c' : Basis (Fin 4) ℚ B := y'.extendOfIsLattice ℚ
-  have hc (k : Fin 4) : c k = x k := y.extendOfIsLattice_apply ℚ k
-  have hc' (k : Fin 4) : c' k = x' k := y'.extendOfIsLattice_apply ℚ k
+  let c : Basis (Fin 4) ℚ B := y.extendOfIsFullLattice ℚ
+  let c' : Basis (Fin 4) ℚ B := y'.extendOfIsFullLattice ℚ
+  have hc (k : Fin 4) : c k = x k := y.extendOfIsFullLattice_apply ℚ k
+  have hc' (k : Fin 4) : c' k = x' k := y'.extendOfIsFullLattice_apply ℚ k
   have hidx : ((toSubmodule O).toAddSubgroup.relIndex (toSubmodule O').toAddSubgroup : ℚ) =
       |c'.det c| :=
     AddSubgroup.relIndex_eq_abs_det _ _ (fun _ hz ↦ h hz) c c'

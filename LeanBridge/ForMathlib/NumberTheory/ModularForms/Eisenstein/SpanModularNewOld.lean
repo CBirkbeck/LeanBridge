@@ -27,7 +27,10 @@ complement of the cusp forms, LeanBridge's `ModularForm.eisensteinFormCharSpace`
 complements of `S_k(N, χ)` in `M_k(N, χ)`, so the projection along the cusp forms is an isomorphism
 between them (`eisensteinSpanEquivPetersson`), and they are equal exactly when every Eisenstein
 series is Petersson-orthogonal to the cusp forms
-(`comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`). That orthogonality is not proved here.
+(`comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`). That orthogonality is proved in weight at
+least `3` (`ModularForm.charIndexSeries_mem_eisensteinFormSubmodule`), where the two subspaces are
+therefore equal (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`); it is not proved
+in weights `1` and `2`.
 
 ## Main definitions
 
@@ -236,7 +239,9 @@ lemma comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff (hk : k ≠ 0) : (eise
 of the cusp forms (LMFDB `cmf.eisenstein_form`, LeanBridge's `ModularForm.eisensteinFormCharSpace`)
 are both complements of `S_k(N, χ)` in `M_k(N, χ)` for `k ≥ 1`, and the projection along
 `S_k(N, χ)` is an isomorphism from the first onto the second: each form and its image differ by a
-cusp form (`sub_eisensteinSpanEquivPetersson_mem`). -/
+cusp form (`sub_eisensteinSpanEquivPetersson_mem`). In weight `k ≥ 3` the two are equal
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`) and the projection is the
+identity. -/
 noncomputable def eisensteinSpanEquivPetersson (hk : k ≠ 0) :
     (eisensteinSpan k χ).comap (modFormCharSpace k χ).subtype ≃ₗ[ℂ] eisensteinFormCharSpace k χ :=
   (Submodule.quotientEquivOfIsCompl _ _ (isCompl_comap_eisensteinSpan χ hk).symm).symm.trans

@@ -8,8 +8,9 @@ The LMFDB writes the Dirichlet character `χ_N(n, ·)` of Conrey's labelling (Ta
 integer `n < max(N, 2)` with `χ = χ_N(n, ·)` (LMFDB `character.dirichlet.conrey.index`): for
 `N > 1` it is the representative in `[1, N)` of the unit `(TauCeti.conreyCharacter N).symm χ` of
 `ℤ/N`, and for `N = 1` it is `1`. The labels of Siegel modular forms, of L-functions, of open
-subgroups of `GL₂(ℤ̂)` and of embedded classical newforms (LMFDB `mf.siegel.label`,
-`lfunction.label`, `gl2.label`, `cmf.label`, `cmf.embedding_label`) are written with these indices.
+subgroups of `GL₂(ℤ̂)` and of embedded classical newforms, cuspidal and Eisenstein (LMFDB
+`mf.siegel.label`, `lfunction.label`, `gl2.label`, `cmf.label`, `cmf.embedding_label`,
+`cmf.eisenstein_label`, `cmf.labels`), are written with these indices.
 
 ## Main definitions
 

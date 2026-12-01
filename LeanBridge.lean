@@ -60,6 +60,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FamilyDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.IsolatedPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable
@@ -452,6 +454,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup
 import LeanBridge.ForMathlib.MeasureTheory.Constructions.HaarToSphereIsometry
 import LeanBridge.ForMathlib.MeasureTheory.Group.AnalyticLevelSet
 import LeanBridge.ForMathlib.MeasureTheory.Group.FundamentalDomainCover
+import LeanBridge.ForMathlib.MeasureTheory.Group.FundamentalDomainIndex
 import LeanBridge.ForMathlib.MeasureTheory.Group.FundamentalDomainUnfolding
 import LeanBridge.ForMathlib.NumberTheory.ArithmeticFunction.DivisorFunction
 import LeanBridge.ForMathlib.NumberTheory.Artin.Basic
@@ -975,15 +978,20 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.SplitCartanCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.AnalyticConductor
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.LevelMulWeightSq
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.Petersson
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.PeterssonRestrict
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.Satake
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.CuspClasses
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.EisensteinNewform
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewOld
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewformLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Normalisations
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.PeterssonOrthogonal
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Series
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SeriesWeightOneTwo
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanModularNewOld
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanPetersson
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.CharPoly
@@ -1041,6 +1049,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareSpanCu
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareSpanFiniteOrder
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareSpanMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareUnfolding
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareZeroOrthogonal
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.QuadraticGaussSum
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.QuasiModular
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.QuasiModularDepth
@@ -1067,6 +1076,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaProduct
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.Weight
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.AnalyticLFunction
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.AtkinLehnerDimension
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.AutomorphicTypeLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldAlmostAllPrimes
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientIntegrality
@@ -1295,6 +1305,7 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.ConnectedShimuraVariety
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.DoubleCosetHalfPlanes
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.DoubleCosetLevelGroup
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevel
+import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPoint
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPointKernel
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPointStabilizer
@@ -1312,6 +1323,7 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionIndefinite
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrderDiscriminant
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamification
+import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamifiedNorm
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionTraceNorm
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.ShimuraVariety
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.Standard

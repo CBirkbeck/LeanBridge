@@ -4,16 +4,18 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
 # Gonality of a curve
 
 The gonality, or `k`-gonality, of an integral algebraic curve `X` over a field `k` is the minimal
-degree of a dominant `k`-morphism `X → ℙ¹_k`. Equivalently, it is the minimum of `[k(X) : k(t)]` as
-`t` ranges over the elements of the function field `k(X)` transcendental over `k`, and this is how
-it is defined here: first for a field extension `F / k` (Tau Ceti's algebraic function fields
-`TauCeti.IsFunctionField` being the case of interest), then for a scheme over `k` through its
-function field. The geometric gonality, or `k̄`-gonality, is the gonality of the base change `X_k̄`
-to an algebraic closure `k̄` of `k`.
+degree of a dominant `k`-morphism `X → ℙ¹_k`. When `X` is normal, it is equivalently the minimum of
+`[k(X) : k(t)]` as `t` ranges over the elements of the function field `k(X)` transcendental over
+`k`, and this is how it is defined here: first for a field extension `F / k` (Tau Ceti's algebraic
+function fields `TauCeti.IsFunctionField` being the case of interest), then for a scheme over `k`
+through its function field. The geometric gonality, or `k̄`-gonality, is the gonality of the base
+change `X_k̄` to an algebraic closure `k̄` of `k`.
 
-The correspondence between dominant morphisms to `ℙ¹` and transcendental rational functions (a
-standard fact about curves) is not formalised, nor is the inequality between the geometric gonality
-and the `k`-gonality, which needs `[k̄(X_k̄) : k̄(t)] = [k(X) : k(t)]` for `t ∈ k(X)`.
+For a curve that is not normal the two descriptions differ: the nodal cubic `y² = x²(x + 1)` has
+function field `k(y / x)`, so the minimum of `[k(X) : k(t)]` is `1`, while its gonality is `2`. The
+gonality by morphisms, its equality with the function-field gonality for normal curves and the
+inequality between the geometric gonality and the `k`-gonality are in
+`LeanBridge/ForMathlib/AlgebraicGeometry/Curve/GonalityMorphism.lean` and `GonalityBaseChange.lean`.
 
 ## Main definitions
 
@@ -79,15 +81,19 @@ universe u
 
 variable (K : Type u) [Field K] (X : Scheme.{u}) [X.Over (Spec (.of K))]
 
-/-- The **gonality**, or **`K`-gonality** (LMFDB `ag.gonality`), of an integral curve `X` over `K`:
-the minimum of `[K(X) : K(t)]` over the rational functions `t ∈ K(X)` transcendental over `K`,
-equivalently the minimal degree of a dominant `K`-morphism `X → ℙ¹_K`. -/
+/-- The **function-field gonality** of an integral curve `X` over `K`: the minimum of
+`[K(X) : K(t)]` over the rational functions `t ∈ K(X)` transcendental over `K`. For a normal
+algebraic curve it is the `K`-gonality (LMFDB `ag.gonality`), the minimal degree of a dominant
+`K`-morphism `X → ℙ¹_K` (`AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme`);
+not in general. -/
 noncomputable def gonality [IsIntegral X] : ℕ :=
   TauCeti.gonality K X.functionField
 
-/-- The **geometric gonality**, or **`K̄`-gonality** (LMFDB `ag.gonality_geom`), of a variety `X`
-over `K`, such as a geometrically integral curve: the gonality of its base change `X_K̄` to the
-algebraic closure `K̄` of `K`, the minimal degree of a dominant morphism `X_K̄ → ℙ¹_K̄`. -/
+/-- The **function-field geometric gonality** of a variety `X` over `K`, such as a geometrically
+integral curve: the function-field gonality of its base change `X_K̄` to the algebraic closure `K̄`
+of `K`. Where `X_K̄` is normal, for instance for smooth `X`, it is the geometric gonality (LMFDB
+`ag.gonality_geom`), the minimal degree of a dominant morphism `X_K̄ → ℙ¹_K̄`
+(`AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality`). -/
 noncomputable def geometricGonality [X.IsVarietyOver K] : ℕ :=
   (X.geometricBaseChange K).left.gonality (AlgebraicClosure K)
 
