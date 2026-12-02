@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-617 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+619 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 36)
 
@@ -1455,7 +1455,7 @@ open Verso.Genre.Manual
 
   Defines Aut(K/F) for an arbitrary field extension and characterises Galois extensions by its order: general field theory with nothing about local fields, though it could sit with Galois groups in gg (gg.field\_automorphisms cites it). Another possible category: 'gg'. Confidence: medium.
 
-# Fields › Number fields (1–15 of 30)
+# Fields › Number fields (1–15 of 31)
 
 * [`nf.abs_discriminant`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___abs_discriminant_FLQQ_--statement) — Absolute discriminant of a number field. Kind: Errors in the text. Category: Wrong Mathlib link.
 
@@ -1487,6 +1487,22 @@ open Verso.Genre.Manual
 
   ```
   {{DEFINES("archimedean")}}
+  ```
+
+* [`nf.arithmetically_equivalent`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___arithmetically_equivalent_FLQQ_--statement) — Arithmetically equivalent fields. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AY (AY2\_arithequiv, confirmed by its review). A clarification: the existence of an arithmetically equivalent sibling depends on the Galois group as a permutation group, not on the abstract group. In a PSL(2,7) = GL(3,2) extension of Q the degree-7 field fixed by S\_4 (7T5) has a sibling, while the degree-8 field fixed by a subgroup of order 21 (8T37) has none, though both have the same Galois closure. Round AY proved the sentence in the permutation-group sense, and that arithmetically equivalent fields have the same degree, signature, discriminant and Galois closure.
+
+  Old:
+
+  ```
+  depends only on the Galois group.
+  ```
+
+  New:
+
+  ```
+  depends only on the Galois group as a permutation group, up to conjugation in $S_n$, where $n$ is the degree.
   ```
 
 * [`nf.discriminant_root_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___discriminant_root_field_FLQQ_--statement) — Discriminant root field. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo; Suggested category: ring.
@@ -1803,6 +1819,8 @@ open Verso.Genre.Manual
   $K_v$ of $K$ at $v$ is the completion of $K$ for any one of these metrics, which is also a topological field; the completions for two of them are isomorphic as topological fields, by an isomorphism extending the identity of $K$.
   ```
 
+# Fields › Number fields (16–30 of 31)
+
 * [`nf.prime`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___prime_FLQQ_--statement) — Prime of a number field. Kind: Errors in the text. Category: Error found while formalising.
 
   Typo: 𝔭 is an ideal of 𝒪\_K, so 𝔭 ∩ 𝒪\_K is 𝔭 itself; the prime of ℚ below it is 𝔭 ∩ ℤ.
@@ -1818,8 +1836,6 @@ open Verso.Genre.Manual
   ```
   $\mathfrak p \cap\Z$
   ```
-
-# Fields › Number fields (16–30 of 30)
 
 * [`nf.reflex_reflex_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___reflex_reflex_field_FLQQ_--statement) — Reflex field of the reflex field. Kind: Errors in the text. Category: Error found while formalising; Typo.
 
@@ -1996,6 +2012,8 @@ open Verso.Genre.Manual
 * [`nf.stem_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___stem_field_FLQQ_--statement) — Stem field for a Galois extension. Kind: Suggested recategorisations. Category: Suggested category: gg.
 
   Stem fields of a Galois extension are the fields whose Galois closure it is, that is the fields attached to its transitive permutation representations, used by 'gg.resolvents' and 'artin.stem\_field'; the definition itself is general field theory, so 'ring' would fit as well. Another possible category: 'ring'. Confidence: low.
+
+# Fields › Number fields (31–31 of 31)
 
 * [`nf.weil_polynomial`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___weil_polynomial_FLQQ_--statement) — Weil polynomial. Kind: Suggested recategorisations. Category: Suggested category: av.fq.
 
@@ -4671,7 +4689,7 @@ open Verso.Genre.Manual
 
   Links to hgm.motivic\_galois\_group, which does not exist in the LMFDB (checked against the 2026-10-28 snapshot).
 
-# L-functions (1–15 of 30)
+# L-functions (1–15 of 31)
 
 * [`intro.features`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_intro___features_FLQQ_--statement) — Introduction/Features. Kind: Errors in the text. Category: Error or typo.
 
@@ -4829,6 +4847,82 @@ open Verso.Genre.Manual
   Artin's conjecture that these L-functions, for nontrivial irreducible representations, are
   ```
 
+* [`lfunction.history.hecke_characters`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___hecke_characters_FLQQ_--statement) — Hecke L-functions. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AY (AY2\_arithequiv review), in passing. Pure typos: "charaters", the German titles ("Zetafunktionnen", nouns not capitalised), and the eszett of "Grössencharaktere" written as a Greek beta.
+
+  Old:
+
+  ```
+  Dirichlet charaters
+  ```
+
+  New:
+
+  ```
+  Dirichlet characters
+  ```
+
+  Old:
+
+  ```
+  Zetafunktionnen
+  ```
+
+  New:
+
+  ```
+  Zetafunktionen
+  ```
+
+  Old:
+
+  ```
+  neue anwendung der
+  ```
+
+  New:
+
+  ```
+  neue Anwendung der
+  ```
+
+  Old:
+
+  ```
+  auf die arithmetik der
+  ```
+
+  New:
+
+  ```
+  auf die Arithmetik der
+  ```
+
+  Old:
+
+  ```
+  Hecke's Gr&ouml;&beta;encharaktere
+  ```
+
+  New:
+
+  ```
+  Hecke's Gr&ouml;&szlig;encharaktere
+  ```
+
+  Old:
+
+  ```
+  term "Gr&ouml;&beta;encharaktere"
+  ```
+
+  New:
+
+  ```
+  term "Gr&ouml;&szlig;encharaktere"
+  ```
+
 * [`lfunction.history.hecke_operators`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___hecke_operators_FLQQ_--statement) — Hecke operators, history. Kind: Errors in the text. Category: Error or typo.
 
   'eigenvalues' is a slip for 'eigenforms', and without 'normalized' the coefficients are not multiplicative: for 2Δ, a\_2 a\_3 = −24192 but a\_6 = −12096. The corrected statement is proved for cuspidal eigenforms (round AI).
@@ -4933,6 +5027,8 @@ open Verso.Genre.Manual
   When $N$ is a perfect power $m^n$ with $n > 1$ maximal we write $N$ as $m$e$n$ (otherwise $N$ is written in decimal)
   ```
 
+# L-functions (16–30 of 31)
+
 * [`lfunction.normalization`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___normalization_FLQQ_--statement) — Normalization of an L-function. Kind: Errors in the text. Category: Error found while formalising.
 
   s = (w + 1)/2 is the central point; the central value is the value of L there.
@@ -4960,8 +5056,6 @@ open Verso.Genre.Manual
   ```
   This moves the central point to $s=1/2$
   ```
-
-# L-functions (16–30 of 30)
 
 * [`lfunction.primitive`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___primitive_FLQQ_--statement) — Primitive L-function. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -5258,6 +5352,8 @@ open Verso.Genre.Manual
 * [`af.multiplicative`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___multiplicative_FLQQ_--statement) — Multiplicative arithmetic function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
+
+# L-functions (31–31 of 31)
 
 * [`specialfunction.gamma`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_specialfunction___gamma_FLQQ_--statement) — Euler gamma function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 

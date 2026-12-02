@@ -71,10 +71,12 @@ Tau Ceti Review: [`IsAlgClosure`](https://taucetiproject.org/review/#/d/IsAlgClo
 Depends on: {uses "nf"}[]
 :::
 
-:::definition "nf.arithmetically_equivalent"
+:::definition "nf.arithmetically_equivalent" (lean := "NumberField.dedekindZeta, NumberField.HasArithmeticallyEquivalentSibling, NumberField.finrank_eq_of_dedekindZeta_eq, NumberField.nrRealPlaces_eq_of_dedekindZeta_eq, NumberField.nrComplexPlaces_eq_of_dedekindZeta_eq, NumberField.discr_eq_of_dedekindZeta_eq, NumberField.nonempty_mulEquiv_of_dedekindZeta_eq, NumberField.hasArithmeticallyEquivalentSibling_iff_of_mulEquiv")
 *Arithmetically equivalent fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.arithmetically_equivalent))
 
 Two {bpref "nf"}[number fields] are *arithmetically equivalent* if they have the same Dedekind $`\zeta`-functions. Arithmetically equivalent fields share many invariants, such as their {bpref "nf.degree"}[degrees], {bpref "nf.signature"}[signatures], {bpref "nf.discriminant"}[discriminants], and {bpref "nf.galois_group"}[Galois groups].  For a given field, the existence of an arithmetically equivalent {bpref "nf.sibling"}[sibling] depends only on the Galois group.
+
+Tau Ceti Review: [`NumberField.dedekindZeta`](https://taucetiproject.org/review/#/d/NumberField.dedekindZeta).
 
 Depends on: {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.discriminant"}[] {uses "nf.galois_group"}[] {uses "nf.sibling"}[] {uses "nf.signature"}[]
 :::

@@ -145,6 +145,7 @@ import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.AbelianInvariants
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.PrimaryDecomposition
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.ProdZPowers
 import LeanBridge.ForMathlib.GroupTheory.FittingSubgroup
+import LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex
 import LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups
 import LeanBridge.ForMathlib.GroupTheory.GroupExtension.Complement
 import LeanBridge.ForMathlib.GroupTheory.Hyperelementary
@@ -621,6 +622,7 @@ import LeanBridge.ForMathlib.NumberTheory.MulChar.Order
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductor
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerWeber
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount
+import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation

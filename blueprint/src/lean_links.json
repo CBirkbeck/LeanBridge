@@ -2378,6 +2378,16 @@
   "group.galois.absolute": {
     "Field.absoluteGaloisGroup": "Mathlib.FieldTheory.AbsoluteGaloisGroup"
   },
+  "group.gassmann_equivalence": {
+    "Subgroup.IsGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass",
+    "Subgroup.gassmannClassLinearOrder": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "Subgroup.isGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "Subgroup.IsRepGassmannEquivalent": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "Subgroup.isRepGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map_mk'": "LeanBridge.ForMathlib.GroupTheory.GassmannFiniteIndex",
+    "NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis"
+  },
   "group.general_linear": {
     "Matrix.GeneralLinearGroup": "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
     "GaloisField": "Mathlib.FieldTheory.Finite.GaloisField",
@@ -5041,6 +5051,16 @@
     "IsAlgClosure.equiv": "Mathlib.FieldTheory.IsAlgClosed.Basic",
     "nontrivial_algEquiv_of_not_isSepClosed": "LeanBridge.ForMathlib.FieldTheory.IsAlgClosureMinimal",
     "NumberField.ringEquivAlgebraicClosure": "LeanBridge.ForMathlib.FieldTheory.IsAlgClosureMinimal"
+  },
+  "nf.arithmetically_equivalent": {
+    "NumberField.dedekindZeta": "Mathlib.NumberTheory.NumberField.DedekindZeta",
+    "NumberField.HasArithmeticallyEquivalentSibling": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.finrank_eq_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.nrRealPlaces_eq_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.nrComplexPlaces_eq_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.discr_eq_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.nonempty_mulEquiv_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
+    "NumberField.hasArithmeticallyEquivalentSibling_iff_of_mulEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants"
   },
   "nf.class_number_formula": {
     "NumberField.ClassNumberFormula": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation",

@@ -706,7 +706,7 @@ Tau Ceti Review: [`Field.absoluteGaloisGroup`](https://taucetiproject.org/review
 Depends on: {uses "ring.field"}[]
 :::
 
-:::definition "group.gassmann_equivalence"
+:::definition "group.gassmann_equivalence" (lean := "Subgroup.IsGassmannEquivalent, Subgroup.gassmannClassLinearOrder, Subgroup.isGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.IsRepGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map_mk', NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent")
 *Gassmann equivalence.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.gassmann_equivalence))
 
 Two {bpref "group.subgroup"}[subgroups] $`H_1` and $`H_2` of a finite {bpref "group"}[group] $`G` are *Gassmann equivalent* if, for every {bpref "group.conjugacy_class"}[conjugacy class] $`C` of $`G`, the sets $`C \cap H_1` and $`C \cap H_2` have the same size.  An ordering of the conjugacy classes of $`G` then induces an ordering of the Gassmann equivalence classes of subgroups of $`G`, just by lexicographically ordering the vectors of intersection counts.
