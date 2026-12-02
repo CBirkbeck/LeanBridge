@@ -22,6 +22,7 @@ equal; this is `⟨T_p F, G⟩ = ⟨F, T_p G⟩`.
 
 ## Main definitions
 
+* `UpperHalfPlane.IsRightCosetTransversal`: systems of representatives of right cosets.
 * `UpperHalfPlane.heckeCosetRep`: the right coset representatives of `Γ₀(Np)` in `Γ₀(N)`.
 * `UpperHalfPlane.heckeTwistInfty`: the matrix `!![p m, n; N, 1]` of `Γ₀(N)`.
 
@@ -48,6 +49,7 @@ open scoped MatrixGroups Pointwise ComplexConjugate
 namespace UpperHalfPlane
 
 variable {N p : ℕ} {eigenvalue : ℂ} {F G : ℍ → ℂ} {γ : SL(2, ℤ)} {τ : ℍ} (x y : SL(2, ℤ))
+  {Γ' Γ : Subgroup SL(2, ℤ)} {ι : Type*} {r : ι → SL(2, ℤ)} {S : Set ℍ} {Φ : ℍ → ℂ}
 
 lemma smul_eq_of_mem_maassSpace_one (hF : F ∈ maassSpace N 1 eigenvalue) (hγ : γ ∈ Gamma0 N) :
     F (γ • τ) = F τ := by
@@ -58,6 +60,65 @@ lemma sl_mul_apply_one_zero : (x * y) 1 0 = x 1 0 * y 0 0 + x 1 1 * y 1 0 := by
 
 lemma sl_mul_apply_one_one : (x * y) 1 1 = x 1 0 * y 0 1 + x 1 1 * y 1 1 := by
   simp [Matrix.mul_apply]
+
+variable (Γ' Γ r) in
+/-- `r` is a **system of representatives of the right cosets** `Γ' r_i` of `Γ'` in `Γ`: every `r_i`
+lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is
+asked for. -/
+def IsRightCosetTransversal : Prop :=
+  (∀ i, r i ∈ Γ) ∧ ∀ γ ∈ Γ, ∃! i, r i * γ⁻¹ ∈ Γ'
+
+lemma mk_mem_map_iff_of_center_le (hc : Subgroup.center SL(2, ℤ) ≤ Γ') (g : SL(2, ℤ)) :
+    (g : PSL(2, ℤ)) ∈ Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ↔ g ∈ Γ' :=
+  SetLike.ext_iff.mp (Subgroup.comap_map_eq_self ((QuotientGroup.ker_mk' _).trans_le hc)) g
+
+lemma IsRightCosetTransversal.isFundamentalDomain_iUnion_smul [Countable ι]
+    (hr : IsRightCosetTransversal Γ' Γ r) (hc : Subgroup.center SL(2, ℤ) ≤ Γ') (hΓ : Γ' ≤ Γ)
+    (hS : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S volume) :
+    IsFundamentalDomain (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) (⋃ i, r i • S)
+      volume := by
+  let r' : ι → Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
+    fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (hr.1 i)⟩
+  have h : IsFundamentalDomain (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ⊓
+      Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) : Subgroup PSL(2, ℤ)) (⋃ i, r' i • S)
+      volume :=
+    (hS.iUnion_smul_of_transversal (fun i ↦ hS.nullMeasurableSet.smul (r' i : PSL(2, ℤ)))
+      ⟨fun i j hij ↦ ?_, fun q ↦ ?_⟩).of_subgroupOf
+  · rwa [inf_of_le_left (Subgroup.map_mono hΓ)] at h
+  · rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at hij
+    simp only [inv_inv] at hij
+    exact (hr.2 _ (hr.1 j)).unique ((mk_mem_map_iff_of_center_le hc _).mp hij) (by simp)
+  · induction q using QuotientGroup.induction_on with
+    | H g =>
+      rcases g with ⟨_, γ, hγ, rfl⟩
+      rcases (hr.2 γ⁻¹ (inv_mem hγ)).exists with ⟨i, hi⟩
+      refine ⟨i, QuotientGroup.eq.mpr ?_⟩
+      rw [Subgroup.mem_subgroupOf]
+      simp only [inv_inv]
+      exact Subgroup.mem_map_of_mem _ (by simpa using hi)
+
+lemma IsRightCosetTransversal.setIntegral_iUnion_smul [Fintype ι]
+    (hr : IsRightCosetTransversal Γ' Γ r) (hc : Subgroup.center SL(2, ℤ) ≤ Γ')
+    (hS : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S volume)
+    (hΦ : ∀ i, IntegrableOn Φ (r i • S)) :
+    ∫ u in ⋃ i, r i • S, Φ u = ∑ i, ∫ w in S, Φ (r i • w) := by
+  have hdisj : Pairwise fun i j ↦ AEDisjoint volume (r i • S) (r j • S) := by
+    intro i j hij
+    let r' : ι → Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
+      fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (hr.1 i)⟩
+    have hne : r' i ≠ r' j := fun he ↦ hij <| by
+      have h : r i / r j ∈ Subgroup.center SL(2, ℤ) :=
+        QuotientGroup.eq_iff_div_mem.mp (congrArg Subtype.val he)
+      rw [div_eq_mul_inv] at h
+      exact (hr.2 _ (hr.1 j)).unique (hc h) (by simp)
+    have h : AEDisjoint volume (r' i • S) (r' j • S) := hS.aedisjoint hne
+    exact h
+  rw [integral_iUnion_ae (fun i ↦ hS.nullMeasurableSet.smul _) hdisj
+    (integrableOn_finite_iUnion.mpr hΦ), tsum_fintype]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [← Set.image_smul]
+  exact (measurePreserving_smul (r i) volume).setIntegral_image_emb
+    (measurableEmbedding_const_smul _) _ _
 
 section CosetRep
 
@@ -160,34 +221,28 @@ lemma exists_heckeCosetRep_mul_mem (hp : p.Prime) (hγ : γ ∈ Gamma0 N) :
     field_simp
     ring1
 
+variable [hp : Fact p.Prime] in
+lemma isRightCosetTransversal_heckeCosetRep :
+    IsRightCosetTransversal (Gamma0 (N * p)) (Gamma0 N) (heckeCosetRep hpN) := by
+  refine ⟨heckeCosetRep_mem hpN, fun γ hγ ↦ ?_⟩
+  rcases exists_heckeCosetRep_mul_mem hpN hp.out (inv_mem hγ) with ⟨i, hi⟩
+  refine ⟨i, hi, fun j hj ↦ heckeCosetRep_injective hpN hp.out ?_⟩
+  have h : heckeCosetRep hpN j * (heckeCosetRep hpN i)⁻¹ =
+      heckeCosetRep hpN j * γ⁻¹ * (heckeCosetRep hpN i * γ⁻¹)⁻¹ := by
+    group
+  rw [h]
+  exact mul_mem hj (inv_mem hi)
+
 /-- **The translates of a fundamental domain of `Γ₀(N)` by the coset representatives tile a
 fundamental domain of `Γ₀(Np)`**, for the actions of the images in `PSL(2, ℤ)`. -/
-lemma isFundamentalDomain_iUnion_heckeCosetRep_smul (hp : p.Prime) {S : Set ℍ}
+lemma isFundamentalDomain_iUnion_heckeCosetRep_smul (hp : p.Prime)
     (hS : IsFundamentalDomain ((Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S
       volume) :
     IsFundamentalDomain ((Gamma0 (N * p)).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))))
-      (⋃ i, heckeCosetRep hpN i • S) volume := by
-  let r : Option (Fin p) → (Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
-    fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (heckeCosetRep_mem hpN i)⟩
-  have h : IsFundamentalDomain ((Gamma0 (N * p)).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))
-      ⊓ (Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) : Subgroup PSL(2, ℤ))
-      (⋃ i, r i • S) volume := (hS.iUnion_smul_of_transversal (r := r) (H :=
-    ((Gamma0 (N * p)).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))).subgroupOf
-      ((Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))))
-    (fun i ↦ hS.nullMeasurableSet.smul (r i : PSL(2, ℤ)))
-    ⟨fun i j hij ↦ ?_, fun q ↦ ?_⟩).of_subgroupOf
-  · rwa [inf_of_le_left (Subgroup.map_mono (Gamma0_le_Gamma0_of_dvd (dvd_mul_right N p)))] at h
-  · rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at hij
-    simp only [inv_inv] at hij
-    exact heckeCosetRep_injective hpN hp <| (CongruenceSubgroup.mem_Gamma0Projective_mk _ _).mp hij
-  · induction q using QuotientGroup.induction_on with
-    | H g =>
-      rcases g with ⟨_, γ, hγ, rfl⟩
-      rcases exists_heckeCosetRep_mul_mem hpN hp hγ with ⟨i, hi⟩
-      refine ⟨i, QuotientGroup.eq.mpr ?_⟩
-      rw [Subgroup.mem_subgroupOf]
-      simp only [inv_inv]
-      exact Subgroup.mem_map_of_mem _ hi
+      (⋃ i, heckeCosetRep hpN i • S) volume :=
+  have : Fact p.Prime := ⟨hp⟩
+  (isRightCosetTransversal_heckeCosetRep hpN).isFundamentalDomain_iUnion_smul
+    (CongruenceSubgroup.center_le_Gamma0 _) (Gamma0_le_Gamma0_of_dvd (dvd_mul_right N p)) hS
 
 lemma coe_scaleRep_inv_smul (hp : 0 < p) :
     ↑(((GL2.scaleRep p).map (Rat.castHom ℝ))⁻¹ • τ) = (τ : ℂ) / p := by
@@ -347,21 +402,7 @@ lemma setIntegral_maassHeckeOperator_mul_conj (hp : p.Prime) (hF : F ∈ maassSp
     ∫ z in gammaZeroDomain N, maassHeckeOperator p (F ∘ ofComplex) z * conj (G z) =
       ((√p)⁻¹ : ℝ) * ∫ w in ⋃ i, heckeCosetRep hpN i • gammaZeroDomain N,
         F ((GL2.scaleRep p).map (Rat.castHom ℝ) • w) * conj (G w) := by
-  have hS : IsFundamentalDomain ((Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))))
-      (gammaZeroDomain N) volume :=
-    isFundamentalDomain_gammaZeroDomain N
-  have hpiece (i : Option (Fin p)) : ∫ z in gammaZeroDomain N,
-      F ((GL2.scaleRep p).map (Rat.castHom ℝ) • (heckeCosetRep hpN i • z)) * conj (G z) =
-      ∫ w in heckeCosetRep hpN i • gammaZeroDomain N,
-        F ((GL2.scaleRep p).map (Rat.castHom ℝ) • w) * conj (G w) := by
-    have h : ∫ w in (heckeCosetRep hpN i • ·) '' gammaZeroDomain N,
-        F ((GL2.scaleRep p).map (Rat.castHom ℝ) • w) * conj (G w) =
-        ∫ z in gammaZeroDomain N, F ((GL2.scaleRep p).map (Rat.castHom ℝ) •
-          (heckeCosetRep hpN i • z)) * conj (G (heckeCosetRep hpN i • z)) :=
-      (measurePreserving_smul _ volume).setIntegral_image_emb (measurableEmbedding_const_smul _) _ _
-    rw [Set.image_smul] at h
-    rw [h]
-    simp only [smul_eq_of_mem_maassSpace_one hG (heckeCosetRep_mem hpN i)]
+  have : Fact p.Prime := ⟨hp⟩
   have hint (i : Option (Fin p)) : IntegrableOn (fun z ↦
       F ((GL2.scaleRep p).map (Rat.castHom ℝ) • (heckeCosetRep hpN i • z)) * conj (G z))
       (gammaZeroDomain N) := by
@@ -375,25 +416,12 @@ lemma setIntegral_maassHeckeOperator_mul_conj (hp : p.Prime) (hF : F ∈ maassSp
         (measurableEmbedding_const_smul _)).mp h0
     simpa only [Function.comp_def, smul_eq_of_mem_maassSpace_one hG (heckeCosetRep_mem hpN i)]
       using h
-  have hdisj : Pairwise fun i j ↦ AEDisjoint volume (heckeCosetRep hpN i • gammaZeroDomain N)
-      (heckeCosetRep hpN j • gammaZeroDomain N) := by
-    intro i j hij
-    let r : Option (Fin p) → (Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
-      fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (heckeCosetRep_mem hpN i)⟩
-    have hne : r i ≠ r j := fun he ↦ hij <| by
-      have hc : heckeCosetRep hpN i / heckeCosetRep hpN j ∈ Subgroup.center SL(2, ℤ) :=
-        QuotientGroup.eq_iff_div_mem.mp (congrArg Subtype.val he)
-      rw [div_eq_mul_inv] at hc
-      exact heckeCosetRep_injective hpN hp (CongruenceSubgroup.center_le_Gamma0 _ hc)
-    have h : AEDisjoint volume (r i • gammaZeroDomain N) (r j • gammaZeroDomain N) :=
-      hS.aedisjoint hne
-    exact h
   simp_rw [maassHeckeOperator_eq_sum_heckeCosetRep hpN hp hF, mul_assoc, Finset.sum_mul]
   rw [integral_const_mul, integral_finsetSum _ fun i _ ↦ hint i,
-    integral_iUnion_ae (fun i ↦ hS.nullMeasurableSet.smul _) hdisj
-      (integrableOn_finite_iUnion.mpr fun i ↦ integrableOn_smul_gammaZeroDomain hF hG _),
-    tsum_fintype]
-  exact congrArg _ (Finset.sum_congr rfl fun i _ ↦ hpiece i)
+    (isRightCosetTransversal_heckeCosetRep hpN).setIntegral_iUnion_smul
+      (CongruenceSubgroup.center_le_Gamma0 _) (isFundamentalDomain_gammaZeroDomain N) fun _ ↦
+        integrableOn_smul_gammaZeroDomain hF hG _]
+  simp only [smul_eq_of_mem_maassSpace_one hG (heckeCosetRep_mem hpN _)]
 
 /-- **The symmetry behind the self-adjointness of `T_p`**: for `F`, `G` in `M(N, 1, λ)` and a
 prime `p ∤ N`, `∫_{D'} F(αw) conj(G(w)) dμ = ∫_{D'} F(w) conj(G(αw)) dμ` on the fundamental domain

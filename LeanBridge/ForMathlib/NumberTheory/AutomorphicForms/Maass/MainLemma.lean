@@ -168,10 +168,7 @@ lemma maassOldPart_le_maassOldSpace [NeZero N] (hS : ∀ p ∈ S, p.Prime ∧ p 
   rcases hS p hp with ⟨hpp, hpN⟩
   have hdvd : p * (N / p) ∣ N := dvd_of_eq (Nat.mul_div_cancel' hpN)
   have hne : N / p ≠ N := (Nat.div_lt_self (Nat.pos_of_ne_zero (NeZero.ne N)) hpp.one_lt).ne
-  have h : maassLevelRaise p G ∈ maassOldSpace N ((1 : DirichletCharacter ℂ (N / p)).changeLevel
-      (dvd_of_mul_left_dvd hdvd)) eigenvalue :=
-    maassLevelRaise_mem_maassOldSpace hG hdvd hne
-  rwa [DirichletCharacter.changeLevel_one] at h
+  simpa using maassLevelRaise_mem_maassOldSpace hG hdvd hne
 
 /-- **The Main Lemma of Atkin and Lehner for Maass forms** (the analogue of Atkin and Lehner, *Hecke
 operators on `Γ₀(m)`*, Theorem 1; Miyake, *Modular forms*, 4.6.8): for `F` in `M(N, 1, λ)`,

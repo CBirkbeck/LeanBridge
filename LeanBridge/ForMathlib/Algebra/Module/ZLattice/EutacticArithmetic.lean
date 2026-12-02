@@ -29,9 +29,6 @@ equal.
 
 ## Main results
 
-* `LinearMap.inner_map_map_eq_of_forall_inner_self_eq`: an injective linear map carrying a finite
-  family satisfying `⟪v, v⟫ = ∑ₓ cₓ ⟪v, x⟫²` to one satisfying the same identity, and multiplying
-  the norms of its vectors by `k`, is a similitude of ratio `k`.
 * `ZLattice.IsEutactic.discreteTopology` and `ZLattice.IsEutactic.isZLattice`: a eutactic
   `ℤ`-submodule is a lattice of full rank.
 * `ZLattice.IsEutactic.relIndex_span_minimalVectors_ne_zero` (LMFDB `lattice.eutactic`): a eutactic
@@ -60,85 +57,6 @@ open LinearMap (BilinForm)
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ F] {L : Submodule ℤ E} {M : Submodule ℤ F}
-
-namespace LinearMap
-
-/-- **A linear map carrying one eutactic configuration to another and scaling its vectors by `k` is
-a similitude of ratio `k`**: if `s` is a finite subset of `E` and `g : E → F` an injective linear
-map with `⟪v, v⟫ = ∑ₓ cₓ ⟪v, x⟫²` for `v ∈ E`, `⟪w, w⟫ = ∑ₓ dₓ ⟪w, g x⟫²` for `w ∈ F` (sums over
-`x ∈ s`) and `‖g x‖ = k ‖x‖` for `x ∈ s`, then `⟪g v, g w⟫ = k² ⟪v, w⟫`. The coefficients need not
-be positive. -/
-lemma inner_map_map_eq_of_forall_inner_self_eq [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-    {g : E →ₗ[ℝ] F} (hg : Function.Injective g) {s : Finset E} {c d : E → ℝ} {k : ℝ}
-    (hc : ∀ v, ⟪v, v⟫_ℝ = ∑ x ∈ s, c x * ⟪v, x⟫_ℝ ^ 2)
-    (hd : ∀ w, ⟪w, w⟫_ℝ = ∑ x ∈ s, d x * ⟪w, g x⟫_ℝ ^ 2) (hs : ∀ x ∈ s, ‖g x‖ = k * ‖x‖) (v w : E) :
-    ⟪g v, g w⟫_ℝ = k ^ 2 * ⟪v, w⟫_ℝ := by
-  have hP : (adjoint g ∘ₗ g).IsSymmetric := isSymmetric_adjoint_comp_self g
-  let e : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E := hP.eigenvectorBasis rfl
-  let μ : Fin (finrank ℝ E) → ℝ := hP.eigenvalues rfl
-  have hPe (i : Fin (finrank ℝ E)) : adjoint g (g (e i)) = μ i • e i :=
-    hP.apply_eigenvectorBasis rfl i
-  have hge (u : E) (i : Fin (finrank ℝ E)) : ⟪g u, g (e i)⟫_ℝ = μ i * ⟪e i, u⟫_ℝ := by
-    rw [← adjoint_inner_right, hPe, real_inner_smul_right, real_inner_comm]
-  have hee (i : Fin (finrank ℝ E)) : ⟪e i, e i⟫_ℝ = 1 := by
-    rw [real_inner_self_eq_norm_sq, e.orthonormal.1 i, one_pow]
-  have hgee (i : Fin (finrank ℝ E)) : ⟪g (e i), g (e i)⟫_ℝ = μ i := by
-    rw [hge, hee, mul_one]
-  have hμ (i : Fin (finrank ℝ E)) : 0 < μ i :=
-    hgee i ▸ real_inner_self_pos.mpr ((map_ne_zero_iff g hg).mpr (e.orthonormal.ne_zero i))
-  have hspec (u u' : E) : ⟪g u, g u'⟫_ℝ = ∑ i, μ i * (⟪e i, u⟫_ℝ * ⟪e i, u'⟫_ℝ) := by
-    rw [← adjoint_inner_right, ← e.sum_inner_mul_inner u]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [adjoint_inner_right, real_inner_comm (g u'), hge, real_inner_comm (e i) u]
-    ring1
-  have hgnorm (u : E) : ‖g u‖ ^ 2 = ∑ i, μ i * ⟪e i, u⟫_ℝ ^ 2 := by
-    rw [← real_inner_self_eq_norm_sq, hspec]
-    exact Finset.sum_congr rfl fun i _ ↦ by rw [sq]
-  have hcol (f : E → ℝ) :
-      ∑ i, μ i * ∑ x ∈ s, f x * ⟪e i, x⟫_ℝ ^ 2 = k ^ 2 * ∑ i, ∑ x ∈ s, f x * ⟪e i, x⟫_ℝ ^ 2 := by
-    have hl : ∑ i, μ i * ∑ x ∈ s, f x * ⟪e i, x⟫_ℝ ^ 2 = ∑ x ∈ s, f x * ‖g x‖ ^ 2 := by
-      simp only [hgnorm, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun i _ ↦ by ring1
-    have hr : ∑ i, ∑ x ∈ s, f x * ⟪e i, x⟫_ℝ ^ 2 = ∑ x ∈ s, f x * ‖x‖ ^ 2 := by
-      simp only [← e.sum_sq_inner_right, Finset.mul_sum]
-      rw [Finset.sum_comm]
-    rw [hl, hr, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun x hx ↦ ?_
-    rw [hs x hx]
-    ring1
-  have hc1 (i : Fin (finrank ℝ E)) : ∑ x ∈ s, c x * ⟪e i, x⟫_ℝ ^ 2 = 1 :=
-    (hc (e i)).symm.trans (hee i)
-  have hd1 (i : Fin (finrank ℝ E)) : ∑ x ∈ s, d x * ⟪e i, x⟫_ℝ ^ 2 = (μ i)⁻¹ := by
-    have h : μ i = μ i ^ 2 * ∑ x ∈ s, d x * ⟪e i, x⟫_ℝ ^ 2 := by
-      refine (hgee i).symm.trans ((hd (g (e i))).trans ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun x _ ↦ ?_
-      rw [real_inner_comm (g x), hge]
-      ring1
-    exact eq_inv_of_mul_eq_one_left (mul_left_cancel₀ (hμ i).ne' (by linear_combination -h))
-  have hA : ∑ i, μ i = k ^ 2 * ∑ _i : Fin (finrank ℝ E), (1 : ℝ) := by
-    simpa only [hc1, mul_one] using hcol c
-  have hB : ∑ _i : Fin (finrank ℝ E), (1 : ℝ) = k ^ 2 * ∑ i, (μ i)⁻¹ := by
-    simpa only [hd1, mul_inv_cancel₀ (hμ _).ne'] using hcol d
-  have hsum : ∑ i, (μ i - k ^ 2) ^ 2 / μ i = 0 := by
-    have hterm (i : Fin (finrank ℝ E)) :
-        (μ i - k ^ 2) ^ 2 / μ i = μ i - 2 * k ^ 2 * 1 + k ^ 2 * (k ^ 2 * (μ i)⁻¹) := by
-      have hμ0 : μ i ≠ 0 := (hμ i).ne'
-      field_simp
-      ring1
-    rw [Finset.sum_congr rfl fun i _ ↦ hterm i, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, hA, ← hB]
-    ring1
-  have hμk (i : Fin (finrank ℝ E)) : μ i = k ^ 2 := by
-    have h : (μ i - k ^ 2) ^ 2 / μ i = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun j _ ↦
-      div_nonneg (sq_nonneg (μ j - k ^ 2)) (hμ j).le).mp hsum i (Finset.mem_univ i)
-    rw [div_eq_zero_iff, sq_eq_zero_iff, sub_eq_zero] at h
-    exact h.resolve_right (hμ i).ne'
-  rw [hspec, ← e.sum_inner_mul_inner v w, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i _ ↦ by rw [hμk, real_inner_comm (e i) v]
-
-end LinearMap
 
 namespace ZLattice
 

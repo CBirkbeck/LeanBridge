@@ -230,6 +230,31 @@ lemma summable_norm_mul_exp_of_hasSum (hw : 0 < w)
     rw [Real.norm_of_nonneg (by positivity), ← Real.exp_nat_mul, h2, h3, ← mul_assoc]
     exact mul_le_of_le_one_left (Real.exp_pos _).le hm.le
 
+lemma setIntegral_Ico_smul_petersson_exp_eq (hw : 0 < w)
+    (hF : ∀ z : ℍ, HasSum (fun m : ℕ ↦ a m * exp (2 * Real.pi * Complex.I * (m / w) * z)) (F z))
+    (hy : 0 < y) : ∫ x in Ico 0 (w : ℝ), ((y ^ 2)⁻¹ : ℝ) •
+      petersson k (fun z : ℍ ↦ exp (2 * Real.pi * Complex.I * (n / w) * z)) F
+        (ofComplex (x + y * Complex.I)) = (((y ^ 2)⁻¹ : ℝ) : ℂ) * (y : ℂ) ^ k *
+          (w * Real.exp (-(2 * Real.pi * ((n + n : ℕ) / w) * y)) * a n) := by
+  have hc (x : ℝ) : ((ofComplex (x + y * Complex.I) : ℍ) : ℂ) = x + y * Complex.I := by
+    rw [ofComplex_apply_of_im_pos (by simpa using hy)]
+  have hi (x : ℝ) : (ofComplex (x + y * Complex.I)).im = y := by
+    rw [← UpperHalfPlane.coe_im, hc]
+    simp
+  have hpt : ∀ x ∈ Ico 0 (w : ℝ), ((y ^ 2)⁻¹ : ℝ) •
+      petersson k (fun z : ℍ ↦ exp (2 * Real.pi * Complex.I * (n / w) * z)) F
+        (ofComplex (x + y * Complex.I)) = (((y ^ 2)⁻¹ : ℝ) : ℂ) * (y : ℂ) ^ k *
+          (conj (exp (2 * Real.pi * Complex.I * (n / w) * (x + y * Complex.I))) *
+            F (ofComplex (x + y * Complex.I))) := by
+    intro x _
+    simp only [petersson, hc, hi, Complex.real_smul]
+    ring1
+  rw [setIntegral_congr_fun measurableSet_Ico hpt, integral_const_mul, integral_Ico_eq_integral_Ioc,
+    ← intervalIntegral.integral_of_le (Nat.cast_nonneg w), integral_conj_exp_mul_eq w n a y hw
+      (fun c ↦ F (ofComplex c))
+      (fun x ↦ by simpa only [hc] using hF (ofComplex (x + y * Complex.I)))
+      (summable_norm_mul_exp_of_hasSum w a y hw hF hy)]
+
 /-- **The Petersson integral against `e^{2πi n z / w}` over a vertical strip** (LMFDB
 `specialfunction.poincare`): if `F(z) = Σ_{m ≥ 0} a_m e^{2πi m z / w}` on `ℍ` (the expansion then
 converges absolutely), `n ≥ 1`, `k ≥ 2`, and the integrand is integrable, then
@@ -250,25 +275,8 @@ lemma setIntegral_petersson_exp_eq (hw : 0 < w) (hn : 0 < n) (hk : 2 ≤ k)
           ((y ^ ((k : ℝ) - 1 - 1) * Real.exp (-(4 * Real.pi * n / w * y)) : ℝ) : ℂ) *
             (w * a n) := by
     have hy0 : 0 < y := hy
-    have hc (x : ℝ) : ((ofComplex (x + y * Complex.I) : ℍ) : ℂ) = x + y * Complex.I := by
-      rw [ofComplex_apply_of_im_pos (by simpa using hy0)]
-    have hi (x : ℝ) : (ofComplex (x + y * Complex.I)).im = y := by
-      rw [← UpperHalfPlane.coe_im, hc]
-      simp
-    have hpt : ∀ x ∈ Ico 0 (w : ℝ), (((y, x).swap.2 ^ 2)⁻¹ : ℝ) •
-        petersson k (fun z : ℍ ↦ exp (2 * Real.pi * Complex.I * (n / w) * z)) F
-          (ofComplex ((y, x).swap.1 + (y, x).swap.2 * Complex.I)) =
-            ((((y ^ 2)⁻¹ : ℝ) : ℂ) * (y : ℂ) ^ k) *
-              (conj (exp (2 * Real.pi * Complex.I * (n / w) * (x + y * Complex.I))) *
-                F (ofComplex (x + y * Complex.I))) := by
-      intro x _
-      simp only [Prod.swap_prod_mk, petersson, hc, hi, Complex.real_smul]
-      ring1
-    rw [setIntegral_congr_fun measurableSet_Ico hpt, integral_const_mul,
-      integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le (Nat.cast_nonneg w),
-      integral_conj_exp_mul_eq w n a y hw (fun c ↦ F (ofComplex c))
-        (fun x ↦ by simpa only [hc] using hF (ofComplex (x + y * Complex.I)))
-        (summable_norm_mul_exp_of_hasSum w a y hw hF hy0)]
+    simp only [Prod.swap_prod_mk]
+    rw [setIntegral_Ico_smul_petersson_exp_eq w n a k y hw hF hy0]
     have h1 : y ^ ((k : ℝ) - 1 - 1) = y ^ (k - 2) := by
       rw [← Real.rpow_intCast]
       congr 1

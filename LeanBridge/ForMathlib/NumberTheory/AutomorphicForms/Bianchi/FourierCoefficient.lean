@@ -491,7 +491,7 @@ lemma norm_bianchiFourierCoeff_le (hPb : IsBounded P) {C : ℝ} {n : ℕ}
     rw [extend, dite_eq_left (zero_lt_one.trans_le hy)]
     exact hC _ hy
 
-private lemma hasDerivAt_setIntegral {f : ℂ × ℝ → V} (hf : ContDiffOn ℝ 1 f (univ ×ˢ Ioi 0))
+lemma hasDerivAt_setIntegral {f : ℂ × ℝ → V} (hf : ContDiffOn ℝ 1 f (univ ×ˢ Ioi 0))
     (hP : IsBounded P) (hy : 0 < y) :
     HasDerivAt (fun s : ℝ ↦ ∫ t in P, f (t, s)) (∫ t in P, fderiv ℝ f (t, y) (0, 1)) y := by
   have hU : IsOpen (univ ×ˢ Ioi (0 : ℝ) : Set (ℂ × ℝ)) :=

@@ -99,10 +99,6 @@ lemma finite_quotient_span_singleton (hϖ : ϖ ≠ 0) : Finite (GaussianInt ⧸ 
     rw [natCard_quotient_span_singleton]
     exact Int.natAbs_ne_zero.mpr (GaussianInt.norm_pos.mpr hϖ).ne'
 
-lemma norm_cexp_two_pi_I_mul (t : ℝ) : ‖cexp (2 * π * I * t)‖ = 1 := by
-  rw [norm_exp]
-  simp
-
 lemma cexp_two_pi_I_mul_re_intCast : cexp (2 * π * I * (k : ℂ).re) = 1 := by
   rw [← GaussianInt.intCast_re, Complex.exp_eq_one_iff]
   exact ⟨k.re, by push_cast; ring1⟩

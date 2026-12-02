@@ -34,6 +34,8 @@ classes as pairs of subsets of that finite set.
 * `ZLattice.coordBound`: the bound `K = (n + 1)ⁿ`.
 * `ZLattice.coordBox`: the finite set of the coordinate vectors with entries `a / K!`, `a ∈ ℤ`,
   of absolute value at most `K`.
+* `ZLattice.similaritySetoid`: similarity, as an equivalence relation on the lattices of `ℝⁿ`
+  with a given property.
 * `ZLattice.perfectSimilaritySetoid`: similarity, as an equivalence relation on the perfect
   lattices of `ℝⁿ`.
 
@@ -42,6 +44,9 @@ classes as pairs of subsets of that finite set.
 * `ZLattice.exists_nsmul_eq_sum_zsmul`: in a lattice with minimal norm at least `m`, a real linear
   combination `w ∈ L` of `k` vectors of `L` of norm at most `m` has a multiple `q w`,
   `1 ≤ q ≤ (k + 1)ᵏ`, that is an integral linear combination of them.
+* `ZLattice.finite_quotient_similaritySetoid`: the argument above, for every property of lattices
+  whose minimal vectors span `ℝⁿ` and which are determined up to similarity by those two sets of
+  coordinate vectors.
 * `ZLattice.IsPerfect.exists_basis_mem_minimalVectors`: a perfect lattice has a basis of `ℝⁿ`
   consisting of minimal vectors.
 * `ZLattice.finite_quotient_perfectSimilaritySetoid` (LMFDB `lattice.perfect`): Voronoi's
@@ -232,17 +237,58 @@ end Frame
 
 variable {ι : Type*} [Fintype ι] {L L' : Submodule ℤ (EuclideanSpace ℝ ι)}
 
+lemma exists_basis_mem_minimalVectors (h : Submodule.span ℝ (minimalVectors L) = ⊤) :
+    ∃ b : Basis ι ℝ (EuclideanSpace ℝ ι), ∀ i, b i ∈ minimalVectors L := by
+  rcases exists_linearIndependent ℝ (minimalVectors L) with ⟨T, hT, hspan, hli⟩
+  let b₀ : Basis T ℝ (EuclideanSpace ℝ ι) := Basis.mk hli (by rw [Subtype.range_coe, hspan, h])
+  refine ⟨b₀.reindex (b₀.indexEquiv (PiLp.basisFun 2 ℝ ι)), fun i ↦ ?_⟩
+  rw [Basis.reindex_apply, Basis.coe_mk]
+  exact hT (Subtype.coe_prop _)
+
+variable (ι) in
+/-- **Similarity of lattices with a property `P`**: the equivalence relation of similarity (LMFDB
+`lattice.similarity`, `LinearMap.BilinForm.IsSimilarLattice`) on the lattices of `ℝⁿ` with the
+property `P`. -/
+def similaritySetoid (P : Submodule ℤ (EuclideanSpace ℝ ι) → Prop) :
+    Setoid {L : Submodule ℤ (EuclideanSpace ℝ ι) // P L} where
+  r L M := BilinForm.IsSimilarLattice (innerₗ (EuclideanSpace ℝ ι)) L.1
+    (innerₗ (EuclideanSpace ℝ ι)) M.1
+  iseqv := ⟨fun L ↦ BilinForm.isSimilarLattice_refl _ L.1, fun h ↦ h.symm, fun h h' ↦ h.trans h'⟩
+
+/-- **Voronoi's finiteness argument**: for a property `P` of the lattices of `ℝⁿ` such that the
+minimal vectors of a lattice with `P` span `ℝⁿ`, and two lattices with `P` are similar as soon as,
+in some bases of `ℝⁿ` of minimal vectors, they have the same coordinate vectors in
+`ZLattice.coordBox` and their minimal vectors the same coordinate vectors, there are only finitely
+many similarity classes of lattices of `ℝⁿ` with `P`. -/
+lemma finite_quotient_similaritySetoid {P : Submodule ℤ (EuclideanSpace ℝ ι) → Prop}
+    (hP : ∀ L, P L → Submodule.span ℝ (minimalVectors L) = ⊤)
+    (hsim : ∀ {L L'}, P L → P L' → ∀ {b b' : Basis ι ℝ (EuclideanSpace ℝ ι)},
+      (∀ i, b i ∈ minimalVectors L) → (∀ i, b' i ∈ minimalVectors L') →
+      b.equivFun '' (L : Set (EuclideanSpace ℝ ι)) ∩ coordBox ι =
+        b'.equivFun '' (L' : Set (EuclideanSpace ℝ ι)) ∩ coordBox ι →
+      b.equivFun '' minimalVectors L = b'.equivFun '' minimalVectors L' →
+      BilinForm.IsSimilarLattice (innerₗ (EuclideanSpace ℝ ι)) L (innerₗ (EuclideanSpace ℝ ι)) L') :
+    Finite (Quotient (similaritySetoid ι P)) := by
+  choose b hb using fun L : {L : Submodule ℤ (EuclideanSpace ℝ ι) // P L} ↦
+    exists_basis_mem_minimalVectors (hP L.1 L.2)
+  let T : Set (Set (ι → ℝ) × Set (ι → ℝ)) := 𝒫 coordBox ι ×ˢ 𝒫 coordBox ι
+  have hT : Finite T := (finite_coordBox.powerset.prod finite_coordBox.powerset).to_subtype
+  refine Finite.of_injective (β := T) (fun q ↦ ⟨((b q.out).equivFun ''
+      (q.out.1 : Set (EuclideanSpace ℝ ι)) ∩ coordBox ι,
+      (b q.out).equivFun '' minimalVectors q.out.1), Set.inter_subset_right, ?_⟩)
+    fun q q' hqq' ↦ ?_
+  · rintro _ ⟨z, hz, rfl⟩
+    exact equivFun_mem_coordBox _ (hb _) hz.1 fun i ↦
+      abs_repr_le_coordBound _ (hb _) hz.1 hz.2.2.le i
+  · exact Quotient.out_equiv_out.mp <| hsim q.out.2 q'.out.2 (hb _) (hb _)
+      (congrArg (fun p ↦ p.1.1) hqq') (congrArg (fun p ↦ p.1.2) hqq')
+
 /-- **A perfect lattice has a basis of `ℝⁿ` consisting of minimal vectors**, its minimal vectors
 spanning `ℝⁿ`. -/
 lemma IsPerfect.exists_basis_mem_minimalVectors (h : IsPerfect L) :
     ∃ b : Basis ι ℝ (EuclideanSpace ℝ ι), ∀ i, b i ∈ minimalVectors L := by
   classical
-  rcases exists_linearIndependent ℝ (minimalVectors L) with ⟨T, hT, hspan, hli⟩
-  let b₀ : Basis T ℝ (EuclideanSpace ℝ ι) :=
-    Basis.mk hli (by rw [Subtype.range_coe, hspan, h.span_minimalVectors])
-  refine ⟨b₀.reindex (b₀.indexEquiv (PiLp.basisFun 2 ℝ ι)), fun i ↦ ?_⟩
-  rw [Basis.reindex_apply, Basis.coe_mk]
-  exact hT (Subtype.coe_prop _)
+  exact ZLattice.exists_basis_mem_minimalVectors h.span_minimalVectors
 
 lemma IsPerfect.isSimilarLattice_of_coord_eq (h : IsPerfect L)
     {b b' : Basis ι ℝ (EuclideanSpace ℝ ι)} (hb : ∀ i, b i ∈ minimalVectors L)
@@ -273,27 +319,15 @@ variable (ι) in
 `lattice.similarity`, `LinearMap.BilinForm.IsSimilarLattice`) on the perfect lattices of `ℝⁿ`
 (LMFDB `lattice.perfect`). Its classes are the similarity classes of perfect lattices of
 dimension `n`. -/
-def perfectSimilaritySetoid : Setoid {L : Submodule ℤ (EuclideanSpace ℝ ι) // IsPerfect L} where
-  r L M := BilinForm.IsSimilarLattice (innerₗ (EuclideanSpace ℝ ι)) L.1
-    (innerₗ (EuclideanSpace ℝ ι)) M.1
-  iseqv := ⟨fun L ↦ BilinForm.isSimilarLattice_refl _ L.1, fun h ↦ h.symm, fun h h' ↦ h.trans h'⟩
+def perfectSimilaritySetoid : Setoid {L : Submodule ℤ (EuclideanSpace ℝ ι) // IsPerfect L} :=
+  similaritySetoid ι IsPerfect
 
 /-- **Voronoi's finiteness theorem** (LMFDB `lattice.perfect`): there are only finitely many
 similarity classes of perfect lattices of `ℝⁿ`, for every `n`. -/
 lemma finite_quotient_perfectSimilaritySetoid : Finite (Quotient (perfectSimilaritySetoid ι)) := by
-  choose b hb using fun L : {L : Submodule ℤ (EuclideanSpace ℝ ι) // IsPerfect L} ↦
-    L.2.exists_basis_mem_minimalVectors
-  let T : Set (Set (ι → ℝ) × Set (ι → ℝ)) := 𝒫 coordBox ι ×ˢ 𝒫 coordBox ι
-  have hT : Finite T := (finite_coordBox.powerset.prod finite_coordBox.powerset).to_subtype
-  refine Finite.of_injective (β := T) (fun q ↦ ⟨((b q.out).equivFun ''
-      (q.out.1 : Set (EuclideanSpace ℝ ι)) ∩ coordBox ι,
-      (b q.out).equivFun '' minimalVectors q.out.1), Set.inter_subset_right, ?_⟩)
-    fun q q' hqq' ↦ ?_
-  · rintro _ ⟨z, hz, rfl⟩
-    exact equivFun_mem_coordBox _ (hb _) hz.1 fun i ↦
-      abs_repr_le_coordBound _ (hb _) hz.1 hz.2.2.le i
-  · exact Quotient.out_equiv_out.mp <| q.out.2.isSimilarLattice_of_coord_eq (hb _) (hb _)
-      (congrArg (fun p ↦ p.1.1) hqq') (congrArg (fun p ↦ p.1.2) hqq')
+  classical
+  exact finite_quotient_similaritySetoid (fun _ h ↦ h.span_minimalVectors) fun h _ ↦
+    h.isSimilarLattice_of_coord_eq
 
 /-- **Finitely many perfect lattices represent all perfect lattices up to similarity** (LMFDB
 `lattice.perfect`): there is a finite set of perfect lattices of `ℝⁿ` such that every perfect

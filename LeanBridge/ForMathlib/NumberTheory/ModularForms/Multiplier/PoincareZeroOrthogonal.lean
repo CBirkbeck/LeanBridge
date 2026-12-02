@@ -103,31 +103,15 @@ lemma setIntegral_petersson_one_eq_zero (hw : 0 < w)
       (F z)) (ha : a 0 = 0)
     (hint : IntegrableOn (petersson k (fun _ ↦ 1) F) {z : ℍ | z.re ∈ Ico 0 (w : ℝ)}) :
     ∫ z in {z : ℍ | z.re ∈ Ico 0 (w : ℝ)}, petersson k (fun _ ↦ 1) F z = 0 := by
+  have h1 : (fun _ : ℍ ↦ (1 : ℂ)) =
+      fun z : ℍ ↦ Complex.exp (2 * Real.pi * Complex.I * ((0 : ℕ) / w) * z) := by
+    simp
   rw [integrableOn_re_mem_Ico_iff, Measure.volume_eq_prod] at hint
   rw [setIntegral_re_mem_Ico, Measure.volume_eq_prod, ← setIntegral_prod_swap]
   refine (setIntegral_prod _ hint.swap).trans <|
     (setIntegral_congr_fun measurableSet_Ioi fun y hy ↦ ?_).trans (integral_zero _ _)
-  have hy0 : 0 < y := hy
-  have hc (x : ℝ) : ((ofComplex (x + y * Complex.I) : ℍ) : ℂ) = x + y * Complex.I := by
-    rw [ofComplex_apply_of_im_pos (by simpa using hy0)]
-  have hi (x : ℝ) : (ofComplex (x + y * Complex.I)).im = y := by
-    rw [← UpperHalfPlane.coe_im, hc]
-    simp
-  have hpt : ∀ x ∈ Ico 0 (w : ℝ),
-      ((y ^ 2)⁻¹ : ℝ) • petersson k (fun _ ↦ 1) F (ofComplex (x + y * Complex.I)) =
-        ((((y ^ 2)⁻¹ : ℝ) : ℂ) * (y : ℂ) ^ k) *
-          (conj (Complex.exp (2 * Real.pi * Complex.I * ((0 : ℕ) / w) * (x + y * Complex.I))) *
-            F (ofComplex (x + y * Complex.I))) := by
-    intro x _
-    simp only [petersson, hi, Complex.real_smul, Nat.cast_zero, zero_div, mul_zero, zero_mul,
-      Complex.exp_zero, map_one]
-    ring1
   simp only [Function.comp_apply, Prod.swap_prod_mk]
-  rw [setIntegral_congr_fun measurableSet_Ico hpt, integral_const_mul, integral_Ico_eq_integral_Ioc,
-    ← intervalIntegral.integral_of_le (Nat.cast_nonneg w), integral_conj_exp_mul_eq w 0 a y hw
-      (fun c ↦ F (ofComplex c))
-      (fun x ↦ by simpa only [hc] using hF (ofComplex (x + y * Complex.I)))
-      (summable_norm_mul_exp_of_hasSum w a y hw hF hy0), ha, mul_zero, mul_zero]
+  rw [h1, setIntegral_Ico_smul_petersson_exp_eq w 0 a k y hw hF hy, ha, mul_zero, mul_zero]
 
 end UpperHalfPlane
 

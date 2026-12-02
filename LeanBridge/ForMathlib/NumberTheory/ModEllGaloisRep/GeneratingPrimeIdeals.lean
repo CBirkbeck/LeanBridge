@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Frobenius
 import LeanBridge.ForMathlib.NumberTheory.NumberField.PrimeIdealOrder
-import Mathlib.RingTheory.DedekindDomain.Factorization
+import LeanBridge.ForMathlib.RingTheory.DedekindDomain.HeightOneSpectrumFinite
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 
@@ -143,8 +143,7 @@ lemma exists_isGoodPrimeIdeal_mem_primeFrobeniusImage (hℓ : ℓ ≠ 0) (σ : G
     (hs : s.Finite) :
     ∃ w ∉ s, IsGoodPrimeIdeal hρ w ∧ galoisFactor hρ σ ∈ primeFrobeniusImage hρ w := by
   have hℓs : {w : HeightOneSpectrum (𝓞 K) | (ℓ : 𝓞 K) ∈ w.asIdeal}.Finite :=
-    (Ideal.finite_factors (I := Ideal.span {(ℓ : 𝓞 K)}) (by simpa using hℓ)).subset
-      fun w hw ↦ Ideal.dvd_span_singleton.mpr hw
+    HeightOneSpectrum.finite_setOf_mem (by simpa using hℓ)
   rcases ((Chebotarev.infinite_frobeniusPrimeSet K _ (ConjClasses.mk σ)).sdiff
     (hs.union hℓs)).nonempty with ⟨w, ⟨hur, hw⟩, hws⟩
   refine ⟨w, fun h ↦ hws (Or.inl h), ⟨fun h ↦ hws (Or.inr h), hur⟩, ?_⟩

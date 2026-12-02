@@ -230,9 +230,8 @@ lemma comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff (hk : k ≠ 0) : (eise
     refine Submodule.comap_mono (Submodule.span_le.mpr ?_)
     rintro _ ⟨a, ha, rfl⟩
     exact mem_eisensteinFormSubmodule_iff.mpr (h a ha)
-  exact eq_of_le_of_inf_le_of_sup_le hle
-    ((isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace χ).inf_eq_bot.trans_le bot_le)
-    (le_top.trans_eq (isCompl_comap_eisensteinSpan χ hk).sup_eq_top.symm)
+  exact (isCompl_comap_eisensteinSpan χ hk).left_unique_of_le
+    (isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace χ) hle
 
 /-- The **projection of the Eisenstein subspace onto the Petersson complement**: the span
 `E_k(N, χ)` of the Eisenstein series (LMFDB `cmf.subspaces`) and the Petersson-orthogonal complement

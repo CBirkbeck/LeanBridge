@@ -70,47 +70,6 @@ lemma sum_range_cos_two_pi_mul (hp : p ≠ 0) (k : ℕ) (x : ℝ) :
   simp only [h1, h2]
   exact h
 
-lemma hasSum_sum_range_comp_div {e : ℝ → ℝ} (hp : p ≠ 0)
-    (he : ∀ (k : ℕ) (x : ℝ), ∑ j ∈ Finset.range p, (e (2 * π * k * ((x + j) / p)) : ℂ) =
-      (if p ∣ k then (p : ℂ) else 0) * e (2 * π * k * x / p))
-    (h : ∀ w : ℍ, HasSum (fun k : ℕ+ ↦ c k * √w.im * (Complex.I * r).besselK (2 * π * k * w.im) *
-      e (2 * π * k * w.re)) (f w)) : HasSum (fun m : ℕ+ ↦ √p * c (p.toPNat' * m) * √z.im *
-      (Complex.I * r).besselK (2 * π * m * z.im) * e (2 * π * m * z.re))
-      (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
-  have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hp)
-  have hinj : Function.Injective fun k : ℕ+ ↦ p.toPNat' * k := mul_right_injective _
-  have hpos (j : ℕ) : 0 < ((z + j) / p : ℂ).im := by
-    simpa using div_pos z.im_pos hp'
-  have hs : HasSum (fun k : ℕ+ ↦ (if p ∣ (k : ℕ) then (p : ℂ) else 0) * (c k * √(z.im / p) *
-      (Complex.I * r).besselK (2 * π * k * (z.im / p)) * e (2 * π * k * z.re / p)))
-      (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
-    convert hasSum_sum fun j (_ : j ∈ Finset.range p) ↦ h (mk _ (hpos j)) using 1
-    funext k
-    simp only [mk_im, mk_re, Complex.div_natCast_im, Complex.div_natCast_re, Complex.add_im,
-      Complex.add_re, Complex.natCast_im, Complex.natCast_re, coe_im, coe_re, add_zero]
-    rw [← Finset.mul_sum, he]
-    ring1
-  refine ((hinj.hasSum_iff fun m hm ↦ ?_).mpr hs).congr_fun fun m ↦ ?_
-  · rw [ite_dvd_eq_zero hp hm, zero_mul]
-  · have hpm : ((p.toPNat' * m : ℕ+) : ℕ) = p * m := by
-      rw [PNat.mul_coe, PNat.toPNat'_coe (Nat.pos_of_ne_zero hp)]
-    have hK : 2 * π * (p * m) * (z.im / p) = 2 * π * m * z.im := by
-      field_simp
-    have hE : 2 * π * (p * m) * z.re / p = 2 * π * m * z.re := by
-      field_simp
-    have hS : (√(z.im / p) : ℂ) * p = √p * √z.im := by
-      have hp2 : (√p : ℂ) * √p = p := by
-        exact_mod_cast Real.mul_self_sqrt hp'.le
-      have hp0 : (√p : ℂ) ≠ 0 := by
-        exact_mod_cast (Real.sqrt_pos.mpr hp').ne'
-      rw [Real.sqrt_div' _ hp'.le]
-      push_cast
-      field_simp
-      linear_combination -√z.im * hp2
-    simp only [Function.comp_apply, hpm, dvd_mul_right, ite_true, Nat.cast_mul, hK, hE]
-    linear_combination -(c (p.toPNat' * m) * (Complex.I * r).besselK (2 * π * m * z.im) *
-      e (2 * π * m * z.re)) * hS
-
 lemma maassUpOperator_apply :
     maassUpOperator p F z = ∑ j ∈ Finset.range p, (F ∘ ofComplex) ((z + j) / p) := by
   simp only [maassUpOperator, maassLevelLower, ModularGroup.coe_T_zpow_smul_eq, Int.cast_natCast,

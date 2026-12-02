@@ -1,5 +1,5 @@
+import LeanBridge.ForMathlib.Data.List.OfFn
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
-import Mathlib.Order.Fin.Tuple
 import TauCeti.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 
 /-!
@@ -20,7 +20,6 @@ Galois orbit of its nebentypus (LMFDB `character.dirichlet.galois_orbit_label`).
 
 ## Main results
 
-* `List.ofFn_lt_ofFn_iff`: tuples compare lexicographically as the lists of their entries.
 * `DirichletCharacter.galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt`: Tau Ceti's
   sort key and the trace vector order the characters of modulus `q` in the same way.
 * `DirichletCharacter.orbitIndex_eq_galoisOrbitIndex_add_one`: the orbit index is Tau Ceti's index
@@ -28,22 +27,6 @@ Galois orbit of its nebentypus (LMFDB `character.dirichlet.galois_orbit_label`).
 * `DirichletCharacter.galoisOrbitLabel_eq_letterCode_galoisOrbitIndex`: the label `q.a` of the
   Galois orbit of `χ` is written with the letter code of Tau Ceti's index.
 -/
-
-namespace List
-
-variable {α : Type*} [LinearOrder α]
-
-/-- **Tuples compare lexicographically as the lists of their entries.** -/
-lemma ofFn_lt_ofFn_iff : ∀ {n : ℕ} {v w : Fin n → α}, ofFn v < ofFn w ↔ toLex v < toLex w
-  | 0, v, w => by
-    rw [Subsingleton.elim v w]
-    exact iff_of_false (lt_irrefl _) (lt_irrefl _)
-  | n + 1, v, w => by
-    rw [← Fin.cons_self_tail v, ← Fin.cons_self_tail w, ofFn_succ, ofFn_succ, Fin.cons_zero,
-      Fin.cons_zero, cons_lt_cons_iff, ofFn_lt_ofFn_iff]
-    exact (Fin.pi_lex_lt_cons_cons fun {_} ↦ (· < ·)).symm
-
-end List
 
 namespace DirichletCharacter
 

@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.MeasureTheory.Group.FundamentalDomainCover
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardFourierCoeff
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MoebiusIsometry
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.PeterssonPairing
@@ -35,9 +36,6 @@ is integrable on `(1, ∞)`.
 
 ## Main results
 
-* `MeasureTheory.IsFundamentalDomain.setLIntegral_le_two_mul`: the integral of an invariant
-  function over a set meeting each orbit at most twice is at most twice its integral over a
-  fundamental domain.
 * `HyperbolicThreeSpace.isPicardMaassCuspForm_zero`: the zero function is a Maass cusp form.
 * `HyperbolicThreeSpace.exists_coords_smul_eq`: an element of the Picard group keeping a point of
   height `> 1` at height `> 1` acts by `(x, y) ↦ (±x + β, y)`.
@@ -55,41 +53,8 @@ open Complex MeasureTheory Real Set TauCeti
 
 open scoped ENNReal MatrixGroups
 
-variable {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α] [MeasurableConstSMul G α]
-  [Countable G] {μ : Measure α} [SMulInvariantMeasure G α μ] {s t : Set α} {F : α → ℝ≥0∞}
-  {f : ℂ × ℝ → ℂ} {r : ℂ} {n : GaussianInt} {eigenvalue : ℂ} {w : HyperbolicThreeSpace}
+variable {f : ℂ × ℝ → ℂ} {r : ℂ} {n : GaussianInt} {eigenvalue : ℂ} {w : HyperbolicThreeSpace}
   (b : GaussianInt) (p : ℂ × ℝ)
-
-namespace MeasureTheory.IsFundamentalDomain
-
-/-- **Integrals over a set meeting each orbit at most twice**: if `s` is a fundamental domain of a
-countable group `G` acting on `α` with an invariant measure `μ`, and for every `x` at most two
-elements `g` of `G` map `x` into `t`, then `∫_t F ≤ 2 ∫_s F` for every measurable invariant
-`F ≥ 0`. -/
-lemma setLIntegral_le_two_mul (hs : IsFundamentalDomain G s μ) (ht : MeasurableSet t)
-    (hF : Measurable F) (hFG : ∀ (g : G) (x : α), F (g • x) = F x)
-    (h2 : ∀ x : α, ∃ g₀ g₁ : G, ∀ g : G, g • x ∈ t → g = g₀ ∨ g = g₁) :
-    ∫⁻ x in t, F x ∂μ ≤ 2 * ∫⁻ x in s, F x ∂μ := by
-  classical
-  have hm (g : G) : AEMeasurable (fun x ↦ t.indicator F (g • x)) (μ.restrict s) :=
-    ((hF.indicator ht).comp (measurable_const_smul g)).aemeasurable
-  rw [← lintegral_indicator ht, hs.lintegral_eq_tsum'', ← lintegral_tsum hm,
-    ← lintegral_const_mul 2 hF]
-  refine lintegral_mono fun x ↦ ?_
-  rcases h2 x with ⟨g₀, g₁, h⟩
-  have hle (g : G) :
-      t.indicator F (g • x) ≤ (if g = g₀ then F x else 0) + (if g = g₁ then F x else 0) := by
-    by_cases hg : g • x ∈ t
-    · rw [indicator_of_mem hg, hFG]
-      rcases h g hg with rfl | rfl
-      · simp
-      · simp
-    · rw [indicator_of_notMem hg]
-      positivity
-  refine (tsum_le_tsum hle).trans ?_
-  rw [tsum_add, tsum_ite_eq, tsum_ite_eq, two_mul]
-
-end MeasureTheory.IsFundamentalDomain
 
 namespace HyperbolicThreeSpace
 
@@ -141,13 +106,6 @@ lemma IsPicardMaassForm.apply_add_I (hf : IsPicardMaassForm f eigenvalue) (hp : 
     f (p.1 + I, p.2) = f p := by
   simpa [GaussianInt.toComplex_def] using hf.apply_add ⟨0, 1⟩ p hp
 
-lemma one_le_normSq_of_ne_zero {c : GaussianInt} (hc : c ≠ 0) : 1 ≤ normSq (c : ℂ) := by
-  have h : 0 < c.norm := GaussianInt.norm_pos.mpr hc
-  have h₁ : 1 ≤ c.norm := by
-    omega
-  rw [← GaussianInt.intCast_real_norm]
-  exact_mod_cast h₁
-
 lemma sq_eq_one_or_sq_eq_neg_one_of_mul_eq_one {u v : GaussianInt} (h : u * v = 1) :
     u ^ 2 = 1 ∨ u ^ 2 = -1 := by
   have hn : u.norm * v.norm = 1 := by
@@ -182,7 +140,7 @@ lemma apply_one_zero_eq_zero_of_one_lt_height {a : SL(2, GaussianInt)} (hw : 1 <
     (haw : 1 < (gaussianIntToSL2C a • w).height) : a 1 0 = 0 := by
   by_contra hc
   have hy : 0 < w.coords.2 := coords_snd_pos w
-  have h₁ : 1 ≤ normSq ((a 1 0 : GaussianInt) : ℂ) := one_le_normSq_of_ne_zero hc
+  have h₁ : 1 ≤ normSq ((a 1 0 : GaussianInt) : ℂ) := GaussianInt.one_le_normSq hc
   have hD : w.coords.2 ^ 2 ≤ moebiusDenom (gaussianIntToSL2C a) w.coords := by
     have h₂ : moebiusDenom (gaussianIntToSL2C a) w.coords =
         normSq (((a 1 0 : GaussianInt) : ℂ) * w.coords.1 + (a 1 1 : GaussianInt)) +
@@ -220,12 +178,9 @@ lemma exists_coords_smul_eq {h : PSL(2, ℂ)} (hh : h ∈ picardSubgroup) (hw : 
       rwa [hc, mul_zero, sub_zero] at h₁
     have hg : (gaussianIntToSL2C a) 1 0 = 0 := by
       simp [hc]
-    have hn : ‖((a 0 0 : GaussianInt) : ℂ)‖ ^ 2 = 1 := by
-      have h₁ : (a 0 0).norm * (a 1 1).norm = 1 := by
-        rw [← Zsqrtd.norm_mul, hdet, Zsqrtd.norm_one]
-      have h₂ : (a 0 0).norm = 1 :=
-        Int.eq_one_of_mul_eq_one_right (GaussianInt.norm_nonneg _) h₁
-      rw [← normSq_eq_norm_sq, ← GaussianInt.intCast_real_norm, h₂, Int.cast_one]
+    have hn : ‖((a 0 0 : GaussianInt) : ℂ)‖ ^ 2 = 1 :=
+      (normSq_eq_norm_sq _).symm.trans <| GaussianInt.normSq_eq_one_of_mul_eq_one <|
+        (mul_comm _ _).trans hdet
     refine ⟨a 0 0 ^ 2, a 0 0 * a 0 1, sq_eq_one_or_sq_eq_neg_one_of_mul_eq_one hdet, fun z ↦ ?_⟩
     rw [e, coords_smul, moebius_eq_of_apply_one_zero hg]
     have h₀₀ : (gaussianIntToSL2C a) 0 0 = ((a 0 0 : GaussianInt) : ℂ) :=

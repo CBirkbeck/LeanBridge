@@ -60,87 +60,9 @@ open IntermediateField Module TauCeti LocalFieldsRamification ValuativeRel
 
 variable {G V : Type*} [Group G] [Fintype G] [AddCommGroup V] [Module ℂ V]
 
-namespace Subgroup
-
-lemma sum_ite_mem_eq_sum_subtype (H : Subgroup G) [DecidablePred (· ∈ H)] [Fintype H]
-    (f : G → ℂ) : ∑ g, (if g ∈ H then f g else 0) = ∑ h : H, f h := by
-  rw [← Finset.sum_filter]
-  exact Finset.sum_subtype _ (fun g ↦ by simp) f
-
-lemma sum_ite_mem_sub (T : Subgroup G) [DecidablePred (· ∈ T)] (a : ℂ) (b : G → ℂ) :
-    ∑ g, (if g ∈ T then a - b g else 0) = Nat.card T * a - ∑ g, if g ∈ T then b g else 0 := by
-  classical
-  have h (g : G) : (if g ∈ T then a - b g else 0) =
-      (if g ∈ T then a else 0) - (if g ∈ T then b g else 0) := by
-    split_ifs <;> simp
-  rw [Finset.sum_congr rfl fun g _ ↦ h g, Finset.sum_sub_distrib, sum_ite_mem_eq_sum_subtype,
-    Finset.sum_const, Finset.card_univ, Fintype.card_eq_nat_card, nsmul_eq_mul]
-
-lemma sum_ite_mem_indClassFun (S N : Subgroup G) [N.Normal] [DecidablePred (· ∈ N)] [Fintype S]
-    {f : S → ℂ} (hf : ∀ y s, f (s * y * s⁻¹) = f y) :
-    ∑ g, (if g ∈ N then S.indClassFun f g else 0) =
-      S.index * ∑ s : S, if (s : G) ∈ N then f s else 0 := by
-  classical
-  let F : G → ℂ := fun y ↦ if h : y ∈ S then f ⟨y, h⟩ else 0
-  have hF : ∑ s : S, (if (s : G) ∈ N then f s else 0) = ∑ y, if y ∈ N then F y else 0 := by
-    have h (y : G) :
-        (if y ∈ N then F y else 0) = if y ∈ S then (if y ∈ N then F y else 0) else 0 := by
-      by_cases hy : y ∈ S <;> simp [F, hy]
-    rw [Finset.sum_congr rfl fun y _ ↦ h y, sum_ite_mem_eq_sum_subtype]
-    refine Finset.sum_congr rfl fun s _ ↦ ?_
-    simp [F]
-  have hconj (x : G) :
-      ∑ g, (if g ∈ N then F (x⁻¹ * g * x) else 0) = ∑ g, if g ∈ N then F g else 0 := by
-    refine Fintype.sum_equiv (MulAut.conj x⁻¹).toEquiv _ _ fun g ↦ ?_
-    have hiff : x⁻¹ * g * x ∈ N ↔ g ∈ N := by
-      refine ⟨fun h ↦ ?_, fun h ↦ (inferInstance : N.Normal).conj_mem' _ h x⟩
-      simpa [mul_assoc] using (inferInstance : N.Normal).conj_mem _ h x
-    simp only [MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv, MulAut.conj_apply, inv_inv, hiff]
-  have hind (g : G) : (Nat.card S : ℂ) * (if g ∈ N then S.indClassFun f g else 0) =
-      ∑ x, if g ∈ N then F (x⁻¹ * g * x) else 0 := by
-    split_ifs
-    · rw [← nsmul_eq_mul, S.natCard_nsmul_indClassFun hf]
-    · simp
-  refine mul_left_cancel₀ (Nat.cast_ne_zero.mpr Nat.card_pos.ne' : (Nat.card S : ℂ) ≠ 0) ?_
-  rw [Finset.mul_sum, hF, ← mul_assoc, ← Nat.cast_mul, card_mul_index,
-    Finset.sum_congr rfl fun g _ ↦ hind g, Finset.sum_comm, Finset.sum_congr rfl fun x _ ↦ hconj x,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_eq_nat_card]
-
-open scoped Classical in
-lemma sum_ite_mem_coe_units (ψ : G →* ℂˣ) (T : Subgroup G) :
-    ∑ g, (if g ∈ T then (ψ g : ℂ) else 0) = if T ≤ ψ.ker then (Nat.card T : ℂ) else 0 := by
-  rw [sum_ite_mem_eq_sum_subtype, ← Fintype.card_eq_nat_card]
-  split_ifs with h
-  · rw [← Finset.card_univ, ← nsmul_one, ← Finset.sum_const]
-    refine Finset.sum_congr rfl fun t _ ↦ ?_
-    rw [MonoidHom.mem_ker.mp (h t.2), Units.val_one]
-  · refine sum_hom_units_eq_zero ((Units.coeHom ℂ).comp (ψ.comp T.subtype)) fun hf ↦
-      h fun g hg ↦ ?_
-    rw [MonoidHom.mem_ker, ← Units.val_inj]
-    exact DFunLike.congr_fun hf ⟨g, hg⟩
-
-lemma index_mul_card_subgroupOf (H N : Subgroup G) [N.Normal] :
-    H.index * Nat.card (N.subgroupOf H) = (H ⊔ N).index * Nat.card N := by
-  have h1 : N.relIndex H * (H ⊔ N).index = N.index := by
-    rw [← relIndex_sup_right, relIndex_mul_index le_sup_right]
-  have h2 : N.relIndex H * Nat.card (N.subgroupOf H) = Nat.card H :=
-    (N.subgroupOf H).index_mul_card
-  refine Nat.eq_of_mul_eq_mul_left
-    (Nat.pos_of_ne_zero (left_ne_zero_of_mul (by rw [h2]; exact Nat.card_pos.ne'))) ?_
-  rw [mul_left_comm, h2, mul_comm, card_mul_index, ← mul_assoc, h1, index_mul_card]
-
-end Subgroup
-
 namespace Representation
 
 variable (ρ : Representation ℂ G V) [FiniteDimensional ℂ V]
-
-lemma sum_character_eq_natCard_mul_finrankInvariants (H : Subgroup G) [Fintype H] :
-    ∑ h : H, ρ.character h = Nat.card H * ρ.finrankInvariants H := by
-  let _ : Invertible (Nat.card H : ℂ) := invertibleOfNonzero (Nat.cast_ne_zero.mpr Nat.card_pos.ne')
-  rw [finrankInvariants, ← card_inv_mul_sum_char_eq_finrank (ρ.comp H.subtype), ← mul_assoc,
-    mul_inv_cancel₀ (Nat.cast_ne_zero.mpr Nat.card_pos.ne'), one_mul]
-  rfl
 
 /-- **Brauer's induction theorem with linear characters, in any universe**: the character of a
 representation of a finite group `G` on a finite-dimensional complex vector space is an integral

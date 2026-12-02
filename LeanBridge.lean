@@ -233,6 +233,7 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueIntegrable
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.ExpAddInvIntegral
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.Data.Finsupp.Weight
+import LeanBridge.ForMathlib.Data.List.OfFn
 import LeanBridge.ForMathlib.Data.Matrix.Block
 import LeanBridge.ForMathlib.FieldTheory.AlgebraGaloisClosure
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
@@ -1416,6 +1417,7 @@ import LeanBridge.ForMathlib.RepresentationTheory.SpechtDegreesSix
 import LeanBridge.ForMathlib.RingTheory.Artinian.Module
 import LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicAbvCompletion
 import LeanBridge.ForMathlib.RingTheory.DedekindDomain.AdicCompletionInverseLimit
+import LeanBridge.ForMathlib.RingTheory.DedekindDomain.HeightOneSpectrumFinite
 import LeanBridge.ForMathlib.RingTheory.Derivation.RankinCohen
 import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZMod
 import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZModPow

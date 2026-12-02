@@ -304,9 +304,9 @@ private lemma repr_smul_add_smul_one : B.repr (x • B 0 + y • B 1) 1 = y := b
 private lemma repr_smul_add_repr_smul : B.repr z 0 • B 0 + B.repr z 1 • B 1 = z := by
   simpa [Fin.sum_univ_two] using B.sum_repr z
 
-private lemma setIntegral_Ico_zero_one_eq : ∫ s in Ico (0 : ℝ) 1, g s = ∫ s in (0 : ℝ)..1, g s := by
-  rw [intervalIntegral.integral_of_le zero_le_one, integral_Ico_eq_integral_Ioo,
-    integral_Ioc_eq_integral_Ioo]
+lemma integral_Ico_eq_intervalIntegral {a b : ℝ} (hab : a ≤ b) :
+    ∫ s in Ico a b, g s = ∫ s in a..b, g s :=
+  integral_Ico_eq_integral_Ioc.trans (intervalIntegral.integral_of_le hab).symm
 
 /-- **The integral over the fundamental parallelogram**: for an `ℝ`-basis `(b₀, b₁)` of `ℂ` and a
 continuous `k : ℂ → ℂ`, the integral of `k` over the fundamental parallelogram `P` of the lattice
@@ -356,9 +356,9 @@ lemma inv_mul_setIntegral_fundamentalDomain {k : ℂ → ℂ} (hk : Continuous k
       volume_preserving_equiv_real_prod.setIntegral_preimage_emb
         measurableEquivRealProd.measurableEmbedding (fun p ↦ f (measurableEquivRealProd.symm p)) _
     simp only [MeasurableEquiv.symm_apply_apply] at h
-    rw [h, Measure.volume_eq_prod, setIntegral_prod, setIntegral_Ico_zero_one_eq]
+    rw [h, Measure.volume_eq_prod, setIntegral_prod, integral_Ico_eq_intervalIntegral zero_le_one]
     · refine intervalIntegral.integral_congr fun s _ ↦ ?_
-      rw [setIntegral_Ico_zero_one_eq]
+      rw [integral_Ico_eq_intervalIntegral zero_le_one]
       rfl
     · exact ((hf.comp equivRealProdCLM.symm.continuous).continuousOn.integrableOn_compact
         (isCompact_Icc.prod isCompact_Icc)).mono_set

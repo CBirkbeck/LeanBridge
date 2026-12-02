@@ -162,6 +162,10 @@ lemma norm_cexp_neg_two_pi_I_mul : ‖cexp (-(2 * π * I * t))‖ = 1 := by
   rw [norm_exp]
   simp
 
+lemma norm_cexp_two_pi_I_mul : ‖cexp (2 * π * I * t)‖ = 1 := by
+  rw [norm_exp]
+  simp
+
 lemma continuous_comp_prodMk (hg : ContinuousOn g {p | 0 < p.2}) (hy : 0 < y) :
     Continuous fun x : ℂ ↦ g (x, y) :=
   hg.comp_continuous (continuous_id.prodMk continuous_const) fun _ ↦ hy
@@ -179,11 +183,6 @@ lemma integrableOn_reProdIm_Ico (hk : Continuous k) : IntegrableOn k (Ico 0 1 ×
   (hk.continuousOn.integrableOn_compact (isCompact_Icc.reProdIm isCompact_Icc)).mono_set
     reProdIm_Ico_subset_Icc
 
-private lemma setIntegral_Ico_zero_one_eq (h : ℝ → ℂ) :
-    ∫ s in Ico (0 : ℝ) 1, h s = ∫ s in (0 : ℝ)..1, h s := by
-  rw [intervalIntegral.integral_of_le zero_le_one, integral_Ico_eq_integral_Ioo,
-    integral_Ioc_eq_integral_Ioo]
-
 lemma setIntegral_reProdIm_Ico_eq (hk : Continuous k) :
     ∫ x in Ico 0 1 ×ℂ Ico 0 1, k x = ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, k (s + t * I) := by
   have h : ∫ x in Ico 0 1 ×ℂ Ico 0 1, k (measurableEquivRealProd.symm (measurableEquivRealProd x)) =
@@ -192,9 +191,9 @@ lemma setIntegral_reProdIm_Ico_eq (hk : Continuous k) :
       measurableEquivRealProd.measurableEmbedding (fun p ↦ k (measurableEquivRealProd.symm p))
         (Ico 0 1 ×ˢ Ico 0 1)
   simp only [MeasurableEquiv.symm_apply_apply] at h
-  rw [h, Measure.volume_eq_prod, setIntegral_prod, setIntegral_Ico_zero_one_eq]
+  rw [h, Measure.volume_eq_prod, setIntegral_prod, integral_Ico_eq_intervalIntegral zero_le_one]
   · refine intervalIntegral.integral_congr fun s _ ↦ ?_
-    rw [setIntegral_Ico_zero_one_eq]
+    rw [integral_Ico_eq_intervalIntegral zero_le_one]
     simp only [measurableEquivRealProd_symm_apply, mk_eq_add_mul_I]
   · exact ((hk.comp equivRealProdCLM.symm.continuous).continuousOn.integrableOn_compact
       (isCompact_Icc.prod isCompact_Icc)).mono_set

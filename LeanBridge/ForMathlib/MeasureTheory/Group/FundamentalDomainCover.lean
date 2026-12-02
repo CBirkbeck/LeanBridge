@@ -7,9 +7,10 @@ import Mathlib.MeasureTheory.Integral.Prod
 Let a countable group `G` act measurably on `X`, preserving a measure `μ`, and let `s` be a
 fundamental domain. For an invariant function `f ≥ 0` and a set `t` meeting almost every orbit,
 `∫_s f ≤ ∫_t f`: an integral over a fundamental domain can be bounded over any cover, such as a
-Siegel set, which is not a fundamental domain. If `H ≤ G` is a subgroup with right transversal
-`(r_i)`, an `H`-invariant function `φ` is integrable on a fundamental domain of `H` as soon as
-`∫_t ∑_i |φ(r_i x)| < ∞`, which is the integrability needed to unfold.
+Siegel set, which is not a fundamental domain. In the other direction, `∫_t f ≤ 2 ∫_s f` for a
+measurable `f` and a measurable set `t` meeting every orbit at most twice. If `H ≤ G` is a subgroup
+with right transversal `(r_i)`, an `H`-invariant function `φ` is integrable on a fundamental domain
+of `H` as soon as `∫_t ∑_i |φ(r_i x)| < ∞`, which is the integrability needed to unfold.
 
 For a transformation `k` conjugating a subgroup `H` to a subgroup `H'`,
 `∫_s ∑_i φ(k r_i x) = ∫_s ∑_j φ(r'_j x)` for transversals `(r_i)` of `H` and `(r'_j)` of `H'`: this
@@ -26,6 +27,9 @@ integrals. This is how the Petersson product of an Eisenstein series with a cusp
   cover `t`.
 * `MeasureTheory.IsFundamentalDomain.integrableOn_of_setLIntegral_lt_top`: integrability on `s` from
   integrability on a cover.
+* `MeasureTheory.IsFundamentalDomain.setLIntegral_le_two_mul`: the integral of an invariant
+  function over a set meeting each orbit at most twice is at most twice its integral over a
+  fundamental domain.
 * `MeasureTheory.IsFundamentalDomain.integrableOn_of_setLIntegral_tsum_lt_top`: integrability on a
   fundamental domain of a subgroup, from the convergence of the periodisation on a cover.
 * `MeasureTheory.IsFundamentalDomain.smul_of_forall_smul_comm`: a measure-preserving transformation
@@ -75,6 +79,33 @@ lemma integrableOn_of_setLIntegral_lt_top (hs : IsFundamentalDomain G s μ) {f :
     (ht : ∀ᵐ x ∂μ, ∃ g : G, g • x ∈ t) (hfin : ∫⁻ x in t, ‖f x‖ₑ ∂μ < ∞) : IntegrableOn f s μ :=
   ⟨hm, (hs.setLIntegral_le_of_ae_exists_smul_mem (fun g x ↦ by
     rw [← ofReal_norm, ← ofReal_norm, hf]) ht).trans_lt hfin⟩
+
+/-- **Integrals over a set meeting each orbit at most twice**: if `s` is a fundamental domain of a
+countable group `G` acting on `X` with an invariant measure `μ`, and for every `x` at most two
+elements `g` of `G` map `x` into `t`, then `∫_t F ≤ 2 ∫_s F` for every measurable invariant
+`F ≥ 0`. -/
+lemma setLIntegral_le_two_mul {F : X → ℝ≥0∞} (hs : IsFundamentalDomain G s μ) (ht : MeasurableSet t)
+    (hF : Measurable F) (hFG : ∀ (g : G) (x : X), F (g • x) = F x)
+    (h2 : ∀ x : X, ∃ g₀ g₁ : G, ∀ g : G, g • x ∈ t → g = g₀ ∨ g = g₁) :
+    ∫⁻ x in t, F x ∂μ ≤ 2 * ∫⁻ x in s, F x ∂μ := by
+  classical
+  have hm (g : G) : AEMeasurable (fun x ↦ t.indicator F (g • x)) (μ.restrict s) :=
+    ((hF.indicator ht).comp (measurable_const_smul g)).aemeasurable
+  rw [← lintegral_indicator ht, hs.lintegral_eq_tsum'', ← lintegral_tsum hm,
+    ← lintegral_const_mul 2 hF]
+  refine lintegral_mono fun x ↦ ?_
+  rcases h2 x with ⟨g₀, g₁, h⟩
+  have hle (g : G) :
+      t.indicator F (g • x) ≤ (if g = g₀ then F x else 0) + (if g = g₁ then F x else 0) := by
+    by_cases hg : g • x ∈ t
+    · rw [indicator_of_mem hg, hFG]
+      rcases h g hg with rfl | rfl
+      · simp
+      · simp
+    · rw [indicator_of_notMem hg]
+      positivity
+  refine (tsum_le_tsum hle).trans ?_
+  rw [tsum_add, tsum_ite_eq, tsum_ite_eq, two_mul]
 
 variable [Countable ι] {H : Subgroup G} {F : Set X} {r : ι → G} {φ : X → E}
 

@@ -30,9 +30,9 @@ So `U` maps the new space, which is orthogonal to the old space, to itself.
 
 ## Main results
 
-* `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent_mul`,
-  `UpperHalfPlane.isRightCosetTransversal_option_lowerUnipotent`: the coset representatives of
-  `Γ₀(Mp)` in `Γ₀(M)` that the trace from `Γ₀(Np)` to `Γ₀(N)` uses on an oldform.
+* `UpperHalfPlane.isRightCosetTransversal_option_lowerUnipotent`: the coset representatives of
+  `Γ₀(Mp)` in `Γ₀(M)` that the trace from `Γ₀(Np)` to `Γ₀(N)` uses on an oldform when `p ∤ M`
+  (those for `p ∣ M` are `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent_mul`).
 * `UpperHalfPlane.maassPetersson_maassUpOperator`: `⟨U F, G⟩ = p ⟨F, Tr (G(p ·))⟩`.
 * `UpperHalfPlane.maassLevelTrace_maassLevelRaise_mem_maassOldSpace`: `G ↦ Tr (G(p ·))` preserves
   the old space.
@@ -50,60 +50,7 @@ open scoped MatrixGroups Pointwise ComplexConjugate
 
 namespace UpperHalfPlane
 
-variable {Γ' Γ : Subgroup SL(2, ℤ)} {ι : Type*} {r : ι → SL(2, ℤ)} {S : Set ℍ} {Φ : ℍ → ℂ}
-  {N M p d e : ℕ} {eigenvalue : ℂ} {F G : ℍ → ℂ} {z : ℍ} {γ : SL(2, ℤ)} {c : ℤ} (i : ZMod p)
-
-lemma mk_mem_map_iff_of_center_le (hc : Subgroup.center SL(2, ℤ) ≤ Γ') (g : SL(2, ℤ)) :
-    (g : PSL(2, ℤ)) ∈ Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ↔ g ∈ Γ' :=
-  SetLike.ext_iff.mp (Subgroup.comap_map_eq_self ((QuotientGroup.ker_mk' _).trans_le hc)) g
-
-lemma IsRightCosetTransversal.isFundamentalDomain_iUnion_smul [Countable ι]
-    (hr : IsRightCosetTransversal Γ' Γ r) (hc : Subgroup.center SL(2, ℤ) ≤ Γ') (hΓ : Γ' ≤ Γ)
-    (hS : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S volume) :
-    IsFundamentalDomain (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) (⋃ i, r i • S)
-      volume := by
-  let r' : ι → Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
-    fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (hr.1 i)⟩
-  have h : IsFundamentalDomain (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ⊓
-      Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) : Subgroup PSL(2, ℤ)) (⋃ i, r' i • S)
-      volume :=
-    (hS.iUnion_smul_of_transversal (fun i ↦ hS.nullMeasurableSet.smul (r' i : PSL(2, ℤ)))
-      ⟨fun i j hij ↦ ?_, fun q ↦ ?_⟩).of_subgroupOf
-  · rwa [inf_of_le_left (Subgroup.map_mono hΓ)] at h
-  · rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at hij
-    simp only [inv_inv] at hij
-    exact (hr.2 _ (hr.1 j)).unique ((mk_mem_map_iff_of_center_le hc _).mp hij) (by simp)
-  · induction q using QuotientGroup.induction_on with
-    | H g =>
-      rcases g with ⟨_, γ, hγ, rfl⟩
-      rcases (hr.2 γ⁻¹ (inv_mem hγ)).exists with ⟨i, hi⟩
-      refine ⟨i, QuotientGroup.eq.mpr ?_⟩
-      rw [Subgroup.mem_subgroupOf]
-      simp only [inv_inv]
-      exact Subgroup.mem_map_of_mem _ (by simpa using hi)
-
-lemma IsRightCosetTransversal.setIntegral_iUnion_smul [Fintype ι]
-    (hr : IsRightCosetTransversal Γ' Γ r) (hc : Subgroup.center SL(2, ℤ) ≤ Γ')
-    (hS : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S volume)
-    (hΦ : ∀ i, IntegrableOn Φ (r i • S)) :
-    ∫ u in ⋃ i, r i • S, Φ u = ∑ i, ∫ w in S, Φ (r i • w) := by
-  have hdisj : Pairwise fun i j ↦ AEDisjoint volume (r i • S) (r j • S) := by
-    intro i j hij
-    let r' : ι → Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) :=
-      fun i ↦ ⟨_, Subgroup.mem_map_of_mem _ (hr.1 i)⟩
-    have hne : r' i ≠ r' j := fun he ↦ hij <| by
-      have h : r i / r j ∈ Subgroup.center SL(2, ℤ) :=
-        QuotientGroup.eq_iff_div_mem.mp (congrArg Subtype.val he)
-      rw [div_eq_mul_inv] at h
-      exact (hr.2 _ (hr.1 j)).unique (hc h) (by simp)
-    have h : AEDisjoint volume (r' i • S) (r' j • S) := hS.aedisjoint hne
-    exact h
-  rw [integral_iUnion_ae (fun i ↦ hS.nullMeasurableSet.smul _) hdisj
-    (integrableOn_finite_iUnion.mpr hΦ), tsum_fintype]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [← Set.image_smul]
-  exact (measurePreserving_smul (r i) volume).setIntegral_image_emb
-    (measurableEmbedding_const_smul _) _ _
+variable {N M p d e : ℕ} {eigenvalue : ℂ} {F G : ℍ → ℂ} {z : ℍ}
 
 lemma center_le_gammaZeroUpper : Subgroup.center SL(2, ℤ) ≤ gammaZeroUpper M p := by
   intro y hy
@@ -131,11 +78,6 @@ lemma maassLevelRaise_eq_scaleRep_smul (hp : 0 < p) :
   rw [maassLevelRaise, ← coe_scaleRep_map_smul hp, ofComplex_apply]
 
 variable [NeZero N] in
-lemma maassLevelRaise_mem_maassSpace_one (hG : G ∈ maassSpace M 1 eigenvalue) (hd : 0 < d)
-    (h : d * M ∣ N) : maassLevelRaise d G ∈ maassSpace N 1 eigenvalue := by
-  simpa using maassLevelRaise_mem_maassSpace hG hd h
-
-variable [NeZero N] in
 lemma integrableOn_mul_conj_of_mem_maassTileSpace {H₁ H₂ : ℍ → ℂ}
     (h₁ : H₁ ∈ maassTileSpace eigenvalue) (h₂ : H₂ ∈ maassTileSpace eigenvalue) (k : SL(2, ℤ)) :
     IntegrableOn (fun z ↦ H₁ z * conj (H₂ z)) (k • gammaZeroDomain N) := by
@@ -144,41 +86,7 @@ lemma integrableOn_mul_conj_of_mem_maassTileSpace {H₁ H₂ : ℍ → ℂ}
   rw [smul_smul]
   exact (h₁.2.1 _).integrable_mul (h₂.2.1 _).star
 
-lemma lowerUnipotent_mem_gamma0_of_mul : lowerUnipotent ((M * e : ℕ) * i.val) ∈ Gamma0 M :=
-  lowerUnipotent_mem_gamma0_iff.mpr <| (Int.natCast_dvd_natCast.mpr (dvd_mul_right M e)).mul_right _
-
 variable [hp : Fact p.Prime]
-
-lemma lowerUnipotent_mul_inv_mem_gamma0_iff (hM : M ≠ 0) (hc : γ 1 0 = M * c) :
-    lowerUnipotent ((M * e : ℕ) * i.val) * γ⁻¹ ∈ Gamma0 (M * p) ↔
-      (e : ZMod p) * i * ((γ 1 1 : ℤ) : ZMod p) = c := by
-  have hM' : (M : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hM
-  have h : (lowerUnipotent ((M * e : ℕ) * i.val) * γ⁻¹) 1 0 = M * (e * i.val * γ 1 1 - c) := by
-    rw [lowerUnipotent_mul_apply_one_zero, inv_apply_zero_zero, inv_apply_one_zero, hc]
-    push_cast
-    ring1
-  rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd, h, Nat.cast_mul, mul_dvd_mul_iff_left hM',
-    ← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  push_cast
-  rw [ZMod.natCast_zmod_val, sub_eq_zero]
-
-/-- **For a prime `p ∣ M` and `p ∤ e`, the matrices `!![1, 0; M e i, 1]`, `i` modulo `p`,
-represent the right cosets of `Γ₀(Mp)` in `Γ₀(M)`**: `!![1, 0; M e i, 1] γ⁻¹ ∈ Γ₀(Mp)` for
-`γ = !![a, b; M c, d] ∈ Γ₀(M)` exactly when `e i d ≡ c` modulo `p`, and `d` is prime to `p`. -/
-lemma isRightCosetTransversal_lowerUnipotent_mul (hpM : p ∣ M) (hM : M ≠ 0) (he : ¬p ∣ e) :
-    IsRightCosetTransversal (Gamma0 (M * p)) (Gamma0 M) fun i : ZMod p ↦
-      lowerUnipotent ((M * e : ℕ) * i.val) := by
-  refine ⟨lowerUnipotent_mem_gamma0_of_mul, fun γ hγ ↦ ?_⟩
-  rcases (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hγ with ⟨c, hc⟩
-  have hd : ((γ 1 1 : ℤ) : ZMod p) ≠ 0 := right_ne_zero_of_mul_eq_one <|
-    intCast_mul_intCast_eq_one <| mul_eq_zero_of_right _ <|
-      (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr <| (Int.natCast_dvd_natCast.mpr hpM).trans ⟨c, hc⟩
-  have he' : (e : ZMod p) ≠ 0 := (ZMod.natCast_eq_zero_iff _ _).not.mpr he
-  refine ⟨c / ((e : ZMod p) * (γ 1 1 : ℤ)),
-    (lowerUnipotent_mul_inv_mem_gamma0_iff _ hM hc).mpr ?_, fun i hi ↦ ?_⟩
-  · field_simp
-  · exact eq_div_of_mul_eq (mul_ne_zero he' hd) <| by
-      linear_combination (lowerUnipotent_mul_inv_mem_gamma0_iff i hM hc).mp hi
 
 /-- **For a prime `p ∤ M e`, the matrix `σ = !![a, b; M, p]` of `Γ₀(M)` and the matrices
 `!![1, 0; M e i, 1]`, `i` modulo `p`, represent the right cosets of `Γ₀(Mp)` in `Γ₀(M)`**:
@@ -224,17 +132,6 @@ lemma isRightCosetTransversal_option_lowerUnipotent (hpM : p.Coprime M) (hM : M 
     · exact absurd (key.mp hi) hd
     · exact congrArg some <| eq_div_of_mul_eq (mul_ne_zero he' hd) <| by
         linear_combination (lowerUnipotent_mul_inv_mem_gamma0_iff i hM hc).mp hi
-
-lemma isRightCosetTransversal_heckeCosetRep (hpM : p.Coprime M) :
-    IsRightCosetTransversal (Gamma0 (M * p)) (Gamma0 M) (heckeCosetRep hpM) := by
-  refine ⟨heckeCosetRep_mem hpM, fun γ hγ ↦ ?_⟩
-  rcases exists_heckeCosetRep_mul_mem hpM hp.out (inv_mem hγ) with ⟨i, hi⟩
-  refine ⟨i, hi, fun j hj ↦ heckeCosetRep_injective hpM hp.out ?_⟩
-  have h : heckeCosetRep hpM j * (heckeCosetRep hpM i)⁻¹ =
-      heckeCosetRep hpM j * γ⁻¹ * (heckeCosetRep hpM i * γ⁻¹)⁻¹ := by
-    group
-  rw [h]
-  exact mul_mem hj (inv_mem hi)
 
 lemma sum_maassLevelRaise_lowerUnipotent [NeZero M] (hpM : p.Coprime M) (he : ¬p ∣ e)
     (hG : G ∈ maassSpace M 1 eigenvalue) :

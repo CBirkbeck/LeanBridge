@@ -56,6 +56,47 @@ lemma ite_dvd_eq_zero (hp₀ : p ≠ 0) {a : ℂ} {m : ℕ+} (hm : m ∉ Set.ran
   have hk0 : 0 < k := Nat.pos_of_ne_zero fun h0 ↦ m.ne_zero <| by rw [hk, h0, mul_zero]
   rw [PNat.mul_coe, PNat.toPNat'_coe (Nat.pos_of_ne_zero hp₀), PNat.toPNat'_coe hk0, hk]
 
+lemma hasSum_sum_range_comp_div (z : ℍ) {e : ℝ → ℝ} (hp₀ : p ≠ 0)
+    (he : ∀ (k : ℕ) (x : ℝ), ∑ j ∈ Finset.range p, (e (2 * π * k * ((x + j) / p)) : ℂ) =
+      (if p ∣ k then (p : ℂ) else 0) * e (2 * π * k * x / p))
+    (h : ∀ w : ℍ, HasSum (fun k : ℕ+ ↦ c k * √w.im * (Complex.I * r).besselK (2 * π * k * w.im) *
+      e (2 * π * k * w.re)) (f w)) : HasSum (fun m : ℕ+ ↦ √p * c (p.toPNat' * m) * √z.im *
+      (Complex.I * r).besselK (2 * π * m * z.im) * e (2 * π * m * z.re))
+      (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
+  have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hp₀)
+  have hinj : Function.Injective fun k : ℕ+ ↦ p.toPNat' * k := mul_right_injective _
+  have hpos (j : ℕ) : 0 < ((z + j) / p : ℂ).im := by
+    simpa using div_pos z.im_pos hp'
+  have hs : HasSum (fun k : ℕ+ ↦ (if p ∣ (k : ℕ) then (p : ℂ) else 0) * (c k * √(z.im / p) *
+      (Complex.I * r).besselK (2 * π * k * (z.im / p)) * e (2 * π * k * z.re / p)))
+      (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
+    convert hasSum_sum fun j (_ : j ∈ Finset.range p) ↦ h (mk _ (hpos j)) using 1
+    funext k
+    simp only [mk_im, mk_re, Complex.div_natCast_im, Complex.div_natCast_re, Complex.add_im,
+      Complex.add_re, Complex.natCast_im, Complex.natCast_re, coe_im, coe_re, add_zero]
+    rw [← Finset.mul_sum, he]
+    ring1
+  refine ((hinj.hasSum_iff fun m hm ↦ ?_).mpr hs).congr_fun fun m ↦ ?_
+  · rw [ite_dvd_eq_zero hp₀ hm, zero_mul]
+  · have hpm : ((p.toPNat' * m : ℕ+) : ℕ) = p * m := by
+      rw [PNat.mul_coe, PNat.toPNat'_coe (Nat.pos_of_ne_zero hp₀)]
+    have hK : 2 * π * (p * m) * (z.im / p) = 2 * π * m * z.im := by
+      field_simp
+    have hE : 2 * π * (p * m) * z.re / p = 2 * π * m * z.re := by
+      field_simp
+    have hS : (√(z.im / p) : ℂ) * p = √p * √z.im := by
+      have hp2 : (√p : ℂ) * √p = p := by
+        exact_mod_cast Real.mul_self_sqrt hp'.le
+      have hp0 : (√p : ℂ) ≠ 0 := by
+        exact_mod_cast (Real.sqrt_pos.mpr hp').ne'
+      rw [Real.sqrt_div' _ hp'.le]
+      push_cast
+      field_simp
+      linear_combination -√z.im * hp2
+    simp only [Function.comp_apply, hpm, dvd_mul_right, ite_true, Nat.cast_mul, hK, hE]
+    linear_combination -(c (p.toPNat' * m) * (Complex.I * r).besselK (2 * π * m * z.im) *
+      e (2 * π * m * z.re)) * hS
+
 /-- **The sine coefficients of `T_p f`**: if `f` has the sine expansion
 `f(x + iy) = ∑ c(n) √y K_{iR}(2πny) sin(2πnx)`, then `T_p f` has the sine expansion with
 coefficients `c(pn) + c(n/p)`, where the second term is present only when `p ∣ n`. -/
@@ -85,38 +126,8 @@ lemma hasMaassSineExpansion_maassHeckeOperator (hp₀ : p ≠ 0) (h : HasMaassSi
       ring1
   have hB : HasSum (fun m : ℕ+ ↦ (√p : ℂ) * c (p.toPNat' * m) * √z.im *
       (Complex.I * r).besselK (2 * π * m * z.im) * sin (2 * π * m * z.re))
-      (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
-    have hpos (j : ℕ) : 0 < ((z + j) / p : ℂ).im := by
-      simpa using div_pos z.im_pos hp'
-    have hs : HasSum (fun n : ℕ+ ↦ (if p ∣ (n : ℕ) then (p : ℂ) else 0) * (c n * √(z.im / p) *
-        (Complex.I * r).besselK (2 * π * n * (z.im / p)) * sin (2 * π * n * z.re / p)))
-        (∑ j ∈ Finset.range p, f ((z + j) / p)) := by
-      convert hasSum_sum fun j (_ : j ∈ Finset.range p) ↦ h (mk _ (hpos j)) using 1
-      funext n
-      simp only [mk_im, mk_re, Complex.div_natCast_im, Complex.div_natCast_re, Complex.add_im,
-        Complex.add_re, Complex.natCast_im, Complex.natCast_re, coe_im, coe_re, add_zero]
-      rw [← Finset.mul_sum, sum_range_sin_two_pi_mul hp₀]
-      ring1
-    refine ((hinj.hasSum_iff fun m hm ↦ ?_).mpr hs).congr_fun fun m ↦ ?_
-    · rw [ite_dvd_eq_zero hp₀ hm, zero_mul]
-    · have hpm : ((p.toPNat' * m : ℕ+) : ℕ) = p * m := by
-        rw [PNat.mul_coe, PNat.toPNat'_coe (Nat.pos_of_ne_zero hp₀)]
-      have hK : 2 * π * (p * m) * (z.im / p) = 2 * π * m * z.im := by
-        field_simp
-      have hE : 2 * π * (p * m) * z.re / p = 2 * π * m * z.re := by
-        field_simp
-      have hS : (√(z.im / p) : ℂ) * p = √p * √z.im := by
-        have hp2 : (√p : ℂ) * √p = p := by
-          exact_mod_cast Real.mul_self_sqrt hp'.le
-        have hp0 : (√p : ℂ) ≠ 0 := by
-          exact_mod_cast (Real.sqrt_pos.mpr hp').ne'
-        rw [Real.sqrt_div' _ hp'.le]
-        push_cast
-        field_simp
-        linear_combination -√z.im * hp2
-      simp only [Function.comp_apply, hpm, dvd_mul_right, ite_true, Nat.cast_mul, hK, hE]
-      linear_combination -(c (p.toPNat' * m) * (Complex.I * r).besselK (2 * π * m * z.im) *
-        sin (2 * π * m * z.re)) * hS
+      (∑ j ∈ Finset.range p, f ((z + j) / p)) :=
+    hasSum_sum_range_comp_div z hp₀ (sum_range_sin_two_pi_mul hp₀) h
   have hp0 : (√p : ℂ) ≠ 0 := by
     exact_mod_cast (Real.sqrt_pos.mpr hp').ne'
   convert (hA.add hB).mul_left (((√p)⁻¹ : ℝ) : ℂ) using 1

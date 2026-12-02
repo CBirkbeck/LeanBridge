@@ -27,7 +27,6 @@ and `c = 1 - q⁻²`.
 
 ## Main definitions
 
-* `UpperHalfPlane.IsRightCosetTransversal`: systems of representatives of right cosets.
 * `UpperHalfPlane.gammaZeroUpper`: the subgroup `Γ₀(M) ∩ Γ⁰(q)`.
 * `UpperHalfPlane.maassLevelLower`: the function `w ↦ F(w / q)`.
 * `UpperHalfPlane.maassUpOperator`: the operator `U_q`.
@@ -40,7 +39,8 @@ and `c = 1 - q⁻²`.
 ## Main results
 
 * `UpperHalfPlane.sum_comp_mem_maassSpace`: the trace along a coset transversal is a Maass form.
-* `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent`,
+* `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent_mul`,
+  `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent`,
   `UpperHalfPlane.isRightCosetTransversal_T_zpow`, `UpperHalfPlane.isRightCosetTransversal_option`:
   the coset representatives.
 * `UpperHalfPlane.maassLevelLower_smul`: `w ↦ F(w / q)` is invariant under `Γ₀(M) ∩ Γ⁰(q)`.
@@ -57,15 +57,8 @@ open scoped MatrixGroups
 
 namespace UpperHalfPlane
 
-variable {Γ' Γ : Subgroup SL(2, ℤ)} {ι ι' : Type*} {r : ι → SL(2, ℤ)} {γ δ g : SL(2, ℤ)} {j x : ℤ}
-  {N M q d : ℕ} {χ : DirichletCharacter ℂ N} {eigenvalue : ℂ} {F G H : ℍ → ℂ}
-
-variable (Γ' Γ r) in
-/-- `r` is a **system of representatives of the right cosets** `Γ' r_i` of `Γ'` in `Γ`: every `r_i`
-lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is
-asked for. -/
-def IsRightCosetTransversal : Prop :=
-  (∀ i, r i ∈ Γ) ∧ ∀ γ ∈ Γ, ∃! i, r i * γ⁻¹ ∈ Γ'
+variable {Γ' Γ : Subgroup SL(2, ℤ)} {ι ι' : Type*} {r : ι → SL(2, ℤ)} {γ δ g : SL(2, ℤ)} {j x c : ℤ}
+  {N M q d e : ℕ} {χ : DirichletCharacter ℂ N} {eigenvalue : ℂ} {F G H : ℍ → ℂ} (i : ZMod q)
 
 lemma IsRightCosetTransversal.sum_eq [Fintype ι] [Fintype ι'] {r' : ι' → SL(2, ℤ)}
     (hr : IsRightCosetTransversal Γ' Γ r) (hr' : IsRightCosetTransversal Γ' Γ r')
@@ -375,31 +368,48 @@ noncomputable def maassTraceRemainder [NeZero q] : ℍ → ℂ :=
   if q ∣ M then (q : ℂ)⁻¹ • maassUpOperator q F
   else ((q : ℂ)⁻¹ * (q : ℂ)⁻¹ * ((q : ℂ) - 1) / maassTraceConstant M q) • maassLowerTrace M q F
 
+lemma lowerUnipotent_mem_gamma0_of_mul : lowerUnipotent ((M * e : ℕ) * i.val) ∈ Gamma0 M :=
+  lowerUnipotent_mem_gamma0_iff.mpr <| (Int.natCast_dvd_natCast.mpr (dvd_mul_right M e)).mul_right _
+
 variable [hq : Fact q.Prime]
+
+lemma lowerUnipotent_mul_inv_mem_gamma0_iff (hM : M ≠ 0) (hc : γ 1 0 = M * c) :
+    lowerUnipotent ((M * e : ℕ) * i.val) * γ⁻¹ ∈ Gamma0 (M * q) ↔
+      (e : ZMod q) * i * ((γ 1 1 : ℤ) : ZMod q) = c := by
+  have hM' : (M : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hM
+  have h : (lowerUnipotent ((M * e : ℕ) * i.val) * γ⁻¹) 1 0 = M * (e * i.val * γ 1 1 - c) := by
+    rw [lowerUnipotent_mul_apply_one_zero, inv_apply_zero_zero, inv_apply_one_zero, hc]
+    push_cast
+    ring1
+  rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd, h, Nat.cast_mul, mul_dvd_mul_iff_left hM',
+    ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast
+  rw [ZMod.natCast_zmod_val, sub_eq_zero]
+
+/-- **For a prime `q ∣ M` and `q ∤ e`, the matrices `!![1, 0; M e i, 1]`, `i` modulo `q`,
+represent the right cosets of `Γ₀(Mq)` in `Γ₀(M)`**: `!![1, 0; M e i, 1] γ⁻¹ ∈ Γ₀(Mq)` for
+`γ = !![a, b; M c, d] ∈ Γ₀(M)` exactly when `e i d ≡ c` modulo `q`, and `d` is prime to `q`. -/
+lemma isRightCosetTransversal_lowerUnipotent_mul (hqM : q ∣ M) (hM : M ≠ 0) (he : ¬q ∣ e) :
+    IsRightCosetTransversal (Gamma0 (M * q)) (Gamma0 M) fun i : ZMod q ↦
+      lowerUnipotent ((M * e : ℕ) * i.val) := by
+  refine ⟨lowerUnipotent_mem_gamma0_of_mul, fun γ hγ ↦ ?_⟩
+  rcases (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hγ with ⟨c, hc⟩
+  have hd : ((γ 1 1 : ℤ) : ZMod q) ≠ 0 := right_ne_zero_of_mul_eq_one <|
+    intCast_mul_intCast_eq_one <| mul_eq_zero_of_right _ <|
+      (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr <| (Int.natCast_dvd_natCast.mpr hqM).trans ⟨c, hc⟩
+  have he' : (e : ZMod q) ≠ 0 := (ZMod.natCast_eq_zero_iff _ _).not.mpr he
+  refine ⟨c / ((e : ZMod q) * (γ 1 1 : ℤ)),
+    (lowerUnipotent_mul_inv_mem_gamma0_iff _ hM hc).mpr ?_, fun i hi ↦ ?_⟩
+  · field_simp
+  · exact eq_div_of_mul_eq (mul_ne_zero he' hd) <| by
+      linear_combination (lowerUnipotent_mul_inv_mem_gamma0_iff i hM hc).mp hi
 
 /-- **The lower unipotent matrices `!![1, 0; M i, 1]`, `i` modulo `q`, represent the right cosets
 of `Γ₀(Mq)` in `Γ₀(M)`** for a prime `q ∣ M ≠ 0`. -/
 lemma isRightCosetTransversal_lowerUnipotent (hqM : q ∣ M) (hM : M ≠ 0) :
     IsRightCosetTransversal (Gamma0 (M * q)) (Gamma0 M)
       fun i : ZMod q ↦ lowerUnipotent (M * i.val) := by
-  refine ⟨fun i ↦ lowerUnipotent_mem_gamma0_iff.mpr (dvd_mul_right _ _), fun γ hγ ↦ ?_⟩
-  rcases (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hγ with ⟨c, hc⟩
-  have hM' : (M : ℤ) ≠ 0 := by
-    exact_mod_cast hM
-  have key (i : ZMod q) : lowerUnipotent (M * i.val) * γ⁻¹ ∈ Gamma0 (M * q) ↔
-      i * ((γ 1 1 : ℤ) : ZMod q) = c := by
-    have h : (lowerUnipotent (M * i.val) * γ⁻¹) 1 0 = M * (i.val * γ 1 1 - c) := by
-      rw [lowerUnipotent_mul_apply_one_zero, inv_apply_zero_zero, inv_apply_one_zero, hc]
-      ring1
-    rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd, h, Nat.cast_mul, mul_dvd_mul_iff_left hM',
-      ← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    rw [ZMod.natCast_zmod_val, sub_eq_zero]
-  have hd : ((γ 1 1 : ℤ) : ZMod q) ≠ 0 := right_ne_zero_of_mul_eq_one <|
-    intCast_mul_intCast_eq_one <| mul_eq_zero_of_right _ <|
-      (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr <| (Int.natCast_dvd_natCast.mpr hqM).trans ⟨c, hc⟩
-  exact ⟨c / ((γ 1 1 : ℤ) : ZMod q), (key _).mpr (div_mul_cancel₀ _ hd),
-    fun i hi ↦ eq_div_of_mul_eq hd ((key i).mp hi)⟩
+  simpa using isRightCosetTransversal_lowerUnipotent_mul hqM hM hq.out.not_dvd_one
 
 /-- **The translations `T^j`, `j` modulo `q`, represent the right cosets of `Γ₀(M) ∩ Γ⁰(q)` in
 `Γ₀(M)`** for a prime `q ∣ M`. -/
@@ -575,10 +585,8 @@ lemma maassPeriodAverage_mem_maassSpace (hqM : q ∣ M) (hF : F ∈ maassSpace M
   have : NeZero (M * q) := ⟨mul_ne_zero (NeZero.ne M) hq0⟩
   have hU : maassUpOperator q F ∈ maassSpace M 1 eigenvalue :=
     maassUpOperator_mem_maassSpace hqM (maassSpace_le_of_dvd (dvd_mul_left M q) hF)
-  have h : maassLevelRaise q (maassUpOperator q F) ∈ maassSpace (M * q)
-      ((1 : DirichletCharacter ℂ M).changeLevel (dvd_mul_right M q)) eigenvalue :=
-    maassLevelRaise_mem_maassSpace hU (Nat.pos_of_ne_zero hq0) (dvd_of_eq (mul_comm q M))
-  rw [DirichletCharacter.changeLevel_one] at h
+  have h : maassLevelRaise q (maassUpOperator q F) ∈ maassSpace (M * q) 1 eigenvalue :=
+    maassLevelRaise_mem_maassSpace_one hU (Nat.pos_of_ne_zero hq0) (dvd_of_eq (mul_comm q M))
   have h0 : maassPeriodAverage q F = (q : ℂ)⁻¹ • maassLevelRaise q (maassUpOperator q F) :=
     funext (maassPeriodAverage_eq hq0)
   rw [h0]

@@ -608,6 +608,24 @@ lemma eisensteinSpanNew_sup_eisensteinSpanOld :
 lemma eisensteinSpanNew_le_eisensteinSpan : eisensteinSpanNew k χ ≤ eisensteinSpan k χ :=
   le_sup_left.trans (eisensteinSpanNew_sup_eisensteinSpanOld χ).le
 
+lemma linearIndepOn_id_range_charIndexSeries (hk : k ≠ 0) :
+    LinearIndepOn ℂ id (Set.range (charIndexSeries : CharIndex N k → _) \ {0}) := by
+  rcases k with _ | _ | _ | k
+  · exact absurd rfl hk
+  · rcases Finite.exists_equiv_fin (CharIndex N 1) with ⟨n, ⟨ι⟩⟩
+    let R : Set (CharIndex N 1) := {b | ι b < ι b.swap}
+    have hR : ∀ b ∈ R, b.swap ∉ R := fun b hb hbs ↦
+      lt_asymm (hb : ι b < ι b.swap) (by simpa [R] using hbs)
+    refine (CharIndex.linearIndepOn_weightOneForm hR).id_image.mono ?_
+    rintro _ ⟨⟨b, rfl⟩, -⟩
+    rcases lt_or_gt_of_ne (ι.injective.ne (b.swap_ne_self odd_one).symm) with h | h
+    · exact ⟨b, h, rfl⟩
+    · exact ⟨b.swap, by simpa [R] using h, b.weightOneForm_swap⟩
+  · refine CharIndex.linearIndepOn_weightTwoForm.id_image.mono ?_
+    rintro _ ⟨⟨b, rfl⟩, h0⟩
+    exact ⟨b, h0, rfl⟩
+  · exact (CharIndex.linearIndependent_form (by omega)).linearIndepOn_id.mono Set.sdiff_subset
+
 lemma disjoint_span_charIndexSeries {S T : Set (CharIndex N k)} (hST : Disjoint S T)
     (hS : ∀ a ∈ S, a.swap ∈ S) (hT : ∀ a ∈ T, a.swap ∈ T) : Disjoint
     (Submodule.span ℂ (charIndexSeries '' S)) (Submodule.span ℂ (charIndexSeries '' T)) := by

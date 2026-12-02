@@ -34,6 +34,11 @@ every fundamental domain.
 open MeasureTheory Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup
 open scoped ComplexConjugate MatrixGroups ModularForm Pointwise
 
+lemma IsCompl.left_unique_of_le {α : Type*} [Lattice α] [BoundedOrder α] [IsModularLattice α]
+    {a b c : α} (ha : IsCompl a c) (hb : IsCompl b c) (hab : a ≤ b) : a = b :=
+  eq_of_le_of_inf_le_of_sup_le hab (hb.inf_eq_bot.trans_le bot_le)
+    (le_top.trans_eq ha.sup_eq_top.symm)
+
 namespace ModularForm
 
 variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ} (f f' g g' : ModularForm (Γ.map (mapGL ℝ)) k) (a : ℂ)

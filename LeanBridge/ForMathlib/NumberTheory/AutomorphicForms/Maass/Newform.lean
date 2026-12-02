@@ -494,6 +494,11 @@ lemma maassLevelRaise_mem_maassSpace (hF : F ∈ maassSpace M χ' eigenvalue) (h
     fun _ hγ _ ↦ maassLevelRaise_comp_smul hF hd0 h hγ,
     fun _ hw ↦ hyperbolicLaplacian_maassLevelRaise_add_mul hF hd0 hw⟩
 
+variable [NeZero N] in
+lemma maassLevelRaise_mem_maassSpace_one (hG : G ∈ maassSpace M 1 eigenvalue) (hd : 0 < d)
+    (h : d * M ∣ N) : maassLevelRaise d G ∈ maassSpace N 1 eigenvalue := by
+  simpa using maassLevelRaise_mem_maassSpace hG hd h
+
 variable (N χ eigenvalue)
 
 /-- The **old space** (LMFDB `mf.maass.mwf.dimension`) of `M(N, χ, λ)`: the span of the oldforms

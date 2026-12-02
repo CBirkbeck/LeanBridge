@@ -32,8 +32,6 @@ fundamental domain, the last condition for `T_ϖ f` to be a Maass cusp form, is 
 * `HyperbolicThreeSpace.picardHeckeOperator_smul_eq` (LMFDB `mf.maass.picard.fourierexpansion`):
   `T_ϖ` preserves the invariance under the Picard group.
 * `HyperbolicThreeSpace.contDiffOn_picardHeckeOperator`: `T_ϖ` preserves smoothness on `ℋ₃`.
-* `HyperbolicThreeSpace.laplacian_comp_affine`: the hyperbolic Laplacian commutes with the
-  similarities `(x, y) ↦ (ux + v, |u|y)`.
 * `HyperbolicThreeSpace.laplacian_picardHeckeOperator`: `T_ϖ` commutes with the Laplacian.
 * `HyperbolicThreeSpace.laplacian_picardHeckeOperator_add_mul_eq_zero` (LMFDB
   `mf.maass.picard.fourierexpansion`): `T_ϖ` preserves the eigenspaces of the Laplacian.
@@ -41,9 +39,7 @@ fundamental domain, the last condition for `T_ϖ f` to be a Maass cusp form, is 
   `mf.maass.picard.fourierexpansion`): the constant terms of `T_ϖ f` vanish for a cusp form `f`.
 -/
 
-open Complex
-
-open Matrix hiding add_apply smul_apply sum_apply
+open Complex Matrix
 
 open scoped ContDiff MatrixGroups
 
@@ -293,87 +289,6 @@ lemma contDiffOn_picardHeckeOperator (hϖ : ϖ ≠ 0) (hf : ContDiffOn ℝ ∞ f
   rw [picardHeckeOperator_eq_sum hϖ]
   exact ContDiffOn.sum fun j _ ↦
     contDiffOn_const.mul (contDiffOn_comp_affine _ hf (picardHeckeUnit_ne_zero hϖ j))
-
-lemma fderiv_fderiv_apply (h : DifferentiableAt ℝ (fderiv ℝ f) p) (v₁ v₂ : ℂ × ℝ) :
-    fderiv ℝ (fun q ↦ fderiv ℝ f q v₂) p v₁ = fderiv ℝ (fderiv ℝ f) p v₁ v₂ := by
-  rw [fderiv_clm_apply h (differentiableAt_const v₂)]
-  simp
-
-/-- **The hyperbolic Laplacian commutes with the similarities** `(x, y) ↦ (ux + v, |u|y)` of
-`ℋ₃`, `u ∈ ℂ`: the linear part rotates and scales the `x`-plane and scales `y` by `|u|`, so the
-second derivatives along `x₁` and `x₂` are mixed by the rotation (their cross terms cancel) and
-scaled by `|u|²`, which the factor `y²` of the Laplacian absorbs. -/
-lemma laplacian_comp_affine (hf : ContDiffAt ℝ 2 f (u * p.1 + v, ‖u‖ * p.2)) :
-    laplacian (fun q ↦ f (u * q.1 + v, ‖u‖ * q.2)) p = laplacian f (u * p.1 + v, ‖u‖ * p.2) := by
-  let L : ℂ × ℝ →L[ℝ] ℂ × ℝ :=
-    (u • ContinuousLinearMap.fst ℝ ℂ ℝ).prod (‖u‖ • ContinuousLinearMap.snd ℝ ℂ ℝ)
-  have hL (w : ℂ × ℝ) : L w = (u * w.1, ‖u‖ * w.2) :=
-    rfl
-  have h₁ : L (1, 0) = u.re • ((1 : ℂ), (0 : ℝ)) + u.im • (I, (0 : ℝ)) := by
-    refine Prod.ext ?_ (by simp [hL])
-    simp [hL]
-  have h₂ : L (I, 0) = (-u.im) • ((1 : ℂ), (0 : ℝ)) + u.re • (I, (0 : ℝ)) := by
-    refine Prod.ext (Complex.ext ?_ ?_) (by simp [hL]) <;> simp [hL]
-  have h₃ : L (0, 1) = ‖u‖ • ((0 : ℂ), (1 : ℝ)) := by
-    simp [hL]
-  have hA (q : ℂ × ℝ) : HasFDerivAt (fun q : ℂ × ℝ ↦ (u * q.1 + v, ‖u‖ * q.2)) L q :=
-    (L.hasFDerivAt.add_const ((v, 0) : ℂ × ℝ)).congr_of_eventuallyEq
-      (.of_forall fun q ↦ by simp [hL])
-  have hD : DifferentiableAt ℝ (fderiv ℝ f) (u * p.1 + v, ‖u‖ * p.2) :=
-    (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have hev (w : ℂ × ℝ) : (fun q ↦ fderiv ℝ (fun q ↦ f (u * q.1 + v, ‖u‖ * q.2)) q w) =ᶠ[nhds p]
-      fun q ↦ fderiv ℝ f (u * q.1 + v, ‖u‖ * q.2) (L w) := by
-    filter_upwards [(hA p).continuousAt.eventually
-      ((hf.eventually (by simp)).mono fun q h ↦ h.differentiableAt (by simp))] with q hq
-    rw [fderiv_fun_comp q hq (hA q).differentiableAt, (hA q).fderiv,
-      ContinuousLinearMap.comp_apply]
-  have hsd (w : ℂ × ℝ) : secondDeriv (fun q ↦ f (u * q.1 + v, ‖u‖ * q.2)) p w =
-      fderiv ℝ (fderiv ℝ f) (u * p.1 + v, ‖u‖ * p.2) (L w) (L w) := by
-    rw [secondDeriv, (hev w).fderiv_eq, fderiv_fun_comp (g := fun q' ↦ fderiv ℝ f q' (L w)) p
-      (hD.clm_apply (differentiableAt_const _)) (hA p).differentiableAt, (hA p).fderiv,
-      ContinuousLinearMap.comp_apply, fderiv_fderiv_apply hD]
-  have hd : fderiv ℝ (fun q ↦ f (u * q.1 + v, ‖u‖ * q.2)) p (0, 1) =
-      ‖u‖ * fderiv ℝ f (u * p.1 + v, ‖u‖ * p.2) (0, 1) := by
-    rw [fderiv_fun_comp p (hf.differentiableAt (by norm_num)) (hA p).differentiableAt,
-      (hA p).fderiv, ContinuousLinearMap.comp_apply, h₃, map_smul, real_smul]
-  have hn : ((‖u‖ : ℝ) : ℂ) ^ 2 = (u.re : ℂ) ^ 2 + (u.im : ℂ) ^ 2 := by
-    rw [← ofReal_pow, ← normSq_eq_norm_sq, normSq_apply]
-    push_cast
-    ring1
-  rw [laplacian, laplacian, hsd, hsd, hsd, hd]
-  simp only [secondDeriv, fderiv_fderiv_apply hD]
-  rw [h₁, h₂, h₃]
-  simp only [map_add, map_smul, add_apply, smul_apply, real_smul]
-  push_cast
-  linear_combination (-((p.2 : ℂ) ^ 2 * (fderiv ℝ (fderiv ℝ f) (u * p.1 + v, ‖u‖ * p.2) (1, 0)
-    (1, 0) + fderiv ℝ (fderiv ℝ f) (u * p.1 + v, ‖u‖ * p.2) (I, 0) (I, 0)))) * hn
-
-lemma laplacian_sum {ι : Type*} (s : Finset ι) {G : ι → ℂ × ℝ → ℂ}
-    (hG : ∀ i ∈ s, ContDiffAt ℝ 2 (G i) p) :
-    laplacian (fun q ↦ ∑ i ∈ s, G i q) p = ∑ i ∈ s, laplacian (G i) p := by
-  have hev (w : ℂ × ℝ) : (fun q ↦ fderiv ℝ (fun q' ↦ ∑ i ∈ s, G i q') q w) =ᶠ[nhds p]
-      fun q ↦ ∑ i ∈ s, fderiv ℝ (G i) q w := by
-    filter_upwards [s.eventually_all.mpr fun i hi ↦ (hG i hi).eventually (by simp)] with q hq
-    rw [fderiv_fun_sum fun i hi ↦ (hq i hi).differentiableAt (by simp), sum_apply]
-  have hd (i : ι) (hi : i ∈ s) (w : ℂ × ℝ) : DifferentiableAt ℝ (fun q ↦ fderiv ℝ (G i) q w) p :=
-    (((hG i hi).fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
-      (differentiableAt_const w)
-  simp only [laplacian, secondDeriv, (hev _).fderiv_eq, fderiv_fun_sum fun i hi ↦ hd i hi _,
-    sum_apply, (fderiv_fun_sum fun i hi ↦ ((hG i hi).differentiableAt (by simp))),
-    Finset.sum_sub_distrib, Finset.sum_add_distrib, mul_add, Finset.mul_sum]
-
-lemma laplacian_const_mul (c : ℂ) (hf : ContDiffAt ℝ 2 f p) :
-    laplacian (fun q ↦ c * f q) p = c * laplacian f p := by
-  have hev (w : ℂ × ℝ) :
-      (fun q ↦ fderiv ℝ (fun q' ↦ c * f q') q w) =ᶠ[nhds p] fun q ↦ c * fderiv ℝ f q w := by
-    filter_upwards [hf.eventually (by simp)] with q hq
-    rw [fderiv_const_mul (hq.differentiableAt (by simp)), smul_apply, smul_eq_mul]
-  have hd (w : ℂ × ℝ) : DifferentiableAt ℝ (fun q ↦ fderiv ℝ f q w) p :=
-    ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
-      (differentiableAt_const w)
-  simp only [laplacian, secondDeriv, (hev _).fderiv_eq, fderiv_const_mul (hd _),
-    fderiv_const_mul (hf.differentiableAt (by simp)), smul_apply, smul_eq_mul]
-  ring1
 
 /-- **`T_ϖ` commutes with the hyperbolic Laplacian** on smooth functions: `T_ϖ f` is a combination
 of compositions of `f` with the similarities `(x, y) ↦ (ϖx, |ϖ|y)` and

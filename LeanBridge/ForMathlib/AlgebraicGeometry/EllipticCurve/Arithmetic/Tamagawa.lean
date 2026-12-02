@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.RingTheory.DedekindDomain.HeightOneSpectrumFinite
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
@@ -105,8 +106,7 @@ lemma hasFiniteMulSupport_numberFieldTamagawaNumber [W.IsElliptic] :
   rcases exists_smul_isIntegral (𝓞 K) W with ⟨C, hC⟩
   have hΔ : (integralModel (𝓞 K) (C • W)).Δ ≠ 0 :=
     fun h0 ↦ (C • W).isUnit_Δ.ne_zero <| by rw [← integralModel_Δ_eq (𝓞 K) (C • W), h0, map_zero]
-  refine (Ideal.finite_factors (Ideal.span_singleton_eq_bot.not.mpr hΔ)).subset fun p hp ↦ ?_
-  rw [Set.mem_ofPred_eq, Ideal.dvd_span_singleton]
+  refine (finite_setOf_mem hΔ).subset fun p hp ↦ ?_
   by_contra hΔp
   exact hp <| W.numberFieldTamagawaNumber_eq_one_of_Δ_notMem p C
     (baseChange_integralModel_eq _ _).symm hΔp

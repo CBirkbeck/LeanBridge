@@ -63,6 +63,43 @@ open Complex Matrix MeasureTheory Metric MulAction Set TauCeti
 
 open scoped ComplexConjugate MatrixGroups Pointwise
 
+namespace GaussianInt
+
+lemma finite_setOf_norm_le (C : ℝ) : {a : GaussianInt | ‖(a : ℂ)‖ ≤ C}.Finite := by
+  refine ((finite_Icc (-⌈C⌉) ⌈C⌉).prod (finite_Icc (-⌈C⌉) ⌈C⌉)).preimage
+    (f := fun a : GaussianInt ↦ (a.re, a.im))
+    (fun a _ b _ h ↦ Zsqrtd.ext (congrArg Prod.fst h) (congrArg Prod.snd h)) |>.subset ?_
+  intro a ha
+  have hre : |(a.re : ℝ)| ≤ C := by
+    rw [intCast_re]
+    exact (abs_re_le_norm _).trans ha
+  have him : |(a.im : ℝ)| ≤ C := by
+    rw [intCast_im]
+    exact (abs_im_le_norm _).trans ha
+  have hre' : |a.re| ≤ ⌈C⌉ := by
+    exact_mod_cast hre.trans (Int.le_ceil C)
+  have him' : |a.im| ≤ ⌈C⌉ := by
+    exact_mod_cast him.trans (Int.le_ceil C)
+  exact ⟨abs_le.mp hre', abs_le.mp him'⟩
+
+lemma one_le_normSq {c : GaussianInt} (hc : c ≠ 0) : 1 ≤ normSq (c : ℂ) := by
+  have h : 0 < c.norm := norm_pos.mpr hc
+  have h₁ : 1 ≤ c.norm := by
+    omega
+  rw [← intCast_real_norm]
+  exact_mod_cast h₁
+
+lemma normSq_eq_one_of_mul_eq_one {a d : GaussianInt} (h : a * d = 1) : normSq (d : ℂ) = 1 := by
+  have h₁ : a.norm * d.norm = 1 := by
+    rw [← Zsqrtd.norm_mul, h, Zsqrtd.norm_one]
+  rw [← intCast_real_norm]
+  rcases Int.isUnit_iff.mp (IsUnit.of_mul_eq_one_right _ h₁) with h₂ | h₂
+  · rw [h₂, Int.cast_one]
+  · have h₃ : 0 ≤ d.norm := norm_nonneg d
+    omega
+
+end GaussianInt
+
 namespace HyperbolicThreeSpace
 
 variable (C : ℝ) (γ : PicardGroup) (z : HyperbolicThreeSpace) {s : Set HyperbolicThreeSpace}
@@ -87,23 +124,6 @@ image of `γ` in `PSL(2, ℂ)`. -/
 lemma picardToPSL_smul : picardToPSL γ • z = γ • z :=
   QuotientGroup.induction_on γ fun _ ↦ rfl
 
-private lemma finite_setOf_norm_le : {a : GaussianInt | ‖(a : ℂ)‖ ≤ C}.Finite := by
-  refine ((finite_Icc (-⌈C⌉) ⌈C⌉).prod (finite_Icc (-⌈C⌉) ⌈C⌉)).preimage
-    (f := fun a : GaussianInt ↦ (a.re, a.im))
-    (fun a _ b _ h ↦ Zsqrtd.ext (congrArg Prod.fst h) (congrArg Prod.snd h)) |>.subset ?_
-  intro a ha
-  have hre : |(a.re : ℝ)| ≤ C := by
-    rw [GaussianInt.intCast_re]
-    exact (abs_re_le_norm _).trans ha
-  have him : |(a.im : ℝ)| ≤ C := by
-    rw [GaussianInt.intCast_im]
-    exact (abs_im_le_norm _).trans ha
-  have hre' : |a.re| ≤ ⌈C⌉ := by
-    exact_mod_cast hre.trans (Int.le_ceil C)
-  have him' : |a.im| ≤ ⌈C⌉ := by
-    exact_mod_cast him.trans (Int.le_ceil C)
-  exact ⟨abs_le.mp hre', abs_le.mp him'⟩
-
 lemma finite_setOf_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgroup ∧ ∃ g : SL(2, ℂ),
     (QuotientGroup.mk g : PSL(2, ℂ)) = δ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite := by
   let F : Set SL(2, GaussianInt) := {a | ∀ i j, ‖((a i j : GaussianInt) : ℂ)‖ ≤ C}
@@ -111,7 +131,8 @@ lemma finite_setOf_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgrou
     refine Finite.of_finite_image (f := fun a : SL(2, GaussianInt) ↦
       ((a : Matrix (Fin 2) (Fin 2) GaussianInt) : Fin 2 → Fin 2 → GaussianInt)) ?_
         Subtype.val_injective.injOn
-    refine (Finite.pi fun _ : Fin 2 ↦ Finite.pi fun _ : Fin 2 ↦ finite_setOf_norm_le C).subset ?_
+    refine (Finite.pi fun _ : Fin 2 ↦ Finite.pi fun _ : Fin 2 ↦
+      GaussianInt.finite_setOf_norm_le C).subset ?_
     rintro _ ⟨a, ha, rfl⟩ i - j -
     exact ha i j
   refine (hF.image fun a ↦ picardToPSL (QuotientGroup.mk a)).subset ?_
@@ -147,8 +168,8 @@ lemma exists_forall_height_smul_le : ∃ a : SL(2, GaussianInt), ∀ b : SL(2, G
   let T : Set (GaussianInt × GaussianInt) :=
     (fun b : SL(2, GaussianInt) ↦ (b 1 0, b 1 1)) '' {b | f (b 1 0, b 1 1) ≤ 1}
   have hT : T.Finite := by
-    refine ((finite_setOf_norm_le z.coords.2⁻¹).prod
-      (finite_setOf_norm_le (1 + z.coords.2⁻¹ * ‖z.coords.1‖))).subset ?_
+    refine ((GaussianInt.finite_setOf_norm_le z.coords.2⁻¹).prod
+      (GaussianInt.finite_setOf_norm_le (1 + z.coords.2⁻¹ * ‖z.coords.1‖))).subset ?_
     rintro _ ⟨b, hb, rfl⟩
     have h₁ : normSq ((b 1 0 : GaussianInt) : ℂ) * z.coords.2 ^ 2 ≤ 1 :=
       (le_add_of_nonneg_left (normSq_nonneg _)).trans hb
@@ -256,23 +277,6 @@ lemma covolume_picardSubgroup_lt_top :
   rw [hs.covolume_eq_volume]
   exact hyperbolicVolume_lt_top_picardSubgroup hs
 
-private lemma one_le_normSq {c : GaussianInt} (hc : c ≠ 0) : 1 ≤ normSq (c : ℂ) := by
-  have h : 0 < c.norm := GaussianInt.norm_pos.mpr hc
-  have h₁ : 1 ≤ c.norm := by
-    omega
-  rw [← GaussianInt.intCast_real_norm]
-  exact_mod_cast h₁
-
-private lemma normSq_eq_one_of_mul_eq_one {a d : GaussianInt} (h : a * d = 1) :
-    normSq (d : ℂ) = 1 := by
-  have h₁ : a.norm * d.norm = 1 := by
-    rw [← Zsqrtd.norm_mul, h, Zsqrtd.norm_one]
-  rw [← GaussianInt.intCast_real_norm]
-  rcases Int.isUnit_iff.mp (IsUnit.of_mul_eq_one_right _ h₁) with h₂ | h₂
-  · rw [h₂, Int.cast_one]
-  · have h₃ : 0 ≤ d.norm := GaussianInt.norm_nonneg d
-    omega
-
 lemma height_smul_picardSubgroup {δ : PSL(2, ℂ)} (hδ : δ ∈ picardSubgroup) :
     (δ • z).height = z.height ∨ (δ • z).height ≤ z.height⁻¹ := by
   rcases hδ with ⟨δ, rfl⟩
@@ -290,10 +294,10 @@ lemma height_smul_picardSubgroup {δ : PSL(2, ℂ)} (hδ : δ ∈ picardSubgroup
         rwa [hc, mul_zero, sub_zero] at h
       left
       have hD : moebiusDenom (gaussianIntToSL2C a) z.coords = 1 := by
-        simp [moebiusDenom, hc, normSq_eq_one_of_mul_eq_one hdet]
+        simp [moebiusDenom, hc, GaussianInt.normSq_eq_one_of_mul_eq_one hdet]
       rw [hD, div_one]
     · right
-      have h₁ : 1 ≤ normSq ((a 1 0 : GaussianInt) : ℂ) := one_le_normSq hc
+      have h₁ : 1 ≤ normSq ((a 1 0 : GaussianInt) : ℂ) := GaussianInt.one_le_normSq hc
       have hD : z.coords.2 ^ 2 ≤ moebiusDenom (gaussianIntToSL2C a) z.coords := by
         have h₂ : moebiusDenom (gaussianIntToSL2C a) z.coords =
             normSq (((a 1 0 : GaussianInt) : ℂ) * z.coords.1 + (a 1 1 : GaussianInt)) +

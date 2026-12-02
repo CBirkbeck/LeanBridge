@@ -259,8 +259,7 @@ lemma congruenceEisensteinSubspace_eq_eisensteinFormSubmodule {Γ : Subgroup SL(
       (peterssonScalarProduct_restrict_eq_zero_iff f g hΓ).mp <|
         mem_eisensteinFormSubmodule_iff.mp (primitiveEisensteinSubspace_le_eisensteinFormSubmodule
           hk hN ((mem_congruenceEisensteinSubspace_iff hΓ hk f).mp hf)) _
-  exact eq_of_le_of_inf_le_of_sup_le hle
-    ((isCompl_eisensteinFormSubmodule_cuspFormSubmodule Γ k).inf_eq_bot.trans_le bot_le)
-    (le_top.trans_eq (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule hΓ hk).sup_eq_top.symm)
+  exact (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule hΓ hk).left_unique_of_le
+    (isCompl_eisensteinFormSubmodule_cuspFormSubmodule Γ k) hle
 
 end ModularForm

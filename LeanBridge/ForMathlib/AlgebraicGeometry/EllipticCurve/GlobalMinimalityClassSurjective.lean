@@ -1,4 +1,5 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel
+import LeanBridge.ForMathlib.RingTheory.DedekindDomain.HeightOneSpectrumFinite
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
@@ -150,7 +151,7 @@ lemma exists_isSharpSemiGlobalMinimalAt_of_six_notMem (h6 : (6 : O) ∉ v₀.asI
         (((v₀.intValuation_le_pow_iff_mem i 5).mpr hi).trans_lt (by simp))
   have hc₄₀ : 1 - 48 * a₄ ≠ 0 := fun h ↦ WithZero.exp_ne_zero (by rw [← hvc₄, h, map_zero])
   have hS : {q : HeightOneSpectrum O | 1 - 48 * a₄ ∈ q.asIdeal}.Finite :=
-    (Ideal.finite_factors (by simpa using hc₄₀)).subset fun q hq ↦ Ideal.dvd_span_singleton.mpr hq
+    HeightOneSpectrum.finite_setOf_mem hc₄₀
   have hv₀S : v₀ ∈ hS.toFinset :=
     hS.mem_toFinset.mpr ((v₀.intValuation_lt_one_iff_mem _).mp (by simp [hvc₄]))
   classical
@@ -213,7 +214,7 @@ prime of a semi-global minimal model of some elliptic curve. -/
 lemma exists_globalMinimalityClass_eq (c : ClassGroup (𝓞 K)) :
     ∃ (E : WeierstrassCurve K) (_ : E.IsElliptic), globalMinimalityClass (𝓞 K) E = c := by
   have hfin : {v : HeightOneSpectrum (𝓞 K) | (6 : 𝓞 K) ∈ v.asIdeal}.Finite :=
-    (Ideal.finite_factors (by simp)).subset fun v hv ↦ Ideal.dvd_span_singleton.mpr hv
+    HeightOneSpectrum.finite_setOf_mem (by simp)
   rcases ((infinite_setOf_classGroupMk_eq c).sdiff hfin).nonempty with ⟨v₀, hv₀, h6⟩
   rcases exists_isSharpSemiGlobalMinimalAt_of_six_notMem (K := K) h6 with ⟨E, hE, h⟩
   exact ⟨E, hE, h.classGroupMk_eq_globalMinimalityClass.symm.trans hv₀⟩

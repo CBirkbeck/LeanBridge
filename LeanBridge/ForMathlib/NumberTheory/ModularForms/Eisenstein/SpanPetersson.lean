@@ -84,9 +84,8 @@ complement of the cusp forms under the Petersson scalar product (LMFDB `cmf.eise
 LeanBridge's `ModularForm.eisensteinFormSubmodule`). -/
 lemma congruenceEisensteinSubspace_Gamma1_eq_eisensteinFormSubmodule :
     congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk = eisensteinFormSubmodule (Gamma1 N) k := by
-  refine eq_of_le_of_inf_le_of_sup_le ?_
-    ((isCompl_eisensteinFormSubmodule_cuspFormSubmodule (Gamma1 N) k).inf_eq_bot.trans_le bot_le)
-    (le_top.trans_eq (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule _ hk).sup_eq_top.symm)
+  refine (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule _ hk).left_unique_of_le
+    (isCompl_eisensteinFormSubmodule_cuspFormSubmodule (Gamma1 N) k) ?_
   rw [← span_range_form_eq_congruenceEisensteinSubspace hk, Submodule.span_le, Set.range_subset_iff]
   exact charIndex_form_mem_eisensteinFormSubmodule hk
 

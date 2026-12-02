@@ -218,14 +218,10 @@ noncomputable def lmfdbEmbeddingKey : Lex (ℕ → ℝ ×ₗ ℝ) :=
   toLex fun n ↦ toLex (((qExpansion 1 g.toCuspForm).coeff (n + 1)).re,
     ((qExpansion 1 g.toCuspForm).coeff (n + 1)).im)
 
-lemma lmfdbEmbeddingKey_injective : Function.Injective (lmfdbEmbeddingKey : Newform N k → _) := by
-  intro g g' h
-  refine Newform.ext <| CuspForm.qExpansion_injective one_pos
-    (one_mem_strictPeriods_Gamma1_map N) <| PowerSeries.ext fun n ↦ ?_
-  rcases n with _ | n
-  · rw [CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map N),
-      CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map N)]
-  · exact (Prod.ext_iff.mp (toLex.injective (congrFun (toLex.injective h) n))).elim Complex.ext
+lemma lmfdbEmbeddingKey_injective : Function.Injective (lmfdbEmbeddingKey : Newform N k → _) :=
+  fun _ _ h ↦ injective_qExpansion_coeff_pnat <| funext fun
+    | ⟨n + 1, _⟩ => (Prod.ext_iff.mp (toLex.injective (congrFun (toLex.injective h) n))).elim
+      Complex.ext
 
 variable (g) in
 /-- The **index `i`** of a complex newform `g` among the newforms of its orbit with its nebentypus

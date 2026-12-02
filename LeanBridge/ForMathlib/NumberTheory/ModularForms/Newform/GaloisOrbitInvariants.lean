@@ -61,18 +61,10 @@ lemma abscissaOfAbsConv_coeff_lt_top :
 /-- **Distinct newforms of a given level and weight have distinct `L`-functions**
 (LMFDB `cmf.embedding`). -/
 lemma LSeries_coeff_injective : Function.Injective fun g : Newform N k ↦
-    LSeries fun n ↦ (qExpansion 1 g.toCuspForm).coeff n := by
-  intro g g' h
-  have hcoeff : ∀ n ≠ 0,
-      (qExpansion 1 g.toCuspForm).coeff n = (qExpansion 1 g'.toCuspForm).coeff n :=
+    LSeries fun n ↦ (qExpansion 1 g.toCuspForm).coeff n := fun g g' h ↦
+  injective_qExpansion_coeff_pnat <| funext fun n ↦
     (LSeries_eq_iff_of_abscissaOfAbsConv_lt_top (abscissaOfAbsConv_coeff_lt_top g)
-      (abscissaOfAbsConv_coeff_lt_top g')).mp h
-  refine Newform.ext <| CuspForm.qExpansion_injective one_pos
-    (one_mem_strictPeriods_Gamma1_map N) <| PowerSeries.ext fun n ↦ ?_
-  rcases eq_or_ne n 0 with rfl | hn
-  · rw [CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map N),
-      CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map N)]
-  · exact hcoeff n hn
+      (abscissaOfAbsConv_coeff_lt_top g')).mp h n n.ne_zero
 
 /-- **Distinct embeddings of a newform have distinct `L`-functions** (LMFDB `cmf.embedding`). -/
 lemma IsEmbedding.LSeries_ne (hι : f.IsEmbedding g ι) (hι' : f.IsEmbedding g' ι') (hne : ι ≠ ι') :
