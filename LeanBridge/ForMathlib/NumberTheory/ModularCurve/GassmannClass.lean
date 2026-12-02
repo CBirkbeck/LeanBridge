@@ -1,11 +1,13 @@
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level
-import Mathlib.Algebra.Group.Conj
+import TauCeti.GroupTheory.AlmostConjugate
 
 /-!
 # Gassmann classes of open subgroups of `GL₂(ℤ̂)`
 
 Two subgroups `H₁` and `H₂` of a finite group `G` are Gassmann equivalent if `|C ∩ H₁| = |C ∩ H₂|`
-for every conjugacy class `C` of `G`. Two open subgroups of `GL₂(ℤ̂)` are Gassmann equivalent if
+for every conjugacy class `C` of `G`. This is Tau Ceti's `Subgroup.AlmostConjugate`, whose API
+applies to it: for instance Gassmann equivalence is an equivalence relation
+(`Subgroup.AlmostConjugate.equivalence`). Two open subgroups of `GL₂(ℤ̂)` are Gassmann equivalent if
 their reductions modulo `N` are Gassmann equivalent in `GL₂(ℤ/Nℤ)`, where `N` is the least common
 multiple of their levels: both are then inverse images of their reductions modulo `N`, so this is
 Gassmann equivalence in the finite quotient `GL₂(ℤ/Nℤ)` of `GL₂(ℤ̂)` through which they both
@@ -19,14 +21,13 @@ with isogenous Jacobians (Prasad–Rajan), are not formalised.
 ## Main definitions
 
 * `Subgroup.IsGassmannEquivalent` (LMFDB `group.gassmann_equivalence`): Gassmann equivalence of
-  subgroups.
+  subgroups, an abbreviation of Tau Ceti's `Subgroup.AlmostConjugate`.
 * `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`: Gassmann equivalence of open subgroups of
   `GL₂(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.gassmannClass` (LMFDB `modcurve.gassmann_class`): the Gassmann class.
 
 ## Main results
 
-* `Subgroup.isGassmannEquivalent_equivalence`: Gassmann equivalence is an equivalence relation.
 * `Subgroup.isGassmannEquivalent_of_equiv` and `Subgroup.isGassmannEquivalent_range`: subgroups
   matched by a conjugacy-preserving bijection, for instance the images of two embeddings that
   agree up to conjugacy, are Gassmann equivalent.
@@ -44,13 +45,9 @@ variable {G X : Type*} [Group G] [Group X] {H K : Subgroup G}
 `group.gassmann_equivalence`) if `|C ∩ H₁| = |C ∩ H₂|` for every conjugacy class `C` of `G`. The
 LMFDB applies this to finite groups `G`; for infinite `G` the cardinalities are `Nat.card`, which is
 `0` on infinite sets; the LMFDB's extension to subgroups of finite index is
-`Subgroup.IsRepGassmannEquivalent`. -/
-def IsGassmannEquivalent (H₁ H₂ : Subgroup G) : Prop :=
-  ∀ C : ConjClasses G, Nat.card ↥(C.carrier ∩ H₁) = Nat.card ↥(C.carrier ∩ H₂)
-
-/-- **Gassmann equivalence is an equivalence relation.** -/
-lemma isGassmannEquivalent_equivalence : Equivalence (IsGassmannEquivalent (G := G)) :=
-  ⟨fun _ _ ↦ rfl, fun h C ↦ (h C).symm, fun h h' C ↦ (h C).trans (h' C)⟩
+`Subgroup.IsRepGassmannEquivalent`. It is Tau Ceti's `Subgroup.AlmostConjugate`. -/
+abbrev IsGassmannEquivalent (H₁ H₂ : Subgroup G) : Prop :=
+  H₁.AlmostConjugate H₂
 
 /-- **Subgroups matched by a conjugacy-preserving bijection are Gassmann equivalent**: if
 `e : H ≃ K` sends every `h` to a conjugate of `h` in `G`, it maps `C ∩ H` onto `C ∩ K` for every

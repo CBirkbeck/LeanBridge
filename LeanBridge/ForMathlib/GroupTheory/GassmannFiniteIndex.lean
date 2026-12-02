@@ -209,7 +209,7 @@ variable (G) in
 /-- Gassmann equivalence as a setoid on the subgroups of `G`, whose classes are the Gassmann
 classes. -/
 def gassmannSetoid : Setoid (Subgroup G) :=
-  ⟨IsGassmannEquivalent, isGassmannEquivalent_equivalence⟩
+  ⟨IsGassmannEquivalent, AlmostConjugate.equivalence⟩
 
 /-- The **lexicographic order on the Gassmann classes** (LMFDB `group.gassmann_equivalence`): an
 ordering `e` of the conjugacy classes of `G` orders the Gassmann classes of subgroups of `G` by

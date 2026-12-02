@@ -51,6 +51,8 @@ and `Q(σ x) = Q(x)` gives `2 B(L, L) ⊆ α² ℤ` by polarisation, so `L` is a
 * `LinearMap.BilinForm.isArithmeticLattice_iff` (LMFDB `lattice.arithmetic`): a finitely generated
   discrete `L` is arithmetic exactly when it is similar to an integral lattice, finitely generated
   and discrete, of the same space; it can be taken to be `√c L`.
+* `LinearMap.BilinForm.isIntegralLattice_innerₗ_iff`: in a real inner product space the integral
+  lattices are Tau Ceti's, `ZLattice.IsIntegral`.
 * `LinearMap.BilinForm.isArithmeticLattice_innerₗ_iff`: in a real inner product space this is
   `ZLattice.IsArithmetic`.
 -/
@@ -88,6 +90,10 @@ of a real inner product space, it is Tau Ceti's `ZLattice.IsIntegral`. -/
 def IsIntegralLattice : Prop :=
   ∀ x ∈ L, ∀ y ∈ L, ∃ n : ℤ, B x y = n
 
+/-- **For an inner product, the integral lattices are Tau Ceti's** (LMFDB `lattice.definition`): a
+`ℤ`-submodule `N` of a real inner product space `E` is integral for the inner product,
+`LinearMap.BilinForm.IsIntegralLattice (innerₗ E) N`, exactly when it is integral in Tau Ceti's
+sense, `ZLattice.IsIntegral N`. -/
 lemma isIntegralLattice_innerₗ_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {N : Submodule ℤ E} : IsIntegralLattice (innerₗ E) N ↔ ZLattice.IsIntegral N :=
   ZLattice.isIntegral_iff.symm

@@ -29,7 +29,9 @@ variable (K : Type*) [Field K] [NumberField K]
 /-- **The analytic class number formula** (LMFDB `nf.class_number_formula`): the Dedekind zeta
 function of `K` continues holomorphically from `Re s > 1` to `Re s > 1 - 1 / [K : ℚ]` minus the
 point `s = 1`, and the continuation `F` satisfies `lim_{s → 1} (s - 1) F(s) = ρ`, where
-`ρ = dedekindZeta_residue K = 2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)` (`dedekindZeta_residue_def`). -/
+`ρ = dedekindZeta_residue K = 2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)` (`dedekindZeta_residue_def`). It is
+superseded by `LeanBridge.classNumberFormula`, Hecke's continuation of `ζ_K` to the whole complex
+plane, with the same residue. -/
 lemma exists_tendsto_sub_one_mul_dedekindZeta : ∃ F : ℂ → ℂ, DifferentiableOn ℂ F
     ({s | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} \ {1}) ∧ (∀ s : ℂ, 1 < s.re → F s =
     dedekindZeta K s) ∧ Tendsto (fun s ↦ (s - 1) * F s) (𝓝[≠] 1) (𝓝 (dedekindZeta_residue K)) := by

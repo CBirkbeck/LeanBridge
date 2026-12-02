@@ -46,7 +46,7 @@ open UpperHalfPlane hiding I
 
 open scoped MatrixGroups Real
 
-lemma TauCeti.frickeGL_one_eq_mapGL_S : frickeGL ℝ 1 = mapGL ℝ ModularGroup.S := by
+lemma LeanBridge.frickeGL_one_eq_mapGL_S : TauCeti.frickeGL ℝ 1 = mapGL ℝ ModularGroup.S := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -84,7 +84,7 @@ lemma normalizedFrickeOperatorCusp_eq_self : TauCeti.normalizedFrickeOperatorCus
     rw [TauCeti.Gamma1_one_map_eq_SL]
     exact ⟨ModularGroup.S, rfl⟩
   ext z
-  rw [TauCeti.coe_normalizedFrickeOperatorCusp, TauCeti.frickeGL_one_eq_mapGL_S,
+  rw [TauCeti.coe_normalizedFrickeOperatorCusp, LeanBridge.frickeGL_one_eq_mapGL_S,
     SlashInvariantFormClass.slash_action_eq f _ hmem, TauCeti.atkinLehnerNormalizer_def]
   simp
 

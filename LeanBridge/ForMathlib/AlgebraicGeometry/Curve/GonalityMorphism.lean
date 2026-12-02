@@ -47,6 +47,8 @@ is not formalised.
 
 ## Main results
 
+* `AlgebraicGeometry.Scheme.Hom.finrank_eq_functionFieldDegree`: the degree of a finite flat
+  morphism is Mathlib's rank `AlgebraicGeometry.Scheme.Hom.finrank` at every point.
 * `AlgebraicGeometry.Scheme.functionFieldDegree_eq_finrank_adjoin`: a dominant `k`-morphism
   `X ⟶ ℙ¹_k` has degree `[k(X) : k(t)]`, for `t` the pullback of `X₁ / X₀`.
 * `AlgebraicGeometry.Scheme.finiteDimensional_fieldRange_of_isAlgebraicCurveOver`: a dominant
@@ -82,6 +84,10 @@ is Mathlib's rank `Scheme.Hom.finrank f y` at every point `y` (Tau Ceti's
 noncomputable def functionFieldDegree : ℕ :=
   Module.finrank f.functionFieldMap.hom.fieldRange X.functionField
 
+/-- **The degree of a finite flat morphism is its rank** (LMFDB `ag.gonality`): for `f` finite and
+flat, Mathlib's rank `f.finrank y` of `f` at any point `y` of `Y`
+(`AlgebraicGeometry.Scheme.Hom.finrank`) is the degree `f.functionFieldDegree`, that of the function
+field of `X` over the pullback of the function field of `Y`. -/
 lemma finrank_eq_functionFieldDegree [IsFinite f] [Flat f] (y : Y) :
     f.finrank y = f.functionFieldDegree :=
   f.finrank_eq_finrank_fieldRange_functionFieldMap y

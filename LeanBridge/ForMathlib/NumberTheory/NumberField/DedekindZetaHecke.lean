@@ -47,6 +47,7 @@ number formula, `NumberField.ClassNumberFormula` (LMFDB `nf.class_number_formula
 -/
 
 open Complex Filter NumberField InfinitePlace Set TauCeti GlobalNumberFields LFunctions
+
 open scoped nonZeroDivisors Topology
 
 namespace LeanBridge

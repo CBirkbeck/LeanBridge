@@ -65,6 +65,8 @@ the plane, non-singular everywhere, with Jacobian matrix `(0, 2y)` of rank zero 
 * `KaehlerDifferential.mem_freeLocus_iff_finrank_tensorProduct_le`: the differentials of such a
   domain are free at a point exactly when their fibre there has dimension at most the Krull
   dimension.
+* `AlgHom.jacobianAt_eq_jacobiMatrixAt`: the Jacobian matrix at `P` is Tau Ceti's
+  `TauCeti.jacobiMatrixAt` at the coordinates of `P`.
 * `AlgHom.finrank_tensorProduct_add_rank_jacobianAt`: the dimension of the fibre of the
   differentials and the rank of the Jacobian matrix of generators of the ideal add up to the number
   of variables.
@@ -271,6 +273,10 @@ ring by `π`: the point `P` is the algebra map `A → L`, and the partial deriva
 noncomputable def jacobianAt : Matrix σ ι L :=
   Matrix.of fun i j ↦ algebraMap A L (π (pderiv j (f i)))
 
+/-- **The Jacobian matrix at a point is Tau Ceti's Jacobian matrix at its coordinates** (LMFDB
+`ag.singular_point`): `π.jacobianAt f L`, the matrix `(∂fᵢ/∂Xⱼ)(P)` at the point `P : A → L`, is Tau
+Ceti's `TauCeti.jacobiMatrixAt` of the `fᵢ` with their coefficients mapped to `L`, at the
+coordinates `P(π(Xⱼ))` of `P`. -/
 lemma jacobianAt_eq_jacobiMatrixAt : π.jacobianAt f L = jacobiMatrixAt
     (fun i ↦ (f i).map ((algebraMap A L).comp (algebraMap F A))) (algebraMap A L ∘ π ∘ X) := by
   ext i j

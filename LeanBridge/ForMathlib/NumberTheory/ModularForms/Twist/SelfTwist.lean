@@ -46,6 +46,8 @@ representations, which are not proved here.
 
 ## Main results
 
+* `Int.IsFundamentalDiscr.kroneckerChar_eq_fundamentalDiscriminantCharCast`: the Kronecker character
+  is Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantCharCast` with complex values.
 * `Int.IsFundamentalDiscr.isPrimitive_kroneckerChar`: the Kronecker character is primitive.
 * `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.map`: `σ(g)` is a twist of `σ(f)` by `σ ∘ χ`
   when `g` is a twist of `f` by `χ`.
@@ -85,6 +87,10 @@ self twists (`cmf.self_twist`). For `D = 1` it is the trivial character. -/
 noncomputable def kroneckerChar : DirichletCharacter ℂ D.natAbs :=
   (fundamentalDiscriminantChar D hD).ringHomComp (Int.castRingHom ℂ)
 
+/-- **The Kronecker character is Tau Ceti's character of `D` with complex values** (LMFDB
+`cmf.cm_form`): `hD.kroneckerChar`, the Kronecker character `(D/·)` of the quadratic field of
+discriminant `D`, is Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantCharCast ℂ D hD`, the
+character `fundamentalDiscriminantChar D hD` with its integer values cast to `ℂ`. -/
 lemma kroneckerChar_eq_fundamentalDiscriminantCharCast :
     hD.kroneckerChar = fundamentalDiscriminantCharCast ℂ D hD :=
   rfl

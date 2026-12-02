@@ -23,7 +23,7 @@ Here `M₂(ℤ)` is the range of the entrywise map `M₂(ℤ) → M₂(ℚ)`, an
 
 ## Main results
 
-* `Module.Basis.extendOfIsLattice_repr`: the coordinates of a vector of a lattice in the basis
+* `Module.Basis.extendOfIsFullLattice_repr`: the coordinates of a vector of a lattice in the basis
   extending a basis of the lattice are those in the basis of the lattice.
 * `QuaternionAlgebra.reducedTrace_matrix`: the reduced trace of `M₂(ℚ)` is the trace.
 * `Subalgebra.isMaximalQuaternionOrder_range_mapMatrix` (LMFDB `shimcurve.order`): the integral
@@ -47,7 +47,7 @@ variable (K) in
 /-- **The coordinates of a vector of a lattice in the extended basis are those in the basis of the
 lattice**: for a basis `b` of an `R`-lattice `M` spanning a `K`-vector space `V`, the `K`-basis
 `b.extendOfIsFullLattice K` of `V` gives `v ∈ M` the coordinates of `v` in `b`, mapped to `K`. -/
-lemma extendOfIsLattice_repr (b : Basis κ R M) (v : M) (k : κ) :
+lemma extendOfIsFullLattice_repr (b : Basis κ R M) (v : M) (k : κ) :
     (b.extendOfIsFullLattice K).repr v k = algebraMap R K (b.repr v k) :=
   b.repr_coe_eq_algebraMap (b.extendOfIsFullLattice_apply K) v k
 
@@ -129,7 +129,7 @@ lemma exists_le_map_conj_range_mapMatrix (hO : O.IsQuaternionOrder) :
     rw [hx']
     ext i j
     simp only [LinearMap.toMatrix_apply]
-    exact (b.extendOfIsLattice_repr ℚ ⟨x *ᵥ c j, hc j⟩ i).symm
+    exact (b.extendOfIsFullLattice_repr ℚ ⟨x *ᵥ c j, hc j⟩ i).symm
   · have h : P * (Q * x * P) * Q = x := by
       rw [← mul_assoc, ← mul_assoc, hPQ, one_mul, mul_assoc, hPQ, mul_one]
     simpa only [AlgHom.coe_toRingHom, MulSemiringAction.toAlgHom_apply, ConjAct.units_smul_def,

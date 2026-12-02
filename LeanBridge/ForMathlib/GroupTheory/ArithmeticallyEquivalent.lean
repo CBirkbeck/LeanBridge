@@ -22,6 +22,9 @@ permutation group `G`, independent of the chosen point since `G` is transitive. 
 defined group-theoretically, as the LMFDB computes it. Perlis's theorem, proved with the Chebotarev
 density theorem and no Artin formalism in `LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis`,
 identifies it with the number of fields (`NumberField.arithmeticallyEquivalentFieldCount_eq`).
+Gassmann equivalent subgroups of a finite group have the same order and the same index (Tau Ceti's
+`Subgroup.AlmostConjugate.natCard_eq` and `Subgroup.AlmostConjugate.index_eq`), so the
+arithmetically equivalent fields have the same degree.
 
 ## Main definitions
 
@@ -33,9 +36,6 @@ identifies it with the number of fields (`NumberField.arithmeticallyEquivalentFi
 ## Main results
 
 * `Subgroup.isGassmannEquivalent_conjAct_smul`: conjugate subgroups are Gassmann equivalent.
-* `Subgroup.IsGassmannEquivalent.natCard_eq` and `Subgroup.IsGassmannEquivalent.index_eq`:
-  Gassmann equivalent subgroups of a finite group have the same order and the same index, so the
-  arithmetically equivalent fields have the same degree.
 * `Subgroup.arithmeticallyEquivalentSiblings_conjAct_smul`: the siblings depend only on the
   conjugacy class of `H`.
 * `MulAction.arithmeticallyEquivalentCount_eq`: for a transitive permutation group the count does
@@ -48,42 +48,16 @@ open scoped Pointwise
 
 namespace Subgroup
 
-variable {G : Type*} [Group G] (H K : Subgroup G) (g : ConjAct G)
+variable {G : Type*} [Group G] (H : Subgroup G) (g : ConjAct G)
 
 /-- **Conjugate subgroups are Gassmann equivalent**: conjugation by `g` maps `C ∩ H` bijectively
 onto `C ∩ g H g⁻¹` for every conjugacy class `C`. -/
 lemma isGassmannEquivalent_conjAct_smul : (g • H).IsGassmannEquivalent H :=
-  fun C ↦ Nat.card_congr <| (toPerm g⁻¹ : Equiv.Perm G).subtypeEquiv fun x ↦ by
-    refine and_congr ?_ mem_pointwise_smul_iff_inv_smul_mem
-    rw [toPerm_apply, ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mem_carrier_iff_mk_eq,
-      ConjClasses.mk_eq_mk_iff_isConj.mpr <| isConj_iff.mpr ⟨ConjAct.ofConjAct g⁻¹,
-        (ConjAct.smul_def g⁻¹ x).symm⟩]
+  (almostConjugate_conj_smul (ConjAct.ofConjAct g) H).symm
 
 lemma natCard_eq_sum_natCard_inter [Finite G] [Fintype (ConjClasses G)] :
-    Nat.card H = ∑ C : ConjClasses G, Nat.card ↥(C.carrier ∩ H) := by
-  rw [← Nat.card_sigma]
-  exact Nat.card_congr <| (Equiv.sigmaFiberEquiv fun x : H ↦ ConjClasses.mk (x : G)).symm.trans <|
-    Equiv.sigmaCongrRight fun _ ↦
-      { toFun x := ⟨x.1, ConjClasses.mem_carrier_iff_mk_eq.mpr x.2, x.1.2⟩
-        invFun x := ⟨⟨x.1, x.2.2⟩, ConjClasses.mem_carrier_iff_mk_eq.mp x.2.1⟩ }
-
-variable {H K}
-
-/-- **Gassmann equivalent subgroups of a finite group have the same order**: the order of `H` is
-the sum of the `|C ∩ H|` over the conjugacy classes `C`. -/
-lemma IsGassmannEquivalent.natCard_eq [Finite G] (h : H.IsGassmannEquivalent K) :
-    Nat.card H = Nat.card K := by
-  let hC : Fintype (ConjClasses G) := Fintype.ofFinite _
-  rw [natCard_eq_sum_natCard_inter H, natCard_eq_sum_natCard_inter K]
-  exact Finset.sum_congr rfl fun C _ ↦ h C
-
-/-- **Gassmann equivalent subgroups of a finite group have the same index**: the fields that they
-fix have the same degree. -/
-lemma IsGassmannEquivalent.index_eq [Finite G] (h : H.IsGassmannEquivalent K) : H.index = K.index :=
-  Nat.eq_of_mul_eq_mul_left Nat.card_pos <| by
-    rw [card_mul_index, h.natCard_eq, card_mul_index]
-
-variable (H)
+    Nat.card H = ∑ C : ConjClasses G, Nat.card ↥(C.carrier ∩ H) :=
+  natCard_eq_sum_natCard_mem_carrier H
 
 /-- The **arithmetically equivalent siblings** (LMFDB `gg.arithmetically_equivalent`) of a
 subgroup `H` of a group `G`: the conjugacy classes of subgroups `H₂` of `G`, other than that of

@@ -127,6 +127,11 @@ def isoSetoid (F E : Type*) [Field F] [Field E] [Algebra F E] : Setoid (Intermed
   r K K' := Nonempty (K ≃ₐ[F] K')
   iseqv := ⟨fun _ ↦ ⟨AlgEquiv.refl⟩, fun ⟨e⟩ ↦ ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ ↦ ⟨e.trans e'⟩⟩
 
+lemma fixedField_stabilizer {F K E : Type*} [Field F] [Field K] [Field E] [Algebra F K]
+    [Algebra F E] [FiniteDimensional F E] [IsGalois F E] (φ : K →ₐ[F] E) :
+    fixedField (stabilizer Gal(E/F) φ) = φ.fieldRange := by
+  rw [stabilizer_algHom_eq_fixingSubgroup, IsGalois.fixedField_fixingSubgroup]
+
 end IntermediateField
 
 namespace NumberField
@@ -205,10 +210,8 @@ from the conjugacy classes of subgroups `H₂` with `|H₁ ∩ C| = |H₂ ∩ C|
 lemma bijOn_fixedFieldClass (φ : K →ₐ[ℚ] L) : Set.BijOn (fixedFieldClass ι)
     (stabilizer Gal(L/ℚ) φ).arithmeticallyEquivalentSiblings
       (arithmeticallyEquivalentFields K) := by
-  have hfix : fixedField (stabilizer Gal(L/ℚ) φ) = φ.fieldRange := by
-    rw [stabilizer_algHom_eq_fixingSubgroup, IsGalois.fixedField_fixingSubgroup]
   let eK : fixedField (stabilizer Gal(L/ℚ) φ) ≃ₐ[ℚ] K :=
-    (equivOfEq hfix).trans φ.equivFieldRange.symm
+    (equivOfEq (fixedField_stabilizer φ)).trans φ.equivFieldRange.symm
   refine ⟨?_, (fixedFieldClass_injective ι).injOn, ?_⟩
   · rintro _ ⟨hc, H, rfl, hH⟩
     have : FiniteDimensional ℚ ((fixedField H).map ι) :=

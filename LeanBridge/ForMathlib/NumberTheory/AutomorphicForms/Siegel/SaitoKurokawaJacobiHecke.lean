@@ -20,9 +20,9 @@ where `(-N/p)` is the Kronecker symbol (`ModularForm.negKronecker`) and `c(N/p²
 `φ_{10,1}` (`k = 9`, `f = Δ E₆`) at `p = 2, 3, 5, 7` and `N < 200`. At `p = 2` it fails for
 `N ≡ 1, 2 (mod 4)`, where `c(N) = 0` but `c(4N)` need not vanish (`c(4) = -2` for `φ_{10,1}`).
 
-The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`). Tau Ceti's
-`TauCeti.kroneckerSym (-N) p`, at the pin since the v4.36.0 bump (`kroneckerSym_two_right`,
-`kroneckerSym_eq_legendreSym`), should replace it.
+The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`). It is Tau Ceti's
+`TauCeti.kroneckerSym (-N) p` (`ModularForm.negKronecker_eq_kroneckerSym`), at the pin since the
+v4.36.0 bump, which should replace it.
 
 ## Main definitions
 
@@ -31,6 +31,8 @@ The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`). Tau 
 ## Main results
 
 * `ModularForm.sum_divisors_mul_hecke_eq_zero`: a Hecke operator through a Dirichlet convolution.
+* `ModularForm.negKronecker_eq_kroneckerSym`: the Kronecker symbol `(-N/p)` is Tau Ceti's
+  `TauCeti.kroneckerSym (-N) p`.
 * `ModularForm.jacobiDiscrCoeff_hecke`: the Hecke relation of the coefficients by discriminant.
 -/
 
@@ -108,6 +110,17 @@ lemma fundamentalDiscriminantChar_two {D : ℤ} (hD : D.IsFundamentalDiscr) :
   exact Finset.prod_congr rfl fun P hP ↦ primeDiscriminantCharFun_two (hs P hP)
 
 variable [Fact p.Prime]
+
+/-- **The Kronecker symbol `(-N/p)` is Tau Ceti's**: `ModularForm.negKronecker p N` is Tau Ceti's
+`TauCeti.kroneckerSym (-N) p`, both being `χ₈(N) = χ₈(-N)` at `p = 2` and the Legendre symbol
+`(-N/p)` at an odd prime `p`. -/
+lemma negKronecker_eq_kroneckerSym (N : ℤ) : negKronecker p N = kroneckerSym (-N) p := by
+  rw [negKronecker]
+  split_ifs with hp2
+  · subst hp2
+    rw [Nat.cast_ofNat, kroneckerSym_two_right, Int.cast_neg]
+    exact (by decide : ∀ x : ZMod 8, ZMod.χ₈ x = ZMod.χ₈ (-x)) _
+  · exact (kroneckerSym_eq_legendreSym (-N) p hp2).symm
 
 lemma negKronecker_natAbs_mul_sq {D : ℤ} (hD : D.IsFundamentalDiscr) (hD₀ : D < 0) (f : ℕ) :
     negKronecker p ((D.natAbs * f ^ 2 : ℕ) : ℤ) =

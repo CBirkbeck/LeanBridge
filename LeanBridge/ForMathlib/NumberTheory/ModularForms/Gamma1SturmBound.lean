@@ -29,6 +29,8 @@ weight `12`: these are the better bounds for newforms in certain cases that the 
 * `CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod` (LMFDB `cmf.sturm_bound_gamma1`):
   `[SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)`.
 * `ModularForm.sturmBoundGamma1_eq`: the Sturm bound is `⌊k N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2) / 12⌋`.
+* `ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one`: for `k ≥ 0` the Sturm bound is Tau Ceti's
+  `ModularForm.sturmLength` of `Γ₁(N)` minus one.
 * `ModularForm.eq_of_sturmBoundGamma1`: two forms of `M_k(Γ₁(N))` whose `q`-expansions agree up to
   the Sturm bound are equal.
 * `HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1`: two newforms of level `N` and weight `k` whose
@@ -81,6 +83,11 @@ lemma sturmBoundGamma1_eq : sturmBoundGamma1 N k =
   rw [sturmBoundGamma1, index_Gamma1_eq_sq_mul_prod]
 
 variable {N k} in
+/-- **The Sturm bound of `M_k(Γ₁(N))` is Tau Ceti's Sturm length minus one** (LMFDB
+`cmf.sturm_bound_gamma1`): for `k ≥ 0`, the Sturm bound `ModularForm.sturmBoundGamma1 N k` is
+`ModularForm.sturmLength Γ k - 1` for `Γ` the image of `Γ₁(N)` in `GL₂(ℝ)`, where Tau Ceti's
+`sturmLength` is the number of `q`-expansion coefficients at `∞` that determine a modular form of
+weight `k` on `Γ`. -/
 lemma sturmBoundGamma1_eq_sturmLength_sub_one (hk : 0 ≤ k) :
     sturmBoundGamma1 N k = sturmLength ((Gamma1 N).map (mapGL ℝ)) k - 1 := by
   rw [sturmLength_def, Subgroup.card_quotient_mapGL_eq_index, Nat.cast_add, Nat.cast_one,

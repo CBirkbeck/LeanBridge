@@ -106,8 +106,9 @@ lemma conreyCharacter_eq_of_coe_eq {u : (ZMod N)ˣ} (hu : (u : ZMod N) = χ.lmfd
     conreyCharacter N u = χ :=
   Units.ext (hu.trans χ.natCast_lmfdbConreyIndex) ▸ (conreyCharacter N).apply_symm_apply χ
 
-/-- **The Conrey index of `χ_N(n, ·)` is `n`** for `n` coprime to `N` with `1 ≤ n < max(N, 2)`:
-the Conrey index inverts the labelling `n ↦ χ_N(n, ·)`. -/
+/-- **The Conrey index of `χ_N(n, ·)` is `n`** for `n` coprime to `N` with `1 ≤ n < max(N, 2)`: the
+Conrey index `DirichletCharacter.lmfdbConreyIndex` inverts the labelling `n ↦ χ_N(n, ·)`, Tau Ceti's
+`TauCeti.conreyCharacter`. -/
 lemma lmfdbConreyIndex_conreyCharacter_unitOfCoprime {n : ℕ} (hn : n.Coprime N) (h1 : 1 ≤ n)
     (hnN : n < max N 2) : (conreyCharacter N (ZMod.unitOfCoprime n hn)).lmfdbConreyIndex = n := by
   rcases le_or_gt N 1 with hN | hN
@@ -118,7 +119,8 @@ lemma lmfdbConreyIndex_conreyCharacter_unitOfCoprime {n : ℕ} (hn : n.Coprime N
 
 variable {χ} in
 /-- **The Conrey index is the unique `n` with `χ = χ_N(n, ·)`** among the `n` coprime to `N` with
-`1 ≤ n < max(N, 2)`. -/
+`1 ≤ n < max(N, 2)`, where the Conrey index is `DirichletCharacter.lmfdbConreyIndex` and `χ_N(n, ·)`
+is Tau Ceti's `TauCeti.conreyCharacter`. -/
 lemma lmfdbConreyIndex_eq_of_conreyCharacter_eq {n : ℕ} (hn : n.Coprime N) (h1 : 1 ≤ n)
     (hnN : n < max N 2) (h : conreyCharacter N (ZMod.unitOfCoprime n hn) = χ) :
     χ.lmfdbConreyIndex = n :=

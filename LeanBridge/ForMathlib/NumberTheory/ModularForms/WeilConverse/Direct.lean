@@ -356,7 +356,7 @@ lemma hasWeilFunctionalEquations_discriminant : HasWeilFunctionalEquations
       MulChar.one_apply (isUnit_of_subsingleton _)
     rw [hE, h1, one_smul]
     exact slash_action_generators_SL2Z discriminant_S_invariant discriminant_T_invariant γ
-  · rw [hE, frickeGL_one_eq_mapGL_S, Nat.cast_one, one_cpow, one_smul]
+  · rw [hE, LeanBridge.frickeGL_one_eq_mapGL_S, Nat.cast_one, one_cpow, one_smul]
     exact discriminant_S_invariant
 
 end ModularForm

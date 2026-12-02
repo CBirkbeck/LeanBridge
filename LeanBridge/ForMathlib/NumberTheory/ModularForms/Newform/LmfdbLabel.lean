@@ -51,6 +51,8 @@ and `x` are the letter codes of the indices recorded here, and the letter code i
 
 * `HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift`: the letter `a` of the label is that of
   the label of the Galois orbit of the nebentypus.
+* `HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one`: the character
+  key of the LMFDB's sort order is one more than the index `a` of the label.
 * `HeckeRing.GL2.NewformOrbit.lmfdbLabel_injective`,
   `HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel`: the label `N.k.a.x` determines the
   newform orbit, in a given level and weight and among all of them.
@@ -133,6 +135,11 @@ lemma level_lmfdbLabel : O.lmfdbLabel.level = N :=
 lemma weight_lmfdbLabel : O.lmfdbLabel.weight = k :=
   Quotient.inductionOn O fun _ ↦ rfl
 
+/-- **The character key of the sort order is one more than the character index of the label** (LMFDB
+`cmf.sort_order`, `cmf.label`): `O.characterOrbitIndex`, the index of the Galois orbit of the
+nebentypus of `O` counted from `1` (LeanBridge's `DirichletCharacter.orbitIndex`), is one more than
+the index `a` of the label `N.k.a.x`, the field `charOrbit` of Tau Ceti's label prefix, counted from
+`0` (Tau Ceti's `DirichletCharacter.galoisOrbitIndex`). -/
 lemma characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one :
     O.characterOrbitIndex = O.lmfdbLabel.charOrbit + 1 :=
   Quotient.inductionOn O fun _ ↦ orbitIndex_eq_galoisOrbitIndex_add_one

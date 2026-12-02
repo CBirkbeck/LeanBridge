@@ -119,9 +119,8 @@ only if it is conjugate to `H₀` or to the twisted subgroup `K₀`. -/
 lemma isGassmannEquivalent_affineLinearSubgroup_iff :
     H.IsGassmannEquivalent (affineLinearSubgroup (ZMod 8)) ↔
       (affineLinearSubgroup (ZMod 8)).IsConjugate H ∨ zmodEightTwistedSubgroup.IsConjugate H := by
-  refine ⟨fun hH ↦ ?_, fun h ↦ isGassmannEquivalent_equivalence.symm <| h.elim
-    IsConjugate.isGassmannEquivalent fun hc ↦ isGassmannEquivalent_equivalence.trans
-      isGassmannEquivalent_zmodEightTwistedSubgroup hc.isGassmannEquivalent⟩
+  refine ⟨fun hH ↦ ?_, fun h ↦ (h.elim IsConjugate.isGassmannEquivalent fun hc ↦
+    isGassmannEquivalent_zmodEightTwistedSubgroup.trans hc.isGassmannEquivalent).symm⟩
   rcases (by decide : ∃ a b : (ZMod 8)ˣ, (a : ZMod 8) = 3 ∧ (b : ZMod 8) = 5 ∧
     ∀ u, u = 1 ∨ u = a ∨ u = b ∨ u = a * b) with ⟨a, b, ha, hb, hab⟩
   have hcard : Nat.card H = 4 := hH.natCard_eq.trans (natCard_range_eq_four inr_injective)
@@ -162,7 +161,7 @@ lemma arithmeticallyEquivalentSiblings_affineLinearSubgroup :
     · exact Quotient.sound ⟨ConjAct.toConjAct d, rfl⟩
   · rintro rfl
     refine ⟨fun hK ↦ not_isConjugate_zmodEightTwistedSubgroup ?_, _, rfl,
-      isGassmannEquivalent_equivalence.symm isGassmannEquivalent_zmodEightTwistedSubgroup⟩
+      isGassmannEquivalent_zmodEightTwistedSubgroup.symm⟩
     rcases orbitRel_apply.mp (Quotient.exact hK) with ⟨d, hd⟩
     exact ⟨ConjAct.ofConjAct d, hd⟩
 

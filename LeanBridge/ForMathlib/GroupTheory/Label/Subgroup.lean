@@ -260,7 +260,7 @@ classes of subgroups for the four relations. -/
 lemma exists_isLabelling (hG : ℓG.IsConsistent G) : ∃ ℓ : Subgroup G → Label, IsLabelling ℓG ℓ := by
   rcases exists_code (isAutGassmannEquivalent_equivalence (G := G)) with ⟨f₁, hf₁⟩
   rcases exists_code (isAutomorphic_equivalence (G := G)) with ⟨f₂, hf₂⟩
-  rcases exists_code (isGassmannEquivalent_equivalence (G := G)) with ⟨f₃, hf₃⟩
+  rcases exists_code (AlmostConjugate.equivalence (G := G)) with ⟨f₃, hf₃⟩
   rcases exists_code (isConjugate_equivalence (G := G)) with ⟨f₄, hf₄⟩
   have haut (H K : Subgroup G) (h : H.IsAutomorphic K) :
       (⟨f₁ H, f₂ H⟩ : LabelPart) = ⟨f₁ K, f₂ K⟩ :=

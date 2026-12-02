@@ -70,8 +70,6 @@ open AffineGroup (arithmeticallyEquivalentCount_zmod_eight
   isGassmannEquivalent_zmodEightTwistedSubgroup not_isConjugate_zmodEightTwistedSubgroup
   zmodEightTwistedSubgroup)
 
-open FieldTheory (stabilizer_algHom_eq_fixingSubgroup)
-
 open scoped NumberField Pointwise
 
 namespace NumberField
@@ -198,9 +196,8 @@ lemma isGassmannEquivalent_stabilizer (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot 
   rw [stabilizer_embedding hα hζ hL, stabilizer_embeddingFortyEight hα hζ hL,
     Subgroup.comap_equiv_eq_map_symm, Subgroup.comap_equiv_eq_map_symm]
   exact Subgroup.isGassmannEquivalent_iff_almostConjugate.mpr <|
-    (Subgroup.isGassmannEquivalent_iff_almostConjugate.mp <|
-      Subgroup.isGassmannEquivalent_equivalence.symm
-        isGassmannEquivalent_zmodEightTwistedSubgroup).map (galEquiv hα hζ hL).symm
+    (Subgroup.isGassmannEquivalent_iff_almostConjugate.mp
+      isGassmannEquivalent_zmodEightTwistedSubgroup.symm).map (galEquiv hα hζ hL).symm
 
 lemma not_exists_conj_smul_stabilizer (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8)
     (hL : ℚ⟮α, ζ⟯ = ⊤) : ¬∃ σ : Gal(L/ℚ), MulAut.conj σ • stabilizer Gal(L/ℚ) (embedding hα) =
@@ -212,11 +209,6 @@ lemma not_exists_conj_smul_stabilizer (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot 
       (galEquiv hα hζ hL).surjective ?_⟩
   rw [← hσ]
   exact Subgroup.comap_map_conj _ _ σ
-
-variable [FiniteDimensional ℚ L] [IsGalois ℚ L] in
-lemma fixedField_stabilizer {K : Type*} [Field K] [Algebra ℚ K] (φ : K →ₐ[ℚ] L) :
-    fixedField (stabilizer Gal(L/ℚ) φ) = φ.fieldRange := by
-  rw [stabilizer_algHom_eq_fixingSubgroup, IsGalois.fixedField_fixingSubgroup]
 
 lemma dedekindZeta_eq (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (hL : ℚ⟮α, ζ⟯ = ⊤) :
     dedekindZeta QEighthRootFortyEight = dedekindZeta QEighthRootThree := by
