@@ -319,7 +319,7 @@ For rational Sato-Tate groups the set of minimal supergroups that are also ratio
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[] {uses "st_group.subgroups"}[] {uses "st_group.supgroups"}[] {uses "st_group.weight"}[]
 :::
 
-:::definition "st_group.supgroups"
+:::definition "st_group.supgroups" (lean := "SatoTateGroup.IsMinimalSupergroup, SatoTateGroup.IsMinimalRationalSupergroup, SatoTateGroup.IsMaximal, SatoTateGroup.IsMaximalOfWeight, SatoTateGroup.isMaximal_iff_isMaximalOfWeight, SatoTateGroup.IsFiniteIndexSupergroup.map_connectedComponentOfOne_eq, SatoTateGroup.IsMinimalSupergroup.map_connectedComponentOfOne_eq, SatoTateGroup.isMaximalOfWeight_zero_iff")
 *Minimal supergroups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.supgroups))
 
 The *minimal supergroups* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` are the groups $`H` that properly contain $`G` with finite index and do not properly contain any other proper supergroup of $`G`; they necessarily have the same {bpref "st_group.identity_component"}[identity component] $`H^0=G^0` as $`G`.

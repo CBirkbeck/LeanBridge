@@ -32,6 +32,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalProjectiveLine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
@@ -121,6 +122,7 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselK
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
 import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.BranchLocus
 import LeanBridge.ForMathlib.FieldTheory.Galois.PrimitiveRootAction
 import LeanBridge.ForMathlib.FieldTheory.Galois.StemFieldAutomorphisms
@@ -701,7 +703,9 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.NormalizerCircle
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.OrthogonalClassification
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.RealLieGroup
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SupergroupIdentityComponent
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.WeightZeroDegreeOne
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.WeightZeroDegreeOneMaximal
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.AutPmMuFinite
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.Coarse
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.CompletedUnitsProfinite
@@ -1122,6 +1126,7 @@ import TauCeti.FieldTheory.FunctionField.Belyi.LocalData
 import TauCeti.FieldTheory.FunctionField.Belyi.Model
 import TauCeti.FieldTheory.FunctionField.Different.Hurwitz
 import TauCeti.FieldTheory.FunctionField.Different.Tame
+import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
 import TauCeti.FieldTheory.FunctionField.Place.Extension.LocalData

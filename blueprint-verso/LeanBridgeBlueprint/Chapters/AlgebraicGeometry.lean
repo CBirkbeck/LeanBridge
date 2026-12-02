@@ -97,7 +97,7 @@ Tau Ceti Review: [`AlgebraicGeometry.Scheme.Over`](https://taucetiproject.org/re
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.minimal_field"}[]
 :::
 
-:::definition "ag.bielliptic_curve"
+:::definition "ag.bielliptic_curve" (lean := "AlgebraicGeometry.Scheme.IsBiellipticCurveOver, AlgebraicGeometry.Scheme.IsBiellipticInvolution, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_isBiellipticInvolution, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_ncard, AlgebraicGeometry.Scheme.isBiellipticInvolution_iff_ncard, AlgebraicGeometry.Scheme.IsBiellipticInvolution.encard_add_one_le, LeanBridge.IsBiellipticFunctionField, TauCeti.IsEllipticFunctionField")
 *Bielliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.bielliptic_curve))
 
 A smooth projective {bpref "ag.curve"}[algebraic curve] $`X` defined over a field $`k` of {bpref "ag.curve.genus"}[genus] $`g\ge 2` is a *bielliptic curve* if and only if it satisfies one of the following conditions:
@@ -109,6 +109,8 @@ A smooth projective {bpref "ag.curve"}[algebraic curve] $`X` defined over a fiel
 - There exists an involution $`w \in \Aut(X)` defined over $`k` having exactly $`2g -2` fixed points.
 
 The involution above is called the *bielliptic involution*.
+
+Tau Ceti Review: [`TauCeti.IsEllipticFunctionField`](https://taucetiproject.org/review/#/d/TauCeti.IsEllipticFunctionField).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[]
 :::

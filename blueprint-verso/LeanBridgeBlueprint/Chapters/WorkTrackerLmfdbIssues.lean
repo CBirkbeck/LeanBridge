@@ -11,9 +11,57 @@ open Verso.Genre.Manual
 
 # Background › Algebraic geometry (1–15 of 36)
 
-* [`ag.bielliptic_curve`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___bielliptic_curve_FLQQ_--statement) — Bielliptic curve. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+* [`ag.bielliptic_curve`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___bielliptic_curve_FLQQ_--statement) — Bielliptic curve. Kind: Errors in the text. Category: Error or typo.
 
-  Over a field k that is not algebraically closed the three conditions are not equivalent: the first asks for a double cover of an elliptic curve over k̄, the second for an involution defined over k whose quotient has a k-point, and the third for an involution defined over k whose quotient (of genus 1 by Riemann–Hurwitz, in characteristic ≠ 2) may have no k-point. For example, for f of degree 6 with x⁶f(2/x) = 8f(x) and otherwise generic, the genus-2 curve y² = f(x) over ℚ has exactly two bielliptic involutions, (x, y) ↦ (2/x, ±2√2·y/x³), conjugate over ℚ(√2), so it satisfies the first condition and neither of the others; read as a disjunction, the last two conditions are redundant and "the involution above" need not be defined over k. If the notion is geometric, the involutions in the second and third conditions should be taken in Aut(X\_k̄) and the k-point dropped; if it is over k, the map and E in the first condition should be defined over k and the third condition should also ask for a k-point on the quotient.
+  Over a field k that is not algebraically closed the three conditions are not equivalent: the first asks for a double cover of an elliptic curve over k̄, the second for an involution defined over k whose quotient has a k-point, and the third for an involution defined over k. For example, for f of degree 6 with x⁶f(2/x) = 8f(x) and otherwise generic, the genus-2 curve y² = f(x) over ℚ has exactly two bielliptic involutions, (x, y) ↦ (2/x, ±2√2·y/x³), conjugate over ℚ(√2), so it satisfies the first condition and neither of the others. In the literature the unqualified notion is geometric (Harris–Silverman 1991; Bars, arXiv:1308.3267, Def. 2.9; Badr–Bars, arXiv:1805.02978, Def. 1.5, where the notion over k is called "bielliptic over k"; Jeon–Kim–Schweizer, arXiv:1709.00510), so the involutions are taken in Aut(X\_k̄) and the k-point is dropped. The third condition also needs characteristic ≠ 2: in characteristic 2 the fixed points of an involution are wildly ramified, each contributes at least 2 to the different, and the Hurwitz formula gives 2r + 4g' ≤ 2g + 2 for r fixed points and a quotient of genus g', so a bielliptic involution has at most g − 1 \< 2g − 2 fixed points. For instance the double cover z² + z = xy of the elliptic curve y² + y = x³ in characteristic 2 is bielliptic of genus 4 (Stichtenoth, Prop. 3.7.8), and no involution of it has 6 fixed points, since 2r ≤ 2g + 2 = 10. "The involution above" is made explicit. The corrected text is proved in LeanBridge (round AZ): the three conditions are equivalent, the third in characteristic ≠ 2, and the bound in characteristic 2.
+
+  Old:
+
+  ```
+  one of the following conditions:
+  ```
+
+  New:
+
+  ```
+  one of the following equivalent conditions:
+  ```
+
+  Old:
+
+  ```
+  There exists an involution $w \in \Aut(X)$ defined over $k$ such that $X/\langle w \rangle$ has genus $1$ and $X/\langle w \rangle (k) \ne \empty$.
+  ```
+
+  New:
+
+  ```
+  There exists an involution $w \in \Aut(X_{\bar k})$ such that $X_{\bar k}/\langle w \rangle$ has genus $1$.
+  ```
+
+  Old:
+
+  ```
+  There exists an involution $w \in \Aut(X)$ defined over $k$ having exactly $2g -2$ fixed points.
+  ```
+
+  New:
+
+  ```
+  There exists an involution $w \in \Aut(X_{\bar k})$ having exactly $2g -2$ fixed points (if $\mathrm{char}(k) \ne 2$).
+  ```
+
+  Old:
+
+  ```
+  The involution above is called the **bielliptic involution**.
+  ```
+
+  New:
+
+  ```
+  An involution as in the second condition is called a **bielliptic involution**. In characteristic $2$ a bielliptic involution has at most $g-1$ fixed points, fewer than $2g-2$.
+  ```
 
 * [`ag.cohen_macaulay_type`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___cohen_macaulay_type_FLQQ_--statement) — Cohen-Macaulay type. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo; Suggested category: nf.
 
@@ -4493,7 +4541,7 @@ open Verso.Genre.Manual
 
 * [`st_group.supgroups`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___supgroups_FLQQ_--statement) — Minimal supergroups. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
-  Rechecked in round AI0; supersedes the round ZYa entry. 'No supergroups' contradicts the data: mu(2) is marked maximal although mu(4) contains it with index 2. ZYa's 'no rational supergroups' contradicts the site's code (lmfdb/sato\_tate\_groups/main.py) both ways: SU(2) and N(U(1)) are marked maximal (lines 766, 820) although SU(2) x mu(2) and N(U(1)) x mu(2) are rational (lines 748, 803) and list them as subgroups (lines 762, 816); and those two rational groups are marked non-maximal although their listed supergroups (the x mu(4), x mu(6), x mu(10) groups) are all irrational. The code's rule, in its comment at line 707, is to list only supergroups with the same ambient group; it fits every generated group once the ambient groups are right (st\_group.ambient), except SU(2) and N(U(1)) in even weight, which lie only in U(2), as their x mu(2) supergroups do. The flags of the weight-1 groups stored in the database could not be checked here, and under the suggested text ZYa's example D\_6 in O(2) (weight 0, not in the database) would not be maximal. The same generated pages contradict the previous sentence too ('we list only rational minimal supergroups'), for SU(2) x mu(2) and N(U(1)) x mu(2).
+  Rechecked in rounds AI0 and AZ (round AZ read the stored flags from the LMFDB's public read-only database mirror on 2026-12-02); supersedes the rounds ZYa and AI0 entries, and keeps AI0's pair. 'No supergroups' contradicts the data: mu(2) is marked maximal although mu(4) contains it with index 2. ZYa's 'no rational supergroups' contradicts the site's code (lmfdb/sato\_tate\_groups/main.py) both ways: SU(2) and N(U(1)) are marked maximal (lines 766, 820) although SU(2) x mu(2) and N(U(1)) x mu(2) are rational (lines 748, 803) and list them as subgroups (lines 762, 816); and those two rational groups are marked non-maximal although their listed supergroups (the x mu(4), x mu(6), x mu(10) groups) are all irrational. The code's rule, in its comment at line 707, is to list only supergroups with the same ambient group; it fits every generated group once the ambient groups are right (st\_group.ambient), except SU(2) and N(U(1)) in even weight, which lie only in U(2), as their x mu(2) supergroups do. The stored flags of weight 1 and degree 4 contradict the suggested text five times: J(D\_6) (1.4.F.24.14a), J(E\_4) (1.4.E.8.3a) and J(E\_6) (1.4.E.12.4a) lie with index 2 in the irrational J(D\_12), J(E\_8) and J(E\_12) in USp(4), since the component groups of the normalisers of U(1) and SU(2) in USp(4) are infinite (Fité–Kedlaya–Rotger–Sutherland, Compositio 2012, §§3.4–3.5); and F\_\{ac\} (1.4.D.4.1a) and F\_\{a,b\} (1.4.D.4.2a) lie with index 2 in F\_\{a,b,c\} = N(U(1) x U(1)) (§3.6), which is rational though it is the Sato–Tate group of no abelian surface (§4.1), so these two are not maximal under ZYa's reading either. The stored flags follow 'no rational supergroup among the groups in the database': either these five flags become false, or the text states that rule. Separately, F (1.4.D.1.1a) is stored as maximal although its page lists two rational minimal supergroups, F\_a (1.4.D.2.1b) and F\_\{ab\} (1.4.D.2.1a), which contain it with index 2, so its flag is wrong under every reading. Under the suggested text ZYa's example D\_6 in O(2) (weight 0, not in the database) would not be maximal. The same generated pages contradict the previous sentence too ('we list only rational minimal supergroups'), for SU(2) x mu(2) and N(U(1)) x mu(2). The suggested text is formalised in LeanBridge (round AZ).
 
   Old:
 

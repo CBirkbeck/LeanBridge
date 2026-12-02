@@ -36,6 +36,16 @@
   "ag.base_field": {
     "AlgebraicGeometry.Scheme.Over": "Mathlib.AlgebraicGeometry.Over"
   },
+  "ag.bielliptic_curve": {
+    "AlgebraicGeometry.Scheme.IsBiellipticCurveOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "AlgebraicGeometry.Scheme.IsBiellipticInvolution": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_isBiellipticInvolution": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_ncard": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "AlgebraicGeometry.Scheme.isBiellipticInvolution_iff_ncard": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "AlgebraicGeometry.Scheme.IsBiellipticInvolution.encard_add_one_le": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
+    "LeanBridge.IsBiellipticFunctionField": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
+    "TauCeti.IsEllipticFunctionField": "TauCeti.FieldTheory.FunctionField.Elliptic.Basic"
+  },
   "ag.cluster_picture": {
     "Polynomial.IsPadicCluster": "LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture",
     "Polynomial.padicClusterSize": "LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture",
@@ -5989,6 +5999,16 @@
     "SatoTateGroup.connectedComponentOfOne_le_of_finiteIndex": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.LieGroup",
     "SatoTateGroup.identityComponent": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.IdentityComponent",
     "WeierstrassCurve.isMaximalSubgroup_satoTateTorus": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.NormalizerCircle"
+  },
+  "st_group.supgroups": {
+    "SatoTateGroup.IsMinimalSupergroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
+    "SatoTateGroup.IsMinimalRationalSupergroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
+    "SatoTateGroup.IsMaximal": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
+    "SatoTateGroup.IsMaximalOfWeight": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
+    "SatoTateGroup.isMaximal_iff_isMaximalOfWeight": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
+    "SatoTateGroup.IsFiniteIndexSupergroup.map_connectedComponentOfOne_eq": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SupergroupIdentityComponent",
+    "SatoTateGroup.IsMinimalSupergroup.map_connectedComponentOfOne_eq": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SupergroupIdentityComponent",
+    "SatoTateGroup.isMaximalOfWeight_zero_iff": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.WeightZeroDegreeOneMaximal"
   },
   "st_group.symplectic_form": {
     "LinearMap.BilinForm.IsAlt": "Mathlib.LinearAlgebra.BilinearForm.Properties",
