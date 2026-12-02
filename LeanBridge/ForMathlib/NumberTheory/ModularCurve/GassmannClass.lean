@@ -43,7 +43,8 @@ variable {G X : Type*} [Group G] [Group X] {H K : Subgroup G}
 /-- Two subgroups `H₁` and `H₂` of a group `G` are **Gassmann equivalent** (LMFDB
 `group.gassmann_equivalence`) if `|C ∩ H₁| = |C ∩ H₂|` for every conjugacy class `C` of `G`. The
 LMFDB applies this to finite groups `G`; for infinite `G` the cardinalities are `Nat.card`, which is
-`0` on infinite sets. -/
+`0` on infinite sets; the LMFDB's extension to subgroups of finite index is
+`Subgroup.IsRepGassmannEquivalent`. -/
 def IsGassmannEquivalent (H₁ H₂ : Subgroup G) : Prop :=
   ∀ C : ConjClasses G, Nat.card ↥(C.carrier ∩ H₁) = Nat.card ↥(C.carrier ∩ H₂)
 
