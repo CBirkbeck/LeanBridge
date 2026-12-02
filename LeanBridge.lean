@@ -274,6 +274,7 @@ import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.Basic
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.PrimaryDecomposition
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.ProdZPowers
 import LeanBridge.ForMathlib.GroupTheory.FittingSubgroup
+import LeanBridge.ForMathlib.GroupTheory.GassmannAffineZModEight
 import LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups
 import LeanBridge.ForMathlib.GroupTheory.GroupAction.ProjectiveLineCoprime
 import LeanBridge.ForMathlib.GroupTheory.GroupAction.TwoFixedPoints
@@ -1207,6 +1208,7 @@ import LeanBridge.ForMathlib.NumberTheory.MulChar.Order
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductor
 import LeanBridge.ForMathlib.NumberTheory.NumberField.AbelianConductorKroneckerWeber
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount
+import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ClassNumberFormula
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation
@@ -1215,6 +1217,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.EmbeddingGenerator
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FieldIndex
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FrobeniusCycleType
+import LeanBridge.ForMathlib.NumberTheory.NumberField.GaloisEighthRootThree
 import LeanBridge.ForMathlib.NumberTheory.NumberField.GassmannSplitting
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacter
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacterIdelic
