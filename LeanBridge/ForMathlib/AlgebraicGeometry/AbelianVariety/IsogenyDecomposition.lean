@@ -12,8 +12,6 @@ algebraic closure of its base field.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.listProd`: the product `B₁ × (B₂ × ⋯ × (Bₙ × 0))` of a
-  list of abelian varieties.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition` (LMFDB `av.decomposition`).
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree` (LMFDB `av.squarefree`).
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySquarefree` (LMFDB
@@ -37,13 +35,6 @@ universe u
 
 variable {K : Type u} [Field K] {A B : AbelianVariety K} (l : List (AbelianVariety K))
 
-variable (K) in
-/-- The **product** `B₁ × (B₂ × ⋯ × (Bₙ × 0))` of a list `[B₁, …, Bₙ]` of abelian varieties over
-`K`, the trivial abelian variety for the empty list. -/
-noncomputable def listProd : List (AbelianVariety K) → AbelianVariety K
-  | [] => trivial K
-  | B :: l => B.prod (listProd l)
-
 variable (A) in
 /-- A list `[B₁, …, Bₙ]` of abelian varieties over `K` is an **isogeny decomposition** of `A`, with
 **isogeny factors** `B₁, …, Bₙ` (LMFDB `av.decomposition`), if every `Bᵢ` is simple and `A` is
@@ -53,9 +44,8 @@ Factors may repeat, up to isogeny or even up to isomorphism: the LMFDB's isogeny
 multiplicities. Every abelian variety has an isogeny decomposition, unique up to reordering and
 replacing the factors by isogenous ones (Poincaré's complete reducibility theorem); this needs
 polarisations and is not formalised here, so the definition is a predicate on lists rather than a
-function of `A`. Being isogenous is symmetric (not formalised here), so the direction of the
-isogeny `A ⟶ B₁ × ⋯ × Bₙ` does not matter, as in
-`TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`. -/
+function of `A`. Being isogenous is symmetric (not formalised here), so the direction of the isogeny
+`A ⟶ B₁ × ⋯ × Bₙ` does not matter. -/
 def IsIsogenyDecomposition : Prop :=
   (∀ B ∈ l, B.IsSimple) ∧ IsIsogenous A (listProd K l)
 
@@ -73,11 +63,12 @@ variable (A) in
 occurs twice up to isogeny in its isogeny decomposition: `A` has an isogeny decomposition
 `[B₁, …, Bₙ]` in which no `Bᵢ` is isogenous to a `Bⱼ` with `i < j`.
 
-The LMFDB speaks of the isogeny decomposition of `A`, which exists and is unique up to reordering and
-replacing the factors by isogenous ones (Poincaré's complete reducibility theorem, not formalised
-here), so asking it of one decomposition is the same as asking it of all; asking it of all would make
-every abelian variety without an isogeny decomposition vacuously squarefree. Being isogenous is
-symmetric (not formalised here), so it does not matter that only the pairs `i < j` are compared. -/
+The LMFDB speaks of the isogeny decomposition of `A`, which exists and is unique up to reordering
+and replacing the factors by isogenous ones (Poincaré's complete reducibility theorem, not
+formalised here), so asking it of one decomposition is the same as asking it of all; asking it of
+all would make every abelian variety without an isogeny decomposition vacuously squarefree. Being
+isogenous is symmetric (not formalised here), so it does not matter that only the pairs `i < j` are
+compared. -/
 def IsSquarefree : Prop :=
   ∃ l, A.IsIsogenyDecomposition l ∧ l.Pairwise fun B C ↦ ¬IsIsogenous B C
 
