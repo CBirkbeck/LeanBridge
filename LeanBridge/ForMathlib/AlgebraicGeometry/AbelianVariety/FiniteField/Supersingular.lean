@@ -24,14 +24,14 @@ no slopes, and so is every Weil `q`-polynomial `x² + q`.
 
 ## Main definitions
 
-* `Padic.normalizedAddValuation`: the valuation `v_p / v_p(q)` of `ℚ_p`.
+* `LeanBridge.Padic.normalizedAddValuation`: the valuation `v_p / v_p(q)` of `ℚ_p`.
 * `Polynomial.IsSupersingular` (LMFDB `av.fq.supersingular`): a supersingular polynomial.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsSupersingular` (LMFDB `av.fq.supersingular`): a
   supersingular abelian variety over a finite field.
 
 ## Main results
 
-* `Padic.normalizedAddValuation_natCast_self`: the normalised valuation of `q` is `1`.
+* `LeanBridge.Padic.normalizedAddValuation_natCast_self`: the normalised valuation of `q` is `1`.
 * `Polynomial.isSupersingular_X_sq_add_C`: the Weil `q`-polynomial `x² + q` is supersingular.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.HasWeilPolynomial.isSupersingular_iff`: an abelian
   variety is supersingular if and only if its Weil polynomial is.
@@ -39,19 +39,19 @@ no slopes, and so is every Weil `q`-polynomial `x² + q`.
   is supersingular.
 -/
 
-open Polynomial TauCeti
+open Padic Polynomial TauCeti
 
 universe u
 
-namespace Padic
+namespace LeanBridge.Padic
 
 variable (p : ℕ) [Fact p.Prime] (q : ℕ)
 
 /-- The additive valuation `v_p / v_p(q)` of `ℚ_p`, with real values: Tau Ceti's real `p`-adic
 valuation `TauCeti.padicRealValuation p`, normalised by `v(p) = 1`, divided by `v_p(q)`. It is
 normalised by `v(q) = 1` when `q` is a positive power of `p`
-(`Padic.normalizedAddValuation_natCast_self`), as for the Newton polygons of abelian varieties over
-`𝔽_q` (LMFDB `lf.newton_polygon`). -/
+(`LeanBridge.Padic.normalizedAddValuation_natCast_self`), as for the Newton polygons of abelian
+varieties over `𝔽_q` (LMFDB `lf.newton_polygon`). -/
 noncomputable def normalizedAddValuation : AddValuation ℚ_[p] (WithTop ℝ) :=
   (padicRealValuation p).map
     { toAddMonoidHom := (AddMonoidHom.mulLeft (multiplicity p q : ℝ)⁻¹).withTopMap
@@ -73,7 +73,9 @@ lemma normalizedAddValuation_natCast_self (hq : p ∣ q) (hq0 : q ≠ 0) :
     addValuation.apply (Nat.cast_ne_zero.mpr hq0), valuation_natCast, WithTop.map_coe,
     WithTop.map_coe, Int.cast_natCast, inv_mul_cancel₀ hv, WithTop.coe_one]
 
-end Padic
+end LeanBridge.Padic
+
+open LeanBridge
 
 namespace Polynomial
 
@@ -83,7 +85,7 @@ variable (p : ℕ) [Fact p.Prime] (q : ℕ) (h : ℤ[X])
 `q = p ^ r`, is **supersingular** (LMFDB `av.fq.supersingular`) if all the slopes of its Newton
 polygon equal `1/2`: the slopes (Tau Ceti's `Polynomial.newtonSlopes`) of the reverse of `h`, the
 L-polynomial when `h` is a Weil polynomial, for the `p`-adic valuation normalised by `v(q) = 1`
-(`Padic.normalizedAddValuation`). -/
+(`LeanBridge.Padic.normalizedAddValuation`). -/
 def IsSupersingular : Prop :=
   ∀ s ∈ (h.map (Int.castRingHom ℚ_[p])).reverse.newtonSlopes (Padic.normalizedAddValuation p q),
     s = 1 / 2

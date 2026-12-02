@@ -163,6 +163,10 @@ equation becomes the simplified equation `w² = 4f + h²`. -/
 noncomputable def simplifiedPolynomial : R[X] :=
   4 * E.f + E.h ^ 2
 
+lemma simplifiedPolynomial_map (φ : R →+* S) :
+    (E.map φ).simplifiedPolynomial = E.simplifiedPolynomial.map φ := by
+  simp [simplifiedPolynomial]
+
 variable [Invertible (2 : R)]
 
 /-- The polynomial `f + h²/4` of a Weierstrass equation `y² + h(x)y = f(x)`, which becomes

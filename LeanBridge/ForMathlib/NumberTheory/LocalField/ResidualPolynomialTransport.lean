@@ -61,7 +61,7 @@ different fields, have the same segments and slopes, so their lists of pairs car
   Int. J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
 -/
 
-open IsLocalRing Polynomial TauCeti ValuativeRel
+open IsLocalRing LeanBridge Polynomial TauCeti ValuativeRel
 
 attribute [local instance] finiteIntermediateFieldValuativeRel finiteIntermediateFieldTopology
   finiteIntermediateField_isNonarchimedeanLocalField finiteIntermediateField_valuativeExtension

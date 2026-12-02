@@ -27,9 +27,6 @@ namespace CongruenceSubgroup
 
 variable {N : ℕ}
 
-lemma Gamma0_one_eq_top : Gamma0 1 = ⊤ :=
-  eq_top_iff.mpr fun _ _ ↦ Gamma0_mem.mpr (Subsingleton.elim _ _)
-
 lemma Gamma1_subgroupOf_Gamma0 :
     (Gamma1 N).subgroupOf (Gamma0 N) = (Gamma0Map N).toHomUnits.ker := by
   ext g
@@ -44,7 +41,7 @@ lemma relIndex_Gamma1_Gamma0 [NeZero N] : (Gamma1 N).relIndex (Gamma0 N) = N.tot
 
 /-- **`[SL₂(ℤ) : Γ₁(N)] = [SL₂(ℤ) : Γ₀(N)] φ(N)`** for `N ≥ 1`. -/
 lemma index_Gamma1 [NeZero N] : (Gamma1 N).index = (Gamma0 N).index * N.totient := by
-  rw [← Subgroup.relIndex_mul_index (Gamma1_in_Gamma0 N), relIndex_Gamma1_Gamma0, mul_comm]
+  rw [Gamma1_index, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient, mul_comm]
 
 /-- **The index of `Γ₁(N)` at a prime power level** (LMFDB `cmf.sturm_bound_gamma1`):
 `[SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)` when `N` is a prime power. -/

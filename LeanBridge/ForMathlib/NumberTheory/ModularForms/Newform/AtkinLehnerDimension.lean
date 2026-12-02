@@ -24,20 +24,20 @@ the signs `±1` of the knowl are those of newforms of trivial character, on whos
 
 ## Main definitions
 
-* `TauCeti.cuspFormsNewGamma0`: the new subspace `S_k^new(Γ₀(N))` of `S_k(Γ₀(N))`.
-* `TauCeti.atkinLehnerSubspace` (LMFDB `cmf.atkin_lehner_dims`): the Atkin–Lehner subspace
+* `LeanBridge.cuspFormsNewGamma0`: the new subspace `S_k^new(Γ₀(N))` of `S_k(Γ₀(N))`.
+* `LeanBridge.atkinLehnerSubspace` (LMFDB `cmf.atkin_lehner_dims`): the Atkin–Lehner subspace
   `S_k^new(Γ₀(N))^ε` for a sign vector `ε`.
-* `TauCeti.atkinLehnerDim` (LMFDB `cmf.atkin_lehner_dims`): its dimension.
-* `TauCeti.atkinLehnerDims` (LMFDB `cmf.atkin_lehner_dims`): the list of these dimensions in the
+* `LeanBridge.atkinLehnerDim` (LMFDB `cmf.atkin_lehner_dims`): its dimension.
+* `LeanBridge.atkinLehnerDims` (LMFDB `cmf.atkin_lehner_dims`): the list of these dimensions in the
   LMFDB's order.
 * `HeckeRing.GL2.Newform.atkinLehnerSignVector`: the vector of Atkin–Lehner signs of a newform of
   trivial character.
 
 ## Main results
 
-* `TauCeti.iSupIndep_atkinLehnerSubspace`: the Atkin–Lehner subspaces are independent.
-* `TauCeti.iSup_atkinLehnerSubspace`: they span the newspace.
-* `TauCeti.sum_atkinLehnerDim`: their dimensions add up to the dimension of the newspace.
+* `LeanBridge.iSupIndep_atkinLehnerSubspace`: the Atkin–Lehner subspaces are independent.
+* `LeanBridge.iSup_atkinLehnerSubspace`: they span the newspace.
+* `LeanBridge.sum_atkinLehnerDim`: their dimensions add up to the dimension of the newspace.
 * `HeckeRing.GL2.Newform.toCuspFormGamma0_mem_atkinLehnerSubspace`: a newform of trivial
   character lies in the Atkin–Lehner subspace of its sign vector.
 -/
@@ -81,7 +81,7 @@ lemma maxGenEigenspace_eq_eigenspace_of_mul_self_eq_one (hg : g * g = 1) :
 
 end Module.End
 
-namespace TauCeti
+namespace LeanBridge
 
 lemma commute_normalizedAtkinLehnerOperatorCusp_primePow {N : ℕ} {k : ℤ} (p q : N.primeFactors) :
     Commute ((Nat.isExactDivisor_primePow (N := N) (p := p.1)).normalizedAtkinLehnerOperatorCusp k)
@@ -204,7 +204,9 @@ lemma sum_atkinLehnerDim :
     LinearMap.finrank_range_of_inj (iSupIndep_atkinLehnerSubspace N k).dfinsupp_lsum_injective]
   exact (Module.finrank_directSum ℂ fun ε ↦ atkinLehnerSubspace N k ε).symm
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 

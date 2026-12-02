@@ -4,6 +4,7 @@ import Mathlib.Data.Rat.Sqrt
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.RingTheory.Trace.Defs
 import TauCeti.Algebra.Quaternion.AlgEquiv
+import TauCeti.RingTheory.IntegralOrder.Maximal
 
 /-!
 # Discriminants, Eichler orders and polarizations of quaternion orders
@@ -37,6 +38,9 @@ polarization degree, the square-free part of that positive rational number, is
 `PolarizedQuaternionOrder.polarizationDegree` in
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree`.
 
+LeanBridge's orders and maximal orders are Tau Ceti's `TauCeti.IntegralOrder.IsOrder ℚ` and
+`TauCeti.IntegralOrder.IsMaximalOrder ℚ`.
+
 ## Main definitions
 
 * `QuaternionAlgebra.reducedTrace` and `QuaternionAlgebra.reducedNorm`: the reduced trace and norm.
@@ -59,6 +63,9 @@ polarization degree, the square-free part of that positive rational number, is
 * `QuaternionAlgebra.reducedTrace_quaternionAlgebra`: the reduced trace of `ℍ[ℚ,c₁,c₂,c₃]` is
   `x + x̄ = 2 re(x) + c₂ imI(x)`.
 * `QuaternionAlgebra.reducedNorm_quaternionAlgebra`: its reduced norm is `x x̄`.
+* `Subalgebra.isQuaternionOrder_iff_isOrder`: LeanBridge's orders are Tau Ceti's.
+* `Subalgebra.isMaximalQuaternionOrder_iff_isMaximalOrder`: LeanBridge's maximal orders are Tau
+  Ceti's.
 -/
 
 open scoped TensorProduct Quaternion
@@ -158,6 +165,25 @@ noncomputable def quaternionDiscrd : ℚ :=
 /-- An order of a quaternion algebra is **maximal** if it is not contained in a larger order. -/
 def IsMaximalQuaternionOrder : Prop :=
   Maximal IsQuaternionOrder O
+
+open TauCeti IntegralOrder in
+variable {O} in
+/-- **LeanBridge's quaternion orders are Tau Ceti's orders**: `O` is an order of `B` (LMFDB
+`shimcurve.order`) exactly when it is a `ℤ`-order of the `ℚ`-algebra `B` in the sense of Tau
+Ceti's `TauCeti.IntegralOrder.IsOrder`. -/
+lemma isQuaternionOrder_iff_isOrder : O.IsQuaternionOrder ↔ IsOrder ℚ O :=
+  isOrder_iff_isFullLattice.symm
+
+open TauCeti IntegralOrder in
+variable {O} in
+/-- **LeanBridge's maximal quaternion orders are Tau Ceti's maximal orders**: `O` is a maximal
+order of `B` exactly when it is a maximal `ℤ`-order of `B` in the sense of Tau Ceti's
+`TauCeti.IntegralOrder.IsMaximalOrder`. -/
+lemma isMaximalQuaternionOrder_iff_isMaximalOrder :
+    O.IsMaximalQuaternionOrder ↔ IsMaximalOrder ℚ O := by
+  have h : (IsQuaternionOrder : Subalgebra ℤ B → Prop) = IsOrder ℚ :=
+    funext fun _ ↦ propext isQuaternionOrder_iff_isOrder
+  rw [IsMaximalQuaternionOrder, h, isMaximalOrder_iff_maximal]
 
 /-- An order `O` of a quaternion algebra is an **Eichler order** (LMFDB `shimcurve.eichler`) if it
 is the intersection of two, not necessarily distinct, maximal orders. -/

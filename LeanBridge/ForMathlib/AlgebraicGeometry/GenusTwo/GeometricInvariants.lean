@@ -424,34 +424,8 @@ end Polynomial
 
 namespace HyperellipticEquation
 
-variable {g : ℕ}
-
-lemma simplifiedPolynomial_map {R S : Type*} [CommRing R] [CommRing S]
-    (E : HyperellipticEquation g R) (φ : R →+* S) :
-    (E.map φ).simplifiedPolynomial = E.simplifiedPolynomial.map φ := by
-  simp [simplifiedPolynomial]
-
-variable {K L : Type*} [Field K] [Field L] [Invertible (2 : K)]
-
-section Map
-
-variable (E : HyperellipticEquation g K) (φ : K →+* L)
-
-variable {E} in
-lemma simplifiedPolynomial_ne_zero (hE : E.discriminant ≠ 0) : E.simplifiedPolynomial ≠ 0 :=
-  (squarefree_simplifiedPolynomial hE).ne_zero
-
-variable [Invertible (2 : L)] in
-lemma discriminant_map : (E.map φ).discriminant = φ E.discriminant := by
-  have hr : (E.map φ).rhs = E.rhs.map φ := by
-    simp only [rhs, map_h, map_f, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
-      map_C, map_pow, invOf_eq_inv, map_inv₀, map_ofNat]
-  rw [discriminant, discriminant, hr, binaryDiscr_map, map_mul, map_pow, map_ofNat]
-
-end Map
-
-variable [Algebra K L] {E E' : HyperellipticEquation 2 K}
-  (φ : E.simplifiedPolynomial.SplittingField →ₐ[K] L)
+variable {K L : Type*} [Field K] [Field L] [Invertible (2 : K)] [Algebra K L]
+  {E E' : HyperellipticEquation 2 K} (φ : E.simplifiedPolynomial.SplittingField →ₐ[K] L)
   (φ' : E'.simplifiedPolynomial.SplittingField →ₐ[K] L)
 
 /-- **The Igusa–Clebsch invariants are weighted projective invariants of the geometric isomorphism

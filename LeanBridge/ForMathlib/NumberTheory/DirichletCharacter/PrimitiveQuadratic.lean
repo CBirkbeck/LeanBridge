@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.NumberTheory.GaussSum
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+import TauCeti.NumberTheory.DirichletCharacter.Quadratic.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.OfSquarefree
 
@@ -10,14 +11,14 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.OfSquarefree
 
 A primitive quadratic Dirichlet character `χ` of modulus `M` is the character `(D/·)` of a
 fundamental discriminant `D` with `|D| = M`, i.e. the Kronecker character of the quadratic field
-`ℚ(√D)` when `χ` is nontrivial. This is proved here for integer-valued characters, with Tau Ceti's
-`TauCeti.Multiquadratic.fundamentalDiscriminantChar`. At an odd prime `p ∤ M`, the Gauss sum `τ` of
-`χ`, computed in a field of characteristic `p` containing the `M`-th roots of unity, satisfies
-`τ² = χ(-1) M` and `τᵖ = χ(p) τ`, so `χ(p) = (χ(-1) M)^((p - 1)/2) = (χ(-1) M / p)` by Euler's
-criterion. Writing `χ(-1) M = b² d` with `d` squarefree, `χ` and the character of the fundamental
-discriminant `D` of `ℚ(√d)` agree at almost all primes, so they are equal, as primitive Dirichlet
-characters that agree at almost all primes are equal, by Dirichlet's theorem on primes in arithmetic
-progressions.
+`ℚ(√D)` when `χ` is nontrivial. This is Tau Ceti's
+`DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`, stated here as an equality of
+characters with Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantChar`, for integer and
+complex values. At an odd prime `p ∤ M`, the Gauss sum `τ` of `χ`, computed in a field of
+characteristic `p` containing the `M`-th roots of unity, satisfies `τ² = χ(-1) M` and
+`τᵖ = χ(p) τ`, so `χ(p) = (χ(-1) M)^((p - 1)/2) = (χ(-1) M / p)` by Euler's criterion. Primitive
+Dirichlet characters that agree at almost all primes are equal, by Dirichlet's theorem on primes in
+arithmetic progressions.
 
 ## Main definitions
 
@@ -135,45 +136,15 @@ lemma IsPrimitive.apply_eq_legendreSym (hχ : χ.IsPrimitive) (hq : χ.IsQuadrat
 variable [NeZero M] in
 /-- **A primitive quadratic Dirichlet character is the character of a fundamental discriminant**:
 for a primitive quadratic `χ` of modulus `M`, there is a fundamental discriminant `D` with
-`|D| = M` and `χ = (D/·)`, Tau Ceti's `fundamentalDiscriminantChar`. If `χ(-1) M = b² d` with `d`
-squarefree, `D` is the discriminant of `ℚ(√d)`, and `χ` and `(D/·)` agree at the odd primes not
-dividing `M`. -/
+`|D| = M` and `χ = (D/·)`, Tau Ceti's `fundamentalDiscriminantChar`. This is Tau Ceti's
+`DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`, as an equality of
+characters. -/
 lemma IsPrimitive.exists_eq_fundamentalDiscriminantChar (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) :
     ∃ (D : ℤ) (hD : D.IsFundamentalDiscr),
       (⟨⟨M, NeZero.pos M⟩, χ⟩ : Σ M : ℕ+, DirichletCharacter ℤ M) =
         ⟨⟨D.natAbs, Int.natAbs_pos.mpr hD.ne_zero⟩, fundamentalDiscriminantChar D hD⟩ := by
-  rcases exists_sq_mul_squarefree M with ⟨b, a, hab, ha⟩
-  have hχ1 : χ (-1) = 1 ∨ χ (-1) = -1 := by
-    simpa using IsQuadratic.apply_unit_eq_one_or hq (-1)
-  have hd : Squarefree (χ (-1) * a) := Int.squarefree_natAbs.mp <| by
-    rcases hχ1 with h | h <;> simpa [h] using ha
-  refine ⟨_, isFundamentalDiscr_fundamentalDiscriminant hd, eq_of_isPrimitive_of_eventually_eq hχ
-    (isPrimitive_fundamentalDiscriminantChar (isFundamentalDiscr_fundamentalDiscriminant hd)) ?_⟩
-  filter_upwards [Nat.cofinite_eq_atTop ▸ Filter.eventually_gt_atTop (2 * M)] with p hpM hp
-  have : Fact p.Prime := ⟨hp⟩
-  have hp2 : p ≠ 2 := by
-    have : 0 < M := NeZero.pos M
-    omega
-  have hpM' : p.Coprime M := Nat.coprime_of_lt_prime (NeZero.ne M) (by omega) hp
-  rcases exists_sq_mul_eq_fundamentalDiscriminant (χ (-1) * a) with ⟨c, hc, hcd⟩
-  have hb : ((b : ℤ) : ZMod p) ≠ 0 := by
-    rw [Int.cast_natCast, Ne, ZMod.natCast_eq_zero_iff]
-    exact fun hpb ↦ hp.coprime_iff_not_dvd.mp hpM'
-      (hab ▸ (hpb.pow two_ne_zero).mul_right a)
-  have hc' : (c : ZMod p) ≠ 0 := by
-    rcases hc with rfl | rfl
-    · simp
-    · rw [Int.cast_ofNat, Ne, ← Nat.cast_ofNat, ZMod.natCast_eq_zero_iff]
-      exact fun h ↦ hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h)
-  have hD : fundamentalDiscriminantChar _ (isFundamentalDiscr_fundamentalDiscriminant hd) p =
-      legendreSym p (fundamentalDiscriminant (χ (-1) * a)) := by
-    simpa using fundamentalDiscriminantChar_natCast_eq_legendreSym
-      (isFundamentalDiscr_fundamentalDiscriminant hd) hp2
-  have hM : (M : ℤ) = (b : ℤ) ^ 2 * a :=
-    mod_cast hab.symm
-  refine (hχ.apply_eq_legendreSym hq hp2 hpM').trans (Eq.trans ?_ hD.symm)
-  rw [hM, ← hcd]
-  simp only [legendreSym.mul, legendreSym.sq_one' p hb, legendreSym.sq_one' p hc', one_mul]
+  rcases hχ.exists_isFundamentalDiscr_apply_eq hq with ⟨D, hD, rfl, h⟩
+  exact ⟨D, hD, congrArg _ <| MulChar.ext' fun a ↦ by simpa using h a.cast⟩
 
 variable (ψ) in
 /-- The **integer-valued character** of a quadratic complex Dirichlet character `ψ`: the character
@@ -206,15 +177,7 @@ lemma IsPrimitive.exists_eq_ringHomComp_fundamentalDiscriminantChar (hψ : ψ.Is
       (⟨⟨M, NeZero.pos M⟩, ψ⟩ : Σ M : ℕ+, DirichletCharacter ℂ M) = ⟨⟨D.natAbs,
         Int.natAbs_pos.mpr hD.ne_zero⟩, (fundamentalDiscriminantChar D hD).ringHomComp
           (Int.castRingHom ℂ)⟩ := by
-  have hχ : IsPrimitive (ψ.intCharOfIsQuadratic hq) :=
-    (isPrimitive_ringHomComp_iff _ _ Int.cast_injective).mp
-      ((ringHomComp_intCharOfIsQuadratic hq).symm ▸ hψ)
-  rcases hχ.exists_eq_fundamentalDiscriminantChar (isQuadratic_intCharOfIsQuadratic hq) with
-    ⟨D, hD, h⟩
-  exact ⟨D, hD, (congrArg (fun ψ' : DirichletCharacter ℂ M ↦
-    (⟨⟨M, NeZero.pos M⟩, ψ'⟩ : Σ M : ℕ+, DirichletCharacter ℂ M))
-      (ringHomComp_intCharOfIsQuadratic hq).symm).trans
-    (congrArg (fun x : Σ M : ℕ+, DirichletCharacter ℤ M ↦
-      (⟨x.1, x.2.ringHomComp (Int.castRingHom ℂ)⟩ : Σ M : ℕ+, DirichletCharacter ℂ M)) h)⟩
+  rcases hψ.exists_isFundamentalDiscr_apply_eq hq with ⟨D, hD, rfl, h⟩
+  exact ⟨D, hD, congrArg _ <| MulChar.ext' fun a ↦ by simpa using h a.cast⟩
 
 end DirichletCharacter

@@ -45,13 +45,12 @@ Eisenstein series and cusp forms, which is proved in weight at least `3`
 * `ModularForm.modFormsOld` (LMFDB `cmf.subspaces`): the old subspace `M_k^old(N, χ)`.
 * `ModularForm.eisensteinFormsOld` (LMFDB `cmf.eisenstein_newspace`): the old Eisenstein
   subspace `E_k^old(N, χ)`.
-* `ModularForm.eisensteinFormsNew` (LMFDB `cmf.eisenstein_newspace`): the new Eisenstein subspace
-  `E_k^new(N, χ)`, in weight `k ≥ 3`.
 * `ModularForm.eisensteinFormsNewWeightTwo` (LMFDB `cmf.eisenstein_newspace`): the part of the new
   Eisenstein subspace `E_2^new(N, 1)` of weight `2` and trivial character coming from `E₂`.
-* `ModularForm.IsEisensteinNewform`: in weight `k ≥ 3`, the normalised forms of `E_k^new(N, χ)`
-  that are eigenforms of the double-coset operators `T(1, n)` of `Γ₁(N)`; the Eisenstein newforms
-  of LMFDB `cmf.eisenstein_newform` are `ModularForm.EisensteinNewform`, in every weight.
+
+The weight-`k ≥ 3` `ModularForm.eisensteinFormsNew` and `ModularForm.IsEisensteinNewform` are
+deprecated: the new Eisenstein subspace in every weight is `ModularForm.eisensteinSpanNew`, and the
+Eisenstein newforms of LMFDB `cmf.eisenstein_newform` are `ModularForm.EisensteinNewform`.
 
 ## Main results
 
@@ -59,7 +58,6 @@ Eisenstein series and cusp forms, which is proved in weight at least `3`
 * `ModularForm.map_cuspFormsOld_inf_le_modFormsOld`: the cuspidal old forms of character `χ` are
   old forms.
 * `ModularForm.eisensteinFormsOld_le_modFormsOld`: `E_k^old(N, χ) ⊆ M_k^old(N, χ)`.
-* `ModularForm.eisensteinFormsNew_le_modFormCharSpace`: `E_k^new(N, χ) ⊆ M_k(N, χ)`.
 * `ModularForm.eisensteinFormsNewWeightTwo_le_modFormCharSpace`: `E_2^new(N, 1) ⊆ M_2(N, 1)`.
 -/
 
@@ -158,17 +156,21 @@ orthogonality of Eisenstein series and cusp forms
 (`ModularForm.eisensteinSpanNew_le_eisensteinFormSubmodule`). It is the new subspace of the span
 of the Eisenstein series, `ModularForm.eisensteinSpanNew`, defined in every weight
 (`ModularForm.eisensteinSpanNew_eq_eisensteinFormsNew`). -/
+@[deprecated "use `ModularForm.eisensteinSpanNew`" (since := "2026-12-02")]
 noncomputable def eisensteinFormsNew : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ
     {f | ∃ a : CharIndex N k, a.nebentypus = χ ∧ a.t = 1 ∧ a.u * a.v = N ∧ a.form hk = f}
 
+set_option linter.deprecated false in
 /-- **The new Eisenstein forms have character `χ`**: `E_k^new(N, χ) ⊆ M_k(N, χ)`. -/
+@[deprecated "use `ModularForm.eisensteinSpanNew_le_modFormCharSpace`" (since := "2026-12-02")]
 lemma eisensteinFormsNew_le_modFormCharSpace :
     eisensteinFormsNew k χ hk ≤ modFormCharSpace k χ := by
   refine Submodule.span_le.mpr ?_
   rintro _ ⟨a, ha, -, -, rfl⟩
   exact ha ▸ a.form_mem_modFormCharSpace hk
 
+set_option linter.deprecated false in
 /-- A form of weight `k ≥ 3`, level `N` and character `χ` in the new Eisenstein subspace
 `E_k^new(N, χ)` that is an eigenform of the double-coset operators `T(1, n)` of `Γ₁(N)`, `n ≥ 1`
 (Tau Ceti's `HeckeRing.GL2.heckeTNat`, which is `U_p` at the primes `p ∣ N`), normalised so that
@@ -177,6 +179,7 @@ its first Fourier coefficient is `1`. These are the Hecke operators `T_n` of LMF
 `n` divisible by the square of a prime `p ∤ N`. The **Eisenstein newforms** of LMFDB
 `cmf.eisenstein_newform`, in every weight, are `ModularForm.EisensteinNewform`, and a form
 satisfying this predicate is one (`ModularForm.EisensteinNewform.ofIsEisensteinNewform`). -/
+@[deprecated "use `ModularForm.EisensteinNewform`" (since := "2026-12-02")]
 def IsEisensteinNewform (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) : Prop :=
   f ∈ eisensteinFormsNew k χ hk ∧ (∀ (n : ℕ) [NeZero n], ∃ c : ℂ, GL2.heckeTNat k n f = c • f) ∧
     (qExpansion 1 f).coeff 1 = 1

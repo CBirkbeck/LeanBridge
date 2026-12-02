@@ -123,7 +123,7 @@ lemma integrable_kernel_mul_norm_sq_snd (hF : F ∈ maassSpace N χ eigenvalue) 
   have hm : Continuous fun p : ℍ × ℍ ↦ φ (dist p.1 p.2).cosh * ‖F p.2‖ ^ 2 :=
     (continuous_kernel hφ).mul ((hFc.comp continuous_snd).norm.pow 2)
   refine ⟨hm.aestronglyMeasurable, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   have h2 : ∫⁻ p, ‖φ (dist p.1 p.2).cosh * ‖F p.1‖ ^ 2‖ₑ ∂gammaZeroPairMeasure N =
       ∫⁻ p, ‖φ (dist p.swap.1 p.swap.2).cosh * ‖F p.swap.1‖ ^ 2‖ₑ ∂gammaZeroPairMeasure N :=
     (isFundamentalDomain_gammaZeroDomain N).lintegral_prod_swap_eq
@@ -135,7 +135,7 @@ lemma integrable_kernel_mul_norm_sq_snd (hF : F ∈ maassSpace N χ eigenvalue) 
     rw [Prod.fst_swap, Prod.snd_swap, dist_comm]
   simp only [h3]
   rw [← h2]
-  exact hasFiniteIntegral_iff_enorm.mp h1.2
+  exact hasFiniteIntegral_iff_eNorm.mp h1.2
 
 lemma continuous_kernel_mul (hF : F ∈ maassSpace N χ a) (hG : G ∈ maassSpace N χ b)
     (hφ : Continuous φ) :
@@ -392,7 +392,7 @@ lemma coshDistBump_nonneg (c : ℝ) : 0 ≤ coshDistBump n c :=
 
 lemma integral_coshDistBump_pos : 0 < ∫ w, coshDistBump n (dist I w).cosh := by
   refine (continuous_kernel_right I
-    contDiff_coshDistBump.continuous).integral_pos_of_hasCompactSupport_nonneg_nonzero (x := I)
+    contDiff_coshDistBump.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := I)
     (hasCompactSupport_kernel I fun _ hc ↦ coshDistBump_eq_zero hc)
     (fun w ↦ coshDistBump_nonneg _) ?_
   have h : coshDistBump n 1 = 1 := smoothTransition.one_of_one_le (by norm_num)

@@ -21,19 +21,18 @@ homomorphism sending the reflection in `v` to the class of `Q(v)`. So the knowl'
 not depend on the factorisation. For even `q` every element of `𝔽_q` is a square, so the
 square-class group is trivial, and so is the spinor norm.
 
-Tau Ceti's main branch, beyond the pin, has the statement for `O(Q)`,
-`CliffordAlgebra.orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal`; its two-line proof is
-inlined here.
+The statement for `O(Q)` is Tau Ceti's
+`CliffordAlgebra.orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.reflection_notMem_specialOrthogonalGroup` (LMFDB `group.spinor_norm`): in
+* `LeanBridge.QuadraticMap.reflection_notMem_specialOrthogonalGroup` (LMFDB `group.spinor_norm`): in
   characteristic not `2`, a reflection does not lie in `SO(Q)`.
-* `TauCeti.QuadraticMap.exists_prod_ofFn_reflectionOrthogonal_eq` (LMFDB `group.spinor_norm`): in
+* `LeanBridge.QuadraticMap.exists_prod_ofFn_reflectionOrthogonal_eq` (LMFDB `group.spinor_norm`): in
   characteristic not `2`, every element of `SO(Q)` is a product of reflections.
 * `CliffordAlgebra.spinorNorm_eq_squareClassHom_prod` (LMFDB `group.spinor_norm`): the spinor norm
   of a product of the reflections in `v_1, …, v_k` is the square class of `Q(v_1) ⋯ Q(v_k)`.
-* `TauCeti.subsingleton_squareClassGroup_of_ringChar_eq_two` (LMFDB `group.spinor_norm`): the
+* `LeanBridge.subsingleton_squareClassGroup_of_ringChar_eq_two` (LMFDB `group.spinor_norm`): the
   square-class group of a finite field of characteristic `2` is trivial.
 -/
 
@@ -42,7 +41,7 @@ open Module TauCeti QuadraticMap
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {Q : QuadraticForm K V}
 
-namespace TauCeti.QuadraticMap
+namespace LeanBridge.QuadraticMap
 
 variable [NeZero (2 : K)]
 
@@ -52,7 +51,7 @@ variable [NeZero (2 : K)]
 lemma reflection_notMem_specialOrthogonalGroup (v : V) [Invertible (Q v)] :
     reflection Q v ∉ specialOrthogonalGroup Q := fun h ↦ by
   have hdet : LinearEquiv.det (reflection Q v) = 1 := (mem_specialOrthogonalGroup_iff.mp h).2
-  rw [det_reflection] at hdet
+  rw [QuadraticMap.det_reflection] at hdet
   have h1 : (-1 : K) = 1 := congrArg Units.val hdet
   exact NeZero.ne (2 : K) <| by linear_combination -h1
 
@@ -71,7 +70,7 @@ lemma exists_prod_ofFn_reflectionOrthogonal_eq (hQ : Q.Nondegenerate)
   simp only [hvl, List.ofFn_get]
   exact hprod
 
-end TauCeti.QuadraticMap
+end LeanBridge.QuadraticMap
 
 namespace CliffordAlgebra
 
@@ -86,13 +85,11 @@ lemma spinorNorm_eq_squareClassHom_prod {g : specialOrthogonalGroup Q}
       specialOrthogonalToOrthogonal Q g) :
     spinorNorm Q hQ g = squareClassHom (∏ i, unitOfInvertible (Q (v i))) := by
   rw [spinorNorm_apply, ← hg]
-  simp only [map_list_prod, List.map_ofFn, map_prod, Function.comp_def,
-    orthogonalSpinorNorm_reflectionOrthogonal]
-  exact Fin.prod_ofFn (M := Multiplicative (SquareClassGroup K)) _
+  exact orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal Q hQ v
 
 end CliffordAlgebra
 
-namespace TauCeti
+namespace LeanBridge
 
 /-- **The square-class group of a finite field of characteristic `2` is trivial** (LMFDB
 `group.spinor_norm`): every element is a square, so the spinor norm over `𝔽_q` with `q` even takes
@@ -104,4 +101,4 @@ lemma subsingleton_squareClassGroup_of_ringChar_eq_two {F : Type*} [Field F] [Fi
     exact Units.isSquare_coe_iff.mp (FiniteField.isSquare_of_char_two hF _)
   exact ⟨fun x y ↦ (h0 x).trans (h0 y).symm⟩
 
-end TauCeti
+end LeanBridge

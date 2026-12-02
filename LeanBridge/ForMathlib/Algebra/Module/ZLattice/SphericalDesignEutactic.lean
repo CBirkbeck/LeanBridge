@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Perfect
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesign
 import LeanBridge.ForMathlib.Analysis.CStarAlgebra.Matrix
+import LeanBridge.ForMathlib.Analysis.InnerProductSpace.SelfAdjointDetBounds
 import LeanBridge.ForMathlib.Data.Finsupp.Weight
 import LeanBridge.ForMathlib.MeasureTheory.Constructions.HaarToSphereIsometry
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
@@ -289,20 +290,8 @@ lemma isSphericalDesign_two_iff_isStronglyEutactic [Nonempty ι] :
     simp only [hsum] at h
     have hpol (u w : EuclideanSpace ℝ ι) :
         ⟪u, w⟫_ℝ = c * ∑ s ∈ hS.toFinset, ⟪u, s⟫_ℝ * ⟪w, s⟫_ℝ := by
-      have h1 : ⟪u + w, u + w⟫_ℝ = c * ∑ s ∈ hS.toFinset, ⟪u + w, s⟫_ℝ ^ 2 := h (u + w)
-      have h2 : ⟪u - w, u - w⟫_ℝ = c * ∑ s ∈ hS.toFinset, ⟪u - w, s⟫_ℝ ^ 2 := h (u - w)
-      simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right] at h1 h2
-      have h3 : ∑ s ∈ hS.toFinset, (⟪u, s⟫_ℝ + ⟪w, s⟫_ℝ) ^ 2 -
-          ∑ s ∈ hS.toFinset, (⟪u, s⟫_ℝ - ⟪w, s⟫_ℝ) ^ 2 =
-            4 * ∑ s ∈ hS.toFinset, ⟪u, s⟫_ℝ * ⟪w, s⟫_ℝ := by
-        rw [← Finset.sum_sub_distrib, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun s _ ↦ by ring1
-      have h4 : c * ∑ s ∈ hS.toFinset, (⟪u, s⟫_ℝ + ⟪w, s⟫_ℝ) ^ 2 -
-          c * ∑ s ∈ hS.toFinset, (⟪u, s⟫_ℝ - ⟪w, s⟫_ℝ) ^ 2 =
-            4 * (c * ∑ s ∈ hS.toFinset, ⟪u, s⟫_ℝ * ⟪w, s⟫_ℝ) := by
-        rw [← mul_sub, h3]
-        ring1
-      linarith [real_inner_comm u w]
+      rw [Finset.mul_sum]
+      exact real_inner_eq_sum_of_forall_inner_self_eq (fun v ↦ by rw [h v, Finset.mul_sum]) u w
     have hne : (minimalVectors L).Nonempty := by
       by_contra hne
       rw [Set.not_nonempty_iff_eq_empty] at hne

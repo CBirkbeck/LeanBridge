@@ -71,7 +71,7 @@ Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
   J. Number Theory 131 (2011); arXiv:1109.4617, p. 3.
 -/
 
-open IsDiscreteValuationRing Polynomial TauCeti ValuativeRel
+open IsDiscreteValuationRing LeanBridge Polynomial TauCeti ValuativeRel
 
 namespace IsNonarchimedeanLocalField
 
@@ -134,7 +134,7 @@ variable [TopologicalSpace L] [IsNonarchimedeanLocalField L] {v : ℝ}
 variable (ρ) in
 /-- The **heights of the coefficients** of a polynomial `ρ` over a nonarchimedean local field `L`:
 the normalised valuation `v_L(ρ_n)` of the `n`-th coefficient, as a real number, and `⊤` if
-`ρ_n = 0`. The points `(n, v_L(ρ_n))` with `ρ_n ≠ 0` are `TauCeti.heightPoints (coeffHeight ρ)`,
+`ρ_n = 0`. The points `(n, v_L(ρ_n))` with `ρ_n ≠ 0` are `LeanBridge.heightPoints (coeffHeight ρ)`,
 and their lower convex hull is the Newton polygon of `ρ` (LMFDB `lf.newton_polygon`). -/
 noncomputable def coeffHeight : ℕ → WithTop ℝ :=
   fun n ↦ (addValuation L (ρ.coeff n)).map (↑)

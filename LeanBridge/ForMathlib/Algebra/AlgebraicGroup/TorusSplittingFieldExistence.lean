@@ -14,61 +14,62 @@ import TauCeti.Algebra.HopfAlgebra.GroupLike.FiniteExtension
 
 The splitting field of an algebraic torus `T` over a field `k` (LMFDB `ag.splitting_field`) is the
 minimal Galois extension of `k` over which `T` becomes isomorphic to a power of `𝔾ₘ`. LeanBridge's
-`TauCeti.torusSplittingField` defines it, inside an algebraic closure `k̄` of `k`, as the infimum of
-the Galois extensions of `k` that split `T`, and `TauCeti.IsTorusSplittingField` says that a field
-is the least of them. This file proves that the least one exists, for every torus over every field,
-perfect or not: `TauCeti.isTorusSplittingField_torusSplittingField`.
+`LeanBridge.torusSplittingField` defines it, inside an algebraic closure `k̄` of `k`, as the infimum
+of the Galois extensions of `k` that split `T`, and `LeanBridge.IsTorusSplittingField` says that a
+field is the least of them. This file proves that the least one exists, for every torus over every
+field, perfect or not: `LeanBridge.isTorusSplittingField_torusSplittingField`.
 
 The characters of `T` over `k̄` are the group-like elements of `k̄ ⊗[k] H`, where `H` is the
 coordinate Hopf algebra of `T`. A subextension `E` of `k̄ / k` splits `T` exactly when every
-character is defined over `E` (`TauCeti.isTorusSplitOver_iff_surjective_groupLikeScalarTowerHom`):
-over a splitting field the characters do not change (Tau Ceti's `groupLikeScalarTowerEquiv`), and
-conversely characters defined over `E` span `E ⊗[k] H`, which is then the group algebra of its
-characters, a free abelian group of finite rank since those of `T` over `k̄` are torsion free. So
-the subextensions splitting `T` are those containing the field of definition `F` of the characters
-(`TauCeti.isTorusSplitOver_iff_torusCharacterField_le`), generated over `k` by their coordinates in
-any `k`-basis of `H` (`TauCeti.torusCharacterField_le_iff`); it is finite over `k`
-(`TauCeti.finiteDimensional_torusCharacterField`).
+character is defined over `E`
+(`LeanBridge.isTorusSplitOver_iff_surjective_groupLikeScalarTowerHom`): over a splitting field the
+characters do not change (Tau Ceti's `groupLikeScalarTowerEquiv`), and conversely characters defined
+over `E` span `E ⊗[k] H`, which is then the group algebra of its characters, a free abelian group of
+finite rank since those of `T` over `k̄` are torsion free. So the subextensions splitting `T` are
+those containing the field of definition `F` of the characters
+(`LeanBridge.isTorusSplitOver_iff_torusCharacterField_le`), generated over `k` by their coordinates
+in any `k`-basis of `H` (`LeanBridge.torusCharacterField_le_iff`); it is finite over `k`
+(`LeanBridge.finiteDimensional_torusCharacterField`).
 
-The field `F` is separable over `k` (`TauCeti.isSeparable_torusCharacterField`), the infinitesimal
-form of the theorem that tori split over separable extensions (`Hom(T, 𝔾ₐ) = 0`). For a
-`k`-derivation `D` of `F`, the automorphism `a + bε ↦ a + (D a + b)ε` of the dual numbers `F[ε]`
+The field `F` is separable over `k` (`LeanBridge.isSeparable_torusCharacterField`), the
+infinitesimal form of the theorem that tori split over separable extensions (`Hom(T, 𝔾ₐ) = 0`). For
+a `k`-derivation `D` of `F`, the automorphism `a + bε ↦ a + (D a + b)ε` of the dual numbers `F[ε]`
 over `k` moves each character `χ`, defined over `F`, to a character of `T` over `F[ε]`; since `T`
 is split over `F` and `F[ε]` has a connected spectrum, the characters over `F[ε]` are those over
 `F`, so this one is `χ` itself, and its `ε`-part shows that `D` kills the coordinates of `χ`
-(`TauCeti.rTensor_val_eq_zero_of_derivation`). Hence every `k`-derivation of `F` vanishes, the
+(`LeanBridge.rTensor_val_eq_zero_of_derivation`). Hence every `k`-derivation of `F` vanishes, the
 Kähler differentials `Ω[F⁄k]` vanish, and the finite extension `F / k`, being formally unramified,
 is separable. The least Galois extension of `k` containing `F` is then its normal closure in `k̄`
-(`TauCeti.isTorusSplittingField_normalClosure`), which is the splitting field
-(`TauCeti.torusSplittingField_eq_normalClosure`), a finite extension of `k`
-(`TauCeti.finiteDimensional_torusSplittingField`).
+(`LeanBridge.isTorusSplittingField_normalClosure`), which is the splitting field
+(`LeanBridge.torusSplittingField_eq_normalClosure`), a finite extension of `k`
+(`LeanBridge.finiteDimensional_torusSplittingField`).
 
 ## Main definitions
 
-* `TauCeti.dualNumberDerivationAut`: the automorphism `a + bε ↦ a + (D a + b)ε` of `F[ε]` defined
+* `LeanBridge.dualNumberDerivationAut`: the automorphism `a + bε ↦ a + (D a + b)ε` of `F[ε]` defined
   by a derivation `D` of `F`.
-* `TauCeti.torusCharacterField`: the field of definition of the characters of a torus.
+* `LeanBridge.torusCharacterField`: the field of definition of the characters of a torus.
 
 ## Main results
 
-* `TauCeti.rTensor_val_eq_zero_of_derivation`: the characters of a group split over `F` are killed
-  by the derivations of `F`.
-* `TauCeti.isTorusSplitOver_iff_surjective_groupLikeScalarTowerHom`: a torus splits over `E` exactly
-  when all its characters are defined over `E`.
-* `TauCeti.torusCharacterField_le_iff`: the field of definition of the characters does not depend
+* `LeanBridge.rTensor_val_eq_zero_of_derivation`: the characters of a group split over `F` are
+  killed by the derivations of `F`.
+* `LeanBridge.isTorusSplitOver_iff_surjective_groupLikeScalarTowerHom`: a torus splits over `E`
+  exactly when all its characters are defined over `E`.
+* `LeanBridge.torusCharacterField_le_iff`: the field of definition of the characters does not depend
   on the basis of `H` in which their coordinates are taken.
-* `TauCeti.isTorusSplitOver_iff_torusCharacterField_le`: a torus splits over `E` exactly when `E`
+* `LeanBridge.isTorusSplitOver_iff_torusCharacterField_le`: a torus splits over `E` exactly when `E`
   contains the field of definition of its characters.
-* `TauCeti.finiteDimensional_torusCharacterField`: that field is finite over `k`.
-* `TauCeti.isSeparable_torusCharacterField`: that field is separable over `k`.
-* `TauCeti.isTorusSplittingField_normalClosure`: its normal closure is the least Galois splitting
+* `LeanBridge.finiteDimensional_torusCharacterField`: that field is finite over `k`.
+* `LeanBridge.isSeparable_torusCharacterField`: that field is separable over `k`.
+* `LeanBridge.isTorusSplittingField_normalClosure`: its normal closure is the least Galois splitting
   field.
-* `TauCeti.isTorusSplittingField_torusSplittingField` (LMFDB `ag.splitting_field`): **the splitting
-  field of a torus exists**: `TauCeti.torusSplittingField` is a Galois extension of `k` splitting
-  the torus, contained in every other.
-* `TauCeti.torusSplittingField_eq_normalClosure`: the splitting field is the normal closure of the
-  field of definition of the characters.
-* `TauCeti.finiteDimensional_torusSplittingField`: the splitting field is finite over `k`.
+* `LeanBridge.isTorusSplittingField_torusSplittingField` (LMFDB `ag.splitting_field`): **the
+  splitting field of a torus exists**: `LeanBridge.torusSplittingField` is a Galois extension of `k`
+  splitting the torus, contained in every other.
+* `LeanBridge.torusSplittingField_eq_normalClosure`: the splitting field is the normal closure of
+  the field of definition of the characters.
+* `LeanBridge.finiteDimensional_torusSplittingField`: the splitting field is finite over `k`.
 
 ## References
 
@@ -80,7 +81,7 @@ open CategoryTheory Algebra Module TauCeti Bialgebra TensorProduct
 
 open scoped DualNumber
 
-namespace TauCeti
+namespace LeanBridge
 
 universe u
 
@@ -294,9 +295,9 @@ variable (H) in
 /-- The **field of definition of the characters** of an affine group `T` over `k` with coordinate
 Hopf algebra `H`: the subfield of `k̄` generated over `k` by the coordinates, in a `k`-basis of `H`,
 of the characters of `T` over `k̄`, the group-like elements of `k̄ ⊗[k] H`. Every `k`-basis of `H`
-gives the same field (`TauCeti.torusCharacterField_le_iff`). For a torus, a subfield `E` of `k̄`
+gives the same field (`LeanBridge.torusCharacterField_le_iff`). For a torus, a subfield `E` of `k̄`
 contains it exactly when every character of `T` over `k̄` is defined over `E`, that is when `T`
-splits over `E` (`TauCeti.isTorusSplitOver_iff_torusCharacterField_le`). -/
+splits over `E` (`LeanBridge.isTorusSplitOver_iff_torusCharacterField_le`). -/
 noncomputable def torusCharacterField : IntermediateField k (AlgebraicClosure k) :=
   IntermediateField.adjoin k (⋃ χ : GroupLike (AlgebraicClosure k) (AlgebraicClosure k ⊗[k] H.obj),
     Set.range ((TensorProduct.basis (AlgebraicClosure k)
@@ -412,7 +413,7 @@ lemma torusSplittingField_eq_normalClosure (hH : torusCommHopfAlgProperty k H) :
   (isTorusSplittingField_normalClosure hH).torusSplittingField_eq
 
 /-- **The splitting field of a torus exists** (LMFDB `ag.splitting_field`): for a torus `T` over a
-field `k`, perfect or not, `TauCeti.torusSplittingField` is a Galois extension of `k` inside `k̄`
+field `k`, perfect or not, `LeanBridge.torusSplittingField` is a Galois extension of `k` inside `k̄`
 over which `T` becomes isomorphic to a power of `𝔾ₘ`, contained in every other such extension. -/
 lemma isTorusSplittingField_torusSplittingField (hH : torusCommHopfAlgProperty k H) :
     IsTorusSplittingField H (torusSplittingField H) :=
@@ -425,4 +426,4 @@ lemma finiteDimensional_torusSplittingField (hH : torusCommHopfAlgProperty k H) 
   rw [torusSplittingField_eq_normalClosure hH]
   infer_instance
 
-end TauCeti
+end LeanBridge

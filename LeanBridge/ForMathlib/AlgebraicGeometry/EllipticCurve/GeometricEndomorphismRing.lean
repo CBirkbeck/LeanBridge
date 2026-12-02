@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication
@@ -140,10 +141,10 @@ lemma HasGeometricCM.exists_notMem_range_intCast (h : W.HasGeometricCM) :
   rw [map_intCast, hn]
 
 /-- **The curve `y² = x³ - x` over `ℚ` has a geometric endomorphism that is not an integer**: over
-`ℚ̄` it has the automorphism `(x, y) ↦ (-x, iy)`. -/
+`ℚ̄` it has the automorphism `(x, y) ↦ (-x, iy)`, so it has geometric complex multiplication
+(`WeierstrassCurve.hasGeometricCM_curveX3SubX`). -/
 lemma exists_notMem_range_intCast_curveX3SubX : ∃ f : (curve ℚ).GeometricEndAlgClosure,
-    f ∉ Set.range ((↑) : ℤ → (curve ℚ).GeometricEndAlgClosure) := by
-  have : (curve ℚ).IsShortNF := ⟨rfl, rfl, rfl⟩
-  exact (hasGeometricCM_of_a₆_eq_zero (curve ℚ).toAffine rfl).exists_notMem_range_intCast
+    f ∉ Set.range ((↑) : ℤ → (curve ℚ).GeometricEndAlgClosure) :=
+  hasGeometricCM_curveX3SubX.exists_notMem_range_intCast
 
 end WeierstrassCurve

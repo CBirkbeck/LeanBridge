@@ -24,19 +24,19 @@ polygon of an extension of `p`-adic fields (LMFDB `lf.ramification_polygon`).
 * `lowerConvexHull`: the lower convex hull of a set of points of the plane.
 * `segmentSlopes`: the slopes of the segments of a subset of the plane.
 * `reflectVertical`: the reflection of the plane through the vertical axis.
-* `TauCeti.heightPoints`: the points `(n, h_n)` of a height sequence.
-* `TauCeti.polygonGraph`: the polygon of a height sequence, as a subset of the plane.
+* `LeanBridge.heightPoints`: the points `(n, h_n)` of a height sequence.
+* `LeanBridge.polygonGraph`: the polygon of a height sequence, as a subset of the plane.
 
 ## Main results
 
 * `lowerConvexHull_image_reflectVertical`: the lower convex hull of the reflected points is the
   reflection of the lower convex hull.
 * `segmentSlopes_image_reflectVertical`: the reflection negates the slopes of the segments.
-* `TauCeti.linearInterpolate_le_of_mem_convexHull_heightPoints`: the convex hull of the points of a
-  height sequence lies above the polygon of its lower convex envelope.
-* `TauCeti.lowerConvexHull_heightPoints`: the lower convex hull of the points of a height sequence
-  is the polygon of its lower convex envelope.
-* `TauCeti.segmentSlopes_polygonGraph`: the slopes of the segments of the polygon of a height
+* `LeanBridge.linearInterpolate_le_of_mem_convexHull_heightPoints`: the convex hull of the points of
+  a height sequence lies above the polygon of its lower convex envelope.
+* `LeanBridge.lowerConvexHull_heightPoints`: the lower convex hull of the points of a height
+  sequence is the polygon of its lower convex envelope.
+* `LeanBridge.segmentSlopes_polygonGraph`: the slopes of the segments of the polygon of a height
   sequence are its unit slopes.
 -/
 
@@ -121,7 +121,9 @@ lemma mk_mem_segment (h : x₁ < x₂) (hx : x ∈ Icc x₁ x₂) :
   · simp only [Prod.smul_mk, Prod.mk_add_mk]
     ring1
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {a h : ℕ → WithTop ℝ} {c m y : ℝ} {n : ℕ}
 
@@ -374,4 +376,4 @@ lemma segmentSlopes_polygonGraph :
       rw [linearInterpolate_of_mem_Icc _ hmem, add_sub_cancel_left]
     · rw [unitSlope_def, Nat.cast_add_one, add_sub_cancel_left, div_one]
 
-end TauCeti
+end LeanBridge

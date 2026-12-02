@@ -2,6 +2,7 @@ import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Differential
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferential
 
 /-!
@@ -21,7 +22,7 @@ Finally `c` commutes with base change: the base change of `f` along `σ : F →+
 invariant differential by `σ(c(f))`. The constant `c(f)` is also the linear coefficient
 `PowerSeries.coeff 1 f.formalSeries` of the formal series of `f` at the origin (Tau Ceti's
 `TauCeti.Isogeny.Hom.pullbackDifferential_invariantDifferential_eq_smul`, Silverman IV.4), which
-this file does not use.
+this file records but does not otherwise use.
 
 ## Main definitions
 
@@ -74,6 +75,10 @@ lemma invariantDifferentialScalar_eq_iff {c : F} : invariantDifferentialScalar f
     f.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁ := by
   rw [pullbackDifferential_eq_invariantDifferentialScalar_smul]
   exact (smul_left_injective F (invariantDifferential_ne_zero W₁)).eq_iff.symm
+
+lemma invariantDifferentialScalar_eq_coeff_formalSeries :
+    invariantDifferentialScalar f = PowerSeries.coeff 1 f.formalSeries :=
+  invariantDifferentialScalar_eq_iff.mpr f.pullbackDifferential_invariantDifferential_eq_smul
 
 @[simp]
 lemma invariantDifferentialScalar_zero : invariantDifferentialScalar (0 : Hom W₁ W₂) = 0 :=

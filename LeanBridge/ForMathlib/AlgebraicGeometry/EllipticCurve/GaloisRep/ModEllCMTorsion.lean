@@ -41,8 +41,6 @@ index at most `2`, and it is a proper subgroup as soon as some `c(f)` is not in 
   complex multiplication, `E[ℓ]` is free of rank `1` over `O/ℓO`.
 * `WeierstrassCurve.map_torsionGeometricEndCentralizer` (LMFDB `ec.maximal_galois_rep`): in every
   basis of `E[ℓ]`, `Aut_O(E[ℓ])` is the Cartan subgroup of `O/ℓO`.
-* `WeierstrassCurve.pointMap_map_of_map_invariantDifferentialScalar_eq`: if `σ(c(f)) = c(g)`, then
-  `g (σ P) = σ (f P)` for every point `P`.
 * `WeierstrassCurve.map_invariantDifferentialScalar_eq_dual_of_notMem` (LMFDB
   `ec.maximal_galois_rep`): an automorphism outside `G_K` sends every `c(f)` to `c(f̂)`.
 * `WeierstrassCurve.modGaloisRepresentation_mem_torsionGeometricEndCentralizer` and
@@ -65,23 +63,8 @@ open scoped IsMulCommutative TensorProduct
 
 namespace WeierstrassCurve
 
-variable {F : Type} [Field F] (W : WeierstrassCurve F) [W.IsElliptic] (ℓ : ℕ)
-
-variable {L : Type*} [Field L] [Algebra F L] [DecidableEq L] [CharZero L] in
-/-- **Galois conjugation of endomorphisms on points** (Silverman, *Advanced Topics*, II.2.2): if
-`σ : L → L` over `F` sends the constant `c(f)` of an endomorphism `f` of `W` over `L` to the
-constant `c(g)` of `g`, then `g (σ P) = σ (f P)` for every point `P` over `L`. The base change of
-`f` along `σ` scales the invariant differential by `σ(c(f)) = c(g)`, so it is `g`. -/
-lemma pointMap_map_of_map_invariantDifferentialScalar_eq {f g : Hom (W⁄L).toAffine (W⁄L).toAffine}
-    (σ : L →ₐ[F] L) (h : σ (invariantDifferentialScalar f) = invariantDifferentialScalar g)
-    (P : (W⁄L).toAffine.Point) : g.pointMap (Point.map σ P) = Point.map σ (f.pointMap P) := by
-  have hc : invariantDifferentialScalar (f.map (σ : L →+* L)) = invariantDifferentialScalar g := by
-    rw [invariantDifferentialScalar_map, AlgHom.coe_toRingHom, h]
-  rw [Point.map_eq_cast_mapAlong σ P, Point.map_eq_cast_mapAlong σ (f.pointMap P),
-    Hom.pointMap_cast (W.map_baseChange σ) (W.map_baseChange σ)
-      (heq_of_invariantDifferentialScalar_eq (W.map_baseChange σ) hc), Hom.pointMap_map]
-
-variable [CharZero F] {σ : SeparableClosure F ≃ₐ[F] SeparableClosure F} (f : W.GeometricEnd)
+variable {F : Type} [Field F] (W : WeierstrassCurve F) [W.IsElliptic] (ℓ : ℕ) [CharZero F]
+  {σ : SeparableClosure F ≃ₐ[F] SeparableClosure F} (f : W.GeometricEnd)
 
 variable (σ) in
 lemma map_invariantDifferentialScalar_eq_or_eq_dual :

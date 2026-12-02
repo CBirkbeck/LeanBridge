@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
 import TauCeti.RingTheory.Smooth.KrullDimension
 
 /-!
@@ -21,8 +22,9 @@ at `P`. This file proves it, together with its converse when the `fᵢ` generate
 
 The coordinate ring is presented by a surjection `π : F[X₁, …, Xₙ] → A` of `F`-algebras, and the
 point `P` is any homomorphism `A → L` to a field `L`, through which the Jacobian matrix is evaluated
-(`AlgHom.jacobianAt`): the residue field at a prime of `A` for the points of the spectrum, or an
-algebraic closure of `F` for the points of `V` with coordinates in it, as in LMFDB `ag.variety`.
+(`AlgHom.jacobianAt`, Tau Ceti's `TauCeti.jacobiMatrixAt` at the coordinates of `P`): the residue
+field at a prime of `A` for the points of the spectrum, or an algebraic closure of `F` for the
+points of `V` with coordinates in it, as in LMFDB `ag.variety`.
 
 * **The fibre of `Ω[A⁄F]` at `P` and the Jacobian matrix.** The conormal sequence
   `I/I² → L ⊗ Ω[F[X]⁄F] → L ⊗ Ω[A⁄F] → 0` for the ideal `I` of `V` is exact
@@ -83,7 +85,7 @@ the plane, non-singular everywhere, with Jacobian matrix `(0, 2y)` of rank zero 
 
 open TensorProduct Algebra Extension Ideal IsLocalRing Module MvPolynomial
 
-open TauCeti (fittingIdeal_map_eq_bot_iff_lt_finrank)
+open TauCeti (fittingIdeal_map_eq_bot_iff_lt_finrank jacobiMatrixAt jacobiMatrixAt_apply)
 
 namespace Module
 
@@ -268,6 +270,12 @@ ring by `π`: the point `P` is the algebra map `A → L`, and the partial deriva
 `P` through `π`. -/
 noncomputable def jacobianAt : Matrix σ ι L :=
   Matrix.of fun i j ↦ algebraMap A L (π (pderiv j (f i)))
+
+lemma jacobianAt_eq_jacobiMatrixAt : π.jacobianAt f L = jacobiMatrixAt
+    (fun i ↦ (f i).map ((algebraMap A L).comp (algebraMap F A))) (algebraMap A L ∘ π ∘ X) := by
+  ext i j
+  rw [jacobianAt, Matrix.of_apply, jacobiMatrixAt_apply, pderiv_map, eval_map, ← eval₂_comp_left,
+    ← aeval_def, ← aeval_unique]
 
 variable [Fintype ι] {π}
 

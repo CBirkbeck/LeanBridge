@@ -58,6 +58,10 @@ of the mod-`ℓ` Galois representation as a subgroup of `GL₂(𝔽_ℓ)`, well 
 noncomputable def modGaloisImageGL : Subgroup (GL (Fin 2) (ZMod ℓ)) :=
   (W.modGaloisRepresentationGL ℓ b).range
 
+lemma modGaloisImageGL_eq_map : W.modGaloisImageGL ℓ b =
+    (W.modGaloisRepresentation ℓ).range.map (GeneralLinearGroup.toLin' b).symm.toMonoidHom :=
+  MonoidHom.range_comp _ _
+
 /-- The mod-`ℓ` images in two bases are **conjugate** in `GL₂(𝔽_ℓ)`. -/
 lemma exists_modGaloisImageGL_eq_map_conj : ∃ P : GL (Fin 2) (ZMod ℓ), W.modGaloisImageGL ℓ b' =
     (W.modGaloisImageGL ℓ b).map (MulAut.conj P).toMonoidHom :=

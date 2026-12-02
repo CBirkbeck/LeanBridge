@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Place
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import Mathlib.NumberTheory.Ostrowski
+import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
 /-!
 # Ostrowski's theorem for number fields
@@ -36,8 +37,6 @@ and `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
 
 ## Main results
 
-* `AbsoluteValue.isNonarchimedean_of_natCast_le_one`: an absolute value bounded by `1` on `ℕ` is
-  nonarchimedean.
 * `AbsoluteValue.isEquiv_finitePlace`: a nonarchimedean nontrivial absolute value on a number field
   is equivalent to a finite place.
 * `AbsoluteValue.exists_infinitePlace_isEquiv`: an archimedean absolute value on a number field is
@@ -54,33 +53,6 @@ open Filter Finset IsDedekindDomain Module NumberField Polynomial Topology
 namespace AbsoluteValue
 
 variable {K : Type*} [Field K] {v : AbsoluteValue K ℝ}
-
-/-- An absolute value that is at most `1` on the natural numbers is nonarchimedean. -/
-lemma isNonarchimedean_of_natCast_le_one (h : ∀ n : ℕ, v n ≤ 1) : IsNonarchimedean v := by
-  intro x y
-  by_contra hlt
-  push Not at hlt
-  have hM : 0 < max (v x) (v y) := by
-    by_contra h0
-    push Not at h0
-    have hx : x = 0 := v.eq_zero.mp <| le_antisymm ((le_max_left _ _).trans h0) (v.nonneg x)
-    have hy : y = 0 := v.eq_zero.mp <| le_antisymm ((le_max_right _ _).trans h0) (v.nonneg y)
-    simp [hx, hy] at hlt
-  have hr : 1 < v (x + y) / max (v x) (v y) := (one_lt_div hM).mpr hlt
-  have hbd (n : ℕ) : (v (x + y) / max (v x) (v y)) ^ n ≤ n + 1 := by
-    rw [div_pow, div_le_iff₀ (pow_pos hM n), ← map_pow, add_pow]
-    refine (v.sum_le _ _).trans <| (sum_le_card_nsmul _ _ (max (v x) (v y) ^ n) fun k hk ↦ ?_).trans
-      (by rw [card_range, nsmul_eq_mul, Nat.cast_add_one])
-    rw [map_mul, map_mul, map_pow, map_pow, ← pow_mul_pow_sub _ (mem_range_succ_iff.mp hk)]
-    exact (mul_le_of_le_one_right (by positivity) (h _)).trans <| mul_le_mul
-      (pow_le_pow_left₀ (v.nonneg x) (le_max_left _ _) k)
-      (pow_le_pow_left₀ (v.nonneg y) (le_max_right _ _) _) (by positivity) (by positivity)
-  rcases ((tendsto_pow_const_div_const_pow_of_one_lt 1 hr).eventually
-    (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))).and (eventually_ge_atTop 2) |>.exists
-    with ⟨n, hn, hn2⟩
-  rw [pow_one, div_lt_iff₀ (pow_pos (by linarith) n)] at hn
-  have hn2' : (2 : ℝ) ≤ n := mod_cast hn2
-  linarith [hbd n]
 
 lemma pow_natDegree_eq_neg_sum {R : Type*} [CommRing R] [Algebra R K] {p : R[X]} (hp : p.Monic)
     {y : K} (hy : p.aeval y = 0) :
@@ -238,7 +210,7 @@ lemma exists_infinitePlace_isEquiv (hv : ¬IsNonarchimedean v) :
   by_contra hne
   push Not at hne
   have hbdd : ¬∀ n : ℕ, v.comp (algebraMap ℚ K).injective n ≤ 1 :=
-    fun h ↦ hv <| isNonarchimedean_of_natCast_le_one fun n ↦ by simpa using h n
+    fun h ↦ hv <| isNonarchimedean_of_forall_natCast_le_one fun n ↦ by simpa using h n
   rcases isEquiv_iff_exists_rpow_eq.mp (Rat.AbsoluteValue.equiv_real_of_unbounded hbdd).symm with
     ⟨t, ht, hrt⟩
   have hvt (q : ℚ) : v (algebraMap ℚ K q) = |(q : ℝ)| ^ t := by

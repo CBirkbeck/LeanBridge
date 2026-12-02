@@ -19,18 +19,18 @@ root of unity generates (Tau Ceti's `IsPrimitiveRoot.adjoin_singleton_eq_adjoin_
 
 ## Main definitions
 
-* `TauCeti.cyclotomicLevel` (LMFDB `cmf.coefficient_field`): the least positive `m` such that the
+* `LeanBridge.cyclotomicLevel` (LMFDB `cmf.coefficient_field`): the least positive `m` such that the
   cyclotomic field `ℚ(ζ_m)` contains the values of a nebentypus.
 
 ## Main results
 
-* `TauCeti.characterField_eq_adjoin_nth_roots`: the field of values of a nebentypus of order `n` is
-  the cyclotomic field `ℚ(ζ_n)`.
-* `TauCeti.isLeast_cyclotomicLevel` (LMFDB `cmf.coefficient_field`): there is a least positive `m`
-  such that `ℚ(ζ_m)` contains the values of `χ`, the cyclotomic level of `χ`.
-* `TauCeti.cyclotomicLevel_eq`: the cyclotomic level of `χ` is `n / 2` if `n ≡ 2 mod 4`, and `n`
+* `LeanBridge.characterField_eq_adjoin_nth_roots`: the field of values of a nebentypus of order `n`
+  is the cyclotomic field `ℚ(ζ_n)`.
+* `LeanBridge.isLeast_cyclotomicLevel` (LMFDB `cmf.coefficient_field`): there is a least positive
+  `m` such that `ℚ(ζ_m)` contains the values of `χ`, the cyclotomic level of `χ`.
+* `LeanBridge.cyclotomicLevel_eq`: the cyclotomic level of `χ` is `n / 2` if `n ≡ 2 mod 4`, and `n`
   otherwise.
-* `TauCeti.adjoin_nth_roots_cyclotomicLevel` (LMFDB `cmf.coefficient_field`): for the cyclotomic
+* `LeanBridge.adjoin_nth_roots_cyclotomicLevel` (LMFDB `cmf.coefficient_field`): for the cyclotomic
   level `m` of `χ`, `ℚ(ζ_m)` is the field of values of `χ`.
 * `HeckeRing.GL2.Newform.adjoin_nth_roots_cyclotomicLevel_le_coefficientField`
   (LMFDB `cmf.coefficient_field`): the coefficient field of a newform contains `ℚ(ζ_m)`.
@@ -49,7 +49,7 @@ lemma orderOf_ofUnitHom (f : Rˣ →* R'ˣ) : orderOf (ofUnitHom f) = orderOf f 
 
 end MulChar
 
-namespace TauCeti
+namespace LeanBridge
 
 variable (χ : (ZMod N)ˣ →* ℂˣ)
 
@@ -95,7 +95,9 @@ lemma adjoin_nth_roots_cyclotomicLevel :
   split_ifs with h
   exacts [adjoin_nth_roots_div_two h, rfl]
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 

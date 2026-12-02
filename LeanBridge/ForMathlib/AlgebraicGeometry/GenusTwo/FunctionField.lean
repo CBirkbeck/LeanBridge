@@ -91,6 +91,9 @@ lemma separable_simplifiedPolynomial : E.simplifiedPolynomial.Separable := by
 lemma squarefree_simplifiedPolynomial : Squarefree E.simplifiedPolynomial :=
   (separable_simplifiedPolynomial hE).squarefree
 
+lemma simplifiedPolynomial_ne_zero : E.simplifiedPolynomial ≠ 0 :=
+  (squarefree_simplifiedPolynomial hE).ne_zero
+
 /-- **The equation polynomial of an equation with nonzero discriminant is irreducible**, so that
 its function field is a field: `4f + h²` is squarefree of positive degree, hence not a square in
 `K(x)`. -/

@@ -17,7 +17,7 @@ For coprime `a + b = c` the Frey curve `y² = x (x - a) (x + b)` has `c₄ = 16 
 `a² + a b + b² = (a² + b² + c²) / 2 ≥ max (|a|, |b|, |c|)² / 2`. Its conductor is at most
 `2¹¹ rad (a b c)` and its minimal model has `c₄` equal to that of the Frey equation, or to it
 divided by `2⁴` after a reordering making the curve semistable at `2`; either way `|c₄| ≥ a² + a b
-+ b²` (`TauCeti.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`). So the modified Szpiro
++ b²` (`LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`). So the modified Szpiro
 bound `|c₄|³ ≪ N ^ (6 + 6 ε)` gives `max (|a|, |b|, |c|) ^ 6 ≪ rad (a b c) ^ (6 + 6 ε)`.
 
 Two private lemmas of Tau Ceti's `TauCeti/AlgebraicGeometry/EllipticCurve/FreyCurve/Abc.lean` are
@@ -31,12 +31,12 @@ LMFDB knowl `ec.q.szpiro_ratio` states it as the finiteness of the curves of Szp
 
 ## Main results
 
-* `TauCeti.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`: for coprime `A`, `B` with
+* `LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`: for coprime `A`, `B` with
   `A B (A + B) ≠ 0`, some elliptic curve over `ℚ` has conductor at most `2¹¹ rad (A B (A + B))`
   and reduced minimal model with `|c₄| ≥ A² + A B + B²`.
 * `TauCeti.AlgorithmicModifiedSzpiroConjecture.abcConjecture` (LMFDB `ec.q.abc_quality`): the
   modified Szpiro conjecture implies the abc conjecture.
-* `TauCeti.abcConjecture_iff_algorithmicModifiedSzpiroConjecture` (LMFDB `ec.q.abc_quality`): the
+* `LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroConjecture` (LMFDB `ec.q.abc_quality`): the
   two are equivalent.
 
 ## References
@@ -45,9 +45,9 @@ LMFDB knowl `ec.q.szpiro_ratio` states it as the finiteness of the curves of Szp
   Astérisque 161–162 (1988), 165–186.
 -/
 
-open WeierstrassCurve UniqueFactorizationMonoid
+open WeierstrassCurve UniqueFactorizationMonoid TauCeti
 
-namespace TauCeti
+namespace LeanBridge
 
 lemma exists_pair_of_sixteen_dvd_mul_mul_add {A B : ℤ} (hAB : IsCoprime A B)
     (h16 : 16 ∣ A * B * (A + B)) : ∃ A' B' : ℤ, IsCoprime A' B' ∧ 4 ∣ A' + 1 ∧ 16 ∣ B' ∧
@@ -162,10 +162,17 @@ lemma exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel {A B : ℤ} (hAB 
         nlinarith [sq_nonneg ((A : ℚ) + B), sq_nonneg (A : ℚ), sq_nonneg (B : ℚ)]
       exact (le_mul_of_one_le_left hx (by norm_num)).trans (le_abs_self _)
 
+end LeanBridge
+
+namespace TauCeti
+
+open LeanBridge
+
 /-- **The modified Szpiro conjecture implies the abc conjecture** (Oesterlé). For coprime positive
-integers `a + b = c`, the curve of `TauCeti.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`
-has `c² ≤ 2 (a² + a b + b²) ≤ 2 |c₄|` and conductor `N ≤ 2¹¹ rad (a b c)`, so the modified Szpiro
-bound `|c₄|³ ≤ K N ^ (6 + 6 ε)` gives `c⁶ ≪ rad (a b c) ^ (6 + 6 ε)`. -/
+integers `a + b = c`, the curve of
+`LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel` has
+`c² ≤ 2 (a² + a b + b²) ≤ 2 |c₄|` and conductor `N ≤ 2¹¹ rad (a b c)`, so the modified Szpiro bound
+`|c₄|³ ≤ K N ^ (6 + 6 ε)` gives `c⁶ ≪ rad (a b c) ^ (6 + 6 ε)`. -/
 lemma AlgorithmicModifiedSzpiroConjecture.abcConjecture (h : AlgorithmicModifiedSzpiroConjecture) :
     AbcConjecture := by
   refine abcConjecture_iff_nat.2 fun ε hε ↦ ?_
@@ -215,6 +222,10 @@ lemma AlgorithmicModifiedSzpiroConjecture.abcConjecture (h : AlgorithmicModified
     (by norm_num)).trans ?_)
   linarith
 
+end TauCeti
+
+namespace LeanBridge
+
 /-- **The abc conjecture and the modified Szpiro conjecture are equivalent** (Oesterlé; LMFDB
 `ec.q.abc_quality`), the modified Szpiro conjecture being stated against the conductor of Tate's
 algorithm. -/
@@ -223,4 +234,4 @@ lemma abcConjecture_iff_algorithmicModifiedSzpiroConjecture :
   ⟨AbcConjecture.algorithmicModifiedSzpiroConjecture,
     AlgorithmicModifiedSzpiroConjecture.abcConjecture⟩
 
-end TauCeti
+end LeanBridge

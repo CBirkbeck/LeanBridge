@@ -44,6 +44,8 @@ of Atkin and Lehner for Maass forms.
 * `UpperHalfPlane.IsMaassNewform.hasMaassCosineExpansion_of_integral_eq_zero`,
   `UpperHalfPlane.IsMaassNewform.hasMaassSineExpansion_of_integral_eq_zero`: the cosine (sine)
   expansion of an even (odd) Maass newform with vanishing constant term at `∞`.
+* `UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion` (LMFDB
+  `mf.maass.mwf.fourierexpansion`): the Fourier expansion of a Maass cusp newform.
 * `UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion`,
   `UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion`: the cosine (sine) expansion of an
   even (odd) Maass cusp newform, with the coefficients `maassCoefficients R F`.
@@ -274,6 +276,13 @@ lemma IsMaassNewform.hasMaassSineExpansion_of_integral_eq_zero
   rwa [hc.maassCoefficients_eq]
 
 variable [NeZero N]
+
+/-- **The Fourier expansion of a Maass cusp newform** (LMFDB `mf.maass.mwf.fourierexpansion`): a
+Maass cusp newform `F` of weight `0` on `Γ₀(N)`, `N ≠ 0`, with spectral parameter `R` has the
+Fourier expansion `F(x + iy) = ∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}`, with `a(0) = 0`. -/
+lemma IsMaassCuspNewform.exists_hasMaassFourierExpansion (hF : IsMaassCuspNewform N R F) :
+    ∃ a : ℤ → ℂ, a 0 = 0 ∧ HasMaassFourierExpansion (F ∘ ofComplex) R a :=
+  exists_hasMaassFourierExpansion_of_mem_maassSpace hF.1.1.1 fun _ ↦ hF.integral_eq_zero
 
 /-- **The cosine expansion of an even Maass cusp newform** (LMFDB `mf.maass.mwf.coefficients`): an
 even Maass cusp newform `F` of weight `0` on `Γ₀(N)` with spectral parameter `R` has the cosine

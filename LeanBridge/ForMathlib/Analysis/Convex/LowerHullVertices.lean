@@ -10,7 +10,7 @@ line of slope `τ_t` through `(n_t, y_t)`, and such that every point of `S` lies
 `n_0 ≤ x ≤ n_{k + 1}`, on or above each of these lines (`IsLowerHullVertices`). Then the lower
 convex hull of `S` is the polygon through these points: the graph over `[n_0, n_{k + 1}]` of the
 maximum of the lines (`vertexPolygon`), which is the line of slope `τ_t` on `[n_t, n_{t + 1}]`. It
-is the polygon `TauCeti.polygonGraph` of the convex height sequence of its values at the integers
+is the polygon `LeanBridge.polygonGraph` of the convex height sequence of its values at the integers
 (`vertexHeights`), whose unit slope is `τ_t` on `[n_t, n_{t + 1}]`. When the slopes increase, the
 segments of the hull are the segments from `(n_t, y_t)` to `(n_{t + 1}, y_{t + 1})` with
 `n_t < n_{t + 1}`, of slope `τ_t`.
@@ -236,13 +236,13 @@ lemma linearInterpolate_vertexHeights (hS : IsLowerHullVertices S k n y τ)
 
 /-- **The lower convex hull is the polygon of the heights at the integers**: if the points
 `(n_t, y_t)` are the vertices of the lower convex hull of `S` with slopes `τ_t`, then the lower
-convex hull of `S` is the polygon `TauCeti.polygonGraph` of the height sequence `vertexHeights`,
+convex hull of `S` is the polygon `LeanBridge.polygonGraph` of the height sequence `vertexHeights`,
 whose finite heights are the values of `vertexPolygon` at the integers of `[n_0, n_{k + 1}]`. -/
 lemma lowerConvexHull_eq_polygonGraph (hS : IsLowerHullVertices S k n y τ) :
-    lowerConvexHull S = TauCeti.polygonGraph (vertexHeights k n y τ) := by
+    lowerConvexHull S = LeanBridge.polygonGraph (vertexHeights k n y τ) := by
   rw [hS.lowerConvexHull_eq]
   ext q
-  rw [TauCeti.polygonGraph, mem_ofPred_eq, mem_ofPred_eq, interpolationDomain_vertexHeights]
+  rw [LeanBridge.polygonGraph, mem_ofPred_eq, mem_ofPred_eq, interpolationDomain_vertexHeights]
   exact and_congr_right fun hq ↦ by rw [hS.linearInterpolate_vertexHeights hq]
 
 /-- **The heights of the polygon through the vertices form a convex sequence.** -/
@@ -285,7 +285,7 @@ lemma mem_image_unitSlope_vertexHeights (hS : IsLowerHullVertices S k n y τ) (h
 /-- **The slopes of the segments of the hull** are the slopes `τ_t` with `n_t < n_{t + 1}`. -/
 lemma segmentSlopes_lowerConvexHull (hS : IsLowerHullVertices S k n y τ) :
     segmentSlopes (lowerConvexHull S) = τ '' {t | t ≤ k ∧ n t < n (t + 1)} := by
-  rw [hS.lowerConvexHull_eq_polygonGraph, TauCeti.segmentSlopes_polygonGraph]
+  rw [hS.lowerConvexHull_eq_polygonGraph, LeanBridge.segmentSlopes_polygonGraph]
   ext s
   constructor
   · rintro ⟨m, hm, rfl⟩
@@ -297,7 +297,7 @@ lemma segmentSlopes_lowerConvexHull (hS : IsLowerHullVertices S k n y τ) :
 
 lemma slopeIndices_vertexHeights (hS : IsLowerHullVertices S k n y τ) (hτ : StrictMonoOn τ (Iic k))
     (ht : t ≤ k) :
-    TauCeti.slopeIndices (vertexHeights k n y τ) (τ t) = {m | n t ≤ m ∧ m < n (t + 1)} := by
+    LeanBridge.slopeIndices (vertexHeights k n y τ) (τ t) = {m | n t ≤ m ∧ m < n (t + 1)} := by
   ext m
   refine ⟨fun ⟨hm, hslope⟩ ↦ ?_, fun hm ↦ ⟨?_, hS.unitSlope_vertexHeights ht hm.1 hm.2⟩⟩
   · rw [mem_finiteEdges_vertexHeights] at hm
@@ -309,12 +309,12 @@ lemma slopeIndices_vertexHeights (hS : IsLowerHullVertices S k n y τ) (hτ : St
       hm.2.trans_le (hS.le_of_le (by omega) le_rfl)⟩
 
 lemma edgeOfSlope_vertexHeights (hS : IsLowerHullVertices S k n y τ) (hτ : StrictMonoOn τ (Iic k))
-    (ht : t ≤ k) (hlt : n t < n (t + 1)) : TauCeti.edgeOfSlope (vertexHeights k n y τ) (τ t) =
+    (ht : t ≤ k) (hlt : n t < n (t + 1)) : LeanBridge.edgeOfSlope (vertexHeights k n y τ) (τ t) =
       segment ℝ ((n t : ℝ), y t) ((n (t + 1) : ℝ), y (t + 1)) := by
-  have hl : sInf (TauCeti.slopeIndices (vertexHeights k n y τ) (τ t)) = n t := by
+  have hl : sInf (LeanBridge.slopeIndices (vertexHeights k n y τ) (τ t)) = n t := by
     rw [hS.slopeIndices_vertexHeights hτ ht]
     exact le_antisymm (Nat.sInf_le ⟨le_rfl, hlt⟩) (le_csInf ⟨n t, le_rfl, hlt⟩ fun _ hm ↦ hm.1)
-  have hu : sSup (TauCeti.slopeIndices (vertexHeights k n y τ) (τ t)) + 1 = n (t + 1) := by
+  have hu : sSup (LeanBridge.slopeIndices (vertexHeights k n y τ) (τ t)) + 1 = n (t + 1) := by
     rw [hS.slopeIndices_vertexHeights hτ ht]
     have h : sSup {m | n t ≤ m ∧ m < n (t + 1)} = n (t + 1) - 1 :=
       le_antisymm (csSup_le ⟨n t, le_rfl, hlt⟩ fun _ hm ↦ Nat.le_sub_one_of_lt hm.2)
@@ -324,7 +324,7 @@ lemma edgeOfSlope_vertexHeights (hS : IsLowerHullVertices S k n y τ) (hτ : Str
     rw [untop₀_vertexHeights ⟨hS.le_of_le (Nat.zero_le t) (by omega),
       hS.le_of_le (by omega) le_rfl⟩, hS.vertexPolygon_eq ht ⟨le_rfl, Nat.cast_le.mpr hlt.le⟩,
       sub_self, mul_zero, add_zero]
-  rw [TauCeti.edgeOfSlope, hl, hu, hy, hS.eq_add_mul t ht, mul_comm (τ t)]
+  rw [LeanBridge.edgeOfSlope, hl, hu, hy, hS.eq_add_mul t ht, mul_comm (τ t)]
 
 /-- **The segment of slope `τ_t` of the hull**: for increasing slopes and `n_t < n_{t + 1}`, the
 union of the segments of the lower convex hull of `S` of slope `τ_t` is the segment from
@@ -333,7 +333,7 @@ lemma sUnion_polygonEdgesWithSlope_lowerConvexHull (hS : IsLowerHullVertices S k
     (hτ : StrictMonoOn τ (Iic k)) (ht : t ≤ k) (hlt : n t < n (t + 1)) :
     ⋃₀ polygonEdgesWithSlope (lowerConvexHull S) {τ t} =
       segment ℝ ((n t : ℝ), y t) ((n (t + 1) : ℝ), y (t + 1)) := by
-  rw [hS.lowerConvexHull_eq_polygonGraph, TauCeti.polygonEdgesWithSlope_polygonGraph _
+  rw [hS.lowerConvexHull_eq_polygonGraph, LeanBridge.polygonEdgesWithSlope_polygonGraph _
     isConvexSeq_vertexHeights finite_vertexHeights_ne_top,
     inter_singleton_of_mem (hS.mem_image_unitSlope_vertexHeights ht hlt), image_singleton,
     sUnion_singleton, hS.edgeOfSlope_vertexHeights hτ ht hlt]
@@ -343,7 +343,7 @@ lemma sUnion_polygonEdgesWithSlope_lowerConvexHull (hS : IsLowerHullVertices S k
 lemma mem_polygonEdges_lowerConvexHull (hS : IsLowerHullVertices S k n y τ)
     (hτ : StrictMonoOn τ (Iic k)) : σ ∈ polygonEdges (lowerConvexHull S) ↔
       ∃ t ≤ k, n t < n (t + 1) ∧ segment ℝ ((n t : ℝ), y t) ((n (t + 1) : ℝ), y (t + 1)) = σ := by
-  rw [hS.lowerConvexHull_eq_polygonGraph, TauCeti.mem_polygonEdges_polygonGraph_iff
+  rw [hS.lowerConvexHull_eq_polygonGraph, LeanBridge.mem_polygonEdges_polygonGraph_iff
     isConvexSeq_vertexHeights finite_vertexHeights_ne_top]
   constructor
   · rintro ⟨s, ⟨m, hm, rfl⟩, rfl⟩
@@ -365,7 +365,7 @@ lemma slope_eq_of_segment_subset (hS : IsLowerHullVertices S k n y τ) (ht : t �
   rw [interpolationDomain_vertexHeights] at hq₀
   have hfl : n t ≤ ⌊q.1⌋₊ := Nat.le_floor h₁
   have hfl' : ⌊q.1⌋₊ < n (t + 1) := (Nat.floor_lt ((Nat.cast_nonneg _).trans h₁)).mpr h₂
-  rw [← TauCeti.unitSlope_floor_eq hq hsub, hS.unitSlope_vertexHeights ht hfl hfl']
+  rw [← LeanBridge.unitSlope_floor_eq hq hsub, hS.unitSlope_vertexHeights ht hfl hfl']
 
 /-- **The multiplicity of a slope of the hull**: for increasing slopes and `n_t < n_{t + 1}`, the
 multiplicity at `p` of the slope `τ_t` of the lower convex hull of `S` is

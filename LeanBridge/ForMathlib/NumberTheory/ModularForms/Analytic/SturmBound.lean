@@ -19,6 +19,8 @@ order greater than `r k m / 12`, so it vanishes by the bound for `Γ₀(N)`, and
 
 ## Main results
 
+* `CongruenceSubgroup.index_Gamma0_eq_mul_prod` (LMFDB `cmf.sturm_bound`):
+  `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`.
 * `ModularForm.eq_zero_of_sturmBound_lt_order`: a form of `M_k(N, χ)` vanishing at `∞` to order
   greater than the Sturm bound is zero.
 * `ModularForm.eq_of_sturmBound`: two forms of `M_k(N, χ)` whose `q`-expansions agree up to the
@@ -29,6 +31,48 @@ order greater than `r k m / 12`, so it vanishes by the bound for `Γ₀(N)`, and
 
 open CongruenceSubgroup Matrix.SpecialLinearGroup UpperHalfPlane TauCeti
 open scoped MatrixGroups ModularForm
+
+namespace CongruenceSubgroup
+
+/-- **Dedekind's formula for the index of `Γ₀(N)`** (LMFDB `cmf.sturm_bound`):
+`[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`. At `N = 0` both sides vanish. -/
+lemma index_Gamma0_eq_mul_prod (N : ℕ) :
+    ((Gamma0 N).index : ℚ) = N * ∏ p ∈ N.primeFactors, (1 + 1 / (p : ℚ)) := by
+  have hp (p : ℕ) (hpN : p ∈ N.primeFactors) : (p : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.prime_of_mem_primeFactors hpN).ne_zero
+  have h : ((Gamma0 N).index : ℚ) * ∏ p ∈ N.primeFactors, (p : ℚ) =
+      N * ∏ p ∈ N.primeFactors, ((p : ℚ) + 1) := by
+    simpa using congrArg (Nat.cast : ℕ → ℚ) Gamma0_index_mul_prod_primeFactors
+  rw [eq_div_of_mul_eq (Finset.prod_ne_zero_iff.mpr hp) h, mul_div_assoc,
+    ← Finset.prod_div_distrib]
+  exact congrArg _ <| Finset.prod_congr rfl fun p hpN ↦ by rw [add_div, div_self (hp p hpN)]
+
+end CongruenceSubgroup
+
+namespace ModularForm
+
+variable {N : ℕ} {a b : ℤ} {χ ψ : (ZMod N)ˣ →* ℂˣ} {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) a}
+  {g : ModularForm ((Gamma1 N).map (mapGL ℝ)) b}
+
+lemma mul_mem_modFormCharSpace (hf : f ∈ modFormCharSpace a χ) (hg : g ∈ modFormCharSpace b ψ) :
+    f.mul g ∈ modFormCharSpace (a + b) (χ * ψ) := by
+  rw [mem_modFormCharSpace_iff_nebentypus] at hf hg ⊢
+  intro γ
+  rw [coe_mul, mul_slash, det_mapGL, Units.val_one, abs_one, one_smul, hf γ, hg γ,
+    MonoidHom.mul_apply, Units.val_mul, smul_mul_smul_comm]
+
+lemma pow_mem_modFormCharSpace (hf : f ∈ modFormCharSpace a χ) (n : ℕ) :
+    f.pow n ∈ modFormCharSpace (n * a) (χ ^ n) := by
+  rw [mem_modFormCharSpace_iff_nebentypus] at hf ⊢
+  intro γ
+  rw [coe_pow, pow_slash, det_mapGL, hf γ]
+  simp [smul_pow]
+
+lemma mcast_mem_modFormCharSpace (h : a = b) (hf : f ∈ modFormCharSpace a χ) :
+    mcast h f ∈ modFormCharSpace b χ :=
+  h ▸ hf
+
+end ModularForm
 
 namespace ModularForm
 
@@ -48,24 +92,12 @@ noncomputable def sturmBound : ℕ :=
 variable {N k} [NeZero N] {χ : (ZMod N)ˣ →* ℂˣ} {f g : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) (hg : g ∈ modFormCharSpace k χ)
 
-private lemma pow_slash_mapGL (γ : SL(2, ℤ)) (φ : ℍ → ℂ) (n : ℕ) :
-    (φ ^ n) ∣[(n : ℤ) * k] mapGL ℝ γ = (φ ∣[k] mapGL ℝ γ) ^ n := by
-  induction n with
-  | zero =>
-    rw [pow_zero, pow_zero, Nat.cast_zero, zero_mul]
-    exact is_invariant_one' γ
-  | succ n ih =>
-    rw [Nat.cast_succ, add_mul, one_mul, pow_succ, mul_slash, ih, det_mapGL, Units.val_one, abs_one,
-      one_smul, pow_succ]
-
 include hf in
 private lemma pow_mem_modFormCharSpace_one :
     f.pow (Fintype.card (ZMod N)ˣ) ∈ modFormCharSpace ((Fintype.card (ZMod N)ˣ : ℤ) * k) 1 := by
-  rw [mem_modFormCharSpace_one_iff]
-  rintro _ ⟨γ, hγ, rfl⟩
-  rw [coe_pow, pow_slash_mapGL, (mem_modFormCharSpace_iff_nebentypus k χ f).mp hf ⟨γ, hγ⟩,
-    smul_pow, ← Units.val_pow_eq_pow_val, ← map_pow, pow_card_eq_one, map_one, Units.val_one,
-    one_smul]
+  have h : χ ^ Fintype.card (ZMod N)ˣ = 1 := MonoidHom.ext fun u ↦ by
+    rw [MonoidHom.pow_apply, ← map_pow, pow_card_eq_one, map_one, MonoidHom.one_apply]
+  exact h ▸ pow_mem_modFormCharSpace hf _
 
 include hf in
 /-- **Sturm's theorem for `M_k(N, χ)`**: a modular form of level `N`, weight `k` and character `χ`

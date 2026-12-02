@@ -68,6 +68,14 @@ lemma abelianConductor_le (hn : 0 < n) (h : Nonempty (K →ₐ[ℚ] CyclotomicFi
     abelianConductor K ≤ n :=
   Nat.sInf_le ⟨hn, h⟩
 
+variable {K} [NumberField L] in
+lemma abelianConductor_eq_of_ringEquiv (e : K ≃+* L) : abelianConductor K = abelianConductor L := by
+  rw [abelianConductor, abelianConductor]
+  congr 1
+  ext n
+  exact and_congr_right fun _ ↦ ⟨fun ⟨φ⟩ ↦ ⟨(φ.toRingHom.comp e.symm.toRingHom).toRatAlgHom⟩,
+    fun ⟨φ⟩ ↦ ⟨(φ.toRingHom.comp e.toRingHom).toRatAlgHom⟩⟩
+
 /-! The `ℚ`-algebra structure that instance search finds on `CyclotomicField n ℚ` is not the one
 of Mathlib's instances, so we restate those instances for it. -/
 

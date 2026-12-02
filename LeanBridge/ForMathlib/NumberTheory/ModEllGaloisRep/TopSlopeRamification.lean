@@ -54,15 +54,14 @@ namespace Padic
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
--- Mathlib's isomorphism `ℚ_ℓ ≃A[ℚ] ℚ_v` is stated for the `ℚ`-algebra structure of `ℚ_v` as a
--- completion of `ℚ`, which instance search does not find here; only its ring structure is used.
-attribute [local instance 2000] HeightOneSpectrum.instAlgebraAdicCompletion in
 /-- The isomorphism `ℚ_ℓ ≃ ℚ_v` of the `ℓ`-adic numbers with the completion of `ℚ` at the place `v`
 at `ℓ` (Mathlib's `Padic.adicCompletionEquiv`), as a ring isomorphism. -/
 noncomputable def ringEquivAdicCompletion :
     ℚ_[ℓ] ≃+* ((HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨ℓ, Fact.out⟩).adicCompletion ℚ :=
-  (adicCompletionEquiv (𝓞 ℚ) ⟨ℓ, Fact.out⟩).toAlgEquiv.toRingEquiv
+  RingEquivClass.toRingEquiv (adicCompletionEquiv (𝓞 ℚ) ⟨ℓ, Fact.out⟩)
 
+-- Mathlib's isomorphism `ℚ_ℓ ≃A[ℚ] ℚ_v` is stated for the `ℚ`-algebra structure of `ℚ_v` as a
+-- completion of `ℚ`, which instance search does not find here; only its ring structure is used.
 attribute [local instance 2000] HeightOneSpectrum.instAlgebraAdicCompletion in
 lemma continuous_ringEquivAdicCompletion : Continuous (ringEquivAdicCompletion ℓ) :=
   (adicCompletionEquiv (𝓞 ℚ) ⟨ℓ, Fact.out⟩).continuous

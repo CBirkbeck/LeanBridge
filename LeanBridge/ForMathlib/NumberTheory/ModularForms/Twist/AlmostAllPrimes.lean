@@ -17,7 +17,7 @@ Let `f` and `h` be newforms of the same weight and of levels `N` and `N'`, with 
 almost all primes `p`. Read at level `N N'`, they have the same nebentypus, by nebentypus rigidity,
 so their difference is a good Hecke eigenvector with `a₁ = 0`. It therefore vanishes at the indices
 prime to `N N'` and to the exceptional primes, and the Main Lemma away from the level
-(`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) removes the
+(`LeanBridge.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) removes the
 exceptional primes. So `a_n(h) = a_n(f)` at every `n` prime to `N N'`. Strong multiplicity one
 across levels is not used here: the equality says nothing at the `n` sharing a prime factor with
 `N N'`, nor that `N = N'`. This is why the converse of
@@ -54,7 +54,7 @@ which are not proved here.
   coefficient `a_n(f)` vanishes at every `n` prime to the level with `ψ(n) = -1`.
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
+open UpperHalfPlane LeanBridge TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
 
 namespace HeckeRing.GL2.Newform
 

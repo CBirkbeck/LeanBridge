@@ -55,18 +55,9 @@ lemma index_Gamma1_eq_sq_mul_prod (N : ℕ) :
   rcases eq_or_ne N 0 with rfl | hN
   · simp [Gamma1_index]
   have : NeZero N := ⟨hN⟩
-  have hp (p : ℕ) (hpN : p ∈ N.primeFactors) : (p : ℚ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.prime_of_mem_primeFactors hpN).ne_zero
-  have h₀ : ((Gamma0 N).index : ℚ) * ∏ p ∈ N.primeFactors, (p : ℚ) =
-      N * ∏ p ∈ N.primeFactors, ((p : ℚ) + 1) := by
-    simpa using congrArg (Nat.cast : ℕ → ℚ) (Gamma0_index_mul_prod_primeFactors (N := N))
-  have h₀' : ((Gamma0 N).index : ℚ) = N * ∏ p ∈ N.primeFactors, (1 + (p : ℚ)⁻¹) := by
-    rw [eq_div_of_mul_eq (Finset.prod_ne_zero_iff.mpr hp) h₀, mul_div_assoc,
-      ← Finset.prod_div_distrib]
-    refine congrArg _ (Finset.prod_congr rfl fun p hpN ↦ ?_)
-    rw [add_div, div_self (hp p hpN), one_div, add_comm]
   rw [Gamma1_index, Nat.cast_mul, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
-    Nat.totient_eq_mul_prod_factors, h₀', mul_mul_mul_comm, ← sq, ← Finset.prod_mul_distrib]
+    Nat.totient_eq_mul_prod_factors, index_Gamma0_eq_mul_prod, mul_mul_mul_comm, ← sq,
+    ← Finset.prod_mul_distrib]
   exact congrArg _ (Finset.prod_congr rfl fun p _ ↦ by ring1)
 
 end CongruenceSubgroup
@@ -88,6 +79,14 @@ noncomputable def sturmBoundGamma1 : ℤ :=
 lemma sturmBoundGamma1_eq : sturmBoundGamma1 N k =
     ⌊(k : ℚ) * (N ^ 2 * ∏ p ∈ N.primeFactors, (1 - 1 / (p : ℚ) ^ 2)) / 12⌋ := by
   rw [sturmBoundGamma1, index_Gamma1_eq_sq_mul_prod]
+
+variable {N k} in
+lemma sturmBoundGamma1_eq_sturmLength_sub_one (hk : 0 ≤ k) :
+    sturmBoundGamma1 N k = sturmLength ((Gamma1 N).map (mapGL ℝ)) k - 1 := by
+  rw [sturmLength_def, Subgroup.card_quotient_mapGL_eq_index, Nat.cast_add, Nat.cast_one,
+    add_sub_cancel_right, Int.natCast_div, Int.toNat_of_nonneg (mul_nonneg hk (Nat.cast_nonneg _)),
+    sturmBoundGamma1]
+  exact_mod_cast Rat.floor_intCast_div_natCast (k * (Gamma1 N).index) 12
 
 variable {N k} [NeZero N] {f g : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
 

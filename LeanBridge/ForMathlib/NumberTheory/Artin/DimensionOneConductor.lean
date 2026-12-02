@@ -88,15 +88,6 @@ private lemma finprod_primes_rpow_factorization {N : ℕ} (hN : N ≠ 0) :
     exact fun h ↦ hp (by rw [h, pow_zero])
   · exact_mod_cast (Nat.prod_primeFactors_pow_factorization hN).symm
 
-private lemma abelianConductor_eq_of_ringEquiv {L₁ L₂ : Type*} [Field L₁] [NumberField L₁]
-    [Field L₂] [NumberField L₂] (e : L₁ ≃+* L₂) :
-    NumberField.abelianConductor L₁ = NumberField.abelianConductor L₂ := by
-  rw [NumberField.abelianConductor, NumberField.abelianConductor]
-  congr 1
-  ext n
-  exact and_congr_right fun _ ↦ ⟨fun ⟨φ⟩ ↦ ⟨(φ.toRingHom.comp e.symm.toRingHom).toRatAlgHom⟩,
-    fun ⟨φ⟩ ↦ ⟨(φ.toRingHom.comp e.toRingHom).toRatAlgHom⟩⟩
-
 namespace Rat
 
 variable {n : ℕ} [NeZero n] {μ : AlgebraicClosure ℚ} (K : IntermediateField ℚ (AlgebraicClosure ℚ))
@@ -143,25 +134,7 @@ end Rat
 namespace Representation
 
 variable {L : Type} [Field L] [NumberField L] {V : Type*} [AddCommGroup V] [Module ℂ V]
-  {ρ : Representation ℂ Gal(L/ℚ) V}
-
-open scoped Classical in
-lemma finrank_sub_finrankInvariants (hV : finrank ℂ V = 1) (H : Subgroup Gal(L/ℚ)) :
-    (finrank ℂ V : ℚ) - ρ.finrankInvariants H = if H ≤ ρ.ker then 0 else 1 := by
-  have : FiniteDimensional ℂ V := .of_finrank_eq_succ hV
-  split_ifs with hH
-  · have h : invariants (ρ.comp H.subtype) = ⊤ := eq_top_iff.mpr fun v _ g ↦ by
-      rw [MonoidHom.comp_apply, Subgroup.coe_subtype, MonoidHom.mem_ker.mp (hH g.2),
-        one_apply_eq_self]
-    rw [finrankInvariants, h, finrank_top, sub_self]
-  · have h : invariants (ρ.comp H.subtype) ≠ ⊤ := fun h ↦ hH fun g hg ↦
-      MonoidHom.mem_ker.mpr <| LinearMap.ext fun v ↦
-        (mem_invariants _ v).mp (h ▸ Submodule.mem_top) ⟨g, hg⟩
-    have hlt : finrank ℂ (invariants (ρ.comp H.subtype)) < finrank ℂ V := Submodule.finrank_lt h
-    rw [hV] at hlt ⊢
-    rw [finrankInvariants, Nat.lt_one_iff.mp hlt, Nat.cast_one, Nat.cast_zero, sub_zero]
-
-variable [IsAbelianGalois ℚ L]
+  {ρ : Representation ℂ Gal(L/ℚ) V} [IsAbelianGalois ℚ L]
 
 /-- **The exponent of the Artin conductor of a one-dimensional representation is a conductor
 exponent**: for a one-dimensional representation `ρ` of the Galois group of an abelian number field

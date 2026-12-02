@@ -38,8 +38,6 @@ No multiplicity one, commutation of Hecke operators or Fricke involution is need
 * `UpperHalfPlane.IsMaassNewform.maassHeckeOperatorChar_eq_of_cosine`,
   `UpperHalfPlane.IsMaassNewform.maassHeckeOperatorChar_eq_of_sine`: `T_p F = (c(p) / c(1)) F` for
   every prime `p`.
-* `UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion`: the Fourier expansion of a
-  Maass cusp newform.
 * `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_eq_of_even`,
   `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_eq_of_odd`: the same for an even or odd
   cusp newform and its coefficients `maassCoefficients R F`.
@@ -166,14 +164,19 @@ lemma coeff_mul_mul_eq_of_coprime (hp : p.Prime) (hpN : p ∣ N)
     linear_combination c 1 * h1 - c p.toPNat' * h2
   · linear_combination c 1 * h1 - c p.toPNat' * h2
 
+lemma maassHeckeOperatorChar_of_dvd {χ : DirichletCharacter ℂ N} (hp : p.Prime) (hpN : p ∣ N)
+    (φ : ℂ → ℂ) (w : ℂ) :
+    maassHeckeOperatorChar χ p φ w = ((√p)⁻¹ : ℝ) * ∑ j ∈ Finset.range p, φ ((w + j) / p) := by
+  have h : χ p = 0 := MulChar.map_nonunit _ fun hu ↦
+    hp.one_lt.ne' (((ZMod.isUnit_iff_coprime p N).mp hu).eq_one_of_dvd hpN)
+  rw [maassHeckeOperatorChar, h, zero_mul, zero_add]
+
 /-- **For `p ∣ N`, the Hecke operator `T_p` is `U_p`**: the trivial character modulo `N` vanishes at
 `p`, so `T_p φ(w) = p^{-1/2} ∑_{j < p} φ((w + j)/p)`. -/
 lemma maassHeckeOperatorChar_one_of_dvd (hp : p.Prime) (hpN : p ∣ N) (φ : ℂ → ℂ) (w : ℂ) :
     maassHeckeOperatorChar (1 : DirichletCharacter ℂ N) p φ w =
-      ((√p)⁻¹ : ℝ) * ∑ j ∈ Finset.range p, φ ((w + j) / p) := by
-  have h : (1 : DirichletCharacter ℂ N) p = 0 := MulChar.map_nonunit _ fun hu ↦
-    hp.one_lt.ne' (((ZMod.isUnit_iff_coprime p N).mp hu).eq_one_of_dvd hpN)
-  rw [maassHeckeOperatorChar, h, zero_mul, zero_add]
+      ((√p)⁻¹ : ℝ) * ∑ j ∈ Finset.range p, φ ((w + j) / p) :=
+  maassHeckeOperatorChar_of_dvd hp hpN φ w
 
 variable [NeZero N]
 
@@ -287,13 +290,6 @@ lemma IsMaassNewform.maassHeckeOperatorChar_eq_of_sine (hp : p.Prime)
     rw [maassHeckeOperatorChar_one (hp.coprime_iff_not_dvd.mpr hpN), he z z.im_pos,
       hc.coeff_prime_eq_mul hp he, mul_div_cancel_right₀ _ (hF.coeff_one_ne_zero_of_sine hc),
       Function.comp_apply, ofComplex_apply]
-
-/-- **The Fourier expansion of a Maass cusp newform** (LMFDB `mf.maass.mwf.fourierexpansion`): a
-Maass cusp newform `F` of weight `0` on `Γ₀(N)`, `N ≠ 0`, with spectral parameter `R` has the
-Fourier expansion `F(x + iy) = ∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}`, with `a(0) = 0`. -/
-lemma IsMaassCuspNewform.exists_hasMaassFourierExpansion (hF : IsMaassCuspNewform N R F) :
-    ∃ a : ℤ → ℂ, a 0 = 0 ∧ HasMaassFourierExpansion (F ∘ ofComplex) R a :=
-  exists_hasMaassFourierExpansion_of_mem_maassSpace hF.1.1.1 fun _ ↦ hF.integral_eq_zero
 
 /-- **`c(p) / c(1)` is the `T_p`-eigenvalue of an even Maass cusp newform at every prime `p`**
 (LMFDB `mf.maass.mwf.fourierexpansion`), for its coefficients `c = maassCoefficients R F`. -/

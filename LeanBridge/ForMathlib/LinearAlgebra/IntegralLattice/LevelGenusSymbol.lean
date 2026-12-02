@@ -48,7 +48,7 @@ lattices only: an odd lattice of odd discriminant, such as `ℤ` with `B(x, y) =
 * `TauCeti.IntegralLattice.level_eq_exponent_of_isEven_of_odd_determinant` (LMFDB `lattice.level`):
   an even lattice of odd discriminant has level `e`.
 * `TauCeti.IntegralLattice.level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant` and
-  `TauCeti.IntegralLattice.level_unitLattice_ne_exponent`: an odd lattice of odd discriminant has
+  `LeanBridge.IntegralLattice.level_unitLattice_ne_exponent`: an odd lattice of odd discriminant has
   level `2e`, for instance `ℤⁿ` with its standard form.
 
 ## References
@@ -417,6 +417,12 @@ lemma level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant (hL : ¬L.IsEve
   exact even_iff_two_dvd.mpr ((Int.prime_two.dvd_or_dvd ⟨k, hk'⟩).resolve_left
     (L.not_two_dvd_exponent_of_odd_determinant hd))
 
+end TauCeti.IntegralLattice
+
+open TauCeti IntegralLattice
+
+namespace LeanBridge.IntegralLattice
+
 /-- **The parenthetical of LMFDB `lattice.level` as written fails**: the lattice `ℤⁿ`, `n > 0`,
 with its standard form, for instance `ℤ` with `B(x, y) = xy`, has determinant `1`
 (`TauCeti.IntegralLattice.unitLattice_determinant`), but its level is not the exponent of its
@@ -427,4 +433,4 @@ lemma level_unitLattice_ne_exponent (ι : Type*) [Fintype ι] [Nonempty ι] :
     (unitLattice_determinant ι ▸ odd_one)]
   exact fun h ↦ (unitLattice ι).exponent_discriminantGroup_ne_zero (by omega)
 
-end TauCeti.IntegralLattice
+end LeanBridge.IntegralLattice

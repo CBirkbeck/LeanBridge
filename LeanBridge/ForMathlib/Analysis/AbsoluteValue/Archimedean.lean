@@ -11,9 +11,9 @@ inequality. It is nonarchimedean when it satisfies the ultrametric inequality (M
 when one is a positive power of the other; Mathlib's `AbsoluteValue.IsEquiv` is this relation.
 
 This file proves the facts that the knowl states. In characteristic `p`, every natural number `n`
-satisfies `(n : k) ^ p = n`, so `v n ≤ 1`, and `v` is nonarchimedean by
-`AbsoluteValue.isNonarchimedean_of_natCast_le_one`: archimedean absolute values occur only in
-characteristic zero.
+satisfies `(n : k) ^ p = n`, so `v n ≤ 1`, and `v` is nonarchimedean by Tau Ceti's
+`AbsoluteValue.isNonarchimedean_of_forall_natCast_le_one`: archimedean absolute values occur only
+in characteristic zero.
 
 ## Main results
 
@@ -35,7 +35,7 @@ variable (v) in
 /-- Every absolute value of a field of characteristic `p > 0` is nonarchimedean (LMFDB
 `nf.absolute_value`). -/
 lemma isNonarchimedean_of_charP {p : ℕ} [CharP k p] (hp : p.Prime) : IsNonarchimedean v :=
-  isNonarchimedean_of_natCast_le_one fun n ↦ by
+  isNonarchimedean_of_forall_natCast_le_one fun n ↦ by
     have : Fact p.Prime := ⟨hp⟩
     have h : v n ^ p = v n := by rw [← map_pow, ← frobenius_def, map_natCast]
     by_contra! h1

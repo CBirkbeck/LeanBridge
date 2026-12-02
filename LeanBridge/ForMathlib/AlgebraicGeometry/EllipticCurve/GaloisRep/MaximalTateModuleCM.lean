@@ -43,6 +43,8 @@ are both roots of integer quadratic polynomials, which forces `c(f) ∈ ℚ(i)`.
   `Aut_O(T_ℓ E)`.
 * `WeierstrassCurve.range_tateModuleGaloisRepresentation_le_of_forall_mem_range`: the same when
   every `c(f)` lies in `F`.
+* `WeierstrassCurve.pointMap_map_of_map_invariantDifferentialScalar_eq`: if `σ(c(φ)) = c(ψ)`, then
+  `ψ (σ P) = σ (φ P)` for every point `P`.
 * `WeierstrassCurve.pointMap_map_of_invariantDifferentialScalar_mem_range`: a geometric
   endomorphism whose constant lies in `F` commutes with the Galois action on points.
 * `WeierstrassCurve.invariantDifferentialScalar_mem_range_of_ringHom`: if `O` embeds in `F`, every
@@ -77,6 +79,20 @@ lemma heq_of_invariantDifferentialScalar_eq {V V' : WeierstrassCurve L} [V.IsEll
   exact heq_of_eq <| invariantDifferentialScalarHom_injective V.toAffine h
 
 variable [Algebra F L] [DecidableEq L] [CharZero L] in
+/-- **Galois conjugation of endomorphisms on points** (Silverman, *Advanced Topics*, II.2.2): if
+`σ : L → L` over `F` sends the constant `c(φ)` of an endomorphism `φ` of `W` over `L` to the
+constant `c(ψ)` of `ψ`, then `ψ (σ P) = σ (φ P)` for every point `P` over `L`. The base change of
+`φ` along `σ` scales the invariant differential by `σ(c(φ)) = c(ψ)`, so it is `ψ`. -/
+lemma pointMap_map_of_map_invariantDifferentialScalar_eq {φ ψ : Hom (W⁄L).toAffine (W⁄L).toAffine}
+    (σ : L →ₐ[F] L) (h : σ (invariantDifferentialScalar φ) = invariantDifferentialScalar ψ)
+    (P : (W⁄L).toAffine.Point) : ψ.pointMap (Point.map σ P) = Point.map σ (φ.pointMap P) := by
+  have hc : invariantDifferentialScalar (φ.map (σ : L →+* L)) = invariantDifferentialScalar ψ := by
+    rw [invariantDifferentialScalar_map, AlgHom.coe_toRingHom, h]
+  rw [Point.map_eq_cast_mapAlong σ P, Point.map_eq_cast_mapAlong σ (φ.pointMap P),
+    Hom.pointMap_cast (W.map_baseChange σ) (W.map_baseChange σ)
+      (heq_of_invariantDifferentialScalar_eq (W.map_baseChange σ) hc), Hom.pointMap_map]
+
+variable [Algebra F L] [DecidableEq L] [CharZero L] in
 /-- **A geometric endomorphism whose constant lies in the base field commutes with the Galois
 action on points** (Silverman, *Advanced Topics*, II.2.2): if `g` is an endomorphism of `W` over an
 extension `L` of `F` with `g^*ω = c ω` for some `c ∈ F`, then `g(σ P) = σ(g P)` for every
@@ -86,11 +102,7 @@ lemma pointMap_map_of_invariantDifferentialScalar_mem_range {g : Hom (W⁄L).toA
     (hg : invariantDifferentialScalar g ∈ (algebraMap F L).range) (σ : L →ₐ[F] L)
     (P : (W⁄L).toAffine.Point) : g.pointMap (Point.map σ P) = Point.map σ (g.pointMap P) := by
   rcases hg with ⟨a, ha⟩
-  have hc : invariantDifferentialScalar (g.map (σ : L →+* L)) = invariantDifferentialScalar g := by
-    rw [invariantDifferentialScalar_map, ← ha, AlgHom.coe_toRingHom, σ.commutes]
-  rw [Point.map_eq_cast_mapAlong σ P, Point.map_eq_cast_mapAlong σ (g.pointMap P),
-    Hom.pointMap_cast (W.map_baseChange σ) (W.map_baseChange σ)
-      (heq_of_invariantDifferentialScalar_eq (W.map_baseChange σ) hc), Hom.pointMap_map]
+  exact W.pointMap_map_of_map_invariantDifferentialScalar_eq σ (by rw [← ha, σ.commutes]) P
 
 /-- The ring homomorphism `O → F`, `f ↦ c(f)`, from the geometric endomorphism ring `O` of `W` to
 the base field, when every geometric endomorphism `f` scales the invariant differential by a

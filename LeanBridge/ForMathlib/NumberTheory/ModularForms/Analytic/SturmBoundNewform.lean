@@ -9,10 +9,9 @@ The LMFDB's Sturm bound of the spaces `M_k(N, χ)` is `B = ⌊k m / 12⌋`, wher
 `ModularForm.sturmBound` and proves that it separates the forms of each space `M_k(N, χ)`
 (`ModularForm.eq_of_sturmBound`) and the newforms of one level, weight and character
 (`HeckeRing.GL2.Newform.eq_of_sturmBound`). This file adds the knowl's closed form of `B`, from
-Dedekind's formula for the index (Tau Ceti's
-`CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`), the bound for the cusp forms of each
-space `S_k(N, χ)`, which contains the summand `S_k^{new}(N, χ)` of a newspace, and one of the
-better bounds for newforms that the knowl mentions.
+Dedekind's formula for the index (`CongruenceSubgroup.index_Gamma0_eq_mul_prod`), the bound for the
+cusp forms of each space `S_k(N, χ)`, which contains the summand `S_k^{new}(N, χ)` of a newspace,
+and one of the better bounds for newforms that the knowl mentions.
 
 That better bound is the case `I = ∅` of Sturm's theorem for newforms (Stein, Theorem 9.21), over
 `ℂ` and at every level: two newforms of the same level, weight and character are equal as soon as
@@ -23,8 +22,6 @@ prime not exceeding `B` (when `B ≥ 2`), which is smaller whenever `B` is compo
 
 ## Main results
 
-* `CongruenceSubgroup.index_Gamma0_eq_mul_prod` (LMFDB `cmf.sturm_bound`):
-  `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`.
 * `ModularForm.sturmBound_eq` (LMFDB `cmf.sturm_bound`): the Sturm bound is
   `⌊k N ∏_{p ∣ N} (1 + 1 / p) / 12⌋`.
 * `CuspForm.eq_of_sturmBound`: two cusp forms of `S_k(N, χ)` whose `q`-expansions agree up to the
@@ -41,23 +38,6 @@ prime not exceeding `B` (when `B ≥ 2`), which is smaller whenever `B` is compo
 -/
 
 open CongruenceSubgroup Matrix SpecialLinearGroup UpperHalfPlane TauCeti
-
-namespace CongruenceSubgroup
-
-/-- **Dedekind's formula for the index of `Γ₀(N)`** (LMFDB `cmf.sturm_bound`):
-`[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`. At `N = 0` both sides vanish. -/
-lemma index_Gamma0_eq_mul_prod (N : ℕ) :
-    ((Gamma0 N).index : ℚ) = N * ∏ p ∈ N.primeFactors, (1 + 1 / (p : ℚ)) := by
-  have hp (p : ℕ) (hpN : p ∈ N.primeFactors) : (p : ℚ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.prime_of_mem_primeFactors hpN).ne_zero
-  have h : ((Gamma0 N).index : ℚ) * ∏ p ∈ N.primeFactors, (p : ℚ) =
-      N * ∏ p ∈ N.primeFactors, ((p : ℚ) + 1) := by
-    simpa using congrArg (Nat.cast : ℕ → ℚ) Gamma0_index_mul_prod_primeFactors
-  rw [eq_div_of_mul_eq (Finset.prod_ne_zero_iff.mpr hp) h, mul_div_assoc,
-    ← Finset.prod_div_distrib]
-  exact congrArg _ <| Finset.prod_congr rfl fun p hpN ↦ by rw [add_div, div_self (hp p hpN)]
-
-end CongruenceSubgroup
 
 namespace ModularForm
 

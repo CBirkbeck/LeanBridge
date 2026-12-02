@@ -320,20 +320,20 @@ variable {κ : Type*} [Fintype κ] (hB : finrank ℚ B = 4) (hO : O.IsQuaternion
 variable (ι) in
 /-- The **`ℝ`-basis `ι(x₁), …, ι(x₄)` of `M₂(ℝ)`** given by a `ℤ`-basis `x₁, …, x₄` of an order `O`
 of a quaternion algebra `B` over `ℚ`, for a `ℚ`-algebra map `ι : B → M₂(ℝ)`: the `ℤ`-basis is a
-`ℚ`-basis of `B` (`Module.Basis.extendOfIsLattice`), sent by `ι` to `ℝ`-linearly independent
+`ℚ`-basis of `B` (`Module.Basis.extendOfIsFullLattice`), sent by `ι` to `ℝ`-linearly independent
 matrices (`AlgHom.linearIndependent_real_comp_basis`), so that `O` is a lattice in
 `B ⊗ ℝ ≅ M₂(ℝ)`. -/
 noncomputable def realBasis : Basis κ ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
   haveI : Submodule.IsFullLattice ℚ (toSubmodule O) := hO
   basisOfLinearIndependentOfCardEqFinrank' _
-    (ι.linearIndependent_real_comp_basis (b.extendOfIsLattice ℚ)) <| by
-      rw [← finrank_eq_card_basis (b.extendOfIsLattice ℚ), hB, finrank_matrix]
+    (ι.linearIndependent_real_comp_basis (b.extendOfIsFullLattice ℚ)) <| by
+      rw [← finrank_eq_card_basis (b.extendOfIsFullLattice ℚ), hB, finrank_matrix]
       simp
 
 lemma realBasis_apply : O.realBasis ι hB hO b k = ι (b k) := by
   have : Submodule.IsFullLattice ℚ (toSubmodule O) := hO
   simp only [realBasis, coe_basisOfLinearIndependentOfCardEqFinrank']
-  exact congrArg ι (b.extendOfIsLattice_apply ℚ k)
+  exact congrArg ι (b.extendOfIsFullLattice_apply ℚ k)
 
 variable (ι) in
 lemma realBasis_repr_apply (m : toSubmodule O) :

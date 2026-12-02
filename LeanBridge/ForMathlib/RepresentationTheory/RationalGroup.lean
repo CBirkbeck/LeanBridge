@@ -31,7 +31,7 @@ satisfy.
 
 ## Main results
 
-* `TauCeti.isConj_of_forall_irreducibleCharacter_eq`: the irreducible characters separate the
+* `LeanBridge.isConj_of_forall_irreducibleCharacter_eq`: the irreducible characters separate the
   conjugacy classes.
 * `Group.isRational_iff_forall_isConj_pow` (LMFDB `group.rational_group`): `G` is rational
   exactly when `g` and `gᵏ` are conjugate for all `g` and all `k` prime to `|G|`.
@@ -44,7 +44,7 @@ open CategoryTheory Complex Matrix Module PresentedGroup TauCeti
 
 variable {G : Type} [Group G]
 
-namespace TauCeti
+namespace LeanBridge
 
 variable [Finite G] in
 /-- **The irreducible characters separate the conjugacy classes**: by the second orthogonality
@@ -67,7 +67,9 @@ lemma isConj_of_forall_irreducibleCharacter_eq {g h : G}
   rw [(mul_eq_zero.mp hg).resolve_left (hcard g), mul_zero] at hh
   exact (Nat.cast_ne_zero.mpr Nat.card_pos.ne') hh.symm
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace Group
 

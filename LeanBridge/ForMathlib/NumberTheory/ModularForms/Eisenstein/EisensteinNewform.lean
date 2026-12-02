@@ -58,13 +58,12 @@ In weight `2` and trivial character, the new pairs `(χ₁, χ₂) ≠ (1, 1)` a
 `E₂(z) - p E₂(p z)` (`ModularForm.eisensteinSpanNew_two_one_eq_sup`), the corrected text of LMFDB
 `cmf.eisenstein_newspace`.
 
-In weight `k ≥ 3` LeanBridge also has `ModularForm.IsEisensteinNewform`, which asks for eigenforms
-of the double-coset operators `T(1, n)` of `Γ₁(N)` (`HeckeRing.GL2.heckeTNat`) at every `n`. These
-are the Hecke operators of the knowl at the primes and at the `n` whose prime factors divide `N`,
-but not at the `n` divisible by the square of a prime `p ∤ N`. A form satisfying
-`ModularForm.IsEisensteinNewform` is an Eisenstein newform
-(`ModularForm.EisensteinNewform.ofIsEisensteinNewform`); the converse would need the operators
-`T(1, n)` at those `n`, which are not computed at the pin.
+In weight `k ≥ 3` LeanBridge also has the deprecated `ModularForm.IsEisensteinNewform`, which asks
+for eigenforms of the double-coset operators `T(1, n)` of `Γ₁(N)` (`HeckeRing.GL2.heckeTNat`) at
+every `n`. These are the Hecke operators of the knowl at the primes and at the `n` whose prime
+factors divide `N`, but not at the `n` divisible by the square of a prime `p ∤ N`. A form satisfying
+it is an Eisenstein newform (the deprecated `ModularForm.EisensteinNewform.ofIsEisensteinNewform`);
+the converse would need the operators `T(1, n)` at those `n`, which are not computed at the pin.
 
 ## Main definitions
 
@@ -75,8 +74,6 @@ but not at the `n` divisible by the square of a prime `p ∤ N`. A form satisfyi
 * `ModularForm.EisensteinNewform.ofCharIndex`: the Eisenstein newform of a new index.
 * `ModularForm.EisensteinNewform.basis` (LMFDB `cmf.eisenstein_newform`): the basis of
   `E_k^new(N, χ)` made of the Eisenstein newforms of character `χ`.
-* `ModularForm.EisensteinNewform.ofIsEisensteinNewform`: the Eisenstein newform of a form satisfying
-  `ModularForm.IsEisensteinNewform`.
 * `ModularForm.charIndexInv`: the index `(ψ, ψ⁻¹, 1)` of weight `2` and level `cond(ψ)²`.
 
 ## Main results
@@ -833,9 +830,11 @@ lemma coe_basis_apply (g : {g : EisensteinNewform N k // g.χ = χ}) :
   simp only [basis, Basis.map_apply, LinearEquiv.coe_ofEq_apply, Basis.span_apply,
     Function.comp_apply]
 
+set_option linter.deprecated false in
 /-- **A form satisfying LeanBridge's `ModularForm.IsEisensteinNewform` is an Eisenstein newform**,
 in weight `k ≥ 3`: it lies in `E_k^new(N, χ)`, is normalised, and is an eigenform of the operators
 `T(1, p)`, which are the Hecke operators `T_p` at the primes, hence of all the `T_n`. -/
+@[deprecated "construct a `ModularForm.EisensteinNewform` directly" (since := "2026-12-02")]
 noncomputable def ofIsEisensteinNewform {G : ModularForm ((Gamma1 N).map (mapGL ℝ)) (k + 3)}
     (hG : IsEisensteinNewform (k + 3) χ (by simp) G) : EisensteinNewform N (k + 3) where
   toModularForm := G

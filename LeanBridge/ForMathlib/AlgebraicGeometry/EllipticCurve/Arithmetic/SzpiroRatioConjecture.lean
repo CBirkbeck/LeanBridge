@@ -11,7 +11,7 @@ LMFDB `ec.q.szpiro_ratio` states the modified Szpiro conjecture as a finiteness 
 `6 + ε`. The isomorphism classes are the orbits of the changes of variables. Tau Ceti states the
 conjecture as a bound, `max (|c₄|³, c₆²) ≤ C N ^ (6 + ε)`
 (`TauCeti.AlgorithmicModifiedSzpiroConjecture`). This file proves that the two forms are equivalent,
-so that, by LeanBridge's `TauCeti.abcConjecture_iff_algorithmicModifiedSzpiroConjecture`, the
+so that, by LeanBridge's `LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroConjecture`, the
 finiteness form is equivalent to the abc conjecture, as Oesterlé proves (LMFDB `ec.q.szpiro_ratio`
 and `ec.q.abc_quality`).
 
@@ -29,21 +29,22 @@ the modified one, since that ratio is at most `σₘ`.
 
 ## Main definitions
 
-* `TauCeti.AlgorithmicModifiedSzpiroRatioConjecture` (LMFDB `ec.q.szpiro_ratio`): the modified
+* `LeanBridge.AlgorithmicModifiedSzpiroRatioConjecture` (LMFDB `ec.q.szpiro_ratio`): the modified
   Szpiro conjecture, as finitely many isomorphism classes of modified Szpiro ratio above `6 + ε`.
-* `TauCeti.AlgorithmicSzpiroRatioConjecture` (LMFDB `ec.q.szpiro_ratio`): Szpiro's conjecture, as
+* `LeanBridge.AlgorithmicSzpiroRatioConjecture` (LMFDB `ec.q.szpiro_ratio`): Szpiro's conjecture, as
   finitely many isomorphism classes of Szpiro ratio above `6 + ε`.
 
 ## Main results
 
 * `WeierstrassCurve.finite_image_mk_orbitRel_iff`: a set of elliptic curves over `ℚ` meets finitely
   many isomorphism classes exactly when its curves have finitely many reduced minimal models.
-* `TauCeti.algorithmicModifiedSzpiroConjecture_iff_algorithmicModifiedSzpiroRatioConjecture` (LMFDB
-  `ec.q.szpiro_ratio`): the bound form and the finiteness form of the modified Szpiro conjecture are
-  equivalent.
-* `TauCeti.abcConjecture_iff_algorithmicModifiedSzpiroRatioConjecture` (LMFDB `ec.q.szpiro_ratio`,
-  `ec.q.abc_quality`): the abc conjecture is equivalent to the finiteness form (Oesterlé).
-* `TauCeti.AlgorithmicModifiedSzpiroRatioConjecture.algorithmicSzpiroRatioConjecture` (LMFDB
+* `LeanBridge.algorithmicModifiedSzpiroConjecture_iff_algorithmicModifiedSzpiroRatioConjecture`
+  (LMFDB `ec.q.szpiro_ratio`): the bound form and the finiteness form of the modified Szpiro
+  conjecture are equivalent.
+* `LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroRatioConjecture` (LMFDB
+  `ec.q.szpiro_ratio`, `ec.q.abc_quality`): the abc conjecture is equivalent to the finiteness form
+  (Oesterlé).
+* `LeanBridge.AlgorithmicModifiedSzpiroRatioConjecture.algorithmicSzpiroRatioConjecture` (LMFDB
   `ec.q.szpiro_ratio`): the modified Szpiro conjecture implies Szpiro's conjecture, in finiteness
   form.
 
@@ -82,14 +83,16 @@ lemma finite_image_mk_orbitRel_iff {P : ∀ E : WeierstrassCurve ℚ, [E.IsEllip
 
 end WeierstrassCurve
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 /-- **The modified Szpiro conjecture** in the form of LMFDB `ec.q.szpiro_ratio`, against the
 algorithmic conductor: for every `ε > 0`, only finitely many elliptic curves over `ℚ`, up to
 isomorphism, have modified Szpiro ratio `log max (|c₄|³, c₆²) / log N` greater than `6 + ε`. The
 isomorphism classes are the orbits of the changes of variables. It is equivalent to Tau Ceti's
 bound form `TauCeti.AlgorithmicModifiedSzpiroConjecture`
-(`TauCeti.algorithmicModifiedSzpiroConjecture_iff_algorithmicModifiedSzpiroRatioConjecture`). -/
+(`LeanBridge.algorithmicModifiedSzpiroConjecture_iff_algorithmicModifiedSzpiroRatioConjecture`). -/
 def AlgorithmicModifiedSzpiroRatioConjecture : Prop :=
   ∀ ε : ℝ, 0 < ε → (Quotient.mk (orbitRel (VariableChange ℚ) (WeierstrassCurve ℚ)) ''
     {E : WeierstrassCurve ℚ | ∃ _ : E.IsElliptic, 6 + ε < E.algorithmicModifiedSzpiroRatio}).Finite
@@ -203,4 +206,4 @@ lemma AlgorithmicModifiedSzpiroRatioConjecture.algorithmicSzpiroRatioConjecture
   fun ε hε ↦ (h ε hε).subset <| Set.image_mono fun E ⟨hE', hE⟩ ↦
     ⟨hE', hE.trans_le (E.algorithmicSzpiroRatio_le_algorithmicModifiedSzpiroRatio _)⟩
 
-end TauCeti
+end LeanBridge

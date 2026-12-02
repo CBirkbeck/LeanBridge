@@ -389,6 +389,13 @@ lemma simplifiedPolynomial_changeOfVariables :
 
 variable [Invertible (2 : K)]
 
+lemma discriminant_map {L : Type*} [Field L] [Invertible (2 : L)] (φ : K →+* L) :
+    (E.map φ).discriminant = φ E.discriminant := by
+  have hr : (E.map φ).rhs = E.rhs.map φ := by
+    simp only [rhs, map_h, map_f, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+      map_C, map_pow, invOf_eq_inv, map_inv₀, map_ofNat]
+  rw [discriminant, discriminant, hr, binaryDiscr_map, map_mul, map_pow, map_ofNat]
+
 lemma rhs_changeOfVariables : (E.changeOfVariables a b c d e t ht).rhs =
     C (e⁻¹ ^ 2) * E.rhs.binaryComp (2 * g + 2) a b c d := by
   have h4 : IsUnit (4 : K[X]) := by

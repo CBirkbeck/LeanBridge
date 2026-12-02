@@ -99,9 +99,8 @@ variable (E : HyperellipticEquation g ℤ)
 degree `2g + 2`, so that `2^(4g + 4) Δ` is an integer. -/
 lemma two_pow_mul_discriminant_toRat : 2 ^ (4 * g + 4) * E.toRat.discriminant =
     (E.simplifiedPolynomial.binaryDiscr (2 * g + 2) : ℚ) := by
-  have hs : E.toRat.simplifiedPolynomial = E.simplifiedPolynomial.map (Int.castRingHom ℚ) := by
-    simp only [simplifiedPolynomial, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
-      Polynomial.map_ofNat, map_h, map_f]
+  have hs : E.toRat.simplifiedPolynomial = E.simplifiedPolynomial.map (Int.castRingHom ℚ) :=
+    E.simplifiedPolynomial_map (Int.castRingHom ℚ)
   have h4 : (C (⅟2 ^ 2) : ℚ[X]) * 4 = 1 := by
     rw [← map_ofNat C 4, ← C_mul, mul_comm, four_mul_invOf_two_sq, C_1]
   have hr : E.toRat.rhs = C (⅟2 ^ 2) * E.toRat.simplifiedPolynomial := by

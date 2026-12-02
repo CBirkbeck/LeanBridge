@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.GroupTheory.Hyperelementary
 import LeanBridge.ForMathlib.GroupTheory.InternalDirectProduct
 import TauCeti.RepresentationTheory.Induction.Brauer.Induction
 import TauCeti.RepresentationTheory.Induction.Monomial
@@ -22,7 +23,7 @@ primes can be taken to divide `|G|`.
 
 ## Main results
 
-* `TauCeti.isPElementary_iff_exists_mulEquiv_prod` (LMFDB `group.elementary`): a group is
+* `LeanBridge.isPElementary_iff_exists_mulEquiv_prod` (LMFDB `group.elementary`): a group is
   `p`-elementary in Tau Ceti's sense if and only if it is isomorphic to `C × P` for a cyclic group
   `C` of order prime to `p` and a `p`-group `P`.
 * `FDRep.character_mem_closure_indClassFun_linear_isElementary` (LMFDB `group.elementary`):
@@ -35,7 +36,7 @@ open CategoryTheory TauCeti ClassFunction
 
 universe u
 
-namespace TauCeti
+namespace LeanBridge
 
 variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G]
 
@@ -68,14 +69,15 @@ lemma isPElementary_iff_exists_mulEquiv_prod :
   · rintro ⟨C, P, _, _, hC, hCp, hP, ⟨e⟩⟩
     exact (isPElementary_prod hCp hP).of_injective e.toMonoidHom e.injective
 
+end LeanBridge
+
+namespace TauCeti
+
+variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G]
+
 lemma IsPElementary.isCyclic_of_not_dvd (h : IsPElementary p G) (hp : ¬p ∣ Nat.card G) :
-    IsCyclic G := by
-  rcases isPElementary_def.mp h with ⟨C, P, hC, -, hP, -, hCP⟩
-  have hP1 : P = ⊥ := Subgroup.card_eq_one.mp <| (hP.card_eq_or_dvd).resolve_right fun hdvd ↦
-    hp (hdvd.trans P.card_subgroup_dvd_card)
-  rw [hP1, Subgroup.isComplement'_bot_right] at hCP
-  subst hCP
-  exact isCyclic_of_surjective (⊤ : Subgroup G).subtype fun x ↦ ⟨⟨x, Subgroup.mem_top x⟩, rfl⟩
+    IsCyclic G :=
+  h.isPHyperelementary.isCyclic_of_not_dvd hp
 
 end TauCeti
 

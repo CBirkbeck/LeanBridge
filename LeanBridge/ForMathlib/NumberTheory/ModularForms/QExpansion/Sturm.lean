@@ -36,7 +36,7 @@ lemma eq_of_sturm_bound_levelOne (f g : ModularForm 𝒮ℒ k) (h : ∀ i : ℕ,
       mcast rfl F Gamma1_one_map_eq_SL ∈ modFormCharSpace k (1 : (ZMod 1)ˣ →* ℂˣ) :=
     (mem_modFormCharSpace_one_iff_diamondOp _).mpr fun d ↦ Subsingleton.elim d 1 ▸ by simp
   refine ext fun z ↦ congr($(eq_of_sturmBound (hmem f) (hmem g) fun n hn ↦ h n ?_) z)
-  rw [sturmBound, Gamma0_one_eq_top, Subgroup.index_top, Nat.cast_one, mul_one] at hn
+  rw [sturmBound, Gamma0_one_top, Subgroup.index_top, Nat.cast_one, mul_one] at hn
   omega
 
 end ModularForm

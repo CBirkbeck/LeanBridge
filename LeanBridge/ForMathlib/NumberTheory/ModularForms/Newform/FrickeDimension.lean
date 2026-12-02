@@ -12,8 +12,8 @@ Ceti's `TauCeti.Nat.IsExactDivisor.isCompl_eigenspace_normalizedAtkinLehnerOpera
 dimension is the sum of theirs.
 
 The spaces whose dimensions the LMFDB's tables show are the newspaces `S_k^new(N, χ)`, for trivial
-`χ` the new subspace `S_k^new(Γ₀(N))` of `S_k(Γ₀(N))` (`TauCeti.cuspFormsNewGamma0`). The operator
-`𝒲_Q` maps it to itself (Tau Ceti's
+`χ` the new subspace `S_k^new(Γ₀(N))` of `S_k(Γ₀(N))` (`LeanBridge.cuspFormsNewGamma0`). The
+operator `𝒲_Q` maps it to itself (Tau Ceti's
 `TauCeti.Nat.IsExactDivisor.restrict_normalizedAtkinLehnerOperatorCusp_mem_cuspFormsNew`), so the
 newspace is the direct sum of its intersections with the two eigenspaces,
 `f = (f + 𝒲_Q f) / 2 + (f - 𝒲_Q f) / 2`, and its dimension is again the sum of theirs. Both
@@ -28,7 +28,7 @@ statements hold for every exact divisor `Q ∥ N`; the Fricke involution is the 
   and minus subspaces.
 -/
 
-open CongruenceSubgroup Matrix SpecialLinearGroup Module TauCeti
+open CongruenceSubgroup LeanBridge Matrix SpecialLinearGroup Module TauCeti
 
 open scoped ExactDivisor
 

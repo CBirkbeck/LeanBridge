@@ -15,8 +15,8 @@ two of them are rational (LMFDB `rcs.cande.st_group`). Every component of a fini
 point, so a finite subgroup `K` of `U(1)` is rational (`SatoTateGroup.IsRationalSubgroup`) when the
 irreducible characters of `GL₁(ℂ)` take integer values on `K`. These characters are those of Tau
 Ceti's rational Weyl modules, and for `GL₁` the character of the one of weight `(k)` is `g ↦ gᵏ`
-(`TauCeti.character_rationalWeylRep_fin_one`). For `k = 1` an element of `K` is then an integer of
-absolute value `1`, so `K` lies in `O(1) = {±1}`. Conversely the character of every
+(`LeanBridge.character_rationalWeylRep_fin_one`). For `k = 1` an element of `K` is then an integer
+of absolute value `1`, so `K` lies in `O(1) = {±1}`. Conversely the character of every
 finite-dimensional representation of `GL₁(ℂ)` is an integer at `±1`, as `-1` acts as an involution,
 whose trace is an integer. The rational ones are therefore the trivial group `μ(1)` and
 `O(1) = μ(2)`, whichever representations of `GL₁(ℂ)` are counted as its irreducible characters, as
@@ -25,7 +25,7 @@ long as the identity character `g ↦ g` is one; and every Sato–Tate group of 
 
 ## Main results
 
-* `TauCeti.character_rationalWeylRep_fin_one`: the character of the rational Weyl module of a
+* `LeanBridge.character_rationalWeylRep_fin_one`: the character of the rational Weyl module of a
   dominant weight `(k)` of `GL₁(ℂ)` is `g ↦ det g ^ k`.
 * `SatoTateGroup.le_ambientGroup_zero_one_iff`: the subgroups of `O(1)` are `1` and `O(1)`.
 * `SatoTateGroup.exists_setIntegral_character_div_eq_intCast`: a subgroup of `O(1) = {±1}`
@@ -41,7 +41,7 @@ long as the identity character `g ↦ g` is one; and every Sato–Tate group of 
 
 open Matrix MeasureTheory TauCeti
 
-namespace TauCeti
+namespace LeanBridge
 
 /-- **The rational Weyl modules of `GL₁(ℂ)` are the characters `g ↦ det g ^ k`**: the polynomial
 part of a dominant weight `(k)` of `GL₁` is the empty diagram, whose Weyl module is the trivial
@@ -69,7 +69,9 @@ lemma character_rationalWeylRep_fin_one (l : DominantWeight 1) (g : GL (Fin 1) �
       MvPolynomial.hsymm_zero, map_one]
   rw [char_rationalWeylRep, hW, mul_one]
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace SatoTateGroup
 

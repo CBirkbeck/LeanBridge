@@ -39,7 +39,7 @@ for geometrically integral curves, such as these; only `g ≥ 1` then remains to
 
 ## Main definitions
 
-* `TauCeti.canonicalDivisor`: a canonical divisor of an algebraic function field.
+* `LeanBridge.canonicalDivisor`: a canonical divisor of an algebraic function field.
 * `AlgebraicGeometry.Scheme.genericLinearSystemPoint`: the `F`-point of `ℙ(L(D))` with homogeneous
   coordinates the inclusion `L(D) ⊆ F`.
 * `AlgebraicGeometry.Scheme.linearSystemMap`: the morphism `X → ℙ(L(D))` of the complete linear
@@ -50,8 +50,8 @@ for geometrically integral curves, such as these; only `g ≥ 1` then remains to
 
 ## Main results
 
-* `TauCeti.divisorClass_canonicalDivisor`: a canonical divisor represents the canonical class.
-* `TauCeti.finrank_riemannRochSpace_canonicalDivisor`: `ℓ(K) = g`, so the canonical map goes to
+* `LeanBridge.divisorClass_canonicalDivisor`: a canonical divisor represents the canonical class.
+* `LeanBridge.finrank_riemannRochSpace_canonicalDivisor`: `ℓ(K) = g`, so the canonical map goes to
   `ℙ^{g - 1}`.
 * `AlgebraicGeometry.Scheme.fromSpecStalk_linearSystemMap`: the generic point of `X` is sent to the
   point with homogeneous coordinates `L(D) ⊆ F`, read on the chart of any nonzero `s ∈ L(D)`.
@@ -61,7 +61,7 @@ for geometrically integral curves, such as these; only `g ≥ 1` then remains to
 
 open CategoryTheory TauCeti AlgebraicGeometry HomogeneousLocalization SetLike
 
-namespace TauCeti
+namespace LeanBridge
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (hF : IsFunctionField k F)
   (hex : IsIntegrallyClosedIn k F)
@@ -88,7 +88,9 @@ lemma riemannRochSpace_canonicalDivisor_ne_bot (hg : genus k F ≠ 0) :
     riemannRochSpace (canonicalDivisor hF hex) ≠ ⊥ :=
   fun h ↦ hg <| by rw [← finrank_riemannRochSpace_canonicalDivisor hF hex, h, finrank_bot]
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace AlgebraicGeometry.Scheme
 
@@ -194,8 +196,8 @@ variable (hex : IsIntegrallyClosedIn k X.functionField) (hg : genus k X.function
 as a smooth projective curve, whose function field `F` has exact constant field `k` and genus
 `g ≥ 1`: the morphism `X → ℙ^{g - 1}` defined by the canonical class, that is the morphism
 `linearSystemMap` of the complete linear system of the canonical divisor `K` of
-`TauCeti.canonicalDivisor`, to `Proj (Sym_k L(K))` with `ℓ(K) = g`
-(`TauCeti.finrank_riemannRochSpace_canonicalDivisor`). In a basis `f_1, …, f_g` of `L(K)`, whose
+`LeanBridge.canonicalDivisor`, to `Proj (Sym_k L(K))` with `ℓ(K) = g`
+(`LeanBridge.finrank_riemannRochSpace_canonicalDivisor`). In a basis `f_1, …, f_g` of `L(K)`, whose
 elements correspond to the regular differentials `f_i ω` for the differential `ω` of divisor `K`,
 it is `P ↦ [f_1(P) : ⋯ : f_g(P)]`. -/
 noncomputable def canonicalMap : X ⟶ Proj (SymmetricAlgebra.homogeneousSubmodule k

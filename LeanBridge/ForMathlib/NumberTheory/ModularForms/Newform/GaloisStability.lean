@@ -3,7 +3,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewformSubspace
 /-!
 # Galois orbits of newforms and the rational Hecke algebra
 
-The rational Hecke algebra `T_ℚ` of the newspace (`TauCeti.heckeCuspNewRationalAlgebra`) is a
+The rational Hecke algebra `T_ℚ` of the newspace (`LeanBridge.heckeCuspNewRationalAlgebra`) is a
 `ℚ`-form of its complex span, the complex newspace Hecke algebra `T_ℂ`: the natural map
 `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)` is injective, i.e. operators of `T_ℚ` that are linearly
 independent over `ℚ` stay linearly independent over `ℂ`. Classically this comes from a
@@ -21,7 +21,7 @@ of their Galois orbit, of dimension `[ℚ(f) : ℚ]`.
 
 ## Main results
 
-* `TauCeti.hasRationalHeckeForm`: the rational Hecke algebra of the newspace is a `ℚ`-form of its
+* `LeanBridge.hasRationalHeckeForm`: the rational Hecke algebra of the newspace is a `ℚ`-form of its
   complex span.
 * `HeckeRing.GL2.Newform.range_heckeCuspNewRationalCharacter`: the character of `f` on the rational
   Hecke algebra has image the coefficient field.
@@ -34,7 +34,7 @@ of their Galois orbit, of dimension `[ℚ(f) : ℚ]`.
 
 open HeckeRing GL2 Algebra TensorProduct TauCeti Module
 
-namespace TauCeti
+namespace LeanBridge
 
 variable (N : ℕ) [NeZero N] (k : ℤ)
 
@@ -99,7 +99,9 @@ lemma hasRationalHeckeForm : HasRationalHeckeForm N k := by
     omega
   exact LinearMap.ker_eq_bot.mp <| Submodule.finrank_eq_zero.mp h₆
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 

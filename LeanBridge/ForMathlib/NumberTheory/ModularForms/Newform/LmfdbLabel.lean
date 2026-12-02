@@ -133,6 +133,10 @@ lemma level_lmfdbLabel : O.lmfdbLabel.level = N :=
 lemma weight_lmfdbLabel : O.lmfdbLabel.weight = k :=
   Quotient.inductionOn O fun _ ↦ rfl
 
+lemma characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one :
+    O.characterOrbitIndex = O.lmfdbLabel.charOrbit + 1 :=
+  Quotient.inductionOn O fun _ ↦ orbitIndex_eq_galoisOrbitIndex_add_one
+
 lemma letterCode_orbitPosition : letterCode O.lmfdbLabel.orbitPosition = O.letterLabel :=
   rfl
 

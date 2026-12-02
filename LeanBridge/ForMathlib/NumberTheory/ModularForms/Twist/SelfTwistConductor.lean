@@ -17,7 +17,7 @@ of `M / q` and of the primes other than `q` at which the relation between `a_p(f
 `ψ(p) a_p(f)` fails, so that `q ∤ P₀`, and let `F` be `f` with its coefficients at the indices not
 prime to `P₀` removed (`HeckeRing.GL2.Newform.coprimeFilter`), a cusp form of level `P₀²` with
 `a₁(F) = 1`. By the Hecke recursion, `ψ(n) a_n(F) = a_n(F)` for all `n` prime to `q`, against
-`TauCeti.qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq`.
+`LeanBridge.qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq`.
 
 ## Main results
 
@@ -28,7 +28,7 @@ prime to `P₀` removed (`HeckeRing.GL2.Newform.coprimeFilter`), a cusp form of 
 * `HeckeRing.GL2.Newform.finite_setOf_hasSelfTwist`: a newform has finitely many self twists.
 -/
 
-open UpperHalfPlane TauCeti
+open UpperHalfPlane LeanBridge TauCeti
 
 namespace HeckeRing.GL2.Newform
 

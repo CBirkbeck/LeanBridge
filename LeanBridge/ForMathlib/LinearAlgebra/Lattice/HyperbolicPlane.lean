@@ -597,7 +597,7 @@ private lemma gramHyperbolicPlane_apply (x : Fin 2 → K) :
   ring1
 
 variable [Invertible (2 : K)] in
-private lemma equivalent_gramHyperbolicPlane :
+lemma equivalent_gramHyperbolicPlane :
     (gramHyperbolicPlane K).Equivalent (TauCeti.hyperbolicPlane K) := by
   have h2 : (2 : K) ≠ 0 := (isUnit_of_invertible 2).ne_zero
   let e : (Fin 2 → K) ≃ₗ[K] (Fin 2 → K) :=

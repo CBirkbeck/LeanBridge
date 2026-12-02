@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.KroneckerSymbolReal
 import TauCeti.NumberTheory.DirichletCharacter.Conrey
 
 /-!
@@ -71,11 +72,8 @@ lemma isQuadratic_conreyCharacter (hm : m ^ 2 = 1) : (conreyCharacter q m).IsQua
 /-- **A Conrey character with `m ^ 2 = 1` is real** (LMFDB `character.dirichlet.conrey`): the
 values of `χ_q(m, ·)` lie in `ℝ`. -/
 lemma range_conreyCharacter_subset (hm : m ^ 2 = 1) :
-    Set.range (conreyCharacter q m) ⊆ Set.range ((↑) : ℝ → ℂ) := by
-  rintro _ ⟨a, rfl⟩
-  rcases isQuadratic_conreyCharacter hm a with h | h | h
-  exacts [⟨0, by rw [h, Complex.ofReal_zero]⟩, ⟨1, by rw [h, Complex.ofReal_one]⟩,
-    ⟨-1, by rw [h, Complex.ofReal_neg, Complex.ofReal_one]⟩]
+    Set.range (conreyCharacter q m) ⊆ Set.range ((↑) : ℝ → ℂ) :=
+  isQuadratic_iff_range_subset.mp (isQuadratic_conreyCharacter hm)
 
 /-- **`χ_4(3, ·)` is the unique nontrivial character modulo `4`** (LMFDB
 `character.dirichlet.conrey`). -/

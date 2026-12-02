@@ -19,7 +19,7 @@ the primes not dividing `N`; Tau Ceti's
 prime prime to the larger level.
 For `M₁ ∣ M₂`, the difference `g₂ - g₁` at level `M₂` is a good Hecke eigenvector with `a₁ = 0`,
 so its coefficients vanish at every index coprime to `N`, hence (Main Lemma away from the level,
-`TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) at every index
+`LeanBridge.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) at every index
 coprime to `M₂`, and it is old. If `M₁ ≠ M₂`, `g₁` is old at level `M₂`, so `g₂` is old and new,
 which is absurd; if `M₁ = M₂`, the difference is also new, hence zero.
 
@@ -67,7 +67,7 @@ incomparable-level statement for `χ` alone, and is unconditional when those lev
   chain.
 -/
 
-open Matrix SpecialLinearGroup CongruenceSubgroup UpperHalfPlane TauCeti Module
+open Matrix SpecialLinearGroup CongruenceSubgroup UpperHalfPlane LeanBridge TauCeti Module
 
 namespace HeckeRing.GL2.Newform
 

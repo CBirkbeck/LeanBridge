@@ -34,7 +34,6 @@ form on `h⁻¹ Γ h` for every Siegel modular form `f` on `Γ`.
   holomorphic representation preserve holomorphy.
 * `SiegelUpperHalfSpace.slash_mem_modularForms_conj`: `f ∣_ρ h` is a Siegel modular form on
   `h⁻¹ Γ h`, for `f` one on `Γ` of holomorphic weight `ρ`.
-* `SymplecticGroup.mem_commensurator_integral`: `Sp(2g, ℚ)` commensurates `Sp(2g, ℤ)`.
 * `SymplecticGroup.IsArithmetic.conj_smul`: conjugates of arithmetic subgroups by `Sp(2g, ℚ)` are
   arithmetic.
 -/
@@ -248,24 +247,6 @@ end SiegelUpperHalfSpace
 namespace SymplecticGroup
 
 variable {l : Type*} [Fintype l] [DecidableEq l] (h : symplecticGroup l ℚ)
-
-private lemma map_conj_smul {G H : Type*} [Group G] [Group H] (φ : G →* H) (x : G)
-    (K : Subgroup G) : (MulAut.conj x • K).map φ = MulAut.conj (φ x) • K.map φ := by
-  ext y
-  constructor
-  · rintro ⟨_, ⟨k, hk, rfl⟩, rfl⟩
-    exact ⟨φ k, ⟨k, hk, rfl⟩, by simp⟩
-  · rintro ⟨_, ⟨k, hk, rfl⟩, rfl⟩
-    exact ⟨x * k * x⁻¹, ⟨k, hk, rfl⟩, by simp⟩
-
-/-- **`Sp(2g, ℚ)` commensurates `Sp(2g, ℤ)`**: every element of `GSp(2g, ℚ)⁺`, in particular every
-`h ∈ Sp(2g, ℚ)`, commensurates `Sp(2g, ℤ)` in `GL(2g, ℚ)`
-(`SiegelUpperHalfSpace.gspPlusGL_le_commensurator`), and `Sp(2g, ℚ)` embeds in `GL(2g, ℚ)`. -/
-lemma mem_commensurator_integral : h ∈ commensurator (integral l) := by
-  have h₁ : Commensurable (MulAut.conj (spRatToGL l h) • heckeGamma l) (heckeGamma l) :=
-    gspPlusGL_le_commensurator (heckeGammaOf_le_gspPlusGL ⊤ ⟨h, trivial, rfl⟩)
-  rw [← heckeGammaOf_integral, heckeGammaOf, ← map_conj_smul] at h₁
-  exact (map_injective_iff fun x x' hx ↦ Subtype.ext (congrArg Units.val hx)).mp h₁
 
 /-- **Conjugates of arithmetic subgroups are arithmetic**: for `Γ` commensurable with `Sp(2g, ℤ)`
 and `h ∈ Sp(2g, ℚ)`, `h Γ h⁻¹` is commensurable with `h Sp(2g, ℤ) h⁻¹`, which is commensurable with

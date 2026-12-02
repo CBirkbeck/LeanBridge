@@ -175,7 +175,7 @@ lemma IntermediateField.not_unramifiedExtension_le_adjoin_of_pow_eq_one
     hζ.pow_eq_one 4] at h
   exact absurd (hζ.pow_inj (by norm_num) (by norm_num) (h.trans (pow_one ζ).symm)) (by norm_num)
 
-private lemma isSplittingField_of_le_adjoin_simple {F M : Type*} [Field F] [Field M] [Algebra F M]
+lemma isSplittingField_of_le_adjoin_simple {F M : Type*} [Field F] [Field M] [Algebra F M]
     [IsAlgClosed M] {K : IntermediateField F M} [Normal F K] {q : F[X]} (hq : Irreducible q) {β : M}
     (hβK : β ∈ K) (hβ : aeval β q = 0) (hK : K ≤ F⟮β⟯) : IsSplittingField F K q := by
   have hint : IsIntegral F β := (Normal.isIntegral ‹Normal F K› (⟨β, hβK⟩ : K)).algebraMap

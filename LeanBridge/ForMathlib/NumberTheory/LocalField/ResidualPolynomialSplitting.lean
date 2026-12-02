@@ -64,7 +64,8 @@ Galois unramified degree (`ResidualPolynomialSplittingInertia.lean`).
   Trans. Amer. Math. Soc. 364 (2012), Theorem 1.15.
 -/
 
-open Finset IsDiscreteValuationRing Polynomial TauCeti UniqueFactorizationMonoid ValuativeRel
+open Finset IsDiscreteValuationRing LeanBridge Polynomial TauCeti UniqueFactorizationMonoid
+  ValuativeRel
 
 namespace Polynomial
 

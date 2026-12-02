@@ -214,8 +214,7 @@ lemma modGaloisImageGL_eq_top_of_not_hasGeometricCM (hW : ¬W.HasGeometricCM)
       exact (W.isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM ℓ hW).mp hmax
     · rcases W.exists_det_modGaloisRepresentation_eq ℓ (Units.map LinearMap.det c) with ⟨σ, hσ⟩
       exact ⟨_, ⟨⟨σ, rfl⟩, Subgroup.mem_top _⟩, hσ⟩
-  rw [modGaloisImageGL, modGaloisRepresentationGL, MonoidHom.range_comp, hrange,
-    Subgroup.map_top_of_surjective _ (toLin' b).symm.surjective]
+  rw [modGaloisImageGL_eq_map, hrange, Subgroup.map_top_of_surjective _ (toLin' b).symm.surjective]
 
 variable {W ℓ} {e : ZMod ℓ ⊗[ℤ] W.GeometricEnd ≃ₗ[ZMod ℓ]
   AddSubgroup.torsionBy (W⁄(SeparableClosure ℚ)).toAffine.Point (ℓ : ℤ)}
@@ -423,8 +422,7 @@ lemma cartanSubgroup_le_modGaloisImageGL (hW : W.HasGeometricCM)
     (hmax : W.IsMaximalModGaloisRepresentation ℓ)
     (he : ∀ x y, e (x * y) = W.geometricEndTorsionAlgHom ℓ x (e y)) :
     cartanSubgroup (b.map e.symm) ≤ W.modGaloisImageGL ℓ b := by
-  rw [← map_torsionGeometricEndCentralizer he b, modGaloisImageGL, modGaloisRepresentationGL,
-    MonoidHom.range_comp]
+  rw [← map_torsionGeometricEndCentralizer he b, modGaloisImageGL_eq_map]
   exact Subgroup.map_mono <| torsionGeometricEndCentralizer_le_range hmax fun c _ ↦
     exists_mem_geometricEndFixingSubgroup_det_eq _ hW hℓ
 
@@ -432,8 +430,8 @@ lemma relIndex_cartanSubgroup_modGaloisImageGL (hW : W.HasGeometricCM)
     (hℓ : ℓ.IsSplitIn W.GeometricEnd ∨ ℓ.IsInertIn W.GeometricEnd)
     (he : ∀ x y, e (x * y) = W.geometricEndTorsionAlgHom ℓ x (e y)) :
     (cartanSubgroup (b.map e.symm)).relIndex (W.modGaloisImageGL ℓ b) = 2 := by
-  rw [← map_torsionGeometricEndCentralizer he b, modGaloisImageGL, modGaloisRepresentationGL,
-    MonoidHom.range_comp, Subgroup.relIndex_map_map_of_injective _ _ (toLin' b).symm.injective]
+  rw [← map_torsionGeometricEndCentralizer he b, modGaloisImageGL_eq_map,
+    Subgroup.relIndex_map_map_of_injective _ _ (toLin' b).symm.injective]
   exact relIndex_torsionGeometricEndCentralizer_range hW hℓ
 
 /-- **For a prime `ℓ` split in the CM order, a maximal image over `ℚ` is the normaliser of a split
@@ -536,7 +534,7 @@ lemma exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus (hW : W.HasGe
     · rw [hM, hr, Finsupp.neg_apply, Finsupp.single_eq_of_ne one_ne_zero, neg_zero]
     · rw [hM, hM, hr, hb₁, Finsupp.neg_apply, Finsupp.single_eq_same, neg_neg]
   have key : W.modGaloisImageGL ℓ (bA.map e) = upperTriangularPlusMinus := by
-    rw [modGaloisImageGL, modGaloisRepresentationGL, MonoidHom.range_comp]
+    rw [modGaloisImageGL_eq_map]
     refine le_antisymm ?_ fun g ⟨h₁₀, h₁₁⟩ ↦ ?_
     · rintro _ ⟨_, ⟨σ, rfl⟩, rfl⟩
       by_cases hσ : σ ∈ W.geometricEndFixingSubgroup

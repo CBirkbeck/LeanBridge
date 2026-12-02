@@ -24,7 +24,7 @@ it after the bump.
 
 ## Main results
 
-* `TauCeti.exists_fg_forall_qExpansion_coeff_mem`: in weight at least two, the coefficients of a
+* `LeanBridge.exists_fg_forall_qExpansion_coeff_mem`: in weight at least two, the coefficients of a
   form of nebentypus `χ` lie in a finitely generated `ℤ`-module.
 * `HeckeRing.GL2.Newform.one_le_weight`: newforms have positive weight.
 * `HeckeRing.GL2.Newform.isIntegral_coeff`: the coefficients of a newform are algebraic integers.
@@ -35,7 +35,7 @@ open UpperHalfPlane ModularForm CongruenceSubgroup HeckeRing GL2 EisensteinSerie
 
 open scoped MatrixGroups ArithmeticFunction.sigma
 
-namespace TauCeti
+namespace LeanBridge
 
 variable {N : ℕ} {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
@@ -172,7 +172,9 @@ lemma exists_fg_forall_qExpansion_coeff_mem (hk : 2 ≤ k) (hg : g ∈ cuspFormC
   refine ⟨M, hM, fun n ↦ ?_⟩
   simpa using key n 1
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 

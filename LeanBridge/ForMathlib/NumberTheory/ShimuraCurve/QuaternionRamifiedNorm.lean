@@ -33,10 +33,8 @@ of `p` as denominator, so integers; it is an order by Tau Ceti's
 `TauCeti.IntegralOrder.isOrder_of_isIntegral`, and it contains `O`. So is an Eichler order, an
 intersection of two maximal orders (LMFDB `shimcurve.eichler`).
 
-LeanBridge's orders and maximal orders (`Subalgebra.IsQuaternionOrder`,
-`Subalgebra.IsMaximalQuaternionOrder`) are Tau Ceti's `TauCeti.IntegralOrder.IsOrder ℚ` and
-`TauCeti.IntegralOrder.IsMaximalOrder ℚ`. Finally, `(-1, 3 / ℚ)` is ramified at `3`, so the
-hypothesis of ramification in these results is met.
+Finally, `(-1, 3 / ℚ)` is ramified at `3`, so the hypothesis of ramification in these results is
+met.
 
 ## Main results
 
@@ -44,9 +42,6 @@ hypothesis of ramification in these results is met.
   prime `p`.
 * `QuaternionAlgebra.padicNorm_reducedNorm_add_le`: `|nrd(x + y)|_p ≤ max(|nrd(x)|_p, |nrd(y)|_p)`
   at a ramified prime `p`.
-* `Subalgebra.isQuaternionOrder_iff_isOrder`: LeanBridge's orders are Tau Ceti's.
-* `Subalgebra.isMaximalQuaternionOrder_iff_isMaximalOrder`: LeanBridge's maximal orders are Tau
-  Ceti's.
 * `Subalgebra.IsMaximalQuaternionOrder.mem_of_padicNorm_le_one`: a maximal order is saturated at a
   ramified prime.
 * `Subalgebra.IsEichlerOrder.mem_of_padicNorm_le_one`: an Eichler order is saturated at a ramified
@@ -210,24 +205,8 @@ end QuaternionAlgebra
 
 namespace Subalgebra
 
-variable {B : Type*} [Ring B] [Algebra ℚ B] {O : Subalgebra ℤ B}
-
-/-- **LeanBridge's quaternion orders are Tau Ceti's orders**: `O` is an order of `B` (LMFDB
-`shimcurve.order`) exactly when it is a `ℤ`-order of the `ℚ`-algebra `B` in the sense of Tau
-Ceti's `TauCeti.IntegralOrder.IsOrder`. -/
-lemma isQuaternionOrder_iff_isOrder : O.IsQuaternionOrder ↔ IsOrder ℚ O :=
-  isOrder_iff_isFullLattice.symm
-
-/-- **LeanBridge's maximal quaternion orders are Tau Ceti's maximal orders**: `O` is a maximal
-order of `B` exactly when it is a maximal `ℤ`-order of `B` in the sense of Tau Ceti's
-`TauCeti.IntegralOrder.IsMaximalOrder`. -/
-lemma isMaximalQuaternionOrder_iff_isMaximalOrder :
-    O.IsMaximalQuaternionOrder ↔ IsMaximalOrder ℚ O := by
-  have h : (IsQuaternionOrder : Subalgebra ℤ B → Prop) = IsOrder ℚ :=
-    funext fun _ ↦ propext isQuaternionOrder_iff_isOrder
-  rw [IsMaximalQuaternionOrder, h, isMaximalOrder_iff_maximal]
-
-variable [Algebra.IsCentral ℚ B] [IsSimpleRing B] {p : ℕ} [Fact p.Prime] {x : B} {k : ℕ}
+variable {B : Type*} [Ring B] [Algebra ℚ B] {O : Subalgebra ℤ B} [Algebra.IsCentral ℚ B]
+  [IsSimpleRing B] {p : ℕ} [Fact p.Prime] {x : B} {k : ℕ}
 
 private lemma exists_intCast_eq_of_padicNorm_le_one {q : ℚ} (hq : padicNorm p q ≤ 1) {z : ℤ}
     (hz : (p : ℚ) ^ k * q = z) : ∃ w : ℤ, q = w := by

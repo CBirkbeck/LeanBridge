@@ -75,11 +75,11 @@ variable [Fintype ι] [DecidableEq ι]
 lemma equivalent_toQuadraticForm'_map_gramMatrix : L.form.toQuadraticMap.Equivalent
     ((L.gramMatrix e).map (Int.cast : ℤ → ℚ)).toQuadraticForm' := by
   have hG : (L.gramMatrix e).map (Int.cast : ℤ → ℚ) =
-      BilinForm.toMatrix (e.extendOfIsLattice ℚ) L.form :=
+      BilinForm.toMatrix (e.extendOfIsFullLattice ℚ) L.form :=
     L.map_gramMatrix e
-  refine ⟨{ toLinearEquiv := (e.extendOfIsLattice ℚ).equivFun, map_app' := fun v ↦ ?_ }⟩
+  refine ⟨{ toLinearEquiv := (e.extendOfIsFullLattice ℚ).equivFun, map_app' := fun v ↦ ?_ }⟩
   rw [toQuadraticForm'_apply, hG, BilinMap.toQuadraticMap_apply,
-    BilinForm.apply_eq_dotProduct_toMatrix_mulVec (e.extendOfIsLattice ℚ)]
+    BilinForm.apply_eq_dotProduct_toMatrix_mulVec (e.extendOfIsFullLattice ℚ)]
   rfl
 
 /-- **The positive index `n₊` of an integral lattice is the number of positive eigenvalues of its

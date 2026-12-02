@@ -52,8 +52,6 @@ gives their (16) (`SiegelUpperHalfSpace.rsThetaPrime_eq_rsEta_add_sum`).
 
 ## Main results
 
-* `SiegelUpperHalfSpace.gspPlusGL_le_commensurator`: every element of `GSp(2g, ℚ)⁺` commensurates
-  `Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.doubleCosetOperator_eq_sum`: the double coset operator is the sum over any
   family of representatives of the right cosets.
 * `SiegelUpperHalfSpace.modularForms_le_slashInvariantsOf`: Siegel modular forms on an arithmetic
@@ -69,40 +67,6 @@ open scoped Pointwise
 namespace SiegelUpperHalfSpace
 
 variable {l : Type*} [Fintype l] [DecidableEq l]
-
-private lemma prod_den_smul_mem_range (X : Matrix (l ⊕ l) (l ⊕ l) ℚ) :
-    ((∏ i, ∏ j, (X i j).den : ℕ) : ℚ) • X ∈ (Int.castRingHom ℚ).mapMatrix.range := by
-  refine ⟨of fun i j ↦ ((∏ i, ∏ j, (X i j).den) / (X i j).den : ℕ) * (X i j).num, ?_⟩
-  ext i j
-  have hd : (X i j).den ∣ ∏ i, ∏ j, (X i j).den :=
-    (Finset.dvd_prod_of_mem (fun j ↦ (X i j).den) (Finset.mem_univ j)).trans
-      (Finset.dvd_prod_of_mem (fun i ↦ ∏ j, (X i j).den) (Finset.mem_univ i))
-  simp only [RingHom.mapMatrix_apply, map_apply, of_apply, eq_intCast, Int.cast_mul,
-    Int.cast_natCast, Matrix.smul_apply, smul_eq_mul]
-  rw [Nat.cast_div hd (by exact_mod_cast (X i j).den_nz), div_mul_eq_mul_div, mul_div_assoc,
-    Rat.num_div_den]
-
-/-- **Every element of `GSp(2g, ℚ)⁺` commensurates `Sp(2g, ℤ)`**: some positive integer multiple
-`mα` of `α` lies in `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, whose elements commensurate `Sp(2g, ℤ)`
-(`SiegelUpperHalfSpace.mem_commensurator_heckeGamma`), and the scalar `m` is central. -/
-lemma gspPlusGL_le_commensurator : gspPlusGL l ≤ (commensurator (heckeGamma l)).toSubmonoid := by
-  intro x hx
-  rcases hx with ⟨r, hr, hxr⟩
-  let m : ℕ := ∏ i, ∏ j, ((x : Matrix (l ⊕ l) (l ⊕ l) ℚ) i j).den
-  have hm : (m : ℚ) ≠ 0 := by
-    simp [m, Finset.prod_eq_zero_iff]
-  let c : GL (l ⊕ l) ℚ := ⟨(m : ℚ) • 1, (m : ℚ)⁻¹ • 1, by simp [hm], by simp [hm]⟩
-  have hc : c ∈ commensurator (heckeGamma l) := by
-    have h1 : MulAut.conj c = 1 := MulEquiv.ext fun g ↦ Units.ext <| by
-      simp [c, hm]
-    rw [commensurator_mem_iff, h1, one_smul]
-  have hxr' : (x : Matrix (l ⊕ l) (l ⊕ l) ℚ)ᵀ * J l ℚ * x = r • J l ℚ :=
-    hxr
-  have hcx : c * x ∈ commensurator (heckeGamma l) := by
-    refine mem_commensurator_heckeGamma ⟨⟨(m : ℚ) ^ 2 * r, by positivity, ?_⟩, ?_⟩
-    · simp [c, hxr', smul_smul, sq, mul_assoc]
-    · simpa [c, m] using prod_den_smul_mem_range (x : Matrix (l ⊕ l) (l ⊕ l) ℚ)
-  simpa using mul_mem (inv_mem hc) hcx
 
 instance {Γ₁ Γ₂ : Subgroup (symplecticGroup l ℚ)} [hΓ₁ : Fact (SymplecticGroup.IsArithmetic Γ₁)]
     [hΓ₂ : Fact (SymplecticGroup.IsArithmetic Γ₂)] :

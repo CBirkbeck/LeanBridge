@@ -26,12 +26,12 @@ at a time.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime`: a cusp form of `S_k(Γ₁(N), χ)`
-  supported on the multiples of a prime `ℓ ∤ N` is zero.
-* `TauCeti.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`: a cusp form of
+* `LeanBridge.eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime`: a cusp form of
+  `S_k(Γ₁(N), χ)` supported on the multiples of a prime `ℓ ∤ N` is zero.
+* `LeanBridge.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`: a cusp form of
   `S_k(Γ₁(N), χ)` whose coefficients vanish at every index coprime to some `L ≠ 0` has
   coefficients vanishing at every index coprime to `N`.
-* `TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero_of_ne_zero`: the Main
+* `LeanBridge.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero_of_ne_zero`: the Main
   Lemma with an arbitrary auxiliary integer (Miyake, Lemma 4.6.8): such a form is old.
 
 ## References
@@ -43,7 +43,9 @@ at a time.
 
 open Matrix SpecialLinearGroup CongruenceSubgroup UpperHalfPlane HeckeRing GL2
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ} {ℓ L : ℕ}
     {F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -220,4 +222,4 @@ lemma mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero_of_ne_zero (hL
   mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero hF fun _ hn ↦
     qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero hL hF hvan hn
 
-end TauCeti
+end LeanBridge

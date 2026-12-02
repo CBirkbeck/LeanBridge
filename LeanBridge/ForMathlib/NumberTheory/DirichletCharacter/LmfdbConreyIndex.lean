@@ -26,6 +26,10 @@ subgroups of `GL₂(ℤ̂)` and of embedded classical newforms, cuspidal and Eis
   label of the character.
 * `DirichletCharacter.conreyCharacter_eq_of_coe_eq`: `χ = χ_N(n, ·)` for the Conrey index `n` of
   `χ`.
+* `DirichletCharacter.lmfdbConreyIndex_conreyCharacter_unitOfCoprime`,
+  `DirichletCharacter.lmfdbConreyIndex_eq_of_conreyCharacter_eq`: the Conrey index of `χ_N(n, ·)`
+  is `n` for `n` coprime to `N` with `1 ≤ n < max(N, 2)`, so the Conrey index is the unique such
+  `n` with `χ = χ_N(n, ·)`.
 * `DirichletCharacter.lmfdbConreyIndex_injective`: the Conrey index determines the character.
 
 ## References
@@ -101,6 +105,24 @@ represented by `n` is `χ`. -/
 lemma conreyCharacter_eq_of_coe_eq {u : (ZMod N)ˣ} (hu : (u : ZMod N) = χ.lmfdbConreyIndex) :
     conreyCharacter N u = χ :=
   Units.ext (hu.trans χ.natCast_lmfdbConreyIndex) ▸ (conreyCharacter N).apply_symm_apply χ
+
+/-- **The Conrey index of `χ_N(n, ·)` is `n`** for `n` coprime to `N` with `1 ≤ n < max(N, 2)`:
+the Conrey index inverts the labelling `n ↦ χ_N(n, ·)`. -/
+lemma lmfdbConreyIndex_conreyCharacter_unitOfCoprime {n : ℕ} (hn : n.Coprime N) (h1 : 1 ≤ n)
+    (hnN : n < max N 2) : (conreyCharacter N (ZMod.unitOfCoprime n hn)).lmfdbConreyIndex = n := by
+  rcases le_or_gt N 1 with hN | hN
+  · rw [lmfdbConreyIndex_of_le_one _ hN]
+    omega
+  · rw [lmfdbConreyIndex_of_one_lt _ hN, MulEquiv.symm_apply_apply, ZMod.coe_unitOfCoprime,
+      ZMod.val_natCast_of_lt (by omega)]
+
+variable {χ} in
+/-- **The Conrey index is the unique `n` with `χ = χ_N(n, ·)`** among the `n` coprime to `N` with
+`1 ≤ n < max(N, 2)`. -/
+lemma lmfdbConreyIndex_eq_of_conreyCharacter_eq {n : ℕ} (hn : n.Coprime N) (h1 : 1 ≤ n)
+    (hnN : n < max N 2) (h : conreyCharacter N (ZMod.unitOfCoprime n hn) = χ) :
+    χ.lmfdbConreyIndex = n :=
+  h ▸ lmfdbConreyIndex_conreyCharacter_unitOfCoprime hn h1 hnN
 
 /-- **The Conrey index determines the character**, so that the Conrey label `N.n` identifies a
 Dirichlet character of modulus `N`. -/

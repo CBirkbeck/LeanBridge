@@ -6,10 +6,10 @@ import LeanBridge.ForMathlib.Analysis.Convex.LowerConvexHull
 The segments of a polygonal line `P` of the plane are its maximal straight pieces: the segments
 `[q, q']` with `q.1 < q'.1` contained in `P` and in no larger such segment contained in `P`
 (`polygonEdges`). For the polygon of a convex height sequence `h` with finitely many finite heights
-(`TauCeti.polygonGraph h`), each slope `s` of a unit edge gives one segment, from the first index
-`l` of the unit edges of slope `s` to the last one plus one, `u` (`TauCeti.edgeOfSlope`), and these
-are all the segments. So the segments of the polygon correspond to its distinct slopes, and the
-number of its segments with slope in a set `T` is the number of slopes of its unit edges in `T`.
+(`LeanBridge.polygonGraph h`), each slope `s` of a unit edge gives one segment, from the first index
+`l` of the unit edges of slope `s` to the last one plus one, `u` (`LeanBridge.edgeOfSlope`), and
+these are all the segments. So the segments of the polygon correspond to its distinct slopes, and
+the number of its segments with slope in a set `T` is the number of slopes of its unit edges in `T`.
 The reflection of the plane through the vertical axis maps the segments of a set to the segments
 of its reflection, and negates their slopes.
 
@@ -17,18 +17,18 @@ of its reflection, and negates their slopes.
 
 * `polygonEdges`: the segments of a subset of the plane.
 * `polygonEdgesWithSlope`: its segments whose slope lies in a given set.
-* `TauCeti.edgeOfSlope`: the segment of slope `s` of the polygon of a height sequence.
+* `LeanBridge.edgeOfSlope`: the segment of slope `s` of the polygon of a height sequence.
 
 ## Main results
 
 * `mem_polygonEdges_image_reflectVertical`: the segments of the reflection of a set are the
   reflections of its segments.
 * `polygonEdgesWithSlope_image_reflectVertical`: the reflection negates their slopes.
-* `TauCeti.mem_polygonEdges_polygonGraph_iff`: the segments of the polygon of a convex height
+* `LeanBridge.mem_polygonEdges_polygonGraph_iff`: the segments of the polygon of a convex height
   sequence are the segments of the slopes of its unit edges.
-* `TauCeti.polygonEdgesWithSlope_polygonGraph`: its segments with slope in `T` are the segments of
-  the slopes in `T` of its unit edges.
-* `TauCeti.ncard_polygonEdgesWithSlope_polygonGraph`: the number of segments of the polygon of a
+* `LeanBridge.polygonEdgesWithSlope_polygonGraph`: its segments with slope in `T` are the segments
+  of the slopes in `T` of its unit edges.
+* `LeanBridge.ncard_polygonEdgesWithSlope_polygonGraph`: the number of segments of the polygon of a
   convex height sequence with slope in `T` is the number of slopes of its unit edges in `T`.
 -/
 
@@ -146,7 +146,9 @@ lemma ncard_polygonEdgesWithSlope_image_reflectVertical :
   rw [polygonEdgesWithSlope_image_reflectVertical]
   exact ncard_image_of_injective _ (image_injective.mpr reflectVertical_involutive.injective)
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {h : ℕ → WithTop ℝ} {s t : ℝ} {n : ℕ}
 
@@ -396,4 +398,4 @@ lemma ncard_polygonEdgesWithSlope_polygonGraph (hh : IsConvexSeq h) (hfin : {n |
   rw [polygonEdgesWithSlope_polygonGraph T hh hfin]
   exact InjOn.ncard_image fun s hs t ht hst ↦ eq_of_edgeOfSlope_subset hfin hs.1 ht.1 hst.subset
 
-end TauCeti
+end LeanBridge

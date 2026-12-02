@@ -60,7 +60,8 @@ are the irreducible pieces of the space of newforms under the Hecke algebra (LMF
   `S_k^{new}(N, χ)` is the direct sum of the `χ`-parts of the spans of the Galois orbits.
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Module GaloisAction Matrix SpecialLinearGroup
+open UpperHalfPlane LeanBridge TauCeti CongruenceSubgroup Module GaloisAction Matrix
+  SpecialLinearGroup
 
 namespace HeckeRing.GL2.Newform
 

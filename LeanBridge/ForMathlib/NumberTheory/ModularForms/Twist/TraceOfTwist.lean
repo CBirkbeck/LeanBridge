@@ -34,14 +34,14 @@ Now let `E = F - D` be `F` with its coefficients at the multiples of `q` removed
 
 ## Main definitions
 
-* `TauCeti.slashLevelTrace`: the sum `∑ h ∣ [1, 0; M P t, 1]` over the classes `t` modulo `q`, the
-  trace at the prime `q`.
+* `LeanBridge.slashLevelTrace`: the sum `∑ h ∣ [1, 0; M P t, 1]` over the classes `t` modulo `q`,
+  the trace at the prime `q`.
 
 ## Main results
 
-* `TauCeti.slashLevelTrace_twist_eq_zero`: the trace of `F ⊗ ψ` vanishes.
-* `TauCeti.qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq`: if `F` has level prime to
-  `q` and `ψ(n) a_n(F) = a_n(F)` for all `n` prime to `q`, then `a₁(F) = 0`.
+* `LeanBridge.slashLevelTrace_twist_eq_zero`: the trace of `F ⊗ ψ` vanishes.
+* `LeanBridge.qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq`: if `F` has level prime
+  to `q` and `ψ(n) a_n(F) = a_n(F)` for all `n` prime to `q`, then `a₁(F) = 0`.
 -/
 
 open UpperHalfPlane CongruenceSubgroup Matrix SpecialLinearGroup
@@ -50,7 +50,9 @@ open GeneralLinearGroup (upperRightHom)
 
 open scoped MatrixGroups ModularForm ZMod
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {M P q M' L : ℕ} {k : ℤ} {F : CuspForm ((Gamma1 P).map (mapGL ℝ)) k} {a a' c : ℤ}
   {ε : (ZMod P)ˣ →* ℂˣ}
@@ -542,4 +544,4 @@ lemma qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq (hq : q.Prime)
   simp only [smul_eq_mul] at hco
   linear_combination -hco
 
-end TauCeti
+end LeanBridge

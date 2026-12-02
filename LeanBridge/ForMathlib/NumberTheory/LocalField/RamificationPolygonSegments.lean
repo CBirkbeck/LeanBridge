@@ -42,7 +42,7 @@ most `u`.
   `edgeStart u` to `edgeEnd u` has the slope `u`.
 -/
 
-open TauCeti
+open LeanBridge TauCeti
 
 namespace IsNonarchimedeanLocalField.HerbrandInvariant
 

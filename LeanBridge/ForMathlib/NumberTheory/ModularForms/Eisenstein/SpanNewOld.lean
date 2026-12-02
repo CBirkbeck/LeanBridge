@@ -39,8 +39,8 @@ series (Tau Ceti's; in weight `1` up to the exchange `E₁^{ψ, φ} = E₁^{φ, 
 In weight `2` and trivial character the LMFDB's description of `E_2^new(N)`, spanned by
 `E₂(z) - p E₂(p z)` when `N = p` is prime and `0` otherwise, omits the series `E_2^{ψ, ψ⁻¹}` of
 the nontrivial primitive characters `ψ` with `cond(ψ)² = N`; `eisensteinSpanNew_two_one` proves the
-corrected description. In weight `k ≥ 3` the new subspace is LeanBridge's
-`ModularForm.eisensteinFormsNew` (`eisensteinSpanNew_eq_eisensteinFormsNew`).
+corrected description. In weight `k ≥ 3` the new subspace is the deprecated
+`ModularForm.eisensteinFormsNew`.
 
 The LMFDB's knowl `cmf.eisenstein_form` defines `E_k(N, χ)` instead as the Petersson-orthogonal
 complement of the cusp forms, LeanBridge's `ModularForm.eisensteinFormCharSpace`; the two agree
@@ -82,8 +82,6 @@ in weights `1` and `2` this is not proved.
 * `ModularForm.eisensteinSpanNew_two_one` (LMFDB `cmf.eisenstein_newspace`): `E_2^new(N, 1)` is
   spanned by the `E_2^{ψ, ψ⁻¹}` with `ψ ≠ 1` and `cond(ψ)² = N`, together with `E₂(z) - p E₂(p z)`
   when `N = p` is prime.
-* `ModularForm.eisensteinSpanNew_eq_eisensteinFormsNew`: in weight `k ≥ 3`, `E_k^new(N, χ)` is
-  LeanBridge's `ModularForm.eisensteinFormsNew`.
 
 ## References
 
@@ -401,9 +399,11 @@ lemma eisensteinSpanNew_two_one : eisensteinSpanNew 2 (1 : (ZMod N)ˣ →* ℂˣ
     exact Submodule.subset_span
       ⟨aₚ, ⟨CharIndex.nebentypus_eq_one aₚ ⟨rfl, rfl⟩, .inr ⟨rfl, rfl, rfl, rfl, hp⟩⟩, rfl⟩
 
+set_option linter.deprecated false in
 /-- **The new Eisenstein subspace in weight `k ≥ 3`** is LeanBridge's
 `ModularForm.eisensteinFormsNew`, the span of the Eisenstein series `E_k^{χ₁, χ₂}` with
 `χ₁ χ₂ = χ` and `N₁ N₂ = N`. -/
+@[deprecated "`ModularForm.eisensteinFormsNew` is deprecated" (since := "2026-12-02")]
 lemma eisensteinSpanNew_eq_eisensteinFormsNew :
     eisensteinSpanNew (k + 3) χ = eisensteinFormsNew (k + 3) χ (by simp) := by
   rw [eisensteinSpanNew, eisensteinFormsNew]

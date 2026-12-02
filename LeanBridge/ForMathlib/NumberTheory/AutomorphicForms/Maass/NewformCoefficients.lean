@@ -135,7 +135,7 @@ lemma HasMaassSineExpansion.eq_of_besselK_ne_zero (h : HasMaassSineExpansion f r
     simpa only [two_pi_mul_div n hx, hn, ite_true, Int.toNat_natCast, PNat.coe_toPNat'] using
       (h.hasMaassFourierExpansion hs).mul_besselK_eq (h'.hasMaassFourierExpansion hs') n
         (div_pos hx <| by positivity : 0 < x / (2 * π * n))
-  exact (div_left_inj' <| by simp).mp <| mul_right_cancel₀ hK key
+  exact (div_left_inj₀ <| by simp).mp <| mul_right_cancel₀ hK key
 
 /-- **The coefficients of a cosine expansion are `maassCoefficients`**, provided `K_{iR}(x) ≠ 0`
 for some `x > 0`. -/

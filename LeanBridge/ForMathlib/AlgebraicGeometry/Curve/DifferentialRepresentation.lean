@@ -29,18 +29,20 @@ characters (`TauCeti.irreducibleCharacters`): neither is formalised.
 
 ## Main definitions
 
-* `TauCeti.regularDifferentialRepresentation` (LMFDB `curve.highergenus.aut.characters`): the
+* `LeanBridge.regularDifferentialRepresentation` (LMFDB `curve.highergenus.aut.characters`): the
   representation of a group of automorphisms of `F / k` on the regular Weil differentials.
-* `TauCeti.regularDifferentialCharacter` (LMFDB `curve.highergenus.aut.characters`): its
+* `LeanBridge.regularDifferentialCharacter` (LMFDB `curve.highergenus.aut.characters`): its
   character.
 
 ## Main results
 
-* `TauCeti.regularDifferentialCharacter_one`: the representation on the regular differentials has
+* `LeanBridge.regularDifferentialCharacter_one`: the representation on the regular differentials has
   dimension the genus.
 -/
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {k F G : Type*} [Field k] [Field F] [Algebra k F] [Group G] (φ : G →* (F ≃ₐ[k] F))
 
@@ -75,4 +77,4 @@ lemma regularDifferentialCharacter_one (hF : IsFunctionField k F) (hex : IsInteg
   rw [regularDifferentialCharacter, Representation.char_one,
     finrank_weilDifferentialFiltration_zero hF hex]
 
-end TauCeti
+end LeanBridge

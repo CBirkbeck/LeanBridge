@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.ProjectiveLineCurve
 import TauCeti.AlgebraicGeometry.Birational.AlgHom
+import TauCeti.AlgebraicGeometry.Morphisms.Finite.Flat.Degree
 import TauCeti.AlgebraicGeometry.Scheme.DiscreteValuationStalk
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 
@@ -75,9 +76,15 @@ variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [IsDomin
 
 /-- The **degree** of a dominant morphism `f : X ⟶ Y` of integral schemes: the degree
 `[K(X) : f^* K(Y)]` of the function field of `X` over the image of the pullback of rational
-functions `f^* : K(Y) → K(X)`, and `0` when this extension is infinite. -/
+functions `f^* : K(Y) → K(X)`, and `0` when this extension is infinite. For a finite flat `f`, it
+is Mathlib's rank `Scheme.Hom.finrank f y` at every point `y` (Tau Ceti's
+`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`). -/
 noncomputable def functionFieldDegree : ℕ :=
   Module.finrank f.functionFieldMap.hom.fieldRange X.functionField
+
+lemma finrank_eq_functionFieldDegree [IsFinite f] [Flat f] (y : Y) :
+    f.finrank y = f.functionFieldDegree :=
+  f.finrank_eq_finrank_fieldRange_functionFieldMap y
 
 variable (K : Type u) [Field K] [X.Over (Spec (.of K))] [Y.Over (Spec (.of K))]
   [f.IsOver (Spec (.of K))]

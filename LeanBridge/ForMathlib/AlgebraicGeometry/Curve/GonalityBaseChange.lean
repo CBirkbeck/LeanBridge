@@ -249,7 +249,7 @@ lemma gonality_le_gonality_of_isPullback (H : IsPullback g (P ↘ Spec (.of L)) 
     (Spec.map (CommRingCat.ofHom (algebraMap K L)))) (hF : IsFunctionField K X.functionField) :
     P.gonality L ≤ X.gonality K := by
   rcases hF.exists_finrank_eq_gonality with ⟨t, ht, _, heq⟩
-  exact (gonality_le (transcendental_functionFieldMap_of_isPullback H ht)
+  exact (LeanBridge.gonality_le (transcendental_functionFieldMap_of_isPullback H ht)
     (finiteDimensional_adjoin_functionFieldMap_of_isPullback H t)).trans_eq
       ((finrank_adjoin_functionFieldMap_of_isPullback H t).trans heq)
 

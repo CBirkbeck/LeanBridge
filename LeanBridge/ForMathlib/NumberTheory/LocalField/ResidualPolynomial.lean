@@ -64,7 +64,7 @@ LMFDB's diagram (LMFDB `lf.ramification_polygon_display`).
   Int. J. Number Theory 13 (2017); arXiv:1504.06671, Definition 4.1 and Theorem 4.8.
 -/
 
-open Polynomial TauCeti ValuativeRel
+open LeanBridge Polynomial TauCeti ValuativeRel
 
 namespace IsNonarchimedeanLocalField
 

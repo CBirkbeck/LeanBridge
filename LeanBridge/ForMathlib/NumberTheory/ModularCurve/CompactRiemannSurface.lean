@@ -32,12 +32,9 @@ The genus of `Γ` is then the genus of the compact Riemann surface `X(Γ)`, its 
 which `ModularGroup.riemannSurfaceGenus` reads off the Euler characteristic and which equals the
 Riemann–Hurwitz count `ModularGroup.genus` (`ModularGroup.riemannSurfaceGenus_eq_genus`). The
 covering `X(Γ) → X(1)` has degree the number `μ` of cosets of `±Γ`. This file also defines half the
-rank of `H¹(X(Γ), ℤ)` (`ModularGroup.topologicalGenus`); its identification with that genus,
-through the universal coefficient theorem and flat base change, is not proved.
-
-## Main definitions
-
-* `ModularGroup.topologicalGenus`: half the rank of `H¹(X(Γ), ℤ)`.
+rank of `H¹(X(Γ), ℤ)` (`ModularGroup.topologicalGenus`, deprecated, as it is unused); its
+identification with that genus, through the universal coefficient theorem and flat base change, is
+not proved.
 
 ## Main results
 
@@ -113,35 +110,26 @@ end Subgroup
 
 namespace ModularGroup
 
-variable (Γ : Subgroup SL(2, ℤ))
-
-lemma map_sl2zToPSL2R_le_range : Γ.map sl2zToPSL2R ≤ psl2zToPSL2R.range :=
-  range_sl2zToPSL2R_eq_range_psl2zToPSL2R ▸ Γ.map_le_range sl2zToPSL2R
-
-lemma relIndex_map_sl2zToPSL2R :
-    (Γ.map sl2zToPSL2R).relIndex psl2zToPSL2R.range = Nat.card (Cosets Γ) := by
-  rw [← range_sl2zToPSL2R_eq_range_psl2zToPSL2R, MonoidHom.range_eq_map, relIndex_map_map,
-    top_sup_eq, relIndex_top_right, sl2zToPSL2R_ker]
-  rfl
-
-variable [Γ.FiniteIndex]
+variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
 
 /-- **The number `μ` of cosets of `±Γ` in `SL(2, ℤ)` is the degree of the covering
 `X(Γ) → X(1)`** of compact Riemann surfaces, the term `μ` of the Riemann–Hurwitz count
 `ModularGroup.genus`: by Tau Ceti's `Subgroup.degree_compactifiedQuotientMap`, the degree is the
 index of the image of `Γ` in that of `SL(2, ℤ)` in `PSL(2, ℝ)`, whose kernel is `{±1}`. -/
 lemma degree_compactifiedQuotientMap_eq_natCard_cosets :
-    degree (compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ)) = Nat.card (Cosets Γ) := by
-  have : (Γ.map sl2zToPSL2R).IsFiniteRelIndex psl2zToPSL2R.range :=
-    ⟨(relIndex_map_sl2zToPSL2R Γ).trans_ne Nat.card_pos.ne'⟩
-  rw [degree_compactifiedQuotientMap, ← relIndex, relIndex_map_sl2zToPSL2R]
+    degree (compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R) =
+      Nat.card (Cosets Γ) := by
+  rw [degree_compactifiedQuotientMap, ← relIndex, Γ.relIndex_map_sl2zToPSL2R]
+  rfl
 
+set_option linter.deprecated false in
 /-- Half the rank of `H¹(X(Γ), ℤ)` for a finite-index subgroup `Γ` of the modular group, where
 `X(Γ)` is the compact Riemann surface obtained by adjoining the cusps of `Γ` to `Γ \ ℍ` (compact by
 `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`). The genus of `X(Γ)` (LMFDB
 `group.sl2z.genus_subgroup`) is `ModularGroup.riemannSurfaceGenus`, and `H₁(X(Γ); ℚ)` has dimension
 twice it; the identification of this number with it, through the universal coefficient theorem and
 flat base change (both at the Tau Ceti pin), is not formalised. -/
+@[deprecated "unused; see `ModularGroup.riemannSurfaceGenus`" (since := "2026-12-02")]
 noncomputable def topologicalGenus : ℕ :=
   (TopCat.of (Γ.map sl2zToPSL2R).CompactifiedQuotient).topologicalGenus
 

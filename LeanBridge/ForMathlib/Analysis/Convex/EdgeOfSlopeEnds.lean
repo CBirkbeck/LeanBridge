@@ -6,8 +6,8 @@ import LeanBridge.ForMathlib.Analysis.Convex.PolygonEdges
 Let `a : ℕ → WithTop ℝ` be a height sequence with finitely many finite heights and `h` its lower
 convex envelope `TauCeti.lowerConvexEnvelope a`, the greatest convex sequence below `a`, whose
 polygon is the lower convex hull of the points `(n, a_n)` with `a_n` finite
-(`TauCeti.lowerConvexHull_heightPoints`). For the slope `s` of a unit edge of `h`, the segment
-`TauCeti.edgeOfSlope h s` of the polygon runs from the first index `k` of the unit edges of slope
+(`LeanBridge.lowerConvexHull_heightPoints`). For the slope `s` of a unit edge of `h`, the segment
+`LeanBridge.edgeOfSlope h s` of the polygon runs from the first index `k` of the unit edges of slope
 `s` to the last one plus one, `u`. This file proves that both ends of the segment are points of
 `a`, `a_k = h_k` and `a_u = h_u`, that the points of `a` lie on or above the line of the segment,
 and that the segments of two consecutive slopes share an end. So the segments of the lower convex
@@ -21,18 +21,20 @@ minorant of `a` above `h` at `k`.
 
 ## Main results
 
-* `TauCeti.lowerConvexEnvelope_sInf_slopeIndices` and
-  `TauCeti.lowerConvexEnvelope_sSup_slopeIndices_add_one`: the ends of the segment of slope `s` of
-  the polygon are points of `a`.
-* `TauCeti.add_mul_le_of_mem_image_unitSlope`: the points of `a` lie on or above the line of the
+* `LeanBridge.lowerConvexEnvelope_sInf_slopeIndices` and
+  `LeanBridge.lowerConvexEnvelope_sSup_slopeIndices_add_one`: the ends of the segment of slope `s`
+  of the polygon are points of `a`.
+* `LeanBridge.add_mul_le_of_mem_image_unitSlope`: the points of `a` lie on or above the line of the
   segment of slope `s`.
-* `TauCeti.sSup_slopeIndices_add_one_eq_sInf`: the segments of two consecutive slopes share an
+* `LeanBridge.sSup_slopeIndices_add_one_eq_sInf`: the segments of two consecutive slopes share an
   end.
 -/
 
 open Set
 
-namespace TauCeti
+namespace LeanBridge
+
+open TauCeti
 
 variable {a h : ℕ → WithTop ℝ} {s t σ : ℝ} {k n : ℕ}
 
@@ -170,7 +172,7 @@ lemma exists_lt_of_sSup_slopeIndices_add_one (hh : IsConvexSeq h) (hfin : {n | h
 /-- **The first end of a segment of the polygon is a point**: for a height sequence `a` with
 finitely many finite heights and the slope `s` of a unit edge of its lower convex envelope `h`, the
 envelope agrees with `a` at the first index `k` of the unit edges of slope `s`, the first end of
-the segment `TauCeti.edgeOfSlope h s` of the polygon. -/
+the segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
 lemma lowerConvexEnvelope_sInf_slopeIndices (hfin : {n | a n ≠ ⊤}.Finite)
     (hs : s ∈ unitSlope (lowerConvexEnvelope a) '' finiteEdges (lowerConvexEnvelope a)) :
     lowerConvexEnvelope a (sInf (slopeIndices (lowerConvexEnvelope a) s)) =
@@ -181,7 +183,7 @@ lemma lowerConvexEnvelope_sInf_slopeIndices (hfin : {n | a n ≠ ⊤}.Finite)
 /-- **The last end of a segment of the polygon is a point**: for a height sequence `a` with
 finitely many finite heights and the slope `s` of a unit edge of its lower convex envelope `h`, the
 envelope agrees with `a` at the last index `u - 1` of the unit edges of slope `s` plus one, the
-last end of the segment `TauCeti.edgeOfSlope h s` of the polygon. -/
+last end of the segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
 lemma lowerConvexEnvelope_sSup_slopeIndices_add_one (hfin : {n | a n ≠ ⊤}.Finite)
     (hs : s ∈ unitSlope (lowerConvexEnvelope a) '' finiteEdges (lowerConvexEnvelope a)) :
     lowerConvexEnvelope a (sSup (slopeIndices (lowerConvexEnvelope a) s) + 1) =
@@ -246,4 +248,4 @@ lemma sSup_slopeIndices_add_one_eq_sInf (hh : IsConvexSeq h) (hfin : {n | h n �
     le_antisymm hRt (hbetween _ ⟨_, hR, rfl⟩ hRs)
   exact le_antisymm (by omega) (Nat.sInf_le ⟨hR, hRt'⟩)
 
-end TauCeti
+end LeanBridge

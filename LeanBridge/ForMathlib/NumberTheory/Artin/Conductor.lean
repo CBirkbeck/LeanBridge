@@ -132,6 +132,23 @@ and the conductor is a positive integer (`Representation.artinConductor_eq_natCa
 noncomputable def artinConductor : ℝ :=
   ∏ᶠ p : Nat.Primes, (p : ℝ) ^ (ρ.artinConductorExponent p : ℝ)
 
+open scoped Classical in
+variable {ρ} in
+lemma finrank_sub_finrankInvariants (hV : finrank ℂ V = 1) (H : Subgroup Gal(K/ℚ)) :
+    (finrank ℂ V : ℚ) - ρ.finrankInvariants H = if H ≤ ρ.ker then 0 else 1 := by
+  have : FiniteDimensional ℂ V := .of_finrank_eq_succ hV
+  split_ifs with hH
+  · have h : invariants (ρ.comp H.subtype) = ⊤ := eq_top_iff.mpr fun v _ g ↦ by
+      rw [MonoidHom.comp_apply, Subgroup.coe_subtype, MonoidHom.mem_ker.mp (hH g.2),
+        one_apply_eq_self]
+    rw [finrankInvariants, h, finrank_top, sub_self]
+  · have h : invariants (ρ.comp H.subtype) ≠ ⊤ := fun h ↦ hH fun g hg ↦
+      MonoidHom.mem_ker.mpr <| LinearMap.ext fun v ↦
+        (mem_invariants _ v).mp (h ▸ Submodule.mem_top) ⟨g, hg⟩
+    have hlt : finrank ℂ (invariants (ρ.comp H.subtype)) < finrank ℂ V := Submodule.finrank_lt h
+    rw [hV] at hlt ⊢
+    rw [finrankInvariants, Nat.lt_one_iff.mp hlt, Nat.cast_one, Nat.cast_zero, sub_zero]
+
 section FiniteDimensional
 
 variable [FiniteDimensional ℂ V]

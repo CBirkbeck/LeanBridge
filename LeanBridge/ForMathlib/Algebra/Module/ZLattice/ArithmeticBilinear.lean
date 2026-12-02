@@ -3,6 +3,7 @@ import Mathlib.Algebra.Module.Submodule.Pointwise
 import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Topology.Algebra.ConstMulAction
+import TauCeti.Algebra.Module.ZLattice.Integral
 
 /-!
 # Arithmetic lattices in real quadratic spaces
@@ -82,9 +83,14 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
 
 /-- A `ℤ`-submodule `L` of a real vector space with a bilinear form `B` is an **integral** lattice
 (LMFDB `lattice.definition`) if `B(L, L) ⊆ ℤ`. The knowl's lattices are moreover finitely generated
-and discrete, in a finite-dimensional space with a nonsingular symmetric form. -/
+and discrete, in a finite-dimensional space with a nonsingular symmetric form. For the inner product
+of a real inner product space, it is Tau Ceti's `ZLattice.IsIntegral`. -/
 def IsIntegralLattice : Prop :=
   ∀ x ∈ L, ∀ y ∈ L, ∃ n : ℤ, B x y = n
+
+lemma isIntegralLattice_innerₗ_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {N : Submodule ℤ E} : IsIntegralLattice (innerₗ E) N ↔ ZLattice.IsIntegral N :=
+  ZLattice.isIntegral_iff.symm
 
 /-- A lattice `L` in a real quadratic space `(V, B)` is **similar** (LMFDB `lattice.similarity`) to
 a lattice `M` in `(W, B')` if `L` is isometric to `αM` for a real constant `α ≠ 0`: some `ℤ`-linear

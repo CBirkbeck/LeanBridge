@@ -62,31 +62,6 @@ bounds for newforms that the knowl mentions.
 open CongruenceSubgroup Matrix SpecialLinearGroup UpperHalfPlane TauCeti EisensteinSeries
   ModularForm
 
-namespace ModularForm
-
-variable {N : ℕ} {a b : ℤ} {χ ψ : (ZMod N)ˣ →* ℂˣ} {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) a}
-  {g : ModularForm ((Gamma1 N).map (mapGL ℝ)) b}
-
-lemma mul_mem_modFormCharSpace (hf : f ∈ modFormCharSpace a χ) (hg : g ∈ modFormCharSpace b ψ) :
-    f.mul g ∈ modFormCharSpace (a + b) (χ * ψ) := by
-  rw [mem_modFormCharSpace_iff_nebentypus] at hf hg ⊢
-  intro γ
-  rw [coe_mul, mul_slash, det_mapGL, Units.val_one, abs_one, one_smul, hf γ, hg γ,
-    MonoidHom.mul_apply, Units.val_mul, smul_mul_smul_comm]
-
-lemma pow_mem_modFormCharSpace (hf : f ∈ modFormCharSpace a χ) (n : ℕ) :
-    f.pow n ∈ modFormCharSpace (n * a) (χ ^ n) := by
-  rw [mem_modFormCharSpace_iff_nebentypus] at hf ⊢
-  intro γ
-  rw [coe_pow, pow_slash, det_mapGL, hf γ]
-  simp [smul_pow]
-
-lemma mcast_mem_modFormCharSpace (h : a = b) (hf : f ∈ modFormCharSpace a χ) :
-    mcast h f ∈ modFormCharSpace b χ :=
-  h ▸ hf
-
-end ModularForm
-
 namespace PowerSeries
 
 lemma linearIndependent_of_order_eq {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {r : ℕ}

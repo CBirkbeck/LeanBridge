@@ -1,6 +1,7 @@
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.PrimitiveDiscriminant
 import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import TauCeti.NumberTheory.MulChar.Real
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 
 /-!
@@ -19,7 +20,8 @@ that it is the product over the factorization, so it is the LMFDB's symbol. It i
 A Dirichlet character `χ` modulo `N ≥ 1` can be written as a Kronecker symbol, that is
 `χ n = (a / n)` for some integer `a` and every integer `n`, exactly when it is real
 (`DirichletCharacter.exists_kroneckerSym_iff_range_subset`). A Kronecker symbol takes only the
-values `0`, `1` and `-1`. Conversely a real character is quadratic, so by Tau Ceti it agrees at the
+values `0`, `1` and `-1`. Conversely a real character is quadratic
+(`DirichletCharacter.isQuadratic_iff_range_subset`), so by Tau Ceti it agrees at the
 integers prime to `N` with the Kronecker character of its primitive discriminant `D`, the
 conductor of `χ` with the sign of `χ (-1)`. Multiplying `D` by `N²` changes no value at the
 integers prime to `N` and makes the symbol vanish at all the others, so `χ n = (D N² / n)` for
@@ -34,6 +36,8 @@ imprimitive one beside the primitive character that induces it.
 
 * `LeanBridge.kroneckerSym_eq_sign_mul_prod` (LMFDB `character.dirichlet.kronecker_symbol`): the
   Kronecker symbol at a nonzero `n` is the product over the factorization of `n`.
+* `DirichletCharacter.isQuadratic_iff_range_subset`: a complex Dirichlet character is quadratic
+  exactly when it is real.
 * `DirichletCharacter.apply_eq_kroneckerSym_signedConductor_mul_sq`: a quadratic Dirichlet
   character modulo `N ≠ 0` with signed conductor `D` is the Kronecker symbol `(D N² / ·)` on all
   of `ℤ`.
@@ -89,6 +93,15 @@ end LeanBridge
 
 namespace DirichletCharacter
 
+/-- **A complex Dirichlet character is quadratic exactly when it is real**: its values lie in
+`{0, 1, -1}` exactly when they lie in `ℝ`, by Tau Ceti's
+`MulChar.isQuadratic_iff_forall_im_eq_zero`. -/
+lemma isQuadratic_iff_range_subset {N : ℕ} {χ : DirichletCharacter ℂ N} :
+    χ.IsQuadratic ↔ Set.range χ ⊆ Set.range ((↑) : ℝ → ℂ) := by
+  rw [MulChar.isQuadratic_iff_forall_im_eq_zero, Set.range_subset_iff]
+  exact forall_congr' fun x ↦ ⟨fun h ↦ ⟨(χ x).re, Complex.ext rfl h.symm⟩,
+    fun ⟨r, hr⟩ ↦ hr ▸ Complex.ofReal_im r⟩
+
 /-! ### Quadratic characters as Kronecker symbols -/
 
 variable {N : ℕ} [NeZero N]
@@ -133,13 +146,7 @@ variable (χ : DirichletCharacter ℂ N)
 written as a Kronecker symbol `(a / ·)`, that is `χ n = (a / n)` at every integer `n`, if and only
 if it is real, its image lying in `ℝ`. -/
 lemma exists_kroneckerSym_iff_range_subset :
-    (∃ a : ℤ, ∀ n : ℤ, χ n = kroneckerSym a n) ↔ Set.range χ ⊆ Set.range ((↑) : ℝ → ℂ) := by
-  rw [← isQuadratic_iff_exists_kroneckerSym]
-  refine ⟨fun hχ ↦ ?_, fun h ↦ χ.isQuadratic_of_forall_im_eq_zero fun x ↦ ?_⟩
-  · rintro _ ⟨x, rfl⟩
-    refine ⟨(χ x).re, Complex.ext rfl ?_⟩
-    rcases hχ x with h | h | h <;> simp [h]
-  · rcases h ⟨x, rfl⟩ with ⟨r, hr⟩
-    rw [← hr, Complex.ofReal_im]
+    (∃ a : ℤ, ∀ n : ℤ, χ n = kroneckerSym a n) ↔ Set.range χ ⊆ Set.range ((↑) : ℝ → ℂ) :=
+  χ.isQuadratic_iff_exists_kroneckerSym.symm.trans isQuadratic_iff_range_subset
 
 end DirichletCharacter

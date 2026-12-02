@@ -21,10 +21,10 @@ and `t = ∞` have ramification index `1`.
 
 ## Main results
 
-* `TauCeti.two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one`: the genus is the one that
+* `LeanBridge.two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one`: the genus is the one that
   the ramification over `S` predicts if and only if `F / k(t)` is unramified outside `S`.
-* `TauCeti.ramificationIdx_eq_one_of_two_mul_genus_sub_two_eq` (LMFDB `rcs.rigor.belyi`): the case
-  of the places `t = 0`, `t = 1` and `t = ∞`.
+* `LeanBridge.ramificationIdx_eq_one_of_two_mul_genus_sub_two_eq` (LMFDB `rcs.rigor.belyi`): the
+  case of the places `t = 0`, `t = 1` and `t = ∞`.
 
 ## References
 
@@ -34,7 +34,7 @@ and `t = ∞` have ramification index `1`.
 
 open Polynomial TauCeti AlgebraicGeometry
 
-namespace TauCeti
+namespace LeanBridge
 
 private lemma degree_filter_eq_degree_iff {K E : Type*} [Field K] [Field E] [Algebra K E]
     (hE : IsFunctionField K E) {D : Divisor K E} (hD : 0 ≤ D) (p : Place K E → Prop)
@@ -89,4 +89,4 @@ lemma ramificationIdx_eq_one_of_two_mul_genus_sub_two_eq (hex : IsIntegrallyClos
       ∀ P : Place k F, P.restrict k (RatFunc k) ∉ S → Place.ramificationIdx (RatFunc k) P = 1 :=
   (two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one hex _).mp
 
-end TauCeti
+end LeanBridge

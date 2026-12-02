@@ -24,7 +24,7 @@ by the Hecke recurrence.
   newform of the same level and weight (LeanBridge issue #38).
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
+open UpperHalfPlane LeanBridge TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
 
 namespace TauCeti.GaloisAction
 

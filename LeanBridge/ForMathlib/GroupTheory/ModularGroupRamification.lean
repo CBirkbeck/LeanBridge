@@ -173,54 +173,49 @@ lemma card_cosets_levelOne :
   (Nat.card_congr (Equiv.ofBijective _ (cosetsMap_bijective Γ))).symm
 
 lemma card_fiber_I : Nat.card {y : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-    compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) y = .ofQuotient (Quotient.mk'' I)} =
-      orbitCount (toPerm S : Perm (Cosets Γ)) := by
+    compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R y =
+      .ofQuotient (Quotient.mk'' I)} = orbitCount (toPerm S : Perm (Cosets Γ)) := by
   rw [card_fiber_compactifiedQuotientMap_eq_card_stabilizerOrbitRelQuotient,
     stabilizer_levelOne_I, card_orbitRel_zpowers, orbitCount_toPerm_cosets]
 
 lemma card_fiber_ρ : Nat.card {y : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-    compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) y = .ofQuotient (Quotient.mk'' ρ)} =
-      orbitCount (toPerm (S * T) : Perm (Cosets Γ)) := by
+    compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R y =
+      .ofQuotient (Quotient.mk'' ρ)} = orbitCount (toPerm (S * T) : Perm (Cosets Γ)) := by
   rw [card_fiber_compactifiedQuotientMap_eq_card_stabilizerOrbitRelQuotient,
     stabilizer_levelOne_ρ, card_orbitRel_zpowers, orbitCount_toPerm_cosets]
 
 lemma card_fiber_of_stabilizer_eq_bot {z : ℍ} (hz : stabilizer psl2zToPSL2R.range z = ⊥) :
     Nat.card {y : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-      compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) y = .ofQuotient (Quotient.mk'' z)} =
-        Nat.card (Cosets Γ) := by
+      compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R y =
+        .ofQuotient (Quotient.mk'' z)} = Nat.card (Cosets Γ) := by
   rw [card_fiber_compactifiedQuotientMap_eq_card_stabilizerOrbitRelQuotient, hz,
     Nat.card_congr MulAction.orbitRelQuotientBotEquiv, card_cosets_levelOne]
 
 variable [Γ.FiniteIndex]
 
-lemma isFiniteRelIndex_map : (Γ.map sl2zToPSL2R).IsFiniteRelIndex psl2zToPSL2R.range :=
-  ⟨(relIndex_map_sl2zToPSL2R Γ).trans_ne Nat.card_pos.ne'⟩
-
 lemma card_fiber_cusp : Nat.card {y : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-    compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) y = .ofCusp cuspOrbitInfty} =
+    compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R y = .ofCusp cuspOrbitInfty} =
       orbitCount (toPerm T : Perm (Cosets Γ)) := by
-  have : (Γ.map sl2zToPSL2R).IsFiniteRelIndex psl2zToPSL2R.range := isFiniteRelIndex_map Γ
-  rw [← Nat.card_congr (cuspOrbitFiberEquivCompactifiedFiber (map_sl2zToPSL2R_le_range Γ) _),
-    Nat.card_congr (cuspOrbitFiberEquivBoundaryOrbitFiber (map_sl2zToPSL2R_le_range Γ) _),
-    orbitCount_toPerm_cosets, ← card_orbitRel_zpowers, ← stabilizer_levelOne_infty]
-  exact (Nat.card_congr (stabilizerOrbitRelQuotientEquivOrbitRelMapFiber
-    (map_sl2zToPSL2R_le_range Γ) (∞ : OnePoint ℝ))).symm
+  have hle : Γ.map sl2zToPSL2R ≤ psl2zToPSL2R.range := Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R
+  rw [← Nat.card_congr (cuspOrbitFiberEquivCompactifiedFiber hle _),
+    Nat.card_congr (cuspOrbitFiberEquivBoundaryOrbitFiber hle _), orbitCount_toPerm_cosets,
+    ← card_orbitRel_zpowers, ← stabilizer_levelOne_infty]
+  exact (Nat.card_congr (stabilizerOrbitRelQuotientEquivOrbitRelMapFiber hle (∞ : OnePoint ℝ))).symm
 
 /-- The finite holomorphic map `X(Γ) → X(1)` of compact Riemann surfaces. -/
 noncomputable def levelOneMap : FiniteHolomorphicMap (Γ.map sl2zToPSL2R).CompactifiedQuotient
     psl2zToPSL2R.range.CompactifiedQuotient :=
-  haveI : (Γ.map sl2zToPSL2R).IsFiniteRelIndex psl2zToPSL2R.range := isFiniteRelIndex_map Γ
-  compactifiedQuotientFiniteHolomorphicMap (map_sl2zToPSL2R_le_range Γ)
+  compactifiedQuotientFiniteHolomorphicMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R
 
 lemma card_fiber_levelOneMap (y : psl2zToPSL2R.range.CompactifiedQuotient) :
     ((levelOneMap Γ).finite_fiber y).toFinset.card =
       Nat.card {x : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-        compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) x = y} :=
+        compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R x = y} :=
   (Set.ncard_eq_toFinset_card _ _).symm.trans (Nat.card_coe_set_eq _).symm
 
 lemma sum_localMultiplicity_levelOneMap (y : psl2zToPSL2R.range.CompactifiedQuotient) :
     Nat.card {x : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-      compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) x = y} +
+      compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R x = y} +
       ∑ x ∈ ((levelOneMap Γ).finite_fiber y).toFinset, (localMultiplicity (levelOneMap Γ) x - 1) =
         Nat.card (Cosets Γ) := by
   rw [← card_fiber_levelOneMap, card_fiber_add_sum_localMultiplicity_sub_one]
@@ -275,7 +270,7 @@ lemma ramificationDegree_levelOneMap : ramificationDegree (levelOneMap Γ) +
         have hb : stabilizer psl2zToPSL2R.range z = ⊥ :=
           (stabilizer_psl2zToPSL2RRange_eq_bot_iff z).mpr ⟨hzI, hzρ⟩
         have h₁ : Nat.card {x : (Γ.map sl2zToPSL2R).CompactifiedQuotient //
-              compactifiedQuotientMap (map_sl2zToPSL2R_le_range Γ) x =
+              compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R x =
                 .ofQuotient (Quotient.mk'' z)} +
             ∑ x ∈ ((levelOneMap Γ).finite_fiber (.ofQuotient (Quotient.mk'' z))).toFinset,
               (localMultiplicity (levelOneMap Γ) x - 1) = Nat.card (Cosets Γ) :=

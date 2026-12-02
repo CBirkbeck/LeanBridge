@@ -36,7 +36,7 @@ which is the number of distinct Swan slopes, as `s_j = s_k` exactly when `r_j = 
   `L / K`.
 -/
 
-open Set TauCeti ValuativeRel
+open LeanBridge Set TauCeti ValuativeRel
 
 attribute [local instance] finiteIntermediateFieldValuativeRel finiteIntermediateFieldTopology
   finiteIntermediateField_isNonarchimedeanLocalField finiteIntermediateField_valuativeExtension

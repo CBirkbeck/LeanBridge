@@ -101,7 +101,7 @@ lemma exists_norm_etaMaassForm_le (hk : 0 ≤ k) : ∃ C, ∀ z : ℍ, ‖etaMaa
   exact Real.rpow_le_rpow (by positivity) h (by positivity)
 
 lemma map_gamma0_one : (Gamma0 1).map (mapGL ℝ) = 𝒮ℒ := by
-  rw [Gamma0_one_eq_top, MonoidHom.range_eq_map]
+  rw [Gamma0_one_top, MonoidHom.range_eq_map]
 
 variable {k} in
 /-- **`y^(k/2) η(z)^{2k}` is a Maass form of weight `k ≥ 0` with the eta multiplier** (LMFDB

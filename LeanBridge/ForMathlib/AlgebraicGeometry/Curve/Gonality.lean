@@ -19,7 +19,7 @@ inequality between the geometric gonality and the `k`-gonality are in
 
 ## Main definitions
 
-* `TauCeti.gonality` (LMFDB `ag.gonality`): the gonality of a field extension `F / k`.
+* `LeanBridge.gonality` (LMFDB `ag.gonality`): the gonality of a field extension `F / k`.
 * `AlgebraicGeometry.Scheme.gonality` (LMFDB `ag.gonality`): the `k`-gonality of a curve.
 * `AlgebraicGeometry.Scheme.geometricGonality` (LMFDB `ag.gonality_geom`): the geometric gonality
   of a curve.
@@ -37,10 +37,11 @@ inequality between the geometric gonality and the `k`-gonality are in
 
 open scoped IntermediateField
 
-namespace TauCeti
+variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-variable (k F : Type*) [Field k] [Field F] [Algebra k F]
+namespace LeanBridge
 
+variable (k F) in
 /-- The **gonality** (LMFDB `ag.gonality`) of a field extension `F / k`, such as the function field
 `k(X)` of an integral curve `X` over `k`: the minimum of the degrees `[F : k(t)]` over the elements
 `t ∈ F` transcendental over `k` with `F / k(t)` finite. For an algebraic function field of one
@@ -49,11 +50,15 @@ gonality is `0` by convention. -/
 noncomputable def gonality : ℕ :=
   sInf {n | ∃ t : F, Transcendental k t ∧ FiniteDimensional k⟮t⟯ F ∧ Module.finrank k⟮t⟯ F = n}
 
-variable {k F}
-
 lemma gonality_le {t : F} (ht : Transcendental k t) (hF : FiniteDimensional k⟮t⟯ F) :
     gonality k F ≤ Module.finrank k⟮t⟯ F :=
   Nat.sInf_le ⟨t, ht, hF, rfl⟩
+
+end LeanBridge
+
+namespace TauCeti
+
+open LeanBridge
 
 /-- **The gonality of an algebraic function field is attained** by some transcendental `t`. -/
 lemma IsFunctionField.exists_finrank_eq_gonality (hF : IsFunctionField k F) : ∃ t : F,
@@ -87,7 +92,7 @@ algebraic curve it is the `K`-gonality (LMFDB `ag.gonality`), the minimal degree
 `K`-morphism `X → ℙ¹_K` (`AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme`);
 not in general. -/
 noncomputable def gonality [IsIntegral X] : ℕ :=
-  TauCeti.gonality K X.functionField
+  LeanBridge.gonality K X.functionField
 
 /-- The **function-field geometric gonality** of a variety `X` over `K`, such as a geometrically
 integral curve: the function-field gonality of its base change `X_K̄` to the algebraic closure `K̄`

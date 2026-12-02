@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisConjugate
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 
 /-!
 # Self twists, and newforms with complex or real multiplication
@@ -83,6 +84,10 @@ complex values. It is the character of the quadratic field through which the LMF
 self twists (`cmf.self_twist`). For `D = 1` it is the trivial character. -/
 noncomputable def kroneckerChar : DirichletCharacter ℂ D.natAbs :=
   (fundamentalDiscriminantChar D hD).ringHomComp (Int.castRingHom ℂ)
+
+lemma kroneckerChar_eq_fundamentalDiscriminantCharCast :
+    hD.kroneckerChar = fundamentalDiscriminantCharCast ℂ D hD :=
+  rfl
 
 lemma kroneckerChar_apply (a : ZMod D.natAbs) :
     hD.kroneckerChar a = fundamentalDiscriminantChar D hD a :=

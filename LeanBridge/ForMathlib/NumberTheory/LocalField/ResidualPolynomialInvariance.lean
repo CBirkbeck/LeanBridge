@@ -69,7 +69,7 @@ which covers every extension of `p`-adic fields.
   J. Number Theory 131 (2011); arXiv:1109.4617, p. 6.
 -/
 
-open Finset IsDiscreteValuationRing Polynomial TauCeti ValuativeRel
+open Finset IsDiscreteValuationRing LeanBridge Polynomial TauCeti ValuativeRel
 
 namespace IsNonarchimedeanLocalField
 

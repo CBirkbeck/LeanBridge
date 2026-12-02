@@ -15,32 +15,33 @@ the basis of newforms, whose characters are those of the newforms
 A newform `f` has a character on `T_ℚ`, sending `T_p` to `a_p(f)` and the diamond operator `⟨u⟩` to
 `χ(u)`. These values determine `f`, by the Hecke recurrence: if `σ ∘ λ_f = λ_g` for an automorphism
 `σ` of `ℂ`, then `g` is the Galois conjugate `σ(f)`. That `T_ℚ` is a `ℚ`-form of `T_ℂ` is
-`TauCeti.hasRationalHeckeForm`, and that its characters cut the newspace into the spans of the
+`LeanBridge.hasRationalHeckeForm`, and that its characters cut the newspace into the spans of the
 Galois orbits is `HeckeRing.GL2.Newform.map_heckeCuspNewPiece_ker`, both in
 `Newform/GaloisStability.lean`.
 
 ## Main definitions
 
-* `TauCeti.heckeTCuspNewEndOfPrime`: the Hecke operator `T_p` on the newspace, at any prime `p`.
-* `TauCeti.heckeCuspNewRationalAlgebra`: the rational Hecke algebra `T_ℚ` of the newspace
+* `LeanBridge.heckeTCuspNewEndOfPrime`: the Hecke operator `T_p` on the newspace, at any prime `p`.
+* `LeanBridge.heckeCuspNewRationalAlgebra`: the rational Hecke algebra `T_ℚ` of the newspace
   (LMFDB `cmf.decomposition.new.gamma0chi`).
-* `TauCeti.heckeCuspNewComplexify`: the natural map `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)`.
-* `TauCeti.HasRationalHeckeForm`: the natural map `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)` is injective.
-* `TauCeti.heckeCuspNewRationalAlgebraToComplex`: the inclusion of `T_ℚ` into the complex newspace
-  Hecke algebra.
-* `TauCeti.heckeCuspNewPiece`: the piece of the newspace cut out by an ideal of `T_ℚ`
+* `LeanBridge.heckeCuspNewComplexify`: the natural map `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)`.
+* `LeanBridge.HasRationalHeckeForm`: the natural map `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)` is
+  injective.
+* `LeanBridge.heckeCuspNewRationalAlgebraToComplex`: the inclusion of `T_ℚ` into the complex
+  newspace Hecke algebra.
+* `LeanBridge.heckeCuspNewPiece`: the piece of the newspace cut out by an ideal of `T_ℚ`
   (LMFDB `cmf.decomposition.new.gamma0chi`).
 * `HeckeRing.GL2.Newform.heckeCuspNewRationalCharacter`: the character of a newform on `T_ℚ`.
 
 ## Main results
 
-* `TauCeti.range_heckeCuspNewComplexify`: the complex span of `T_ℚ` is the complex newspace Hecke
+* `LeanBridge.range_heckeCuspNewComplexify`: the complex span of `T_ℚ` is the complex newspace Hecke
   algebra.
 -/
 
 open UpperHalfPlane HeckeRing GL2 Algebra TensorProduct TauCeti
 
-namespace TauCeti
+namespace LeanBridge
 
 variable (N : ℕ) [NeZero N] (k : ℤ) {p : ℕ} (hp : p.Prime)
 
@@ -66,7 +67,7 @@ noncomputable def heckeCuspNewComplexify :
 /-- The rational Hecke algebra `T_ℚ` of the newspace `S_k(Γ₁(N))ⁿᵉʷ` **is a `ℚ`-form** of its
 complex span: the natural map `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)` is injective, i.e. elements of
 `T_ℚ` that are linearly independent over `ℚ` are linearly independent over `ℂ`. This holds in every
-weight, by `TauCeti.hasRationalHeckeForm`, in `Newform/GaloisStability.lean`. -/
+weight, by `LeanBridge.hasRationalHeckeForm`, in `Newform/GaloisStability.lean`. -/
 def HasRationalHeckeForm : Prop :=
   Function.Injective (heckeCuspNewComplexify N k)
 
@@ -150,7 +151,9 @@ noncomputable def heckeCuspNewPiece (I : Ideal (heckeCuspNewRationalAlgebra N k)
     Submodule ℂ (cuspFormsNew N k) :=
   ⨅ t ∈ I, LinearMap.ker (t : Module.End ℂ (cuspFormsNew N k))
 
-end TauCeti
+end LeanBridge
+
+open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 
