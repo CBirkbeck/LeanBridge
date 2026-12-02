@@ -6560,7 +6560,7 @@ open Verso.Genre.Manual
 
 * [`cmf.shimura_correspondence`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___shimura_correspondence_FLQQ_--statement) — Shimura correspondence. Kind: Errors in the text. Category: Error found while formalising; Error or typo.
 
-  Shimura's character is χ(m)((−1)\^λ t/m) = χ(m)(−1/m)\^λ (t/m) (Shimura 1973; Koblitz IV.3), so the knowl's version is wrong for even λ. For k = 3 the image lies only in M₂(N/2, χ²), as the knowl's last sentence implies by saying that cusp forms go to cusp forms only for k ≥ 5. Also: Found in round ZT. The Dirichlet series uses a\_\{tn\^2\}, and g = sum\_\{n \>= 1\} a\_n q\^n has no coefficient of negative index, so t must be positive, as in Shimura's theorem.
+  Shimura's character is χ(m)((−1)\^λ t/m) = χ(m)(−1/m)\^λ (t/m) (Shimura 1973; Koblitz IV.3), so the knowl's version is wrong for even λ. For k = 3 the image lies only in M₂(N/2, χ²), as the knowl's last sentence implies by saying that cusp forms go to cusp forms only for k ≥ 5. Also: Found in round ZT. The Dirichlet series uses a\_\{tn\^2\}, and g = sum\_\{n \>= 1\} a\_n q\^n has no coefficient of negative index, so t must be positive, as in Shimura's theorem. Also: Found in the sweep of 2026-12-01 and checked on 2026-12-02. For k = 1 the map cannot exist: 2 eta(24z) = sum\_\{n in Z\} chi\_12(n) q\^\{n\^2\} lies in S\_\{1/2\}(576, chi\_12) (Serre-Stark: the theta series of the even character chi\_12, which is not totally even), and the formula gives its image under Sh\_1 the q-expansion 2q + ..., which is not a modular form of weight 0. Shimura's theorem needs k \>= 3. Also a typo: "let \$N\$ a positive integer" lacks "be".
 
   Old:
 
@@ -6596,6 +6596,18 @@ open Verso.Genre.Manual
 
   ```
   Let $t$ be a positive square-free integer.
+  ```
+
+  Old:
+
+  ```
+  Let $k$ be an odd integer, and let $N$ a positive integer divisible by $4$.
+  ```
+
+  New:
+
+  ```
+  Let $k\geq3$ be an odd integer, and let $N$ be a positive integer divisible by $4$.
   ```
 
 * [`cmf.sort_order`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___sort_order_FLQQ_--statement) — Sort order. Kind: Errors in the text. Category: Error or typo.
