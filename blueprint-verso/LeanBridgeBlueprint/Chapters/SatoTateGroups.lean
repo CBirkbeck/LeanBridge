@@ -15,7 +15,7 @@ file := "Sato-Tate-groups"
 
 This section lists the LMFDB definitions in the category `st_group`. Each definition links back to its LMFDB knowl. It also lists the knowls about the LMFDB's data on this subject that have mathematical content, from the category `rcs`.
 
-:::definition "rcs.cande.st_group" (lean := "SatoTateGroup.IsRationalSubgroup, SatoTateGroup.IsRational, TauCeti.character_rationalWeylRep_fin_one, SatoTateGroup.exists_setIntegral_character_div_eq_intCast, SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup, SatoTateGroup.setOf_isRationalSubgroup_eq, SatoTateGroup.ncard_setOf_isRationalSubgroup, SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one")
+:::definition "rcs.cande.st_group" (lean := "SatoTateGroup.IsRationalSubgroup, SatoTateGroup.IsRational, LeanBridge.character_rationalWeylRep_fin_one, SatoTateGroup.exists_setIntegral_character_div_eq_intCast, SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup, SatoTateGroup.setOf_isRationalSubgroup_eq, SatoTateGroup.ncard_setOf_isRationalSubgroup, SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one")
 *Completeness of Sato-Tate Group Data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.cande.st_group))
 
 The database currently contains all {bpref "st_group.rational"}[rational] {bpref "st_group.definition"}[Sato-Tate groups] of {bpref "st_group.weight"}[weight] 1 and {bpref "st_group.degree"}[degree] up to 6, as well as the two rational Sato-Tate groups of weight 0 and degree 1. Pages for irrational Sato-Tate groups of weight 0 and degree 1 are available for component groups of order up to $`10^{20}`, but only those order up to $`10^{4}` are shown in search results.

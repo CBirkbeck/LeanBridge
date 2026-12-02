@@ -713,7 +713,6 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionIndefinite
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrderDiscriminant
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamification
-import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamifiedNorm
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.Standard
 import LeanBridge.ForMathlib.RepresentationTheory.BrauerInductionLinear
 import LeanBridge.ForMathlib.RepresentationTheory.CharacterCenter

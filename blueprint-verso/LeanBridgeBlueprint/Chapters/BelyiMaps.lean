@@ -148,7 +148,7 @@ Depends on: {uses "belyi.group"}[]
 The *ramification type* of a Belyi map $`\phi \colon X \to \mathbb{P}^1` is the triple of partitions $`\lambda_0,\lambda_1,\lambda_{\infty}` giving the ramification orders of the preimages of $`0,1,\infty`, respectively.
 :::
 
-:::definition "rcs.rigor.belyi" (lean := "TauCeti.genus, TauCeti.Place.ramificationIdx, TauCeti.Divisor.tameDifferent, TauCeti.hurwitz_genus_formula_ratFunc, TauCeti.two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one, TauCeti.ramificationIdx_eq_one_of_two_mul_genus_sub_two_eq, TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable")
+:::definition "rcs.rigor.belyi" (lean := "TauCeti.genus, TauCeti.Place.ramificationIdx, TauCeti.Divisor.tameDifferent, TauCeti.hurwitz_genus_formula_ratFunc, LeanBridge.two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one, LeanBridge.ramificationIdx_eq_one_of_two_mul_genus_sub_two_eq, TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable")
 *Reliability of Belyi map data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.rigor.belyi))
 
 To ensure that the map $`X \to \mathbb{P}^1` provided is indeed a {bpref "belyi.galmap"}[Belyi map], we first verify by taking (exact) preimages that the ramification above $`\{0,1,\infty\} \subseteq \mathbb{P}^1` is correct (in particular, it has the correct {bpref "belyi.degree"}[degree]).  We then also verify that $`X` has the correct {bpref "belyi.genus"}[genus]; it follows by the Riemann-Hurwitz theorem that there can be no other ramification, so the map is indeed a Belyi map.

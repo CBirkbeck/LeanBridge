@@ -1506,7 +1506,7 @@ Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](http
 Depends on: {uses "gg.label"}[] {uses "group.small_group_label"}[] {uses "lf.wild_inertia_group"}[] {uses "nf.galois_group.name"}[]
 :::
 
-:::definition "lf.wild_segments" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount, polygonEdges, polygonEdgesWithSlope, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOf_mem_visibleSwanSlopes, IsNonarchimedeanLocalField.ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly, TauCeti.mem_polygonEdges_polygonGraph_iff")
+:::definition "lf.wild_segments" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount, polygonEdges, polygonEdgesWithSlope, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOf_mem_visibleSwanSlopes, IsNonarchimedeanLocalField.ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly, LeanBridge.mem_polygonEdges_polygonGraph_iff")
 *Number of wild segments of a family.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.wild_segments))
 
 Let $`I/K` be a {bpref "lf.family_polynomial"}[family]

@@ -565,7 +565,7 @@ Tau Ceti Review: [`orderOf`](https://taucetiproject.org/review/#/d/orderOf), [`a
 Depends on: {uses "alg.binary_operation.identity"}[] {uses "group"}[] {uses "group.cyclic"}[] {uses "group.subgroup"}[]
 :::
 
-:::definition "group.elementary" (lean := "TauCeti.IsElementary, TauCeti.IsPElementary, FDRep.character_mem_closure_indClassFun_linear_isElementary, FDRep.character_mem_closure_indClassFun_linear_isPElementary, Subgroup.indClassFun, TauCeti.isPElementary_iff_exists_mulEquiv_prod")
+:::definition "group.elementary" (lean := "TauCeti.IsElementary, TauCeti.IsPElementary, FDRep.character_mem_closure_indClassFun_linear_isElementary, FDRep.character_mem_closure_indClassFun_linear_isPElementary, Subgroup.indClassFun, LeanBridge.isPElementary_iff_exists_mulEquiv_prod")
 *Elementary group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.elementary))
 
 A finite {bpref "group"}[group] is $`p`-*elementary* if it is the {bpref "group.direct_product"}[direct product] of a {bpref "group.cyclic"}[cyclic] group of order relatively prime to $`p` and a {bpref "group.pgroup"}[$`p`-group].  Brauer's induction theorem states that any {bpref "group.representation.character"}[character] of a finite group $`G` is an integer linear combination of inductions of linear characters from elementary subgroups of $`G` (for different primes $`p` dividing the order of $`G`).
@@ -2110,7 +2110,7 @@ Tau Ceti Review: [`Matrix.SpecialLinearGroup`](https://taucetiproject.org/review
 Depends on: {uses "group.order"}[] {uses "group.quotient"}[] {uses "group.simple"}[] {uses "ring.field"}[]
 :::
 
-:::definition "group.spinor_norm" (lean := "CliffordAlgebra.spinorNorm, TauCeti.QuadraticMap.specialOrthogonalGroup, TauCeti.QuadraticMap.orthogonalGroup, TauCeti.QuadraticMap.reflection_apply_eq_sub_div, TauCeti.QuadraticMap.reflection_mem_orthogonalGroup, TauCeti.QuadraticMap.exists_prod_ofFn_reflectionOrthogonal_eq, CliffordAlgebra.spinorNorm_eq_squareClassHom_prod, TauCeti.subsingleton_squareClassGroup_of_ringChar_eq_two")
+:::definition "group.spinor_norm" (lean := "CliffordAlgebra.spinorNorm, TauCeti.QuadraticMap.specialOrthogonalGroup, TauCeti.QuadraticMap.orthogonalGroup, TauCeti.QuadraticMap.reflection_apply_eq_sub_div, TauCeti.QuadraticMap.reflection_mem_orthogonalGroup, LeanBridge.QuadraticMap.exists_prod_ofFn_reflectionOrthogonal_eq, CliffordAlgebra.spinorNorm_eq_squareClassHom_prod, LeanBridge.subsingleton_squareClassGroup_of_ringChar_eq_two")
 *Spinor norm.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.spinor_norm))
 
 The {bpref "group.orthogonal"}[orthogonal group] $`\GO(n,q)` is the subgroup of $`\GL(n,q)` fixing a particular quadratic form $`Q`, and has the subgroup $`\SO(n,q)` of all matrices with determinant $`1`. One can associate to $`Q` a {bpref "alg.symmetric_bilinear_form"}[symmetric bilinear form] $`f \colon V^2 \to \F_q` (for $`V = \F_q^n`) by writing $`f(x,y) = Q(x+y) -Q(x) - Q(y)`. Then the reflection in a vector $`v \in V` such that $`Q(v) \neq 0` is the element of $`\SO(n,q)` that acts on $`V` by
