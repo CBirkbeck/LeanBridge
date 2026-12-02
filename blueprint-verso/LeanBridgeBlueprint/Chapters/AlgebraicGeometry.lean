@@ -303,10 +303,12 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucet
 Depends on: {uses "ag.endomorphism_ring"}[]
 :::
 
-:::definition "ag.geom_simple"
+:::definition "ag.geom_simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, AlgebraicClosure, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one, TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange")
 *Geometrically simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.geom_simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] over a field $`k` is *geometrically (or absolutely) simple* if it is {bpref "ag.simple"}[simple] when viewed as a variety over $`\bar k`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`AlgebraicClosure`](https://taucetiproject.org/review/#/d/AlgebraicClosure).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.simple"}[]
 :::
@@ -621,10 +623,12 @@ One definition starts with connected complex manifolds such that for every point
 Then, *(connected) Shimura varieties* are quotients of Hermitian symmetric domains by torsion-free subgroups of the group of automorphisms of the domain.
 :::
 
-:::definition "ag.simple"
+:::definition "ag.simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one")
 *Simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero and not isogenous to a product of abelian varieties of lower dimension.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::

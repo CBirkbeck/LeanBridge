@@ -28,7 +28,9 @@ import LeanBridge.ForMathlib.Algebra.Quaternion.OfFinrankEqFour
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.Ordinary
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.PRank
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalProjectiveLine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalQuotient
@@ -56,6 +58,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BaseChangeCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat
@@ -1083,6 +1086,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass
 import TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular
 import TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro

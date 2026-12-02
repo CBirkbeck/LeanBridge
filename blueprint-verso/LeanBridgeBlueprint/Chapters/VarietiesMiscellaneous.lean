@@ -94,10 +94,12 @@ $$`\rho_{A}: \Gal(\overline{K}/K) \to \GSp_{2g}(\hat{\Z}).`
 Depends on: {uses "av.tate_module"}[] {uses "group.galois.absolute"}[]
 :::
 
-:::definition "av.geometrically_simple"
+:::definition "av.geometrically_simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, AlgebraicClosure, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one, TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange")
 *Geometrically simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.geometrically_simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *geometrically simple* if its {bpref "ag.base_change"}[base change] to an algebraic closure of the ground field is {bpref "av.simple"}[simple].
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`AlgebraicClosure`](https://taucetiproject.org/review/#/d/AlgebraicClosure).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "av.simple"}[]
 :::
@@ -202,10 +204,12 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetipro
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "av.simple"
+:::definition "av.simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one")
 *Simple abelian variety.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero and not {bpref "av.decomposition"}[isogenous] to a product of abelian varieties of lower dimension.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::

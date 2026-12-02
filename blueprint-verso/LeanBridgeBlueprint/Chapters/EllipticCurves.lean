@@ -1799,10 +1799,12 @@ Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.scheme"}[] {use
 The Rouse label associated with an elliptic curve is the label given to the modular curve parametrizing all elliptic curves whose 2-adic image is contained in some specific subgroup of $`\GL(2,\Z_2)`.
 :::
 
-:::definition "ec.scheme"
+:::definition "ec.scheme" (lean := "AlgebraicGeometry.IsEllipticScheme, AlgebraicGeometry.IsWeierstrassEllipticCurve, TauCeti.AlgebraicGeometry.EllipticCurveGeom, TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme, AlgebraicGeometry.isEllipticScheme_iff_isWeierstrassEllipticCurve, AlgebraicGeometry.IsEllipticScheme.of_iso, AlgebraicGeometry.IsEllipticScheme.of_isPullback, WeierstrassCurve.isEllipticScheme_projModelOver")
 *Elliptic scheme.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.scheme))
 
 An *elliptic scheme* over a scheme $`S` is a smooth proper morphism $`E \to S` whose fibers are elliptic curves.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
 :::
 
 :::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal")

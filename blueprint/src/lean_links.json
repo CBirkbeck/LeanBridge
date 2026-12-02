@@ -102,6 +102,15 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.End.BaseChange",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
+  "ag.geom_simple": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "AlgebraicClosure": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+  },
   "ag.holomorphic_euler_char": {
     "AlgebraicGeometry.Scheme.Modules.eulerCharBelow": "TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic"
   },
@@ -149,6 +158,16 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.HasNontrivialRealMultiplication": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication",
     "TauCeti.AlgebraicGeometry.AbelianVariety.hasRealMultiplication_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication",
     "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication"
+  },
+  "ag.simple": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "ag.singular_point": {
     "AlgebraicGeometry.Scheme.IsNonsingularAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
@@ -416,6 +435,15 @@
     "FractionalIdeal.weaklyEquivalent_iff_tensorProduct": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquivalence",
     "LocalizedModule": "Mathlib.Algebra.Module.LocalizedModule.Basic"
   },
+  "av.geometrically_simple": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "AlgebraicClosure": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+  },
   "av.is_product": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product"
   },
@@ -425,6 +453,16 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.toSemiabelianVariety": "LeanBridge.ForMathlib.AlgebraicGeometry.SemiabelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.isTorusGroupScheme_of_isZero": "LeanBridge.ForMathlib.AlgebraicGeometry.SemiabelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
+  },
+  "av.simple": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "av.twist": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
@@ -1704,6 +1742,16 @@
     "WeierstrassCurve.Affine.normalizedRegulator_eq_canonicalHeight_div": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator",
     "WeierstrassCurve.Affine.regulator_eq_pow_mul_normalizedRegulator": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator",
     "WeierstrassCurve.Affine.Point.canonicalHeight_mapAlong_div_finrank": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.CanonicalHeightBaseChange"
+  },
+  "ec.scheme": {
+    "AlgebraicGeometry.IsEllipticScheme": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "AlgebraicGeometry.IsWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "TauCeti.AlgebraicGeometry.EllipticCurveGeom": "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic",
+    "TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "AlgebraicGeometry.isEllipticScheme_iff_isWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "AlgebraicGeometry.IsEllipticScheme.of_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "AlgebraicGeometry.IsEllipticScheme.of_isPullback": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "WeierstrassCurve.isEllipticScheme_projModelOver": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme"
   },
   "ec.semi_global_minimal_model": {
     "WeierstrassCurve.IsSharpSemiGlobalMinimalAt": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.ObstructionExponent",
