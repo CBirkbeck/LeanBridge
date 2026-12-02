@@ -224,6 +224,16 @@
     "Representation.isArtin_iff_continuous": "LeanBridge.ForMathlib.NumberTheory.Artin.Basic",
     "Representation.IsArtin.artinField_le_iff": "LeanBridge.ForMathlib.NumberTheory.Artin.Basic"
   },
+  "artin.conductor": {
+    "Representation.artinConductor": "LeanBridge.ForMathlib.NumberTheory.Artin.Conductor",
+    "Representation.artinConductorExponent": "LeanBridge.ForMathlib.NumberTheory.Artin.Conductor",
+    "Representation.artinConductorExponent_eq_localArtinConductorExponent": "LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality",
+    "Representation.natCast_floor_artinConductorExponent": "LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality",
+    "Representation.artinConductor_eq_natCast": "LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality",
+    "Representation.IsArtin.artinConductor_eq_artinConductor_galoisFactor": "LeanBridge.ForMathlib.NumberTheory.Artin.ConductorInflation",
+    "IsDedekindDomain.HeightOneSpectrum.isPGroup_ramificationGroup_one": "LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality",
+    "Representation.artinConductorExponent_pos": "LeanBridge.ForMathlib.NumberTheory.Artin.Conductor"
+  },
   "artin.determinant": {
     "LinearMap.det": "Mathlib.LinearAlgebra.Determinant",
     "Representation.IsArtin": "LeanBridge.ForMathlib.NumberTheory.Artin.Basic"
@@ -1803,6 +1813,26 @@
     "HyperellipticEquation.simplifiedPolynomial": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.w": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
     "HyperellipticEquation.w_sq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField"
+  },
+  "gg.arithmetically_equiv_input": {
+    "NumberField.arithmeticallyEquivalentFieldCount": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "MulAction.arithmeticallyEquivalentCount": "LeanBridge.ForMathlib.GroupTheory.ArithmeticallyEquivalent",
+    "NumberField.arithmeticallyEquivalentFieldCount_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "NumberField.arithmeticallyEquivalentFieldCount_eq_of_mulEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "MulAction.arithmeticallyEquivalentCount_eq": "LeanBridge.ForMathlib.GroupTheory.ArithmeticallyEquivalent",
+    "MulAction.arithmeticallyEquivalentCount_congr": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "NumberField.finite_arithmeticallyEquivalentFields": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "NumberField.dedekindZeta_eq_iff_exists_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis"
+  },
+  "gg.arithmetically_equivalent": {
+    "NumberField.arithmeticallyEquivalentFieldCount": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "MulAction.arithmeticallyEquivalentCount": "LeanBridge.ForMathlib.GroupTheory.ArithmeticallyEquivalent",
+    "Subgroup.IsGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass",
+    "NumberField.dedekindZeta_eq_iff_exists_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis",
+    "NumberField.bijOn_fixedFieldClass": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "NumberField.arithmeticallyEquivalentFieldCount_eq_of_mulEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
+    "NumberField.EighthRootThree.smul_embeddingEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic",
+    "NumberField.arithmeticallyEquivalentFields_qEighthRootThree": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic"
   },
   "gg.concentrated": {
     "Subgroup.IsConcentrated": "LeanBridge.ForMathlib.GroupTheory.Perm.MalleConstants",
@@ -3426,6 +3456,16 @@
     "TauCeti.IntegralLattice.discriminant": "TauCeti.LinearAlgebra.IntegralLattice.Gram",
     "TauCeti.IntegralLattice.minimum": "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum"
   },
+  "lattice.hyperbolic_plane": {
+    "TauCeti.IntegralLattice.hyperbolicPlane": "TauCeti.LinearAlgebra.IntegralLattice.Examples",
+    "QuadraticForm.gramHyperbolicPlane": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane",
+    "QuadraticForm.exists_equivalent_prod_pi_gramHyperbolicPlane": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane",
+    "TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_e8PowLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane",
+    "TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_neg_e8PowLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane",
+    "LeanBridge.nonempty_isometry_of_isEven_of_isUnimodular_of_isIndefinite": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane",
+    "LeanBridge.signedUnitLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IndefiniteUnimodular",
+    "LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane"
+  },
   "lattice.isometry": {
     "TauCeti.IntegralLattice.Isometry": "TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic",
     "QuadraticMap.IsometryEquiv": "Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv",
@@ -3767,6 +3807,16 @@
     "IsNonarchimedeanLocalField.sum_one_div_sub_one_div_add_one_div": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisMeanSlope",
     "IsNonarchimedeanLocalField.one_div_sub_one_div_eq_tameDegree": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisMeanSlope",
     "IsNonarchimedeanLocalField.wildArtinSlopesOfIsGalois": "LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes"
+  },
+  "lf.galois_splitting_model": {
+    "Polynomial.IsGaloisSplittingModel": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel",
+    "Polynomial.Gal.restrictMap": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel",
+    "Polynomial.Gal.nonempty_mulEquiv_iff_bijective_restrictMap": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel",
+    "Polynomial.IsGaloisSplittingModel.finrank_eq": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel",
+    "Polynomial.isGaloisSplittingModel_cyclotomic_three": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModelWang",
+    "Polynomial.not_isGaloisSplittingModel_unramifiedExtension": "LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModelWang",
+    "TauCeti.unramifiedExtension": "TauCeti.NumberTheory.LocalField.Unramified.Existence",
+    "TauCeti.finrank_unramifiedExtension": "TauCeti.NumberTheory.LocalField.Unramified.Existence"
   },
   "lf.heights": {
     "IsNonarchimedeanLocalField.extensionHeight": "LeanBridge.ForMathlib.NumberTheory.LocalField.SlopePolygonMeans",
@@ -4550,6 +4600,16 @@
     "HyperbolicThreeSpace.IsPicardMaassForm.eigenvalue_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardSpectral",
     "HyperbolicThreeSpace.HasPicardSpectralParameter.eq_or_eq_neg": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardSpectral",
     "HyperbolicThreeSpace.IsPicardMaassForm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicard"
+  },
+  "mf.maass.picard.fourierexpansion": {
+    "HyperbolicThreeSpace.HasPicardFourierExpansion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardSpectral",
+    "Complex.besselK": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselK",
+    "HyperbolicThreeSpace.IsPicardMaassCuspForm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardCuspForm",
+    "HyperbolicThreeSpace.IsPicardMaassCuspForm.hasPicardFourierExpansion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardCuspForm",
+    "HyperbolicThreeSpace.picardHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardHecke",
+    "HyperbolicThreeSpace.isPicardMaassCuspForm_picardHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardHeckeCuspForm",
+    "HyperbolicThreeSpace.hasPicardFourierExpansion_picardHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardHecke",
+    "HyperbolicThreeSpace.IsPicardHeckeEigenform.picardMaassCoeff_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardHecke"
   },
   "mf.maass.picard.laplacian": {
     "HyperbolicThreeSpace.laplacian": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.UpperHalfSpace"

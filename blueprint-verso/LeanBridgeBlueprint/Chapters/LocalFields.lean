@@ -605,7 +605,7 @@ The Galois mean slope can be computed as a weighted average of the {bpref "lf.sl
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.slopes"}[] {uses "lf.tame_degree"}[] {uses "nf.is_galois"}[]
 :::
 
-:::definition "lf.galois_splitting_model"
+:::definition "lf.galois_splitting_model" (lean := "Polynomial.IsGaloisSplittingModel, Polynomial.Gal.restrictMap, Polynomial.Gal.nonempty_mulEquiv_iff_bijective_restrictMap, Polynomial.IsGaloisSplittingModel.finrank_eq, Polynomial.isGaloisSplittingModel_cyclotomic_three, Polynomial.not_isGaloisSplittingModel_unramifiedExtension, TauCeti.unramifiedExtension, TauCeti.finrank_unramifiedExtension")
 *Galois splitting model of a local field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.galois_splitting_model))
 
 Let $`K` be a finite extension of $`\Q_p`.
@@ -614,6 +614,8 @@ A *Galois splitting model* of $`K` is an irreducible polynomial $`f\in\Q[x]` suc
 Most, but not all, local number fields have Galois splitting models.
 
 With a Galois splitting model, the computation of various invariants related to $`K`, such as the Galois invariants, can be carried out more easily using $`f`.
+
+Tau Ceti Review: [`TauCeti.unramifiedExtension`](https://taucetiproject.org/review/#/d/TauCeti.unramifiedExtension).
 :::
 
 :::definition "lf.heights" (lean := "IsNonarchimedeanLocalField.extensionHeight, IsNonarchimedeanLocalField.ramificationTower, IsNonarchimedeanLocalField.heightSet, IsNonarchimedeanLocalField.extensionHeight_eq_zero_iff, IsNonarchimedeanLocalField.extensionHeight_pos_iff, IsNonarchimedeanLocalField.extensionHeight_eq_mul_extensionMean, IsNonarchimedeanLocalField.map_inseparabilityIndex_zero, IsNonarchimedeanLocalField.mem_polygonEdges_ramificationPolygonOf_iff_exists_ramSubextension")

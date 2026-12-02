@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-615 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+617 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 36)
 
@@ -3312,6 +3312,22 @@ open Verso.Genre.Manual
   Congruence subgroups of Sp(2g,Z) are the groups Siegel modular forms are defined on and fix their level (cited by mf.siegel and mf.siegel.level).
 
 # Groups › Galois groups
+
+* [`gg.arithmetically_equiv_input`](https://cbirkbeck.github.io/LeanBridge/Groups/Galois-groups/#--informal-preview-_FLQQ_gg___arithmetically_equiv_input_FLQQ_--statement) — Input for arithmetically equivalent fields. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round AW (AW2\_perlis, review). A pure typo (grammar): the comma before "has" should be "and".
+
+  Old:
+
+  ```
+  $G$, has $k$
+  ```
+
+  New:
+
+  ```
+  $G$ and has $k$
+  ```
 
 * [`gg.concentrated`](https://cbirkbeck.github.io/LeanBridge/Groups/Galois-groups/#--informal-preview-_FLQQ_gg___concentrated_FLQQ_--statement) — Concentrated group. Kind: Errors in the text. Category: Error or typo.
 
@@ -6831,7 +6847,7 @@ open Verso.Genre.Manual
   Given an ideal $\mathfrak{a}$ representing a class of the strict class group, the $q$-expansion of $f$ at the corresponding component is the expansion of $f_{\mathfrak{a}}$ at the cusp at infinity.
   ```
 
-# Modular forms › Maass (1–15 of 17)
+# Modular forms › Maass (1–15 of 18)
 
 * [`mf.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass_FLQQ_--statement) — Maass forms on GL(n). Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -7125,6 +7141,34 @@ open Verso.Genre.Manual
   the eigenvalue is connected to the true eigenvalue via $\lambda=r^2+1$, where $r$ is taken with $\mathrm{Re}(r)\geq 0$, and $\mathrm{Im}(r)\geq 0$ if $\mathrm{Re}(r)=0$.
   ```
 
+* [`mf.maass.picard.fourierexpansion`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___picard___fourierexpansion_FLQQ_--statement) — Fourier expansion of a Maass form on PSL(2,Z\[i\]). Kind: Errors in the text. Category: Error or typo.
+
+  Found in round S3 (noted in its review, never recorded in the edits list) and confirmed in round AV (AV1\_picard). A pure typo, "forrm"; and the sum must leave out n = 0, since K\_\{ir\}(0) diverges: a Maass cusp form has no constant term, and a form that is not a cusp form has the constant term c\_1 y\^\{1+ir\} + c\_2 y\^\{1-ir\} instead (the same fix as recorded for mf.maass.mwf.fourierexpansion). Round AV proved the corrected expansion for every Maass cusp form on PSL(2, Z\[i\]).
+
+  Old:
+
+  ```
+  a Maass forrm on
+  ```
+
+  New:
+
+  ```
+  a Maass form on
+  ```
+
+  Old:
+
+  ```
+  \sum_{n\in\Z[i]}a(n)yK_{ir}(2\pi|n|y)
+  ```
+
+  New:
+
+  ```
+  \sum_{n\in\Z[i]\smallsetminus\{0\}}a(n)yK_{ir}(2\pi|n|y)
+  ```
+
 * [`mf.maass.spectral_index`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___spectral_index_FLQQ_--statement) — Spectral index of a Maass form. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
   The same swap as in 'mf.maass.exceptional\_eigenvalue': with λ = 1/4 + R², standard eigenvalues (λ \> 1/4) have R real and exceptional ones (λ \< 1/4) have R purely imaginary. Also: The knowl does not say which eigenvalues it orders. In weight k, y\^\{k/2\} f for a holomorphic cusp form f has eigenvalue (k/2)(1 - k/2), negative for k \> 2, and y\^\{1/4\} eta has weight 1/2 and the exceptional eigenvalue 3/16, so 'nonnegative' and 'Exceptional eigenvalues are conjectured to not exist' are about weight 0. The constant 1 of level 1 has eigenvalue 0, which is neither 1/4, nor standard, nor exceptional, so it has no index, and the database starts at 1.1 with R = 9.53...; the database is of 'cuspidal Maass newforms' (rcs.cande.maass\_rigor). The order is per level and character (mf.maass.label; level 2 starts at 2.1 with R = 5.41... and leaves out the oldform 9.53...). Positivity and discreteness of this set are proved in LeanBridge.
@@ -7165,6 +7209,8 @@ open Verso.Genre.Manual
   $R$) of the cuspidal {{ KNOWL("mf.maass.mwf", "Maass newforms") }} of {{ KNOWL("mf.maass.mwf.weight", "weight") }} $0$ with a given {{ KNOWL("mf.maass.mwf.level", "level") }} and {{ KNOWL("mf.maass.mwf.character", "character") }} are discrete, real, and positive. We order them,
   ```
 
+# Modular forms › Maass (16–18 of 18)
+
 * [`portrait.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_portrait___maass_FLQQ_--statement) — Pictures for Maass forms. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   Loose wording: f(μ(z)) does not tend to 0 as z tends to the top point of the disc, since f is invariant under z ↦ z + 1 and takes each of its values arbitrarily close to that point; it tends to 0 on small discs tangent to the boundary there. Both facts are proved in LeanBridge (round AI).
@@ -7180,8 +7226,6 @@ open Verso.Genre.Manual
   ```
   these Maass forms all tend to $0$ as $\mathrm{Im}\,\mu(z) \to \infty$, that is, on small discs tangent to the boundary at the top of the disk
   ```
-
-# Modular forms › Maass (16–17 of 17)
 
 * [`rcs.cande.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___cande___maass_rigor_FLQQ_--statement) — Completeness and extent of rigorous Maass form data. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 

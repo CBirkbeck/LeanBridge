@@ -22,7 +22,7 @@ finite-dimensional $`\C`-vector space $`V`.  Here continuity means that $`\rho` 
 Depends on: {uses "group.galois.absolute"}[] {uses "nf.galois_group"}[]
 :::
 
-:::definition "artin.conductor"
+:::definition "artin.conductor" (lean := "Representation.artinConductor, Representation.artinConductorExponent, Representation.artinConductorExponent_eq_localArtinConductorExponent, Representation.natCast_floor_artinConductorExponent, Representation.artinConductor_eq_natCast, Representation.IsArtin.artinConductor_eq_artinConductor_galoisFactor, IsDedekindDomain.HeightOneSpectrum.isPGroup_ramificationGroup_one, Representation.artinConductorExponent_pos")
 *Conductor of an Artin representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/artin.conductor))
 
 The *conductor* of an {bpref "artin"}[Artin representation] is a positive integer that measures its ramification.  It can be expressed as a product of local conductors.

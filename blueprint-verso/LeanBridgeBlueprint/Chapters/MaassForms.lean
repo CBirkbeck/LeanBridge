@@ -257,7 +257,7 @@ Each {bpref "mf.maass.picard"}[Maass form] is associated to an *eigenvalue* via 
 Depends on: {uses "mf.bianchi.hyperbolic3space"}[] {uses "mf.maass.picard"}[]
 :::
 
-:::definition "mf.maass.picard.fourierexpansion"
+:::definition "mf.maass.picard.fourierexpansion" (lean := "HyperbolicThreeSpace.HasPicardFourierExpansion, Complex.besselK, HyperbolicThreeSpace.IsPicardMaassCuspForm, HyperbolicThreeSpace.IsPicardMaassCuspForm.hasPicardFourierExpansion, HyperbolicThreeSpace.picardHeckeOperator, HyperbolicThreeSpace.isPicardMaassCuspForm_picardHeckeOperator, HyperbolicThreeSpace.hasPicardFourierExpansion_picardHeckeOperator, HyperbolicThreeSpace.IsPicardHeckeEigenform.picardMaassCoeff_eq")
 *Fourier expansion of a Maass form on PSL(2,Z\[i\]).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.picard.fourierexpansion))
 
 The *Fourier expansion* of a Maass forrm on PSL$`(2,\Z[i])` reads

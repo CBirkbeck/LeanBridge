@@ -374,7 +374,7 @@ As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
 
-:::definition "lattice.hyperbolic_plane"
+:::definition "lattice.hyperbolic_plane" (lean := "TauCeti.IntegralLattice.hyperbolicPlane, QuadraticForm.gramHyperbolicPlane, QuadraticForm.exists_equivalent_prod_pi_gramHyperbolicPlane, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_e8PowLattice, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_neg_e8PowLattice, LeanBridge.nonempty_isometry_of_isEven_of_isUnimodular_of_isIndefinite, LeanBridge.signedUnitLattice, LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower")
 *Hyperbolic plane.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.hyperbolic_plane))
 
 The *hyperbolic plane* $`U` is the {bpref "lattice.definition"}[integral lattice] with {bpref "lattice.gram"}[Gram matrix]
@@ -382,6 +382,8 @@ The *hyperbolic plane* $`U` is the {bpref "lattice.definition"}[integral lattice
 $$`\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.`
 
 Over a {bpref "ring.field"}[field] with {bpref "ring.characteristic"}[characteristic] not $`2`, every {bpref "lattice.nondegenerate"}[nondegenerate] {bpref "lattice.signature"}[indefinite] quadratic space is {bpref "lattice.isometry"}[isometric] to a direct sum of a definite quadratic space and some number of copies of the hyperbolic plane.  A version also holds for {bpref "lattice.parity"}[even] {bpref "lattice.unimodular"}[unimodular] lattices, which can be written as $`U^{\oplus r} \oplus E_8^{\oplus s}` or $`U^{\oplus r} \oplus E_8(-1)^{\oplus s}`.  But this direct sum decomposition does not hold for lattices.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.hyperbolicPlane`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.hyperbolicPlane).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[] {uses "lattice.isometry"}[] {uses "lattice.nondegenerate"}[] {uses "lattice.parity"}[] {uses "lattice.signature"}[] {uses "lattice.unimodular"}[] {uses "ring.characteristic"}[] {uses "ring.field"}[]
 :::

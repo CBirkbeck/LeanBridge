@@ -11,7 +11,7 @@ open Informal
 
 This section lists the LMFDB definitions in the category `gg`. Each definition links back to its LMFDB knowl.
 
-:::definition "gg.arithmetically_equiv_input"
+:::definition "gg.arithmetically_equiv_input" (lean := "NumberField.arithmeticallyEquivalentFieldCount, MulAction.arithmeticallyEquivalentCount, NumberField.arithmeticallyEquivalentFieldCount_eq, NumberField.arithmeticallyEquivalentFieldCount_eq_of_mulEquiv, MulAction.arithmeticallyEquivalentCount_eq, MulAction.arithmeticallyEquivalentCount_congr, NumberField.finite_arithmeticallyEquivalentFields, NumberField.dedekindZeta_eq_iff_exists_isGassmannEquivalent")
 *Input for arithmetically equivalent fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/gg.arithmetically_equiv_input))
 
 Suppose a {bpref "nf"}[number field] $`K` has {bpref "nf.galois_closure"}[Galois closure] with {bpref "nf.galois_group"}[Galois group] $`G`, has $`k` {bpref "nf.arithmetically_equivalent"}[arithmetically equivalent fields], not including itself.  The number $`k` is an invariant of the Galois group $`G`.
@@ -21,7 +21,7 @@ The number $`k` has not been computed for all Galois groups.  To see groups for 
 Depends on: {uses "nf"}[] {uses "nf.arithmetically_equivalent"}[] {uses "nf.galois_closure"}[] {uses "nf.galois_group"}[]
 :::
 
-:::definition "gg.arithmetically_equivalent"
+:::definition "gg.arithmetically_equivalent" (lean := "NumberField.arithmeticallyEquivalentFieldCount, MulAction.arithmeticallyEquivalentCount, Subgroup.IsGassmannEquivalent, NumberField.dedekindZeta_eq_iff_exists_isGassmannEquivalent, NumberField.bijOn_fixedFieldClass, NumberField.arithmeticallyEquivalentFieldCount_eq_of_mulEquiv, NumberField.EighthRootThree.smul_embeddingEquiv, NumberField.arithmeticallyEquivalentFields_qEighthRootThree")
 *Arithmetically equivalent siblings.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/gg.arithmetically_equivalent))
 
 If $`K` is a {bpref "nf.degree"}[degree] $`n` {bpref "nf"}[number field] whose Galois closure has {bpref "nf.galois_group"}[Galois group] $`G\leq S_n`, then $`K` may have {bpref "nf.arithmetically_equivalent"}[arithmetically equivalent] fields.  The number of these is a function of $`G`.
