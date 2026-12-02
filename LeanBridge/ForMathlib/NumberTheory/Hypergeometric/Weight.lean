@@ -77,7 +77,7 @@ lemma card_fractionsWithDen : #(fractionsWithDen n) = n.totient := by
     simp only [mem_filter, mem_Icc, mem_Ico, Nat.coprime_comm]
     omega
   · intro a _ b _ h
-    exact_mod_cast (div_left_inj' (Nat.cast_ne_zero.mpr hn.ne')).mp h
+    exact_mod_cast (div_left_inj₀ (Nat.cast_ne_zero.mpr hn.ne')).mp h
 
 variable {d : ℕ} (c : CuspIndex d) (P : Parameters d)
 

@@ -100,12 +100,14 @@ noncomputable def T3 : TimesTable (Fin 3) ℤ O where
           ![![0, 0, 1], ![6, -9, 0], ![0, 2, -9]]]
   basis_mul_basis := sorry
 
-#count_heartbeats
+#count_heartbeats in
 example : T3.basis.equivFun.symm ![1,2,3] * T3.basis.equivFun.symm ![-1,3,4]  =
   T3.basis.equivFun.symm ![101, -128, -89] := by decide
 
+#count_heartbeats in
 example : T3.basis.equivFun.symm ![1,2,3] + T3.basis.equivFun.symm ![-1,3,4]  =
   T3.basis.equivFun.symm ![0, 5, 7] := by decide
 
 -- This is slightly faster
+#count_heartbeats in
 example : List.ofFn ![101, -128, -89] = table_mul_list' T3.table (List.ofFn ![1,2,3]) (List.ofFn ![-1,3,4]) := by decide

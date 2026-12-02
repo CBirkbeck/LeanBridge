@@ -15,8 +15,8 @@ coprime `a₁, a₂`, and `G(β, p² a) = p G(β, a)` for an odd prime `p ∤ β
 
 The last two facts are the rank-one cases of `Matrix.sum_stdAddChar_dotProduct_mulVec_mul` and
 `Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_of_eq_sq_mul` in
-`TauCeti/NumberTheory/QuadraticForm/GaussSum.lean`, which is on Tau Ceti's main but not at its pin
-and evaluates only the even rank. They should be replaced by those after the bump.
+`TauCeti/NumberTheory/QuadraticForm/GaussSum.lean`, which is at the pin and evaluates only the even
+rank. They should be replaced by those.
 
 ## Main definitions
 

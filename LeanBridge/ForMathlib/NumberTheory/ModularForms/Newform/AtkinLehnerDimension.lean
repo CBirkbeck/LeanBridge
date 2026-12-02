@@ -87,7 +87,7 @@ lemma commute_normalizedAtkinLehnerOperatorCusp_primePow {N : ℕ} {k : ℤ} (p 
     Commute ((Nat.isExactDivisor_primePow (N := N) (p := p.1)).normalizedAtkinLehnerOperatorCusp k)
       ((Nat.isExactDivisor_primePow (N := N) (p := q.1)).normalizedAtkinLehnerOperatorCusp k) :=
   LinearMap.ext fun f ↦ by
-    rw [End.mul_apply, End.mul_apply]
+    rw [mul_apply_eq_comp, mul_apply_eq_comp]
     exact Nat.isExactDivisor_primePow.normalizedAtkinLehnerOperatorCusp_comm _ k f
 
 variable (N : ℕ) [NeZero N] (k : ℤ) (ε : N.primeFactors → ℤˣ)
@@ -162,15 +162,16 @@ lemma iSup_atkinLehnerSubspace : ⨆ ε, atkinLehnerSubspace N k ε = cuspFormsN
       (hV p)
   have hg (p : N.primeFactors) : g p * g p = 1 := by
     refine LinearMap.ext fun x ↦ Subtype.ext ?_
-    rw [End.mul_apply, End.one_apply, LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply]
+    rw [mul_apply_eq_comp, one_apply_eq_self, LinearMap.coe_restrict_apply,
+      LinearMap.coe_restrict_apply]
     have hQ : Nat.IsExactDivisor (p.1 ^ N.factorization p.1) N :=
       Nat.isExactDivisor_primePow
     exact hQ.normalizedAtkinLehnerOperatorCusp_involutive k x.1
   have hcomm : Pairwise fun p q ↦ Commute (g p) (g q) := by
     intro p q _
     refine LinearMap.ext fun x ↦ Subtype.ext ?_
-    rw [End.mul_apply, End.mul_apply, LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply,
-      LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply]
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, LinearMap.coe_restrict_apply,
+      LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply]
     exact Nat.isExactDivisor_primePow.normalizedAtkinLehnerOperatorCusp_comm _ k x.1
   have htop : ⨆ χ : N.primeFactors → ℂ, ⨅ p, (g p).maxGenEigenspace (χ p) = ⊤ :=
     End.iSup_iInf_maxGenEigenspace_eq_top_of_iSup_maxGenEigenspace_eq_top_of_commute g hcomm

@@ -105,7 +105,7 @@ integer `a` of `B.a.b[d]`, `Cs.a.b[d]`, `Ns.a.b[d]`, `Ns.a.b.c[d]` (`IsDetOneDia
 lemma exists_mem_iff_mem_zpowers_detOneDiag :
     ∃ u₀ : (ZMod p)ˣ, 0 < (u₀ : ZMod p).val ∧ IsDetOneDiagGen p (u₀ : ZMod p).val K ∧
       ∀ u, detOneDiag p u ∈ K ↔ u ∈ Subgroup.zpowers u₀ := by
-  rcases (K.comap (detOneDiag p)).isCyclic_iff_exists_zpowers_eq_top.mp inferInstance with ⟨g, hg⟩
+  rcases (K.comap (detOneDiag p)).isCyclic_iff_exists_zpowers_eq.mp inferInstance with ⟨g, hg⟩
   refine ⟨g, ZMod.val_pos.mpr g.ne_zero, ?_, fun u ↦ by rw [hg, Subgroup.mem_comap]⟩
   rw [IsDetOneDiagGen, natCard_inf_torus_inf_ker, ZMod.natCast_zmod_val, orderOf_units, ← hg,
     Nat.card_zpowers]

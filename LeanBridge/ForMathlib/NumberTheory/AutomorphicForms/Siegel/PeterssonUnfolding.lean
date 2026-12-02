@@ -112,7 +112,7 @@ lemma peterssonIntegrand_slash (hadm : IsAdmissibleForm ρ b) (f g : SiegelUpper
   have h₁ (x y : V) : b x (ρ (denomGL γ τ)⁻¹ y) = b (ρ (star (denomGL γ τ)⁻¹) x) y := by
     rw [hadm, star_star]
   rw [peterssonIntegrand_apply, peterssonIntegrand_apply, slash_apply, slash_apply, h₁, ← h,
-    map_mul, map_mul, End.mul_apply, End.mul_apply]
+    map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]
 
 end Group
 
@@ -339,7 +339,7 @@ lemma integrableOn_seed_of_lintegral_tsum (hb : IsModerateForm ρ b) (hadm : IsA
     (.of_forall exists_smul_mem_siegelSet_transformationGroup) hfin
   have hc : Continuous fun τ : SiegelUpperHalfSpace (Fin 2) ↦
       ‖peterssonIntegrand ρ b f₀ G (integralTransformation x.out • τ)‖ₑ :=
-    (hcont.comp (continuous_const_smul (SymplecticGroup.map (Int.castRingHom ℝ) x.out))).enorm
+    (hcont.comp (continuous_const_smul (SymplecticGroup.map (Int.castRingHom ℝ) x.out))).eNorm
   exact hc.aemeasurable
 
 /-- **Unfolding**: for a series `F = ∑_{δ ∈ P \ Sp(4, ℤ)} f₀ ∣ δ` with `f₀ ∣ p = f₀` for `p ∈ P`,

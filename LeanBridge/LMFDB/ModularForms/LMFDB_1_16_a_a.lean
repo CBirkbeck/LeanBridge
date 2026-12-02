@@ -33,9 +33,9 @@ noncomputable def lmfdb_1_16_a_a : ModularForm 𝒮ℒ 16 :=
 lemma lmfdb_1_16_a_a_qExpansion_eq_evalEisPS :
     qExpansion 1 (lmfdb_1_16_a_a : ℍ → ℂ) = evalEisPS lmfdb_1_16_a_a_polyData := by
   unfold lmfdb_1_16_a_a
-  rw [ModularForm.coe_add,
+  rw [FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.IsGLPos.coe_smul, ModularForm.IsGLPos.coe_smul,
+    FunLike.coe_smul, FunLike.coe_smul,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     qExpansion_mkMonomForm, qExpansion_mkMonomForm]
   unfold evalEisPS lmfdb_1_16_a_a_polyData monomialEisPS

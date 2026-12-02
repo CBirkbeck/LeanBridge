@@ -33,7 +33,7 @@ lemma approxTo_E4 (N : ℕ) :
   simp only [List.getElem_map, List.getElem_range]
   by_cases h0 : m = 0
   · simp [h0]
-  · rw [if_neg h0, if_neg h0]
+  · rw [ite_eq_right h0, ite_eq_right h0]
     have hb : (bernoulli 4 : ℂ) = -1 / 30 := by
       have : bernoulli 4 = -1 / 30 := by decide +kernel
       exact_mod_cast this
@@ -51,7 +51,7 @@ lemma approxTo_E6 (N : ℕ) :
   simp only [List.getElem_map, List.getElem_range]
   by_cases h0 : m = 0
   · simp [h0]
-  · rw [if_neg h0, if_neg h0]
+  · rw [ite_eq_right h0, ite_eq_right h0]
     have hb : (bernoulli 6 : ℂ) = 1 / 42 := by
       have h : bernoulli 6 = (1 / 42 : ℚ) := by decide +kernel
       rw [h]; push_cast; rfl

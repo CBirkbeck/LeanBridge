@@ -172,7 +172,7 @@ lemma summable_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k : ℝ)
 lemma tsum_fiber_idealTerm (m : ℕ) :
     ∑' 𝔞 : Ideal.absNorm ⁻¹' {m}, N.idealTerm z 𝔞.1 = N.normCoeff m * (m : ℂ) ^ (-z) := by
   have hfin : Finite (Ideal.absNorm ⁻¹' {m} : Set (Ideal (𝓞 K))) :=
-    (Ideal.finite_setOfPred_absNorm_eq m).to_subtype
+    (Ring.HasFiniteQuotients.finite_absNorm_eq m).to_subtype
   rw [tsum_eq_finsum (Set.toFinite _), finsum_set_coe_eq_finsum_mem, normCoeff, finsum_mem_mul]
   refine finsum_mem_congr rfl fun 𝔞 h𝔞 ↦ ?_
   have h₁ : Ideal.absNorm 𝔞 = m := h𝔞
@@ -220,7 +220,8 @@ lemma lSeries_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
 
 lemma conj_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (m : ℕ) (hm : m ≠ 0) :
     conj (N.lCoeff m) = N.lCoeff m := by
-  have hS : {𝔫 : Ideal (𝓞 K) | Ideal.absNorm 𝔫 = m}.Finite := Ideal.finite_setOfPred_absNorm_eq m
+  have hS : {𝔫 : Ideal (𝓞 K) | Ideal.absNorm 𝔫 = m}.Finite :=
+    Ring.HasFiniteQuotients.finite_absNorm_eq m
   have h₁ : conj (N.normCoeff m) = N.normCoeff m := by
     rw [normCoeff, finsum_mem_eq_finite_toFinset_sum _ hS, map_sum]
     refine Finset.sum_congr rfl fun 𝔞 h𝔞 ↦ N.conj_idealCoeff hK hk fun h₀ ↦ hm ?_

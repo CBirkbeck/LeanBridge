@@ -157,7 +157,7 @@ lemma IsMGroup.isSolvable [IsMGroup G] : Group.IsSolvable G := by
       rw [← map_subtype_commutator, mem_map] at hx
       rcases hx with ⟨y, hy, hyx⟩
       exact ⟨y, hyx, by
-        simp [MonoidHom.mem_ker.mp <| Abelianization.commutator_subset_ker χ hy]⟩
+        simp [MonoidHom.mem_ker.mp <| Group.Abelianization.commutator_le_ker χ hy]⟩
   refine ⟨⟨Nat.card G, (eq_bot_iff_forall _).mpr fun g hg ↦ ?_⟩⟩
   let R : FDRep ℂ G := FDRep.of (Representation.ofMulAction ℂ G G)
   have hR (y : G) : R.character y = (Nat.card {x : G // y • x = x} : ℂ) :=

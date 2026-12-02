@@ -96,7 +96,7 @@ lemma LinearMap.toMatrix_eq_of_index_equiv {N : Type*} [AddCommMonoid N]
     (LinearMap.toMatrix b B f).det = (LinearMap.toMatrix (b.reindex e) (B.reindex e) f).det := by
   have : Matrix.reindexAlgEquiv R _ e (LinearMap.toMatrix b B f) = (LinearMap.toMatrix
     (b.reindex e) (B.reindex e) f) := by
-    simp only [Matrix.reindexAlgEquiv_apply, Matrix.reindex_apply]
+    simp only [Matrix.coe_reindexAlgEquiv, Matrix.reindex_apply]
     ext
     simp only [Matrix.submatrix_apply, LinearMap.toMatrix_apply, Basis.coe_reindex,
       Function.comp_apply, Basis.repr_reindex, Finsupp.equivMapDomain_apply]

@@ -52,7 +52,7 @@ lemma sup_eq_top_of_mem_iff_inner_eq_zero {E : Type*} [AddCommGroup E] [Module �
     (h : ∀ x, x ∈ W' ↔ ∀ y ∈ W, core.inner y x = 0) : W ⊔ W' = ⊤ := by
   let _ : NormedAddCommGroup E := core.toNormedAddCommGroup
   let _ : InnerProductSpace ℂ E := InnerProductSpace.ofCore core.toCore
-  have : CompleteSpace W := FiniteDimensional.complete ℂ W
+  have : CompleteSpace W := FiniteDimensional.completeSpace ℂ W
   have e : W' = Wᗮ := by
     ext x
     rw [h, Submodule.mem_orthogonal]
@@ -281,7 +281,7 @@ lemma exists_bianchiHeckeTPrimeCusp_eq_smul (hK : finrank ℚ K = 2) (hk : k ≠
     have hT : bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 ⟨F, hF'⟩ = χ ⟨𝔭, hp, h𝔭⟩ • ⟨F, hF'⟩ :=
       Subtype.ext (hχ ⟨𝔭, hp, h𝔭⟩ h𝔭𝔑)
     refine ⟨χ ⟨𝔭, hp, h𝔭⟩, Subtype.ext (hχ ⟨𝔭, hp, h𝔭⟩ h𝔭𝔑), Subtype.ext ?_⟩
-    rw [End.mul_apply, End.mul_apply, hT, map_smul] at hc
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, hT, map_smul] at hc
     have hc' : (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭
         (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔮.1 𝔮.2.2 ⟨F, hF'⟩) :
           HyperbolicThreeSpace → Fin (k + 1) → ℂ) = χ ⟨𝔭, hp, h𝔭⟩ •

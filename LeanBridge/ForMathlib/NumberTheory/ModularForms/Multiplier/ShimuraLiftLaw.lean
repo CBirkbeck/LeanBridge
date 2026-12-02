@@ -129,7 +129,7 @@ lemma shimuraThetaCharacter_sq (h4 : 4 ∣ N) (d : ℤ) :
 
 lemma dilateCharacter_sq (h4 : 4 ∣ N) (ht : t ≠ 0) {d : ℤ} (hd : IsUnit (d : ZMod (N * t))) :
     dilateCharacter χ t h4 (d : ZMod (N * t)) ^ 2 = χ (d : ZMod N) ^ 2 := by
-  have hcop : IsCoprime ((N * t : ℕ) : ℤ) d := (ZMod.coe_int_isUnit_iff_isCoprime d _).mp hd
+  have hcop : IsCoprime ((N * t : ℕ) : ℤ) d := (ZMod.isUnit_intCast_iff_isCoprime d _).mp hd
   have hgcd : (t : ℤ).gcd ((d.natAbs : ℕ) : ℤ) = 1 := by
     have h1 : IsCoprime (t : ℤ) d := hcop.of_isCoprime_of_dvd_left ⟨N, by
       push_cast
@@ -194,11 +194,11 @@ noncomputable def shimuraLiftCharacter (h4 : 4 ∣ N) : DirichletCharacter ℂ (
 
 private lemma isUnit_of_isUnit_div_two (h4 : 4 ∣ N) {d : ℤ} (hd : IsUnit (d : ZMod (N / 2))) :
     IsUnit (d : ZMod N) := by
-  have hcop : IsCoprime ((N / 2 : ℕ) : ℤ) d := (ZMod.coe_int_isUnit_iff_isCoprime d _).mp hd
+  have hcop : IsCoprime ((N / 2 : ℕ) : ℤ) d := (ZMod.isUnit_intCast_iff_isCoprime d _).mp hd
   rcases h4 with ⟨M, rfl⟩
   have e : 4 * M / 2 = 2 * M := by omega
   rw [e] at hcop
-  refine (ZMod.coe_int_isUnit_iff_isCoprime d _).mpr ?_
+  refine (ZMod.isUnit_intCast_iff_isCoprime d _).mpr ?_
   have e1 : ((4 * M : ℕ) : ℤ) = 2 * ((2 * M : ℕ) : ℤ) := by
     push_cast
     ring1
@@ -279,13 +279,13 @@ lemma expSum_shimuraCoeff_smul_of_dvd (hg : g ∈ halfIntegralWeightCuspSpace χ
     rw [expSum_shimuraCoeff_comp_natMul h4 ht hsq hg,
       natMul_smul ht (γ := γ₀) (γ' := γ) rfl hb₀ rfl rfl, hw₀]
   have hu₀ : IsUnit ((γ 1 1 : ℤ) : ZMod (N / 2)) :=
-    (ZMod.coe_int_isUnit_iff_isCoprime _ _).mpr ⟨-γ 0 1 * c₀, γ 0 0, by
+    (ZMod.isUnit_intCast_iff_isCoprime _ _).mpr ⟨-γ 0 1 * c₀, γ 0 0, by
       rw [hc₀] at hdet
       linear_combination hdet⟩
   have hu₁ : IsUnit ((γ 1 1 : ℤ) : ZMod (N * t)) := by
-    refine (ZMod.coe_int_isUnit_iff_isCoprime _ _).mpr ?_
+    refine (ZMod.isUnit_intCast_iff_isCoprime _ _).mpr ?_
     have h1 : IsCoprime (N : ℤ) (γ 1 1) :=
-      (ZMod.coe_int_isUnit_iff_isCoprime _ _).mp (isUnit_of_isUnit_div_two h4 hu₀)
+      (ZMod.isUnit_intCast_iff_isCoprime _ _).mp (isUnit_of_isUnit_div_two h4 hu₀)
     have h2 : IsCoprime (t : ℤ) (γ 1 1) := ⟨-b₀ * γ 1 0, γ 0 0, by
       rw [hb₀] at hdet
       linear_combination hdet⟩
@@ -328,13 +328,13 @@ private lemma exists_isCoprime_add_mul {a c : ℤ} (h : IsCoprime a c) (ht : 0 <
     rcases hcn with h1 | h1 <;> rw [h1]
     · exact h.symm
     · exact h.symm.neg_left
-  have hu : IsUnit ((a : ℤ) : ZMod c.natAbs) := (ZMod.coe_int_isUnit_iff_isCoprime a _).mpr hna
+  have hu : IsUnit ((a : ℤ) : ZMod c.natAbs) := (ZMod.isUnit_intCast_iff_isCoprime a _).mpr hna
   have hdvd : c.natAbs ∣ c.natAbs * t := dvd_mul_right _ _
   rcases ZMod.unitsMap_surjective hdvd hu.unit with ⟨V, hV⟩
   rcases ZMod.intCast_surjective (V : ZMod (c.natAbs * t)) with ⟨x, hx⟩
   have hxu : IsUnit ((x : ℤ) : ZMod (c.natAbs * t)) := hx ▸ V.isUnit
   have hxc : IsCoprime (t : ℤ) x := by
-    refine ((ZMod.coe_int_isUnit_iff_isCoprime x _).mp hxu).of_isCoprime_of_dvd_left ⟨c.natAbs, ?_⟩
+    refine ((ZMod.isUnit_intCast_iff_isCoprime x _).mp hxu).of_isCoprime_of_dvd_left ⟨c.natAbs, ?_⟩
     push_cast
     ring1
   have hxa : (a : ZMod c.natAbs) = (x : ZMod c.natAbs) := by

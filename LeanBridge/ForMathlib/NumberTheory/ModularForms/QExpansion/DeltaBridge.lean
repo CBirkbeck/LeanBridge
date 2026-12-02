@@ -53,7 +53,7 @@ lemma qExpansion_deltaForm :
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL]
   congr 1
   unfold E₄CubeSubE₆SqForm'
-  rw [ModularForm.coe_sub,
+  rw [FunLike.coe_sub,
     ModularForm.qExpansion_sub one_pos one_mem_strictPeriods_SL]
   -- Now: qExpansion 1 ⇑(mcast _ (E₄.pow 3)) - qExpansion 1 ⇑(mcast _ (E₆.pow 2))
   -- mcast preserves the function, so unfold it

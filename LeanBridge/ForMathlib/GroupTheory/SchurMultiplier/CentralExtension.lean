@@ -184,7 +184,7 @@ lemma exists_H2ToCenter_eq {z : center C} (hz : (z : C) ∈ π.ker ⊓ commutato
     abel
   rcases mem_inf.mp hz with ⟨(hz₁ : π z = 1), hz₂⟩
   have hψ : MonoidHom.mk' ψf hψf z = 1 :=
-    Abelianization.commutator_subset_ker (MonoidHom.mk' ψf hψf) hz₂
+    Group.Abelianization.commutator_le_ker (MonoidHom.mk' ψf hψf) hz₂
   have h₁ : χ (.ofMul (ν z)) + b (single (π z) 1) = 0 := ofAdd_eq_one.mp hψ
   rw [hz₁] at h₁
   have h₂ : χ (.ofMul (α (1, 1))) = b (single 1 1) := by

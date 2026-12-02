@@ -588,7 +588,7 @@ private lemma isUnit_of_det (hM : (N : ℤ) = 4 * M) (hg : γ 1 0 = 2 * M * g) :
       ring1
     rw [e]
     exact h2.mul_right h1
-  rw [ZMod.coe_int_isUnit_iff_isCoprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime]
   exact h3.symm
 
 variable [NeZero N] (ψ : DirichletCharacter ℂ N)

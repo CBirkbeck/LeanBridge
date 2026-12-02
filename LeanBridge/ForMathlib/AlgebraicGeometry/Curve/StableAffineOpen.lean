@@ -33,8 +33,8 @@ taking invariants commutes with localisation (Tau Ceti's `TauCeti.FixedPoints.is
 ## Main results
 
 * `AlgebraicGeometry.Scheme.StableAffineOpen.isLocalization_away_fixedPoints`: invariants commute
-  with localisation away from an invariant element. Tau Ceti's main has the more general
-  `TauCeti.FixedPoints.isLocalization_of_mem_range_iff`, which is not at the pinned version.
+  with localisation away from an invariant element. Tau Ceti has the more general
+  `TauCeti.FixedPoints.isLocalization_of_mem_range_iff` at the pin.
 * The instance `IsOpenImmersion (V.qMap W h)`: the morphism of invariant quotients induced by an
   inclusion of stable affine opens is an open immersion.
 -/
@@ -178,8 +178,7 @@ lemma specComap_specMap_res : specComap Γ(X, V.carrier) G g ≫ Spec.map (V.res
 /-- **Invariants commute with localisation away from an invariant element.** If `B` is the
 localisation of `A` away from an invariant `r`, compatibly with actions of a finite group, then `Bᴳ`
 is the localisation of `Aᴳ` away from `r`: this is Tau Ceti's `TauCeti.FixedPoints.isLocalization`
-for `B` presented abstractly, a case of `TauCeti.FixedPoints.isLocalization_of_mem_range_iff` on
-Tau Ceti's main. -/
+for `B` presented abstractly, a case of `TauCeti.FixedPoints.isLocalization_of_mem_range_iff`. -/
 lemma isLocalization_away_fixedPoints {A B : Type*} [CommRing A] [CommRing B]
     [MulSemiringAction G A] [MulSemiringAction G B] [Finite G] [Algebra A B]
     (r : FixedPoints.subring A G) [IsLocalization.Away (r : A) B]

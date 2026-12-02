@@ -258,7 +258,7 @@ lemma isGaloisConjugate_iff_exists_cyclotomic (hn : ∀ g, ρ g ^ n = 1) : ρ.Is
       τ ⟨ρ.character g, character_mem_adjoin_nth_roots hn g⟩ := by
   have : Normal ℚ (adjoin ℚ {b : ℂ | b ^ n = 1}) :=
     (IsCyclotomicExtension.isGalois {n} ℚ _).to_normal
-  have : Countable (adjoin ℚ {b : ℂ | b ^ n = 1}) := Finsupp.Countable.of_moduleFinite (R := ℚ)
+  have : Countable (adjoin ℚ {b : ℂ | b ^ n = 1}) := Countable.of_moduleFinite (R := ℚ)
   exact isGaloisConjugate_iff_exists_algEquiv _ _
 
 variable {σ} in

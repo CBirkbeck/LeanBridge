@@ -299,7 +299,7 @@ lemma heckeAlgebraActionOf_mul (T₁ T₂ : HeckeRing Δ Γ ℂ) : heckeAlgebraA
   (heckeAlgebraActionOf ρ Δ Γ).map_mul_reverse_of_basis (fun D₁ D₂ ↦ LinearMap.ext fun F ↦
     Subtype.ext <| by
       rw [coe_heckeAlgebraActionOf_apply, HeckeCoset.rightCosetSumLinear_single_mul_single D₁ D₂ _ ℂ
-          fun γ hγ x ↦ slashOn_mul_left ρ F hγ x, End.mul_apply,
+          fun γ hγ x ↦ slashOn_mul_left ρ F hγ x, mul_apply_eq_comp,
         heckeAlgebraActionOf_single, heckeAlgebraActionOf_single, one_smul, one_smul,
         heckeOperator_heckeOperator]) T₁ T₂
 
@@ -339,7 +339,7 @@ noncomputable def IsHeckeEigenform.eigencharacter : HeckeRing Δ Γ ℂ →+* �
     exact (hF.eq_eigenvalue 1 (by rw [heckeOperator_one, one_smul])).symm
   map_mul' T₁ T₂ := smul_left_injective ℂ hF.2.1 <| by
     dsimp only
-    rw [← heckeAlgebraActionOf_eq_eigenvalueLinear, heckeAlgebraActionOf_mul, End.mul_apply,
+    rw [← heckeAlgebraActionOf_eq_eigenvalueLinear, heckeAlgebraActionOf_mul, mul_apply_eq_comp,
       heckeAlgebraActionOf_eq_eigenvalueLinear hF T₁, map_smul,
       heckeAlgebraActionOf_eq_eigenvalueLinear hF T₂, smul_smul]
   map_zero' := map_zero _

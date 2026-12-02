@@ -51,8 +51,7 @@ lemma scalar_neg_one : scalar (Fin 2) (-1 : (ZMod p)ˣ) = -1 := Units.ext <| by
 variable (K) in
 lemma exists_mem_zpowers_iff_scalar_mem :
     ∃ ζ : (ZMod p)ˣ, ∀ {v : (ZMod p)ˣ}, v ∈ Subgroup.zpowers ζ ↔ scalar (Fin 2) v ∈ K := by
-  rcases (K.comap (scalar (Fin 2))).isCyclic_iff_exists_zpowers_eq_top.mp inferInstance with
-    ⟨ζ, hζ⟩
+  rcases (K.comap (scalar (Fin 2))).isCyclic_iff_exists_zpowers_eq.mp inferInstance with ⟨ζ, hζ⟩
   exact ⟨ζ, by rw [hζ]; exact Iff.rfl⟩
 
 lemma eq_of_sq_eq_one_of_isCyclic_subgroup {G : Type*} [Group G] [Finite G] {A : Subgroup G}

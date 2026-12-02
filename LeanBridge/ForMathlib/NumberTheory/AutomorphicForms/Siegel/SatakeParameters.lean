@@ -144,7 +144,7 @@ lemma spinorEulerFactor_update_inv (hj : a j ≠ 0) :
   · rw [symmDiff_of_ge (Finset.singleton_subset_iff.mpr hjS), Finset.prod_update_of_mem hjS,
       mul_assoc, mul_inv_cancel_left₀ hj]
   · have hd : Disjoint S {j} := Finset.disjoint_singleton_right.mpr hjS
-    rw [hd.symmDiff_eq_sup, Finset.sup_eq_union, Finset.prod_union hd, Finset.prod_singleton,
+    rw [hd.symmDiff_eq_sup, Finset.prod_union hd, Finset.prod_singleton,
       Finset.prod_update_of_notMem hjS]
     ring1
 

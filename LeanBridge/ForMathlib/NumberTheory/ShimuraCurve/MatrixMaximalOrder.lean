@@ -114,7 +114,7 @@ lemma exists_le_map_conj_range_mapMatrix (hO : O.IsQuaternionOrder) :
   have _ : Free ℤ L := IsLattice.free ℚ L
   have _ : Module.Finite ℤ L := IsLattice.finite ℚ L
   let b : Basis (Fin 2) ℤ L :=
-    finBasisOfFinrankEq ℤ L (by rw [IsLattice.finrank_of_pi ℚ L, Fintype.card_fin])
+    finBasisOfFinrankEq ℤ L (by rw [IsFullLattice.finrank_eq ℚ L, finrank_fin_fun])
   let c : Basis (Fin 2) ℚ (Fin 2 → ℚ) := b.extendOfIsFullLattice ℚ
   let P : Matrix (Fin 2) (Fin 2) ℚ := (Pi.basisFun ℚ (Fin 2)).toMatrix c
   let Q : Matrix (Fin 2) (Fin 2) ℚ := c.toMatrix (Pi.basisFun ℚ (Fin 2))

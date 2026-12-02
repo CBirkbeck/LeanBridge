@@ -70,11 +70,11 @@ lemma f_rat_24_qExpansion_eq_evalEisPS :
     qExpansion 1 (f_rat_24 : ℍ → ℂ) = evalEisPS f_rat_24_polyData := by
   unfold f_rat_24
   -- For 3 monomials, interleave coe_add and qExpansion_add (outer to inner)
-  rw [ModularForm.coe_add,
+  rw [FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.coe_add,
+    FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.IsGLPos.coe_smul, ModularForm.IsGLPos.coe_smul, ModularForm.IsGLPos.coe_smul,
+    FunLike.coe_smul, FunLike.coe_smul, FunLike.coe_smul,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
@@ -87,11 +87,11 @@ lemma f_rat_24_qExpansion_eq_evalEisPS :
 lemma f_irrat_24_qExpansion_eq_evalEisPS :
     qExpansion 1 (f_irrat_24 : ℍ → ℂ) = evalEisPS f_irrat_24_polyData := by
   unfold f_irrat_24
-  rw [ModularForm.coe_add,
+  rw [FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.coe_add,
+    FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.IsGLPos.coe_smul, ModularForm.IsGLPos.coe_smul, ModularForm.IsGLPos.coe_smul,
+    FunLike.coe_smul, FunLike.coe_smul, FunLike.coe_smul,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
@@ -123,9 +123,9 @@ lemma lmfdb_1_24_a_a_coeff_decomp (n : ℕ) :
       = (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 (f_rat_24 : ℍ → ℂ))
         + α_24 * (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 (f_irrat_24 : ℍ → ℂ)) := by
   unfold lmfdb_1_24_a_a
-  rw [ModularForm.coe_add,
+  rw [FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
-    ModularForm.IsGLPos.coe_smul,
+    FunLike.coe_smul,
     ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL]
   simp [smul_eq_mul]
 

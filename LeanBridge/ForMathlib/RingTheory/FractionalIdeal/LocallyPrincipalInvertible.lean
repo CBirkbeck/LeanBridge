@@ -239,7 +239,7 @@ lemma isUnit_iff_forall_isLocallyPrincipalAt (hI : (I : Submodule R K).FG) (hu :
   refine ⟨fun h 𝔓 h𝔓 ↦ isLocallyPrincipalAt_of_isUnit h h𝔓.ne_top, fun h ↦ ?_⟩
   let J : FractionalIdeal R⁰ K := ⟨1 / (I : Submodule R K), isFractional_one_div hu hu'⟩
   refine IsUnit.of_mul_eq_one J (le_antisymm ?_ ?_)
-  · rw [← coe_le_coe, coe_mul, coe_one]
+  · rw [← coeToSubmodule_le_coeToSubmodule, coeToSubmodule_mul, coeToSubmodule_one]
     exact mul_one_div_le_one
   · let 𝔞 : Ideal R :=
       ((I * J : FractionalIdeal R⁰ K) : Submodule R K).comap (Algebra.linearMap R K)
@@ -249,7 +249,7 @@ lemma isUnit_iff_forall_isLocallyPrincipalAt (hI : (I : Submodule R K).FG) (hu :
       rcases exists_mul_eq_of_isLocallyPrincipalAt hI hu hu' (h 𝔪 h𝔪) with
         ⟨x, hx, y, hy, t, ht, hxy⟩
       refine ht (hle ?_)
-      rw [mem_comap, Algebra.linearMap_apply, hxy, coe_mul]
+      rw [mem_comap, Algebra.linearMap_apply, hxy, coeToSubmodule_mul]
       exact Submodule.mul_mem_mul hx hy
     have h1 : (1 : R) ∈ 𝔞 := h𝔞 ▸ mem_top
     rw [mem_comap, Algebra.linearMap_apply, map_one] at h1

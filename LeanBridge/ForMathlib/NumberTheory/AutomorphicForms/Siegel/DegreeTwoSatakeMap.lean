@@ -364,7 +364,7 @@ def tpKey (i : TpIndex p) : ℚ × ℚ × ℚ × ℚ × ℚ × ℚ :=
 lemma tpKey_injective : Function.Injective (tpKey (p := p)) := by
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hdiv (t t' : Fin p) (h : (t : ℚ) / p = t' / p) : t = t' :=
-    Fin.ext (by exact_mod_cast (div_left_inj' hp).mp h)
+    Fin.ext (by exact_mod_cast (div_left_inj₀ hp).mp h)
   intro i j h
   have hpow (a b : ℕ) (h : (p : ℚ) ^ a = (p : ℚ) ^ b) : a = b :=
     Nat.pow_right_injective (Fact.out : p.Prime).two_le (by exact_mod_cast h)

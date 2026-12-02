@@ -28,7 +28,7 @@ lemma mapLinearMap_pointMapHom_intCast (n : ℤ) :
     TateModule.mapLinearMap (p := ℓ) (n : W.GeometricEnd).pointMapHom = n := by
   refine LinearMap.ext fun x ↦ TateModule.ext fun k ↦ Subtype.ext ?_
   simp only [TateModule.mapLinearMap_apply, TateModule.proj_map, TateModule.levelMap_apply,
-    Hom.pointMapHom_apply, End.intCast_apply, map_zsmul, AddSubgroupClass.coe_zsmul]
+    Hom.pointMapHom_apply, intCast_apply_eq_smul, map_zsmul, AddSubgroupClass.coe_zsmul]
   rw [← zsmul_one, Hom.zsmul_pointMap, Hom.one_def, Hom.id_pointMap]
 
 /-- **Without potential complex multiplication, `Aut_O(T_ℓ E)` is all of `Aut(T_ℓ E)`**: the

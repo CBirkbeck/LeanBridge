@@ -290,7 +290,7 @@ variable {ι : Type _ } [Fintype ι]
     intro i
     refine Finset.single_le_sum ?_ ?_
     · intros j _
-      simp only [zero_le']
+      simp only [zero_le]
     refine Fintype.complete _
   refine ⟨r, ?_⟩
   intros x hx

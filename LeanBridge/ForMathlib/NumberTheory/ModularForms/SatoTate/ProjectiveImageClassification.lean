@@ -117,7 +117,7 @@ lemma isIrreducible_of_not_isCyclic (h : ¬IsCyclic ρ.projectiveImage) :
       have hne : Module.finrank ℂ W.toSubmodule ≠ 0 := Submodule.finrank_eq_zero.not.mpr hW
       omega
     refine (h (ρ.isCyclic_projectiveImage_of_mulVec_eq_smul hv fun σ ↦ ?_)).elim
-    rcases (finrank_eq_one_iff_of_nonzero' (⟨v, hvW⟩ : W.toSubmodule) fun h0 ↦ hv
+    rcases (finrank_eq_one_iff_of_ne_zero' (⟨v, hvW⟩ : W.toSubmodule) fun h0 ↦ hv
       (congrArg Subtype.val h0)).mp h1 ⟨ρ.toRepresentation σ v, W.apply_mem_toSubmodule σ hvW⟩ with
       ⟨c, hc⟩
     exact ⟨c, (congrArg Subtype.val hc).symm⟩

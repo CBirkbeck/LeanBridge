@@ -350,7 +350,7 @@ lemma units_finrank_of_RankUnitsCertificate {K : Type*} [Field K] [NumberField K
     Module.finrank ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ))) = C.r - 1  := by
   conv =>
     left
-    erw [C.heq, NumberField.Units.rank_modTorsion]
+    erw [C.heq, NumberField.Units.finrank_modTorsion]
   unfold NumberField.Units.rank
   rw [card_infinitePlace_of_RankUnitsCertificate C]
 

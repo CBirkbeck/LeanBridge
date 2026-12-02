@@ -172,8 +172,8 @@ private lemma sum_smul_traceDual_mem (k : BasisIndex 𝔟 → ℤ) :
   have h := Submodule.traceDual_span_of_basis ℤ
     ((↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F) (basisOfFractionalIdeal F 𝔟⁻¹)
     (Submodule.ext fun _ ↦ (mem_span_basisOfFractionalIdeal F).symm)
-  rw [← FractionalIdeal.mem_coe, fourierDual, FractionalIdeal.coe_dual (A := ℤ) (K := ℚ)
-    (Units.ne_zero _), ← Submodule.restrictScalars_mem ℤ, h]
+  rw [← FractionalIdeal.mem_coeToSubmodule, fourierDual, FractionalIdeal.coeToSubmodule_dual
+    (A := ℤ) (K := ℚ) (Units.ne_zero _), ← Submodule.restrictScalars_mem ℤ, h]
   refine Submodule.sum_mem _ fun j _ ↦ ?_
   rw [Int.cast_smul_eq_zsmul]
   exact Submodule.smul_mem _ (k j) (Submodule.subset_span ⟨j, rfl⟩)

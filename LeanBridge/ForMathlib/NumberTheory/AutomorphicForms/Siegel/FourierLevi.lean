@@ -206,7 +206,7 @@ lemma apply_dualLevi (hΓ : SymplecticGroup.IsArithmetic Γ) (hf : f ∈ modular
   have h₃ : a n = ρ (denomGL (SymplecticGroup.map (algebraMap ℚ ℝ) (leviRat U)) τ)
       (a (dualLevi U hU n)) := by
     simpa using congrFun (h₁.unique_of_isArithmetic hΓ h₂) (dualLevi U hU n)
-  rw [h₃, ← End.mul_apply, ← map_mul, inv_mul_cancel, map_one, End.one_apply]
+  rw [h₃, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- The point `i 1_g` of the Siegel upper half-space. -/
 noncomputable def basePoint : SiegelUpperHalfSpace l where

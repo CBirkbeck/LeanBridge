@@ -132,8 +132,8 @@ lemma topArtinSlopeOfIsGalois_iSup [Nonempty ι] :
     exact upperRamificationGroup_eq_bot_of_lt (M i) <| by
       linarith [le_ciSup hbdd i]
   have hfix : upperRamificationGroup K ↥(⨆ i, M i) v ≤ fixingSubgroup ⊤ := by
-    rw [← le_iff_le, ← iSup_fieldRange_inclusion_eq_top M]
-    refine iSup_le fun i ↦ (le_iff_le _ _).mpr ?_
+    rw [← le_fixedField_iff_le_fixingSubgroup, ← iSup_fieldRange_inclusion_eq_top M]
+    refine iSup_le fun i ↦ (le_fixedField_iff_le_fixingSubgroup _ _).mpr ?_
     have hi : IsScalarTower.toAlgHom K (M i) ↥(⨆ i, M i) = inclusion (le_iSup M i) := rfl
     rw [← hi, ← AlgEquiv.ker_restrictNormalHom]
     exact hker i

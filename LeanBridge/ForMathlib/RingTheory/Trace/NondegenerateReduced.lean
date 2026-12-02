@@ -12,9 +12,8 @@ trace form `(x, y) ↦ Tr_{K/F}(x y)` is nondegenerate. Indeed `K` is the produc
 fields `K ⧸ 𝔐` (`IsArtinianRing.equivPi`), so for `x ≠ 0` there is `y` such that `x y` is a nonzero
 idempotent `e`, and multiplication by `e` is a nonzero projection of `K`, whose trace is its rank,
 nonzero in characteristic zero. Mathlib proves the nondegeneracy for finite separable extensions of
-fields (`traceForm_nondegenerate`). Tau Ceti's main branch, not its pin, proves it for every étale
-algebra over a field (`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`): this file is to give way
-to it at the bump.
+fields (`traceForm_nondegenerate`). Tau Ceti proves it, at the pin, for every étale algebra over a
+field (`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`): this file is to give way to it.
 
 ## Main results
 

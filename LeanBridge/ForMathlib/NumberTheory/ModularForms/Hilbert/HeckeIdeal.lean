@@ -182,8 +182,9 @@ lemma mem_of_mul_mem {D x : F} (hD : D ≠ 0)
 lemma mem_one_of_forall_mul_mem (h𝔟 : 𝔟 ≠ 0) {x : F} (hx : ∀ y ∈ 𝔟, x * y ∈ 𝔟) :
     x ∈ (1 : Submodule (𝓞 F) F) := by
   have h : FractionalIdeal.spanSingleton (𝓞 F)⁰ x * 𝔟 ≤ 1 * 𝔟 := by
-    rw [one_mul, ← FractionalIdeal.coe_le_coe, FractionalIdeal.coe_mul,
-      FractionalIdeal.coe_spanSingleton, Submodule.span_singleton_mul]
+    rw [one_mul, ← FractionalIdeal.coeToSubmodule_le_coeToSubmodule,
+      FractionalIdeal.coeToSubmodule_mul, FractionalIdeal.coeToSubmodule_spanSingleton,
+      Submodule.span_singleton_mul]
     rintro - ⟨y, hy, rfl⟩
     exact hx y hy
   have h' : FractionalIdeal.spanSingleton (𝓞 F)⁰ x * 𝔟 * 𝔟⁻¹ ≤ 1 * 𝔟 * 𝔟⁻¹ :=
@@ -595,7 +596,7 @@ lemma prod_heckeIdealSpace_apply (hψ : ψ.IsHeckeIdealEigenform)
   induction l with
   | nil => simp
   | cons 𝔭 l ih =>
-    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, ih, map_smul, List.map_cons,
+    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih, map_smul, List.map_cons,
       List.prod_cons, mul_comm, mul_smul]
     exact congrArg _ <| Subtype.ext <| hasHeckeIdealEigenvalue_heckeIdealEigenvalue 𝔭.1 hψ 𝔭.2
 

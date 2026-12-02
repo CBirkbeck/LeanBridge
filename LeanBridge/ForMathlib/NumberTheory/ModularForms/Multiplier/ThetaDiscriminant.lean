@@ -84,7 +84,7 @@ lemma thetaSeries_mul_discriminant_mem_halfIntegralWeightCuspSpace : thetaSeries
   have hunit : IsUnit ((γ 1 1 : ℤ) : ZMod 4) := by
     have hc : ((4 : ℕ) : ℤ) ∣ γ 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hγ)
     rcases hc with ⟨c, hc⟩
-    exact (ZMod.coe_int_isUnit_iff_isCoprime _ _).mpr ⟨-γ 0 1 * c, γ 0 0, by
+    exact (ZMod.isUnit_intCast_iff_isCoprime _ _).mpr ⟨-γ 0 1 * c, γ 0 0, by
       linear_combination γ.fin_two_mul_sub_mul_eq_one + γ 0 1 * hc⟩
   have hε : (thetaEpsilon (γ 1 1))⁻¹ ^ (2 * 12) = 1 := by
     rw [thetaEpsilon]

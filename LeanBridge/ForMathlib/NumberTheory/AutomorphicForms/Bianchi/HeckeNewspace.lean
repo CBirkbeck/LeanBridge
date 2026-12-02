@@ -596,7 +596,7 @@ lemma commute_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk 
             (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)))) :=
       hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔮 h𝔮p _
         (hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔭 h𝔭p Φ hc)
-    rw [End.mul_apply, End.mul_apply]
+    rw [mul_apply_eq_comp, mul_apply_eq_comp]
     refine eq_of_hasBianchiWhittakerExpansion h₁ h₂ fun α _ ↦ ?_
     rw [bianchiCoeffHecke_comm (generator_ne_zero h𝔭) (generator_ne_zero h𝔮)
       (isCoprime_generator h𝔭 h𝔭p h𝔮 h𝔮p hne)]

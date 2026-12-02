@@ -33,10 +33,10 @@ The lattice `ℤ` of `ℝ¹` is strongly perfect, and even a spherical `t`-desig
 its minimal vectors `±1` form the whole unit sphere, on which every average is the mean of the
 values at `±1`.
 
-Tau Ceti's main branch, past the pin, has the uniform law `TauCeti.Probability.uniformSphereMeasure`
-on the unit sphere (the normalised `volume.toSphere`) and its second moments
+Tau Ceti has, at the pin, the uniform law `TauCeti.Probability.uniformSphereMeasure` on the unit
+sphere (the normalised `volume.toSphere`) and its second moments
 `TauCeti.Probability.integral_inner_mul_inner_uniformSphereMeasure`: `∫ ⟪u, x⟫ ⟪v, x⟫ = ⟪u, v⟫ / n`.
-At the bump the moments below follow from them.
+The moments below follow from them.
 
 ## Main definitions
 

@@ -10,9 +10,9 @@ dividing `q₁` if `χ₁(m) = χ₂(m)` for every integer `m` prime to `q₁`, 
 itself induces it, and every character is induced by exactly one primitive character, Mathlib's
 `DirichletCharacter.primitiveCharacter` at the level of its conductor. The uniqueness rests on the
 invariance of the conductor under `changeLevel` (Mathlib's
-`DirichletCharacter.conductor_changeLevel`) and on the injectivity of `changeLevel`; Tau Ceti's main
-has the same short argument as `DirichletCharacter.IsPrimitive.changeLevel_eq_changeLevel_iff`,
-which is not at the pinned commit.
+`DirichletCharacter.conductor_changeLevel`) and on the injectivity of `changeLevel`; Tau Ceti has
+the same short argument at the pin, as
+`DirichletCharacter.IsPrimitive.changeLevel_eq_changeLevel_iff`.
 
 ## Main definitions
 

@@ -52,7 +52,7 @@ def Frob (R : Type*) (p : ℕ) [CommRing R] [Module (ZMod p) R]
 lemma iter_Frob (R : Type*) (p : ℕ) [CommRing R]
     [Module (ZMod p) R] [CharP R p] [hp : Fact $ Nat.Prime p] (x : R) (n : ℕ) :
     ( (Frob R p) ^ n) x = x ^ (p ^ n) := by
-  rw [Module.End.pow_apply]
+  rw [pow_apply_eq_iterate]
   exact iterate_frobenius p n x
 
 /--If `M` is an `R`-submodule, then an element is in `y • ⊤` if and only if it can be written as `y • a` for `a` in `M`· -/

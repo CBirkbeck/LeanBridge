@@ -17,10 +17,10 @@ through any permutation, an irreducible character of `O(d)` occurs in Weyl's con
 most one partition, and at most one irreducible character occurs in Weyl's construction for a given
 partition.
 
-Tau Ceti's `TauCeti.harmonicTensors` are the same tensors in `PiTensorProduct` form. On Tau Ceti's
-main, `TauCeti.isCompl_harmonicTensors_iSup_range_orthogonalCupCapAt` has the same content as the
-two short statements on the decomposition here, which can be replaced after the next bump if the
-tensors are moved to that form.
+Tau Ceti's `TauCeti.harmonicTensors` are the same tensors in `PiTensorProduct` form. At the pin,
+`TauCeti.isCompl_harmonicTensors_iSup_range_orthogonalCupCapAt` has the same content as the two
+short statements on the decomposition here, which can be replaced by it if the tensors are moved to
+that form.
 
 ## Main definitions
 
@@ -374,7 +374,7 @@ lemma youngOp_youngOp {t : ℂ}
   have h₁ : (slotRep (Fin m) (Fin d)).asAlgebraHom (μ.youngSymmetrizer ℂ * μ.youngSymmetrizer ℂ) z =
       (slotRep (Fin m) (Fin d)).asAlgebraHom (t • μ.youngSymmetrizer ℂ) z := by
     rw [ht]
-  simpa only [map_mul, End.mul_apply, map_smul, LinearMap.smul_apply] using h₁
+  simpa only [map_mul, mul_apply_eq_comp, map_smul, LinearMap.smul_apply] using h₁
 
 lemma isotypicMatrix_mulVec_mulVec (z : (P → Fin d) → ℂ) :
     isotypicMatrix χ *ᵥ (isotypicMatrix χ *ᵥ z) = isotypicMatrix χ *ᵥ z := by
@@ -465,7 +465,7 @@ lemma eq_of_traceless {χ' : IrrepClass ℂ (ambientGroup w d)} (hw : Even w)
         μ.youngSymmetrizer ℂ) x =
           (slotRep (Fin m) (Fin d)).asAlgebraHom (l • μ.youngSymmetrizer ℂ) x := by
       rw [hl]
-    simpa only [map_mul, End.mul_apply, map_smul, LinearMap.smul_apply] using h₁
+    simpa only [map_mul, mul_apply_eq_comp, map_smul, LinearMap.smul_apply] using h₁
   have hl₀ : l = 0 := by
     by_contra hl₁
     refine hne ?_

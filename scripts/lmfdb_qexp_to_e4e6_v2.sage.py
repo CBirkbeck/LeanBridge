@@ -130,10 +130,10 @@ def emit_bridge_lemma(name, polydata_name, form_name, n_monoms):
     # then n smul rewrites and n monom rewrites.
     rw_lines = []
     for _ in range(n_monoms - _sage_const_1 ):
-        rw_lines.append("ModularForm.coe_add")
+        rw_lines.append("FunLike.coe_add")
         rw_lines.append("ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL")
     for _ in range(n_monoms):
-        rw_lines.append("ModularForm.IsGLPos.coe_smul")
+        rw_lines.append("FunLike.coe_smul")
     for _ in range(n_monoms):
         rw_lines.append("ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL")
     for _ in range(n_monoms):
@@ -217,14 +217,14 @@ def emit_coeff_decomp(weight, n_pieces, alpha_name):
     rhs = "\n        + ".join(rhs_terms)
 
     # Proof: alternate coe_add + qExpansion_add (n_pieces - 1 times), then
-    # for each non-zero α power: IsGLPos.coe_smul + qExpansion_smul, then simp.
+    # for each non-zero α power: FunLike.coe_smul + qExpansion_smul, then simp.
     n_smuls = n_pieces - _sage_const_1   # f_0 isn't smul'd
     rw_lines = []
     for _ in range(n_pieces - _sage_const_1 ):
-        rw_lines.append("ModularForm.coe_add")
+        rw_lines.append("FunLike.coe_add")
         rw_lines.append("ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL")
     for _ in range(n_smuls):
-        rw_lines.append("ModularForm.IsGLPos.coe_smul")
+        rw_lines.append("FunLike.coe_smul")
     for _ in range(n_smuls):
         rw_lines.append("ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL")
     rw_chain = ",\n    ".join(rw_lines)

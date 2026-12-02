@@ -51,11 +51,11 @@ lemma slash_apply : slash ρ γ f τ = ρ (denomGL γ τ)⁻¹ (f (γ • τ)) :
 lemma slash_mul : slash ρ (γ * γ') f = slash ρ γ' (slash ρ γ f) := by
   ext τ
   rw [slash_apply, slash_apply, slash_apply, denomGL_mul, mul_inv_rev, map_mul, mul_smul,
-    End.mul_apply]
+    mul_apply_eq_comp]
 
 lemma slash_one : slash ρ 1 f = f := by
   ext τ
-  rw [slash_apply, denomGL_one, inv_one, map_one, one_smul, End.one_apply]
+  rw [slash_apply, denomGL_one, inv_one, map_one, one_smul, one_apply_eq_self]
 
 lemma slash_zero : slash ρ γ (0 : SiegelUpperHalfSpace l → V) = 0 := by
   ext τ
@@ -105,8 +105,8 @@ lemma mem_modularForms_iff_slash : f ∈ modularForms ρ Γ ψ ↔ IsHolomorphic
   refine forall_congr' fun τ ↦ ?_
   rw [slash_apply, Pi.smul_apply]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [h, map_smul, ← End.mul_apply, ← map_mul, inv_mul_cancel, map_one, End.one_apply]
-  · rw [← map_smul, ← h, ← End.mul_apply, ← map_mul, mul_inv_cancel, map_one, End.one_apply]
+  · rw [h, map_smul, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
+  · rw [← map_smul, ← h, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
 lemma const_mem_modularForms (v : V) :
     Function.const _ v ∈ modularForms (Representation.trivial ℂ (GL l ℂ) V) Γ 1 := by

@@ -251,10 +251,10 @@ def emit_bridge_lemma(name, polydata_name, form_name, n_monoms):
 
     rw_lines = []
     for _ in range(n_monoms - _sage_const_1 ):
-        rw_lines.append("ModularForm.coe_add")
+        rw_lines.append("FunLike.coe_add")
         rw_lines.append("ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL")
     for _ in range(n_monoms):
-        rw_lines.append("ModularForm.IsGLPos.coe_smul")
+        rw_lines.append("FunLike.coe_smul")
     for _ in range(n_monoms):
         rw_lines.append("ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL")
     for _ in range(n_monoms):
@@ -305,10 +305,10 @@ def emit_coeff_decomp(weight, n_pieces, alpha_name):
     n_smuls = n_pieces - _sage_const_1 
     rw_lines = []
     for _ in range(n_pieces - _sage_const_1 ):
-        rw_lines.append("ModularForm.coe_add")
+        rw_lines.append("FunLike.coe_add")
         rw_lines.append("ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL")
     for _ in range(n_smuls):
-        rw_lines.append("ModularForm.IsGLPos.coe_smul")
+        rw_lines.append("FunLike.coe_smul")
     for _ in range(n_smuls):
         rw_lines.append("ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL")
     rw_chain = ",\n    ".join(rw_lines)

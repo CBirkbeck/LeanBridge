@@ -130,7 +130,7 @@ lemma isCenterFinite_of_forall_lie_eq_zero (F : smoothFunctions n)
       exact add_mem ha hb
     | mul a b ha hb =>
       rcases Submodule.mem_span_singleton.mp hb with ⟨r, hr⟩
-      rw [map_mul, End.mul_apply, ← hr, map_smul]
+      rw [map_mul, mul_apply_eq_comp, ← hr, map_smul]
       exact Submodule.smul_mem _ r ha
   exact ⟨F.2, Submodule.finiteDimensional_of_le <| Submodule.span_le.mpr <|
     Set.range_subset_iff.mpr fun z ↦ h z⟩

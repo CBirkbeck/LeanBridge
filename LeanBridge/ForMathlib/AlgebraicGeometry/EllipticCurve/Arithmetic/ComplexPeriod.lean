@@ -92,7 +92,7 @@ noncomputable def complexPeriod : ℝ :=
   2 * W.periodCovolume
 
 private lemma measurable_integrand : Measurable fun x : ℂ ↦ ‖W.Ψ₂Sq.eval x‖ₑ⁻¹ :=
-  W.Ψ₂Sq.continuous.measurable.enorm.inv
+  W.Ψ₂Sq.continuous.measurable.eNorm.inv
 
 /-- **The integral of the complex period is positive**, for every Weierstrass curve over `ℂ`: its
 integrand is positive everywhere. -/
@@ -136,8 +136,8 @@ private lemma exists_enorm_sub_inv_mul_le (h₁₂ : e₁ ≠ e₂) (h₁₃ : e
 private lemma enorm_eval_Ψ₂Sq_inv_le
     (hfac : ∀ x : ℂ, ‖W.Ψ₂Sq.eval x‖ = 4 * (‖x - e₁‖ * ‖x - e₂‖ * ‖x - e₃‖)) (x : ℂ) :
     ‖W.Ψ₂Sq.eval x‖ₑ⁻¹ ≤ ‖x - e₁‖ₑ⁻¹ * ‖x - e₂‖ₑ⁻¹ * ‖x - e₃‖ₑ⁻¹ := by
-  rw [← ENNReal.mul_inv (Or.inr enorm_ne_top) (Or.inl enorm_ne_top),
-    ← ENNReal.mul_inv (Or.inr enorm_ne_top) (Or.inl (ENNReal.mul_ne_top enorm_ne_top enorm_ne_top))]
+  rw [← ENNReal.mul_inv (Or.inr eNorm_ne_top) (Or.inl eNorm_ne_top),
+    ← ENNReal.mul_inv (Or.inr eNorm_ne_top) (Or.inl (ENNReal.mul_ne_top eNorm_ne_top eNorm_ne_top))]
   refine ENNReal.inv_le_inv.mpr ?_
   simp only [← ofReal_norm]
   rw [hfac x, ← ENNReal.ofReal_mul (norm_nonneg _), ← ENNReal.ofReal_mul (by positivity)]
@@ -152,7 +152,7 @@ private lemma setLIntegral_closedBall_lt_top (h₁₂ : e₁ ≠ e₂) (h₁₃ 
       rw [mem_closedBall_zero_iff] at hx
       rw [Metric.mem_closedBall, dist_eq_norm]
       linarith [norm_sub_le x e]
-    simp_rw [enorm_sub_rev _ e, ← ENNReal.rpow_neg_one]
+    simp_rw [eNorm_sub_rev _ e, ← ENNReal.rpow_neg_one]
     refine (lintegral_mono_set hsub).trans_lt ?_
     rw [TauCeti.setLIntegral_closedBall_enorm_sub_rpow (by norm_num) (by positivity) e]
     exact ENNReal.ofReal_lt_top
@@ -213,9 +213,9 @@ lemma complexPeriodLIntegral_variableChange :
   -- the integrand of `C • W` at `x` is `|u|⁶` times that of `W` at `u² x + r`
   have hpt (x : ℂ) : ‖(C • W).Ψ₂Sq.eval x‖ₑ⁻¹ = ‖(C.u : ℂ)‖ₑ ^ 6 *
       ‖W.Ψ₂Sq.eval ((C.u : ℂ) ^ 2 * (x + C.r / (C.u : ℂ) ^ 2))‖ₑ⁻¹ := by
-    rw [eval_variableChange_Ψ₂Sq, mul_add, mul_div_cancel₀ _ hu2, enorm_mul,
-      ENNReal.mul_inv (Or.inl (by simp)) (Or.inl (by simp)), enorm_pow, Units.val_inv_eq_inv_val,
-      enorm_inv C.u.ne_zero, ENNReal.inv_pow, inv_inv]
+    rw [eval_variableChange_Ψ₂Sq, mul_add, mul_div_cancel₀ _ hu2, eNorm_mul,
+      ENNReal.mul_inv (Or.inl (by simp)) (Or.inl (by simp)), eNorm_pow, Units.val_inv_eq_inv_val,
+      eNorm_inv C.u.ne_zero, ENNReal.inv_pow, inv_inv]
   -- translation invariance removes the shift by `r / u²`
   have htrans : ∫⁻ x, ‖W.Ψ₂Sq.eval ((C.u : ℂ) ^ 2 * (x + C.r / (C.u : ℂ) ^ 2))‖ₑ⁻¹ =
       ∫⁻ x, ‖W.Ψ₂Sq.eval ((C.u : ℂ) ^ 2 * x)‖ₑ⁻¹ :=
@@ -227,7 +227,7 @@ lemma complexPeriodLIntegral_variableChange :
       ← map_volume_mul_left hu2]
     exact ((measurableEmbedding_mulLeft₀ hu2).lintegral_map fun y ↦ ‖W.Ψ₂Sq.eval y‖ₑ⁻¹).symm
   have hconst : ‖(C.u : ℂ)‖ₑ ^ 6 * (‖(C.u : ℂ) ^ 2‖ₑ ^ 2)⁻¹ = ‖(C.u : ℂ)‖ₑ ^ 2 := by
-    rw [enorm_pow, ← pow_mul, ← div_eq_mul_inv, eq_comm, ENNReal.eq_div_iff (by simp) (by simp),
+    rw [eNorm_pow, ← pow_mul, ← div_eq_mul_inv, eq_comm, ENNReal.eq_div_iff (by simp) (by simp),
       ← pow_add]
   rw [complexPeriodLIntegral, complexPeriodLIntegral]
   simp_rw [hpt]
@@ -239,7 +239,7 @@ lemma complexPeriodLIntegral_variableChange :
 lemma periodCovolume_variableChange :
     (C • W).periodCovolume = ‖(C.u : ℂ)‖ ^ 2 * W.periodCovolume := by
   rw [periodCovolume, periodCovolume, complexPeriodLIntegral_variableChange, ENNReal.toReal_mul,
-    ENNReal.toReal_pow, toReal_enorm]
+    ENNReal.toReal_pow, toReal_eNorm]
   ring1
 
 /-- **The complex period scales by `|u|²` under a change of variables** `C = (u, r, s, t)`. -/

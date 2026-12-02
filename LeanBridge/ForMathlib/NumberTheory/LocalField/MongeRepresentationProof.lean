@@ -233,7 +233,7 @@ lemma hasSameRams_of_isInvariantOf [Fact p.Prime] {J : HerbrandInvariant p}
       have h₂ : ∑ x ∈ range k, (I.ram (x + 1) - I.ram x) / (I.ε * p ^ x) =
           ∑ x ∈ range k, (J.ram (x + 1) - J.ram x) / (J.ε * p ^ x) :=
         hsk
-      rw [h₂, add_right_inj, hε, ih hk'.le, div_left_inj'] at h₁
+      rw [h₂, add_right_inj, hε, ih hk'.le, div_left_inj₀] at h₁
       · linarith
       · have hp₀ : (0 : ℚ) < p :=
           natCast_prime_pos

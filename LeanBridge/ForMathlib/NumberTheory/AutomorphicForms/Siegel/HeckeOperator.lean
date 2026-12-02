@@ -93,7 +93,7 @@ lemma gspSlash_mul (α β : gspPlus (Fin n)) :
     gspSlash ρ (α * β) f = gspSlash ρ β (gspSlash ρ α f) := by
   ext τ
   simp only [gspSlash, gspDenomGL_mul, gspSmul_mul, multiplier_mul, mul_inv_rev, map_mul,
-    End.mul_apply, map_smul, smul_smul, Rat.cast_mul, mul_zpow, mul_comm]
+    mul_apply_eq_comp, map_smul, smul_smul, Rat.cast_mul, mul_zpow, mul_comm]
 
 variable {Δ : Submonoid (GL (Fin n ⊕ Fin n) ℚ)} [Fact (Δ ≤ gspPlusGL (Fin n))]
 

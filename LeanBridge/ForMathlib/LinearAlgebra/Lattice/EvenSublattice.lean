@@ -13,9 +13,8 @@ form `4k²`.
 
 `L` is even exactly when it is its own even sublattice, and `L₀` has index at most `2` in `L`:
 index `1` for an even lattice and index `2` for an odd one
-(`TauCeti.IntegralLattice.natCard_quotient_evenSubmodule`). The index bound is Tau Ceti main's
-`relIndex_evenSublattice_le_two`, not at the pin; it is a few lines from the pin, proved here, to
-be replaced after the bump.
+(`TauCeti.IntegralLattice.natCard_quotient_evenSubmodule`). The index bound is Tau Ceti's
+`relIndex_evenSublattice_le_two`, at the pin; the version proved here is to be replaced by it.
 
 ## Main results
 
@@ -45,8 +44,8 @@ lemma isEven_iff_evenSublattice_eq : L.IsEven ↔ L.evenSublattice = L := by
   · rw [← evenSublattice_carrier_submoduleOf, h, Submodule.submoduleOf_self]
 
 /-- **The even sublattice of an integral lattice `L` has index at most `2` in `L`** (LMFDB
-`lattice.even_sublattice`): index `1` if `L` is even, `2` otherwise. This is Tau Ceti main's
-`relIndex_evenSublattice_le_two`, not at the pin. -/
+`lattice.even_sublattice`): index `1` if `L` is even, `2` otherwise. This is Tau Ceti's
+`relIndex_evenSublattice_le_two`, at the pin. -/
 lemma natCard_quotient_evenSubmodule_le_two : Nat.card (L ⧸ L.evenSubmodule) ≤ 2 := by
   by_cases hL : L.IsEven
   · rw [(isEven_iff_evenSubmodule_eq_top L).mp hL]

@@ -286,7 +286,8 @@ lemma vectorKlingenTerm_mul (hk : Even k)
       (SymplecticGroup.map (Int.castRingHom ℝ) δ • Z).val 0 0 ≠ 0 :=
     denom_zero_zero_ne_zero hγ
   rw [vectorKlingenTerm, vectorKlingenTerm, map_mul, mul_smul, denomGL_mul, mul_inv_rev, map_mul,
-    End.mul_apply, rhoKJ_denomGL_inv_of_mem hk hγ, map_smul, smul_smul, topLeft_smul_of_mem hγ, hf]
+    mul_apply_eq_comp, rhoKJ_denomGL_inv_of_mem hk hγ, map_smul, smul_smul, topLeft_smul_of_mem hγ,
+    hf]
   congr 1
   rw [coe_topLeft, ← denom_zero_zero_of_mem hγ, mul_right_comm, ← zpow_add₀ h₀, add_neg_cancel,
     zpow_zero, one_mul]
@@ -307,7 +308,7 @@ lemma vectorKlingenTerm_smul (β : symplecticGroup (Fin 2) ℤ) :
       rhoKJ k j (denomGL (SymplecticGroup.map (Int.castRingHom ℝ) β) Z)
         (vectorKlingenTerm Z k j f (δ * β)) := by
   rw [vectorKlingenTerm, vectorKlingenTerm, map_mul, mul_smul, denomGL_mul, mul_inv_rev, map_smul,
-    ← End.mul_apply, ← map_mul, mul_inv_cancel_left]
+    ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
 
 /-- The right translation `P δ ↦ P δ β` of the cosets of the Klingen parabolic subgroup. -/
 noncomputable def klingenCosetsMul (β : symplecticGroup (Fin 2) ℤ) :
@@ -327,6 +328,6 @@ lemma vectorKlingenTerm_out_mul (hk : Even k)
 variable (k j f) in
 lemma vectorKlingenTerm_one :
     vectorKlingenTerm Z k j f 1 = f (topLeft Z) • ⨂ₛ[ℂ] _ : Fin j, Pi.single 0 1 := by
-  rw [vectorKlingenTerm, map_one, one_smul, denomGL_one, inv_one, map_one, End.one_apply]
+  rw [vectorKlingenTerm, map_one, one_smul, denomGL_one, inv_one, map_one, one_apply_eq_self]
 
 end SiegelUpperHalfSpace

@@ -45,7 +45,8 @@ noncomputable def finrankInvariantsField (H : Subgroup Gal(K/ℚ)) : ℕ :=
 
 lemma finrankInvariantsField_bot : ρ.finrankInvariantsField ⊥ = finrank k V := by
   have h : invariants (ρ.comp (⊥ : Subgroup Gal(K/ℚ)).subtype) = ⊤ := eq_top_iff.mpr fun v _ g ↦ by
-    rw [MonoidHom.comp_apply, Subgroup.coe_subtype, Subgroup.mem_bot.mp g.2, map_one, End.one_apply]
+    rw [MonoidHom.comp_apply, Subgroup.coe_subtype, Subgroup.mem_bot.mp g.2, map_one,
+      one_apply_eq_self]
   rw [finrankInvariantsField, h, finrank_top]
 
 lemma finrankInvariantsField_map_conj (H : Subgroup Gal(K/ℚ)) (g : Gal(K/ℚ)) :
@@ -53,7 +54,7 @@ lemma finrankInvariantsField_map_conj (H : Subgroup Gal(K/ℚ)) (g : Gal(K/ℚ))
   let e : V ≃ₗ[k] V := LinearEquiv.ofLinearMap (ρ g) (ρ g⁻¹)
     (LinearMap.ext fun x ↦ ρ.self_inv_apply g x) (LinearMap.ext fun x ↦ ρ.inv_self_apply g x)
   have hρ (h : Gal(K/ℚ)) (v : V) : ρ (g * h * g⁻¹) v = ρ g (ρ h (ρ g⁻¹ v)) := by
-    rw [map_mul, map_mul, End.mul_apply, End.mul_apply]
+    rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]
   have h : invariants (ρ.comp (H.map (MulAut.conj g)).subtype) = (invariants (ρ.comp H.subtype)).map
       (e : V →ₗ[k] V) := by
     ext v

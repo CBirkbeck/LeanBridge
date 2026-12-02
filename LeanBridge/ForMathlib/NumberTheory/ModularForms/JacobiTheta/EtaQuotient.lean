@@ -24,13 +24,13 @@ function is a modular form of weight `1/2` for the theta group, not of level `4`
 function of level `4` is `θ(2z) = ∑_{n ∈ ℤ} e^{2πin²z}`, for which the same identities are restated
 in `LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaProduct`.
 
-Tau Ceti's main, not at LeanBridge's pin, has the Euler-product bookkeeping that private lemmas do
-here: the splitting of `∏_{n ≥ 1} (1 - qⁿ)` by the parity of `n`
+Tau Ceti has, at the pin, the Euler-product bookkeeping that private lemmas do here: the splitting
+of `∏_{n ≥ 1} (1 - qⁿ)` by the parity of `n`
 (`TauCeti.tprod_one_sub_pow_eq_tprod_one_sub_pow_odd_mul`,
 `TauCeti.tprod_one_sub_pow_odd_mul_tprod_one_add_pow_odd`), `η` as an exponential times the Euler
 product (`TauCeti.ModularForm.eta_eq_exp_mul_tprod`), and `η(2τ)`, `η(τ/2)` and `η((τ + 1)/2)` as
 `η(τ)` times products (`TauCeti.ModularForm.eta_two_mul`, `TauCeti.ModularForm.eta_div_two`,
-`TauCeti.ModularForm.eta_add_one_div_two`). They can replace those lemmas after the bump.
+`TauCeti.ModularForm.eta_add_one_div_two`). They can replace those lemmas.
 
 ## Main results
 

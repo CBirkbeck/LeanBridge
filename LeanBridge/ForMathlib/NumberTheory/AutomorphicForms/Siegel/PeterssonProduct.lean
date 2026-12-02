@@ -143,8 +143,8 @@ lemma peterssonIntegrand_smul (hb : IsAdmissibleForm ρ b) {γ : symplecticGroup
     rw [hb, star_star]
   simp only [peterssonIntegrand_apply, hf, hg, map_smul, LinearMap.smul_apply,
     LinearMap.map_smulₛₗ, smul_eq_mul]
-  rw [← mul_assoc, hcc, one_mul, hJ, ← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul,
-    ← map_mul, star_denomGL_mul_imGL_smul_mul_denomGL]
+  rw [← mul_assoc, hcc, one_mul, hJ, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul, ← map_mul,
+    star_denomGL_mul_imGL_smul_mul_denomGL]
 
 open scoped Classical in
 /-- A **fundamental domain** of `Γ` for its action on the Siegel upper half-space through

@@ -80,8 +80,8 @@ lemma PrimeSieve_loop_multiples_aux (P : List ℕ)  (i : ℕ)
       ((List.filter (fun x => x ≠ P[i+ 1] → x.mod P[i + 1] ≠ 0 ) L)):= by
       refine List.Sublist.mem hnn (PrimeSieve_loop_sublist (by omega) (by omega) _)
     simp only [PrimeSieve_loop, ne_eq, decide_implies, decide_not, dite_eq_ite, ite_not,
-      Bool.if_true_left, List.mem_filter, Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_eq_eq_not,
-      Bool.not_true, decide_eq_false_iff_not] at hnaux
+      Bool.ite_true_left, List.mem_filter, Bool.or_eq_true, decide_eq_true_eq,
+      Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not] at hnaux
     rw [Nat.dvd_iff_mod_eq_zero] at hn
     rcases hnaux.2 with h1 | h2
     · contradiction
@@ -97,7 +97,7 @@ lemma PrimeSieve_loop_prime_mem {P : List ℕ} {i : ℕ} (hdd : i < P.length)
   | succ i hi =>
     intro L hnndup
     simp only [PrimeSieve_loop, hdd, ↓reduceDIte, ne_eq, decide_implies, decide_not, dite_eq_ite,
-      ite_not, Bool.if_true_left]
+      ite_not, Bool.ite_true_left]
     refine hi (by omega) ?_ ?_
     · intro k hk
       exact hn k (by omega)

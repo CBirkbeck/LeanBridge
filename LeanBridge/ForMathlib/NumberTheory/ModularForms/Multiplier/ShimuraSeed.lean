@@ -42,7 +42,7 @@ variable {N : ℕ}
 
 private lemma emod_four_of_isUnit (h4 : 4 ∣ N) {d : ℤ} (hd : IsUnit (d : ZMod N)) :
     d % 4 = 1 ∨ d % 4 = 3 := by
-  have hc : IsCoprime (N : ℤ) d := (ZMod.coe_int_isUnit_iff_isCoprime d N).mp hd
+  have hc : IsCoprime (N : ℤ) d := (ZMod.isUnit_intCast_iff_isCoprime d N).mp hd
   rcases Int.even_or_odd d with he | ho
   · have h2 : IsUnit (2 : ℤ) := hc.isUnit_of_dvd' ((by norm_num : (2 : ℤ) ∣ 4).trans
       (Int.natCast_dvd_natCast.mpr h4)) he.two_dvd
@@ -287,7 +287,7 @@ lemma injective_gamma0InfPair : Function.Injective (gamma0InfPair (N := N)) := b
 lemma exists_gamma0InfPair_eq (hN1 : N ≠ 1) {p : ℤ × ℤ} (hp : IsUnit (p.2 : ZMod N)) :
     ∃ x, gamma0InfPair (N := N) x = p := by
   have hN : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
-  have hcop : IsCoprime (N : ℤ) p.2 := (ZMod.coe_int_isUnit_iff_isCoprime p.2 N).mp hp
+  have hcop : IsCoprime (N : ℤ) p.2 := (ZMod.isUnit_intCast_iff_isCoprime p.2 N).mp hp
   have hp2 : p.2 ≠ 0 := by
     intro h0
     rw [h0, isCoprime_zero_right, Int.isUnit_iff] at hcop

@@ -29,7 +29,7 @@ attribute [local instance] TauCeti.normedAlgebraRatOfReal
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]
 
 local instance : CompleteSpace R :=
-  FiniteDimensional.complete ℝ R
+  FiniteDimensional.completeSpace ℝ R
 
 namespace Subgroup
 

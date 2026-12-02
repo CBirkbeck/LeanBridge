@@ -246,7 +246,8 @@ lemma mem_ideal_smul_one_iff {x : K} :
 
 lemma mem_gammaZeroLattice_one_iff : v ∈ gammaZeroLattice (1 : FractionalIdeal (𝓞 K)⁰ K) 𝔑 ↔
     ∃ w : Fin 2 → 𝓞 K, w 1 ∈ 𝔑 ∧ algebraMap (𝓞 K) K ∘ w = v := by
-  rw [mem_gammaZeroLattice, FractionalIdeal.coe_one, Submodule.mem_one, mem_ideal_smul_one_iff]
+  rw [mem_gammaZeroLattice, FractionalIdeal.coeToSubmodule_one, Submodule.mem_one,
+    mem_ideal_smul_one_iff]
   refine ⟨fun ⟨⟨a, ha⟩, ⟨b, hb, hb'⟩⟩ ↦ ⟨![a, b], hb, funext fun i ↦ ?_⟩, fun ⟨w, hw, hw'⟩ ↦
     ⟨⟨w 0, congrFun hw' 0⟩, ⟨w 1, hw, congrFun hw' 1⟩⟩⟩
   fin_cases i

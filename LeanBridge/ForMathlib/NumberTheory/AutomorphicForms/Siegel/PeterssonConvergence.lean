@@ -465,7 +465,7 @@ variable (b) in
 lemma peterssonForm_pos (hadm : IsAdmissibleForm ρ b) (hpos : ∀ v, v ≠ 0 → 0 < b v v)
     (τ : SiegelUpperHalfSpace (Fin 2)) {v : V} (hv : v ≠ 0) : 0 < b (ρ (imGL τ) v) v := by
   rcases exists_star_mul_eq_imGL τ with ⟨M, hM⟩
-  rw [hM, map_mul, End.mul_apply, hadm, star_star]
+  rw [hM, map_mul, mul_apply_eq_comp, hadm, star_star]
   refine hpos _ fun h ↦ hv ?_
   rw [← ρ.inv_self_apply M v, h, map_zero]
 

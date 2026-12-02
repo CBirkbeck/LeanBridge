@@ -274,7 +274,7 @@ lemma IsGorenstein.isUnit_of_div_self_eq_one (hR : R.IsGorenstein) {I : Fraction
       ← div_self_eq_traceDualSubmodule_mul, hII, traceDualSubmodule_one]
   let J : FractionalIdeal R⁰ K := ⟨R.traceDualSubmodule I, FractionalIdeal.isFractional_of_fg hJ⟩
   have hIJ : I * J = R.traceDualFractionalIdeal :=
-    FractionalIdeal.coeToSubmodule_inj.mp (by rw [FractionalIdeal.coe_mul]; exact hmul)
+    FractionalIdeal.coeToSubmodule_inj.mp (by rw [FractionalIdeal.coeToSubmodule_mul]; exact hmul)
   exact isUnit_of_mul_isUnit_left (hIJ ▸ hR.isUnit_traceDualFractionalIdeal)
 
 variable [Nontrivial K]

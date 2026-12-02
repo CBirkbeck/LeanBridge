@@ -65,7 +65,7 @@ lemma highestWeight_injective {g : ℕ} : Function.Injective (highestWeight (g :
   induction i using WellFoundedGT.induction with
   | ind i ih =>
     have h₁ (e : Fin g → ℕ) : highestWeight e i = e i + ∑ k ∈ Finset.Ioi i, e k := by
-      rw [highestWeight, ← Finset.Ioi_insert, Finset.sum_insert (by simp)]
+      rw [highestWeight, ← Finset.insert_Ioi, Finset.sum_insert (by simp)]
     have h₂ : ∑ k ∈ Finset.Ioi i, c k = ∑ k ∈ Finset.Ioi i, c' k :=
       Finset.sum_congr rfl fun k hk ↦ ih k (Finset.mem_Ioi.mp hk)
     have h₃ : highestWeight c i = highestWeight c' i := congrFun h i

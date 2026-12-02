@@ -106,8 +106,8 @@ lemma doubleCoset_heckeDiagonal_eq_iUnion (h𝔭 : (Ideal.span {p}).IsPrime)
         rcases Ideal.mem_span_singleton'.mp ha with ⟨u, rfl⟩
         exact heckeLower_mem_doubleCoset hϖ hn (by rw [mul_comm, han])
       · have hq : (q.out : K) ∈ (1 : Submodule (𝓞 K) K) := by
-          simpa only [translationLattice, inv_one, Units.val_one, FractionalIdeal.coe_one] using
-            q.out.2
+          simpa only [translationLattice, inv_one, Units.val_one,
+            FractionalIdeal.coeToSubmodule_one] using q.out.2
         rcases Submodule.mem_one.mp hq with ⟨b, hb⟩
         rw [heckeCosetRep, ← hb]
         exact heckeUpper_mem_doubleCoset hϖ b

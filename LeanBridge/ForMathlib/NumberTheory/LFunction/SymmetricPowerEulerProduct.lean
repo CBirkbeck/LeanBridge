@@ -254,7 +254,7 @@ lemma norm_le_of_mem_symmetricPowerSatakeParameters (hp : p.Prime) {x : ℂ}
     (hx : x ∈ L.symmetricPowerSatakeParameters n p) : ‖x‖ ≤ ((p : ℝ) ^ 2) ^ n := by
   rcases List.mem_map.mp (Multiset.mem_coe.mp hx) with ⟨s, hs, rfl⟩
   have h : ‖(s : Multiset ℂ).prod‖₊ ≤ ((p : ℝ≥0) ^ 2) ^ n := by
-    rw [Multiset.nnnorm_prod]
+    rw [Multiset.nnNorm_prod]
     refine (Multiset.prod_le_pow_card _ ((p : ℝ≥0) ^ 2) fun y hy ↦ ?_).trans_eq (by simp)
     rcases Multiset.mem_map.mp hy with ⟨α, hα, rfl⟩
     rw [← NNReal.coe_le_coe]

@@ -380,7 +380,7 @@ private theorem exists_complement_card_three :
   obtain ⟨C, hC⟩ : ∃ C : Subgroup GalP, K.IsComplement' C := by
     apply Subgroup.exists_right_complement'_of_coprime (N := K)
     rw [card_ker, hindex]; decide
-  exact ⟨C, hC, by have := hC.card_mul; rw [card_ker, cardGalP] at this; omega⟩
+  exact ⟨C, hC, by have := hC.card_mul_card; rw [card_ker, cardGalP] at this; omega⟩
 
 open IdealArithmetic.Galois.EvenSextic in
 /-- **The block permutation has order 3.** For `c₀ ≠ 1` in the `C₃` complement `C`, the block-label

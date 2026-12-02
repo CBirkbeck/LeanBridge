@@ -33,9 +33,8 @@ The converse for imprimitive characters rests on Parseval's identity
 `∑_a |τ_a(χ)|² = N φ(N)` and on a nonzero Gauss sum at a non-unit: if `χ` is induced by the
 primitive character `ψ` of modulus `d < N`, then `τ_{N/d}(χ)` is a positive multiple of `τ(ψ) ≠ 0`.
 That the Gauss sum of a primitive character does not vanish is, for any primitive additive
-character, `DirichletCharacter.gaussSum_ne_zero_of_isPrimitive` on Tau Ceti's main, which is not at
-its pin; the case of the standard additive character is proved here and should be replaced by it
-after the bump.
+character, Tau Ceti's `DirichletCharacter.gaussSum_ne_zero_of_isPrimitive`, at the pin; the case of
+the standard additive character is proved here and should be replaced by it.
 
 ## Main definitions
 

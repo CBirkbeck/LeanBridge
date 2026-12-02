@@ -10,10 +10,10 @@ that the space `M_k(SL₂(ℤ))` of level one modular forms is stable under this
 `q`-expansions, and every form of even weight at least four is a multiple of the Eisenstein series
 plus the discriminant times a form of weight lower by twelve.
 
-The rationality of these `q`-expansions is short here, and it is on Tau Ceti's main as
+The rationality of these `q`-expansions is short here, and Tau Ceti has it at the pin, as
 `TauCeti.ModularForm.qExpansion_E_mem_range_map` and
-`TauCeti.ModularForm.exists_discriminant_qExpansion_coeff_eq_intCast`, not at the pin: they can
-replace the two lemmas on it after the bump.
+`TauCeti.ModularForm.exists_discriminant_qExpansion_coeff_eq_intCast`: they can replace the two
+lemmas on it.
 
 ## Main results
 

@@ -146,7 +146,7 @@ lemma isHondaTate_X_sub_C_sq (s : ℕ) : ((X - C ((p ^ s : ℕ) : ℤ)) ^ 2).IsH
   rw [eq_of_monic_of_associated hf (monic_X_sub_C _)
     ((hi.dvd_irreducible_iff_associated (irreducible_X_sub_C _)).mp hd), coeff_sub, coeff_X_zero,
     coeff_C_zero, zero_sub, ← Rat.cast_natCast, ← Rat.cast_neg, Padic.valuation_ratCast,
-    padicValRat.neg, padicValRat.of_nat, padicValNat.prime_pow]
+    padicValRat.neg, padicValRat.of_nat, Nat.multiplicity_prime_pow]
   exact (Nat.cast_mul 2 s).dvd
 
 /-- **The Weil polynomial `x - √q` does not satisfy the Honda–Tate condition** for `q = p ^ (2s)`:

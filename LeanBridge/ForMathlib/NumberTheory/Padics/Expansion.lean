@@ -86,7 +86,7 @@ lemma eq_zpow_neg_of_eq_zpow_mul_div {j : ℤ} {a b : ℤ} (hab : Int.gcd p (a *
     exact hp.out.not_dvd_one hdvd
   rw [hr, padicNorm.div, padicNorm.mul, (int_eq_one_iff a).2 (hdvd a (dvd_mul_right a b)),
     (int_eq_one_iff b).2 (hdvd b (dvd_mul_left b a)), mul_one, div_one,
-    padicNorm.eq_zpow_of_nonzero (zpow_ne_zero j hp₀), padicValRat.zpow,
+    padicNorm.eq_zpow_of_ne_zero (zpow_ne_zero j hp₀), padicValRat.zpow,
     padicValRat.self hp.out.one_lt, mul_one]
 
 end padicNorm

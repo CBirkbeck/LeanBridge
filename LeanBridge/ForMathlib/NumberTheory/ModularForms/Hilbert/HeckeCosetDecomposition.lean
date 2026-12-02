@@ -97,8 +97,8 @@ lemma heckeUpper_one_mem_gammaZero {b : F} (hb : b ∈ (↑𝔟⁻¹ : Fractiona
   · simp [heckeUpper]
   · have h : b * y ∈ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) * ↑𝔟 :=
       FractionalIdeal.mul_mem_mul hb hy
-    rw [← Units.val_mul, inv_mul_cancel, Units.val_one, ← FractionalIdeal.mem_coe,
-      FractionalIdeal.coe_one] at h
+    rw [← Units.val_mul, inv_mul_cancel, Units.val_one, ← FractionalIdeal.mem_coeToSubmodule,
+      FractionalIdeal.coeToSubmodule_one] at h
     simpa [heckeUpper] using h
   · simp [heckeUpper]
   · simp [heckeUpper]
@@ -130,14 +130,14 @@ lemma mem_gammaZero_glPlus_iff : g ∈ gammaZero (𝔟 : FractionalIdeal (𝓞 F
       mem_gammaZero_of_apply_mem h₀₀ (fun y hy ↦ ?_) h₁₀ h₁₁ hdet hpos⟩
   · rw [Units.val_inv_eq_inv_val, FractionalIdeal.mem_inv_iff (Units.ne_zero 𝔟)]
     intro y hy
-    rw [← FractionalIdeal.mem_coe, FractionalIdeal.coe_one]
+    rw [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_one]
     exact apply_zero_one_mul_mem (fun v ↦ (hg.1.1 v).mp) hy
   · have h : (g⁻¹).det.val ∈ (1 : Submodule (𝓞 F) F) := det_val_mem_one (inv_mem hg).1.1
     rwa [map_inv, Units.val_inv_eq_inv_val] at h
   · have h : g.val 0 1 * y ∈ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) * ↑𝔟 :=
       FractionalIdeal.mul_mem_mul h₀₁ hy
-    rwa [← Units.val_mul, inv_mul_cancel, Units.val_one, ← FractionalIdeal.mem_coe,
-      FractionalIdeal.coe_one] at h
+    rwa [← Units.val_mul, inv_mul_cancel, Units.val_one, ← FractionalIdeal.mem_coeToSubmodule,
+      FractionalIdeal.coeToSubmodule_one] at h
 
 variable (π : Fˣ) (β : F) (α : GL (Fin 2) F)
 
@@ -209,15 +209,15 @@ lemma mul_mem_one_of_mem_translationLattice (hx : x ∈ translationLattice 𝔟)
     (hy : y ∈ (𝔟 : FractionalIdeal (𝓞 F)⁰ F)) : x * y ∈ (1 : Submodule (𝓞 F) F) := by
   have h : x * y ∈ (1 : FractionalIdeal (𝓞 F)⁰ F) :=
     (FractionalIdeal.mem_inv_iff (Units.ne_zero 𝔟)).mp (by rwa [← Units.val_inv_eq_inv_val]) y hy
-  rwa [← FractionalIdeal.mem_coe, FractionalIdeal.coe_one] at h
+  rwa [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_one] at h
 
 lemma mem_translationLattice_of_forall
     (h : ∀ y ∈ (𝔟 : FractionalIdeal (𝓞 F)⁰ F), x * y ∈ (1 : Submodule (𝓞 F) F)) :
     x ∈ translationLattice 𝔟 := by
-  rw [translationLattice, FractionalIdeal.mem_coe, Units.val_inv_eq_inv_val,
+  rw [translationLattice, FractionalIdeal.mem_coeToSubmodule, Units.val_inv_eq_inv_val,
     FractionalIdeal.mem_inv_iff (Units.ne_zero 𝔟)]
   intro y hy
-  rw [← FractionalIdeal.mem_coe, FractionalIdeal.coe_one]
+  rw [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_one]
   exact h y hy
 
 lemma inv_mul_algebraMap_mem_one_iff
@@ -344,7 +344,7 @@ lemma exists_mk_heckeCosetRep_eq
         rw [Units.val_inv_eq_inv_val, inv_inv]
       rw [h𝔟, FractionalIdeal.mem_inv_iff (Units.ne_zero 𝔟⁻¹)]
       intro y hy
-      rw [← FractionalIdeal.mem_coe, FractionalIdeal.coe_one, mul_assoc]
+      rw [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_one, mul_assoc]
       exact h y hy
     rcases h with ⟨β₁, hβ₁, he⟩
     have he1 : α.val 1 0 * β₁ ∈ (1 : Submodule (𝓞 F) F) :=

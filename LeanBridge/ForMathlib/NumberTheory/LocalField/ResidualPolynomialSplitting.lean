@@ -283,7 +283,7 @@ lemma isUnit_coeff_of_forall_le (hE : E ≠ 0) (hG : G = C E * Q)
   have hj : ∃ j, (Q.map (IsLocalRing.residue T)).coeff j ≠ 0 := by
     by_contra h
     push Not at h
-    exact hQ (Polynomial.ext fun n ↦ by rw [h n, coeff_zero])
+    exact hQ (AddMonoidAlgebra.ext <| Finsupp.ext fun n ↦ by rw [h n, coeff_zero])
   rcases hj with ⟨j, hj⟩
   rw [coeff_map] at hj
   have h₁ : addValAbs T (G.coeff j) ≤ addValAbs T (G.coeff k) :=

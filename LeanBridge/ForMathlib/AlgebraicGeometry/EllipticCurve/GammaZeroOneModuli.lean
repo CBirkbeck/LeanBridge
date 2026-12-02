@@ -358,7 +358,7 @@ lemma toGammaZeroModuli_surjective :
   induction y using Quotient.inductionOn with
   | h p =>
     rcases p with ⟨E, C, hC, hcard, -⟩
-    rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp hC with ⟨P, rfl⟩
+    rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp hC with ⟨P, rfl⟩
     refine ⟨Quotient.mk _ ⟨E, P, (Nat.card_zmultiples P).symm.trans hcard, fun σ ↦ ?_⟩, rfl⟩
     rw [(AlgEquiv.ext fun x ↦ σ.commutes x : σ = 1), map_one]
     rfl

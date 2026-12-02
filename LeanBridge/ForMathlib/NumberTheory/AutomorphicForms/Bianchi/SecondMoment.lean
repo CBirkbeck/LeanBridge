@@ -167,7 +167,7 @@ lemma IsBianchiCuspFunction.sum_sq_le (hK : finrank ℚ K = 2) (hx : (σ x).im �
     ENNReal.toReal_pos (hP.measure_ne_zero (NeZero.ne _)) hPb.measure_lt_top.ne
   have hcont : Continuous fun w : ℂ ↦ extend H (w, y) := continuous_extend_mk hH.analyticAt hy
   have hμ : Function.Injective fun α : {α : 𝓞 K // α ≠ 0} ↦ σ (α.1 : K) / δ := fun α β h ↦
-    Subtype.ext (RingOfIntegers.coe_injective (σ.injective ((div_left_inj' hδ₀).mp h)))
+    Subtype.ext (RingOfIntegers.coe_injective (σ.injective ((div_left_inj₀ hδ₀).mp h)))
   have hdual (α : {α : 𝓞 K // α ≠ 0}) (l : ℂ) (hl : l ∈ bianchiScaledLattice σ 1) :
       bianchiCharacter (σ (α.1 : K) / δ) l = 1 := by
     rcases mem_bianchiScaledLattice.mp hl with ⟨a, rfl⟩

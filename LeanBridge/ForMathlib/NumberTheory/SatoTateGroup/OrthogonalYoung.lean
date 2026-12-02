@@ -236,7 +236,7 @@ lemma asAlgebraHom_youngSymmetrizer_mul_ne_zero (hP : ∀ σ, Commute P (ρ σ))
         exact LinearMap.congr_fun (columnOp_mul_mul_rowOp_eq_zero_of_not_dominates ρ hd r) _
   refine h₁ (LinearMap.ext fun x ↦ ?_)
   rcases ρ.youngSymmetrizerEval_surjective x with ⟨z, rfl⟩
-  rw [End.mul_apply, LinearMap.zero_apply]
+  rw [mul_apply_eq_comp, LinearMap.zero_apply]
   induction z using DirectSum.induction_on with
   | zero => simp
   | add z z' hz hz' =>

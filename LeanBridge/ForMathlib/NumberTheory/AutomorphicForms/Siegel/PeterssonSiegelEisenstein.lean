@@ -134,7 +134,7 @@ private lemma lintegral_tsum_siegelSeed_lt_top (hadm : IsAdmissibleForm (rhoKJ k
     refine (norm_siegelEisensteinTerm_le x.out τ hk₀).trans ?_
     exact mul_le_mul_of_nonneg_right (zpow_le_zpow_left₀ hk₀.le (siegelK_pos τ).le (siegelK_le hτ))
       (zpow_nonneg (norm_nonneg _) _)
-  refine (ENNReal.tsum_le_tsum hterm).trans ?_
+  refine (tsum_le_tsum hterm).trans ?_
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun x ↦ by positivity) ((hS.mul_left _).mul_left _),
     tsum_mul_left, tsum_mul_left]
   refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)

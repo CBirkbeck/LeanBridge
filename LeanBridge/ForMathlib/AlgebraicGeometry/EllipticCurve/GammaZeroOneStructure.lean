@@ -312,7 +312,7 @@ lemma exists_isGammaZeroLevelStructure_iff (hN : (N : K) ≠ 0) :
   refine ⟨?_, fun ⟨b, hb⟩ ↦ ⟨_, (W.range_modGaloisRepresentationGL_le_gl2Borel_iff N b).mp hb⟩⟩
   rintro ⟨C, hC, hcard, hs⟩
   rcases (W⁄K).nonempty_basis_torsionBy N hN with ⟨b⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp hC with ⟨P, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp hC with ⟨P, rfl⟩
   rcases b.exists_zmultiples_sup_eq_top ((Nat.card_zmultiples P).symm.trans hcard) with ⟨Q, hPQ⟩
   refine ⟨b.ofSupEqTop hPQ, (W.range_modGaloisRepresentationGL_le_gl2Borel_iff N _).mpr ?_⟩
   rw [b.ofSupEqTop_apply_zero]

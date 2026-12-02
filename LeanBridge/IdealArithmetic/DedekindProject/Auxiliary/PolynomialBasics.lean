@@ -15,7 +15,7 @@ open scoped Polynomial
 lemma pi_dvd_iff_mod_zero {K R: Type*} [CommRing R] [CommRing K] {q : R →+* K }
     {π : R} (hqker : RingHom.ker q = Ideal.span {π}) (T : Polynomial R) :
     C π ∣ T ↔ map q T = 0 := by
-  rw [Polynomial.C_dvd_iff_dvd_coeff]; rw [Polynomial.ext_iff]
+  rw [Polynomial.C_dvd_iff_dvd_coeff]; rw [AddMonoidAlgebra.ext_iff, DFunLike.ext_iff]
   simp_rw [coeff_map, coeff_zero,  ← RingHom.mem_ker, hqker, Ideal.mem_span_singleton]
 
 lemma exists_of_dvd_mod_pi {K R: Type*} [CommRing R] [CommRing K] {q : R →+* K }

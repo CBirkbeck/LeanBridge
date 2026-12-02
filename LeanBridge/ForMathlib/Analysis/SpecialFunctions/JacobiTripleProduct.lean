@@ -27,14 +27,14 @@ series (Tannery's theorem), while the products on the left converge to
 
 Neither the triple product nor its limit argument is in Mathlib or Tau Ceti, but some general
 facts used here are. Mathlib's `ModularForm.multipliable_one_sub_pow` is the complex case of the
-convergence of `∏_{n ≥ 1} (1 - qⁿ)`. Tau Ceti's main, not at LeanBridge's pin, has that
-convergence and the nonvanishing of the product in any complete normed field
-(`TauCeti.multipliable_one_sub_pow_mul`, `TauCeti.tprod_one_sub_pow_ne_zero`), the absolute
-convergence of the theta series of the Tate curve (`TauCeti.summable_norm_tateTheta`), and the
-`q`-binomial theorem and the product formula in the symmetric normalisation of quantum binomial
-coefficients (`TauCeti.coeff_prod_range_one_add_C_mul_X`,
+convergence of `∏_{n ≥ 1} (1 - qⁿ)`. Tau Ceti has, at the pin, that convergence and the nonvanishing
+of the product in any complete normed field (`TauCeti.multipliable_one_sub_pow_mul`,
+`TauCeti.tprod_one_sub_pow_ne_zero`), the absolute convergence of the theta series of the Tate curve
+(`TauCeti.summable_norm_tateTheta`), and the `q`-binomial theorem and the product formula in the
+symmetric normalisation of quantum binomial coefficients
+(`TauCeti.coeff_prod_range_one_add_C_mul_X`,
 `TauCeti.laurentQuantumBinomial_mul_laurentQuantumFactorial_mul_laurentQuantumFactorial`). The
-lemmas here that state these facts can be derived from those after the bump.
+lemmas here that state these facts can be derived from those.
 
 ## Main definitions
 

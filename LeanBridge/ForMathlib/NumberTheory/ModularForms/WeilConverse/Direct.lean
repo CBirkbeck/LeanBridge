@@ -19,8 +19,8 @@ functions `t ↦ F(i t)` and `t ↦ G(i t / A)` form such a pair, whose poles ar
 For the twists, the law comes from `ModularForm.hasTwistedTransformation_of_nebentypus` and
 `ModularForm.hasTwistedTransformation_iff_expSum_slash_frickeGL`.
 
-Tau Ceti's main, but not its pin, has `TauCeti.FEPairWithLevel`, which packages the rescaling by `A`
-done here in `ModularForm.weakFEPairOfSlash`.
+Tau Ceti has, at the pin, `TauCeti.FEPairWithLevel`, which packages the rescaling by `A` done here
+in `ModularForm.weakFEPairOfSlash`.
 
 ## Main definitions
 

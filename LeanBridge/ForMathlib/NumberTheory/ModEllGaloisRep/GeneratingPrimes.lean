@@ -170,7 +170,8 @@ lemma frobeniusSubgroup_mono (h : s ⊆ t) : frobeniusSubgroup hρ s ≤ frobeni
 lemma exists_lt_isGoodPrime_mem_frobeniusImage (σ : Gal(splittingField ρ hρ/ℚ)) (m : ℕ) :
     ∃ q, m < q ∧ IsGoodPrime hρ q ∧ galoisFactor hρ σ ∈ frobeniusImage hρ q := by
   have hfin : {v : HeightOneSpectrum (𝓞 ℚ) | Ideal.absNorm v.asIdeal ≤ max m ℓ}.Finite :=
-    (Ideal.finite_setOfPred_absNorm_le (max m ℓ)).preimage fun _ _ _ _ ↦ HeightOneSpectrum.ext
+    (Ring.HasFiniteQuotients.finite_absNorm_le (max m ℓ)).preimage
+      fun _ _ _ _ ↦ HeightOneSpectrum.ext
   rcases ((Chebotarev.infinite_frobeniusPrimeSet ℚ _ (ConjClasses.mk σ)).sdiff hfin).nonempty with
     ⟨v, ⟨hur, hv⟩, hle⟩
   have hlt : max m ℓ < Ideal.absNorm v.asIdeal := not_le.mp hle

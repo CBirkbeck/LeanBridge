@@ -68,7 +68,7 @@ lemma eq_zero_of_gspSlash_eq_zero_of_smul_eq {β : gspPlus (Fin n)} (hβ : ∀ �
   rcases smul_eq_zero.mp h' with h₁ | h₁
   · exact absurd h₁ (zpow_ne_zero _ (Rat.cast_ne_zero.mpr (multiplier_pos β).ne'))
   · have h₂ : ρ (gspDenomGL β τ) (ρ (gspDenomGL β τ)⁻¹ (f τ)) = f τ := by
-      rw [← End.mul_apply, ← map_mul, mul_inv_cancel, map_one, End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
     rw [← h₂, h₁, map_zero, Pi.zero_apply]
 
 variable [Fact p.Prime] in

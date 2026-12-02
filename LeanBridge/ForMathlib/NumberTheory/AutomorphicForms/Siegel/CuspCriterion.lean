@@ -406,7 +406,7 @@ private lemma apply_eq_zero_of_det_eq_zero (hF : F ∈ modularForms ρ (integral
     apply_dualLevi (diagPoint UpperHalfPlane.I tOne) ρ hU n (isArithmetic_integral (Fin 2)) hF hb
   rw [h₀] at h₁
   have h₂ : ρ D 0 = ρ D (ρ D⁻¹ (b n)) := congrArg _ h₁
-  rw [map_zero, ← End.mul_apply, ← map_mul, mul_inv_cancel, map_one, End.one_apply] at h₂
+  rw [map_zero, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self] at h₂
   exact h₂.symm
 
 /-- **Forms with vanishing Siegel operator have positive definite support**: for

@@ -319,7 +319,7 @@ lemma isUnit_of_not_relativeConductor_le {𝔪 : Ideal R} [h𝔪 : 𝔪.IsMaxima
     ring1
   let I' : Ideal R := ((𝔪 : FractionalIdeal R⁰ K) * J : Submodule R K).comap (Algebra.linearMap R K)
   have hmemI' {x : R} : x ∈ I' ↔ (x : K) ∈ (𝔪 : FractionalIdeal R⁰ K) * J := by
-    rw [← FractionalIdeal.mem_coe, FractionalIdeal.coe_mul]
+    rw [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_mul]
     rfl
   have h𝔪I' : 𝔪 ≤ I' := fun m hm ↦ hmemI'.mpr <| by
     simpa using FractionalIdeal.mul_mem_mul (FractionalIdeal.mem_coeIdeal_of_mem R⁰ hm) hJ1

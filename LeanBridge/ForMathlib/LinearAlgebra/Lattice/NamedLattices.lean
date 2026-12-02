@@ -12,10 +12,10 @@ Some integral lattices have names in the LMFDB (LMFDB `lattice.name`): the root 
 `ℤ³`, and the Leech lattice. They are Tau Ceti's `TauCeti.IntegralLattice.typeARootLattice`, its
 checkerboard lattice `TauCeti.IntegralLattice.checkerboardLattice` (the root lattice `Dₙ` for
 `n ≥ 4`, and `D₃` for `n = 3`), `TauCeti.IntegralLattice.typeE₈RootLattice`,
-`TauCeti.IntegralLattice.unitLattice` and the Leech lattice `TauCeti.leechLattice` (on Tau Ceti's
-main branch). As the lattices of the LMFDB are integral, its dual of a root lattice is the rescaled
-dual `TauCeti.IntegralLattice.rescaledDual` (LMFDB `lattice.dual`): the dual of `A₃`, with the
-form of `A₃`, has vectors of norm `3 / 4`.
+`TauCeti.IntegralLattice.unitLattice` and the Leech lattice `TauCeti.leechLattice`. As the lattices
+of the LMFDB are integral, its dual of a root lattice is the rescaled dual
+`TauCeti.IntegralLattice.rescaledDual` (LMFDB `lattice.dual`): the dual of `A₃`, with the form of
+`A₃`, has vectors of norm `3 / 4`.
 
 This file proves the two identifications in the names. The checkerboard lattice `D₃` has the
 `ℤ`-basis `(0, 1, -1)`, `(1, -1, 0)`, `(0, 1, 1)`, whose Gram matrix is the Cartan matrix of `A₃`,

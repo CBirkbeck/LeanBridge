@@ -56,7 +56,7 @@ noncomputable def basisSpanOfBasis.spans {K L ι R: Type*} [CommRing R] [CommRin
   erw [aux, Submodule.map_top]
   intros x hx
   rw [← SetLike.mem_coe , LinearMap.coe_range, SMulMemClass.coe_subtype, Subtype.range_coe_subtype,
-      Set.mem_setOf_eq, ← Subalgebra.mem_carrier] at hx
+      Set.mem_ofPred_eq, ← Subalgebra.mem_carrier] at hx
   rw [← SetLike.mem_coe]
   exact h ▸ hx
 

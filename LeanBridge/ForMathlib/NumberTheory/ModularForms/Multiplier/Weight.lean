@@ -141,7 +141,7 @@ lemma HasWeight.unique [NeZero N] [NeZero N'] (hf : f ≠ 0) (h : HasWeight f N 
   have hm2 : (m : ℝ) / 2 = m' / 2 := by
     refine (Real.rpow_right_inj (zero_lt_one.trans h1) h1.ne').mp ?_
     rw [← norm_weightFactor_lowerUnipotent, ← norm_weightFactor_lowerUnipotent, hw]
-  have hmm : m = m' := by exact_mod_cast (div_left_inj' two_ne_zero).mp hm2
+  have hmm : m = m' := by exact_mod_cast (div_left_inj₀ two_ne_zero).mp hm2
   rw [hmm] at hm
   linarith
 

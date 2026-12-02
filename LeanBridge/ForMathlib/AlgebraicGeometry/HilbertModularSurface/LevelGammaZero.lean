@@ -43,8 +43,8 @@ lemma lowerUnipotent_mulVec (c : F) (v : Fin 2 → F) :
 
 lemma lowerUnipotent_mem_gl (hc : c ∈ (𝔟 : Submodule (𝓞 F) F)) : lowerUnipotent c ∈ gl 𝔟 := by
   intro v
-  rw [lowerUnipotent_mulVec, mem_lattice, mem_lattice, ← FractionalIdeal.mem_coe,
-    ← FractionalIdeal.mem_coe]
+  rw [lowerUnipotent_mulVec, mem_lattice, mem_lattice, ← FractionalIdeal.mem_coeToSubmodule,
+    ← FractionalIdeal.mem_coeToSubmodule]
   refine ⟨fun h ↦ ⟨h.1, add_mem (mul_mem_of_mem_of_mem_one hc h.1) h.2⟩, fun h ↦ ⟨h.1, ?_⟩⟩
   simpa using sub_mem h.2 (mul_mem_of_mem_of_mem_one hc h.1)
 

@@ -32,9 +32,9 @@ variable {G V V' : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] 
   [FiniteDimensional ℂ V] [NormedAddCommGroup V'] [InnerProductSpace ℂ V'] [FiniteDimensional ℂ V']
   {ρ : ContRepresentation ℂ G V} {ρ' : ContRepresentation ℂ G V'} (χ : IrrepClass ℂ G)
 
-local instance : CompleteSpace V := FiniteDimensional.complete ℂ V
+local instance : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
 
-local instance : CompleteSpace V' := FiniteDimensional.complete ℂ V'
+local instance : CompleteSpace V' := FiniteDimensional.completeSpace ℂ V'
 
 lemma exists_averageOperator_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {x : V}
     (hx : ContRepresentation.isotypicProjector ρ hρ χ.model.rep χ.model.continuous_rep x = x)
@@ -87,7 +87,7 @@ lemma averageOperator_rankOne_mem_span (hρ : Continuous ρ) (x : V)
         Submodule.span ℂ (Set.range fun g ↦ ρ g x) := by
   rw [ContRepresentation.averageOperator_apply]
   let U : Submodule ℂ V := Submodule.span ℂ (Set.range fun g ↦ ρ g x)
-  have hclosed : IsClosed (U : Set V) := Submodule.closed_of_finiteDimensional U
+  have hclosed : IsClosed (U : Set V) := Submodule.isClosed_of_finiteDimensional U
   have hconvex : Convex ℝ (U : Set V) := (U.restrictScalars ℝ).convex
   refine hconvex.integral_mem hclosed (Eventually.of_forall fun g ↦ ?_) ?_
   · rw [InnerProductSpace.rankOne_apply, map_smul]

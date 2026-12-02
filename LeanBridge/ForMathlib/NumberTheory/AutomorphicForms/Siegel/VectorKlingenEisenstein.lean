@@ -247,7 +247,7 @@ lemma slash_vectorKlingenEisenstein (hk : 4 < k) (hk' : Even k) (β : symplectic
         (vectorKlingenTerm Z k j f (x.out * β))) =
           φ (vectorKlingenTerm Z k j f (x.out * β)) := by
       simp only [ψ, LinearMap.comp_apply]
-      rw [← End.mul_apply, ← map_mul, inv_mul_cancel, map_one, End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
     rw [e₁, vectorKlingenTerm_out_mul Z hk' (cuspForm_apply_smul f)]
   exact (h₁.congr_fun fun x ↦ (e x).symm).unique ((Equiv.hasSum_iff (klingenCosetsMul β)).mpr h₂)
 

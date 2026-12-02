@@ -395,7 +395,7 @@ lemma symNormSq_rhoKJ_le_shift (hM : imGL Z₀ = star M * M)
     (hL : imGL (shiftedPoint hZ₀ x) = star L * L) :
     symNormSq (rhoKJ k j M u) ≤ max (4 ^ k) 1 * 16 ^ j * symNormSq (rhoKJ k j L u) := by
   have e : rhoKJ k j M u = rhoKJ k j (M * L⁻¹) (rhoKJ k j L u) := by
-    rw [← End.mul_apply, ← map_mul, inv_mul_cancel_right]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel_right]
   rw [e, rhoKJ_apply, symNormSq_smul]
   have hn : ‖(((M * L⁻¹).det ^ k : ℂˣ) : ℂ)‖ ^ 2 ≤ max (4 ^ k) 1 := by
     rw [Units.val_zpow_eq_zpow_val, norm_zpow, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul,
@@ -539,7 +539,7 @@ lemma normFn_eq {Z : SiegelUpperHalfSpace (Fin 2)} (hM : imGL Z = star M * M) :
         symHermitianForm j (rhoKJ k j M (F Z)) (rhoKJ k j (star (star M)) (F Z)) :=
       isAdmissibleForm_symHermitianForm k (star M) (rhoKJ k j M (F Z)) (F Z)
     rw [star_star] at h₁
-    rw [peterssonIntegrand_apply, hM, map_mul, End.mul_apply, h₁, symHermitianForm_self]
+    rw [peterssonIntegrand_apply, hM, map_mul, mul_apply_eq_comp, h₁, symHermitianForm_self]
   rw [normFn, h, ofReal_re]
 
 lemma normFn_nonneg (Z : SiegelUpperHalfSpace (Fin 2)) : 0 ≤ normFn k F Z := by

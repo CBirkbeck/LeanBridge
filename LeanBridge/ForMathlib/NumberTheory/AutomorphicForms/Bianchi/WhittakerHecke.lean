@@ -322,7 +322,8 @@ lemma HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime (hK : finr
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   have hq (q : HeckeTranslations (bianchiIdealGenerator 𝔭 h𝔭) 1) :
       (q.out : K) ∈ (1 : Submodule (𝓞 K) K) := by
-    simpa only [translationLattice, inv_one, Units.val_one, FractionalIdeal.coe_one] using q.out.2
+    simpa only [translationLattice, inv_one, Units.val_one, FractionalIdeal.coeToSubmodule_one]
+      using q.out.2
   choose β hβ using fun q ↦ Submodule.mem_one.mp (hq q)
   refine hc.mul_coeff_eq_of_sum_bianchiSlash_eq hK hx (cpow_ofNat_inv_pow _ 2) hk rfl β ?_ hα
   have h : (bianchiHeckeTPrime σ k 𝔑 𝔭 h𝔭 G : HyperbolicThreeSpace → Fin (k + 1) → ℂ) =

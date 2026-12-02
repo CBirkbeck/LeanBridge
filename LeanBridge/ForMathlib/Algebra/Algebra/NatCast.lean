@@ -4,9 +4,8 @@ import Mathlib.Algebra.Field.Rat
 /-!
 # Natural numbers are units in `ℚ`-algebras
 
-A nonzero natural number is a unit of `ℚ`, so its image in every `ℚ`-algebra is a unit. Tau Ceti's
-main branch, not its pin, has this fact (`TauCeti.isUnit_natCast_of_ne_zero`): this file is to give
-way to it at the bump.
+A nonzero natural number is a unit of `ℚ`, so its image in every `ℚ`-algebra is a unit. Tau Ceti has
+this fact at the pin (`TauCeti.isUnit_natCast_of_ne_zero`): this file is to give way to it.
 
 ## Main results
 

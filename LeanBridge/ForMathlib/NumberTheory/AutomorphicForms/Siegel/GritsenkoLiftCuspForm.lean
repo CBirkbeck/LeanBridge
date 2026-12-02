@@ -392,8 +392,8 @@ private lemma norm_slash_mul_sqrt_pow (F : SiegelUpperHalfSpace (Fin 2) → ℂ)
       div_mul_cancel₀ _ hJ.ne']
   have hy : (denom g Z.val).det ^ (K : ℤ) *
       slash (TauCeti.detPowerRep ℂ 2 (K : ℤ)) g F Z = F (g • Z) := by
-    rw [← detPowerRep_denomGL _ g Z, slash_apply, ← End.mul_apply, ← map_mul, mul_inv_cancel,
-      map_one, End.one_apply]
+    rw [← detPowerRep_denomGL _ g Z, slash_apply, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel,
+      map_one, one_apply_eq_self]
   rw [← hy, norm_mul, norm_zpow, zpow_natCast, hsqrt, mul_pow]
   ring1
 

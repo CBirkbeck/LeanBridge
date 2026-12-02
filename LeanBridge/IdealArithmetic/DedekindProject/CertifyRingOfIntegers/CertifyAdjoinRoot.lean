@@ -108,7 +108,7 @@ lemma subalgebraOfPolys_top_le :
   erw [aux, Submodule.map_top]
   intros x hx
   rw [← SetLike.mem_coe , LinearMap.coe_range, SMulMemClass.coe_subtype, Subtype.range_coe_subtype,
-      Set.mem_setOf_eq, ← Subalgebra.mem_carrier] at hx
+      Set.mem_ofPred_eq, ← Subalgebra.mem_carrier] at hx
   rw [← SetLike.mem_coe]
   exact hx
 
@@ -259,7 +259,7 @@ lemma is_det_ne_zero_of_upper_triangular [IsDomain R] (hc : ∀ i j, j < i → c
     intro i j
     simp only [id_eq]
     exact hc i j
-  rw [Matrix.det_of_upperTriangular this, Finset.prod_ne_zero_iff]
+  rw [Matrix.det_of_isUpperTriangular this, Finset.prod_ne_zero_iff]
   simp only [Finset.mem_univ, ne_eq, forall_true_left]
   exact hin
 
@@ -635,7 +635,7 @@ lemma OfBuilderList_discr_eq_prod_discr' :
     rw [Algebra.adjoin_isAdjoinRoot_root]
     rfl
   have hdet : M.det = (algebraMap R Q (A.d ^ n))⁻¹ * (algebraMap R Q (∏ i, (A.B i i))) := by
-    rw [Matrix.det_of_lowerTriangular]
+    rw [Matrix.det_of_isLowerTriangular]
     swap
     intro i j hij
     simp only [OrderDual.toDual_lt_toDual] at hij

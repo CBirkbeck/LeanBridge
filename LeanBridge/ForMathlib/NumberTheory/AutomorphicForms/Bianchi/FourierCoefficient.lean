@@ -979,7 +979,7 @@ private noncomputable def dualEquiv (hK : finrank ℚ K = 2) (hx : (σ x).im ≠
   Equiv.ofBijective (fun α ↦ ⟨σ α.1 / δ, div_ne_zero ((map_ne_zero σ).mpr
     (RingOfIntegers.coe_ne_zero_iff.mpr α.2)) hδ₀, fun _ ↦ cexp_eq_one_of_mem_span hK hx hδ α.1⟩)
     ⟨fun α β h ↦ Subtype.ext <| RingOfIntegers.coe_injective <| σ.injective <|
-      (div_left_inj' hδ₀).mp (congrArg Subtype.val h), fun ν ↦ by
+      (div_left_inj₀ hδ₀).mp (congrArg Subtype.val h), fun ν ↦ by
       have hν (z : 𝓞 K) : ∃ n : ℤ, ν.1 * σ z + conj (ν.1 * σ z) = n := by
         rcases exp_eq_one_iff.mp (ν.2.2 _ (map_mem_span_integralLatticeBasis hK hx z)) with ⟨n, hn⟩
         refine ⟨n, mul_left_cancel₀ two_pi_I_ne_zero ?_⟩

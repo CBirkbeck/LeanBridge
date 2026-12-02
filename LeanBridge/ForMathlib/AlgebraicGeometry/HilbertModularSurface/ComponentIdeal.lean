@@ -104,8 +104,8 @@ lemma mem_spanSingleton_mul_iff : y ∈ spanSingleton (𝓞 F)⁰ (t : F) * 𝔟
 lemma mem_smul_spanSingleton_mul_iff :
     y ∈ 𝔑 • ((spanSingleton (𝓞 F)⁰ (t : F) * 𝔟 : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F) ↔
       (t : F)⁻¹ * y ∈ 𝔑 • (𝔟 : Submodule (𝓞 F) F) := by
-  rw [coe_mul, coe_spanSingleton, Submodule.span_singleton_mul, Submodule.pointwise_smul_def,
-    ← Submodule.map_smul'', ← Submodule.pointwise_smul_def,
+  rw [coeToSubmodule_mul, coeToSubmodule_spanSingleton, Submodule.span_singleton_mul,
+    Submodule.pointwise_smul_def, ← Submodule.map_smul'', ← Submodule.pointwise_smul_def,
     Submodule.mem_smul_iff_inv_mul_mem t.ne_zero]
 
 lemma mem_lattice_spanSingleton_mul_iff : v ∈ lattice (spanSingleton (𝓞 F)⁰ (t : F) * 𝔟) ↔

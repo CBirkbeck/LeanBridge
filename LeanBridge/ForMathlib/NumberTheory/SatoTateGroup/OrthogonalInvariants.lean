@@ -25,12 +25,12 @@ invariance of `f` give `⟨f, A^{⊗P} f⟩ = ⟨f, D^{⊗P} f⟩`, with a nonne
 diagonal with nonnegative entries. It is `‖f‖²` at `A = 1`, the value of `X` at `g_s = 1`, so it has
 a positive expectation unless `f = 0`.
 
-Tau Ceti's main has short statements parallel to two helpers here, which can be replaced at the next
-bump: `Matrix.exists_unitary_mul_diagonal_mul_unitary` is the singular value decomposition of a
-matrix (here read off the operator decomposition at the pin), and
+Tau Ceti has, at the pin, short statements parallel to two helpers here, which can replace them:
+`Matrix.exists_unitary_mul_diagonal_mul_unitary` is the singular value decomposition of a matrix
+(here read off the operator decomposition at the pin), and
 `TauCeti.BrauerDiagram.sum_isConstantOnArcs_prod_apply` is the invariance of the tensor of a Brauer
-diagram (`SatoTateGroup.tensorRep_mulVec_matchingTensor`). The first fundamental theorem is not on
-Tau Ceti's main.
+diagram (`SatoTateGroup.tensorRep_mulVec_matchingTensor`). The first fundamental theorem is not at
+the pin, except for tensors with four slots (`TauCeti.invariants_eq_span_matchingTensor_two`).
 
 ## Main definitions
 
@@ -590,7 +590,7 @@ lemma eq_zero_of_star_dotProduct_eq_zero (hw : Even w)
     rw [h₁]
     exact (Complex.pos_iff.mp (dotProduct_star_self_pos_iff.mpr hne)).1.ne'
   have h₁ : 0 < ∫ g, (ψ g).re ∂Measure.pi (fun _ ↦ haarProb (ambientGroup w d)) :=
-    (Complex.continuous_re.comp hcont).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    (Complex.continuous_re.comp hcont).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (HasCompactSupport.of_compactSpace _) hre hpos
   have h₂ : ∫ g, (ψ g).re ∂Measure.pi (fun _ ↦ haarProb (ambientGroup w d)) = 0 := by
     have h₃ : Integrable ψ (Measure.pi fun _ ↦ haarProb (ambientGroup w d)) :=

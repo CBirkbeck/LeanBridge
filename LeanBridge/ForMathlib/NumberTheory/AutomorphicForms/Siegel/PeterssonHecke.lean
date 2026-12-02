@@ -228,7 +228,7 @@ lemma peterssonIntegrand_gspSlash (hadm : IsAdmissibleForm ρ b)
   rw [peterssonIntegrand_apply, peterssonIntegrand_apply]
   simp only [gspSlash, gspSmul]
   rw [hc β rfl τ, hc β' hm (toSp β • τ), hτ, hj, hm, map_smul, map_smul, LinearMap.smul_apply,
-    LinearMap.map_smulₛₗ, hconj, ← h₅, ← End.mul_apply, ← End.mul_apply, ← map_mul,
+    LinearMap.map_smulₛₗ, hconj, ← h₅, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul,
     ← map_mul, hkey]
 
 /-! ### The adjoint of an element of the Hecke monoid -/
@@ -679,11 +679,11 @@ private lemma integrableOn_peterssonIntegrand_heckeMonoidSlash
     (bijective_heckeTransversal x).surjective hc.aestronglyMeasurable (fun v ↦ ?_)
     (peterssonIntegrand_heckeMonoidSlash_smul x hadm)
     (.of_forall exists_smul_mem_siegelSet_transformationGroup) ?_
-  · exact (hc.comp (continuous_const_smul _)).enorm.aemeasurable
+  · exact (hc.comp (continuous_const_smul _)).eNorm.aemeasurable
   · have hm (a : heckeMonoid (Fin 2)) : AEMeasurable
         (fun τ ↦ ‖peterssonIntegrand ρ b F (heckeMonoidSlash ρ a G) τ‖ₑ)
           ((invariantMeasure (Fin 2)).restrict siegelSet) :=
-      (continuous_peterssonIntegrand hb hF.1 (hρ _ _ hG.1.1)).enorm.aemeasurable
+      (continuous_peterssonIntegrand hb hF.1 (hρ _ _ hG.1.1)).eNorm.aemeasurable
     simp only [tsum_fintype, ← peterssonIntegrand_heckeTerm_right x _ hadm]
     rw [lintegral_finsetSum' _ fun v _ ↦ hm (heckeTerm x v)]
     exact ENNReal.sum_lt_top.mpr fun v _ ↦ lintegral_siegelSet_peterssonIntegrand_lt_top _ hb hF hG

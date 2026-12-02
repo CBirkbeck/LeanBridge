@@ -135,8 +135,8 @@ private lemma apply_eq_zero_of_siegelOperatorVanishes_slash_levi (hΓ : IsArithm
         Units.ext <| by
           rw [coe_denomGL, coe_denomGL, ← hg, denom_map_levi, denom_map_levi]
       refine (hv τ' (φ ∘ₗ ρ (denomGL g (diagPoint τ' tOne)))).congr fun t ↦ ?_
-      rw [(ha _ φ).tsum_eq, LinearMap.comp_apply, slash_apply, hD (diagPoint τ' t), ← End.mul_apply,
-        ← map_mul, mul_inv_cancel, map_one, End.one_apply]
+      rw [(ha _ φ).tsum_eq, LinearMap.comp_apply, slash_apply, hD (diagPoint τ' t),
+        ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
     exact tendsto_nhds_unique h₁ h₂
   refine (forall_dual_apply_eq_zero_iff ℂ _).mp fun φ ↦ ?_
   have hc : (fun m : dualLattice Γ ↦ if leviConj U m 1 1 = 0 then φ (a m) else 0) = 0 := by

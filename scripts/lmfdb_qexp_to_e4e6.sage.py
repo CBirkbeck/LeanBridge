@@ -108,7 +108,7 @@ def emit_lean(weight, poly, qexp_coeffs):
 
     # Bridge proof: rw chain
     n_monoms = len(poly)
-    coe_smul_rws = ", ".join(["ModularForm.IsGLPos.coe_smul"] * n_monoms)
+    coe_smul_rws = ", ".join(["FunLike.coe_smul"] * n_monoms)
     qexp_smul_rws = ", ".join([
         "ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL"
     ] * n_monoms)
@@ -117,7 +117,7 @@ def emit_lean(weight, poly, qexp_coeffs):
     # The number of `coe_add` and `qExpansion_add` rewrites needed depends on
     # tree shape: for n monomials, we have (n-1) addition nodes.
     n_adds = max(_sage_const_0 , n_monoms - _sage_const_1 )
-    coe_add_rws = ", ".join(["ModularForm.coe_add"] * n_adds) if n_adds else ""
+    coe_add_rws = ", ".join(["FunLike.coe_add"] * n_adds) if n_adds else ""
     qexp_add_rws = ", ".join([
         "ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL"
     ] * n_adds) if n_adds else ""

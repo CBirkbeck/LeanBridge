@@ -251,7 +251,7 @@ lemma ker_fst_comp_subtype_inf_commutator_abelianizationPullback :
       commutator (abelianizationPullback G) = ⊥ := by
   refine eq_bot_iff.mpr fun x hx ↦ ?_
   rcases mem_inf.mp hx with ⟨h₁, h₂⟩
-  exact Subtype.ext <| Prod.ext h₁ <| Abelianization.commutator_subset_ker
+  exact Subtype.ext <| Prod.ext h₁ <| Abelianization.commutator_le_ker
     ((MonoidHom.snd _ _).comp (abelianizationPullback G).subtype) h₂
 
 lemma isIsoclinic_abelianizationPullback : IsIsoclinic (abelianizationPullback G) G :=
@@ -265,7 +265,7 @@ instance : Free ℤ (Additive (center (abelianizationPullback G) ⧸
     ((MonoidHom.snd _ _).comp P.subtype).comp (center P).subtype
   have hq : (commutator P).subgroupOf (center P) = q.ker := by
     refine le_antisymm (fun z hz ↦ ?_) (fun z hz ↦ ?_)
-    · exact Abelianization.commutator_subset_ker ((MonoidHom.snd _ _).comp P.subtype)
+    · exact Abelianization.commutator_le_ker ((MonoidHom.snd _ _).comp P.subtype)
         (mem_subgroupOf.mp hz)
     · have hz₂ : ((z : P) : G × Multiplicative (FreeAbelianGroup G)).2 = 1 :=
         MonoidHom.mem_ker.mp hz
@@ -276,7 +276,7 @@ instance : Free ℤ (Additive (center (abelianizationPullback G) ⧸
       rcases mem_map.mp <| (map_commutator_of_surjective
         surjective_fst_comp_subtype_abelianizationPullback).ge hz₁ with ⟨c, hc, hcz⟩
       have hcz' : c = z := Subtype.ext <| Prod.ext hcz <| .trans
-        (Abelianization.commutator_subset_ker ((MonoidHom.snd _ _).comp P.subtype) hc) hz₂.symm
+        (Abelianization.commutator_le_ker ((MonoidHom.snd _ _).comp P.subtype) hc) hz₂.symm
       exact mem_subgroupOf.mpr <| hcz' ▸ hc
   let F : center P ⧸ (commutator P).subgroupOf (center P) →* Multiplicative (FreeAbelianGroup G) :=
     (QuotientGroup.kerLift q).comp (QuotientGroup.quotientMulEquivOfEq hq).toMonoidHom

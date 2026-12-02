@@ -70,7 +70,7 @@ lemma fun_mul_ne_zero (hx : x ≠ 0) (hy : y ≠ 0) : (fun i : ι × ι' ↦ x i
 `(s_i)` and `(t_j)` of the sections of line bundles `L₁` and `L₂`, then the products `s_i t_j` are
 sections of `L₁ ⊗ L₂` and the map they give is `P ↦ segre (φ₁ P) (φ₂ P)`. -/
 noncomputable def segre : Projectivization K (ι × ι' → K) :=
-  mk K (fun i ↦ P.rep i.1 * Q.rep i.2) (fun_mul_ne_zero P.rep_nonzero Q.rep_nonzero)
+  mk K (fun i ↦ P.rep i.1 * Q.rep i.2) (fun_mul_ne_zero P.rep_ne_zero Q.rep_ne_zero)
 
 /-- **The Segre map is `([x], [y]) ↦ [(x_i y_j)_{i, j}]`**, independently of the representatives. -/
 lemma segre_mk (hx : x ≠ 0) (hy : y ≠ 0) :
@@ -89,8 +89,8 @@ variable [NumberField K] [Finite ι] [Finite ι']
 `max_{i, j} ‖x_i y_j‖_v = max_i ‖x_i‖_v max_j ‖y_j‖_v` at every place `v`: this is the linearity
 `h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}` of the knowl. -/
 lemma absLogHeight_segre : (segre P Q).absLogHeight = P.absLogHeight + Q.absLogHeight := by
-  rw [segre, absLogHeight_mk, logHeight_fun_mul_eq P.rep_nonzero Q.rep_nonzero, add_div,
-    ← absLogHeight_mk P.rep_nonzero, ← absLogHeight_mk Q.rep_nonzero, mk_rep, mk_rep]
+  rw [segre, absLogHeight_mk, logHeight_fun_mul_eq P.rep_ne_zero Q.rep_ne_zero, add_div,
+    ← absLogHeight_mk P.rep_ne_zero, ← absLogHeight_mk Q.rep_ne_zero, mk_rep, mk_rep]
 
 /-- **The height of an element `α` of `K` is the height of the point `[α : 1]`** of the projective
 line: `(1 / [K : ℚ]) ∑_v [K_v : ℚ_v] log max(‖α‖_v, 1)`, the knowl's height of `α`, is the knowl's

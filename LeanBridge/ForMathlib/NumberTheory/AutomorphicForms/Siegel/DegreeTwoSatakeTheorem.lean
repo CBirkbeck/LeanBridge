@@ -174,7 +174,7 @@ lemma isSatakeParameter_of_heckeGenerators (α₀ : ℂˣ) (α : Fin 2 → ℂˣ
         heckeAlgebraActionOf_single, one_smul, heckeOperator_one]
     · simp only [S, Submodule.mem_mk, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk,
         Set.mem_ofPred_eq] at hx hy ⊢
-      rw [heckeAlgebraActionOf_mul, End.mul_apply, hx, map_smul, hy, smul_smul, map_mul]
+      rw [heckeAlgebraActionOf_mul, mul_apply_eq_comp, hx, map_smul, hy, smul_smul, map_mul]
   refine ⟨F.2, fun h ↦ hF (Subtype.ext h), fun D ↦ ?_⟩
   have h : heckeAlgebraActionOf ρ (heckeMonoidAt (Fin 2) p) Γ₂ (single ℂ D 1) F =
       satakeMap p α₀ α (single ℂ D 1) • F :=

@@ -98,7 +98,7 @@ lemma vectorSiegelEisensteinTerm_mul (hv : IsGLIntInvariant ρ v)
     vectorSiegelEisensteinTerm ρ v Z ((γ : symplecticGroup l ℤ) * δ) =
       vectorSiegelEisensteinTerm ρ v Z δ := by
   rw [vectorSiegelEisensteinTerm, vectorSiegelEisensteinTerm, map_mul, denomGL_mul, mul_inv_rev,
-    map_mul, End.mul_apply, denomGL_siegelParabolic, ← map_inv, hv]
+    map_mul, mul_apply_eq_comp, denomGL_siegelParabolic, ← map_inv, hv]
 
 lemma vectorSiegelEisensteinTerm_out (hv : IsGLIntInvariant ρ v) :
     vectorSiegelEisensteinTerm ρ v Z (⟦δ⟧ : SymplecticGroup.SiegelParabolicCosets l).out =

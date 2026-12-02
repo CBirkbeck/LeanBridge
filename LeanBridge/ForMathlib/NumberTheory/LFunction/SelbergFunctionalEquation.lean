@@ -177,7 +177,7 @@ lemma toFun_selbergGammaFactor_mul_eq_conj_iff {F : ℂ → ℂ} (hD : ‖D.sign
     ring1
   have hε :
       D.selbergGammaFactor.ε / D.gammaConst = exp (↑(-arg D.sign / 2) * I) / ‖D.gammaConst‖ := by
-    rw [selbergGammaFactor, mul_div_assoc, div_div_cancel_left' D.gammaConst_ne_zero,
+    rw [selbergGammaFactor, mul_div_assoc, div_div_cancel_left₀ D.gammaConst_ne_zero,
       ← div_eq_mul_inv]
   have hω : conj (D.selbergGammaFactor.ε / D.gammaConst) =
       D.sign * (D.selbergGammaFactor.ε / D.gammaConst) := by

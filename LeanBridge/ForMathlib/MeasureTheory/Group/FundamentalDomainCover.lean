@@ -100,7 +100,7 @@ lemma integrableOn_of_setLIntegral_tsum_lt_top (hF : IsFundamentalDomain H F μ)
   refine (lt_of_le_of_lt ?_ hfin)
   refine (lintegral_iUnion_le _ _).trans ?_
   rw [lintegral_tsum hmt]
-  refine ENNReal.tsum_le_tsum fun i ↦ ?_
+  refine tsum_le_tsum fun i ↦ ?_
   rw [(measurePreserving_smul (r i) μ).setLIntegral_comp_emb
     (measurableEmbedding_const_smul (r i)) (fun x ↦ ‖φ x‖ₑ) t, image_smul]
 

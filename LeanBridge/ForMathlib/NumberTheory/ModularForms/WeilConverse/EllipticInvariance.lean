@@ -78,7 +78,7 @@ lemma eq_zero_of_slash_eq_of_smul_eq (hh : MDiff h) (hM : M.det.val = 1) (hz : M
         (convex_halfSpace_im_gt 0).isPreconnected z₀.2 hzero
     ext z
     simpa using hon z.2
-  rcases (han z₀ z₀.2).exists_eventuallyEq_pow_smul_nonzero_iff.mpr hzero with ⟨n, g, hg, hg0, hgeq⟩
+  rcases (han z₀ z₀.2).exists_eventuallyEq_pow_smul_ne_zero_iff.mpr hzero with ⟨n, g, hg, hg0, hgeq⟩
   have hkey : ∀ᶠ w in 𝓝[≠] (z₀ : ℂ), (denom M w * denom M z₀)⁻¹ ^ n * g (num M w / denom M w) =
       denom M w ^ k * g w := by
     refine eventually_nhdsWithin_iff.mpr ?_

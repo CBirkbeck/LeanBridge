@@ -231,8 +231,8 @@ lemma slash_eq_smul_iff (g : symplecticGroup l ℝ) (a : ℂ) :
   refine forall_congr' fun τ ↦ ?_
   rw [slash_apply, Pi.smul_apply]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [← map_smul, ← h, ← End.mul_apply, ← map_mul, mul_inv_cancel, map_one, End.one_apply]
-  · rw [h, map_smul, ← End.mul_apply, ← map_mul, inv_mul_cancel, map_one, End.one_apply]
+  · rw [← map_smul, ← h, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
+  · rw [h, map_smul, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- The **stabiliser with character** of a function `f : ℋ_g → V`, for a ring homomorphism
 `σ : R → ℝ`: the elements `γ` of a subgroup `H` of `Sp(2g, R)` with `f ∣_ρ σ(γ) = χ(γ) f`, for a

@@ -81,7 +81,7 @@ def List.dropTrailingZeros [Zero R] [DecidableEq R] : List R → List R
 
 @[simp] lemma List.dropTrailingZeros_eq_empty [Zero R]  [DecidableEq R](xs : List R)
   (hxs : xs.all fun x => x = 0) :
-    List.dropTrailingZeros (R := R) (0 :: xs) = [] := if_neg (by aesop)
+    List.dropTrailingZeros (R := R) (0 :: xs) = [] := ite_eq_right (by aesop)
 
 /-- Convolution of lists, which corresponds to polynomial multiplication. -/
 def List.convolve [Semiring R]: List R → List R → List R
@@ -793,7 +793,7 @@ lemma ofList_isPrimitive {R : Type u} [CommSemiring R] [IsDomain R] [DecidableEq
 
 lemma ofList_eq_sum' {R : Type u} [Semiring R] [DecidableEq R]
     (n : ℕ) (f : Fin n → R) : ofList (List.ofFn f) = ∑ i, C (f i) * X ^ i.val := by
-  rw [← Polynomial.coeff_inj]
+  rw [← AddMonoidAlgebra.coeff_inj]
   ext k
   by_cases hk : k < (List.ofFn f).length
   · rw [ofList_coeff _ k hk]

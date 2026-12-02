@@ -65,7 +65,7 @@ lemma isHolomorphic_gspSlash_rhoKJ (β : gspPlus (Fin 2))
         slash (rhoKJ k j) (toSp β) f := by
     funext τ
     simp only [Function.comp_apply, gspSlash, slash_apply, hc, mul_inv_rev, hcomm, map_mul,
-      End.mul_apply, map_smul, LinearMap.smul_apply, LinearMap.comp_apply, gspSmul]
+      mul_apply_eq_comp, map_smul, LinearMap.smul_apply, LinearMap.comp_apply, gspSmul]
   rw [e]
   exact hf.slash_rhoKJ k (toSp β) _
 

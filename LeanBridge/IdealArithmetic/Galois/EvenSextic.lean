@@ -235,8 +235,8 @@ theorem blockSign_injective (hmon : h.Monic) :
           (h.comp (X ^ 2)).SplittingField) = (sqSection h hmon (sqRoot h y) :
           (h.comp (X ^ 2)).SplittingField)
     · rw [hσc, hτc]
-    · rw [if_pos hσc, if_neg hτc] at key; exact absurd key (by decide)
-    · rw [if_neg hσc, if_pos hτc] at key; exact absurd key (by decide)
+    · rw [ite_eq_left hσc, ite_eq_right hτc] at key; exact absurd key (by decide)
+    · rw [ite_eq_right hσc, ite_eq_left hτc] at key; exact absurd key (by decide)
     · rcases hσv with h1 | h1
       · exact absurd h1 hσc
       · rcases hτv with h2 | h2
@@ -279,7 +279,7 @@ theorem blockSign_mul (hmon : h.Monic)
       = σ (τ (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField)) := rfl
   rw [hmul]
   rcases hτv with hτv | hτv <;> rcases hσv with hσv | hσv <;>
-    simp only [hτv, hσv, map_neg, neg_neg, if_true, if_neg (Ne.symm hane)] <;> decide
+    simp only [hτv, hσv, map_neg, neg_neg, ite_true, ite_eq_right (Ne.symm hane)] <;> decide
 
 /-! ### Conjugation covariance (Route G, L4.6): the block-action permutes the sign coordinates -/
 
@@ -442,7 +442,7 @@ theorem galActionHom_restrictComp_eq_hRoot (σ : (h.comp (X ^ 2)).Gal)
 /-- The identity has trivial block-sign. -/
 @[simp] theorem blockSign_one (hmon : h.Monic) : blockSign h hmon 1 = 0 := by
   funext θ
-  exact if_pos rfl
+  exact ite_eq_left rfl
 
 /-! ### The block-sign as a homomorphism, and `|K| = 2^{deg h}` from surjectivity (L4.8) -/
 
@@ -677,9 +677,10 @@ theorem blockSign_eq_single_of_support_card_two (hmon : h.Monic)
   funext θ
   by_cases hθ : θ = sqRoot h x₀
   · subst hθ
-    rw [Pi.single_eq_same, blockSign_eq_of_mem_block, if_neg ((mem_support_fRootEquiv h).mp hx₀)]
+    rw [Pi.single_eq_same, blockSign_eq_of_mem_block,
+      ite_eq_right ((mem_support_fRootEquiv h).mp hx₀)]
   · rw [Pi.single_eq_of_ne hθ, blockSign,
-      if_pos (apply_sqSection_eq_of_ne_sqRoot h hmon σ hsupp_eq hθ)]
+      ite_eq_left (apply_sqSection_eq_of_ne_sqRoot h hmon σ hsupp_eq hθ)]
 
 /-! ### Conjugation covers all blocks (L4.6): the C₃ symmetry generates the full sign group
 

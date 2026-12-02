@@ -92,7 +92,7 @@ lemma isBoundedAtImInfty_of_tendsto_mul_qParam (hh : 0 < h) (hfper : Periodic (f
         tendsto_comap_im_ofComplex.comp (Periodic.invQParam_tendsto hh)).congr' ?_
     filter_upwards [inter_mem_nhdsWithin _ (Metric.ball_mem_nhds 0 one_pos),
       self_mem_nhdsWithin] with q hq hq0
-    rw [cuspFunction, Periodic.cuspFunction_eq_of_nonzero _ _ hq0]
+    rw [cuspFunction, Periodic.cuspFunction_eq_of_ne_zero _ _ hq0]
     simp only [Function.comp_apply]
     rw [ofComplex_apply_of_im_pos (Periodic.im_invQParam_pos_of_norm_lt_one hh
       (mem_ball_zero_iff.mp hq.2) hq0), coe_mk, Periodic.qParam_right_inv hh.ne' hq0,

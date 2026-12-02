@@ -114,7 +114,7 @@ lemma ideal_index_associated_prod {r : ℕ} (O R : Type*) [CommRing O]
     Associated (Submodule.indexPID (I.restrictScalars R)) (∏ i, V i i) := by
   convert ideal_index_associated_det O R B I hI V heq
   symm
-  refine Matrix.det_of_lowerTriangular _ ?_
+  refine Matrix.det_of_isLowerTriangular _ ?_
   intro i j
   simp only [OrderDual.toDual_lt_toDual]
   exact hd i j

@@ -154,8 +154,8 @@ the lines through the two vectors of a basis. -/
 lemma IsCompl.natCard_eq_of_isAddCyclic [NeZero N] (hb : Nonempty (Module.Basis (Fin 2) (ZMod N) V))
     {C D : AddSubgroup V} [IsAddCyclic C] [IsAddCyclic D] (hCD : IsCompl C D) : Nat.card C = N := by
   rcases hb with ⟨b⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp inferInstance with ⟨P, rfl⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top D).mp inferInstance with ⟨Q, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp inferInstance with ⟨P, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq D).mp inferInstance with ⟨Q, rfl⟩
   rw [← b.ofSupEqTop_apply_zero hCD.sup_eq_top]
   exact (b.ofSupEqTop hCD.sup_eq_top).natCard_zmultiples 0
 
@@ -348,8 +348,8 @@ lemma exists_isSplitCartanLevelStructure_iff (hN : (N : K) ≠ 0) :
     ⟨_, _, (W.range_modGaloisRepresentationGL_le_diagonalTorus_iff N b).mp hb⟩⟩
   rintro ⟨C, D, hC, hD, hCD, hsC, hsD⟩
   rcases (W⁄K).nonempty_basis_torsionBy N hN with ⟨b⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp hC with ⟨P, rfl⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top D).mp hD with ⟨Q, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp hC with ⟨P, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq D).mp hD with ⟨Q, rfl⟩
   refine ⟨b.ofSupEqTop hCD.sup_eq_top,
     (W.range_modGaloisRepresentationGL_le_diagonalTorus_iff N _).mpr ?_⟩
   rw [b.ofSupEqTop_apply_zero, b.ofSupEqTop_apply_one]
@@ -366,8 +366,8 @@ lemma exists_isSplitCartanPlusLevelStructure_iff (hN : (N : K) ≠ 0) :
     ⟨_, _, (W.range_modGaloisRepresentationGL_le_extendedCartanSubgroup_iff N b).mp hb⟩⟩
   rintro ⟨C, D, hC, hD, hCD, hs⟩
   rcases (W⁄K).nonempty_basis_torsionBy N hN with ⟨b⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp hC with ⟨P, rfl⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top D).mp hD with ⟨Q, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp hC with ⟨P, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq D).mp hD with ⟨Q, rfl⟩
   refine ⟨b.ofSupEqTop hCD.sup_eq_top,
     (W.range_modGaloisRepresentationGL_le_extendedCartanSubgroup_iff N _).mpr ?_⟩
   rw [b.ofSupEqTop_apply_zero, b.ofSupEqTop_apply_one]
@@ -383,7 +383,7 @@ lemma exists_isArithLevelStructure_iff (hN : (N : K) ≠ 0) :
     ⟨_, _, (W.range_modGaloisRepresentationGL_le_arithSubgroup_iff N b).mp hb⟩⟩
   rintro ⟨C, P, hP, hC, hcard, hsup, hfix, hs⟩
   rcases (W⁄K).nonempty_basis_torsionBy N hN with ⟨b⟩
-  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top C).mp hC with ⟨Q, rfl⟩
+  rcases (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq C).mp hC with ⟨Q, rfl⟩
   refine ⟨b.ofSupEqTop hsup, (W.range_modGaloisRepresentationGL_le_arithSubgroup_iff N _).mpr ?_⟩
   rw [b.ofSupEqTop_apply_zero, b.ofSupEqTop_apply_one]
   exact ⟨hP, hC, hcard, hsup, hfix, hs⟩

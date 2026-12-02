@@ -925,7 +925,7 @@ lemma thetaSeries_mem_halfIntegralWeightSpace :
   refine ⟨mdifferentiable_thetaSeries, fun γ hγ z ↦ ?_, isBoundedAtImInfty_slash_thetaSeries⟩
   have hodd : Odd (γ 1 1) := odd_of_det_right (Or.inr hγ)
   have hunit : IsUnit ((γ 1 1 : ℤ) : ZMod 4) := by
-    rw [ZMod.coe_int_isUnit_iff_isCoprime, isCoprime_comm]
+    rw [ZMod.isUnit_intCast_iff_isCoprime, isCoprime_comm]
     rcases hodd with ⟨t, ht⟩
     have h2 : IsCoprime (γ 1 1) 2 := ⟨1, -t, by rw [ht]; ring1⟩
     have h3 : IsCoprime (γ 1 1) (2 ^ 2) := h2.pow_right

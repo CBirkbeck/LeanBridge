@@ -36,7 +36,7 @@ variable {p : ℕ} [Fact p.Prime]
 lemma residue_eq_zero_iff_norm_lt_one {x : 𝒪[PadicAlgCl p]} :
     IsLocalRing.residue _ x = 0 ↔ ‖(x : PadicAlgCl p)‖ < 1 := by
   rw [IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    Integer.not_isUnit_iff_valuation_lt_one, valuation_def, ← NNReal.coe_lt_coe, coe_nnnorm,
+    Integer.not_isUnit_iff_valuation_lt_one, valuation_def, ← NNReal.coe_lt_coe, coe_nnNorm,
     NNReal.coe_one]
 
 instance : CharP 𝓀[PadicAlgCl p] p := by

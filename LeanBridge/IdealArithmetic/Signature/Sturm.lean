@@ -301,7 +301,7 @@ lemma rolle_theorem_induction (hc : IsRealClosedField F) (n : ℕ)
     ∃ c ∈ Ioo a b, (derivative P).eval c = 0 := by
   revert P a b
   induction n with
-  | zero => simp only [Set.mem_Ioo, not_lt_zero', IsEmpty.forall_iff, implies_true]
+  | zero => simp only [Set.mem_Ioo, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | succ n hn =>
     intro a b P hab hPa hPb hcard
     obtain ⟨c , hcmem, hcd⟩ := rolle_theorem_weak' hc hab hPa hPb
@@ -764,7 +764,7 @@ lemma signChanges_modify_zero [Zero R] [Preorder R] [DecidableLT R] [DecidableEq
   · rw [ha, signChanges_zero_head]
   · have aux : (List.filter (fun x => if x ≠ 0 then true else false)) (a :: 0 :: bs) =
       a :: (List.filter (fun x => if x ≠ 0 then true else false) bs) := by
-      simp only [ne_eq, ite_not, Bool.if_true_right, Bool.or_false, ha, decide_false,
+      simp only [ne_eq, ite_not, Bool.ite_true_right, Bool.or_false, ha, decide_false,
         Bool.not_false, List.filter_cons_of_pos, decide_true, Bool.not_true, Bool.false_eq_true,
         not_false_eq_true, List.filter_cons_of_neg]
     simp_rw [signChanges, aux]

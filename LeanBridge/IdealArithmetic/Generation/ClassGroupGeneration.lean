@@ -115,7 +115,7 @@ lemma MinkowskiBound_isFactorBaseBound (K : Type*) [Field K] [NumberField K] :
   obtain ⟨p, hp1, hp2⟩ := Multiset.mem_map.1 hP
   simp only [List.pmap_eq_attachWith, Multiset.mem_coe, List.mem_attachWith,
     Multiset.mem_toList, M] at hp1
-  simp only [Set.mem_image, Set.mem_setOf_eq, Subtype.exists, mem_nonZeroDivisors_iff_ne_zero,
+  simp only [Set.mem_image, Set.mem_ofPred_eq, Subtype.exists, mem_nonZeroDivisors_iff_ne_zero,
   exists_and_left]
   use (p : Ideal (RingOfIntegers K))
   constructor
@@ -337,7 +337,7 @@ lemma subgroup_closure_eq_classGroup_of_bound {m n r : Type} {D : ℝ} {b : ℕ}
   have aux1 : ClassGroup.mk0 '' {I : ↥(nonZeroDivisors (Ideal (Oκ))) | (I : Ideal Oκ).IsPrime ∧
     Ideal.absNorm (I : Ideal Oκ) < b } ⊆ Set.range (fun i => ClassGroup.mk0 (g' i)) := by
       intro x
-      simp only [Set.mem_image, Set.mem_setOf_eq, Subtype.exists,
+      simp only [Set.mem_image, Set.mem_ofPred_eq, Subtype.exists,
          exists_and_left, Set.mem_range, forall_exists_index, and_imp]
       intro I hIp hIn hIz hIc
       have hmem : I ∈ Set.range g := by
@@ -473,7 +473,7 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
     · rw [← Set.range_comp]
       refine (congr_arg _ ?_)
       ext i
-      simp only [ClassGroup.congr, MonoidHom.coe_coe, Function.comp_apply, E]
+      simp only [ClassGroup.congr, MonoidHom.coe_ofClass, Function.comp_apply, E]
       apply ClassGroup.mapOfInjective_apply'
       rfl
     · intro i
@@ -961,7 +961,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate {B r : ℕ}
   rw [Set.mem_range, ← List.mem_ofFn]
   intro hc ; apply h ; revert hc
   rw [List.mem_flatten, primes_below_bound_of_factorization B F]
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_and_right, Subtype.exists, List.mem_ofFn,
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_and_right, Subtype.exists, List.mem_ofFn,
     exists_exists_eq_and, and_imp, forall_exists_index]
   intro p hpmem hF hn
   simp only [F, Multiset.mem_coe, List.mem_ofFn] at hF
@@ -1015,7 +1015,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_lt {B r : ℕ}
   rw [Set.mem_range, ← List.mem_ofFn]
   intro hc ; apply h ; revert hc
   rw [List.mem_flatten, primes_below_bound_of_factorization' B F]
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_and_right, Subtype.exists, List.mem_ofFn,
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_and_right, Subtype.exists, List.mem_ofFn,
     exists_exists_eq_and, and_imp, forall_exists_index]
   intro p hpmem hF hn
   simp only [F, Multiset.mem_coe, List.mem_ofFn] at hF

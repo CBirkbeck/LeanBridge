@@ -102,7 +102,7 @@ lemma prod_heckeTEnd_apply (hf : f.IsHeckeEigenform)
   induction l with
   | nil => simp
   | cons π l ih =>
-    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, ih, map_smul, List.map_cons,
+    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih, map_smul, List.map_cons,
       List.prod_cons, mul_comm, mul_smul]
     exact congrArg _ <| Subtype.ext <| f.hasHeckeEigenvalue_heckeEigenvalue hf π.2 c
 

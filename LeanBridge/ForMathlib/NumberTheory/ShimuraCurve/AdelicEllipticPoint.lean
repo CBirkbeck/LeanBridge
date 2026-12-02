@@ -308,7 +308,7 @@ lemma isQuaternionOrder_adelicOrder : (adelicOrder hO b).IsQuaternionOrder := by
     have : Module.Finite ℤ ↥(a⁻¹ • toSubmodule O) := IsLattice.finite ℚ _
     have : IsNoetherian ℤ (toSubmodule (adelicOrder hO b)) := isNoetherian_of_le hup
     exact Finite.iff_fg.mp inferInstance
-  exact IsLattice.of_le_of_isLattice_of_fg ℚ hlow hfg
+  exact IsFullLattice.of_le_of_fg ℚ hlow hfg
 
 /-- **`Γ_b` normalizes the order `O_b = B ∩ b Ô b⁻¹`**, since `K_H` normalizes `Ô`. -/
 lemma shimuraAdelicGamma_le_unitsNormalizer :

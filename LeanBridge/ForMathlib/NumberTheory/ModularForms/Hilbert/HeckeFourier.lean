@@ -123,7 +123,7 @@ lemma map_mulLeft_toAddSubgroup (J : FractionalIdeal (𝓞 F)⁰ F) (x : F) :
       ((FractionalIdeal.spanSingleton (𝓞 F)⁰ x * J : FractionalIdeal (𝓞 F)⁰ F) :
         Submodule (𝓞 F) F).toAddSubgroup := by
   ext y
-  rw [AddSubgroup.mem_map, Submodule.mem_toAddSubgroup, FractionalIdeal.mem_coe,
+  rw [AddSubgroup.mem_map, Submodule.mem_toAddSubgroup, FractionalIdeal.mem_coeToSubmodule,
     FractionalIdeal.mem_singleton_mul]
   exact exists_congr fun _ ↦ and_congr_right fun _ ↦ eq_comm
 

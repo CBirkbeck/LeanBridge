@@ -147,7 +147,7 @@ lemma nonempty_mulEquiv_of_isCyclic_of_index_eq_two (hk : 4 ≤ k) (hG : Nat.car
   have h3 : (2 : ℤ) ^ (k - 3) = 2 * R := by
     rw [hR, show k - 3 = k - 4 + 1 by omega, pow_add]
     ring1
-  rcases N.isCyclic_iff_exists_zpowers_eq_top.mp ‹IsCyclic N› with ⟨a, rfl⟩
+  rcases N.isCyclic_iff_exists_zpowers_eq.mp ‹IsCyclic N› with ⟨a, rfl⟩
   have hNcard : Nat.card (zpowers a) = 2 ^ (k - 1) := by
     have h : Nat.card (zpowers a) * (zpowers a).index = Nat.card G := card_mul_index _
     rw [hN, hG, show k = k - 1 + 1 by omega, pow_succ] at h

@@ -109,7 +109,7 @@ lemma apply_apply_eq_zero_pow_mul (h : IsRationalRep ρ) (hv : v ∈ weightSpace
     have h1 :
         ψ (ρ (diagGL t * g * (diagGL t)⁻¹) v) = MvPolynomial.eval (fun p ↦ N s p.1 p.2) P := by
       rw [hP, hc, hdet, one_pow, inv_one, one_mul]
-    rw [← h1, map_mul, map_mul, End.mul_apply, End.mul_apply, hψ, ← map_inv,
+    rw [← h1, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp, hψ, ← map_inv,
       apply_of_mem_weightSpace hv, map_smul, map_smul, smul_eq_mul, ← mul_assoc, ← mul_assoc,
       map_inv, hχ, hχ]
     convert one_mul (ψ (ρ g v)) using 2
@@ -254,7 +254,7 @@ lemma apply_eq_self_of_isUpperTriangular
             (by simpa [hij, one_apply_ne hij.ne] using hne)
         · simp [hg1]
         · simp [hg hij, one_apply_ne hij.ne']
-      rw [GeneralLinearGroup.ext h1, map_one, End.one_apply]
+      rw [GeneralLinearGroup.ext h1, map_one, one_apply_eq_self]
     · rcases Finset.exists_max_image _ Prod.fst hS with ⟨⟨i, j⟩, hij, hmax⟩
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hij
       have hrow (b : Fin n) :
@@ -281,7 +281,7 @@ lemma apply_eq_self_of_isUpperTriangular
       have hgg' : g = transvectionUnit hij.1.ne ((g : Matrix (Fin n) (Fin n) ℂ) i j) * g' := by
         rw [← mul_assoc, ← transvectionUnit_add, add_neg_cancel, transvectionUnit_zero, one_mul]
       have hrec : ρ g' v = v := ih _ ?_ ?_ ?_ rfl
-      · rw [hgg', map_mul, End.mul_apply, hrec, hv i j hij.1]
+      · rw [hgg', map_mul, mul_apply_eq_comp, hrec, hv i j hij.1]
       · have hS' : (Finset.univ.filter fun p : Fin n × Fin n ↦
             p.1 < p.2 ∧ (g' : Matrix (Fin n) (Fin n) ℂ) p.1 p.2 ≠ 0) =
             (Finset.univ.filter fun p : Fin n × Fin n ↦
@@ -310,7 +310,7 @@ lemma IsGLHighestWeightVector.apply_mul_diagGL_mul (hv : ρ.IsGLHighestWeightVec
     (gL : GL (Fin n) ℂ) {gU : GL (Fin n) ℂ} (hU : (gU : Matrix (Fin n) (Fin n) ℂ).IsUpperTriangular)
     (hU1 : ∀ i, (gU : Matrix (Fin n) (Fin n) ℂ) i i = 1) (t : Fin n → ℂˣ) :
     φ (ρ (gL * diagGL t * gU) v) = weightChar ℂ l t * φ (ρ gL v) := by
-  rw [map_mul, map_mul, End.mul_apply, End.mul_apply,
+  rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp,
     apply_eq_self_of_isUpperTriangular hv.2.2 hU hU1, apply_of_mem_weightSpace hv.2.1, map_smul,
     map_smul, smul_eq_mul]
 

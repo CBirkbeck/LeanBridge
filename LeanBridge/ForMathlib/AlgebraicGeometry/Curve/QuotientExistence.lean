@@ -25,11 +25,11 @@ charts of the quotient. Separatedness descends along the surjective integral pro
 geometric reducedness and irreducibility, the projection being surjective and its base changes along
 field extensions scheme-theoretically dominant.
 
-Tau Ceti's main, which is not at the pinned version, has the finiteness of invariants
-(`TauCeti.FixedPoints.finiteType_subalgebra`) and the invariant quotient of a scheme affine over a
-base with the group acting over that base (`CategoryTheory.CommMon.invariantSubalgebraPresheaf`). A
-curve is not presented in that form: the base would have to be constructed first, and neither a
-base nor the affine open subsets used here are available there.
+Tau Ceti has, at the pin, the finiteness of invariants (`TauCeti.FixedPoints.finiteType_subalgebra`)
+and the invariant quotient of a scheme affine over a base with the group acting over that base
+(`CategoryTheory.CommMon.invariantSubalgebraPresheaf`). A curve is not presented in that form: the
+base would have to be constructed first, and neither a base nor the affine open subsets used here
+are available there.
 
 ## Main definitions
 

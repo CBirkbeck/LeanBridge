@@ -15,9 +15,9 @@ the predicted genus exactly when `F / k(t)` is unramified outside `S`.
 This is how the LMFDB certifies its Belyi maps (LMFDB `rcs.rigor.belyi`): having checked the
 ramification of a map `X → ℙ¹` over `0`, `1` and `∞`, it checks that `X` has the genus this
 ramification predicts, and concludes by the Riemann–Hurwitz formula that there is no other
-ramification, so that the map is a Belyi map. Tau Ceti's `IsAlgebraicBelyiPair` (on its main
-branch) asks exactly that every place of `F` over a place of `k(t)` other than `t = 0`, `t = 1`
-and `t = ∞` have ramification index `1`.
+ramification, so that the map is a Belyi map. Tau Ceti's `IsAlgebraicBelyiPair` asks exactly that
+every place of `F` over a place of `k(t)` other than `t = 0`, `t = 1` and `t = ∞` have ramification
+index `1`.
 
 ## Main results
 

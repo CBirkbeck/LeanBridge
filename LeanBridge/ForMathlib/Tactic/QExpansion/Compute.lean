@@ -40,9 +40,9 @@ matching `P`. The two `simp only` passes (reduce the `qExpansion` side, then unf
 side) handle any number of monomials uniformly, mirroring the certified generator proof. -/
 macro "qexp_bridge" : tactic =>
   `(tactic| (
-    try simp only [ModularForm.coe_add]
+    try simp only [FunLike.coe_add]
     repeat rw [ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL]
-    try simp only [ModularForm.IsGLPos.coe_smul]
+    try simp only [FunLike.coe_smul]
     repeat rw [ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL]
     simp only [qExpansion_mkMonomForm]
     unfold evalEisPS monomialEisPS

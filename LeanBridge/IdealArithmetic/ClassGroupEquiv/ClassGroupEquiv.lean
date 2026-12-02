@@ -61,7 +61,7 @@ lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRi
     have auxf := IsScalarTower.algebraMap_eq R S P
     apply_fun (fun x => x.toFun) at auxf
     simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-      MonoidHom.coe_coe, RingHom.coe_comp] at auxf
+      MonoidHom.coe_ofClass, RingHom.coe_comp] at auxf
     rw [← auxf, Set.singleton_mul]
     ext x
     rw [Set.mem_smul_set]
@@ -100,17 +100,17 @@ noncomputable def FractionalIdeal.map_map {R S P : Type*} [CommRing R] [CommRing
     dsimp
     apply_fun FractionalIdeal.coeToSubmodule
     have : (↑(1 : FractionalIdeal S₁ P) : Set P) = ↑(1 : Submodule R P) := by
-      rw [← FractionalIdeal.coe_one]
+      rw [← FractionalIdeal.coeToSubmodule_one]
       rfl
     erw [← FractionalIdeal.den_mul_self_eq_num'' S₁ S₂ 1 ]
-    simp_rw [FractionalIdeal.coe_one, this,
+    simp_rw [FractionalIdeal.coeToSubmodule_one, this,
       Submodule.one_eq_span, Submodule.span_span_of_tower]
     · exact coeToSubmodule_injective
   map_mul' := by
     dsimp
     intro x y
     apply_fun FractionalIdeal.coeToSubmodule
-    nth_rw 2 [coe_mul]
+    nth_rw 2 [coeToSubmodule_mul]
     erw [← FractionalIdeal.den_mul_self_eq_num'', ← FractionalIdeal.den_mul_self_eq_num''
     , ← FractionalIdeal.den_mul_self_eq_num'']
     have : Submodule.span S (↑(x * y) : Set P) =
@@ -133,10 +133,11 @@ lemma FractionalIdeal.map_map_apply_int {R S P : Type*} [CommRing R] [CommRing S
     (h : (algebraMap R S)'' S₁ ≤ S₂) (I : Ideal R) :
     FractionalIdeal.map_map h (I : FractionalIdeal S₁ P) = I.map (algebraMap R S) := by
       apply_fun FractionalIdeal.coeToSubmodule
-      rw [FractionalIdeal.map_map_apply, Ideal.map, coe_coeIdeal, IsLocalization.coeSubmodule_span]
+      rw [FractionalIdeal.map_map_apply, Ideal.map, coeToSubmodule_coeIdeal,
+        IsLocalization.coeSubmodule_span]
       have : (↑(↑I : FractionalIdeal S₁ P) : Set P) =
         ↑(↑(↑I : FractionalIdeal S₁ P) : Submodule R P) := by rfl
-      rw [this, FractionalIdeal.coe_coeIdeal, IsLocalization.coeSubmodule]
+      rw [this, FractionalIdeal.coeToSubmodule_coeIdeal, IsLocalization.coeSubmodule]
       simp only [Submodule.map_coe, Algebra.coe_linearMap, IsScalarTower.algebraMap_eq R S P,
         RingHom.coe_comp, ← Set.image_comp, Function.comp_def]
       exact coeToSubmodule_injective
@@ -198,7 +199,8 @@ lemma FractionalIdeal.mapOfInjective_apply_int' {R S : Type*} (F K : Type*) [Com
     [IsFractionRing R F] [IsFractionRing S K] (I : Ideal R) :
     FractionalIdeal.mapOfInjective' F K hinj I = Ideal.map (algebraMap R S) I := by
   apply_fun FractionalIdeal.coeToSubmodule
-  rw [FractionalIdeal.mapOfInjective_apply', Ideal.map, coe_coeIdeal, IsLocalization.coeSubmodule_span]
+  rw [FractionalIdeal.mapOfInjective_apply', Ideal.map, coeToSubmodule_coeIdeal,
+    IsLocalization.coeSubmodule_span]
   congr
   ext i
   unfold IsFractionRing.map
@@ -238,7 +240,7 @@ noncomputable def ClassGroup.mapOfInjective {R S : Type*} [CommRing R]
     unfold FractionalIdeal.mapOfInjective
     apply_fun FractionalIdeal.coeToSubmodule
     erw [FractionalIdeal.map_map_apply]
-    simp_rw [← ha, coe_spanSingleton, Submodule.map_span]
+    simp_rw [← ha, coeToSubmodule_spanSingleton, Submodule.map_span]
     simp only [AlgHom.toLinearMap_apply, Set.image_singleton, *]
     rw [← @Submodule.span_span_of_tower (R := R) _ (S:= S) _ _ _ _ _ ]
     rfl

@@ -360,7 +360,7 @@ lemma principalCongruenceSubgroup_sup_le (h𝔟 : 𝔟 ≠ 0) :
       one_mul, ← hg₁]
     abel
   have hdetQ : (1 + Q).det - 1 ∈ ((𝔐 ⊓ 𝔑 : Ideal (𝓞 F)) : FractionalIdeal (𝓞 F)⁰ F) := by
-    rw [coeIdeal_inf, ← mem_coe, coe_inf, Submodule.mem_inf]
+    rw [coeIdeal_inf, ← mem_coeToSubmodule, coeToSubmodule_inf, Submodule.mem_inf]
     refine ⟨?_, det_one_add_sub_one_mem 𝔟 h𝔟 hQ⟩
     rw [e, det_mul, hdet', one_mul]
     refine det_one_add_sub_one_mem 𝔟 h𝔟 fun v hv ↦ ?_

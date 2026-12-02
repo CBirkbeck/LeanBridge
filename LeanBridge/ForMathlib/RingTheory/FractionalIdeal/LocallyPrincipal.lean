@@ -62,8 +62,8 @@ lemma isLocallyPrincipalAt_of_isUnit {I : FractionalIdeal (nonZeroDivisors R) K}
   rcases hI.exists_right_inv with ⟨J, hJ⟩
   have hmem :
       ∀ x ∈ (I : Submodule R K), ∀ y ∈ (J : Submodule R K), ∃ r : R, algebraMap R K r = x * y :=
-    fun x hx y hy ↦
-      mem_one.mp <| by rw [← coe_one, ← hJ, coe_mul]; exact Submodule.mul_mem_mul hx hy
+    fun x hx y hy ↦ mem_one.mp <| by
+      rw [← coeToSubmodule_one, ← hJ, coeToSubmodule_mul]; exact Submodule.mul_mem_mul hx hy
   refine by_contra fun hn ↦ h𝔓 <| (Ideal.eq_top_iff_one 𝔓).mpr ?_
   have hle : (I : Submodule R K) * J ≤ Submodule.map (Algebra.linearMap R K) 𝔓 :=
     Submodule.mul_le.mpr fun x hx y hy ↦ by
@@ -72,7 +72,7 @@ lemma isLocallyPrincipalAt_of_isUnit {I : FractionalIdeal (nonZeroDivisors R) K}
       rcases hmem z hz y hy with ⟨t, ht⟩
       exact mem_span_singleton.mpr ⟨t, by rw [Algebra.smul_def, Algebra.smul_def, ht, hr]; ring1⟩
   have h1 : (1 : K) ∈ (I : Submodule R K) * J := by
-    rw [← coe_mul, hJ, coe_one]
+    rw [← coeToSubmodule_mul, hJ, coeToSubmodule_one]
     exact mem_one.mpr ⟨1, map_one _⟩
   rcases Submodule.mem_map.mp (hle h1) with ⟨p, hp, hp1⟩
   rwa [IsFractionRing.injective R K (hp1.trans (map_one _).symm)] at hp

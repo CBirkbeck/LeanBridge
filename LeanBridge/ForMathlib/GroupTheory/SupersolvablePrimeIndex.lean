@@ -144,8 +144,8 @@ lemma exists_ne_zero_forall_apply_eq_smul [Nontrivial V] (hcomm : ∀ a b : H, �
     (hpow : ∀ a : H, ρ (a ^ (p - 1)) = 1) :
     ∃ v : V, v ≠ 0 ∧ ∀ h : H, ∃ μ : ZMod p, ρ h v = μ • v := by
   have hρc (g h : H) (v : V) : ρ g (ρ h v) = ρ h (ρ g v) := by
-    rw [← End.mul_apply, ← map_mul, show g * h = ⁅g, h⁆ * (h * g) by group, map_mul, hcomm,
-      one_mul, map_mul, End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, show g * h = ⁅g, h⁆ * (h * g) by group, map_mul, hcomm,
+      one_mul, map_mul, mul_apply_eq_comp]
   rcases (eq_bot_or_exists_atom_le (⊤ : Subrepresentation ρ)).resolve_left top_ne_bot
     with ⟨L, hL, -⟩
   have hL0 : L.toSubmodule ≠ ⊥ := fun h ↦ hL.1 (Subrepresentation.toSubmodule_injective h)
@@ -195,8 +195,8 @@ lemma apply_eq_self_of_forall_isCoatom
           smul_mem' := fun c v hv x hx ↦ by rw [map_smul, hv x hx] }
       apply_mem_toSubmodule := fun g v hv x hx ↦ by
         have h : ρ g (ρ (g⁻¹ * x * g) v) = ρ g v := congrArg (ρ g) (hv _ (hD g hx))
-        rwa [map_mul, map_mul, End.mul_apply, End.mul_apply, ← End.mul_apply, ← map_mul,
-          mul_inv_cancel, map_one, End.one_apply] at h }
+        rwa [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul,
+          mul_inv_cancel, map_one, one_apply_eq_self] at h }
   suffices hU : U = ⊤ from hU.ge (Set.mem_univ v) x hx
   by_contra hU
   rcases exists_isCompl U with ⟨C, hUC⟩
@@ -208,11 +208,11 @@ lemma apply_eq_self_of_forall_isCoatom
   have hχmul (g h : H) : χ (g * h) = χ g * χ h := by
     refine smul_left_injective (ZMod p) hw0 ?_
     simp only
-    rw [← hχ, map_mul, End.mul_apply, hχ, map_smul, hχ, smul_smul, mul_comm]
+    rw [← hχ, map_mul, mul_apply_eq_comp, hχ, map_smul, hχ, smul_smul, mul_comm]
   have hχone : χ 1 = 1 := by
     refine smul_left_injective (ZMod p) hw0 ?_
     simp only
-    rw [← hχ, map_one, End.one_apply, one_smul]
+    rw [← hχ, map_one, one_apply_eq_self, one_smul]
   let χ' : H →* ZMod p := ⟨⟨χ, hχone⟩, hχmul⟩
   have hwU : w ∈ U := by
     rintro x (⟨a, b, rfl⟩ | ⟨a, rfl⟩)

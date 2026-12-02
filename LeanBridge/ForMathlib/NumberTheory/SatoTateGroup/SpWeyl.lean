@@ -352,7 +352,7 @@ lemma apply_spDelta_eq_sum (φ : Dual ℂ (spCartan (g := g))) (i : Fin g) :
     φ (spDelta i) = ∑ k ∈ Finset.Ici i, φ ((spRootSystem g).coroot (spSimpleIdx k)) := by
   induction i using WellFoundedGT.induction with
   | ind i ih =>
-    rw [← Finset.Ioi_insert, Finset.sum_insert (by simp)]
+    rw [← Finset.insert_Ioi, Finset.sum_insert (by simp)]
     by_cases h : (i : ℕ) + 1 < g
     · have h₁ : Finset.Ioi i = Finset.Ici (⟨i + 1, h⟩ : Fin g) := by
         ext k
@@ -485,7 +485,7 @@ lemma isHighestWeightVector_of_spRootVector {M : Type*} [AddCommGroup M] [Module
   have h₆ :
       (⟨spRootVector a b, h₄⟩ : rootSpace (spCartan (g := g)) (i.1 : spCartan (g := g) → ℂ)) ≠ 0 :=
     fun h₇ ↦ spRootVector_ne_zero hab (congrArg Subtype.val h₇)
-  rcases (finrank_eq_one_iff_of_nonzero' _ h₆).mp h₅ ⟨x, hx⟩ with ⟨c, hc⟩
+  rcases (finrank_eq_one_iff_of_ne_zero' _ h₆).mp h₅ ⟨x, hx⟩ with ⟨c, hc⟩
   have h₇ : x = c • spRootVector a b := (congrArg Subtype.val hc).symm
   rw [h₇, smul_lie, hpos a b hab h₃, smul_zero]
 

@@ -241,7 +241,7 @@ lemma exists_zpowers_eq_isScriptCartanGen (hp : p ≠ 2) (hK : K ≤ labelCn p) 
     ∃ c, Subgroup.zpowers c = K ∧ IsScriptCartanGen p c := by
   have : IsCyclic (labelCn p) := isCyclic_labelCn p
   have : IsCyclic K := Subgroup.isCyclic_of_le hK
-  rcases K.isCyclic_iff_exists_zpowers_eq_top.mp inferInstance with ⟨c₀, hc₀⟩
+  rcases K.isCyclic_iff_exists_zpowers_eq.mp inferInstance with ⟨c₀, hc₀⟩
   have hc₀C : c₀ ∈ labelCn p := hK (hc₀ ▸ Subgroup.mem_zpowers c₀)
   have hzC : gammaGL p * c₀ * gammaGL p * c₀⁻¹ ∈ labelCn p :=
     mul_mem (gamma_conj_mem_labelCn hp hc₀C) (inv_mem hc₀C)

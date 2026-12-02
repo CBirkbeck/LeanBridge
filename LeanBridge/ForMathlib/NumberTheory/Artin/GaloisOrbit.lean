@@ -70,7 +70,7 @@ lemma IsGaloisConjugate.trans (h : ρ.IsGaloisConjugate ρ') (h' : ρ'.IsGaloisC
 lemma IsGaloisConjugate.ker_eq (h : ρ.IsGaloisConjugate ρ') : ρ'.ker = ρ.ker := by
   rcases h with ⟨σ, f, -, hρ⟩
   ext g
-  simp only [MonoidHom.mem_ker, LinearMap.ext_iff, Module.End.one_apply]
+  simp only [MonoidHom.mem_ker, LinearMap.ext_iff, one_apply_eq_self]
   refine ⟨fun h v ↦ f.injective ?_, fun h v ↦ ?_⟩
   · rw [hρ, h]
   · rw [← f.apply_symm_apply v, ← hρ, h]

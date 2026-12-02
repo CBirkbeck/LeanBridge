@@ -111,7 +111,7 @@ private lemma apply_dualLevi_pow (hΓ : SymplecticGroup.IsArithmetic Γ) (hf : f
   | zero => simp
   | succ k ih =>
     rw [pow_succ', Perm.mul_apply, apply_dualLevi basePoint ρ hU _ hΓ hf ha, ih, pow_succ',
-      End.mul_apply]
+      mul_apply_eq_comp]
 
 /-! ### Growth of the Fourier coefficients along an orbit -/
 
@@ -150,7 +150,7 @@ private lemma norm_le_pow_mul_norm : ‖b.equivFun v‖ ≤ max 1 ‖LinearMap.t
   | zero => simp
   | succ k ih =>
     refine ih.trans ?_
-    rw [pow_succ, mul_assoc, pow_succ', End.mul_apply]
+    rw [pow_succ, mul_assoc, pow_succ', mul_apply_eq_comp]
     exact mul_le_mul_of_nonneg_left (norm_le_mul_norm ρ b D _) (pow_nonneg (by positivity) k)
 
 private lemma tendsto_quadratic {α β γ : ℝ} (hγ : 0 < γ) :

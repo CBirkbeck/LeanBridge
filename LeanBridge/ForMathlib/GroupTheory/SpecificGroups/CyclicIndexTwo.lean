@@ -227,7 +227,7 @@ lemma nonempty_mulEquiv_quaternionGroup_of_forall_not_isComplement' [IsCyclic N]
     (hinv : ∀ g ∉ N, ∀ y ∈ N, g * y * g⁻¹ = y⁻¹) (hns : ∀ K : Subgroup E, ¬N.IsComplement' K)
     {m : ℕ} (hm : Nat.card N = 2 * m) : Nonempty (E ≃* QuaternionGroup m) := by
   have : NeZero m := ⟨fun h ↦ Nat.card_pos.ne' (hm.trans (by rw [h, mul_zero]))⟩
-  rcases N.isCyclic_iff_exists_zpowers_eq_top.mp ‹IsCyclic N› with ⟨a, rfl⟩
+  rcases N.isCyclic_iff_exists_zpowers_eq.mp ‹IsCyclic N› with ⟨a, rfl⟩
   have ha : orderOf a = 2 * m := (Nat.card_zpowers a).symm.trans hm
   rcases exists_notMem_of_index_eq_two hN with ⟨b, hb⟩
   have hx : a ^ (2 * m) = 1 := ha ▸ pow_orderOf_eq_one _

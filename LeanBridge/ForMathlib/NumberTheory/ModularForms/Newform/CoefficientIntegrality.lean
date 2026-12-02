@@ -18,9 +18,8 @@ generated `ℤ`-module, and so do those of `f`, as `E₄ = 1 + 240 q + ⋯` has 
 Hecke recurrence at a prime `p` then makes a finitely generated `ℤ`-module stable under
 multiplication by `a_p`. There are no newforms of weight at most zero.
 
-That the coefficients of `E₄` are integers is a short helper here; it is on Tau Ceti's main as
-`TauCeti.ModularForm.exists_E₄_qExpansion_coeff_eq_intCast`, not at the pin, and can be replaced by
-it after the bump.
+That the coefficients of `E₄` are integers is a short helper here; Tau Ceti has it at the pin, as
+`TauCeti.ModularForm.exists_E₄_qExpansion_coeff_eq_intCast`, which can replace it.
 
 ## Main results
 

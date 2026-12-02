@@ -28,9 +28,9 @@ of every `Ω(T)` lie in the cone `0 ≤ d_j ≤ δ`
 `SiegelUpperHalfSpace.le_of_coeff_satakeMapUniv_ne_zero`).
 
 The expansion `Matrix.det_mul_eq_sum_det_submatrix` of the determinant of a product is a short
-helper: Tau Ceti's main has the Cauchy–Binet formula as
+helper: Tau Ceti has the Cauchy–Binet formula at the pin, as
 `TauCeti.det_mul_transpose_eq_sum_plucker_mul` (`TauCeti.LinearAlgebra.ExteriorPower.Plucker`),
-which is not at the pin and can replace it after the bump.
+which can replace it.
 
 ## Main definitions
 
@@ -297,7 +297,7 @@ lemma sum_le_sum_padicValRat_borelDiag (hmono : Monotone a) (h2 : ∀ j, 2 * a j
     ∑ j, (a (Fin.castLE hk j) : ℤ) ≤ ∑ j, padicValRat p (borelDiag b (Fin.castLE hk j)) := by
   choose e he hq using exists_natAbs_num_borelDiag hb'
   have hv (j : Fin n) : padicValRat p (borelDiag b j) = e j := by
-    rw [← hq j, padicValRat.of_int, padicValInt, he j, padicValNat.prime_pow]
+    rw [← hq j, padicValRat.of_int, padicValInt, he j, Nat.multiplicity_prime_pow]
   have hd : p ^ ∑ j : Fin k, a (Fin.castLE hk j) ∣ p ^ ∑ j : Fin k, e (Fin.castLE hk j) := by
     have h : ((p : ℤ) ^ ∑ j, a (Fin.castLE hk j)).natAbs ∣
         Int.natAbsHom (∏ j : Fin k, (borelDiag b (Fin.castLE hk j)).num) :=

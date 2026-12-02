@@ -281,7 +281,7 @@ private lemma lintegral_tsum_klingenSeed_lt_top (hadm : IsAdmissibleForm (rhoKJ 
     ring1
   have hD : 0 ≤ D := by
     positivity
-  refine (ENNReal.tsum_le_tsum hterm).trans ?_
+  refine (tsum_le_tsum hterm).trans ?_
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun x ↦ by positivity) (hS.mul_left _), tsum_mul_left]
   refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
   rw [← hE]

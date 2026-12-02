@@ -75,7 +75,7 @@ variable {K : Type*} [Field K] [NumberField K] (α : 𝓞 K) (hα : ℚ⟮(α : 
 lemma finite_setOf_lt_primeLinearOrder (v : HeightOneSpectrum (𝓞 K)) :
     letI : LinearOrder (HeightOneSpectrum (𝓞 K)) := primeLinearOrder α hα
     {w | w < v}.Finite := by
-  refine ((Ideal.finite_setOfPred_absNorm_le (Ideal.absNorm v.asIdeal)).preimage
+  refine ((Ring.HasFiniteQuotients.finite_absNorm_le (Ideal.absNorm v.asIdeal)).preimage
     fun _ _ _ _ ↦ HeightOneSpectrum.ext).subset fun w hw ↦ ?_
   rcases Prod.Lex.lt_iff.mp hw with h | ⟨h, -⟩
   · exact h.le

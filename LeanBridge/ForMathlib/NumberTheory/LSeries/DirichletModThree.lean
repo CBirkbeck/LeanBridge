@@ -34,16 +34,15 @@ partial sums of `∑ (1 / (3k + 1) - 1 / (3k + 2))` differ from one third of tho
 fraction expansion `π cot(π x) - 1 / x = ∑ (1 / (x - n) + 1 / (x + n))` at `x = 1 / 3` by
 `1 - 1 / (3n + 1)`, so that `L(1, χ₃) = (π / 3) cot(π / 3) = π / (3 √3)`.
 
-Tau Ceti's main, later than the pin, has general statements behind three of these results, and
-nothing here uses them. The character `χ₃` is the Kronecker character `(-3 / ·)`, there
+Tau Ceti has, at the pin, general statements behind three of these results, and nothing here uses
+them. The character `χ₃` is the Kronecker character `(-3 / ·)`, there
 `TauCeti.kroneckerChar ℂ (-3)`. The special value is the case `N = 3` of the cotangent formula
 `DirichletCharacter.two_mul_LFunction_one_eq_sum_mul_cot` for `L(1, χ)`, `χ` odd, and also follows
 from the class number formula
 `TauCeti.NumberField.classNumber_eq_LFunction_one_of_discr_eq_neg_three`. The functional equation
 and the zero-free regions hold there for the entire completion of every primitive `χ ≠ 1`
-(`TauCeti.LFunctions.dirichletData_entireCompletion_one_sub`, with the root number as a factor).
-After a bump of the pin, the proofs of the special value and of the zero-free regions reduce to
-these.
+(`TauCeti.LFunctions.dirichletData_entireCompletion_one_sub`, with the root number as a factor). The
+proofs of the special value and of the zero-free regions can be reduced to these.
 
 ## Main definitions
 

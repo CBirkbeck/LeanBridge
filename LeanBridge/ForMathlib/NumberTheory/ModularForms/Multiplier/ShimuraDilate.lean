@@ -93,7 +93,7 @@ of this character, which comes from `(t / (4 t - 1)) = 1`. -/
 lemma jacobiCharacter_intCast (ht : t ≠ 0) {d : ℤ} (hd : IsUnit (d : ZMod (4 * t))) :
     jacobiCharacter t (d : ZMod (4 * t)) = ((J((t : ℤ) | d.natAbs) : ℤ) : ℂ) := by
   have hne : NeZero (4 * t) := ⟨by omega⟩
-  have hcop : IsCoprime ((4 * t : ℕ) : ℤ) d := (ZMod.coe_int_isUnit_iff_isCoprime d _).mp hd
+  have hcop : IsCoprime ((4 * t : ℕ) : ℤ) d := (ZMod.isUnit_intCast_iff_isCoprime d _).mp hd
   have hom : Odd d.natAbs := by
     have hod : Odd d := by
       rcases Int.even_or_odd d with he | ho
@@ -249,7 +249,7 @@ private lemma comp_natMul_smul (h4 : 4 ∣ N) (ht : 0 < t)
       rw [hc] at hdet
       linear_combination hdet⟩
   have hunit : IsUnit ((γ 1 1 : ℤ) : ZMod (N * t)) :=
-    (ZMod.coe_int_isUnit_iff_isCoprime _ _).mpr hcop
+    (ZMod.isUnit_intCast_iff_isCoprime _ _).mpr hcop
   have hgcd : (t : ℤ).gcd ((γ 1 1).natAbs : ℤ) = 1 := by
     have h1 : IsCoprime (t : ℤ) (γ 1 1) := hcop.of_isCoprime_of_dvd_left ⟨N, by
       push_cast

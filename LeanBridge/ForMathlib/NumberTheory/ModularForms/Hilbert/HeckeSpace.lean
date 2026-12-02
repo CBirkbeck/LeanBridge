@@ -285,8 +285,8 @@ lemma coe_prod_heckeTSpace (l : List {π : Fˣ // IsHeckePrimeGenerator 𝔑 π}
   induction l with
   | nil => rfl
   | cons π l ih =>
-    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, List.map_cons, List.prod_cons,
-      Module.End.mul_apply]
+    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, List.map_cons, List.prod_cons,
+      mul_apply_eq_comp]
     exact congrArg (fun φ ↦ (heckeTEnd k 𝔟 c π.1 π.2.1 φ :
       ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ)) (Subtype.ext ih)
 

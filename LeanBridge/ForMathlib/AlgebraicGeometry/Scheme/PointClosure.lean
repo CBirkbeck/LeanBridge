@@ -16,13 +16,12 @@ A point of `Y` with values in a field `K`, a morphism `g : Spec K ⟶ Y`, embeds
 its image in `K`. This embedding is computed here when `g` factors through an open affine chart
 `Spec C` of `Y`: its image consists of the quotients of the elements of the image of `C` in `K`.
 
-The reducedness and integrality of the closure of a point and the dimension formula are on Tau
-Ceti's main, but not at the pinned version, as
-`AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`,
+The reducedness and integrality of the closure of a point and the dimension formula are in Tau Ceti,
+at the pin, as `AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`,
 `AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure_singleton`,
 `AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton`
 and `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField`:
-they should replace the versions here after a bump.
+they should replace the versions here.
 
 ## Main definitions
 

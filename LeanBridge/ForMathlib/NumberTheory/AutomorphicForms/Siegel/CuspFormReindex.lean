@@ -79,7 +79,7 @@ lemma comp_reindex_eq_comp_slash (π : Equiv.Perm m) :
     f ∘ reindex π = ρ (permMatrixHom.toHomUnits π) ∘ slash ρ (SymplecticGroup.ofPerm ℝ π) f := by
   funext τ
   rw [Function.comp_apply, Function.comp_apply, slash_apply, denomGL_ofPerm, ofPerm_smul,
-    ← End.mul_apply, ← map_mul, mul_inv_cancel, map_one, End.one_apply]
+    ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
 lemma isSiegelCuspForm_comp_reindex_of_comp_reindex
     (hf : IsSiegelCuspForm (ρ.comp (e.reindexGL ℂ).toMonoidHom) (f ∘ reindex e)) :

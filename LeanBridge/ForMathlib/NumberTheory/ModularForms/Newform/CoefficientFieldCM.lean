@@ -102,7 +102,7 @@ lemma conj_div_cpow_eq_iff (n : ℕ) :
   rw [map_div₀, Complex.conj_natCast_cpow_sub_one_div_two]
   rcases eq_or_ne n 0 with rfl | hn
   · simp [CuspFormClass.qExpansion_coeff_zero f one_pos (one_mem_strictPeriods_Gamma1_map N)]
-  · exact div_left_inj' fun h ↦ hn <| Nat.cast_eq_zero.mp ((Complex.cpow_eq_zero_iff _ _).mp h).1
+  · exact div_left_inj₀ fun h ↦ hn <| Nat.cast_eq_zero.mp ((Complex.cpow_eq_zero_iff _ _).mp h).1
 
 /-- **A cusp form is self dual exactly when its L-function is self dual** (LMFDB `cmf.selfdual`,
 `lfunction.self-dual`): the Dirichlet coefficients `aₙ / n^((k-1)/2)` of its L-function, in the

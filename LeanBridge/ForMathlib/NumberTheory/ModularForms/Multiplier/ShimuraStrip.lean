@@ -44,15 +44,15 @@ lemma integrable_tsum_of_summable_integral_norm {α ι : Type*} [MeasurableSpace
   refine ⟨hm, ?_⟩
   have h1 (i : ι) : ∫⁻ a, ‖F i a‖ₑ ∂μ = ‖∫ a, ‖F i a‖ ∂μ‖ₑ := by
     dsimp [eNorm]
-    rw [lintegral_coe_eq_integral _ (hF_int i).norm, ENNReal.coe_nnreal_eq, coe_nnnorm,
+    rw [lintegral_coe_eq_integral _ (hF_int i).norm, ENNReal.coe_nnreal_eq, coe_nnNorm,
       Real.norm_of_nonneg (integral_nonneg (fun a ↦ norm_nonneg (F i a)))]
-    simp only [coe_nnnorm]
+    simp only [coe_nnNorm]
   have h2 : ∑' i, ∫⁻ a, ‖F i a‖ₑ ∂μ ≠ ⊤ := by
     rw [funext h1]
     exact ENNReal.tsum_coe_ne_top_iff_summable.2 <| NNReal.summable_coe.1 hF_sum.abs
   refine lt_of_le_of_lt ?_ h2.lt_top
-  rw [← lintegral_tsum fun i ↦ (hF_int i).aestronglyMeasurable.enorm]
-  exact lintegral_mono fun a ↦ enorm_tsum_le_tsum_enorm
+  rw [← lintegral_tsum fun i ↦ (hF_int i).aestronglyMeasurable.eNorm]
+  exact lintegral_mono fun a ↦ eNorm_tsum_le_tsum_eNorm
 
 section RealAnalysis
 

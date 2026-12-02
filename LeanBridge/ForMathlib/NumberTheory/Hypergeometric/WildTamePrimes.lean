@@ -43,8 +43,8 @@ lemma padicValRat_ne_zero_iff {q : ℚ} (hq : q ≠ 0) (hp : p.Prime) :
   have hc : ¬(p ∣ q.num.natAbs ∧ p ∣ q.den) := fun h ↦
     hp.one_lt.ne' <| Nat.eq_one_of_dvd_one <| q.reduced ▸ Nat.dvd_gcd h.1 h.2
   rw [padicValRat, padicValInt, Int.natCast_dvd,
-    dvd_iff_padicValNat_ne_zero <| Int.natAbs_ne_zero.mpr <| Rat.num_ne_zero.mpr hq,
-    dvd_iff_padicValNat_ne_zero q.den_nz] at *
+    dvd_iff_multiplicity_ne_zero <| Int.natAbs_ne_zero.mpr <| Rat.num_ne_zero.mpr hq,
+    dvd_iff_multiplicity_ne_zero q.den_nz] at *
   omega
 
 /-- **Tameness through `padicValRat`**: for `t ∉ {0, 1}`, a prime `p` is tame for `H(A, B, t)` if

@@ -458,11 +458,11 @@ def t1Key (i : T1Index p) : ℚ × ℚ × ℚ × ℚ × ℚ × ℚ :=
 lemma t1Key_injective : Function.Injective (t1Key (p := p)) := by
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hdiv (t t' : Fin p) (h : (t : ℚ) / p = t' / p) : t = t' :=
-    Fin.ext (by exact_mod_cast (div_left_inj' hp).mp h)
+    Fin.ext (by exact_mod_cast (div_left_inj₀ hp).mp h)
   have hdiv₂ (t t' : Fin (p ^ 2)) (h : (t : ℚ) / p ^ 2 = t' / p ^ 2) : t = t' :=
-    Fin.ext (by exact_mod_cast (div_left_inj' (pow_ne_zero 2 hp)).mp h)
+    Fin.ext (by exact_mod_cast (div_left_inj₀ (pow_ne_zero 2 hp)).mp h)
   have hval (z z' : ZMod p) (h : (z.val : ℚ) / p = z'.val / p) : z = z' :=
-    ZMod.val_injective p (by exact_mod_cast (div_left_inj' hp).mp h)
+    ZMod.val_injective p (by exact_mod_cast (div_left_inj₀ hp).mp h)
   intro i j h
   have hpow (a b : ℕ) (h : (p : ℚ) ^ a = (p : ℚ) ^ b) : a = b :=
     Nat.pow_right_injective (Fact.out : p.Prime).two_le (by exact_mod_cast h)

@@ -110,7 +110,7 @@ lemma integralNorm_le_of_coord_eq_zero (hL : L.IsPosSemidef) (hb : L.IsMinkowski
     have h : ∑ j ∈ insert m (Finset.Iio m), b.coord j y • b j =
         b.coord m y • b m + ∑ j ∈ Finset.Iio m, b.coord j y • b j :=
       Finset.sum_insert Finset.notMem_Iio_self
-    rw [Finset.Iio_insert] at h
+    rw [Finset.insert_Iio] at h
     rw [← h, Finset.sum_subset (Finset.subset_univ _) fun j _ hj ↦ by
       rw [hy j (not_le.mp (Finset.mem_Iic.not.mp hj)), zero_smul]]
     exact (b.sum_repr y).symm

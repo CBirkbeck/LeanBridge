@@ -12,9 +12,9 @@ of the sphere preserves `μ.toSphere`, since `(0, 1) • g⁻¹(s) = g⁻¹((0, 
 `(0, 1) • s`. So integrals and averages over the unit sphere are invariant under such maps, for
 instance under every linear isometry of a Euclidean space, which preserves its volume.
 
-Tau Ceti's main branch, past the pin, has the more general `LinearIsometryEquiv.map_toSphere`: a
-linear isometric equivalence `f` carries `μ.toSphere` to `(μ.map f).toSphere`. At the bump the
-first result below follows from it.
+Tau Ceti has, at the pin, the more general `LinearIsometryEquiv.map_toSphere`: a linear isometric
+equivalence `f` carries `μ.toSphere` to `(μ.map f).toSphere`. The first result below follows from
+it.
 
 ## Main definitions
 

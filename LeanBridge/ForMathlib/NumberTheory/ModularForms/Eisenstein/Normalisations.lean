@@ -19,11 +19,10 @@ modular invariant `j` (LMFDB `mf.gl2.history.elliptic`). The knowl defines neith
 The quasi-modularity of `E₂` is LeanBridge's `ModularForm.isQuasiModularForm_E2`, and the
 invariance of `j = E₄³/Δ` under `SL(2, ℤ)` is Tau Ceti's `TauCeti.ModularForm.j_smul`.
 
-The elliptic curve of the lattice `ℤτ + ℤ` is on Tau Ceti's main branch, not at LeanBridge's pin,
-and is not repeated here. There `UpperHalfPlane.periodPair` is the period pair `(τ, 1)`,
-`UpperHalfPlane.G_periodPair` says that `G_k(τ)` is Mathlib's lattice sum `PeriodPair.G`,
-`PeriodPair.weierstrassCurve` is the curve `y² = x³ - (g₂/4) x - g₃/4`,
-`PeriodPair.equation_weierstrassP` puts `(℘(z), ℘'(z)/2)` on it, and
+The elliptic curve of the lattice `ℤτ + ℤ` is in Tau Ceti, at the pin, and is not repeated here.
+There `UpperHalfPlane.periodPair` is the period pair `(τ, 1)`, `UpperHalfPlane.G_periodPair` says
+that `G_k(τ)` is Mathlib's lattice sum `PeriodPair.G`, `PeriodPair.weierstrassCurve` is the curve
+`y² = x³ - (g₂/4) x - g₃/4`, `PeriodPair.equation_weierstrassP` puts `(℘(z), ℘'(z)/2)` on it, and
 `UpperHalfPlane.weierstrassCurve_Δ_periodPair` and `UpperHalfPlane.weierstrassCurve_j_periodPair`
 say that its discriminant is `(2π)¹² Δ(τ)` and its `j`-invariant is `j(τ)`.
 

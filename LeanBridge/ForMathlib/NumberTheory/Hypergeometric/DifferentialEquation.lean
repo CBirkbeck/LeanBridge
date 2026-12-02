@@ -71,8 +71,8 @@ lemma coeff_prod_eulerOperator_add (l : List ℚ) (g : ℚ → ℚ) :
   induction l with
   | nil => simp
   | cons a l ih =>
-    simp only [List.map_cons, List.prod_cons, End.mul_apply, LinearMap.add_apply,
-      LinearMap.smul_apply, End.one_apply, coeff_add, coeff_smul, coeff_eulerOperator, ih]
+    simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp, LinearMap.add_apply,
+      LinearMap.smul_apply, one_apply_eq_self, coeff_add, coeff_smul, coeff_eulerOperator, ih]
     ring1
 
 lemma CuspIndex.pos_of_mem_fractions (hx : x ∈ c.fractions) : 0 < x := by
@@ -99,7 +99,7 @@ noncomputable def Parameters.hypergeometricOperator : End ℚ (HahnSeries ℚ �
 lemma Parameters.coeff_hypergeometricOperator : (P.hypergeometricOperator y).coeff q =
     (P.A.fractions.map (q - 1 + ·)).prod * y.coeff (q - 1) -
       (P.B.fractions.map fun β ↦ q + (β - 1)).prod * y.coeff q := by
-  rw [Parameters.hypergeometricOperator, LinearMap.sub_apply, coeff_sub, End.mul_apply,
+  rw [Parameters.hypergeometricOperator, LinearMap.sub_apply, coeff_sub, mul_apply_eq_comp,
     LinearMap.mulLeft_apply, coeff_single_mul, one_mul, coeff_prod_eulerOperator_add,
     coeff_prod_eulerOperator_add]
 

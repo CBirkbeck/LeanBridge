@@ -227,7 +227,7 @@ lemma factorsThrough_dirichletCharacter_iff (hV : finrank ℂ V = 1) {d : ℕ} [
   refine MonoidHom.mem_ker.mpr (LinearMap.ext fun v ↦ ?_)
   rw [ρ.apply_eq_dirichletCharacter_smul hn σ hV, hχ₀, DirichletCharacter.changeLevel_def,
     MulChar.ofUnitHom_coe, MonoidHom.comp_apply, unitsMap_cyclotomicCharacterMod d hd,
-    MonoidHom.mem_ker.mp hσ, map_one, Units.val_one, one_smul, End.one_apply]
+    MonoidHom.mem_ker.mp hσ, map_one, Units.val_one, one_smul, one_apply_eq_self]
 
 end Representation
 
