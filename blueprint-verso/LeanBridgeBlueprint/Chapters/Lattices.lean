@@ -95,7 +95,7 @@ where $`\lambda_1,\dots,\lambda_n` are the {bpref "lattice.successive_minima"}[s
 Depends on: {uses "lattice.successive_minima"}[]
 :::
 
-:::definition "lattice.definition" (lean := "LinearMap.BilinForm.IsQuadraticSpace, LinearMap.BilinForm.gramPolynomial, Submodule.IsDiscreteLattice, LinearMap.BilinForm.IsIntegralLattice, LinearMap.BilinForm.ratModelIsometry, TauCeti.IntegralLattice.realisationIsometry")
+:::definition "lattice.definition" (lean := "LinearMap.BilinForm.IsQuadraticSpace, LinearMap.BilinForm.gramPolynomial, Submodule.IsDiscreteLattice, LinearMap.BilinForm.IsIntegralLattice, LinearMap.BilinForm.ratModelIsometry, TauCeti.IntegralLattice.realisationIsometry, LinearMap.BilinForm.isIntegralLattice_innerₗ_iff")
 *Integral Lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.definition))
 
 Let $`V` be an $`n`-dimensional vector space over a topological field $`F` (with $`\text{char}(F) \neq 2`) equipped with a nonsingular symmetric bilinear map $`B:V\times V\rightarrow F` and associated quadratic map $`Q(v):=B(v,v).`  The pair $`(V,Q)` is a *quadratic space*.  Fixing a basis, $`\{v_1,...,v_n\}` for $`V`, the space $`(V,Q)` has an associated quadratic form, that is, a homogeneous degree 2 polynomial, given by

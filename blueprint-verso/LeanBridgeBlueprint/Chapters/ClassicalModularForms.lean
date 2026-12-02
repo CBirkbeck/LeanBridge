@@ -151,7 +151,7 @@ Tau Ceti Review: [`HeckeRing.GL2.Newform.dirichletLift`](https://taucetiproject.
 Depends on: {uses "character.dirichlet"}[] {uses "cmf"}[]
 :::
 
-:::definition "cmf.cm_form" (lean := "HeckeRing.GL2.Newform.HasCM, HeckeRing.GL2.Newform.HasCMBy, Int.IsFundamentalDiscr.kroneckerChar, HeckeRing.GL2.Newform.HasCM.exists_hasSelfTwist, HeckeRing.GL2.Newform.IsGaloisConjugate.hasCMBy_iff")
+:::definition "cmf.cm_form" (lean := "HeckeRing.GL2.Newform.HasCM, HeckeRing.GL2.Newform.HasCMBy, Int.IsFundamentalDiscr.kroneckerChar, HeckeRing.GL2.Newform.HasCM.exists_hasSelfTwist, HeckeRing.GL2.Newform.IsGaloisConjugate.hasCMBy_iff, Int.IsFundamentalDiscr.kroneckerChar_eq_fundamentalDiscriminantCharCast")
 *CM form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.cm_form))
 
 A {bpref "cmf"}[classical modular form] is said to have *complex multiplication* if it admits a {bpref "cmf.self_twist"}[self twist] by the Kronecker character of an imaginary quadratic field.
@@ -1215,7 +1215,7 @@ This map is Hecke linear. If $`k\geq5`, it takes cusp forms to cusp forms.
 Depends on: {uses "character.dirichlet"}[]
 :::
 
-:::definition "cmf.sort_order" (lean := "HeckeRing.GL2.AllNewformOrbits, HeckeRing.GL2.AllNewformOrbits.sortKey, HeckeRing.GL2.AllNewformOrbits.sortOrder, HeckeRing.GL2.AllNewformOrbits.sortKey_injective, HeckeRing.GL2.AllNewformOrbits.sortOrderBy, HeckeRing.GL2.AllNewformOrbits.injective_toLex_sortKey, HeckeRing.GL2.NewformOrbit.characterOrbitIndex, HeckeRing.GL2.NewformOrbit.traceSeq")
+:::definition "cmf.sort_order" (lean := "HeckeRing.GL2.AllNewformOrbits, HeckeRing.GL2.AllNewformOrbits.sortKey, HeckeRing.GL2.AllNewformOrbits.sortOrder, HeckeRing.GL2.AllNewformOrbits.sortKey_injective, HeckeRing.GL2.AllNewformOrbits.sortOrderBy, HeckeRing.GL2.AllNewformOrbits.injective_toLex_sortKey, HeckeRing.GL2.NewformOrbit.characterOrbitIndex, HeckeRing.GL2.NewformOrbit.traceSeq, HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one")
 *Sort order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sort_order))
 
 By default {bpref "cmf.newform"}[newform] search results are sorted by {bpref "cmf.level"}[level],
@@ -1298,7 +1298,7 @@ associated to the Galois orbit $`[\chi]`; rather, it applies to each direct summ
 Depends on: {uses "cmf.character"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBound, ModularForm.sturmBound_le_sturmBoundGamma1, ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1")
+:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBound, ModularForm.sturmBound_le_sturmBoundGamma1, ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1, ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one")
 *Sturm bound for Gamma1(N).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound_gamma1))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space must differ.

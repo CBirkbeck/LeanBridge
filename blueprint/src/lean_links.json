@@ -158,7 +158,8 @@
     "AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
     "AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
     "MvPolynomial.mem_freeLocus_of_rank_jacobian_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion"
+    "MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
+    "AlgHom.jacobianAt_eq_jacobiMatrixAt": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion"
   },
   "ag.splitting_field": {
     "LeanBridge.torusSplittingField": "LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingField",
@@ -523,7 +524,9 @@
     "DirichletCharacter.conreyCharacter_eq_of_coe_eq": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex",
     "DirichletCharacter.bijective_conreyCharacter_unitOfCoprime": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyLabellingFacts",
     "TauCeti.conreyCharacter": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
-    "TauCeti.conreyCharacter_apply": "TauCeti.NumberTheory.DirichletCharacter.Conrey"
+    "TauCeti.conreyCharacter_apply": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
+    "DirichletCharacter.lmfdbConreyIndex_conreyCharacter_unitOfCoprime": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex",
+    "DirichletCharacter.lmfdbConreyIndex_eq_of_conreyCharacter_eq": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex"
   },
   "character.dirichlet.conrey.orbit_label": {
     "DirichletCharacter.galoisOrbitLabel": "LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel",
@@ -782,7 +785,8 @@
     "HeckeRing.GL2.Newform.HasCMBy": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist",
     "Int.IsFundamentalDiscr.kroneckerChar": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist",
     "HeckeRing.GL2.Newform.HasCM.exists_hasSelfTwist": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist",
-    "HeckeRing.GL2.Newform.IsGaloisConjugate.hasCMBy_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist"
+    "HeckeRing.GL2.Newform.IsGaloisConjugate.hasCMBy_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist",
+    "Int.IsFundamentalDiscr.kroneckerChar_eq_fundamentalDiscriminantCharCast": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist"
   },
   "cmf.coefficient_field": {
     "TauCeti.CoefficientField": "TauCeti.NumberTheory.ModularForms.Newforms.Fields",
@@ -1236,7 +1240,8 @@
     "HeckeRing.GL2.AllNewformOrbits.sortOrderBy": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder",
     "HeckeRing.GL2.AllNewformOrbits.injective_toLex_sortKey": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder",
     "HeckeRing.GL2.NewformOrbit.characterOrbitIndex": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder",
-    "HeckeRing.GL2.NewformOrbit.traceSeq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbitLabel"
+    "HeckeRing.GL2.NewformOrbit.traceSeq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbitLabel",
+    "HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LmfdbLabel"
   },
   "cmf.space": {
     "TauCeti.cuspFormCharSpace": "TauCeti.NumberTheory.ModularForms.DiamondOperators",
@@ -1265,7 +1270,8 @@
     "HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
     "HeckeRing.GL2.Newform.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
     "ModularForm.sturmBound_le_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
-    "ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound"
+    "ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
+    "ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound"
   },
   "cmf.subspaces": {
     "ModularForm.eisensteinSpan": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
@@ -3349,7 +3355,8 @@
     "Submodule.IsDiscreteLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice",
     "LinearMap.BilinForm.IsIntegralLattice": "LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear",
     "LinearMap.BilinForm.ratModelIsometry": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice",
-    "TauCeti.IntegralLattice.realisationIsometry": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice"
+    "TauCeti.IntegralLattice.realisationIsometry": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice",
+    "LinearMap.BilinForm.isIntegralLattice_innerₗ_iff": "LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear"
   },
   "lattice.density": {
     "TauCeti.IntegralLattice.density": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",

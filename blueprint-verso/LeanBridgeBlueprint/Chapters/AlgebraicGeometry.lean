@@ -629,7 +629,7 @@ An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero an
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "ag.singular_point" (lean := "AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk, AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus, AlgHom.jacobianAt, AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq, AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq, MvPolynomial.mem_freeLocus_of_rank_jacobian_eq, MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq")
+:::definition "ag.singular_point" (lean := "AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk, AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus, AlgHom.jacobianAt, AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq, AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq, MvPolynomial.mem_freeLocus_of_rank_jacobian_eq, MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq, AlgHom.jacobianAt_eq_jacobiMatrixAt")
 *Non-singular point (definition).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.singular_point))
 
 Let $`V` be a variety over a perfect field $`F`. A point $`P` of $`V` is *non-singular* if the module of differentials of $`V` is locally free at $`P`.  According to the Jacobian criterion, if $`V` is defined in a neighborhood of $`P` by affine polynomial equations $`f_1(X_1, \ldots, X_n) = \ldots =f_r(X_1, \ldots, X_n)=0`, then $`V` is non-singular at $`P` if the Jacobian matrix $`\left( \frac{\partial f_i}{\partial X_j} \right)_{ij}` has the same rank as the codimension of $`V` in $`\mathbb{A}^n`.

@@ -105,7 +105,7 @@ For $`p=2` the conductor of $`\chi_{p^e}(n,\cdot)` is
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conductor"}[]
 :::
 
-:::definition "character.dirichlet.conrey.index" (lean := "DirichletCharacter.lmfdbConreyIndex, DirichletCharacter.lmfdbConreyIndex_pos, DirichletCharacter.lmfdbConreyIndex_lt_max, DirichletCharacter.natCast_lmfdbConreyIndex, DirichletCharacter.conreyCharacter_eq_of_coe_eq, DirichletCharacter.bijective_conreyCharacter_unitOfCoprime, TauCeti.conreyCharacter, TauCeti.conreyCharacter_apply")
+:::definition "character.dirichlet.conrey.index" (lean := "DirichletCharacter.lmfdbConreyIndex, DirichletCharacter.lmfdbConreyIndex_pos, DirichletCharacter.lmfdbConreyIndex_lt_max, DirichletCharacter.natCast_lmfdbConreyIndex, DirichletCharacter.conreyCharacter_eq_of_coe_eq, DirichletCharacter.bijective_conreyCharacter_unitOfCoprime, TauCeti.conreyCharacter, TauCeti.conreyCharacter_apply, DirichletCharacter.lmfdbConreyIndex_conreyCharacter_unitOfCoprime, DirichletCharacter.lmfdbConreyIndex_eq_of_conreyCharacter_eq")
 *Conrey index of a Dirichlet character.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/character.dirichlet.conrey.index))
 
 The *Conrey index* (or *index*) of a {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of {bpref "character.dirichlet.modulus"}[modulus] $`q` is the unique positive integer $`n < \max(q,2)` for which $`\chi = \chi_q(n,\cdot)` in the {bpref "character.dirichlet.conrey"}[Conrey labeling system].
