@@ -5,8 +5,6 @@ Authors: Alain Chavarri Villarello
 -/
 import Mathlib.NumberTheory.SmoothNumbers
 import Mathlib.Data.Ordmap.Ordset
-import Batteries.Data.RBMap.WF
-import Lean.Data.RBTree
 import Mathlib.Tactic
 
 /-! # The Segmented Prime Sieve

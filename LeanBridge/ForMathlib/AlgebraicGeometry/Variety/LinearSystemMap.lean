@@ -23,8 +23,8 @@ rational map `X ⇢ ℙ(H⁰(X, M))`, `x ↦ [s₀(x) : ⋯ : s_n(x)]`, and it d
 The closure of its image is the closure of the image `ξ` of the generic point of `X`, and the
 residue field of `ξ` is the subfield of `k(X)` generated over `k` by the ratios of the global
 sections. So when `H⁰(X, M)` is finite-dimensional over `k`, the dimension of the image is the
-transcendence degree of the field of ratios, by
-`AlgebraicGeometry.Scheme.topologicalKrullDim_closure_singleton`.
+transcendence degree of the field of ratios, by Tau Ceti's
+`TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField`.
 
 ## Main definitions
 

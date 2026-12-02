@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Module.Lattice.Full
 import Mathlib.Tactic.LinearCombination
-import LeanBridge.ForMathlib.Algebra.Algebra.NatCast
+import TauCeti.Algebra.Algebra.NatCast
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquivalence
 
 /-!
@@ -118,7 +118,8 @@ lemma WeaklyEquivalent.div_self_le (h : I.WeaklyEquivalent J) :
     simpa using mem_colon_singleton.mp ((Ideal.eq_top_iff_one _).mp htop)
   rcases Ideal.exists_le_maximal _ htop with ⟨𝔭, h𝔭, hle⟩
   rcases h 𝔭 with ⟨φ⟩
-  rcases exists_mem_primeCompl_mul_mem φ hx (isUnit_natCast_of_ne_zero hn) hnx hy with ⟨s, hs, hsxy⟩
+  rcases exists_mem_primeCompl_mul_mem φ hx (TauCeti.isUnit_natCast_of_ne_zero hn) hnx hy with
+    ⟨s, hs, hsxy⟩
   exact hs <| hle <| mem_colon_singleton.mpr <| by simpa [Subalgebra.smul_def] using hsxy
 
 /-- **Weakly equivalent fractional ideals have the same multiplier ring** (LMFDB

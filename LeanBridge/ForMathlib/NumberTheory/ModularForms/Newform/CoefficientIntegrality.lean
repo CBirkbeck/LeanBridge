@@ -18,8 +18,8 @@ generated `ℤ`-module, and so do those of `f`, as `E₄ = 1 + 240 q + ⋯` has 
 Hecke recurrence at a prime `p` then makes a finitely generated `ℤ`-module stable under
 multiplication by `a_p`. There are no newforms of weight at most zero.
 
-That the coefficients of `E₄` are integers is a short helper here; Tau Ceti has it at the pin, as
-`TauCeti.ModularForm.exists_E₄_qExpansion_coeff_eq_intCast`, which can replace it.
+That the coefficients of `E₄` are integers is Tau Ceti's
+`TauCeti.ModularForm.exists_E₄_qExpansion_coeff_eq_intCast`.
 
 ## Main results
 
@@ -32,7 +32,7 @@ That the coefficients of `E₄` are integers is a short helper here; Tau Ceti ha
 open UpperHalfPlane ModularForm CongruenceSubgroup HeckeRing GL2 EisensteinSeries TauCeti
   GaloisAction Matrix SpecialLinearGroup Finset Module
 
-open scoped MatrixGroups ArithmeticFunction.sigma
+open scoped MatrixGroups
 
 namespace LeanBridge
 
@@ -179,15 +179,6 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k)
 
-lemma exists_qExpansion_E₄_coeff_eq_intCast (j : ℕ) : ∃ e : ℤ, (qExpansion 1 E₄).coeff j = e := by
-  have hb : bernoulli 4 = -1 / 30 := by
-    rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
-  rw [E_qExpansion_coeff _ ⟨2, rfl⟩]
-  split_ifs
-  · exact ⟨1, by simp⟩
-  · refine ⟨240 * σ 3 j, ?_⟩
-    norm_num [hb]
-
 lemma exists_fg_forall_coeff_mem (hk : 1 ≤ k) :
     ∃ M : Submodule ℤ ℂ, M.FG ∧ ∀ n, (qExpansion 1 f.toCuspForm).coeff n ∈ M := by
   have h1 : (1 : ℝ) ∈ ((Gamma1 N).map (mapGL ℝ)).strictPeriods := one_mem_strictPeriods_Gamma1_map N
@@ -206,7 +197,7 @@ lemma exists_fg_forall_coeff_mem (hk : 1 ≤ k) :
     rw [hQ, PowerSeries.coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk,
       Finset.sum_range_succ, Nat.sub_self, E_qExpansion_coeff_zero _ ⟨2, rfl⟩, mul_one] at h
     refine (add_mem_cancel_left (Submodule.sum_mem _ fun i hi ↦ ?_)).mp h
-    rcases exists_qExpansion_E₄_coeff_eq_intCast (n - i) with ⟨e, he⟩
+    rcases ModularForm.exists_E₄_qExpansion_coeff_eq_intCast (n - i) with ⟨e, he⟩
     rw [he, mul_comm, ← zsmul_eq_mul]
     exact M.smul_mem e (ih i (Finset.mem_range.mp hi))
 

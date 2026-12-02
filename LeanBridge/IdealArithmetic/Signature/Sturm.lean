@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alain Chavarri Villarello
 -/
 import Mathlib.RingTheory.IsAdjoinRoot
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Data.Real.Hom
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Data.Sign.Basic
+import Mathlib.Basic.Sign.Basic
 import Mathlib.Data.List.Destutter
 import LeanBridge.ForMathlib.Algebra.Polynomial.PolynomialsAsLists
 

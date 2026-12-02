@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alain Chavarri Villarello
 -/
 import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.RingTheory.RamificationInertia.Basic
 import Mathlib.Algebra.Group.Subgroup.Finsupp
 import LeanBridge.IdealArithmetic.ClassGroupEquiv.ClassGroupEquiv
 

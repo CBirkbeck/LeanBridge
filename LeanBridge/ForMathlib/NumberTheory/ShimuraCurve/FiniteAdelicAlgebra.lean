@@ -1,7 +1,7 @@
-import LeanBridge.ForMathlib.Algebra.Algebra.NatCast
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EnhancedGroup
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder
 import Mathlib.RingTheory.OreLocalization.Ring
+import TauCeti.Algebra.Algebra.NatCast
 
 /-!
 # The finite adelic algebra `B̂ = B ⊗ 𝔸_f` of a quaternion algebra
@@ -225,7 +225,7 @@ lemma eq_zero_of_natCast_mul_eq_zero {k : ℕ} (hk : k ≠ 0) (h : (k : O.comple
   rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton'] at h1
   rcases h1 with ⟨a, ha⟩
   have hz' : z = a * ((N : ℕ) : O) := by
-    refine Subtype.ext <| (isUnit_natCast_of_ne_zero hk).mul_left_cancel ?_
+    refine Subtype.ext <| (TauCeti.isUnit_natCast_of_ne_zero hk).mul_left_cancel ?_
     have ha' : (a : B) * (((K : ℕ) : B) * N) = k * z := by
       simpa using congrArg Subtype.val ha
     rw [← ha', MulMemClass.coe_mul, ← mul_assoc, ← mul_assoc, Nat.cast_comm k (a : B)]
@@ -359,7 +359,7 @@ lemma mem_of_toFiniteAdelicAlgebra_mem
     rw [MulMemClass.coe_mul, Pi.mul_apply, SubringClass.coe_natCast, Pi.natCast_apply, h6,
       zero_mul]
   rcases Ideal.mem_span_singleton'.mp (Ideal.Quotient.eq_zero_iff_mem.mp h5) with ⟨a, ha⟩
-  have hxa : x = a := (isUnit_natCast_of_ne_zero hn).mul_left_cancel <|
+  have hxa : x = a := (TauCeti.isUnit_natCast_of_ne_zero hn).mul_left_cancel <|
     (congrArg Subtype.val ha).symm.trans <| by
       rw [MulMemClass.coe_mul, SubringClass.coe_natCast, Nat.cast_comm n (a : B)]
       rfl

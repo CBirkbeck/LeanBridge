@@ -55,10 +55,6 @@ onto `C ∩ g H g⁻¹` for every conjugacy class `C`. -/
 lemma isGassmannEquivalent_conjAct_smul : (g • H).IsGassmannEquivalent H :=
   (almostConjugate_conj_smul (ConjAct.ofConjAct g) H).symm
 
-lemma natCard_eq_sum_natCard_inter [Finite G] [Fintype (ConjClasses G)] :
-    Nat.card H = ∑ C : ConjClasses G, Nat.card ↥(C.carrier ∩ H) :=
-  natCard_eq_sum_natCard_mem_carrier H
-
 /-- The **arithmetically equivalent siblings** (LMFDB `gg.arithmetically_equivalent`) of a
 subgroup `H` of a group `G`: the conjugacy classes of subgroups `H₂` of `G`, other than that of
 `H`, that are Gassmann equivalent to `H`, i.e. `|H ∩ C| = |H₂ ∩ C|` for every conjugacy class `C`

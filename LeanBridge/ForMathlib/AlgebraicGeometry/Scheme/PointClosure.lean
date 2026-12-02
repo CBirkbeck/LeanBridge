@@ -1,8 +1,10 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import TauCeti.AlgebraicGeometry.Scheme.FunctionField
+import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 
 /-!
 # The closure of a point of a scheme
@@ -16,12 +18,13 @@ A point of `Y` with values in a field `K`, a morphism `g : Spec K ⟶ Y`, embeds
 its image in `K`. This embedding is computed here when `g` factors through an open affine chart
 `Spec C` of `Y`: its image consists of the quotients of the elements of the image of `C` in `K`.
 
-The reducedness and integrality of the closure of a point and the dimension formula are in Tau Ceti,
-at the pin, as `AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`,
+The reducedness and integrality of the closure of a point, the image of its generic point and the
+dimension formula are Tau Ceti's
+`AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`,
 `AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure_singleton`,
 `AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton`
-and `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField`:
-they should replace the versions here.
+and `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField`,
+which this file uses.
 
 ## Main definitions
 
@@ -33,13 +36,9 @@ they should replace the versions here.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.topologicalKrullDim_closure_singleton`: the dimension of the closure of
-  a point is the transcendence degree of its residue field.
 * `AlgebraicGeometry.Scheme.range_fieldPointMap_specMap_comp`: the image in `K` of the residue field
   of a `K`-point factoring through an open affine chart `Spec C` consists of the quotients of the
   elements of the image of `C`.
-* The instance `IsReduced (IdealSheafData.vanishingIdeal Z).subscheme`: the reduced induced scheme
-  structure on a closed subset is reduced.
 -/
 
 open CategoryTheory TauCeti AlgebraicGeometry TopologicalSpace Topology
@@ -48,19 +47,7 @@ namespace AlgebraicGeometry.Scheme
 
 universe u
 
-variable {X Y Y' : Scheme.{u}}
-
-instance (Z : Closeds X) : IsReduced (IdealSheafData.vanishingIdeal Z).subscheme :=
-  have (U : X.affineOpens) :
-      IsReduced ((Spec (.of (Γ(X, U) ⧸ (IdealSheafData.vanishingIdeal Z).ideal U))) : Scheme) :=
-    (affine_isReduced_iff _).mpr <|
-      (Ideal.isRadical_iff_quotient_reduced _).mp (PrimeSpectrum.isRadical_vanishingIdeal _)
-  have : ∀ i, IsReduced ((IdealSheafData.vanishingIdeal Z).subschemeCover.openCover.X i) :=
-    fun (U : X.affineOpens) ↦ inferInstanceAs
-      (IsReduced ((Spec (.of (Γ(X, U) ⧸ (IdealSheafData.vanishingIdeal Z).ideal U))) : Scheme))
-  .of_openCover _ (IdealSheafData.vanishingIdeal Z).subschemeCover.openCover
-
-variable (x : X)
+variable {X Y Y' : Scheme.{u}} (x : X)
 
 /-- The closure of a point `x` of a scheme, with the reduced induced scheme structure. -/
 noncomputable def pointClosure : Scheme.{u} :=
@@ -93,15 +80,10 @@ instance : IrreducibleSpace (pointClosure x) := by
   exact (irreducibleSpace_def _).mpr h
 
 instance : IsIntegral (pointClosure x) :=
-  have : IsReduced (pointClosure x) := inferInstanceAs (IsReduced (IdealSheafData.subscheme _))
-  isIntegral_of_irreducibleSpace_of_isReduced _
+  IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure_singleton x
 
-lemma pointClosureι_genericPoint : pointClosureι x (genericPoint (pointClosure x)) = x := by
-  have h : IsGenericPoint (pointClosureι x (genericPoint (pointClosure x)))
-      (closure (pointClosureι x '' Set.univ)) :=
-    (genericPoint_spec (pointClosure x)).image (pointClosureι x).continuous
-  rw [Set.image_univ, range_pointClosureι, closure_closure] at h
-  exact h.eq isGenericPoint_closure
+lemma pointClosureι_genericPoint : pointClosureι x (genericPoint (pointClosure x)) = x :=
+  IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton x
 
 variable (k : Type u) [Field k] [X.Over (Spec (.of k))] (c : k)
 
@@ -175,14 +157,6 @@ lemma trdeg_residueField_eq_trdeg_functionField :
 
 variable [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
-/-- **The dimension of the closure of a point is the transcendence degree of its residue field**,
-for a scheme locally of finite type over a field. -/
-lemma topologicalKrullDim_closure_singleton :
-    topologicalKrullDim (closure ({x} : Set X)) = (Algebra.trdeg k (X.residueField x)).toNat := by
-  rw [trdeg_residueField_eq_trdeg_functionField,
-    ← topologicalKrullDim_eq_toNat_trdeg_functionField k (X := pointClosure x)]
-  exact (pointClosureHomeomorph x).isHomeomorph.topologicalKrullDim_eq.symm
-
 lemma trdeg_residueField_lt_aleph0 : Algebra.trdeg k (X.residueField x) < Cardinal.aleph0 := by
   rw [trdeg_residueField_eq_trdeg_functionField]
   exact trdeg_lt_aleph0 k (pointClosure x).functionField
@@ -190,7 +164,7 @@ lemma trdeg_residueField_lt_aleph0 : Algebra.trdeg k (X.residueField x) < Cardin
 lemma topologicalKrullDim_closure_singleton_eq_toENat :
     topologicalKrullDim (closure ({x} : Set X)) =
       ((Algebra.trdeg k (X.residueField x)).toENat : ℕ∞) := by
-  rw [topologicalKrullDim_closure_singleton x k]
+  rw [topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField k x]
   rcases Cardinal.lt_aleph0.mp (trdeg_residueField_lt_aleph0 x k) with ⟨n, hn⟩
   rw [hn]
   simp

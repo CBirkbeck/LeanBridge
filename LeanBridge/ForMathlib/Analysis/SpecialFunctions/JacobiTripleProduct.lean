@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import TauCeti.Analysis.SpecialFunctions.QPochhammer
 
 /-!
 # The Jacobi triple product identity
@@ -34,7 +35,8 @@ of the product in any complete normed field (`TauCeti.multipliable_one_sub_pow_m
 symmetric normalisation of quantum binomial coefficients
 (`TauCeti.coeff_prod_range_one_add_C_mul_X`,
 `TauCeti.laurentQuantumBinomial_mul_laurentQuantumFactorial_mul_laurentQuantumFactorial`). The
-lemmas here that state these facts can be derived from those.
+nonvanishing is used from there; the other lemmas here that state these facts can be derived from
+those.
 
 ## Main definitions
 
@@ -253,12 +255,6 @@ lemma tendsto_prod_range_one_sub_pow (hq : ‖q‖ < 1) :
     Tendsto (fun n ↦ ∏ i ∈ range n, (1 - q ^ (i + 1))) atTop (𝓝 (∏' n : ℕ, (1 - q ^ (n + 1)))) :=
   (multipliable_one_sub_pow hq).tendsto_prod_tprod_nat
 
-lemma tprod_one_sub_pow_ne_zero (hq : ‖q‖ < 1) : ∏' n : ℕ, (1 - q ^ (n + 1)) ≠ 0 := by
-  simp_rw [sub_eq_add_neg]
-  refine tprod_one_add_ne_zero_of_summable (fun n ↦ ?_) ?_
-  · simpa only [← sub_eq_add_neg] using one_sub_pow_ne_zero hq n
-  · simpa only [norm_neg] using summable_norm_pow_succ hq
-
 variable (z) in
 lemma multipliable_one_add_mul_pow (hq : ‖q‖ < 1) :
     Multipliable fun n : ℕ ↦ 1 + z * q ^ (2 * n + 1) := by
@@ -270,7 +266,7 @@ lemma multipliable_one_add_mul_pow (hq : ‖q‖ < 1) :
 lemma tendsto_gaussBinom (hq : ‖q‖ < 1) {a b : ℕ → ℕ} (ha : Tendsto a atTop atTop)
     (hb : Tendsto b atTop atTop) :
     Tendsto (fun N ↦ gaussBinom q (a N + b N) (a N)) atTop (𝓝 (∏' n : ℕ, (1 - q ^ (n + 1)))⁻¹) := by
-  have h0 : ∏' n : ℕ, (1 - q ^ (n + 1)) ≠ 0 := tprod_one_sub_pow_ne_zero hq
+  have h0 : ∏' n : ℕ, (1 - q ^ (n + 1)) ≠ 0 := TauCeti.tprod_one_sub_pow_ne_zero hq
   rw [← div_mul_cancel_left₀ h0 (∏' n : ℕ, (1 - q ^ (n + 1)))]
   exact (((tendsto_prod_range_one_sub_pow hq).comp <|
     tendsto_atTop_mono (fun N ↦ Nat.le_add_right (a N) (b N)) ha).div
@@ -281,7 +277,7 @@ lemma tendsto_gaussBinom (hq : ‖q‖ < 1) {a b : ℕ → ℕ} (ha : Tendsto a 
 lemma exists_norm_gaussBinom_le (hq : ‖q‖ < 1) : ∃ C, ∀ n k, ‖gaussBinom q n k‖ ≤ C := by
   rcases (tendsto_prod_range_one_sub_pow hq).norm.bddAbove_range with ⟨C₁, hC₁⟩
   rcases ((tendsto_prod_range_one_sub_pow hq).inv₀ <|
-    tprod_one_sub_pow_ne_zero hq).norm.bddAbove_range with ⟨C₂, hC₂⟩
+    TauCeti.tprod_one_sub_pow_ne_zero hq).norm.bddAbove_range with ⟨C₂, hC₂⟩
   have h₁ (n : ℕ) : ‖∏ i ∈ range n, (1 - q ^ (i + 1))‖ ≤ C₁ := hC₁ ⟨n, rfl⟩
   have h₂ (n : ℕ) : ‖(∏ i ∈ range n, (1 - q ^ (i + 1)))⁻¹‖ ≤ C₂ := hC₂ ⟨n, rfl⟩
   have hC₂0 : 0 ≤ C₂ := (norm_nonneg _).trans (h₂ 0)
@@ -353,7 +349,8 @@ private lemma tsum_zpow_mul_zpow_sq_of_ne_zero (hq : ‖q‖ < 1) (hq0 : q ≠ 0
   have hm : Multipliable fun j : ℕ ↦ (1 + z * q ^ (2 * j + 1)) * (1 + z⁻¹ * q ^ (2 * j + 1)) :=
     (multipliable_one_add_mul_pow z hq).mul (multipliable_one_add_mul_pow z⁻¹ hq)
   rw [tendsto_nhds_unique (hm.tendsto_prod_tprod_nat.congr fun N ↦ (tsum_coeff_mul N hq0 hz).symm)
-    hlim, tsum_mul_left, mul_inv_cancel_left₀ (tprod_one_sub_pow_ne_zero (norm_sq_lt_one hq))]
+    hlim, tsum_mul_left,
+    mul_inv_cancel_left₀ (TauCeti.tprod_one_sub_pow_ne_zero (norm_sq_lt_one hq))]
 
 /-- **The Jacobi triple product identity**, with the three infinite products taken separately: for
 `‖q‖ < 1` and `z ≠ 0` in a complete normed field, the theta series `∑_{n ∈ ℤ} zⁿ q^(n²)` is the
