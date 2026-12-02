@@ -50,6 +50,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TateShafarevichGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Torsor
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AutomorphismFixedPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints
@@ -240,6 +241,7 @@ import LeanBridge.ForMathlib.FieldTheory.AlgebraGaloisClosure
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
 import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.AutomorphismSignature
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.BranchLocus
 import LeanBridge.ForMathlib.FieldTheory.Galois.KleinFour
 import LeanBridge.ForMathlib.FieldTheory.Galois.PrimitiveRootAction
@@ -1354,6 +1356,7 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.TorusU1
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.TraceMoments
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.UspDiagonal
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.WeightZeroDegreeOne
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.WeightZeroDegreeOneMaximal
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.AdelicEllipticPoint
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.AutPmMuFinite
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.BigDoubleCoset
