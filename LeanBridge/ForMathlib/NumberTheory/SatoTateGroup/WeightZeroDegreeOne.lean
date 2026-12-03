@@ -110,8 +110,14 @@ lemma le_ambientGroup_zero_one_iff : K ≤ ambientGroup 0 1 ↔ K = ⊥ ∨ K = 
     rcases (mem_ambientGroup_zero_one_iff A).mp (h hA) with rfl | rfl
     exacts [rfl, absurd hA hneg]
 
-private lemma finite_of_le_ambientGroup (h : K ≤ ambientGroup 0 1) : Finite K :=
-  ((Set.toFinite {1, -1}).subset fun A hA ↦ (mem_ambientGroup_zero_one_iff A).mp (h hA)).to_subtype
+lemma finite_ambientGroup_zero_one : (ambientGroup 0 1 : Set (unitaryGroup (Fin 1) ℂ)).Finite :=
+  (Set.toFinite {1, -1}).subset fun A hA ↦ (mem_ambientGroup_zero_one_iff A).mp hA
+
+lemma bot_lt_ambientGroup_zero_one : ⊥ < ambientGroup 0 1 :=
+  bot_lt_iff_ne_bot.mpr fun h ↦ by
+    have h₁ : (-1 : unitaryGroup (Fin 1) ℂ) = 1 :=
+      Subgroup.mem_bot.mp <| h ▸ (mem_ambientGroup_zero_one_iff _).mpr (Or.inr rfl)
+    norm_num [Subtype.ext_iff, Unitary.coe_neg, ← Matrix.ext_iff] at h₁
 
 variable [Finite K] {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   (ρ : Representation ℂ (GL (Fin 1) ℂ) V)
@@ -176,22 +182,15 @@ lemma setOf_isRationalSubgroup_eq : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | F
   refine ⟨fun ⟨_, hK, h⟩ ↦ (le_ambientGroup_zero_one_iff K).mp
     ((isRationalSubgroup_iff_le_ambientGroup hK).mp h), fun h ↦ ?_⟩
   have hle : K ≤ ambientGroup 0 1 := (le_ambientGroup_zero_one_iff K).mpr h
-  have _ : Finite K := finite_of_le_ambientGroup hle
+  have _ : Finite K := (finite_ambientGroup_zero_one.subset hle).to_subtype
   exact ⟨inferInstance, (Set.toFinite _).isClosed,
     (isRationalSubgroup_iff_le_ambientGroup _).mpr hle⟩
 
 /-- **There are exactly two rational Sato–Tate groups of weight `0` and degree `1`** (LMFDB
 `rcs.cande.st_group`). -/
 lemma ncard_setOf_isRationalSubgroup : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
-    ∃ hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ)), IsRationalSubgroup K hK}.ncard = 2 := by
-  rw [setOf_isRationalSubgroup_eq, Set.ncard_pair]
-  intro h
-  have hneg : (-1 : unitaryGroup (Fin 1) ℂ) = 1 :=
-    Subgroup.mem_bot.mp (h ▸ (mem_ambientGroup_zero_one_iff _).mpr (Or.inr rfl))
-  have h₀ : ((-1 : unitaryGroup (Fin 1) ℂ) : Matrix (Fin 1) (Fin 1) ℂ) 0 0 =
-      ((1 : unitaryGroup (Fin 1) ℂ) : Matrix (Fin 1) (Fin 1) ℂ) 0 0 := by
-    rw [hneg]
-  norm_num [Unitary.coe_neg] at h₀
+    ∃ hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ)), IsRationalSubgroup K hK}.ncard = 2 :=
+  setOf_isRationalSubgroup_eq ▸ Set.ncard_pair bot_lt_ambientGroup_zero_one.ne
 
 /-- **Every Sato–Tate group of weight `0` and degree `1` is rational**, in LeanBridge's sense, where
 it is a subgroup of `O(1) = {±1}`. -/
@@ -200,7 +199,7 @@ lemma isRational_of_weight_eq_zero_of_degree_eq_one (G : SatoTateGroup) (hw : G.
   revert hw hd
   rcases G with ⟨w, d, -, K, hK, hle⟩
   rintro rfl rfl
-  have _ : Finite K := finite_of_le_ambientGroup hle
+  have _ : Finite K := (finite_ambientGroup_zero_one.subset hle).to_subtype
   exact (isRationalSubgroup_iff_le_ambientGroup hK).mpr hle
 
 end SatoTateGroup

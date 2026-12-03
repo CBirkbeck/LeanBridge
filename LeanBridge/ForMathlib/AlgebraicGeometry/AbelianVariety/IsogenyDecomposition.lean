@@ -1,5 +1,4 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
-import TauCeti.AlgebraicGeometry.AbelianVariety.Trivial
 
 /-!
 # Isogeny decompositions and squarefree abelian varieties

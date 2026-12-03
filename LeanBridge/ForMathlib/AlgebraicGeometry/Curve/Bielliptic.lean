@@ -109,19 +109,6 @@ def IsBiellipticInvolution (w : Aut (X.geometricBaseChange K)) : Prop :=
     (π : X.geometricBaseChange K ⟶ Y), IsQuotientCurve (Subgroup.zpowers w) π ∧
       genus (AlgebraicClosure K) Y.left.functionField = 1
 
-variable [IsProper (X ↘ Spec (.of K))] in
-instance : IsProper ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K))) :=
-  MorphismProperty.of_isPullback (isPullback_geometricBaseChange K X) inferInstance
-
-variable [Smooth (X ↘ Spec (.of K))] in
-instance : Smooth ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K))) :=
-  MorphismProperty.of_isPullback (isPullback_geometricBaseChange K X) inferInstance
-
-variable [X.IsVarietyOver K] [Smooth (X ↘ Spec (.of K))] in
-instance (y : CodimensionOnePoint (X.geometricBaseChange K).left) :
-    IsDiscreteValuationRing ((X.geometricBaseChange K).left.presheaf.stalk y.1) :=
-  isDiscreteValuationRing_stalk_of_smooth (AlgebraicClosure K) y
-
 variable [X.IsAlgebraicCurveOver K] [Smooth (X ↘ Spec (.of K))] [IsProper (X ↘ Spec (.of K))] in
 /-- **A bielliptic involution of `X_K̄` is a bielliptic involution of `K̄(X_K̄)`**: for a smooth
 proper algebraic curve `X` over `K`, an automorphism `w` of `X_K̄` is a bielliptic involution if and

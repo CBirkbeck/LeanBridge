@@ -13,7 +13,10 @@ weight vector fixed by the upper unitriangular matrices (`Representation.IsGLHig
 The LMFDB knowls `repn.highest.weight` and `repn.irrep.gl` rest on the theorem of the highest
 weight: the line of such a vector and its weight are unique, the weight `λ` is dominant, and `ρ`
 is isomorphic to the rational Weyl module `V_λ` (Tau Ceti's `TauCeti.rationalWeylRep`) for a
-unique dominant `λ`. This file proves it.
+unique dominant `λ`. That classification is Tau Ceti's
+`TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep`; this file proves that the
+dominant weight `λ` with `ρ ≅ V_λ` is the highest weight of `ρ`, and that the line of a highest
+weight vector and its weight are unique.
 
 The proof is algebraic. The lower unitriangular, invertible diagonal and upper unitriangular
 matrices multiply to the big cell `B⁻ B`, which is Zariski dense
@@ -43,9 +46,9 @@ satisfy the knowl's condition, with the dominant weights `(2, 0)` and `(1, 1)`).
 * `Representation.IsGLHighestWeightVector.exists_intertwiningMap_apply_eq` and
   `Representation.nonempty_equiv_of_isGLHighestWeightVector`: irreducible rational
   representations with highest weight vectors of the same weight are isomorphic.
-* `Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight` and
-  `Representation.existsUnique_nonempty_equiv_rationalWeylRep` (LMFDB `repn.irrep.gl`): an
-  irreducible rational representation is isomorphic to `V_λ` exactly for `λ` its highest weight.
+* `Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight` (LMFDB `repn.irrep.gl`): an
+  irreducible rational representation is isomorphic to `V_λ` exactly for `λ` its highest weight,
+  so the dominant weight of Tau Ceti's classification is the highest weight.
 * `Representation.IsGLHighestWeightVector.eq_highestWeight` and
   `Representation.IsGLHighestWeightVector.mem_span_singleton` (LMFDB `repn.highest.weight`): the
   highest weight vectors of an irreducible rational representation span a single line, of weight
@@ -438,18 +441,6 @@ lemma nonempty_equiv_rationalWeylRep_iff_eq_highestWeight (h : IsRationalRep ρ)
   rw [hμ] at hw
   refine nonempty_equiv_of_isGLHighestWeightVector h ?_ hv hw
   exact isRationalRep_rationalWeylRep n μ
-
-/-- **The classification of the irreducible rational representations of `GL(n, ℂ)`** (LMFDB
-`repn.irrep.gl`): each is isomorphic to the rational Weyl module `V_μ` for exactly one dominant
-weight `μ`, its highest weight. Together with the irreducibility of the `V_μ`
-(`TauCeti.isIrreducible_rationalWeylRep`) and their rationality, this is the bijection between the
-dominant weights and the isomorphism classes of irreducible rational representations. -/
-lemma existsUnique_nonempty_equiv_rationalWeylRep (h : IsRationalRep ρ) :
-    ∃! μ : DominantWeight n, Nonempty (ρ.Equiv (rationalWeylRep ℂ n μ)) := by
-  have : Nontrivial W := IsIrreducible.nontrivial ‹_›
-  exact ⟨⟨ρ.highestWeight, antitone_highestWeight h⟩,
-    (nonempty_equiv_rationalWeylRep_iff_eq_highestWeight _ h).2 rfl,
-    fun μ hμ ↦ Subtype.ext ((nonempty_equiv_rationalWeylRep_iff_eq_highestWeight μ h).1 hμ)⟩
 
 private lemma sum_mul_sub_nonpos {a b : Fin n → ℤ} (hab : ∑ i, a i = ∑ i, b i)
     (hle : ∀ m : ℕ, ∑ j ∈ Finset.univ.filter fun j : Fin n ↦ (j : ℕ) < m, a j ≤

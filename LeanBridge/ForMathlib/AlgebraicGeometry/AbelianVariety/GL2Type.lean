@@ -18,6 +18,9 @@ characteristic, so that the `ℓ`-adic Galois representation of `A` takes values
   varieties of `GL₂`-type.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsGL2Type` (LMFDB `g2c.gl2type`): abelian varieties of
   `GL₂`-type.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.piIsoListProd`: the product `∏ᶜ B` of a family
+  `B : Fin m → AbelianVariety K`, as in `IsGL2Type`, is isomorphic to the product `listProd` of the
+  list of its factors.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsCurveGL2Type` (LMFDB `g2c.gl2type`): curves of
   `GL₂`-type.
 -/
@@ -43,6 +46,24 @@ over `K` to a product `B₁ × ⋯ × Bₘ` of pairwise non-isogenous simple abe
 def IsGL2Type : Prop :=
   ∃ (m : ℕ) (B : Fin m → AbelianVariety K), (∀ i, (B i).IsSimpleGL2Type) ∧
     Pairwise (fun i j ↦ ¬IsIsogenous (B i) (B j)) ∧ IsIsogenous A (∏ᶜ B)
+
+/-- The product `B × C` of two abelian varieties, with its projections, is a categorical product. -/
+private noncomputable def isLimitBinaryFanProd (B C : AbelianVariety K) :
+    IsLimit (BinaryFan.mk (prod.fst B C) (prod.snd B C)) :=
+  BinaryFan.IsLimit.mk _ prod.lift prod.lift_fst prod.lift_snd fun f g _ hf hg ↦
+    prod.hom_ext (hf.trans (prod.lift_fst f g).symm) (hg.trans (prod.lift_snd f g).symm)
+
+/-- The product `∏ᶜ B` of a family `B : Fin m → AbelianVariety K` is isomorphic to the product
+`B 0 × (B 1 × ⋯ × (B (m - 1) × 0))` of the list of its factors. -/
+noncomputable def piIsoListProd : ∀ {m : ℕ} (B : Fin m → AbelianVariety K),
+    ∏ᶜ B ≅ listProd K (List.ofFn B)
+  | 0, _ =>
+    (isLimitEquivIsTerminalOfIsEmpty _ _ (limit.isLimit _)).uniqueUpToIso (isTerminalTrivial K)
+  | _ + 1, B =>
+    limit.isoLimitCone ⟨_, extendFanIsLimit B (limit.isLimit _) (limit.isLimit _)⟩ ≪≫
+      prod.mapIso (.refl _) (piIsoListProd fun i ↦ B i.succ) ≪≫
+      limit.isoLimitCone ⟨_, isLimitBinaryFanProd _ _⟩ ≪≫
+      eqToIso (congrArg (listProd K) List.ofFn_succ.symm)
 
 variable {X : Scheme.{u}} [X.Over (Spec (.of K))] [IsProper (X ↘ Spec (.of K))]
   [SmoothOfRelativeDimension 1 (X ↘ Spec (.of K))] [GeometricallyConnected (X ↘ Spec (.of K))]

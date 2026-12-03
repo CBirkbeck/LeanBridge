@@ -61,6 +61,10 @@ line, so that both minima exist, is not formalised.
   `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme` and
   `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_smooth`
   (LMFDB `ag.gonality`): the geometric gonality is at most the `K`-gonality.
+* The instances `IsProper` and `Smooth` of `X_K̄ ↘ Spec K̄`: properness and smoothness over `K`
+  carry over to the base change `X_K̄`.
+* The instance `IsDiscreteValuationRing` of the stalks of `X_K̄` at its codimension-one points, for
+  a smooth variety `X` over `K`.
 * The instance `(X.geometricBaseChange K).left.IsAlgebraicCurveOver (AlgebraicClosure K)`: the base
   change `X_K̄` of an algebraic curve is an algebraic curve over `K̄`.
 * `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_geometricMorphismGonality`
@@ -408,6 +412,19 @@ instance : @IsDominant (X.geometricBaseChange K).left X (pullback.fst (X ↘ Spe
     (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))) :=
   isDominant_of_isPullback (isPullback_geometricBaseChange K X)
 
+variable [IsProper (X ↘ Spec (.of K))] in
+instance : IsProper ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K))) :=
+  MorphismProperty.of_isPullback (isPullback_geometricBaseChange K X) inferInstance
+
+variable [Smooth (X ↘ Spec (.of K))] in
+instance : Smooth ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K))) :=
+  MorphismProperty.of_isPullback (isPullback_geometricBaseChange K X) inferInstance
+
+variable [X.IsVarietyOver K] [Smooth (X ↘ Spec (.of K))] in
+instance (y : CodimensionOnePoint (X.geometricBaseChange K).left) :
+    IsDiscreteValuationRing ((X.geometricBaseChange K).left.presheaf.stalk y.1) :=
+  isDiscreteValuationRing_stalk_of_smooth (AlgebraicClosure K) y
+
 variable (K X) [X.IsVarietyOver K] in
 /-- The **geometric gonality**, or **`K̄`-gonality** (LMFDB `ag.gonality_geom`), of a variety `X`
 over `K`, such as a geometrically integral curve: the gonality of its base change `X_K̄` to the
@@ -469,8 +486,6 @@ curve `X` over `K`, the minimal degree of a dominant morphism `X_K̄ ⟶ ℙ¹_K
 geometric gonality. -/
 lemma geometricMorphismGonality_eq_geometricGonality_of_smooth [Smooth (X ↘ Spec (.of K))] :
     X.geometricMorphismGonality K = X.geometricGonality K := by
-  have : Smooth ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K))) :=
-    MorphismProperty.of_isPullback (isPullback_geometricBaseChange K X) inferInstance
   have : IsRegular (X.geometricBaseChange K).left :=
     .of_smooth ((X.geometricBaseChange K).left ↘ Spec (.of (AlgebraicClosure K)))
   exact geometricMorphismGonality_eq_geometricGonality

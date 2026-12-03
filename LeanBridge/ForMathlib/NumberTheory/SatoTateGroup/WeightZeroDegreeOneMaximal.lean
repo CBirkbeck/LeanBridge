@@ -25,9 +25,6 @@ open Matrix
 
 namespace SatoTateGroup
 
-lemma finite_ambientGroup_zero_one : (ambientGroup 0 1 : Set (unitaryGroup (Fin 1) ℂ)).Finite :=
-  (Set.toFinite {1, -1}).subset fun A hA ↦ (mem_ambientGroup_zero_one_iff A).mp hA
-
 /-- **A finite subgroup of `U(1)` is maximal in weight `0` exactly when it is `O(1) = μ(2)`**
 (LMFDB `st_group.supgroups`), as the LMFDB's code marks the groups `μ(n)`: a rational one lies in
 `O(1)`, so it is `μ(1)` or `μ(2)`, and `μ(2)` is a proper finite-index supergroup of `μ(1)` in
@@ -38,12 +35,9 @@ lemma isMaximalOfWeight_zero_iff {K : Subgroup (unitaryGroup (Fin 1) ℂ)} [Fini
   refine ⟨fun ⟨hr, h⟩ ↦ ?_, ?_⟩
   · rcases (le_ambientGroup_zero_one_iff K).mp ((isRationalSubgroup_iff_le_ambientGroup hK).mp hr)
       with rfl | rfl
-    · have hne : (-1 : unitaryGroup (Fin 1) ℂ) ≠ 1 := fun h₁ ↦ by
-        norm_num [Subtype.ext_iff, Unitary.coe_neg, ← Matrix.ext_iff] at h₁
-      have _ : Finite (ambientGroup 0 1) := finite_ambientGroup_zero_one.to_subtype
-      refine (h _ finite_ambientGroup_zero_one.isClosed (bot_lt_iff_ne_bot.mpr fun hbot ↦ hne ?_)
+    · have _ : Finite (ambientGroup 0 1) := finite_ambientGroup_zero_one.to_subtype
+      exact (h _ finite_ambientGroup_zero_one.isClosed bot_lt_ambientGroup_zero_one
         ((ambientGroup 0 1).relIndex_bot_left.trans_ne Nat.card_pos.ne') fun _ ↦ le_rfl).elim
-      exact Subgroup.mem_bot.mp (hbot ▸ (mem_ambientGroup_zero_one_iff _).mpr (Or.inr rfl))
     · rfl
   · rintro rfl
     exact ⟨(isRationalSubgroup_iff_le_ambientGroup hK).mpr le_rfl,
