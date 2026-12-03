@@ -4853,7 +4853,7 @@
     "SiegelUpperHalfSpace.rhoKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwo",
     "SiegelUpperHalfSpace.modularFormsKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwo",
     "SiegelUpperHalfSpace.tprodEquivRhoKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight",
-    "Representation.existsUnique_nonempty_equiv_rationalWeylRep": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem",
+    "TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Classification",
     "SiegelUpperHalfSpace.isIrreducible_rhoKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight",
     "SiegelUpperHalfSpace.highestWeight_rhoKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight"
   },
@@ -5716,7 +5716,7 @@
     "Representation.antitone_highestWeight": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeight"
   },
   "repn.irrep.gl": {
-    "Representation.existsUnique_nonempty_equiv_rationalWeylRep": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem",
+    "TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Classification",
     "Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight": "LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem",
     "TauCeti.rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational",
     "TauCeti.isIrreducible_rationalWeylRep": "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational",

@@ -1253,7 +1253,7 @@ of weight $`\rho_{k,j}` on any arithmetic subsgroup $`\Gamma` of $`\GSp(4,\Q)` w
 Depends on: {uses "mf.siegel"}[] {uses "repn.irrep.gl"}[]
 :::
 
-:::definition "mf.siegel.weight" (lean := "SiegelUpperHalfSpace.modularForms, Representation.highestWeight, SiegelUpperHalfSpace.rhoKJ, SiegelUpperHalfSpace.modularFormsKJ, SiegelUpperHalfSpace.tprodEquivRhoKJ, Representation.existsUnique_nonempty_equiv_rationalWeylRep, SiegelUpperHalfSpace.isIrreducible_rhoKJ, SiegelUpperHalfSpace.highestWeight_rhoKJ")
+:::definition "mf.siegel.weight" (lean := "SiegelUpperHalfSpace.modularForms, Representation.highestWeight, SiegelUpperHalfSpace.rhoKJ, SiegelUpperHalfSpace.modularFormsKJ, SiegelUpperHalfSpace.tprodEquivRhoKJ, TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep, SiegelUpperHalfSpace.isIrreducible_rhoKJ, SiegelUpperHalfSpace.highestWeight_rhoKJ")
 *Weight of a Siegel modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.weight))
 
 The *weight* of a {bpref "mf.siegel"}[Siegel modular form] $`f` of {bpref "mf.siegel.degree"}[degree] $`g` is the
@@ -1312,7 +1312,7 @@ For example the $`1`-dimensional representation of $`\GL(g,\C)` given by the det
 has highest weight $`(1,0,\ldots,0)`.
 :::
 
-:::definition "repn.irrep.gl" (lean := "Representation.existsUnique_nonempty_equiv_rationalWeylRep, Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight, TauCeti.rationalWeylRep, TauCeti.isIrreducible_rationalWeylRep, TauCeti.isRationalRep_rationalWeylRep, TauCeti.nonempty_equiv_rationalWeylRep_iff")
+:::definition "repn.irrep.gl" (lean := "TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep, Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight, TauCeti.rationalWeylRep, TauCeti.isIrreducible_rationalWeylRep, TauCeti.isRationalRep_rationalWeylRep, TauCeti.nonempty_equiv_rationalWeylRep_iff")
 *Irreducible representations of $`\GL(g,\C)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/repn.irrep.gl))
 
 The irreducible finite-dimensional representations of $`\GL(g,\C)` correspond bijectively to the $`g`-tuples of integers $`(\lambda_1,\ldots,\lambda_g)` with

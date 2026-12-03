@@ -1265,6 +1265,7 @@ import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Basic
 import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Realizability
 import TauCeti.RepresentationTheory.CharacterTable.Kernel
 import TauCeti.RepresentationTheory.CharacterTable.Table
+import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Classification
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
