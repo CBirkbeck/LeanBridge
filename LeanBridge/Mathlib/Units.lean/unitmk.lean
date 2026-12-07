@@ -13,14 +13,14 @@ abbrev min_poly_2_2_8_1 : Polynomial ℚ := ((min_poly_2_2_8_1_int).mapRingHom (
 abbrev K_2_2_8_1 := AdjoinRoot min_poly_2_2_8_1
 
 lemma irreducible_poly : Irreducible min_poly_2_2_8_1 := by
-  have := irreducible_T
+  have := LMFDB_Proof_2_2_8_1.irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp
     ring
   · refine Polynomial.Monic.isPrimitive ?_
     refine Polynomial.Monic.def.mpr ?_
-    rw [T_ofList', ofList_leadingCoeff]
+    rw [LMFDB_Proof_2_2_8_1.T_ofList', ofList_leadingCoeff]
     · simp
     · apply List.cons_ne_nil _ _
     · rfl

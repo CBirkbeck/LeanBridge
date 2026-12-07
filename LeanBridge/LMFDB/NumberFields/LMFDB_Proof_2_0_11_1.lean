@@ -4,6 +4,8 @@ import LeanBridge.ForMathlib.RingTheory.Polynomial.BrillhartIrreducibilityTest
 
 open Polynomial
 
+namespace LMFDB_Proof_2_0_11_1
+
 local notation "T" => (X^2 - X + 3 : ℤ[X])
 
 local notation "l" => [3, -1, 1]
@@ -28,3 +30,5 @@ noncomputable def C : CertificateIrreducibleIntOfPrime T l where
  heval := by norm_num
 
 theorem irreducible_T : Irreducible T := irreducible_of_CertificateIrreducibleIntOfPrime _ _ C
+
+end LMFDB_Proof_2_0_11_1

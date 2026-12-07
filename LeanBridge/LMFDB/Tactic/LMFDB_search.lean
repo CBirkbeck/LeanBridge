@@ -108,11 +108,15 @@ elab "#LMFDB_search" degree:num r2:num D_abs:num : command => do
         let proof_module_name := s!"LMFDB_Proof_{valid_label}"
         let proof_file_path := proof_output_dir ++ "/" ++ s!"{proof_module_name}.lean"
 
-        -- Write the proof to the correct file path using Lean's IO
-        IO.FS.writeFile proof_file_path output_proof.stdout
+        -- Write the proof to the correct file path using Lean's IO, in the namespace `{proof_module_name}`: the
+        -- generated names `T_ofList'`, `C` and `irreducible_T` are the same in every proof, and several proofs
+        -- must import together
+        let proof := output_proof.stdout.replace "open Polynomial\n"
+          s!"open Polynomial\n\nnamespace {proof_module_name}\n"
+        IO.FS.writeFile proof_file_path s!"{proof}\nend {proof_module_name}\n"
 
         irreducibility_import := s!"import {module_prefix}.{proof_module_name}"
-        irreducibility_block := s!"theorem irreducible_poly : Irreducible min_poly_{valid_label} := irreducible_T"
+        irreducibility_block := s!"theorem irreducible_poly : Irreducible min_poly_{valid_label} := {proof_module_name}.irreducible_T"
 
       -- Axiom Construction
       let signed_discr :=
@@ -143,14 +147,14 @@ abbrev min_poly_{valid_label} : Polynomial ℚ := {poly_str}
 abbrev K_{valid_label} := AdjoinRoot min_poly_{valid_label}
 
 lemma irreducible_poly :  Irreducible min_poly_{valid_label} := by
-  have := irreducible_T
+  have := LMFDB_Proof_{valid_label}.irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp
     ring
   · refine Polynomial.Monic.isPrimitive ?_
     refine Polynomial.Monic.def.mpr ?_
-    rw [T_ofList', ofList_leadingCoeff]
+    rw [LMFDB_Proof_{valid_label}.T_ofList', ofList_leadingCoeff]
     · simp
     · apply List.cons_ne_nil _ _
     · rfl
@@ -184,14 +188,14 @@ abbrev min_poly_2_2_13_1 : Polynomial ℚ := (1) * Polynomial.X ^ 2 + (-1) * Pol
 abbrev K_2_2_13_1 := AdjoinRoot min_poly_2_2_13_1
 
 lemma irreducible_poly :  Irreducible min_poly_2_2_13_1 := by
-  have := irreducible_T
+  have := LMFDB_Proof_2_2_13_1.irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp
     ring
   · refine Polynomial.Monic.isPrimitive ?_
     refine Polynomial.Monic.def.mpr ?_
-    rw [T_ofList', ofList_leadingCoeff]
+    rw [LMFDB_Proof_2_2_13_1.T_ofList', ofList_leadingCoeff]
     · simp
     · apply List.cons_ne_nil _ _
     · rfl
