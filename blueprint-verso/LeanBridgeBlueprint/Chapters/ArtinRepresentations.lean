@@ -31,7 +31,7 @@ Let $`K/\Q` be a {bpref "nf.is_galois"}[Galois] extension and $`\rho:\Gal(K/\Q)\
 $`\prod_p p^{f(\rho,p)}`
 for non-negative integers $`f(\rho,p)`, where the product is taken over prime numbers $`p`.
 
-To define the exponents $`f(\rho,p)`, fix a {bpref "nf.prime"}[prime] $`\mathfrak{p}` of $`K` above $`p` and consider the corresponding extension of {bpref "lf.padic_field"}[local fields] $`K_{\mathfrak{p}}/\Q_p` with {bpref "gg.galois_group"}[Galois group] $`G`.  Then $`G` has a filtration of higher ramification groups in lower numbering $`G_i`, as defined in Chapter IV of Serre's _Local Fields_ .  In particular, $`G_{-1}=G`, $`G_0` is the {bpref "lf.inertia_group"}[inertia group] of $`K_{\mathfrak{p}}/\Q_p`, and $`G_1` is the {bpref "lf.wild_inertia_group"}[wild inertia group], which is a finite $`p`-group.
+To define the exponents $`f(\rho,p)`, fix a {bpref "nf.prime"}[prime] $`\mathfrak{p}` of $`K` above $`p` and consider the corresponding extension of {bpref "lf.padic_field"}[local fields] $`K_{\mathfrak{p}}/\Q_p` with {bpref "gg.galois_group"}[Galois group] $`G`.  Then $`G` has a filtration of higher ramification groups in lower numbering $`G_i`, as defined in Chapter IV of Serre's _Local Fields_ \[[MR:0554237](https://www.ams.org/mathscinet-getitem?mr=0554237), [10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9)\].  In particular, $`G_{-1}=G`, $`G_0` is the {bpref "lf.inertia_group"}[inertia group] of $`K_{\mathfrak{p}}/\Q_p`, and $`G_1` is the {bpref "lf.wild_inertia_group"}[wild inertia group], which is a finite $`p`-group.
 
 Let $`g_i = |G_i|`.  Then
 
@@ -78,7 +78,7 @@ Extending it to $`\Z/n\Z` by defining it to be $`0` off of $`(\Z/n\Z)^\times`, a
 Depends on: {uses "artin"}[] {uses "character.dirichlet"}[] {uses "nf.abelian"}[]
 :::
 
-:::definition "artin.frobenius_schur_indicator" (lean := "FDRep.frobeniusSchurIndicator, TauCeti.Representation.frobeniusSchurIndicator")
+:::definition "artin.frobenius_schur_indicator" (lean := "FDRep.frobeniusSchurIndicator, TauCeti.Representation.frobeniusSchurIndicator, Representation.frobeniusSchurIndicator_eq_one_iff_isRealizableOverReal, Representation.frobeniusSchurIndicator_eq_zero_iff_isComplexType, Representation.frobeniusSchurIndicator_eq_neg_one_iff_isQuaternionicType")
 *Frobenius-Schur indicator of a representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/artin.frobenius_schur_indicator))
 
 If $`G` is a finite {bpref "group"}[group] and $`\chi` is the {bpref "group.representation.character"}[character] of an irreducible complex representation of $`G`, then its *Frobenius-Schur indicator* is given by
@@ -87,7 +87,7 @@ $$`\frac{1}{|G|}\sum_{g\in G} \chi(g^2).`
 
 It is $`0`, $`1`, or $`-1` depending on whether the {bpref "group.representation.type"}[type] of the representation is complex type, real, or quaternionic (symplectic) respectively.
 
-Tau Ceti Review: [`FDRep.frobeniusSchurIndicator`](https://taucetiproject.org/review/#/d/FDRep.frobeniusSchurIndicator), [`TauCeti.Representation.frobeniusSchurIndicator`](https://taucetiproject.org/review/#/d/TauCeti.Representation.frobeniusSchurIndicator).
+Tau Ceti Review: [`FDRep.frobeniusSchurIndicator`](https://taucetiproject.org/review/#/d/FDRep.frobeniusSchurIndicator), [`TauCeti.Representation.frobeniusSchurIndicator`](https://taucetiproject.org/review/#/d/TauCeti.Representation.frobeniusSchurIndicator), [`Representation.frobeniusSchurIndicator_eq_one_iff_isRealizableOverReal`](https://taucetiproject.org/review/#/d/Representation.frobeniusSchurIndicator_eq_one_iff_isRealizableOverReal).
 
 Depends on: {uses "group"}[] {uses "group.representation.character"}[] {uses "group.representation.type"}[]
 :::

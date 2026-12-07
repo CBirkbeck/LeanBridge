@@ -16,7 +16,8 @@ import json
 import re
 import os
 import sys
-from urllib.parse import quote
+import unicodedata
+from urllib.parse import quote, urlencode
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "blueprint", "src")
@@ -48,6 +49,13 @@ for leaf in LEAVES:
         m = re.search(r'\\label\{([^}]+)\}', open(fp).read())
         if m:
             ALL_LABELS.add(m.group(1))
+
+# Knowl links whose target the LMFDB has renamed: a link to the old id goes to the new one (2026-12-07: the
+# review of 4 December found mf.siegel.family.sp8z linking two ids that no longer exist).
+LABEL_ALIASES = {
+    'mf.siegel.ikeda': 'mf.siegel.lift.ikeda',
+    'mf.siegel.miyawaki': 'mf.siegel.lift.miyawaki',
+}
 
 # Declarations for knowls, as {label: {declaration: module}}: Tau Ceti and LeanBridge ones, which
 # the knowls themselves cannot link, and Mathlib ones for knowls that do not link them yet.
@@ -98,6 +106,72 @@ def tex_prelude_block():
 
 BRACED = r'([^{}]*)'  # non-nested brace content; the fixpoint loop converts inner macros first
 
+# The citation keys the LMFDB renders, site: id -> (URL, text), as in lmfdb/knowledge/knowl.py's
+# external_definition_link
+CITE_SITES = {
+    'arxiv': lambda x: (f'https://arxiv.org/abs/{x}', f'arXiv:{x}'),
+    'doi': lambda x: (f'https://doi.org/{x}', x),
+    'groupprops': lambda x: (f'https://groupprops.subwiki.org/wiki/{x}', f'groupprops:{x}'),
+    'mathlib': lambda x: (f'https://leanprover-community.github.io/mathlib4_docs/Mathlib/{x}',
+                          'mathlib:' + x.split('#')[-1]),
+    'mathworld': lambda x: (f'https://mathworld.wolfram.com/{x}.html', f'mathworld:{x}'),
+    'mr': lambda x: (f'https://www.ams.org/mathscinet-getitem?mr={x}', f'MR:{x}'),
+    'nlab': lambda x: (f'https://ncatlab.org/nlab/show/{x}', f'nlab:{x}'),
+    'stacks': lambda x: (f'https://stacks.math.columbia.edu/tag/{x}', f'stacks:{x}'),
+    'wikidata': lambda x: (f'https://www.wikidata.org/wiki/{x}', f'wikidata:{x}'),
+    'wikipedia': lambda x: (f'https://en.wikipedia.org/wiki/{x}', f'wiki:{x}'),
+    'zbl': lambda x: (f'https://zbmath.org/?q={x}', f'zbl:{x}'),
+}
+
+
+def cite_links(keys):
+    """The links of the keys of a `\\cite{...}`, as (URL, text, fragment), as the LMFDB renders them
+    (lmfdb/knowledge/main.py's ref_to_link): `href{URL}{text}`, `MR:n` (also `mr:n`, `MRn`), `arXiv:id`,
+    `doi:id` and the other sites of CITE_SITES, a key `site:id@fragment` adding the fragment. A key the
+    LMFDB cannot render is dropped, as on the site, except a bare URL, which links to itself. An umlaut
+    written in TeX, as in `G\\"ott.`, becomes the letter MathJax shows."""
+    keys = re.sub(r'\{?\\"\{?([aeiouAEIOU])\}?\}?', lambda m: m.group(1) + '̈', keys)
+    keys = unicodedata.normalize('NFC', keys).replace('\\', '')
+    hrefs = []
+
+    def stash(m):  # (a few knowls write `https//`, without the colon)
+        hrefs.append((re.sub(r'^(https?)//', r'\1://', m.group(1).strip()), m.group(2).strip()))
+        return f'\x01{len(hrefs) - 1}\x01'
+    keys = re.sub(r'href:?\{([^{}]*)\}\{([^{}]*)\}', stash, keys)
+    links = []
+    for ref in keys.split(','):
+        ref = ref.strip()
+        h = re.fullmatch(r'\x01(\d+)\x01', ref)
+        if h:
+            links.append(hrefs[int(h.group(1))] + ('',))
+            continue
+        d = re.fullmatch(r'(?:https?://)?(?:dx\.)?doi\.org/(\S+)', ref)
+        if d:
+            links.append(CITE_SITES['doi'](d.group(1)) + ('',))
+            continue
+        if re.fullmatch(r'https?://\S+', ref):
+            links.append((ref, ref.split('://', 1)[1], ''))
+            continue
+        if ref.lower().startswith('mr'):
+            site, xid = 'mr', re.sub(r'^(?:[Mm][Rr]:?)+', '', ref)
+        elif ':' in ref:  # the LMFDB drops a key with a second colon, as in doi:10.1023/A:1017553432375
+            site, xid = ref.split(':', 1)
+            site = site.lower()
+        else:
+            continue
+        xid, _, frag = xid.partition('@') if xid.count('@') == 1 else (xid, '', '')
+        if site in CITE_SITES and xid.strip():
+            links.append(CITE_SITES[site](xid.strip()) + (frag.strip(),))
+    return links
+
+
+# The LMFDB pages that knowls link with Flask's url_for, by endpoint (lmfdb/groups/abstract/main.py and
+# lmfdb/modular_curves/main.py, with their blueprints' URL prefixes)
+URL_FOR_ROUTES = {
+    'abstract.index': '/Groups/Abstract/',
+    'modcurve.index_Q': '/ModularCurve/Q/',
+}
+
 
 def transform_body(body):
     """LaTeX knowl body -> Verso markup. Both math and generated inline markup
@@ -110,10 +184,16 @@ def transform_body(body):
         tokens.append(s)
         return f"\x00{len(tokens) - 1}\x00"
 
-    # --- drop \cite{...} (balanced braces; keep a URL if one is embedded) ---
+    # --- \cite{...} (balanced braces) -> its links in brackets, as the LMFDB shows them ("[MR:2302669,
+    # arXiv:1809.10195]"; an optional argument follows them, as in LaTeX). Before 2026-12-07 a citation was
+    # dropped unless it embedded a URL, which lost the sources of av.fq.class_number_1 among others ---
+    def cite_link(url, text, frag):
+        url = url.replace('(', '%28').replace(')', '%29').replace(' ', '%20')
+        return tok(f'[{text.replace("_", chr(92) + "_")}]({url})') + (f' ({frag})' if frag else '')
+
     out, i = [], 0
     while True:
-        m = re.search(r'\\cite(?:\[[^\]]*\])?\{', body[i:])
+        m = re.search(r'\\cite(?:\[([^\]]*)\])?\{', body[i:])
         if not m:
             out.append(body[i:])
             break
@@ -123,9 +203,9 @@ def transform_body(body):
         while k < len(body) and depth:
             depth += {'{': 1, '}': -1}.get(body[k], 0)
             k += 1
-        h = re.search(r'href\{([^}]+)\}\{([^}]*)\}', body[j:k - 1])
-        if h:
-            out.append(tok(f'[{h.group(2)}]({h.group(1)})'))
+        links = [cite_link(*c) for c in cite_links(body[j:k - 1])]
+        if links:
+            out.append('[' + ', '.join(links + ([m.group(1).strip()] if m.group(1) else [])) + ']')
         i = k
     body = ''.join(out)
 
@@ -140,6 +220,22 @@ def transform_body(body):
     # --- strip leanblueprint-only commands (status/link markers, not math content) ---
     body = re.sub(r'\\(leanok|notready|mathlibok|leanchapter)\b', '', body)
     body = re.sub(r'\\(lean|proves|alsoin|discussion)\s*\{[^}]*\}', '', body)
+
+    # --- raw HTML links whose URL is a url_for call (the modular curve families' remarks, which write
+    # `href = "{{url_for('modcurve.index_Q',level='11',family="Xspplus")}}"`): the page's absolute URL, its
+    # keyword arguments as the query string ---
+    def url_for_link(m):
+        call = m.group(1).replace('\\_', '_')
+        endpoint = re.match(r"\s*['\"]([^'\"]*)['\"]", call)
+        if not endpoint or endpoint.group(1) not in URL_FOR_ROUTES:
+            return m.group(0)
+        args = [(a, b or c) for a, b, c in
+                re.findall(r"""(\w+)\s*=\s*(?:'([^']*)'|"([^"]*)")""", call)]
+        url = ('https://beta.lmfdb.org' + URL_FOR_ROUTES[endpoint.group(1)] + ('?' + urlencode(args) if args else '')
+               + m.group(2).replace('\\_', '_'))
+        return tok(f'[{m.group(3)}]({url})')
+    body = re.sub(r'<a\s+href\s*=\s*"\{\{\s*url\\?_for\(([^)]*)\)\s*\}\}([^"\s]*)"[^>]*>([^<]*)</a>',
+                  url_for_link, body)
 
     # --- raw HTML links, which update_knowls.py leaves when the URL has quotes or other
     # attributes follow it; LMFDB-internal URLs become absolute ---
@@ -171,11 +267,12 @@ def transform_body(body):
     # contain no braces/brackets, so the inner-most match converts first. ---
     def knowl(m):
         lbl = m.group(1).replace('\\_', '_').strip()
+        lbl = LABEL_ALIASES.get(lbl, lbl)
         txt = re.sub(r"\\'?", '', m.group(2)).replace('\\_', '_').replace(';', '')
         return tok(f'{{bpref "{lbl}"}}[{txt}]' if lbl in ALL_LABELS else txt)
 
     def hyperref(m):
-        lbl, txt = m.group(1), m.group(2)
+        lbl, txt = LABEL_ALIASES.get(m.group(1), m.group(1)), m.group(2)
         return tok(f'{{bpref "{lbl}"}}[{txt}]' if lbl in ALL_LABELS else txt)
 
     # An included knowl (KNOWL_INC) becomes a reference to it, titled by the reference itself; one

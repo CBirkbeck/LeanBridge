@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Stated in roadmap" =>
 
-33 entries. Nothing formalised yet, but a Tau Ceti roadmap aims at it.
+32 entries. Nothing formalised yet, but a Tau Ceti roadmap aims at it.
 
 # Hypergeometric motives
 
@@ -70,7 +70,3 @@ open Verso.Genre.Manual
 * [`modcurve.newform_level`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___newform_level_FLQQ_--statement) — Newform level of a modular form. Difficulty: very hard, theory. *Blocked by:* the isogeny decomposition of Jac(X\_H) into A\_f (X\_H, Jacobians, Eichler–Shimura); then the lcm of HeckeRing.GL2.Newform.level is immediate Note: Missing: The isogeny decomposition of J\_H into modular abelian varieties A\_f (X\_H, Jacobians, Eichler–Shimura); the lcm of the newform levels (HeckeRing.GL2.Newform.level, LeanBridge) is then immediate. Roadmap: PR \#1727 (draft): TauCetiRoadmap/AdelicImagesAndModularCurves/README.md §5.9 The Jacobian J\_H and its decomposition, lines 1637–1656
 * [`modcurve.rank`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___rank_FLQQ_--statement) — Analytic rank. Difficulty: very hard, theory. *Blocked by:* the L-function of X\_H as the product of the newform L-functions of its Jacobian's factors (X\_H, Jacobians, Eichler–Shimura); the BSD sentence is conditional on a conjecture Note: Missing: The L-function of X\_H (of its Jacobian) with analytic continuation to the central point, or the newform Galois orbits in the isogeny decomposition of J\_H (X\_H, Jacobians, Eichler–Shimura). Roadmap: PR \#1727 (draft): TauCetiRoadmap/AdelicImagesAndModularCurves/README.md §5.9 The Jacobian J\_H and its decomposition, lines 1657–1659 (convention 13, line 315)
 * [`modcurve.rational_points`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___rational_points_FLQQ_--statement) — Rational points on a modular curve. Difficulty: very hard, theory. *Blocked by:* X\_H over ℚ with its j-map, cusps and CM points, and Faltings' theorem for genus ≥ 2 (absent); genus 0 with a point is Scheme.exists\_iso\_projectiveLine\_of\_genus\_eq\_zero\_of\_section Note: Missing: The curve X\_H over ℚ with its j-map, to split X\_H(ℚ) into cuspidal, CM and other points; the genus-0/genus-1/finiteness statements are theorems (Faltings), not definitions. Roadmap: PR \#1727 (draft): TauCetiRoadmap/AdelicImagesAndModularCurves/README.md §5.3 CM points and cm\_discriminants, lines 1514–1531 (points against images §5.2, cusps §5.1)
-
-# Varieties › Shimura curves
-
-* [`shimcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-shimcurve--statement) — Shimura curve. Difficulty: very hard, theory. *Blocked by:* Canonical models over ℚ (Shimura–Deligne, or moduli of QM abelian surfaces) and the coarse spaces of \[H\\X(O;N)\^big\] Note: Missing: Canonical models of quaternionic Shimura curves over ℚ (Shimura–Deligne, or moduli of QM abelian surfaces) and coarse spaces of the stack quotients \[H⧵X(O;N)\^big\]; even the complex double coset space B\^×⧵(ℋ\^± × B̂\^×)/Γ(Ô,N) is not defined. Roadmap: PR \#1722 (draft): TauCetiRoadmap/QuaternionArithmetic/README.md §9.5 Subgroups H, level, index, Γ\_H, X\_H, lines 1972–1988 (knowl list lines 2386–2389)

@@ -188,7 +188,7 @@ Tau Ceti Review: [`IsCyclotomicExtension.Rat.galEquivZMod`](https://taucetiproje
 Depends on: {uses "character.dirichlet"}[] {uses "nf.abelian"}[] {uses "nf.conductor"}[]
 :::
 
-:::definition "nf.discriminant" (lean := "NumberField.discr")
+:::definition "nf.discriminant" (lean := "NumberField.discr, NumberField.discr_ne_zero, NumberField.not_dvd_discr_iff_isUnramifiedIn")
 *Discriminant of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.discriminant))
 
 The *discriminant* of a {bpref "nf"}[number field] $`K` is the square of the determinant of the matrix
@@ -203,7 +203,7 @@ where $`\sigma_1,..., \sigma_n` are the embeddings of $`K` into the complex numb
 
 The discriminant of $`K` is a non-zero integer divisible exactly by the primes which {bpref "nf.ramified_primes"}[ramify] in $`K`.
 
-Tau Ceti Review: [`NumberField.discr`](https://taucetiproject.org/review/#/d/NumberField.discr).
+Tau Ceti Review: [`NumberField.discr`](https://taucetiproject.org/review/#/d/NumberField.discr), [`NumberField.not_dvd_discr_iff_isUnramifiedIn`](https://taucetiproject.org/review/#/d/NumberField.not_dvd_discr_iff_isUnramifiedIn).
 
 Depends on: {uses "nf"}[] {uses "nf.integral_basis"}[]
 :::
@@ -290,7 +290,7 @@ Depends on: {uses "lf.automorphism_group"}[] {uses "nf.degree"}[] {uses "nf.galo
 :::definition "nf.galois_group.gmodule_v4_type_i_i" (lean := "NumberField.Units.IsMazurUllomTypeI₁, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal")
 *Galois module structure of Type I (i) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_i_i))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) .  There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (i) means that there is a generating set for $`U/\{\pm 1\}` consisting of fundamental units of the quadratic subfields.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\].  There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (i) means that there is a generating set for $`U/\{\pm 1\}` consisting of fundamental units of the quadratic subfields.
 
 Tau Ceti Review: [`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal).
 :::
@@ -298,37 +298,37 @@ Tau Ceti Review: [`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal
 :::definition "nf.galois_group.gmodule_v4_type_i_ii" (lean := "NumberField.Units.IsMazurUllomTypeI₂, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type I (ii) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_i_ii))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (ii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (ii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_i_iii" (lean := "NumberField.Units.IsMazurUllomTypeI₃, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type I (iii) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_i_iii))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (iii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1},\sqrt{e_2},e_3` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (iii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1},\sqrt{e_2},e_3` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_ii_i" (lean := "NumberField.Units.IsMazurUllomTypeII₁, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type II (i) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_ii_i))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type II (i) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type II (i) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_ii_ii" (lean := "NumberField.Units.IsMazurUllomTypeII₂, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type II (ii) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_ii_ii))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type II (ii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},e_2,\sqrt{e_3}` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type II (ii) means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},e_2,\sqrt{e_3}` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_iii" (lean := "NumberField.Units.IsMazurUllomTypeIII, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type III for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_iii))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type III means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},\sqrt{e_2e_3},\sqrt{e_3e_1}` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type III means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2},\sqrt{e_2e_3},\sqrt{e_3e_1}` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_iv" (lean := "NumberField.Units.IsMazurUllomTypeIV, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")
 *Galois module structure of Type IV for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_iv))
 
-The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) . There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type IV means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2e_3},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
+The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\]. There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type IV means that there are fundamental units $`e_1,e_2,e_3` of the three quadratic subfields such that $`\sqrt{e_1e_2e_3},e_2,e_3` generate the rank 3 group $`U/\{\pm 1\}`.
 :::
 
 :::definition "nf.galois_group.name" (lean := "Polynomial.Gal.galActionHom, Polynomial.exists_card_rootSet_eq_six_and_nonempty_gal_mulEquiv, Polynomial.galXPowThreeSubTwoMulEquiv, Polynomial.bijective_galActionHom_X_pow_three_sub_two, Polynomial.card_rootSet_X_pow_three_sub_two, TauCeti.hasGaloisLabel_X_pow_three_sub_two, Polynomial.galMinpolySplittingFieldXPowThreeSubTwoMulEquiv, Polynomial.card_rootSet_minpoly_splittingField_X_pow_three_sub_two")
@@ -388,7 +388,7 @@ Depends on: {uses "nf"}[] {uses "nf.defining_polynomial"}[] {uses "nf.minimal_po
 In the Hilbert modular form pages, an ideal $`I` of a number field is represented by the label $`[N,m,\alpha]`, where $`N` is the absolute norm of the ideal, $`m` is the smallest rational integer in the ideal, and $`\alpha` is an element chosen so that $`(m,\alpha)=I`.
 :::
 
-:::definition "nf.ideal_class_group" (lean := "ClassGroup")
+:::definition "nf.ideal_class_group" (lean := "ClassGroup, NumberField.RingOfIntegers.instFintypeClassGroup, AddCommGroup.exists_isChain_dvd_addEquiv_pi_zmod")
 *Ideal class group of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.ideal_class_group))
 
 The *ideal class group* of a {bpref "nf"}[number field] $`K` with {bpref "nf.ring_of_integers"}[ring of integers] $`O_K` is the group of equivalence classes of ideals, given by the quotient of the multiplicative group of all {bpref "ring.fractional_ideal"}[fractional ideals] of $`O_K` by the subgroup of {bpref "ring.principal_fractional_ideal"}[principal fractional ideals].
@@ -403,7 +403,7 @@ Depends on: {uses "nf"}[] {uses "nf.ring_of_integers"}[] {uses "ring.fractional_
 :::definition "nf.ideal_labels" (lean := "NumberField.lmfdbIdealLabel, NumberField.idealLabel, NumberField.IdealLT, NumberField.idealLabel_injective, NumberField.primeKey, NumberField.padicFactor")
 *Ideal labels.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.ideal_labels))
 
-In the LMFDB ideals in rings of integers of number fields are identified using the labeling system developed by John Cremona, Aurel Page and Andrew Sutherland .
+In the LMFDB ideals in rings of integers of number fields are identified using the labeling system developed by John Cremona, Aurel Page and Andrew Sutherland \[[arXiv:2005.09491](https://arxiv.org/abs/2005.09491)\].
 
 In a number field $`K`, each nonzero ideal $`I` of its ring of integers $`\mathcal{O}_K` is assigned an *ideal label* of the form $`\texttt{N.i}`, where $`N` and $`i` are positive integers, in which $`N:=[\mathcal{O}_K:I]` is the norm of the ideal and $`i` is the index of the ideal in a sorted list of all ideals of norm $`N`.  Once an integral primitive element $`\alpha` for the field $`K` is fixed, the ordering of ideals of the same norm is defined in a deterministic fashion (involving no arbitrary choices).
 
@@ -468,7 +468,7 @@ Tau Ceti Review: [`IsIntegral`](https://taucetiproject.org/review/#/d/IsIntegral
 Depends on: {uses "nf"}[] {uses "ring.integral"}[]
 :::
 
-:::definition "nf.integral_basis" (lean := "NumberField.RingOfIntegers.basis")
+:::definition "nf.integral_basis" (lean := "NumberField.RingOfIntegers.basis, NumberField.integralBasis, NumberField.integralBasis_apply")
 *Integral basis of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.integral_basis))
 
 An *integral basis* of a {bpref "nf"}[number field] $`K` is a $`\mathbb{Z}`-basis for the {bpref "nf.ring_of_integers"}[ring of integers] of $`K`.  This is also a $`\mathbb{Q}`-basis for $`K`.
@@ -604,7 +604,7 @@ Let $`K` be a number field with Galois closure $`K^{gal}` and $`U` be the group 
 Tau Ceti Review: [`TauCeti.NumberField.Units.unitLatticeSubrep`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.Units.unitLatticeSubrep), [`TauCeti.NumberField.Units.logSpaceRep`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.Units.logSpaceRep), [`NumberField.Units.unitLattice`](https://taucetiproject.org/review/#/d/NumberField.Units.unitLattice), [`NumberField.Units.logEmbedding`](https://taucetiproject.org/review/#/d/NumberField.Units.logEmbedding), [`NumberField.Units.dirichletUnitTheorem.logEmbedding_ker`](https://taucetiproject.org/review/#/d/NumberField.Units.dirichletUnitTheorem.logEmbedding_ker).
 :::
 
-:::definition "nf.narrow_class_group" (lean := "NumberField.IsTotallyPositive, NumberField.NarrowClassGroup, NumberField.NarrowClassGroup.toClassGroup, NumberField.narrowPrincipalSubgroup")
+:::definition "nf.narrow_class_group" (lean := "NumberField.IsTotallyPositive, NumberField.NarrowClassGroup, NumberField.NarrowClassGroup.toClassGroup, NumberField.narrowPrincipalSubgroup, NumberField.NarrowClassGroup.instFinite")
 *Narrow class group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.narrow_class_group))
 
 The *narrow class group* (also called the *strict class group*) of a {bpref "nf"}[number field] $`K` is the group of equivalence classes of ideals, given by the quotient of the multiplicative group of all fractional ideals of $`K` by the subgroup of principal fractional ideals which have a {bpref "nf.totally_positive"}[totally positive] generator.  It is a
@@ -615,7 +615,7 @@ Tau Ceti Review: [`NumberField.IsTotallyPositive`](https://taucetiproject.org/re
 Depends on: {uses "nf"}[] {uses "nf.totally_positive"}[]
 :::
 
-:::definition "nf.narrow_class_number" (lean := "NumberField.NarrowClassGroup")
+:::definition "nf.narrow_class_number" (lean := "NumberField.NarrowClassGroup, NumberField.NarrowClassGroup.exists_card_eq_card_classGroup_mul_two_pow, NumberField.NarrowClassGroup.toClassGroupEquiv")
 *Narrow class number.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.narrow_class_number))
 
 The *narrow class number* (also called the *strict class number*) of an {bpref "nf"}[algebraic number field] is the order of its {bpref "nf.narrow_class_group"}[narrow class group].
@@ -649,7 +649,7 @@ In the general syntax, each $`\texttt{si}` may be built using the functions $`\t
 Tau Ceti Review: [`IsCyclotomicExtension`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension), [`NumberField.maximalRealSubfield`](https://taucetiproject.org/review/#/d/NumberField.maximalRealSubfield), [`TauCeti.IsCyclotomicExtension.Rat.toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one`](https://taucetiproject.org/review/#/d/TauCeti.IsCyclotomicExtension.Rat.toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one).
 :::
 
-:::definition "nf.order" (lean := "TauCeti.GlobalNumberFields.NumberFieldOrder, TauCeti.GlobalNumberFields.maximalNumberFieldOrder")
+:::definition "nf.order" (lean := "TauCeti.GlobalNumberFields.NumberFieldOrder, TauCeti.GlobalNumberFields.maximalNumberFieldOrder, TauCeti.GlobalNumberFields.NumberFieldOrder.le_ringOfIntegers")
 *Order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.order))
 
 An *order* in a {bpref "nf"}[number field] $`K` is a subring of $`K` which is also a lattice in $`K`. Every order in $`K` is contained in the ring of integers of $`K`, which is itself an order in $`K`; for this reason, the ring of integers is sometimes called the _maximal order_.

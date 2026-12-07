@@ -198,7 +198,7 @@ which are not $`A`-points.   They are represented by \*solid blue disks\*.
 Using the drawn points, we may put conditions on the generic polynomial.  Namely, we may require $`f_{\sigma} = 0` for $`Z`-points and negligible $`C`-points, $`f_{\sigma} \ne 0` for $`A`-points, and $`f_0 = 1` if the $`D`-point is negligible.  To make the structure more evident, we replace $`f_{\sigma}` in the generic polynomial by $`d_{\sigma}`, $`a_{\sigma}`, $`b_{\sigma}`, or $`c_{\sigma}` according to whether $`P_{\sigma}` is a $`D`-point, $`A`-point, $`B`-point, or $`C`-point.  Let $`K_f` be the unique
 {bpref "lf.ramification_index"}[unramified] extension of $`K` of degree
 $`f`.  As a consequence of Monge's reduction algorithm
-, every extension in the family $`I/K` is represented by a specialization of the generic polynomial, with values for coefficients drawn from a fixed choice of lifts from the residue field $`\mathbb{F}_{q^f}` of $`K_f`.
+\[[10.1142/S1793042114500511](https://doi.org/10.1142/S1793042114500511)\], every extension in the family $`I/K` is represented by a specialization of the generic polynomial, with values for coefficients drawn from a fixed choice of lifts from the residue field $`\mathbb{F}_{q^f}` of $`K_f`.
 Additional constraints can be put on the choices of $`c_{\sigma}` and $`d_0`, since
 only one representative modulo a subgroup of $`\F_{q^f}` or $`\F_{q^f}^{\times}` is needed.  The {bpref "lf.family_ambiguity"}[ambiguity] of the family measures how far from bijective this association between specialization and field extensions is.
 
@@ -432,7 +432,7 @@ The *family* $`I/K` of extensions
 associated to this data is the set of all $`K`-isomorphism
 classes of extensions $`L/K` of {bpref "lf.residue_field_degree"}[residue field degree] $`f` and {bpref "lf.ramification_index"}[ramification index] $`e=\epsilon p^w`
 whose {bpref "lf.slopes"}[Swan slopes] are $`s_1,\dots,s_w`
-(see Monge ).
+(see Monge \[[MR:3256847](https://www.ams.org/mathscinet-getitem?mr=3256847), [arXiv:1109.4617](https://arxiv.org/abs/1109.4617), [10.1142/S1793042114500511](https://doi.org/10.1142/S1793042114500511)\]).
 If $`K=\Q_p` we say that $`I/\Q_p` is an *absolute family*; otherwise say
 $`I/K` is a *relative family*.
 
@@ -572,7 +572,7 @@ Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.family_polynomial"}[] 
 
 Let $`K^{gal}` be the Galois closure of a {bpref "lf.padic_field"}[$`p`-adic field] $`K`. The first Galois invariant of $`K` is the {bpref "nf.galois_group"}[Galois group] $`G=\Gal(K^{gal}/\mathbb{Q}_p)`.  Most of the remaining invariants relate to the filtration on $`G` by higher ramification groups.
 
-Let $`G^i` be the $`i`th higher ramification group in upper numbering from Serre's <i>Local Fields</i> .  They form a descending filtration of normal subgroups where $`i` is a continuous parameter, $`i\geq -1`.  Let $`G^{(j)} = G^{j-1}`, and $`G^{(j+)} = \cap_{\epsilon>0} G^{(j+\epsilon)}`.  Then
+Let $`G^i` be the $`i`th higher ramification group in upper numbering from Serre's <i>Local Fields</i> \[[10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9)\].  They form a descending filtration of normal subgroups where $`i` is a continuous parameter, $`i\geq -1`.  Let $`G^{(j)} = G^{j-1}`, and $`G^{(j+)} = \cap_{\epsilon>0} G^{(j+\epsilon)}`.  Then
 
 - $`G^{(0)}=G`.
 
@@ -763,7 +763,7 @@ $$`i_j^{\pi_L}=\min\{nv_{K'}(c_h)+h-n:
 0\le h\le n-1,\;\overline{v}_p(h)\le j\},`
 
 or let $`i_j^{\pi_L}=\infty` if the set above is empty.
-Heiermann  defines the $`j`th *index of inseparability* of $`L/K` to be
+Heiermann \[[10.1006/JNTH.1996.0092](https://doi.org/10.1006/JNTH.1996.0092)\] defines the $`j`th *index of inseparability* of $`L/K` to be
 
 $$`i_j=\min\{i_{j'}^{\pi_L}+(j'-j)e_L:j\le j'\le\nu\},`
 
@@ -846,7 +846,7 @@ filtered $`\mathbb{Z}_p`-module.  If $`K` does not contain
 a primitive $`p`th root of unity then the jump set of $`K`
 is not defined.
 
-More precisely, if $`\zeta_p \in K` then Miki  showed that we can write
+More precisely, if $`\zeta_p \in K` then Miki \[[10.1515/crll.1981.328.99](https://doi.org/10.1515/crll.1981.328.99)\] showed that we can write
 
 $$`\zeta_p=\alpha_0^{p^r}\alpha_1^{p^{r-1}}\dots
 \alpha_{r-1}^p\alpha_r`
@@ -864,7 +864,7 @@ $`p`th power,
 
 - $`\alpha_i=1`.
 
-Pagano  defines the (extended) jump set associated to $`K`
+Pagano \[[10.1016/j.jalgebra.2021.10.038](https://doi.org/10.1016/j.jalgebra.2021.10.038)\] defines the (extended) jump set associated to $`K`
 by setting $`u_i=v_K(\alpha_i-1)` for all $`0\le i\le r`
 such that $`\alpha_i\ne1`; these values are independent
 of the choice of $`\alpha_0,\dots,\alpha_r`.  Undefined
@@ -894,7 +894,7 @@ Depends on: {uses "nf.absolute_value"}[] {uses "ring.characteristic"}[] {uses "r
 
 Let $`G` be a finite group and $`w` a {bpref "group.weight_function"}[weight function] on $`G`.
 
-Let $`p` be a prime with $`p \nmid \#G` and $`\Gamma_{\Q_p}` the {bpref "group.galois.absolute"}[absolute Galois group] of $`\Q_p`. Let $`\varphi_p: \Gamma_{\Q_p} \to G` be a continuous homomorphism and $`K_{\varphi_p} = \overline{\Q}_p^{\ker \varphi_p}` the associated finite extension of $`\Q_p`. As $`p \nmid \#G` the extension $`\Q_p \subset K_{\varphi_p}` is {bpref "lf.ramification_index"}[tamely ramified], thus its {bpref "lf.inertia_group"}[inertia group] is cyclic  [tag 09EE](https://stacks.math.columbia.edu/tag/09EE). Let $`\tau_p \in \Gal(K_{\varphi_p}/\Q_p)` be a choice of generator of the inertia group.
+Let $`p` be a prime with $`p \nmid \#G` and $`\Gamma_{\Q_p}` the {bpref "group.galois.absolute"}[absolute Galois group] of $`\Q_p`. Let $`\varphi_p: \Gamma_{\Q_p} \to G` be a continuous homomorphism and $`K_{\varphi_p} = \overline{\Q}_p^{\ker \varphi_p}` the associated finite extension of $`\Q_p`. As $`p \nmid \#G` the extension $`\Q_p \subset K_{\varphi_p}` is {bpref "lf.ramification_index"}[tamely ramified], thus its {bpref "lf.inertia_group"}[inertia group] is cyclic  \[[tag 09EE](https://stacks.math.columbia.edu/tag/09EE)\]. Let $`\tau_p \in \Gal(K_{\varphi_p}/\Q_p)` be a choice of generator of the inertia group.
 
 We define the *local height* of $`\varphi_p` with respect to $`w` to be
 
@@ -1143,9 +1143,9 @@ with {bpref "lf.ramification_index"}[ramification index] $`e = \epsilon p^w`.
 The *rams* $`r_1 \le \dots \le r_w` of $`L/K` are the same as the positive lower
 ramification jumps of $`L/K`.  In the case where $`L/K` is a Galois extension the
 lower jumps are defined in Chapter IV of Serre's <i>Local Fields</i>
-.
+\[[10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9), [MR:0554237](https://www.ams.org/mathscinet-getitem?mr=0554237)\].
 For the general case where $`L/K` is separable but not necessarily
-Galois see the appendix to Deligne .  When $`L/K` is Galois a
+Galois see the appendix to Deligne \[[MR:0771673](https://www.ams.org/mathscinet-getitem?mr=0771673)\].  When $`L/K` is Galois a
 ram is any number of the form $`v_L(\sigma(\pi_L)-\pi_L)-1` for some
 $`\sigma\not=1_L` in the {bpref "lf.wild_inertia_group"}[wild inertia group] of
 $`\Gal(L/K)`.  Thus the rams of a Galois extension are positive integers, but in general a ram may have denominator dividing $`p^k-1` where $`k` is the multiplicity of the ram.
@@ -1197,7 +1197,7 @@ If $`S` has positive slope then it follows from this construction that
 $`x^kA(x^m)` is an additive polynomial.
 
 Residual polynomials (originally called associated polynomials) were
-introduced by Ore in 1928 .  The *residual polynomials* of $`\varphi` are the residual polynomials associated to the segments $`S_1, \dots, S_{\ell}` of the {bpref "lf.ramification_polygon"}[ramification polygon] of $`\varphi`.  Although the list of residual polynomials associated to $`\varphi` is not an invariant of $`L/K`, the definition can be modified to define an invariant.
+introduced by Ore in 1928 \[[10.1007/BF01459087](https://doi.org/10.1007/BF01459087)\].  The *residual polynomials* of $`\varphi` are the residual polynomials associated to the segments $`S_1, \dots, S_{\ell}` of the {bpref "lf.ramification_polygon"}[ramification polygon] of $`\varphi`.  Although the list of residual polynomials associated to $`\varphi` is not an invariant of $`L/K`, the definition can be modified to define an invariant.
 
 For $`1\le i\le \ell`, let $`h_i/m_i` be the slope of $`S_i` and $`A_i(x)`
 its residual polynomial.  Set
@@ -1286,7 +1286,7 @@ play a central role in Galois embedding problems.
 Finally, we note that for a global number field $`K`, the global root number $`\epsilon(K) = \prod \epsilon(K_p)` is always $`1`.
 :::
 
-:::definition "lf.roots_of_unity" (lean := "CommGroup.torsion, Nat.card, TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one, TauCeti.inertiaDegree")
+:::definition "lf.roots_of_unity" (lean := "CommGroup.torsion, Nat.card, TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one, TauCeti.inertiaDegree, TauCeti.natCard_torsion_units, TauCeti.torsionUnitsEquivProd")
 *Roots of unity.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.roots_of_unity))
 
 This is the order of the group of roots of unity of $`K`, written in
@@ -1306,7 +1306,7 @@ Let $`G` be the {bpref "nf.galois_group"}[Galois group] of the
 {bpref "nf.galois_closure"}[Galois closure]
 $`L^{gal}/K` of $`L/K`.  Then $`G` has a filtration by {bpref "lf.galois_invariants"}[higher ramification groups], which in turn are connected to the discriminants of subfields of $`L^{gal}`.  The \*slope content\* encodes information about this filtration giving the location and sizes of the jumps.
 
-Let $`G^i` be the $`i`th higher ramification group in upper numbering from Serre's <i>Local Fields</i> , Chapter IV.  They form a descending filtration of normal subgroups where $`i` is a continuous parameter, $`i\geq -1`.  Let $`G^{(j)} = G^{j-1}`, and $`G^{(j+)} = \cup_{\epsilon>0} G^{(j+\epsilon)}`.  Then
+Let $`G^i` be the $`i`th higher ramification group in upper numbering from Serre's <i>Local Fields</i> \[[10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9)\], Chapter IV.  They form a descending filtration of normal subgroups where $`i` is a continuous parameter, $`i\geq -1`.  Let $`G^{(j)} = G^{j-1}`, and $`G^{(j+)} = \cup_{\epsilon>0} G^{(j+\epsilon)}`.  Then
 
 - $`G^{(0)}=G`.
 
@@ -1349,9 +1349,9 @@ $`L/K`.
 The Swan slopes are the same as the positive upper ramification jumps of
 $`L/K`.  In the case where $`L/K` is a Galois extension these are defined for
 instance in Chapter IV of Serre's <i>Local Fields</i>
-.  For the general case where
+\[[10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9), [MR:0554237](https://www.ams.org/mathscinet-getitem?mr=0554237)\].  For the general case where
 $`L/K` is separable but not necessarily Galois see the appendix to Deligne
-.
+\[[MR:0771673](https://www.ams.org/mathscinet-getitem?mr=0771673)\].
 
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.padic_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.tame_degree"}[]
 :::
@@ -1376,9 +1376,9 @@ Let $`L/K` be an extension of {bpref "lf.padic_field"}[$`p`-adic fields].
 The *Swan slopes* of $`L/K` are the same as the nonnegative upper ramification
 breaks of $`L/K`.  In the case where $`L/K` is a Galois extension the upper breaks
 are defined in Chapter IV of Serre's <i>Local Fields</i>
-.
+\[[10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9), [MR:0554237](https://www.ams.org/mathscinet-getitem?mr=0554237)\].
 For the general case where $`L/K` is separable but not necessarily
-Galois see the appendix to Deligne .  The Swan
+Galois see the appendix to Deligne \[[MR:0771673](https://www.ams.org/mathscinet-getitem?mr=0771673)\].  The Swan
 slopes can be obtained by subtracting 1 from each of the positive {bpref "lf.galois_invariants"}[Artin
 slopes] of $`L/K`.
 

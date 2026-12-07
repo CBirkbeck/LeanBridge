@@ -33,8 +33,8 @@ Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] 
 :::definition "dq.ecnf.reliability"
 *Reliability of elliptic curve data over number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/dq.ecnf.reliability))
 
-The reliability of the completeness claims for the {bpref "ec"}[elliptic curves] over each {bpref "nf"}[number field] represented in the database depends on the field and the current status of modularity of elliptic curves over the field in question.  Over all {bpref "nf.totally_real"}[totally real] fields of {bpref "nf.degree"}[degree] $`2` and $`3`, and most of degree $`4`,  it is known that all elliptic curves are modular (see
- for degree $`2`,  for degree $`3` and Box (in preparation) for degree $`4`) and hence the database contains all curves of {bpref "ec.invariants"}[conductor norm] up to the bound for that field.  Over other fields we can only say that the database contains all \*modular\* elliptic curves within this range.  Over totally real fields of degrees $`4`, $`5` and $`6` all the curves in the database have been proved to be modular, using the criteria of , and over imaginary quadratic fields of class number $`1`, all the curves in the database have also been proved to be modular using the $`2`-adic Faltings-Serre method or its $`3`-adic analogue.
+The reliability of the completeness claims for the {bpref "ec"}[elliptic curves] over each {bpref "nf"}[number field] represented in the database depends on the field and the current status of modularity of elliptic curves over the field in question.  Over all {bpref "nf.totally_real"}[totally real] fields of {bpref "nf.degree"}[degree] $`2` and $`3`, and most of degree $`4`,  it is known that all elliptic curves are modular (see \[[10.1007/s00222-014-0550-z](https://doi.org/10.1007/s00222-014-0550-z)\]
+ for degree $`2`, \[[arXiv:1901.03436](https://arxiv.org/abs/1901.03436)\] for degree $`3` and Box (in preparation) for degree $`4`) and hence the database contains all curves of {bpref "ec.invariants"}[conductor norm] up to the bound for that field.  Over other fields we can only say that the database contains all \*modular\* elliptic curves within this range.  Over totally real fields of degrees $`4`, $`5` and $`6` all the curves in the database have been proved to be modular, using the criteria of \[[10.1007/s00222-014-0550-z](https://doi.org/10.1007/s00222-014-0550-z)\], and over imaginary quadratic fields of class number $`1`, all the curves in the database have also been proved to be modular using the $`2`-adic Faltings-Serre method or its $`3`-adic analogue.
 
 All the data for each individual elliptic curve has been computed rigorously with no unproved conjectures or assumptions being used, except for some of the {bpref "ec.bsdconjecture"}[BSD invariants]:
 
@@ -85,7 +85,7 @@ Complete {bpref "ec.isogeny"}[isogeny classes] were computed using implementatio
 Where these exist in the database they were computed by John Cremona using Magma's MordellWeilShaInformation function, implemented by Steve Donnelly
 
 *Galois representations*
-The images of mod-$`\ell` Galois representations were computed by Andrew Sutherland using the methods described in  (including a generalization to handle curves with {bpref "ec.complex_multiplication"}[complex multiplication]).
+The images of mod-$`\ell` Galois representations were computed by Andrew Sutherland using the methods described in \[[10.1017/fms.2015.33](https://doi.org/10.1017/fms.2015.33), [arXiv:1504.0761](https://arxiv.org/abs/1504.0761)\] (including a generalization to handle curves with {bpref "ec.complex_multiplication"}[complex multiplication]).
 
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
 The property of being the base change of an elliptic curve over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath.
@@ -540,7 +540,7 @@ If $`E` does not have {bpref "ec.complex_multiplication"}[potential complex mult
 
 If $`E` has potential complex multiplication by an imaginary quadratic order $`\mathcal O`, then $`H` is an open subgroup of a {bpref "gl2.cartan"}[Cartan subgroup] of $`\GL_2(\Z_{\ell})` or its normalizer, depending on whether $`K` contains $`\mathcal O` or not.  The particular Cartan subgroup depends on $`\mathcal O` and $`\ell`, but in every case $`H` is determined by its projection to $`\GL_2(\Z/\ell^n\Z)`, where $`n` is $`4,3,1,1,\ldots` for $`\ell=2,3,5,7,\ldots`.
 
-The subgroup $`H` can be identified (up to conjugacy) by giving the {bpref "gl2.label"}[label] of its projection to $`\GL_2(\Z/\ell^n\Z)` as defined by by Rouse, Sutherland, and Zureick-Brown in .
+The subgroup $`H` can be identified (up to conjugacy) by giving the {bpref "gl2.label"}[label] of its projection to $`\GL_2(\Z/\ell^n\Z)` as defined by by Rouse, Sutherland, and Zureick-Brown in \[[arXiv:2106.11141](https://arxiv.org/abs/2106.11141)\].
 
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "gl2.cartan"}[] {uses "gl2.label"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "nf"}[]
 :::
@@ -554,7 +554,7 @@ Subgroups $`G` of $`\GL(2,\F_{\ell})` that can arise as the image of the mod-$`\
 
 $$`\bar\rho_{E,\ell}\colon {\Gal}(\overline{K}/K)\to \GL(2,\F_{\ell})`
 
-attached to $`E` that do not contain $`\SL(2,\F_{\ell})` are identified using the labels introduced by Sutherland in .  For groups with surjective determinant map (necessarily the case when $`K=\Q`), these labels have the form
+attached to $`E` that do not contain $`\SL(2,\F_{\ell})` are identified using the labels introduced by Sutherland in \[[arXiv:1504.07618](https://arxiv.org/abs/1504.07618), [MR:3482279](https://www.ams.org/mathscinet-getitem?mr=3482279)\].  For groups with surjective determinant map (necessarily the case when $`K=\Q`), these labels have the form
 
 $$`\texttt{LS.a.b.c},`
 
@@ -647,13 +647,13 @@ as follows. Let $`P, Q \in E(k)_{\text{tors}}`. Take $`n \in \Z` such that $`nP 
 
 $$`\langle P, Q \rangle = \prod_j N_{k(Q_j)/k}(f(Q_j))^{e_j} \otimes \frac 1n.`
 
-In , Yamazaki et al. show that this definition is independent of $`n` and $`f`, and the pairing is symmetric and biadditive.
+In \[[arXiv:2512.00787](https://arxiv.org/abs/2512.00787)\], Yamazaki et al. show that this definition is independent of $`n` and $`f`, and the pairing is symmetric and biadditive.
 
 The *intrinsic subgroup* of $`E` is the set
 
 $$`E(k)_{\text{tors}}^\text{is} = \{P \in E(k)_{\text{tors}} : \langle P, Q \rangle = 0 \text{ for all } Q \in E(k)_{\text{tors}}\}.`
 
-For curves $`E/\Q`, the intrinsic subgroup is cyclic with order at most $`5`, by the results of .
+For curves $`E/\Q`, the intrinsic subgroup is cyclic with order at most $`5`, by the results of \[[arXiv:2512.00787](https://arxiv.org/abs/2512.00787)\].
 :::
 
 :::definition "ec.invariants"
@@ -699,7 +699,7 @@ Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "
 :::definition "ec.isogeny_class"
 *Isogeny class of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny_class))
 
-The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` defined over $`K` is the set of all isomorphism classes of elliptic curves defined over $`K` that are {bpref "ec.isogeny"}[isogenous] to $`E` over $`K`.  Over a number field $`K` this is always a finite set; over $`\Q`, it has at most 8 elements by a theorem of Kenku .
+The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` defined over $`K` is the set of all isomorphism classes of elliptic curves defined over $`K` that are {bpref "ec.isogeny"}[isogenous] to $`E` over $`K`.  Over a number field $`K` this is always a finite set; over $`\Q`, it has at most 8 elements by a theorem of Kenku \[[MR:0675184](https://www.ams.org/mathscinet-getitem?mr=0675184), [10.1016/0022-314X(82)90025-7](https://doi.org/10.1016/0022-314X%2882%2990025-7)\].
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 :::
@@ -755,7 +755,7 @@ The Iwasawa invariants of elliptic curves are {bpref "ec.lambda_invariant"}[$`\l
 For an elliptic curve $`E` and a prime $`p` of {bpref "ec.good_ordinary_reduction"}[ordinary] or {bpref "ec.multiplicative_reduction"}[multiplicative reduction],
 the $`\lambda`- and $`\mu`-invariants are non-negative integers $`\lambda_p(E)` and $`\mu_p(E)` which arise as the Iwasawa invariants of the $`p`-adic L-function $`L_p(E)`.
 
-If $`E` has {bpref "ec.good_supersingular_reduction"}[supersingular reduction] at $`p`, then there are two associated $`p`-adic L-functions: $`L_{p,\alpha}(E)` and $`L_{p,\beta}(E)` associated to the pair of roots $`\alpha` and $`\beta` of the Hecke polynomial $`x^2-a_p(E)x+p`.  However, in this case, these functions are not Iwasawa functions.  Instead, we consider the pair of Iwasawa functions $`L_p^+(E)` and $`L_p^-(E)` as defined in Robert Pollack, _On the p-adic L-function of a modular form at a supersingular prime_, Duke Mathematical Journal, 118 (2003) no. 3, 523-558 (when $`a_p(E)=0`) and Florian Sprung, _Iwasawa theory for elliptic curves at supersingular primes: a pair of main conjectures_. J. Number Theory 132 (2012), no. 7, 1483–1506 (when $`a_p(E)` is non-zero). We then get two $`\lambda`-invariants: $`\lambda^+_p(E)` and $`\lambda^-_p(E)`, and two $`\mu`-invariants: $`\mu^+_p(E)` and $`\mu^-_p(E)`.  These invariants are computed as in section 6 of Bernadette Perrin-Riou, _Arithmétique des courbes elliptiques à réduction supersingulière en p_, Experimental Mathematics 12 (2003), no. 2, 155–186 .
+If $`E` has {bpref "ec.good_supersingular_reduction"}[supersingular reduction] at $`p`, then there are two associated $`p`-adic L-functions: $`L_{p,\alpha}(E)` and $`L_{p,\beta}(E)` associated to the pair of roots $`\alpha` and $`\beta` of the Hecke polynomial $`x^2-a_p(E)x+p`.  However, in this case, these functions are not Iwasawa functions.  Instead, we consider the pair of Iwasawa functions $`L_p^+(E)` and $`L_p^-(E)` as defined in Robert Pollack, _On the p-adic L-function of a modular form at a supersingular prime_, Duke Mathematical Journal, 118 (2003) no. 3, 523-558 \[[MR:1983040](https://www.ams.org/mathscinet-getitem?mr=1983040)\](when $`a_p(E)=0`) and Florian Sprung, _Iwasawa theory for elliptic curves at supersingular primes: a pair of main conjectures_. J. Number Theory 132 (2012), no. 7, 1483–1506 \[[MR:2903167](https://www.ams.org/mathscinet-getitem?mr=2903167)\](when $`a_p(E)` is non-zero). We then get two $`\lambda`-invariants: $`\lambda^+_p(E)` and $`\lambda^-_p(E)`, and two $`\mu`-invariants: $`\mu^+_p(E)` and $`\mu^-_p(E)`.  These invariants are computed as in section 6 of Bernadette Perrin-Riou, _Arithmétique des courbes elliptiques à réduction supersingulière en p_, Experimental Mathematics 12 (2003), no. 2, 155–186 \[[MR:2016704](https://www.ams.org/mathscinet-getitem?mr=2016704)\].
 
 We note that if $`E` has rank 0, then its Iwasawa invariants at a prime $`p>5` are zero unless at least one of the following hold:
 
@@ -768,7 +768,7 @@ Conditions (1) and (2) hold for only finitely many $`p`.  Condition (3) will hol
 Depends on: {uses "ec.good_ordinary_reduction"}[] {uses "ec.good_supersingular_reduction"}[] {uses "ec.lambda_invariant"}[] {uses "ec.mu_invariant"}[] {uses "ec.multiplicative_reduction"}[]
 :::
 
-:::definition "ec.j_invariant" (lean := "WeierstrassCurve.j")
+:::definition "ec.j_invariant" (lean := "WeierstrassCurve.j, WeierstrassCurve.variableChange_j, WeierstrassCurve.map_j")
 *j-invariant of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.j_invariant))
 
 The *$`j`-invariant* of an {bpref "ec"}[elliptic curve] $`E` defined over a field $`K` is an invariant of the {bpref "ec.isomorphism"}[isomorphism class]  of $`E` over  $`\overline{K}`.
@@ -1006,7 +1006,7 @@ An {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $
 Depends on: {uses "ec"}[] {uses "nf"}[]
 :::
 
-:::definition "ec.obstruction_class" (lean := "WeierstrassCurve.globalMinimalityClass, WeierstrassCurve.weierstrassDefectClass")
+:::definition "ec.obstruction_class" (lean := "WeierstrassCurve.globalMinimalityClass, WeierstrassCurve.weierstrassDefectClass, WeierstrassCurve.globalMinimalityClass_eq_one_iff")
 *Obstruction class of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.obstruction_class))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] defined over a {bpref "nf"}[number field] $`K`.  The *obstruction class* of $`E` is an {bpref "nf.ideal_class_group"}[ideal class] of $`K` which is trivial if and only if $`E` has a {bpref "ec.global_minimal_model"}[global minimal model].
@@ -1016,7 +1016,7 @@ Tau Ceti Review: [`WeierstrassCurve.globalMinimalityClass`](https://taucetiproje
 Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "nf"}[] {uses "nf.ideal_class_group"}[]
 :::
 
-:::definition "ec.padic_tate_module" (lean := "TauCeti.TateModule, WeierstrassCurve.tateModuleGaloisRepresentation")
+:::definition "ec.padic_tate_module" (lean := "TauCeti.TateModule, WeierstrassCurve.tateModuleGaloisRepresentation, WeierstrassCurve.free_tateModule, WeierstrassCurve.finrank_tateModule")
 *Tate module of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.padic_tate_module))
 
 Let $`p \in \mathbb{Z}_{\geq 0}` be a prime and $`E` an elliptic curve defined over a field $`K`. The *$`p`-adic Tate module* of $`E` is the inverse limit
@@ -1197,7 +1197,7 @@ There is a similar conjecture for {bpref "ag.abelian_variety"}[abelian varieties
 Depends on: {uses "ag.abelian_variety"}[] {uses "ec"}[] {uses "ec.analytic_sha_order"}[] {uses "ec.mordell_weil_theorem"}[] {uses "ec.q.real_period"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.tamagawa_number"}[] {uses "ec.torsion_order"}[] {uses "lfunction"}[] {uses "lfunction.central_point"}[]
 :::
 
-:::definition "ec.q.canonical_height" (lean := "WeierstrassCurve.Affine.Point.canonicalHeight, WeierstrassCurve.Affine.canonicalHeightQuadratic, WeierstrassCurve.Affine.neronTatePairing")
+:::definition "ec.q.canonical_height" (lean := "WeierstrassCurve.Affine.Point.canonicalHeight, WeierstrassCurve.Affine.canonicalHeightQuadratic, WeierstrassCurve.Affine.neronTatePairing, WeierstrassCurve.Affine.Point.abs_canonicalHeight_sub_naiveHeight_le, WeierstrassCurve.Affine.Point.canonicalHeight_parallelogram_law, WeierstrassCurve.Affine.Point.canonicalHeight_nsmul, WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder, WeierstrassCurve.Affine.Point.canonicalHeight_eq_limUnder_naiveHeight_nsmul_div_sq")
 *Canonical height.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.canonical_height))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] defined over $`\mathbb{Q}`.
@@ -1247,10 +1247,10 @@ For all primes $`p`, there is an algorithm of Tate that simultaneously creates a
 in an elliptic pencil, Modular functions of one variable, IV
 (Proc. Internat. Summer School, Univ. Antwerp, Antwerp, 1972),
 33-52. <EM>Lecture Notes in Math.</EM>, Vol. <B>476</B>,
-Springer, Berlin, 1975.
+Springer, Berlin, 1975. \[[MR:0393039](https://www.ams.org/mathscinet-getitem?mr=0393039)\]
 
 <LI> J.H. Silverman, <EM>Advanced topics in the arithmetic of elliptic
-curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.
+curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.\[[MR:1312368](https://www.ams.org/mathscinet-getitem?mr=1312368)\]
 
 </UL>
 
@@ -1315,7 +1315,7 @@ Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {
 :::definition "ec.q.faltings_ratio"
 *Faltings ratio.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.faltings_ratio))
 
-In each {bpref "ec.isogeny"}[isogeny class] of {bpref "ec"}[elliptic curves] defined over $`\Q`, there is a unique curve $`E_{\text{min}}` whose {bpref "ec.q.period_lattice"}[Neron lattice] is  a sublattice of the Ne;ron lattices of all the curves in the class (G. Stevens, );  it is the unique curve of minimal {bpref "ec.q.faltings_height"}[Faltings height] among the curves in the isogeny class.
+In each {bpref "ec.isogeny"}[isogeny class] of {bpref "ec"}[elliptic curves] defined over $`\Q`, there is a unique curve $`E_{\text{min}}` whose {bpref "ec.q.period_lattice"}[Neron lattice] is  a sublattice of the Ne;ron lattices of all the curves in the class (G. Stevens, \[[MR:0962103](https://www.ams.org/mathscinet-getitem?mr=0962103)\]);  it is the unique curve of minimal {bpref "ec.q.faltings_height"}[Faltings height] among the curves in the isogeny class.
 
 The *Faltings ratio* of each curve $`E` is the {bpref "group.subgroup.index"}[index] of the Ne;ron lattice of $`E_{\text{min}}` in that of $`E`.
 
@@ -1358,7 +1358,7 @@ Invariants of an {bpref "ec"}[elliptic curve] $`E` over $`\mathbb{Q}` are its
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.q.conductor"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.j_invariant"}[] {uses "st_group.definition"}[]
 :::
 
-:::definition "ec.q.j_invariant" (lean := "WeierstrassCurve.j")
+:::definition "ec.q.j_invariant" (lean := "WeierstrassCurve.j, WeierstrassCurve.variableChange_j, WeierstrassCurve.map_j")
 *j-invariant of a rational elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.j_invariant))
 
 The *$`j`-invariant* of an {bpref "ec"}[elliptic curve] $`E` defined over $`\mathbb{Q}` is an invariant of the isomorphism class of $`E` over  $`\overline{\mathbb{Q}}` .
@@ -1464,7 +1464,7 @@ The minimal quadratic twist depends only on the $`j`-invariant unless $`j=0` or 
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.isogeny_class"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.q.conductor"}[] {uses "ec.twists"}[] {uses "nf.order"}[]
 :::
 
-:::definition "ec.q.minimal_weierstrass_equation" (lean := "WeierstrassCurve.IsGlobalMinimal, WeierstrassCurve.IsReducedMinimal, WeierstrassCurve.reducedMinimalModel")
+:::definition "ec.q.minimal_weierstrass_equation" (lean := "WeierstrassCurve.IsGlobalMinimal, WeierstrassCurve.IsReducedMinimal, WeierstrassCurve.reducedMinimalModel, WeierstrassCurve.existsUnique_reducedMinimal, WeierstrassCurve.isReducedMinimal_reducedMinimalModel, WeierstrassCurve.abs_Δ_reducedMinimalModel_le")
 *Minimal Weierstrass equation over $`\mathbb Q`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.minimal_weierstrass_equation))
 
 Every elliptic curve over $`\mathbb{Q}` has an integral Weierstrass model (or equation) of the form
@@ -1473,7 +1473,7 @@ $$`y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6,`
 where $`a_1,a_2,a_3,a_4,a_6` are integers.
 Each such equation has a {bpref "ec.q.discriminant"}[discriminant] $`\Delta`.  A *minimal Weierstrass equation* is one for which $`|\Delta|` is minimal among all Weierstrass models for the same curve.  For elliptic curves over $`\mathbb{Q}`, minimal models exist, and there is a unique *reduced minimal model* which satisfies the additional constraints $`a_1,a_3\in\{0,1\}`, $`a_2\in\{-1,0,1\}`.
 
-Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.IsReducedMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsReducedMinimal), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
+Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.IsReducedMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsReducedMinimal), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel), [`WeierstrassCurve.existsUnique_reducedMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.existsUnique_reducedMinimal).
 :::
 
 :::definition "ec.q.modular_degree"
@@ -1634,7 +1634,7 @@ The (modified) *Szpiro ratio* of an {bpref "ec"}[elliptic curve] $`E` is defined
 
 $$`\sigma_m(E) = \frac{\log \max(|c_4|^3, |c_6|^2)}{\log N},`
 
-where $`N` is the {bpref "ec.q.conductor"}[conductor] of $`E` and $`c_4` and $`c_6` are defined as for the {bpref "ec.q.j_invariant"}[$`j`-invariant].  The (modified) Szpiro conjecture is that, for any $`\epsilon > 0`, there are only finitely many elliptic curves with Szpiro ratio larger than $`6+\epsilon`.  In , Oesterlé proves that this conjecture is equivalent to the {bpref "ec.q.abc_quality"}[$`abc` conjecture].
+where $`N` is the {bpref "ec.q.conductor"}[conductor] of $`E` and $`c_4` and $`c_6` are defined as for the {bpref "ec.q.j_invariant"}[$`j`-invariant].  The (modified) Szpiro conjecture is that, for any $`\epsilon > 0`, there are only finitely many elliptic curves with Szpiro ratio larger than $`6+\epsilon`.  In \[[MR:992208](https://www.ams.org/mathscinet-getitem?mr=992208)\], Oesterlé proves that this conjecture is equivalent to the {bpref "ec.q.abc_quality"}[$`abc` conjecture].
 
 In Oesterlé's paper cited above, there is another conjecture, that the ratio
 
@@ -1669,7 +1669,7 @@ Let $`E` be an {bpref "ec"}[elliptic curve] defined over $`\Q` and let $`K` be a
 If there is torsion growth in a field $`K` then obviously the torsion also grows in every extension of $`K`.  We say that the torsion growth in $`K` is *primitive* if $`E(K)_{\rm tor}` is strictly larger than $`E(K')_{\rm tor}` for all proper subfields $`K' \subsetneq K`.
 
 For every elliptic curve $`E` there is torsion growth in at least one field of {bpref "nf.degree"}[degree] $`2`, $`3`, or $`4`, and torsion can only grow in fields whose degree is divisible by $`2`, $`3`, $`5` or $`7`:  see Theorem 7.2 of
-.  Additionally, there is no primitive torsion growth in fields of degrees $`22` or $`26`: see  Lemma 2.11 of .  Hence the only degrees less than $`24` in which primitive torsion growth occurs are $`2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,21`.
+\[[10.1090/mcom/3478](https://doi.org/10.1090/mcom/3478)\].  Additionally, there is no primitive torsion growth in fields of degrees $`22` or $`26`: see  Lemma 2.11 of \[[10.1080/10586458.2020.1771638](https://doi.org/10.1080/10586458.2020.1771638)\].  Hence the only degrees less than $`24` in which primitive torsion growth occurs are $`2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,21`.
 
 Depends on: {uses "ec"}[] {uses "ec.torsion_subgroup"}[] {uses "nf"}[] {uses "nf.degree"}[]
 :::
@@ -1944,7 +1944,7 @@ Tau Ceti Review: [`WeierstrassCurve`](https://taucetiproject.org/review/#/d/Weie
 Depends on: {uses "ec"}[]
 :::
 
-:::definition "ec.weierstrass_isomorphism" (lean := "WeierstrassCurve.VariableChange")
+:::definition "ec.weierstrass_isomorphism" (lean := "WeierstrassCurve.VariableChange, WeierstrassCurve.variableChange_a₁, WeierstrassCurve.variableChange_a₂, WeierstrassCurve.variableChange_a₃, WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆, WeierstrassCurve.variableChange_Δ")
 *Isomorphism between Weierstrass models.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.weierstrass_isomorphism))
 
 Two {bpref "ec.weierstrass_coeffs"}[Weierstrass models] $`E`, $`E'` over a field $`K` with Weierstrass coefficients $`[a_1,a_2,a_3,a_4,a_6]` and $`[a'_1,a'_2,a'_3,a'_4,a'_6]` are *isomorphic over $`K`* if there exist $`u\in K^*` and $`r,s,t\in K` such that
@@ -2020,8 +2020,8 @@ Depends on: {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isog
 :::definition "rcs.rigor.ec"
 *Reliability of elliptic curve data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.rigor.ec))
 
-The reliability of the completeness claims for the {bpref "ec"}[elliptic curves] over each {bpref "nf"}[number field] represented in the database depends on the field and the current status of modularity of elliptic curves over the field in question.  Over all {bpref "nf.totally_real"}[totally real] fields of {bpref "nf.degree"}[degree] $`2` and $`3`, and most of degree $`4`,  it is known that all elliptic curves are modular (see
- for degree $`2`,  for degree $`3` and  for degree $`4`) and hence the database contains all curves of {bpref "ec.invariants"}[conductor norm] up to the bound for that field.  Over other fields we can only say that the database contains all \*modular\* elliptic curves within this range.  Over totally real fields of degrees $`4`, $`5` and $`6` all the curves in the database have been proved to be modular, using the criteria of , and over imaginary quadratic fields of {bpref "nf.class_number"}[class number] $`1`, all the curves in the database have also been proved to be modular using the $`2`-adic Faltings-Serre method or its $`3`-adic analogue.
+The reliability of the completeness claims for the {bpref "ec"}[elliptic curves] over each {bpref "nf"}[number field] represented in the database depends on the field and the current status of modularity of elliptic curves over the field in question.  Over all {bpref "nf.totally_real"}[totally real] fields of {bpref "nf.degree"}[degree] $`2` and $`3`, and most of degree $`4`,  it is known that all elliptic curves are modular (see \[[10.1007/s00222-014-0550-z](https://doi.org/10.1007/s00222-014-0550-z)\]
+ for degree $`2`, \[[arXiv:1901.03436](https://arxiv.org/abs/1901.03436)\] for degree $`3` and \[[10.1090/tran/8557](https://doi.org/10.1090/tran/8557), [arXiv:2103.13975](https://arxiv.org/abs/2103.13975)\] for degree $`4`) and hence the database contains all curves of {bpref "ec.invariants"}[conductor norm] up to the bound for that field.  Over other fields we can only say that the database contains all \*modular\* elliptic curves within this range.  Over totally real fields of degrees $`4`, $`5` and $`6` all the curves in the database have been proved to be modular, using the criteria of \[[10.1007/s00222-014-0550-z](https://doi.org/10.1007/s00222-014-0550-z)\], and over imaginary quadratic fields of {bpref "nf.class_number"}[class number] $`1`, all the curves in the database have also been proved to be modular using the $`2`-adic Faltings-Serre method or its $`3`-adic analogue.
 
 All the data for each individual elliptic curve has been computed rigorously with no unproved conjectures or assumptions being used, except for some of the {bpref "ec.bsdconjecture"}[BSD invariants]:
 
@@ -2045,11 +2045,11 @@ All {bpref "ec"}[elliptic curves] defined over $`\mathbb{Q}` are known to be mod
 
 <ul>
 <li>
-For conductors less than 500000, where modular symbol methods were used to determine the curves (see [Cremona97](https://johncremona.github.io/book/fulltext/index.html)), the reliability of the completeness of the data thus relies on the rigour and correct implementation of the modular symbol algorithms used to compute them, together with the correctness of the algorithms used to compute complete {bpref "ec.isogeny"}[isogeny classes] from any one elliptic curve.
+For conductors less than 500000, where modular symbol methods were used to determine the curves (see \[[Cremona97](https://johncremona.github.io/book/fulltext/index.html)\]), the reliability of the completeness of the data thus relies on the rigour and correct implementation of the modular symbol algorithms used to compute them, together with the correctness of the algorithms used to compute complete {bpref "ec.isogeny"}[isogeny classes] from any one elliptic curve.
 <li>
-For smooth conductors, completeness relies on the work of Matschke and Von Kahnel  and Matschke and Best .
+For smooth conductors, completeness relies on the work of Matschke and Von Kahnel \[[arXiv:1605.06079](https://arxiv.org/abs/1605.06079)\] and Matschke and Best \[[arXiv:2007.10535](https://arxiv.org/abs/2007.10535)\].
 <li>
-For prime conductors, completeness relies on the work of Bennett, Gherga and Rechnitzer [BGR2019](https://www.ams.org/journals/mcom/2019-88-317/S0025-5718-2018-03370-1/).
+For prime conductors, completeness relies on the work of Bennett, Gherga and Rechnitzer \[[BGR2019](https://www.ams.org/journals/mcom/2019-88-317/S0025-5718-2018-03370-1/)\].
 </ul>
 *Individual curve data*
 
@@ -2072,7 +2072,7 @@ The heights of generators of infinite {bpref "group.element_order"}[order] are g
 These were computed rigorously, using independent implementations in Magma and SageMath which were compared as a consistency check.
 
 *{bpref "ec.galois_rep"}[Galois representations]*
-The images of the mod-$`\ell` and $`\ell`-adic Galois representations were computed rigorously.  In particular, for the mod-$`\ell` representations a variant of Sutherland's algorithm  was used to rigorously compute the image of the mod-$`\ell` representation for all primes $`\ell<1000`, and for elliptic curves over $`\Q` without {bpref "ec.complex_multiplication"}[complex multiplication] Zywina's algorithm  was used to verify the surjectivity of the mod $`\ell` representation for all primes $`\ell \ge 1000`.
+The images of the mod-$`\ell` and $`\ell`-adic Galois representations were computed rigorously.  In particular, for the mod-$`\ell` representations a variant of Sutherland's algorithm \[[10.1017/fms.2015.33](https://doi.org/10.1017/fms.2015.33), [arXiv:1504.07618](https://arxiv.org/abs/1504.07618)\] was used to rigorously compute the image of the mod-$`\ell` representation for all primes $`\ell<1000`, and for elliptic curves over $`\Q` without {bpref "ec.complex_multiplication"}[complex multiplication] Zywina's algorithm \[[arXiv:1508.07661](https://arxiv.org/abs/1508.07661)\] was used to verify the surjectivity of the mod $`\ell` representation for all primes $`\ell \ge 1000`.
 
 *{bpref "ec.iwasawa_invariants"}[Iwasawa invariants]*
 These were computed rigorously.
@@ -2127,10 +2127,10 @@ Complete {bpref "ec.isogeny"}[isogeny classes] were computed using implementatio
 These were computed by John Cremona using Magma's <tt>MordellWeilShaInformation</tt> and <tt>AnalyticRank</tt> functions, implemented by Steve Donnelly and Mark Watkins;  the special L-values were in some cases computed using the pari library.
 
 *Galois representations*
-The images of mod-$`\ell` Galois representations were computed using Andrew Sutherland's Magma implemention of his methods described in  (including a generalization to handle curves with {bpref "ec.complex_multiplication"}[complex multiplication]).
+The images of mod-$`\ell` Galois representations were computed using Andrew Sutherland's Magma implemention of his methods described in \[[10.1017/fms.2015.33](https://doi.org/10.1017/fms.2015.33), [arXiv:1504.07618](https://arxiv.org/abs/1504.07618)\] (including a generalization to handle curves with {bpref "ec.complex_multiplication"}[complex multiplication]).
 
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
-The property of being the base change of an {bpref "ec"}[elliptic curve] over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath of the algorithm described in .
+The property of being the base change of an {bpref "ec"}[elliptic curve] over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath of the algorithm described in \[[10.1007/s40993-021-00270-0](https://doi.org/10.1007/s40993-021-00270-0), [arXiv:2004.10054](https://arxiv.org/abs/2004.10054)\].
 
 Depends on: {uses "ag.base_field"}[] {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "mf.bianchi.weight"}[] {uses "mf.bianchi.weight2"}[] {uses "mf.hilbert"}[] {uses "nf.abs_discriminant"}[] {uses "nf.class_number"}[] {uses "nf.discriminant"}[] {uses "nf.prime"}[] {uses "nf.totally_real"}[]
 :::

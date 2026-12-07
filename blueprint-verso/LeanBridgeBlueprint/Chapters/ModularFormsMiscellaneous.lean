@@ -256,7 +256,7 @@ These modular forms are related with integral weight modular forms through the {
 Depends on: {uses "character.dirichlet"}[] {uses "cmf.cusp_form"}[] {uses "cmf.level"}[] {uses "cmf.shimura_correspondence"}[] {uses "cmf.weight"}[] {uses "group.fuchsian.cusps"}[] {uses "mf.half_integral_weight.theta"}[]
 :::
 
-:::definition "mf.half_integral_weight.dedekind_eta" (lean := "ModularForm.eta")
+:::definition "mf.half_integral_weight.dedekind_eta" (lean := "ModularForm.eta, ModularForm.discriminant")
 *Dedekind eta function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.half_integral_weight.dedekind_eta))
 
 We define the *Dedekind eta function* $`\eta(z)` by the formula
@@ -269,7 +269,7 @@ It is related to the Discriminant modular form via the formula
 
 $$`\Delta(z)=\eta^{24}(z).`
 
-Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta).
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`ModularForm.discriminant`](https://taucetiproject.org/review/#/d/ModularForm.discriminant).
 :::
 
 :::definition "mf.half_integral_weight.shimura_decomposition"

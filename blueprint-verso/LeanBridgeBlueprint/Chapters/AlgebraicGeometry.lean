@@ -157,7 +157,7 @@ The *size* of a cluster is the number of roots of $`f(x)` that it contains.
 
 The *depth* of a cluster, is the valuation of the radius of a minimal $`p`-adic disk containing all the roots in that particular cluster. The numbers that are depicted in a cluster picture represent the *relative depth*: the difference between the depth of a certain cluster and the smallest other cluster in which that certain cluster is contained. For the top cluster, which contains all the roots of $`f(x)`, the depth is depicted instead of the relative depth (as there is no relative depth in this case).
 
-More information about cluster pictures can be found in _A user's guide to the local arithmetic of hyperelliptic curves_ .
+More information about cluster pictures can be found in _A user's guide to the local arithmetic of hyperelliptic curves_ \[[arXiv:2007.01749](https://arxiv.org/abs/2007.01749)\].
 
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "ec"}[]
 :::
@@ -245,7 +245,7 @@ Tau Ceti Review: [`topologicalKrullDim`](https://taucetiproject.org/review/#/d/t
 Depends on: {uses "ag.irreducible"}[] {uses "ag.variety"}[]
 :::
 
-:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End")
+:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra")
 *Endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.endomorphism_algebra))
 
 The *endomorphism algebra* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` is the $`\Q`-algebra $`\textrm{End}(A)\otimes\Q`, where $`\textrm{End}(A)` is the {bpref "ag.endomorphism_ring"}[endomorphism ring] of $`A`.
@@ -285,7 +285,7 @@ The set $`\pi_0(X_{\overline{k}})` of geometric components is a finite set with 
 Depends on: {uses "group.galois.absolute"}[]
 :::
 
-:::definition "ag.geom_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange")
+:::definition "ag.geom_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra")
 *Geometric endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.geom_endomorphism_algebra))
 
 For an abelian variety $`A` over a field $`F`, the *geometric endomorphism algebra* of $`A` is the $`\Q`-algebra $`\End(A_{\overline{F}}) \otimes \Q`, where $`\End(A_{\overline{F}})` is the {bpref "ag.geom_endomorphism_ring"}[geometric endomorphism ring] of $`A`.
@@ -596,7 +596,7 @@ The Sato-Tate group of a motive over a number field is a compact (but often disc
 
 For an elliptic curve $`E` over a number field $`K`, the Sato-Tate group equals $`\mathrm{SU}(2)` if $`E` does not have complex multiplication. Otherwise, one gets $`\mathrm{SO}(2)` if $`E` has CM defined over $`K`, and the normalizer of $`\mathrm{SO}(2)` in $`\mathrm{SU}(2)` if $`E` has CM not defined over $`K`.
 
-For an abelian surface $`A` over a number field $`K`, there are 52 possible Sato-Tate groups as classified by Fité-Kedlaya-Rotger-Sutherland ; of these, 34 can occur for $`K = \mathbb{Q}`. The typical case $`\mathrm{USp}(4)` occurs when $`\mathrm{End}(A_{\overline{K}}) = \mathbb{Z}`.
+For an abelian surface $`A` over a number field $`K`, there are 52 possible Sato-Tate groups as classified by Fité-Kedlaya-Rotger-Sutherland \[[arXiv:1110.6638](https://arxiv.org/abs/1110.6638), [10.1112/S0010437X12000279](https://doi.org/10.1112/S0010437X12000279), [MR:2982436](https://www.ams.org/mathscinet-getitem?mr=2982436)\]; of these, 34 can occur for $`K = \mathbb{Q}`. The typical case $`\mathrm{USp}(4)` occurs when $`\mathrm{End}(A_{\overline{K}}) = \mathbb{Z}`.
 :::
 
 :::definition "ag.selmer_group"

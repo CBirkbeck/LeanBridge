@@ -69,12 +69,12 @@ Given a group of automorphisms $`G` acting on a curve $`X/\C` of genus $`g`, wit
 Depends on: {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.quotientgenus"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
 
-:::definition "curve.highergenus.aut.full" (lean := "TauCeti.Diff")
+:::definition "curve.highergenus.aut.full" (lean := "TauCeti.Diff, MonoidHom.range, MonoidHom.range_eq_top")
 *Full group of automorphisms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.aut.full))
 
 A group of automorphisms $`G` acting on a curve $`X` is necessarily a subgroup of the {bpref "g2c.aut_grp"}[automorphism group] $`\Aut(X)`, but need not equal $`\Aut(X)`.  When $`G=\Aut(X)` we say that $`G` is the *full group of automorphisms*.
 
-Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff).
+Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff), [`MonoidHom.range`](https://taucetiproject.org/review/#/d/MonoidHom.range), [`MonoidHom.range_eq_top`](https://taucetiproject.org/review/#/d/MonoidHom.range_eq_top).
 
 Depends on: {uses "g2c.aut_grp"}[]
 :::
@@ -218,27 +218,27 @@ Depends on: {uses "ag.curve"}[] {uses "ag.quotient_curve"}[] {uses "ag.riemann_s
 :::definition "dq.curve.highergenus.aut.source"
 *Source of the higher genus curves with automorphisms data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/dq.curve.highergenus.aut.source))
 
-A paper with a detailed description of the data may be found at [ www.math.grinnell.edu/~paulhusj/Paulhus-lmfdb.pdf](http://www.math.grinnell.edu/~paulhusj/Paulhus-lmfdb.pdf).
+A paper with a detailed description of the data may be found at \[[www.math.grinnell.edu/~paulhusj/Paulhus-lmfdb.pdf](http://www.math.grinnell.edu/~paulhusj/Paulhus-lmfdb.pdf)\].
 
 *Original Data of Thomas Breuer*
 
-The basis for this data is the work of Thomas Breuer  to classify all group actions on {bpref "ag.riemann_surface"}[Riemann surfaces].  Breuer wrote code to implement his algorithm, and ran that code in GAP up to genus 48.  Using his data, and a slightly modified version of his code in Magma, given a group and a {bpref "curve.highergenus.aut.signature"}[signature], we compute {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for each list of conjugacy classes in the group  which correspond to the data in the signature.
+The basis for this data is the work of Thomas Breuer \[[MR:1796706](https://www.ams.org/mathscinet-getitem?mr=1796706)\] to classify all group actions on {bpref "ag.riemann_surface"}[Riemann surfaces].  Breuer wrote code to implement his algorithm, and ran that code in GAP up to genus 48.  Using his data, and a slightly modified version of his code in Magma, given a group and a {bpref "curve.highergenus.aut.signature"}[signature], we compute {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for each list of conjugacy classes in the group  which correspond to the data in the signature.
 
 *Full Automorphism Groups*
 
-An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries , then determines whether the action (given as a generating vector) is the full action for that family in the moduli space. If not, the larger group which is the full automorphism group for a generic curve in the family is also computed.  The code may be found at [github.com/jenpaulhus/group-actions-RS](http://github.com/jenpaulhus/group-actions-RS).
+An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries \[[MR:1097170](https://www.ams.org/mathscinet-getitem?mr=1097170)\], then determines whether the action (given as a generating vector) is the full action for that family in the moduli space. If not, the larger group which is the full automorphism group for a generic curve in the family is also computed.  The code may be found at \[[github.com/jenpaulhus/group-actions-RS](http://github.com/jenpaulhus/group-actions-RS)\].
 
 *Additional Data*
 
-*{bpref "ag.jacobian"}[Jacobian variety] decomposition* These decompositions, using the group action, are based on work described in , and code found at [github.com/jenpaulhus/decompose-jacobians](http://github.com/jenpaulhus/decompose-jacobians). The factors are notated with either an $`E` for an elliptic curve, or an $`A_d` for an abelian variety of dimension $`d`.
+*{bpref "ag.jacobian"}[Jacobian variety] decomposition* These decompositions, using the group action, are based on work described in \[[MR:2403651](https://www.ams.org/mathscinet-getitem?mr=2403651)\], and code found at \[[github.com/jenpaulhus/decompose-jacobians](http://github.com/jenpaulhus/decompose-jacobians)\]. The factors are notated with either an $`E` for an elliptic curve, or an $`A_d` for an abelian variety of dimension $`d`.
 
 *Corresponding Character(s)* This entry is a list of positive integers (one for each factor in the {bpref "ag.jacobian"}[Jacobian variety] decomposition) enumerating  irreducible $`\mathbb{C}`-characters from the character table of the group (as listed in Magma).   Each factor in the Jacobian variety decomposition corresponds to a particular irreducible $`\mathbb{Q}`-character of the group, so these numbers each represent an irreducible $`\mathbb{C}`-character whose Galois orbit is the corresponding $`\mathbb{Q}`-character for that factor. A word of caution: the numbers in Magma may vary depending on how the group is represented.  The numbers in this entry are for the permutation group generated by the listed {bpref "curve.highergenus.aut.generatingvector"}[generating vectors].
 
-*Dimension of the corresponding  {bpref "ag.shimura_variety"}[Shimura variety]* For their paper ,  Paola Frediani, Alessandro Ghigi, and Matteo Penegini wrote code which computes this dimension.  That code may be found at [www.dima.unige.it/~penegini/publications/PossGruppigFix\_v2Hwr.m](http://www.dima.unige.it/~penegini/publications/PossGruppigFix_v2Hwr.m).
+*Dimension of the corresponding  {bpref "ag.shimura_variety"}[Shimura variety]* For their paper \[[MR:3455876](https://www.ams.org/mathscinet-getitem?mr=3455876)\],  Paola Frediani, Alessandro Ghigi, and Matteo Penegini wrote code which computes this dimension.  That code may be found at \[[www.dima.unige.it/~penegini/publications/PossGruppigFix\_v2Hwr.m](http://www.dima.unige.it/~penegini/publications/PossGruppigFix_v2Hwr.m)\].
 
-*Hyperelliptic or Cyclic Trigonal Curves* Whether an action defines a hyperelliptic curve or a cyclic trigonal curve is determined using code written by David Swinarski [faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/) which is described in his paper .
+*Hyperelliptic or Cyclic Trigonal Curves* Whether an action defines a hyperelliptic curve or a cyclic trigonal curve is determined using code written by David Swinarski \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\] which is described in his paper \[[arXiv:1607.04778](https://arxiv.org/abs/1607.04778)\].
 
-*Equations* Equations of hyperelliptic curves are from .  Equations for all genus 3 curves with automorphisms come from .  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in [faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/).
+*Equations* Equations of hyperelliptic curves are from \[[MR:2035219](https://www.ams.org/mathscinet-getitem?mr=2035219)\].  Equations for all genus 3 curves with automorphisms come from \[[MR:1954371](https://www.ams.org/mathscinet-getitem?mr=1954371)\].  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\].
 
 Depends on: {uses "ag.jacobian"}[] {uses "ag.riemann_surface"}[] {uses "ag.shimura_variety"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
@@ -246,27 +246,27 @@ Depends on: {uses "ag.jacobian"}[] {uses "ag.riemann_surface"}[] {uses "ag.shimu
 :::definition "rcs.source.curve.highergenus.aut"
 *Source of higher genus curves with automorphisms data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.source.curve.highergenus.aut))
 
-A paper with a detailed description of the data is cited at the bottom of the page and may be found [here](https://jenpaulhus.com/research/Paulhus-lmfdb2022.pdf).
+A paper with a detailed description of the data is cited at the bottom of the page and may be found \[[here](https://jenpaulhus.com/research/Paulhus-lmfdb2022.pdf)\].
 
 *Original Data of Thomas Breuer*
 
-The basis for this data is the work of Thomas Breuer  to classify all group actions on {bpref "ag.riemann_surface"}[Riemann surfaces].  Breuer wrote code to implement his algorithm, and ran that code in GAP up to genus 48.  Using his data, and a slightly modified version of his code in Magma, given a group and a {bpref "curve.highergenus.aut.signature"}[signature], we compute {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for each list of conjugacy classes in the group  which correspond to the data in the signature.
+The basis for this data is the work of Thomas Breuer \[[MR:1796706](https://www.ams.org/mathscinet-getitem?mr=1796706)\] to classify all group actions on {bpref "ag.riemann_surface"}[Riemann surfaces].  Breuer wrote code to implement his algorithm, and ran that code in GAP up to genus 48.  Using his data, and a slightly modified version of his code in Magma, given a group and a {bpref "curve.highergenus.aut.signature"}[signature], we compute {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for each list of conjugacy classes in the group  which correspond to the data in the signature.
 
 *Full Automorphism Groups*
 
-An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries , then determines whether the action (given as a generating vector) is the full action for that family in the moduli space. If not, the larger group which is the full automorphism group for a generic curve in the family is also computed.  The code may be found at [github.com/jenpaulhus/group-actions-RS](http://github.com/jenpaulhus/group-actions-RS).
+An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries \[[MR:1097170](https://www.ams.org/mathscinet-getitem?mr=1097170)\], then determines whether the action (given as a generating vector) is the full action for that family in the moduli space. If not, the larger group which is the full automorphism group for a generic curve in the family is also computed.  The code may be found at \[[github.com/jenpaulhus/group-actions-RS](http://github.com/jenpaulhus/group-actions-RS)\].
 
 *Additional Data*
 
-*{bpref "ag.jacobian"}[Jacobian variety] decomposition* These decompositions, using the group action, are based on work described in , and code found at [github.com/jenpaulhus/decompose-jacobians](http://github.com/jenpaulhus/decompose-jacobians). The factors are notated with either an $`E` for an elliptic curve, or an $`A_d` for an abelian variety of dimension $`d`.
+*{bpref "ag.jacobian"}[Jacobian variety] decomposition* These decompositions, using the group action, are based on work described in \[[MR:2403651](https://www.ams.org/mathscinet-getitem?mr=2403651), [arXiv:math/0312284](https://arxiv.org/abs/math/0312284)\], and code found at \[[github.com/jenpaulhus/decompose-jacobians](http://github.com/jenpaulhus/decompose-jacobians)\]. The factors are notated with either an $`E` for an elliptic curve, or an $`A_d` for an abelian variety of dimension $`d`.
 
 *Corresponding Character(s)* This entry is a list of positive integers (one for each factor in the {bpref "ag.jacobian"}[Jacobian variety] decomposition) enumerating  irreducible $`\mathbb{C}`-characters from the character table of the group (as listed in Magma).   Each factor in the Jacobian variety decomposition corresponds to a particular irreducible $`\mathbb{Q}`-character of the group, so these numbers each represent an irreducible $`\mathbb{C}`-character whose Galois orbit is the corresponding $`\mathbb{Q}`-character for that factor. A word of caution: the numbers in Magma may vary depending on how the group is represented.  The numbers in this entry are for the permutation group generated by the listed {bpref "curve.highergenus.aut.generatingvector"}[generating vectors].
 
-*Dimension of the corresponding  {bpref "ag.shimura_variety"}[Shimura variety]* For their paper ,  Paola Frediani, Alessandro Ghigi, and Matteo Penegini wrote code which computes this dimension.  That code may be found at [www.dima.unige.it/~penegini/publications/PossGruppigFix\_v2Hwr.m](http://www.dima.unige.it/~penegini/publications/PossGruppigFix_v2Hwr.m).
+*Dimension of the corresponding  {bpref "ag.shimura_variety"}[Shimura variety]* For their paper \[[MR:3455876](https://www.ams.org/mathscinet-getitem?mr=3455876)\],  Paola Frediani, Alessandro Ghigi, and Matteo Penegini wrote code which computes this dimension.  That code may be found at \[[www.dima.unige.it/~penegini/publications/PossGruppigFix\_v2Hwr.m](http://www.dima.unige.it/~penegini/publications/PossGruppigFix_v2Hwr.m)\].
 
-*Hyperelliptic or Cyclic Trigonal Curves* Whether an action defines a hyperelliptic curve or a cyclic trigonal curve is determined using code written by David Swinarski [faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/) which is described in his paper .
+*Hyperelliptic or Cyclic Trigonal Curves* Whether an action defines a hyperelliptic curve or a cyclic trigonal curve is determined using code written by David Swinarski \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\] which is described in his paper \[[arXiv:1607.04778](https://arxiv.org/abs/1607.04778)\].
 
-*Equations* Equations of hyperelliptic curves are from .  Equations for all genus 3 curves with automorphisms come from .  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in [faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/).
+*Equations* Equations of hyperelliptic curves are from \[[MR:2035219](https://www.ams.org/mathscinet-getitem?mr=2035219)\].  Equations for all genus 3 curves with automorphisms come from \[[MR:1954371](https://www.ams.org/mathscinet-getitem?mr=1954371)\].  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\].
 
 Depends on: {uses "ag.jacobian"}[] {uses "ag.riemann_surface"}[] {uses "ag.shimura_variety"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.signature"}[]
 :::

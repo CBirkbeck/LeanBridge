@@ -181,7 +181,7 @@ $$`a(G)=\frac{1}{\min(\{\textrm{ind}(g) \mid e\neq g\in G\})}`
 
 where $`\textrm{ind}(g)` is the {bpref "gg.index"}[index] of the element $`g`.  Note, if $`G` is the trivial group, $`a(G)` is defined to be $`0`.
 
-This constant appears in the conjectures of Malle on asymptotics for the number of number fields with a given Galois group $`G\leq S_n` , .
+This constant appears in the conjectures of Malle on asymptotics for the number of number fields with a given Galois group $`G\leq S_n` \[[MR:1884706](https://www.ams.org/mathscinet-getitem?mr=1884706)\], \[[MR:2068887](https://www.ams.org/mathscinet-getitem?mr=2068887)\].
 
 Depends on: {uses "gg.index"}[] {uses "group.subgroup"}[]
 :::
@@ -197,7 +197,7 @@ $$`b(G)=\# \{ C \in \mathrm{CL}_{\Q}(G) : \textrm{ind}(C) = a(G)^{-1}\}`
 
 where $`\textrm{ind}(C)` is the {bpref "gg.index"}[index] of $`C`. Here $`a(G)` is {bpref "gg.malle_a"}[Malle's constant $`a(G)`], so that $`b(G)` is the number of non-identity rational conjugacy classes of $`G` of minimal index.
 
-These constants appear in the conjectures of Malle on asymptotics for the number of number fields with a given Galois group $`G\leq S_n` , .
+These constants appear in the conjectures of Malle on asymptotics for the number of number fields with a given Galois group $`G\leq S_n` \[[MR:1884706](https://www.ams.org/mathscinet-getitem?mr=1884706)\], \[[MR:2068887](https://www.ams.org/mathscinet-getitem?mr=2068887)\].
 
 Depends on: {uses "gg.index"}[] {uses "gg.malle_a"}[] {uses "group.division"}[] {uses "group.subgroup"}[]
 :::
@@ -317,7 +317,7 @@ where each $`H_i` is a normal subgroup of $`H_{i+1}`.
 
 The transitive subgroups of $`S_n` have been classified, up to conjugation, for small values of $`n`, including all $`n\leq 47`.  The ordering is weakly increasing by the {bpref "group.order"}[order] of the {bpref "group"}[group].  The $`T`-number of a subgroup is its index in this classification.
 
-An algorithm for generating the classification is given in , and the results can be accessed from the computer algebra systems SageMath, GAP, and Magma.
+An algorithm for generating the classification is given in \[[10.1016/j.jsc.2004.08.002](https://doi.org/10.1016/j.jsc.2004.08.002), [MR:2168238](https://www.ams.org/mathscinet-getitem?mr=2168238)\], and the results can be accessed from the computer algebra systems SageMath, GAP, and Magma.
 
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::

@@ -153,7 +153,7 @@ The *ramification type* of a Belyi map $`\phi \colon X \to \mathbb{P}^1` is the 
 
 To ensure that the map $`X \to \mathbb{P}^1` provided is indeed a {bpref "belyi.galmap"}[Belyi map], we first verify by taking (exact) preimages that the ramification above $`\{0,1,\infty\} \subseteq \mathbb{P}^1` is correct (in particular, it has the correct {bpref "belyi.degree"}[degree]).  We then also verify that $`X` has the correct {bpref "belyi.genus"}[genus]; it follows by the Riemann-Hurwitz theorem that there can be no other ramification, so the map is indeed a Belyi map.
 
-The permutation triple, specified by the action of monodromy on preimages of the branch points, was certified a posteriori using a rigorous algorithm involving path tracking .  Even without that, the complex accuracy set in the numerical {bpref "group.triangle_group"}[triangle group] method was almost surely enough to automatically ensure this.
+The permutation triple, specified by the action of monodromy on preimages of the branch points, was certified a posteriori using a rigorous algorithm involving path tracking \[[arXiv:2604.15562](https://arxiv.org/abs/2604.15562)\].  Even without that, the complex accuracy set in the numerical {bpref "group.triangle_group"}[triangle group] method was almost surely enough to automatically ensure this.
 
 Once the Belyi map is verified and associated with the correct permutation triple for all Belyi maps of a given degree, {bpref "ag.base_field"}[base fields] and Galois orbits can be read off directly.  Other invariants of the map or its orbits can then be obtained from the corresponding monodromy triple by means of a short calculation.
 

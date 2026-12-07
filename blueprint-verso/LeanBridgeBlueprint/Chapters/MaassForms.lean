@@ -303,7 +303,7 @@ Writing $`f(\mu(z)) = re^{i \theta}`, the hue is determined by the angle $`\thet
 
 If the Maass form $`f` has squarefree {bpref "mf.maass.mwf.level"}[level], then $`f` takes only real values. In this case, the portrait will have only two colors, corresponding to positive and negative values.
 
-Maass form portraits are made in essentially the same way as {bpref "cmf.picture_description"}[classical modular form portraits], except they use a set of colors that looks better when the Maass form is real-valued. See  for more on the methods of visualization.
+Maass form portraits are made in essentially the same way as {bpref "cmf.picture_description"}[classical modular form portraits], except they use a set of colors that looks better when the Maass form is real-valued. See \[[MR:4427977](https://www.ams.org/mathscinet-getitem?mr=4427977)\] for more on the methods of visualization.
 
 Code that makes this type of portrait is available at [github.com/davidlowryduda/maass\_portraits](https://github.com/davidlowryduda/maass_portraits).
 
@@ -328,7 +328,7 @@ Depends on: {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.character"}[] {uses "mf.
 Maass form data, in the LMFDB and elsewhere, is inherently heuristic.  The data
 are decimal approximations to numbers which (in general) are conjectured to be
 transcendental and not expressable in terms of well-known constants,
-and only in a few special  cases have those approximations been
+and only in a few special \[[MR:2249995](https://www.ams.org/mathscinet-getitem?mr=2249995)\] cases have those approximations been
 \*proven\* to be accurate.  Nevertheless, there are reasons for believing that the
 available data is actually correct, which we now describe.
 

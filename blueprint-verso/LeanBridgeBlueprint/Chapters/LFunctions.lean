@@ -553,14 +553,14 @@ Depends on: {uses "lfunction.history.artin"}[] {uses "lfunction.history.dirichle
 :::definition "lfunction.history.artin"
 *Artin L-functions.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.artin))
 
-Artin L-functions were introduced in 1924 . Artin's conjecture that these L-functions are
+Artin L-functions were introduced in 1924 \[[MR:3069421](https://www.ams.org/mathscinet-getitem?mr=3069421)\]. Artin's conjecture that these L-functions are
 entire remains unsolved, though many instances are known.
 :::
 
 :::definition "lfunction.history.dirichlet" (lean := "DirichletCharacter.χ₃, DirichletCharacter.χ₃_intCast, DirichletCharacter.LFunction_eulerProduct_hasProd, DirichletCharacter.completedLFunctionModThree_one_sub, DirichletCharacter.completedLFunctionModThree_eq, DirichletCharacter.LFunction_χ₃_apply_one, Nat.infinite_setOfPred_prime_and_modEq, DirichletCharacter.LFunction_apply_one_ne_zero")
 *Dirichlet's work on L-functions.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.dirichlet))
 
-The first use of the letter L to denote  these functions was by Dirichlet in 1837 (see <i>Werke I</i>  pages 313-342)
+The first use of the letter L to denote  these functions was by Dirichlet in 1837 (see <i>Werke I</i> \[[MR:249268](https://www.ams.org/mathscinet-getitem?mr=249268)\] pages 313-342)
 who
 used L-functions to prove that there are infinitely many primes in any (primitive) arithmetic progression.
 He considered
@@ -631,7 +631,7 @@ Depends on: {uses "af.bernoulli_numbers"}[]
 :::definition "lfunction.history.hasse_weil"
 *Hasse-Weil L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.hasse_weil))
 
-In 1955 Hasse  introduced the zeta-function associated with a curve, today called the
+In 1955 Hasse \[[MR:76807](https://www.ams.org/mathscinet-getitem?mr=76807)\] introduced the zeta-function associated with a curve, today called the
 Hasse-Weil zeta function. For a Fermat curve $`x^m+y^m=1` he obtains an expression
 for his zeta-function in terms of L-functions with a Hecke character.
 :::
@@ -643,7 +643,7 @@ The  L-functions  associated with finite characters of number fields (often call
 or finite {bpref "character.hecke"}[Hecke characters])
 were considered by Hecke in a series of papers beginning in 1917.
 In the first paper of this series, _&Uuml;ber die Zetafunktion_
-\_beliebiger algebraischer Zahlkorper\_ [G\"ott. Nachr. 1917 77-89 (1917)](https://eudml.org/doc/58974),  he refers to $`\zeta_k(s)` as the "Dirichlet-Dedekindsche Zetafunktion".
+\_beliebiger algebraischer Zahlkorper\_ \[[Gött. Nachr. 1917 77-89 (1917)](https://eudml.org/doc/58974)\],  he refers to $`\zeta_k(s)` as the "Dirichlet-Dedekindsche Zetafunktion".
 Here he gives the functional equation for the Dedekind zeta-function of any number field.
 In the second
 paper <i>&Uuml;ber eine neue anwendung der Zetafunktionnen
@@ -656,7 +656,7 @@ Here he proves the functional equation for L-functions of finite Hecke character
 
 The L-functions associated with Hecke's Gro&beta;encharaktere, i.e. characters of infinite order,
 and their functional equations
-appear in a two-paper series beginning in 1918 . It is only in the second of these
+appear in a two-paper series beginning in 1918 \[[MR:1544392](https://www.ams.org/mathscinet-getitem?mr=1544392)\]. It is only in the second of these
 papers (1920) that Hecke uses the  term "Gro&beta;encharaktere".
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.hecke"}[]
@@ -665,13 +665,13 @@ Depends on: {uses "character.dirichlet"}[] {uses "character.hecke"}[]
 :::definition "lfunction.history.hecke_operators" (lean := "HeckeRing.GL2.Eigenform, HeckeRing.GL2.heckeTNat, HeckeRing.GL2.Eigenform.qExpansion_coeff_mul, HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd, CuspForm.frickeCompletedL_eq_mul_LSeries, CuspForm.frickeCompletedL_functional_equation_gamma1, CuspForm.frickeCompletedL_sub_eq_of_level_one, HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul")
 *Hecke operators, history.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.hecke_operators))
 
-Hecke , building on Mordell, introduced operators acting on
+Hecke \[[MR:1513122](https://www.ams.org/mathscinet-getitem?mr=1513122)\], building on Mordell, introduced operators acting on
 vector spaces of modular forms.  The forms which were simultaneous eigenvalues
 of these operators have multiplicative Fourier coefficients so that their
 associated Dirichlet series have Euler products and functional equations.
 Hecke mainly worked with level 1 modular forms.
 The more subtle theory of Hecke operators for spaces of higher level and
-with character was developed by Atkin and Lehner, and Li .
+with character was developed by Atkin and Lehner, and Li \[[MR:268123](https://www.ams.org/mathscinet-getitem?mr=268123)\].
 
 Tau Ceti Review: [`HeckeRing.GL2.Eigenform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Eigenform), [`HeckeRing.GL2.heckeTNat`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.heckeTNat), [`HeckeRing.GL2.Eigenform.qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Eigenform.qExpansion_coeff_mul), [`HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd), [`CuspForm.frickeCompletedL_functional_equation_gamma1`](https://taucetiproject.org/review/#/d/CuspForm.frickeCompletedL_functional_equation_gamma1).
 :::
@@ -683,53 +683,53 @@ Langlands theory of automorphic forms ushered in an age of a new understanding
 of the profundity of L-functions. His small book _Euler Products_ of 1967 contains
 the beginnings of a general theory.
 
-In 1969 Ogg  proved the holomorphy and functional equation for the Rankin-Selberg convolution
+In 1969 Ogg \[[MR:0246819](https://www.ams.org/mathscinet-getitem?mr=0246819)\] proved the holomorphy and functional equation for the Rankin-Selberg convolution
 of two inequivalent cusp forms of the same level. This is a degree 4 L-function.
-In 1972 Jacquet  considered the Rankin-Selberg convolution
+In 1972 Jacquet \[[MR:0562503](https://www.ams.org/mathscinet-getitem?mr=0562503)\] considered the Rankin-Selberg convolution
 of two GL(2)
 cusp forms and obtained the analytic continuation and functional equation of the associated L-function.
-In 1979 Winnie Li  completed the Rankin-Selberg story for two arbitrary GL(2)
+In 1979 Winnie Li \[[MR:0550843](https://www.ams.org/mathscinet-getitem?mr=0550843)\] completed the Rankin-Selberg story for two arbitrary GL(2)
  cusp forms. Her techniques really require the use
 of Tate's thesis and the theory of automorphic forms as it is virtually impossible
 to figure out the Euler factors at bad primes without these.
 
-In 1971 Andrianov  explicitly constructed the L-function for a genus 2 Siegel modular form
+In 1971 Andrianov \[[MR:0340178](https://www.ams.org/mathscinet-getitem?mr=0340178)\] explicitly constructed the L-function for a genus 2 Siegel modular form
 and gave its analytic continuation and functional equation.
 
-In 1972 Godement and Jacquet  defined the L-function of a general automorphic form
+In 1972 Godement and Jacquet \[[MR:0342495](https://www.ams.org/mathscinet-getitem?mr=0342495)\] defined the L-function of a general automorphic form
 on a reductive group and obtained the analytic continuation and functional equation.
 
-It wasn't until the mid 1970's  that Shimura  and, shortly later
-but independently, Zagier
+It wasn't until the mid 1970's  that Shimura \[[MR:0382176](https://www.ams.org/mathscinet-getitem?mr=0382176)\] and, shortly later
+but independently, Zagier \[[MR:0485703](https://www.ams.org/mathscinet-getitem?mr=0485703)\]
 proved that the L-function associated with the symmetric
 square of a cusp form is entire. See also the footnote in Selberg's paper
- that suggests that
+\[[MR:1220477](https://www.ams.org/mathscinet-getitem?mr=1220477)\] that suggests that
 Selberg had discovered  this many years earlier.
 
-In 1977 Asai  obtained the holomorphy and functional equation of certain
+In 1977 Asai \[[MR:0429751](https://www.ams.org/mathscinet-getitem?mr=0429751)\] obtained the holomorphy and functional equation of certain
 degree 4 L-functions associated with Hilbert modular forms over quadratic fields.
 These are known as Asai L-functions.
 
-Beginning in 1978 Shahidi  and completed
-in 1999 with Kim  proved that the symmetric cube
+Beginning in 1978 Shahidi \[[MR:0498494](https://www.ams.org/mathscinet-getitem?mr=0498494)\] and completed
+in 1999 with Kim \[[MR:1726704](https://www.ams.org/mathscinet-getitem?mr=1726704)\] proved that the symmetric cube
 of a GL(2) L-function is entire and has
 functional equation.
 
 In 1980 Langlands proved Artin's conjecture for 2-dimensional representations of
 tetrahedral type (and also for certain octahedral
-representations) .
-In 1981 Tunnell proved Artin's conjecture for octahedral representations .
+representations) \[[MR:0574808](https://www.ams.org/mathscinet-getitem?mr=0574808)\].
+In 1981 Tunnell proved Artin's conjecture for octahedral representations \[[MR:0621884](https://www.ams.org/mathscinet-getitem?mr=0621884)\].
 
-In  work  beginning in 1981 with ,  Shahidi
+In  work  beginning in 1981 with \[[MR:0610479](https://www.ams.org/mathscinet-getitem?mr=0610479)\],  Shahidi
 proved the holomorphy and functional equation for many automorphic L-functions.
 
-In 1983 Jacquet,  Piatetskii-Shapiro, and  Shalika obtained the meromorphicity and
+In 1983 Jacquet,  Piatetskii-Shapiro, and  Shalika \[[MR:0701565](https://www.ams.org/mathscinet-getitem?mr=0701565)\]obtained the meromorphicity and
 functional equation for the L-function that is a general Rankin-Selberg convolution
 of automorphic L-functions.
 
-In 1995 Andrew Wiles  proved the holomorphy and functional equation of the Hasse-Weil zeta-function
+In 1995 Andrew Wiles \[[MR:1333035](https://www.ams.org/mathscinet-getitem?mr=1333035)\] proved the holomorphy and functional equation of the Hasse-Weil zeta-function
 of most elliptic curves. In 2001 this work was extended by Breuil, Conrad, Diamond, and Taylor
-to include all elliptic curves .
+to include all elliptic curves \[[MR:1839918](https://www.ams.org/mathscinet-getitem?mr=1839918)\].
 :::
 
 :::definition "lfunction.history.maass"
@@ -737,7 +737,7 @@ to include all elliptic curves .
 
 In 1949 Hans Maass made his profound discovery that there are L-functions associated with
 non-holomorphic automorphic forms. In his Math Review of
-Maass' article
+Maass' article \[[MR:0031519](https://www.ams.org/mathscinet-getitem?mr=0031519)\]
 J. Lehner writes
 
 <i>In Hecke's theory of Dirichlet series with Euler products we associate, roughly speaking,
@@ -755,7 +755,7 @@ Maass' work prompted Andre; Weil to remark "Il a fallu Maass pour nous sortir du
 :::definition "lfunction.history.ramanujan_tau"
 *Ramanujan tau L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.ramanujan_tau))
 
-In 1916 Ramanujan  made the startling observation that the coefficients of the $`\Delta` function
+In 1916 Ramanujan \[[MR:2280861](https://www.ams.org/mathscinet-getitem?mr=2280861)\] made the startling observation that the coefficients of the $`\Delta` function
 are multiplicative! Ramanujan defined $`\tau(n)` by
 
 $$`q\prod_{n=1}^\infty (1-q^n)^{24}=\sum_{n=1}^\infty \tau(n)q^n`
@@ -782,11 +782,11 @@ an Euler product.  Ramanujan's discovery was the ushering in of a new age of ari
 :::definition "lfunction.history.rankin_selberg"
 *Ranking-Selberg convolution, history.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.rankin_selberg))
 
-In 1939 R. A. Rankin  studied Ramanujan's conjecture about the size of $`\tau(n)`
+In 1939 R. A. Rankin \[[MR:0000411](https://www.ams.org/mathscinet-getitem?mr=0000411)\] studied Ramanujan's conjecture about the size of $`\tau(n)`
 and was led to consider the analytic properties of $`g(s)=\sum_{n=1}^\infty \tau(n)^2 n^{-s}`.
 He proved that $`\zeta(2s-22) g(s)` is analytic everywhere except for a simple
 pole at $`s=12`  and satisfies a functional equation. This was the beginning
-of the Rankin - Selberg convolution which we now realize was a hugely important event in the theory of L-functions. Selberg  did the same calculation
+of the Rankin - Selberg convolution which we now realize was a hugely important event in the theory of L-functions. Selberg \[[MR:0002626](https://www.ams.org/mathscinet-getitem?mr=0002626)\] did the same calculation
 around the
 same time.
 :::
@@ -795,7 +795,7 @@ same time.
 *Riemann's memoir.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.riemanns_memoir))
 
 In 1859, in an 8 page paper "Uber die Anzahl der Primzahlen unter einer
-gegebenen Grosse" [Transcript](http://www.claymath.org/sites/default/files/zeta.pdf) read to the Berlin Academy of Sciences by Gauss' former student Encke,
+gegebenen Grosse" \[[Transcript](http://www.claymath.org/sites/default/files/zeta.pdf)\] read to the Berlin Academy of Sciences by Gauss' former student Encke,
  Riemann first considered $`\zeta(s)` as a function of a complex variable $`s`.
 He proved that $`\zeta(s)`
 is a meromorphic function in the complex $`s`-plane whose only singularity is a simple pole at $`s=1` with
@@ -1337,9 +1337,9 @@ the second two are commonly called "CM".
 For $`d=2` and $`w=0` there are several more options.
 
 Serre uses "Sato-Tate group" for the general case. See his
-excellent book "Lectures on $`N_X(p)`" .
+excellent book "Lectures on $`N_X(p)`" \[[MR:2920749](https://www.ams.org/mathscinet-getitem?mr=2920749)\].
 
-As the degree grows there are more possibilities: 55 for L-functions of degree $`d=4` and weight $`w=1` with rational coefficients, of which 52 arise for abelian surfaces (in fact, for Jacobians of hyperelliptic curves); this follows from the classification of Fite-Kedlaya-Rotger-Sutherland .
+As the degree grows there are more possibilities: 55 for L-functions of degree $`d=4` and weight $`w=1` with rational coefficients, of which 52 arise for abelian surfaces (in fact, for Jacobians of hyperelliptic curves); this follows from the classification of Fite-Kedlaya-Rotger-Sutherland \[[10.1112/S0010437X12000279](https://doi.org/10.1112/S0010437X12000279)\].
 
 Note:  The first few coefficient moments determine the distribution
 because there is a compact matrix group whose eigenvalues have
@@ -1487,7 +1487,7 @@ This database contains the $`103{,}800{,}788{,}359` zeros of the Riemann zeta fu
 
 L-functions of {bpref "g2c.g2curve"}[genus 2 curves] over $`\Q` in the database have been precomputed using heuristic precision bounds that should (but are not guaranteed to) ensure that all {bpref "lfunction.zeros"}[zeros] and special values are accurate to the displayed precision (up to an error in the last digit), and that the list of zeros is complete (within the region covered by the list, which includes the {bpref "lfunction.zeros"}[lowest zero]).
 
-All L-function computations for genus 2 curves are conditional on the assumption that the L-function lies in the {bpref "lfunction.selberg_class"}[Selberg class], and in particular, has an analytic continuation that satisfies the {bpref "lfunction.functional_equation"}[functional equation].  For genus 2 curves with {bpref "g2c.good_reduction"}[bad reduction] at 2, this includes the 2-part of the {bpref "lfunction.conductor"}[conductor] and the {bpref "lfunction.euler_product"}[Euler factor] at 2, which was computed using the functional equation as described in Section 5 of .
+All L-function computations for genus 2 curves are conditional on the assumption that the L-function lies in the {bpref "lfunction.selberg_class"}[Selberg class], and in particular, has an analytic continuation that satisfies the {bpref "lfunction.functional_equation"}[functional equation].  For genus 2 curves with {bpref "g2c.good_reduction"}[bad reduction] at 2, this includes the 2-part of the {bpref "lfunction.conductor"}[conductor] and the {bpref "lfunction.euler_product"}[Euler factor] at 2, which was computed using the functional equation as described in Section 5 of \[[MR:3540958](https://www.ams.org/mathscinet-getitem?mr=3540958), [arXiv:1602.03715](https://arxiv.org/abs/1602.03715)\].
 
 In cases where a genus 2 L-function is {bpref "lfunction.primitive"}[imprimitive], the computation is also conditional on knowing its factorization into primitive L-functions.
 
@@ -1534,7 +1534,7 @@ For {bpref "mf.bianchi.newform"}[Bianchi modular form] L-functions, all results 
 Depends on: {uses "cmf.newform"}[] {uses "lfunction.analytic_rank"}[] {uses "lfunction.critical_line"}[] {uses "lfunction.normalization"}[] {uses "lfunction.self-dual"}[] {uses "lfunction.sign"}[] {uses "lfunction.zeros"}[] {uses "mf.bianchi.newform"}[] {uses "mf.hilbert"}[]
 :::
 
-:::definition "specialfunction.gamma" (lean := "Complex.Gamma, Complex.Gamma_eq_integral, Complex.Gamma_add_one, Complex.differentiableAt_Gamma, Complex.not_continuousAt_Gamma_neg_nat")
+:::definition "specialfunction.gamma" (lean := "Complex.Gamma, Complex.Gamma_eq_integral, Complex.Gamma_add_one, Complex.differentiableAt_Gamma, Complex.not_continuousAt_Gamma_neg_nat, Meromorphic.Gamma")
 *Euler gamma function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/specialfunction.gamma))
 
 The *(Euler) gamma function $`\Gamma(z)`* is defined by the integral

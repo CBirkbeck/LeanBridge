@@ -84,7 +84,7 @@ Let $`K/\Q` be a {bpref "nf.is_galois"}[Galois] extension and $`\rho:\Gal(K/\Q)\
 $`\prod_{p\nmid \ell} p^{f(\rho,p)}`
 for non-negative integers $`f(\rho,p)`, where the product is taken over prime numbers $`p\neq \ell`.
 
-To define the exponents $`f(\rho,p)`, fix a {bpref "nf.prime"}[prime] $`\mathfrak{p}` of $`K` above $`p` and consider the corresponding extension of {bpref "lf.padic_field"}[local fields] $`K_{\mathfrak{p}}/\Q_p` with {bpref "gg.galois_group"}[Galois group] $`G`.  Then $`G` has a filtration of higher ramification groups in lower numbering $`G_i`, as defined in Chapter IV of Serre's _Local Fields_ .  In particular, $`G_{-1}=G`, $`G_0` is the {bpref "lf.inertia_group"}[inertia group] of $`K_{\mathfrak{p}}/\Q_p`, and $`G_1` is the {bpref "lf.wild_inertia_group"}[wild inertia group], which is a finite $`p`-group.
+To define the exponents $`f(\rho,p)`, fix a {bpref "nf.prime"}[prime] $`\mathfrak{p}` of $`K` above $`p` and consider the corresponding extension of {bpref "lf.padic_field"}[local fields] $`K_{\mathfrak{p}}/\Q_p` with {bpref "gg.galois_group"}[Galois group] $`G`.  Then $`G` has a filtration of higher ramification groups in lower numbering $`G_i`, as defined in Chapter IV of Serre's _Local Fields_ \[[MR:0554237](https://www.ams.org/mathscinet-getitem?mr=0554237), [10.1007/978-1-4757-5673-9](https://doi.org/10.1007/978-1-4757-5673-9)\].  In particular, $`G_{-1}=G`, $`G_0` is the {bpref "lf.inertia_group"}[inertia group] of $`K_{\mathfrak{p}}/\Q_p`, and $`G_1` is the {bpref "lf.wild_inertia_group"}[wild inertia group], which is a finite $`p`-group.
 
 Let $`g_i = |G_i|`.  Then
 
@@ -145,7 +145,7 @@ Let $`R` be a ring. A dual pair of algebras over $`R` is a triple $`(A, B, \phi)
 3. $`\phi(1_A, bb') = \phi(1_A, b)\phi(1_A, b')`;
 4. $`Φ^{(2)}(\mu_1^\phi(a)\mu_1^\phi(a'), b \otimes b') = \phi(aa', bb')= Φ^{( 2 )}( a \otimes a' , \mu_2^\phi( b )\mu_1^\phi( b') )`; here $`Φ^{( 2 )} : (A \otimes_R A ) \times ( B \otimes_R B ) \to R` is the $`R`-bilinear map sending $`(a \otimes a', b \otimes b')` to $`\phi(a, b)\phi(a', b')`, the map $`\mu_1^\phi: A \to A \otimes_R A` is obtained by taking the $`R`-linear dual of the multiplication map $`B \otimes_R B \to B` and applying the isomorphism $`\Hom_{R\text{-mod}}(B,R)\cong A` of $`R`-modules given by $`\phi`, and similarly for $`\mu_2^\phi: B \to B \otimes_R B`.
 
-Dual pairs of algebras and group schemes are related via an (anti)-equivalence of categories. Therefore, all information about a group scheme is encoded in the corresponding dual pair of algebras: see the article  for further details, as well as the associated [SageMath package](https://dual-pairs.readthedocs.io/en/latest/).
+Dual pairs of algebras and group schemes are related via an (anti)-equivalence of categories. Therefore, all information about a group scheme is encoded in the corresponding dual pair of algebras: see the article \[[arXiv:1709.09847](https://arxiv.org/abs/1709.09847)\] for further details, as well as the associated [SageMath package](https://dual-pairs.readthedocs.io/en/latest/).
 :::
 
 :::definition "modlgal.frobenius_charpoly" (lean := "MonoidHom.frobeniusCharpolyIn, MonoidHom.frobeniusCharpolyIn_eq, MonoidHom.frobeniusConjClass, MonoidHom.kerSplittingField, MonoidHom.frobeniusCharpolyIn_eq_frobeniusCharpoly, AlgebraicGeometry.rationalPointsToGL")

@@ -14,15 +14,15 @@ This section lists the LMFDB definitions in the category `lattice`. Each definit
 :::definition "dq.lattice.source"
 *Source of lattice data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/dq.lattice.source))
 
-The database contains lattice data ({bpref "lattice.gram"}[Gram matrices]) from the Catalogue of Lattices, maintained by Gabriele Nebe and Neil J.A. Sloane. The Catalogue contains some tables compiled by other authors, which are cited individually in the LMFDB. For lattices of class number one, completeness of the data is confirmed by a calculation of Kirschmer and Lorch (, , ).
+The database contains lattice data ({bpref "lattice.gram"}[Gram matrices]) from the Catalogue of Lattices, maintained by Gabriele Nebe and Neil J.A. Sloane. The Catalogue contains some tables compiled by other authors, which are cited individually in the LMFDB. For lattices of class number one, completeness of the data is confirmed by a calculation of Kirschmer and Lorch (\[[arXiv:1208.5638](https://arxiv.org/abs/1208.5638)\], \[[10.1112/S1461157013000107](https://doi.org/10.1112/S1461157013000107)\], \[[MR:3091733](https://www.ams.org/mathscinet-getitem?mr=3091733)\]).
 
 Additional data was computed in Magma and PARI using code written by Anna Haensch and Samuele Anni. This code is available from [Github](https://github.com/annahaensch/lattice_data).
 
 For solutions of the lattice packing problem in dimensions up to 8,
 the sphere packing problem in dimensions up to 2, the kissing number problem in dimensions up to 3, and the lattice kissing number problem in dimensions up to 9,
-see Conway-Sloane .
-The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 , Viazovska in dimension 8 (, ) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (, ).
-The other known solutions of the kissing number problem are due to Musin in dimension 4 , Levenshtein in dimension 8 , and Odlyzko and Sloane in dimension 24 .
+see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=1662447)\].
+The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
+The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
 Depends on: {uses "lattice.gram"}[]
 :::
@@ -135,7 +135,7 @@ The *lattice packing problem* of dimension $`n` is to find the {bpref "lattice.p
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.minimum"}[] {uses "lattice.positive_definite"}[]
 :::
 
-:::definition "lattice.determinant" (lean := "TauCeti.IntegralLattice.determinant, TauCeti.IntegralLattice.gramDet")
+:::definition "lattice.determinant" (lean := "TauCeti.IntegralLattice.determinant, TauCeti.IntegralLattice.gramDet, TauCeti.IntegralLattice.covolume_range_sq_eq_determinant")
 *Determinant of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.determinant))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L`, the *determinant* of $`L` is defined as the determinant of the {bpref "lattice.gram"}[Gram matrix] associated to any basis of $`L`.
@@ -352,7 +352,7 @@ Depends on: {uses "lattice.definition"}[] {uses "lattice.determinant"}[] {uses "
 :::definition "lattice.history"
 *History of Lattices.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.history))
 
-{bpref "lattice.definition"}[Integral lattices] have a deep connection to the objects in the LMFDB in that every lattice, $`L`, has an associated {bpref "lattice.theta"}[theta series], $`\Theta_L`, which is a holomorphic modular form of {bpref "mf.half_integral_weight.theta"}[half-integral weight].  Specifically, the theta series are a type of {bpref "mf.siegel"}[Siegel modular form], first introduced by Siegel in the 1930's .  Later, in 1973, Shimura developed a partial correspondence lifting {bpref "mf.half_integral_weight.theta"}[half-integral weight] theta series to full integral weight series , allowing lattices to be studied using the full analytic machinery of modular forms.
+{bpref "lattice.definition"}[Integral lattices] have a deep connection to the objects in the LMFDB in that every lattice, $`L`, has an associated {bpref "lattice.theta"}[theta series], $`\Theta_L`, which is a holomorphic modular form of {bpref "mf.half_integral_weight.theta"}[half-integral weight].  Specifically, the theta series are a type of {bpref "mf.siegel"}[Siegel modular form], first introduced by Siegel in the 1930's \[[MR:0332663](https://www.ams.org/mathscinet-getitem?mr=0332663)\].  Later, in 1973, Shimura developed a partial correspondence lifting {bpref "mf.half_integral_weight.theta"}[half-integral weight] theta series to full integral weight series \[[MR:0332663](https://www.ams.org/mathscinet-getitem?mr=0332663)\], allowing lattices to be studied using the full analytic machinery of modular forms.
 
 The Representation Problem
 ------------------
@@ -361,13 +361,13 @@ The lattice $`L`, with associated quadratic map $`Q`, is said to represent an in
 
 Classically, sums of squares are one interesting class of lattices; the sums of two squares ([2.1.2.1.1](/Lattice/2.1.2.1.1)), three squares ([3.1.2.1.1](/Lattice/3.1.2.1.1)), and four squares ([4.1.2.1.1](/Lattice/4.1.2.1.1)) all appear in the database.  These lattices can all be considered as discrete subsets of Euclidean space, and their associated bilinear map is just the standard inner product.  Originally studied by Euler, Legendre, Gauss, Lagrange, and Jacobi, the number of ways an integer can be represented by sums of two, three, or four squares is well known.
 
-In the 1920's, Hasse proved that an integer is represented by a quadratic form provided that it is represented locally by the form at every prime.  In the case of indefinite lattices there is more or less an integral analogue of Hasse's result described by Hsai, Shao, and Xu in .  In the definite case a direct integral analogue of Hasse's local-global result does not exists for lattices, although in several cases there is an asymptotic version; a summary of these results is given by Schulze-Pillot in .
+In the 1920's, Hasse proved that an integer is represented by a quadratic form provided that it is represented locally by the form at every prime.  In the case of indefinite lattices there is more or less an integral analogue of Hasse's result described by Hsai, Shao, and Xu in \[[MR:1604472](https://www.ams.org/mathscinet-getitem?mr=1604472)\].  In the definite case a direct integral analogue of Hasse's local-global result does not exists for lattices, although in several cases there is an asymptotic version; a summary of these results is given by Schulze-Pillot in \[[MR:2060206](https://www.ams.org/mathscinet-getitem?mr=2060206)\].
 
 Given the Siegel correspondence, many of the results in the preceding paragraph rely on a careful melding of the analytic machinery of theta series, and the algebraic techniques of lattices.
 
 Lattices and Codes
 ------------------
-There is also an important connection between lattices and codes described by Ebeling in .  Given a finite commutative ring, $`R`, a code, $`C`, is an $`R`-submodule of $`R^n`.  A code $`C` is related uniquely to a lattice $`L_C` via Construction A, described by Nebe, Rains, and Sloane in .  Many of the concepts of lattices theory have analogues in coding theory, for example the theta series of a lattice is a modular form invariant under the action of a certain Siegel modular group, this corresponds directly to the weight enumerator of a code which is a polynomial invariant under the action of the so-called Clifford-Weil group.
+There is also an important connection between lattices and codes described by Ebeling in \[[MR:1938666](https://www.ams.org/mathscinet-getitem?mr=1938666)\].  Given a finite commutative ring, $`R`, a code, $`C`, is an $`R`-submodule of $`R^n`.  A code $`C` is related uniquely to a lattice $`L_C` via Construction A, described by Nebe, Rains, and Sloane in \[[MR:2209183](https://www.ams.org/mathscinet-getitem?mr=2209183)\].  Many of the concepts of lattices theory have analogues in coding theory, for example the theta series of a lattice is a modular form invariant under the action of a certain Siegel modular group, this corresponds directly to the weight enumerator of a code which is a polynomial invariant under the action of the so-called Clifford-Weil group.
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
@@ -586,7 +586,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.genusClasses`](https://taucetiproject
 Depends on: {uses "lattice.class_number"}[] {uses "lattice.definition"}[] {uses "lattice.genus"}[] {uses "lattice.isometry"}[] {uses "lattice.pneighbor"}[]
 :::
 
-:::definition "lattice.positive_definite" (lean := "TauCeti.IntegralLattice.IsPosDef, QuadraticMap.PosDef, Matrix.PosDef")
+:::definition "lattice.positive_definite" (lean := "TauCeti.IntegralLattice.IsPosDef, QuadraticMap.PosDef, Matrix.PosDef, TauCeti.IntegralLattice.isPosDef_iff, TauCeti.IntegralLattice.IsPosDef.signature_eq, TauCeti.IntegralLattice.isPosDef_iff_posDef_gramMatrix")
 *Positive definite lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.positive_definite))
 
 An {bpref "lattice.definition"}[integral lattice] $`L` is *positive definite* if the {bpref "lattice.gram"}[Gram matrix] of the bilinear form $`B` on $`L` is a positive definite matrix. This is equivalent to the condition that $`B(u,u)>0` for all $`u \in L \setminus\{0\}`.
@@ -598,7 +598,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.IsPosDef`](https://taucetiproject.org
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[]
 :::
 
-:::definition "lattice.postive_definite" (lean := "TauCeti.IntegralLattice.IsPosDef, QuadraticMap.PosDef, Matrix.PosDef")
+:::definition "lattice.postive_definite" (lean := "TauCeti.IntegralLattice.IsPosDef, QuadraticMap.PosDef, Matrix.PosDef, TauCeti.IntegralLattice.isPosDef_iff, TauCeti.IntegralLattice.IsPosDef.signature_eq, TauCeti.IntegralLattice.isPosDef_iff_posDef_gramMatrix")
 *Positive definite lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.postive_definite))
 
 An {bpref "lattice.definition"}[integral lattice] $`L` is *positive definite* if the {bpref "lattice.gram"}[Gram matrix] of the bilinear form $`B` on $`L` is a positive definite matrix. This is equivalent to the condition that $`B(u,u)>0` for all $`u \in L \setminus\{0\}`.
@@ -798,15 +798,15 @@ Depends on: {uses "lattice.minimal_vector"}[]
 :::definition "rcs.source.lattice"
 *Source of lattice data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.source.lattice))
 
-The database contains lattice data ({bpref "lattice.gram"}[Gram matrices]) from the Catalogue of Lattices, maintained by Gabriele Nebe and Neil J.A. Sloane. The Catalogue contains some tables compiled by other authors, which are cited individually in the LMFDB. For lattices of class number one, completeness of the data is confirmed by a calculation of Kirschmer and Lorch (, , ).
+The database contains lattice data ({bpref "lattice.gram"}[Gram matrices]) from the Catalogue of Lattices, maintained by Gabriele Nebe and Neil J.A. Sloane. The Catalogue contains some tables compiled by other authors, which are cited individually in the LMFDB. For lattices of class number one, completeness of the data is confirmed by a calculation of Kirschmer and Lorch (\[[arXiv:1208.5638](https://arxiv.org/abs/1208.5638)\], \[[10.1112/S1461157013000107](https://doi.org/10.1112/S1461157013000107)\], \[[MR:3091733](https://www.ams.org/mathscinet-getitem?mr=3091733)\]).
 
 Additional data was computed in Magma and PARI using code written by Anna Haensch and Samuele Anni. This code is available from [Github](https://github.com/annahaensch/lattice_data).
 
 For solutions of the lattice packing problem in dimensions up to 8,
 the sphere packing problem in dimensions up to 2, the kissing number problem in dimensions up to 3, and the lattice kissing number problem in dimensions up to 9,
-see Conway-Sloane .
-The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 , Viazovska in dimension 8 (, ) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (, ).
-The other known solutions of the kissing number problem are due to Musin in dimension 4 , Levenshtein in dimension 8 , and Odlyzko and Sloane in dimension 24 .
+see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=1662447)\].
+The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
+The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
 Depends on: {uses "lattice.gram"}[]
 :::

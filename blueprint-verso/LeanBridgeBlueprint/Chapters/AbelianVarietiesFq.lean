@@ -50,7 +50,7 @@ Depends on: {uses "av.isogeny_class"}[]
 :::definition "av.fq.class_number_1"
 *Function fields of class number 1.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.class_number_1))
 
-There are exactly 8 isomorphism classes of curves over finite fields with trivial class group. Of these, 7 were identified by Madan and Queen in 1972 ; it was claimed by Leitzel, Madan, and Queen in 1975  that this list is complete. The 8th example was found by Stirpe in 2014 , and completeness of the resulting list was proved independently by Mercuri and Stirpe  and Shen and Shi .
+There are exactly 8 isomorphism classes of curves over finite fields with trivial class group. Of these, 7 were identified by Madan and Queen in 1972 \[[10.4064/aa-20-4-423-432](https://doi.org/10.4064/aa-20-4-423-432), [MR:0306160](https://www.ams.org/mathscinet-getitem?mr=0306160)\]; it was claimed by Leitzel, Madan, and Queen in 1975 \[[0.1016/0022-314X(75)90004-9](https://doi.org/0.1016/0022-314X%2875%2990004-9), [MR:0369326](https://www.ams.org/mathscinet-getitem?mr=0369326)\] that this list is complete. The 8th example was found by Stirpe in 2014 \[[10.1016/j.jnt.2014.02.016](https://doi.org/10.1016/j.jnt.2014.02.016), [MR:3227356](https://www.ams.org/mathscinet-getitem?mr=3227356)\], and completeness of the resulting list was proved independently by Mercuri and Stirpe \[[arXiv:1406.5365](https://arxiv.org/abs/1406.5365), [10.1016/j.jnt.2015.02.008](https://doi.org/10.1016/j.jnt.2015.02.008), [MR:3339577](https://www.ams.org/mathscinet-getitem?mr=3339577)\] and Shen and Shi \[[arXiv:1412.3505](https://arxiv.org/abs/1412.3505), [10.1016/j.jnt.2015.02.005](https://doi.org/10.1016/j.jnt.2015.02.005), [MR:3339578](https://www.ams.org/mathscinet-getitem?mr=3339578)\].
 :::
 
 :::definition "av.fq.conductor" (lean := "Submodule.mem_div_iff_forall_mul_mem, integralClosure, conductor, TauCeti.GlobalNumberFields.NumberFieldOrder.conductor")
@@ -146,12 +146,10 @@ The Galois group attached to an {bpref "av.isogeny_class"}[isogeny class of abel
 Depends on: {uses "av.isogeny_class"}[]
 :::
 
-:::definition "av.fq.group_structure" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.GroupScheme.baseChangePointMulEquiv")
+:::definition "av.fq.group_structure"
 *Group of points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.group_structure))
 
 The set of *rational $`k`-points* $`A(k)` of an {bpref "ag.abelian_variety"}[abelian variety] $`A` defined over a field $`k` is an abelian group. If $`k\subseteq K` is a field extension, then we have an inlcusion of abelian groups $`A(k)\subseteq A(K)`.
-
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.GroupScheme.baseChangePointMulEquiv`](https://taucetiproject.org/review/#/d/TauCeti.GroupScheme.baseChangePointMulEquiv).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
@@ -159,7 +157,7 @@ Depends on: {uses "ag.abelian_variety"}[]
 :::definition "av.fq.honda_tate"
 *Honda-Tate theorem.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.honda_tate))
 
-The Honda-Tate theorem states that {bpref "ag.abelian_variety"}[abelian varieties] $`A` and $`B` over $`\F_q` are isogenous if and only if they have the same {bpref "av.fq.weil_polynomial"}[characteristic polynomial], and it characterizes the polynomials that can arise as characteristic polynomials of abelian varieties over $`\F_q` as being the {bpref "nf.weil_polynomial"}[Weil polynomials] satisfying a condition on the multiplicities of factors.  The condition is given explicitly in Waterhouse, "Abelian varieties over finite fields" .
+The Honda-Tate theorem states that {bpref "ag.abelian_variety"}[abelian varieties] $`A` and $`B` over $`\F_q` are isogenous if and only if they have the same {bpref "av.fq.weil_polynomial"}[characteristic polynomial], and it characterizes the polynomials that can arise as characteristic polynomials of abelian varieties over $`\F_q` as being the {bpref "nf.weil_polynomial"}[Weil polynomials] satisfying a condition on the multiplicities of factors.  The condition is given explicitly in Waterhouse, "Abelian varieties over finite fields" \[[MR:265369](https://www.ams.org/mathscinet-getitem?mr=265369), [10.24033/asens.1183](https://doi.org/10.24033/asens.1183)\].
 
 Moreover, $`A` is isogenous to an abelian subvariety of $`B` if and only $`P_A(t)` divides $`P_B(t)`.
 
@@ -339,7 +337,7 @@ Depends on: {uses "ag.base_field"}[] {uses "av.fq.weil_polynomial"}[] {uses "av.
 :::definition "av.fq.one_rational_point"
 *Abelian varieties with one rational point.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.one_rational_point))
 
-The classification (up to {bpref "av.isogeny"}[isogeny]) of simple {bpref "ag.abelian_variety"}[abelian varieties] over finite fields with only one rational point has been given by Madan-Pal . It consists of an infinite family of examples over $`\F_2`, together with six sporadic examples over $`\F_2` and one each over $`\F_3` and $`\F_4`.
+The classification (up to {bpref "av.isogeny"}[isogeny]) of simple {bpref "ag.abelian_variety"}[abelian varieties] over finite fields with only one rational point has been given by Madan-Pal \[[MR:0439848](https://www.ams.org/mathscinet-getitem?mr=0439848), [zbl:0339.14028](https://zbmath.org/?q=0339.14028), [10.1515/crll.1977.291.78](https://doi.org/10.1515/crll.1977.291.78)\]. It consists of an infinite family of examples over $`\F_2`, together with six sporadic examples over $`\F_2` and one each over $`\F_3` and $`\F_4`.
 
 The infinite family consists of, for each positive integer $`m \neq 1,2,7,30`, an abelian variety of dimension $`\varphi(m)` with Weil polynomial
 
@@ -504,45 +502,45 @@ i.e., the $`(p^n-1)/(p^m-1)`th power of a root of $`f_{p,n}` is a root of $`f_{p
 :::definition "rcs.source.av.fq"
 *Source of isogeny classes of abelian varieties over finite fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.source.av.fq))
 
-The computation is based of the {bpref "av.fq.honda_tate"}[Honda-Tate theorem] which states that isogeny classes of abelian varieties over finite fields are completely determined by the characteristic polynomial of their Frobenius automorphism acting on the first $`\ell`-adic cohomology group. For a given dimension $`g` and base field of size $`q`, a complete list of all {bpref "av.fq.weil_polynomial"}[Weil polynomials] that do occur can be enumerated using a technique developed by Kedlaya . In 2016, Dupuy, Kedlaya, Roe, and Vincent improved upon Kedlaya's original code to generate these tables and the data they contain .
+The computation is based of the {bpref "av.fq.honda_tate"}[Honda-Tate theorem] which states that isogeny classes of abelian varieties over finite fields are completely determined by the characteristic polynomial of their Frobenius automorphism acting on the first $`\ell`-adic cohomology group. For a given dimension $`g` and base field of size $`q`, a complete list of all {bpref "av.fq.weil_polynomial"}[Weil polynomials] that do occur can be enumerated using a technique developed by Kedlaya \[[MR:2459990](https://www.ams.org/mathscinet-getitem?mr=2459990), [arXiv:math/0608104](https://arxiv.org/abs/math/0608104)\]. In 2016, Dupuy, Kedlaya, Roe, and Vincent improved upon Kedlaya's original code to generate these tables and the data they contain \[[arXiv:2003.05380](https://arxiv.org/abs/2003.05380)\].
 
-See also the article of Kedlaya and Sutherland , where these techniques are used to compute Weil polynomials for K3 surfaces.
+See also the article of Kedlaya and Sutherland \[[MR:3540942](https://www.ams.org/mathscinet-getitem?mr=3540942), [arXiv:1511.06945](https://arxiv.org/abs/1511.06945)\], where these techniques are used to compute Weil polynomials for K3 surfaces.
 
-The determination of which isogeny classes contain Jacobians includes the constraint that if $`X` is a curve over $`\F_q`, then the number of degree-$`n` places of $`X` is nonnegative for all positive integers $`n`; together with additional constraints from: Howe and Lauter, New methods for bounding the number of points on curves over finite fields . This incorporates prior results from the following papers.
+The determination of which isogeny classes contain Jacobians includes the constraint that if $`X` is a curve over $`\F_q`, then the number of degree-$`n` places of $`X` is nonnegative for all positive integers $`n`; together with additional constraints from: Howe and Lauter, New methods for bounding the number of points on curves over finite fields \[[MR:2987661](https://www.ams.org/mathscinet-getitem?mr=2987661), [arXiv:1202.6308](https://arxiv.org/abs/1202.6308), [10.4171/119-1/12](https://doi.org/10.4171/119-1/12)\]. This incorporates prior results from the following papers.
 
-- Howe and Lauter, Improved upper bounds for the number of points on curves over finite fields
+- Howe and Lauter, Improved upper bounds for the number of points on curves over finite fields \[[MR:2038778](https://www.ams.org/mathscinet-getitem?mr=2038778)\]
 
-- Howe, Maisner, Nart, and Ritzenthaler, Principally polarizable isogeny classes of abelian surfaces over finite fields
+- Howe, Maisner, Nart, and Ritzenthaler, Principally polarizable isogeny classes of abelian surfaces over finite fields \[[MR:2367179](https://www.ams.org/mathscinet-getitem?mr=2367179), [10.4310/MRL.2008.v15.n1.a11](https://doi.org/10.4310/MRL.2008.v15.n1.a11)\]
 
-- Howe, Nart, and Ritzenthaler, Jacobians in isogeny classes of abelian surfaces over finite fields
+- Howe, Nart, and Ritzenthaler, Jacobians in isogeny classes of abelian surfaces over finite fields \[[MR:2514865](https://www.ams.org/mathscinet-getitem?mr=2514865)\]
 
-- Korchmáros and Torres, On the genus of a maximal curve
+- Korchmáros and Torres, On the genus of a maximal curve \[[MR:1923698](https://www.ams.org/mathscinet-getitem?mr=1923698), [10.1023/A:1017553432375](https://doi.org/10.1023/A:1017553432375)\]
 
 - Serre, Rational points on curves over finite fields, [URL](http://www.math.rug.nl/~top/Serrelectures.pdf) (see also [manYPoints database](https://manypoints.org))
 
-- Stohr and Voloch, Weierstrass points and curves over finite field
+- Stohr and Voloch, Weierstrass points and curves over finite field \[[MR:0812443](https://www.ams.org/mathscinet-getitem?mr=0812443), [10.1112/plms/s3-52.1.1](https://doi.org/10.1112/plms/s3-52.1.1)\]
 
-- Zaytsev, An improvement of the Hasse-Weil-Serre bound for curves over some finite fields
+- Zaytsev, An improvement of the Hasse-Weil-Serre bound for curves over some finite fields \[[MR:3249822](https://www.ams.org/mathscinet-getitem?mr=3249822), [10.1016/j.ffa.2014.06.003](https://doi.org/10.1016/j.ffa.2014.06.003)\]
 
-- Zaytsev, Optimal curves of low genus over finite fields
+- Zaytsev, Optimal curves of low genus over finite fields \[[MR:3426586](https://www.ams.org/mathscinet-getitem?mr=3426586), [10.1016/j.ffa.2015.09.008](https://doi.org/10.1016/j.ffa.2015.09.008)\]
 
 The list of curves with Jacobian in a given isogeny class were computed by:
 
 - Andrew Sutherland (dimensions $`2` and $`3` except as otherwise indicated);
 
-- Everett Howe (hyperelliptics in dimensions $`3`, $`4`, and $`5` over $`\F_q` with $`q` odd; );
+- Everett Howe (hyperelliptics in dimensions $`3`, $`4`, and $`5` over $`\F_q` with $`q` odd; \[[arXiv:2401.15255](https://arxiv.org/abs/2401.15255)\]);
 
-- Xavier Xarles (dimension $`4` over $`\F_2`; );
+- Xavier Xarles (dimension $`4` over $`\F_2`; \[[arXiv:2007.07822](https://arxiv.org/abs/2007.07822)\]);
 
 - Kiran Kedlaya (hyperelliptics in dimensions $`3` and $`4` over $`\F_q` with $`q>2` even, using the method of Xarles);
 
-- Jonas Bergström, Carel Faber, and Sam Payne (dimension $`4` over $`\F_3`; );
+- Jonas Bergström, Carel Faber, and Sam Payne (dimension $`4` over $`\F_3`; \[[arXiv:2206.07759](https://arxiv.org/abs/2206.07759)\]);
 
-- Dusan Dragutinović (dimension $`5` over $`\F_2`; );
+- Dusan Dragutinović (dimension $`5` over $`\F_2`; \[[arXiv:2202.07809](https://arxiv.org/abs/2202.07809)\]);
 
-- Steve Huang, Kiran Kedlaya and Jun Bo Lau (dimension $`6` over $`\F_2`; ).
+- Steve Huang, Kiran Kedlaya and Jun Bo Lau (dimension $`6` over $`\F_2`; \[[arXiv:2402.00716](https://arxiv.org/abs/2402.00716)\]).
 
-{bpref "av.fq.cyclic_group_points"}[Cyclic] isogeny classes and lists of {bpref "av.fq.noncyclic_primes"}[noncyclic primes] primes were computed by Haonan Gu, using results of Alejandro J. Giangreco-Maidana .
+{bpref "av.fq.cyclic_group_points"}[Cyclic] isogeny classes and lists of {bpref "av.fq.noncyclic_primes"}[noncyclic primes] primes were computed by Haonan Gu, using results of Alejandro J. Giangreco-Maidana \[[arXiv:1806.10842](https://arxiv.org/abs/1806.10842)\].
 
 Depends on: {uses "av.fq.cyclic_group_points"}[] {uses "av.fq.honda_tate"}[] {uses "av.fq.weil_polynomial"}[]
 :::

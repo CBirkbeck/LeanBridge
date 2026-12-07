@@ -772,6 +772,7 @@ import Mathlib.Algebra.Group.Action.Pretransitive
 import Mathlib.Algebra.Group.AddChar
 import Mathlib.Algebra.Group.Commutator
 import Mathlib.Algebra.Group.Conj
+import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.DivInvMonoid
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -806,6 +807,7 @@ import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicGeometry.Birational.Birational
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.AlgebraicGeometry.Fiber
 import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
@@ -815,6 +817,7 @@ import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import Mathlib.Analysis.Meromorphic.Complex
 import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 import Mathlib.Analysis.Normed.Field.WithAbs
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -952,6 +955,7 @@ import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import Mathlib.NumberTheory.ModularForms.LFunction
 import Mathlib.NumberTheory.ModularForms.Petersson
@@ -1099,9 +1103,9 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Conductor
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Curve
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Cocycle
-import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.BaseChange
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic
 import TauCeti.Analysis.Complex.Fuchsian.Covolume
@@ -1153,6 +1157,7 @@ import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Ideals
 import TauCeti.LinearAlgebra.BilinearForm.Indecomposable
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
+import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Characteristic.EvenSublattice
@@ -1170,6 +1175,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.Neighbor.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Norm
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Covolume
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
+import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Gram
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Reduction
 import TauCeti.LinearAlgebra.IntegralLattice.Restriction
@@ -1210,6 +1216,7 @@ import TauCeti.NumberTheory.LocalField.InertiaDegree
 import TauCeti.NumberTheory.LocalField.Logarithm
 import TauCeti.NumberTheory.LocalField.RamificationGroup
 import TauCeti.NumberTheory.LocalField.RamificationIndex
+import TauCeti.NumberTheory.LocalField.RootsOfUnity.Torsion
 import TauCeti.NumberTheory.LocalField.Teichmuller
 import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
 import TauCeti.NumberTheory.LocalField.Unramified.Existence
@@ -1254,6 +1261,8 @@ import TauCeti.NumberTheory.NumberField.Index.Discriminant
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Monogenic
 import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
+import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite
+import TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.NumberTheory.NumberField.TotallyPositive

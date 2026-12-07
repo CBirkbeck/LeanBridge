@@ -152,7 +152,7 @@ Every non-abelian simple group is almost simple, but it is not implied by $`G` b
 Depends on: {uses "group.automorphism"}[] {uses "group.simple"}[]
 :::
 
-:::definition "group.alternating" (lean := "alternatingGroup")
+:::definition "group.alternating" (lean := "alternatingGroup, nat_card_alternatingGroup, alternatingGroup.index_eq_two, alternatingGroup.isSolvable, alternatingGroup.isSimpleGroup")
 *Alternating group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.alternating))
 
 The *alternating group*, denoted $`A_n` is the {bpref "group.subgroup"}[subgroup] of the {bpref "group.symmetric"}[symmetric group]  consisting of the \*even\* permutations. For $`n\ge2` it is of {bpref "group.order"}[order] $`\frac{n!}{2}`, and is {bpref "group.subgroup.index"}[index] $`2` in $`S_n`. The group is {bpref "group.solvable"}[solvable] for $`n\leq 4` and {bpref "group.simple"}[simple] for $`n\geq 5`.
@@ -711,7 +711,7 @@ Depends on: {uses "ring.field"}[]
 
 Two {bpref "group.subgroup"}[subgroups] $`H_1` and $`H_2` of a finite {bpref "group"}[group] $`G` are *Gassmann equivalent* if, for every {bpref "group.conjugacy_class"}[conjugacy class] $`C` of $`G`, the sets $`C \cap H_1` and $`C \cap H_2` have the same size.  An ordering of the conjugacy classes of $`G` then induces an ordering of the Gassmann equivalence classes of subgroups of $`G`, just by lexicographically ordering the vectors of intersection counts.
 
-An equivalent condition is that the permutation modules $`\Q[H_1\backslash G]` and $`\Q[H_2\backslash G]` are isomorphic as $`\Q[G]`-modules, which also applies to finite index subgroups $`H_1,H_2` of an infinite group $`G`; see Proposition 2.6 of  for other equivalent definitions.
+An equivalent condition is that the permutation modules $`\Q[H_1\backslash G]` and $`\Q[H_2\backslash G]` are isomorphic as $`\Q[G]`-modules, which also applies to finite index subgroups $`H_1,H_2` of an infinite group $`G`; see Proposition 2.6 of \[[10.19086/da.29452](https://doi.org/10.19086/da.29452)\] for other equivalent definitions.
 
 Gassmann equivalent subgroups of {bpref "gg.galois_group"}[Galois groups] of number fields give rise to {bpref "nf.arithmetically_equivalent"}[arithmetically equivalent] number fields.
 
@@ -757,12 +757,12 @@ Tau Ceti Review: [`Subgroup.closure`](https://taucetiproject.org/review/#/d/Subg
 Depends on: {uses "group"}[] {uses "group.automorphism"}[]
 :::
 
-:::definition "group.group_mathlib_defn" (lean := "Monoid")
+:::definition "group.group_mathlib_defn" (lean := "Monoid, Group, inv_mul_cancel")
 *Group (mathlib).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.group_mathlib_defn))
 
 A group in mathlib is defined as a *monoid* (which has the data of a binary operation, an identity element $`1` and is associative) with an operation $`{}^{-1}` such that $`a^ {-1} * a = 1`.
 
-Tau Ceti Review: [`Monoid`](https://taucetiproject.org/review/#/d/Monoid).
+Tau Ceti Review: [`Monoid`](https://taucetiproject.org/review/#/d/Monoid), [`Group`](https://taucetiproject.org/review/#/d/Group).
 :::
 
 :::definition "group.group_ring" (lean := "MonoidAlgebra")
@@ -1289,7 +1289,7 @@ When $`n` is even, $`\Omega^{\pm}(n,q)` is a subgroup of $`\SO^{\pm}(n,q)`. To d
 
 The groups $`\POmega(n,q)` are $`\POmega^{\pm}(n,q)` are the quotients of $`\Omega(n,q)` and $`\Omega^{\pm}(n,q)`, respectively, by their subgroups of scalar matrices.
 
-(see , pages xi-xii)
+(see \[[MR:0827219](https://www.ams.org/mathscinet-getitem?mr=0827219)\], pages xi-xii)
 
 Tau Ceti Review: [`TauCeti.QuadraticMap.specialOrthogonalGroup`](https://taucetiproject.org/review/#/d/TauCeti.QuadraticMap.specialOrthogonalGroup).
 
@@ -1339,7 +1339,7 @@ The *projective orthogonal groups* are given by the quotient of an orthogonal gr
 
 $$`\begin{matrix} \PGO(n,q) = \GO(n,q)/\{ \pm I_n \}, & \PGO^{\pm}(n,q) = \begin{cases}\GO^{\pm}(n,q) & q \text{ even}, \\ \GO^{\pm}(n,q)/\{ \pm I_n \} & q \text{ odd}.\end{cases} \\ \\ \PSO(n,q) = \SO(n,q), & \PSO^{\pm}(n,q) = \begin{cases}\SO^{\pm}(n,q) & q \text{ even}, \\ \SO^{\pm}(n,q)/\{ \pm I_n \} & q \text{ odd}.\end{cases} \end{matrix}`
 
-(see , pages xi-xii)
+(see \[[MR:0827219](https://www.ams.org/mathscinet-getitem?mr=0827219)\], pages xi-xii)
 
 Tau Ceti Review: [`TauCeti.QuadraticMap.orthogonalGroup`](https://taucetiproject.org/review/#/d/TauCeti.QuadraticMap.orthogonalGroup), [`TauCeti.QuadraticMap.specialOrthogonalGroup`](https://taucetiproject.org/review/#/d/TauCeti.QuadraticMap.specialOrthogonalGroup).
 :::
@@ -1553,13 +1553,13 @@ An abelian group is always {bpref "group.nilpotent"}[nilpotent] since the group 
 
 Nilpotent groups that are also finite (as is the case for groups in this database) are {bpref "group.supersolvable"}[supersolvable] because the upper central series defining a nilpotent group has abelian subquotients which, in the case of finite groups, may be expanded to a chain with cyclic factors.
 
-Supersolvable groups are {bpref "group.monomial"}[monomial] (see Corollary 3.5 in Chapter 2 of ).
+Supersolvable groups are {bpref "group.monomial"}[monomial] (see Corollary 3.5 in Chapter 2 of \[[MR:0655785](https://www.ams.org/mathscinet-getitem?mr=0655785)\]).
 
-Monomial groups are also {bpref "group.solvable"}[solvable] by a result of Taketa .
+Monomial groups are also {bpref "group.solvable"}[solvable] by a result of Taketa \[[MR:1568284](https://www.ams.org/mathscinet-getitem?mr=1568284)\].
 
 Since the definition of a metabelian group ensures the existence of a {bpref "group.subgroup.normal"}[normal] subgroup $`N \lhd G` so that $`G/N` is abelian, metabelian groups also satisfy the definition of solvable via the chain of subgroups $`\langle e\rangle \leq N \leq G`.
 
-If all the Sylow subgroups are cyclic, then the group is  metacyclic. Hence Z-groups are metacyclic (see Theorem 9.4.3 in ).
+If all the Sylow subgroups are cyclic, then the group is  metacyclic. Hence Z-groups are metacyclic (see Theorem 9.4.3 in \[[MR:0103215](https://www.ams.org/mathscinet-getitem?mr=0103215)\]).
 
 Nonabelian {bpref "group.simple"}[simple groups] are always {bpref "group.perfect"}[perfect groups] since the {bpref "group.commutator_subgroup"}[commutator subgroup] of a group is a normal subgroup and hence must be the whole group in this case. In addition, nonabelian simple groups are also {bpref "group.almost_simple"}[almost simple] and {bpref "group.quasisimple"}[quasi-simple].
 
@@ -2431,7 +2431,7 @@ where $`I_n` is the $`n \times n` identity matrix.
 
 The *projective symplectic group* $`\PSp(2n, q)` is the {bpref "group.quotient"}[quotient] of $`\Sp(2n, q)` by the scalar matrices in $`\Sp(2n, q)` (equivalently, $`\PSp(2n, q)` is the quotient of $`\Sp(2n, q)` by its {bpref "group.center"}[center]).
 
-(see , pages x-xi)
+(see \[[MR:0827219](https://www.ams.org/mathscinet-getitem?mr=0827219)\], pages x-xi)
 
 Tau Ceti Review: [`Matrix.symplecticGroup`](https://taucetiproject.org/review/#/d/Matrix.symplecticGroup), [`Matrix.J`](https://taucetiproject.org/review/#/d/Matrix.J), [`Subgroup.center`](https://taucetiproject.org/review/#/d/Subgroup.center), [`TauCeti.GLSymplecticFin.mem_center_iff`](https://taucetiproject.org/review/#/d/TauCeti.GLSymplecticFin.mem_center_iff).
 
@@ -2525,12 +2525,12 @@ The *special unitary group* $`\SU(n, q)` is the {bpref "group.subgroup"}[subgrou
 
 The *projective special unitary group* $`\PSU(n, q)` is the quotient of $`\SU(n, q)` by the scalar matrices in $`\SU(n, q)` (equivalently, $`\PSU(n, q)` is the quotient of $`\SU(n, q)` by its center).
 
-(see , page x)
+(see \[[MR:0827219](https://www.ams.org/mathscinet-getitem?mr=0827219)\], page x)
 
 Depends on: {uses "group.center"}[] {uses "group.quotient"}[] {uses "group.subgroup"}[] {uses "ring.field"}[]
 :::
 
-:::definition "group.upper_central_series" (lean := "Subgroup.upperCentralSeries, Subgroup.upperCentralSeriesStep, Group.IsNilpotent")
+:::definition "group.upper_central_series" (lean := "Subgroup.upperCentralSeries, Subgroup.upperCentralSeriesStep, Group.IsNilpotent, Subgroup.instCharacteristicUpperCentralSeries")
 *Upper central series of a group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.upper_central_series))
 
 If $`G` is a {bpref "group"}[group], then its *upper central series* is a {bpref "group.normal_series"}[normal series] of subgroups

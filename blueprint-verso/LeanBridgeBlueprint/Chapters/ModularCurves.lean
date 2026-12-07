@@ -22,7 +22,7 @@ Like $`X_{\text{full}}(N)`, the curve $`X_H` is {bpref "ag.curve.smooth"}[smooth
 
 *Complex points*: The {bpref "cmf.congruence_subgroup"}[congruence subgroup] $`\Gamma_H:= H\cap \SL_2(\Z)` acts on the {bpref "mf.upper_half_plane"}[completed upper half-plane] $`\overline{\mathfrak{h}}`; one connected component of $`X_H(\C)` is biholomorphic to the quotient $`\Gamma_H \backslash \overline{\mathfrak{h}}`.
 
-The curve $`X_H` can alternatively be constructed as the coarse moduli space of the stack $`\mathcal X_H` over $`\Q` defined in Deligne-Rapoport .  Both constructions of $`X_H` can be carried out over any field of characteristic not dividing $`N`, or even over $`\Z[1/N]`.
+The curve $`X_H` can alternatively be constructed as the coarse moduli space of the stack $`\mathcal X_H` over $`\Q` defined in Deligne-Rapoport \[[MR:0337993](https://www.ams.org/mathscinet-getitem?mr=0337993), [10.1007/978-3-540-37855-6\_4](https://doi.org/10.1007/978-3-540-37855-6_4)\].  Both constructions of $`X_H` can be carried out over any field of characteristic not dividing $`N`, or even over $`\Z[1/N]`.
 
 Depends on: {uses "ag.curve.smooth"}[] {uses "ag.quotient_curve"}[] {uses "cmf.congruence_subgroup"}[] {uses "ec"}[] {uses "ec.galois_rep"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "mf.upper_half_plane"}[] {uses "modcurve.cusps"}[] {uses "modcurve.level_structure"}[] {uses "modcurve.xn"}[]
 :::
@@ -30,7 +30,7 @@ Depends on: {uses "ag.curve.smooth"}[] {uses "ag.quotient_curve"}[] {uses "cmf.c
 :::definition "modcurve.agreeable" (lean := "Matrix.GeneralLinearGroup.IsAgreeable, Matrix.GeneralLinearGroup.agreeableClosure, Matrix.GeneralLinearGroup.AgreeableQuotient, Matrix.GeneralLinearGroup.agreeableClosure_eq, Matrix.GeneralLinearGroup.normal_subgroupOf_agreeableClosure, Matrix.GeneralLinearGroup.commutator_agreeableClosure, Matrix.GeneralLinearGroup.isMulCommutative_agreeableQuotient, Matrix.GeneralLinearGroup.finite_agreeableQuotient")
 *Agreeable.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.agreeable))
 
-An {bpref "gl2.open"}[open subgroup] $`H\le \GL_2(\widehat{\Z})` (and the corresponding {bpref "modcurve"}[modular curve] $`X_H`) is *agreeable* (as defined by Zywina in Section 1.4 of ) if the following hold:
+An {bpref "gl2.open"}[open subgroup] $`H\le \GL_2(\widehat{\Z})` (and the corresponding {bpref "modcurve"}[modular curve] $`X_H`) is *agreeable* (as defined by Zywina in Section 1.4 of \[[arXiv:2206.14959](https://arxiv.org/abs/2206.14959)\]) if the following hold:
 
 - $`\det(H)=\widehat{\Z}^\times`;
 
@@ -40,7 +40,7 @@ An {bpref "gl2.open"}[open subgroup] $`H\le \GL_2(\widehat{\Z})` (and the corres
 
 The *agreeable closure* $`\widetilde H` of $`H` is the intersection of all the agreeable open subgroups of $`\GL_2(\widehat{\Z})` that contain $`H`.
 
-The agreeable closure $`\widetilde H` contains $`H` as a {bpref "group.subgroup.normal"}[normal subgroup] and has the same {bpref "group.commutator_subgroup"}[commutator subgroup] as $`H`; see Proposition 8.1 of .  It follows that the quotient $`\widetilde{H}/H` (called the *agreeable quotient*) is finite abelian.
+The agreeable closure $`\widetilde H` contains $`H` as a {bpref "group.subgroup.normal"}[normal subgroup] and has the same {bpref "group.commutator_subgroup"}[commutator subgroup] as $`H`; see Proposition 8.1 of \[[arXiv:2206.14959](https://arxiv.org/abs/2206.14959)\].  It follows that the quotient $`\widetilde{H}/H` (called the *agreeable quotient*) is finite abelian.
 
 Depends on: {uses "gl2.open"}[] {uses "group.commutator_subgroup"}[] {uses "group.subgroup.normal"}[] {uses "modcurve"}[] {uses "modcurve.level"}[]
 :::
@@ -128,7 +128,7 @@ Depends on: {uses "modcurve.cusps"}[] {uses "modcurve.psl2index"}[]
 
 The *cusps* on $`X_H` are the points whose image under the canonical morphism $`j\colon X_H\to X(1)\simeq \mathbb{P}^1` is $`\infty`.  It is only the noncuspidal points that parametrize elliptic curves (with level structure).
 
-The *cusps* of a modular curve $`X_H` correspond to the complement of $`Y_H` in $`X_H`, where $`Y_H` is the coarse moduli stack $`\mathcal M_H^0` defined in .
+The *cusps* of a modular curve $`X_H` correspond to the complement of $`Y_H` in $`X_H`, where $`Y_H` is the coarse moduli stack $`\mathcal M_H^0` defined in \[[MR:0337993](https://www.ams.org/mathscinet-getitem?mr=0337993), [10.1007/978-3-540-37855-6\_4](https://doi.org/10.1007/978-3-540-37855-6_4)\].
 
 The *rational cusps* (also called *$`\Q`-cusps*) are the cusps fixed by $`\Gal_{\Q}`.
 :::
@@ -205,7 +205,7 @@ Depends on: {uses "gl2.level"}[] {uses "modcurve"}[]
 
 For an {bpref "gl2.open"}[open subgroup] $`H \leq \GL_2(\widehat{\Z})`, the *Gassmann class* of $`H` is the set of open subgroups of $`\GL_2(\widehat{\Z})` that are {bpref "group.gassmann_equivalence"}[Gassmann equivalent] to $`H`.
 
-Let $`H,H' \leq \GL_2(\widehat{\Z})` be in the same Gassmann class.  Then $`H,H'` have the same {bpref "modcurve.level"}[level], {bpref "modcurve.index"}[index] and {bpref "modcurve.genus"}[genus].  Moreover, the {bpref "ag.jacobian"}[Jacobians] of $`X_H` and $`X_{H'}` are {bpref "av.isogeny"}[isogenous] (see Corollary 4 of Prasad-Rajan , applied to the covering curve $`X_{\mathrm{full}}(N)`), hence $`L(X_H,s)=L(X_{H'},s)`.
+Let $`H,H' \leq \GL_2(\widehat{\Z})` be in the same Gassmann class.  Then $`H,H'` have the same {bpref "modcurve.level"}[level], {bpref "modcurve.index"}[index] and {bpref "modcurve.genus"}[genus].  Moreover, the {bpref "ag.jacobian"}[Jacobians] of $`X_H` and $`X_{H'}` are {bpref "av.isogeny"}[isogenous] (see Corollary 4 of Prasad-Rajan \[[10.1016/S0022-314X(02)00053-7](https://doi.org/10.1016/S0022-314X%2802%2900053-7)\], applied to the covering curve $`X_{\mathrm{full}}(N)`), hence $`L(X_H,s)=L(X_{H'},s)`.
 
 Depends on: {uses "ag.jacobian"}[] {uses "av.isogeny"}[] {uses "gl2.open"}[] {uses "group.gassmann_equivalence"}[] {uses "modcurve.genus"}[] {uses "modcurve.index"}[] {uses "modcurve.level"}[]
 :::
@@ -428,15 +428,15 @@ Depends on: {uses "ag.jacobian"}[] {uses "av.decomposition"}[] {uses "cmf.level"
 
 Modular curves are identified in the literature using several different labeling conventions.  In addition to the standard names for the classical modular curves $`X(N), X_0(N), X_1(N), X_{\mathrm ns}^+(N), X_{\mathrm sp}^+(N)`, etc., there are a number of labeling systems that are used in different contexts, including:
 
-- *(CP)* Cummins and Pauli labels $`\texttt{NA}^\texttt{g}`,are used to identify congruence subgroups of $`\PSL_2(\Z)` of level $`N` and genus $`g\le 24` on [this site](https://mathstats.uncg.edu/sites/pauli/congruence/), which is based on .<br>  Note that Cummins and Pauli work up to $`\PGL_2(\Z)`-conjugacy, thus for some open $`H` in $`\GL_2(\widehat{\Z})` the group $`\pm H\cap \SL_2(\widehat{\Z})` may have more than one CP label.
+- *(CP)* Cummins and Pauli labels $`\texttt{NA}^\texttt{g}`,are used to identify congruence subgroups of $`\PSL_2(\Z)` of level $`N` and genus $`g\le 24` on [this site](https://mathstats.uncg.edu/sites/pauli/congruence/), which is based on \[[MR:2016709](https://www.ams.org/mathscinet-getitem?mr=2016709)\].<br>  Note that Cummins and Pauli work up to $`\PGL_2(\Z)`-conjugacy, thus for some open $`H` in $`\GL_2(\widehat{\Z})` the group $`\pm H\cap \SL_2(\widehat{\Z})` may have more than one CP label.
 
-- *(RZB)* Rouse and Zureick-Brown labels $`X\texttt{m}` with $`1\le m\le 727` are used for modular curves $`X_H` of $`2`-power level on [this site](https://users.wfu.edu/rouseja/2adic/), based on .<br>  Note that Rouse and Zureick-Brown put the action on the right, rather than the left (so one should transpose $`H` when comparing with their tables).
+- *(RZB)* Rouse and Zureick-Brown labels $`X\texttt{m}` with $`1\le m\le 727` are used for modular curves $`X_H` of $`2`-power level on [this site](https://users.wfu.edu/rouseja/2adic/), based on \[[10.1007/s40993-015-0013-7](https://doi.org/10.1007/s40993-015-0013-7)\].<br>  Note that Rouse and Zureick-Brown put the action on the right, rather than the left (so one should transpose $`H` when comparing with their tables).
 
-- *(RSZB)* Rouse, Sutherland, and Zureick-Brown labels $`\texttt{N.i.g.n}` identify open subgroups of $`\GL_2(\widehat{\Z})` according to their level $`N`, index $`i`, and genus $`g`, as defined in .
+- *(RSZB)* Rouse, Sutherland, and Zureick-Brown labels $`\texttt{N.i.g.n}` identify open subgroups of $`\GL_2(\widehat{\Z})` according to their level $`N`, index $`i`, and genus $`g`, as defined in \[[10.1017/fms.2022.38](https://doi.org/10.1017/fms.2022.38)\].
 
-- *(S)* Sutherland labels $`\texttt{NS.a.b.c}` for groups of prime level $`N` were introduced in  and are used to identify {bpref "ec.galois_rep_modell_image"}[mod-$`\ell` Galois images].
+- *(S)* Sutherland labels $`\texttt{NS.a.b.c}` for groups of prime level $`N` were introduced in \[[arXiv:1504.07618](https://arxiv.org/abs/1504.07618), [MR:3482279](https://www.ams.org/mathscinet-getitem?mr=3482279)\] and are used to identify {bpref "ec.galois_rep_modell_image"}[mod-$`\ell` Galois images].
 
-- *(SZ)* Sutherland and Zywina labels $`\texttt{MA}^\texttt{g}\texttt{-Na}` are used in  to identify modular curves of prime power level with infinitely many rational points.
+- *(SZ)* Sutherland and Zywina labels $`\texttt{MA}^\texttt{g}\texttt{-Na}` are used in \[[arXiv:1605.03988](https://arxiv.org/abs/1605.03988), [MR:3671434](https://www.ams.org/mathscinet-getitem?mr=3671434)\] to identify modular curves of prime power level with infinitely many rational points.
 
 Depends on: {uses "ec.galois_rep_modell_image"}[]
 :::
@@ -531,14 +531,14 @@ Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 *Remarks on $`X_0(N)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.x0.remarks))
 
 {bpref "ag.hyperelliptic_curve"}[Hyperelliptic curves]: There are only
-<a href = "\{\{url\_for('modcurve.index\_Q',level='22, 23, 26, 28, 29, 30, 31, 33, 35, 37, 39, 40, 41, 46, 47, 48, 50, 59, 71',family="X0")\}\}">19 hyperelliptic curves in this family</a>
- , .
+[19 hyperelliptic curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=22%2C+23%2C+26%2C+28%2C+29%2C+30%2C+31%2C+33%2C+35%2C+37%2C+39%2C+40%2C+41%2C+46%2C+47%2C+48%2C+50%2C+59%2C+71&family=X0)
+ \[[10.24033/bsmf.1789](https://doi.org/10.24033/bsmf.1789), [MR:0364259](https://www.ams.org/mathscinet-getitem?mr=0364259)\], \[[10.5802/aif.1273](https://doi.org/10.5802/aif.1273), [MR:1150566](https://www.ams.org/mathscinet-getitem?mr=1150566)\].
 
 {bpref "ag.bielliptic_curve"}[Bielliptic curves]: There are only
-<a href = "\{\{url\_for('modcurve.index\_Q',level='22, 26, 28, 30, 33, 34, 35, 37, 38, 39, 40, 42, 43, 44, 45, 48, 50, 51, 53, 54, 55, 56, 60, 61, 62, 63, 64, 65, 69, 72, 75, 79, 81, 83, 89, 92, 94, 95, 101, 119, 131',family="X0")\}\}">41 bielliptic curves in this family</a> , . Among them, there are
-<a href = "\{\{url\_for('modcurve.index\_Q',level='34, 38, 42, 43, 44, 45, 51, 53, 54, 55, 56, 60, 61, 62, 63, 64, 65, 69, 72, 75, 79, 81, 83, 89, 92, 94, 95, 102, 119, 131',family="X0")\}\}">30 values for which they are non-hyperelliptic</a>.
+[41 bielliptic curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=22%2C+26%2C+28%2C+30%2C+33%2C+34%2C+35%2C+37%2C+38%2C+39%2C+40%2C+42%2C+43%2C+44%2C+45%2C+48%2C+50%2C+51%2C+53%2C+54%2C+55%2C+56%2C+60%2C+61%2C+62%2C+63%2C+64%2C+65%2C+69%2C+72%2C+75%2C+79%2C+81%2C+83%2C+89%2C+92%2C+94%2C+95%2C+101%2C+119%2C+131&family=X0) \[[10.1006/jnth.1998.2343](https://doi.org/10.1006/jnth.1998.2343), [MR:1688168](https://www.ams.org/mathscinet-getitem?mr=1688168)\], \[[arXiv:1207.2009](https://arxiv.org/abs/1207.2009), [MR:3086199](https://www.ams.org/mathscinet-getitem?mr=3086199)\]. Among them, there are
+[30 values for which they are non-hyperelliptic](https://beta.lmfdb.org/ModularCurve/Q/?level=34%2C+38%2C+42%2C+43%2C+44%2C+45%2C+51%2C+53%2C+54%2C+55%2C+56%2C+60%2C+61%2C+62%2C+63%2C+64%2C+65%2C+69%2C+72%2C+75%2C+79%2C+81%2C+83%2C+89%2C+92%2C+94%2C+95%2C+102%2C+119%2C+131&family=X0).
 
-{bpref "modcurve.rational_points"}[Rational points]: There are only <a href = "\{\{url\_for('modcurve.index\_Q',level='1,2,3,4,5,6,7,8,9,10,12,13,16,18,25,11,14,15,17,19,21,27,37,43,67,163',family='X0')\}\}">26 curves in this family</a> that have non-cuspidal rational points , .
+{bpref "modcurve.rational_points"}[Rational points]: There are only [26 curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C12%2C13%2C16%2C18%2C25%2C11%2C14%2C15%2C17%2C19%2C21%2C27%2C37%2C43%2C67%2C163&family=X0) that have non-cuspidal rational points \[[10.1007/BF01390348](https://doi.org/10.1007/BF01390348), [MR:0482230](https://www.ams.org/mathscinet-getitem?mr=0482230)\], \[[10.1112/jlms/s2-23.3.415](https://doi.org/10.1112/jlms/s2-23.3.415), [MR:0616546](https://www.ams.org/mathscinet-getitem?mr=0616546)\].
 
 Depends on: {uses "ag.bielliptic_curve"}[] {uses "ag.hyperelliptic_curve"}[] {uses "modcurve.rational_points"}[]
 :::
@@ -559,14 +559,14 @@ Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 *Remarks on $`X_1(N)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.x1.remarks))
 
 {bpref "ag.hyperelliptic_curve"}[Hyperelliptic curves]: There are only
-<a href = "\{\{url\_for('modcurve.index\_Q',level='13,16,18',family="X1")\}\}">3 hyperelliptic curves in this family</a>
-.
+[3 hyperelliptic curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=13%2C16%2C18&family=X1)
+\[[10.21099/tkbjm/1496161667](https://doi.org/10.21099/tkbjm/1496161667), [MR:1138196](https://www.ams.org/mathscinet-getitem?mr=1138196)\].
 
 {bpref "ag.bielliptic_curve"}[Bielliptic curves]: There are only
-<a href = "\{\{url\_for('modcurve.index\_Q',level='13,16,17,18,20,21,22,24',family="X1")\}\}">8 bielliptic curves in this family</a>
-.
+[8 bielliptic curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=13%2C16%2C17%2C18%2C20%2C21%2C22%2C24&family=X1)
+\[[10.4064/aa112-1-5](https://doi.org/10.4064/aa112-1-5), [MR:2040593](https://www.ams.org/mathscinet-getitem?mr=2040593)\].
 
-{bpref "modcurve.rational_points"}[Rational points]: There are only <a href = "\{\{url\_for('modcurve.index\_Q',level='1,2,3,4,5,6,7,8,9,10,12',family='X1')\}\}">11 curves in this family</a> that have non-cuspidal rational points . These are exactly the curves of genus 0.
+{bpref "modcurve.rational_points"}[Rational points]: There are only [11 curves in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C12&family=X1) that have non-cuspidal rational points \[[10.1007/BFb0063941](https://doi.org/10.1007/BFb0063941), [MR:0450283](https://www.ams.org/mathscinet-getitem?mr=0450283)\]. These are exactly the curves of genus 0.
 
 Depends on: {uses "ag.bielliptic_curve"}[] {uses "ag.hyperelliptic_curve"}[] {uses "modcurve.rational_points"}[]
 :::
@@ -616,9 +616,9 @@ The {bpref "modcurve.canonical_field"}[canonical field of definition] of $`X_{\m
 
 {bpref "ag.hyperelliptic_curve"}[Hyperelliptic curves]: There are no hyperelliptic curves in this family.
 
-{bpref "ag.bielliptic_curve"}[Bielliptic curves]: There are only <a href = "\{\{url\_for('modcurve.index\_Q',level='7,8',family="Xarith")\}\}">2 in this family</a>:
+{bpref "ag.bielliptic_curve"}[Bielliptic curves]: There are only [2 in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=7%2C8&family=Xarith):
  the curve $`X_{\textup{arith}}(7)` is isomorphic to the Klein quartic and the curve $`X_{\textup{arith}}(8)`
- is isomorphic to the Wiman curve .
+ is isomorphic to the Wiman curve \[[10.4064/aa161-3-6](https://doi.org/10.4064/aa161-3-6), [MR:3145452](https://www.ams.org/mathscinet-getitem?mr=3145452)\].
 
 Depends on: {uses "ag.bielliptic_curve"}[] {uses "ag.hyperelliptic_curve"}[] {uses "modcurve.canonical_field"}[]
 :::
@@ -678,7 +678,7 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::definition "modcurve.xns.remarks"
 *Remarks on $X\_\{\mathrm\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xns.remarks))
 
-For $`N=p` prime modular curve $`X_{\mathrm{ns}}(p)` has the following moduli interpretation.  It parameterizes $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational *oriented necklace*: a $`\Gal_k`-stable cyclic permutation of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` .
+For $`N=p` prime modular curve $`X_{\mathrm{ns}}(p)` has the following moduli interpretation.  It parameterizes $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational *oriented necklace*: a $`\Gal_k`-stable cyclic permutation of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` \[[arXiv:1402.3498](https://arxiv.org/abs/1402.3498), [10.1017/S0017089517000180](https://doi.org/10.1017/S0017089517000180)\].
 :::
 
 :::definition "modcurve.xns_plus"
@@ -692,7 +692,7 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::definition "modcurve.xns_plus.remarks"
 *Remarks on $X\_\{\mathrm\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xns_plus.remarks))
 
-For $`N=p` prime the modular curve $`X_{\mathrm{ns}}^+(p)` has the following moduli interpretation.  Non-cuspidal points correspond to $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational (unoriented) *necklace*: a $`\Gal_k`-stable pair of inverse cyclic permutations of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` .
+For $`N=p` prime the modular curve $`X_{\mathrm{ns}}^+(p)` has the following moduli interpretation.  Non-cuspidal points correspond to $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational (unoriented) *necklace*: a $`\Gal_k`-stable pair of inverse cyclic permutations of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` \[[arXiv:1402.3498](https://arxiv.org/abs/1402.3498), [10.1017/S0017089517000180](https://doi.org/10.1017/S0017089517000180)\].
 :::
 
 :::definition "modcurve.xpm1"
@@ -743,8 +743,8 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 *Remarks on $X\_\{\mathrm\{sp.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xsp.remarks))
 
 {bpref "ag.hyperelliptic_curve"}[Hyperelliptic curves]:
-The modular curve $`X_{\mathrm{sp}}(N)` is isomorphic to $`X_0(N^2)` .
-There are no hyperelliptic curves in this family   .
+The modular curve $`X_{\mathrm{sp}}(N)` is isomorphic to $`X_0(N^2)` \[[10.1112/S0024611598000392](https://doi.org/10.1112/S0024611598000392), [MR:1625491](https://www.ams.org/mathscinet-getitem?mr=1625491)\].
+There are no hyperelliptic curves in this family   \[[10.24033/bsmf.1789](https://doi.org/10.24033/bsmf.1789), [MR:0364259](https://www.ams.org/mathscinet-getitem?mr=0364259)\].
 
 Depends on: {uses "ag.hyperelliptic_curve"}[]
 :::
@@ -766,7 +766,7 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 
 {bpref "ag.hyperelliptic_curve"}[Hyperelliptic curves]:
 There is only
-<a href = "\{\{url\_for('modcurve.index\_Q',level='11',family="Xspplus")\}\}">1 hyperelliptic curve in this family</a>, namely $`X_{\mathrm{sp}}^+(11)` .
+[1 hyperelliptic curve in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=11&family=Xspplus), namely $`X_{\mathrm{sp}}^+(11)` \[[10.1112/blms/bdw019](https://doi.org/10.1112/blms/bdw019), [MR:3532138](https://www.ams.org/mathscinet-getitem?mr=3532138)\].
 
 Depends on: {uses "ag.hyperelliptic_curve"}[]
 :::

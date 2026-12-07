@@ -44,8 +44,8 @@ Depends on: {uses "av.simple"}[]
 
 A *Deligne module* is a finitely generated free $`\mathbb{Z}`-module $`M` together with a $`\mathbb{Z}`-linear endomorphism $`F` inducing an action of the Frobenius order $`\mathbb{Z}[F,V]` of some isogeny class determined by a Weil polynomial $`h(x)` such that the action of $`F` on $`M` has characteristic polynomial $`h(x)`.
 If the characteristic polynomial $`h(x)` is squarefree, than $`M` can be identified with a fractional $`\mathbb{Z}[F,V]`-ideal in in the étale $`\mathbb{Q}`-algebra $`\mathbb{Q}[F]`.
-The whole category of ordinary abelian variety over any finite field $`\mathbb{F}_q` can be described using Deligne modules, by a result of Deligne .
-The same holds for the category of abelian varieties over a prime finite field $`\mathbb{F}_p` whose characteristic polynomials don't have real roots, thanks to a result by Centeleghe-Stix .
+The whole category of ordinary abelian variety over any finite field $`\mathbb{F}_q` can be described using Deligne modules, by a result of Deligne \[[10.1007/BF01406076](https://doi.org/10.1007/BF01406076), [MR:254059](https://www.ams.org/mathscinet-getitem?mr=254059)\].
+The same holds for the category of abelian varieties over a prime finite field $`\mathbb{F}_p` whose characteristic polynomials don't have real roots, thanks to a result by Centeleghe-Stix \[[10.2140/ant.2015.9.225](https://doi.org/10.2140/ant.2015.9.225), [MR:3317765](https://www.ams.org/mathscinet-getitem?mr=3317765), [arXiv:1501.02446v1](https://arxiv.org/abs/1501.02446v1)\].
 :::
 
 :::definition "av.endomorphism_field"

@@ -28,7 +28,7 @@ Depends on: {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_
 
 All data in the Sato-Tate group database was computed using rigorous algorithms that do not depend on any unproved hypotheses.
 
-The completeness of the list of 52 {bpref "st_group.rational"}[rational] Sato-Tate groups of {bpref "st_group.weight"}[weight] 1 and {bpref "st_group.degree"}[degree] 4 in the database is the main theorem of .  As noted in this paper, there are 3 additional subgroups of $`\mathrm{USp}(4)` that satisfy the Sato-Tate axioms in weight 1 but do not arise as Sato--Tate groups of abelian surfaces; these are not included in the database.
+The completeness of the list of 52 {bpref "st_group.rational"}[rational] Sato-Tate groups of {bpref "st_group.weight"}[weight] 1 and {bpref "st_group.degree"}[degree] 4 in the database is the main theorem of \[[arXiv:1110.6638](https://arxiv.org/abs/1110.6638), [10.1112/S0010437X12000279](https://doi.org/10.1112/S0010437X12000279), [MR:2982436](https://www.ams.org/mathscinet-getitem?mr=2982436)\].  As noted in this paper, there are 3 additional subgroups of $`\mathrm{USp}(4)` that satisfy the Sato-Tate axioms in weight 1 but do not arise as Sato--Tate groups of abelian surfaces; these are not included in the database.
 
 Depends on: {uses "st_group.degree"}[] {uses "st_group.rational"}[] {uses "st_group.weight"}[]
 :::
@@ -127,7 +127,7 @@ Depends on: {uses "st_group.ambient"}[] {uses "st_group.definition"}[]
 
 The *first $`a_2` moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the expected value of the quadratic coefficient of the characteristic polynomial of a random element of $`G` (under its {bpref "group.haar_measure"}[Haar measure]).
 
-When $`G` is the Sato-Tate group of an {bpref "ag.abelian_variety"}[abelian variety], the first $`a_2` moment is equal to the rank of its Néron–Severi group .
+When $`G` is the Sato-Tate group of an {bpref "ag.abelian_variety"}[abelian variety], the first $`a_2` moment is equal to the rank of its Néron–Severi group \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -137,7 +137,7 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "group.haar_measure"}[] {uses "s
 
 The *fourth trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the expected value of the fourth power of the trace of a random element of $`G` (under the {bpref "group.haar_measure"}[Haar measure]).
 
-By a result known as "Larsen's alternative" , if the fourth trace moment is less than or equal to 5 then $`G` is irreducible, and for $`G` of odd {bpref "st_group.weight"}[weight], the fourth trace moment is 3 when $`G=\mathrm{USp}(2g)` and greater than 3 otherwise.
+By a result known as "Larsen's alternative" \[[MR:2058618](https://www.ams.org/mathscinet-getitem?mr=2058618)\], if the fourth trace moment is less than or equal to 5 then $`G` is irreducible, and for $`G` of odd {bpref "st_group.weight"}[weight], the fourth trace moment is 3 when $`G=\mathrm{USp}(2g)` and greater than 3 otherwise.
 
 Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::
@@ -217,7 +217,7 @@ Depends on: {uses "st_group.component_group"}[] {uses "st_group.components"}[] {
 
 The *moment matrix* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the matrix of moments $`\mathrm{E}[\chi_i\chi_j]` with $`\chi_i` and $`\chi_j` ranging over the irreducible characters of the {bpref "st_group.ambient"}[ambient group] that contains $`G`;  The irreducible characters are ordered according to their highest weight, which can be written as a monomial in the elementary symmetric functions; these are ordered by (unweighted) degree and then by reverse lexicographic order of exponent vectors.  The *diagonal* of the moment matrix is the vector $`(\mathrm{E}[\chi_i^2])`.
 
-In the symplectic case the irreducible characters of $`\mathrm{USp}(2g)` can be explicitly computed via the Brauer-Klimyk formula using the algorithm of Shieh .  Each character $`\chi` is then an integer polynomial in $`a_1,\ldots a_g` and the moments $`\mathrm{E}[\chi_i\chi_j]` can be computed as integer linear combinations of entries of the {bpref "st_group.moment_simplex"}[moment simplex] corresponding to the terms of $`\chi_i\chi_j`.
+In the symplectic case the irreducible characters of $`\mathrm{USp}(2g)` can be explicitly computed via the Brauer-Klimyk formula using the algorithm of Shieh \[[arXiv:1605.07743](https://arxiv.org/abs/1605.07743), [10.1112/S1461157016000279](https://doi.org/10.1112/S1461157016000279)\].  Each character $`\chi` is then an integer polynomial in $`a_1,\ldots a_g` and the moments $`\mathrm{E}[\chi_i\chi_j]` can be computed as integer linear combinations of entries of the {bpref "st_group.moment_simplex"}[moment simplex] corresponding to the terms of $`\chi_i\chi_j`.
 
 Depends on: {uses "st_group.ambient"}[] {uses "st_group.definition"}[] {uses "st_group.moment_simplex"}[]
 :::
@@ -255,7 +255,7 @@ If $`a_i:=a_i(g)` denotes the $`i`th coefficient of the characteristic polynomia
 
 $$`\mathrm{Pr}[a_i=n] := \mu(\{g\in G|a_i(g)=n\})`
 
-can be viewed as the *probability* that a random $`g\in G` satisfies $`a_i(g)=n`. This is a rational number equal to the proportion of connected components of G on which $`a_i` is identically equal to $`n`, by Proposition 8.4.3.3 of Serre's \*Lecture's on $`N_X(p)`\* .  This probability is necessarily zero unless $`n` is one of a finite set of integers.
+can be viewed as the *probability* that a random $`g\in G` satisfies $`a_i(g)=n`. This is a rational number equal to the proportion of connected components of G on which $`a_i` is identically equal to $`n`, by Proposition 8.4.3.3 of Serre's \*Lecture's on $`N_X(p)`\* \[[10.1201/b11315](https://doi.org/10.1201/b11315)\].  This probability is necessarily zero unless $`n` is one of a finite set of integers.
 
 Note that while $`\mathrm{Pr}[a_i=n]=0` implies that $`\{g\in G:a_i(g) = n\}` has measure zero, this set need not be empty (unless $`G` is finite).
 
@@ -293,7 +293,7 @@ Depends on: {uses "st_group.definition"}[]
 
 The *second trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the expected value of the square of the trace of a random element of $`G` (under its {bpref "group.haar_measure"}[Haar measure]).
 
-When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] .
+When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
 Depends on: {uses "ag.endomorphism_algebra"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -331,7 +331,7 @@ A rational Sato-Tate group is *maximal* if it has no supergroups.
 Depends on: {uses "st_group.definition"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[]
 :::
 
-:::definition "st_group.symplectic_form" (lean := "LinearMap.BilinForm.IsAlt, LinearMap.BilinForm.Nondegenerate, LinearMap.BilinForm")
+:::definition "st_group.symplectic_form" (lean := "LinearMap.BilinForm.IsAlt, LinearMap.BilinForm.Nondegenerate, LinearMap.BilinForm, LinearMap.BilinForm.IsAlt.even_finrank, LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J")
 *Symplectic form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.symplectic_form))
 
 A *symplectic form* on a vector space $`V` over a field $`k` is a non-degenerate alternating bilinear form $`\omega\colon V\times V\to k`.  This means that
