@@ -316,6 +316,7 @@ import LeanBridge.ForMathlib.GroupTheory.PolycyclicPresentation
 import LeanBridge.ForMathlib.GroupTheory.RankFrattini
 import LeanBridge.ForMathlib.GroupTheory.RationalClassWeight
 import LeanBridge.ForMathlib.GroupTheory.RationalConjugacy
+import LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.CentralExtension
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.KleinFour
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.MaximalStem
