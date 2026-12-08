@@ -2422,6 +2422,16 @@
     "Subgroup.IsMaximalCyclic": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacy",
     "RatConjClasses.isMaximal_mk_iff": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacy"
   },
+  "group.division_small_large": {
+    "RatConjClasses.IsSmall": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "RatConjClasses.IsLarge": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "RatConjClasses.IsLargeBySize": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "MaximalSubgroupTree": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "MaximalSubgroupTree.narrowCount": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "RatConjClasses.isLarge_of_isLargeBySize": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "RatConjClasses.isLarge_iff_not_isSmall": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge",
+    "RatConjClasses.isSmall_iff_of_key_eq": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge"
+  },
   "group.element_order": {
     "orderOf": "Mathlib.GroupTheory.OrderOfElement",
     "addOrderOf": "Mathlib.GroupTheory.OrderOfElement",
@@ -2822,10 +2832,6 @@
     "IsZGroup.isMetacyclic": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Metacyclic",
     "IsSimpleGroup.isAlmostSimple": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.AlmostSimple",
     "IsSimpleGroup.isQuasisimple": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple"
-  },
-  "group.pseudo_random_elements": {
-    "Nat.isGreatest_prime_lt_two_pow_128": "LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128",
-    "Nat.prime_two_pow_128_sub_159": "LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128"
   },
   "group.psl2r": {
     "Matrix.ProjectiveSpecialLinearGroup": "Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup",

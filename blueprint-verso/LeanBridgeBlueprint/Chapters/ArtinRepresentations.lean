@@ -129,6 +129,8 @@ The label for an {bpref "artin"}[Artin representation] takes the form A.B.C.DcE 
 
 The conductor is given in factored form with the following encoding.  Underscores (\_) are to be interpreted as multiplication signs and "e" indicates exponentiation.  So, 2e3\_59 converts to $`2^3\cdot 59`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.IsArtinLabelPrefix`, `Nat.lmfdbFactoredForm`, `Representation.IsArtinLabelPrefix.eq`, `Representation.artinConductor`, `Representation.minPermutationDegree`.
+
 Depends on: {uses "artin"}[] {uses "artin.conductor"}[] {uses "artin.dimension"}[] {uses "artin.galois_orbit"}[] {uses "artin.permutation_container"}[] {uses "gg.tnumber"}[]
 :::
 
@@ -144,6 +146,8 @@ $`\prod_p\det(I-\rho(\mathrm{Frob}(p))p^{-s})^{-1}`, where $`\mathrm{Frob}(p)`
 denotes the {bpref "gg.conjugacy_classes"}[conjugacy class] of Frobenius elements above $`p`.  When $`\rho` is {bpref "artin.ramified_primes"}[ramified]
 at $`p`, $`\rho(\mathrm{Frob}(p))` should be interpreted as acting on the
 invariant subspace $`V^{I_p}` of the {bpref "lf.inertia_group"}[inertia group] at $`p`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.IsArtin.lFunction`, `Representation.IsArtin.multipliable_lFunction`, `Representation.artinLFunction`, `Representation.frobeniusInertiaInvariants`, `Representation.apply_eq_frobeniusInertiaInvariants`, `Representation.artinEulerPolynomial_eq`.
 
 Depends on: {uses "artin"}[] {uses "artin.ramified_primes"}[] {uses "gg.conjugacy_classes"}[] {uses "lf.inertia_group"}[] {uses "lfunction"}[] {uses "lfunction.euler_product"}[]
 :::

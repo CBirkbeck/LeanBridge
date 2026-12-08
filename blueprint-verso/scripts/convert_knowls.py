@@ -10,7 +10,9 @@ declarations the knowl links with `DEFINES(..., mathlib=...)` (written as `\\lea
 update_knowls.py) followed by the declarations listed for it in blueprint/src/lean_links.json
 (Tau Ceti and LeanBridge ones, and Mathlib ones the knowl does not link yet), whose modules the
 generated Prelude imports. Those of them that have a Tau Ceti Review page (the snapshot
-blueprint/src/tauceti_review.json) are linked to it in a line "Tau Ceti Review: ...".
+blueprint/src/tauceti_review.json) are linked to it in a line "Tau Ceti Review: ...". A partly formalised
+knowl (blueprint/src/partial_links.json) has no `(lean := ...)`: a line "Partially formalised" lists its
+declarations instead.
 """
 import json
 import re
@@ -62,6 +64,14 @@ LABEL_ALIASES = {
 _links_path = os.path.join(SRC, "lean_links.json")
 LEAN_LINKS = json.load(open(_links_path)) if os.path.exists(_links_path) else {}
 
+# The partly formalised knowls, as {label: {declaration: module}}: every such knowl of the work tracker, with the
+# declarations of its latest record (blueprint/src/partial_links.json, written by the knowl-audit tracker builder). Their
+# nodes list these declarations in a line of their own instead of `(lean := ...)`, which would count them formalised.
+_partial_path = os.path.join(SRC, "partial_links.json")
+PARTIAL_LINKS = json.load(open(_partial_path)) if os.path.exists(_partial_path) else {}
+SOURCE = {"Mathlib": "Mathlib", "TauCeti": "Tau Ceti", "LeanBridge": "LeanBridge", "Init": "Lean core",
+          "Std": "Lean core"}
+
 # The Mathlib and Tau Ceti declarations that have a page on Tau Ceti Review (independent reviews of every
 # statement of Tau Ceti and of the Mathlib it rests on), as a snapshot of the review data:
 # blueprint/src/tauceti_review.json, written by the knowl-audit tool review_snapshot.py. A declaration's page is
@@ -78,6 +88,20 @@ def review_line(decls):
         return ''
     links = ', '.join(f'[`{d}`]({REVIEW["site"]}{quote(d, safe="-_.~")})' for d in rev)
     return f'\nTau Ceti Review: {links}.\n'
+
+
+def partial_line(decls):
+    """The line of a partly formalised knowl: its declarations ({declaration: module}) by source, as in the work tracker's
+    "Declarations (…):" lists."""
+    srcs = []
+    for mod in decls.values():
+        s = SOURCE.get(mod.split('.')[0], mod.split('.')[0])
+        if s not in srcs:
+            srcs.append(s)
+    line = '\n*Partially formalised*: the Work tracker says what is missing.'
+    if decls:
+        line += f' Declarations ({" · ".join(srcs)}): ' + ', '.join(f'`{d}`' for d in decls) + '.'
+    return line + '\n'
 
 
 def tex_prelude_block():
@@ -373,8 +397,15 @@ def convert_knowl(path):
         link = f' ([LMFDB]({url}))' if url else ''
         lead = f'*{t}.*{link}\n\n'
     uses_line = ' '.join(f'{{uses "{u}"}}[]' for u in uses)
-    lean = f' (lean := "{", ".join(decls)}")' if decls else ''
-    chunk = f':::definition "{label}"{lean}\n{lead}{body}\n' + review_line(decls)
+    partial = ''
+    if label in PARTIAL_LINKS:
+        # The knowl's own links (`\lean{...}`) are Mathlib declarations; its Lean links keep their modules.
+        mods = {d: LEAN_LINKS.get(label, {}).get(d, 'Mathlib') for d in decls}
+        for d, mod in PARTIAL_LINKS[label].items():
+            mods.setdefault(d, mod)
+        decls, partial = list(mods), partial_line(mods)
+    lean = f' (lean := "{", ".join(decls)}")' if decls and not partial else ''
+    chunk = f':::definition "{label}"{lean}\n{lead}{body}\n' + partial + review_line(decls)
     if uses_line:
         chunk += f'\nDepends on: {uses_line}\n'
     chunk += ':::\n'
@@ -433,7 +464,8 @@ def metadata(part):
 
 def lean_imports():
     """`Mathlib` for the knowls' links, then the modules of the mapped declarations in the chapters."""
-    mods = {mod for label, links in LEAN_LINKS.items() if label in ALL_LABELS for mod in links.values()}
+    mods = {mod for label, links in LEAN_LINKS.items() if label in ALL_LABELS and label not in PARTIAL_LINKS
+            for mod in links.values()}
     return ["Mathlib"] + sorted(mods)
 
 

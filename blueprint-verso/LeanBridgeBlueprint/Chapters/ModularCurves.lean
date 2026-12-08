@@ -24,6 +24,8 @@ Like $`X_{\text{full}}(N)`, the curve $`X_H` is {bpref "ag.curve.smooth"}[smooth
 
 The curve $`X_H` can alternatively be constructed as the coarse moduli space of the stack $`\mathcal X_H` over $`\Q` defined in Deligne-Rapoport \[[MR:0337993](https://www.ams.org/mathscinet-getitem?mr=0337993), [10.1007/978-3-540-37855-6\_4](https://doi.org/10.1007/978-3-540-37855-6_4)\].  Both constructions of $`X_H` can be carried out over any field of characteristic not dividing $`N`, or even over $`\Z[1/N]`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.curve.smooth"}[] {uses "ag.quotient_curve"}[] {uses "cmf.congruence_subgroup"}[] {uses "ec"}[] {uses "ec.galois_rep"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "mf.upper_half_plane"}[] {uses "modcurve.cusps"}[] {uses "modcurve.level_structure"}[] {uses "modcurve.xn"}[]
 :::
 
@@ -60,6 +62,8 @@ Also, $`K` is the subfield of $`\mathbb{Q}^{\textup{ab}}` fixed by $`\det(H) \le
 
 It can happen that a geometric component of $`X_H` is definable over a field smaller than its canonical field of definition.  For example, the canonical field of definition of a geometric component of the {bpref "modcurve.xn"}[full modular curve] $`X_{\text{full}}(N)_{\mathbb{Q}}` is $`\mathbb{Q}(\zeta_N)`, but any such geometric component is the base extension of the curve {bpref "modcurve.xarith"}[$`X_{\mathrm{arith}}(N)`] over $`\mathbb{Q}`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.canonicalField`, `Matrix.GeneralLinearGroup.canonicalFieldOfLevel`, `Matrix.GeneralLinearGroup.detReduction`.
+
 Depends on: {uses "ag.geom_component"}[] {uses "modcurve"}[] {uses "modcurve.level"}[] {uses "modcurve.xn"}[]
 :::
 
@@ -88,6 +92,8 @@ The statements above hold also if $`\Q` and $`\overline{\Q}` are replaced by $`k
 
 The curve $`(X_H)_{\Q}` is integral.  It is geometrically integral if and only if $`\det H_N = (\Z/N\Z)^\times`, or equivalently $`\det H = \widehat{\Z}^\times`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.geom_component"}[] {uses "modcurve"}[] {uses "modcurve.xn"}[]
 :::
 
@@ -95,6 +101,10 @@ Depends on: {uses "ag.geom_component"}[] {uses "modcurve"}[] {uses "modcurve.xn"
 *Contains $`-I`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.contains_negative_one))
 
 A {bpref "modcurve"}[modular curve] $`X_H` with $`-I\in H\in \GL_2(\widehat{\Z})` has the property that if an {bpref "ec"}[elliptic curve] $`E` over a number field $`K` has $`j`-invariant $`j(E)\ne 0,1728` in the image of $`j\colon X_H\to X(1)`, then the mod-$`N` Galois image of every {bpref "av.twist"}[twist] of $`E` is conjugate to a subgroup of the projection of $`H` to $`\GL_2(\Z/N\Z)`. Modular curves $`X_H` with $`-I\not\in H` do not enjoy this property.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `Subgroup.adjoinNegOne_eq_self_iff`, `Subgroup.adjoinNegOne`.
+
+Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne).
 
 Depends on: {uses "av.twist"}[] {uses "ec"}[] {uses "modcurve"}[]
 :::
@@ -110,6 +120,8 @@ The Galois orbit of a cusp of $`H` is its orbit under the action of $`\Gal_{\Q}`
 
 The sizes of the Galois orbits of the cusps of $`H` form a multiset of integers that may be expressed in exponential notation, for example $`2^2\cdot 4^3` indicates that there are five *cusp orbits*, 2 of size 2 and 3 of size 4, and a total of 16 cusps.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.CuspOrbit`, `Matrix.GeneralLinearGroup.cuspOrbitSize`, `Matrix.GeneralLinearGroup.numCuspOrbitsOfSize`, `Matrix.GeneralLinearGroup.cuspGaloisRel`, `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter`.
+
 Depends on: {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
 
@@ -119,6 +131,10 @@ Depends on: {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 For an open subgroup $`H` of $`\GL_2(\widehat{\Z})` with $`\det(H) =\widehat{\Z}^\times`, the *cusps* of $`H` are the double cosets $`\pm H  \backslash \GL_2(\widehat{\Z}) /\langle \delta\rangle`, where $`\delta := \begin{bmatrix}1&1\\0&1\end{bmatrix}`.  These correspond to the {bpref "modcurve.cusps"}[cusps]  of the modular curve $`X_H`.
 
 The *width* of a cusp $`c \in \pm H  \backslash \GL_2(\widehat{\Z}) /\langle \delta\rangle` is the number of right cosets it contains, or equivalently the smallest integer $`h` such that $`c\delta^h = c`. The sum of the cusp widths is equal to the {bpref "modcurve.psl2index"}[$`\PSL_2`-index] of $`H`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.adelicCuspWidth`, `Subgroup.adjoinNegOne`, `DoubleCoset.Quotient`.
+
+Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne), [`DoubleCoset.Quotient`](https://taucetiproject.org/review/#/d/DoubleCoset.Quotient).
 
 Depends on: {uses "modcurve.cusps"}[] {uses "modcurve.psl2index"}[]
 :::
@@ -146,6 +162,8 @@ We list two types of information about the *isogeny decomposition* of $`J_H`:
 
 When $`X_H` has {bpref "modcurve.genus"}[genus] zero, $`J_H` is the trivial abelian variety of dimension zero, and no isogeny decomposition information is listed.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "av.decomposition"}[] {uses "av.isogeny"}[] {uses "av.simple"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.label"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "modcurve"}[] {uses "modcurve.genus"}[]
 :::
 
@@ -166,6 +184,10 @@ Depends on: {uses "ec"}[] {uses "ec.q.minimal_twist"}[] {uses "modcurve"}[] {use
 *Elliptic points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.elliptic_points))
 
 An *elliptic point* on the {bpref "modcurve"}[modular curve] $`X_H` is a point whose stabilizer under the action of the {bpref "cmf.congruence_subgroup"}[congruence subgroup] $`\Gamma_H` is finite and nontrivial.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.ellipticPoints`, `Matrix.GeneralLinearGroup.modularGammaPSL`, `Matrix.GeneralLinearGroup.ellipticPoints_eq_ellipticOrbits`, `Subgroup.ellipticOrbits`, `Matrix.GeneralLinearGroup.modularGamma`.
+
+Tau Ceti Review: [`Subgroup.ellipticOrbits`](https://taucetiproject.org/review/#/d/Subgroup.ellipticOrbits).
 
 Depends on: {uses "cmf.congruence_subgroup"}[] {uses "modcurve"}[]
 :::
@@ -197,6 +219,8 @@ If $`H` and $`H'` are open subgroups of $`\GL_2(\widehat{\Z})`, the *fiber produ
 
 Concretely, in the case that $`H` and $`H'` have coprime {bpref "gl2.level"}[levels] $`N` and $`N'`, this means that $`X_H\times X_H' = X_{H\cap H'}`, a modular curve of level $`NN'`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "gl2.level"}[] {uses "modcurve"}[]
 :::
 
@@ -207,6 +231,8 @@ For an {bpref "gl2.open"}[open subgroup] $`H \leq \GL_2(\widehat{\Z})`, the *Gas
 
 Let $`H,H' \leq \GL_2(\widehat{\Z})` be in the same Gassmann class.  Then $`H,H'` have the same {bpref "modcurve.level"}[level], {bpref "modcurve.index"}[index] and {bpref "modcurve.genus"}[genus].  Moreover, the {bpref "ag.jacobian"}[Jacobians] of $`X_H` and $`X_{H'}` are {bpref "av.isogeny"}[isogenous] (see Corollary 4 of Prasad-Rajan \[[10.1016/S0022-314X(02)00053-7](https://doi.org/10.1016/S0022-314X%2802%2900053-7)\], applied to the covering curve $`X_{\mathrm{full}}(N)`), hence $`L(X_H,s)=L(X_{H'},s)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.gassmannClass`, `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`, `Subgroup.IsGassmannEquivalent`, `Subgroup.AlmostConjugate.equivalence`.
+
 Depends on: {uses "ag.jacobian"}[] {uses "av.isogeny"}[] {uses "gl2.open"}[] {uses "group.gassmann_equivalence"}[] {uses "modcurve.genus"}[] {uses "modcurve.index"}[] {uses "modcurve.level"}[]
 :::
 
@@ -214,6 +240,8 @@ Depends on: {uses "ag.jacobian"}[] {uses "av.isogeny"}[] {uses "gl2.open"}[] {us
 *Genus of a modular curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.genus))
 
 By the *genus* of a {bpref "modcurve"}[modular curve] $`X_H`, we mean the genus of any of its {bpref "ag.geom_component"}[geometric components].   This equals the {bpref "gl2.genus"}[genus] of the {bpref "gl2.open"}[open subgroup] $`H\leq \GL_2(\widehat{\Z})`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.geom_component"}[] {uses "gl2.genus"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 :::
@@ -233,6 +261,8 @@ Depends on: {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "modcurve"}[
 
 The *$`K`-gonality* $`\gamma` of a {bpref "modcurve"}[modular curve] $`X_H` is the {bpref "ag.gonality"}[gonality] of any of its {bpref "ag.geom_component"}[geometric components] over its {bpref "modcurve.canonical_field"}[canonical field of definition] $`K`.  (The geometric gonality of that component might be smaller than the $`K`-gonality.)
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.geom_component"}[] {uses "ag.gonality"}[] {uses "modcurve"}[] {uses "modcurve.canonical_field"}[]
 :::
 
@@ -240,6 +270,10 @@ Depends on: {uses "ag.geom_component"}[] {uses "ag.gonality"}[] {uses "modcurve"
 *Index of a modular curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.index))
 
 The *index* of a {bpref "modcurve"}[modular curve] $`X_H` is the {bpref "gl2.index"}[index] of the {bpref "gl2.open"}[open subgroup] $`H\leq \GL_2(\widehat{\Z})`.  The degree of the canonical morphism $`j \colon X_H\to X(1)\simeq \mathbb{P}^1` equals the index when $`-1 \in H`, and equals half the index if $`-1 \notin H`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `Subgroup.index`.
+
+Tau Ceti Review: [`Subgroup.index`](https://taucetiproject.org/review/#/d/Subgroup.index).
 
 Depends on: {uses "gl2.index"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 :::
@@ -262,6 +296,8 @@ Invariants of a {bpref "modcurve"}[modular curve] $`X_H` include its
 all of which can be derived group-theoretically as properties of $`H`.  Geometric invariants of the curve $`X_H` include
 
 - {bpref "modcurve.gonality"}[gonality]
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicLevel`, `Matrix.GeneralLinearGroup.adelicGenus`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.cm_discriminants"}[] {uses "modcurve.cusps"}[] {uses "modcurve.genus"}[] {uses "modcurve.gonality"}[] {uses "modcurve.index"}[] {uses "modcurve.level"}[]
 :::
@@ -317,6 +353,8 @@ When $`\det(H)=\widehat{\Z}^\times` and $`-I\not \in H` this label has the form 
 
 - $`n` is a positive integer that distinguishes $`H` from nonconjugate refinements of $`H'` of the same level.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.ModularCurveLabel`, `Matrix.GeneralLinearGroup.modularCurveLabel`, `Matrix.GeneralLinearGroup.index_eq_two_mul_index_adjoinNegOne`, `Matrix.GeneralLinearGroup.adelicLevel_conj`, `Matrix.GeneralLinearGroup.index_conj`.
+
 Depends on: {uses "gl2.genus"}[] {uses "gl2.index"}[] {uses "gl2.label"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.gassmann_class"}[]
 :::
 
@@ -350,6 +388,8 @@ Invariants of a rational $`H`-level structure include:
 
 - *N-torsion field degree* the minimal degree of an extension $`L/K` for which $`E[N]\subseteq E(L)`; this is simply the cardinality of the reduction of $`H` to $`\GL_2(\Z/N\Z)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.levelStructure`, `WeierstrassCurve.IsRationalLevelStructure`, `WeierstrassCurve.cyclicIsogenyFieldDegree`, `WeierstrassCurve.cyclicTorsionFieldDegree`, `WeierstrassCurve.torsionFieldDegree`.
+
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.galois_rep"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "nf"}[]
 :::
 
@@ -360,6 +400,8 @@ A {bpref "modcurve"}[modular curve] $`X/\Q` has a *local obstruction* (to ration
 
 When $`X` has {bpref "modcurve.genus"}[genus] $`0` the absence of local obstructions guarantees the existence of rational points, but this is not true in general.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasLocalObstruction`, `AlgebraicGeometry.Scheme.HasPointIn`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction`.
+
 Depends on: {uses "modcurve"}[] {uses "modcurve.genus"}[]
 :::
 
@@ -369,6 +411,8 @@ Depends on: {uses "modcurve"}[] {uses "modcurve.genus"}[]
 {bpref "gl2.open"}[Open subgroups] $`H_1,H_2\le \GL_2(\widehat{\Z})` for which $`H_1\cap \SL_2(\widehat{\Z}) = H_2\cap SL_2(\widehat{\Z})` are said to be *twists*. The corresponding {bpref "modcurve"}[modular curves] $`X_{H_1}` and $`X_{H_2}` become isomorphic after {bpref "ag.base_change"}[base change] to any cyclotomic field $`\Q(\zeta_n)` where $`n` is divisible by the {bpref "modcurve.level"}[level] of both $`H_1` and $`H_2`.
 
 The *minimal twist* of a modular curve $`X_H` with $`\det(H)=\widehat{\Z}^\times` is the modular curve whose {bpref "modcurve.label"}[label] is minimal among all twists with $`\det(H)=\widehat{\Z}^\times` (in particular, it has minimal level).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.IsTwist`, `Matrix.GeneralLinearGroup.isTwist_equivalence`, `Matrix.GeneralLinearGroup.IsTwist.index_eq`, `Matrix.GeneralLinearGroup.minimalTwistLevel`, `Matrix.GeneralLinearGroup.IsMinimalLevelTwist`.
 
 Depends on: {uses "ag.base_change"}[] {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.label"}[] {uses "modcurve.level"}[]
 :::
@@ -383,6 +427,8 @@ The *degree* of the morphism $`X_H\to X_G` is equal to the ratio of the {bpref "
 A modular cover is *minimal* if $`H < G` is a maximal (proper) subgroup.
 
 The morphism $`X_H\to X_G` induces a surjective homomorphism $`\phi \colon \operatorname{Jac}(X_H)\to\operatorname{Jac}(X_G)`.  The *kernel* of the modular cover is the connected component of $`\ker \phi`.  This is an {bpref "ag.abelian_variety"}[abelian variety], possibly of {bpref "ag.dimension"}[dimension] zero.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ec"}[] {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.level_structure"}[] {uses "modcurve.psl2index"}[]
 :::
@@ -412,6 +458,8 @@ We use the following notation to denote some standard modular curves that appear
 
 - $`X_{\mathrm{ns}}^+(N)` denotes the modular curve $`X_H` for which $`H\leq \GL_2(\widehat{\Z})` is the reduction to $`\GL_2(\Z/N\Z)` of the normalizer of the nonsplit Cartan subgroup of $`\GL_2(\widehat{\Z})` (containing the nonsplit Cartan with index 2).
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "gl2.cartan"}[] {uses "modcurve.xn"}[]
 :::
 
@@ -438,6 +486,8 @@ Modular curves are identified in the literature using several different labeling
 
 - *(SZ)* Sutherland and Zywina labels $`\texttt{MA}^\texttt{g}\texttt{-Na}` are used in \[[arXiv:1605.03988](https://arxiv.org/abs/1605.03988), [MR:3671434](https://www.ams.org/mathscinet-getitem?mr=3671434)\] to identify modular curves of prime power level with infinitely many rational points.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ec.galois_rep_modell_image"}[]
 :::
 
@@ -445,12 +495,18 @@ Depends on: {uses "ec.galois_rep_modell_image"}[]
 *Degree of a point on a modular curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.point_degree))
 
 The degree of a point $`x` on a modular curve $`X` is the degree $`[\mathbb{Q}(x): \mathbb{Q}]`.
+
+*Partially formalised*: the Work tracker says what is missing.
 :::
 
 :::definition "modcurve.point_residue_field"
 *Residue field of a point on a modular curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.point_residue_field))
 
 The *residue field* of a point $`x` on a modular curve $`X` defined over a field $`K` is the field $`K(x)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AlgebraicGeometry.Scheme.residueField`.
+
+Tau Ceti Review: [`AlgebraicGeometry.Scheme.residueField`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.residueField).
 :::
 
 :::definition "modcurve.psl2index" (lean := "Matrix.GeneralLinearGroup.psl2Index, Matrix.GeneralLinearGroup.modularGamma, Matrix.GeneralLinearGroup.modularGamma_adjoinNegOne, Matrix.GeneralLinearGroup.sl2zToAdelic, ModularGroup.degree_compactifiedQuotientMap_eq_natCard_cosets, Matrix.GeneralLinearGroup.index_modularGamma, Matrix.GeneralLinearGroup.psl2Index_eq_index, Matrix.GeneralLinearGroup.two_mul_psl2Index_eq_index")
@@ -467,6 +523,10 @@ Depends on: {uses "mf.upper_half_plane"}[] {uses "modcurve"}[] {uses "modcurve.i
 An *index 2 refinement* of a {bpref "modcurve"}[modular curve] $`X_H` is a {bpref "modcurve.modular_cover"}[modular cover] $`X_{H'} \to X_H` such that $`H' < H` and $`H=\{\pm 1\}H'`, so $`(H:H')=2`.  We also refer to $`H'` as an *index 2 refinement* of $`H`.  In particular, if $`-1 \not \in H` then there are no index 2 refinements.
 
 An index 2 refinement $`X_{H'} \to X_H` is an isomorphism of the underlying modular curves, but refines the moduli problem from $`H` to $`H'`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `Subgroup.adjoinNegOne`, `Subgroup.relIndex_adjoinNegOne_eq_two`.
+
+Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne).
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.modular_cover"}[]
 :::
@@ -496,6 +556,10 @@ Depends on: {uses "ag.jacobian"}[] {uses "ec"}[] {uses "modcurve"}[] {uses "modc
 
 Given a map $`f : X_H \to X_G` of {bpref "modcurve"}[modular curves] induced by an inclusion of {bpref "gl2.open"}[open subgroups] $`H \le G \le \GL_2(\hat{\Z})`, the *relative index* of $`f` is the {bpref "gl2.index"}[index] $`[G : H]`.  The degree of $`f` is half the index of $`f` if $`-1 \in G` and $`-1 \not\in H`, and equal to the index otherwise.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `Subgroup.relIndex`.
+
+Tau Ceti Review: [`Subgroup.relIndex`](https://taucetiproject.org/review/#/d/Subgroup.relIndex).
+
 Depends on: {uses "gl2.index"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 :::
 
@@ -503,6 +567,8 @@ Depends on: {uses "gl2.index"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 *Simple modular curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.simple))
 
 A {bpref "modcurve"}[modular curve] $`X_H` is *simple* if its {bpref "ag.jacobian"}[Jacobian] is a {bpref "av.simple"}[simple] {bpref "ag.abelian_variety"}[abelian variety].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`, `AlgebraicGeometry.Scheme.hasSimpleJacobian_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.simple"}[] {uses "modcurve"}[]
 :::
@@ -523,6 +589,8 @@ $`X_0(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\wide
 - $`E` is an elliptic curve over $`k`, and
 
 - $`C` is a $`\Gal_k`-stable cyclic subgroup of $`E[N](\overline{k})` of order $`N` (equivalently, the kernel of a $`k`-rational isogeny $`E\to E'` of degree $`N`).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `Matrix.GeneralLinearGroup.index_adelicGammaZero`, `WeierstrassCurve.IsGammaZeroLevelStructure`, `WeierstrassCurve.exists_isGammaZeroLevelStructure_iff`, `WeierstrassCurve.GammaZeroModuli`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
@@ -551,6 +619,8 @@ $`X_1(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\wide
 - $`E` is an elliptic curve over $`k`, and
 
 - $`P \in E[N](k)` is a point of order $`N`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaOne`, `Matrix.GeneralLinearGroup.mem_gammaOneSubgroup_iff`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaOne`, `WeierstrassCurve.IsGammaOneLevelStructure`, `WeierstrassCurve.exists_isGammaOneLevelStructure_iff`, `WeierstrassCurve.GammaOneModuli`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
@@ -582,11 +652,15 @@ $`X_{\mathrm{arith},1}(M,MN)` is the {bpref "modcurve"}[modular curve] $`X_H` fo
 
 - $`C \leq E[M](\overline{k})` is a $`\Gal_k`-stable cyclic subgroup of order $`M` such that $`E[M]=\langle NP \rangle \oplus C`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
 
 :::definition "modcurve.x1mn.remarks"
 The {bpref "modcurve.canonical_field"}[canonical field of definition] of $`X_{\mathrm{arith},1}(M,MN)` is $`\Q`, but this is not true of $`X_1(M,MN)`, the modular curve $`X_H` for $`H\le \GL_2(\widehat{\Z})` the inverse image of $`\begin{pmatrix} 1 & M* \\ 0 & 1 \end{pmatrix} \subset \GL_2(\Z/MN\Z)`, except when $`M\le 2`, in which case $`X_1(M,MN)=X_{\mathrm{arith},1}(M,MN)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.canonicalField`.
 
 Depends on: {uses "modcurve.canonical_field"}[]
 :::
@@ -606,6 +680,8 @@ As a moduli space, $`X_{\mathrm{arith}}` parametrizes isomorphism classes of tri
 
 Alternatively, it parametrizes isomorphism classes of pairs $`(E,\psi)` where $`E` is a generalized elliptic curve and $`\psi \colon \mu_N\times \Z/N\Z\xrightarrow{\sim} E[N]` is a symplectic isomorphism.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicArith`, `Matrix.GeneralLinearGroup.arithSubgroup`, `WeierstrassCurve.IsArithLevelStructure`, `WeierstrassCurve.range_modGaloisRepresentationGL_le_arithSubgroup_iff`, `WeierstrassCurve.exists_isArithLevelStructure_iff`.
+
 Depends on: {uses "modcurve"}[]
 :::
 
@@ -619,6 +695,8 @@ The {bpref "modcurve.canonical_field"}[canonical field of definition] of $`X_{\m
 {bpref "ag.bielliptic_curve"}[Bielliptic curves]: There are only [2 in this family](https://beta.lmfdb.org/ModularCurve/Q/?level=7%2C8&family=Xarith):
  the curve $`X_{\textup{arith}}(7)` is isomorphic to the Klein quartic and the curve $`X_{\textup{arith}}(8)`
  is isomorphic to the Wiman curve \[[10.4064/aa161-3-6](https://doi.org/10.4064/aa161-3-6), [MR:3145452](https://www.ams.org/mathscinet-getitem?mr=3145452)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.canonicalField`, `Matrix.GeneralLinearGroup.adelicArith`, `Matrix.GeneralLinearGroup.map_det_arithSubgroup`, `Matrix.GeneralLinearGroup.arithSubgroup_eq_bot`.
 
 Depends on: {uses "ag.bielliptic_curve"}[] {uses "ag.hyperelliptic_curve"}[] {uses "modcurve.canonical_field"}[]
 :::
@@ -634,6 +712,8 @@ $`X(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\wideha
 
 There are other {bpref "modcurve.xn"}[variants].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[] {uses "modcurve.xn"}[]
 :::
 
@@ -641,6 +721,8 @@ Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[] {uses "modcurve.xn"}[]
 *Remarks on $`X(N)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xfull.remarks))
 
 The {bpref "modcurve.canonical_field"}[canonical field of definition] of $`X(N)` is $`\Q(\zeta_N)`, which means that the database of modular curves $`X_H/\Q` only includes $`X(N)` for $`N\le 2`, in which case $`X(N)=X_{\mathrm arith}(N)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.canonicalField`, `Matrix.GeneralLinearGroup.arithSubgroup_eq_bot`.
 
 Depends on: {uses "modcurve.canonical_field"}[]
 :::
@@ -664,6 +746,8 @@ There are three variants of the modular curve $`Y(N)`:
 
 \*Quotients\*: For each {bpref "gl2.open"}[open subgroup] $`H \le \GL_2(\widehat{\Z})`, there is a quotient {bpref "modcurve"}[$`X_H`] of $`X_{\mathrm{full}}(N)`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "alg.symplectic_isomorphism"}[] {uses "cmf.congruence_subgroup"}[] {uses "ec.ring"}[] {uses "gl2.open"}[] {uses "mf.upper_half_plane"}[] {uses "ring.a-field"}[]
 :::
 
@@ -672,6 +756,8 @@ Depends on: {uses "alg.symplectic_isomorphism"}[] {uses "cmf.congruence_subgroup
 
 $`X_{\text{ns}}(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\widehat{\Z})` the inverse image of a {bpref "gl2.cartan"}[Cartan subgroup] of $`\GL_2(\Z/N\Z)` that is nonsplit at every prime dividing $`N`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.IsAdelicNonsplitCartan`, `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroupMod`, `Matrix.GeneralLinearGroup.isNonsplitCartanSubgroupMod_labelCn`, `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroupMod.isNonsplitCartanSubgroup`, `Matrix.GeneralLinearGroup.index_adelicPreimage_labelCn`.
+
 Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::
 
@@ -679,12 +765,16 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 *Remarks on $X\_\{\mathrm\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xns.remarks))
 
 For $`N=p` prime modular curve $`X_{\mathrm{ns}}(p)` has the following moduli interpretation.  It parameterizes $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational *oriented necklace*: a $`\Gal_k`-stable cyclic permutation of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` \[[arXiv:1402.3498](https://arxiv.org/abs/1402.3498), [10.1017/S0017089517000180](https://doi.org/10.1017/S0017089517000180)\].
+
+*Partially formalised*: the Work tracker says what is missing.
 :::
 
 :::definition "modcurve.xns_plus"
 *$X\_\{\text\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xns_plus))
 
 $`X_{\text{ns}}^+(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\widehat{\Z})` the inverse image of an {bpref "gl2.cartan"}[extended Cartan subgroup] of $`\GL_2(\Z/N\Z)` that is nonsplit at every prime dividing $`N`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.IsAdelicNonsplitExtendedCartan`, `Matrix.GeneralLinearGroup.IsNonsplitExtendedCartanSubgroupMod`, `Matrix.GeneralLinearGroup.isNonsplitExtendedCartanSubgroupMod_labelNn`, `Matrix.GeneralLinearGroup.IsNonsplitExtendedCartanSubgroupMod.exists_le`, `Matrix.GeneralLinearGroup.two_mul_index_adelicPreimage_labelNn`.
 
 Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::
@@ -693,6 +783,8 @@ Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 *Remarks on $X\_\{\mathrm\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modcurve.xns_plus.remarks))
 
 For $`N=p` prime the modular curve $`X_{\mathrm{ns}}^+(p)` has the following moduli interpretation.  Non-cuspidal points correspond to $`\bar k`-isomorphism classes of pairs $`(E,\mathfrak o)` where $`E` is an elliptic curve over $`k` and $`\mathfrak o` is a $`k`-rational (unoriented) *necklace*: a $`\Gal_k`-stable pair of inverse cyclic permutations of the $`p+1` cyclic subgroups of $`E[p](\bar k)` of order $`p` \[[arXiv:1402.3498](https://arxiv.org/abs/1402.3498), [10.1017/S0017089517000180](https://doi.org/10.1017/S0017089517000180)\].
+
+*Partially formalised*: the Work tracker says what is missing.
 :::
 
 :::definition "modcurve.xpm1"
@@ -704,21 +796,29 @@ $`X_{\pm 1}(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le GL_2(
 
 The modular curve {bpref "modcurve.x1"}[$`X_1(N)`] is a {bpref "modcurve.quadratic_refinements"}[quadratic refinement] of $`X_{\pm1}(N)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaPMOne`, `Matrix.GeneralLinearGroup.adelicGammaPMOne_eq_adjoinNegOne`, `Matrix.GeneralLinearGroup.relIndex_adelicGammaOne_adelicGammaPMOne`, `WeierstrassCurve.IsGammaPMOneLevelStructure`, `WeierstrassCurve.exists_isGammaPMOneLevelStructure_iff`, `WeierstrassCurve.GammaPMOneModuli`.
+
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[] {uses "modcurve.quadratic_refinements"}[] {uses "modcurve.x1"}[]
 :::
 
 :::definition "modcurve.xpm1.remarks"
 Over fields whose characteristic is not $`2`, the non-cuspidal $`k`-points of $`X_{\pm 1}(N)` can be identified with pairs $`(j(E),x(P))` with $`j(E),x(P)\in k`, where $`E` is defined by a model of the form $`y^2=f(x)` that depends only on $`j(E)`, and $`x(P)` is the $`x`-coordinate of a point of order $`N`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.GammaPMOneModuli`, `Matrix.GeneralLinearGroup.adelicGammaPMOne`.
 :::
 
 :::definition "modcurve.xpm1mn"
 $`X_{\mathrm{arith},\pm1}(M,MN)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\widehat{\Z})` the inverse image of $`\begin{pmatrix} \pm 1 & M* \\ 0 & * \end{pmatrix} \subset \GL_2(\Z/MN\Z)`. The modular curve {bpref "modcurve.x1mn"}[$`X_{\mathrm{arith},1}(M,MN)`] is one of its {bpref "modcurve.quadratic_refinements"}[quadratic refinements].
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.quadratic_refinements"}[] {uses "modcurve.x1mn"}[]
 :::
 
 :::definition "modcurve.xs4"
 For $`\ell` an odd prime, $`X_{S_4}(\ell)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\widehat{\Z})` the inverse image of the subgroup of $`\PGL_2(\Z/\ell\Z)` isomorphic to $`S_4` (which is unique up to conjugacy).  It parameterizes elliptic curves whose {bpref "ec.galois_rep_modell_image"}[mod-$`\ell` Galois representation] has projective image $`S_4`, one of the three exceptional groups $`A_4`, $`A_5`, $`S_4` of $`\PGL_2(\ell)` that can arise as projective mod-$`\ell` images, and the only one that can arise for elliptic curves over $`\Q`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.IsAdelicS4`, `Matrix.GeneralLinearGroup.IsS4Preimage`, `WeierstrassCurve.HasProjectiveModGaloisImageInS4`, `WeierstrassCurve.HasModGaloisImageExceptionalType`, `Matrix.GeneralLinearGroup.IsAdelicS4.twenty_four_mul_index`.
 
 Depends on: {uses "ec.galois_rep_modell_image"}[] {uses "modcurve"}[]
 :::
@@ -735,6 +835,8 @@ $`X_{\text{sp}}(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \
 - $`E` is an elliptic curve over $`k`, and
 
 - $`C` and $`D` are $`\Gal_k`-stable cyclic subgroups such that $`E[N](\overline{k})\simeq C \oplus D`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicSplitCartan`, `WeierstrassCurve.IsSplitCartanLevelStructure`, `WeierstrassCurve.range_modGaloisRepresentationGL_le_diagonalTorus_iff`, `WeierstrassCurve.exists_isSplitCartanLevelStructure_iff`, `Matrix.GeneralLinearGroup.index_adelicSplitCartan`.
 
 Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::
@@ -757,6 +859,8 @@ $`X_{\text{sp}}^+(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le
 - $`E` is an elliptic curve over $`k`, and
 
 - $`\{C,D\}` is a $`\Gal_k`-stable pair of cyclic subgroups such that $`E[N](\overline{k})\simeq C \oplus D`.  (Neither $`C` nor $`D` need be $`\Gal_k`-stable.)
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicExtendedSplitCartan`, `Matrix.GeneralLinearGroup.mem_extendedCartanSubgroup_piBasisFun_iff`, `WeierstrassCurve.IsSplitCartanPlusLevelStructure`, `WeierstrassCurve.range_modGaloisRepresentationGL_le_extendedCartanSubgroup_iff`, `WeierstrassCurve.exists_isSplitCartanPlusLevelStructure_iff`.
 
 Depends on: {uses "gl2.cartan"}[] {uses "modcurve"}[]
 :::

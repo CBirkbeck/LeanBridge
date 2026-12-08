@@ -54,6 +54,8 @@ The shorter form is used when $`k=0` and $`a=1` and $`d=1`.
 
 For squarefree level, it is conjectured that there is only one Maass form per eigenvalue $`\lambda`, hence $`d` is (currently) always $`1`. Generally, there are only finitely many Maass newforms in $`M_k(\Gamma_0(N), \chi)` with the same eigenvalue $`\lambda`. Then $`d` denotes the index among these finitely many forms, where the ordering is lexicographical in the sequence $`\{ \bigl(\mathrm{Re}(a(n)), \mathrm{Im}(a(n))\bigr) \}_{n \geq 1}`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.maassNewformLabel`, `UpperHalfPlane.maassNewformCoeffIndex`, `UpperHalfPlane.finite_maassNewformCoeffSet`, `UpperHalfPlane.IsMaassCuspNewform.maassNormalisedNewform_eq_of_even`, `UpperHalfPlane.maassNewformSpectralIndexLabel`, `UpperHalfPlane.maassLabel`.
+
 Depends on: {uses "character.dirichlet"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.level"}[] {uses "mf.maass.mwf.weight"}[] {uses "mf.maass.spectral_index"}[]
 :::
 
@@ -142,6 +144,8 @@ It is generally believed that these eigenspaces are one-dimensional unless there
 3. If $`\Gamma=\Gamma_{0}(N)` with $`9|N`
 
 The above three cases are proven and the generalization of 3. to other square factors greater than 9 is conjectured.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.maassMultiplicity`, `UpperHalfPlane.maassNewSpace`, `UpperHalfPlane.maassOldSpace`, `UpperHalfPlane.maassSpace`, `UpperHalfPlane.maassPetersson`, `UpperHalfPlane.IsMaassNewform`, `UpperHalfPlane.maassMultiplicity_lt_aleph0`.
 
 Depends on: {uses "cmf.character"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.laplacian"}[]
 :::
@@ -306,6 +310,8 @@ If the Maass form $`f` has squarefree {bpref "mf.maass.mwf.level"}[level], then 
 Maass form portraits are made in essentially the same way as {bpref "cmf.picture_description"}[classical modular form portraits], except they use a set of colors that looks better when the Maass form is real-valued. See \[[MR:4427977](https://www.ams.org/mathscinet-getitem?mr=4427977)\] for more on the methods of visualization.
 
 Code that makes this type of portrait is available at [github.com/davidlowryduda/maass\_portraits](https://github.com/davidlowryduda/maass_portraits).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.portraitMoebius`, `UpperHalfPlane.bijOn_portraitMoebius`, `UpperHalfPlane.portraitMoebius_neg_I`, `UpperHalfPlane.portraitMoebius_zero`, `UpperHalfPlane.portraitMoebiusMatrix_smul_I`, `UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul`, `UpperHalfPlane.IsMaassCuspNewform.exists_forall_mem_ball_norm_lt`, `UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform`.
 
 Depends on: {uses "cmf.picture_description"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.level"}[]
 :::

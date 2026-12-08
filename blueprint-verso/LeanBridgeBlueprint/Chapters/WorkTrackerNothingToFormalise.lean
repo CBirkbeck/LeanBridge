@@ -7,11 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Nothing to formalise" =>
 
-306 entries. Site, search, display and data knowls, history and placeholders: nothing mathematical to formalise.
-
-# Groups › Abstract groups
-
-* [`group.division_small_large`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___division_small_large_FLQQ_--statement) — Small and large divisions of a group.
+305 entries. Site, search, display and data knowls, history and placeholders: nothing mathematical to formalise.
 
 # Not in the blueprint (1–30 of 305)
 

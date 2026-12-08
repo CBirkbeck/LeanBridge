@@ -386,6 +386,8 @@ Depends on: {uses "nf"}[] {uses "nf.defining_polynomial"}[] {uses "nf.minimal_po
 *Hilbert modular form convention for the label of a number field ideal.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.ideal.label.hmf))
 
 In the Hilbert modular form pages, an ideal $`I` of a number field is represented by the label $`[N,m,\alpha]`, where $`N` is the absolute norm of the ideal, $`m` is the smallest rational integer in the ideal, and $`\alpha` is an element chosen so that $`(m,\alpha)=I`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Ideal.IsHMFLabel`, `Ideal.isHMFLabel_iff`, `Ideal.exists_isHMFLabel`, `Ideal.IsHMFLabel.eq`, `Int.absNorm_under_eq_sInf`.
 :::
 
 :::definition "nf.ideal_class_group" (lean := "ClassGroup, NumberField.RingOfIntegers.instFintypeClassGroup, AddCommGroup.exists_isChain_dvd_addEquiv_pi_zmod")
@@ -517,6 +519,8 @@ Each (global) number field has a unique label of the form d.r.D.i where
 The discriminant portion of the label can take the form $`a_1` e $`\epsilon_1` \textit\{ $`a}2` e $`\epsilon_2` _$`\cdots`_ $`a_k` e $`\epsilon_k` to mean the absolute value of the
 discriminant equals $`a_1^{\epsilon_1}a_2^{\epsilon_2}\cdots a_k^{\epsilon_k}`.  The separators are the letter e and the underscore symbol.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.labelPrefix`, `NumberField.labelPrefix_eq_iff`, `NumberField.labelPrefix_eq_of_algEquiv`, `NumberField.finite_setOf_labelPrefix_eq`, `NumberField.nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two`.
+
 Depends on: {uses "nf.degree"}[] {uses "nf.discriminant"}[] {uses "nf.signature"}[]
 :::
 
@@ -572,6 +576,8 @@ The *minimal sibling* of a {bpref "nf"}[number field] is a {bpref "nf.sibling"}[
 - the vector $`(a_0, a_1, \ldots, a_{n-1})` of coefficients of its {bpref "nf.defining_polynomial.normalization"}[normalized defining polynomial]
 
 $`x^n+a_{n-1} x^{n-1}+\cdots +a_0`
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.IsMinimalSibling`, `NumberField.siblingKey`, `NumberField.TNumbering`, `NumberField.exists_isMinimalSibling`, `NumberField.IsMinimalSibling.nonempty_algEquiv`.
 
 Depends on: {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.discriminant"}[] {uses "nf.galois_group"}[] {uses "nf.sibling"}[]
 :::
@@ -956,6 +962,8 @@ and $`\gamma` is the Euler–Mascheroni constant.  Lower bounds for the $`C_n` w
 
 Consequently, any number field whose root discriminant lies below $`\Omega` can be considered to have small discriminant.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.serreOdlyzkoBound`, `NumberField.minRootDiscr`, `NumberField.SerreOdlyzkoInequality`.
+
 Depends on: {uses "lfunction.rh"}[] {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.root_discriminant"}[]
 :::
 
@@ -1137,6 +1145,10 @@ This definition can be extended to all line bundles by using the following linea
 
 $$`h_{\mathcal{L}_1 \otimes \mathcal{L}_2}(P) = h_{\mathcal{L}_1}(P) + h_{\mathcal{L}_2}(P).`
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Projectivization.pullbackHeight`, `Projectivization.pullbackHeight_segre`, `Projectivization.abs_absLogHeight_mk_sub_le`, `Projectivization.absLogHeight`, `NumberField.absLogHeight₁`, `Rat.logHeight₁_eq_log_max`.
+
+Tau Ceti Review: [`NumberField.absLogHeight₁`](https://taucetiproject.org/review/#/d/NumberField.absLogHeight%E2%82%81).
+
 Depends on: {uses "ag.variety"}[] {uses "nf"}[]
 :::
 
@@ -1148,6 +1160,8 @@ For a prime power $`q`, a *Weil $`q`-polynomial* is a monic polynomial with inte
 Given $`q` and a nonnegative integer $`d`, there are only finitely many Weil $`q`-polynomials of degree $`d`.
 
 The {bpref "av.fq.weil_polynomial"}[characteristic polynomial] of an {bpref "ag.abelian_variety"}[abelian variety] over $`\F_q` is a Weil $`q`-polynomial, but it is not quite true that every Weil $`q`-polynomial arises in this way.  Every irreducible Weil $`q`-polynomial has a unique power that is the characteristic polynomial of a {bpref "av.simple"}[simple abelian variety] over $`\F_q`; it is the products of these powers that arise from abelian varieties.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.IsWeilPolynomial`, `Polynomial.finite_setOf_isWeilPolynomial`, `Polynomial.IsWeilPolynomial.mahlerMeasure_le`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "av.simple"}[]
 :::

@@ -169,6 +169,8 @@ Tau Ceti Review: [`Nat.card`](https://taucetiproject.org/review/#/d/Nat.card), [
 
 Labels for Galois groups are of the form $`\tt{nTt}` where $`n` is the {bpref "gg.degree"}[degree] and $`t` is the {bpref "gg.tnumber"}[$`T`-number].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "gg.degree"}[] {uses "gg.tnumber"}[]
 :::
 
@@ -259,6 +261,8 @@ In group theoretic terms, $`G\leq S_n` where $`n=[K:F]`.  The *resolvents* of $`
 
 The fixed field of $`H` is then a {bpref "nf.stem_field"}[stem field] for $`L^N`, the fixed field of $`N` over $`F`.  The Galois group for $`L^N/F` has is a subgroup of $`S_m`, up to conjugation.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.IsResolventSubgroup`, `Subgroup.exists_isResolventSubgroup`, `Subgroup.IsResolventSubgroup.index_eq_minTransitiveDegree`, `Subgroup.IsResolventSubgroup.nonempty_quotientMulEquivRange`, `IntermediateField.normalClosure_fixedField_of_isResolventSubgroup`.
+
 Depends on: {uses "gg.galois_group"}[] {uses "gg.other_representations"}[] {uses "group.core"}[] {uses "group.subgroup"}[] {uses "group.subgroup.index"}[] {uses "nf.degree"}[] {uses "nf.galois_closure"}[] {uses "nf.separable"}[] {uses "nf.stem_field"}[]
 :::
 
@@ -318,6 +322,8 @@ where each $`H_i` is a normal subgroup of $`H_{i+1}`.
 The transitive subgroups of $`S_n` have been classified, up to conjugation, for small values of $`n`, including all $`n\leq 47`.  The ordering is weakly increasing by the {bpref "group.order"}[order] of the {bpref "group"}[group].  The $`T`-number of a subgroup is its index in this classification.
 
 An algorithm for generating the classification is given in \[[10.1016/j.jsc.2004.08.002](https://doi.org/10.1016/j.jsc.2004.08.002), [MR:2168238](https://www.ams.org/mathscinet-getitem?mr=2168238)\], and the results can be accessed from the computer algebra systems SageMath, GAP, and Magma.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::

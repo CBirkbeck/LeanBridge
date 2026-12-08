@@ -219,6 +219,8 @@ When drawing Eisenstein diagrams we indicate the slopes, means, and rams in appr
 
 The {bpref "lf.rams"}[ram] $`r_k` is printed to the immediate right of the upper boundary of the band $`B_k`.  It gives two point counts as follows.  First, keeping in mind that the band $`B_k` includes its lower boundary but not its upper boundary, the number of drawn points in $`B_k` of index at most $`k` is $`\lceil r_k \rceil`.  Second, the total number of red diamonds on or below the top edge of $`B_k` is $`\lfloor r_k \rfloor`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram`, `IsNonarchimedeanLocalField.HerbrandInvariant.pointType`, `IsNonarchimedeanLocalField.HerbrandInvariant.band`, `IsNonarchimedeanLocalField.HerbrandInvariant.IsCritical`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.strictMonoOn_mean`, `IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram_eq_of_iff`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_specialisations_unramifiedExtension`.
+
 Depends on: {uses "lf.family_ambiguity"}[] {uses "lf.family_mass"}[] {uses "lf.herbrand_invariant"}[] {uses "lf.means"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.rams"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[]
 :::
 
@@ -285,6 +287,8 @@ $$`\text{Amb}(I/K)=f\cdot\gcd(\epsilon,q-1)\cdot\prod_{j=1}^k\gcd(p^{\rho_j},q).
 For each $`L/K` in the {bpref "lf.family_polynomial"}[family]
 $`I/K`, the number of semicanonical polynomials representing $`L/K` is
 a divisor of $`\frac{\operatorname{Amb}(I/K)}{\lvert\operatorname{Aut}(L/K)\rvert}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity`, `IsNonarchimedeanLocalField.HerbrandInvariant`.
 
 Depends on: {uses "lf.family_polynomial"}[] {uses "lf.herbrand_invariant"}[] {uses "lf.padic_field"}[] {uses "lf.rams"}[] {uses "lf.residue_field_degree"}[]
 :::
@@ -398,6 +402,8 @@ with the same basic data.  It is defined by sorting the families by their number
 The label associated to an absolute family $`I/\Q_p` has the form
 $`p.f.e.c\ell`, where $`f,e,c,\ell` are defined as above, with $`K=\Q_p`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.labelBasicData`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteLabelPrefix`, `IsNonarchimedeanLocalField.HerbrandInvariant.discriminantExponent`, `IsNonarchimedeanLocalField.HerbrandInvariant.family`, `IsNonarchimedeanLocalField.padicLabelPrefix`, `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.natCast_discriminantExponent`, `IsNonarchimedeanLocalField.HerbrandInvariant.finrank_of_mem_family`, `IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount`.
+
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.family_polynomial"}[] {uses "lf.field_label"}[] {uses "lf.ramification_index"}[] {uses "lf.rams"}[] {uses "lf.residue_field_degree"}[] {uses "lf.wild_segments"}[]
 :::
 
@@ -471,6 +477,8 @@ is an upper bound on the number of semicanonical polynomials
 corresponding to each isomorphism class of extensions in
 $`I/K`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.family`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily`, `IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf`.
+
 Depends on: {uses "lf.herbrand_invariant"}[] {uses "lf.indices_of_inseparability"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[] {uses "lf.unramified_degree"}[]
 :::
 
@@ -525,6 +533,10 @@ Each {bpref "lf.padic_field"}[$`p`-adic field] $`K` has a label of the form "p.f
 
 Prior to 2025, local fields in the LMFDB had a different label convention, of the form p.n.c.num, where n was the {bpref "lf.degree"}[degree] and num was an integer code from an unspecified ordering.  If you have a field label in the old form, the website will translate it to the new label if you enter it in the "Find" box at the bottom of the browse page.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `IsNonarchimedeanLocalField.padicLabelPrefix`, `IsNonarchimedeanLocalField.padicOldLabelPrefix`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteLabelPrefix`, `IsNonarchimedeanLocalField.ringChar_residueField_eq`, `TauCeti.discriminantExponent`.
+
+Tau Ceti Review: [`TauCeti.discriminantExponent`](https://taucetiproject.org/review/#/d/TauCeti.discriminantExponent).
+
 Depends on: {uses "lf.defining_polynomial"}[] {uses "lf.degree"}[] {uses "lf.discriminant_exponent"}[] {uses "lf.family_polynomial"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.rams"}[] {uses "lf.residual_polynomials"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.wild_segments"}[]
 :::
 
@@ -563,6 +575,10 @@ contains $`K/\Q_p`,
 
 Thus if $`K` has label $`p.f.e.c\ell m.n` then $`K/\Q_p` is in the absolute
 family with label $`p.f.e.c\ell`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `IsNonarchimedeanLocalField.padicLabelPrefix`, `IsNonarchimedeanLocalField.ringChar_residueField_eq`, `TauCeti.inertiaDegree`, `TauCeti.ramificationIndex`, `TauCeti.discriminantExponent`.
+
+Tau Ceti Review: [`TauCeti.inertiaDegree`](https://taucetiproject.org/review/#/d/TauCeti.inertiaDegree), [`TauCeti.ramificationIndex`](https://taucetiproject.org/review/#/d/TauCeti.ramificationIndex), [`TauCeti.discriminantExponent`](https://taucetiproject.org/review/#/d/TauCeti.discriminantExponent).
 
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.family_polynomial"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.subfamily"}[]
 :::
@@ -781,6 +797,8 @@ indices of inseparability determine the usual
 ramification data of $`L/K` (e.g., the {bpref "lf.slopes"}[slopes]), and in
 some cases give new information.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndexOf`, `IsNonarchimedeanLocalField.addValuation`.
+
 Depends on: {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.slopes"}[] {uses "lf.unramified_subfield"}[]
 :::
 
@@ -871,6 +889,8 @@ of the choice of $`\alpha_0,\dots,\alpha_r`.  Undefined
 values in the sequence $`[u_0,u_2,\dots,u_r]` are
 filled in using the recursion $`u_{i+1}=\rho(u_i)`, where
 $`\rho(x)=\min\{px,x+e\}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.jumpSet`, `IsNonarchimedeanLocalField.isPaganoJumpSet_iff`, `IsNonarchimedeanLocalField.IsPaganoJumpSet`, `IsNonarchimedeanLocalField.IsReducedMikiFactorisation`, `IsNonarchimedeanLocalField.exists_isReducedMikiFactorisation`, `IsNonarchimedeanLocalField.jumpSequence_eq_of_isReducedMikiFactorisation`.
 
 Depends on: {uses "lf.padic_field"}[]
 :::
@@ -1132,6 +1152,8 @@ the coefficient of $`x^{p^j}` is 0.
 the constant term of each residual polynomial is equal to the
 leading coefficient of the next.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.ramificationPolygonOf`, `IsNonarchimedeanLocalField.HerbrandInvariant.segmentSlopes_reflectedPolygon`, `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_pow_mem_reflectedPolygon`, `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isVertex`, `IsNonarchimedeanLocalField.residualPolynomials`, `IsNonarchimedeanLocalField.coeff_X_pow_mul_comp_residualPolynomial_eq_zero`, `IsNonarchimedeanLocalField.coeff_zero_residualPolynomials_succ`.
+
 Depends on: {uses "lf.indices_of_inseparability"}[] {uses "lf.ramification_polygon"}[] {uses "lf.residual_polynomials"}[]
 :::
 
@@ -1284,6 +1306,8 @@ representation $`\rho_K :   \mathrm{Gal}(\overline{\Q}_p/\Q_p) \rightarrow S_n \
 root number   $`\epsilon(K) := \epsilon(\rho_K)`.  These particular root numbers
 play a central role in Galois embedding problems.
 Finally, we note that for a global number field $`K`, the global root number $`\epsilon(K) = \prod \epsilon(K_p)` is always $`1`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Padic.galoisRootNumber`, `Padic.abelianRootNumber`, `Padic.permutationCharacter`, `Padic.natCast_permutationCharacter_eq_finsum`, `Padic.real_tateRootNumber_mul_galoisRootNumber`, `Real.galoisRootNumber`.
 :::
 
 :::definition "lf.roots_of_unity" (lean := "CommGroup.torsion, Nat.card, TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one, TauCeti.inertiaDegree, TauCeti.natCard_torsion_units, TauCeti.torsionUnitsEquivProd")

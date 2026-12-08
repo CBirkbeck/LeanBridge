@@ -46,6 +46,8 @@ Here $`\mathrm{USp}(d)\subseteq \mathrm{GL}_d(\mathbb{C})` denotes the group of 
 
 In either case, the group $`\mathrm{USp}(d)` or $`\mathrm{O}(d)` is called the *ambient group* of the Sato-Tate group.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.ambient`, `SatoTateGroup.ambientGroup`, `Matrix.satoTateForm`, `Matrix.reindex_J_eq_satoTateForm`, `SatoTateGroup.mem_ambientGroup_iff_of_even`.
+
 Depends on: {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.weight"}[]
 :::
 
@@ -65,6 +67,10 @@ Component groups are named according to their isomorphism type.  This does not d
 - $`A_n`, the {bpref "group.alternating"}[alternating group] on $`n` letters;
 
 - $`S_n`, the {bpref "group.symmetric"}[symmetric group] on $`n` letters.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `Subgroup.connectedComponentOfOne`, `Subgroup.normal_connectedComponentOfOne`, `QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne`.
+
+Tau Ceti Review: [`Subgroup.connectedComponentOfOne`](https://taucetiproject.org/review/#/d/Subgroup.connectedComponentOfOne), [`Subgroup.normal_connectedComponentOfOne`](https://taucetiproject.org/review/#/d/Subgroup.normal_connectedComponentOfOne), [`QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne`](https://taucetiproject.org/review/#/d/QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "ag.dimension"}[] {uses "group.alternating"}[] {uses "group.cyclic"}[] {uses "group.dihedral"}[] {uses "group.symmetric"}[] {uses "nf"}[] {uses "nf.galois_group"}[] {uses "st_group.definition"}[] {uses "st_group.identity_component"}[]
 :::
@@ -101,6 +107,8 @@ The simplest case is when $`X` is an {bpref "ec"}[elliptic curve] $`E/\Q`, in wh
 The generalized Sato-Tate conjecture states that when ordered by norm, the sequence of images of Frobenius elements under this representation is equidistributed with respect to the pushforward of the {bpref "group.haar_measure"}[Haar measure] of $`G` onto its set of conjugacy classes.
 This is known for all elliptic curves over {bpref "nf.totally_real"}[totally real] number fields (including $`\mathbb{Q}`) or {bpref "nf.cm_field"}[CM fields].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "artin"}[] {uses "ec"}[] {uses "group.haar_measure"}[] {uses "nf.cm_field"}[] {uses "nf.totally_real"}[] {uses "st_group.usp"}[]
 :::
 
@@ -110,6 +118,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "artin"}
 The *degree* $`d` of a {bpref "st_group.definition"}[Sato-Tate group] is the degree of the characteristic polynomials of its elements, equivalently, the {bpref "ag.dimension"}[dimension] of the $`d\times d` matrices it contains.
 
 For an {bpref "ag.abelian_variety"}[abelian variety] $`A` over a {bpref "nf"}[number field], the degree $`d` of its Sato-Tate group is twice its dimension $`g` as an abelian variety (if $`A=\mathrm{Jac}(C)` is the {bpref "ag.jacobian"}[Jacobian] of a curve $`C`, then $`g` is also the genus of $`C`).  The degree $`d=2g` is then also the degree of the characteristic polynomials of the Frobenius endomorphism of the reductions of $`A` modulo good primes.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup`, `SatoTateGroup.degree`, `SatoTateGroup.natDegree_charpoly`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "nf"}[] {uses "st_group.definition"}[]
 :::
@@ -129,6 +139,8 @@ The *first $`a_2` moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 When $`G` is the Sato-Tate group of an {bpref "ag.abelian_variety"}[abelian variety], the first $`a_2` moment is equal to the rank of its Néron–Severi group \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.firstA2Moment`, `SatoTateGroup.charpolyCoeff`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
 
@@ -139,6 +151,8 @@ The *fourth trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 By a result known as "Larsen's alternative" \[[MR:2058618](https://www.ams.org/mathscinet-getitem?mr=2058618)\], if the fourth trace moment is less than or equal to 5 then $`G` is irreducible, and for $`G` of odd {bpref "st_group.weight"}[weight], the fourth trace moment is 3 when $`G=\mathrm{USp}(2g)` and greater than 3 otherwise.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.fourthTraceMoment`, `SatoTateGroup.traceMoment`.
+
 Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::
 
@@ -148,6 +162,10 @@ Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[] {uses "
 The generators of a {bpref "st_group.definition"}[Sato-Tate group] $`G` are a set $`S` of matrices $`g` that together with the identity component $`G^0` generate $`G`.
 
 The group $`\langle S\rangle` generated by $`S` necessarily contains representatives of every element of the {bpref "st_group.component_group"}[component group] but it will typically be larger (but not when $`G^0` is the trivial group, as in {bpref "st_group.weight"}[weight] $`0`).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `SatoTateGroup.IsGeneratingSet`, `SatoTateGroup.isGeneratingSet_iff_closure_image_eq_top`, `SatoTateGroup.IsGeneratingSet.exists_mem_closure_mk_eq`, `SatoTateGroup.IsGeneratingSet.closure_eq_top`, `Subgroup.connectedComponentOfOne`.
+
+Tau Ceti Review: [`Subgroup.connectedComponentOfOne`](https://taucetiproject.org/review/#/d/Subgroup.connectedComponentOfOne).
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::
@@ -166,6 +184,8 @@ for which there exist nonnegative integers $`h^{p,q}` satisfying $`\sum h^{p,q}=
 - the conjugates of the image of $`h` generate a dense subgroup of $`G^0`.
 
 When $`G` is the Sato-Tate group of a motive $`X` of weight $`w`, the $`h^{p,q}` are the Hodge numbers of $`X`.  For a $`d`-dimensional abelian variety $`X` we necessarily have $`h^{0,1}=h^{1,0}=d`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsHodgeCircle`, `SatoTateGroup.HasHodgeEigenvalues`.
 
 Depends on: {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.weight"}[]
 :::
@@ -208,6 +228,8 @@ In general {bpref "st_group.definition"}[Sato-Tate group] labels have the form $
 - $`s` is a lowercase letter used to distinguish groups for which all the preceding invariants coincide (ordered by moment simplex).
 
 When $`w=0` we the identity component is necessarily trivial and the $`A` is omitted.  When $`w=0` and $`d=1` there is exactly one Sato-Tate group for each value of $`c` and we may omit $`n` and $`s`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.Label`, `SatoTateGroup.Label.IsConsistent`, `SatoTateGroup.Label.toString`, `SatoTateGroup.numComponents`, `SatoTateGroup.componentGroup`.
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.components"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.moment_simplex"}[] {uses "st_group.weight"}[]
 :::
@@ -275,6 +297,10 @@ $$`L(s)=\prod_{\mathfrak p}L_{\mathfrak{p}}(N(\mathfrak{p})^{-s})^{-1},`
 
 this means that the polynomials $`L_{\mathfrak p}(T)` have integer coefficients, equivalently, the $`L`-function $`L(s)` is {bpref "lfunction.rational"}[rational].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.IsRational`, `SatoTateGroup.IsRationalSubgroup`, `SatoTateGroup.isRational_iff_forall_character`, `SatoTateGroup.isRationalSubgroup_iff_forall_character`, `LeanBridge.range_character_rationalWeylFDRep`, `TauCeti.rationalWeylRep`, `FDRep.existsUnique_nonempty_iso_rationalWeylFDRep`.
+
+Tau Ceti Review: [`TauCeti.rationalWeylRep`](https://taucetiproject.org/review/#/d/TauCeti.rationalWeylRep).
+
 Depends on: {uses "lfunction.arithmetic"}[] {uses "lfunction.rational"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[]
 :::
 
@@ -294,6 +320,8 @@ Depends on: {uses "st_group.definition"}[]
 The *second trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the expected value of the square of the trace of a random element of $`G` (under its {bpref "group.haar_measure"}[Haar measure]).
 
 When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.secondTraceMoment`, `SatoTateGroup.traceMoment`.
 
 Depends on: {uses "ag.endomorphism_algebra"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -315,6 +343,8 @@ For a fixed {bpref "st_group.weight"}[weight] $`w` and {bpref "st_group.degree"}
 The set of {bpref "st_group.subgroups"}[maximal subgroups] of a Sato-Tate group is always finite, since {bpref "st_group.component_group"}[component groups] are finite, but the list of {bpref "st_group.supgroups"}[minimal supergroups] is not finite in general.
 
 For rational Sato-Tate groups the set of minimal supergroups that are also rational is finite, and we restrict to these when listing minimal supergroups of rational Sato-Tate groups; for irrational Sato-Tate groups we list just the first few minimal supergroups.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsMaximalSubgroup`, `SatoTateGroup.IsMinimalSupergroup`, `SatoTateGroup.IsMinimalRationalSupergroup`, `SatoTateGroup.IsRational`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`.
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[] {uses "st_group.subgroups"}[] {uses "st_group.supgroups"}[] {uses "st_group.weight"}[]
 :::
@@ -360,6 +390,8 @@ The $`n`th *moment* $`\mathrm{M}_n[t]:= \mathrm{E}[t^n]` of $`t` is the expected
 
 For Sato-Tate groups of odd {bpref "st_group.weight"}[weight] we have $`t=-a_1` and the moment sequences of $`t` and $`a_1` coincide because their distributions are symmetric about zero.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.traceMoment`, `SatoTateGroup.traceDistribution`, `SatoTateGroup.traceMoment_eq_integral_traceDistribution`, `SatoTateGroup.traceMoment_eq_finrank_invariants`, `SatoTateGroup.charpolyCoeff_one_eq_neg_trace`, `SatoTateGroup.moment_charpolyCoeff_one_eq_traceMoment`.
+
 Depends on: {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::
 
@@ -369,6 +401,8 @@ Depends on: {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 The *trace zero density* of a {bpref "st_group.definition"}[Sato-Tate group] is the probability that a randomly sampled element (chosen according to the {bpref "group.haar_measure"}[Haar measure]) has trace zero.
 
 On each component of a Sato-Tate group, the trace is either constant and equal to zero, or varies continuously taking each particular value with probability zero; so this probability is simply the ratio of the number of components on which the trace is identically zero to the total number of components.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.traceZeroDensity`, `SatoTateGroup.trace_const_or_forall_measure_eq_zero`, `SatoTateGroup.traceZeroDensity_eq_card_div_card`, `SatoTateGroup.eq_zero_of_trace_eq_of_neg_one_mem`, `SatoTateGroup.matrix_eq_neg_one_of_hasHodgeEigenvalues`, `SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`, `SatoTateGroup.hasHodgeEigenvalues_torusU1HodgeCircle`, `SatoTateGroup.IsEntryPolynomial.forall_eq_or_measure_eq_zero`.
 
 Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -394,6 +428,8 @@ Depends on: {uses "st_group.symplectic_form"}[]
 *Weight of a Sato-Tate group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.weight))
 
 The *weight* $`w` of the {bpref "st_group.definition"}[Sato-Tate group] $`G` of a motive $`X` is determined by the cohomology group $`H^w(X,\mathbb{Q}_{\ell})` used to define $`G`. For a {bpref "nf.prime"}[prime] of norm $`q`, the characteristic polynomial of Frobenius is a {bpref "av.fq.weil_polynomial"}[Weil $`q^w`-polynomial].
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "av.fq.weil_polynomial"}[] {uses "nf.prime"}[] {uses "st_group.definition"}[]
 :::

@@ -54,6 +54,8 @@ $$`J(\gamma, z):= \begin{pmatrix} cx+d & -cy \\ \bar{c}y & \overline{cx+d}\end{p
 
 Condition 2, harmonicity, is the analogue of the usual condition of being holomorphic for classical and Hilbert modular forms.  It means that $`\Psi F=0` and $`\Psi' F=0`, where the differential operators $`\Psi`, $`\Psi'` are the Casismir operators which generate the center of the universal enveloping algebra of the Lie algebra associated to the real Lie group $`\textrm{PSL}_2(\mathbb{C})`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.IsBianchiModularForm`, `HyperbolicThreeSpace.bianchiSlash`, `HyperbolicThreeSpace.IsBianchiHarmonic`, `HyperbolicThreeSpace.casimirOne`, `HyperbolicThreeSpace.HasPolynomialGrowthAtCusps`, `HyperbolicThreeSpace.IsBianchiCuspidal`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms`, `HyperbolicThreeSpace.mem_bianchiCuspForms_iff`.
+
 Depends on: {uses "mf.bianchi.bianchigroup"}[] {uses "mf.bianchi.hyperbolic3space"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.ring_of_integers"}[]
 :::
 
@@ -61,6 +63,8 @@ Depends on: {uses "mf.bianchi.bianchigroup"}[] {uses "mf.bianchi.hyperbolic3spac
 *Analytic rank of a Bianchi newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.bianchi.anr))
 
 Let $`F` be a {bpref "mf.bianchi.newform"}[Bianchi newform] over the imaginary quadratic field $`K`.   The *analytic rank* of $`F` is the order of vanishing of the L-function attached to $`F` at the centre of its critical strip.  The parity of the analytic rank is determined by the {bpref "mf.bianchi.sign"}[sign] of $`F`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank`, `HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff`, `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.eq`, `HyperbolicThreeSpace.BianchiNewformOfWeight.exists_isAnalyticRank`, `HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction`, `HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`.
 
 Depends on: {uses "mf.bianchi.newform"}[] {uses "mf.bianchi.sign"}[]
 :::
@@ -85,6 +89,8 @@ For an explanation of the last formula, note that $`a_p=\alpha+\beta` where $`\a
 One consequence of this formula is the following fact: it is possible for the Hecke field of the base-change of $`f` to be of smaller degree than that of $`f` itself.  For example, it is possible to have a classical newform with quadratic Hecke field whose base-change has $`\Q` as its Hecke field.
 
 Base-change as defined here is a special case of a more general definition of {bpref "mf.base_change"}[base change] for GL(2) modular forms.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.IsBianchiHeckeEigenform.IsBaseChange`, `HyperbolicThreeSpace.BianchiNewformOfWeight.IsBaseChange`, `HeckeRing.GL2.Newform.quadraticBaseChangeEigenvalue`, `HyperbolicThreeSpace.IsBianchiHeckeEigenform.isBaseChange_iff_frobeniusPowerSum`, `HyperbolicThreeSpace.IsBianchiHeckeEigenform.IsBaseChange.eigenvalue_eq_eigenvalue`, `HyperbolicThreeSpace.IsBianchiHeckeEigenform.IsBaseChange.isBaseChangeOfEulerFactors`.
 
 Depends on: {uses "cmf.cm_form"}[] {uses "cmf.newform"}[] {uses "mf.base_change"}[] {uses "mf.bianchi.hecke_algebra"}[]
 :::
@@ -113,6 +119,10 @@ Bianchi groups are discrete subgroups of $`\textrm{PSL}_2(\mathbb{C})`. The latt
 identified with the group of orientation-preserving isometries of the
 {bpref "mf.bianchi.hyperbolic3space"}[hyperbolic 3-space] $`\mathcal{H}_3` and as a result, every Bianchi group $`G` acts properly discontinuously on $`\mathcal{H}_3`. The quotient space $`G \backslash \mathcal{H}_3` is a non-compact hyperbolic 3-fold with finite volume.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `Matrix.ProjectiveSpecialLinearGroup`, `NumberField.RingOfIntegers`, `HyperbolicThreeSpace.bianchiToPSL_injective`, `HyperbolicThreeSpace.discreteTopology_bianchiSubgroup`, `HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`, `HyperbolicThreeSpace.properlyDiscontinuousSMul_bianchiSubgroup`, `HyperbolicThreeSpace.not_compactSpace_quotient_bianchiSubgroup`, `HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top`.
+
+Tau Ceti Review: [`Matrix.ProjectiveSpecialLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.ProjectiveSpecialLinearGroup), [`NumberField.RingOfIntegers`](https://taucetiproject.org/review/#/d/NumberField.RingOfIntegers).
+
 Depends on: {uses "mf.bianchi.hyperbolic3space"}[]
 :::
 
@@ -123,6 +133,8 @@ A {bpref "mf.bianchi.newform"}[Bianchi newform] $`F` of {bpref "mf.bianchi.level
 $$`a_{\frak{p}} = \chi(\frak{p}) a_{\frak{p}}`
 
 for all primes $`\frak{p}` not dividing the level.  In particular, $`a_{\frak{p}}=0` for all primes $`\frak{p}` for which $`\chi(\frak{p})=-1`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.IsBianchiHeckeEigenform.HasCMBy`, `HyperbolicThreeSpace.IsBianchiHeckeEigenform.HasCM`, `HyperbolicThreeSpace.IsBianchiHeckeEigenform.HasCMBy.eigenvalue_eq_zero`, `HyperbolicThreeSpace.BianchiNewformOfWeight.HasCMBy`, `HyperbolicThreeSpace.BianchiNewformOfWeight.HasCM`, `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter`.
 
 Depends on: {uses "mf.bianchi.level"}[] {uses "mf.bianchi.newform"}[]
 :::
@@ -160,6 +172,8 @@ Let $`K` be an imaginary quadratic field and  $`\mathcal{M}_k(\Gamma)` the space
 The (level $`\mathcal{N}`) *Hecke algebra* $`\mathbb{T}` is a commutative algebra of linear *Hecke operators* acting on $`\mathcal{M}_k(\Gamma)`.  It preserves the {bpref "mf.bianchi.spaces"}[cuspidal subspace] $`\mathcal{S}_k(\mathcal{N})` of Bianchi cusp forms and the {bpref "mf.bianchi.spaces"}[new subspace] $`\mathcal{S}_k(\mathcal{N})^{\text{new}}`, and also preserves the rational and integral structures on these.
 
 The Hecke algebra is generated by operators $`T_{\frak{p}}` for primes $`\frak{p}` of $`K`.   Each $`T_{\frak{p}}` is self-adjoint on $`\mathcal{S}_k(\mathcal{N})` and hence has eigenvalues which are totally real algebraic integers.  The new space $`\mathcal{S}_k(\mathcal{N})^{\text{new}}` has a basis consisting of forms which are eigenforms for all Hecke operators.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiHeckeAlgebra`, `HyperbolicThreeSpace.bianchiHeckeTPrime`, `HyperbolicThreeSpace.bianchiHeckeOperatorModularForms`, `HyperbolicThreeSpace.isBianchiModularForm_bianchiHeckeOperator`, `HyperbolicThreeSpace.bianchiHeckeOperator`, `HyperbolicThreeSpace.commute_bianchiHeckeTPrimeCusp`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.bianchiHeckeOperatorModularForms_mem_bianchiCuspForms`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`.
 
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.weight"}[]
 :::
@@ -199,6 +213,10 @@ $$`\mathbb{H} \hookrightarrow M_2(\mathbb{C}), \ \ \ x+yj \mapsto \begin{pmatrix
 
 In particular,  if $`x \in \C`, we have $`x \mapsto \begin{pmatrix} x & 0 \\ 0 & \bar{x}\end{pmatrix}`. This embedding respects the ring operations of $`\mathbb{H}`. It is now trivial to verify the equivalence between the two descriptions of the action of $`\textrm{PSL}_2(\mathbb{C})` on $`\mathcal{H}_3` that we gave above when we consider this matrix representation of
 $`\mathcal{H}_3 \subset \mathbb{H}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.HyperbolicMetric`, `TauCeti.UpperHalfSpace`, `TauCeti.UpperHalfSpace.hyperbolicMetric`, `HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`, `HyperbolicThreeSpace.pslToIsom_apply`, `HyperbolicThreeSpace.toQuaternion_smul`.
+
+Tau Ceti Review: [`TauCeti.HyperbolicMetric`](https://taucetiproject.org/review/#/d/TauCeti.HyperbolicMetric), [`TauCeti.UpperHalfSpace`](https://taucetiproject.org/review/#/d/TauCeti.UpperHalfSpace), [`TauCeti.UpperHalfSpace.hyperbolicMetric`](https://taucetiproject.org/review/#/d/TauCeti.UpperHalfSpace.hyperbolicMetric).
 :::
 
 :::definition "mf.bianchi.labels"
@@ -208,6 +226,10 @@ The label of a Bianchi newform has the form _field_-\_level\_-\_suffix\_.
 Here _field_ is the base number field $`K`, and is denoted by its {bpref "nf.label"}[standard label]; _level_ is an integral ideal of $`K`, denoted by its {bpref "nf.ideal_labels"}[standard label]; and  _suffix_ is a sequence of one or more letters representing the index of the form in a sorted list of newforms of the same level.  Forms at the same level are sorted first by dimension, then by lexicographical order of the Fourier coefficients, which are themselves sorted according to the standard ordering of integral ideals.
 
 For example, the Bianchi newform with label _2.0.4.1-61650.6-a_ has base field $`\mathbb{Q}(\sqrt{-1})` (with label 2.0.4.1), level $`(219-117i)` (with norm 61650 and label 61650.6) and suffix $`a` (being the first of three newforms of dimension $`1` at that level).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `HyperbolicThreeSpace.BianchiLabel`, `HyperbolicThreeSpace.bianchiLabel`, `Ideal.gamma0GL`, `Ideal.absNorm`, `NumberField.labelPrefix`.
+
+Tau Ceti Review: [`Ideal.absNorm`](https://taucetiproject.org/review/#/d/Ideal.absNorm).
 
 Depends on: {uses "nf.ideal_labels"}[] {uses "nf.label"}[]
 :::
@@ -237,6 +259,8 @@ A *Bianchi newform* $`F` is  a {bpref "mf.bianchi"}[Bianchi modular form] lying 
 
 For each prime $`\frak{p}` of $`K` not dividing the level $`\mathcal{N}`, the eigenvalue $`a_{\frak{p}}` of $`T_{\frak{p}}` on $`F` is an algebraic integer lying in the *Hecke field* of $`F`.  This is a totally real Galois extension of $`\Q` whose degree $`d` is the dimension of the irreducible component of the rational newspace $`\mathcal{S}_k(\Gamma_0(\mathcal{N}))^{\text{new}}_{\Q}` containing $`F`.  The integer $`d` is the *dimension* of the newform $`F`.  The Hecke eigenvalue $`a_{\frak{p}}` is also the coefficient of index $`\frak{p}` in the Fourier expansion of $`F`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.BianchiNewformOfWeight`, `HyperbolicThreeSpace.BianchiNewformOfWeight.heckeField`, `HyperbolicThreeSpace.BianchiNewformOfWeight.dimension`, `HyperbolicThreeSpace.coeff_one_ne_zero_of_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.BianchiNewformOfWeight.eigenvalue_eq_idealCoeff`, `HyperbolicThreeSpace.BianchiNewformOfWeight.conj_eq_of_mem_heckeField`.
+
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.spaces"}[] {uses "mf.bianchi.weight"}[]
 :::
 
@@ -246,6 +270,8 @@ Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.
 Let $`F` be a {bpref "mf.bianchi.newform"}[Bianchi newform] of {bpref "mf.bianchi.level"}[level] $`\mathcal{N}`.  When $`\mathcal{N}=(N)` is principal, $`F` is an eigenform for the *Fricke involution* $`W_N` defined by the matrix $`\left(\begin{matrix}0&-1\\N&0\end{matrix}\right)`.
 
 The *sign* of $`F` is \*minus\* the eigenvalue of $`W_N` on $`F`.  This is equal to the sign of the {bpref "lfunction.functional_equation"}[functional equation] satisfied by the {bpref "lfunction"}[L-function] attached to $`F`.  It follows that the {bpref "mf.bianchi.anr"}[analytic rank] of $`F` is even when $`F` has sign $`+1` and odd otherwise.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiFricke`, `HyperbolicThreeSpace.BianchiNewformOfWeight.HasSign`, `HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`, `HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction`, `HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`, `HyperbolicThreeSpace.BianchiNewformOfWeight.eq_neg_one_pow_of_weight_two`.
 
 Depends on: {uses "lfunction"}[] {uses "lfunction.functional_equation"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.newform"}[]
 :::
@@ -264,6 +290,8 @@ The *newspace*  $`\mathcal{S}_k(\mathcal{N})^{\text{new}}` at level $`\mathcal{N
 The complex vector space $`\mathcal{S}_k(\mathcal{N})` has a rational structure: the subset $`\mathcal{S}_k(\mathcal{N})_{\Q}` of forms with rational Fourier coefficients is a vector space over $`\Q` such that $`\mathcal{S}_k(\mathcal{N}) = \mathcal{S}_k(\mathcal{N})_{\Q}\otimes\C`.  There is also an integral structure, and the Hecke algebra $`\mathbb{T}`  preserves both, so that the Hecke eigenvalues are all algebraic integers.
 
 The irreducible components of $`\mathcal{S}_k(\mathcal{N})_{\Q}` under the action of $`\mathbb{T}` have *dimension* $`d\ge1`, with a basis consisting of $`d` conjugate newforms whose Fourier coefficients are Galois conjugate elements of the associated *Hecke field*, a Galois extension of $`\Q` of degree $`d`.  The *dimension* of a newform is therefore the dimension of the $`\Q`-irreducible component it lies in, and also the degree of its Hecke field.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms`, `HyperbolicThreeSpace.bianchiPetersson`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.span_range_toFun`, `HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.petersson_scalar_product"}[] {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.weight"}[]
 :::
@@ -309,6 +337,8 @@ $$`\int_{\mathbb{C} / \mathcal{O}_K} (F| \gamma )(x,y) dx = 0`
 for every $`\gamma \in \textrm{PSL}_2(\mathcal{O}_K).`
 
 This condition is equivalent to saying that the constant coefficient in the Fourier-Bessel expansion of $`F|\gamma` is equal to zero for every $`\gamma \in \textrm{PSL}_2(\mathcal{O}_K)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.IsCuspidalBianchiWeightTwoForm`, `HyperbolicThreeSpace.IsBianchiWeightTwoForm`, `HyperbolicThreeSpace.IsHarmonicOneForm`, `HyperbolicThreeSpace.hodgeLaplacianOneForm`, `HyperbolicThreeSpace.not_forall_isHarmonicOneForm_iff_isBianchiHarmonic`, `HyperbolicThreeSpace.isHarmonicOneForm_nonClosedHarmonicFunction`.
 :::
 
 :::definition "rcs.cande.mf.bianchi"
@@ -360,6 +390,10 @@ Compositio Mathematica, tome 51, no 3 (1984), p. 275-324](http://http://www.numd
 <!--- Forms of dimension 2 over $`\mathbb{Q}(\sqrt{-1})` were computed by Ciaran Schembri using the [Magma package](http://magma.maths.usyd.edu.au/magma/handbook/modular_forms_over_imaginary_quadratic_fields/) written by Dan Yasaki. --->
 
 Dimension data for full cuspidal and new spaces for a range of weights and $`\mathrm{SL}_2` levels over $`\mathbb{Q}(\sqrt{-d})` for $`d=2,11,19,43,67,163` were computed by Alexander Rahm using [his own code](https://gaati.org/rahm/MathematicalSoftware.htm) written in PARI/GP.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `TauCeti.NumberField.GaussianRationals.classNumber_eq_one`, `IsCyclotomicExtension.Rat.three_pid`.
+
+Tau Ceti Review: [`TauCeti.NumberField.GaussianRationals.classNumber_eq_one`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.GaussianRationals.classNumber_eq_one), [`IsCyclotomicExtension.Rat.three_pid`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension.Rat.three_pid).
 
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.newform"}[] {uses "mf.bianchi.weight"}[] {uses "nf.abs_discriminant"}[] {uses "nf.class_number"}[]
 :::

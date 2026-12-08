@@ -53,4 +53,6 @@ A Littelmann path is a piecewise-linear mapping
 $$`\pi:[0,1]\cap \mathbf{Q} \rightarrow P\otimes_{\mathbf{Z}}\mathbf{Q}`
 
 such that $`\pi(0) = 0` and $`\pi(1)` are weights. Littelmann defined the Kashiwara raising and lowering operators $`e_i` and $`f_i` on these paths.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `RootPairing.LittelmannPath`, `RootPairing.LittelmannPath.lower`, `RootPairing.LittelmannPath.raise`, `RootPairing.LittelmannPath.HasIntegralMinima.exists_lowerPath_eq_reflect`, `RootPairing.LittelmannPath.crystal`, `RootPairing.LittelmannPath.isHighestWeight_iff_eq_straightLinePath`.
 :::

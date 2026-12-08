@@ -180,6 +180,7 @@ import LeanBridge.ForMathlib.GroupTheory.PolycyclicPresentation
 import LeanBridge.ForMathlib.GroupTheory.RankFrattini
 import LeanBridge.ForMathlib.GroupTheory.RationalClassWeight
 import LeanBridge.ForMathlib.GroupTheory.RationalConjugacy
+import LeanBridge.ForMathlib.GroupTheory.RationalConjugacySmallLarge
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.KleinFour
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.MaximalStem
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.SchurCover
@@ -445,7 +446,6 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunctionZeros
 import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletModThree
-import LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AbsoluteGaloisGroupHom
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AssociatedInertia
 import LeanBridge.ForMathlib.NumberTheory.LocalField.DeligneRamificationBreaks

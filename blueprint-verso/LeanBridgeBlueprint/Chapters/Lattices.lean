@@ -24,6 +24,10 @@ see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=16624
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
+
 Depends on: {uses "lattice.gram"}[]
 :::
 
@@ -35,6 +39,8 @@ A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definit
 Every additively indecomposable lattice is (orthogonally) {bpref "lattice.orthogonal_decomposition"}[indecomposable], though the converse is not true in general.  However, every {bpref "lattice.unimodular"}[unimodular] (orthogonally) indecomposable lattice is additively indecomposable.
 
 The only additively indecomposable integral lattices of {bpref "lattice.dimension"}[rank] up to $`8` are $`\Z`, $`E_6`, $`E_7`, and $`E_8`, proven by Mordell and Ko.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.IntegralLattice.IsAdditivelyIndecomposable`, `TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable`.
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.nondegenerate"}[] {uses "lattice.orthogonal_decomposition"}[] {uses "lattice.positive_definite"}[] {uses "lattice.unimodular"}[]
 :::
@@ -199,6 +205,10 @@ $$`Q_L\colon L^\vee/L\to\mathbb{Q}/2\mathbb{Z},\, u+L\mapsto B(u,u)+2\mathbb{Z}.
 For a set of generators $`\{u_1+L,\ldots, u_r+L\}` of $`L^\vee/L`, one can represent the form $`Q_L` (resp. $`B_L` if $`L` is  {bpref "lattice.parity"}[odd]) by a *Gram matrix* $`M`: The diagonal entries of $`M` are given by rational representatives of $`Q_L(u_i+L)\in\mathbb{Q}/2\mathbb{Z}` (resp. of $`B_L(u_i+L, u_i+L)\in\mathbb{Q}/\mathbb{Z}`) for all $`1\leq i\leq r`, and the off-diagonal entries are given by rational representatives of $`B_L(u_i+L, u_j+L)\in\mathbb{Q}/\mathbb{Z}` for all $`i\neq j`.
 
 The isometry class of the pair $`(L^\vee/L, Q_L)` as a finite abelian group equipped with a torsion quadratic form (resp. of the pair $`(L^\vee/L, B_L)` as a finite abelian group equipped with a torsion bilinear form, if $`L` is odd) is uniquely determined by the {bpref "lattice.genus"}[genus] of $`L`. Its isometry class is thus an intrinsic invariant of the genus, and together with the {bpref "lattice.signature"}[signature] they uniquely determine the genus of $`L`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.DiscriminantGroup`, `TauCeti.IntegralLattice.discriminantPairing`, `TauCeti.IntegralLattice.torsionQuadraticForm`, `TauCeti.IntegralLattice.IsDiscriminantGramMatrix`, `TauCeti.IntegralLattice.isDiscriminantGramMatrix_form`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.DiscriminantGroup`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.DiscriminantGroup), [`TauCeti.IntegralLattice.discriminantPairing`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminantPairing).
 
 Depends on: {uses "group.abelian"}[] {uses "lattice.definition"}[] {uses "lattice.dual"}[] {uses "lattice.genus"}[] {uses "lattice.parity"}[] {uses "lattice.signature"}[]
 :::
@@ -371,6 +381,10 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `QuadraticMap.Represents`, `ZLattice.thetaSeries`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ModularForm.thetaSeries_mem_halfIntegralWeightSpace`.
+
+Tau Ceti Review: [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents), [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice).
+
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
 
@@ -407,6 +421,10 @@ The *kissing number* of a lattice, $`L`, is the number of vectors of {bpref "lat
 
 The *lattice kissing number problem* in {bpref "lattice.dimension"}[dimension] $`n` is to find the lattices of dimension $`n` which maximize the kissing number. In general, these may not be solutions of the *general kissing number problem*, which asks for the maximum number of spheres with non-overlapping interiors in dimension $`n` which are all tangent to a single sphere.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber).
+
 Depends on: {uses "lattice.dimension"}[] {uses "lattice.minimal_vector"}[]
 :::
 
@@ -418,6 +436,10 @@ The label of a lattice is given by
 {bpref "lattice.dimension"}[dimension].{bpref "lattice.determinant"}[determinant].{bpref "lattice.level"}[level].{bpref "lattice.class_number"}[class\_number].N
 
 where N is a counter enumerating lattices for which the first four parameters are identical. If the {bpref "lattice.class_number"}[class number] is not available, then the corresponding field is set to 0.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.IntegralLattice.Label`, `TauCeti.IntegralLattice.label`, `TauCeti.IntegralLattice.classNumber`, `TauCeti.IntegralLattice.label_classNumber`, `TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`, `TauCeti.IntegralLattice.Isometry.label_eq`, `TauCeti.IntegralLattice.SameGenus.classNumber_eq`, `TauCeti.IntegralLattice.IsPosDef.label_classNumber_pos`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.classNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.classNumber).
 
 Depends on: {uses "lattice.class_number"}[] {uses "lattice.determinant"}[] {uses "lattice.dimension"}[] {uses "lattice.level"}[]
 :::
@@ -730,6 +752,8 @@ There are several special named sublattices of $`L`:
 
 - *Max diag sublattice* - the maximal sublattice whose {bpref "lattice.gram"}[Gram matrix] is diagonal.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[] {uses "lattice.minimal_vector"}[] {uses "lattice.norm"}[]
 :::
 
@@ -774,6 +798,8 @@ $$`\Theta_L(q^2) = \sum_{v \in L} q^{\langle v,v \rangle},`
 
 which allows a more direct recovery of the number of vectors of each possible norm.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "cmf"}[] {uses "cmf.level"}[] {uses "cmf.weight"}[] {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.level"}[] {uses "lattice.quadratic_form"}[]
 :::
 
@@ -807,6 +833,10 @@ the sphere packing problem in dimensions up to 2, the kissing number problem in 
 see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=1662447)\].
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
 
 Depends on: {uses "lattice.gram"}[]
 :::

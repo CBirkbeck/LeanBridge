@@ -27,6 +27,10 @@ The only other field for which the database contains elliptic curves is the mixe
 
 For the complete list of fields over which the database contains elliptic curves, the numbers of curves and {bpref "ec.isogeny"}[isogeny classes], and the bounds on the conductor norms in each case, see [this page](http://www.lmfdb.org/EllipticCurve/browse).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `GaussianInt.instEuclideanDomain`, `NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg`.
+
+Tau Ceti Review: [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain).
+
 Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isogeny"}[] {uses "mf.hilbert.weight_vector"}[] {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.signature"}[] {uses "nf.totally_real"}[]
 :::
 
@@ -90,17 +94,23 @@ The images of mod-$`\ell` Galois representations were computed by Andrew Sutherl
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
 The property of being the base change of an elliptic curve over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `WeierstrassCurve.IsGlobalMinimal`, `WeierstrassCurve.exists_isGlobalMinimal_smul`, `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`, `GaussianInt.instEuclideanDomain`.
+
+Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.exists_isGlobalMinimal_smul`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isGlobalMinimal_smul), [`WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq), [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain).
+
 Depends on: {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "nf.class_number"}[] {uses "nf.degree"}[]
 :::
 
-:::definition "ec" (lean := "WeierstrassCurve.IsElliptic")
+:::definition "ec"
 *Elliptic curve over a field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec))
 
 An *elliptic curve* $`E` over a field $`k` is a {bpref "ag.curve.smooth"}[smooth] {bpref "ag.curve"}[projective curve] of {bpref "ag.curve.genus"}[genus] $`1` together with a distinguished $`k`-rational point $`O`.
 
 The most commonly used model for elliptic curves is a {bpref "ec.weierstrass_coeffs"}[Weierstrass model]: a smooth plane cubic with the point $`O` as the unique point at infinity.
 
-Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic).
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `WeierstrassCurve.IsElliptic`, `AlgebraicGeometry.IsWeierstrassEllipticCurve`, `TauCeti.AlgebraicGeometry.EllipticCurveGeom`.
+
+Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic), [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[]
 :::
@@ -138,6 +148,10 @@ and $`c_{\mathfrak{p}}` is the {bpref "ec.tamagawa_number"}[Tamagawa number] of 
 It is known that if $`\Sha` is finite then its order is a square, so one expects the real number $`\Sha_{\text{an}}` to always be a square integer.
 
 For elliptic curves defined over $`\Q` of rank $`0` or $`1`, it is a theorem that $`\Sha`<sub>an</sub> is a positive rational number, and this rational number can in principle be computed exactly. This exact  computation has only been carried out for the curves in the database with rank $`0`.  For curves of rank $`2` and above, there is no such theorem, and the values computed are floating point approximate values which are very close to integers.  In the LMFDB we store and display the rounded values in this case.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.analyticShaOrder`, `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`, `WeierstrassCurve.numberFieldSha`, `WeierstrassCurve.mem_numberFieldSha_iff`, `WeierstrassCurve.shafarevichTateGroup`.
+
+Tau Ceti Review: [`WeierstrassCurve.shafarevichTateGroup`](https://taucetiproject.org/review/#/d/WeierstrassCurve.shafarevichTateGroup).
 
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.mordell_weil_group"}[] {uses "ec.period"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.tamagawa_number"}[] {uses "ec.torsion_subgroup"}[] {uses "group.abelian"}[] {uses "group.galois.absolute"}[] {uses "group.order"}[] {uses "group.torsion"}[] {uses "nf"}[] {uses "nf.discriminant"}[] {uses "nf.place"}[] {uses "nf.prime"}[]
 :::
@@ -253,6 +267,10 @@ j & -12288000 & 54000 & 0 & 287496 & 1728 & 16581375 & -3375 & 8000 & -32768 & -
 
 CM elliptic curves are examples of {bpref "ag.complex_multiplication"}[CM abelian varieties].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.cmDiscriminant`, `WeierstrassCurve.geometricCMDiscriminant`, `WeierstrassCurve.hasGeometricCM_iff_of_j_eq`.
+
+Tau Ceti Review: [`WeierstrassCurve.HasGeometricCM`](https://taucetiproject.org/review/#/d/WeierstrassCurve.HasGeometricCM).
+
 Depends on: {uses "ag.complex_multiplication"}[] {uses "ec"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.geom_endomorphism_ring"}[] {uses "ec.j_invariant"}[] {uses "nf.class_number"}[] {uses "nf.order"}[] {uses "ring.characteristic"}[]
 :::
 
@@ -289,6 +307,10 @@ curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.
 
 The *conductor norm* is the norm $`[\mathcal{O}_K:\mathfrak{n}]` of the ideal $`\mathfrak{n}`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent).
+
 Depends on: {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.bad_reduction"}[] {uses "ec.good_reduction"}[] {uses "ec.multiplicative_reduction"}[] {uses "nf"}[] {uses "nf.ring_of_integers"}[]
 :::
 
@@ -304,6 +326,10 @@ The LMFDB uses a systematic labelling of {bpref "ec.conductor"}[conductors] of e
 - over other fields, the ordering of the ideals of fixed norm is recorded in the database.
 
 In future it is planned to move to using the {bpref "nf.ideal_labels"}[standard labelling scheme] for ideals over all fields.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `WeierstrassCurve.conductorNorm`, `Ideal.finite_setOfPred_absNorm_eq`, `WeierstrassCurve.algorithmicConductor`, `Ideal.absNorm`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`Ideal.absNorm`](https://taucetiproject.org/review/#/d/Ideal.absNorm).
 
 Depends on: {uses "ec.conductor"}[] {uses "nf"}[] {uses "nf.ideal_labels"}[]
 :::
@@ -360,6 +386,8 @@ The {bpref "ec.q.conductor"}[conductor] of $`E_n` is $`32n_0^2` when the square-
 Each congruent number elliptic curve $`E_n` belongs to an {bpref "ec.isogeny_class"}[isogeny class] of four  isogenous curves, connected by {bpref "ec.isogeny"}[2-isogenies].  The curves $`2`-isogenous to
 $`E_n=[0,0,0,-n^2,0]` are $`[0,0,0,4n^2,0]` and $`[0,\pm 12n,0,n^2,0]`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.congruentNumberCurve`, `WeierstrassCurve.congruentNumberPoint`, `WeierstrassCurve.isOfFinAddOrder_congruentNumberCurve_iff`, `Rat.isCongruentNumber_iff_finrank_pos`, `WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff`.
+
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[] {uses "ec.mordell_weil_group"}[] {uses "ec.q.conductor"}[] {uses "ec.rank"}[] {uses "ec.weierstrass_coeffs"}[]
 :::
 
@@ -409,6 +437,10 @@ Together these give a label of the form $`N.a1` where $`N` is the conductor labe
 In addition, to specify the elliptic curve completely prepend the label of the base field to give a full label of the curve, for example 3.1.23.1-89.1-A1.
 
 Where possible the labelling of isogeny classes matches that of associated cusp forms ({bpref "mf.bianchi.newform"}[Bianchi newforms] over imaginary quadratic fields and {bpref "mf.hilbert"}[Hilbert newforms] over totally real fields).   The prefix "CM" on the isogeny class label for certain elliptic curves over imaginary quadratic fields is used, because the Bianchi modular forms conjecturally attached to such curves are not cuspidal.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.conductorNorm`, `WeierstrassCurve.HasCMLabelPrefix`, `WeierstrassCurve.HasCM`, `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.algorithmicConductor`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor).
 
 Depends on: {uses "ec.complex_multiplication"}[] {uses "ec.conductor_label"}[] {uses "ec.isogeny_class"}[] {uses "mf.bianchi.newform"}[] {uses "mf.hilbert"}[] {uses "nf.ideal_labels"}[]
 :::
@@ -479,6 +511,10 @@ $`\End(E)` always contains a subring isomorphic to $`\Z`, since for $`m\in\Z` th
 
 This is a special case of the {bpref "ag.endomorphism_ring"}[endomorphism ring] of an {bpref "ag.abelian_variety"}[abelian variety].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Isogeny.Hom`, `TauCeti.Isogeny.mulByIntIsogeny`.
+
+Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom), [`TauCeti.Isogeny.mulByIntIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.mulByIntIsogeny).
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[]
 :::
 
@@ -511,6 +547,10 @@ $$`\rho_{E}: \Gal(\overline{K}/K) \to \GL(2,\hat{\Z}).`
 
 If $`E` is an elliptic curve without {bpref "ec.complex_multiplication"}[complex multiplication] that is defined over a {bpref "nf"}[number field], then the image of $`\rho_E` is an {bpref "gl2.open"}[open subgroup] of $`\GL(2,\hat{\Z})` that has an associated {bpref "gl2.level"}[level], {bpref "gl2.index"}[index], and {bpref "gl2.genus"}[genus].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.torsionGaloisAction`, `WeierstrassCurve.modGaloisRepresentationGL`, `WeierstrassCurve.tateModuleGaloisRepresentation`, `WeierstrassCurve.tateModuleGaloisRepresentationGL`, `WeierstrassCurve.adelicGaloisRepresentationGL`.
+
+Tau Ceti Review: [`WeierstrassCurve.torsionGaloisAction`](https://taucetiproject.org/review/#/d/WeierstrassCurve.torsionGaloisAction), [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation).
+
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.padic_tate_module"}[] {uses "gl2.index"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "group.galois.absolute"}[] {uses "nf"}[]
 :::
 
@@ -525,6 +565,8 @@ the following invariants:
 - The *index* of $`H` is the positive integer $`[\GL(2,\Z/N\Z):H]`.
 
 - The *genus* of $`H` is the genus of the corresponding {bpref "modcurve"}[modular curve] $`X_H`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.adelicGaloisImageGenus`, `Matrix.GeneralLinearGroup.adelicGenus`, `WeierstrassCurve.adelicGaloisImageLevel`, `WeierstrassCurve.adelicGaloisImageIndex`.
 
 Depends on: {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 :::
@@ -541,6 +583,8 @@ If $`E` does not have {bpref "ec.complex_multiplication"}[potential complex mult
 If $`E` has potential complex multiplication by an imaginary quadratic order $`\mathcal O`, then $`H` is an open subgroup of a {bpref "gl2.cartan"}[Cartan subgroup] of $`\GL_2(\Z_{\ell})` or its normalizer, depending on whether $`K` contains $`\mathcal O` or not.  The particular Cartan subgroup depends on $`\mathcal O` and $`\ell`, but in every case $`H` is determined by its projection to $`\GL_2(\Z/\ell^n\Z)`, where $`n` is $`4,3,1,1,\ldots` for $`\ell=2,3,5,7,\ldots`.
 
 The subgroup $`H` can be identified (up to conjugacy) by giving the {bpref "gl2.label"}[label] of its projection to $`\GL_2(\Z/\ell^n\Z)` as defined by by Rouse, Sutherland, and Zureick-Brown in \[[arXiv:2106.11141](https://arxiv.org/abs/2106.11141)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.tateModuleGaloisImage`, `WeierstrassCurve.tateModuleGaloisImageLevel`, `WeierstrassCurve.tateModuleGaloisImageMod`, `WeierstrassCurve.comap_tateModuleGaloisImageMod_level`, `WeierstrassCurve.exists_tateModuleGaloisImageMod_eq_map_conj`, `Matrix.GeneralLinearGroup.exists_eq_map_conj_of_map_padicReduction_eq`.
 
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "gl2.cartan"}[] {uses "gl2.label"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "nf"}[]
 :::
@@ -654,6 +698,8 @@ The *intrinsic subgroup* of $`E` is the set
 $$`E(k)_{\text{tors}}^\text{is} = \{P \in E(k)_{\text{tors}} : \langle P, Q \rangle = 0 \text{ for all } Q \in E(k)_{\text{tors}}\}.`
 
 For curves $`E/\Q`, the intrinsic subgroup is cyclic with order at most $`5`, by the results of \[[arXiv:2512.00787](https://arxiv.org/abs/2512.00787)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.Affine.intrinsicTorsion`, `WeierstrassCurve.Affine.intrinsicPairingValue`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`, `WeierstrassCurve.Affine.exists_isIntrinsicPairingDatum`.
 :::
 
 :::definition "ec.invariants"
@@ -672,6 +718,10 @@ The invariants of an {bpref "ec"}[elliptic curve] $`E` over a {bpref "nf"}[numbe
 - {bpref "st_group.definition"}[Sato-Tate group], $`\text{ST}(E)`
 
 Each {bpref "ec.weierstrass_coeffs"}[Weierstrass model] for $`E` also has a {bpref "ec.discriminant"}[discriminant], $`\Delta`, and {bpref "ec.discriminant_norm"}[discriminant norm], $`N(\Delta)`, which are not strictly invariants of $`E` since different models have, in general, different discriminants.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.minimalDiscriminantIdeal`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.minimalDiscriminantIdeal).
 
 Depends on: {uses "ec"}[] {uses "ec.conductor"}[] {uses "ec.discriminant"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "ring.ideal"}[] {uses "st_group.definition"}[]
 :::
@@ -693,6 +743,10 @@ Isogenies from an elliptic curve $`E` to itself are called {bpref "ec.endomorphi
 
 An isogeny of elliptic curves is a special case of an {bpref "av.isogeny"}[isogeny of abelian varieties].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny`, `WeierstrassCurve.IsIsogenous`, `TauCeti.Isogeny.degree`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenySetoid`.
+
+Tau Ceti Review: [`TauCeti.Isogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny), [`TauCeti.Isogeny.degree`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.degree).
+
 Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.endomorphism_ring"}[] {uses "group.homomorphism"}[] {uses "nf"}[] {uses "nf.is_galois"}[]
 :::
 
@@ -701,6 +755,8 @@ Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "
 
 The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` defined over $`K` is the set of all isomorphism classes of elliptic curves defined over $`K` that are {bpref "ec.isogeny"}[isogenous] to $`E` over $`K`.  Over a number field $`K` this is always a finite set; over $`\Q`, it has at most 8 elements by a theorem of Kenku \[[MR:0675184](https://www.ams.org/mathscinet-getitem?mr=0675184), [10.1016/0022-314X(82)90025-7](https://doi.org/10.1016/0022-314X%2882%2990025-7)\].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.IsomorphismClass`, `WeierstrassCurve.IsIsogenous`.
+
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 :::
 
@@ -708,6 +764,8 @@ Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 *Isogeny class degree.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny_class_degree))
 
 The *isogeny class degree* of an {bpref "ec.isogeny_class"}[isogeny class] of {bpref "ec"}[elliptic curves] is the least common multiple of the degrees of all rational cyclic {bpref "ec.isogeny"}[isogenies] between elliptic curves in the isogeny class.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClassDegree`, `WeierstrassCurve.isogenyClassCyclicDegrees`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees`, `TauCeti.Isogeny.IsCyclic`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[]
 :::
@@ -765,6 +823,8 @@ We note that if $`E` has rank 0, then its Iwasawa invariants at a prime $`p>5` a
 
 Conditions (1) and (2) hold for only finitely many $`p`.  Condition (3) will hold for finitely many $`p` if $`E` possesses a non-trivial torsion point.  In this case, we compute  a prime $`q` so that for all good $`p \geq q` the Iwasawa invariants at $`p` vanish.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ec.good_ordinary_reduction"}[] {uses "ec.good_supersingular_reduction"}[] {uses "ec.lambda_invariant"}[] {uses "ec.mu_invariant"}[] {uses "ec.multiplicative_reduction"}[]
 :::
 
@@ -815,6 +875,10 @@ Depends on: {uses "ec.j_invariant"}[]
 
 The *Kodaira symbol* of an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] encodes the {bpref "ec.reduction_type"}[reduction type] of $`E` at a prime $`\mathfrak{p}` of $`K`. It describes the combinatorics of the special fiber of the Ne;ron model of the elliptic curve. The Ne;ron model is obtained from the {bpref "ec.local_minimal_model"}[local minimal model] for $`E` at $`\mathfrak{p}`  using Tate's algorithm. For an exact definition and properties, consult a text on elliptic curves.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.ReductionSymbol`, `WeierstrassCurve.reductionSymbol`.
+
+Tau Ceti Review: [`TauCeti.ReductionSymbol`](https://taucetiproject.org/review/#/d/TauCeti.ReductionSymbol), [`WeierstrassCurve.reductionSymbol`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reductionSymbol).
+
 Depends on: {uses "ec"}[] {uses "ec.local_minimal_model"}[] {uses "ec.reduction_type"}[] {uses "nf"}[]
 :::
 
@@ -828,6 +892,8 @@ $$`L_p(E,T) = p^{\mu_p(E)} (a_0 + a_1 T + a_2 T^2 + ...)`
 where $`\mu_p(E)` is the {bpref "ec.mu_invariant"}[$`\mu`-invariant] of $`E`, then the $`\lambda`-invariant is the first index $`i` such that $`a_i` is a $`p`-adic unit.  By the main conjecture for elliptic curves, this invariant should match the algebraic $`\lambda`-invariant which is defined analogously in terms of the Selmer group of $`E`.
 
 When $`E` has {bpref "ec.good_supersingular_reduction"}[supersingular reduction] at $`p`, there is a pair of $`p`-adic $`L`-functions: $`L_p^+(E,T)` and $`L_p^-(E,T)` and one defines analogously a pair of $`\lambda`-invariants: $`\lambda^+_p(E)` and $`\lambda^-_p(E)`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ec.good_ordinary_reduction"}[] {uses "ec.good_supersingular_reduction"}[] {uses "ec.mu_invariant"}[] {uses "ec.multiplicative_reduction"}[]
 :::
@@ -850,6 +916,8 @@ The *local data* of an  {bpref "ec"}[elliptic curve] $`E` defined over a {bpref 
 - the {bpref "ec.discriminant_valuation"}[discriminant\_valuation] $`\text{ord}_{\mathfrak{p}}(\mathfrak{D})`
 
 - the {bpref "ec.j_invariant_denominator_valuation"}[j-invariant denominator valuation] $`\text{ord}_{\mathfrak{p}}(j)_{-}`
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ec"}[] {uses "ec.kodaira_symbol"}[] {uses "ec.reduction_type"}[] {uses "ec.tamagawa_number"}[] {uses "nf"}[]
 :::
@@ -880,6 +948,8 @@ Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.weierstrass_coeff
 The local root number of an {bpref "ec"}[elliptic curve] $`E` over a {bpref "nf"}[number field] at a {bpref "nf.prime"}[prime] $`\mathfrak p` is the sign of the local functional equation of $`E`.  This is equal to $`+1` at primes of {bpref "ec.good_reduction"}[good] or {bpref "ec.nonsplit_multiplicative_reduction"}[non-split multiplicative reduction], $`-1` at primes of {bpref "ec.split_multiplicative_reduction"}[split multiplicative reduction], and at primes of {bpref "ec.additive_reduction"}[additive reduction] is $`\pm1` with no simple characterization.
 
 For an elliptic curve defined over $`\Q`, the root number at a prime $`p` is also equal to the eigenvalue of the associated {bpref "cmf.atkin-lehner"}[Atkin-Lehner involution] for the associated {bpref "cmf"}[modular form].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.ReductionType.localRootNumber`, `WeierstrassCurve.localPolynomial_eq_one_add_C_mul_X`, `WeierstrassCurve.IsAssociatedNewform.localRootNumber`, `WeierstrassCurve.IsAssociatedNewform.localRootNumber_eq_neg`, `WeierstrassCurve.IsAssociatedNewform.frickeCompletedL_two_sub`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.atkin-lehner"}[] {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.good_reduction"}[] {uses "ec.nonsplit_multiplicative_reduction"}[] {uses "ec.split_multiplicative_reduction"}[] {uses "nf"}[] {uses "nf.prime"}[]
 :::
@@ -936,7 +1006,7 @@ Tau Ceti Review: [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetipr
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.global_minimal_model"}[] {uses "ec.local_minimal_discriminant"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "nf.prime"}[] {uses "nf.ring_of_integers"}[]
 :::
 
-:::definition "ec.mordell_weil_group" (lean := "WeierstrassCurve.Affine.Point")
+:::definition "ec.mordell_weil_group"
 *Mordell-Weil group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.mordell_weil_group))
 
 For an {bpref "ec"}[elliptic curve] $`E` defined over a field $`K`, the *Mordell-Weil group* of $`E/K` is the group $`E(K)` of $`K`-rational points of $`E`. It is a finitely-generated Abelian group.
@@ -946,6 +1016,8 @@ This is a special case of the {bpref "ag.mordell_weil"}[Mordell-Weil group of an
 The {bpref "ec.mordell_weil_theorem"}[Mordell-Weil Theorem], first proved by Mordell for elliptic curves defined over $`\Q` and  later generalized by Weil to {bpref "ag.abelian_variety"}[abelian varieties] $`A` over general {bpref "nf"}[number fields] $`K`, states that, if $`K` is a number field, then $`A(K)` is a finitely generated abelian group. Its {bpref "ec.rank"}[rank] is called the *Mordell-Weil rank* of $`A` over $`K`.
 
 The Mordell-Weil theorem implies in particular that the {bpref "ec.torsion_subgroup"}[torsion subgroup] $`E(K)_{\mathrm{tor}}` of $`E(K)` is finite, and thus that the {bpref "ec.torsion_order"}[torsion order] of $`E`, one of the {bpref "ec.bsdconjecture"}[BSD]  invariants, is finite.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `WeierstrassCurve.Affine.Point`.
 
 Tau Ceti Review: [`WeierstrassCurve.Affine.Point`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.Point).
 
@@ -970,6 +1042,8 @@ Depends on: {uses "ec"}[] {uses "ec.mordell_weil_group"}[] {uses "nf"}[]
 The analytic $`\mu`-invariant of an elliptic curve $`E` at a prime of {bpref "ec.good_ordinary_reduction"}[ordinary] or {bpref "ec.multiplicative_reduction"}[multiplicative reduction] is the largest integer $`n` such that $`p^n` divides the $`p`-adic $`L`-function of $`E`.  By the main conjecture for elliptic curves, this invariant should match the algebraic $`\mu`-invariant which is defined analogously in terms of the Selmer group of $`E`.
 
 When $`E` has {bpref "ec.good_supersingular_reduction"}[supersingular reduction] at $`p`, there is a pair of $`p`-adic $`L`-functions: $`L_p^+(E,T)` and $`L_p^-(E,T)` and one defines analogously a pair of $`\mu`-invariants: $`\mu^+_p(E)` and $`\mu^-_p(E)`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ec.good_ordinary_reduction"}[] {uses "ec.good_supersingular_reduction"}[] {uses "ec.multiplicative_reduction"}[]
 :::
@@ -1063,6 +1137,10 @@ $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\pro
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.minimalDiscriminantIdeal`.
+
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.minimalDiscriminantIdeal).
+
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.discriminant"}[] {uses "ec.global_minimal_model"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "nf.embedding"}[] {uses "nf.place"}[]
 :::
 
@@ -1120,6 +1198,10 @@ For elliptic curves $`E` over $`\Q`, it is known that $`L(E,s)` satisfies the Ha
 
 In general, analytic ranks stored in the LMFDB are only upper bounds on the true analytic rank (they could be incorrect if $`L(E,s)` had a zero very close to but not on the {bpref "lfunction.central_point"}[central point]).  For elliptic curves over $`\Q` of analytic rank less than 2 this upper bound is necessarily tight, due to parity; for analytic ranks $`2` and $`3` is also tight due to results of Kolyvagin; Murty and Murty; Bump, Friedberg and    Hoffstein;  Coates and Wiles; Gross and Zagier which together say that when the analytic rank is $`0` or $`1` then it equals the {bpref "ag.mordell_weil"}[Mordell-Weil rank].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `WeierstrassCurve.analyticRank`, `WeierstrassCurve.IsAnalyticLFunction`, `WeierstrassCurve.analyticRank_eq`, `WeierstrassCurve.analyticRank_eq_analyticOrderNatAt`, `WeierstrassCurve.LFunction`.
+
+Tau Ceti Review: [`WeierstrassCurve.LFunction`](https://taucetiproject.org/review/#/d/WeierstrassCurve.LFunction).
+
 Depends on: {uses "ag.mordell_weil"}[] {uses "ec"}[] {uses "ec.mordell_weil_group"}[] {uses "lfunction"}[] {uses "lfunction.central_point"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.sign"}[]
 :::
 
@@ -1130,6 +1212,8 @@ The *Tate-Shafarevic group* $`\Sha` of an {bpref "ec"}[elliptic curve] $`E` defi
 
 For elliptic curves of rank $`0` or $`1` it is a theorem that $`\Sha`<sub>an</sub> is a positive rational number, and this rational number can be computed exactly; this exact  computation has only been carried out for the curves in the database with rank $`0` and conductor $`N\le 500000`.  These values are always in fact integer squares in all cases computed to date.  For curves of rank $`2` and above, there is no such theorem, and the values computed are simply floating point approximate values which happen to be very close to integers.  In the LMFDB we store and display the rounded values in this case.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.analyticShaOrder`, `WeierstrassCurve.analyticShaOrder_eq_of_isGlobalMinimal`, `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`, `WeierstrassCurve.numberFieldSha`, `WeierstrassCurve.specialValue`.
+
 Depends on: {uses "ec"}[] {uses "group.order"}[]
 :::
 
@@ -1137,6 +1221,8 @@ Depends on: {uses "ec"}[] {uses "group.order"}[]
 *Analytic order of Sha (numerical value).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.analytic_sha_value))
 
 For an {bpref "ec"}[elliptic curve] defined over $`\Q` of {bpref "ec.q.analytic_rank"}[analytic rank] $`0` or $`1`, the {bpref "ec.analytic_sha_order"}[analytic order of $`\Sha`] is known to be rational and can been computed exactly. For curves of rank at least $`2` it is not known to be rational, but in all the cases where it has been computed it is close to a square integer, as predicted by the {bpref "ec.q.bsdconjecture"}[Birch and Swinnerton-Dyer] conjecture; in these cases we display the rounded value.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.analyticShaOrder`, `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`.
 
 Depends on: {uses "ec"}[] {uses "ec.analytic_sha_order"}[] {uses "ec.q.analytic_rank"}[] {uses "ec.q.bsdconjecture"}[]
 :::
@@ -1158,6 +1244,8 @@ For an elliptic $`E` curve over $`\mathbb{Q}` the Birch/Swinnerton-Dyer invarian
 
 The {bpref "ec.q.bsdconjecture"}[Birch and Swinnerton-Dyer Conjecture] asserts
 that the above invariants combine to give the order of vanishing and the first non-zero Taylor series coefficient of $`L(E,s)` at the central point $`s=1.`
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.WeakBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`.
 
 Depends on: {uses "ec.analytic_sha_order"}[] {uses "ec.q.bsdconjecture"}[] {uses "ec.q.real_period"}[] {uses "ec.q.tamagawa_numbers"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.torsion_order"}[]
 :::
@@ -1193,6 +1281,10 @@ The quantities appearing in this formula are the {bpref "ec.q.bsd_invariants"}[B
 - $`E(\Q)_{\rm tor}` is the {bpref "ec.torsion_order"}[torsion order] of $`E(\Q)` (a positive integer).
 
 There is a similar conjecture for {bpref "ag.abelian_variety"}[abelian varieties], in which the real period is replaced by the covolume of the period lattice.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal`, `WeierstrassCurve.tamagawaProduct`, `WeierstrassCurve.Affine.regulator`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.regulator`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ec"}[] {uses "ec.analytic_sha_order"}[] {uses "ec.mordell_weil_theorem"}[] {uses "ec.q.real_period"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.tamagawa_number"}[] {uses "ec.torsion_order"}[] {uses "lfunction"}[] {uses "lfunction.central_point"}[]
 :::
@@ -1254,6 +1346,10 @@ curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.\[[MR:1312368](http
 
 </UL>
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent).
+
 Depends on: {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.multiplicative_reduction"}[]
 :::
 
@@ -1264,6 +1360,10 @@ The *Cremona label* of an {bpref "ec"}[elliptic curve] over $`\mathbb{Q}` is  a 
 For more details, see "The elliptic curve database for conductors to 130000" by John Cremona in ANTS-VII proceedings, Lecture Notes in Computer Science, vol. 4076, 2006, 11-29.
 
 In the Cremona labeling, it is somewhat difficult to describe the mechanisms for ordering isogeny classes or curves within a class, since these depend on the order in which the curves were computed (though for conductors over 230,000 the isogeny class labels coincide). Cremona labels are only available for conductors up to 500,000. For these reasons, within this site we also use the {bpref "ec.q.lmfdb_label"}[LMFDB label], whose definition is somewhat simpler. Note that the lack of internal punctuation distinguishes Cremona labels from LMFDB labels.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.conductorNorm`, `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.isogenyClassLetters`, `WeierstrassCurve.lmfdbIsogenyClassIndex`.
+
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor).
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[] {uses "ec.isomorphism"}[] {uses "ec.q.conductor"}[] {uses "ec.q.optimal"}[]
 :::
@@ -1309,6 +1409,10 @@ $$`h_{\mathrm{stable}}(E) = \frac{1}{12}(\log\mathrm{denom}(j)-\log(|\Delta|)) -
 where $`j` is the {bpref "ec.j_invariant"}[$`j`-invariant] of $`E`, $`\Delta` the {bpref "ec.discriminant"}[discriminant] of any model of $`E` and $`A` the covolume of the period lattice of that model.
 The stable height is independent of the model of $`E`, and the unstable and stable heights are equal for {bpref "ec.semistable"}[semistable] curves, for which $`\mathrm{denom}(j)=|\Delta|`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.faltingsHeight`, `WeierstrassCurve.stableFaltingsHeight`, `WeierstrassCurve.periodCovolume`, `WeierstrassCurve.reducedMinimalModel`.
+
+Tau Ceti Review: [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
+
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.semistable"}[]
 :::
 
@@ -1318,6 +1422,8 @@ Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {
 In each {bpref "ec.isogeny"}[isogeny class] of {bpref "ec"}[elliptic curves] defined over $`\Q`, there is a unique curve $`E_{\text{min}}` whose {bpref "ec.q.period_lattice"}[Neron lattice] is  a sublattice of the Ne;ron lattices of all the curves in the class (G. Stevens, \[[MR:0962103](https://www.ams.org/mathscinet-getitem?mr=0962103)\]);  it is the unique curve of minimal {bpref "ec.q.faltings_height"}[Faltings height] among the curves in the isogeny class.
 
 The *Faltings ratio* of each curve $`E` is the {bpref "group.subgroup.index"}[index] of the Ne;ron lattice of $`E_{\text{min}}` in that of $`E`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.q.faltings_height"}[] {uses "ec.q.period_lattice"}[] {uses "group.subgroup.index"}[]
 :::
@@ -1338,6 +1444,10 @@ Tau Ceti Review: [`TauCeti.freyCurve`](https://taucetiproject.org/review/#/d/Tau
 The *integral points* on a given model of an elliptic curve $`E` defined over $`\Q` are the points $`P=(x,y)` on the model that have integral coordinates $`x` and $`y`.
 
 The number of integral points is finite, by a theorem of Siegel.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.integralPoints`.
+
+Tau Ceti Review: [`WeierstrassCurve.integralPoints`](https://taucetiproject.org/review/#/d/WeierstrassCurve.integralPoints).
 :::
 
 :::definition "ec.q.invariants"
@@ -1354,6 +1464,10 @@ Invariants of an {bpref "ec"}[elliptic curve] $`E` over $`\mathbb{Q}` are its
 - {bpref "ec.endomorphism_ring"}[endomorphism ring], $`\text{End}(E)`.  This is $`\mathbb{Z}` unless $`E` has {bpref "ec.complex_multiplication"}[CM]
 
 - {bpref "st_group.definition"}[Sato-Tate group], $`\text{ST}(E)`. This is $`SU(2)` unless $`E` has {bpref "ec.complex_multiplication"}[CM]
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.satoTateGroup_of_not_hasGeometricCM`.
+
+Tau Ceti Review: [`WeierstrassCurve.HasGeometricCM`](https://taucetiproject.org/review/#/d/WeierstrassCurve.HasGeometricCM).
 
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.q.conductor"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.j_invariant"}[] {uses "st_group.definition"}[]
 :::
@@ -1392,6 +1506,10 @@ Depends on: {uses "ec"}[] {uses "ec.q.discriminant"}[] {uses "ec.weierstrass_coe
 
 The *Kodaira symbol* encodes the {bpref "ec.q.reduction_type"}[reduction type] of an elliptic curve at a prime $`p.` It describes the combinatorics of the special fiber of the Ne;ron model of the elliptic curve. The Ne;ron model is obtained from the {bpref "ec.q.minimal_weierstrass_equation"}[minimal Weierstrass equation] using Tate's algorithm. For an exact definition and properties, consult a text on elliptic curves.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.ReductionSymbol`, `WeierstrassCurve.reductionSymbol`.
+
+Tau Ceti Review: [`TauCeti.ReductionSymbol`](https://taucetiproject.org/review/#/d/TauCeti.ReductionSymbol), [`WeierstrassCurve.reductionSymbol`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reductionSymbol).
+
 Depends on: {uses "ec.q.minimal_weierstrass_equation"}[] {uses "ec.q.reduction_type"}[]
 :::
 
@@ -1413,6 +1531,10 @@ classes of elliptic curves with the same conductor are sorted lexicographically 
 The complete label is obtained by concatenating \[conductor, ".", isogeny class label, isomorphism class index\].
 
 Note that this is not the same as the {bpref "ec.q.cremona_label"}[Cremona label], even though for certain curves they only differ in the insertion of the dot "." (for example, "37a1" and "37.a1" are the same curve). The presence of the punctuation "." distinguishes an LMFDB label from a Cremona label.  Cremona labels are only defined for curves of conductor up to 500000.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.lmfdbLabel`, `WeierstrassCurve.lmfdbIsogenyClassIndex`, `WeierstrassCurve.isogenyClassLetters`, `WeierstrassCurve.lmfdbIsomorphismClassIndex`, `WeierstrassCurve.reducedMinimalModel`.
+
+Tau Ceti Review: [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
 
 Depends on: {uses "ec"}[] {uses "ec.conductor"}[] {uses "ec.isogeny_class"}[] {uses "ec.isomorphism"}[] {uses "ec.q.conductor"}[] {uses "ec.q.minimal_weierstrass_equation"}[]
 :::
@@ -1461,6 +1583,10 @@ We define the *minimal sextic twist* (or just *minimal twist*) of every elliptic
 The *minimal twist* of an elliptic curve $`E` is its minimal quadratic twist, unless $`j(E)=0` or $`1728`, in which cases the minimal twist is its minimal sextic or quartic twist respectively.
 The minimal quadratic twist depends only on the $`j`-invariant unless $`j=0` or $`1728`; in each of  these cases, there are infinitely many different minimal quadratic twists, though only one minimal twist.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `WeierstrassCurve.IsMinimalTwist`, `WeierstrassCurve.IsMinimalQuadraticTwist`, `WeierstrassCurve.IsQuadraticTwist`, `WeierstrassCurve.minimalTwistKey`, `WeierstrassCurve.LFunction`.
+
+Tau Ceti Review: [`WeierstrassCurve.LFunction`](https://taucetiproject.org/review/#/d/WeierstrassCurve.LFunction).
+
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.isogeny_class"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.q.conductor"}[] {uses "ec.twists"}[] {uses "nf.order"}[]
 :::
 
@@ -1488,6 +1614,10 @@ Depends on: {uses "ec"}[] {uses "ec.q.modular_parametrization"}[]
 *Modular form associated to an elliptic curve/$`\mathbb Q`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.modular_form))
 
 For every {bpref "ec"}[elliptic curve] over $`\Q` of conductor $`N`, there is a unique {bpref "cmf.weight"}[weight] $`2` {bpref "cmf.newform"}[newform] for $`\Gamma_0(N)` with the same L-function. This was proved by Breuil, Conrad, Diamond, and Taylor, building on the proof of Fermat's last theorem by Wiles and Taylor-Wiles.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti · Mathlib): `WeierstrassCurve.IsAssociatedNewform`, `WeierstrassCurve.IsModular`, `WeierstrassCurve.IsAssociatedNewform.eq`, `HeckeRing.GL2.Newform`, `WeierstrassCurve.LFunction`.
+
+Tau Ceti Review: [`HeckeRing.GL2.Newform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform), [`WeierstrassCurve.LFunction`](https://taucetiproject.org/review/#/d/WeierstrassCurve.LFunction).
 
 Depends on: {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "ec"}[]
 :::
@@ -1541,6 +1671,8 @@ The *real period*  of $`E` is defined to be $`2x` in each case, so is equal to t
 
 Note that the period lattice depends on the choice of Weierstrass model of $`E`; different models have {bpref "ec.q.real_period"}[homothetic] lattices.  For elliptic curves defined over $`\Q`, the period lattice associated to a {bpref "ec.global_minimal_model"}[global minimal model] of $`E` is called the *N\'e;ron lattice* of $`E`.  The real period of the Ne;ron lattice is denoted $`\Omega_E`, and appears in the Birch Swinnerton-Dyer conjecture for $`E`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.real_period"}[] {uses "ec.weierstrass_coeffs"}[] {uses "group.rank"}[]
 :::
 
@@ -1550,6 +1682,10 @@ Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "ec.q.discrim
 For an elliptic curve $`E` defined over $`\R` with period lattice $`\Lambda`, the *real period* $`\Omega` is the least positive element of $`\Lambda\cap\R` multiplied by the number of components of $`E(\R)`.
 
 When an elliptic curve is defined by means of a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation], the period lattice $`\Lambda` is the lattice of periods of the invariant differential $`dx/(2y+a_1x+a_3)`.  Different Weierstrass models defining {bpref "ec.weierstrass_isomorphism"}[isomorphic]  curves have period lattices which are *homothetic*, meaning that they differ by a nonzero multiplicative constant.  When we speak of *the* period lattice or *the* real period for an elliptic curve defined over $`\Q`, we always mean the lattice and period associated with a {bpref "ec.q.minimal_weierstrass_equation"}[minimal] equation.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriodLIntegral`, `WeierstrassCurve.reducedMinimalModel`.
+
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.realPeriodLIntegral`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriodLIntegral), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
 
 Depends on: {uses "ec.q.minimal_weierstrass_equation"}[] {uses "ec.weierstrass_coeffs"}[] {uses "ec.weierstrass_isomorphism"}[]
 :::
@@ -1614,6 +1750,8 @@ For all but finitely many primes $`\ell`, including all $`\ell>7` of good reduct
 
 In general, the Serre weight $`k` is divisible by $`2` and the Serre conductor $`M` divides $`N`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.serreInvariants`, `WeierstrassCurve.serreWeight`, `WeierstrassCurve.serreConductor`, `WeierstrassCurve.IsSerreExceptional`, `WeierstrassCurve.IsCongruentNewform`.
+
 Depends on: {uses "cmf.level"}[] {uses "cmf.weight"}[] {uses "ec.galois_rep"}[] {uses "nf.prime"}[]
 :::
 
@@ -1623,6 +1761,8 @@ Depends on: {uses "cmf.level"}[] {uses "cmf.weight"}[] {uses "ec.galois_rep"}[] 
 The *special value* of an {bpref "ec"}[elliptic curve] $`E/\Q` is the first nonzero value of $`L^{(r)}(E,1)/r!` for $`r\in \Z_{\ge 0}`, where $`L(E,s)` is the $`L`-function of $`E` in its {bpref "lfunction.normalization"}[arithmetic normalization].
 
 The special value appears on the LHS of the formula in the {bpref "ec.q.bsdconjecture"}[Birch and Swinnerton-Dyer conjecture].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.specialValue`, `WeierstrassCurve.specialValue_eq_iteratedDeriv`, `WeierstrassCurve.iteratedDeriv_eq_zero_of_lt_analyticRank`, `WeierstrassCurve.specialValue_eq`.
 
 Depends on: {uses "ec"}[] {uses "ec.q.bsdconjecture"}[] {uses "lfunction.normalization"}[]
 :::
@@ -1671,10 +1811,14 @@ If there is torsion growth in a field $`K` then obviously the torsion also grows
 For every elliptic curve $`E` there is torsion growth in at least one field of {bpref "nf.degree"}[degree] $`2`, $`3`, or $`4`, and torsion can only grow in fields whose degree is divisible by $`2`, $`3`, $`5` or $`7`:  see Theorem 7.2 of
 \[[10.1090/mcom/3478](https://doi.org/10.1090/mcom/3478)\].  Additionally, there is no primitive torsion growth in fields of degrees $`22` or $`26`: see  Lemma 2.11 of \[[10.1080/10586458.2020.1771638](https://doi.org/10.1080/10586458.2020.1771638)\].  Hence the only degrees less than $`24` in which primitive torsion growth occurs are $`2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,21`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `WeierstrassCurve.HasTorsionGrowth`, `WeierstrassCurve.HasPrimitiveTorsionGrowth`, `AddCommGroup.torsion`, `WeierstrassCurve.Affine.Point.baseChange`.
+
+Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion), [`WeierstrassCurve.Affine.Point.baseChange`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.Point.baseChange).
+
 Depends on: {uses "ec"}[] {uses "ec.torsion_subgroup"}[] {uses "nf"}[] {uses "nf.degree"}[]
 :::
 
-:::definition "ec.q.torsion_subgroup" (lean := "AddCommGroup.torsion")
+:::definition "ec.q.torsion_subgroup"
 *Torsion subgroup of an elliptic curve over $`\mathbb Q`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.torsion_subgroup))
 
 If $`E` is an elliptic curve defined over $`\mathbb{Q}`, its *torsion subgroup* is the subgroup of the Mordell-Weil group $`E(\mathbb{Q})` consisting of all the rational points of finite order.  It is a finite abelian group of order at most $`16` (by a theorem of Mazur), which is a product of at most $`2` cyclic factors.  The "torsion structure" is the list of invariants of the group:
@@ -1684,6 +1828,8 @@ If $`E` is an elliptic curve defined over $`\mathbb{Q}`, its *torsion subgroup* 
 - $`[n]` for a cyclic group of order $`n` (only $`n=2,3,4,5,6,7,8,9,10` or $`12` occur for elliptic curves over $`\mathbb{Q}`);
 
 - $`[n_1,n_2]` with $`n_1\mid n_2` for a product of cyclic groups of orders $`n_1` and $`n_2` (only $`[2,2m]` for $`m=2,4,6` or $`8` occur over $`\mathbb{Q}`).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`.
 
 Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion).
 :::
@@ -1705,6 +1851,8 @@ An elliptic curve which is the {bpref "ec.base_change"}[base change] of a curve 
 base-change curves.
 
 Elliptic curves with {bpref "ec.complex_multiplication"}[CM] are all $`\mathbb{Q}`-curves, as are all those whose $`j`-invariant is in $`\mathbb{Q}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsQCurve`, `WeierstrassCurve.isQCurve_baseChange`, `WeierstrassCurve.isQCurve_of_j_eq_ratCast`, `WeierstrassCurve.IsIsogenous`.
 
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.isogeny"}[] {uses "nf"}[]
 :::
@@ -1790,6 +1938,10 @@ An *elliptic curve* over a {bpref "ring"}[commutative ring] $`R` is an {bpref "e
 
 For example, an elliptic curve over $`\Z[1/N]` is the same as an {bpref "ec"}[elliptic curve] over $`\Q` with {bpref "ec.good_reduction"}[good reduction] at all primes not dividing $`N`.  (More precisely, the latter is the generic fiber of the former.)
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.EllipticCurveGeom`, `WeierstrassCurve.toEllipticCurveGeom`, `AlgebraicGeometry.IsEllipticScheme`, `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom), [`WeierstrassCurve.toEllipticCurveGeom`](https://taucetiproject.org/review/#/d/WeierstrassCurve.toEllipticCurveGeom).
+
 Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.scheme"}[] {uses "ring"}[]
 :::
 
@@ -1797,6 +1949,8 @@ Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.scheme"}[] {use
 *Rouse label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.rouse_label))
 
 The Rouse label associated with an elliptic curve is the label given to the modular curve parametrizing all elliptic curves whose 2-adic image is contained in some specific subgroup of $`\GL(2,\Z_2)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.tateModuleGaloisImage`, `WeierstrassCurve.tateModuleGaloisRepresentationGL`, `WeierstrassCurve.exists_tateModuleGaloisImage_eq_map_conj`, `WeierstrassCurve.HasTateModuleGaloisImageIn`.
 :::
 
 :::definition "ec.scheme" (lean := "AlgebraicGeometry.IsEllipticScheme, AlgebraicGeometry.IsWeierstrassEllipticCurve, TauCeti.AlgebraicGeometry.EllipticCurveGeom, TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme, AlgebraicGeometry.isEllipticScheme_iff_isWeierstrassEllipticCurve, AlgebraicGeometry.IsEllipticScheme.of_iso, AlgebraicGeometry.IsEllipticScheme.of_isPullback, WeierstrassCurve.isEllipticScheme_projModelOver")
@@ -1846,6 +2000,8 @@ The *special value* of an {bpref "ec"}[elliptic curve] $`E` defined over a {bpre
 
 The special value appears in the {bpref "ec.bsdconjecture"}[Birch and Swinnerton-Dyer conjecture].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.specialValue`, `WeierstrassCurve.specialValue_eq`, `WeierstrassCurve.specialValue_eq_iteratedDeriv`, `WeierstrassCurve.iteratedDeriv_eq_zero_of_lt_analyticRank`, `WeierstrassCurve.specialValue_ne_zero`.
+
 Depends on: {uses "ec"}[] {uses "ec.bsdconjecture"}[] {uses "lfunction"}[] {uses "lfunction.leading_coeff"}[] {uses "lfunction.normalization"}[] {uses "nf"}[]
 :::
 
@@ -1880,10 +2036,14 @@ The torsion subgroup $`E(K)_{\text{tor}}` is the set of all points on $`E` with 
 
 When $`K=\Q` the torsion order $`n` satisfies $`n\le16`, by a theorem of Mazur.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`, `Nat.card`, `WeierstrassCurve.Affine.finite_torsion`, `WeierstrassCurve.Affine.Point`.
+
+Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion), [`Nat.card`](https://taucetiproject.org/review/#/d/Nat.card), [`WeierstrassCurve.Affine.finite_torsion`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.finite_torsion), [`WeierstrassCurve.Affine.Point`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.Point).
+
 Depends on: {uses "ec"}[] {uses "ec.mordell_weil_group"}[] {uses "ec.mordell_weil_theorem"}[] {uses "ec.torsion_subgroup"}[]
 :::
 
-:::definition "ec.torsion_subgroup" (lean := "AddCommGroup.torsion")
+:::definition "ec.torsion_subgroup"
 *Torsion subgroup of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.torsion_subgroup))
 
 For an elliptic curve $`E` over a field $`K,` the *torsion subgroup* of $`E` over $`K` is the subgroup $`E(K)_{\text{tor}}` of the {bpref "ec.mordell_weil_group"}[Mordell-Weil group] $`E(K)` consisting of points of finite order.  For a number field $`K` this is always a finite group, since by the {bpref "ec.mordell_weil_theorem"}[Mordell-Weil Theorem] $`E(K)` is finitely generated.
@@ -1898,6 +2058,8 @@ The *torsion structure* is the list of invariants of the group:
 - $`[n_1,n_2]` with $`n_1\mid n_2` for a product of non-trivial cyclic groups of orders $`n_1` and $`n_2`.
 
 For $`K=\Q` the possible torsion structures are $`[n]` for $`n\le10` and $`n=12`, and $`[2,2n]` for $`n=1,2,3,4`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`.
 
 Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion).
 
@@ -1922,7 +2084,7 @@ Tau Ceti Review: [`WeierstrassCurve.quadraticTwist`](https://taucetiproject.org/
 Depends on: {uses "av.twist"}[] {uses "ec"}[] {uses "ec.j_invariant"}[] {uses "g2c.aut_grp"}[] {uses "ring.characteristic"}[] {uses "ring.field"}[]
 :::
 
-:::definition "ec.weierstrass_coeffs" (lean := "WeierstrassCurve")
+:::definition "ec.weierstrass_coeffs"
 *Weierstrass equation or model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.weierstrass_coeffs))
 
 A *Weierstrass equation* or *Weierstrass model* over a field $`k` is a plane curve $`E` of the form
@@ -1938,6 +2100,8 @@ It is common not to distinguish between the _affine_ curve defined by a Weierstr
 A Weierstrass model is smooth if and only if its {bpref "ec.discriminant"}[discriminant] $`\Delta` is nonzero.  In this case, the plane curve $`E` together with the point at infinity as base point, define an {bpref "ec"}[elliptic curve] defined over $`k`.
 
 Two smooth Weierstrass models define isomorphic elliptic curves if and only if they are {bpref "ec.weierstrass_isomorphism"}[isomorphic] as Weierstrass models.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `WeierstrassCurve`, `WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero`, `WeierstrassCurve.Projective.nonsingular_zero`, `WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero`.
 
 Tau Ceti Review: [`WeierstrassCurve`](https://taucetiproject.org/review/#/d/WeierstrassCurve).
 
@@ -2032,6 +2196,10 @@ All the data for each individual elliptic curve has been computed rigorously wit
 - the {bpref "ec.canonical_height"}[heights] of generators, {bpref "ec.regulator"}[regulators], and {bpref "ec.period"}[periods] have been computed to 128-bit precision in all cases (with the {bpref "ec.regulator"}[regulator] being exactly 1 for curves of rank 0).
 
 - the {bpref "lfunction.leading_coeff"}[special L-value] and {bpref "ec.analytic_sha_order"}[analytic order of $`\Sha`] have been computed to the same precision over fields of degree 2 and 3, and to lower precision over fields of higher degree.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.Affine.normalizedRegulator_eq_one_of_finrank_eq_zero`, `WeierstrassCurve.Affine.regulator_eq_one_of_finrank_eq_zero`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.regulator_eq_one_of_finrank_eq_zero`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator_eq_one_of_finrank_eq_zero).
 
 Depends on: {uses "ec"}[] {uses "ec.analytic_sha_order"}[] {uses "ec.bsdconjecture"}[] {uses "ec.canonical_height"}[] {uses "ec.invariants"}[] {uses "ec.period"}[] {uses "ec.regulator"}[] {uses "g2c.hasse_weil_conjecture"}[] {uses "lfunction"}[] {uses "lfunction.analytic_rank"}[] {uses "lfunction.leading_coeff"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.degree"}[] {uses "nf.totally_real"}[]
 :::
@@ -2131,6 +2299,10 @@ The images of mod-$`\ell` Galois representations were computed using Andrew Suth
 
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
 The property of being the base change of an {bpref "ec"}[elliptic curve] over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath of the algorithm described in \[[10.1007/s40993-021-00270-0](https://doi.org/10.1007/s40993-021-00270-0), [arXiv:2004.10054](https://arxiv.org/abs/2004.10054)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `WeierstrassCurve.exists_isGlobalMinimal_smul`, `WeierstrassCurve.IsSemiGlobalMinimal`, `TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`, `GaussianInt.instEuclideanDomain`, `IsCyclotomicExtension.Rat.three_pid`.
+
+Tau Ceti Review: [`WeierstrassCurve.exists_isGlobalMinimal_smul`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isGlobalMinimal_smul), [`WeierstrassCurve.IsSemiGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsSemiGlobalMinimal), [`TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two), [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain), [`IsCyclotomicExtension.Rat.three_pid`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension.Rat.three_pid).
 
 Depends on: {uses "ag.base_field"}[] {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "mf.bianchi.weight"}[] {uses "mf.bianchi.weight2"}[] {uses "mf.hilbert"}[] {uses "nf.abs_discriminant"}[] {uses "nf.class_number"}[] {uses "nf.discriminant"}[] {uses "nf.prime"}[] {uses "nf.totally_real"}[]
 :::

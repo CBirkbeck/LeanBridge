@@ -447,6 +447,10 @@ All finite irreducible Coxeter groups have been classified - every such group li
 
 Every finite Coxeter group is a {bpref "group.direct_product"}[direct product] of finite irreducible Coxeter groups.  In the LMFDB, we use the notation $`W( \_ )` to denote irreducible Coxeter groups which are also Weyl groups.  This avoids a clash of notation with the {bpref "group.alternating"}[alternating group] $`A_n`, the dihedral group $`D_n`, and the {bpref "group.frobenius"}[Frobenius group] $`F_n`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `CoxeterMatrix.coxeterGraph`, `CoxeterMatrix.IsIrreducible`, `IsIrreducibleCoxeterGroup`, `IsCoxeterGroup`, `CoxeterMatrix.coxeterGraph_adj_iff`.
+
+Tau Ceti Review: [`IsCoxeterGroup`](https://taucetiproject.org/review/#/d/IsCoxeterGroup).
+
 Depends on: {uses "group.alternating"}[] {uses "group.dihedral"}[] {uses "group.direct_product"}[] {uses "group.frobenius"}[] {uses "group.order"}[] {uses "group.symmetric"}[] {uses "group.triangle_group"}[] {uses "group.wreath_product"}[]
 :::
 
@@ -545,7 +549,7 @@ A {bpref "group.division"}[division] (or rational conjugacy classes) of a finite
 Depends on: {uses "group"}[] {uses "group.division"}[]
 :::
 
-:::definition "group.division_small_large"
+:::definition "group.division_small_large" (lean := "RatConjClasses.IsSmall, RatConjClasses.IsLarge, RatConjClasses.IsLargeBySize, MaximalSubgroupTree, MaximalSubgroupTree.narrowCount, RatConjClasses.isLarge_of_isLargeBySize, RatConjClasses.isLarge_iff_not_isSmall, RatConjClasses.isSmall_iff_of_key_eq")
 *Small and large divisions of a group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.division_small_large))
 
 A {bpref "group.division_maximal"}[maximal division] of a group is either *small* or *large* (and not both), according to the following process.
@@ -904,6 +908,8 @@ The *label* for a {bpref "group"}[group] $`G` has the form $`\mathtt{N.i}`, wher
 
 Subgroups are {bpref "group.subgroup_label"}[labeled] using the ambient group, index, and an ordering of subgroups up to automorphism and then up to conjugacy with the same  invariants.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Group.Label`, `Group.Label.toString`, `Group.Label.IsConsistent`, `Group.IsLabelling`, `Group.IsLabelling.eq_iff`.
+
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::
 
@@ -911,6 +917,8 @@ Depends on: {uses "group"}[] {uses "group.order"}[]
 *Label of irreducible complex characters of groups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.label_complex_group_char))
 
 The *label* of an irreducible complex character of a {bpref "group"}[group] has the format $`N.i.dcj` where $`N.i` is the label for the group, $`d` is the dimension, $`c` is a lower-case letter code for the rational class of this character, and $`j` is an enumeration of characters within that rational class ($`j` is omitted if the rational class is a singleton).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `FDRep.ComplexCharacterLabel`, `FDRep.ComplexCharacterLabel.IsConsistent`, `FDRep.IsComplexCharacterLabelling`, `FDRep.rationalClass`, `FDRep.rationalClass_subsingleton_iff`.
 
 Depends on: {uses "group"}[]
 :::
@@ -922,6 +930,8 @@ The *label* of a rational {bpref "group.conjugacy_class"}[conjugacy class] of a 
 
 The *label* of a complex {bpref "group.conjugacy_class"}[conjugacy class] of a group $`G` has the format $`NAj` where $`NA` is the label of the division containing it, (so $`N` is the order of elements in the conjugacy class), and $`j` is an enumeration of class within that rational conjugacy class ($`j` is omitted if there is a single class within rational conjugacy classes).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `RatConjClasses.Label`, `RatConjClasses.Label.IsConsistent`, `ConjClasses.Label`, `ConjClasses.Label.IsConsistent`, `ConjClasses.IsLabelling`.
+
 Depends on: {uses "group.conjugacy_class"}[]
 :::
 
@@ -929,6 +939,8 @@ Depends on: {uses "group.conjugacy_class"}[]
 *Label of rational character of a group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.label_rational_group_char))
 
 The *label of a rational character* of a {bpref "group"}[group] has the form $`N.i.oj` where $`N.i` is the label for the group, $`o` is the order of elements in this class and $`j` is a lower-case letter code.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `FDRep.RationalCharacterLabel`, `FDRep.RationalCharacterLabel.IsConsistent`, `FDRep.IsRationalCharacterLabelling`, `FDRep.finrank_eq_of_rationalCharacter_eq`, `FDRep.rationalCharacter_apply_one`.
 
 Depends on: {uses "group"}[]
 :::
@@ -1024,6 +1036,10 @@ $`\mathrm{P}\Omega^{+}(n,q)` and $`\mathrm{P}\Omega^{-}(n,q)` are defined in a s
 </ul>
 
 Note that Magma uses slightly different notation.  You can see the  [Magma documentation](https://magma.maths.usyd.edu.au/magma/handbook/text/770) for more details.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.symplecticGroup`, `TauCeti.QuadraticMap.orthogonalGroup`, `Matrix.generalUnitaryGroup`, `spinGroup`, `Matrix.generalSymplecticGroup`, `Matrix.ProjGenLinGroup`, `Matrix.ProjectiveGeneralSemilinearGroup`, `QuadraticForm.equivalent_hyperbolicForm_or_equivalent_ellipticForm`, `QuadraticForm.omegaGroup`, `QuadraticForm.dicksonOmegaGroup`, `QuadraticForm.chevalleyB`, `Matrix.AffineGeneralLinearGroup`.
+
+Tau Ceti Review: [`Matrix.GeneralLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.GeneralLinearGroup), [`Matrix.SpecialLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.SpecialLinearGroup), [`Matrix.symplecticGroup`](https://taucetiproject.org/review/#/d/Matrix.symplecticGroup), [`TauCeti.QuadraticMap.orthogonalGroup`](https://taucetiproject.org/review/#/d/TauCeti.QuadraticMap.orthogonalGroup), [`spinGroup`](https://taucetiproject.org/review/#/d/spinGroup), [`Matrix.ProjGenLinGroup`](https://taucetiproject.org/review/#/d/Matrix.ProjGenLinGroup).
 
 Depends on: {uses "group"}[] {uses "group.affine_general_linear"}[] {uses "group.affine_special_linear"}[] {uses "group.affine_symplectic"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.chevalley"}[] {uses "group.general_linear"}[] {uses "group.orthogonal"}[] {uses "group.simple"}[] {uses "group.special_linear"}[] {uses "group.subgroup"}[] {uses "group.symplectic"}[] {uses "group.unitary"}[]
 :::
@@ -1134,6 +1150,8 @@ A {bpref "group"}[group] $`G` can always be represented as a {bpref "group.matri
 For fields $`R` of {bpref "ring.characteristic"}[characteristic] 0, these values can be characterized in terms of the {bpref "group.complex_character_table"}[character table] of $`G`.  A {bpref "group.representation.character"}[character] $`\chi` of degree $`n` is faithful if the only $`g \in G` with $`\chi(g) = n` is $`g=1`.  The value $`\operatorname{irr}_{\mathbb{C}}(G)` can thus be read off of the character table, but computing $`\operatorname{lin}_{\mathbb{C}}(G)` requires finding linear combinations of characters that are faithful.
 
 For fields $`k` that are not algebraically closed, summing over Galois orbits of complex characters yields {bpref "group.representation.rational_character"}[characters with values in $`k`], and the resulting characters will be faithful if and only if each of the summands is.  However, the {bpref "group.representation.schur_index"}[Schur index] now plays a role, since multiple copies of the given $`k`-values character may be needed in order to produce an actual representation with matrix entries in $`k`.  Both $`\operatorname{lin}_R(G)` and $`\operatorname{irr}_R(G)` are defined in terms of the matrix degree of a representation, which may be larger than the degree of a minimal faithful $`k`-valued character.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `linearDegree`, `irreducibleDegree`, `irreducibleDegree_complex_eq`, `linearDegree_complex_eq`, `IsKleinFour.irreducibleDegree_complex_eq_neg_one`, `FDRep.realCharacter_faithful_iff`, `FDRep.exists_character_eq_schurIndex_mul_rationalCharacter`, `QuaternionGroup.trace_ratQuaternionHom`.
 
 Depends on: {uses "group"}[] {uses "group.complex_character_table"}[] {uses "group.representation.character"}[] {uses "group.representation.faithful"}[] {uses "group.representation.irrep"}[] {uses "group.representation.rational_character"}[] {uses "group.representation.schur_index"}[] {uses "ring"}[] {uses "ring.characteristic"}[]
 :::
@@ -1459,6 +1477,10 @@ Tau Ceti Review: [`Equiv.Perm`](https://taucetiproject.org/review/#/d/Equiv.Perm
 
 A *$`p`-group* is a {bpref "group"}[group] whose {bpref "group.order"}[order] is a power of a prime $`p`.  A result of Higman and Sims shows that the number of groups of order $`p^k` is $`p^{(2/27 + o(1))k^3}`, and this can be combined with a result of Pyber to show that, asymptotically, 100% of groups are $`p`-groups.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `IsPGroup`, `IsPGroup.iff_card`.
+
+Tau Ceti Review: [`IsPGroup`](https://taucetiproject.org/review/#/d/IsPGroup), [`IsPGroup.iff_card`](https://taucetiproject.org/review/#/d/IsPGroup.iff_card).
+
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::
 
@@ -1566,7 +1588,7 @@ Nonabelian {bpref "group.simple"}[simple groups] are always {bpref "group.perfec
 Depends on: {uses "group.a_group"}[] {uses "group.abelian"}[] {uses "group.almost_simple"}[] {uses "group.center"}[] {uses "group.commutator_subgroup"}[] {uses "group.cyclic"}[] {uses "group.metabelian"}[] {uses "group.metacyclic"}[] {uses "group.monomial"}[] {uses "group.nilpotent"}[] {uses "group.perfect"}[] {uses "group.quasisimple"}[] {uses "group.simple"}[] {uses "group.solvable"}[] {uses "group.subgroup.normal"}[] {uses "group.supersolvable"}[] {uses "group.upper_central_series"}[] {uses "group.z_group"}[]
 :::
 
-:::definition "group.pseudo_random_elements" (lean := "Nat.isGreatest_prime_lt_two_pow_128, Nat.prime_two_pow_128_sub_159")
+:::definition "group.pseudo_random_elements"
 *Generating deterministic sequences of pseudo-random group elements.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.pseudo_random_elements))
 
 In order to generate labels for {bpref "group.division"}[divisions] and {bpref "group.conjugacy_class"}[conjugacy classes], we use a method for picking pseudo-random group elements.
@@ -1584,6 +1606,8 @@ p &= 340282366920938463463374607431768211297.
 (Here $`p` is the largest prime less than $`2^{128}`.)
 
 To produce a pseudo-random sequence of group elements we follow a standard method.  Starting with $`k` generators, $`g_1, \ldots, g_k` we initialize the process by forming the $`(k+5)`-tuple $`v` with $`v_i=g_i` (taking subscripts  modulo $`k`).  We then have $`20` rounds of picking distinct indices $`i` and $`j` and replace $`v_i` with $`v_i\cdot v_j`.  After this initialization step, we generate the sequence by again picking random subscripts $`i` and $`j` according to our pseudo-random sequence of integers, replacing $`v_i` with $`v_i\cdot v_j` and returning the new $`v_i`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Nat.isGreatest_prime_lt_two_pow_128`, `Nat.prime_two_pow_128_sub_159`.
 
 Depends on: {uses "group.conjugacy_class"}[] {uses "group.division"}[]
 :::
@@ -1753,6 +1777,8 @@ Depends on: {uses "group.representation.character"}[]
 
 The smallest permutation representation containing the given {bpref "group.representation.character"}[character] $`\chi`, as a {bpref "gg.tnumber"}[transitive group].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.IsMinPermutationContainer`, `Representation.HasMinPermRepLabel`, `Representation.HasMinPermRepLabel.degree_eq`, `Representation.minPermutationDegree`, `Representation.exists_index_eq_minPermutationDegree`.
+
 Depends on: {uses "gg.tnumber"}[] {uses "group.representation.character"}[]
 :::
 
@@ -1848,12 +1874,14 @@ Tau Ceti Review: [`SemidirectProduct`](https://taucetiproject.org/review/#/d/Sem
 Depends on: {uses "group"}[] {uses "group.automorphism"}[] {uses "group.direct_product"}[] {uses "group.homomorphism"}[] {uses "group.subgroup"}[] {uses "group.subgroup.normal"}[]
 :::
 
-:::definition "group.simple" (lean := "IsSimpleGroup")
+:::definition "group.simple"
 *Simple groups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.simple))
 
 A non-trivial {bpref "group"}[group] $`G` is *simple* if its only {bpref "group.subgroup.normal"}[normal] subgroups are the trivial group and $`G` itself.
 
 Finite simple groups are building blocks for all finite groups, via extensions, and they are divided into {bpref "group.cyclic"}[cyclic] groups of prime {bpref "group.order"}[order] and the {bpref "group.abelian"}[nonabelian] simple groups. For small orders, nonabelian simple groups they are all alternating or linear.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `IsSimpleGroup`.
 
 Tau Ceti Review: [`IsSimpleGroup`](https://taucetiproject.org/review/#/d/IsSimpleGroup).
 
@@ -1947,6 +1975,8 @@ The computer algebra systems GAP and Magma both include a database of small grou
 In both systems, the command "SmallGroup($`n`,$`d`)" will return an explicit representation of the group in terms of generators and relations.
 
 Magma also associates a descriptive name to each small group.  For example, the command "GroupName(SmallGroup(24,3))" returns the string "SL(2,3)".
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Group.SmallGroupId`, `Group.SmallGroupId.IsConsistent`, `Group.IsSmallGroupIdentification`, `Group.DistinguishesIsoClasses`, `Group.exists_isSmallGroupIdentification`.
 :::
 
 :::definition "group.socle" (lean := "Subgroup.socle, Subgroup.le_socle, Subgroup.IsMinimalNormal, Subgroup.isMinimalNormal_iff, Subgroup.exists_mulEquiv_pi_zmod_prime_socle")
@@ -2165,6 +2195,10 @@ The 26 sporadic groups are:
 
 The smallest sporadic group is the Mathieu group $`M_{11}` of order $`7920 = 2^4 \cdot 3^2 \cdot 5 \cdot 11`, and the largest sporadic group is the Fischer–Griess Monster group $`M` of order $`808 017 424 794 512 875 886 459 904 961 710 757 005 754 368 000 000 000 = 2^{46} \cdot 3^{20} \cdot 5^9 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17 \cdot 19 \cdot 23 \cdot 29 \cdot 31 \cdot 41 \cdot 47 \cdot 59 \cdot 71`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.ClassificationStatement`, `TauCeti.SporadicName`, `TauCeti.SporadicName.Group`, `TauCeti.SporadicName.presentation`, `TauCeti.SporadicName.natCard_group_M11`, `TauCeti.SporadicName.isSimpleGroup_group_M11`.
+
+Tau Ceti Review: [`TauCeti.ClassificationStatement`](https://taucetiproject.org/review/#/d/TauCeti.ClassificationStatement), [`TauCeti.SporadicName`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName), [`TauCeti.SporadicName.Group`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName.Group), [`TauCeti.SporadicName.presentation`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName.presentation).
+
 Depends on: {uses "group.alternating"}[] {uses "group.cyclic"}[] {uses "group.order"}[] {uses "group.simple"}[]
 :::
 
@@ -2340,6 +2374,8 @@ The full label of a {bpref "group.subgroup"}[subgroup] is of the form $`\mathtt{
 
 When the ambient group is clear from context, sometimes the short label $`\mathtt{m.a}` or $`\mathtt{m.a.j}` is used instead.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.Label`, `Subgroup.Label.IsConsistent`, `Subgroup.IsLabelling`, `Subgroup.IsAutLabelling`, `Subgroup.IsAutGassmannEquivalent`.
+
 Depends on: {uses "group.ambient"}[] {uses "group.automorphism"}[] {uses "group.computing_subgroup_labels"}[] {uses "group.gassmann_equivalence"}[] {uses "group.label"}[] {uses "group.subgroup"}[] {uses "group.subgroup.index"}[]
 :::
 
@@ -2468,6 +2504,10 @@ Depends on: {uses "group"}[] {uses "group.core"}[] {uses "group.permutation_repr
 Given positive integers $`l, m, n \ge 2`, the *triangle group* $`\Delta(l, m, n)` is given by the presentation $`\langle a, b, c | a^2 = b^2 = c^2 = (ab)^l = (bc)^m = (ca)^n \rangle`.  It is a Coxeter group, and forms the symmetry group of a tiling of either the sphere (if $`\frac1l + \frac1m + \frac1n > 1`), the Euclidean plane (if $`\frac1l + \frac1m + \frac1n = 1`) or the hyperbolic plane (if $`\frac1l + \frac1m + \frac1n < 1`) by triangles with angles $`\frac{\pi}l, \frac{\pi}m` and $`\frac{\pi}n`.
 
 The *Von Dyck group* $`D(l, m, n)` is the subgroup of index $`2` generated by $`x = ab, y = bc` and $`z = ca`.  It has presentation $`\langle x, y | x^l = y^m = (xy)^n \rangle` and can be interpreted as the orientation preserving elements of the triangle group.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.TriangleGroup`.
+
+Tau Ceti Review: [`TauCeti.TriangleGroup`](https://taucetiproject.org/review/#/d/TauCeti.TriangleGroup).
 :::
 
 :::definition "group.trivial_subgroup" (lean := "Subgroup.mem_bot")

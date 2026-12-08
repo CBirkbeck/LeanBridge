@@ -36,6 +36,8 @@ $$`A \sim B_1 \times \cdots \times B_n.`
 We say that $`A` decomposes up to isogeny into the product of the $`B_i`.
 Note that two elements of this product might be isogenous; in other words, elements of the decomposition may appear with multiplicity.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`, `TauCeti.AlgebraicGeometry.AbelianVariety.listProd`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`.
+
 Depends on: {uses "av.simple"}[]
 :::
 
@@ -46,12 +48,20 @@ A *Deligne module* is a finitely generated free $`\mathbb{Z}`-module $`M` togeth
 If the characteristic polynomial $`h(x)` is squarefree, than $`M` can be identified with a fractional $`\mathbb{Z}[F,V]`-ideal in in the étale $`\mathbb{Q}`-algebra $`\mathbb{Q}[F]`.
 The whole category of ordinary abelian variety over any finite field $`\mathbb{F}_q` can be described using Deligne modules, by a result of Deligne \[[10.1007/BF01406076](https://doi.org/10.1007/BF01406076), [MR:254059](https://www.ams.org/mathscinet-getitem?mr=254059)\].
 The same holds for the category of abelian varieties over a prime finite field $`\mathbb{F}_p` whose characteristic polynomials don't have real roots, thanks to a result by Centeleghe-Stix \[[10.2140/ant.2015.9.225](https://doi.org/10.2140/ant.2015.9.225), [MR:3317765](https://www.ams.org/mathscinet-getitem?mr=3317765), [arXiv:1501.02446v1](https://arxiv.org/abs/1501.02446v1)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Module.End.IsDeligneModule`, `Module.End.IsDeligneModule.exists_mul_eq_natCast`, `Polynomial.frobeniusOrder`, `Polynomial.IsWeilPolynomial`, `LinearMap.charpoly`.
+
+Tau Ceti Review: [`LinearMap.charpoly`](https://taucetiproject.org/review/#/d/LinearMap.charpoly).
 :::
 
 :::definition "av.endomorphism_field"
 *Endomorphism field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.endomorphism_field))
 
 The *endomorphism field* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` over a field $`k` is the minimal extension $`L \supset k` in $`\overline{k}` such that $`\End A_L = \End A_{\overline{k}}`.  It is a finite Galois extension of $`k`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`, `TauCeti.AlgebraicGeometry.AbelianVariety.endRange`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower`, `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField_le`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
@@ -91,6 +101,8 @@ When $`K` has characteristic zero one can take the inverse limit over all positi
 
 $$`\rho_{A}: \Gal(\overline{K}/K) \to \GSp_{2g}(\hat{\Z}).`
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "av.tate_module"}[] {uses "group.galois.absolute"}[]
 :::
 
@@ -108,6 +120,10 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "av.si
 *Geometrically squarefree abelian variety.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.geometrically_squarefree))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *geometrically squarefree* if its {bpref "ag.base_change"}[base change] to an algebraic closure of the ground field is {bpref "av.squarefree"}[squarefree].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "av.squarefree"}[]
 :::
@@ -137,6 +153,10 @@ An *isogeny* of {bpref "ag.abelian_variety"}[abelian varieties] is a surjective 
 
 Two abelian varieties are *isogenous* if there is an isogeny between them. This defines an equivalence relation on the set of isomorphism classes.  Equivalence classes are called {bpref "av.isogeny_class"}[isogeny classes].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_toSchemeHom_of_surjective`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
+
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
@@ -150,6 +170,10 @@ When $`K` is a number field, LMFDB entries for isogeny classes typically list on
 When $`K` is a finite field, if the LMFDB contains information about an isogeny class of abelian varieties of dimension $`g` over a field of cardinality $`q`, then it contains every isogeny class for that dimension over that field. The LMFDB does not contain at present information on individual isomorphism classes of abelian varieties contained in the isogeny classes.
 
 Isogeny class information listed on LFMDB pages for curves refer to the isogeny class of its {bpref "ag.jacobian"}[Jacobian].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr`, `CategoryTheory.isIsomorphicSetoid`.
+
+Tau Ceti Review: [`CategoryTheory.isIsomorphicSetoid`](https://taucetiproject.org/review/#/d/CategoryTheory.isIsomorphicSetoid).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.isogeny"}[]
 :::
@@ -219,6 +243,8 @@ Depends on: {uses "ag.abelian_variety"}[]
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *squarefree* if, in its {bpref "av.decomposition"}[isogeny decomposition], no simple factor occurs up to isogeny with exponent larger than 1.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.isSquarefree_congr`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "av.decomposition"}[]
 :::
 
@@ -232,6 +258,10 @@ $$`T_p(A) = \lim_{\xleftarrow[n \in \mathbb{N}]{}} A[p^n].`
 Here for $`m\in\mathbb{Z}_{> 0}`, $`A[m]` denotes the $`m`-torsion subgroup of $`A`, which is the kernel of the multiplication-by-$`m` {bpref "av.isogeny"}[isogeny] of $`A`.
 
 If $`K` has characteristic not equal to $`p`, then $`T_p(A)` is a free $`\Z_p`-module of rank $`2g`. It carries an action of the {bpref "group.galois.absolute"}[absolute Galois group] of $`K`, and thus has an associated {bpref "av.galois_rep"}[Galois representation].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.GroupScheme.torsion`, `TauCeti.TateModule`, `WeierstrassCurve.tateModuleGaloisRepresentation`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.GroupScheme.torsion`](https://taucetiproject.org/review/#/d/TauCeti.GroupScheme.torsion), [`TauCeti.TateModule`](https://taucetiproject.org/review/#/d/TauCeti.TateModule), [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation).
 
 Depends on: {uses "av.isogeny"}[] {uses "group.galois.absolute"}[]
 :::

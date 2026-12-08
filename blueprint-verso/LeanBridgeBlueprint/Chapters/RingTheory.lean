@@ -177,6 +177,8 @@ The genus $`g(H)` is a nonnegative integer that equals the genus of each {bpref 
 
 This coincides with the genus of the Riemann surface $`\mathcal H^*/\Gamma`, where   $`\mathcal H^*` is the {bpref "mf.upper_half_plane"}[completed upper half-plane] and $`\Gamma` is the inverse image of $`\Gamma_H` in $`\SL_2(\Z)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGenus`, `Matrix.GeneralLinearGroup.padicGenus`, `Matrix.GeneralLinearGroup.reductionGenus`, `Subgroup.modularGenusFormula`, `Subgroup.numFixedRightCosets`.
+
 Depends on: {uses "ag.geom_component"}[] {uses "gl2.open"}[] {uses "mf.upper_half_plane"}[] {uses "modcurve"}[]
 :::
 
@@ -208,6 +210,8 @@ The positive integer $`n` is defined by ordering the subgroups of $`\GL_2(\Z/n\Z
 When $`\det(H)\ne \widehat{\Z}^\times` the *RSZB label* of $`H` has the form $`\texttt{M.d.m-N.i.g.n}`, where $`\texttt{M.d.m}` identifies the open subgroup $`\det(H)\le \GL_1(\widehat{\Z})` in terms of its level $`M`, index $`d`, and a positive integer $`m` that is defined by ordering the open subgroups of $`\GL_1(\widehat{\Z})` via the lexicographic ordering of the Conrey labels in the corresponding group of Dirichlet characters of modulus $`M`.  In this case the index $`i` is taken relative to the inverse image of $`\det(H)` in $`\GL_2(\widehat{\Z})`.
 
 This convention is also used to label open subgroups of $`\GL_2(\Z_{\ell})` and arbitrary subgroups of $`\GL_2(\Z/n\Z)` by using the label of the inverse image of $`H` in $`\GL_2(\widehat{\Z})`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.RSZBLabel`, `Matrix.GeneralLinearGroup.rszbLabel`, `Matrix.GeneralLinearGroup.glOneLabel`, `Matrix.GeneralLinearGroup.glOneOrdinal`, `Matrix.GeneralLinearGroup.rszbLabelOfZMod`, `Matrix.GeneralLinearGroup.rszbLabelOfPadic`, `Matrix.GeneralLinearGroup.isOpen_adelicDetSubgroup`, `Matrix.GeneralLinearGroup.injOn_glOneLabel`.
 
 Depends on: {uses "gl2.genus"}[] {uses "gl2.index"}[] {uses "gl2.level"}[] {uses "gl2.open"}[]
 :::

@@ -45,6 +45,10 @@ of complex functions which have a certain type of {bpref "mf.transformation_prop
 
 Modular forms of the same {bpref "cmf.weight"}[weight] and {bpref "mf.multipliersystem"}[multiplier system] that are defined over the same group form a $`\mathbb{C}`-vector space.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `ModularForm.mem_multiplierSpace_one_iff`, `ModularForm`.
+
+Tau Ceti Review: [`ModularForm`](https://taucetiproject.org/review/#/d/ModularForm).
+
 Depends on: {uses "cmf"}[] {uses "cmf.weight"}[] {uses "mf.bianchi"}[] {uses "mf.hilbert"}[] {uses "mf.maass"}[] {uses "mf.multipliersystem"}[] {uses "mf.siegel"}[]
 :::
 
@@ -65,6 +69,8 @@ In general, we say that a form $`g` for $`\GL(2)` over $`K` is a *base change* i
 
 In particular, if $`g` is a base change from $`\Q` to $`K`, then $`a_{\mathfrak{q}}(g) = a_{\sigma(\mathfrak{q})}(g)` for all $`\sigma \in \mathrm{Aut}(K)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.rootPowers`, `AdelicGL2.eulerFactor`, `AdelicGL2.IsBaseChangeOf`, `AdelicGL2.IsBaseChange`, `AdelicGL2.IsBaseChangeOf.eventually_heckeEigenvalue_aut_smul_eq`, `AdelicGL2.isBaseChangeOf_adelicLift_iff`.
+
 Depends on: {uses "mf"}[] {uses "nf"}[]
 :::
 
@@ -76,6 +82,8 @@ A {bpref "mf"}[modular form] $`f` for $`\GL(2)` over a {bpref "nf"}[number field
 $$`a_{\frak{p}} = \chi(\frak{p}) a_{\frak{p}}`
 
 for all good primes $`\frak{p} \nmid \frak{N}`.  Such a character $`\chi` is necessarily quadratic, and $`a_{\frak{p}} = 0` for all good primes  $`\frak{p}` such that $`\chi(\frak{p}) = -1`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AdelicGL2.HasCM`, `AdelicGL2.IsSelfTwist`, `AdelicGL2.HasCMEigenvalues`, `AdelicGL2.HasCMBy.hasCMEigenvalues`, `AdelicGL2.IsSelfTwist.sq_eq_one`, `AdelicGL2.hasCMEigenvalues_adelicLift_iff`.
 
 Depends on: {uses "character.hecke"}[] {uses "mf"}[] {uses "nf"}[]
 :::
@@ -91,6 +99,8 @@ The character $`\chi` is then the Kronecker character of a quadratic field $`K` 
 If $`D` is negative, the modular form $`f` is said to have {bpref "cmf.cm_form"}[complex multiplication] (CM) by $`K`, and if $`D` is positive, $`f` is said to have {bpref "cmf.rm_form"}[real multiplication] (RM) by $`K`.  The latter can occur only when $`f` is a modular form of {bpref "cmf.weight"}[weight] $`1` whose {bpref "cmf.projective_image"}[projective image] is dihedral.
 
 It is possible for a modular form to have more than one self twist; this occurs precisely when $`f` is a modular form of weight one whose projective image is isomorphic to $`D_2:=C_2\times C_2`; in this case $`f` admits three self twists, two of which are CM and one of which is RM.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasSelfTwist`, `HeckeRing.GL2.Newform.HasCMBy`, `HeckeRing.GL2.Newform.HasRMBy`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.order"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.projective_image"}[] {uses "cmf.rm_form"}[] {uses "cmf.weight"}[] {uses "nf.discriminant"}[]
 :::
@@ -122,6 +132,10 @@ The famous <em>Rogers&#8210;Ramanujan identities</em> are further identities of 
 A general framework, also valid in several dimensions, has been given by W. Nahm in connection with rational conformal field theories (RCFT) in theoretical physics: Let $`A` be a $`d\times d` positive definite symmetric matrix, $`B` a row vector of dimension $`d`, and $`C` a constant. Consider
 $$`f(z)=\sum_{N\in\Z_{\ge0}^d}\dfrac{q^{(1/2)N^tAN+BN+C}}{\prod_{1\le i\le d}(q)_{n_i}}\;,`
  where $`N=(n_1,\dots,n_d)^t` is considered as a column vector and the $`n_i` range though all nonnegative integers. The question is to determine all triples $`(A,B,C)` such that $`f` is {bpref "mf.transformation_property"}[modular] on some subgroup of {bpref "group.sl2z"}[$`\Gamma`]. For $`d=1`, the above examples give $`(A,B,C)=(1,1/2,1/24)`, $`(1,-1/2,1/24)`, and $`(1,0,-1/48)`, and the Rogers&#8210;Ramanujan identities give the additional examples $`(A,B,C)=(2,1,11/60)` and $`(2,0,-1/60)`. It has been shown by Don Zagier that together with two other identities corresponding to $`(A,B,C)=(1/2,1,1/40)` and $`(1/2,0,-1/40)`, these are the only examples in dimension $`1`. On the other hand, for $`d=2` many examples are known, but the complete list has not been found.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `Nat.Partition.card_odds_eq_card_distincts`, `Nat.Partition.genFun`, `ModularForm.eta`, `TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`.
+
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`](https://taucetiproject.org/review/#/d/TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd).
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.half_integral_weight.dedekind_eta"}[] {uses "mf.transformation_property"}[]
 :::
@@ -155,6 +169,10 @@ Many theta functions have <em>infinite product</em> representations, and this is
 Since $`\eta` is the basic construction block of infinite products, this implies that many types of infinite products are modular (of course, not products of the type $`\prod(1-q^{n^2})` or $`\prod(1-q^n)^n`).  As shown by Richard Borcherds, certain products of the type $`\prod_{n\ge1}(1-q^n)^{c(n^2)}` for suitable $`c(n)` (that can in fact be given as Fourier coefficients of other modular forms) are modular.
 
 However, the function $`q^c\prod_{n\ge0}(1-q^{5n+1})` for instance is not modular for any value of $`c`, although it closely resembles $`\eta`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `ModularForm.eta`, `ModularForm.discriminant`, `ModularForm.discriminant_eq_q_prod`, `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_S_invariant`, `PowerSeries.WithPiTopology.hasProd_one_sub_X_pow`, `hasProd_tsum_zpow_mul_zpow_sq`.
+
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`ModularForm.discriminant`](https://taucetiproject.org/review/#/d/ModularForm.discriminant), [`ModularForm.eta_comp_eq_csqrt_I_inv`](https://taucetiproject.org/review/#/d/ModularForm.eta_comp_eq_csqrt_I_inv).
 
 Depends on: {uses "mf"}[] {uses "mf.half_integral_weight.dedekind_eta"}[] {uses "mf.transformation_property"}[]
 :::
@@ -202,6 +220,10 @@ Another occurrence of {bpref "mf"}[modular forms] is in <em>remainder terms</em>
 A typical example of this is to find formulas for $`r_k(n)`, the number of representations of a positive integer $`n` as a sum of $`k` squares. This is in fact the coefficient of $`e^{\pi i z}` in {bpref "mf.half_integral_weight.theta"}[<em>&theta;</em>]$`^k`. The space of modular form to which $`\theta^k` belongs is known to be spanned by Eisenstein series for $`k\le8`, so we have explicit formulas for $`r_k(n)` in these cases and otherwise we have approximate explicit
 formulas with a small error term. In fact, in the special case $`k=10`, the cusp form which occurs is a {bpref "cmf.cm_form"}[<em>CM form</em>], so it has the special property that its coefficients can also easily be computed, so there does also exist an explicit formula for $`r_{10}(n)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `ZLattice.thetaSeries`, `ZLattice.representationNumber`, `jacobiTheta`.
+
+Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`ZLattice.representationNumber`](https://taucetiproject.org/review/#/d/ZLattice.representationNumber), [`jacobiTheta`](https://taucetiproject.org/review/#/d/jacobiTheta).
+
 Depends on: {uses "af.divisor_function"}[] {uses "cmf.cm_form"}[] {uses "cmf.cusp_form"}[] {uses "cmf.eisenstein"}[] {uses "mf"}[] {uses "mf.half_integral_weight.theta"}[]
 :::
 
@@ -215,6 +237,10 @@ $$`\Theta_{L;Q;h}(z) = \sum_{x \in L} h(x)e^{2\pi izQ(x)}`
 where $`Q` is a quadratic form and $`h` some function on $`L`, whenever the sum converges.  Here, the basic reason for modularity comes from the <em>Poisson summation formula</em>, or
 equivalently from the theory of the Fourier transform and the Fourier invariance of the function $`e^{-\pi x^2}`. Although this is very classical, it is a slightly deeper reason for modularity. In addition, since the Fourier transform exists in any dimension and it is easy to construct functions which are invariant under the Fourier transform, this gives a large collection of {bpref "mf"}[modular forms]. A slightly more subtle explanation of this comes from the theory of the <em>Weil representation</em>.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `ZLattice.thetaSeries`, `jacobiTheta_S_smul`, `Real.tsum_eq_tsum_fourier_of_rpow_decay`, `fourier_gaussian_pi`.
+
+Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`Real.tsum_eq_tsum_fourier_of_rpow_decay`](https://taucetiproject.org/review/#/d/Real.tsum_eq_tsum_fourier_of_rpow_decay), [`fourier_gaussian_pi`](https://taucetiproject.org/review/#/d/fourier_gaussian_pi).
+
 Depends on: {uses "lattice.definition"}[] {uses "mf"}[] {uses "mf.transformation_property"}[]
 :::
 
@@ -227,6 +253,8 @@ Much more recently, Brumer&#8210;Kramer have conjectured a similar connection
 between {bpref "g2c.isogeny_class"}[isogeny classes] of {bpref "ag.abelian_surface"}[abelian surfaces] defined over $`\Q` with {bpref "ag.endomorphism_ring"}[endomorphism ring] reduced to $`\Z` and certain modular forms on a subgroup of $`\Sp_4(\Q)`
 called the {bpref "group.paramodular"}[paramodular group].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsModular`, `WeierstrassCurve.IsAnalyticLFunction`, `SymplecticGroup.paramodular`.
+
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.variety"}[] {uses "ec.q"}[] {uses "g2c.isogeny_class"}[] {uses "group.paramodular"}[] {uses "lfunction.dirichlet_series"}[] {uses "lfunction.euler_product"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.riemann"}[] {uses "mf"}[] {uses "mf.transformation_property"}[] {uses "nf"}[]
 :::
 
@@ -234,6 +262,10 @@ Depends on: {uses "ag.abelian_surface"}[] {uses "ag.endomorphism_ring"}[] {uses 
 *Growth condition for a modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.growth_condition))
 
 A {bpref "mf"}[modular form] $`f` satisfies a growth condition which restricts the growth of $`f` as $`y\rightarrow \infty` in complex variables $`z=x+iy`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `UpperHalfPlane.IsModerateGrowthAtImInfty`, `UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty`, `ModularForm.exists_coe_eq_iff_forall_isModerateGrowthAtImInfty`, `UpperHalfPlane.IsBoundedAtImInfty`, `UpperHalfPlane.atImInfty`, `OnePoint.IsBoundedAt`, `ModularForm.bdd_at_cusps'`, `HyperbolicThreeSpace.HasPolynomialGrowthAtCusps`.
+
+Tau Ceti Review: [`UpperHalfPlane.IsBoundedAtImInfty`](https://taucetiproject.org/review/#/d/UpperHalfPlane.IsBoundedAtImInfty), [`UpperHalfPlane.atImInfty`](https://taucetiproject.org/review/#/d/UpperHalfPlane.atImInfty), [`OnePoint.IsBoundedAt`](https://taucetiproject.org/review/#/d/OnePoint.IsBoundedAt).
 
 Depends on: {uses "mf"}[]
 :::
@@ -282,6 +314,8 @@ $$`S_0'(N, \chi) = \oplus_F S_{k/2}(N, \chi, F),`
 where $`F` runs over all newforms of weight $`k-1`, level dividing $`N/2` and character $`\chi^2`, and the space $`S_{k/2}(N, \chi, F)` is defined by
 
 $$`S_{k/2}(N, \chi, F) =\{ g \in S_0'(N, \chi): T_{p^2} g = \lambda_p(F) g \quad \forall\, p\nmid N\}.`
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.ShimuraDecomposition`, `ModularForm.shimuraEigenspace`, `ModularForm.shimuraComplement`, `ModularForm.shimuraThetaSpace`, `ModularForm.halfIntegralHeckeCoeff`.
 :::
 
 :::definition "mf.half_integral_weight.theta" (lean := "ModularForm.thetaSeries, jacobiTheta, ModularForm.thetaSeries_eq, ModularForm.thetaSeries_mem_halfIntegralWeightSpace, hasProd_tsum_zpow_mul_zpow_sq, ModularForm.hasProd_thetaSeries, ModularForm.thetaSeries_eq_eta_pow_five_div, ModularForm.thetaSeries_eq_eta_sq_div")
@@ -403,6 +437,10 @@ For example in the classical case of $`\Gamma = \SL(2,\Z)`, a modular form $`f:`
 $$`f(\gamma z) = f\left(\frac{az+b}{cz+d}\right)= v(\gamma)(cz+d)^kf(z),`
 
 for all $`z\in\mathcal{H}`, $`\gamma=\left(\begin{array}{ll}a&b\\c&d\end{array}\right)\in`{bpref "group.sl2z"}[$`\SL_2(\Z)`] and {bpref "mf.multipliersystem"}[multiplier system] $`v`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `SlashInvariantForm`, `ModularForm.slash_action_eq'_iff`, `ModularForm.slash_def`.
+
+Tau Ceti Review: [`SlashInvariantForm`](https://taucetiproject.org/review/#/d/SlashInvariantForm), [`ModularForm.slash_def`](https://taucetiproject.org/review/#/d/ModularForm.slash_def).
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.multipliersystem"}[] {uses "mf.upper_half_plane"}[]
 :::

@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-635 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+637 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -2087,7 +2087,7 @@ open Verso.Genre.Manual
 
   Weil q-polynomials and their relation to the characteristic polynomials of simple abelian varieties over 𝔽\_q are Honda–Tate theory, like 'av.fq.weil\_polynomial'.
 
-# Groups › Abstract groups (1–15 of 75)
+# Groups › Abstract groups (1–15 of 77)
 
 * [`group.abelian_invariants`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___abelian_invariants_FLQQ_--statement) — Abelian invariants. Kind: Errors in the text. Category: Error or typo.
 
@@ -2273,6 +2273,62 @@ open Verso.Genre.Manual
   We call $H$ and $K$ **direct factors** of $G$ in this case.
   ```
 
+* [`group.division_maximal`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___division_maximal_FLQQ_--statement) — Maximal division of a group. Kind: Errors in the text. Category: Typo.
+
+  Found by the review of round BB (2026-12-08): a doubled "if".
+
+  Old:
+
+  ```
+  is **maximal** if if a representative
+  ```
+
+  New:
+
+  ```
+  is **maximal** if a representative
+  ```
+
+* [`group.division_small_large`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___division_small_large_FLQQ_--statement) — Small and large divisions of a group. Kind: Errors in the text. Category: Error or typo.
+
+  Found while formalising the knowl (round BB, 2026-12-08, on the user's ruling of 2026-12-07), against the FiniteGroups code (https://github.com/roed314/FiniteGroups, Code/orderCC.m at 39b5995), which decides small and large. The first test is on the class size m, not on the number n of classes, with strict inequalities (line 545). Otherwise every class of every maximal division with the same order, class size and number of classes is narrowed down a chain of maximal subgroups (the first that minimizes the intersection, without the non-normal ones of index above 1000; lines 53-143 and 218-280), and with c the largest final intersection the division is small if c \<= 20000 or c m \<= 10 \|G\| (line 568): the "threshold" is this, and the decision is per key. Also: the code does not compute \|C ∩ H\|, as the knowl and narrow's own docstring (line 222) say. It sums the sizes of the H-classes of the conjugates x\^t in H of its representatives, for t in a right transversal of H in the parent subgroup (\{1\} when H is normal), lines 240-261. In S\_3 this gives 1 at A\_3 for the class of (1 2 3), where \|C ∩ A\_3\| = 2, and at \<(1 2)\> for the class of (1 3) it gives 0, 1 or 2 depending on the transversal, where the intersection has one element. It matters only when m \> 20000 and \|G\| \> 2000 m, and the stored classification of such keys may then differ from the knowl's; representatives of the double cosets C\_K(x)\\K/H would give the intended count.
+
+  Old:
+
+  ```
+  If $n  \ge |G| / 2000$ and either $n \ge 20000$ or $n^2 \ge |G|$, then the division is considered large.
+  ```
+
+  New:
+
+  ```
+  If $m \ge |G| / 2000$ and either $m > 20000$ or $m^2 > |G|$, then the division is considered large.
+  ```
+
+  Old:
+
+  ```
+  Otherwise, for divisions that don't meet these criteria, we compute the intersections down chains of maximal subgroups (i.e., with maximal subgroups, their maximal subgroups, etc.), greedily minimizing the intersection.
+  ```
+
+  New:
+
+  ```
+  Otherwise, for each conjugacy class $C$ of each maximal division with the same $r$, $m$ and $n$, we compute the intersections of $C$ down a chain of maximal subgroups, greedily minimizing the intersection: starting from $H = G$, while $|C \cap H| > 20000$, we replace $H$ by the first subgroup $M$, in a fixed list of representatives of the $H$-conjugacy classes of maximal subgroups of $H$ (omitting the non-normal ones of index greater than $1000$), that minimizes $|C \cap M|$ among those with $C \cap M$ nonempty.
+  ```
+
+  Old:
+
+  ```
+  If we are able to decrease the size of the intersection below a threshold then we consider the division small; if the process terminates in a step where the remaining elements do not intersect nontrivially with any of the next steps in the subgroup tree, and we're still above the threshold, then we also consider the original division large.
+  ```
+
+  New:
+
+  ```
+  The process stops when $|C \cap H| \le 20000$, or when $C$ meets none of the subgroups in the list for $H$. Let $c$ be the largest of the final sizes $|C \cap H|$: if $c \le 20000$ or $c m \le 10 |G|$, then the division is small, and otherwise it is large. In particular, all maximal divisions with the same $r$, $m$ and $n$ are small or large together.
+  ```
+
 * [`group.elementary`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___elementary_FLQQ_--statement) — Elementary group. Kind: Errors in the text. Category: Error or typo.
 
   For the trivial group no prime divides \|G\|, so the parenthesis allows no elementary subgroup and the trivial character is no combination of induced characters.
@@ -2321,6 +2377,8 @@ open Verso.Genre.Manual
   and is {{KNOWL('group.solvable', 'solvable')}}; if $q$ is prime, it is moreover a {{KNOWL('group.z_group', 'Z-group')}} (and hence is {{KNOWL('group.metacyclic', 'metacyclic')}}).
   ```
 
+# Groups › Abstract groups (16–30 of 77)
+
 * [`group.fuchsian`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian_FLQQ_--statement) — Fuchsian group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   The covolume integrates over 'the fundamental domain' of G, linked to group.fuchsian.fundamental\_domain, which defines (closed) fundamental domains only for subgroups of the modular group, so 'first kind' is undefined for other Fuchsian groups, such as the cocompact ones; fundamental domains are also not unique. Either extend that knowl to all Fuchsian groups (e.g. Dirichlet domains, whose boundaries have measure zero), or define covol(G) here through any measurable set meeting almost every G-orbit exactly once, writing 'a fundamental domain' and noting that the integral does not depend on the choice.
@@ -2352,8 +2410,6 @@ open Verso.Genre.Manual
   ```
   and $\gamma\in\textrm{SL}_2(\mathbb{Z})$ such that $\gamma\infty=x$
   ```
-
-# Groups › Abstract groups (16–30 of 75)
 
 * [`group.fuchsian.fundamental_domain`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian___fundamental_domain_FLQQ_--statement) — Fundamental domain. Kind: Errors in the text, Suggested recategorisations. Category: Error found while formalising; Suggested category: cmf.
 
@@ -2671,6 +2727,8 @@ open Verso.Genre.Manual
   complex representation of degree $d$, or none if $G$ has no such representation (for example the Klein four-group $C_2^2$).
   ```
 
+# Groups › Abstract groups (31–45 of 77)
+
 * [`group.min_faithful_linear`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___min_faithful_linear_FLQQ_--statement) — Minimal faithful linear representations. Kind: Errors in the text. Category: Error or typo; Typo.
 
   Needs G finite: an infinite group need not be a matrix group of finite degree. Also: 'k-values character' should be 'k-valued character'.
@@ -2714,8 +2772,6 @@ open Verso.Genre.Manual
   ```
   rational representation of degree $d$, or none if $G$ has no such representation (for example the Klein four-group $C_2^2$).
   ```
-
-# Groups › Abstract groups (31–45 of 75)
 
 * [`group.minimal_normal`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___minimal_normal_FLQQ_--statement) — Minimal normal subgroup. Kind: Errors in the text. Category: Error or typo.
 
@@ -2997,6 +3053,8 @@ open Verso.Genre.Manual
   $\chi$ of a finite group $G$, define
   ```
 
+# Groups › Abstract groups (46–60 of 77)
+
 * [`group.representation.irrep`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___irrep_FLQQ_--statement) — Complex irreducible representation. Kind: Errors in the text. Category: Error or typo.
 
   As written the zero representation (V = 0) has no nontrivial subspace and so is irreducible, and its zero character would be an irreducible character missing from the character table; irreducible representations are nonzero by convention. In the equivalence, σ⁻¹ρ(g)σ is not defined for σ : V → V′ (it applies ρ(g) to vectors of V′): the condition is ρ′(g) = σρ(g)σ⁻¹.
@@ -3040,8 +3098,6 @@ open Verso.Genre.Manual
   ```
   of a finite group $G$ is the subgroup of $G$
   ```
-
-# Groups › Abstract groups (46–60 of 75)
 
 * [`group.representation.rational_character`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___rational_character_FLQQ_--statement) — Rational character. Kind: Errors in the text. Category: Error or typo.
 
@@ -3359,6 +3415,8 @@ open Verso.Genre.Manual
   where there is a unique conjugacy class of maximal tori in a compact connected Lie group $G$
   ```
 
+# Groups › Abstract groups (61–75 of 77)
+
 * [`combin.hasse_diagram`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_combin___hasse_diagram_FLQQ_--statement) — Hasse diagram. Kind: Wrong labels. Category: Wrong label: should be group.
 
   The only knowl in 'combin'; its only incoming link is from 'group.subgroup.diagram'. LeanBridge's blueprint files it under Groups › Abstract groups.
@@ -3366,8 +3424,6 @@ open Verso.Genre.Manual
 * [`commensurable.group`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_commensurable___group_FLQQ_--statement) — commensurable group. Kind: Wrong labels. Category: Wrong label: should be group.
 
   The only knowl in 'commensurable': it defines commensurable subgroups. LeanBridge's blueprint files it under Groups › Abstract groups.
-
-# Groups › Abstract groups (61–75 of 75)
 
 * [`group.fuchsian.action`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian___action_FLQQ_--statement) — Action of \$\\SL(2,\\R)\$ in the upper half-plane. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: mf.
 
@@ -3420,6 +3476,8 @@ open Verso.Genre.Manual
 * [`group.sp2gr.gamma1`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr___gamma1_FLQQ_--statement) — Subgroup \$\\Gamma\_1(N)\$ of \$\\Sp(2g,\\Z)\$. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
   The Siegel congruence subgroup Gamma\_1(N) of Sp(2g,Z) belongs with the other level groups of Siegel modular forms in automorphic forms.
+
+# Groups › Abstract groups (76–77 of 77)
 
 * [`group.sp2gr.ppal.congruence`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr___ppal___congruence_FLQQ_--statement) — Subgroup \$\\Gamma(N)\$ of \$\\Sp(2g,\\Z)\$. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 

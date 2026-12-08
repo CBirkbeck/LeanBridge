@@ -94,6 +94,8 @@ where $`V^{G_i}` is the subspace of $`V` fixed by $`G_i`.
 
 Note that if $`p` is {bpref "artin.unramified_primes"}[unramified] in $`K`, then $`f(\rho,p)=0` and conversely, if $`\rho` is faithful and $`p` is ramified in $`K`, then $`f(\rho,p)>0`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.modEllConductor`, `Representation.conductorExponent`, `Representation.conductorExponentAt`, `Representation.conductorExponent_eq`, `Representation.conductorExponent_eq_zero`.
+
 Depends on: {uses "artin.unramified_primes"}[] {uses "gg.galois_group"}[] {uses "lf.inertia_group"}[] {uses "lf.padic_field"}[] {uses "lf.wild_inertia_group"}[] {uses "modlgal"}[] {uses "nf.is_galois"}[] {uses "nf.prime"}[]
 :::
 
@@ -146,6 +148,8 @@ Let $`R` be a ring. A dual pair of algebras over $`R` is a triple $`(A, B, \phi)
 4. $`Φ^{(2)}(\mu_1^\phi(a)\mu_1^\phi(a'), b \otimes b') = \phi(aa', bb')= Φ^{( 2 )}( a \otimes a' , \mu_2^\phi( b )\mu_1^\phi( b') )`; here $`Φ^{( 2 )} : (A \otimes_R A ) \times ( B \otimes_R B ) \to R` is the $`R`-bilinear map sending $`(a \otimes a', b \otimes b')` to $`\phi(a, b)\phi(a', b')`, the map $`\mu_1^\phi: A \to A \otimes_R A` is obtained by taking the $`R`-linear dual of the multiplication map $`B \otimes_R B \to B` and applying the isomorphism $`\Hom_{R\text{-mod}}(B,R)\cong A` of $`R`-modules given by $`\phi`, and similarly for $`\mu_2^\phi: B \to B \otimes_R B`.
 
 Dual pairs of algebras and group schemes are related via an (anti)-equivalence of categories. Therefore, all information about a group scheme is encoded in the corresponding dual pair of algebras: see the article \[[arXiv:1709.09847](https://arxiv.org/abs/1709.09847)\] for further details, as well as the associated [SageMath package](https://dual-pairs.readthedocs.io/en/latest/).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LinearMap.IsDualPairOfAlgebras`, `LinearMap.leftComul`, `LinearMap.rightComul`, `LinearMap.tensorPairing`, `LinearMap.tensorPairing_leftComul`.
 :::
 
 :::definition "modlgal.frobenius_charpoly" (lean := "MonoidHom.frobeniusCharpolyIn, MonoidHom.frobeniusCharpolyIn_eq, MonoidHom.frobeniusConjClass, MonoidHom.kerSplittingField, MonoidHom.frobeniusCharpolyIn_eq_frobeniusCharpoly, AlgebraicGeometry.rationalPointsToGL")
@@ -271,6 +275,8 @@ The label of a {bpref "modlgal"}[mod-$`\ell` Galois representation] has the form
 
 - $`n` is an identifier that distinguishes representations of the same dimension, characteristic, and conductor.  When $`d\geq 2`, $`n` is simply an integer.  When $`d=1`, $`n` takes the form $`a`-$`b` where the Dirichlet character a.b is a lift of the one-dimensional representation modulo $`\ell`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MonoidHom.IsModEllLabelPrefix`, `MonoidHom.modEllConductor`, `MonoidHom.galoisFactor`, `MonoidHom.IsModEllLabelPrefix.eq`, `Representation.modEllConductor`.
+
 Depends on: {uses "modlgal"}[] {uses "modlgal.characteristic"}[] {uses "modlgal.conductor"}[] {uses "modlgal.dimension"}[]
 :::
 
@@ -278,6 +284,8 @@ Depends on: {uses "modlgal"}[] {uses "modlgal.characteristic"}[] {uses "modlgal.
 *Minimal sibling of splitting field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modlgal.min_sib_splitting_field))
 
 The *minimal sibling of the splitting field* of a {bpref "modlgal"}[mod-$`\ell` Galois representation] is the {bpref "nf.minimal_sibling"}[minimal sibling] of its {bpref "modlgal.splitting_field"}[splitting field].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MonoidHom.IsMinSibSplittingField`, `MonoidHom.exists_isMinSibSplittingField`, `MonoidHom.IsMinSibSplittingField.nonempty_algEquiv`, `NumberField.IsMinimalSibling`, `MonoidHom.splittingField`.
 
 Depends on: {uses "modlgal"}[] {uses "modlgal.splitting_field"}[] {uses "nf.minimal_sibling"}[]
 :::
@@ -290,6 +298,8 @@ The *projective kernel polynomial* is the
   {bpref "modlgal.splitting_field"}[splitting field]
   of the {bpref "modlgal.projective_representation"}[projective representation]
 of a {bpref "modlgal"}[mod-$`\ell` Galois representation].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MonoidHom.IsProjectiveKernelPolynomial`, `MonoidHom.projectiveSplittingField`, `MonoidHom.exists_isProjectiveKernelPolynomial`, `MonoidHom.IsProjectiveKernelPolynomial.eq`, `NumberField.IsMinimalSiblingPolynomial`.
 
 Depends on: {uses "modlgal"}[] {uses "modlgal.projective_representation"}[] {uses "modlgal.splitting_field"}[] {uses "nf.minimal_sibling"}[]
 :::

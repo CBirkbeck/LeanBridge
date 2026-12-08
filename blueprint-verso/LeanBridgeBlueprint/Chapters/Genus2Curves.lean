@@ -26,6 +26,8 @@ For a curve $`X` of {bpref "ag.curve.genus"}[genus] $`g\ge 2` over $`\Q` (or any
 
 Rational points on {bpref "ag.hyperelliptic_curve"}[hyperelliptic curves] are written in projective coordinates with respect to the weighted homogeneous equation $`y^2+h(x,z)y=f(x,z)` of degree $`2g+2` that is a smooth projective model for the curve $`X`, where $`y` has weight $`g+1`, while $`x` and $`z` both have weight 1.  This homogeneous equation is uniquely determined by the affine equation $`y^2+h(x)y=f(x)` that listed as the {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.IsWeightedSolution`, `HyperellipticEquation.weightedScale`, `AlgebraicGeometry.Scheme.PointOver`.
+
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ag.jacobian"}[] {uses "g2c.minimal_equation"}[]
 :::
 
@@ -37,6 +39,8 @@ The *analytic rank* of an {bpref "ag.abelian_variety"}[abelian variety] is the {
 Analytic ranks are always computed under the assumption that $`L(A,s)` satisfies the {bpref "g2c.hasse_weil_conjecture"}[Hasse-Weil conjecture] (they are not necessarily well-defined otherwise).  When $`A` is defined over $`\Q`, the parity of the analytic rank is always compatible with the {bpref "lfunction.sign"}[sign] of the {bpref "lfunction.functional_equation"}[functional equation].
 
 In general, analytic ranks stored in the LMFDB are only upper bounds on the true analytic rank (they could be incorrect if $`L(A,s)` has a zero very close to but not on the {bpref "lfunction.central_point"}[central point]).  For abelian varieties over $`\Q` of analytic rank less than 2 this upper bound is necessarily tight, due to parity.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.curve"}[] {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "g2c.hasse_weil_conjecture"}[] {uses "lfunction"}[] {uses "lfunction.analytic_rank"}[] {uses "lfunction.central_point"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.sign"}[]
 :::
@@ -64,6 +68,8 @@ where
 
 The Birch and Swinnerton-Dyer for abelian varieties implies that the analytic rank of $`A` is equal to its {bpref "g2c.mordell_weil_rank"}[Mordell-Weil rank], and that its analytic order of Sha is equal to the order of its {bpref "ag.tate_shafarevich"}[Tate-Shafarevich group].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "ag.regulator"}[] {uses "g2c.analytic_rank"}[] {uses "g2c.mordell_weil_rank"}[] {uses "g2c.real_period"}[] {uses "g2c.tamagawa"}[] {uses "ag.tate_shafarevich"}[] {uses "g2c.torsion"}[] {uses "lfunction"}[] {uses "lfunction.leading_coeff"}[]
 :::
 
@@ -85,6 +91,8 @@ Depends on: {uses "ag.curve"}[] {uses "g2c.g2curve"}[]
 *Euler factors at bad primes.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.bad_lfactors))
 
 For an {bpref "ag.abelian_variety"}[abelian variety] $`A` over $`\Q`, the local factor that appears in the Euler product of its L-function at a {bpref "ag.good_reduction"}[bad prime] $`p` depends on the type of reduction $`A` has at $`p`.  In general, the degree of the Euler factor at a bad prime will be less than the degree of the L-function (which is $`2g`, where $`g` is the dimension of the abelian variety).
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.good_reduction"}[]
 :::
@@ -116,6 +124,8 @@ $$`\frac{L^{(r)}(A,1)}{r!} = \frac{\#\Sha(A)\Omega_AR_AT_A}{(\#A(\Q)_{\rm tor})^
 
 No effective method to compute $`\Sha(A)` is currently known (indeed, it is not even known that $`\Sha(A)` is finitely generated, although the BSD conjecture requires this).  However, one can compute (approximations of) the the five remaining quantities and use this to compute the {bpref "g2c.analytic_sha"}[analytic order of Sha], and under the assumption that  $`\Sha(A)` is finite, one can determine whether its {bpref "g2c.has_square_sha"}[order is a square] or not.  One can also compute the {bpref "g2c.two_selmer_rank"}[rank of the 2-Selmer group] of $`A`, which constrains the 2-part of $`\Sha(A)`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "ag.regulator"}[] {uses "g2c.analytic_rank"}[] {uses "g2c.analytic_sha"}[] {uses "g2c.mordell_weil_rank"}[] {uses "g2c.real_period"}[] {uses "g2c.tamagawa"}[] {uses "ag.tate_shafarevich"}[] {uses "g2c.torsion"}[] {uses "g2c.two_selmer_rank"}[] {uses "lfunction"}[] {uses "lfunction.leading_coeff"}[]
 :::
 
@@ -125,6 +135,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "ag.r
 Under the (weak) BSD conjecture, the {bpref "g2c.mordell_weil_rank"}[Mordell-Weil rank] of an {bpref "ag.abelian_variety"}[abelian variety] $`A` over $`\Q` is equal to its {bpref "g2c.analytic_rank"}[analytic rank].  If the {bpref "g2c.torsion"}[torsion subgroup] of $`A` and its analytic rank are known (or if one simply assumes a known upper bound on the analytic rank is tight), then the {bpref "ag.mordell_weil"}[Mordell-Weil group] of $`A` is conditionally determined up to isomorphism,
 
 In cases were one knows a lower bound on the Mordell-Weil group that is one less than a known upper bound on its analytic rank, it is only necessary to assume the parity conjecture.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.WeakBirchSwinnertonDyer`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_isMordellWeilGenerators`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "g2c.analytic_rank"}[] {uses "g2c.mordell_weil_rank"}[] {uses "g2c.torsion"}[]
 :::
@@ -149,6 +161,10 @@ Depends on: {uses "ag.bad_prime"}[] {uses "ag.jacobian"}[] {uses "g2c.discrimina
 An {bpref "ag.abelian_variety"}[abelian variety] $`A` defined over a field $`K` is said to *split* or *decompose* (over $`K`) if it is {bpref "av.isogeny"}[isogenous] to a product of abelian varieties $`B_1\times B_2` of lower positive dimension; the abelian varieties $`B_1` and $`B_2` are also defined over $`K`, as is the isogeny from $`A` to $`B_1\times B_2`.  An abelian variety that does not decompose is said to be {bpref "ag.simple"}[simple].  A simple abelian variety may decompose over a finite extension $`L/K` (meaning that its base change to $`L` decomposes), unless it is {bpref "ag.geom_simple"}[geometrically simple].
 
 When $`A` is the Jacobian of a genus 2 curve, the abelian varieties $`B_1` and $`B_2` are necessarily {bpref "ec"}[elliptic curves].  If $`B_1` and $`B_2` are isogenous elliptic curves, then $`A` is isogenous to the square of $`B_1` (the abelian variety $`B_1\times B_1`).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `TauCeti.AlgebraicGeometry.AbelianVariety.prod`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim), [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.geom_simple"}[] {uses "av.isogeny"}[] {uses "ag.simple"}[] {uses "ec"}[]
 :::
@@ -183,6 +199,10 @@ When $`A` is an abelian surface over $`\Q`, there are five possibilities for $`\
 
 The first three cases occur when $`A` is {bpref "ag.simple"}[simple], while the last two cases occur when $`A` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last two cases occurs depends on whether $`E_1` and/or $`E_2` are isogenous or not.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim).
+
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_algebra"}[] {uses "ag.simple"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ring.field"}[]
 :::
 
@@ -205,6 +225,8 @@ except when $`J_4` is also zero, in which case
 
 $$`(g_1,g_2,g_3) = (0,\,0,\,J_6^5 / J_{10}^3).\qquad\qquad\quad`
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.g2Invariants`, `HyperellipticEquation.g2Invariants`.
+
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_invariants"}[]
 :::
 
@@ -218,6 +240,8 @@ with nonzero {bpref "g2c.discriminant"}[discriminant] and $`\deg h \le 3` and $`
 
 This equation can be viewed as defining the function field of the curve, or as a smooth model of the curve in the weighted projective plane. Every curve of genus 2 admits a degree 2 cover of the projective line (consider the function $`x`) and is therefore a {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `GenusTwoCurve.genus_functionField`, `GenusTwoCurve.isHyperellipticFunctionField`.
+
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.minimal_equation"}[]
 :::
 
@@ -225,6 +249,8 @@ Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses 
 *Galois representations attached to the Jacobian of a genus 2 curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.galois_rep))
 
 Let $`A` be the {bpref "g2c.jacobian"}[Jacobian of a genus 2 curve] $`C` defined over a field $`K`. Then $`A` is an abelian variety and hence has associated {bpref "av.galois_rep"}[Galois representations].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleRep`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRep`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRepMatrix`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`.
 
 Depends on: {uses "av.galois_rep"}[] {uses "g2c.jacobian"}[]
 :::
@@ -235,6 +261,8 @@ Depends on: {uses "av.galois_rep"}[] {uses "g2c.jacobian"}[]
 The *nonmaximal primes* associated to a {bpref "g2c.g2curve"}[genus $`2` curve] are the finitely many primes $`\ell` for which the image of the mod-$`\ell` {bpref "g2c.galois_rep"}[Galois representation] is not as large as possible, subject to constraints imposed by the {bpref "ag.geom_endomorphism_ring"}[geometric endomorphism ring] of the {bpref "ag.jacobian"}[Jacobian] of $`C`.
 
 This information is currently available only for genus 2 curves whose Jacobian has geometric endomorphism ring $`\Z`, equivalently, curves with {bpref "g2c.st_group"}[Sato-Tate group] $`\mathrm{USp}(4)`.  In this case the nonmaximal primes are simply the primes $`\ell` for which the mod-$`\ell` {bpref "g2c.galois_rep"}[Galois representation] is not surjective.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.nonmaximalPrimes`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasIntGeometricEndomorphismRing`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRepMatrix`.
 
 Depends on: {uses "ag.geom_endomorphism_ring"}[] {uses "ag.jacobian"}[] {uses "g2c.g2curve"}[] {uses "g2c.st_group"}[]
 :::
@@ -273,6 +301,10 @@ $$`\texttt{L.i.n},`
 
 where $`\texttt{L}` is the prime $`\ell`, $`\texttt{i}` is the index of $`G` in $`\GSp(4,\F_{\ell})`, and $`\texttt{n}` is a positive integer that distinguishes subgroups of $`\GSp(4,\F_{\ell})` of the same index.  Clicking on such a label will provide more details about $`G`, including generators that can be used to construct it.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.generalSymplecticGroup`, `Matrix.relIndex_map_conj_generalSymplecticGroup`, `Subgroup.relIndex`, `Matrix.symplecticGroup`.
+
+Tau Ceti Review: [`Subgroup.relIndex`](https://taucetiproject.org/review/#/d/Subgroup.relIndex), [`Matrix.symplecticGroup`](https://taucetiproject.org/review/#/d/Matrix.symplecticGroup).
+
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.galois_rep"}[]
 :::
 
@@ -307,6 +339,10 @@ When $`A` is an abelian surface over a number field $`K`, there are nine possibi
 
 The first four cases occur when $`A` is {bpref "ag.geom_simple"}[geometrically simple], while the last five cases occur when $`A_{\overline{K}}` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last five cases occurs depends on whether $`E_1` and/or $`E_2` have {bpref "ec.complex_multiplication"}[complex multiplication], and whether $`E_1` and $`E_2` are isogenous or not.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
+
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.geom_endomorphism_algebra"}[] {uses "ag.geom_simple"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "nf.cm_field"}[] {uses "ring.field"}[]
 :::
 
@@ -337,6 +373,8 @@ Let $`\ell \in \mathbb{Z}_{> 0}` be a prime, and let $`V_{\ell}(A) = T_{\ell}(A)
 
 A curve is said to be of $`\text{GL}_2`-type if its {bpref "ag.jacobian"}[Jacobian] is of $`\text{GL}_2`-type.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimpleGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsCurveGL2Type`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_algebra"}[] {uses "ag.jacobian"}[] {uses "ag.simple"}[] {uses "av.galois_rep"}[] {uses "av.tate_module"}[]
 :::
 
@@ -344,6 +382,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_algebra"}[] {us
 *Local L-factors at good primes.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.good_lfactors))
 
 For an {bpref "ag.abelian_variety"}[abelian variety] $`A` over $`\Q`, the local factor that appears in the {bpref "lfunction.euler_product"}[Euler product] of its {bpref "lfunction"}[L-function] $`L(A,s)` at a {bpref "ag.good_reduction"}[good prime] $`p` is an integer polynomial $`L_p(T)` of degree $`2p` that is reciprocal to the characteristic polynomial $`\chi(T)` of the Frobenius endomorphism of the reduction of $`A` modulo $`p`, meaning that $`L_p(T)=T^{2g}\chi(T^{-1})`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.good_reduction"}[] {uses "lfunction"}[] {uses "lfunction.euler_product"}[]
 :::
@@ -357,6 +397,10 @@ When $`X` is a curve, any prime of good reduction for $`X` is also a prime of go
 
 For all of the genus 2 curves currently in the LMFDB, every prime of good reduction for the curve is also a prime of good reduction for the Jacobian of the curve.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Model`.
+
+Tau Ceti Review: [`TauCeti.Model`](https://taucetiproject.org/review/#/d/TauCeti.Model).
+
 Depends on: {uses "ag.jacobian"}[] {uses "ag.variety"}[]
 :::
 
@@ -367,6 +411,8 @@ The {bpref "group.order"}[order] of the {bpref "ag.tate_shafarevich"}[Tate-Shafa
 
 For elliptic curves, only the square case can occur, but for Jacobians of {bpref "ag.curve.genus"}[genus] 2 curves, both cases are known to occur.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.HasSquareSha`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateShafarevichGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_tateShafarevichGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.pointRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`.
+
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.jacobian"}[] {uses "ag.tate_shafarevich"}[] {uses "group.order"}[]
 :::
 
@@ -376,6 +422,8 @@ Depends on: {uses "ag.curve.genus"}[] {uses "ag.jacobian"}[] {uses "ag.tate_shaf
 The *Hasse-Weil conjecture* predicts that the {bpref "lfunction"}[L-function] $`L(A,s)` of a (positive-dimensional) {bpref "ag.abelian_variety"}[abelian variety] $`A` over a {bpref "nf"}[number field] $`K` has an analytic continuation to $`\C` with no poles in the {bpref "lfunction.critical_strip"}[critical strip] and that it satisfies its {bpref "lfunction.functional_equation"}[functional equation]; equivalently, $`L(A,s)` lies in the {bpref "lfunction.selberg_class"}[Selberg class].
 
 The Hasse-Weil conjecture is implied by modularity and is thus known to hold, for example, when $`K=\Q` and $`A` is an {bpref "ec"}[elliptic curve] or an abelian variety of {bpref "g2c.gl2type"}[$`\GL_2`-type].
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ec"}[] {uses "g2c.gl2type"}[] {uses "lfunction"}[] {uses "lfunction.critical_strip"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.selberg_class"}[] {uses "nf"}[]
 :::
@@ -397,6 +445,8 @@ I_6 = c^6 \sum (1 2)^2 (2 3)^2 (3 1)^2 (4 5)^2 (5 6)^2 (6 4)^2 (1 4)^2 (2 5)^2 (
 I_{10} = c^{10} \prod (1 2)^2.\qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad \\`
 
 Here each sum and product runs over the distinct expressions obtained by applying a permutation to the index set $`\{1, \ldots, 6\}`. More precisely, it is obtained by averaging over the $`S_6`-Galois orbit of the given expression. Note that $`I_{10}` is simply the discriminant of the sextic polynomial $`f`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusaClebsch`, `HyperellipticEquation.igusaClebsch`, `Polynomial.sexticOrbitSum`, `Polynomial.sexticOrbitSum_comp`, `Polynomial.normalizeWeighted`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[]
 :::
@@ -422,6 +472,8 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`.
+
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::
 
@@ -436,6 +488,8 @@ Invariants of a {bpref "g2c.g2curve"}[genus 2 curve] include:
 
 - its geometric invariants, which may be expressed as {bpref "g2c.igusa_clebsch_invariants"}[Igusa-Clebsch invariants] $`I_2,I_4,I_6,I_{10}`, {bpref "g2c.igusa_invariants"}[Igusa invariants] $`J_2,J_4,J_6,J_8,J_{10}`, or {bpref "g2c.g2_invariants"}[G2-invariants] $`g_1,g_2,g_3`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve.minimalDiscriminant`, `HyperellipticEquation.igusaClebsch`, `HyperellipticEquation.igusa`, `HyperellipticEquation.g2Invariants`.
+
 Depends on: {uses "ag.conductor"}[] {uses "ag.jacobian"}[] {uses "g2c.discriminant"}[] {uses "g2c.g2_invariants"}[] {uses "g2c.g2curve"}[] {uses "g2c.igusa_clebsch_invariants"}[] {uses "g2c.igusa_invariants"}[]
 :::
 
@@ -448,6 +502,10 @@ LMFDB entries for isogeny classes typically list only those elements of the isog
 
 Isogeny class information listed on LMFDB pages for curves refer to the isogeny class of its {bpref "ag.jacobian"}[Jacobian].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.isogeny"}[]
 :::
 
@@ -457,6 +515,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.isoge
 Let $`A` be an {bpref "ag.abelian_variety"}[abelian variety] over a field $`F`.  Given a field extension $`F' \supseteq F`, there is a natural inclusion of {bpref "ag.endomorphism_ring"}[endomorphism rings] $`\End(A)\subseteq\mathrm{End}(A_{F'})`, where $`A_{F'}` denotes the base change of $`A` to $`F'`.
 
 Let $`K` be the {bpref "av.endomorphism_field"}[endomorphism field] of $`A`.  The set of endomorphism rings $`\mathrm{End}(A_{F'})` over subextensions $`K \supseteq F' \supseteq F` forms a lattice under inclusion, called the *endomorphism lattice* of $`A` over $`F`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice`, `TauCeti.AlgebraicGeometry.AbelianVariety.endRange`, `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.range_baseChange_le_endRange`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "av.endomorphism_field"}[]
 :::
@@ -478,6 +538,8 @@ The {bpref "ag.jacobian"}[Jacobian] of a {bpref "g2c.g2curve"}[genus 2 curve] is
 
 Properties of the Jacobian include its {bpref "ag.mordell_weil"}[Mordell-Weil group] and its {bpref "ag.endomorphism_ring"}[endomorphism ring].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "g2c.g2curve"}[]
 :::
 
@@ -487,6 +549,8 @@ Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "a
 For a curve $`X` of genus $`g\ge 2` over $`\Q` (or any {bpref "nf"}[number field]) the set of rational points $`X(\Q)` is finite, by a theorem of Faltings. At present no algorithm is known that explicitly computes a provably complete list of the points in $`X(\Q)`, but one can conduct a search among points of bounded height to obtain a list of *known rational points*.
 
 Rational points on hyperelliptic curves are written in projective coordinates with respect to the weighted homogeneous equation $`y^2+h(x,z)y=f(x,z)` of degree $`2g+2` that is a smooth projective model for the curve $`X`, where $`y` has weight $`g+1`, while $`x` and $`z` both have weight 1.  This homogeneous equation is uniquely determined by the affine equation $`y^2+h(x)y=f(x)` listed as the {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.isWeightedHomogeneous_weightedEquation`.
 
 Depends on: {uses "g2c.minimal_equation"}[] {uses "nf"}[]
 :::
@@ -506,6 +570,8 @@ The label of a {bpref "g2c.g2curve"}[genus 2 curve] over $`\Q` has the form $`N`
 
 In particular, $`N.s` is the label of the isogeny class of the {bpref "g2c.jacobian"}[Jacobian] of the curve. The values $`s` and $`n` are assigned as curves are added to the database and carry no intrinsic meaning
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve.absDiscriminant`, `GenusTwoCurve.absDiscriminant_eq`, `GenusTwoCurve.IsMinimalEquation`, `HyperellipticEquation.IsMinimal`, `HyperellipticEquation.discriminant`.
+
 Depends on: {uses "ag.conductor"}[] {uses "g2c.abs_discriminant"}[] {uses "g2c.g2curve"}[] {uses "g2c.jacobian"}[]
 :::
 
@@ -515,6 +581,8 @@ The *L-function* of an {bpref "ag.abelian_variety"}[Abelian variety] $`A` over $
 For primes $`p` where $`A` has {bpref "g2c.good_reduction"}[good reduction] (all but finitely many), the polynomial $`L_p(T)=T^{2g}\chi(T^{-1})` is determined by the characteristic polynomial $`\chi(T)` of the Frobenius endomomrphism of the reduction of $`A` modulo $`p`.
 
 The {bpref "g2c.bad_lfactors"}[Euler factors at bad primes] $`p` depend on the type of bad reduction $`A` has at $`p`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "g2c.good_reduction"}[] {uses "g2c.isogeny_class"}[] {uses "lfunction.euler_product"}[]
 :::
@@ -535,6 +603,8 @@ The *local invariants* of a {bpref "g2c.g2curve"}[genus 2 curve] over $`\Q` incl
 - The {bpref "g2c.bad_lfactors"}[L-factor] at $`p`.
 
 For primes of {bpref "g2c.good_reduction"}[good reduction] the valuations of both discriminant and conductor are $`0`, and the Tamagawa number is $`1`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve.minimalDiscriminant`, `AlgebraicGeometry.Scheme.HasGoodReductionAt`, `WeierstrassCurve.tamagawaNumber`.
 
 Depends on: {uses "ag.conductor"}[] {uses "ag.jacobian"}[] {uses "g2c.discriminant"}[] {uses "g2c.g2curve"}[] {uses "g2c.good_reduction"}[] {uses "g2c.tamagawa"}[]
 :::
@@ -562,6 +632,8 @@ If the curve is {bpref "ag.singular_point"}[non-singular] (or even merely {bpref
 
 Curves with a rational point are obviously always locally solvable, but the converse need not hold (unless the curve has {bpref "ag.curve.genus"}[genus] zero).  For example, the genus 1 curve $`3x^3+4y^3+5z^3=0` over $`\Q` is locally solvable but has no rational points (this example is due to Selmer).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.IsLocallySolvable`, `AlgebraicGeometry.Scheme.PointOver`, `AlgebraicGeometry.Scheme.isLocallySolvable_of_nonempty`, `AlgebraicGeometry.Scheme.HasPointIn`.
+
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.irreducible"}[] {uses "ag.singular_point"}[] {uses "lf.qp"}[] {uses "nf"}[]
 :::
 
@@ -571,6 +643,8 @@ Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.irreducible"
 The image of the {bpref "g2c.galois_rep"}[mod-$`\ell`  Galois representation] associated to a genus 2 curve is *maximal* if it is as large as possible given constraints imposed by the Weil pairing and endomorphisms of the {bpref "ag.jacobian"}[Jacobian].
 
 For *generic* curves the {bpref "ag.geom_endomorphism_ring"}[geometric endomorphism ring] of the Jacobian is $`\Z` and the maximal image is $`\GSp(4,\Z/\ell\Z)`. In all other cases it is a proper subgroup of $`\GSp(4,\Z/\ell\Z)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasIntGeometricEndomorphismRing`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRepMatrix`, `Matrix.generalSymplecticGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage.exists_symplectic_mem_range`.
 
 Depends on: {uses "ag.geom_endomorphism_ring"}[] {uses "ag.jacobian"}[]
 :::
@@ -588,6 +662,8 @@ The equation $`y^2+h(x)y=f(x)` uniquely determines a homogeneous equation of wei
 
 One can always transform the minimal equation into a {bpref "g2c.simple_equation"}[simplified equation] $`y^2 = g(x) = 4f(x)+h(x)^2`, but this equation need not have minimal discriminant and may have bad reduction at primes that do not divide the minimal discriminant (it will always have bad reduction at the prime $`2`).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.discriminant`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.simplifiedPolynomial`.
+
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[] {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.good_reduction"}[]
 :::
 
@@ -595,6 +671,10 @@ Depends on: {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[] {uses "ag.hyper
 *Mordell-Weil rank.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.mordell_weil_rank))
 
 The Mordell-Weil theorem states that the set of rational points on an {bpref "ag.abelian_variety"}[abelian variety] over a number field forms a finitely generated abelian group, hence isomorphic to a group of the form $`T \oplus \Z^r`, where $`T` is a finite torsion group.  The integer $`r\ge 0` is the *Mordell-Weil rank* of the abelian variety.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `Module.finrank`, `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`, `CategoryTheory.Hom.commGroup`.
+
+Tau Ceti Review: [`Module.finrank`](https://taucetiproject.org/review/#/d/Module.finrank), [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj), [`CategoryTheory.Hom.commGroup`](https://taucetiproject.org/review/#/d/CategoryTheory.Hom.commGroup).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
@@ -613,6 +693,8 @@ we may express $`D` in the form $`D_0-nD_{\infty}`, where $`D_0` is a rational e
 The divisor $`D_0` can be described by a pair of homogeneous polynomials $`a,b\in \Q[x,z]`, with $`a(x,z)` of degree at most $`2` and $`b(x,z)` of degree $`3`: the divisor $`D_0` is the intersection of $`X` with the locus of $`a(x,z)=0` and $`y=b(x,z)`.  When $`h=0` and $`\deg(f)=5` this is equivalent to the *Mumford representation* of $`D_0` as $`(u,v)` with $`u(x)=a(x,1)` and $`v(x)=b(x,1)`.
 
 For example, on the curve $`X \colon y^2 - y = x^5` with homogenization $`y^2-yz^3=x^5z`, the Mordell-Weil generator $`x=0,\ y=z^3` specifies the class of the divisor $`(0:1:1)-(0:1:0)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsMordellWeilGenerators`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsTorsionBasis`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_isMordellWeilGenerators`, `HyperellipticEquation.IsMumfordPair`, `HyperellipticEquation.IsMumfordPair.isWeightedSolution`, `HyperellipticEquation.IsMumfordPair.dvd`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "g2c.g2curve"}[] {uses "g2c.minimal_equation"}[] {uses "nf"}[]
 :::
@@ -634,6 +716,8 @@ By a celebrated theorem of Faltings, the number of rational points on a curve of
 
 For curves of genus $`g\ge 2` in the LMFDB, we store all {bpref "g2c.known_rational_points"}[known rational points], and we indicate cases where this is provably {bpref "g2c.all_rational_points"}[all rational points].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`.
+
 Depends on: {uses "ag.curve.genus"}[] {uses "g2c.all_rational_points"}[] {uses "g2c.known_rational_points"}[] {uses "nf"}[]
 :::
 
@@ -647,6 +731,10 @@ Over a {bpref "ring.field"}[field] of characteristic not 2, a hyperelliptic curv
 
 For curves with a rational Weierstrass point, by moving this point to infinity one can put the curve in the form $`y^2=f(x)` with $`\deg f =2g+1`, but otherwise not.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Place.weierstrassWeight`, `TauCeti.branchPlaces`, `TauCeti.card_branchPlaces`.
+
+Tau Ceti Review: [`TauCeti.Place.weierstrassWeight`](https://taucetiproject.org/review/#/d/TauCeti.Place.weierstrassWeight), [`TauCeti.branchPlaces`](https://taucetiproject.org/review/#/d/TauCeti.branchPlaces), [`TauCeti.card_branchPlaces`](https://taucetiproject.org/review/#/d/TauCeti.card_branchPlaces).
+
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ring.field"}[]
 :::
 
@@ -656,6 +744,8 @@ Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "r
 The *paramodular conjecture* of Brumer and Kramer \[[arXiv:1004.4699](https://arxiv.org/abs/1004.4699)\] makes precise an earlier conjecture of Yoshida \[[eudml.org/doc/142747](https://eudml.org/doc/142747)\].  The conjecture states that for every {bpref "ag.abelian_surface"}[abelian surface] $`A/\Q` of paramodular type (meaning $`\End(A)=\Z`) there exists a corresponding {bpref "mf.siegel.newform.paramodular"}[paramodular newform] of level $`N` equal to the {bpref "ag.conductor"}[conductor] of $`A`.
 
 For squarefree integers $`N` it is further conjectured that this correspondence gives a bijection between {bpref "av.isogeny_class"}[isogeny classes] of paramodular type abelian surfaces of conductor $`N` and paramodular newforms of level $`N`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsParamodularType`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasIntEndomorphismRing`, `TauCeti.AlgebraicGeometry.AbelianVariety.isParamodularType_congr`.
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.conductor"}[] {uses "av.isogeny_class"}[]
 :::
@@ -670,6 +760,8 @@ Let $`A` be an abelian variety of dimension $`g` defined over $`\Q`. Let $`(\ome
 In case $`A` is the {bpref "ag.jacobian"}[Jacobian] of a curve $`C` over $`\Q` of {bpref "ag.curve.genus"}[genus] $`g`, the real period can be defined alternatively as follows. Let $`(\omega_1, \ldots, \omega_g)` be a basis of differentials in $`\omega_{\mathcal{C}/\Z}(\mathcal{C})`, the global sections of the canonical sheaf on a regular model $`\mathcal{C}` of $`C` over $`\Z`. Let $`(\gamma_1, \ldots, \gamma_{2g})` be a symplectic basis of the homology group $`H^1(C, \Z)`. Then the vectors $`(\int_{\gamma_i} \omega_i)_{j=1}^g \in \C^g` for $`i = 1, \ldots, 2g` generate the period lattice for $`A(\R)` and the real period is defined accordingly.
 
 This generalises the {bpref "ec.q.real_period"}[real period] for an {bpref "ec"}[elliptic curve].
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.curve.genus"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "ec"}[] {uses "ec.q.real_period"}[]
 :::
@@ -687,6 +779,8 @@ Depends on: {uses "ag.regulator"}[] {uses "g2c.g2curve"}[]
 
 A curve $`C` over a local field $`K` is said to have _semistable reduction_ if there exists a model over $`\mathcal{O}_K`, such that the special fibre is semistable, i.e., the special fibre is a geometrically reduced curve with at most nodal singularities, and each component of geometric genus 0 has at least 2 singular points, counted with multiplicity.
 This is the equivalent of {bpref "ec.semistable"}[semistable reduction for elliptic curves].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.IsSemistableOver.isReduced`, `AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced`, `AlgebraicGeometry.Scheme.HasSemistableReduction.exists_isReduced`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`.
 
 Depends on: {uses "ec.semistable"}[]
 :::
@@ -716,6 +810,8 @@ The *Sato-Tate group* of a curve refers to the Sato-Tate group of its {bpref "ag
 
 For {bpref "g2c.g2curve"}[genus 2 curves] over $`\mathbb{Q}` there are 6 possibilities for the {bpref "g2c.st_group_identity_component"}[identity component of the Sato-Tate group] and 34 possibilities for the full Sato-Tate group; these are labelled according to the classification in Fité-Kedlaya-Rotger-Sutherland, _Sato-Tate distributions and Galois endomorphism modules in genus 2_ \[[arXiv:1110.6638](https://arxiv.org/abs/1110.6638), [MR:2982436](https://www.ams.org/mathscinet-getitem?mr=2982436), [10.1112/S0010437X12000279](https://doi.org/10.1112/S0010437X12000279)\]. The generic case is $`\mathrm{USp}(4)`, which occurs if and only if the Jacobian of the curve has trivial endomorphism ring.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup`, `SatoTateGroup.AbelianSurfaceIdentityComponent`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasIntGeometricEndomorphismRing`, `SatoTateGroup.identityComponent`, `SatoTateGroup`.
+
 Depends on: {uses "ag.jacobian"}[] {uses "g2c.g2curve"}[] {uses "st_group.definition"}[]
 :::
 
@@ -742,6 +838,8 @@ Here CM denotes {bpref "ag.complex_multiplication"}[complex multiplication], and
 
 For arbitrary $`A`, there is a canonical surjective homomorphism from the component group $`\mathrm{ST}(A)/\mathrm{ST}^0(A)` to the group $`\mathrm{Gal}(K/\Q)`, where $`K` is the minimal field over which all endomorphisms of $`A_{\overline{\Q}}` can be defined. For $`A` of dimension $`\leq 3`, this homomorphism is an isomorphism.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.identityComponent`, `SatoTateGroup.componentGroup`, `SatoTateGroup.AbelianSurfaceIdentityComponent`, `SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup`, `SatoTateGroup.AbelianSurfaceIdentityComponent.mem_toSatoTateGroup_u1_iff`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.complex_multiplication"}[] {uses "ag.jacobian"}[] {uses "ag.real_geom_endomorphism_algebra"}[] {uses "ag.real_multiplication"}[] {uses "g2c.st_group"}[]
 :::
 
@@ -756,6 +854,8 @@ It is a positive integer that is equal to 1 at all primes of {bpref "g2c.good_re
 
 The product of the Tamagawa numbers over all primes is a positive integer known as the *Tamagawa product*.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "ag.jacobian"}[] {uses "g2c.good_reduction"}[] {uses "lf.padic_field"}[]
 :::
 
@@ -765,6 +865,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "ag.ja
 The semistable reduction theorem asserts that any curve $`C` attains {bpref "g2c.semistable_reduction"}[semistable reduction] after a finite extension of the base field.
 If semistable reduction, can be attained after a {bpref "lf.tame_degree"}[tame extension] of the base field, then $`C` is said to have _tame reduction_, otherwise $`C` has _wild reduction_.
 For primes $`p > 2g + 1`, any curve of genus $`g` has tame reduction at $`p`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "g2c.semistable_reduction"}[] {uses "lf.tame_degree"}[]
 :::
@@ -776,6 +878,10 @@ The *torsion subgroup* of an {bpref "ag.abelian_variety"}[abelian variety] over 
 
 The structure of the torsion subgroup can be compactly described by listing its sequence of elementary divisors $`[d_1,\ldots,d_n]`, where each $`d_i` divides $`d_{i+1}`, indicating a finite abelian group that is isomorphic to $`\Z/d_1\Z\oplus \cdots \oplus\Z/d_n\Z`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.GroupScheme.torsion`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.GroupScheme.torsion`](https://taucetiproject.org/review/#/d/TauCeti.GroupScheme.torsion).
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "nf"}[]
 :::
 
@@ -783,6 +889,10 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "nf"}[]
 *Torsion order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.torsion_order))
 
 The *torsion order* of a finitely-generated abelian group such as the Mordell-Weil group of the {bpref "ag.jacobian"}[Jacobian] of a curve over a {bpref "nf"}[number field] is the cardinality of its {bpref "g2c.torsion"}[torsion subgroup]. The *torsion primes* are the primes that divide the torsion order, equivalently, the primes $`\ell` for which the Jacobian has a rational point of order $`\ell`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`, `CommGroup.torsion`, `Nat.card`, `Nat.primeFactors`.
+
+Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion), [`CommGroup.torsion`](https://taucetiproject.org/review/#/d/CommGroup.torsion), [`Nat.card`](https://taucetiproject.org/review/#/d/Nat.card), [`Nat.primeFactors`](https://taucetiproject.org/review/#/d/Nat.primeFactors).
 
 Depends on: {uses "ag.jacobian"}[] {uses "g2c.torsion"}[] {uses "nf"}[]
 :::
@@ -793,6 +903,8 @@ Depends on: {uses "ag.jacobian"}[] {uses "g2c.torsion"}[] {uses "nf"}[]
 The *2-Selmer rank* of an {bpref "ag.abelian_variety"}[abelian variety] is the rank of its {bpref "ag.selmer_group"}[2-Selmer group].
 
 The difference between the 2-Selmer rank and the 2-rank of the {bpref "g2c.torsion"}[torsion subgroup] is an upper bound on the rank of the {bpref "ag.mordell_weil"}[Mordell-Weil group].  This bound is tight if and only if the 2-part of the {bpref "ag.tate_shafarevich"}[Tate-Shafarevich group] is trivial
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.twoSelmerRank`, `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerCondition`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "ag.selmer_group"}[] {uses "ag.tate_shafarevich"}[] {uses "g2c.torsion"}[]
 :::
@@ -805,6 +917,8 @@ The *2-torsion field* of an {bpref "ag.abelian_variety"}[abelian variety] is the
 The 2-torsion field of the {bpref "g2c.jacobian"}[Jacobian] of a {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve] of the form $`y^2=f(x)` is the same as the splitting field of the polynomial $`f(x)`.
 
 For abelian varieties over number fields, the 2-torsion field is specified by giving a number field of minimal degree and absolute discriminant whose Galois closure is equal to the 2-torsion field.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.torsionField`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionField_le_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.isGalois_torsionField`, `TauCeti.AlgebraicGeometry.AbelianVariety.finiteDimensional_torsionField`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRep`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ag.mordell_weil"}[]
 :::

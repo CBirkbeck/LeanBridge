@@ -32,6 +32,10 @@ If $`G` is a finite group of automorphisms acting on a {bpref "ag.riemann_surfac
 
 The points $`P` of $`X/G` whose fibers $`\phi^{-1}(P)` have cardinality strictly less than $`d` are called *branch points*.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `MulAction.branchPoints`, `MulAction.mk_mem_branchPoints_iff`, `MulAction.finite_branchPoints`, `MulAction.finite_branchPoints_of_subgroup`, `TauCeti.Diff`.
+
+Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff).
+
 Depends on: {uses "ag.riemann_surface"}[]
 :::
 
@@ -41,6 +45,10 @@ Depends on: {uses "ag.riemann_surface"}[]
 If $`G` is a {bpref "curve.highergenus.aut.group_action"}[group acting on a curve] $`X/\C` of {bpref "ag.curve.genus"}[genus] $`g`, the induced action of $`G` on the $`g`-dimensional $`\C`-vector space of holomorphic differentials of $`X` gives rise to a representation of $`G`.  The {bpref "curve.highergenus.aut.groupalgebradecomp"}[group algebra decomposition] of the {bpref "ag.jacobian"}[Jacobian] of $`X` into a product $`A_1^{e_1}\times \cdots\times A_r^{e_r}` of powers of $`r` abelian varieties gives rise to $`r` {bpref "group.representation.irrep"}[irreducible subrepresentations] of $`G`, each of which has an {bpref "group.representation.character"}[associated character].
 
 The character of each of these representations is identified by its index in the {bpref "group.complex_character_table"}[character table] for $`G` as listed by Magma (which may differ from GAP).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `LeanBridge.regularDifferentialRepresentation`, `LeanBridge.regularDifferentialCharacter`, `LeanBridge.regularDifferentialCharacter_one`, `TauCeti.irreducibleCharacters`.
+
+Tau Ceti Review: [`TauCeti.irreducibleCharacters`](https://taucetiproject.org/review/#/d/TauCeti.irreducibleCharacters).
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.jacobian"}[] {uses "curve.highergenus.aut.group_action"}[] {uses "curve.highergenus.aut.groupalgebradecomp"}[] {uses "group.complex_character_table"}[] {uses "group.representation.character"}[] {uses "group.representation.irrep"}[]
 :::
@@ -58,6 +66,10 @@ For example, the unique conjugacy class in the group $`SL(2,3)` that contains el
 
 Here $`[24,3]` is the {bpref "group.small_group_label"}[group identifier] for the group $`SL(2,3)`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `ConjClasses`, `ConjClasses.mk`, `ConjClasses.elementOrder`.
+
+Tau Ceti Review: [`ConjClasses`](https://taucetiproject.org/review/#/d/ConjClasses), [`ConjClasses.mk`](https://taucetiproject.org/review/#/d/ConjClasses.mk).
+
 Depends on: {uses "group.small_group_label"}[]
 :::
 
@@ -65,6 +77,8 @@ Depends on: {uses "group.small_group_label"}[]
 *Dimension of a family of curves.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.aut.dimension))
 
 Given a group of automorphisms $`G` acting on a curve $`X/\C` of genus $`g`, with {bpref "curve.highergenus.aut.signature"}[signature] $`[g_0;m_1, \ldots, m_r]`, the *dimension* of the family of curves with this signature is $`3g_0+r-3`, where $`r` is the number of {bpref "curve.highergenus.aut.branchpoints"}[branch points] of the map $`X \to X/G` and $`g_0` is the {bpref "curve.highergenus.aut.quotientgenus"}[quotient genus].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.signatureDimension`, `MulAction.signatureDimension_signature`, `MulAction.signature`.
 
 Depends on: {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.quotientgenus"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
@@ -84,6 +98,8 @@ Depends on: {uses "g2c.aut_grp"}[]
 
 The *generating vector* of a group of automorphisms $`G` acting on a compact {bpref "ag.riemann_surface"}[Riemann surface] $`X` is a list of generators for the {bpref "curve.highergenus.aut.monodromy"}[monodromy group] of $`G` obtained by taking the image of the {bpref "curve.highergenus.aut.generators"}[standard generators] for $`\pi_1(Y-B,y_0)` under the image of the map $`\rho\colon \pi_1(Y-B,y_0)\to S_d` used to define the monodromy group, where $`B` is the set of {bpref "curve.highergenus.aut.branchpoints"}[branch points] of the projection $`\phi\colon X\to Y=X/G`, and $`y_0` is any point on $`Y` that is not in $`B`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.IsGeneratingVector`.
+
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.generators"}[] {uses "curve.highergenus.aut.monodromy"}[]
 :::
 
@@ -96,6 +112,8 @@ Let $`Y` be a compact {bpref "ag.riemann_surface"}[Riemann surface] of genus $`0
 make a counterclockwise loop about $`b` containing no other elements of
 $`B`.  This construction associates a generator to each element of $`B` (there will typically be relations among these generators).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.RiemannSurface.IsStandardGeneratingSystem`, `TauCeti.RiemannSurface.IsStandardGenerator`, `TauCeti.RiemannSurface.IsolatingDisc`, `TauCeti.RiemannSurface.IsolatingDisc.loop`, `TauCeti.RiemannSurface.exists_isStandardGenerator`.
+
 Depends on: {uses "ag.riemann_surface"}[]
 :::
 
@@ -105,6 +123,10 @@ Depends on: {uses "ag.riemann_surface"}[]
 A *group $`G` acts on a compact Riemann surface $`X`* if there is an injective homomorphism from $`G` to the {bpref "g2c.aut_grp"}[group of automorphisms] of $`X`, i.e. a homomorphism $`\phi: G \hookrightarrow \mathrm{Aut}(X)`.
 
 Equivalently, a group $`G` acts on $`X` if there is a {bpref "group.fuchsian"}[Fuchsian group] $`\Gamma` and a surjective homomorphism $`\eta: \Gamma \to G` with $`\ker( \eta)` isomorphic to the fundamental group of $`X`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Diff`.
+
+Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff).
 
 Depends on: {uses "g2c.aut_grp"}[] {uses "group.fuchsian"}[]
 :::
@@ -154,6 +176,8 @@ Let $`G` be a group of automorphisms acting on a compact {bpref "ag.riemann_surf
 
 The tuple $`(g,G,\mathcal{C})` is called a *refined passport* (some authors say that $`X` is of ramification type $`(g,G,\mathcal{C})`).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `RefinedPassport`, `RefinedPassport.ofGeneratingVector`, `RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff`.
+
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.generatingvector"}[]
 :::
 
@@ -165,6 +189,8 @@ Let $`G` be a group of automorphisms acting on a curve $`X/\C` of genus at least
 We define $`m_1 \leq m_2 \leq \ldots \leq m_r` to be the orders of the permutations described above, one for each of the $`r` standard generators.
 
 The sequence of integers $`[g_0; m_1, \ldots, m_r]` is the *signature* of the group action.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.signature`, `Subgroup.signaturePeriods`, `Subgroup.mem_branchPlaces_iff`, `Subgroup.natCard_stabilizer_eq_ramificationIdxIn`, `TauCeti.AlgebraicGeometry.RegularProperCurveCat.signature`, `TauCeti.AlgebraicGeometry.RegularProperCurveCat.genus_quotient`.
 
 Depends on: {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.generators"}[] {uses "curve.highergenus.aut.quotientgenus"}[]
 :::
@@ -180,6 +206,8 @@ Equivalently, if the actions are described as surjective homomorphisms $`\eta_1:
 
 $$`\begin{matrix}\Gamma & \xrightarrow{\mathit{\eta_1}}& G \\ \Big\downarrow h & & \Big\downarrow \omega  \\ \Gamma & \xrightarrow{\mathit{\eta_2}}& G  \end{matrix}`
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Homeomorph.TopologicallyEquivalent`, `Homeomorph.IsOrientationPreserving`, `Homeomorph.topologicallyEquivalent_refl`.
+
 Depends on: {uses "curve.highergenus.aut.group_action"}[] {uses "group.fuchsian"}[]
 :::
 
@@ -187,6 +215,10 @@ Depends on: {uses "curve.highergenus.aut.group_action"}[] {uses "group.fuchsian"
 *Hurwitz bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.hurwitz_bound))
 
 For any integer $`g > 1`, the automorphism group of any curve of genus $`g` over $`\C` has order at most $`84(g-1)`. This is not best possible for every $`g`, but there do exist infinitely many $`g` for which the bound is achieved; examples include  ($`g=3`) and the  ($`g=7`). See also [Wikipedia](https://en.wikipedia.org/wiki/Hurwitz%27s_automorphisms_theorem).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, `TauCeti.finite_algEquiv_of_two_le_genus`, `TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`.
+
+Tau Ceti Review: [`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero), [`TauCeti.finite_algEquiv_of_two_le_genus`](https://taucetiproject.org/review/#/d/TauCeti.finite_algEquiv_of_two_le_genus), [`TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero).
 :::
 
 :::definition "dq.curve.highergenus.aut.label"
@@ -211,6 +243,8 @@ represent the two distinct actions of PSL$`(2,7)` as a Hurwitz group on a genus 
 The suffixes $`1` and $`2` are ordinals that are assigned by lexicographically ordering the sequence of {bpref "curve.highergenus.aut.conjugacyclasses"}[conjugacy class identifiers] associated to a refined passport.
 
 In order to explicitly identify elements of $`G` listed in {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for a given refined passport (and elsewhere), we choose a particular permutation representation of $`G` as a subgroup of $`S_{|G|}`, the symmetric group on $`|G|` elements (this choice depends only on the isomorphism class of $`G` and is the same for all $`G` with the same {bpref "group.small_group_label"}[group identifier]).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.signature`, `MulAction.signaturePeriods`, `RefinedPassport`, `Group.SmallGroupId.toLabel`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.quotient_curve"}[] {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.conjugacyclasses"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.generators"}[] {uses "group.small_group_label"}[] {uses "curve.highergenus.aut.monodromy"}[] {uses "curve.highergenus.aut.refinedpassport"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
@@ -240,6 +274,8 @@ An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries \[[MR
 
 *Equations* Equations of hyperelliptic curves are from \[[MR:2035219](https://www.ams.org/mathscinet-getitem?mr=2035219)\].  Equations for all genus 3 curves with automorphisms come from \[[MR:1954371](https://www.ams.org/mathscinet-getitem?mr=1954371)\].  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `FDRep.rationalCharacter`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`.
+
 Depends on: {uses "ag.jacobian"}[] {uses "ag.riemann_surface"}[] {uses "ag.shimura_variety"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
 
@@ -267,6 +303,8 @@ An algorithm written by Jennifer Paulhus, based on work of John F. X. Ries \[[MR
 *Hyperelliptic or Cyclic Trigonal Curves* Whether an action defines a hyperelliptic curve or a cyclic trigonal curve is determined using code written by David Swinarski \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\] which is described in his paper \[[arXiv:1607.04778](https://arxiv.org/abs/1607.04778)\].
 
 *Equations* Equations of hyperelliptic curves are from \[[MR:2035219](https://www.ams.org/mathscinet-getitem?mr=2035219)\].  Equations for all genus 3 curves with automorphisms come from \[[MR:1954371](https://www.ams.org/mathscinet-getitem?mr=1954371)\].  And equations for curves with large automorphisms (i.e. greater than 4(g-1) ) are found in \[[faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/](http://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/)\].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `FDRep.rationalCharacter`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`.
 
 Depends on: {uses "ag.jacobian"}[] {uses "ag.riemann_surface"}[] {uses "ag.shimura_variety"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.signature"}[]
 :::

@@ -18,6 +18,10 @@ An *abelian surface* is an {bpref "ag.abelian_variety"}[abelian variety] of {bpr
 
 Examples are given by the product of two {bpref "ec"}[elliptic curves], or the {bpref "ag.jacobian"}[Jacobian] of a curve of {bpref "ag.curve.genus"}[genus] 2.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `TauCeti.AlgebraicGeometry.AbelianVariety.prod`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim_prod`, `WeierstrassCurve.toAbelianVariety`, `WeierstrassCurve.dim_toAbelianVariety`, `WeierstrassCurve.dim_prod_toAbelianVariety`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim), [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.curve.genus"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "ec"}[]
 :::
 
@@ -27,6 +31,10 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.curve.genus"}[] {uses "ag.di
 An *abelian variety* defined over the field $`K` is a smooth connected projective {bpref "ag.variety"}[variety] equipped with the structure of an algebraic group. The group law is automatically commutative.
 
 An abelian variety of dimension 1 is the same as an {bpref "ec"}[elliptic curve].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `WeierstrassCurve.toAbelianVariety`, `WeierstrassCurve.dim_toAbelianVariety`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety).
 
 Depends on: {uses "ag.variety"}[] {uses "ec"}[]
 :::
@@ -71,6 +79,10 @@ Depends on: {uses "ag.variety"}[]
 *Prime of bad reduction.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.bad_prime))
 
 For an abelian variety $`A` of dimension $`g` over a number field $`K`, a *prime of bad reduction* (for $`A`) is a prime $`\mathfrak{p}` of $`K` for which the reduction of $`A` modulo $`\mathfrak{p}` is not an abelian variety of dimension $`g` over the residue field at $`\mathfrak{p}`.  The number of primes of bad reduction is always finite; these are precisely the primes that divide the {bpref "ag.conductor"}[conductor] of $`A`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.badPrimes`, `TauCeti.AlgebraicGeometry.AbelianVariety.HasGoodReductionAt`, `AlgebraicGeometry.Scheme.HasGoodReductionAt`, `TauCeti.AlgebraicGeometry.AbelianVariety`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety).
 
 Depends on: {uses "ag.conductor"}[]
 :::
@@ -137,6 +149,8 @@ $$`\langle-,-\rangle : A(L)\times A(L) \to \R`
 
 defined by $`\langle P,Q\rangle = \frac{1}{2}(\hat{h}(P+Q)-\hat{h}(P)-\hat{h}(Q))`, which is a positive definite quadratic form on $`A(L)\otimes\R`, used in defining the {bpref "ag.regulator"}[regulator] of $`A/L`.
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.princ_polarizable"}[] {uses "av.theta_divisor"}[] {uses "nf"}[] {uses "nf.weil_height"}[]
 :::
 
@@ -144,6 +158,8 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.p
 *Canonical model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.canonical_model))
 
 The *canonical map* of a curve $`C` of {bpref "ag.curve.genus"}[genus] $`g` is the map to $`\mathbb{P}^{g-1}` defined by the canonical class.  For {bpref "ag.hyperelliptic_curve"}[non-hyperelliptic] curves of genus larger than 1, this map is an embedding, and its image is a normal curve called the *canonical model* of $`C`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.canonicalMap`, `AlgebraicGeometry.Scheme.canonicalModel`, `AlgebraicGeometry.Scheme.linearSystemMap`, `LeanBridge.canonicalDivisor`, `AlgebraicGeometry.Scheme.eq_linearSystemMap_iff`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[]
 :::
@@ -168,6 +184,8 @@ Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "ec"}[]
 The *Cohen-Macaulay* type of an order $`R`, is the minimal number of generators (as an $`R`-module) of a canonical module of $`R`.
 Note that the trace dual ideal $`R^t =\{ a : \mathrm{Tr}(aR) \subseteq \mathbb{Z} \}` is a canonical module for $`R`. In particular, the Cohen-Macaulay type equals
 $`\max \{ \dim_{R/\mathfrak{l}} \frac{R^t}{\mathfrak{l}R^t} \}_{\mathfrak{l}}`, where $`\mathfrak{l}` runs over the maximal ideals of $`R`. The order is called Gorenstein if the Cohen-Macaulay type equals $`1`. This is the case precisely when every fractional $`R`-ideal $`I` with $`(I:I)` is invertible.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.cohenMacaulayType`, `Subalgebra.cohenMacaulayTypeAt`, `Subalgebra.traceDual`, `Subalgebra.IsGorenstein`, `Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice`, `Subalgebra.cohenMacaulayType_eq_one_iff_isUnit_traceDualFractionalIdeal`, `Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice`, `Subalgebra.traceDual_div_traceDual_div`.
 :::
 
 :::definition "ag.complex_multiplication"
@@ -175,6 +193,10 @@ $`\max \{ \dim_{R/\mathfrak{l}} \frac{R^t}{\mathfrak{l}R^t} \}_{\mathfrak{l}}`, 
 
 A {bpref "ag.geom_simple"}[simple] {bpref "ag.abelian_variety"}[abelian variety] of {bpref "ag.dimension"}[dimension] $`g` is said to have *complex multiplication* (CM) if its
 {bpref "ag.endomorphism_algebra"}[endomorphism algebra] is a {bpref "nf.cm_field"}[CM field] of {bpref "nf.degree"}[degree] $`2g`, or equivalently, if its {bpref "ag.endomorphism_ring"}[endomorphism ring] is an {bpref "nf.order"}[order] in a CM field of degree $`2g`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti · Mathlib): `TauCeti.AlgebraicGeometry.AbelianVariety.HasComplexMultiplication`, `TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra`, `TauCeti.AlgebraicGeometry.AbelianVariety.hasComplexMultiplication_congr`, `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `NumberField.IsCMField`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`NumberField.IsCMField`](https://taucetiproject.org/review/#/d/NumberField.IsCMField).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.endomorphism_algebra"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.geom_simple"}[] {uses "nf.cm_field"}[] {uses "nf.degree"}[] {uses "nf.order"}[]
 :::
@@ -187,6 +209,8 @@ The *conductor* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` over $`
 The conductor of an abelian variety over a number field is defined similarly; it is an ideal that is a product of positive powers of the prime ideals where $`A` has bad reduction.  The conductor of a curve $`C` over a number field is defined to be the conductor of the {bpref "ag.jacobian"}[Jacobian] of $`C`.
 
 Isogenous abelian varieties have the same conductor.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[]
 :::
@@ -207,6 +231,10 @@ Depends on: {uses "ag.variety"}[]
 The *genus* of a smooth projective geometrically integral curve $`C` defined over a field $`k` is the dimension of the $`k`-vector space of regular differentials $`H^0(C, \omega_C)`.  When $`k=\C` this coincides with the topological genus of the corresponding {bpref "ag.riemann_surface"}[Riemann surface].
 
 The quantity defined above is sometimes also called the *algebraic genus* or the *geometric genus* of $`C`. Because of our assumption on the smoothness of $`C`, it coincides with the *arithmetic genus* $`H^1(C,\mathcal{O}_C)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `AlgebraicGeometry.Scheme.IsCurveOver`, `AlgebraicGeometry.Scheme.genus`, `TauCeti.genus`.
+
+Tau Ceti Review: [`AlgebraicGeometry.Scheme.IsCurveOver`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.IsCurveOver), [`AlgebraicGeometry.Scheme.genus`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.genus), [`TauCeti.genus`](https://taucetiproject.org/review/#/d/TauCeti.genus).
 
 Depends on: {uses "ag.riemann_surface"}[]
 :::
@@ -322,6 +350,8 @@ The *gonality* (or *$`k`-gonality*) of an integral {bpref "ag.curve"}[algebraic 
 
 The base extension of any dominant morphism $`X \to \mathbb{P}^1_k`  is a dominant morphism $`X_{\overline{k}} \to \mathbb{P}^1_{\overline{k}}`, so the {bpref "ag.gonality_geom"}[geometric gonality] of $`X` is less than or equal to the $`k`-gonality of $`X`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.morphismGonality`, `AlgebraicGeometry.Scheme.Hom.functionFieldDegree`, `AlgebraicGeometry.Scheme.gonality`, `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme`, `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_smooth`, `AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme`.
+
 Depends on: {uses "ag.curve"}[]
 :::
 
@@ -332,6 +362,8 @@ Let $`X` be a geometrically integral {bpref "ag.curve"}[algebraic curve] over a 
 Let $`\overline{k}` be an {bpref "nf.algebraic_closure"}[algebraic closure] of $`k`.
 Let $`X_{\overline{k}}` be the base extension.
 The *geometric gonality* (or *$`\overline{k}`-gonality*) of $`X` is the {bpref "ag.gonality"}[gonality] of $`X_{\overline{k}}`, that is, the minimal degree of a dominant morphism $`X_{\overline{k}} \to \mathbb{P}^1_{\overline{k}}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.geometricMorphismGonality`, `AlgebraicGeometry.Scheme.morphismGonality`, `AlgebraicGeometry.Scheme.geometricBaseChange`, `AlgebraicGeometry.Scheme.geometricGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth`, `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_geometricMorphismGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.gonality"}[]
 :::
@@ -346,6 +378,10 @@ The set of primes at which a given $`X` has bad reduction is finite.
 For an {bpref "ag.abelian_variety"}[abelian variety] $`X`, the primes of bad reduction are the primes that divide the {bpref "ag.conductor"}[conductor] of $`X`.
 
 If a curve has good reduction at $`\mathfrak{p}`, then its {bpref "ag.jacobian"}[Jacobian] does too.  The converse need not hold.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti · Mathlib): `AlgebraicGeometry.Scheme.HasGoodReductionAt`, `AlgebraicGeometry.Scheme.badReductionPrimes`, `TauCeti.Model`, `TauCeti.Model.IsProper`, `AlgebraicGeometry.Smooth`.
+
+Tau Ceti Review: [`TauCeti.Model`](https://taucetiproject.org/review/#/d/TauCeti.Model), [`TauCeti.Model.IsProper`](https://taucetiproject.org/review/#/d/TauCeti.Model.IsProper), [`AlgebraicGeometry.Smooth`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Smooth).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.conductor"}[] {uses "ag.jacobian"}[] {uses "ag.variety"}[] {uses "nf"}[] {uses "nf.prime"}[]
 :::
@@ -375,6 +411,10 @@ $$`h(x,y,z)=0\qquad w^2=f(x,y,z)`
 
 where $`h(x,y,z)` is a homogeneous polynomial of degree $`2` (a *conic*) and $`f(x,y,z)` is a homogeneous polynomial of degree $`g+1`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
+
+Tau Ceti Review: [`MvPolynomial.IsHomogeneous`](https://taucetiproject.org/review/#/d/MvPolynomial.IsHomogeneous).
+
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[]
 :::
 
@@ -392,6 +432,10 @@ Depends on: {uses "ag.variety"}[]
 *Isolated point.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.isolated_point))
 
 A closed point $`x` on a curve $`C` is isolated if it is not contained in a family of effective degree $`d` divisors parametrized by $`\mathbb{P}^1` or a positive rank abelian variety.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.Place.IsP1Parametrized`, `TauCeti.Place.isP1Parametrized_iff`, `TauCeti.Place.isP1Parametrized_of_genus_eq_zero`, `TauCeti.Place.not_isP1Parametrized_of_genus_pos`, `TauCeti.Divisor.dim`.
+
+Tau Ceti Review: [`TauCeti.Divisor.dim`](https://taucetiproject.org/review/#/d/TauCeti.Divisor.dim).
 :::
 
 :::definition "ag.jacobian"
@@ -402,6 +446,8 @@ The *Jacobian* of a (smooth, projective, geometrically integral) curve $`X` of g
 If $`X` has a $`k`-rational point, then $`J(k)` is isomorphic to the group of degree zero divisors on $`X` modulo linear equivalence.  A choice of rational point on $`X` determines a morphism $`X \to J` called an Abel-Jacobi map; it is an embedding if and only if $`g \ge 1`, and an isomorphism if and only if $`g=1`.
 
 The Torelli theorem states that if $`X` and $`Y` are curves whose Jacobians are isomorphic as \*principally polarized\* abelian varieties, then $`X` and $`Y` are isomorphic.  It is possible, however, for non-isomorphic curves to have Jacobians that are isomorphic as unpolarized abelian varieties.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
@@ -418,6 +464,8 @@ The Kodaira dimension $`\kappa(X)` is defined to be $`-1` if $`P_d = 0` for all 
 $$`\kappa(X) \colonequals \sup_d \, \dim(\varphi_d(X))`
 
 otherwise.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps`, `AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff`, `AlgebraicGeometry.Scheme.pluricanonicalRationalMap`, `AlgebraicGeometry.Scheme.pluricanonicalImage`, `AlgebraicGeometry.Scheme.plurigenus`, `AlgebraicGeometry.Scheme.isInvertible_canonicalSheaf_of_smooth`.
 :::
 
 :::definition "ag.minimal_field"
@@ -429,6 +477,8 @@ Any field $`k_0\in S` that contains no other elements of $`S` is a *minimal fiel
 
 In general, an algebraic variety may have more than one minimal field of definition; this does not occur for elliptic curves but it does occur for curves  of {bpref "ag.curve.genus"}[genus] 2.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.fieldsOfDefinition`, `AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition`, `AlgebraicGeometry.Scheme.top_mem_fieldsOfDefinition`, `AlgebraicGeometry.Scheme.isUpperSet_fieldsOfDefinition`, `AlgebraicGeometry.Scheme.mem_fieldsOfDefinition_pullback`.
+
 Depends on: {uses "ag.base_change"}[] {uses "ag.curve.genus"}[] {uses "ag.variety"}[] {uses "ring.field"}[]
 :::
 
@@ -438,6 +488,10 @@ Depends on: {uses "ag.base_change"}[] {uses "ag.curve.genus"}[] {uses "ag.variet
 Let $`N \ge 1`. The \*modular curve\* $`X_0(N)` is an {bpref "ag.curve"}[algebraic curve] defined over $`\Q` (or even $`\Z[1/N]`) whose points over any algebraically closed field of characteristic not dividing $`N` correspond to isomorphism classes of pairs $`(E,\phi)`, where $`E` is an {bpref "ec"}[elliptic curve] and $`\phi` is an {bpref "ec.isogeny"}[isogeny] with domain $`E` and kernel a cyclic group of order $`N`, with the exception of particular points called \*cusps\* which correspond to degenerate such pairs.
 
 The complex manifold $`X_0(N)(\C)` is biholomorphic to the quotient $`\Gamma_0(N) \backslash \mathcal{H}^*` of the {bpref "mf.upper_half_plane"}[completed upper half plane].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti · Mathlib): `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`, `Subgroup.CompactifiedQuotient`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `WeierstrassCurve.GammaZeroModuli`, `TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero`, `CongruenceSubgroup.Gamma0`.
+
+Tau Ceti Review: [`Subgroup.CompactifiedQuotient`](https://taucetiproject.org/review/#/d/Subgroup.CompactifiedQuotient), [`TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero), [`CongruenceSubgroup.Gamma0`](https://taucetiproject.org/review/#/d/CongruenceSubgroup.Gamma0).
 
 Depends on: {uses "ag.curve"}[] {uses "ec"}[] {uses "ec.isogeny"}[] {uses "mf.upper_half_plane"}[]
 :::
@@ -455,6 +509,8 @@ The subgroup $`\{\pm 1\}` acts trivially, because $`(E,-P)` is isomorphic to $`(
 The quotient of $`X_1(N)` by $`(\Z/N\Z)^* / \{\pm1\}` is the
 {bpref "ag.modcurve.x0"}[modular curve $`X_0(N)`].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZeroQuotientEquiv`, `WeierstrassCurve.GammaOneModuli`, `WeierstrassCurve.GammaOneModuli.neg_one_smul`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_eq_iff`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_surjective`, `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`.
+
 Depends on: {uses "ag.curve"}[] {uses "ag.modcurve.x0"}[] {uses "ec"}[] {uses "mf.upper_half_plane"}[]
 :::
 
@@ -462,6 +518,8 @@ Depends on: {uses "ag.curve"}[] {uses "ag.modcurve.x0"}[] {uses "ec"}[] {uses "m
 *Modular curve $X\_\{\text\{ns.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.modcurve.xnsp))
 
 Let $`N \ge 1`. The curve $`X_{\text{ns}}^{+}(N)` is the {bpref "modcurve"}[modular curve] $`X(\Gamma_{\text{ns}}^{+}(N))` where $`\Gamma_{\text{ns}}^{+}(N)` is the normalizer of the {bpref "gl2.nonsplit_cartan"}[non-split Cartan subgroup] $`\Gamma_{\text{ns}}(N)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.IsAdelicNonsplitCartanNormalizer`, `Matrix.GeneralLinearGroup.IsNonsplitCartanNormalizerMod`, `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroupMod`, `Matrix.GeneralLinearGroup.isNonsplitCartanNormalizerMod_labelNn`, `Matrix.GeneralLinearGroup.IsNonsplitExtendedCartanSubgroupMod.exists_le`.
 
 Depends on: {uses "gl2.nonsplit_cartan"}[] {uses "modcurve"}[]
 :::
@@ -478,6 +536,10 @@ $$`A(K)\simeq \Z^r \oplus T,`
 where $`r` is a nonnegative integer called the *Mordell-Weil rank* of $`A`, and $`T` is a finite abelian group called the *torsion subgroup*.
 
 The torsion subgroup $`T` is the product of at most $`2g` cyclic groups, where $`g` is the {bpref "ag.dimension"}[dimension] of $`A`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`.
+
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[]
 :::
@@ -580,6 +642,8 @@ If $`A(K)` has rank $`1`, then $`\operatorname{Reg}(A/K)` equals the {bpref "ag.
 
 This is a generalisation of the {bpref "ec.regulator"}[regulator of an elliptic curve].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.canonical_height"}[] {uses "ag.mordell_weil"}[] {uses "ec.regulator"}[] {uses "nf"}[]
 :::
 
@@ -587,6 +651,10 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.canonical_height"}[] {uses "
 *Riemann surface.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.riemann_surface))
 
 A *Riemann surface* is a connected complex manifold of dimension one.  Compact Riemann surfaces can be identified with smooth projective curves over $`\C`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `IsManifold`, `ChartedSpace`, `ConnectedSpace`, `T2Space`.
+
+Tau Ceti Review: [`IsManifold`](https://taucetiproject.org/review/#/d/IsManifold), [`ChartedSpace`](https://taucetiproject.org/review/#/d/ChartedSpace), [`ConnectedSpace`](https://taucetiproject.org/review/#/d/ConnectedSpace), [`T2Space`](https://taucetiproject.org/review/#/d/T2Space).
 :::
 
 :::definition "ag.sato_tate_group"
@@ -597,6 +665,8 @@ The Sato-Tate group of a motive over a number field is a compact (but often disc
 For an elliptic curve $`E` over a number field $`K`, the Sato-Tate group equals $`\mathrm{SU}(2)` if $`E` does not have complex multiplication. Otherwise, one gets $`\mathrm{SO}(2)` if $`E` has CM defined over $`K`, and the normalizer of $`\mathrm{SO}(2)` in $`\mathrm{SU}(2)` if $`E` has CM not defined over $`K`.
 
 For an abelian surface $`A` over a number field $`K`, there are 52 possible Sato-Tate groups as classified by Fité-Kedlaya-Rotger-Sutherland \[[arXiv:1110.6638](https://arxiv.org/abs/1110.6638), [10.1112/S0010437X12000279](https://doi.org/10.1112/S0010437X12000279), [MR:2982436](https://www.ams.org/mathscinet-getitem?mr=2982436)\]; of these, 34 can occur for $`K = \mathbb{Q}`. The typical case $`\mathrm{USp}(4)` occurs when $`\mathrm{End}(A_{\overline{K}}) = \mathbb{Z}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.satoTateGroup`, `WeierstrassCurve.satoTateSU2`, `WeierstrassCurve.satoTateU1`, `WeierstrassCurve.satoTateNU1`, `SatoTateGroup`.
 :::
 
 :::definition "ag.selmer_group"
@@ -612,6 +682,8 @@ One may also define the Selmer group for any {bpref "av.isogeny"}[isogeny] from 
 
 Any Selmer group is finite and effectively computable. In fact, all known techniques for computing the {bpref "ag.mordell_weil"}[Mordell-Weil group] of $`A` involve computing a Selmer group.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerCondition`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.isogeny"}[] {uses "group.galois.absolute"}[] {uses "nf"}[] {uses "nf.absolute_value"}[] {uses "nf.place"}[]
 :::
 
@@ -623,6 +695,8 @@ There are a number of different ways to define a Shimura variety.
 One definition starts with connected complex manifolds such that for every point on the manifold there is an involution fixing only that point.  If this manifold is isomorphic to a bounded open subset of $`\C^n` for some $`n`, it is called a Hermitian symmetric domain (or space).
 
 Then, *(connected) Shimura varieties* are quotients of Hermitian symmetric domains by torsion-free subgroups of the group of automorphisms of the domain.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsHermitianSymmetricDomain`, `biholomorphismGroup`, `Subgroup.IsDefinedOverRat`, `IsArithmeticSubgroup`, `IsConnectedShimuraVarietyGroup`, `ConnectedShimuraVariety`, `isHermitianSymmetricDomain_polydisc`, `isConnectedShimuraVarietyGroup_bot_ball_zero`.
 :::
 
 :::definition "ag.simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one")
@@ -665,6 +739,8 @@ It classifies {bpref "g2c.locally_solvable"}[locally solvable] {bpref "ag.torsor
 
 It is a {bpref "group.torsion"}[torsion abelian group] that is conjectured to be finite.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.tateShafarevichGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_tateShafarevichGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.pointRes`.
+
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.torsor"}[] {uses "g2c.locally_solvable"}[] {uses "group.galois.absolute"}[] {uses "group.torsion"}[] {uses "nf"}[] {uses "nf.absolute_value"}[] {uses "nf.place"}[]
 :::
 
@@ -680,6 +756,8 @@ For a principal homogeneous space $`X`, the following are equivalent:
 1. $`X` has a rational point;
 2. there is an $`A`-equivariant isomorphism $`X \to A`;
 3. the class of $`X` in $`H^1(k,A)` is $`0`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsPrincipalHomogeneousSpace`, `TauCeti.AlgebraicGeometry.AbelianVariety.orbitMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.sepClosureOver`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.variety"}[] {uses "group.galois.absolute"}[]
 :::

@@ -159,6 +159,8 @@ for all primes $`p<10^{12}` except two cases:
 - for $`p=40487`, the Conrey generator is $`10` instead of $`5`.
 
 - for $`p=6692367337`, the Conrey generator is $`7` instead of $`5`.
+
+*Partially formalised*: the Work tracker says what is missing.
 :::
 
 :::definition "character.dirichlet.degree" (lean := "MulChar.degree, MulChar.degree_eq_totient, Nat.totient, ZMod.card_units_eq_totient")

@@ -81,6 +81,8 @@ associated coarse space $`X_H`.
 When $`O` is maximal, we write $`X(D;1) \colonequals X(O;1)^{\text{big}}`. When $`O` is
 an Eichler order of level $`N`, we write $`X_0(D;N) \colonequals X(O;1)^{\text{big}}`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.FullLevelPoints`, `Subalgebra.ShimuraCurveOrbits`, `Subalgebra.shimuraCurveOrbitsEquivDoubleCoset`.
+
 Depends on: {uses "ag.curve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.enhanced_group"}[] {uses "shimcurve.level"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
@@ -122,6 +124,8 @@ We list two types of information about the *isogeny decomposition* of $`J_H`:
 - the multiset of newforms corresponding to the modular abelian varieties in the isogeny decomposition, listed by {bpref "cmf.label"}[label]: $`\texttt{11.2.a.a}^3\cdot \texttt{13.2.e.a}^2` denotes five simple isogeny factors, three isogenous to the modular abelian variety corresponding to the newform labelled $`\texttt{11.2.a.a}` and two isogenous to the modular abelian variety corresponding to the newform labelled $`\texttt{13.2.e.a}`.
 
 When $`X_H` has {bpref "modcurve.genus"}[genus] zero, $`J_H` is the trivial abelian variety of dimension zero, and no isogeny decomposition information is listed.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "av.decomposition"}[] {uses "av.isogeny"}[] {uses "av.simple"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.label"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "modcurve.genus"}[] {uses "shimcurve"}[]
 :::
@@ -172,6 +176,8 @@ Depends on: {uses "shimcurve.disco"}[] {uses "shimcurve.order"}[] {uses "shimcur
 
 An *elliptic point* of a {bpref "shimcurve"}[Shimura curve] $`X_H` is a point with a nontrivial stabilizer group (that can be of order $`2, 3, 4`, or $`6`).
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.shimuraCurveOrbitsEllipticPoints`, `Subalgebra.shimuraDoubleCosetStabilizer`, `Subalgebra.natCard_shimuraDoubleCosetStabilizer_mem`, `Subalgebra.shimuraCurvePointsEquivOrbits`, `Subalgebra.shimuraCurvePointsEquivOrbits_mem_iff`, `Subalgebra.tensorZHatEquivFiniteAdelicAlgebra`.
+
 Depends on: {uses "shimcurve"}[]
 :::
 
@@ -202,6 +208,8 @@ Depends on: {uses "gl2.profinite"}[] {uses "shimcurve.polarized_order"}[]
 
 By the *genus* of a {bpref "shimcurve"}[Shimura curve] $`X_H`, we mean the genus of any of its {bpref "ag.geom_component"}[geometric components].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "ag.geom_component"}[] {uses "shimcurve"}[]
 :::
 
@@ -219,6 +227,8 @@ Depends on: {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "shimcurve"}
 *$`K`-gonality of a Shimura curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.gonality))
 
 The *$`K`-gonality* $`\gamma` of a {bpref "shimcurve"}[Shimura curve] $`X_H` is the {bpref "ag.gonality"}[gonality] of any of its {bpref "ag.geom_component"}[geometric components] over $`K`.  (The geometric gonality of that component might be smaller than the $`K`-gonality.)
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "ag.geom_component"}[] {uses "ag.gonality"}[] {uses "shimcurve"}[]
 :::
@@ -253,6 +263,8 @@ all of which can be derived group-theoretically as properties of $`H`.  Geometri
 
 - {bpref "shimcurve.gonality"}[gonality]
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.enhancedGroupLevel`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.genus"}[] {uses "shimcurve.gonality"}[] {uses "shimcurve.index"}[] {uses "shimcurve.level"}[] {uses "shimcurve.order"}[]
 :::
 
@@ -286,6 +298,8 @@ compact subgroup of the {bpref "shimcurve.enhanced_group"}[enhanced semidirect p
 
 - $`n` is a positive integer that distinguishes nonconjugate subgroups of the same level, index, genus, and Gassmann class.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.ShimuraCurveLabel`, `PolarizedQuaternionOrder.shimuraCurveLabel`, `Subalgebra.enhancedGroupLevel_conj`, `Subalgebra.enhancedGroupLevel`, `PolarizedQuaternionOrder.polarizationDegree`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.disco"}[] {uses "shimcurve.enhanced_group"}[] {uses "shimcurve.genus"}[] {uses "shimcurve.index"}[] {uses "shimcurve.level"}[] {uses "shimcurve.nrdmu"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
@@ -314,6 +328,8 @@ A {bpref "shimcurve"}[Shimura curve] $`X_H/\Q` has a *local obstruction* (to rat
 
 When $`X` has {bpref "shimcurve.genus"}[genus] $`0` the absence of local obstructions guarantees the existence of rational points, but this is not true in general.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasLocalObstruction`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.genus"}[]
 :::
 
@@ -340,6 +356,8 @@ not properly contained in another order of $`B`.
 Unlike {bpref "nf.order"}[orders in number fields], there
 is never a unique maximal order in a rational quaternion
 algebra; however, the number of $`B^\times`-conjugacy classes is finite (and in many cases, there is exactly one $`B^\times`-conjugacy class).
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.IsQuaternionOrder`, `Subalgebra.IsMaximalQuaternionOrder`, `Subalgebra.exists_isMaximalQuaternionOrder_le`, `QuaternionAlgebra.not_existsUnique_isMaximalQuaternionOrder`, `QuaternionAlgebra.exists_isMaximalQuaternionOrder_ne`, `Subalgebra.IsMaximalQuaternionOrder.map`, `Subalgebra.isMaximalQuaternionOrder_iff_exists_eq_map_conj`, `Subalgebra.exists_eq_map_conj_of_isMaximalQuaternionOrder`.
 
 Depends on: {uses "nf.order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
@@ -402,6 +420,10 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "ag.morde
 
 {bpref "shimcurve.genus"}[Genus] zero curves with a rational point are isomorphic to $`\mathbb{P}^1` and therefore have infinitely many rational points. Genus one curves with a rational point whose {bpref "ag.jacobian"}[Jacobian] has positive Mordell-Weil rank are isomorphic to an {bpref "ec"}[elliptic curve] with infinitely many rational points. In all other cases, the set of rational points is finite.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`.
+
+Tau Ceti Review: [`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`](https://taucetiproject.org/review/#/d/TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one).
+
 Depends on: {uses "ag.jacobian"}[] {uses "ec"}[] {uses "shimcurve.genus"}[]
 :::
 
@@ -409,6 +431,8 @@ Depends on: {uses "ag.jacobian"}[] {uses "ec"}[] {uses "shimcurve.genus"}[]
 *Simple Shimura curves.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.simple))
 
 A {bpref "shimcurve"}[Shimura curve] $`X_H` is *simple* if its {bpref "ag.jacobian"}[Jacobian] is a {bpref "av.simple"}[simple] {bpref "ag.abelian_variety"}[abelian variety].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.simple"}[] {uses "shimcurve"}[]
 :::
@@ -420,6 +444,8 @@ Let $`(O,\mu)` be a maximal {bpref "shimcurve.polarized_order"}[polarized quater
 {bpref "shimcurve.quaternion_algebra"}[quaternion algebra]
 over $`\Q` of {bpref "shimcurve.discb"}[discriminant] $`D`. $`X(D;1)` is the {bpref "shimcurve"}[Shimura curve] corresponding to $`H=\{1\}\leq` {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`] $`\ltimes \widehat{O}^\times`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.IsStandardShimuraCurve`, `PolarizedQuaternionOrder.StandardShimuraCurve.reducedSubgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup_full`, `Subalgebra.IsMaximalQuaternionOrder`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
@@ -429,6 +455,8 @@ Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcur
 Let $`(O,\mu)` be a maximal  {bpref "shimcurve.polarized_order"}[polarized quaternion order] in an indefinite division
 {bpref "shimcurve.quaternion_algebra"}[quaternion algebra]
 over $`\Q` of {bpref "shimcurve.discb"}[discriminant] $`D`. $`X^*(D;1)` is the {bpref "shimcurve"}[Shimura curve] corresponding to $`H=`{bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`]$`\leq` {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`]$`\ltimes \widehat{O}^\times`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.IsStandardShimuraCurve`, `PolarizedQuaternionOrder.StandardShimuraCurve.reducedSubgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup_star_one`, `Subalgebra.autPmMu`.
 
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
@@ -440,6 +468,8 @@ Let $`(O,\mu)` be a {bpref "shimcurve.polarized_order"}[polarized quaternion ord
 {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] that is {bpref "shimcurve.eichler"}[Eichler] of level $`M`
 over $`\Q` of {bpref "shimcurve.discb"}[discriminant] $`D`. $`X(D,M;1)` is the {bpref "shimcurve"}[Shimura curve] corresponding to $`H=\{1\}\leq` {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`] $`\ltimes \widehat{O}^\times`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.IsStandardShimuraCurve`, `PolarizedQuaternionOrder.StandardShimuraCurve.reducedSubgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup_eichler`, `Subalgebra.IsEichlerOrderOfLevel`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.eichler"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
@@ -450,6 +480,8 @@ Let $`(O,\mu)` be a maximal  {bpref "shimcurve.polarized_order"}[polarized quate
 {bpref "shimcurve.quaternion_algebra"}[quaternion algebra]
 over $`\Q` of {bpref "shimcurve.discb"}[discriminant] $`D` and $`N` be a positive integer. $`X(D;N)` is the {bpref "shimcurve"}[Shimura curve] corresponding to the subgroup $`H\leq` {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`]$`\ltimes \widehat{O}^\times` arising from the inverse image of $`(O/NO)^{\times}`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.IsStandardShimuraCurve`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup_full`, `Subalgebra.enhancedGroupKernel`, `Subalgebra.comap_enhancedGroupReduction_range_inl`.
+
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
@@ -459,6 +491,8 @@ Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcur
 Let $`(O,\mu)` be a maximal  {bpref "shimcurve.polarized_order"}[polarized quaternion order] in an indefinite division
 {bpref "shimcurve.quaternion_algebra"}[quaternion algebra]
 over $`\Q` of {bpref "shimcurve.discb"}[discriminant] $`D`. $`X^*(D;N)` is the {bpref "shimcurve"}[Shimura curve] corresponding to $`H\leq` {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`]$`\ltimes \widehat{O}^\times` arising from the inverse image of {bpref "shimcurve.aut_pm_mu_o"}[$`\Aut_{\pm\mu}(O)`]$`\ltimes(O/NO)^{\times}`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `PolarizedQuaternionOrder.IsStandardShimuraCurve`, `PolarizedQuaternionOrder.StandardShimuraCurve.reducedSubgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.subgroup`, `PolarizedQuaternionOrder.StandardShimuraCurve.mem_subgroup_star_iff`, `Subalgebra.autPmMu`.
 
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.aut_pm_mu_o"}[] {uses "shimcurve.discb"}[] {uses "shimcurve.polarized_order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::

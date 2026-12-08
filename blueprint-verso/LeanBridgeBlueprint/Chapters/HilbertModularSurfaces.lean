@@ -27,6 +27,10 @@ Tau Ceti Review: [`AlgebraicGeometry.Scheme.Modules.eulerCharBelow`](https://tau
 
 The adelic Hilbert modular surface may be geometrically reducible, and its components are in bijection with the {bpref "nf.narrow_class_group"}[narrow class group] of the base field $`F`. The component corresponding to a given narrow ideal class $`[\mathfrak{b}]` parametrizes abelian surfaces with endomorphism algebra isomorphic to $`F` whose {bpref "av.polarization"}[polarization module] is isomorphic to $`\mathbb{Z}_F \oplus \mathfrak{b}`. In particular, the surfaces parametrized are {bpref "av.princ_polarizable"}[principally polarized] if and only if the component ideal is the inverse different of the base field $`F`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `HilbertModularGroup.exists_glPlus_eq_map_conj_of_mk_eq`, `HilbertModularGroup.glPlus_spanSingleton_mul`, `HilbertModularGroup.SurfaceType.exists_congruenceSubgroup_eq_map_conj_of_mk_eq`, `HilbertModularGroup.isOrientedIsomorphic_inv_mul_iff`, `NumberField.NarrowClassGroup`.
+
+Tau Ceti Review: [`NumberField.NarrowClassGroup`](https://taucetiproject.org/review/#/d/NumberField.NarrowClassGroup).
+
 Depends on: {uses "av.polarization"}[] {uses "av.princ_polarizable"}[] {uses "nf.narrow_class_group"}[]
 :::
 
@@ -68,6 +72,10 @@ The *(topological) Euler number* of a smooth projective variety $`X` over a fiel
 $$`\chi = \sum_{i=0}^{2\dim X} (-1)^i \cdot H^i(X(\mathbb{C}), \mathbb{Z})`
 
 where the cohomology is singular cohomology on the topological space $`X(\mathbb{C})`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.topologicalEulerNumber`, `AlgebraicGeometry.Scheme.bettiNumber`, `AlgebraicGeometry.Scheme.ComplexPoint`, `AlgebraicGeometry.Scheme.ComplexPoint.continuous_eval`, `TopCat.singularCohomology`.
+
+Tau Ceti Review: [`TopCat.singularCohomology`](https://taucetiproject.org/review/#/d/TopCat.singularCohomology).
 :::
 
 :::definition "hmsurface.hmsurface"
@@ -86,12 +94,20 @@ Depends on: {uses "hmsurface.congruence_subgroup"}[] {uses "mf.upper_half_plane"
 *Hodge numbers.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/hmsurface.hodge_numbers))
 
 The *Hodge numbers* $`h^{p,q}` of a smooth projective variety $`X` over $`\mathbb{C}` are the dimensions of the complex vector spaces $`H^{p,q}(X) := H^q(X,\Omega^p)` appearing in the Hodge decomposition of the cohomology group $`H^n(X,\mathbb{C}) \cong \bigoplus_{p+q=n} H^{p,q}(X)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `AlgebraicGeometry.Scheme.relativeDifferentials`, `SheafOfModules.exteriorPower`, `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`.
+
+Tau Ceti Review: [`AlgebraicGeometry.Scheme.relativeDifferentials`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.relativeDifferentials), [`SheafOfModules.exteriorPower`](https://taucetiproject.org/review/#/d/SheafOfModules.exteriorPower), [`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology).
 :::
 
 :::definition "hmsurface.k2"
 *Self-intersection of canonical divisor.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/hmsurface.k2))
 
 The self-intersection of the canonical divisor $`K` of the Hilbert modular surface. Note that this is also the first Chern number $`c_1^2`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.canonicalSelfIntersection`, `AlgebraicGeometry.Scheme.surfaceIntersectionNumber`, `AlgebraicGeometry.Scheme.surfaceIntersectionNumber_comm`, `AlgebraicGeometry.Scheme.canonicalSheaf`, `AlgebraicGeometry.Scheme.Modules.eulerCharBelow`.
+
+Tau Ceti Review: [`AlgebraicGeometry.Scheme.Modules.eulerCharBelow`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.Modules.eulerCharBelow).
 :::
 
 :::definition "hmsurface.kodaira_dimension" (lean := "AlgebraicGeometry.Scheme.kodairaDimension, AlgebraicGeometry.Scheme.PlurigenusIsBigO, AlgebraicGeometry.Scheme.plurigenus, AlgebraicGeometry.Scheme.canonicalSheaf, AlgebraicGeometry.Scheme.kodairaDimension_eq_of_tendsto")
@@ -125,6 +141,8 @@ The label of a {bpref "hmsurface.hmsurface"}[Hilbert modular surface] is of the 
 
 The value for 't' can be either 'sl-0' or 'gl-0' to indicate the {bpref "hmsurface.congruence_subgroup"}[congruence subgroup].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HilbertModularGroup.SurfaceLabel`, `HilbertModularGroup.surfaceLabel`, `HilbertModularGroup.SurfaceType`, `HilbertModularGroup.SurfaceType.congruenceSubgroup`, `HilbertModularGroup.SurfaceType.isCongruenceSubgroup_congruenceSubgroup`.
+
 Depends on: {uses "hmsurface.component_ideal"}[] {uses "hmsurface.congruence_subgroup"}[] {uses "hmsurface.hmsurface"}[] {uses "hmsurface.level"}[] {uses "nf.ideal_labels"}[] {uses "nf.label"}[]
 :::
 
@@ -154,6 +172,10 @@ Let $`(A, \iota)` be an abelian variety with RM by $`\iota : \Z_F \to \End(A_{\o
 $$`\mathcal{PM}(A) = \{ \lambda \in \Hom_{\Z_F}(A, A^{\vee}) : \lambda = \lambda^{\vee}   \} \subseteq NS(A).`
 
 The *polarization cone* is the cone of polarizations $`\mathcal{PM}^+(A) \subseteq \mathcal{PM}(A)`, which equips the polarization module with a notion of positivity as a $`\Z_F`-module. We say that a polarization module is \*isomorphic\* to a fractional ideal $`J` of $`\Z_F` if there is an orientation preserving $`\Z_F`-module isomorphism $`\phi : \mathcal{PM}(A) \to J`, i.e. such that $`\phi(\mathcal{PM}^+(A)) = J^+`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `FractionalIdeal.IsOrientedIsomorphic`, `FractionalIdeal.totallyPositivePart`, `FractionalIdeal.isOrientedIsomorphic_iff_mk_eq_one`, `NumberField.IsTotallyPositive`.
+
+Tau Ceti Review: [`NumberField.IsTotallyPositive`](https://taucetiproject.org/review/#/d/NumberField.IsTotallyPositive).
 :::
 
 :::definition "hmsurface.standard_hmsurfaces"
@@ -165,17 +187,23 @@ Presently, two special cases are prioritized in this database, namely,
 {bpref "hmsurface.x0"}[$`\Gamma_0(\mathfrak{N})_{\mathfrak{b}}`] and
 {bpref "hmsurface.x01"}[$`\Gamma_0^1(\mathfrak{N})_{\mathfrak{b}}`].
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HilbertModularGroup.SurfaceType.congruenceSubgroup`.
+
 Depends on: {uses "hmsurface.congruence_subgroup"}[] {uses "hmsurface.hmsurface"}[] {uses "hmsurface.x0"}[] {uses "hmsurface.x01"}[]
 :::
 
 :::definition "hmsurface.x0"
 $`X_0(\mathfrak{N})_{\mathfrak{b}}` is the {bpref "hmsurface.hmsurface"}[Hilbert modular surface] $`X(\Gamma)` for $`\Gamma = \Gamma_0(\mathfrak{N})_{\mathfrak{b}} \le \GL^+(\Z_F \oplus \frak{b})` the inverse image of $`\begin{pmatrix} \ast & \ast \\ 0 & \ast \end{pmatrix} \subset \GL((\Z_F/\frak{N}) \oplus (\frak{b} / \frak{N} \frak{b}))`. As a moduli space it parameterizes triples $`(A, \iota, \phi)`, where $`A` is an abelian surface over $`\Q` whose {bpref "hmsurface.polarization_module"}[polarization module] is isomorphic to $`(\frak{d}_F \frak{b})^{-1}` where $`\frak{d}_F` is the different of $`F`, $`\iota : \Z_F \to \End(A_{\overline{\Q}})` is an embedding and $`\phi : A \to A'` is a rational isogeny with kernel isomorphic to $`\Z_F / \frak{N}`, compatible with $`\iota`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HilbertModularGroup.mem_gammaZero_iff`, `HilbertModularGroup.SurfaceType.mem_congruenceSubgroup_iff`, `HilbertModularGroup.gammaZero`, `HilbertModularGroup.glPlus`, `HilbertModularGroup.SurfaceType.congruenceSubgroup`.
+
 Depends on: {uses "hmsurface.hmsurface"}[] {uses "hmsurface.polarization_module"}[]
 :::
 
 :::definition "hmsurface.x01"
 $`X_0^1(\mathfrak{N})_{\mathfrak{b}}` is the {bpref "hmsurface.hmsurface"}[Hilbert modular surface] $`X(\Gamma)` for $`\Gamma = \Gamma_0^1(\mathfrak{N})_{\mathfrak{b}} \le \SL(\Z_F \oplus \frak{b})` the inverse image of $`\begin{pmatrix} \ast & \ast \\ 0 & \ast \end{pmatrix} \subset \SL((\Z_F/\frak{N}) \oplus (\frak{b} / \frak{N} \frak{b}))`. As a moduli space it parameterizes quadruples $`(A, \iota, , \lambda, \phi)`, where $`A` is an abelian surface over $`\Q`, $`\lambda` is a {bpref "av.polarization"}[polarization] whose {bpref "hmsurface.polarization_module"}[polarization module] is isomorphic to $`(\frak{d}_F \frak{b})^{-1}` where $`\frak{d}_F` is the different of $`F`, $`\iota : \Z_F \to \End(A_{\overline{\Q}})` is an embedding and $`\phi : A \to A'` is a rational isogeny with kernel isomorphic to $`\Z_F / \frak{N}`, compatible with $`\iota` and $`\lambda`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HilbertModularGroup.mem_gammaZero_iff`, `HilbertModularGroup.SurfaceType.mem_congruenceSubgroup_iff`, `HilbertModularGroup.gammaZero`, `HilbertModularGroup.sl`, `HilbertModularGroup.SurfaceType.congruenceSubgroup`.
 
 Depends on: {uses "av.polarization"}[] {uses "hmsurface.hmsurface"}[] {uses "hmsurface.polarization_module"}[]
 :::

@@ -84,6 +84,8 @@ The *Artin field* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[ne
 
 This number field is typically identified as the Galois closure of a {bpref "nf.sibling"}[sibling subfield] with minimal degree and absolute discriminant.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.artinField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`.
+
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "nf.sibling"}[]
 :::
 
@@ -93,6 +95,8 @@ Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "c
 The *Artin image* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[newform] is the image of its associated {bpref "cmf.galois_representation"}[Galois representation] $`\rho\colon \Gal(\overline{\Q}/\Q)\to \GL_2(\C)`.
 
 The Artin image is a finite subgroup of $`\GL_2(\C)` whose cardinality is equal to the degree of the {bpref "cmf.artin_field"}[Artin field].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.artinImage`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`.
 
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -111,6 +115,10 @@ The linear operator $`w_Q` does not depend on the choice of $`x,y,z,t` and is ca
 The matrix $`W_Q` induces an automorphism of the {bpref "ag.modcurve.x0"}[modular curve $`X_0(N)`] that is also denoted $`w_Q`.
 
 In the case $`Q=N`, the Atkin-Lehner involution $`w_N` is also called the {bpref "cmf.fricke"}[Fricke involution].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IsAtkinLehnerMatrix`, `TauCeti.isAtkinLehnerMatrix_atkinLehnerMatrix`, `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`, `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_normalizedAtkinLehnerOperatorCusp_self`, `TauCeti.Nat.IsExactDivisor.exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew`, `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0`, `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_apply_atkinLehnerX0`, `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_eq`.
+
+Tau Ceti Review: [`TauCeti.IsAtkinLehnerMatrix`](https://taucetiproject.org/review/#/d/TauCeti.IsAtkinLehnerMatrix), [`TauCeti.isAtkinLehnerMatrix_atkinLehnerMatrix`](https://taucetiproject.org/review/#/d/TauCeti.isAtkinLehnerMatrix_atkinLehnerMatrix), [`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`](https://taucetiproject.org/review/#/d/TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp), [`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_normalizedAtkinLehnerOperatorCusp_self`](https://taucetiproject.org/review/#/d/TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp_normalizedAtkinLehnerOperatorCusp_self), [`TauCeti.Nat.IsExactDivisor.exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew`](https://taucetiproject.org/review/#/d/TauCeti.Nat.IsExactDivisor.exists_normalizedAtkinLehnerOperatorCusp_eq_smul_of_mem_cuspFormsNew).
 
 Depends on: {uses "cmf.cusp_form"}[] {uses "cmf.hecke_operator"}[] {uses "cmf.weight"}[]
 :::
@@ -339,6 +347,8 @@ $$`c_m := \#\bigl\{X_f(\{T_{p_i}:i < m\}): \mathrm{newforms}\ f\in S_k^\mathrm{n
 
 is strictly increasing.  The length of the sequence $`p_1,\ldots p_n` is always less then the number of newforms in $`S_k^\mathrm{new}(N,\chi)` and we obtain the empty sequence when $`S_k^\mathrm{new}(N,\chi)` contains just one newform.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.DistinguishesNewforms`, `HeckeRing.GL2.Newform.distinguishingPrimes`, `HeckeRing.GL2.Newform.mem_distinguishingPrimes_iff`, `HeckeRing.GL2.Newform.distinguishesNewforms_distinguishingPrimes_iff`, `HeckeRing.GL2.Newform.eq_of_galoisOrbit_eq_singleton_of_forall_heckeCharpoly_eq`, `HeckeRing.GL2.Newform.distinguishesNewforms_of_forall_galoisOrbit_eq_singleton`.
+
 Depends on: {uses "cmf.galois_orbit"}[] {uses "cmf.hecke_operator"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[]
 :::
 
@@ -389,6 +399,8 @@ the *Eisenstein subspace* $`E_k(\Gamma)` is the orthogonal complement in {bpref 
 An *Eisenstein form* of {bpref "cmf.weight"}[weight] $`k` on $`\Gamma` is a {bpref "cmf"}[modular form] $`f\in E_k(\Gamma)`. For each {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of modulus $`N` the Eisenstein forms in {bpref "cmf"}[$`M_k(N,\chi)`] form a subspace $`E_k(N,\chi)`; these are the Eisenstein forms of weight $`k`, level $`N`, and character $`\chi`.
 
 The space $`E_k(N, \chi)` is spanned by the {bpref "cmf.eisenstein_series"}[$`E_k^{\chi_1, \chi_2}(d \\tau)`] where $`\chi_1 \chi_2 = \chi` and $`d N_1 N_2 \mid N`, unless $`k = 2` and $`\chi = 1`, in which case $`E_2^{1,1}(d \tau)` is not holomorphic, and is replaced by $`E_2^{1,1}(\tau) - d E_2^{1,1}(d \tau)`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.eisensteinFormSubmodule`, `ModularForm.eisensteinFormCharSpace`, `ModularForm.isCompl_eisensteinFormSubmodule_cuspFormSubmodule`, `ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "cmf"}[] {uses "cmf.cusp_form"}[] {uses "cmf.eisenstein_series"}[] {uses "cmf.petersson_scalar_product"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[]
 :::
@@ -577,6 +589,10 @@ The *Fricke involution* is the {bpref "cmf.atkin-lehner"}[Atkin-Lehner involutio
 
 For a newform $`f \in S_k^{\textup{new}}(\Gamma_0(N))`, the sign of the {bpref "lfunction.functional_equation"}[functional equation] satisfied by the {bpref "lfunction"}[L-function] attached to $`f` is $`i^{-k}` times the eigenvalue of $`\omega_N` on $`f`.  So, for example when $`k=2`, the signs swap, and the {bpref "cmf.analytic_rank"}[analytic rank] of $`f` is even when $`w_N f = -f` and odd when $`w_N f = +f`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.normalizedFrickeOperatorCusp`, `TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`, `HeckeRing.GL2.Newform.frickeSign`, `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.sign_analyticLFunction`, `HeckeRing.GL2.Newform.rootNumber_eq_I_zpow_neg_mul_frickeSign`, `HeckeRing.GL2.Newform.even_analyticRank_iff_frickeSign_eq_neg_one`, `HeckeRing.GL2.Newform.odd_analyticRank_iff_frickeSign_eq_one`.
+
+Tau Ceti Review: [`TauCeti.normalizedFrickeOperatorCusp`](https://taucetiproject.org/review/#/d/TauCeti.normalizedFrickeOperatorCusp), [`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`](https://taucetiproject.org/review/#/d/TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp), [`HeckeRing.GL2.Newform.frickeSign`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform.frickeSign).
+
 Depends on: {uses "cmf.analytic_rank"}[] {uses "cmf.atkin-lehner"}[] {uses "lfunction"}[] {uses "lfunction.functional_equation"}[]
 :::
 
@@ -614,6 +630,8 @@ This representation corresponds to an {bpref "artin"}[Artin representation] of d
 Conversely, every {bpref "artin.parity"}[odd] irreducible two-dimensional Artin representation of conductor $`N` gives rise to a modular form of weight one and level $`N`.
 
 Composing the representation $`\rho` with the natural map $`\GL_2(\C)\to \PGL_2(\C)` yields the *projective Galois representation* $`\bar\rho\colon \Gal(\overline{\Q}/\Q)\to \PGL_2(\C)`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "artin"}[] {uses "artin.conductor"}[] {uses "artin.parity"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -768,6 +786,8 @@ In cases where it is not feasible to test this equality, it is still checked at 
 
 The set of inner twists listed for a newform in the LMFDB is always guaranteed to contain all possible inner twists, regardless of whether or not all the listed inner twists have been proved (false positives are, in principle, possible, but not false negatives).  In particular, if no inner twists are listed then the newform provably does not admit any inner twists.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasInnerTwist`, `ModularForm.sturmBound`, `ModularForm.eq_of_sturmBound`, `HeckeRing.GL2.Newform.exists_isTwistBy`.
+
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[] {uses "cmf.sturm_bound"}[]
 :::
 
@@ -874,6 +894,8 @@ A modular form is *minimal* if it is not a twist of a form of lower level.
 The *minimal twist* of a {bpref "cmf.newform"}[newform] $`f` is the {bpref "cmf.twist"}[twist] $`g` of $`f` whose {bpref "cmf.label"}[label] is lexicographically minimal among all twists of $`f` that are both {bpref "cmf.twist_minimal"}[twist minimal] and have {bpref "character.dirichlet.minimal"}[minimal] {bpref "cmf.character"}[character] $`\chi`.
 
 A key feature of the minimal twist $`g` (and more generally, of any twist minimal $`g` of {bpref "cmf.level"}[level] $`N` and minimal character $`\chi`) is that for any character $`\psi`, the level $`M` of the twist $`g\otimes\psi` can be computed as $`M={\rm lcm}(N,{\rm cond}(\psi){\rm cond}(\chi\psi))`.
+
+*Partially formalised*: the Work tracker says what is missing.
 
 Depends on: {uses "character.dirichlet.minimal"}[] {uses "cmf.character"}[] {uses "cmf.label"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.twist"}[] {uses "cmf.twist_minimal"}[]
 :::
@@ -1056,6 +1078,8 @@ The *projective field* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform
 
 This number field is typically identified as the Galois closure of a {bpref "nf.sibling"}[sibling subfield] with minimal degree and absolute discriminant.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_le_artinField`.
+
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "nf"}[] {uses "nf.sibling"}[]
 :::
 
@@ -1063,6 +1087,8 @@ Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "c
 *Projective image.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.projective_image))
 
 The *projective image* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[newform] is the image of its associated {bpref "cmf.galois_representation"}[projective Galois representation] $`\rho\colon \Gal(\overline{\Q}/\Q)\to \PGL_2(\C)`.  It is a finite subgroup of $`\PGL_2(\C)` that can be classified as one of four *types*: It is either isomorphic to a dihedral group $`D_n` for some integer $`n\ge 2` (where $`D_2:=C_2\times C_2` is the Klein group), or to one of $`A_4, S_4, A_5`, where $`A_n` and $`S_n` respectively denote the alternating and symmetric groups on $`n` letters.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`, `Matrix.ProjGenLinGroup.classification`.
 
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -1110,6 +1136,8 @@ A {bpref "cmf"}[modular form] is said to have *real multiplication* if it admits
 
 Only modular forms of weight one can have real multiplication.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasRM`, `HeckeRing.GL2.Newform.HasRMBy`, `Int.IsFundamentalDiscr.kroneckerChar`, `HeckeRing.GL2.Newform.HasRM.exists_hasSelfTwist`, `HeckeRing.GL2.Newform.IsGaloisConjugate.hasRMBy_iff`.
+
 Depends on: {uses "cmf"}[] {uses "cmf.self_twist"}[]
 :::
 
@@ -1150,6 +1178,8 @@ The Sato-Tate conjecture implies that as $`p\to\infty` the limiting distribution
 
 The Sato-Tate conjecture for classical modular forms has been proved \[[MR:2630056](https://www.ams.org/mathscinet-getitem?mr=2630056), [10.4007/annals.2010.171.779](https://doi.org/10.4007/annals.2010.171.779)\].
 
+*Partially formalised*: the Work tracker says what is missing.
+
 Depends on: {uses "cmf.cm_form"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
@@ -1169,6 +1199,8 @@ The character $`\chi` is then the Kronecker character of a quadratic field $`K` 
 If $`D` is negative, the modular form $`f` is said to have {bpref "cmf.cm_form"}[complex multiplication] (CM) by $`K`, and if $`D` is positive, $`f` is said to have {bpref "cmf.rm_form"}[real multiplication] (RM) by $`K`.  The latter can occur only when $`f` is a modular form of {bpref "cmf.weight"}[weight] $`1` whose {bpref "cmf.projective_image"}[projective image] is dihedral.
 
 It is possible for a modular form to have multiple non-trivial self twists; this occurs precisely when $`f` is a modular form of weight one whose projective image is isomorphic to $`D_2:=C_2\times C_2`; in this case $`f` admits three non-trivial self twists, two of which are CM and one of which is RM.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasSelfTwist`, `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes`, `Int.IsFundamentalDiscr.kroneckerChar`, `HeckeRing.GL2.Newform.HasCMBy`, `HeckeRing.GL2.Newform.HasRMBy`, `HeckeRing.GL2.Newform.HasSelfTwist.coeff_eq_zero_of_apply_eq_neg_one`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.order"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.projective_image"}[] {uses "cmf.weight"}[] {uses "nf.discriminant"}[]
 :::
@@ -1211,6 +1243,8 @@ where
 - $`g(z) = \sum_{n\geq1} a_n q^n` is the $`q`-expansion of $`g`.
 
 This map is Hecke linear. If $`k\geq5`, it takes cusp forms to cusp forms.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.shimuraCorrespondence`, `ModularForm.shimuraCorrespondenceCusp`, `ModularForm.isShimuraLift_shimuraLift`, `ModularForm.LSeries_shimuraLift`, `ModularForm.shimuraLift_eq_heckeTNat`, `ModularForm.exists_shimuraLift_thetaSeries_mul_discriminant_ne_zero`.
 
 Depends on: {uses "character.dirichlet"}[]
 :::
@@ -1268,6 +1302,8 @@ Stark's conjecture applied to the associated {bpref "cmf.galois_representation"}
 $$`e^{m \sum_{\alpha \in \Delta} \alpha(b)L'(0, f^\alpha)} = \varepsilon`
 
 In the case where the coefficients of $`\text{Tr}(bf)` are in $`\mathbb{Z}`, Chinburg further conjectured that there exists a Stark unit for $`m=1` \[[10.1016/0001-8708(83)90006-3](https://doi.org/10.1016/0001-8708%2883%2990006-3)\]. Notice that if we choose $`b = 1`, the preceding condition always holds. Here, we compute the Stark unit of the newform for $`b=1` and $`m=1`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.starkUnit`, `HeckeRing.GL2.Newform.IsStarkUnit`, `HeckeRing.GL2.Newform.starkValue`, `HeckeRing.GL2.Newform.galoisConjLFunction`, `HeckeRing.GL2.Newform.exists_galoisConjLFunction_eq_L`.
 
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -1369,6 +1405,8 @@ For a {bpref "cmf.newspace"}[newspace] $`S_k^{\rm new}(N,\chi)`, its trace form 
 
 The graphical plot displayed in the properties box on the home page of each newform or newspace is computed using the trace form.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.traceForm`, `HeckeRing.GL2.Newform.newspaceTraceForm`, `HeckeRing.GL2.Newform.qExpansion_coeff_one_traceForm`, `HeckeRing.GL2.Newform.qExpansion_coeff_traceForm_eq_trace`, `HeckeRing.GL2.Newform.exists_int_qExpansion_coeff_traceForm`.
+
 Depends on: {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[]
 :::
 
@@ -1400,6 +1438,8 @@ A twist minimal newform $`f` need not have {bpref "character.dirichlet.minimal"}
 In the LMFDB, the designated representative of each twist class is the twist minimal newform $`g` of minimal character whose {bpref "cmf.label"}[label] is lexicographically minimal among all such newforms.  This newform $`g` is called the *minimal twist* of the newforms in its twist equivalence class and is identified by a checkmark (\checkmark) in tables of twists.
 
 These conventions also apply to {bpref "cmf.galois_orbit"}[newform orbits].
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.IsTwistMinimal`, `HeckeRing.GL2.Newform.exists_isTwistMinimal`, `HeckeRing.GL2.Newform.IsTwistMinimal.eq_of_isTwistEquivalent`, `HeckeRing.GL2.Newform.twistClass`.
 
 Depends on: {uses "character.dirichlet.minimal"}[] {uses "cmf.character"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.label"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.twist"}[]
 :::
@@ -1487,6 +1527,10 @@ Not every invariant of every newform has been computed (this is computationally 
 
 - {bpref "cmf.stark_unit"}[Stark units] for $`b=1` are available for weight 1 newforms of dimension 1.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`.
+
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`HeckeRing.GL2.Newform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform).
+
 Depends on: {uses "artin"}[] {uses "cmf.analytic_conductor"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.artin_field"}[] {uses "cmf.artin_image"}[] {uses "cmf.character"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.coefficient_ring"}[] {uses "cmf.dimension"}[] {uses "cmf.embedding"}[] {uses "cmf.eta_quotient"}[] {uses "cmf.heckecharpolys"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.minimal_twist"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_image"}[] {uses "cmf.q-expansion"}[] {uses "cmf.sato_tate"}[] {uses "cmf.self_twist"}[] {uses "cmf.stark_unit"}[] {uses "cmf.sturm_bound"}[] {uses "cmf.trace_form"}[] {uses "cmf.twist"}[] {uses "cmf.weight"}[]
 :::
 
@@ -1537,6 +1581,10 @@ Not every invariant of every newform has been computed (this is computationally 
 
 - {bpref "cmf.stark_unit"}[Stark units] for $`b=1` are available for weight 1 newforms of dimension 1.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`.
+
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`HeckeRing.GL2.Newform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform).
+
 Depends on: {uses "artin"}[] {uses "cmf.analytic_conductor"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.artin_field"}[] {uses "cmf.artin_image"}[] {uses "cmf.character"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.coefficient_ring"}[] {uses "cmf.dimension"}[] {uses "cmf.eisenstein_newform"}[] {uses "cmf.embedding"}[] {uses "cmf.eta_quotient"}[] {uses "cmf.heckecharpolys"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.minimal_twist"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_image"}[] {uses "cmf.q-expansion"}[] {uses "cmf.sato_tate"}[] {uses "cmf.self_twist"}[] {uses "cmf.stark_unit"}[] {uses "cmf.sturm_bound"}[] {uses "cmf.trace_form"}[] {uses "cmf.twist"}[] {uses "cmf.weight"}[]
 :::
 
@@ -1563,6 +1611,8 @@ In addition to using mathematically rigorous algorithms whenever possible, we ha
 
 See \[[arXiv:2002.04717](https://arxiv.org/abs/2002.04717)\] for further details.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`.
+
 Depends on: {uses "cmf"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_field"}[] {uses "cmf.projective_image"}[] {uses "cmf.self_twist"}[] {uses "cmf.selfdual"}[] {uses "cmf.trace_form"}[] {uses "cmf.weight"}[] {uses "lfunction.sign"}[]
 :::
 
@@ -1588,6 +1638,8 @@ In addition to using mathematically rigorous algorithms whenever possible, we ha
 - For dihedral newforms of weight $`k=1` and level $`N\le 4000` we have matched trace forms with data computed using the explicit trace formula in Pari/GP with data computed independently in both Pari/GP and Magma using class field theoretic methods.
 
 See \[[arXiv:2002.04717](https://arxiv.org/abs/2002.04717)\] for further details.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_field"}[] {uses "cmf.projective_image"}[] {uses "cmf.self_twist"}[] {uses "cmf.selfdual"}[] {uses "cmf.trace_form"}[] {uses "cmf.weight"}[] {uses "lfunction.sign"}[]
 :::
