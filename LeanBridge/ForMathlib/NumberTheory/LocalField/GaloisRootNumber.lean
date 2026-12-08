@@ -374,7 +374,7 @@ lemma finsum_units_apply_eq_ite {G : Type*} [CommGroup G] [Finite G] (g : G) :
     CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity G ℂ
   have hfin : Finite (G →* ℂˣ) :=
     Nat.finite_of_card_ne_zero (hcard ▸ Nat.card_pos.ne')
-  have hf : Fintype (G →* ℂˣ) :=
+  let hf : Fintype (G →* ℂˣ) :=
     Fintype.ofFinite _
   rw [finsum_eq_sum_of_fintype]
   split_ifs with hg

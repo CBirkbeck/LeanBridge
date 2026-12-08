@@ -76,9 +76,9 @@ lemma discr_numberField_eq_discrSubalgebraBuilder (hi : Irreducible T)
     have hdeg : (map (algebraMap ℤ ℚ) T).natDegree = T.natDegree := by
       apply Polynomial.natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int _
     rw [← algebraBuilder_discr_eq_mul_polynomial_discr' hi]
-    have f : subalgebraOfBuilderLists T l A ≃ₐ[ℤ] integralClosure ℤ K :=
+    let f : subalgebraOfBuilderLists T l A ≃ₐ[ℤ] integralClosure ℤ K :=
       Subalgebra.equivOfEq _ _ heq
-    have icongr: Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers K) ≃ Fin n := by
+    let icongr : Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers K) ≃ Fin n := by
       refine Fintype.equivOfCardEq  ?_
       rw  [← Module.finrank_eq_card_chooseBasisIndex,
         NumberField.RingOfIntegers.rank, Fintype.card_fin]

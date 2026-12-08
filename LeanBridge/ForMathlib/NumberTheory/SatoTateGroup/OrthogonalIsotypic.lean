@@ -116,7 +116,7 @@ lemma isotypicMatrix_mul_eq_zero (h : χ ≠ χ') :
       have hne : IsEmpty (m ≃ₗ[ℂ[ambientGroup w d]] χ.model.rep.toRepresentation.asModule) := by
         refine ⟨fun e ↦ h ?_⟩
         refine injective_ambientCharacter w d (ContinuousMap.ext fun g ↦ ?_)
-        have h₁ : χ.model.rep.toRepresentation.Equiv χ'.model.rep.toRepresentation :=
+        let h₁ : χ.model.rep.toRepresentation.Equiv χ'.model.rep.toRepresentation :=
           Representation.equivOfAsModuleLinearEquiv (e.symm.trans (Classical.choice he))
         exact congrFun (char_iso h₁) g
       exact (hp x).trans (ContRepresentation.isotypicProjector_apply_subtype_of_not_equiv ρ hρ

@@ -466,7 +466,7 @@ private lemma mem_subgroupConjClass_of_order_three (hp : p ≠ 2)
 lemma eq_or_eq_inv_of_pow_three_eq_one {G : Type*} [Group G] [Finite G] [IsCyclic G] {x y : G}
     (hx : x ^ 3 = 1) (hy : y ^ 3 = 1) (hx₁ : x ≠ 1) (hy₁ : y ≠ 1) : y = x ∨ y = x⁻¹ := by
   classical
-  have : Fintype G := Fintype.ofFinite G
+  let : Fintype G := Fintype.ofFinite G
   by_contra hne
   push Not at hne
   have hinv : x ≠ x⁻¹ := fun h ↦ hx₁ <| by

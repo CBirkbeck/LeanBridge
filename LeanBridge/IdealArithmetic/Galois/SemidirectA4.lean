@@ -194,7 +194,7 @@ theorem exists_indexing {S : Type*} [Fintype S] [DecidableEq S] (hcard : Fintype
     ∃ e : Fin 3 ≃ S, ∀ i, τ (e i) = e (succ3 i) := by
   have hτ3 : τ ^ 3 = 1 := hτ ▸ pow_orderOf_eq_one τ
   have hτ1 : τ ≠ 1 := by rintro rfl; simp at hτ
-  have e₀ : Fin 3 ≃ S := (Fintype.equivFinOfCardEq hcard).symm
+  let e₀ : Fin 3 ≃ S := (Fintype.equivFinOfCardEq hcard).symm
   let φ : Equiv.Perm S ≃* Equiv.Perm (Fin 3) :=
     { Equiv.permCongr e₀.symm with map_mul' := fun a b => by ext i; simp [Equiv.permCongr] }
   set ρ₀ := φ τ with hρ0

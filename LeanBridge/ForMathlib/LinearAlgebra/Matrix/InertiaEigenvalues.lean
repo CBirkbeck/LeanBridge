@@ -133,7 +133,7 @@ ordered fields**, such as `ℚ → ℝ`: over `K` the matrix is congruent to a d
 over `L` its image is congruent to the image of `D`, with as many positive entries. -/
 lemma sigPos_toQuadraticForm'_map (hA : A.IsSymm) (hf : StrictMono f) :
     sigPos (A.map f).toQuadraticForm' = sigPos A.toQuadraticForm' := by
-  have h2 : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  let h2 : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
   rcases exists_isUnit_det_mul_mul_transpose_eq_diagonal hA with ⟨P, hP, d, hd⟩
   have hd' : P.map f * A.map f * (P.map f)ᵀ = diagonal (f ∘ d) := by
     rw [← transpose_map, ← Matrix.map_mul, ← Matrix.map_mul, hd, diagonal_map (map_zero f)]

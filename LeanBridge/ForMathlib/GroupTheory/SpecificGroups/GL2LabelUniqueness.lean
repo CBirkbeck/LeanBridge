@@ -58,7 +58,7 @@ lemma eq_of_sq_eq_one_of_isCyclic_subgroup {G : Type*} [Group G] [Finite G] {A :
     [IsCyclic A] {x y : G} (hx : x ∈ A) (hy : y ∈ A) (hx₂ : x ^ 2 = 1) (hy₂ : y ^ 2 = 1)
     (hx₁ : x ≠ 1) (hy₁ : y ≠ 1) : x = y := by
   classical
-  have : Fintype A := Fintype.ofFinite A
+  let : Fintype A := Fintype.ofFinite A
   by_contra hne
   have hsub : ({1, ⟨x, hx⟩, ⟨y, hy⟩} : Finset A) ⊆ Finset.univ.filter fun a : A ↦ a ^ 2 = 1 := by
     intro a ha

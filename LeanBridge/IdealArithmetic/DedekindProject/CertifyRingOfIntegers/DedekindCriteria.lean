@@ -1089,7 +1089,7 @@ lemma piMaximal_of_root_in_subalgebra_of_satisfiesDedekindCriterion
     apply Algebra.adjoin_le
     simp only [Set.singleton_subset_iff, SetLike.mem_coe]
     exact hroot
-  have j : IsAdjoinRoot (Algebra.adjoin R {θ}) T := Algebra.adjoin_isAdjoinRoot T hm θ hminpoly
+  let j : IsAdjoinRoot (Algebra.adjoin R {θ}) T := Algebra.adjoin_isAdjoinRoot T hm θ hminpoly
   exact piMaximal_of_gt_adjoinRoot_of_satisfiesDedekindCriterion hp hm
     (Algebra.adjoin R {θ}) O q hqsurj hqker Om j hmc' hmc heqr hd
 

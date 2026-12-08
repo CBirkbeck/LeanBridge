@@ -591,7 +591,7 @@ theorem reduction_arithFrob_eq_pow (p : ℕ) [Fact p.Prime] {E : Type*} [Field E
     _ = (Ideal.Quotient.mk 𝔔 x) ^ Nat.card (ℤ ⧸ 𝔔.under ℤ) := h
     _ = (Ideal.Quotient.mk 𝔔 x) ^ p := by
         have hq : Nat.card (ℤ ⧸ 𝔔.under ℤ) = p := by
-          have e : (ℤ ⧸ Ideal.span {(p : ℤ)}) ≃+* ZMod p := Int.quotientSpanEquivZMod p
+          let e : (ℤ ⧸ Ideal.span {(p : ℤ)}) ≃+* ZMod p := Int.quotientSpanEquivZMod p
           rw [hlies, Nat.card_congr e.toEquiv, Nat.card_eq_fintype_card, ZMod.card]
         rw [hq]
 

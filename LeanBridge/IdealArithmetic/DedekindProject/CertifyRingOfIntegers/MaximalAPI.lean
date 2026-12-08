@@ -118,7 +118,7 @@ lemma rad_eq_smul_top_of_CertificateOfUnramified
   : Ip = (p : O) • (⊤ : Submodule O O) := by
   refine le_antisymm ?_ (Ideal.le_radical)
   intro x hx
-  have Bc : Basis (Fin (0 + n)) ℤ O := B
+  let Bc : Basis (Fin (0 + n)) ℤ O := B
   rw [zero_add] at Bc
   have aux : (x mod'' p) ^ (p ^ t) = 0 :=
     (radical_eq_kernel_iter_frob_aux O p n t Bc hle (Ideal.Quotient.mk _ x)).1 ⟨x, ⟨hx, rfl⟩⟩

@@ -601,7 +601,7 @@ lemma basis_radical_of_linear_independent_ker_im_in_b_Ip [IsTorsionFree ℤ O]
   let b1 : Basis (Fin m) (ZMod p) (Ip mod''' p) := by
     let e : LinearMap.ker ((Frob R p) ^ j) ≃ₗ[ZMod p] (Ip mod''' p) :=
       LinearEquiv.ofEq _ _ (radical_eq_kernel_iter_frob O p (m + n) j b3 hle).symm
-    have : Basis (Fin m) (ZMod p) (Ip mod''' p) :=
+    let : Basis (Fin m) (ZMod p) (Ip mod''' p) :=
       (@basisKernelOfLinearIndependentKerIm R (ZMod p) _ R _ _ _ _ (Fin m) (Fin n) (Fin (m + n))
         _ _ _ hfin_card (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker).map e
     convert this

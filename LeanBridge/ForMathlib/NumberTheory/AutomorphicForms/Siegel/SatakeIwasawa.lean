@@ -387,7 +387,7 @@ def siegelBorel : Subgroup (GL (Fin n ⊕ Fin n) ℚ) where
           (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ).toBlocks₁₁ = 1 := by
       simpa only [toBlocks₁₁_mul, hx.2.1, Matrix.mul_zero, add_zero, ← fromBlocks_one,
         toBlocks_fromBlocks₁₁] using congrArg toBlocks₁₁ h₁
-    have : Invertible (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ).toBlocks₁₁ :=
+    let : Invertible (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ).toBlocks₁₁ :=
       invertibleOfLeftInverse _ _ h₁₁
     refine ⟨(gspPlusGroup (Fin n)).inv_mem hx.1, ?_, ?_⟩
     · rw [← Matrix.mul_one (toBlocks₂₁ _), ← mul_invOf_self

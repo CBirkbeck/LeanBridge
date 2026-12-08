@@ -219,7 +219,7 @@ variable (Q) in
 `3` variables, whose number of zeros is divisible by the characteristic. -/
 lemma not_anisotropic_of_three_le_finrank (hV : 3 ≤ finrank F V) : ¬Q.Anisotropic := by
   classical
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   let b : Basis (Fin (finrank F V)) F V := finBasis F V
   let f : MvPolynomial (Fin (finrank F V)) F := ∑ i, ∑ j,
     MvPolynomial.C (Q.toBilin b (b i) (b j)) * MvPolynomial.X i * MvPolynomial.X j
@@ -274,7 +274,7 @@ private lemma exists_apply_eq_one (hQ : Q.Anisotropic) (hV : finrank F V = 2) : 
 
 private lemma isSquare_mul_of_not_isSquare (h2 : ringChar F ≠ 2) (ha : ¬IsSquare a)
     (hb : ¬IsSquare b) : IsSquare (a * b) := by
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   have ha0 : a ≠ 0 := fun h ↦ ha (h ▸ IsSquare.zero)
   have hb0 : b ≠ 0 := fun h ↦ hb (h ▸ IsSquare.zero)
   rw [FiniteField.isSquare_iff h2 (mul_ne_zero ha0 hb0), mul_pow]
@@ -289,7 +289,7 @@ two variables over a finite field is isometric to `x² + x y + ζ y²`, for the 
 (`QuadraticForm.anisotropicCoeff`) such that `t² + t + ζ` has no root. -/
 lemma equivalent_anisotropicPlane (hQ : Q.Anisotropic) (hV : finrank F V = 2) :
     Q.Equivalent (anisotropicPlane F) := by
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   rcases exists_apply_eq_one hQ hV with ⟨e, he⟩
   have hζ (t : F) : t ^ 2 + t + anisotropicCoeff F ≠ 0 := sq_add_add_anisotropicCoeff_ne_zero F t
   by_cases h2 : ringChar F = 2
@@ -450,7 +450,7 @@ variable (Q' a) in
 private lemma natCard_apply_eq_xyForm_prod [Finite W] : Nat.card {v // ((xyForm F).prod Q') v = a} +
     Nat.card W = Nat.card F * (Nat.card W + Nat.card {w // Q' w = a}) := by
   classical
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   let N (s : F) : ℕ := Nat.card {y : F × W // s * y.1 + Q' y.2 = a}
   have hsum : Nat.card {v // ((xyForm F).prod Q') v = a} = ∑ s, N s := by
     rw [← Nat.card_sigma]
@@ -616,7 +616,7 @@ there are two isometry classes of nondegenerate forms, which are similar. -/
 lemma not_equivalent_smul_parabolicForm (h2 : ringChar F ≠ 2) (hν : ¬IsSquare (ν : F)) :
     ¬(ν • parabolicForm F m).Equivalent (parabolicForm F m) := fun h ↦ by
   classical
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   have hcount (a : F) : Nat.card {v // parabolicForm F m v = a} =
       #{z | z * z = a} * Nat.card {v // hyperbolicForm F m v = 0} +
         #{z | ¬z * z = a} * Nat.card {v // hyperbolicForm F m v = 1} := by

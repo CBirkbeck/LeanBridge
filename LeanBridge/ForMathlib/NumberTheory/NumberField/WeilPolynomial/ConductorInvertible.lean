@@ -229,7 +229,7 @@ lemma exists_notMem_integralClosure_forall_mul_mem (𝔪 : Ideal R) [𝔪.IsMaxi
   have hred : IsReduced K := FormallyUnramified.isReduced_of_field ℚ K
   have hfin : Module.Finite ℚ K := FormallyUnramified.finite_of_free ℚ K
   have hart : IsArtinianRing K := isArtinian_of_tower ℚ inferInstance
-  have hfin' : Fintype (MaximalSpectrum K) := Fintype.ofFinite _
+  let hfin' : Fintype (MaximalSpectrum K) := Fintype.ofFinite _
   rcases R.exists_intCast_mem 𝔪 with ⟨n, hn0, hn⟩
   by_contra hcon
   have hcon' (z : K) (hz : ∀ m ∈ 𝔪, z * m ∈ integralClosure ℤ K) : z ∈ integralClosure ℤ K :=

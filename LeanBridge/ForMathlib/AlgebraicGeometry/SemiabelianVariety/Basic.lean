@@ -66,7 +66,7 @@ lemma IsTorusGroupScheme.of_iso (e : T ≅ T') (hT : IsTorusGroupScheme K T) :
 
 lemma isZero_grp_of_isIso_hom {S : Scheme.{u}} {G : Grp (Over S)} (h : IsIso G.X.hom) :
     IsZero G := by
-  have hT : IsTerminal G.X := Over.mkIdTerminal.ofIso (Over.isoMk (asIso G.X.hom).symm (by simp))
+  let hT : IsTerminal G.X := Over.mkIdTerminal.ofIso (Over.isoMk (asIso G.X.hom).symm (by simp))
   exact (Grp.isZero_trivial _).of_iso <| Grp.mkIso (hT.uniqueUpToIso isTerminalTensorUnit)
     (toUnit_unique ..) (toUnit_unique ..)
 

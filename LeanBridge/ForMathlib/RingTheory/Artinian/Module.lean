@@ -82,7 +82,7 @@ monic polynomials annihilating them. -/
 lemma isIntegral_iff_forall_isIntegral_mk {R : Type*} [CommRing R] [Algebra R A] (x : A) :
     IsIntegral R x ↔ ∀ 𝔐 : MaximalSpectrum A, IsIntegral R (x : A ⧸ 𝔐.asIdeal) := by
   refine ⟨fun hx 𝔐 ↦ hx.map (Quotient.mkₐ R 𝔐.asIdeal), fun h ↦ ?_⟩
-  have hfin : Fintype (MaximalSpectrum A) := Fintype.ofFinite _
+  let hfin : Fintype (MaximalSpectrum A) := Fintype.ofFinite _
   choose p hp hpx using h
   refine ⟨∏ 𝔐, p 𝔐, monic_prod_of_monic _ _ fun 𝔐 _ ↦ hp 𝔐, ?_⟩
   refine (equivPi A).injective <| funext fun 𝔐 ↦ ?_

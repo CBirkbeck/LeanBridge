@@ -250,7 +250,7 @@ lemma class_number_of_saturated {S : Subalgebra ℤ K} [IsDedekindDomain S]
           (∀ i, n i ∣ p * (a i)) → ∀ i, n i ∣ a i) :
     NumberField.classNumber K =  ∏ i, n i := by
   unfold NumberField.classNumber
-  have : ClassGroup S ≃* ClassGroup Oκ :=
+  let : ClassGroup S ≃* ClassGroup Oκ :=
     ClassGroup.congr (Subalgebra.equivOfEq _ _ heq).toRingEquiv
   rw [Fintype.card_eq_nat_card, ← Nat.card_congr this.toEquiv,
   ← Nat.card_congr (Additive.toMul (α := ClassGroup S)),
@@ -318,7 +318,7 @@ lemma class_number_of_saturated_of_cyclic {S : Subalgebra ℤ K} [IsDedekindDoma
     (hdvd : ∀ p, Nat.Prime p → p ∣ n → ¬ ∃ b, I ^ (n / p) = Ideal.span {b}) :
     NumberField.classNumber K =  n := by
   unfold NumberField.classNumber
-  have : ClassGroup S ≃* ClassGroup Oκ :=
+  let : ClassGroup S ≃* ClassGroup Oκ :=
     ClassGroup.congr (Subalgebra.equivOfEq _ _ heq).toRingEquiv
   rw [Fintype.card_eq_nat_card, ← Nat.card_congr this.toEquiv]
   rw [← Nat.card_congr (Additive.toMul (α := ClassGroup S)),

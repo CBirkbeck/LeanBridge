@@ -92,7 +92,7 @@ lemma isField_or_nonempty_algEquiv_prod (hA : finrank F A = 2) :
     IsField A ∨ Nonempty (A ≃ₐ[F] F × F) := by
   rcases (Algebra.Etale.iff_exists_algEquiv_prod F A).mp inferInstance with
     ⟨I, _, Ai, _, _, e, hAi⟩
-  have : Fintype I := Fintype.ofFinite I
+  let : Fintype I := Fintype.ofFinite I
   have (i : I) : Module.Finite F (Ai i) := (hAi i).1
   have hsum : ∑ i, finrank F (Ai i) = 2 := by
     rw [← Module.finrank_pi_fintype, ← e.toLinearEquiv.finrank_eq, hA]
@@ -107,7 +107,7 @@ lemma isField_or_nonempty_algEquiv_prod (hA : finrank F A = 2) :
       rw [not_nonempty_iff] at h
       simp at hsum
     have hI : 0 < Fintype.card I := Fintype.card_pos
-    have : Unique I := (Fintype.card_eq_one_iff_nonempty_unique.mp (by omega)).some
+    let : Unique I := (Fintype.card_eq_one_iff_nonempty_unique.mp (by omega)).some
     exact MulEquiv.isField (Field.toIsField (Ai default))
       (e.toMulEquiv.trans (RingEquiv.piUnique Ai).toMulEquiv)
   · right

@@ -444,7 +444,7 @@ lemma le_integralClosure_of_basis  {K R ι: Type*} [Fintype ι] [CommRing K][Com
 coefficients in `R`, then it is a domain· -/
 theorem isDomainOfIsAdjointRootPrime {O R: Type _} [CommRing O][CommRing R][IsDomain R]
     [Algebra R O] (T : R[X]) (hp : Prime T) (hj : IsAdjoinRoot O T) : IsDomain O := by
-  have : O ≃+* AdjoinRoot T :=
+  let : O ≃+* AdjoinRoot T :=
     AlgEquiv.toRingEquiv (IsAdjoinRoot.algEquiv hj (AdjoinRoot.isAdjoinRoot T))
   have _ : IsDomain (AdjoinRoot T) := AdjoinRoot.isDomain_of_prime hp
   exact MulEquiv.isDomain (AdjoinRoot T) this

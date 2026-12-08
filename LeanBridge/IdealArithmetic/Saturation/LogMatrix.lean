@@ -644,8 +644,8 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Ty
     refine le_of_eq_of_le ?_ (Submodule.finrank_le M)
     symm
     exact Module.finrank_eq_card_basis BM
-  have B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
-  have B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
+  let B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
+  let B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
   have hinz : Nat.card (N ⧸ M) ≠ 0 := by
     rw [← indexPID_eq_index_int _ B B' , Int.natAbs_ne_zero,
     ← Associated.ne_zero_iff (Associated.comm.1 (prod_moduleSmithCoeffs_associated_index _ B B')),
@@ -828,8 +828,8 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
     refine le_of_eq_of_le ?_ (Submodule.finrank_le M)
     symm
     exact Module.finrank_eq_card_basis BM
-  have B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
-  have B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
+  let B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
+  let B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
   have hinz : Nat.card (N ⧸ M) ≠ 0 := by
     rw [← indexPID_eq_index_int _ B B' , Int.natAbs_ne_zero,
     ← Associated.ne_zero_iff (Associated.comm.1 (prod_moduleSmithCoeffs_associated_index _ B B')),

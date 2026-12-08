@@ -62,7 +62,7 @@ include hp
 lemma wildInertiaSubgroup_le_ker :
     wildInertiaSubgroup ℚ_[p] ≤ (φ : Field.absoluteGaloisGroup ℚ_[p] →* G).ker := by
   intro σ hσ
-  have : Fintype (IsLocalRing.ResidueField (ValuativeRel.valuation ℚ_[p]).integer) :=
+  let : Fintype (IsLocalRing.ResidueField (ValuativeRel.valuation ℚ_[p]).integer) :=
     Fintype.ofFinite _
   have : CharP (IsLocalRing.ResidueField (ValuativeRel.valuation ℚ_[p]).integer) p :=
     charP_of_card_eq_prime (by rw [← Nat.card_eq_fintype_card, natCard_residueField])

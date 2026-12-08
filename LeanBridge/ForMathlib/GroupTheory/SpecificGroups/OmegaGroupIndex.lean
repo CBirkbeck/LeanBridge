@@ -62,7 +62,7 @@ variable (F)
 /-- **The squares have index `2` in the unit group of a finite field of odd characteristic**: a
 unit `u` is a square exactly when `u ^ (q / 2) = 1`, and otherwise `u ^ (q / 2) = -1`. -/
 lemma index_square_units : (Subgroup.square Fˣ).index = 2 := by
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   have hF : ringChar F ≠ 2 := fun h ↦ Invertible.ne_zero (2 : F) <| by
     rw [← Nat.cast_ofNat (R := F) (n := 2), ← h, ringChar.Nat.cast_ringChar]
   have hsq (u : Fˣ) : IsSquare u ↔ (u : F) ^ (Fintype.card F / 2) = 1 := by
@@ -89,7 +89,7 @@ characteristic takes every value**: it is equivalent to a diagonal form `∑ a�
 `a₁ x² + a₂ y² = c` has a solution. -/
 lemma exists_apply_eq_of_two_le_finrank (hQ : Q.Nondegenerate) (hV : 2 ≤ finrank F V) (c : F) :
     ∃ v, Q v = c := by
-  have : Fintype F := Fintype.ofFinite F
+  let : Fintype F := Fintype.ofFinite F
   have hF : ringChar F ≠ 2 := fun h ↦ Invertible.ne_zero (2 : F) <| by
     rw [← Nat.cast_ofNat (R := F) (n := 2), ← h, ringChar.Nat.cast_ringChar]
   rcases Q.equivalent_weightedSumSquares_units_of_nondegenerate'

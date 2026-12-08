@@ -164,7 +164,7 @@ lemma integrableOn_peterssonIntegrand_of_isArithmetic (hb : IsModerateForm ρ b)
     IntegrableOn (peterssonIntegrand ρ b F G) s (invariantMeasure (Fin 2)) := by
   classical
   rcases exists_normal_map_le hΓ with ⟨H, hN, hH, hle⟩
-  have : Fintype (symplecticGroup (Fin 2) ℤ ⧸ H) := Fintype.ofFinite _
+  let : Fintype (symplecticGroup (Fin 2) ℤ ⧸ H) := Fintype.ofFinite _
   refine hs.integrableOn_of_setLIntegral_lt_top
     (t := ⋃ q : symplecticGroup (Fin 2) ℤ ⧸ H, integralTransformation q.out • siegelSet)
     (continuous_peterssonIntegrand hb hF.1 hG.1.1).aestronglyMeasurable

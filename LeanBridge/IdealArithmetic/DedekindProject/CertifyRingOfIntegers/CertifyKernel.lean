@@ -133,7 +133,7 @@ lemma kernel_eq_bot_of_linearIndependent_im {B : Type*} [DivisionRing R]
   rw [← Submodule.finrank_eq_zero]
   let v : Fin 0 → A := λ _ => 0
   have hker : ∀ (i : Fin 0), f (v i) = 0 := by simp only [IsEmpty.forall_iff]
-  have hba : Basis (Fin 0) R (LinearMap.ker f) :=
+  let hba : Basis (Fin 0) R (LinearMap.ker f) :=
     basisKernelOfLinearIndependentKerIm ?_ b f v v' (linearIndependent_empty_type) hlin2 hker
   . rw [Module.finrank_eq_card_basis hba]
     simp only [Fintype.card_fin]

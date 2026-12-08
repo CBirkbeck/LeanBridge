@@ -297,7 +297,7 @@ lemma LFunction_apply_absNorm : W.LFunction (Ideal.absNorm v.asIdeal) = PowerSer
 lemma expChar_residueField_localizationAtPrime : ExpChar
     (IsLocalRing.ResidueField (Localization.AtPrime v.asIdeal)) (Ideal.absNorm v.asIdeal) := by
   have : Fact (Ideal.absNorm v.asIdeal).Prime := ⟨prime_absNorm_asIdeal v⟩
-  have : Fintype (IsLocalRing.ResidueField (Localization.AtPrime v.asIdeal)) := Fintype.ofFinite _
+  let : Fintype (IsLocalRing.ResidueField (Localization.AtPrime v.asIdeal)) := Fintype.ofFinite _
   have : CharP (IsLocalRing.ResidueField (Localization.AtPrime v.asIdeal))
       (Ideal.absNorm v.asIdeal) := charP_of_card_eq_prime <| by
     rw [← Nat.card_eq_fintype_card, v.card_residueField_localizationAtPrime, Ideal.absNorm_apply,
