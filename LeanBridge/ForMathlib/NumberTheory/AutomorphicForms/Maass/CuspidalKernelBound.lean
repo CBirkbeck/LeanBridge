@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.KernelPair
 import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
 /-!
 # The average of a cuspidal function over a ball is bounded by its norm
@@ -53,6 +54,8 @@ Write `z = σ z'` with `σ ∈ SL(2, ℤ)` and `z'` in the standard domain `𝒟
 -/
 
 open Function TauCeti MeasureTheory CongruenceSubgroup Matrix Set Topology
+
+open UpperHalfPlane (I)
 
 open scoped MatrixGroups Pointwise
 

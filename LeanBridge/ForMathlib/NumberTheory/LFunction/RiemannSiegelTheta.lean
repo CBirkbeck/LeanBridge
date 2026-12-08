@@ -126,7 +126,6 @@ lemma exp_riemannSiegelTheta_mul_I (t : ℝ) :
     norm_exp_ofReal_mul_I, Real.norm_of_nonneg hpos.le, Real.norm_of_nonneg (Real.exp_pos _).le]
   push_cast
   field_simp
-  exact (div_self <| ofReal_ne_zero.mpr (Real.Gamma_pos_of_pos <| by norm_num).ne').symm
 
 @[simp]
 lemma riemannSiegelTheta_zero : riemannSiegelTheta 0 = 0 := by

@@ -83,9 +83,9 @@ and the stability under the Hecke operators are
   `KE_{j,k}(Γ₂) ∩ S_{j,k}(Γ₂) = 0` for `k > 4`.
 -/
 
-open Complex Filter Metric Module TauCeti Topology
-
 open Matrix hiding mul_inv_rev inv_zpow inv_zpow' zpow_neg one_zpow
+
+open Complex Filter Metric Module TauCeti Topology
 
 open scoped Manifold MatrixGroups TensorProduct UpperHalfPlane
 

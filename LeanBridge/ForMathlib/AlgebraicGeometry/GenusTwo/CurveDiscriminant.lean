@@ -153,7 +153,9 @@ lemma exists_isMinimalEquation : ∃ E, C.IsMinimalEquation E := by
   have hψ : Nonempty (C.FunctionField ≃ₐ[ℚ] E₀.toRat.FunctionField) := by
     generalize E₀.toRat = E' at hc ⊢
     subst hc
-    exact ⟨by convert φ <;> exact Subsingleton.elim _ _⟩
+    refine ⟨?_⟩
+    convert φ <;> exact congrArg (fun A : Algebra ℚ (RatFunc ℚ) ↦
+      A.toModule.toDistribMulAction.toDistribSMul) (Subsingleton.elim DivisionRing.toRatAlgebra _)
   rcases E₀.exists_isMinimal_algEquiv hd with ⟨E, hE, ⟨e⟩⟩
   exact ⟨E, hE, ⟨e.trans hψ.some.symm⟩⟩
 

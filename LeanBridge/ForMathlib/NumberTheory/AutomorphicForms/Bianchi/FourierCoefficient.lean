@@ -343,7 +343,7 @@ private lemma isUnipotentC2_bianchiLift
     fun i j ↦ (contDiff_sl2Exp_mul_apply b₂ w₂ i j).comp (contDiff_snd.comp contDiff_snd)
 
 private lemma sl2Exp_one_mul_apply_one (j : Fin 2) : (sl2Exp 1 t * g : SL(2, ℂ)) 1 j = g 1 j := by
-  rw [SpecialLinearGroup.coe_mul]
+  rw [Matrix.SpecialLinearGroup.coe_mul]
   simp [sl2Exp, Matrix.mul_apply]
 
 private lemma automorphyFactor_sl2Exp_one_mul (p : ℂ × ℝ) :

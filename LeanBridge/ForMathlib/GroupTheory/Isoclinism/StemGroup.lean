@@ -232,19 +232,19 @@ variable (G) in
 /-- The fibre product of the abelianization `G → G^ab` and of the homomorphism `ℤ[G] → G^ab` that
 maps each basis element `[g]` of the free abelian group on the elements of `G` to `g G'`: the
 subgroup of pairs `(g, x)` of `G × ℤ[G]` with `g G' = ε(x)`. -/
-def abelianizationPullback : Subgroup (G × Multiplicative (FreeAbelianGroup G)) :=
+def abelianizationPullback : Subgroup (G × Multiplicative (FreeAddCommGroup G)) :=
   (Abelianization.of.comp <| MonoidHom.fst _ _).eqLocus <|
-    (AddMonoidHom.toMultiplicativeLeft <| FreeAbelianGroup.lift fun g ↦ .ofMul <|
+    (AddMonoidHom.toMultiplicativeLeft <| FreeAddCommGroup.lift fun g ↦ .ofMul <|
       Abelianization.of g).comp <| MonoidHom.snd _ _
 
-lemma mem_abelianizationPullback {p : G × Multiplicative (FreeAbelianGroup G)} :
+lemma mem_abelianizationPullback {p : G × Multiplicative (FreeAddCommGroup G)} :
     p ∈ abelianizationPullback G ↔ Abelianization.of p.1 =
-      (FreeAbelianGroup.lift (fun g ↦ Additive.ofMul <| Abelianization.of g) p.2.toAdd).toMul :=
+      (FreeAddCommGroup.lift (fun g ↦ Additive.ofMul <| Abelianization.of g) p.2.toAdd).toMul :=
   Iff.rfl
 
 lemma surjective_fst_comp_subtype_abelianizationPullback :
     Function.Surjective <| (MonoidHom.fst _ _).comp (abelianizationPullback G).subtype :=
-  fun g ↦ ⟨⟨(g, .ofAdd <| FreeAbelianGroup.of g), mem_abelianizationPullback.mpr <| by simp⟩, rfl⟩
+  fun g ↦ ⟨⟨(g, .ofAdd <| FreeAddCommGroup.of g), mem_abelianizationPullback.mpr <| by simp⟩, rfl⟩
 
 lemma ker_fst_comp_subtype_inf_commutator_abelianizationPullback :
     ((MonoidHom.fst _ _).comp (abelianizationPullback G).subtype).ker ⊓
@@ -260,16 +260,16 @@ lemma isIsoclinic_abelianizationPullback : IsIsoclinic (abelianizationPullback G
 
 instance : Free ℤ (Additive (center (abelianizationPullback G) ⧸
     (commutator (abelianizationPullback G)).subgroupOf (center (abelianizationPullback G)))) := by
-  let P : Subgroup (G × Multiplicative (FreeAbelianGroup G)) := abelianizationPullback G
-  let q : center P →* Multiplicative (FreeAbelianGroup G) :=
+  let P : Subgroup (G × Multiplicative (FreeAddCommGroup G)) := abelianizationPullback G
+  let q : center P →* Multiplicative (FreeAddCommGroup G) :=
     ((MonoidHom.snd _ _).comp P.subtype).comp (center P).subtype
   have hq : (commutator P).subgroupOf (center P) = q.ker := by
     refine le_antisymm (fun z hz ↦ ?_) (fun z hz ↦ ?_)
     · exact Abelianization.commutator_le_ker ((MonoidHom.snd _ _).comp P.subtype)
         (mem_subgroupOf.mp hz)
-    · have hz₂ : ((z : P) : G × Multiplicative (FreeAbelianGroup G)).2 = 1 :=
+    · have hz₂ : ((z : P) : G × Multiplicative (FreeAddCommGroup G)).2 = 1 :=
         MonoidHom.mem_ker.mp hz
-      have hz₁ : ((z : P) : G × Multiplicative (FreeAbelianGroup G)).1 ∈ commutator G := by
+      have hz₁ : ((z : P) : G × Multiplicative (FreeAddCommGroup G)).1 ∈ commutator G := by
         rw [← Abelianization.ker_of, MonoidHom.mem_ker, mem_abelianizationPullback.mp (z : P).2,
           hz₂]
         simp
@@ -278,7 +278,7 @@ instance : Free ℤ (Additive (center (abelianizationPullback G) ⧸
       have hcz' : c = z := Subtype.ext <| Prod.ext hcz <| .trans
         (Abelianization.commutator_le_ker ((MonoidHom.snd _ _).comp P.subtype) hc) hz₂.symm
       exact mem_subgroupOf.mpr <| hcz' ▸ hc
-  let F : center P ⧸ (commutator P).subgroupOf (center P) →* Multiplicative (FreeAbelianGroup G) :=
+  let F : center P ⧸ (commutator P).subgroupOf (center P) →* Multiplicative (FreeAddCommGroup G) :=
     (QuotientGroup.kerLift q).comp (QuotientGroup.quotientMulEquivOfEq hq).toMonoidHom
   have hF : Function.Injective F :=
     (QuotientGroup.kerLift_injective q).comp (MulEquiv.injective _)

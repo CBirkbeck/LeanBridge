@@ -26,9 +26,9 @@ algebraic closure of its base field.
   depend on the isomorphism class of the abelian variety.
 -/
 
-namespace TauCeti.AlgebraicGeometry.AbelianVariety
-
 open CategoryTheory
+
+namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 universe u
 

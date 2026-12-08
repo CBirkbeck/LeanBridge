@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.NumberTheory.Padics.RingHoms
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 
 /-!
@@ -24,8 +25,8 @@ exactly when all its truncations square to `2` modulo the matching power of `7`.
 ## Main definitions
 
 * `PadicInt.digit` (LMFDB `lf.qp`): the digits of a `p`-adic integer.
-* `Padic.unitPart`: the unit `x p ^ (-v_p(x))` of `ℤ_p` attached to a nonzero `p`-adic number `x`.
-* `Padic.digit` (LMFDB `lf.qp`): the digits of a nonzero `p`-adic number, from its leading digit.
+* `Padic.digit` (LMFDB `lf.qp`): the digits of a nonzero `p`-adic number, from its leading digit:
+  those of the unit `x p ^ (-v_p(x))` of `ℤ_p` (Tau Ceti's `Padic.unitPart`).
 * `PadicInt.sqrtTwo` (LMFDB `lf.qp`): the square root of `2` in `ℤ_7` congruent to `3` modulo `7`.
 
 ## Main theorems
@@ -304,23 +305,11 @@ namespace Padic
 
 variable {p : ℕ} [hp : Fact p.Prime] {x : ℚ_[p]}
 
-lemma norm_mul_zpow_neg_valuation (hx : x ≠ 0) : ‖x * (p : ℚ_[p]) ^ (-x.valuation)‖ = 1 := by
-  rw [norm_mul, norm_eq_zpow_neg_valuation hx, norm_p_zpow, neg_neg,
-    ← zpow_add₀ (by exact_mod_cast hp.out.ne_zero), neg_add_cancel, zpow_zero]
-
 lemma norm_mul_zpow_neg_valuation_le_one (x : ℚ_[p]) :
     ‖x * (p : ℚ_[p]) ^ (-x.valuation)‖ ≤ 1 := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   · exact (norm_mul_zpow_neg_valuation hx).le
-
-/-- The **unit part** `x p ^ (-v_p(x))` of a `p`-adic number `x`, as a `p`-adic integer: a unit of
-`ℤ_p` when `x ≠ 0` (of norm `1`), and `0` when `x = 0`. -/
-noncomputable def unitPart (x : ℚ_[p]) : ℤ_[p] :=
-  ⟨x * (p : ℚ_[p]) ^ (-x.valuation), norm_mul_zpow_neg_valuation_le_one x⟩
-
-lemma coe_unitPart (x : ℚ_[p]) : (x.unitPart : ℚ_[p]) = x * (p : ℚ_[p]) ^ (-x.valuation) :=
-  rfl
 
 /-- The **`p`-adic digits** (LMFDB `lf.qp`) of a nonzero `p`-adic number `x`: `x.digit k` is the
 digit `a_{n₀ + k}` of the expansion `x = ∑_{n ≥ n₀} a_n p ^ n`, where `n₀ = v_p(x)`, so that

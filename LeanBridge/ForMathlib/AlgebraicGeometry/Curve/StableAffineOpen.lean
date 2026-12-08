@@ -197,7 +197,7 @@ lemma isLocalization_away_fixedPoints {A B : Type*} [CommRing A] [CommRing B]
         (MulSemiringAction.toRingHom G B g).comp e.toRingHom := by
       refine IsLocalization.ringHom_ext N (RingHom.ext fun a ↦ ?_)
       have h₂ : e (g • algebraMap A (Localization N) a) = g • algebraMap A B a := by
-        rw [FixedPoints.smul_algebraMap_localization, AlgEquiv.commutes, hφ]
+        rw [Localization.smul_algebraMap, AlgEquiv.commutes, hφ]
       exact h₂.trans (congrArg (g • ·) (e.commutes a).symm)
     exact congr($h₁ x)
   let e₀ : FixedPoints.subring (Localization N) G ≃+* FixedPoints.subring B G :=
@@ -208,8 +208,8 @@ lemma isLocalization_away_fixedPoints {A B : Type*} [CommRing A] [CommRing B]
       right_inv := fun y ↦ Subtype.ext (e.apply_symm_apply y)
       map_mul' := fun x y ↦ Subtype.ext (map_mul e (x : Localization N) y)
       map_add' := fun x y ↦ Subtype.ext (map_add e (x : Localization N) y) }
-  exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers r) (AlgEquiv.ofRingEquiv
-    (f := e₀) fun a ↦ Subtype.ext ((e.commutes (a : A)).trans (hψ a).symm))
+  exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers r) (AlgEquiv.ofCommutes e₀
+    fun a ↦ Subtype.ext ((e.commutes (a : A)).trans (hψ a).symm))
 
 /-- The intersection of two stable affine opens of a separated scheme. -/
 noncomputable def inf [X.IsSeparated] : StableAffineOpen ρ where

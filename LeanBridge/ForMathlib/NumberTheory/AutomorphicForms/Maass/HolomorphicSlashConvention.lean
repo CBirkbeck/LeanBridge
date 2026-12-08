@@ -102,7 +102,7 @@ lemma maassSlash_im_rpow_mul_eq {γ : GL (Fin 2) ℝ} (hγ : γ.det.val = 1) (z 
   rw [maassSlash, him, hpow, holomorphicSlash, cpow_neg]
   push_cast
   field_simp
-  linear_combination (((z.im ^ (k / 2) : ℝ) : ℂ) * F ↑(γ • z)) * exp_neg_arg_mul_cpow k hd
+  linear_combination F ↑(γ • z) * exp_neg_arg_mul_cpow k hd
 
 variable {k F} in
 /-- **The unitary slash action of `y^(k/2) F`**: if `F(γz) = μ (cz + d)^k F(z)` for
@@ -159,7 +159,7 @@ lemma maassLaplacian_im_rpow_mul_eq (hF : ContDiffOn ℝ 2 F {u | 0 < u.im}) (hw
     Real.rpow_sub_one hw.ne', Real.rpow_sub_one hw.ne', Real.rpow_sub_one hw.ne']
   push_cast
   field_simp
-  linear_combination (4 * ((w.im ^ (k / 2) : ℝ) : ℂ) * k * w.im * fderiv ℝ F w Complex.I) * I_sq
+  linear_combination (4 * k * w.im * fderiv ℝ F w Complex.I) * I_sq
 
 variable {k F} [Γ.HasDetOne] in
 /-- **The transformation laws of the two conventions correspond** (LMFDB `mf.maass.mwf`, remark):

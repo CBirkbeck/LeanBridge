@@ -73,49 +73,50 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] (ζ π : B)
 
 lemma reducedNorm_sum_fin_four (x : Fin 4 → B) (c : Fin 4 → ℚ) : reducedNorm B (∑ i, c i • x i) =
     ∑ i, ∑ j, c i * c j * if i = j then reducedNorm B (x i) else if i < j then
-      reducedTrace B (x i) * reducedTrace B (x j) - reducedTrace B (x i * x j) else 0 := by
-  simp only [Fin.sum_univ_four, reducedNorm_add, reducedTrace_add, add_mul, reducedNorm_smul,
-    reducedTrace_smul, smul_mul_smul_comm]
+      ratReducedTrace B (x i) * ratReducedTrace B (x j) - ratReducedTrace B (x i * x j) else 0 := by
+  simp only [Fin.sum_univ_four, reducedNorm_add, ratReducedTrace_add, add_mul, reducedNorm_smul,
+    ratReducedTrace_smul, smul_mul_smul_comm]
   simp
   ring1
 
 lemma reducedNorm_sub_intCast (h4 : finrank ℚ B = 4) (a : ℤ) :
-    reducedNorm B (ζ - a) = reducedNorm B ζ - a * reducedTrace B ζ + a ^ 2 := by
+    reducedNorm B (ζ - a) = reducedNorm B ζ - a * ratReducedTrace B ζ + a ^ 2 := by
   rw [← map_intCast (algebraMap ℚ B), sub_eq_add_neg, ← map_neg, reducedNorm_add,
-    reducedNorm_algebraMap _ h4, reducedTrace_algebraMap _ h4, ← Algebra.commutes,
-    ← Algebra.smul_def, reducedTrace_smul]
+    reducedNorm_algebraMap _ h4, ratReducedTrace_algebraMap _ h4, ← Algebra.commutes,
+    ← Algebra.smul_def, ratReducedTrace_smul]
   ring1
 
-lemma reducedTrace_mul_self (x : B) :
-    reducedTrace B (x * x) = reducedTrace B x ^ 2 - 2 * reducedNorm B x := by
+lemma ratReducedTrace_mul_self (x : B) :
+    ratReducedTrace B (x * x) = ratReducedTrace B x ^ 2 - 2 * reducedNorm B x := by
   rw [reducedNorm, ← sq]
   ring1
 
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B]
 
 lemma det_traceGram (h4 : finrank ℚ B = 4) :
-    (Matrix.of fun i j ↦ reducedTrace B (![1, ζ, π, ζ * π] i * ![1, ζ, π, ζ * π] j)).det =
-      -(reducedTrace B (ζ * π) ^ 2 - reducedTrace B ζ * reducedTrace B π * reducedTrace B (ζ * π) +
-        reducedNorm B ζ * reducedTrace B π ^ 2 +
-          reducedNorm B π * (reducedTrace B ζ ^ 2 - 4 * reducedNorm B ζ)) ^ 2 := by
-  have h0 : reducedTrace B 1 = 2 := by
-    rw [← map_one (algebraMap ℚ B), reducedTrace_algebraMap _ h4, mul_one]
-  have h1 : reducedTrace B (ζ * (ζ * π)) = reducedTrace B ζ * reducedTrace B (ζ * π) -
-      reducedNorm B ζ * reducedTrace B π := by
-    rw [← mul_assoc, mul_self_eq_reducedTrace_smul_sub ζ h4, sub_mul, smul_mul_assoc,
-      ← Algebra.smul_def, reducedTrace_sub, reducedTrace_smul, reducedTrace_smul]
-  have h2 : reducedTrace B (π * (ζ * π)) = reducedTrace B π * reducedTrace B (ζ * π) -
-      reducedNorm B π * reducedTrace B ζ := by
-    rw [reducedTrace_mul_comm, mul_assoc, mul_self_eq_reducedTrace_smul_sub π h4, mul_sub,
-      mul_smul_comm, ← Algebra.commutes, ← Algebra.smul_def, reducedTrace_sub, reducedTrace_smul,
-      reducedTrace_smul]
-  have h5 : reducedTrace B (π * ζ) = reducedTrace B (ζ * π) := reducedTrace_mul_comm π ζ
-  have h6 : reducedTrace B (ζ * π * ζ) = reducedTrace B (ζ * (ζ * π)) :=
-    reducedTrace_mul_comm _ _
-  have h7 : reducedTrace B (ζ * π * π) = reducedTrace B (π * (ζ * π)) :=
-    reducedTrace_mul_comm _ _
+    (Matrix.of fun i j ↦ ratReducedTrace B (![1, ζ, π, ζ * π] i * ![1, ζ, π, ζ * π] j)).det =
+      -(ratReducedTrace B (ζ * π) ^ 2 -
+        ratReducedTrace B ζ * ratReducedTrace B π * ratReducedTrace B (ζ * π) +
+          reducedNorm B ζ * ratReducedTrace B π ^ 2 +
+            reducedNorm B π * (ratReducedTrace B ζ ^ 2 - 4 * reducedNorm B ζ)) ^ 2 := by
+  have h0 : ratReducedTrace B 1 = 2 := by
+    rw [← map_one (algebraMap ℚ B), ratReducedTrace_algebraMap _ h4, mul_one]
+  have h1 : ratReducedTrace B (ζ * (ζ * π)) = ratReducedTrace B ζ * ratReducedTrace B (ζ * π) -
+      reducedNorm B ζ * ratReducedTrace B π := by
+    rw [← mul_assoc, mul_self_eq_ratReducedTrace_smul_sub ζ h4, sub_mul, smul_mul_assoc,
+      ← Algebra.smul_def, ratReducedTrace_sub, ratReducedTrace_smul, ratReducedTrace_smul]
+  have h2 : ratReducedTrace B (π * (ζ * π)) = ratReducedTrace B π * ratReducedTrace B (ζ * π) -
+      reducedNorm B π * ratReducedTrace B ζ := by
+    rw [ratReducedTrace_mul_comm, mul_assoc, mul_self_eq_ratReducedTrace_smul_sub π h4, mul_sub,
+      mul_smul_comm, ← Algebra.commutes, ← Algebra.smul_def, ratReducedTrace_sub,
+      ratReducedTrace_smul, ratReducedTrace_smul]
+  have h5 : ratReducedTrace B (π * ζ) = ratReducedTrace B (ζ * π) := ratReducedTrace_mul_comm π ζ
+  have h6 : ratReducedTrace B (ζ * π * ζ) = ratReducedTrace B (ζ * (ζ * π)) :=
+    ratReducedTrace_mul_comm _ _
+  have h7 : ratReducedTrace B (ζ * π * π) = ratReducedTrace B (π * (ζ * π)) :=
+    ratReducedTrace_mul_comm _ _
   simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
-  simp [Fin.succAbove, h0, h1, h2, h5, h6, h7, reducedTrace_mul_self, reducedNorm_mul _ _ h4]
+  simp [Fin.succAbove, h0, h1, h2, h5, h6, h7, ratReducedTrace_mul_self, reducedNorm_mul _ _ h4]
   ring1
 
 end QuaternionAlgebra
@@ -194,8 +195,8 @@ lemma exists_padicNorm_reducedNorm_sum_lt_one (h4 : finrank ℚ B = 4) (hO : O.I
     ∃ c : Fin 4 → ℤ, (∃ i, ¬(p : ℤ) ∣ c i) ∧
       padicNorm p (reducedNorm B (∑ i, (c i : ℚ) • (b i : B))) < 1 := by
   choose nz hnz using fun i ↦ exists_reducedNorm_eq_intCast h4 hO (b i).2
-  choose tz htz using fun i ↦ exists_reducedTrace_eq_intCast h4 hO (b i).2
-  choose gz hgz using fun i j ↦ exists_reducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
+  choose tz htz using fun i ↦ exists_ratReducedTrace_eq_intCast h4 hO (b i).2
+  choose gz hgz using fun i j ↦ exists_ratReducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
   let U : Matrix (Fin 4) (Fin 4) ℤ := fun i j ↦
     if i = j then nz i else if i < j then tz i * tz j - gz i j else 0
   let Q : QuadraticForm (ZMod p) (Fin 4 → ZMod p) :=
@@ -208,7 +209,7 @@ lemma exists_padicNorm_reducedNorm_sum_lt_one (h4 : finrank ℚ B = 4) (hO : O.I
     rw [← ZMod.natCast_zmod_val (v i)]
     exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr h
   have hU (i j : Fin 4) : (if i = j then reducedNorm B (b i) else if i < j then
-      reducedTrace B (b i) * reducedTrace B (b j) - reducedTrace B (b i * b j) else 0) =
+      ratReducedTrace B (b i) * ratReducedTrace B (b j) - ratReducedTrace B (b i * b j) else 0) =
         ((U i j : ℤ) : ℚ) := by
     simp only [U]
     split_ifs <;> simp [hnz, htz, hgz]
@@ -221,7 +222,7 @@ lemma exists_padicNorm_reducedNorm_sum_lt_one (h4 : finrank ℚ B = 4) (hO : O.I
   exact_mod_cast hN
 
 lemma sq_eq_abs_det_of_quaternionDiscrd_eq (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
-    {g : Fin 4 → Fin 4 → ℤ} (hg : ∀ i j, reducedTrace B ((b i : B) * b j) = g i j)
+    {g : Fin 4 → Fin 4 → ℤ} (hg : ∀ i j, ratReducedTrace B ((b i : B) * b j) = g i j)
     (hd : O.quaternionDiscrd = d) : (d : ℤ) ^ 2 = |(Matrix.of g).det| := by
   have h : (d : ℚ) ^ 2 = |(((Matrix.of g).det : ℤ) : ℚ)| := by
     rw [← hd, quaternionDiscrd_sq h4 hO, quaternionDisc_eq_quaternionDiscOfBasis h4 hO b,
@@ -239,17 +240,17 @@ lemma dvd_of_quaternionDiscrd_eq (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B �
     (hO : O.IsQuaternionOrder) (hd : O.quaternionDiscrd = d) : p ∣ d := by
   rcases nonempty_basis_of_isQuaternionOrder h4 hO with ⟨b⟩
   rcases exists_padicNorm_reducedNorm_sum_lt_one (p := p) b h4 hO with ⟨c, ⟨i, hi⟩, hc⟩
-  choose g hg using fun i j ↦ exists_reducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
+  choose g hg using fun i j ↦ exists_ratReducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
   have hcol (j : Fin 4) : (p : ℤ) ∣ ∑ i, c i * g i j := by
     have h1 :
-        reducedTrace B ((∑ i, (c i : ℚ) • (b i : B)) * b j) = ((∑ i, c i * g i j : ℤ) : ℚ) := by
-      rw [Finset.sum_mul, ← reducedTraceₗ_apply, map_sum]
+        ratReducedTrace B ((∑ i, (c i : ℚ) • (b i : B)) * b j) = ((∑ i, c i * g i j : ℤ) : ℚ) := by
+      rw [Finset.sum_mul, ← ratReducedTraceₗ_apply, map_sum]
       push_cast
       refine Finset.sum_congr rfl fun i _ ↦ ?_
-      rw [smul_mul_assoc, map_smul, reducedTraceₗ_apply, hg, smul_eq_mul]
+      rw [smul_mul_assoc, map_smul, ratReducedTraceₗ_apply, hg, smul_eq_mul]
     rw [← padicNorm.int_lt_one_iff, ← h1]
     refine (sq_lt_one_iff₀ (padicNorm.nonneg _)).mp
-      ((padicNorm_reducedTrace_sq_le _ h4 hp).trans_lt ?_)
+      ((padicNorm_ratReducedTrace_sq_le _ h4 hp).trans_lt ?_)
     rcases exists_reducedNorm_eq_intCast h4 hO (b j).2 with ⟨n, hn⟩
     rw [reducedNorm_mul _ _ h4, padicNorm.mul, hn]
     exact (mul_le_of_le_one_right (padicNorm.nonneg _) (padicNorm.of_int n)).trans_lt hc
@@ -333,30 +334,31 @@ lemma IsEichlerOrder.exists_eq_intCast_add (h4 : finrank ℚ B = 4)
       field_simp
     · rw [pow_one, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul, mul_inv_cancel₀ hp0, one_smul]
       exact mul_mem hu hv
-  rcases exists_reducedTrace_eq_intCast h4 hOq hπ with ⟨s, hs⟩
-  have hπbar : algebraMap ℚ B (reducedTrace B π) - π ∈ O := by
+  rcases exists_ratReducedTrace_eq_intCast h4 hOq hπ with ⟨s, hs⟩
+  have hπbar : algebraMap ℚ B (ratReducedTrace B π) - π ∈ O := by
     rw [hs, map_intCast]
     exact sub_mem (intCast_mem _ s) hπ
-  have hπbarπ : (algebraMap ℚ B (reducedTrace B π) - π) * π = algebraMap ℚ B (reducedNorm B π) := by
-    rw [sub_mul, mul_self_eq_reducedTrace_smul_sub π h4, Algebra.smul_def]
+  have hπbarπ :
+      (algebraMap ℚ B (ratReducedTrace B π) - π) * π = algebraMap ℚ B (reducedNorm B π) := by
+    rw [sub_mul, mul_self_eq_ratReducedTrace_smul_sub π h4, Algebra.smul_def]
     abel
   have hπn : padicNorm p (reducedNorm B π) ≤ (p : ℚ)⁻¹ := hm ▸ padicNorm_natCast_mul_le m
   have hπbarn :
-      padicNorm p (reducedNorm B (algebraMap ℚ B (reducedTrace B π) - π)) ≤ (p : ℚ)⁻¹ := by
-    rw [reducedNorm_algebraMap_reducedTrace_sub _ h4]
+      padicNorm p (reducedNorm B (algebraMap ℚ B (ratReducedTrace B π) - π)) ≤ (p : ℚ)⁻¹ := by
+    rw [reducedNorm_algebraMap_ratReducedTrace_sub _ h4]
     exact hπn
   rcases H x hx with ⟨a, ha⟩
   have hu : x - a ∈ O := sub_mem hx (intCast_mem _ a)
-  have hy₁ : (p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (reducedTrace B π) - π)) ∈ O :=
+  have hy₁ : (p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (ratReducedTrace B π) - π)) ∈ O :=
     hmul _ _ hu hπbar (hle _ hu ha) hπbarn
   rcases H _ hy₁ with ⟨a₁, ha₁⟩
-  have hu₁ : (p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (reducedTrace B π) - π)) - a₁ ∈ O :=
+  have hu₁ : (p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (ratReducedTrace B π) - π)) - a₁ ∈ O :=
     sub_mem hy₁ (intCast_mem _ a₁)
   have hy₂ : (p : ℚ)⁻¹ •
-      (((p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (reducedTrace B π) - π)) - a₁) * π) ∈ O :=
+      (((p : ℚ)⁻¹ • ((x - a) * (algebraMap ℚ B (ratReducedTrace B π) - π)) - a₁) * π) ∈ O :=
     hmul _ _ hu₁ hπ (hle _ hu₁ ha₁) hπn
   set u : B := x - a with hu_def
-  set y₁ : B := (p : ℚ)⁻¹ • (u * (algebraMap ℚ B (reducedTrace B π) - π)) with hy₁_def
+  set y₁ : B := (p : ℚ)⁻¹ • (u * (algebraMap ℚ B (ratReducedTrace B π) - π)) with hy₁_def
   set y₂ : B := (p : ℚ)⁻¹ • ((y₁ - a₁) * π) with hy₂_def
   have h1 : y₁ * π = m • u := by
     rw [hy₁_def, smul_mul_assoc, mul_assoc, hπbarπ, hm, ← Algebra.commutes, ← Algebra.smul_def,
@@ -382,17 +384,17 @@ ramified prime `p`: an element `ζ` with `p ∤ trd(ζ)² - 4 nrd(ζ)`. Otherwis
 would be an integer modulo the elements of reduced norm divisible by `p`, and then, for the
 uniformiser `π`, `O = ℤ + ℤ π + p O`, too small for an order of rank `4`. -/
 lemma IsEichlerOrder.exists_not_dvd_sq_sub (h4 : finrank ℚ B = 4)
-    (hp : IsRamifiedAt B ⟨p, Fact.out⟩) (hO : O.IsEichlerOrder) :
-    ∃ ζ ∈ O, ∃ t n : ℤ, reducedTrace B ζ = t ∧ reducedNorm B ζ = n ∧ ¬(p : ℤ) ∣ t ^ 2 - 4 * n := by
+    (hp : IsRamifiedAt B ⟨p, Fact.out⟩) (hO : O.IsEichlerOrder) : ∃ ζ ∈ O, ∃ t n : ℤ,
+      ratReducedTrace B ζ = t ∧ reducedNorm B ζ = n ∧ ¬(p : ℤ) ∣ t ^ 2 - 4 * n := by
   have hOq : O.IsQuaternionOrder := hO.isQuaternionOrder h4
   by_contra hne
   rcases hO.exists_reducedNorm_eq_mul h4 hp with ⟨π, hπ, m, hm, hpm⟩
   have H (ζ : B) (hζ : ζ ∈ O) : ∃ a : ℤ, padicNorm p (reducedNorm B (ζ - a)) < 1 := by
-    rcases exists_reducedTrace_eq_intCast h4 hOq hζ with ⟨t, ht⟩
+    rcases exists_ratReducedTrace_eq_intCast h4 hOq hζ with ⟨t, ht⟩
     rcases exists_reducedNorm_eq_intCast h4 hOq hζ with ⟨n, hn⟩
     rcases exists_dvd_sq_sub_mul_add (by_contra fun h ↦ hne ⟨ζ, hζ, t, n, ht, hn, h⟩) with
       ⟨a, ha⟩
-    have h : reducedNorm B ζ - a * reducedTrace B ζ + a ^ 2 = ((a ^ 2 - t * a + n : ℤ) : ℚ) := by
+    have h : reducedNorm B ζ - a * ratReducedTrace B ζ + a ^ 2 = ((a ^ 2 - t * a + n : ℤ) : ℚ) := by
       rw [ht, hn]
       push_cast
       ring1
@@ -404,9 +406,10 @@ lemma IsEichlerOrder.exists_not_dvd_sq_sub (h4 : finrank ℚ B = 4)
 
 lemma natCast_dvd_of_det_eq (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
     (hd : O.quaternionDiscrd = d) {e : Fin 4 → B} (he : ∀ i, e i ∈ O) {Δ : ℤ}
-    (hΔ : (Matrix.of fun i j ↦ reducedTrace B (e i * e j)).det = -(Δ : ℚ) ^ 2) : (d : ℤ) ∣ Δ := by
+    (hΔ : (Matrix.of fun i j ↦ ratReducedTrace B (e i * e j)).det = -(Δ : ℚ) ^ 2) :
+    (d : ℤ) ∣ Δ := by
   rcases nonempty_basis_of_isQuaternionOrder h4 hO with ⟨b⟩
-  choose g hg using fun i j ↦ exists_reducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
+  choose g hg using fun i j ↦ exists_ratReducedTrace_eq_intCast h4 hO (mul_mem (b i).2 (b j).2)
   let M : Matrix (Fin 4) (Fin 4) ℤ := Matrix.of fun k i ↦ b.repr ⟨e i, he i⟩ k
   have he' (i : Fin 4) : e i = ∑ k, ((M k i : ℤ) : ℚ) • (b k : B) := by
     have h : ∑ k, b.repr ⟨e i, he i⟩ k • (b k : B) = e i := by
@@ -414,17 +417,17 @@ lemma natCast_dvd_of_det_eq (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
         congrArg Subtype.val (b.sum_repr ⟨e i, he i⟩)
     conv_lhs => rw [← h]
     simp [M, Int.cast_smul_eq_zsmul]
-  have hG : (Matrix.of fun i j ↦ reducedTrace B (e i * e j)) =
+  have hG : (Matrix.of fun i j ↦ ratReducedTrace B (e i * e j)) =
       (M.map ((↑) : ℤ → ℚ)).transpose * (Matrix.of g).map ((↑) : ℤ → ℚ) * M.map ((↑) : ℤ → ℚ) := by
     ext i j
-    rw [Matrix.of_apply, he' i, he' j, Finset.sum_mul_sum, ← reducedTraceₗ_apply, map_sum]
+    rw [Matrix.of_apply, he' i, he' j, Finset.sum_mul_sum, ← ratReducedTraceₗ_apply, map_sum]
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply, Matrix.of_apply,
       Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun l _ ↦ ?_
     rw [map_sum]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rw [smul_mul_smul_comm, map_smul, reducedTraceₗ_apply, hg, smul_eq_mul]
+    rw [smul_mul_smul_comm, map_smul, ratReducedTraceₗ_apply, hg, smul_eq_mul]
     ring1
   have hdet : M.det ^ 2 * (Matrix.of g).det = -Δ ^ 2 := by
     rw [hG, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, ← Int.cast_det,
@@ -452,13 +455,13 @@ lemma IsEichlerOrder.not_sq_dvd_of_quaternionDiscrd_eq (h4 : finrank ℚ B = 4)
   have hp1 : (p : ℚ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
   rcases hO.exists_reducedNorm_eq_mul h4 hp with ⟨π, hπ, m, hm, hpm⟩
   rcases hO.exists_not_dvd_sq_sub h4 hp with ⟨ζ, hζ, t, n, ht, hn, htn⟩
-  rcases exists_reducedTrace_eq_intCast h4 hOq hπ with ⟨s, hs⟩
-  rcases exists_reducedTrace_eq_intCast h4 hOq (mul_mem hζ hπ) with ⟨c, hc⟩
-  have hdvd (x : B) {z : ℤ} (hz : reducedTrace B x = z)
+  rcases exists_ratReducedTrace_eq_intCast h4 hOq hπ with ⟨s, hs⟩
+  rcases exists_ratReducedTrace_eq_intCast h4 hOq (mul_mem hζ hπ) with ⟨c, hc⟩
+  have hdvd (x : B) {z : ℤ} (hz : ratReducedTrace B x = z)
       (hx : padicNorm p (reducedNorm B x) ≤ (p : ℚ)⁻¹) : (p : ℤ) ∣ z := by
     rw [← padicNorm.int_lt_one_iff, ← hz]
     exact (sq_lt_one_iff₀ (padicNorm.nonneg _)).mp
-      ((padicNorm_reducedTrace_sq_le x h4 hp).trans_lt (hx.trans_lt hp1))
+      ((padicNorm_ratReducedTrace_sq_le x h4 hp).trans_lt (hx.trans_lt hp1))
   have hpn : padicNorm p (reducedNorm B π) ≤ (p : ℚ)⁻¹ := hm ▸ padicNorm_natCast_mul_le m
   have hps : (p : ℤ) ∣ s := hdvd π hs hpn
   have hpc : (p : ℤ) ∣ c := by
@@ -468,8 +471,9 @@ lemma IsEichlerOrder.not_sq_dvd_of_quaternionDiscrd_eq (h4 : finrank ℚ B = 4)
   have he (i : Fin 4) : ![1, ζ, π, ζ * π] i ∈ O := by
     fin_cases i
     exacts [one_mem O, hζ, hπ, mul_mem hζ hπ]
-  have hΔ : (Matrix.of fun i j ↦ reducedTrace B (![1, ζ, π, ζ * π] i * ![1, ζ, π, ζ * π] j)).det =
-      -((c ^ 2 - t * s * c + n * s ^ 2 + p * m * (t ^ 2 - 4 * n) : ℤ) : ℚ) ^ 2 := by
+  have hΔ :
+      (Matrix.of fun i j ↦ ratReducedTrace B (![1, ζ, π, ζ * π] i * ![1, ζ, π, ζ * π] j)).det =
+        -((c ^ 2 - t * s * c + n * s ^ 2 + p * m * (t ^ 2 - 4 * n) : ℤ) : ℚ) ^ 2 := by
     rw [det_traceGram _ _ h4, hc, ht, hs, hn, hm]
     push_cast
     ring1

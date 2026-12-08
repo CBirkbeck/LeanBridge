@@ -137,7 +137,7 @@ private lemma nonempty_isometry_hyperbolicPlane_orthogonalSum {x y : L}
 
 private lemma exists_hyperbolic_pair (hLe : L.IsEven) (hLu : L.IsUnimodular) (hL : L.IsIndefinite) :
     ∃ x y : L, L.integralForm x x = 0 ∧ L.integralForm y y = 0 ∧ L.integralForm x y = 1 := by
-  rcases hLu.exists_integralForm_eq_one hL with ⟨x, y, hx, hxy⟩
+  rcases hLu.exists_integralForm_eq_one_of_isIndefinite hL with ⟨x, y, hx, hxy⟩
   rcases hLe y with ⟨k, hk⟩
   rw [integralNorm_apply] at hk
   have hyx : L.integralForm y x = 1 := (L.isSymm_integralForm.eq y x).trans hxy

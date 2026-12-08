@@ -30,9 +30,9 @@ basis `e₀^a e₁^b` to `X^b`. The unipotent `(1, 1; 0, 1)` acts on its image b
 * `SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ_eq_bot`: `E_{j,k}(Γ₂) = 0` for `j > 0`.
 -/
 
-open ModularGroup Module Polynomial TauCeti
-
 open Matrix hiding one_zpow
+
+open ModularGroup Module Polynomial TauCeti
 
 open scoped MatrixGroups TensorProduct
 

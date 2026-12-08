@@ -144,10 +144,9 @@ quotient curve of a geometrically integral regular proper curve `X` by a finite 
 automorphisms of `X` over `k`, in the sense of `AlgebraicGeometry.Scheme.IsQuotientCurve`, then
 `π` is surjective, since `Y` is isomorphic to `X / H'` compatibly with the projections. -/
 lemma surjective_left_of_isQuotientCurve (hπ : IsQuotientCurve H' π) : Surjective π.left := by
-  rw [← (isQuotientCurve_toQuotient_comap H').comp_uniqueUpToIso_hom hπ, Over.comp_left]
-  have hs : Surjective ((toOver k).map (toQuotient (H'.comap ((toOver k).mapAut X)))).left :=
-    surjective_toQuotient _
-  infer_instance
+  rw [← (isQuotientCurve_toQuotient_comap H').comp_uniqueUpToIso_hom hπ, Over.comp_left,
+    MorphismProperty.cancel_right_of_respectsIso @Surjective]
+  exact surjective_toQuotient _
 
 /-- **The fibres of the projection onto a quotient curve are the orbits**: if `π : X ⟶ Y` exhibits
 `Y` as the quotient curve of a geometrically integral regular proper curve `X` by a finite group

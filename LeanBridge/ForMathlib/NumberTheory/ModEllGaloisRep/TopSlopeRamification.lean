@@ -146,7 +146,7 @@ lemma ramificationIndex_quotient_eq (he : Continuous e) (𝔪 : MaximalSpectrum 
   have h1 : Module.finrank ℚ_[ℓ] (v.adicCompletion ℚ) = 1 :=
     Module.finrank_of_bijective_algebraMap e.bijective
   let ψ : ℚ_[ℓ] ⊗[ℚ] L →ₐ[ℚ_[ℓ]] w.adicCompletion L :=
-    { localAlgebraToCompletion L ℓ e w with
+    { (localAlgebraToCompletion L ℓ e w).toRingHom with
       commutes' := fun a ↦ by
         simp [localAlgebraToCompletion_tmul, RingHom.algebraMap_toAlgebra] }
   let σ : ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) ≃ₐ[ℚ_[ℓ]] w.adicCompletion L :=
@@ -210,7 +210,7 @@ lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] 
   have (w : W) : IsScalarTower ℚ_[ℓ] (v.adicCompletion ℚ) (w.1.adicCompletion L) :=
     .of_algebraMap_eq fun _ ↦ rfl
   let ψ (w : W) : ℚ_[ℓ] ⊗[ℚ] L →ₐ[ℚ_[ℓ]] w.1.adicCompletion L :=
-    { localAlgebraToCompletion L ℓ e w.1 with
+    { (localAlgebraToCompletion L ℓ e w.1).toRingHom with
       commutes' := fun a ↦ by
         simp [localAlgebraToCompletion_tmul, RingHom.algebraMap_toAlgebra] }
   let Φ : ℚ_[ℓ] ⊗[ℚ] L →ₐ[ℚ_[ℓ]] ∀ w : W, w.1.adicCompletion L := AlgHom.pi ψ

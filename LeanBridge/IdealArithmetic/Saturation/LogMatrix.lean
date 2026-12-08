@@ -489,7 +489,7 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
       unfold Function.Injective
       by_contra! hc
       obtain ⟨a,b, habeq, hneq⟩ := hc
-      rw [Matrix.rank_eq_finrank_span_cols, Eq.comm] at hrank
+      rw [← Matrix.finrank_span_range_col, Eq.comm] at hrank
       have := hrank ▸ (finrank_span_le_card _)
       simp at this
       have hunivcard : (Finset.univ (α := ι ⊕ γ)).card = Fintype.card ι + Fintype.card γ := by

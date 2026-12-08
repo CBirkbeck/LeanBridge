@@ -129,8 +129,8 @@ def dualNumberDerivationAut : F[ε] ≃ₐ[k] F[ε] where
     ext <;> simp [mul_add, mul_comm, add_add_add_comm, add_comm]
   map_add' x y := by
     ext <;> simp [add_add_add_comm]
-  commutes' c := by
-    ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl']
+  map_smul' c x := by
+    ext <;> simp
 
 lemma fst_dualNumberDerivationAut (x : F[ε]) : (dualNumberDerivationAut D x).fst = x.fst := by
   simp [dualNumberDerivationAut]

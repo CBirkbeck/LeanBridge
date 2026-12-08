@@ -23,7 +23,7 @@ compact subgroups, the subgroups `H` defining the Shimura curves `X_H`, and they
 
 ## Main results
 
-* `Subalgebra.exists_sq_reducedTrace_div_eq_intCast`: `trd(γ)² / nrd(γ)` is an integer for `γ` in
+* `Subalgebra.exists_sq_ratReducedTrace_div_eq_intCast`: `trd(γ)² / nrd(γ)` is an integer for `γ` in
   the normalizer of an order.
 * `Subalgebra.finite_autPmMu` (LMFDB `shimcurve.aut_pm_mu_o`): `Aut_{±μ}(O)` is finite for an order
   `O` of a quaternion algebra over `ℚ` and `μ` with `μ²` a negative rational number.
@@ -63,26 +63,26 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] [Algebra.IsCentral ℚ B] [IsSimpl
 
 /-- **`trd(γ)² / nrd(γ)` is an integer for `γ` in the normalizer of an order** of a quaternion
 algebra over `ℚ`: it is the trace of the conjugation by `γ`, which maps the order onto itself. -/
-lemma exists_sq_reducedTrace_div_eq_intCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
+lemma exists_sq_ratReducedTrace_div_eq_intCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
     (hγ : γ ∈ O.unitsNormalizer) :
-    ∃ z : ℤ, reducedTrace B (γ : B) ^ 2 / reducedNorm B (γ : B) = z := by
+    ∃ z : ℤ, ratReducedTrace B (γ : B) ^ 2 / reducedNorm B (γ : B) = z := by
   rcases exists_trace_eq_intCast h4 hO
     (LinearMap.mulLeft ℚ (γ : B) ∘ₗ LinearMap.mulRight ℚ (↑γ⁻¹ : B)) fun x hx ↦ by
       rw [LinearMap.comp_apply, LinearMap.mulRight_apply, LinearMap.mulLeft_apply, ← mul_assoc]
       exact conj_mem_of_mem_unitsNormalizer hγ hx with ⟨z, hz⟩
   exact ⟨z, by
-    rw [← hz, trace_mulLeft_comp_mulRight _ _ h4, reducedTrace_inv h4, sq, mul_div_assoc]⟩
+    rw [← hz, trace_mulLeft_comp_mulRight _ _ h4, ratReducedTrace_inv h4, sq, mul_div_assoc]⟩
 
 lemma exists_lt_four_mul_sq_eq (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) (hm : m < 0)
     (hμ : μ * μ = algebraMap ℚ B m) (hγ : γ ∈ O.unitsNormalizer) {s t : ℚ} (ht : t ≠ 0)
     (hst : (γ : B) = algebraMap ℚ B s + t • μ) :
     ∃ c : ℕ, c < 4 ∧ (4 - (c : ℚ)) * (s / t) ^ 2 = -(c * m) := by
-  rcases exists_sq_reducedTrace_div_eq_intCast h4 hO hγ with ⟨z, hz⟩
+  rcases exists_sq_ratReducedTrace_div_eq_intCast h4 hO hγ with ⟨z, hz⟩
   have hmt : 0 < -m * t ^ 2 := mul_pos (neg_pos.mpr hm) (sq_pos_of_ne_zero ht)
   have hD : 0 < s ^ 2 - m * t ^ 2 := by
     nlinarith [sq_nonneg s]
-  rw [hst, reducedTrace_add, reducedTrace_algebraMap _ h4, reducedTrace_smul,
-    reducedTrace_eq_zero_of_mul_self_eq h4 hm hμ, mul_zero, add_zero,
+  rw [hst, ratReducedTrace_add, ratReducedTrace_algebraMap _ h4, ratReducedTrace_smul,
+    ratReducedTrace_eq_zero_of_mul_self_eq h4 hm hμ, mul_zero, add_zero,
     reducedNorm_algebraMap_add_smul h4 hm hμ, div_eq_iff hD.ne'] at hz
   have hz0 : (0 : ℚ) ≤ z := nonneg_of_mul_nonneg_left (hz ▸ sq_nonneg _) hD
   have hz4 : (z : ℚ) < 4 := lt_of_mul_lt_mul_right (by nlinarith) hD.le
@@ -113,8 +113,8 @@ lemma finite_image_mk_setOf_mul_comm (h4 : finrank ℚ B = 4) (hO : O.IsQuaterni
   refine ((Set.finite_singleton 1).union
     ((finite_setOf_exists_lt_four_mul_sq_eq m).image g)).subset ?_
   rintro _ ⟨γ, hγ, rfl⟩
-  let s : ℚ := reducedTrace B ((γ : Bˣ) : B) / 2
-  let t : ℚ := reducedTrace B (((γ : Bˣ) : B) * μ) / (2 * m)
+  let s : ℚ := ratReducedTrace B ((γ : Bˣ) : B) / 2
+  let t : ℚ := ratReducedTrace B (((γ : Bˣ) : B) * μ) / (2 * m)
   have hst : ((γ : Bˣ) : B) = algebraMap ℚ B s + t • μ :=
     eq_algebraMap_add_smul_of_mul_comm h4 hm hμ hγ
   by_cases ht : t = 0

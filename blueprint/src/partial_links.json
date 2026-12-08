@@ -340,7 +340,7 @@
   "av.fq.order": {
     "Algebra.Etale": "Mathlib.RingTheory.Etale.Basic",
     "Algebra.Etale.iff_exists_algEquiv_prod": "Mathlib.RingTheory.Etale.Field",
-    "Submodule.IsLattice": "Mathlib.Algebra.Module.Lattice",
+    "Submodule.IsLattice": "Mathlib.Algebra.Module.Lattice.Basic",
     "integralClosure": "Mathlib.RingTheory.IntegralClosure.Algebra.Basic",
     "TauCeti.GlobalNumberFields.NumberFieldOrder": "TauCeti.NumberTheory.NumberField.Global.Orders.Basic"
   },
@@ -404,7 +404,7 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
   "av.isogeny": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_toSchemeHom_of_surjective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
@@ -423,7 +423,7 @@
   },
   "av.tate_module": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
-    "TauCeti.GroupScheme.torsion": "TauCeti.AlgebraicGeometry.GroupScheme.Torsion",
+    "TauCeti.GroupScheme.torsion": "TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic",
     "TauCeti.TateModule": "TauCeti.Algebra.Module.Torsion.TateModule",
     "WeierstrassCurve.tateModuleGaloisRepresentation": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois"
   },
@@ -669,7 +669,7 @@
     "WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.numberFieldSha": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Sha",
     "WeierstrassCurve.mem_numberFieldSha_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Sha",
-    "WeierstrassCurve.shafarevichTateGroup": "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer"
+    "WeierstrassCurve.shafarevichTateGroup": "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic"
   },
   "ec.complex_multiplication": {
     "WeierstrassCurve.HasCM": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.Basic",
@@ -707,7 +707,7 @@
     "TauCeti.Isogeny.mulByIntIsogeny": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.MapsInfinity"
   },
   "ec.galois_rep": {
-    "WeierstrassCurve.torsionGaloisAction": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois",
+    "WeierstrassCurve.torsionGaloisAction": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic",
     "WeierstrassCurve.modGaloisRepresentationGL": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic",
     "WeierstrassCurve.tateModuleGaloisRepresentation": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois",
     "WeierstrassCurve.tateModuleGaloisRepresentationGL": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic",
@@ -776,7 +776,7 @@
     "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
     "WeierstrassCurve.localPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
     "WeierstrassCurve.complexPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
-    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod",
+    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
     "WeierstrassCurve.minimalDiscriminantIdeal": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal"
   },
   "ec.q.analytic_rank": {
@@ -806,7 +806,7 @@
     "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.tamagawaProduct": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
+    "WeierstrassCurve.tamagawaProduct": "TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product",
     "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic"
   },
   "ec.q.conductor": {
@@ -862,8 +862,8 @@
   },
   "ec.q.period_lattice": {},
   "ec.q.real_period": {
-    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod",
-    "WeierstrassCurve.realPeriodLIntegral": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod",
+    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
+    "WeierstrassCurve.realPeriodLIntegral": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
     "WeierstrassCurve.reducedMinimalModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced"
   },
   "ec.q.serre_invariants": {
@@ -939,7 +939,7 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.exists_isMordellWeilGenerators": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MordellWeilGenerators"
   },
   "g2c.decomposition": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product"
@@ -1020,7 +1020,7 @@
   },
   "g2c.isogeny_class": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic"
   },
   "g2c.jac_end_lattice": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
@@ -1046,7 +1046,7 @@
   "g2c.local_invariants": {
     "GenusTwoCurve.minimalDiscriminant": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant",
     "AlgebraicGeometry.Scheme.HasGoodReductionAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction",
-    "WeierstrassCurve.tamagawaNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa"
+    "WeierstrassCurve.tamagawaNumber": "TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local"
   },
   "g2c.locally_solvable": {
     "AlgebraicGeometry.Scheme.IsLocallySolvable": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
@@ -1124,7 +1124,7 @@
   "g2c.tame_reduction": {},
   "g2c.torsion": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
-    "TauCeti.GroupScheme.torsion": "TauCeti.AlgebraicGeometry.GroupScheme.Torsion"
+    "TauCeti.GroupScheme.torsion": "TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic"
   },
   "g2c.torsion_order": {
     "AddCommGroup.torsion": "Mathlib.GroupTheory.Torsion",
@@ -2428,7 +2428,7 @@
     "UpperHalfPlane.portraitMoebiusMatrix_smul_I": "LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.PortraitMoebius",
     "UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul": "LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.PortraitMoebius",
     "UpperHalfPlane.IsMaassCuspNewform.exists_forall_mem_ball_norm_lt": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspDecay",
-    "UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspDecay"
+    "UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner"
   },
   "rcs.cande.cmf": {
     "HeckeRing.GL2.Newform.isIntegral_coeff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientIntegrality",

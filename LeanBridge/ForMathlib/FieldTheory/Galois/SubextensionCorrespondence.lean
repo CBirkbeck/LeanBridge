@@ -79,7 +79,7 @@ lemma fixingSubgroup_preimage_eq_range_restrictScalarsHom (h : L ≤ E) :
   rw [mem_fixingSubgroup_iff, MonoidHom.mem_range]
   constructor
   · intro hσ
-    exact ⟨({ σ with commutes' := fun l ↦ hσ _ l.2 } : E ≃ₐ[L] E), AlgEquiv.ext fun _ ↦ rfl⟩
+    exact ⟨.ofCommutes σ.toRingEquiv fun l ↦ hσ _ l.2, AlgEquiv.ext fun _ ↦ rfl⟩
   · rintro ⟨τ, rfl⟩ x hx
     exact τ.commutes ⟨x, hx⟩
 

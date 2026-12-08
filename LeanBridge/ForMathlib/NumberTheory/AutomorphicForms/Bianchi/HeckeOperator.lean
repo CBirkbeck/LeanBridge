@@ -85,7 +85,7 @@ lemma IsSLRepresentative.mul (hg : IsSLRepresentative σ α g) (hh : IsSLReprese
   rcases hg with ⟨s, hs⟩
   rcases hh with ⟨t, ht⟩
   refine ⟨s * t, ?_⟩
-  rw [SpecialLinearGroup.coe_mul, hs, ht, Units.val_mul, Matrix.map_mul, smul_mul_smul_comm,
+  rw [Matrix.SpecialLinearGroup.coe_mul, hs, ht, Units.val_mul, Matrix.map_mul, smul_mul_smul_comm,
     mul_inv]
 
 lemma ne_zero_of_coe_eq_inv_smul {s : ℂ}
@@ -102,7 +102,7 @@ lemma IsSLRepresentative.inv (hg : IsSLRepresentative σ α g) : IsSLRepresentat
     rw [hs, smul_mul_smul_comm, ← Matrix.map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
       inv_inv, inv_mul_cancel₀ (ne_zero_of_coe_eq_inv_smul hs), one_smul,
       Matrix.map_one _ σ.map_zero σ.map_one]
-  rw [SpecialLinearGroup.coe_inv, ← inv_eq_right_inv h₁, Matrix.inv_def, g.det_coe,
+  rw [Matrix.SpecialLinearGroup.coe_inv, ← inv_eq_right_inv h₁, Matrix.inv_def, g.det_coe,
     Ring.inverse_one, one_smul]
 
 variable (α) in

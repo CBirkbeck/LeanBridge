@@ -112,7 +112,7 @@ lemma canonicalInvolution_mul (y : A) :
 noncomputable def canonicalInvolutionAlgEquiv : A ≃ₐ[R] A :=
   AlgEquiv.ofLinearEquiv
     (LinearEquiv.ofInvolutive (canonicalInvolution R A) (canonicalInvolution_canonicalInvolution b))
-    (canonicalInvolution_one b) (canonicalInvolution_mul b)
+    (canonicalInvolution_mul b)
 
 @[simp]
 lemma canonicalInvolutionAlgEquiv_apply :

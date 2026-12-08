@@ -211,7 +211,7 @@ variable (N) in
 `ℤ/Nℤ ≅ ∏_{p ∣ N} ℤ/p^{v_p(N)}ℤ`. -/
 noncomputable def zmodAlgEquivPi :
     ZMod N ≃ₐ[ZMod N] Π p : N.primeFactors, ZMod ((p : ℕ) ^ N.factorization p) :=
-  AlgEquiv.ofRingEquiv (f := ZMod.equivPi N (NeZero.ne N)) fun x ↦
+  AlgEquiv.ofCommutes (ZMod.equivPi N (NeZero.ne N)) fun x ↦
     RingHom.congr_fun (Subsingleton.elim ((ZMod.equivPi N (NeZero.ne N)).toRingHom.comp
       (algebraMap (ZMod N) (ZMod N))) (algebraMap _ _)) x
 

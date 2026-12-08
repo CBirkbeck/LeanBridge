@@ -1,9 +1,11 @@
 import LeanBridge.ForMathlib.GroupTheory.ModularGroupRamification
+import TauCeti.Analysis.Complex.Fuchsian.Compactification.FreeLocus
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.RiemannHurwitz
 import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Signature
 import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 import TauCeti.Geometry.Manifold.Complex.FundamentalClass
-import TauCeti.Geometry.Manifold.Triangulation.Complex
+import TauCeti.Geometry.Manifold.Triangulation.Puncture
+import TauCeti.Topology.Triangulable.Sphere
 
 /-!
 # The genus of `X(Γ)` from its Euler characteristic
@@ -48,7 +50,7 @@ orientation of a Riemann surface then shows that `H₁(X(Γ); ℚ)` has dimensio
 
 open AlgebraicTopology MulAction Module TauCeti Subgroup CompactifiedQuotient
 
-open scoped MatrixGroups UpperHalfPlane
+open scoped Manifold MatrixGroups UpperHalfPlane
 
 namespace ModularGroup
 
@@ -56,9 +58,11 @@ namespace ModularGroup
 modular invariant `j` identifies `X(1)` with the Riemann sphere, so `X(1)` is triangulable, and a
 compact triangulable Riemann surface minus finitely many points has finite CW type. -/
 lemma finiteCWType_compl_of_finite {S : Set psl2zToPSL2R.range.CompactifiedQuotient}
-    (hS : S.Finite) : FiniteCWType ↥Sᶜ :=
-  hS.finiteCWType_compl_of_isTriangulable_complex <|
-    ModularGroup.jBiholomorph.toHomeomorph.isTriangulable_iff.mpr isTriangulable_onePoint.{0, 0}
+    (hS : S.Finite) : FiniteCWType ↥Sᶜ := by
+  have : IsManifold 𝓘(ℝ, ℂ) 2 psl2zToPSL2R.range.CompactifiedQuotient :=
+    (inferInstance : IsManifold 𝓘(ℂ) 1 _).restrictScalars_of_ne_zero 2 one_ne_zero
+  exact hS.finiteCWType_compl_of_isTriangulable (Complex.rank_real_complex ▸ Cardinal.one_lt_two)
+    (ModularGroup.jBiholomorph.toHomeomorph.isTriangulable_iff.mpr isTriangulable_onePoint.{0, 0})
 
 instance : FiniteCWType (orbitRel.Quotient psl2zToPSL2R.range (freeLocus psl2zToPSL2R.range ℍ)) :=
   (freeLocusQuotientHomeomorph _).toHomotopyEquiv.finiteCWType_iff.mpr

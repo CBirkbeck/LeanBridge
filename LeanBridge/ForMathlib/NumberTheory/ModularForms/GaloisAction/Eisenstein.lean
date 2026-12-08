@@ -161,7 +161,8 @@ lemma hasSum_rowEisenstein (hK : 3 ≤ K) (hpar : ∀ r, g (-r) = (-1) ^ K * g r
     simp [qParam, q]
   -- the double series over `(c, m)` converges absolutely
   set f : ℕ → ℕ → ℂ := fun c m ↦ 𝓕 g (-(m : ZMod N)) * (m : ℂ) ^ (K - 1) * q ^ (c * m) with hf
-  have hr : ‖‖q‖‖ < 1 := by simpa using norm_exp_two_pi_I_lt_one z
+  have hr : ‖‖q‖‖ < 1 :=
+    (norm_norm q).trans_lt (norm_exp_two_pi_I_lt_one z)
   have hfs : Summable fun p : ℕ+ × ℕ+ ↦ f p.1 p.2 := by
     refine ((summable_prod_mul_pow (K - 1) hr).mul_left (∑ j, ‖𝓕 g j‖)).of_norm_bounded fun p ↦ ?_
     simp only [hf, norm_mul, norm_pow, Complex.norm_natCast]
@@ -200,8 +201,8 @@ lemma hasSum_mul_zpow_sum_bernoulliFun (hK : 2 ≤ K) : HasSum
       ∑ j : ZMod N, 𝓕 g j * bernoulliFun K (j.val / (N : ℝ))) := by
   have hN : (N : ℂ) ≠ 0 := NeZero.ne (N : ℂ)
   have hfourier (a : ZMod N) (n : ℤ) :
-      fourier n ((a.val / (N : ℝ) : ℝ) : UnitAddCircle) = stdAddChar ((n : ZMod N) * a) := by
-    rw [fourier_coe_apply, stdAddChar_apply]
+      AddCircle.fourier n ((a.val / N : ℝ) : UnitAddCircle) = stdAddChar ((n : ZMod N) * a) := by
+    rw [AddCircle.fourier_coe_apply, stdAddChar_apply]
     have h : ((ZMod.toCircle ((n * a.val : ℤ) : ZMod N) : Circle) : ℂ) =
         cexp (2 * π * I * ((n * a.val : ℤ) : ℂ) / N) :=
       ZMod.toCircle_intCast (N := N) (n * a.val)
@@ -214,16 +215,16 @@ lemma hasSum_mul_zpow_sum_bernoulliFun (hK : 2 ≤ K) : HasSum
     ⟨div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _),
       (div_le_one (Nat.cast_pos.mpr (NeZero.pos N))).mpr (by exact_mod_cast (ZMod.val_lt a).le)⟩
   have hs (a : ZMod N) : HasSum (fun d : ℤ ↦ 𝓕 g a *
-      (1 / (d : ℂ) ^ K * fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)))
+      (1 / (d : ℂ) ^ K * AddCircle.fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)))
         (𝓕 g a * (-(2 * π * I) ^ K / K.factorial * bernoulliFun K (a.val / (N : ℝ)))) :=
     (hasSum_one_div_pow_mul_fourier_mul_bernoulliFun hK (hx a)).mul_left (𝓕 g a)
   have hsum : HasSum (fun d : ℤ ↦ ∑ a : ZMod N, 𝓕 g a *
-      (1 / (d : ℂ) ^ K * fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)))
+      (1 / (d : ℂ) ^ K * AddCircle.fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)))
         (∑ a : ZMod N, 𝓕 g a *
           (-(2 * π * I) ^ K / K.factorial * bernoulliFun K (a.val / (N : ℝ)))) :=
     hasSum_sum fun a _ ↦ hs a
   have hg (d : ℤ) : ∑ a : ZMod N, 𝓕 g a *
-      (1 / (d : ℂ) ^ K * fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)) =
+      (1 / (d : ℂ) ^ K * AddCircle.fourier d ((a.val / (N : ℝ) : ℝ) : UnitAddCircle)) =
       N * (g d * (d : ℂ) ^ (-(K : ℤ))) := by
     have hinv : g (d : ZMod N) =
         (N : ℂ)⁻¹ • ∑ j : ZMod N, stdAddChar (j * (d : ZMod N)) • 𝓕 g j := by

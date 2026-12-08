@@ -5,6 +5,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Singular
 import TauCeti.RingTheory.Derivation.DualNumber
+import TauCeti.RingTheory.Derivation.TrivSqZeroExt
 
 /-!
 # The discriminant of a Weierstrass equation and smoothness

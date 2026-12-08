@@ -201,12 +201,12 @@ def shortEmbedSp : SL(2, ℤ) →* symplecticGroup (Fin n) ℤ where
     (pairBlock hkk' ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))ᵀ, by
       refine SymplecticGroup.fromBlocks_mem_iff.mpr ⟨by simp, by simp, ?_⟩
       rw [transpose_zero, Matrix.zero_mul, sub_zero, ← transpose_mul, ← pairBlock_mul,
-        ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, pairBlock_one,
-        transpose_one]⟩
+        ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+        pairBlock_one, transpose_one]⟩
   map_one' := Subtype.ext <| by simp [pairBlock_one]
   map_mul' h h' := Subtype.ext <| by
     simp only [Submonoid.coe_mul, fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero,
-      zero_add, mul_inv_rev h h', SpecialLinearGroup.coe_mul, pairBlock_mul, transpose_mul]
+      zero_add, mul_inv_rev h h', Matrix.SpecialLinearGroup.coe_mul, pairBlock_mul, transpose_mul]
 
 /-- `SL(2, ℤ)` **embedded in `Γ = Sp(2g, ℤ)` on the coordinates `(e_k, e_{k'})`** (LMFDB
 `mf.siegel.lift`, through the Weyl invariance of the Satake map), by `h ↦ (U, 0; 0, U⁻ᵀ)`, `U`

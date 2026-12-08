@@ -8,7 +8,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Curve
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Localization
-import TauCeti.RingTheory.DedekindDomain.LocalizationAtPrime
+import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 
 /-!
 # The coefficient `a(p)` of the L-function of an elliptic curve over `ℚ`

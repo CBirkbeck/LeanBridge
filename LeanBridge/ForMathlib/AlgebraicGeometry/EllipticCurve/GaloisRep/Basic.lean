@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Basis
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 

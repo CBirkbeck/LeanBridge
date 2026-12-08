@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
-import TauCeti.Algebra.Lie.GeneralLinear.Casimir
+import TauCeti.Algebra.Lie.GeneralLinear.Casimir.Basic
 
 /-!
 # Maass forms on `GL(n)`

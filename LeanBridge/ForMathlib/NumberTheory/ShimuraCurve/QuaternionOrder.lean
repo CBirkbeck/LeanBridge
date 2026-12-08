@@ -27,7 +27,7 @@ polarization of an order `O` in an indefinite division quaternion algebra is a u
 
 The algebra `B` is any `ℚ`-algebra here, and is a quaternion algebra in the intended applications;
 the reduced trace and norm are given by the formulas above, which agree with Mathlib's
-presentation (`QuaternionAlgebra.reducedTrace_quaternionAlgebra` and
+presentation (`QuaternionAlgebra.ratReducedTrace_quaternionAlgebra` and
 `QuaternionAlgebra.reducedNorm_quaternionAlgebra`). The facts that make the discriminants
 meaningful are proved for quaternion algebras over `ℚ` in
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamification` and
@@ -43,7 +43,8 @@ LeanBridge's orders and maximal orders are Tau Ceti's `TauCeti.IntegralOrder.IsO
 
 ## Main definitions
 
-* `QuaternionAlgebra.reducedTrace` and `QuaternionAlgebra.reducedNorm`: the reduced trace and norm.
+* `QuaternionAlgebra.ratReducedTrace` and `QuaternionAlgebra.reducedNorm`: the reduced trace and
+  norm.
 * `QuaternionAlgebra.IsRamifiedAt` and `QuaternionAlgebra.IsSplitAt` (LMFDB `shimcurve.discb`):
   ramified and split primes.
 * `QuaternionAlgebra.discriminant` (LMFDB `shimcurve.discb`): the discriminant of `B`.
@@ -60,7 +61,7 @@ LeanBridge's orders and maximal orders are Tau Ceti's `TauCeti.IntegralOrder.IsO
 
 ## Main results
 
-* `QuaternionAlgebra.reducedTrace_quaternionAlgebra`: the reduced trace of `ℍ[ℚ,c₁,c₂,c₃]` is
+* `QuaternionAlgebra.ratReducedTrace_quaternionAlgebra`: the reduced trace of `ℍ[ℚ,c₁,c₂,c₃]` is
   `x + x̄ = 2 re(x) + c₂ imI(x)`.
 * `QuaternionAlgebra.reducedNorm_quaternionAlgebra`: its reduced norm is `x x̄`.
 * `Subalgebra.isQuaternionOrder_iff_isOrder`: LeanBridge's orders are Tau Ceti's.
@@ -76,13 +77,13 @@ variable (B : Type*) [Ring B] [Algebra ℚ B] (x : B) (p : Nat.Primes)
 
 /-- The **reduced trace** `trd(x)` of an element `x` of a quaternion algebra `B` over `ℚ`: half the
 trace of left multiplication by `x` on the `4`-dimensional `ℚ`-vector space `B`. -/
-noncomputable def reducedTrace : ℚ :=
+noncomputable def ratReducedTrace : ℚ :=
   LinearMap.trace ℚ B (LinearMap.mulLeft ℚ x) / 2
 
 /-- The **reduced norm** `nrd(x)` of an element `x` of a quaternion algebra `B` over `ℚ`:
 `(trd(x)² - trd(x²)) / 2`, so that `x² - trd(x) x + nrd(x) = 0`. -/
 noncomputable def reducedNorm : ℚ :=
-  (reducedTrace B x ^ 2 - reducedTrace B (x ^ 2)) / 2
+  (ratReducedTrace B x ^ 2 - ratReducedTrace B (x ^ 2)) / 2
 
 /-- A quaternion algebra `B` over `ℚ` is **ramified** at a prime `p` (LMFDB `shimcurve.discb`) if
 `B ⊗ ℚ_p` is a division algebra over `ℚ_p`: every nonzero element is a unit. -/
@@ -116,13 +117,13 @@ def IsIndefinite : Prop :=
 variable {c₁ c₂ c₃ : ℚ} (q : ℍ[ℚ,c₁,c₂,c₃])
 
 /-- **The reduced trace of `ℍ[ℚ,c₁,c₂,c₃]` is `x + x̄ = 2 re(x) + c₂ imI(x)`.** -/
-lemma reducedTrace_quaternionAlgebra : reducedTrace _ q = 2 * q.re + c₂ * q.imI := by
-  rw [reducedTrace, trace_mulLeft]
+lemma ratReducedTrace_quaternionAlgebra : ratReducedTrace _ q = 2 * q.re + c₂ * q.imI := by
+  rw [ratReducedTrace, trace_mulLeft, reducedTrace_apply]
   ring1
 
 /-- **The reduced norm of `ℍ[ℚ,c₁,c₂,c₃]` is `x x̄`.** -/
 lemma reducedNorm_quaternionAlgebra : reducedNorm _ q = (q * star q).re := by
-  rw [reducedNorm, reducedTrace_quaternionAlgebra, reducedTrace_quaternionAlgebra]
+  rw [reducedNorm, ratReducedTrace_quaternionAlgebra, ratReducedTrace_quaternionAlgebra]
   simp [sq, re_mul, imI_mul]
   ring1
 
@@ -141,7 +142,7 @@ def IsQuaternionOrder : Prop :=
 
 /-- The **discriminant** `|det (trd(x_i x_j))_{i,j}|` of a `ℤ`-basis `x₁, …, x₄` of an order `O`. -/
 noncomputable def quaternionDiscOfBasis (x : Module.Basis (Fin 4) ℤ O) : ℚ :=
-  |(Matrix.of fun i j ↦ reducedTrace B ((x i : B) * x j)).det|
+  |(Matrix.of fun i j ↦ ratReducedTrace B ((x i : B) * x j)).det|
 
 open scoped Classical in
 /-- The **discriminant** `disc(O) = |det (trd(x_i x_j))_{i,j}|` of an order `O` of a quaternion
@@ -202,7 +203,7 @@ structure IsPolarization (μ : Bˣ) : Prop where
   /-- The square of a polarization is a negative integer. -/
   exists_sq_eq : ∃ m : ℤ, m < 0 ∧ (μ : B) ^ 2 = m
   /-- The reduced trace of `μ x` is an integer for every `x ∈ O`. -/
-  exists_reducedTrace_mul_eq : ∀ x ∈ O, ∃ k : ℤ, reducedTrace B (μ * x) = k
+  exists_ratReducedTrace_mul_eq : ∀ x ∈ O, ∃ k : ℤ, ratReducedTrace B (μ * x) = k
 
 end Subalgebra
 

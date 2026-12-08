@@ -55,6 +55,8 @@ open Matrix hiding mul_inv_rev one_zpow zpow_mul zpow_neg
 
 open mixedEmbedding (mixedSpace)
 
+open UpperHalfPlane (I)
+
 open scoped AdeleRing Classical Manifold MatrixGroups ModularForm
 
 namespace AdelicGL2

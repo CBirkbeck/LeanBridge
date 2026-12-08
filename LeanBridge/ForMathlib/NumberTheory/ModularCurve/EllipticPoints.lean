@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CongruenceSubgroupOfOpen
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
-import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Basic
 
 /-!
 # Elliptic points of the modular curve `X_H`

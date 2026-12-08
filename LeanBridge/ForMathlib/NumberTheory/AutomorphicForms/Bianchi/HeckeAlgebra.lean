@@ -243,7 +243,7 @@ lemma HasPolynomialGrowthAtCusps.bianchiSlash (hF : HasPolynomialGrowthAtCusps �
   have hs0 : s ≠ 0 := ne_zero_of_coe_eq_inv_smul hs
   have hs2 : σ (β 0 0 * β 1 1 - β 0 1 * β 1 0) = s ^ 2 := by
     have h₁ : ((M * SpecialLinearGroup.map σ g : SL(2, ℂ)) : Matrix (Fin 2) (Fin 2) ℂ).det = 1 :=
-      SpecialLinearGroup.det_coe _
+      Matrix.SpecialLinearGroup.det_coe _
     rw [hs, det_smul, det_fin_two] at h₁
     simp only [map_apply, Fintype.card_fin] at h₁
     rw [map_sub, map_mul, map_mul]
@@ -269,14 +269,14 @@ lemma HasPolynomialGrowthAtCusps.bianchiSlash (hF : HasPolynomialGrowthAtCusps �
     rfl
   have h₁ : ((SpecialLinearGroup.map σ g')⁻¹ * (M * SpecialLinearGroup.map σ g) : SL(2, ℂ)) 1 0 =
       0 := by
-    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply, Fin.sum_univ_two,
-      adjugate_fin_two, hent, hent]
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.mul_apply,
+      Fin.sum_univ_two, adjugate_fin_two, hent, hent]
     simp [h₀₀, h₁₀]
     ring1
   have h₂ : ((SpecialLinearGroup.map σ g')⁻¹ * (M * SpecialLinearGroup.map σ g) : SL(2, ℂ)) 1 1 =
       σ (m : K)⁻¹ * s := by
-    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, Matrix.mul_apply, Fin.sum_univ_two,
-      adjugate_fin_two, hent, hent]
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.mul_apply,
+      Fin.sum_univ_two, adjugate_fin_two, hent, hent]
     simp [h₀₀, h₁₀]
     rw [map_sub, map_mul, map_mul] at hs2
     linear_combination (norm := skip) (m : ℂ)⁻¹ * s⁻¹ * hs2

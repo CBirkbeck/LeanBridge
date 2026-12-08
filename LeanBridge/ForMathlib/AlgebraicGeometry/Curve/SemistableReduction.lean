@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.NodalReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.PointClosure
 import TauCeti.AlgebraicGeometry.Normalization.Basic
-import TauCeti.AlgebraicGeometry.Scheme.GenericPoint
+import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
 
 /-!

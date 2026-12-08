@@ -193,7 +193,7 @@ lemma exists_ne_zero_forall_sub_mulVec_pow_mulVec (hn : n ≠ 0) (hr : (A - B).r
   have hΦ : LinearMap.ker Φ ≠ ⊥ := by
     refine LinearMap.ker_ne_bot_of_finrank_lt ?_
     rw [finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
-      finrank_fin_fun]
+      finrank_fin_fun, finrank_range_mulVecLin]
     exact (Nat.mul_le_mul_left (n - 1) hr).trans_lt <| by omega
   rcases Submodule.exists_mem_ne_zero_of_ne_bot hΦ with ⟨v, hv, hv0⟩
   exact ⟨v, hv0, fun j hj ↦

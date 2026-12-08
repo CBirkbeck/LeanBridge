@@ -160,7 +160,7 @@ lemma maassLaplacian_im_rpow_mul (hF : DifferentiableOn ℂ F {u | 0 < u.im}) (h
     Real.rpow_sub_one hw.ne']
   push_cast
   field_simp
-  linear_combination (4 * ((w.im ^ (k / 2) : ℝ) : ℂ) * (w.im : ℂ) ^ 2 * deriv (deriv F) w) * I_sq
+  linear_combination (4 * (w.im : ℂ) ^ 2 * deriv (deriv F) w) * I_sq
 
 lemma contDiffOn_im_rpow_mul (hF : DifferentiableOn ℂ F {u | 0 < u.im}) :
     ContDiffOn ℝ ∞ (fun u ↦ ((u.im ^ t : ℝ) : ℂ) * F u) {u | 0 < u.im} :=

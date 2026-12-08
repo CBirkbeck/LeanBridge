@@ -5,7 +5,7 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrderDiscrimina
 # The reduced trace and the reduced norm of a quaternion algebra over `ℚ`
 
 Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, with its
-reduced trace `trd` and reduced norm `nrd` (`QuaternionAlgebra.reducedTrace`,
+reduced trace `trd` and reduced norm `nrd` (`QuaternionAlgebra.ratReducedTrace`,
 `QuaternionAlgebra.reducedNorm`: half the trace of left multiplication, and
 `(trd(x)² - trd(x²)) / 2`). This file collects the algebra of `trd` and `nrd` that the arithmetic
 of the orders of `B` uses: every `x` satisfies `x² = trd(x) x - nrd(x)`, the reduced norm is
@@ -20,7 +20,7 @@ the basis `1, i, j, k` or instances of Tau Ceti's `QuaternionAlgebra.normForm_mu
 
 ## Main results
 
-* `QuaternionAlgebra.mul_self_eq_reducedTrace_smul_sub`: `x² = trd(x) x - nrd(x)`.
+* `QuaternionAlgebra.mul_self_eq_ratReducedTrace_smul_sub`: `x² = trd(x) x - nrd(x)`.
 * `QuaternionAlgebra.reducedNorm_mul`: the reduced norm is multiplicative.
 * `QuaternionAlgebra.trace_mulLeft_comp_mulRight`: the trace of `z ↦ x z y` is `trd(x) trd(y)`.
 * `QuaternionAlgebra.eq_algebraMap_add_smul_of_mul_comm`: the centraliser of an element `μ` whose
@@ -38,38 +38,40 @@ namespace QuaternionAlgebra
 
 variable {B : Type*} [Ring B] [Algebra ℚ B] (x y : B) (q : ℚ)
 
-lemma reducedTrace_add : reducedTrace B (x + y) = reducedTrace B x + reducedTrace B y := by
-  simp only [← reducedTraceₗ_apply, map_add]
+lemma ratReducedTrace_add :
+    ratReducedTrace B (x + y) = ratReducedTrace B x + ratReducedTrace B y := by
+  simp only [← ratReducedTraceₗ_apply, map_add]
 
-lemma reducedTrace_sub : reducedTrace B (x - y) = reducedTrace B x - reducedTrace B y := by
-  simp only [← reducedTraceₗ_apply, map_sub]
+lemma ratReducedTrace_sub :
+    ratReducedTrace B (x - y) = ratReducedTrace B x - ratReducedTrace B y := by
+  simp only [← ratReducedTraceₗ_apply, map_sub]
 
-lemma reducedTrace_smul : reducedTrace B (q • x) = q * reducedTrace B x := by
-  simp only [← reducedTraceₗ_apply, map_smul, smul_eq_mul]
+lemma ratReducedTrace_smul : ratReducedTrace B (q • x) = q * ratReducedTrace B x := by
+  simp only [← ratReducedTraceₗ_apply, map_smul, smul_eq_mul]
 
-lemma reducedTrace_mul_comm : reducedTrace B (x * y) = reducedTrace B (y * x) := by
-  rw [reducedTrace, reducedTrace, LinearMap.mulLeft_mul, LinearMap.mulLeft_mul, ← End.mul_eq_comp,
-    ← End.mul_eq_comp, LinearMap.trace_mul_comm]
+lemma ratReducedTrace_mul_comm : ratReducedTrace B (x * y) = ratReducedTrace B (y * x) := by
+  rw [ratReducedTrace, ratReducedTrace, LinearMap.mulLeft_mul, LinearMap.mulLeft_mul,
+    ← End.mul_eq_comp, ← End.mul_eq_comp, LinearMap.trace_mul_comm]
 
 lemma reducedNorm_add : reducedNorm B (x + y) = reducedNorm B x + reducedNorm B y +
-    reducedTrace B x * reducedTrace B y - reducedTrace B (x * y) := by
+    ratReducedTrace B x * ratReducedTrace B y - ratReducedTrace B (x * y) := by
   have h : (x + y) ^ 2 = x ^ 2 + x * y + (y * x + y ^ 2) := by
     rw [sq, sq, sq, add_mul, mul_add, mul_add]
-  rw [reducedNorm, reducedNorm, reducedNorm, h, reducedTrace_add, reducedTrace_add,
-    reducedTrace_add, reducedTrace_add, reducedTrace_mul_comm y x]
+  rw [reducedNorm, reducedNorm, reducedNorm, h, ratReducedTrace_add, ratReducedTrace_add,
+    ratReducedTrace_add, ratReducedTrace_add, ratReducedTrace_mul_comm y x]
   ring1
 
 lemma reducedNorm_algebraMap (h4 : finrank ℚ B = 4) : reducedNorm B (algebraMap ℚ B q) = q ^ 2 := by
-  rw [reducedNorm, ← map_pow, reducedTrace_algebraMap _ h4, reducedTrace_algebraMap _ h4]
+  rw [reducedNorm, ← map_pow, ratReducedTrace_algebraMap _ h4, ratReducedTrace_algebraMap _ h4]
   ring1
 
 lemma reducedNorm_smul : reducedNorm B (q • x) = q ^ 2 * reducedNorm B x := by
-  rw [reducedNorm, reducedNorm, smul_pow, reducedTrace_smul, reducedTrace_smul]
+  rw [reducedNorm, reducedNorm, smul_pow, ratReducedTrace_smul, ratReducedTrace_smul]
   ring1
 
 lemma reducedNorm_algEquiv {C : Type*} [Ring C] [Algebra ℚ C] (e : C ≃ₐ[ℚ] B) (z : C) :
     reducedNorm B (e z) = reducedNorm C z := by
-  rw [reducedNorm, reducedNorm, ← map_pow, reducedTrace_algEquiv, reducedTrace_algEquiv]
+  rw [reducedNorm, reducedNorm, ← map_pow, ratReducedTrace_algEquiv, ratReducedTrace_algEquiv]
 
 lemma trace_mulLeft_comp_mulRight_quaternionAlgebra {a b : ℚ} (p r : ℍ[ℚ,a,b]) :
     LinearMap.trace ℚ _ (LinearMap.mulLeft ℚ p ∘ₗ LinearMap.mulRight ℚ r) =
@@ -87,12 +89,12 @@ lemma trace_mulLeft_comp_mulRight_quaternionAlgebra {a b : ℚ} (p r : ℍ[ℚ,a
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B] {μ : B} {m : ℚ} {γ : Bˣ}
 
 /-- **Every element of a quaternion algebra satisfies `x² = trd(x) x - nrd(x)`.** -/
-lemma mul_self_eq_reducedTrace_smul_sub (h4 : finrank ℚ B = 4) :
-    x * x = reducedTrace B x • x - algebraMap ℚ B (reducedNorm B x) := by
+lemma mul_self_eq_ratReducedTrace_smul_sub (h4 : finrank ℚ B = 4) :
+    x * x = ratReducedTrace B x • x - algebraMap ℚ B (reducedNorm B x) := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
-  have h : aeval x (X ^ 2 - C (reducedTrace B x) * X + C (reducedNorm B x)) = 0 := by
-    rw [← e.apply_symm_apply x, reducedTrace_algEquiv, reducedNorm_algEquiv, aeval_algHom_apply,
-      reducedTrace_quaternionAlgebra, reducedNorm_quaternionAlgebra, zero_mul, add_zero,
+  have h : aeval x (X ^ 2 - C (ratReducedTrace B x) * X + C (reducedNorm B x)) = 0 := by
+    rw [← e.apply_symm_apply x, ratReducedTrace_algEquiv, reducedNorm_algEquiv, aeval_algHom_apply,
+      ratReducedTrace_quaternionAlgebra, reducedNorm_quaternionAlgebra, zero_mul, add_zero,
       aeval_sq_sub_two_mul_re_add, map_zero]
   rw [map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C, aeval_C, sq, ← Algebra.smul_def] at h
   rw [← sub_eq_zero, ← h]
@@ -110,25 +112,25 @@ lemma reducedNorm_mul (h4 : finrank ℚ B = 4) :
 /-- **The trace of `z ↦ x z y` on a quaternion algebra is `trd(x) trd(y)`.** -/
 lemma trace_mulLeft_comp_mulRight (h4 : finrank ℚ B = 4) :
     LinearMap.trace ℚ B (LinearMap.mulLeft ℚ x ∘ₗ LinearMap.mulRight ℚ y) =
-      reducedTrace B x * reducedTrace B y := by
+      ratReducedTrace B x * ratReducedTrace B y := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
   have h : LinearMap.mulLeft ℚ x ∘ₗ LinearMap.mulRight ℚ y = e.toLinearEquiv.conj
       (LinearMap.mulLeft ℚ (e.symm x) ∘ₗ LinearMap.mulRight ℚ (e.symm y)) := by
     ext z
     simp
   rw [h, LinearMap.trace_conj', trace_mulLeft_comp_mulRight_quaternionAlgebra,
-    ← reducedTrace_algEquiv e.symm x, ← reducedTrace_algEquiv e.symm y,
-    reducedTrace_quaternionAlgebra, reducedTrace_quaternionAlgebra]
+    ← ratReducedTrace_algEquiv e.symm x, ← ratReducedTrace_algEquiv e.symm y,
+    ratReducedTrace_quaternionAlgebra, ratReducedTrace_quaternionAlgebra]
   ring1
 
-lemma mul_add_mul_eq (h4 : finrank ℚ B = 4) : x * y + y * x = reducedTrace B x • y +
-    reducedTrace B y • x +
-      algebraMap ℚ B (reducedTrace B (x * y) - reducedTrace B x * reducedTrace B y) := by
-  have h : (x + y) * (x + y) = reducedTrace B (x + y) • (x + y) -
+lemma mul_add_mul_eq (h4 : finrank ℚ B = 4) : x * y + y * x = ratReducedTrace B x • y +
+    ratReducedTrace B y • x +
+      algebraMap ℚ B (ratReducedTrace B (x * y) - ratReducedTrace B x * ratReducedTrace B y) := by
+  have h : (x + y) * (x + y) = ratReducedTrace B (x + y) • (x + y) -
       algebraMap ℚ B (reducedNorm B (x + y)) :=
-    mul_self_eq_reducedTrace_smul_sub (x + y) h4
-  rw [add_mul, mul_add, mul_add, mul_self_eq_reducedTrace_smul_sub x h4,
-    mul_self_eq_reducedTrace_smul_sub y h4, reducedTrace_add, reducedNorm_add] at h
+    mul_self_eq_ratReducedTrace_smul_sub (x + y) h4
+  rw [add_mul, mul_add, mul_add, mul_self_eq_ratReducedTrace_smul_sub x h4,
+    mul_self_eq_ratReducedTrace_smul_sub y h4, ratReducedTrace_add, reducedNorm_add] at h
   simp only [Algebra.algebraMap_eq_smul_one] at h ⊢
   rw [← sub_eq_zero, ← sub_eq_zero.mpr h]
   module
@@ -139,40 +141,40 @@ lemma reducedNorm_ne_zero (h4 : finrank ℚ B = 4) : reducedNorm B (γ : B) ≠ 
   rw [reducedNorm_mul _ _ h4, h, zero_mul] at h1
   exact zero_ne_one h1
 
-lemma reducedTrace_inv (h4 : finrank ℚ B = 4) :
-    reducedTrace B (↑γ⁻¹ : B) = reducedTrace B (γ : B) / reducedNorm B (γ : B) := by
-  have h : reducedNorm B (γ : B) • (↑γ⁻¹ : B) = algebraMap ℚ B (reducedTrace B (γ : B)) - γ := by
+lemma ratReducedTrace_inv (h4 : finrank ℚ B = 4) :
+    ratReducedTrace B (↑γ⁻¹ : B) = ratReducedTrace B (γ : B) / reducedNorm B (γ : B) := by
+  have h : reducedNorm B (γ : B) • (↑γ⁻¹ : B) = algebraMap ℚ B (ratReducedTrace B (γ : B)) - γ := by
     have h1 : (↑γ⁻¹ : B) * ((γ : B) * γ) =
-        ↑γ⁻¹ * (reducedTrace B (γ : B) • (γ : B) - algebraMap ℚ B (reducedNorm B (γ : B))) :=
-      congrArg _ (mul_self_eq_reducedTrace_smul_sub (γ : B) h4)
+        ↑γ⁻¹ * (ratReducedTrace B (γ : B) • (γ : B) - algebraMap ℚ B (reducedNorm B (γ : B))) :=
+      congrArg _ (mul_self_eq_ratReducedTrace_smul_sub (γ : B) h4)
     rw [Units.inv_mul_cancel_left, mul_sub, mul_smul_comm, Units.inv_mul, ← Algebra.commutes,
       ← Algebra.smul_def, ← Algebra.algebraMap_eq_smul_one] at h1
     exact eq_sub_of_add_eq' (sub_eq_iff_eq_add.mp h1.symm).symm
-  have h2 : reducedTrace B (reducedNorm B (γ : B) • (↑γ⁻¹ : B)) = reducedTrace B (γ : B) := by
-    rw [h, reducedTrace_sub, reducedTrace_algebraMap _ h4]
+  have h2 : ratReducedTrace B (reducedNorm B (γ : B) • (↑γ⁻¹ : B)) = ratReducedTrace B (γ : B) := by
+    rw [h, ratReducedTrace_sub, ratReducedTrace_algebraMap _ h4]
     ring1
-  rw [eq_div_iff (reducedNorm_ne_zero h4), mul_comm, ← reducedTrace_smul, h2]
+  rw [eq_div_iff (reducedNorm_ne_zero h4), mul_comm, ← ratReducedTrace_smul, h2]
 
-lemma reducedTrace_eq_zero_of_mul_self_eq (h4 : finrank ℚ B = 4) (hm : m < 0)
-    (hμ : μ * μ = algebraMap ℚ B m) : reducedTrace B μ = 0 := by
+lemma ratReducedTrace_eq_zero_of_mul_self_eq (h4 : finrank ℚ B = 4) (hm : m < 0)
+    (hμ : μ * μ = algebraMap ℚ B m) : ratReducedTrace B μ = 0 := by
   by_contra h0
-  have h : reducedTrace B μ • μ = algebraMap ℚ B (m + reducedNorm B μ) := by
-    rw [map_add, ← hμ, mul_self_eq_reducedTrace_smul_sub μ h4, sub_add_cancel]
-  have hq : μ = algebraMap ℚ B ((reducedTrace B μ)⁻¹ * (m + reducedNorm B μ)) := by
+  have h : ratReducedTrace B μ • μ = algebraMap ℚ B (m + reducedNorm B μ) := by
+    rw [map_add, ← hμ, mul_self_eq_ratReducedTrace_smul_sub μ h4, sub_add_cancel]
+  have hq : μ = algebraMap ℚ B ((ratReducedTrace B μ)⁻¹ * (m + reducedNorm B μ)) := by
     rw [map_mul, ← h, ← Algebra.smul_def, inv_smul_smul₀ h0]
   rw [hq, ← map_mul] at hμ
   nlinarith [(algebraMap ℚ B).injective hμ,
-    mul_self_nonneg ((reducedTrace B μ)⁻¹ * (m + reducedNorm B μ))]
+    mul_self_nonneg ((ratReducedTrace B μ)⁻¹ * (m + reducedNorm B μ))]
 
 lemma reducedNorm_algebraMap_add_smul (h4 : finrank ℚ B = 4) (hm : m < 0)
     (hμ : μ * μ = algebraMap ℚ B m) (s t : ℚ) :
     reducedNorm B (algebraMap ℚ B s + t • μ) = s ^ 2 - m * t ^ 2 := by
-  have hμ0 : reducedTrace B μ = 0 := reducedTrace_eq_zero_of_mul_self_eq h4 hm hμ
+  have hμ0 : ratReducedTrace B μ = 0 := ratReducedTrace_eq_zero_of_mul_self_eq h4 hm hμ
   have hN : reducedNorm B μ = -m := by
-    rw [reducedNorm, hμ0, sq μ, hμ, reducedTrace_algebraMap _ h4]
+    rw [reducedNorm, hμ0, sq μ, hμ, ratReducedTrace_algebraMap _ h4]
     ring1
-  rw [reducedNorm_add, reducedNorm_algebraMap _ h4, reducedNorm_smul, hN, reducedTrace_smul, hμ0,
-    ← Algebra.smul_def, smul_smul, reducedTrace_smul, hμ0]
+  rw [reducedNorm_add, reducedNorm_algebraMap _ h4, reducedNorm_smul, hN, ratReducedTrace_smul, hμ0,
+    ← Algebra.smul_def, smul_smul, ratReducedTrace_smul, hμ0]
   ring1
 
 variable {x} in
@@ -180,20 +182,22 @@ variable {x} in
 number is `ℚ + ℚ μ`**: an element `x` commuting with `μ` is `trd(x) / 2 + (trd(x μ) / (2 μ²)) μ`. -/
 lemma eq_algebraMap_add_smul_of_mul_comm (h4 : finrank ℚ B = 4) (hm : m < 0)
     (hμ : μ * μ = algebraMap ℚ B m) (h : x * μ = μ * x) :
-    x = algebraMap ℚ B (reducedTrace B x / 2) + (reducedTrace B (x * μ) / (2 * m)) • μ := by
-  have hμ0 : reducedTrace B μ = 0 := reducedTrace_eq_zero_of_mul_self_eq h4 hm hμ
-  let δ : B := x - (algebraMap ℚ B (reducedTrace B x / 2) + (reducedTrace B (x * μ) / (2 * m)) • μ)
-  have hδμ : δ * μ = x * μ -
-      ((reducedTrace B x / 2) • μ + (reducedTrace B (x * μ) / (2 * m)) • algebraMap ℚ B m) := by
+    x = algebraMap ℚ B (ratReducedTrace B x / 2) + (ratReducedTrace B (x * μ) / (2 * m)) • μ := by
+  have hμ0 : ratReducedTrace B μ = 0 := ratReducedTrace_eq_zero_of_mul_self_eq h4 hm hμ
+  let δ : B :=
+    x - (algebraMap ℚ B (ratReducedTrace B x / 2) + (ratReducedTrace B (x * μ) / (2 * m)) • μ)
+  have hδμ : δ * μ = x * μ - ((ratReducedTrace B x / 2) • μ +
+      (ratReducedTrace B (x * μ) / (2 * m)) • algebraMap ℚ B m) := by
     rw [sub_mul, add_mul, smul_mul_assoc, hμ, ← Algebra.smul_def]
   have hμδ : μ * δ = δ * μ := by
     rw [hδμ, mul_sub, mul_add, mul_smul_comm, hμ, ← Algebra.commutes, ← Algebra.smul_def, h]
-  have h1 : reducedTrace B δ = 0 := by
-    rw [reducedTrace_sub, reducedTrace_add, reducedTrace_smul, reducedTrace_algebraMap _ h4, hμ0]
+  have h1 : ratReducedTrace B δ = 0 := by
+    rw [ratReducedTrace_sub, ratReducedTrace_add, ratReducedTrace_smul,
+      ratReducedTrace_algebraMap _ h4, hμ0]
     ring1
-  have h2 : reducedTrace B (δ * μ) = 0 := by
-    rw [hδμ, reducedTrace_sub, reducedTrace_add, reducedTrace_smul, reducedTrace_smul,
-      reducedTrace_algebraMap _ h4, hμ0, div_mul_cancel₀ _ (mul_ne_zero two_ne_zero hm.ne)]
+  have h2 : ratReducedTrace B (δ * μ) = 0 := by
+    rw [hδμ, ratReducedTrace_sub, ratReducedTrace_add, ratReducedTrace_smul, ratReducedTrace_smul,
+      ratReducedTrace_algebraMap _ h4, hμ0, div_mul_cancel₀ _ (mul_ne_zero two_ne_zero hm.ne)]
     ring1
   have h3 : δ * μ + μ * δ = 0 := by
     rw [mul_add_mul_eq δ μ h4, h1, h2, hμ0, zero_smul, zero_smul, mul_zero, sub_zero, map_zero,
@@ -226,10 +230,10 @@ variable [Algebra.IsCentral ℚ B] [IsSimpleRing B]
 /-- **The reduced norm is an integer on an order** of a quaternion algebra over `ℚ`. -/
 lemma exists_reducedNorm_eq_intCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) {u : B}
     (hu : u ∈ O) : ∃ z : ℤ, reducedNorm B u = z := by
-  rcases exists_reducedTrace_eq_intCast h4 hO hu with ⟨t, ht⟩
+  rcases exists_ratReducedTrace_eq_intCast h4 hO hu with ⟨t, ht⟩
   have hmem : algebraMap ℚ B (reducedNorm B u) ∈ O := by
-    rw [← sub_sub_cancel (reducedTrace B u • u) (algebraMap ℚ B (reducedNorm B u)),
-      ← mul_self_eq_reducedTrace_smul_sub u h4, ht, Int.cast_smul_eq_zsmul]
+    rw [← sub_sub_cancel (ratReducedTrace B u • u) (algebraMap ℚ B (reducedNorm B u)),
+      ← mul_self_eq_ratReducedTrace_smul_sub u h4, ht, Int.cast_smul_eq_zsmul]
     exact sub_mem (O.zsmul_mem hu t) (mul_mem hu hu)
   have hr : IsIntegral ℤ (reducedNorm B u) :=
     (isIntegral_algHom_iff ((Algebra.ofId ℚ B).restrictScalars ℤ) (algebraMap ℚ B).injective).mp

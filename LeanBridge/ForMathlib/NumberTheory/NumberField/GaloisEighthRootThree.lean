@@ -4,6 +4,7 @@ import TauCeti.FieldTheory.Kummer.Cyclic
 import TauCeti.FieldTheory.Kummer.Extension
 import TauCeti.NumberTheory.NumberField.Cyclotomic.IrreducibleOfUnramified
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import TauCeti.RingTheory.RootsOfUnity.ZMod
 
 /-!
 # The Galois group of `X⁸ - 3`
@@ -105,11 +106,6 @@ end IsCyclotomicExtension.Rat
 
 namespace IsPrimitiveRoot
 
-lemma pow_eq_pow_iff_natCast_eq {M : Type*} [CommMonoid M] {ζ : M} {k : ℕ} [NeZero k]
-    (hζ : IsPrimitiveRoot ζ k) {m n : ℕ} : ζ ^ m = ζ ^ n ↔ (m : ZMod k) = n := by
-  rw [(hζ.isOfFinOrder (NeZero.ne k)).pow_eq_pow_iff_modEq, ← hζ.eq_orderOf,
-    ZMod.natCast_eq_natCast_iff]
-
 variable {R : Type*} [CommRing R] [IsDomain R] {ζ α : R}
 
 lemma add_pow_seven_sq (hζ : IsPrimitiveRoot ζ 8) : (ζ + ζ ^ 7) ^ 2 = 2 := by
@@ -151,14 +147,15 @@ lemma pow_galTranslation_mul (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) :
 lemma galTranslation_eq_iff (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (b : ZMod 8) :
     galTranslation σ hα hζ = b ↔ ζ ^ b.val * α = σ α := by
   rw [← pow_galTranslation_mul σ hα hζ, mul_left_inj' (ne_zero_of_pow_eq_three hα),
-    hζ.pow_eq_pow_iff_natCast_eq, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, eq_comm]
+    hζ.pow_eq_pow_iff_natCast_eq (by norm_num), ZMod.natCast_zmod_val, ZMod.natCast_zmod_val,
+    eq_comm]
 
 lemma galTranslation_mul (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (τ : Gal(L/ℚ)) :
     galTranslation (σ * τ) hα hζ = galTranslation σ hα hζ +
       hζ.autToPow ℚ σ * galTranslation τ hα hζ := by
   rw [galTranslation_eq_iff, AlgEquiv.mul_apply, ← pow_galTranslation_mul τ hα hζ, map_mul, map_pow,
     ← hζ.autToPow_spec ℚ σ, ← pow_galTranslation_mul σ hα hζ, ← pow_mul, ← mul_assoc, ← pow_add]
-  refine congrArg (· * α) (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_)
+  refine congrArg (· * α) ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_)
   simp only [ZMod.natCast_zmod_val, Nat.cast_add]
   exact add_comm _ _
 
@@ -260,12 +257,13 @@ lemma apply_add_pow_seven (hζ : IsPrimitiveRoot ζ 8) :
       ((u : ZMod 8) = zmodEightTwist u + 1 ∧ (u : ZMod 8) * 7 = zmodEightTwist u + 7) ∨
         ((u : ZMod 8) = zmodEightTwist u + 7 ∧ (u : ZMod 8) * 7 = zmodEightTwist u + 1))
       (hζ.autToPow ℚ σ) with ⟨h₁, h₇⟩ | ⟨h₇, h₁⟩
-  · refine congrArg₂ (· + ·) (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_)
-      (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_)
+  · refine congrArg₂ (· + ·) ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_)
+      ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_)
     · simpa only [ZMod.natCast_zmod_val, Nat.cast_add, Nat.cast_one] using h₁
     · simpa only [Nat.cast_mul, Nat.cast_add, ZMod.natCast_zmod_val, Nat.cast_ofNat] using h₇
-  · refine (add_comm _ _).trans (congrArg₂ (· + ·) (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_)
-      (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_))
+  · refine (add_comm _ _).trans (congrArg₂ (· + ·)
+      ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_)
+      ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_))
     · simpa only [Nat.cast_mul, Nat.cast_add, ZMod.natCast_zmod_val, Nat.cast_ofNat,
         Nat.cast_one] using h₁
     · simpa only [ZMod.natCast_zmod_val, Nat.cast_add, Nat.cast_ofNat] using h₇
@@ -279,7 +277,7 @@ lemma apply_mul_eq_self_iff (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (hL 
     (ne_zero_of_pow_eq_three hα)
   rw [mem_zmodEightTwistedSubgroup_iff, toAdd_galEquiv_left, galEquiv_right, map_mul,
     apply_add_pow_seven σ hζ, ← pow_galTranslation_mul σ hα hζ, mul_mul_mul_comm, ← pow_add,
-    mul_eq_right₀ hs, ← pow_zero ζ, hζ.pow_eq_pow_iff_natCast_eq]
+    mul_eq_right₀ hs, ← pow_zero ζ, hζ.pow_eq_pow_iff_natCast_eq (by norm_num)]
   simp only [Nat.cast_add, ZMod.natCast_zmod_val, Nat.cast_zero]
   rw [add_eq_zero_iff_neg_eq, neg_zmodEightTwist, eq_comm]
 

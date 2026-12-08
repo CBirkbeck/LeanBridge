@@ -28,9 +28,9 @@ the groups of the same order, a convention of that library and not mathematics, 
 formalised. It enters as a parameter, a numbering `t : NumberField.TNumbering` of the subgroups of
 the symmetric groups that is invariant under conjugation and agrees with Tau Ceti's
 transitive-group labels `nTj` (`TauCeti.TransitiveGroupLabel`, `TauCeti.HasGaloisLabel`) in
-degrees at most five, where they are defined. As every transitive group of degree at most five has
-such a label (Tau Ceti's classification), the T-numbers of the candidates of degree at most five
-are those of the LMFDB for every numbering
+degrees at most five, where Tau Ceti proves them unique. As every transitive group of degree at
+most five has such a label (Tau Ceti's classification), the T-numbers of the candidates of degree
+at most five are those of the LMFDB for every numbering
 (`NumberField.TNumbering.galoisNum_eq_of_hasGaloisLabel`). With the T-numbers of GAP, the
 definition is that of the LMFDB. A numbering exists
 (`NumberField.TNumbering.ofTransitiveGroupLabel`), and for every numbering, a minimal sibling
@@ -98,7 +98,7 @@ namespace NumberField
 /-- A **numbering of transitive groups** (LMFDB `gg.tnumber`): a function `num n` on the subgroups
 of the symmetric group `S_n`, constant on conjugacy classes, that gives the number `j` to the
 subgroups with Tau Ceti's transitive-group label `nTj` (`TauCeti.TransitiveGroupLabel`, whose
-index `j - 1` counts from `0`), defined in degrees at most five. The LMFDB uses the T-numbers of the
+index `j - 1` counts from `0`) in degrees at most five. The LMFDB uses the T-numbers of the
 classification of transitive groups in GAP's library, which sorts the transitive groups of each
 degree up to `47` weakly increasingly by order, and the groups of the same order in an order of the
 library, a database convention not formalised here; they form such a numbering. A numbering exists
@@ -109,13 +109,14 @@ structure TNumbering where
   num_map_conj (n : ℕ) (G : Subgroup (Equiv.Perm (Fin n))) (τ : Equiv.Perm (Fin n)) :
     num n (G.map (MulAut.conj τ)) = num n G
   num_eq_of_transitiveGroupLabel {n : ℕ} {j : TransitiveGroupIndex n}
-    {G : Subgroup (Equiv.Perm (Fin n))} : TransitiveGroupLabel j G → num n G = (j : ℕ) + 1
+    {G : Subgroup (Equiv.Perm (Fin n))} : n ≤ 5 → TransitiveGroupLabel j G → num n G = (j : ℕ) + 1
 
-private lemma transitiveGroupLabel_eq {n : ℕ} {j k : TransitiveGroupIndex n}
+private lemma transitiveGroupLabel_eq {n : ℕ} (hn : n ≤ 5) {j k : TransitiveGroupIndex n}
     {G : Subgroup (Equiv.Perm (Fin n))} (hj : TransitiveGroupLabel j G)
     (hk : TransitiveGroupLabel k G) : j = k := by
   rcases n with _ | _ | _ | _ | _ | _ | n
-  case zero | succ.succ.succ.succ.succ.succ => exact j.elim0
+  case zero => exact j.elim0
+  case succ.succ.succ.succ.succ.succ => omega
   case succ.zero | succ.succ.zero =>
     exact Fin.ext <| (Nat.lt_one_iff.mp j.isLt).trans (Nat.lt_one_iff.mp k.isLt).symm
   · exact hj.eq_of_three hk
@@ -125,16 +126,16 @@ private lemma transitiveGroupLabel_eq {n : ℕ} {j k : TransitiveGroupIndex n}
 open scoped Classical in
 /-- The **numbering of transitive groups by Tau Ceti's labels**: a subgroup of `S_n` with the
 transitive-group label `nTj` gets the number `j`, and the other subgroups the number `0`. Labels are
-unique where they are defined, by Tau Ceti's classification of the transitive groups of degree at
-most five, and invariant under conjugation, so this is a numbering. -/
+unique in degrees at most five, by Tau Ceti's classification of the transitive groups of these
+degrees, and invariant under conjugation, so this is a numbering. -/
 noncomputable def TNumbering.ofTransitiveGroupLabel : TNumbering where
   num n G :=
     if h : ∃ j : TransitiveGroupIndex n, TransitiveGroupLabel j G then (h.choose : ℕ) + 1 else 0
   num_map_conj n G τ := by
     simp only [transitiveGroupLabel_map_conj_iff]
-  num_eq_of_transitiveGroupLabel {n j G} h := by
+  num_eq_of_transitiveGroupLabel {n j G} hn h := by
     have h' : ∃ j : TransitiveGroupIndex n, TransitiveGroupLabel j G := ⟨j, h⟩
-    rw [dite_eq_left h', transitiveGroupLabel_eq h'.choose_spec h]
+    rw [dite_eq_left h', transitiveGroupLabel_eq hn h'.choose_spec h]
 
 namespace TNumbering
 
@@ -161,10 +162,10 @@ noncomputable def galoisNum (f : ℚ[X]) : ℕ :=
 
 /-- **The number of a Galois group with a Tau Ceti label `nTj` is `j`**, whatever the numbering:
 in degrees at most five, numberings agree with the T-numbers. -/
-lemma galoisNum_eq_of_hasGaloisLabel {f : ℚ[X]} {n : ℕ} {j : TransitiveGroupIndex n}
+lemma galoisNum_eq_of_hasGaloisLabel {f : ℚ[X]} {n : ℕ} (hn : n ≤ 5) {j : TransitiveGroupIndex n}
     (h : HasGaloisLabel f j) : t.galoisNum f = (j : ℕ) + 1 := by
   rcases h with ⟨-, -, e, he⟩
-  rw [galoisNum, t.num_map_permCongrHom _ _ e, t.num_eq_of_transitiveGroupLabel he]
+  rw [galoisNum, t.num_map_permCongrHom _ _ e, t.num_eq_of_transitiveGroupLabel hn he]
 
 end TNumbering
 

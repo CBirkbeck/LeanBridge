@@ -287,12 +287,10 @@ Tau Ceti Review: [`Polynomial.Gal`](https://taucetiproject.org/review/#/d/Polyno
 Depends on: {uses "lf.automorphism_group"}[] {uses "nf.degree"}[] {uses "nf.galois_closure"}[] {uses "nf.separable"}[] {uses "ring.field"}[]
 :::
 
-:::definition "nf.galois_group.gmodule_v4_type_i_i" (lean := "NumberField.Units.IsMazurUllomTypeI₁, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal")
+:::definition "nf.galois_group.gmodule_v4_type_i_i" (lean := "NumberField.Units.IsMazurUllomTypeI₁, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal")
 *Galois module structure of Type I (i) for units in biquadratic number fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.galois_group.gmodule_v4_type_i_i))
 
 The notation follows Mazur and Ullom, Galois module structure of units in real biquadratic number fields, Acta Arithmetica 111.2 (2004) \[[10.4064/aa111-2-1](https://doi.org/10.4064/aa111-2-1), [MR:2039416](https://www.ams.org/mathscinet-getitem?mr=2039416)\].  There are four basic types, I-IV, which describe the structure of the units $`U` modulo roots of unity. The subtype describes the actual structure of the units. Type I (i) means that there is a generating set for $`U/\{\pm 1\}` consisting of fundamental units of the quadratic subfields.
-
-Tau Ceti Review: [`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal).
 :::
 
 :::definition "nf.galois_group.gmodule_v4_type_i_ii" (lean := "NumberField.Units.IsMazurUllomTypeI₂, NumberField.Units.QuadraticUnitFrame, NumberField.Units.existsUnique_isMazurUllomType, NumberField.Units.MazurUllomBasicType.rep, NumberField.Units.isMazurUllomBasicType_iff, NumberField.Units.MazurUllomBasicType.eq_of_equiv, NumberField.Units.exists_equiv_iff, NumberField.Units.finrank_modTorsion_eq_three")

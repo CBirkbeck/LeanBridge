@@ -38,6 +38,8 @@ as a kernel.
 
 open MeasureTheory Real Set Topology
 
+open UpperHalfPlane (I)
+
 open scoped ContDiff
 
 namespace UpperHalfPlane

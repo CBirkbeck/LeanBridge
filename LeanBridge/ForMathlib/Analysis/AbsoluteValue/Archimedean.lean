@@ -1,4 +1,5 @@
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski
+import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
 /-!
 # Archimedean and nonarchimedean absolute values
@@ -10,18 +11,14 @@ inequality. It is nonarchimedean when it satisfies the ultrametric inequality (M
 `AbsoluteValue.trivial`, which is `1` at every nonzero element. Two absolute values are equivalent
 when one is a positive power of the other; Mathlib's `AbsoluteValue.IsEquiv` is this relation.
 
-This file proves the facts that the knowl states. In characteristic `p`, every natural number `n`
-satisfies `(n : k) ^ p = n`, so `v n ≤ 1`, and `v` is nonarchimedean by Tau Ceti's
-`AbsoluteValue.isNonarchimedean_of_forall_natCast_le_one`: archimedean absolute values occur only
-in characteristic zero.
+Tau Ceti proves that every absolute value of a field of characteristic `p > 0` is nonarchimedean
+(`AbsoluteValue.isNonarchimedean_of_charP`), so that archimedean absolute values occur only in
+characteristic zero (`AbsoluteValue.charZero_of_not_isNonarchimedean`), and that the trivial
+absolute value is nonarchimedean (`AbsoluteValue.isNonarchimedean_trivial`). This file proves the
+facts that the knowl states about equivalence.
 
 ## Main results
 
-* `AbsoluteValue.isNonarchimedean_of_charP`: every absolute value of a field of characteristic
-  `p > 0` is nonarchimedean.
-* `AbsoluteValue.charZero_of_not_isNonarchimedean`: a field with an archimedean absolute value has
-  characteristic zero.
-* `AbsoluteValue.isNonarchimedean_trivial`: the trivial absolute value is nonarchimedean.
 * `AbsoluteValue.isEquiv_iff_exists_eq_rpow`: two absolute values `|·|₁`, `|·|₂` are equivalent if
   and only if `|x|₁ = |x|₂ ^ c` for some `c > 0` and every `x`.
 * `AbsoluteValue.equivalence_exists_eq_rpow`: this relation is an equivalence relation.
@@ -30,32 +27,6 @@ in characteristic zero.
 namespace AbsoluteValue
 
 variable {k : Type*} [Field k] {v : AbsoluteValue k ℝ}
-
-variable (v) in
-/-- Every absolute value of a field of characteristic `p > 0` is nonarchimedean (LMFDB
-`nf.absolute_value`). -/
-lemma isNonarchimedean_of_charP {p : ℕ} [CharP k p] (hp : p.Prime) : IsNonarchimedean v :=
-  isNonarchimedean_of_forall_natCast_le_one fun n ↦ by
-    have : Fact p.Prime := ⟨hp⟩
-    have h : v n ^ p = v n := by rw [← map_pow, ← frobenius_def, map_natCast]
-    by_contra! h1
-    exact (lt_self_pow₀ h1 hp.one_lt).ne' h
-
-/-- Archimedean absolute values occur only in characteristic zero (LMFDB `nf.absolute_value`): a
-field with an absolute value that is not nonarchimedean has characteristic zero. -/
-lemma charZero_of_not_isNonarchimedean (h : ¬IsNonarchimedean v) : CharZero k :=
-  (CharP.ringChar_zero_iff_CharZero k).mp <| (CharP.char_is_prime_or_zero k _).resolve_left fun hp ↦
-    h <| v.isNonarchimedean_of_charP hp
-
-/-- The trivial absolute value, `1` at every nonzero element, is nonarchimedean (LMFDB
-`nf.absolute_value`). -/
-lemma isNonarchimedean_trivial {R S : Type*} [Semiring R] [DecidablePred fun x : R ↦ x = 0]
-    [NoZeroDivisors R] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S] :
-    IsNonarchimedean (AbsoluteValue.trivial : AbsoluteValue R S) := by
-  intro x y
-  rcases eq_or_ne x 0 with rfl | hx
-  · simp
-  rcases eq_or_ne (x + y) 0 with hxy | hxy <;> simp [hx, hxy]
 
 /-- Two absolute values `|·|₁`, `|·|₂` of a field are equivalent if and only if there is a positive
 real number `c` with `|x|₁ = |x|₂ ^ c` for every `x` (LMFDB `nf.absolute_value`), the form of

@@ -57,8 +57,8 @@ lemma periodic_fderiv_apply (hper : ∀ z : ℂ, 0 < z.im → f (z + 1) = f z) {
 (`summable_fourierCoeffOn_of_periodic`). -/
 lemma hasSum_fourierCoeffOn_mul_exp (hf : ContDiffOn ℝ ∞ f {z | 0 < z.im})
     (hper : ∀ z : ℂ, 0 < z.im → f (z + 1) = f z) (hy : 0 < y) : HasSum (fun n : ℤ ↦
-      fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (fun t : ℝ ↦ f (t + y * Complex.I)) n *
-        Complex.exp (2 * π * Complex.I * n * x)) (f (x + y * Complex.I)) := by
+      AddCircle.fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (fun t : ℝ ↦ f (t + y * Complex.I))
+          n * Complex.exp (2 * π * Complex.I * n * x)) (f (x + y * Complex.I)) := by
   have hT : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   have ht (t : ℝ) : 0 < ((t : ℂ) + y * Complex.I).im := by
     simpa using hy
@@ -66,8 +66,8 @@ lemma hasSum_fourierCoeffOn_mul_exp (hf : ContDiffOn ℝ ∞ f {z | 0 < z.im})
     push_cast
     ring1
   have hf1 : ContDiffOn ℝ ∞ (fun w ↦ fderiv ℝ f w 1) {z | 0 < z.im} := contDiffOn_fderiv_apply 1 hf
-  have h : HasSum (fun n : ℤ ↦ fourierCoeffOn (lt_add_of_pos_right 0 hT.out)
-      (fun t : ℝ ↦ f (t + y * Complex.I)) n • fourier n (x : AddCircle (1 : ℝ)))
+  have h : HasSum (fun n : ℤ ↦ AddCircle.fourierCoeffOn (lt_add_of_pos_right 0 hT.out)
+      (fun t : ℝ ↦ f (t + y * Complex.I)) n • AddCircle.fourier n (x : AddCircle (1 : ℝ)))
       (f (x + y * Complex.I)) :=
     hasSum_fourierCoeffOn_of_periodic (hasDerivAt_comp_add_mul_I · hf hy)
       (hasDerivAt_comp_add_mul_I · hf1 hy)
@@ -75,6 +75,6 @@ lemma hasSum_fourierCoeffOn_mul_exp (hf : ContDiffOn ℝ ∞ f {z | 0 < z.im})
       (fun t ↦ (congrArg f (e t)).trans (hper _ (ht t))) x
   convert h using 1
   funext n
-  rw [smul_eq_mul, fourier_coe_apply, Complex.ofReal_one, div_one]
+  rw [smul_eq_mul, AddCircle.fourier_coe_apply, Complex.ofReal_one, div_one]
 
 end UpperHalfPlane

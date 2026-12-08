@@ -492,11 +492,11 @@ lemma units_linear_independent_of_pMaximalUnitsCertificateDvdT {O : Type*} [Comm
   · convert (Matrix.rank_le_card_width) _
     simp only [Fintype.card_fin, Fintype.card_unique, Fintype.card_sum]
     infer_instance
+    infer_instance
   · simp only [Fintype.card_fin, Fintype.card_unique, Equiv.toFun_as_coe, CompTriple.comp_eq]
     erw [← Matrix.submatrix_submatrix C.M (Fin.castLE C.hrle) id (Equiv.refl _) finSumFinEquiv]
     erw [← Matrix.reindex_apply (Equiv.refl _).symm (finSumFinEquiv).symm]
-    rw [Matrix.rank, Matrix.mulVecLin_reindex, LinearMap.range_comp, LinearMap.range_comp,
-      LinearEquiv.range, Submodule.map_top, LinearEquiv.finrank_map_eq, ← Matrix.rank]
+    rw [Matrix.rank_reindex]
     refine le_of_eq_of_le ?_ (Matrix.rank_mul_le_left _ C.Minv)
     rw [C.hInv]
     simp only [Fintype.card_fin, Matrix.rank_one]
@@ -524,11 +524,11 @@ lemma units_of_pMaximalUnitsCertificateDvdT {O : Type*} [CommRing O]
   · convert (Matrix.rank_le_card_width) _
     simp only [Fintype.card_fin, Fintype.card_unique, Fintype.card_sum]
     infer_instance
+    infer_instance
   · simp only [Fintype.card_fin, Fintype.card_unique, Equiv.toFun_as_coe, CompTriple.comp_eq]
     erw [← Matrix.submatrix_submatrix C.M (Fin.castLE C.hrle) id (Equiv.refl _) finSumFinEquiv]
     erw [← Matrix.reindex_apply (Equiv.refl _).symm (finSumFinEquiv).symm]
-    rw [Matrix.rank, Matrix.mulVecLin_reindex, LinearMap.range_comp, LinearMap.range_comp,
-      LinearEquiv.range, Submodule.map_top, LinearEquiv.finrank_map_eq, ← Matrix.rank]
+    rw [Matrix.rank_reindex]
     refine le_of_eq_of_le ?_ (Matrix.rank_mul_le_left _ C.Minv)
     rw [C.hInv]
     simp only [Fintype.card_fin, Matrix.rank_one]
@@ -602,6 +602,7 @@ lemma pSaturated_of_CertificateNDvdT {O : Type*} [CommRing O]
     refine le_antisymm ?_ ?_
     · convert (Matrix.rank_le_card_width) _
       simp only [Fintype.card_sum, Fintype.card_fin]
+      infer_instance
       infer_instance
     · rw [← Matrix.rank_reindex (Equiv.refl _) ((finSumFinEquiv.trans (finCongr C.hc.symm))) ]
       refine le_of_eq_of_le ?_ (Matrix.rank_mul_le_left _ C.NInv)
@@ -698,6 +699,7 @@ lemma pSaturated_of_CertificateDvdT {O : Type*} [CommRing O]
     refine le_antisymm ?_ ?_
     · convert (Matrix.rank_le_card_width) _
       simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unique]
+      infer_instance
       infer_instance
     · rw [Matrix.rank_reindex ]
       rw [← Matrix.rank_reindex (Equiv.refl _) ((finSumFinEquiv.trans (finCongr C.hc.symm)))]

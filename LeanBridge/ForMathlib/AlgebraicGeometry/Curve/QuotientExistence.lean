@@ -98,6 +98,7 @@ variable {X Y : Scheme.{u}} (π : X ⟶ Y) [Surjective π]
 
 lemma isReduced_of_isPullback [QuasiCompact π] [IsReduced Y] {W W' : Scheme.{u}} {f : W' ⟶ X}
     {r : W' ⟶ W} {g : W ⟶ Y} (hP : IsPullback f r π g) [Flat g] [IsReduced W'] : IsReduced W := by
+  have : IsDominant π := ⟨π.surjective.denseRange⟩
   have hdom : IsSchemeTheoreticallyDominant π := .of_isDominant _
   have hr : IsSchemeTheoreticallyDominant r := .of_isPullback hP
   have hrc : QuasiCompact r := MorphismProperty.of_isPullback hP inferInstance
@@ -351,9 +352,9 @@ lemma surjective_left (hπ : IsQuotientCurve H π) : Surjective π.left := by
   have : Finite H := hπ.finite
   have : X.left.IsAlgebraicCurveOver K := hπ.isAlgebraicCurveOver_left
   rcases exists_twoChartCover_schemeAction (H := H) with ⟨C, hne⟩
-  rw [← (C.isQuotientCurve_projOver hne).comp_uniqueUpToIso_hom hπ, Over.comp_left]
-  have : Surjective C.projOver.left := inferInstanceAs (Surjective C.proj)
-  infer_instance
+  rw [← (C.isQuotientCurve_projOver hne).comp_uniqueUpToIso_hom hπ, Over.comp_left,
+    MorphismProperty.cancel_right_of_respectsIso @Surjective]
+  exact inferInstanceAs (Surjective C.proj)
 
 /-- **The fibres of the projection onto a quotient curve are the orbits** (LMFDB
 `ag.quotient_curve`): the quotient curve identifies the points of each orbit, and no others. -/

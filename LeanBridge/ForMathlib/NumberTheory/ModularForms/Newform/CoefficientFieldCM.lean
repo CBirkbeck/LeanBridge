@@ -183,7 +183,7 @@ noncomputable def coefficientFieldConj : CoefficientField f ≃ₐ[ℚ] Coeffici
   right_inv x := Subtype.ext <| Complex.conj_conj _
   map_mul' x y := Subtype.ext <| map_mul _ _ _
   map_add' x y := Subtype.ext <| map_add _ _ _
-  commutes' r := Subtype.ext <| by simp
+  map_smul' r x := Subtype.ext <| map_rat_smul _ r (x : ℂ)
 
 lemma coe_coefficientFieldConj_apply (x : CoefficientField f) :
     (f.coefficientFieldConj x : ℂ) = conj (x : ℂ) :=

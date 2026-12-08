@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.IrrepOfRepresentation
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Convex.Integral
-import TauCeti.RepresentationTheory.Compact.Character.IsotypicProjection
+import TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic
 import TauCeti.RepresentationTheory.Compact.Intertwiner.Basic
 
 /-!
@@ -39,8 +39,9 @@ local instance : CompleteSpace V' := FiniteDimensional.completeSpace ℂ V'
 lemma exists_averageOperator_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {x : V}
     (hx : ContRepresentation.isotypicProjector ρ hρ χ.model.rep χ.model.continuous_rep x = x)
     (hx₀ : x ≠ 0) : ∃ ξ : EuclideanSpace ℂ (Fin χ.model.dim),
-      ContRepresentation.averageOperator χ.model.rep χ.model.continuous_rep ρ hρ
-        (InnerProductSpace.rankOne ℂ x ξ) ≠ 0 := by
+      ContRepresentation.averageOperator χ.model.rep
+        (fun _ ↦ χ.model.continuous_rep.clm_apply continuous_const) ρ
+        (fun _ ↦ hρ.clm_apply continuous_const) (InnerProductSpace.rankOne ℂ x ξ) ≠ 0 := by
   by_contra h
   push Not at h
   refine hx₀ (ext_inner_left ℂ fun w ↦ ?_)
@@ -50,7 +51,8 @@ lemma exists_averageOperator_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {
     have h₂ : 0 = ∫ g, ⟪ρ g w, InnerProductSpace.rankOne ℂ x (χ.model.basis i)
         (χ.model.rep g (χ.model.basis i))⟫_ℂ ∂haarProb G := by
       rw [← ContRepresentation.inner_averageOperator_of_isUnitary χ.model.rep
-        χ.model.continuous_rep ρ hρ hu, h, zero_apply, inner_zero_right]
+        (fun _ ↦ χ.model.continuous_rep.clm_apply continuous_const) ρ
+        (fun _ ↦ hρ.clm_apply continuous_const) hu, h, zero_apply, inner_zero_right]
     rw [← integral_inv_eq_self]
     refine Eq.trans (integral_congr_ae (Eventually.of_forall fun g ↦ ?_)) h₂.symm
     beta_reduce
@@ -83,7 +85,8 @@ lemma exists_averageOperator_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {
 
 lemma averageOperator_rankOne_mem_span (hρ : Continuous ρ) (x : V)
     (ξ v : EuclideanSpace ℂ (Fin χ.model.dim)) : ContRepresentation.averageOperator χ.model.rep
-      χ.model.continuous_rep ρ hρ (InnerProductSpace.rankOne ℂ x ξ) v ∈
+      (fun _ ↦ χ.model.continuous_rep.clm_apply continuous_const) ρ
+      (fun _ ↦ hρ.clm_apply continuous_const) (InnerProductSpace.rankOne ℂ x ξ) v ∈
         Submodule.span ℂ (Set.range fun g ↦ ρ g x) := by
   rw [ContRepresentation.averageOperator_apply]
   let U : Submodule ℂ V := Submodule.span ℂ (Set.range fun g ↦ ρ g x)
@@ -109,19 +112,21 @@ lemma exists_intertwiner_of_isotypic (hρ : Continuous ρ) (hu : ρ.IsUnitary) (
         F v ∈ Submodule.span ℂ (Set.range fun g ↦ ρ' g y) := by
   rcases exists_averageOperator_ne_zero χ hρ hu hx hx₀ with ⟨ξ₁, hξ₁⟩
   rcases exists_averageOperator_ne_zero χ hρ' hu' hy hy₀ with ⟨ξ₂, hξ₂⟩
+  have hχ (v : EuclideanSpace ℂ (Fin χ.model.dim)) : Continuous fun g ↦ χ.model.rep g v :=
+    χ.model.continuous_rep.clm_apply continuous_const
+  have hρs (v : V) : Continuous fun g ↦ ρ g v := hρ.clm_apply continuous_const
+  have hρs' (v : V') : Continuous fun g ↦ ρ' g v := hρ'.clm_apply continuous_const
   let S₁ : EuclideanSpace ℂ (Fin χ.model.dim) →L[ℂ] V :=
-    ContRepresentation.averageOperator χ.model.rep χ.model.continuous_rep ρ hρ
-      (InnerProductSpace.rankOne ℂ x ξ₁)
+    ContRepresentation.averageOperator χ.model.rep hχ ρ hρs (InnerProductSpace.rankOne ℂ x ξ₁)
   let S₂ : EuclideanSpace ℂ (Fin χ.model.dim) →L[ℂ] V' :=
-    ContRepresentation.averageOperator χ.model.rep χ.model.continuous_rep ρ' hρ'
-      (InnerProductSpace.rankOne ℂ y ξ₂)
+    ContRepresentation.averageOperator χ.model.rep hχ ρ' hρs' (InnerProductSpace.rankOne ℂ y ξ₂)
   have hS₁ (g : G) (v : EuclideanSpace ℂ (Fin χ.model.dim)) : S₁ (χ.model.rep g v) = ρ g (S₁ v) :=
     ContRepresentation.averageOperator_isIntertwining _ _ _ _ _ g v
   have hS₂ (g : G) (v : EuclideanSpace ℂ (Fin χ.model.dim)) : S₂ (χ.model.rep g v) = ρ' g (S₂ v) :=
     ContRepresentation.averageOperator_isIntertwining _ _ _ _ _ g v
   have hS₂inj : Function.Injective S₂ := by
     let f : IntertwiningMap χ.model.rep.toRepresentation ρ'.toRepresentation :=
-      (ContRepresentation.averageIntertwiner χ.model.rep χ.model.continuous_rep ρ' hρ'
+      (ContRepresentation.averageIntertwiner χ.model.rep hχ ρ' hρs'
         (InnerProductSpace.rankOne ℂ y ξ₂)).toIntertwiningMap
     have hf : f ≠ 0 := fun h₀ ↦ hξ₂ (ContinuousLinearMap.ext fun v ↦
       congrArg (fun φ : IntertwiningMap _ _ ↦ φ v) h₀)

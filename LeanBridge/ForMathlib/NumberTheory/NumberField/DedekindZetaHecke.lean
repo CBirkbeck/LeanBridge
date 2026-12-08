@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Basic
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.CompletedPartialZeta
-import TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta
+import TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.Basic
 
 /-!
 # Hecke's continuation of the Dedekind zeta function and the class number formula

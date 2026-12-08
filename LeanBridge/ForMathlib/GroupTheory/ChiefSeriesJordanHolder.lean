@@ -84,7 +84,7 @@ variable {s s₁ s₂ : NormalSeries G}
 lemma IsChief.covBy (hs : s.IsChief) (i : Fin s.length) :
     (⟨s i.castSucc, s.normal _⟩ : NormalLattice G) ⋖ ⟨s i.succ, s.normal _⟩ := by
   have hle : s i.castSucc ≤ s i.succ := s.le_succ i
-  refine ⟨lt_of_le_of_ne hle fun h ↦ (hs i).prop.2 ?_, fun K hNK hKM ↦ ?_⟩
+  refine ⟨lt_of_le_of_ne hle fun h ↦ (hs i).ne_bot ?_, fun K hNK hKM ↦ ?_⟩
   · exact (congrArg (fun N : NormalLattice G ↦ N.1.map (QuotientGroup.mk' (s i.castSucc))) h).symm
       |>.trans (QuotientGroup.map_mk'_self _)
   · have hNK' : s i.castSucc ≤ K.1 := hNK.le
@@ -93,7 +93,8 @@ lemma IsChief.covBy (hs : s.IsChief) (i : Fin s.length) :
       refine ⟨K.2.map _ (QuotientGroup.mk'_surjective _), fun h ↦ hNK.not_ge ?_⟩
       rw [map_eq_bot_iff, QuotientGroup.ker_mk'] at h
       exact h
-    refine hKM.not_ge <| (map_le_map_iff.mp ((hs i).eq_of_le hK (map_mono hKM.le)).ge).trans ?_
+    refine hKM.not_ge <| (map_le_map_iff.mp (((hs i).eq_bot_or_eq hK.1
+      (map_mono hKM.le)).resolve_left hK.2).ge).trans ?_
     rw [QuotientGroup.ker_mk']
     exact sup_le le_rfl hNK'
 

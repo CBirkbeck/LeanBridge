@@ -1,6 +1,6 @@
 import Mathlib.Algebra.IsPrimePow
 import Mathlib.Data.Nat.Totient
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 
 /-!
 # The index of `Γ₁(N)` in `SL₂(ℤ)`

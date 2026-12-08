@@ -5,6 +5,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes
 import Mathlib.Data.List.GetD
 import Mathlib.Data.Multiset.Sort
 import TauCeti.FieldTheory.Galois.Restriction
+import TauCeti.NumberTheory.LocalField.Herbrand.Tower
 import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 import TauCeti.NumberTheory.LocalField.TamelyRamified.Basic
 
@@ -947,7 +948,7 @@ lemma ramsOfSubgroup_range_restrictScalarsHom_eq :
         AlgEquiv.restrictNormal_commutes, AlgEquiv.restrictScalarsHom_apply,
         AlgEquiv.coe_restrictScalars]
     · rintro ⟨τ, hτ⟩
-      refine ⟨({ σ with commutes' := fun l ↦ ?_ } : M' ≃ₐ[L] M'), AlgEquiv.ext fun _ ↦ rfl⟩
+      refine ⟨.ofCommutes σ.toRingEquiv fun l ↦ ?_, AlgEquiv.ext fun _ ↦ rfl⟩
       have h : AlgEquiv.restrictNormalHom M σ (algebraMap L M l) = algebraMap L M l := by
         rw [← hτ]
         exact τ.commutes l

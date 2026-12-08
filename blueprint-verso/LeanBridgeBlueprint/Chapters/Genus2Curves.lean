@@ -604,7 +604,7 @@ The *local invariants* of a {bpref "g2c.g2curve"}[genus 2 curve] over $`\Q` incl
 
 For primes of {bpref "g2c.good_reduction"}[good reduction] the valuations of both discriminant and conductor are $`0`, and the Tamagawa number is $`1`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve.minimalDiscriminant`, `AlgebraicGeometry.Scheme.HasGoodReductionAt`, `WeierstrassCurve.tamagawaNumber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `GenusTwoCurve.minimalDiscriminant`, `AlgebraicGeometry.Scheme.HasGoodReductionAt`, `WeierstrassCurve.tamagawaNumber`.
 
 Depends on: {uses "ag.conductor"}[] {uses "ag.jacobian"}[] {uses "g2c.discriminant"}[] {uses "g2c.g2curve"}[] {uses "g2c.good_reduction"}[] {uses "g2c.tamagawa"}[]
 :::

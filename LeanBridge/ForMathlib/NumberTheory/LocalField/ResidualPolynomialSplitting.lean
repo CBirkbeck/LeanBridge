@@ -111,7 +111,7 @@ end Polynomial
 
 namespace IsNonarchimedeanLocalField
 
-open HerbrandInvariant (isScalarTower_integerRing map_eq_prod_quotient mongeShift)
+open HerbrandInvariant (map_eq_prod_quotient mongeShift)
 
 section AddValAbs
 
@@ -671,7 +671,7 @@ lemma exists_addValAbs_sub_smul_eq (hKL : IsTotallyRamified K L) (hα : Irreduci
         -(residualSlope (ramificationPolynomial (minpoly K (α : L)) (α : L)) kl.1 kl.2 : ℝ)) := by
   classical
   have hT : IsScalarTower 𝒪[K] 𝒪[L] 𝒪[M] :=
-    isScalarTower_integerRing K L M
+    HerbrandInvariant.isScalarTower_integerRing K L M
   have ha : algebraMap 𝒪[L] 𝒪[M] α ≠ 0 :=
     (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective _ _)).mpr hα.ne_zero
   have hcoeff (n : ℕ) : (((minpoly 𝒪[K] α).map (algebraMap 𝒪[K] 𝒪[M])).comp
@@ -710,7 +710,7 @@ lemma splits_map_residualPolynomial (hKL : IsTotallyRamified K L) (hα : Irreduc
   have hfin : Module.Finite K L :=
     finite_of_valuativeExtension K L
   have hT : IsScalarTower 𝒪[K] 𝒪[L] 𝒪[M] :=
-    isScalarTower_integerRing K L M
+    HerbrandInvariant.isScalarTower_integerRing K L M
   set ρ : L[X] := ramificationPolynomial (minpoly K (α : L)) (α : L)
   set q : ℚ := residualSlope ρ kl.1 kl.2
   set a : 𝒪[M] := algebraMap 𝒪[L] 𝒪[M] α

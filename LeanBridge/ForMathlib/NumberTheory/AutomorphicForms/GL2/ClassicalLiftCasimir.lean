@@ -34,6 +34,8 @@ open mixedEmbedding (mixedSpace)
 
 open Derivative (normalizedDerivOfComplex normalizedDerivOfComplex_mdifferentiable)
 
+open UpperHalfPlane (I)
+
 open scoped AdeleRing Classical Manifold MatrixGroups ModularForm
 
 namespace AdelicGL2

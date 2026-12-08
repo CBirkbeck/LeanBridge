@@ -25,7 +25,7 @@ Here `M₂(ℤ)` is the range of the entrywise map `M₂(ℤ) → M₂(ℚ)`, an
 
 * `Module.Basis.extendOfIsFullLattice_repr`: the coordinates of a vector of a lattice in the basis
   extending a basis of the lattice are those in the basis of the lattice.
-* `QuaternionAlgebra.reducedTrace_matrix`: the reduced trace of `M₂(ℚ)` is the trace.
+* `QuaternionAlgebra.ratReducedTrace_matrix`: the reduced trace of `M₂(ℚ)` is the trace.
 * `Subalgebra.isMaximalQuaternionOrder_range_mapMatrix` (LMFDB `shimcurve.order`): the integral
   matrices form a maximal order of `M₂(ℚ)`.
 * `Subalgebra.exists_le_map_conj_range_mapMatrix` (LMFDB `shimcurve.order`): every order of
@@ -57,11 +57,11 @@ namespace QuaternionAlgebra
 
 /-- **The reduced trace of `M₂(ℚ)` is the trace of matrices**: left multiplication by `x` on the
 `4`-dimensional `M₂(ℚ)` has trace `2 tr(x)`. -/
-lemma reducedTrace_matrix (x : Matrix (Fin 2) (Fin 2) ℚ) : reducedTrace _ x = x.trace := by
+lemma ratReducedTrace_matrix (x : Matrix (Fin 2) (Fin 2) ℚ) : ratReducedTrace _ x = x.trace := by
   have h : LinearMap.mulLeft ℚ x = LinearMap.mulLeftRight ℚ (x, 1) := by
     ext
     simp
-  rw [reducedTrace, h, trace_mulLeftRight_fin_two, trace_one, Fintype.card_fin]
+  rw [ratReducedTrace, h, trace_mulLeftRight_fin_two, trace_one, Fintype.card_fin]
   push_cast
   ring1
 
@@ -80,9 +80,9 @@ lemma isMaximalQuaternionOrder_range_mapMatrix :
   have hE (i j : Fin 2) : single j i (1 : ℚ) ∈ O :=
     hle ⟨single j i 1, by simp⟩
   choose z hz using fun i j ↦
-    exists_reducedTrace_eq_intCast (by simp [finrank_matrix]) hO (mul_mem (hE i j) hx)
+    exists_ratReducedTrace_eq_intCast (by simp [finrank_matrix]) hO (mul_mem (hE i j) hx)
   refine ⟨of z, Matrix.ext fun i j ↦ ?_⟩
-  simp [← hz, reducedTrace_matrix, trace_single_mul]
+  simp [← hz, ratReducedTrace_matrix, trace_single_mul]
 
 /-- **Every order of `M₂(ℚ)` lies in a conjugate of `M₂(ℤ)`** (LMFDB `shimcurve.order`): the
 `ℤ`-span `L` of the columns of the elements of an order `O` is a lattice of `ℚ²` which `O` maps
@@ -143,7 +143,7 @@ lemma isMaximalQuaternionOrder_iff_exists_eq_map_conj : O.IsMaximalQuaternionOrd
   refine ⟨fun hO ↦ ?_, ?_⟩
   · rcases exists_le_map_conj_range_mapMatrix hO.prop with ⟨γ, hγ⟩
     exact ⟨γ, le_antisymm hγ (hO.le_of_ge (isMaximalQuaternionOrder_range_mapMatrix.map
-      (MulSemiringAction.toAlgEquiv ℚ _ (ConjAct.toConjAct γ))).prop hγ)⟩
+      (MulSemiringAction.toAlgEquiv ℚ (Matrix (Fin 2) (Fin 2) ℚ) (ConjAct.toConjAct γ))).prop hγ)⟩
   · rintro ⟨γ, rfl⟩
     exact isMaximalQuaternionOrder_range_mapMatrix.map
       (MulSemiringAction.toAlgEquiv ℚ _ (ConjAct.toConjAct γ))

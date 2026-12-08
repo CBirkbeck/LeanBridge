@@ -104,7 +104,7 @@ lemma coeffEnvelope_cbrtThree (n : ℕ) :
       exact le_top
   have hle : (fun n : ℕ ↦ if n ∈ Set.Icc 1 3 then (((9 / 2 : ℝ) + -(3 / 2) * n : ℝ) : WithTop ℝ)
       else ⊤) ≤ coeffEnvelope (ramificationPolynomial (minpoly ℚ_[3] (root 3 3)) (root 3 3)) :=
-    le_lowerConvexEnvelope (isConvexSeq_affine_ite Set.ordConnected_Icc _ _) hg
+    le_lowerConvexEnvelope ((isConvexSeq_affine_ite_iff _ _).mpr Set.ordConnected_Icc) hg
   have hge : coeffEnvelope (ramificationPolynomial (minpoly ℚ_[3] (root 3 3)) (root 3 3)) ≤
       coeffHeight (ramificationPolynomial (minpoly ℚ_[3] (root 3 3)) (root 3 3)) :=
     lowerConvexEnvelope_le (isAdmissible_of_finite finite_coeffHeight_ne_top)

@@ -32,14 +32,13 @@ lemma hasSum_norm_sq_mul_exp (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) (hy : 0 < y)
     (fun n : ℕ ↦ ‖(qExpansion 1 W).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y)))
     (∫ x in Ico (0 : ℝ) 1, ‖W (coordPoint (x, y))‖ ^ 2) := by
   have h : HasSum (fun n : ℕ ↦ ‖(qExpansion 1 W).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y)))
-      (∫ x in (0 : ℝ)..1, ‖W ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩‖ ^ 2) := by
+      (∫ x in (0 : ℝ)..1, ‖W ⟨x + y * Complex.I, by simpa using hy⟩‖ ^ 2) := by
     simpa only [inv_one, one_mul, div_one] using hasSum_norm_sq_qExpansion_coeff_mul_exp one_pos
       (SlashInvariantFormClass.periodic_comp_ofComplex W hΓ) (ModularFormClass.holo W)
       (ModularFormClass.bdd_at_infty W) hy
-  have hval : ∀ x : ℝ, (⟨x + y * UpperHalfPlane.I, by simpa using hy⟩ : ℍ) = coordPoint (x, y) :=
+  have hval : ∀ x : ℝ, (⟨x + y * Complex.I, by simpa using hy⟩ : ℍ) = coordPoint (x, y) :=
     fun x ↦ by
       rw [coordPoint, ofComplex_apply_of_im_pos (by simpa using hy)]
-      exact UpperHalfPlane.ext <| by simp
   simp_rw [hval] at h
   rwa [intervalIntegral.integral_of_le zero_le_one, ← integral_Ico_eq_integral_Ioc] at h
 

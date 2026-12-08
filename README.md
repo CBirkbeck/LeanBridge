@@ -117,6 +117,10 @@ the knowl records with `DEFINES(..., mathlib=...)`, followed by the declarations
 which knowls cannot link, and Mathlib ones for knowls that do not record them yet. That file maps
 each knowl to `{declaration: module}`; the converter imports the modules into the generated
 `Prelude.lean`. For this the blueprint project depends on LeanBridge, so it uses the same toolchain.
+For the knowls' own links the Prelude imports all of Mathlib. While a module of Mathlib cannot be
+imported together with Tau Ceti, because both declare the same name, the converter lists it in
+`MATHLIB_EXCLUDED` with the reason. It then writes `LeanBridgeBlueprint/MathlibImports.lean`, which
+is Mathlib's `Mathlib.lean` without that module, and the Prelude imports it in place of `Mathlib`.
 To check that the site builds, run `lake exe cache get` and then `./scripts/ci-pages.sh` in
 `blueprint-verso/`; the site is written to `blueprint-verso/_out/site/html-multi/`.
 

@@ -51,6 +51,8 @@ and the Gram–Schmidt process bounds the dimension of an eigenspace. The eigenv
 
 open MeasureTheory Real Set
 
+open UpperHalfPlane (I)
+
 open scoped ComplexConjugate ContDiff InnerProductSpace MatrixGroups
 
 namespace UpperHalfPlane

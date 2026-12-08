@@ -398,9 +398,10 @@ lemma exists_hnfData_mul_eq {K : ℕ} (hm : m.det.natAbs = p ^ K)
   have e₂ : hnfMat p (hnfData p m) * (Q : Matrix (Fin 2) (Fin 2) ℤ) =
       ((P⁻¹ : SL(2, ℤ)).toGL : Matrix (Fin 2) (Fin 2) ℤ) * hnfMat p t := by
     rw [SpecialLinearGroup.coe_GL_coe_matrix, ← hPQ, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-      ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, Matrix.one_mul]
+      ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+      Matrix.one_mul]
   have hAQ : (hnfMat p (hnfData p m) * (Q : Matrix (Fin 2) (Fin 2) ℤ)).det ≠ 0 := by
-    rw [det_mul, SpecialLinearGroup.det_coe, mul_one, hdetA]
+    rw [det_mul, Matrix.SpecialLinearGroup.det_coe, mul_one, hdetA]
     exact hpK
   have hB : (hnfMat p t).det ≠ 0 := by
     rw [hdetB]
@@ -458,7 +459,7 @@ lemma sum_mul_hnfData_eq {X M : Type*} [Fintype X] [hX : MulAction SL(2, ℤ) X]
       ∑ v, out v * w (hnfData p (blk v)).1 (hnfData p (blk v)).2.1 := by
   choose K hK using hK
   have hdetQ (v : X) (Q : SL(2, ℤ)) : (blk v * (Q : Matrix (Fin 2) (Fin 2) ℤ)).det ≠ 0 := by
-    rw [det_mul, SpecialLinearGroup.det_coe, mul_one]
+    rw [det_mul, Matrix.SpecialLinearGroup.det_coe, mul_one]
     exact det_ne_zero_of_natAbs_eq p (hK v)
   have hact' (h : SL(2, ℤ)) (v : X) : hnfData p (blk (h • v)) =
       hnfData p (blk v * ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) := by
@@ -476,7 +477,7 @@ lemma sum_mul_hnfData_eq {X M : Type*} [Fintype X] [hX : MulAction SL(2, ℤ) X]
     exact ⟨Q⁻¹, by rw [hact', inv_inv, hQ]⟩
   · rintro ⟨h, rfl⟩
     have hm : (blk v * ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)).det.natAbs = p ^ K v := by
-      rw [det_mul, SpecialLinearGroup.det_coe, mul_one, hK v]
+      rw [det_mul, Matrix.SpecialLinearGroup.det_coe, mul_one, hK v]
     have hc : hnfContent p (hnfData p (((1 : GL (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) * blk v *
         (((h⁻¹ : SL(2, ℤ)).toGL : GL (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ))) =
           hnfContent p (hnfData p (blk v)) :=

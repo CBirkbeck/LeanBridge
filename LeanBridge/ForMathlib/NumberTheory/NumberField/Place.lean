@@ -1,12 +1,14 @@
 import Mathlib.Analysis.AbsoluteValue.Equivalence
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
 /-!
 # Places of a field
 
 A place of a field `K` is an equivalence class of nontrivial absolute values on `K`. Being
-archimedean is invariant under equivalence, so places are archimedean or nonarchimedean. For a
+archimedean is invariant under equivalence (Tau Ceti's
+`AbsoluteValue.IsEquiv.isNonarchimedean_iff`), so places are archimedean or nonarchimedean. For a
 number field `K`, Mathlib represents the places by normalized absolute values: the infinite places
 `NumberField.InfinitePlace K`, real or complex, which come from the complex embeddings of `K`, and
 the finite places `NumberField.FinitePlace K`, which come from the maximal ideals of `𝓞 K`. This
@@ -27,8 +29,6 @@ places are `NumberField.InfinitePlace.Completion` and
 
 ## Main results
 
-* `AbsoluteValue.IsEquiv.isNonarchimedean_iff`: equivalent absolute values are both
-  nonarchimedean or both archimedean.
 * `NumberField.InfinitePlace.toPlace_injective`, `NumberField.InfinitePlace.isArchimedean_toPlace`:
   distinct infinite places give distinct places, which are archimedean.
 * `NumberField.FinitePlace.toPlace_injective`, `NumberField.FinitePlace.not_isArchimedean_toPlace`:
@@ -40,10 +40,6 @@ open AbsoluteValue IsDedekindDomain
 namespace AbsoluteValue
 
 variable {K : Type*} [Field K] {v w : AbsoluteValue K ℝ} {hv : v.IsNontrivial} {hw : w.IsNontrivial}
-
-/-- Equivalent absolute values are both nonarchimedean or both archimedean. -/
-lemma IsEquiv.isNonarchimedean_iff (h : v.IsEquiv w) : IsNonarchimedean v ↔ IsNonarchimedean w :=
-  forall₂_congr fun _ _ ↦ by rw [le_max_iff, le_max_iff, h.le_iff_le, h.le_iff_le]
 
 variable (K) in
 /-- A **place** of a field `K` (LMFDB `nf.place`): an equivalence class of nontrivial absolute

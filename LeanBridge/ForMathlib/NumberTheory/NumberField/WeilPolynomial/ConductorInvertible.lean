@@ -156,7 +156,7 @@ lemma single_mem_smul_span (𝔪 : Ideal R) (𝔐 : MaximalSpectrum K)
 variable [Algebra.Etale ℚ K]
 
 lemma isUnit_natCast_maximalOrderIndex : IsUnit (R.maximalOrderIndex : K) :=
-  TauCeti.isUnit_natCast_of_ne_zero R.maximalOrderIndex_pos.ne'
+  TauCeti.isUnit_natCast_of_ne_zero ℚ R.maximalOrderIndex_pos.ne'
 
 lemma one_notMem_smul_span_integralClosure (𝔪 : Ideal R) [h𝔪 : 𝔪.IsMaximal] :
     (1 : K) ∉ 𝔪 • span R (integralClosure ℤ K : Set K) := fun h1 ↦ by

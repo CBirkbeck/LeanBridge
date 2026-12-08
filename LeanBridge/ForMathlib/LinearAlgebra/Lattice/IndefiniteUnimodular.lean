@@ -8,7 +8,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.UnitNorm
 import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 import TauCeti.LinearAlgebra.IntegralLattice.Unit
 import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
-import TauCeti.NumberTheory.IntegralLattice.EvenUnimodularGenus
+import TauCeti.NumberTheory.IntegralLattice.EvenUnimodular.Genus
 
 /-!
 # Indefinite unimodular lattices
@@ -37,8 +37,8 @@ isometric to `I_{p,q}`.
   in the genus of an isotropic lattice is isotropic at every place of `ℚ`.
 * `TauCeti.IntegralLattice.IsUnimodular.not_anisotropic_norm`: an indefinite unimodular lattice
   is isotropic.
-* `TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one`: it has vectors `x` and `y`
-  with `x · x = 0` and `x · y = 1`.
+* `TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one_of_isIndefinite`: it has
+  vectors `x` and `y` with `x · x = 0` and `x · y = 1`.
 * `TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_signedUnitLattice`: an odd indefinite
   unimodular lattice of signature `(p, q)` is isometric to `I_{p,q}`.
 
@@ -137,8 +137,7 @@ lemma SameGenus.isLocallyIsotropic_norm [L.IsNondegenerate] (h : L.SameGenus M)
     rw [M.norm_baseChange p, not_anisotropic_iff_exists] at hMp
     rcases hMp with ⟨y, hy, hyy⟩
     let f : ℚ_[p] ≃ₐ[ℚ] v.adicCompletion ℚ :=
-      AlgEquiv.ofRingEquiv (f := (adicCompletion.padicEquiv v).toRingEquiv.symm)
-        fun r ↦ by simp
+      AlgEquiv.ofCommutes (adicCompletion.padicEquiv v).toRingEquiv.symm fun r ↦ by simp
     have hnorm : L.norm.baseChange (v.adicCompletion ℚ) =
         (L.form.baseChange (v.adicCompletion ℚ)).toQuadraticMap := by
       ext m
@@ -201,8 +200,8 @@ lemma IsUnimodular.not_anisotropic_norm (hLu : L.IsUnimodular) (hL : L.IsIndefin
 /-- **A hyperbolic pair in an indefinite unimodular lattice.** An indefinite unimodular lattice
 has vectors `x` and `y` with `x · x = 0` and `x · y = 1`: an isotropic vector divided by the gcd of
 its pairings lies in the lattice, by unimodularity. -/
-lemma IsUnimodular.exists_integralForm_eq_one (hLu : L.IsUnimodular) (hL : L.IsIndefinite) :
-    ∃ x y : L, L.integralForm x x = 0 ∧ L.integralForm x y = 1 := by
+lemma IsUnimodular.exists_integralForm_eq_one_of_isIndefinite (hLu : L.IsUnimodular)
+    (hL : L.IsIndefinite) : ∃ x y : L, L.integralForm x x = 0 ∧ L.integralForm x y = 1 := by
   rcases (not_anisotropic_iff_exists _).mp (hLu.not_anisotropic_norm hL) with ⟨v, hv, hvv⟩
   rcases IsLattice.exists_ne_zero_smul_mem ℚ L.carrier IsFullLattice.span_eq_top v with
     ⟨s, hs, hsv⟩
@@ -308,7 +307,7 @@ private lemma exists_integralForm_eq_one_of_not_isEven (hLe : ¬L.IsEven) {x y :
 private lemma exists_integralForm_eq_one_and_neg_one (hLu : L.IsUnimodular) (hLe : ¬L.IsEven)
     (hL : L.IsIndefinite) :
     ∃ u v : L, L.integralForm u u = 1 ∧ L.integralForm v v = -1 ∧ L.integralForm u v = 0 := by
-  rcases hLu.exists_integralForm_eq_one hL with ⟨x, y, hx, hxy⟩
+  rcases hLu.exists_integralForm_eq_one_of_isIndefinite hL with ⟨x, y, hx, hxy⟩
   rcases exists_integralForm_eq_one_of_not_isEven hLe hxy with ⟨y₁, hxy₁, k, hk⟩
   have hs : L.integralForm y₁ x = 1 := (L.isSymm_integralForm.eq y₁ x).trans hxy₁
   refine ⟨y₁ - k • x, y₁ - (k + 1) • x, ?_, ?_, ?_⟩ <;>

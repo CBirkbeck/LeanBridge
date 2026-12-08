@@ -59,6 +59,8 @@ open FiniteAdeleRing (integralAdeles mem_integralAdeles)
 
 open mixedEmbedding (mixedSpace)
 
+open UpperHalfPlane (I)
+
 open scoped AdeleRing Classical MatrixGroups ModularForm
 
 namespace AdelicGL2

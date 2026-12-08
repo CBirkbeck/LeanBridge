@@ -59,7 +59,7 @@ A lattice is called *arithmetic* if it is {bpref "lattice.similarity"}[similar] 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.similarity"}[]
 :::
 
-:::definition "lattice.automorphism_group" (lean := "LinearMap.BilinForm.isometryGroup, TauCeti.IntegralLattice.Isometry, TauCeti.IntegralLattice.specialOrthogonalGroup, TauCeti.IntegralLattice.IsPosDef.finite_isometry")
+:::definition "lattice.automorphism_group" (lean := "LinearMap.isometryGroup, TauCeti.IntegralLattice.Isometry, TauCeti.IntegralLattice.specialOrthogonalGroup, TauCeti.IntegralLattice.IsPosDef.finite_isometry")
 *Automorphism group of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.automorphism_group))
 
 The *automorphism group* of an {bpref "lattice.definition"}[integral lattice] $`L` is the group of {bpref "lattice.isometry"}[isometries] from $`L` to itself. For a {bpref "lattice.positive_definite"}[positive definite] lattice, this is a finite group.

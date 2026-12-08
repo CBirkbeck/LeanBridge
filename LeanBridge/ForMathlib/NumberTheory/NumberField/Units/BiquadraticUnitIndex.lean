@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.Algebra.Squarefree
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.BiquadraticGalois
-import TauCeti.NumberTheory.NumberField.Units.Torsion
+import TauCeti.NumberTheory.NumberField.Units.Basic
 
 /-!
 # Fundamental units of the quadratic subfields are never all squares
@@ -214,8 +214,8 @@ lemma exists_sq_add_two (hij : i ≠ j) (h : IsSquare (f.unitClass i)) : ∃ (n 
   have hue : (u : K) ^ 2 = e ∨ (u : K) ^ 2 = -(e : K) := by
     have hmem : e⁻¹ * (u * u) ∈ torsion K :=
       QuotientGroup.eq.mp (hx : ((e : (𝓞 K)ˣ) : (𝓞 K)ˣ ⧸ torsion K) = ((u * u : (𝓞 K)ˣ) : _))
-    rcases Units.torsion_eq_one_or_neg_one_of_isReal (IsTotallyReal.isReal w) ⟨_, hmem⟩
-      with h | h
+    rcases Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two
+      (Units.torsionOrder_eq_two_of_isReal (IsTotallyReal.isReal w)) ⟨_, hmem⟩ with h | h
     · rw [sq, ← coe_mul, ← inv_mul_eq_one.mp h]
       exact Or.inl rfl
     · rw [sq, ← coe_mul, inv_mul_eq_iff_eq_mul.mp h, coe_mul, coe_neg_one, mul_neg_one]
@@ -242,7 +242,8 @@ lemma exists_sq_add_two (hij : i ≠ j) (h : IsSquare (f.unitClass i)) : ∃ (n 
         ?_ ?_
       · rw [map_mul, hσa, hτσ, neg_mul_neg]
       · rw [map_mul, AlgEquiv.apply_apply_of_isKleinFour, mul_comm]
-    rcases Units.torsion_eq_one_or_neg_one_of_isReal (IsTotallyReal.isReal w)
+    rcases Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two
+      (Units.torsionOrder_eq_two_of_isReal (IsTotallyReal.isReal w))
       ⟨_, Units.mem_torsion_of_mem_bot hmem⟩ with h | h
     · have h₁ : u * f.aut j • u = 1 := h
       have h' : ((u * f.aut j • u : (𝓞 K)ˣ) : K) = 1 := by rw [h₁, coe_one]

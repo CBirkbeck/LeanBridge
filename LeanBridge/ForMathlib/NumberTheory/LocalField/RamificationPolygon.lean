@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.DeligneRamificationBreaks
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdditive
 import Mathlib.Data.ENat.BigOperators
 import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
+import TauCeti.NumberTheory.LocalField.LowerIndex
 
 /-!
 # The ramification polygon of an extension of local fields and the Herbrand function
@@ -222,7 +223,7 @@ lemma mem_range_of_smul_algebraMap_eq (hy : Algebra.adjoin 𝒪[K] {y} = ⊤)
     rcases IsFractionRing.div_surjective (A := 𝒪[L]) a with ⟨w₁, w₂, -, rfl⟩
     rw [map_div₀, map_div₀]
     exact congrArg₂ (· / ·) (hw w₁) (hw w₂)
-  exact ⟨{ σ with commutes' := ha }, AlgEquiv.ext fun x ↦ rfl⟩
+  exact ⟨.ofCommutes σ.toRingEquiv ha, AlgEquiv.ext fun x ↦ rfl⟩
 
 variable [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Module.Finite L M] [IsGalois K M]
 
@@ -372,10 +373,11 @@ lemma addVal_smul_algebraMap_sub_eq_sum (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) 
         q.map (algebraMap 𝒪[K] 𝒪[M]) - C (σ • algebraMap 𝒪[L] 𝒪[M] y) := by
       have hmap : (MulSemiringAction.toRingHom (M ≃ₐ[K] M) 𝒪[M] σ).comp (algebraMap 𝒪[K] 𝒪[M]) =
           algebraMap 𝒪[K] 𝒪[M] :=
-        RingHom.ext fun r ↦ smul_algebraMap σ r
-      rw [smul_sub, smul_C, smul_eq_map, Polynomial.map_map, hmap]
+        RingHom.ext fun r ↦ smul_algebraMap (A := 𝒪[M]) σ r
+      rw [smul_sub σ (q.map (algebraMap 𝒪[K] 𝒪[M])), smul_C, smul_eq_map, Polynomial.map_map, hmap]
     refine ⟨(σ • h).eval x, ?_⟩
-    rw [← eval_mul, ← smul_mul', ← hh, hσg, eval_sub, eval_C, eval_map_algebraMap, hq]
+    rw [← eval_mul, ← smul_mul' σ (MulSemiringAction.charpoly (M ≃ₐ[L] M) x), ← hh, hσg, eval_sub,
+      eval_C, eval_map_algebraMap, hq]
   have key : addVal 𝒪[M] (σ • algebraMap 𝒪[L] 𝒪[M] y - algebraMap 𝒪[L] 𝒪[M] y) =
       addVal 𝒪[M] ((σ • MulSemiringAction.charpoly (M ≃ₐ[L] M) x).eval x) :=
     (addVal_eq_iff_associated _ _).2 <| associated_of_dvd_dvd h₁ (dvd_sub_comm.1 h₂)
@@ -391,7 +393,7 @@ lemma min_addVal_smul_algebraMap_sub (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) : m
     (addVal 𝒪[M] (σ • algebraMap 𝒪[L] 𝒪[M] y - algebraMap 𝒪[L] 𝒪[M] y))
     (∑ τ : M ≃ₐ[L] M, min (lowerIndex 𝒪[M] τ) (t : ℕ∞)) = ∑ τ : M ≃ₐ[L] M,
       min (lowerIndex 𝒪[M] (σ * τ.restrictScalars K)) (t : ℕ∞) := by
-  rcases exists_forall_lowerIndex_mul_restrictScalars_le (L := L) σ with ⟨τ₀, hτ₀⟩
+  rcases σ.exists_forall_lowerIndex_mul_restrictScalars_le (L := L) with ⟨τ₀, hτ₀⟩
   have hsum (g : (M ≃ₐ[K] M) → ℕ∞) : ∑ τ : M ≃ₐ[L] M, g (σ * τ.restrictScalars K) =
       ∑ τ : M ≃ₐ[L] M, g (σ * τ₀.restrictScalars K * τ.restrictScalars K) := by
     refine (Fintype.sum_equiv (Equiv.mulLeft τ₀) _ _ fun τ ↦ ?_).symm
@@ -399,7 +401,7 @@ lemma min_addVal_smul_algebraMap_sub (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) : m
     rfl
   rw [addVal_smul_algebraMap_sub_eq_sum σ hy, hsum (lowerIndex 𝒪[M]),
     hsum fun σ ↦ min (lowerIndex 𝒪[M] σ) (t : ℕ∞)]
-  simp_rw [lowerIndex_mul_restrictScalars_of_forall_le _ hτ₀]
+  simp_rw [AlgEquiv.lowerIndex_mul_restrictScalars_of_forall_le _ hτ₀]
   rcases le_total (lowerIndex 𝒪[M] (σ * τ₀.restrictScalars K)) (t : ℕ∞) with h | h
   · rw [min_eq_left (sum_le_sum fun τ _ ↦ min_le_min_left _ h)]
     exact sum_congr rfl fun τ _ ↦ (min_eq_left ((min_le_right _ _).trans h)).symm

@@ -25,6 +25,8 @@ junk coefficients `0`.
 
 open MeasureTheory Real
 
+open UpperHalfPlane (I)
+
 namespace UpperHalfPlane
 
 variable (r : ℂ) (c : ℕ+ → ℂ)

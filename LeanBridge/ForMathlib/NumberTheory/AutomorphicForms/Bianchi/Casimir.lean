@@ -276,7 +276,7 @@ lemma contDiff_mul_apply {γ₁ γ₂ : E → SL(2, ℂ)}
     (h₁ : ∀ i j, ContDiff ℝ 2 fun x ↦ (γ₁ x : Matrix (Fin 2) (Fin 2) ℂ) i j)
     (h₂ : ∀ i j, ContDiff ℝ 2 fun x ↦ (γ₂ x : Matrix (Fin 2) (Fin 2) ℂ) i j) (i j : Fin 2) :
     ContDiff ℝ 2 fun x ↦ ((γ₁ x * γ₂ x : SL(2, ℂ)) : Matrix (Fin 2) (Fin 2) ℂ) i j := by
-  simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
   exact ((h₁ i 0).mul (h₂ 0 j)).add ((h₁ i 1).mul (h₂ 1 j))
 
 variable {k F} in

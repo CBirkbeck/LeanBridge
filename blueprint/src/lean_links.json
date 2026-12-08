@@ -488,10 +488,10 @@
     "Localization.AtPrime": "Mathlib.RingTheory.Localization.AtPrime.Basic"
   },
   "belyi.base_field": {
-    "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver": "TauCeti.FieldTheory.FunctionField.Belyi.Model",
-    "TauCeti.AlgebraicBelyiPair.Model": "TauCeti.FieldTheory.FunctionField.Belyi.Model",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
+    "TauCeti.AlgebraicBelyiPair.Model": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
     "TauCeti.AlgebraicBelyiPair.IsoClass.fieldOfModuli": "TauCeti.FieldTheory.FunctionField.Belyi.FieldOfModuli",
-    "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le": "TauCeti.FieldTheory.FunctionField.Belyi.Model",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
     "TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
     "TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent"
   },
@@ -499,14 +499,14 @@
     "TauCeti.AlgebraicBelyiPair.IsoClass.degree": "TauCeti.FieldTheory.FunctionField.Belyi.Bundled",
     "TauCeti.AlgebraicBelyiPair.IsoClass.degree_mk": "TauCeti.FieldTheory.FunctionField.Belyi.Bundled",
     "TauCeti.IsAlgebraicBelyiPair": "TauCeti.FieldTheory.FunctionField.Belyi.Basic",
-    "TauCeti.AnalyticBelyiPair": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair",
+    "TauCeti.AnalyticBelyiPair": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Basic",
     "TauCeti.RiemannSurface.degree": "TauCeti.Analysis.Complex.RiemannSurface.Degree"
   },
   "belyi.galmap": {
     "TauCeti.IsAlgebraicBelyiPair": "TauCeti.FieldTheory.FunctionField.Belyi.Basic",
     "TauCeti.isAlgebraicBelyiPair_iff": "TauCeti.FieldTheory.FunctionField.Belyi.Basic",
     "TauCeti.Place.zeroOneInfty": "TauCeti.FieldTheory.FunctionField.Belyi.Basic",
-    "TauCeti.AnalyticBelyiPair": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair"
+    "TauCeti.AnalyticBelyiPair": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Basic"
   },
   "belyi.genus": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.genus": "TauCeti.FieldTheory.FunctionField.Belyi.Invariants",
@@ -1574,7 +1574,7 @@
     "WeierstrassCurve.IsMaximalTateModuleGaloisRepresentation": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal",
     "WeierstrassCurve.tateModuleGeometricEndCentralizer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal",
     "WeierstrassCurve.tateModuleGaloisRepresentation": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois",
-    "WeierstrassCurve.GeometricEnd": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication",
+    "WeierstrassCurve.GeometricEnd": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Geometric",
     "WeierstrassCurve.tateModuleGeometricEndAction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM",
     "WeierstrassCurve.isMaximalTateModuleGaloisRepresentation_iff_of_not_hasGeometricCM": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModule",
     "WeierstrassCurve.range_tateModuleGaloisRepresentation_le_tateModuleGeometricEndCentralizer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM",
@@ -1675,7 +1675,7 @@
   },
   "ec.q.endomorphism_ring": {
     "TauCeti.Isogeny.Hom": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic",
-    "WeierstrassCurve.GeometricEnd": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication",
+    "WeierstrassCurve.GeometricEnd": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Geometric",
     "WeierstrassCurve.intRingEquivOfRat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
     "WeierstrassCurve.bijective_intCast_of_rat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
     "WeierstrassCurve.pointMap_intRingEquivOfRat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
@@ -2291,7 +2291,7 @@
     "Subgroup.center": "Mathlib.GroupTheory.Subgroup.Center",
     "QuotientGroup.Quotient.group": "Mathlib.GroupTheory.QuotientGroup.Defs",
     "MulAut.conj": "Mathlib.Algebra.Group.End",
-    "MulAut.ker_conj": "LeanBridge.ForMathlib.GroupTheory.Complete",
+    "MulAut.ker_conj": "TauCeti.GroupTheory.Automorphism.Outer.Basic",
     "QuotientGroup.quotientKerEquivRange": "Mathlib.GroupTheory.QuotientGroup.Basic"
   },
   "group.centralizer": {
@@ -2337,7 +2337,7 @@
     "Subgroup.isComplement'_centralizer": "LeanBridge.ForMathlib.GroupTheory.Complete",
     "Equiv.Perm.isComplete": "LeanBridge.ForMathlib.GroupTheory.Perm.MulAut",
     "Equiv.Perm.surjective_conj_of_card_ne_six": "LeanBridge.ForMathlib.GroupTheory.Perm.MulAut",
-    "Equiv.Perm.center_eq_bot": "LeanBridge.ForMathlib.GroupTheory.Perm.MulAut"
+    "Equiv.Perm.center_eq_bot": "TauCeti.GroupTheory.Perm.Centralizer.Basic"
   },
   "group.complex_character_table": {
     "TauCeti.characterTable": "TauCeti.RepresentationTheory.CharacterTable.Table",
@@ -2600,7 +2600,7 @@
     "Matrix.GeneralLinearGroup.entrywiseAut": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.SemilinearGroup"
   },
   "group.lower_central_series": {
-    "Subgroup.lowerCentralSeries": "Mathlib.GroupTheory.Nilpotent",
+    "Subgroup.lowerCentralSeries": "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
     "Subgroup.nilpotent_iff_lowerCentralSeries": "Mathlib.GroupTheory.Nilpotent"
   },
   "group.matrix_group": {
@@ -2658,8 +2658,8 @@
     "linearDegree": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree"
   },
   "group.minimal_normal": {
-    "Subgroup.IsMinimalNormal": "LeanBridge.ForMathlib.GroupTheory.MinimalNormal",
-    "Subgroup.isMinimalNormal_iff": "LeanBridge.ForMathlib.GroupTheory.MinimalNormal"
+    "Subgroup.IsMinimalNormal": "TauCeti.GroupTheory.NormalSubgroup.Lattice",
+    "Subgroup.isMinimalNormal_iff": "TauCeti.GroupTheory.NormalSubgroup.Lattice"
   },
   "group.mobius_function": {
     "Subgroup.mobius": "LeanBridge.ForMathlib.GroupTheory.SubgroupMobius",
@@ -2728,7 +2728,7 @@
     "Cardinal.mk": "Mathlib.SetTheory.Cardinal.Defs"
   },
   "group.order_conjugacy_class": {
-    "IsConj.orderOf_eq": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacy",
+    "IsConj.orderOf_eq": "TauCeti.GroupTheory.OrderOfElement.Basic",
     "SemiconjBy.orderOf_eq": "Mathlib.GroupTheory.OrderOfElement",
     "ConjClasses": "Mathlib.Algebra.Group.Conj"
   },
@@ -2800,7 +2800,7 @@
   "group.picture_description": {
     "ConjClasses": "Mathlib.Algebra.Group.Conj",
     "ConjClasses.elementOrder": "LeanBridge.ForMathlib.GroupTheory.Label.ConjClass",
-    "IsConj.orderOf_eq": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacy",
+    "IsConj.orderOf_eq": "TauCeti.GroupTheory.OrderOfElement.Basic",
     "ConjClasses.orderOf_eq_elementOrder": "LeanBridge.ForMathlib.GroupTheory.Label.ConjClass",
     "ConjClasses.odd_elementOrder_div_two_pow": "LeanBridge.ForMathlib.GroupTheory.ConjClassElementOrder",
     "Nat.ordProj_mul_ordCompl_eq_self": "Mathlib.Data.Nat.Factorization.Basic",
@@ -3025,10 +3025,10 @@
     "CongruenceSubgroup.Gamma_mem": "Mathlib.NumberTheory.ModularForms.CongruenceSubgroups"
   },
   "group.socle": {
-    "Subgroup.socle": "LeanBridge.ForMathlib.GroupTheory.Socle",
-    "Subgroup.le_socle": "LeanBridge.ForMathlib.GroupTheory.Socle",
-    "Subgroup.IsMinimalNormal": "LeanBridge.ForMathlib.GroupTheory.MinimalNormal",
-    "Subgroup.isMinimalNormal_iff": "LeanBridge.ForMathlib.GroupTheory.MinimalNormal",
+    "Subgroup.socle": "TauCeti.GroupTheory.NormalSubgroup.Socle",
+    "Subgroup.le_socle": "TauCeti.GroupTheory.NormalSubgroup.Socle",
+    "Subgroup.IsMinimalNormal": "TauCeti.GroupTheory.NormalSubgroup.Lattice",
+    "Subgroup.isMinimalNormal_iff": "TauCeti.GroupTheory.NormalSubgroup.Lattice",
     "Subgroup.exists_mulEquiv_pi_zmod_prime_socle": "LeanBridge.ForMathlib.GroupTheory.SocleSolvable"
   },
   "group.solvable": {
@@ -3087,8 +3087,8 @@
     "CliffordAlgebra.spinorNorm": "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic",
     "TauCeti.QuadraticMap.specialOrthogonalGroup": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic",
     "TauCeti.QuadraticMap.orthogonalGroup": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic",
-    "TauCeti.QuadraticMap.reflection_apply_eq_sub_div": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic",
-    "TauCeti.QuadraticMap.reflection_mem_orthogonalGroup": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic",
+    "TauCeti.QuadraticMap.reflection_apply_eq_sub_div": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection",
+    "TauCeti.QuadraticMap.reflection_mem_orthogonalGroup": "TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection",
     "LeanBridge.QuadraticMap.exists_prod_ofFn_reflectionOrthogonal_eq": "LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.SpinorNormReflection",
     "CliffordAlgebra.spinorNorm_eq_squareClassHom_prod": "LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.SpinorNormReflection",
     "LeanBridge.subsingleton_squareClassGroup_of_ringChar_eq_two": "LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.SpinorNormReflection"
@@ -3217,7 +3217,7 @@
     "Matrix.J": "Mathlib.LinearAlgebra.SymplecticGroup",
     "Subgroup.center": "Mathlib.GroupTheory.Subgroup.Center",
     "Matrix.isometryGroup": "LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup",
-    "Matrix.isAlt_toBilin'_J": "LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup",
+    "Matrix.isAlt_toBilin'_J": "TauCeti.LinearAlgebra.SymplecticGroup",
     "Matrix.exists_transpose_mul_mul_eq_of_isAlt": "LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup",
     "Matrix.exists_map_conj_isometryGroup_eq_of_isAlt": "LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup",
     "Matrix.isometryGroupEquivOfIsAlt": "LeanBridge.ForMathlib.LinearAlgebra.SymplecticGroup",
@@ -3431,7 +3431,7 @@
     "LinearMap.BilinForm.isArithmeticLattice_of_apply_self_eq": "LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear"
   },
   "lattice.automorphism_group": {
-    "LinearMap.BilinForm.isometryGroup": "TauCeti.LinearAlgebra.BilinearForm.Isometry",
+    "LinearMap.isometryGroup": "TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup",
     "TauCeti.IntegralLattice.Isometry": "TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic",
     "TauCeti.IntegralLattice.specialOrthogonalGroup": "TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group",
     "TauCeti.IntegralLattice.IsPosDef.finite_isometry": "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite"
@@ -4217,13 +4217,13 @@
   },
   "lf.wild_inertia_group": {
     "TauCeti.LocalFieldsRamification.lowerRamificationGroup": "TauCeti.NumberTheory.LocalField.RamificationGroup",
-    "TauCeti.ramificationGroupOneSylow": "TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup",
-    "TauCeti.wildInertiaSubgroup": "TauCeti.NumberTheory.LocalField.WildInertia"
+    "TauCeti.IsLocalRing.ramificationGroupOneSylow": "TauCeti.RingTheory.LocalRing.RamificationGroup.Graded",
+    "TauCeti.wildInertiaSubgroup": "TauCeti.NumberTheory.LocalField.WildInertia.Basic"
   },
   "lf.wild_inertia_group_search": {
     "TauCeti.LocalFieldsRamification.lowerRamificationGroup": "TauCeti.NumberTheory.LocalField.RamificationGroup",
-    "TauCeti.ramificationGroupOneSylow": "TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup",
-    "TauCeti.wildInertiaSubgroup": "TauCeti.NumberTheory.LocalField.WildInertia"
+    "TauCeti.IsLocalRing.ramificationGroupOneSylow": "TauCeti.RingTheory.LocalRing.RamificationGroup.Graded",
+    "TauCeti.wildInertiaSubgroup": "TauCeti.NumberTheory.LocalField.WildInertia.Basic"
   },
   "lf.wild_segments": {
     "IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount": "LeanBridge.ForMathlib.NumberTheory.LocalField.WildSegments",
@@ -5168,8 +5168,8 @@
   "nf.absolute_value": {
     "AbsoluteValue": "Mathlib.Algebra.Order.AbsoluteValue.Basic",
     "IsNonarchimedean": "Mathlib.Algebra.Order.Ring.Basic",
-    "AbsoluteValue.charZero_of_not_isNonarchimedean": "LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean",
-    "AbsoluteValue.isNonarchimedean_trivial": "LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean",
+    "AbsoluteValue.charZero_of_not_isNonarchimedean": "TauCeti.Analysis.AbsoluteValue.Nonarchimedean",
+    "AbsoluteValue.isNonarchimedean_trivial": "TauCeti.Analysis.AbsoluteValue.Nonarchimedean",
     "AbsoluteValue.isEquiv_iff_exists_eq_rpow": "LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean",
     "AbsoluteValue.equivalence_exists_eq_rpow": "LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean"
   },
@@ -5300,7 +5300,7 @@
     "NumberField.Units.isMazurUllomBasicType_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.Units.BiquadraticGaloisModule",
     "NumberField.Units.MazurUllomBasicType.eq_of_equiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.Units.MazurUllomModule",
     "NumberField.Units.exists_equiv_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.Units.BiquadraticGaloisModule",
-    "TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal": "TauCeti.NumberTheory.NumberField.Units.Torsion"
+    "TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal": "TauCeti.NumberTheory.NumberField.Units.Basic"
   },
   "nf.galois_group.gmodule_v4_type_i_ii": {
     "NumberField.Units.IsMazurUllomTypeI₂": "LeanBridge.ForMathlib.NumberTheory.NumberField.Units.Biquadratic",
@@ -5762,7 +5762,7 @@
   "portrait.groups.abstract": {
     "ConjClasses": "Mathlib.Algebra.Group.Conj",
     "ConjClasses.elementOrder": "LeanBridge.ForMathlib.GroupTheory.Label.ConjClass",
-    "IsConj.orderOf_eq": "LeanBridge.ForMathlib.GroupTheory.RationalConjugacy",
+    "IsConj.orderOf_eq": "TauCeti.GroupTheory.OrderOfElement.Basic",
     "ConjClasses.orderOf_eq_elementOrder": "LeanBridge.ForMathlib.GroupTheory.Label.ConjClass",
     "ConjClasses.odd_elementOrder_div_two_pow": "LeanBridge.ForMathlib.GroupTheory.ConjClassElementOrder",
     "Nat.ordProj_mul_ordCompl_eq_self": "Mathlib.Data.Nat.Factorization.Basic",

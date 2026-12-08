@@ -260,7 +260,8 @@ lemma IsRamificationPolygon.isSupportingLine_lowerConvexEnvelope (hP : I.IsRamif
       · exact (ramificationHeight_of_natDegree_lt <| hP.natDegree_eq.trans_lt <|
           not_le.mp fun h ↦ hm ⟨hm₀, h⟩).ge
   intro n
-  refine (le_lowerConvexEnvelope (isConvexSeq_affine_ite Set.ordConnected_Icc _ _) hle n).trans' ?_
+  refine (le_lowerConvexEnvelope ((isConvexSeq_affine_ite_iff _ _).mpr Set.ordConnected_Icc) hle
+    n).trans' ?_
   split_ifs
   · exact le_rfl
   · exact le_top

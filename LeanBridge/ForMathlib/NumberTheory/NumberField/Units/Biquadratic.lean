@@ -10,11 +10,11 @@ A real biquadratic field `K` is a totally real Galois extension of `ℚ` whose G
 Klein four-group `V₄`. It has exactly three quadratic subfields `k₁, k₂, k₃`
 (`NumberField.card_quadraticSubfield`), all real, and its units `U` have rank `3`
 (`NumberField.Units.rank_eq_three`) and torsion `{±1}`
-(`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal`). Mazur and Ullom (Galois module
-structure of units in real biquadratic number fields, Acta Arith. 111 (2004)) sort the
-`ℤ[V₄]`-modules `U/{±1}` into four types I–IV, and their subtypes say which square roots of
-products of fundamental units `e₁, e₂, e₃` of `k₁, k₂, k₃` generate `U/{±1}`. Every real
-biquadratic field has exactly one of the seven subtypes, which are the possible positions of
+(`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal`, as `K` is semireal). Mazur
+and Ullom (Galois module structure of units in real biquadratic number fields, Acta Arith. 111
+(2004)) sort the `ℤ[V₄]`-modules `U/{±1}` into four types I–IV, and their subtypes say which
+square roots of products of fundamental units `e₁, e₂, e₃` of `k₁, k₂, k₃` generate `U/{±1}`. Every
+real biquadratic field has exactly one of the seven subtypes, which are the possible positions of
 `⟨e₁, e₂, e₃⟩` in `U/{±1}` (its index is `1`, `2` or `4`, never `8`): see
 `NumberField.Units.existsUnique_isMazurUllomType` in `Units/BiquadraticClassification.lean`. The
 four types are the isomorphism classes of the `ℤ[V₄]`-module `U/{±1}`, up to an automorphism of

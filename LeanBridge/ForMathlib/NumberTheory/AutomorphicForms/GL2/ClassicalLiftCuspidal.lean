@@ -40,6 +40,8 @@ open GeneralLinearGroup (continuous_upperRightHom det_upperRightHom upperRightHo
 
 open mixedEmbedding (mixedSpace)
 
+open UpperHalfPlane (I)
+
 open scoped AdeleRing Pointwise
 
 namespace AdelicGL2

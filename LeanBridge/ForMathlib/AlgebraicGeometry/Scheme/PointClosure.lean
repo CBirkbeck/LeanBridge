@@ -279,7 +279,7 @@ variable (hg : g ≫ Y ↘ Spec (.of k) = Spec.map (CommRingCat.ofHom (algebraMa
 `k`-algebra homomorphism. -/
 noncomputable def fieldPointAlgHom : Y.residueField (g (IsLocalRing.closedPoint K)) →ₐ[k] K :=
   letI f : Y.residueField (g (IsLocalRing.closedPoint K)) →+* K := (fieldPointMap g).hom
-  AlgHom.mk f fun c ↦ fieldPointMap_algebraMap k c g hg
+  { toRingHom := f, commutes' := fun c ↦ fieldPointMap_algebraMap k c g hg }
 
 lemma trdeg_residueField_eq_trdeg_fieldRange :
     Algebra.trdeg k (Y.residueField (g (IsLocalRing.closedPoint K))) =

@@ -4,7 +4,7 @@ import TauCeti.AlgebraicGeometry.Curves.HomOfAlgHom
 import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AntiEquivalence
 import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
-import TauCeti.AlgebraicGeometry.Scheme.GenericPoint
+import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Place.Hom
 import TauCeti.AlgebraicGeometry.Scheme.Place.Injective
 import TauCeti.AlgebraicGeometry.Scheme.Regular

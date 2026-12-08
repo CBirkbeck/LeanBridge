@@ -2,7 +2,7 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.LinearAlgebra.Matrix.CharP
 import LeanBridge.ForMathlib.GroupTheory.GroupAction.ProjectiveLineCoprime
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SutherlandGroupLabel
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.CenterFinTwo
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Center.FinTwo
 import TauCeti.LinearAlgebra.Matrix.RationalCanonicalFormFinTwo
 
 /-!

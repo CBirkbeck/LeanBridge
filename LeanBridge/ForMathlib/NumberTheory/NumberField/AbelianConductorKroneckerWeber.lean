@@ -116,10 +116,9 @@ noncomputable def restrictCyclotomic : Gal(CyclotomicField n ℚ/ℚ) →* Gal(K
 
 /-- **The kernel of the quotient map** `Gal(ℚ(ζ_n)/ℚ) → Gal(K/ℚ)` is the subgroup fixing the image
 of `K`. -/
-lemma ker_restrictCyclotomic : (restrictCyclotomic K φ).ker = φ.fieldRange.fixingSubgroup := by
+lemma ker_restrictCyclotomic : (restrictCyclotomic K φ).ker = φ.fieldRange.fixingSubgroup :=
   have : Normal ℚ φ.fieldRange := Normal.of_algEquiv φ.equivFieldRange
-  rw [restrictCyclotomic, MonoidHom.ker_comp_of_injective _ _ (MulEquiv.injective _),
-    restrictNormalHom_ker]
+  (MonoidHom.ker_comp_of_injective _ _ (MulEquiv.injective _)).trans (restrictNormalHom_ker _)
 
 variable [NeZero n]
 
@@ -147,12 +146,10 @@ lemma dualToDirichletCharacter_injective : Function.Injective (dualToDirichletCh
   have : IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) :=
     CyclotomicField.isCyclotomicExtension n ℚ
   intro ψ ψ' h
-  ext τ
-  rcases restrictCyclotomic_surjective K φ τ with ⟨σ, rfl⟩
-  have hσ : dualToDirichletCharacter K φ ψ (Rat.galEquivZMod n _ σ) =
-      dualToDirichletCharacter K φ ψ' (Rat.galEquivZMod n _ σ) := by
-    rw [h]
-  simpa [dualToDirichletCharacter] using hσ
+  have hs : Function.Surjective ((restrictCyclotomic K φ).comp
+      (Rat.galEquivZMod n (CyclotomicField n ℚ)).symm.toMonoidHom) :=
+    (restrictCyclotomic_surjective K φ).comp (Rat.galEquivZMod n _).symm.surjective
+  exact (MonoidHom.cancel_right hs).mp (MulChar.mulEquivToUnitHom.symm.injective h)
 
 /-- **The dual group of `Gal(K/ℚ)` is the Dirichlet character group of `K`** (LMFDB
 `nf.dirichlet_group`): for an abelian number field `K` with conductor `f` and an embedding `ι` of
@@ -164,6 +161,14 @@ lemma range_dualToDirichletCharacter (ι : K →ₐ[ℚ] CyclotomicField (abelia
     CyclotomicField.isCyclotomicExtension _ ℚ
   have : IsAbelianGalois ℚ (CyclotomicField (abelianConductor K) ℚ) :=
     isAbelianGalois {abelianConductor K} ℚ _
+  -- `σ` takes the type of the domain of `Rat.galEquivZMod`, whose instance of `SMul ℚ` on
+  -- `ℚ(ζ_f)` is not the one that `Gal(ℚ(ζ_f)/ℚ)` finds.
+  have hval (ψ : Gal(K/ℚ) →* ℂˣ) σ :
+      dualToDirichletCharacter K ι ψ (Rat.galEquivZMod (abelianConductor K) _ σ) =
+        ψ (restrictCyclotomic K ι σ) := by
+    simp [dualToDirichletCharacter]
+    exact congrArg (fun τ ↦ (ψ (restrictCyclotomic K ι τ) : ℂ))
+      ((Rat.galEquivZMod (abelianConductor K) _).symm_apply_apply σ)
   rw [dirichletCharacterGroup_eq K ι]
   ext χ
   rw [MonoidHom.mem_range, Rat.mem_intermediateFieldEquivSubgroupChar_iff]
@@ -171,15 +176,18 @@ lemma range_dualToDirichletCharacter (ι : K →ₐ[ℚ] CyclotomicField (abelia
     (Function.rightInverse_surjInv (restrictCyclotomic_surjective K ι))
     ⟨χ.toUnitHom.comp (Rat.galEquivZMod _ _).toMonoidHom, fun σ hσ ↦ ?_⟩, ?_⟩⟩
   · rintro ⟨ψ, rfl⟩ σ hσ
-    rw [← ker_restrictCyclotomic K ι, MonoidHom.mem_ker] at hσ
-    simp [dualToDirichletCharacter, hσ]
+    have h1 : restrictCyclotomic K ι σ = 1 := by
+      rw [← ker_restrictCyclotomic K ι] at hσ
+      exact hσ
+    rw [hval, h1, map_one, Units.val_one]
   · rw [ker_restrictCyclotomic] at hσ
-    rw [MonoidHom.mem_ker, MonoidHom.comp_apply, ← Units.val_eq_one, MulChar.coe_toUnitHom]
-    exact h σ hσ
+    exact MonoidHom.mem_ker.mpr <| Units.val_eq_one.mp <| (MulChar.coe_toUnitHom χ _).trans (h σ hσ)
   · refine MulChar.ext fun u ↦ ?_
     rcases (Rat.galEquivZMod _ (CyclotomicField (abelianConductor K) ℚ)).surjective u with
       ⟨σ, rfl⟩
-    simp [dualToDirichletCharacter]
+    exact (hval _ σ).trans <| (congrArg Units.val
+      ((restrictCyclotomic K ι).liftOfRightInverse_comp_apply _ _ _ σ)).trans
+      (MulChar.coe_toUnitHom χ _)
 
 /-- **The dual group of `Gal(K/ℚ)` is the Dirichlet character group of `K`** (LMFDB
 `nf.dirichlet_group`), as an isomorphism, for an embedding `ι` of `K` into `ℚ(ζ_f)`, `f` the

@@ -136,7 +136,7 @@ lemma IsHolomorphic.smul (a : ℂ) (hf : IsHolomorphic f) : IsHolomorphic (a •
   exact hf.const_smul a
 
 lemma slash_heckeDiagonal : slash k (heckeDiagonal π hπ) f = fun z ↦
-    (automorphyFactor k (heckeDiagonal π hπ) fun _ ↦ I)⁻¹ *
+    (automorphyFactor k (heckeDiagonal π hπ) fun _ ↦ UpperHalfPlane.I)⁻¹ *
       f (smul (heckeDiagonal π hπ : GL (Fin 2) F) z) := by
   ext z
   simp only [slash, automorphyFactor, denom_mapGL_heckeDiagonal]

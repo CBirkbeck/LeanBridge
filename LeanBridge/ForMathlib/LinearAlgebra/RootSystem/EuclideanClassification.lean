@@ -93,10 +93,10 @@ lemma hasCartanType_B_one_iff : HasCartanType P b (.B 1) ↔ HasCartanType P b (
   b.hasCartanType_iff_of_reindex_eq (.refl _) CartanMatrix.B_one
 
 /-- **`D₃ = A₃`** (LMFDB `lattice.root_lattice`): a base has Cartan type `D₃` exactly when it has
-Cartan type `A₃`, the fork of `D₃` being the path of `A₃` with its middle node first (Mathlib's
+Cartan type `A₃`, the fork of `D₃` being the path of `A₃` with its middle node last (Mathlib's
 `CartanMatrix.D_three'`). -/
 lemma hasCartanType_D_three_iff : HasCartanType P b (.D 3) ↔ HasCartanType P b (.A 3) :=
-  b.hasCartanType_iff_of_reindex_eq (c[0, 1] : Equiv.Perm (Fin 3)) CartanMatrix.D_three'
+  b.hasCartanType_iff_of_reindex_eq (c[1, 2] : Equiv.Perm (Fin 3)) CartanMatrix.D_three'
 
 end RootPairing.Base
 

@@ -26,14 +26,14 @@ these definitions meaningful.
 
 ## Main definitions
 
-* `QuaternionAlgebra.reducedTraceₗ`: the reduced trace as a `ℚ`-linear map.
+* `QuaternionAlgebra.ratReducedTraceₗ`: the reduced trace as a `ℚ`-linear map.
 * `QuaternionAlgebra.traceForm`: the reduced trace form `(x, y) ↦ trd(x y)`, a `ℚ`-bilinear form.
 
 ## Main results
 
 * `Subalgebra.nonempty_basis_of_isQuaternionOrder` (LMFDB `shimcurve.disco`): an order has a
   `ℤ`-basis of four elements.
-* `Subalgebra.exists_reducedTrace_eq_intCast` (LMFDB `shimcurve.disco`): the reduced trace is an
+* `Subalgebra.exists_ratReducedTrace_eq_intCast` (LMFDB `shimcurve.disco`): the reduced trace is an
   integer on an order.
 * `Subalgebra.quaternionDisc_eq_quaternionDiscOfBasis` (LMFDB `shimcurve.disco`): the discriminant
   of an order does not depend on the basis.
@@ -57,35 +57,35 @@ namespace QuaternionAlgebra
 variable (B : Type*) [Ring B] [Algebra ℚ B]
 
 /-- The **reduced trace** of a quaternion algebra `B` over `ℚ` as a `ℚ`-linear map `B → ℚ`. -/
-noncomputable def reducedTraceₗ : B →ₗ[ℚ] ℚ :=
+noncomputable def ratReducedTraceₗ : B →ₗ[ℚ] ℚ :=
   (2⁻¹ : ℚ) • (LinearMap.trace ℚ B ∘ₗ LinearMap.mul ℚ B)
 
 /-- The **reduced trace form** `(x, y) ↦ trd(x y)` of a quaternion algebra `B` over `ℚ`, a
 `ℚ`-bilinear form on `B`. -/
 noncomputable def traceForm : BilinForm ℚ B :=
-  (LinearMap.mul ℚ B).compr₂ (reducedTraceₗ B)
+  (LinearMap.mul ℚ B).compr₂ (ratReducedTraceₗ B)
 
 variable {B}
 
-lemma reducedTraceₗ_apply (x : B) : reducedTraceₗ B x = reducedTrace B x := by
-  rw [reducedTrace, div_eq_inv_mul]
+lemma ratReducedTraceₗ_apply (x : B) : ratReducedTraceₗ B x = ratReducedTrace B x := by
+  rw [ratReducedTrace, div_eq_inv_mul]
   rfl
 
-lemma traceForm_apply (x y : B) : traceForm B x y = reducedTrace B (x * y) :=
-  reducedTraceₗ_apply (x * y)
+lemma traceForm_apply (x y : B) : traceForm B x y = ratReducedTrace B (x * y) :=
+  ratReducedTraceₗ_apply (x * y)
 
-lemma reducedTrace_algEquiv {C : Type*} [Ring C] [Algebra ℚ C] (e : C ≃ₐ[ℚ] B) (x : C) :
-    reducedTrace B (e x) = reducedTrace C x := by
+lemma ratReducedTrace_algEquiv {C : Type*} [Ring C] [Algebra ℚ C] (e : C ≃ₐ[ℚ] B) (x : C) :
+    ratReducedTrace B (e x) = ratReducedTrace C x := by
   have h : LinearMap.mulLeft ℚ (e x) = e.toLinearEquiv.conj (LinearMap.mulLeft ℚ x) := by
     ext y
     simp
-  rw [reducedTrace, reducedTrace, h, LinearMap.trace_conj']
+  rw [ratReducedTrace, ratReducedTrace, h, LinearMap.trace_conj']
 
 lemma toMatrix_traceForm_basisOneIJK (a b : ℚ) :
     BilinForm.toMatrix (basisOneIJK a 0 b) (traceForm ℍ[ℚ,a,b]) =
       diagonal ![2, 2 * a, 2 * b, -(2 * a * b)] := by
   ext k l
-  rw [BilinForm.toMatrix_apply, traceForm_apply, reducedTrace_quaternionAlgebra]
+  rw [BilinForm.toMatrix_apply, traceForm_apply, ratReducedTrace_quaternionAlgebra]
   fin_cases k <;> fin_cases l <;> simp [basisOneIJK, mul_assoc]
 
 lemma det_toMatrix_traceForm {a b : ℚ} (e : ℍ[ℚ,a,b] ≃ₐ[ℚ] B) (c : Module.Basis (Fin 4) ℚ B) :
@@ -95,7 +95,7 @@ lemma det_toMatrix_traceForm {a b : ℚ} (e : ℍ[ℚ,a,b] ≃ₐ[ℚ] B) (c : M
   have hf : BilinForm.toMatrix f (traceForm B) = diagonal ![2, 2 * a, 2 * b, -(2 * a * b)] := by
     rw [← toMatrix_traceForm_basisOneIJK]
     ext k l
-    simp [traceForm_apply, f, ← map_mul, reducedTrace_algEquiv]
+    simp [traceForm_apply, f, ← map_mul, ratReducedTrace_algEquiv]
   rw [← BilinForm.toMatrix_mul_basis_toMatrix f c, det_mul, det_mul, det_transpose, hf,
     det_diagonal, Fin.prod_univ_four, Basis.det_apply]
   dsimp only [f]
@@ -191,7 +191,7 @@ lemma repr_coe_eq_intCast {x : Basis (Fin 4) ℤ O} {c : Basis (Fin 4) ℚ B} (h
 lemma quaternionDiscOfBasis_eq_sq {a b : ℚ} (e : ℍ[ℚ,a,b] ≃ₐ[ℚ] B) {x : Basis (Fin 4) ℤ O}
     {c : Basis (Fin 4) ℚ B} (hc : ∀ k, c k = x k) : O.quaternionDiscOfBasis x =
       (4 * a * b * ((basisOneIJK a 0 b).map e.toLinearEquiv).det c) ^ 2 := by
-  have hm : (Matrix.of fun i j ↦ reducedTrace B ((x i : B) * x j)) =
+  have hm : (Matrix.of fun i j ↦ ratReducedTrace B ((x i : B) * x j)) =
       BilinForm.toMatrix c (traceForm B) := by
     ext i j
     rw [BilinForm.toMatrix_apply, traceForm_apply, hc, hc, of_apply]
@@ -219,13 +219,13 @@ lemma quaternionDiscrd_eq_abs {w : ℤ} (hw : O.quaternionDisc = w ^ 2) :
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B]
 
 /-- **The reduced trace is an integer on an order** of a quaternion algebra over `ℚ`. -/
-lemma exists_reducedTrace_eq_intCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) {u : B}
-    (hu : u ∈ O) : ∃ z : ℤ, reducedTrace B u = z := by
+lemma exists_ratReducedTrace_eq_intCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) {u : B}
+    (hu : u ∈ O) : ∃ z : ℤ, ratReducedTrace B u = z := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
   rcases exists_two_mul_re_eq_intCast <| (IsIntegral.of_mem_of_fg O hO.fg u hu).map
     (e.symm.toAlgHom.restrictScalars ℤ) with ⟨z, hz⟩
   refine ⟨z, ?_⟩
-  rw [← e.apply_symm_apply u, reducedTrace_algEquiv, reducedTrace_quaternionAlgebra, zero_mul,
+  rw [← e.apply_symm_apply u, ratReducedTrace_algEquiv, ratReducedTrace_quaternionAlgebra, zero_mul,
     add_zero]
   exact hz
 
@@ -244,8 +244,8 @@ lemma quaternionDisc_eq_quaternionDiscOfBasis (h4 : finrank ℚ B = 4) (hO : O.I
 lemma exists_quaternionDisc_eq_natCast (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     ∃ n : ℕ, O.quaternionDisc = n := by
   rcases nonempty_basis_of_isQuaternionOrder h4 hO with ⟨x⟩
-  choose z hz using fun i j ↦ exists_reducedTrace_eq_intCast h4 hO (mul_mem (x i).2 (x j).2)
-  have hm : (Matrix.of fun i j ↦ reducedTrace B ((x i : B) * x j)) =
+  choose z hz using fun i j ↦ exists_ratReducedTrace_eq_intCast h4 hO (mul_mem (x i).2 (x j).2)
+  have hm : (Matrix.of fun i j ↦ ratReducedTrace B ((x i : B) * x j)) =
       (Int.castRingHom ℚ).mapMatrix (Matrix.of z) := by
     ext i j
     simp [hz]

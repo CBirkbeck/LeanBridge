@@ -124,7 +124,7 @@ lemma natCard_algHom_fixing_mul_finrank {E : IntermediateField K (AlgebraicClosu
   rw [mul_comm, ← Module.finrank_mul_finrank K E L.1, ← AlgHom.card E L.1 (AlgebraicClosure K),
     ← Nat.card_eq_fintype_card]
   refine congrArg _ <| Nat.card_congr
-    { toFun := fun τ ↦ { τ.1 with commutes' := fun r ↦ τ.2 _ r.2 }
+    { toFun := fun τ ↦ { τ.1.toRingHom with commutes' := fun r ↦ τ.2 _ r.2 }
       invFun := fun ψ ↦ ⟨ψ.restrictScalars K, fun x hx ↦
         (congrArg ψ (Subtype.ext rfl : algebraMap E L.1 ⟨x, hx⟩ = x)).symm.trans
           (ψ.commutes ⟨x, hx⟩)⟩

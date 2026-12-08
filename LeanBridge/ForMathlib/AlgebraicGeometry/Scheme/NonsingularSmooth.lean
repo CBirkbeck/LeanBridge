@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint
 import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 import Mathlib.Topology.JacobsonSpace
-import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus
+import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import TauCeti.RingTheory.LocalRing.Coordinates
 import TauCeti.RingTheory.RegularLocalRing.Smooth
 

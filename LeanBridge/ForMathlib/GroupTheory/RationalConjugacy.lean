@@ -2,6 +2,7 @@ import Mathlib.Algebra.Group.Conj
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
+import TauCeti.GroupTheory.OrderOfElement.Basic
 
 /-!
 # Rational conjugacy classes (divisions) of a group
@@ -34,10 +35,6 @@ lemma IsConj.isRationallyConj (h : IsConj x y) : IsRationallyConj x y :=
 lemma IsConj.zpow_isConj (h : IsConj x y) (n : ℤ) : IsConj (x ^ n) (y ^ n) := by
   rcases isConj_iff.mp h with ⟨c, rfl⟩
   exact isConj_iff.mpr ⟨c, conj_zpow.symm⟩
-
-lemma IsConj.orderOf_eq (h : IsConj x y) : orderOf x = orderOf y := by
-  rcases isConj_iff.mp h with ⟨c, rfl⟩
-  exact (orderOf_injective (MulAut.conj c).toMonoidHom (MulAut.conj c).injective x).symm
 
 lemma orderOf_zpow_of_gcd_eq_one {n : ℤ} (hn : n.gcd (orderOf x) = 1) :
     orderOf (x ^ n) = orderOf x := by

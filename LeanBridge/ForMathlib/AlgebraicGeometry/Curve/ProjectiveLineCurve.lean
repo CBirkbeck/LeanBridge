@@ -1,5 +1,5 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
-import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine
+import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricBaseChange
 
 /-!

@@ -1,5 +1,6 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ChangeOfVariables
 import TauCeti.FieldTheory.FunctionField.Hyperelliptic.RationalSubfield
+import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.RatFunc.Mobius
 import TauCeti.FieldTheory.RatFunc.Transcendental
 
@@ -45,7 +46,7 @@ equations of the same curve over `ℚ` have the same discriminant (LMFDB `g2c.di
   equations of the same curve over `ℚ` have the same discriminant.
 -/
 
-open Polynomial
+open Polynomial TauCeti
 open scoped IntermediateField
 
 variable {K : Type*} [Field K] {a b c d : K}
@@ -92,26 +93,11 @@ end Polynomial
 namespace RatFunc
 
 lemma mobiusAutOf_algebraMap (hdet : a * d - b * c ≠ 0) (p : K[X]) :
-    mobiusAutOf hdet (algebraMap K[X] (RatFunc K) p) = aeval (mobiusOf a b c d) p := by
-  rw [← aeval_X_left_eq_algebraMap, ← aeval_algHom_apply, mobiusAutOf_X]
+    RatFunc.mobiusAutOf hdet (algebraMap K[X] (RatFunc K) p) =
+      aeval (RatFunc.mobiusOf a b c d) p := by
+  rw [← aeval_X_left_eq_algebraMap, ← aeval_algHom_apply, RatFunc.mobiusAutOf_X]
 
 end RatFunc
-
-namespace AlgEquiv
-
-variable {F F' : Type*} [Field F] [Field F'] [Algebra K F] [Algebra K F']
-
-lemma finrank_adjoin_apply (τ : F ≃ₐ[K] F') (z : F) :
-    Module.finrank K⟮τ z⟯ F' = Module.finrank K⟮z⟯ F := by
-  have hmap : K⟮z⟯.map τ.toAlgHom = K⟮τ z⟯ := by
-    rw [IntermediateField.adjoin_map, Set.image_singleton]
-    rfl
-  refine (Algebra.finrank_eq_of_equiv_equiv
-    ((K⟮z⟯.equivMap τ.toAlgHom).trans (IntermediateField.equivOfEq hmap)).toRingEquiv
-    τ.toRingEquiv (RingHom.ext fun y ↦ ?_)).symm
-  simp
-
-end AlgEquiv
 
 namespace HyperellipticEquation
 
@@ -453,7 +439,9 @@ lemma IsMinimal.discriminant_eq (hg : 2 ≤ g) (hE : E.IsMinimal) (hE' : E'.IsMi
     (eF : E'.toRat.FunctionField ≃ₐ[ℚ] E.toRat.FunctionField) :
     E.toRat.discriminant = E'.toRat.discriminant := by
   rcases exists_changeOfVariables_of_algEquiv hg hE.discriminant_ne_zero hE'.discriminant_ne_zero
-    (by convert eF.symm <;> exact Subsingleton.elim _ _) with ⟨a, b, c, d, e, t, ht, -, he, hc⟩
+    (by convert eF.symm <;> exact congrArg (fun A : Algebra ℚ (RatFunc ℚ) ↦
+      A.toModule.toDistribMulAction.toDistribSMul) (Subsingleton.elim _ DivisionRing.toRatAlgebra))
+    with ⟨a, b, c, d, e, t, ht, -, he, hc⟩
   exact hE.discriminant_eq_of_changeOfVariables hE' eF he ht hc
 
 end HyperellipticEquation

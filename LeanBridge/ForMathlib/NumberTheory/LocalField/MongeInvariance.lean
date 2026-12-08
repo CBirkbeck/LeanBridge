@@ -129,7 +129,8 @@ lemma dvd_sub_smul_sub_sub (hyπ : Irreducible y) (hy : adjoin 𝒪[K] {y} = ⊤
       (algebraMap 𝒪[L] 𝒪[M] y - σ • algebraMap 𝒪[L] 𝒪[M] y) * algebraMap 𝒪[L] 𝒪[M] (y * w) +
         σ • algebraMap 𝒪[L] 𝒪[M] y *
           (algebraMap 𝒪[L] 𝒪[M] (y * w) - σ • algebraMap 𝒪[L] 𝒪[M] (y * w)) := by
-    rw [hy', map_add, map_mul, smul_add, smul_mul']
+    rw [hy', map_add, map_mul, smul_add σ (algebraMap 𝒪[L] 𝒪[M] y),
+      smul_mul' σ (algebraMap 𝒪[L] 𝒪[M] y)]
     ring1
   rw [heq]
   refine dvd_add (mul_dvd_mul_left _ ?_) ?_

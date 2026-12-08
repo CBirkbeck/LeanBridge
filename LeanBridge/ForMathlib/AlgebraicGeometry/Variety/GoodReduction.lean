@@ -3,7 +3,7 @@ import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic
-import TauCeti.RingTheory.DedekindDomain.LocalizationAtPrime
+import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 
 /-!
 # Good and bad reduction

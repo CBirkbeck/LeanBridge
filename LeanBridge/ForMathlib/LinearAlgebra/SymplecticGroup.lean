@@ -1,6 +1,7 @@
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.SymplecticGroup
 
 /-!
 # Symplectic groups of invertible alternating matrices
@@ -15,12 +16,12 @@ of the same size are congruent, `Pᵀ Ω P = Ω'`, by Tau Ceti's symplectic basi
 in suitable bases. So up to conjugation in `GL` the group does not depend on the choice of `Ω`.
 
 Mathlib's standard matrix `J = [[0, -I], [I, 0]]` is invertible (Tau Ceti's `Matrix.isUnit_J`) and
-alternating, and its isometry group is Tau Ceti's `TauCeti.GLSymplectic`, the subgroup of `GL` of
-the matrices in Mathlib's `Matrix.symplecticGroup` (whose condition `M J Mᵀ = J` is equivalent to
-`Mᵀ J M = J`). The LMFDB's example is `-J`, which has the same isometry group. Hence, after
-reindexing along an equivalence `ι ≃ l ⊕ l`, the isometry group of any invertible alternating
-matrix is conjugate to `TauCeti.GLSymplectic l F`, and it is isomorphic to Mathlib's
-`Matrix.symplecticGroup l F`.
+alternating (Tau Ceti's `Matrix.isAlt_toBilin'_J`), and its isometry group is Tau Ceti's
+`TauCeti.GLSymplectic`, the subgroup of `GL` of the matrices in Mathlib's `Matrix.symplecticGroup`
+(whose condition `M J Mᵀ = J` is equivalent to `Mᵀ J M = J`). The LMFDB's example is `-J`, which
+has the same isometry group. Hence, after reindexing along an equivalence `ι ≃ l ⊕ l`, the isometry
+group of any invertible alternating matrix is conjugate to `TauCeti.GLSymplectic l F`, and it is
+isomorphic to Mathlib's `Matrix.symplecticGroup l F`.
 
 The LMFDB's "skew-symmetric" must read "alternating": in characteristic `2` the identity matrix
 is invertible and skew-symmetric, and its isometry group is an orthogonal group.
@@ -40,7 +41,6 @@ is invertible and skew-symmetric, and its isometry group is an orthogonal group.
 
 ## Main results
 
-* `Matrix.isAlt_toBilin'_J`: Mathlib's `J` is alternating.
 * `Matrix.exists_transpose_mul_mul_eq_of_isAlt`: two invertible alternating matrices of the same
   size over a field are congruent.
 * `Matrix.exists_map_conj_isometryGroup_eq_of_isAlt` (LMFDB `group.symplectic`): their isometry
@@ -153,12 +153,6 @@ lemma isAlt_toBilin'_reindex (hΩ : Ω.toBilin'.IsAlt) : (Ω.reindex e e).toBili
   simpa [toBilin'_apply, ← e.sum_comp] using hΩ (x ∘ e)
 
 variable (l R) in
-/-- **Mathlib's matrix `J` is alternating**: `xᵀ J x = 0` for every vector `x`. -/
-lemma isAlt_toBilin'_J : (J l R).toBilin'.IsAlt := by
-  intro x
-  simp [toBilin'_apply', J, fromBlocks_mulVec, neg_mulVec, dotProduct, mul_comm]
-
-variable (l R) in
 /-- **The isometry group of Mathlib's `J` is Tau Ceti's `TauCeti.GLSymplectic`**, the subgroup of
 `GL` of the matrices in Mathlib's `Matrix.symplecticGroup`. -/
 lemma isometryGroup_J : (J l R).isometryGroup = GLSymplectic l R :=
@@ -197,7 +191,7 @@ lemma exists_transpose_mul_mul_eq_of_isAlt (hΩ : Ω.toBilin'.IsAlt) (hΩu : IsU
   refine ⟨.mk'' (LinearMap.toMatrix' (φ : (ι → F) ≃ₗ[F] ι → F)) ?_, toBilin'.injective ?_⟩
   · rw [LinearMap.det_toMatrix']
     exact (φ : (ι → F) ≃ₗ[F] ι → F).isUnit_det'
-  · rw [← toBilin'_comp, GeneralLinearGroup.val_mk'', toLin'_toMatrix']
+  · rw [← toBilin'_comp, GeneralLinearGroup.val_mk'', mulVecLin_toMatrix']
     exact LinearMap.ext₂ fun x y ↦ φ.map_app y x
 
 /-- **The isometry groups of two invertible alternating matrices of the same size over a field are

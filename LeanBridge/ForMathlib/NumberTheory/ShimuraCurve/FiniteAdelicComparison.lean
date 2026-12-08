@@ -374,8 +374,9 @@ knowl's `B ⊗_ℚ 𝔸_f` with the localization `Ô[1/n : n ≥ 1]` of `Subalge
 noncomputable def tensorAdelesEquivFiniteAdelicAlgebra :
     B ⊗[ℚ] (ℚ ⊗[ℤ] ℤ̂) ≃+* O.FiniteAdelicAlgebra :=
   letI e : (B ⊗[ℤ] ℤ̂) ≃ₐ[ℚ] B ⊗[ℚ] (ℚ ⊗[ℤ] ℤ̂) :=
-    AlgEquiv.ofLinearEquiv (AlgebraTensorModule.cancelBaseChange ℤ ℚ ℚ B ℤ̂).symm
-      (by simp [one_def]) (LinearMap.map_mul_of_map_mul_tmul fun _ _ _ _ ↦ by simp)
+    AlgEquiv.ofLinearEquiv (A₁ := B ⊗[ℤ] ℤ̂) (A₂ := B ⊗[ℚ] (ℚ ⊗[ℤ] ℤ̂))
+      (AlgebraTensorModule.cancelBaseChange ℤ ℚ ℚ B ℤ̂).symm
+      (LinearMap.map_mul_of_map_mul_tmul (S := ℚ) (C := B ⊗[ℚ] (ℚ ⊗[ℤ] ℤ̂)) fun _ _ _ _ ↦ by simp)
   e.symm.toRingEquiv.trans (tensorZHatEquivFiniteAdelicAlgebra hO)
 
 /-- **The isomorphism `B ⊗_ℤ ℤ̂ ≃ B̂` sends `x ⊗ z` to `x z`**, so `x ⊗ 1` to the image of `x` under

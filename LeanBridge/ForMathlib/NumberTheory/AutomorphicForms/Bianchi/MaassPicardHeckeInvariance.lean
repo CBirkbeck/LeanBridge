@@ -127,8 +127,9 @@ lemma eq_of_mul_picardHeckeMatrix_eq (hϖ : Prime ϖ) {γ₁ γ₂ : SL(2, Gauss
       γ₂ * picardHeckeMatrix ϖ k) : j = k := by
   have h' : ((γ₂⁻¹ * γ₁ : SL(2, GaussianInt)) : Matrix (Fin 2) (Fin 2) GaussianInt) *
       picardHeckeMatrix ϖ j = picardHeckeMatrix ϖ k := by
-    rw [SpecialLinearGroup.coe_mul, Matrix.mul_assoc, h, ← Matrix.mul_assoc,
-      ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, Matrix.one_mul]
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_assoc, h, ← Matrix.mul_assoc,
+      ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+      Matrix.one_mul]
   generalize γ₂⁻¹ * γ₁ = δ at h'
   have e (i l : Fin 2) :
       ((δ : Matrix (Fin 2) (Fin 2) GaussianInt) * picardHeckeMatrix ϖ j) i l =
@@ -230,17 +231,18 @@ lemma picardHeckeOperator_smul_eq (hϖ : Prime ϖ)
         (((γ' j)⁻¹ : SL(2, GaussianInt)) : Matrix (Fin 2) (Fin 2) GaussianInt) *
           picardHeckeMatrix ϖ j = picardHeckeMatrix ϖ (σ j) *
             ((a⁻¹ : SL(2, GaussianInt)) : Matrix (Fin 2) (Fin 2) GaussianInt) := by
-      rw [← Matrix.mul_one (picardHeckeMatrix ϖ j), ← SpecialLinearGroup.coe_one,
-        ← mul_inv_cancel a, SpecialLinearGroup.coe_mul, ← Matrix.mul_assoc (picardHeckeMatrix ϖ j),
-        hσ j, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← SpecialLinearGroup.coe_mul, inv_mul_cancel,
-        SpecialLinearGroup.coe_one, Matrix.one_mul]
+      rw [← Matrix.mul_one (picardHeckeMatrix ϖ j), ← Matrix.SpecialLinearGroup.coe_one,
+        ← mul_inv_cancel a, Matrix.SpecialLinearGroup.coe_mul,
+        ← Matrix.mul_assoc (picardHeckeMatrix ϖ j), hσ j, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+        ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+        Matrix.one_mul]
     have hinj : Function.Injective σ := fun j k hjk ↦
       eq_of_mul_picardHeckeMatrix_eq hϖ ((he j).trans (by rw [hjk]; exact (he k).symm))
     have hmul (j : Option (GaussianInt ⧸ Ideal.span {ϖ})) :
         picardHeckeSL hϖ.ne_zero j * gaussianIntToSL2C a =
           gaussianIntToSL2C (γ' j) * picardHeckeSL hϖ.ne_zero (σ j) := by
       ext : 1
-      simp only [SpecialLinearGroup.coe_mul, coe_picardHeckeSL, gaussianIntToSL2C,
+      simp only [Matrix.SpecialLinearGroup.coe_mul, coe_picardHeckeSL, gaussianIntToSL2C,
         SpecialLinearGroup.map_apply_coe, smul_mul_assoc, mul_smul_comm, ← Matrix.map_mul, hσ j]
     have hterm (j : Option (GaussianInt ⧸ Ideal.span {ϖ})) :
         f (picardHeckeSL hϖ.ne_zero j • gaussianIntToSL2C a • z).coords =

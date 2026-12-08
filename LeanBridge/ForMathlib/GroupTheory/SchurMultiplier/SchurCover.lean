@@ -146,7 +146,7 @@ lemma factorSet_apply (p : G × G) :
   rfl
 
 lemma range_inl_le_center : (factorSet G).inl.range ≤ center (SchurCover G) :=
-  (factorSet G).inl_range_le_center fun _ _ ↦ rfl
+  (factorSet G).range_inl_le_center_iff.mpr fun _ _ ↦ rfl
 
 lemma ker_rightHom_le_center : (factorSet G).rightHom.ker ≤ center (SchurCover G) :=
   (factorSet G).range_inl_eq_ker_rightHom ▸ range_inl_le_center G

@@ -38,7 +38,7 @@ lemma setIntegral_eq_relIndex_nsmul (hle : Γ' ≤ Γ) (hD : IsFundamentalDomain
     hD.subgroup_iUnion_out_inv_smul (Γ'.subgroupOf Γ)
   have hT' : IsFundamentalDomain (Γ' ⊓ Γ : Subgroup G)
       (⋃ q : Γ ⧸ Γ'.subgroupOf Γ, (q.out : Γ)⁻¹ • D) μ :=
-    hT.of_subgroupOf
+    isFundamentalDomain_subgroupOf_iff.1 hT
   rw [inf_of_le_left hle] at hT'
   have hφ' (g : Γ') (x : X) : φ (g • x) = φ x :=
     hφ ⟨g, hle g.2⟩ x

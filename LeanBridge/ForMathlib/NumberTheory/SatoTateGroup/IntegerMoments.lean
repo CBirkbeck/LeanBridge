@@ -196,7 +196,7 @@ lemma esymmEigen_eq_trace : G.esymmEigen i g = (compoundMonoidHom i (G.matrix g)
   · rw [G.esymmEigen_eq hi, charpolyCoeff_eq_neg_one_pow_mul_trace, ← mul_assoc, ← mul_pow,
       neg_one_mul, neg_neg, one_pow, one_mul]
   · have : IsEmpty (powersetCard (Fin G.degree) i) := not_nonempty_iff.mp fun h ↦
-      (powersetCard.nonempty_iff.mp h).not_gt (by rwa [Fintype.card_fin])
+      (powersetCard.nonempty_iff.mp h).not_gt (by simpa using hi)
     rw [esymmEigen, Multiset.esymm_of_card_lt (IsAlgClosed.card_roots_eq_natDegree.trans_lt
       (by rwa [G.natDegree_charpoly])), trace_eq_zero_of_isEmpty]
 

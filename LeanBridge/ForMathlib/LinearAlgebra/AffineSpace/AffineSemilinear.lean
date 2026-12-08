@@ -1,5 +1,6 @@
 import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineGroup
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.SemilinearGroup
+import TauCeti.Algebra.Group.End
 
 /-!
 # Affine linear groups twisted by field automorphisms
@@ -7,8 +8,9 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.SemilinearGroup
 The automorphisms `σ` of a commutative `K`-algebra `F` act on the affine general linear group
 `AGL(F^ι)` of affine automorphisms of `F^ι = ι → F` by conjugation with their coordinatewise action
 `x ↦ σ(x)`: the conjugate of `x ↦ M x + v` is `x ↦ σ(M) x + σ(v)`, with `σ` applied to the entries.
-This action preserves the affine special linear group `ASL(F^ι)`. The affine general and special
-semilinear groups are the semidirect products `AΓL(F^ι) = AGL(F^ι) ⋊ Aut(F/K)` and
+This action preserves the affine special linear group `ASL(F^ι)`, so that it restricts to an action
+on `ASL(F^ι)` (Tau Ceti's `MonoidHom.restrictMulAut`). The affine general and special semilinear
+groups are the semidirect products `AΓL(F^ι) = AGL(F^ι) ⋊ Aut(F/K)` and
 `AΣL(F^ι) = ASL(F^ι) ⋊ Aut(F/K)`.
 
 For `K = 𝔽_p` and `F = 𝔽_q`, that is `ZMod p` and `GaloisField p r` with `r ≠ 0` and `q = p ^ r`,
@@ -17,8 +19,6 @@ and `ι = Fin n`, these are the LMFDB's `AΓL(n, q)` and `AΣL(n, q)`: every fie
 
 ## Main definitions
 
-* `MonoidHom.restrictMulAut`: the restriction of an action by automorphisms to an invariant
-  subgroup.
 * `AffineEquiv.conjAlgEquiv`, `AffineEquiv.conjAlgEquivHom`: the action of `Aut(F/K)` on `AGL(F^ι)`.
 * `AffineEquiv.AffineGeneralSemilinearGroup` (LMFDB `group.affine_linear_automorphism`):
   `AΓL(F^ι)`.
@@ -33,25 +33,6 @@ and `ι = Fin n`, these are the LMFDB's `AΓL(n, q)` and `AΣL(n, q)`: every fie
 -/
 
 open Matrix
-
-variable {G N : Type*} [Group G] [Group N]
-
-/-- The restriction of an action `φ` of `G` on `N` by automorphisms to a subgroup `H` of `N` that
-every `φ g` maps into itself. -/
-def MonoidHom.restrictMulAut (φ : G →* MulAut N) (H : Subgroup N) (hH : ∀ g, ∀ n ∈ H, φ g n ∈ H) :
-    G →* MulAut H where
-  toFun g :=
-    { toFun n := ⟨φ g n, hH g n n.2⟩
-      invFun n := ⟨(φ g).symm n, by simpa using hH g⁻¹ n n.2⟩
-      left_inv n := Subtype.ext <| (φ g).symm_apply_apply (n : N)
-      right_inv n := Subtype.ext <| (φ g).apply_symm_apply (n : N)
-      map_mul' a b := Subtype.ext <| map_mul (φ g) (a : N) b }
-  map_one' := by
-    ext
-    simp
-  map_mul' a b := by
-    ext
-    simp
 
 namespace AffineEquiv
 
@@ -164,6 +145,6 @@ action, which preserves it. For `ι = Fin n`, `K = ZMod p` and `F = GaloisField 
 it is `AΣL(n, q)` with `q = p ^ r`. -/
 abbrev AffineSpecialSemilinearGroup : Type _ :=
   affineSpecialLinearGroup F (ι → F) ⋊[(conjAlgEquivHom ι K F).restrictMulAut _
-    fun σ _ ↦ conjAlgEquiv_mem_affineSpecialLinearGroup σ] (F ≃ₐ[K] F)
+    fun σ ↦ conjAlgEquiv_mem_affineSpecialLinearGroup σ] (F ≃ₐ[K] F)
 
 end AffineEquiv

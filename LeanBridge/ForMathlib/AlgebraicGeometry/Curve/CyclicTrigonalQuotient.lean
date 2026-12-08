@@ -1,5 +1,5 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.QuotientExistence
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
 
 /-!
 # Cyclic trigonal curves through quotient curves

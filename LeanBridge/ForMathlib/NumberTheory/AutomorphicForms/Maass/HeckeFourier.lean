@@ -134,7 +134,7 @@ lemma hasMaassFourierExpansion_maassHeckeOperator (hp : p ≠ 0)
         rw [Real.sqrt_div' _ hp'.le]
         push_cast
         field_simp
-        linear_combination -√z.im * hp2
+        linear_combination -hp2
       rw [hK, hE]
       linear_combination -(a (p * m) * (Complex.I * r).besselK (2 * π * |(m : ℝ)| * z.im) *
         Complex.exp (2 * π * Complex.I * m * z.re)) * hS

@@ -187,7 +187,8 @@ lemma diagFin_mem_levelOne (hx : x ∈ integralUnits (𝓞 F) F) : diagFin x ∈
   refine ⟨fun i j ↦ ⟨?_, ?_⟩, by simp [diagHom], by simp [diagHom]⟩
   · fin_cases i <;> fin_cases j <;> simp [diagHom, hx.1]
   · rw [← map_inv]
-    fin_cases i <;> fin_cases j <;> simp [diagHom, hx.2]
+    fin_cases i <;> fin_cases j <;> simp [diagHom]
+    simpa using hx.2
 
 /-- **The decomposition of `GL₂(𝔸_F^f)`** over a number field `F`, for an ideal `𝔑 ≠ 0`: if a finite
 idele `x` has the narrow ideal class of `det y`, then `y = γ diag(x, 1) u` with `γ ∈ GL₂(F)` of

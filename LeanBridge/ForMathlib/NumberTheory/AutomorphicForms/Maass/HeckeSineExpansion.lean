@@ -92,7 +92,7 @@ lemma hasSum_sum_range_comp_div (z : ℍ) {e : ℝ → ℝ} (hp₀ : p ≠ 0)
       rw [Real.sqrt_div' _ hp'.le]
       push_cast
       field_simp
-      linear_combination -√z.im * hp2
+      linear_combination -hp2
     simp only [Function.comp_apply, hpm, dvd_mul_right, ite_true, Nat.cast_mul, hK, hE]
     linear_combination -(c (p.toPNat' * m) * (Complex.I * r).besselK (2 * π * m * z.im) *
       e (2 * π * m * z.re)) * hS

@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicTopology.TopologicalGenus
 import LeanBridge.ForMathlib.GroupTheory.ModularGroupGenus
 import Mathlib.NumberTheory.Modular
-import TauCeti.Analysis.Complex.Fuchsian.Arithmetic
+import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.Basic
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Degree
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.LevelOne
@@ -66,7 +66,7 @@ instance : DiscreteTopology (H.map sl2zToPSL2R) :=
   (isCofinite_map_sl2zToPSL2R H).discreteTopology
 
 instance : ConnectedSpace (H.map sl2zToPSL2R).CompactifiedQuotient where
-  toNonempty := ⟨ofQuotient (Quotient.mk _ I)⟩
+  toNonempty := ⟨ofQuotient (Quotient.mk _ UpperHalfPlane.I)⟩
 
 lemma exists_quotientMk_smul_mem_image_horodisc (A : (H.map sl2zToPSL2R).CuspOrbit → ℝ)
     (g : SL(2, ℤ)) : ∃ T : ℝ, ∀ w : ℍ, T < w.im → ∃ C : (H.map sl2zToPSL2R).CuspOrbit,

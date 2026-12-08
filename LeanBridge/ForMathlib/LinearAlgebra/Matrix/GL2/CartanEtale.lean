@@ -74,7 +74,7 @@ variable (R : Type*) [CommSemiring R] (A : Fin 2 → Type*) [∀ i, Semiring (A 
 
 /-- The algebra isomorphism `(Π i : Fin 2, A i) ≃ A 0 × A 1`. -/
 def piFinTwo : (∀ i, A i) ≃ₐ[R] A 0 × A 1 :=
-  ofLinearEquiv (LinearEquiv.piFinTwo R A) rfl fun _ _ ↦ rfl
+  ofLinearEquiv (LinearEquiv.piFinTwo R A) fun _ _ ↦ rfl
 
 end AlgEquiv
 

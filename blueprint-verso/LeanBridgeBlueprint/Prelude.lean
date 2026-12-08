@@ -1,7 +1,7 @@
 import Verso
 import VersoManual
 import VersoBlueprint
-import Mathlib
+import LeanBridgeBlueprint.MathlibImports
 import Init.Core
 import Init.Prelude
 import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingField
@@ -185,7 +185,6 @@ import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.KleinFour
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.MaximalStem
 import LeanBridge.ForMathlib.GroupTheory.SchurMultiplier.SchurCover
 import LeanBridge.ForMathlib.GroupTheory.Sibling
-import LeanBridge.ForMathlib.GroupTheory.Socle
 import LeanBridge.ForMathlib.GroupTheory.SocleSolvable
 import LeanBridge.ForMathlib.GroupTheory.SolvableRadical
 import LeanBridge.ForMathlib.GroupTheory.SolvableSeries
@@ -878,6 +877,7 @@ import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.IsPerfect
 import Mathlib.GroupTheory.IsSubnormal
 import Mathlib.GroupTheory.Nilpotent
+import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.GroupTheory.Perm.Sign
@@ -1073,7 +1073,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Geometric
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Class
@@ -1107,10 +1107,11 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Cocycle
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus
+import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic
 import TauCeti.Analysis.Complex.Fuchsian.Covolume
 import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
-import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair
+import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.UpperHalfPlane.Riemannian.Basic
 import TauCeti.Analysis.Convex.Body
@@ -1127,7 +1128,7 @@ import TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent
 import TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction
 import TauCeti.FieldTheory.FunctionField.Belyi.Invariants
 import TauCeti.FieldTheory.FunctionField.Belyi.LocalData
-import TauCeti.FieldTheory.FunctionField.Belyi.Model
+import TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic
 import TauCeti.FieldTheory.FunctionField.Different.Hurwitz
 import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
@@ -1146,7 +1147,12 @@ import TauCeti.Geometry.Lie.Subgroup.Embedded
 import TauCeti.Geometry.Lie.Subgroup.Torus
 import TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import TauCeti.GroupTheory.Automorphism.Outer.Basic
 import TauCeti.GroupTheory.Elementary
+import TauCeti.GroupTheory.NormalSubgroup.Lattice
+import TauCeti.GroupTheory.NormalSubgroup.Socle
+import TauCeti.GroupTheory.OrderOfElement.Basic
+import TauCeti.GroupTheory.Perm.Centralizer.Basic
 import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
@@ -1156,7 +1162,6 @@ import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Ideals
 import TauCeti.LinearAlgebra.BilinearForm.Indecomposable
-import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Basic
@@ -1191,6 +1196,9 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Center
 import TauCeti.LinearAlgebra.Projectivization.PSL.Simple
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
+import TauCeti.LinearAlgebra.SymplecticGroup
 import TauCeti.NumberTheory.AbcConjecture
 import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.KroneckerWeber
 import TauCeti.NumberTheory.Cyclotomic.Adjoin
@@ -1218,11 +1226,10 @@ import TauCeti.NumberTheory.LocalField.RamificationGroup
 import TauCeti.NumberTheory.LocalField.RamificationIndex
 import TauCeti.NumberTheory.LocalField.RootsOfUnity.Torsion
 import TauCeti.NumberTheory.LocalField.Teichmuller
-import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
 import TauCeti.NumberTheory.LocalField.Unramified.Existence
 import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 import TauCeti.NumberTheory.LocalField.Unramified.Maximal
-import TauCeti.NumberTheory.LocalField.WildInertia
+import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 import TauCeti.NumberTheory.ModularForms.AtkinLehner.Normalized
 import TauCeti.NumberTheory.ModularForms.AtkinLehner.Sign
 import TauCeti.NumberTheory.ModularForms.CharacterDecomp
@@ -1266,8 +1273,8 @@ import TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.NumberTheory.NumberField.TotallyPositive
+import TauCeti.NumberTheory.NumberField.Units.Basic
 import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
-import TauCeti.NumberTheory.NumberField.Units.Torsion
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.CharacterTable.FieldOfValues
 import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Basic
@@ -1284,6 +1291,7 @@ import TauCeti.RepresentationTheory.RealForm
 import TauCeti.RepresentationTheory.Simple.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.RingTheory.KrullSchmidt.Indecomposable
+import TauCeti.RingTheory.LocalRing.RamificationGroup.Graded
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex

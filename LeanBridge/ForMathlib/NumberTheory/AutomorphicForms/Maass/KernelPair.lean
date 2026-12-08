@@ -37,6 +37,8 @@ ball has a norm at least half of that of `F`, the size of the ball depending onl
 
 open Filter MeasureTheory
 
+open UpperHalfPlane (I)
+
 open scoped ComplexConjugate
 
 namespace UpperHalfPlane

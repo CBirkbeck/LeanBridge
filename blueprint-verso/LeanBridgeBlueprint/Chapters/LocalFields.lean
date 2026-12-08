@@ -1508,24 +1508,24 @@ For a {bpref "nf.is_galois"}[Galois] extension $`K/\Q_p`, the visible Artin slop
 Depends on: {uses "lf.discriminant_exponent"}[] {uses "lf.hidden_slopes"}[] {uses "lf.wild_slopes"}[] {uses "nf.is_galois"}[]
 :::
 
-:::definition "lf.wild_inertia_group" (lean := "TauCeti.LocalFieldsRamification.lowerRamificationGroup, TauCeti.ramificationGroupOneSylow, TauCeti.wildInertiaSubgroup")
+:::definition "lf.wild_inertia_group" (lean := "TauCeti.LocalFieldsRamification.lowerRamificationGroup, TauCeti.IsLocalRing.ramificationGroupOneSylow, TauCeti.wildInertiaSubgroup")
 *Wild inertia group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.wild_inertia_group))
 
 The *wild inertia group* of a {bpref "nf.is_galois"}[Galois] extension $`K/\Q_p` is the unique {bpref "group.sylow_subgroup"}[$`p`-Sylow subgroup] of its {bpref "lf.inertia_group"}[inertia group].
 
-Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](https://taucetiproject.org/review/#/d/TauCeti.LocalFieldsRamification.lowerRamificationGroup), [`TauCeti.ramificationGroupOneSylow`](https://taucetiproject.org/review/#/d/TauCeti.ramificationGroupOneSylow), [`TauCeti.wildInertiaSubgroup`](https://taucetiproject.org/review/#/d/TauCeti.wildInertiaSubgroup).
+Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](https://taucetiproject.org/review/#/d/TauCeti.LocalFieldsRamification.lowerRamificationGroup), [`TauCeti.wildInertiaSubgroup`](https://taucetiproject.org/review/#/d/TauCeti.wildInertiaSubgroup).
 
 Depends on: {uses "group.sylow_subgroup"}[] {uses "lf.inertia_group"}[] {uses "nf.is_galois"}[]
 :::
 
-:::definition "lf.wild_inertia_group_search" (lean := "TauCeti.LocalFieldsRamification.lowerRamificationGroup, TauCeti.ramificationGroupOneSylow, TauCeti.wildInertiaSubgroup")
+:::definition "lf.wild_inertia_group_search" (lean := "TauCeti.LocalFieldsRamification.lowerRamificationGroup, TauCeti.IsLocalRing.ramificationGroupOneSylow, TauCeti.wildInertiaSubgroup")
 *Wild inertia group search.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.wild_inertia_group_search))
 
 {bpref "lf.wild_inertia_group"}[]
 
 When searching by wild inertia groups, it can be specified as an abstract group by a {bpref "group.small_group_label"}[GAP id], a group name from {bpref "gg.label"}[transitive group label], or a {bpref "nf.galois_group.name"}[list of group labels].
 
-Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](https://taucetiproject.org/review/#/d/TauCeti.LocalFieldsRamification.lowerRamificationGroup), [`TauCeti.ramificationGroupOneSylow`](https://taucetiproject.org/review/#/d/TauCeti.ramificationGroupOneSylow), [`TauCeti.wildInertiaSubgroup`](https://taucetiproject.org/review/#/d/TauCeti.wildInertiaSubgroup).
+Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](https://taucetiproject.org/review/#/d/TauCeti.LocalFieldsRamification.lowerRamificationGroup), [`TauCeti.wildInertiaSubgroup`](https://taucetiproject.org/review/#/d/TauCeti.wildInertiaSubgroup).
 
 Depends on: {uses "gg.label"}[] {uses "group.small_group_label"}[] {uses "lf.wild_inertia_group"}[] {uses "nf.galois_group.name"}[]
 :::

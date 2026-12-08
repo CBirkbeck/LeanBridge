@@ -73,8 +73,8 @@ def scaleSL2 : SL(2, ℤ) →* SL(2, ℚ) where
     fin_cases i <;> fin_cases j <;> simp [scaleFun]
   map_mul' M M' := by
     have hN : (N : ℚ) ≠ 0 := natCast_ne_zero_of_pnat N
-    refine SpecialLinearGroup.ext _ _ fun i j ↦ ?_
-    rw [SpecialLinearGroup.coe_mul]
+    refine Matrix.SpecialLinearGroup.ext _ _ fun i j ↦ ?_
+    rw [Matrix.SpecialLinearGroup.coe_mul]
     fin_cases i <;> fin_cases j <;> simp [scaleFun, Matrix.mul_apply] <;> field_simp
 
 lemma coe_scaleSL2 : (scaleSL2 N M : Matrix (Fin 2) (Fin 2) ℚ) =
@@ -274,8 +274,8 @@ private lemma exists_SL2Z_eq_gcd_right :
     ∃ M : SL(2, ℤ), M 0 0 * a + M 0 1 * b = 0 ∧ M 1 0 * a + M 1 1 * b = a.gcd b := by
   rcases exists_SL2Z_eq_gcd a b with ⟨M, h₁, h₂⟩
   refine ⟨S * M, ?_, ?_⟩ <;>
-    simp only [SpecialLinearGroup.coe_mul, coe_S, Matrix.mul_apply, Fin.sum_univ_two, of_apply,
-      cons_val_zero, cons_val_one]
+    simp only [Matrix.SpecialLinearGroup.coe_mul, coe_S, Matrix.mul_apply, Fin.sum_univ_two,
+      of_apply, cons_val_zero, cons_val_one]
   · linear_combination -h₂
   · linear_combination h₁
 

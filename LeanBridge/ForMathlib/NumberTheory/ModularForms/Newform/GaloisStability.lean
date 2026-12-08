@@ -84,7 +84,7 @@ lemma hasRationalHeckeForm : HasRationalHeckeForm N k := by
       rw [← range_heckeCuspNewComplexify]
       rfl
     rw [e, Subalgebra.finrank_toSubmodule,
-      Newform.heckeTDiamondCuspNewAlgebraEquiv.toLinearEquiv.finrank_eq,
+      (Newform.heckeTDiamondCuspNewAlgebraEquiv (N := N) (k := k)).toLinearEquiv.finrank_eq,
       finrank_fintype_fun_eq_card]
   have h₄ : finrank ℂ (LinearMap.range (heckeCuspNewComplexify N k).toLinearMap) +
       finrank ℂ (LinearMap.ker (heckeCuspNewComplexify N k).toLinearMap) =
@@ -97,6 +97,8 @@ lemma hasRationalHeckeForm : HasRationalHeckeForm N k := by
     finrank_baseChange
   have h₆ : finrank ℂ (LinearMap.ker (heckeCuspNewComplexify N k).toLinearMap) = 0 := by
     omega
+  have : IsTorsionFree ℂ (ℂ ⊗[ℚ] heckeCuspNewRationalAlgebra N k) :=
+    DivisionSemiring.to_moduleIsTorsionFree
   exact LinearMap.ker_eq_bot.mp <| Submodule.finrank_eq_zero.mp h₆
 
 end LeanBridge

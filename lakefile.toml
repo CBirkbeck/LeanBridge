@@ -1,5 +1,11 @@
 name = "LeanBridge"
 defaultTargets = ["LeanBridge"]
+# Mathlib requires the module system (`requiresModuleSystem`) and LeanBridge's files are not
+# modules. Without this option Lake warns at each import of Mathlib, and with Lean v4.37.0-rc1 each
+# module's saved log repeats the warnings of everything it imports, once per import path: the logs
+# grow exponentially with the import depth (gigabytes of trace for the deep local-field modules,
+# then a stack overflow in Lake).
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
@@ -13,12 +19,12 @@ git = "https://github.com/PatrickMassot/checkdecls.git"
 [[require]]
 name = "«doc-gen4»"
 git = "https://github.com/leanprover/doc-gen4"
-rev = "v4.36.0"
+rev = "v4.37.0-rc1"
 
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+rev = "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
 
 # Tau Ceti builds with `warningAsError`, so mathlib must be pinned to exactly the commit in Tau Ceti's
 # `lake-manifest.json` (and `lean-toolchain` must match Tau Ceti's): bump all three together.
@@ -26,7 +32,7 @@ rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 [[lean_lib]]
 name = "LeanBridge"

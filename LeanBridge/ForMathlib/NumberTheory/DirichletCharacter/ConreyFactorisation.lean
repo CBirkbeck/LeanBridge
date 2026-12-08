@@ -148,14 +148,8 @@ dividing `N`. With `DirichletCharacter.prod_changeLevel_conreyCharacter` and
 factorisation of `χ_N(m, ·)` into characters of prime-power modulus. -/
 lemma localFactor_conreyCharacter (m : (ZMod N)ˣ) : localFactor p (conreyCharacter N m) =
     conreyCharacter (ordProj[p] N) (ZMod.unitsMap (Nat.ordProj_dvd N p) m) := by
-  by_cases hp : p ∈ N.primeFactors
-  · rw [← prod_changeLevel_conreyCharacter m]
-    exact localFactor_prod_changeLevel _ hp
-  · have h0 : N.factorization p = 0 := by
-      rwa [← Finsupp.notMem_support_iff, Nat.support_factorization]
-    have h1 : ordProj[p] N = 1 := by
-      rw [h0, pow_zero]
-    exact (level_one' _ h1).trans (level_one' _ h1).symm
+  rw [← prod_changeLevel_conreyCharacter m]
+  exact localFactor_prod_changeLevel _ p
 
 variable [Fact p.Prime]
 

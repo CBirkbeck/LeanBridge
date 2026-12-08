@@ -136,7 +136,7 @@ lemma le_addVal_or_addVal_le (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) (σ : M ≃
         addVal 𝒪[M] (σ • algebraMap 𝒪[L] 𝒪[M] y - algebraMap 𝒪[L] 𝒪[M] y) ∨
       addVal 𝒪[M] (σ • algebraMap 𝒪[L] 𝒪[M] y - algebraMap 𝒪[L] 𝒪[M] y) ≤
         ((∑ k ∈ range t, Nat.card (lowerRamificationGroup L M (k : ℤ)) : ℕ) : ℕ∞) := by
-  rcases exists_forall_lowerIndex_mul_restrictScalars_le (L := L) σ with ⟨τ₀, hτ₀⟩
+  rcases σ.exists_forall_lowerIndex_mul_restrictScalars_le (L := L) with ⟨τ₀, hτ₀⟩
   have hsum : ∑ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ.restrictScalars K) =
       ∑ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ₀.restrictScalars K * τ.restrictScalars K) := by
     refine (Fintype.sum_equiv (Equiv.mulLeft τ₀) _ _ fun τ ↦ ?_).symm
@@ -144,7 +144,7 @@ lemma le_addVal_or_addVal_le (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) (σ : M ≃
     rfl
   rw [addVal_smul_algebraMap_sub_eq_sum σ hy, hsum, natCast_sum_card_lowerRamificationGroup_eq,
     natCast_sum_card_lowerRamificationGroup_eq]
-  simp_rw [lowerIndex_mul_restrictScalars_of_forall_le _ hτ₀]
+  simp_rw [AlgEquiv.lowerIndex_mul_restrictScalars_of_forall_le _ hτ₀]
   rcases le_or_gt ((t + 1 : ℕ) : ℕ∞) (lowerIndex 𝒪[M]
     (σ * τ₀.restrictScalars K)) with h | h
   · exact .inl <| sum_le_sum fun τ _ ↦ min_le_min_left _ h

@@ -28,11 +28,13 @@ does not have yet.
   multiplication only depends on the isomorphism class of the abelian variety.
 -/
 
-namespace TauCeti.AlgebraicGeometry.AbelianVariety
-
 open CategoryTheory NumberField
+
 open Algebra.TensorProduct renaming congr → tensorCongr
+
 open scoped TensorProduct
+
+namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 universe u
 

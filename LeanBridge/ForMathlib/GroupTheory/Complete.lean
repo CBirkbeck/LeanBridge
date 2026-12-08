@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Complement
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Tactic.Group
+import TauCeti.GroupTheory.Automorphism.Outer.Basic
 
 /-!
 # Complete groups
@@ -25,17 +26,6 @@ in which it is a normal subgroup, its complement being its centralizer.
 -/
 
 open Group SemidirectProduct Subgroup
-
-namespace MulAut
-
-variable {G : Type*} [Group G]
-
-lemma ker_conj : (conj : G →* MulAut G).ker = center G := by
-  ext g
-  simp only [MonoidHom.mem_ker, MulEquiv.ext_iff, conj_apply, mem_center_iff, mul_inv_eq_iff_eq_mul]
-  exact forall_congr' fun _ ↦ eq_comm
-
-end MulAut
 
 namespace Group
 

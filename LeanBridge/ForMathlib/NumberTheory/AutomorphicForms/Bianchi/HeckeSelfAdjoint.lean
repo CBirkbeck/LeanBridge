@@ -65,7 +65,8 @@ lemma doubleCoset_eq_iUnion_op_mul_smul (hr : ∀ i, r i ∈ Γ)
     doubleCoset h (Γ : Set G) Γ = ⋃ i, op (h * r i) • (Γ : Set G) :=
   doubleCoset_eq_iUnion_rightCosets_of_forall_exists Γ Γ h _ (fun b hb ↦ by
     rcases (huniq b hb).exists with ⟨i, hi⟩
-    exact ⟨i, _, inv_mem hi, by group⟩) fun i ↦ ⟨r i, hr i, rfl⟩
+    exact ⟨i, _, inv_mem hi, by group⟩) fun i ↦ mem_doubleCoset.mpr
+      ⟨1, Γ.one_mem, r i, hr i, by rw [one_mul]⟩
 
 lemma injective_op_mul_smul (hr : ∀ i, r i ∈ Γ) (huniq : ∀ γ ∈ Γ, ∃! i, h * (r i * γ⁻¹) * h⁻¹ ∈ Γ) :
     Function.Injective fun i ↦ op (h * r i) • (Γ : Set G) := by
@@ -463,7 +464,7 @@ lemma isFundamentalDomain_iUnion_glToPSL_smul [Countable ι] (hle : Γ' ≤ Γ)
   have h₂ : IsFundamentalDomain (Γ'.map (glToPSLHom σ) ⊓ Γ.map (glToPSLHom σ) : Subgroup _)
       (⋃ i, (⟨glToPSLHom σ (r i), Subgroup.mem_map_of_mem _ (hr.1 i)⟩ : Γ.map (glToPSLHom σ)) • s)
         hyperbolicVolume :=
-    (isFundamentalDomain_subgroupOf_iUnion_smul hsc hr hs).of_subgroupOf
+    isFundamentalDomain_subgroupOf_iff.mp <| isFundamentalDomain_subgroupOf_iUnion_smul hsc hr hs
   rwa [inf_of_le_left (Subgroup.map_mono hle)] at h₂
 
 lemma bianchiPairing_sum_glSlash [Fintype ι] (hB : ∀ i, glSlash σ k (r i) B = B)

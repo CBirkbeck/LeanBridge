@@ -1,10 +1,10 @@
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.AutPmMuFinite
 import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPointKernel
-import Mathlib.LinearAlgebra.Matrix.StdBasis
 import Mathlib.RingTheory.IntegralDomain
 import Mathlib.RingTheory.RootsOfUnity.Basic
 import TauCeti.Algebra.CentralSimple.TensorProduct
 import TauCeti.Analysis.Complex.UpperHalfPlane.DiscCoordinate
+import TauCeti.LinearAlgebra.Matrix.StdBasis
 
 /-!
 # The stabilizers of the points of the Shimura curve `X_H`
@@ -81,10 +81,6 @@ open Algebra ComplexConjugate Matrix Module MulAction QuaternionAlgebra TensorPr
 namespace Matrix
 
 variable {R : Type*} [CommRing R]
-
-lemma stdBasis_repr_apply {m n : Type*} [Fintype m] [Finite n] (M : Matrix m n R) (i : m) (j : n) :
-    (stdBasis R m n).repr M (i, j) = M i j := by
-  simp [stdBasis]
 
 lemma trace_mulLeftRight_fin_two (A C : Matrix (Fin 2) (Fin 2) R) :
     LinearMap.trace R _ (LinearMap.mulLeftRight R (A, C)) = A.trace * C.trace := by
@@ -197,7 +193,7 @@ lemma linearIndependent_real_comp_basis {κ : Type*} (b : Basis κ ℚ B) :
   exact h ▸ (basis ℝ b).linearIndependent.map' ιR.toLinearMap
     (LinearMap.ker_eq_bot.mpr ιR.toRingHom.injective)
 
-lemma trace_eq_reducedTrace (hB : finrank ℚ B = 4) : (ι x).trace = reducedTrace B x := by
+lemma trace_eq_ratReducedTrace (hB : finrank ℚ B = 4) : (ι x).trace = ratReducedTrace B x := by
   have : FiniteDimensional ℚ B := .of_finrank_pos (by omega)
   let c : Basis (Fin 4) ℚ B := finBasisOfFinrankEq ℚ B hB
   let cR : Basis (Fin 4) ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
@@ -225,13 +221,13 @@ lemma trace_eq_reducedTrace (hB : finrank ℚ B = 4) : (ι x).trace = reducedTra
       simp
     rw [h1, trace_mulLeftRight_fin_two]
     simp
-  rw [reducedTrace]
+  rw [ratReducedTrace]
   push_cast
   linarith
 
 lemma det_eq_reducedNorm (hB : finrank ℚ B = 4) : (ι x).det = reducedNorm B x := by
-  rw [reducedNorm, Rat.cast_div, Rat.cast_sub, Rat.cast_pow, ← ι.trace_eq_reducedTrace _ hB,
-    ← ι.trace_eq_reducedTrace _ hB, map_pow, det_fin_two, trace_fin_two, sq, sq, trace_fin_two,
+  rw [reducedNorm, Rat.cast_div, Rat.cast_sub, Rat.cast_pow, ← ι.trace_eq_ratReducedTrace _ hB,
+    ← ι.trace_eq_ratReducedTrace _ hB, map_pow, det_fin_two, trace_fin_two, sq, sq, trace_fin_two,
     Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
   push_cast
   ring1
@@ -358,10 +354,10 @@ variable (ι) in
 lemma exists_trace_mulLeftRight_eq_intCast (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
     (hu : u ∈ O.unitsNormalizer) :
     ∃ n : ℤ, LinearMap.trace ℝ _ (LinearMap.mulLeftRight ℝ (ι u, ι ↑u⁻¹)) = n := by
-  rcases exists_sq_reducedTrace_div_eq_intCast hB hO hu with ⟨n, hn⟩
+  rcases exists_sq_ratReducedTrace_div_eq_intCast hB hO hu with ⟨n, hn⟩
   refine ⟨n, ?_⟩
-  rw [trace_mulLeftRight_fin_two, ι.trace_eq_reducedTrace _ hB, ι.trace_eq_reducedTrace _ hB,
-    reducedTrace_inv hB, ← Rat.cast_intCast, ← hn]
+  rw [trace_mulLeftRight_fin_two, ι.trace_eq_ratReducedTrace _ hB, ι.trace_eq_ratReducedTrace _ hB,
+    ratReducedTrace_inv hB, ← Rat.cast_intCast, ← hn]
   push_cast
   ring1
 
@@ -369,13 +365,13 @@ variable (ι) in
 /-- **`tr(ι γ)² / det(ι γ)` is an integer** for every element `γ` of the normalizer `N_{B^×}(O)` of
 an order `O` of a quaternion algebra `B` over `ℚ` and every `ℚ`-algebra map `ι : B → M₂(ℝ)`: `ι`
 preserves the reduced trace and the reduced norm, and `trd(γ)² / nrd(γ)` is an integer
-(`Subalgebra.exists_sq_reducedTrace_div_eq_intCast`), the trace of the conjugation by `γ` on `B`,
+(`Subalgebra.exists_sq_ratReducedTrace_div_eq_intCast`), the trace of the conjugation by `γ` on `B`,
 which preserves `O`. -/
 lemma exists_trace_sq_eq_intCast_mul_det (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
     (hu : u ∈ O.unitsNormalizer) : ∃ n : ℤ, (ι u).trace ^ 2 = n * (ι u).det := by
-  rcases exists_sq_reducedTrace_div_eq_intCast hB hO hu with ⟨n, hn⟩
+  rcases exists_sq_ratReducedTrace_div_eq_intCast hB hO hu with ⟨n, hn⟩
   refine ⟨n, ?_⟩
-  rw [ι.trace_eq_reducedTrace _ hB, ι.det_eq_reducedNorm _ hB, ← Rat.cast_intCast, ← hn,
+  rw [ι.trace_eq_ratReducedTrace _ hB, ι.det_eq_reducedNorm _ hB, ← Rat.cast_intCast, ← hn,
     ← Rat.cast_pow, ← Rat.cast_mul, div_mul_cancel₀ _ (reducedNorm_ne_zero hB)]
 
 /-- **The automorphy factor of a positive-norm element of the normalizer of an order fixing `τ`

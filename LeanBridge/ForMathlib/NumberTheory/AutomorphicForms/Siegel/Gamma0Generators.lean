@@ -44,7 +44,7 @@ coordinate reduces to `P(ℤ)`.
 
 open Matrix ModularGroup
 
-open SpecialLinearGroup (lowerUnipotent lowerUnipotent_add)
+open Matrix.SpecialLinearGroup (lowerUnipotent lowerUnipotent_add)
 
 open scoped MatrixGroups
 
@@ -204,7 +204,7 @@ def upperUnipotent (b : ℤ) : SL(2, ℤ) :=
 lemma S_mul_lowerUnipotent (c : ℤ) : S * lowerUnipotent c = upperUnipotent (-c) * S :=
   Subtype.ext <| by
     ext i j
-    rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul]
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
     fin_cases i <;> fin_cases j <;> simp [lowerUnipotent, upperUnipotent, Matrix.mul_apply]
 
 lemma embedFirst_S : embedFirst S = partialInversion :=

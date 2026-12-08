@@ -246,7 +246,7 @@ lemma exists_symCoord_ne_zero {u : Sym[ℂ]^j (Fin 2 → ℂ)} (hu : u ≠ 0) :
   by_contra hall
   push Not at hall
   refine hu (SymmetricPower.toTensorPower_injective (R := ℂ) (ι := Fin j) (M := Fin 2 → ℂ)
-    (IsUnit.mk0 _ (by exact_mod_cast Nat.factorial_ne_zero _)) ?_)
+    ((IsUnit.mk0 _ (by exact_mod_cast Nat.factorial_ne_zero _)).isSMulRegular _) ?_)
   rw [map_zero, eq_sum_tensorCoord (SymmetricPower.toTensorPower ℂ (Fin j) (Fin 2 → ℂ) u)]
   refine Finset.sum_eq_zero fun r _ ↦ ?_
   have h : tensorCoord r (SymmetricPower.toTensorPower ℂ (Fin j) (Fin 2 → ℂ) u) = 0 := hall r

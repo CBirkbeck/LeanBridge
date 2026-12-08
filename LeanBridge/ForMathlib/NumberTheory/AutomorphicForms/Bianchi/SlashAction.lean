@@ -175,10 +175,8 @@ lemma quatMatrix_moebius_mul (hp : 0 < p.2) : quatMatrix u v (moebius h p) * aut
     generalize (moebiusDenom h p : ℂ) = N at hN hN' ⊢ <;>
     field_simp
   · linear_combination u * conj (h 1 0) * (p.2 : ℂ) ^ 2 * hdet - u * (h 0 0 * p.1 + h 0 1) * hN'
-  · linear_combination (p.2 : ℂ) * u * (conj (h 1 0) * conj p.1 + conj (h 1 1)) * hdet +
-      (p.2 : ℂ) * u * h 0 0 * hN'
-  · linear_combination -((p.2 : ℂ) * conj u * (h 1 0 * p.1 + h 1 1)) * hdet' -
-      (p.2 : ℂ) * conj u * conj (h 0 0) * hN'
+  · linear_combination u * (conj (h 1 0) * conj p.1 + conj (h 1 1)) * hdet + u * h 0 0 * hN'
+  · linear_combination -(conj u * (h 1 0 * p.1 + h 1 1)) * hdet' - conj u * conj (h 0 0) * hN'
   · linear_combination conj u * (p.2 : ℂ) ^ 2 * h 1 0 * hdet' -
       conj u * (conj (h 0 0) * conj p.1 + conj (h 0 1)) * hN'
 

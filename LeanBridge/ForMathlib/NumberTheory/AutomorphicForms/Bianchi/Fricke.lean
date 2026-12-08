@@ -77,8 +77,8 @@ lemma slRepresentative_frickeMatrix_mul_self :
   have hσ : σ n ≠ 0 := (map_ne_zero σ).mpr <| RingOfIntegers.coe_ne_zero_iff.mpr <| NeZero.ne n
   have hs : (σ n ^ (2⁻¹ : ℂ)) ^ 2 = σ n := by simp
   refine Subtype.ext ?_
-  rw [SpecialLinearGroup.coe_mul, coe_slRepresentative_frickeMatrix, SpecialLinearGroup.coe_neg,
-    SpecialLinearGroup.coe_one]
+  rw [Matrix.SpecialLinearGroup.coe_mul, coe_slRepresentative_frickeMatrix,
+    SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   generalize σ n ^ (2⁻¹ : ℂ) = r at hs
   rw [← hs] at hσ ⊢
   have hr : r ≠ 0 := fun hr ↦ hσ (by rw [hr, zero_pow two_ne_zero])

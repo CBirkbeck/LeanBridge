@@ -295,7 +295,7 @@ lemma isHeckeEigenform_indicatorOne (c₀ : NarrowClassGroup F) :
     (gammaZero (𝔟 c₀ : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 c₀ : _)) 𝔑)
     (gammaZero (𝔟 c₀ : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 c₀ : _)) 𝔑)
     ((heckeT (𝔟 c₀ : FractionalIdeal (𝓞 F)⁰ F) 𝔑 π hπ).out : GL (Fin 2) F)⁻¹), fun c ↦ ?_⟩⟩
-  · simpa [indicatorOne] using congrFun (congrFun h c₀) fun _ ↦ I
+  · simpa [indicatorOne] using congrFun (congrFun h c₀) fun _ ↦ UpperHalfPlane.I
   · rw [heckeTComponent_indicatorOne c₀ c π hπ]
     rcases eq_or_ne c c₀ with rfl | hc
     · rfl

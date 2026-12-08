@@ -47,7 +47,7 @@ decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`; the cusp condition at the stan
 
 open Complex Matrix Real SymplecticGroup
 
-open SpecialLinearGroup (lowerUnipotent)
+open Matrix.SpecialLinearGroup (lowerUnipotent)
 
 namespace SymplecticGroup
 

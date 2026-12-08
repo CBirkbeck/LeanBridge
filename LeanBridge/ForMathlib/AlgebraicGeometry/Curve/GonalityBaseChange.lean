@@ -109,7 +109,7 @@ lemma isDominant_of_isPullback (H : IsPullback g (P ↘ Spec (.of L)) (X ↘ Spe
   have : IsDominant (pullback.fst (X ↘ Spec (.of K))
       (Spec.map (CommRingCat.ofHom (algebraMap K L)))) :=
     IsDominant.pullback_fst_of_isOpenMap _ _ (X ↘ Spec (.of K)).isOpenMap
-  rw [← H.isoPullback_hom_fst]
+  rw [← H.isoPullback_hom_fst, MorphismProperty.cancel_left_of_respectsIso @IsDominant]
   infer_instance
 
 variable [IsIntegral X] [IsIntegral P] [IsDominant g]
@@ -303,7 +303,8 @@ lemma isDominant_baseChangeProjectiveLine [IsDominant f] :
       inferInstance
   have : IsDominant (pullback.fst (projectiveLine.baseChangeProjection K L) f) :=
     IsDominant.pullback_fst_of_isOpenMap _ f (projectiveLine.baseChangeProjection K L).isOpenMap
-  rw [← (isPullback_baseChangeProjectiveLine H f).flip.isoPullback_hom_fst]
+  rw [← (isPullback_baseChangeProjectiveLine H f).flip.isoPullback_hom_fst,
+    MorphismProperty.cancel_left_of_respectsIso @IsDominant]
   infer_instance
 
 instance [IsDominant f] : IsDominant (baseChangeProjectiveLine H f) :=

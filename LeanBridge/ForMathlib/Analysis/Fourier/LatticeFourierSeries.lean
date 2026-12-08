@@ -246,22 +246,23 @@ private lemma hasSum_doubleCoeff (hG : IsSmoothBiperiodic G) : HasSum (fun q : �
   have hap (n : ℤ) : Periodic (sndCoeff G n) 1 := fun s ↦
     intervalIntegral.integral_congr fun t _ ↦ by
       rw [hG.apply_add_one_fst]
-  have hc (m n : ℤ) :
-      fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (sndCoeff G n) m = doubleCoeff G m n := by
+  have hc (m n : ℤ) : AddCircle.fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (sndCoeff G n) m =
+      doubleCoeff G m n := by
     rw [fourierCoeffOn_eq_integral_exp, doubleCoeff_eq_snd]
     simp only [neg_mul]
   have hS : Summable fun q : ℤ × ℤ ↦ doubleCoeff G q.2 q.1 :=
     (Equiv.prodComm ℤ ℤ).summable_iff.mpr (summable_doubleCoeff hG)
   have h₃ (n : ℤ) :
       HasSum (fun m : ℤ ↦ doubleCoeff G m n * cexp (2 * π * I * m * x)) (sndCoeff G n x) := by
-    have hs : Summable (fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (sndCoeff G n)) := by
+    have hs :
+        Summable (AddCircle.fourierCoeffOn (lt_add_of_pos_right 0 one_pos) (sndCoeff G n)) := by
       rw [funext fun m ↦ hc m n]
       exact hS.prod_factor n
-    simpa only [hc, fourier_coe_apply, smul_eq_mul, ofReal_one, div_one] using
+    simpa only [hc, AddCircle.fourier_coe_apply, smul_eq_mul, ofReal_one, div_one] using
       hasSum_fourierCoeffOn_of_summable (ha n) (hap n) hs x
   have h₄ : HasSum (fun n : ℤ ↦ sndCoeff G n x * cexp (2 * π * I * n * y)) (G (x, y)) := by
-    simpa only [fourierCoeffOn_eq_integral_exp, neg_mul, fourier_coe_apply, smul_eq_mul, ofReal_one,
-      div_one, sndCoeff] using hasSum_fourierCoeffOn_of_periodic
+    simpa only [fourierCoeffOn_eq_integral_exp, neg_mul, AddCircle.fourier_coe_apply, smul_eq_mul,
+      ofReal_one, div_one, sndCoeff] using hasSum_fourierCoeffOn_of_periodic
         (hasDerivAt_snd_of_differentiable x · hG.differentiable)
         (hasDerivAt_snd_of_differentiable x · (hG.fderiv (0, 1)).differentiable)
         (((hG.fderiv (0, 1)).fderiv (0, 1)).contDiff.continuous.comp (by fun_prop))

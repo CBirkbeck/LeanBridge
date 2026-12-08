@@ -557,7 +557,7 @@ lemma gaussNorm_map_mongeShift_sub_lt (hα : Irreducible α) (hy : Algebra.adjoi
         ((mongeShift f α 0).map (algebraMap 𝒪[L] 𝒪[M])).gaussNorm (addValAbs 𝒪[M]) c := by
   classical
   have hT : IsScalarTower 𝒪[K] 𝒪[L] 𝒪[M] :=
-    isScalarTower_integerRing K L M
+    HerbrandInvariant.isScalarTower_integerRing K L M
   have hcard : Fintype.card ((M ≃ₐ[K] M) ⧸ (AlgEquiv.restrictScalarsHom (S := L) K).range) =
       f.natDegree := by
     have h₁ : (f.map (algebraMap 𝒪[K] 𝒪[M])).natDegree =

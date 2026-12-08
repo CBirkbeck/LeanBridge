@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Projectivization.Basic
 import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
-import TauCeti.RingTheory.MvPolynomial.Homogeneous
+import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 /-!
 # Projective algebraic sets and projective varieties

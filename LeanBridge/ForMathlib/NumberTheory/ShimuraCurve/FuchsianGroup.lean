@@ -52,15 +52,15 @@ open Submodule (IsFullLattice IsLattice)
 open scoped MatrixGroups
 
 lemma glPosToSL2R_mul_mul_inv (g : GL(2, ℝ)⁺) (M : Matrix (Fin 2) (Fin 2) ℝ) :
-    ((glPosToSL2R g : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) * M * ((glPosToSL2R g)⁻¹ : SL(2, ℝ)) =
+    ((GLPos.toSL g : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) * M * ((GLPos.toSL g)⁻¹ : SL(2, ℝ)) =
       ((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) * M * ((g⁻¹ : GL(2, ℝ)⁺) : GL (Fin 2) ℝ) := by
   have hdet : ((g⁻¹ : GL(2, ℝ)⁺) : GL (Fin 2) ℝ).det.val * (g : GL (Fin 2) ℝ).det.val = 1 := by
     rw [← Units.val_mul, ← map_mul, ← Subgroup.coe_mul, inv_mul_cancel, Subgroup.coe_one, map_one,
       Units.val_one]
-  have hc :
-      (√((g⁻¹ : GL(2, ℝ)⁺) : GL (Fin 2) ℝ).det.val)⁻¹ * (√(g : GL (Fin 2) ℝ).det.val)⁻¹ = 1 := by
-    rw [← mul_inv, ← Real.sqrt_mul (g⁻¹).2.le, hdet, Real.sqrt_one, inv_one]
-  rw [← map_inv, glPosToSL2R_coe_matrix, glPosToSL2R_coe_matrix]
+  have hc : (((g⁻¹ : GL(2, ℝ)⁺) : GL (Fin 2) ℝ).det.val ^ (Fintype.card (Fin 2) : ℝ)⁻¹)⁻¹ *
+      ((g : GL (Fin 2) ℝ).det.val ^ (Fintype.card (Fin 2) : ℝ)⁻¹)⁻¹ = 1 := by
+    rw [← mul_inv, ← Real.mul_rpow (g⁻¹).2.le g.2.le, hdet, Real.one_rpow, inv_one]
+  rw [← map_inv, GLPos.toSL_coe_matrix, GLPos.toSL_coe_matrix]
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul, hc, one_smul]
 
 namespace Matrix.SpecialLinearGroup
@@ -109,7 +109,7 @@ variable (μ H ι) in
 /-- The homomorphism `Γ_H^+ → PSL₂(ℝ)`, `γ ↦ ι(γ) / √det ι(γ)`, through which `Γ_H^+` acts on the
 upper half-plane. -/
 noncomputable def shimuraGammaPlusToPSL : O.shimuraGammaPlus μ H ι →* PSL(2, ℝ) :=
-  glPosToPSL2R.comp (O.shimuraGammaPlusToGLPos μ H ι)
+  GLPos.toPSL.comp (O.shimuraGammaPlusToGLPos μ H ι)
 
 variable (μ H ι) in
 /-- The **Fuchsian group** of the geometric component `Γ_H^+ \ ℍ` of the Shimura curve `X_H`: the
@@ -121,7 +121,7 @@ noncomputable def shimuraFuchsianGroup : Subgroup PSL(2, ℝ) :=
 
 /-- **`Γ_H^+` acts on the upper half-plane through its image in `PSL₂(ℝ)`.** -/
 lemma shimuraGammaPlusToPSL_smul : O.shimuraGammaPlusToPSL μ H ι γ • τ = γ • τ :=
-  glPosToPSL2R_smul _ τ
+  GLPos.toPSL_smul _ τ
 
 variable [IsCentral ℚ B] [IsSimpleRing B]
 
@@ -166,7 +166,7 @@ lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQ
   ext ⟨x, hx⟩
   refine ⟨fun ⟨v, hv, hvx⟩ ↦ ?_, fun h ↦ ?_⟩
   · rcases hx with ⟨γ, rfl⟩
-    let s : SL(2, ℝ) := glPosToSL2R (O.shimuraGammaPlusToGLPos μ H ι γ)
+    let s : SL(2, ℝ) := GLPos.toSL (O.shimuraGammaPlusToGLPos μ H ι γ)
     have hvs : v⁻¹ * s ∈ Subgroup.center SL(2, ℝ) := QuotientGroup.eq.mp hvx
     have hΦs : Φ s = Φ v := by
       ext i j

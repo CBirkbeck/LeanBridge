@@ -34,32 +34,27 @@ namespace Subgroup
 variable {G : Type*} [Group G] {N M : Subgroup G} {x y : G}
 
 lemma IsMinimalNormal.disjoint (hN : N.IsMinimalNormal) (hM : M.IsMinimalNormal) (hNM : N ≠ M) :
-    Disjoint N M := by
-  have : N.Normal := hN.prop.1
-  have : M.Normal := hM.prop.1
-  rw [disjoint_iff]
-  by_contra h
-  exact hNM <| (hN.eq_of_le ⟨inferInstance, h⟩ inf_le_left).symm.trans
-    (hM.eq_of_le ⟨inferInstance, h⟩ inf_le_right)
+    Disjoint N M :=
+  hN.disjoint_of_ne hM hNM
 
 variable [Finite G] [Group.IsSolvable G]
 
 /-- **A minimal normal subgroup of a finite solvable group is abelian**: its commutator subgroup is
 normal in `G`, and smaller than it by solvability. -/
 lemma IsMinimalNormal.commutator_eq_bot (hN : N.IsMinimalNormal) : ⁅N, N⁆ = ⊥ := by
-  have : N.Normal := hN.prop.1
+  have : N.Normal := hN.normal
   by_contra h
-  have hlt : ⁅N, N⁆ < N := Group.isSolvable_iff_commutator_lt.mp inferInstance N hN.prop.2
-  exact hlt.ne (hN.eq_of_le ⟨inferInstance, h⟩ (commutator_le_left N N))
+  have hlt : ⁅N, N⁆ < N := Group.isSolvable_iff_commutator_lt.mp inferInstance N hN.ne_bot
+  exact hlt.ne ((hN.eq_bot_or_eq inferInstance (commutator_le_left N N)).resolve_left h)
 
 /-- **A minimal normal subgroup of a finite solvable group has prime exponent**: for a prime `p`
 dividing its order, its elements of order dividing `p` form a nontrivial normal subgroup of `G`. -/
 lemma IsMinimalNormal.exists_prime_forall_pow_eq_one (hN : N.IsMinimalNormal) :
     ∃ p : ℕ, p.Prime ∧ p ∣ Nat.card G ∧ ∀ x ∈ N, x ^ p = 1 := by
-  have hNn : N.Normal := hN.prop.1
+  have hNn : N.Normal := hN.normal
   have hcomm (x : G) (hx : x ∈ N) (y : G) (hy : y ∈ N) : Commute x y :=
     mem_centralizer_iff.mp (commutator_eq_bot_iff_le_centralizer.mp hN.commutator_eq_bot hy) x hx
-  have : Nontrivial N := (nontrivial_iff_ne_bot N).mpr hN.prop.2
+  have : Nontrivial N := (nontrivial_iff_ne_bot N).mpr hN.ne_bot
   rcases Nat.exists_prime_and_dvd (Finite.one_lt_card_iff_nontrivial.mpr this).ne' with
     ⟨p, hp, hpN⟩
   have : Fact p.Prime := ⟨hp⟩
@@ -76,7 +71,7 @@ lemma IsMinimalNormal.exists_prime_forall_pow_eq_one (hN : N.IsMinimalNormal) :
     rw [← orderOf_coe, h, orderOf_one]
   have hΩ : Ω ≠ ⊥ := fun h ↦ hx1 <| (mem_bot.mp <| h ▸
     (⟨x.2, by rw [← orderOf_coe] at hx; rw [← hx, pow_orderOf_eq_one]⟩ : (x : G) ∈ Ω))
-  have hΩN : Ω = N := hN.eq_of_le ⟨hΩn, hΩ⟩ fun y hy ↦ hy.1
+  have hΩN : Ω = N := (hN.eq_bot_or_eq hΩn fun y hy ↦ hy.1).resolve_left hΩ
   exact ⟨p, hp, hpN.trans (card_subgroup_dvd_card N), fun y hy ↦ (hΩN ▸ hy : y ∈ Ω).2⟩
 
 lemma socle_le_centralizer (hN : N.IsMinimalNormal) : socle G ≤ centralizer N :=
@@ -84,7 +79,7 @@ lemma socle_le_centralizer (hN : N.IsMinimalNormal) : socle G ≤ centralizer N 
     rcases eq_or_ne N M with rfl | hNM
     · exact mem_centralizer_iff.mp
         (commutator_eq_bot_iff_le_centralizer.mp hN.commutator_eq_bot hz) w hw
-    · exact commute_of_normal_of_disjoint N M hN.prop.1 hM.prop.1 (hN.disjoint hM hNM) w z hw hz
+    · exact commute_of_normal_of_disjoint N M hN.normal hM.normal (hN.disjoint hM hNM) w z hw hz
 
 lemma mul_comm_of_mem_socle (hx : x ∈ socle G) (hy : y ∈ socle G) : x * y = y * x := by
   have hle : socle G ≤ centralizer {x} := sSup_le fun N (hN : N.IsMinimalNormal) n hn ↦

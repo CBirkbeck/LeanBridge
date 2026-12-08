@@ -56,7 +56,7 @@ lemma projectiveMap_injective {R S : Type*} [CommRing R] [CommRing S] {f : R →
   induction γ using QuotientGroup.induction_on with
   | H g =>
     rw [SpecialLinear.projectiveMap_mk, QuotientGroup.eq_one_iff] at hγ
-    rcases SpecialLinearGroup.mem_center_iff.mp hγ with ⟨s, -, hsg⟩
+    rcases Matrix.SpecialLinearGroup.mem_center_iff.mp hγ with ⟨s, -, hsg⟩
     have he (i j : Fin 2) : f (g i j) = scalar (Fin 2) s i j := by
       rw [hsg]
       rfl
@@ -64,7 +64,7 @@ lemma projectiveMap_injective {R S : Type*} [CommRing R] [CommRing S] {f : R →
     have h₂ : g 1 0 = 0 := hf (by simpa using he 1 0)
     have h₃ : g 1 1 = g 0 0 := hf (by simp [he])
     have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := g.fin_two_mul_sub_mul_eq_one
-    refine (QuotientGroup.eq_one_iff _).mpr <| SpecialLinearGroup.mem_center_iff.mpr
+    refine (QuotientGroup.eq_one_iff _).mpr <| Matrix.SpecialLinearGroup.mem_center_iff.mpr
       ⟨g 0 0, ?_, ?_⟩
     · rw [Fintype.card_fin, sq]
       rw [h₁, h₂, h₃, mul_zero, sub_zero] at hdet

@@ -158,17 +158,18 @@ namespace QuaternionAlgebra
 
 variable {B : Type*} [Ring B] [Algebra ℚ B]
 
-lemma reducedTrace_algebraMap (q : ℚ) (h4 : finrank ℚ B = 4) :
-    reducedTrace B (algebraMap ℚ B q) = 2 * q := by
+lemma ratReducedTrace_algebraMap (q : ℚ) (h4 : finrank ℚ B = 4) :
+    ratReducedTrace B (algebraMap ℚ B q) = 2 * q := by
   have : FiniteDimensional ℚ B := .of_finrank_pos (by omega)
   have h : LinearMap.mulLeft ℚ (algebraMap ℚ B q) = q • LinearMap.id := by
     ext z
     rw [LinearMap.mulLeft_apply, LinearMap.smul_apply, LinearMap.id_apply, Algebra.smul_def]
-  rw [reducedTrace, h, map_smul, LinearMap.trace_id, h4, smul_eq_mul]
+  rw [ratReducedTrace, h, map_smul, LinearMap.trace_id, h4, smul_eq_mul]
   ring1
 
-lemma reducedTrace_intCast (h4 : finrank ℚ B = 4) (m : ℤ) : reducedTrace B (m : B) = 2 * m := by
-  rw [← map_intCast (algebraMap ℚ B), reducedTrace_algebraMap _ h4]
+lemma ratReducedTrace_intCast (h4 : finrank ℚ B = 4) (m : ℤ) :
+    ratReducedTrace B (m : B) = 2 * m := by
+  rw [← map_intCast (algebraMap ℚ B), ratReducedTrace_algebraMap _ h4]
 
 end QuaternionAlgebra
 
@@ -194,8 +195,8 @@ least `-μ² > 0`, for `B` of dimension `4`. -/
 lemma reducedNorm_pos (h4 : finrank ℚ B = 4) : 0 < reducedNorm B O.polarization := by
   rcases O.isPolarization.exists_sq_eq with ⟨m, hm, hμ⟩
   have hm' : (m : ℚ) < 0 := Int.cast_lt_zero.mpr hm
-  rw [reducedNorm, hμ, reducedTrace_intCast h4]
-  nlinarith [sq_nonneg (reducedTrace B (O.polarization : B))]
+  rw [reducedNorm, hμ, ratReducedTrace_intCast h4]
+  nlinarith [sq_nonneg (ratReducedTrace B (O.polarization : B))]
 
 /-- **For an integral quotient, the polarization degree is the square-free part of the integer**
 (LMFDB `shimcurve.nrdmu`): when `nrd(μ) / discrd(O)` is an integer, as the LMFDB says, `deg(μ)` is

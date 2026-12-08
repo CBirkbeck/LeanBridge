@@ -128,8 +128,8 @@ lemma exists_isQuaternionOrder (h4 : finrank ℚ B = 4) :
   refine add_mem (add_mem (add_mem ?_ ?_) ?_) ?_
   all_goals exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
 
-lemma exists_units_forall_sq_reducedTrace_div_ne (h4 : finrank ℚ B = 4) :
-    ∃ γ : Bˣ, ∀ z : ℤ, reducedTrace B (γ : B) ^ 2 / reducedNorm B (γ : B) ≠ z := by
+lemma exists_units_forall_sq_ratReducedTrace_div_ne (h4 : finrank ℚ B = 4) :
+    ∃ γ : Bˣ, ∀ z : ℤ, ratReducedTrace B (γ : B) ^ 2 / reducedNorm B (γ : B) ≠ z := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
   have hw : (a : ℚ).num * (a : ℚ).den ≠ 0 :=
     mul_ne_zero (Rat.num_ne_zero.mpr a.ne_zero) (Nat.cast_ne_zero.mpr (a : ℚ).den_ne_zero)
@@ -156,8 +156,8 @@ lemma exists_units_forall_sq_reducedTrace_div_ne (h4 : finrank ℚ B = 4) :
   have hN : (u * star u).re = 1 - (a : ℚ) * s ^ 2 := by
     simp
     ring1
-  rw [Units.val_mk, reducedTrace_algEquiv, reducedNorm_algEquiv, reducedTrace_quaternionAlgebra,
-    reducedNorm_quaternionAlgebra, hN, div_eq_iff hn, hs] at hz
+  rw [Units.val_mk, ratReducedTrace_algEquiv, reducedNorm_algEquiv,
+    ratReducedTrace_quaternionAlgebra, reducedNorm_quaternionAlgebra, hN, div_eq_iff hn, hs] at hz
   have hz' : (1 - 9 * ((a : ℚ).num * (a : ℚ).den)) * z = 4 := by
     have h : (((1 - 9 * ((a : ℚ).num * (a : ℚ).den)) * z : ℤ) : ℚ) = ((4 : ℤ) : ℚ) := by
       push_cast at hz ⊢
@@ -180,7 +180,7 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] [Algebra.IsCentral ℚ B] [IsSimpl
 normaliser of `O` but not for every unit `γ`. -/
 lemma exists_map_conj_ne (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     ∃ γ : Bˣ, O.map (MulSemiringAction.toAlgHom ℤ B (ConjAct.toConjAct γ)) ≠ O := by
-  rcases exists_units_forall_sq_reducedTrace_div_ne B h4 with ⟨γ, hγ⟩
+  rcases exists_units_forall_sq_ratReducedTrace_div_ne B h4 with ⟨γ, hγ⟩
   refine ⟨γ, fun h ↦ ?_⟩
   have hmem : γ ∈ O.unitsNormalizer := fun x ↦ by
     refine ⟨fun hx ↦ h ▸ ⟨x, hx, by simp [ConjAct.units_smul_def]⟩, fun hx ↦ ?_⟩
@@ -188,7 +188,7 @@ lemma exists_map_conj_ne (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     rcases hx with ⟨y, hy, hyx⟩
     simp [ConjAct.units_smul_def] at hyx
     exact hyx ▸ hy
-  rcases exists_sq_reducedTrace_div_eq_intCast h4 hO hmem with ⟨z, hz⟩
+  rcases exists_sq_ratReducedTrace_div_eq_intCast h4 hO hmem with ⟨z, hz⟩
   exact hγ z hz
 
 /-- **A maximal order is not the only maximal order** (LMFDB `shimcurve.order`): a maximal order `O`

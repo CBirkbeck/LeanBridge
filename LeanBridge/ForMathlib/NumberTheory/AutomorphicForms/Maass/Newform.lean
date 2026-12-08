@@ -2,7 +2,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Hecke
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import TauCeti.NumberTheory.HeckeRing.GL2.CosetDecomposition
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Projective.Basic
 import TauCeti.NumberTheory.ModularForms.Petersson.Basic
 
 /-!

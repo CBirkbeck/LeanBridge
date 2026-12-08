@@ -1,5 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenBound
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import TauCeti.NumberTheory.Divisors
 
 /-!
 # The lattice sum over the quadric of Plücker vectors
@@ -11,15 +12,15 @@ sum over all of `ℤ⁵` needs `k > 5`.
 
 The points with `p₀ p₄ ≠ 0` are fibred over `q = (p₁, p₂, p₃) ∈ ℤ³`. For given `q`, the integer
 `m = p₀ p₄ = -(p₂² + p₁ p₃)` is nonzero, with `|m| ≤ 2 ‖q‖²`, so that the fibre has at most
-`2 d(|m|)` points, one for each divisor `p₀` of `m`, and each of them has `‖p‖ ≥ ‖q‖`. The divisor
-bound `d(n)³ ≤ 8⁴ n` then gives at most `64 ‖q‖^{2/3}` points, so that the sum over a fibre is at
-most `64 ‖q‖^{-10/3}`, whose sum over `ℤ³` converges. The points with `p₀ p₄ = 0` are fibred over
-`(p₁, p₃, p₀ + p₄) ∈ ℤ³`, with at most four points in a fibre, as `p₂` is determined up to its sign.
+`2 d(|m|)` points, one for each divisor `p₀` of `m` (Tau Ceti's `Int.card_divisors` counts them),
+and each of them has `‖p‖ ≥ ‖q‖`. The divisor bound `d(n)³ ≤ 8⁴ n` then gives at most
+`64 ‖q‖^{2/3}` points, so that the sum over a fibre is at most `64 ‖q‖^{-10/3}`, whose sum over `ℤ³`
+converges. The points with `p₀ p₄ = 0` are fibred over `(p₁, p₃, p₀ + p₄) ∈ ℤ³`, with at most four
+points in a fibre, as `p₂` is determined up to its sign.
 
 ## Main results
 
 * `Nat.card_divisors_pow_three_le`: the divisor bound `d(n)³ ≤ 8⁴ n`.
-* `Int.card_divisors`: an integer `z` has `2 d(|z|)` divisors.
 * `summable_of_sum_fiber_le`: a nonnegative function whose sums over the fibres of a map are
   dominated by a summable function on the base is summable.
 * `SiegelUpperHalfSpace.summable_norm_zpow_quadric`: the sum over the quadric converges for `k > 3`.
@@ -73,14 +74,6 @@ lemma card_divisors_pow_three_le (n : ℕ) : #n.divisors ^ 3 ≤ 4096 * n := by
   exact h₁.trans (Nat.mul_le_mul_right n h₃)
 
 end Nat
-
-namespace Int
-
-/-- **An integer `z` has `2 d(|z|)` divisors.** -/
-lemma card_divisors (z : ℤ) : #z.divisors = 2 * #z.natAbs.divisors := by
-  rw [divisors, card_disjUnion, card_map, card_map, two_mul]
-
-end Int
 
 /-- **The fibre criterion for summability**: a nonnegative function whose sums over the finite
 subsets of the fibres of a map `g` are dominated by a summable function on the base is summable. -/

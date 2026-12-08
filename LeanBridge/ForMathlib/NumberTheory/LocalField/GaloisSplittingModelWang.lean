@@ -105,7 +105,8 @@ private lemma apply_eq_self_of_mem (hE : ∀ σ : Gal(E/ℚ), σ ^ 8 = 1) {n w :
   rcases (Rat.galEquivZMod n (CyclotomicField n ℚ)).surjective (ZMod.unitOfCoprime w hw) with
     ⟨τ, hτw⟩
   have hτ : τ ^ 8 ∈ j.fieldRange.fixingSubgroup := by
-    rw [← NumberField.ker_restrictCyclotomic, MonoidHom.mem_ker, map_pow, hE]
+    rw [← NumberField.ker_restrictCyclotomic]
+    exact MonoidHom.mem_ker.mpr ((map_pow _ τ 8).trans (hE _))
   have hζ : IsPrimitiveRoot (zeta n ℚ (CyclotomicField n ℚ)) n := zeta_spec n ℚ _
   have hτζ : (τ ^ 8) (zeta n ℚ (CyclotomicField n ℚ)) = zeta n ℚ (CyclotomicField n ℚ) ^ w ^ 8 := by
     rw [Rat.galEquivZMod_apply_of_pow_eq n _ _ hζ.pow_eq_one, map_pow, hτw,
@@ -161,9 +162,9 @@ lemma IntermediateField.not_unramifiedExtension_le_adjoin_of_pow_eq_one
       (AlgEquiv.restrictScalars_apply ℚ _ _).trans (pow_four_apply hcop (hρ₁ a) (hρ hm')
         (by simpa using hz₁.pow 8) ((hz₂.pow 8).trans hy) hζ)) hx
   have hfix : adjoin ℚ_[2] (E : Set Ω) ≤ fixedField (Subgroup.zpowers (ρ ^ 4)) :=
-    adjoin_le_iff.mpr fun x hx ↦ (mem_fixedField_iff _ x).mpr fun _ hg ↦
-      MulAction.mem_stabilizer_iff.mp <| Subgroup.zpowers_le.mpr
-        (MulAction.mem_stabilizer_iff.mpr (hρE x hx : (ρ ^ 4) • x = x)) hg
+    adjoin_le_iff.mpr fun x hx ↦ (mem_fixedField_iff _ x).mpr fun g hg ↦
+      (MulAction.mem_stabilizer_iff.mp <| Subgroup.zpowers_le.mpr
+        (MulAction.mem_stabilizer_iff.mpr (hρE x hx : (ρ ^ 4) • x = x)) hg : g • x = x)
   rcases exists_isPrimitiveRoot_natCard_pow_sub_one (K := ℚ_[2]) Ω (by norm_num : 8 ≠ 0) with
     ⟨ζ, hζ⟩
   have hζK : ζ ∈ unramifiedExtension ℚ_[2] Ω 8 := by
@@ -340,5 +341,6 @@ lemma IntermediateField.not_unramifiedExtension_le_adjoin_of_finrank_eq (L : Int
     rw [Gal.card_of_separable (minpoly.irreducible hαℚ).separable,
       Gal.card_of_separable (minpoly.irreducible hαℚ).separable.map,
       ← (IsSplittingField.algEquiv L _).toLinearEquiv.finrank_eq,
-      ← (IsSplittingField.algEquiv (unramifiedExtension ℚ_[2] Ω 8) _).toLinearEquiv.finrank_eq,
+      ← (IsSplittingField.algEquiv (unramifiedExtension ℚ_[2] Ω 8)
+        ((minpoly ℚ (α : Ω)).map (algebraMap ℚ ℚ_[2]))).toLinearEquiv.finrank_eq,
       finrank_unramifiedExtension (by norm_num), hL]

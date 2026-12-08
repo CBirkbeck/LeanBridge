@@ -259,7 +259,7 @@ lemma hasDerivAt_mul_apply (g : SL(2, ℂ)) : HasDerivAt
         (g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * M 0 j +
           g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * M 1 j) := by
     funext t
-    simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
     ring1
   rw [e]
   refine (((h 0 0).add (h 0 1)).add ((h 1 0).add (h 1 1))).congr_deriv ?_

@@ -2021,14 +2021,11 @@ lemma signChangesInftyOfList_eq_signChangesInfty  {P : List (List R)} {p : List 
   unfold signChangesInfty signChangesInftyOfList
   congr 1
   simp[List.mem_iff_getElem]
-  intro a i hi hia
-  have hal : ¬ a = [] := by
-    intro this
-    rw [this] at hia
-    exact SturmBuilderOfList_not_mem_nil h i hi hia
+  intro i hi
+  have hal : ¬P[i] = [] := SturmBuilderOfList_not_mem_nil h i hi
   simp [hal]
-  rw [ofList_leadingCoeff a hal ?_ ]
-  rw [← hia, dropTrailingZeros_eq_dropTrailingZeros']
+  rw [ofList_leadingCoeff _ hal ?_ ]
+  rw [dropTrailingZeros_eq_dropTrailingZeros']
   exact h.hdrop i hi
 
 lemma signChangesNInftyOfList_eq_signChangesNInfty  {P : List (List R)} {p : List R} {q : List R}
@@ -2036,20 +2033,17 @@ lemma signChangesNInftyOfList_eq_signChangesNInfty  {P : List (List R)} {p : Lis
   unfold signChangesNInfty signChangesNInftyOfList
   congr 1
   simp[List.mem_iff_getElem]
-  intro a i hi hia
-  have hal : ¬ a = [] := by
-    intro this
-    rw [this] at hia
-    exact SturmBuilderOfList_not_mem_nil h i hi hia
+  intro i hi
+  have hal : ¬P[i] = [] := SturmBuilderOfList_not_mem_nil h i hi
   simp [hal]
-  rw [ofList_leadingCoeff a hal ?_ ]
+  rw [ofList_leadingCoeff _ hal ?_ ]
   swap
-  · rw [← hia, dropTrailingZeros_eq_dropTrailingZeros']
+  · rw [dropTrailingZeros_eq_dropTrailingZeros']
     exact h.hdrop i hi
   · congr
     rw [← natDegree_ofList _ hal]
     · simp
-    · rw [← hia, dropTrailingZeros_eq_dropTrailingZeros']
+    · rw [dropTrailingZeros_eq_dropTrailingZeros']
       exact h.hdrop i hi
 
 lemma signChangesSeqOfList_eq_signChangesPolySeq {P : List (List R)}

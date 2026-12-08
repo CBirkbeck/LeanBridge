@@ -78,13 +78,12 @@ lemma map_inertia_of_surjective_of_profinite (hf_surj : Function.Surjective f) (
   · intro g hg
     rcases h_stab (p.inertia_le_stabilizer hg) with ⟨g, hgq, rfl⟩
     let φ : (S ⧸ q) ≃ₐ[R ⧸ p] (S ⧸ q) :=
-      { __ := Quotient.stabilizerHom q (q.under ℤ) G ⟨g, hgq⟩
-        commutes' x := by
-          rcases Quotient.mk_surjective x with ⟨x, rfl⟩
-          have hx : f g • x - x ∈ p.toAddSubgroup := hg x
-          rw [Submodule.mem_toAddSubgroup, over_def q p, mem_under, map_sub, hf,
-            ← Quotient.eq] at hx
-          simpa }
+      .ofCommutes (Quotient.stabilizerHom q (q.under ℤ) G ⟨g, hgq⟩).toRingEquiv fun x ↦ by
+        rcases Quotient.mk_surjective x with ⟨x, rfl⟩
+        have hx : f g • x - x ∈ p.toAddSubgroup := hg x
+        rw [Submodule.mem_toAddSubgroup, over_def q p, mem_under, map_sub, hf,
+          ← Quotient.eq] at hx
+        simpa
     rcases Quotient.stabilizerHom_surjective_of_profinite (G := H) p q φ with ⟨g', hg'⟩
     let v : stabilizer G q := ⟨g', g'.2⟩⁻¹ * ⟨g, hgq⟩
     refine ⟨v, ?_, by simp [v, hf_ker]⟩

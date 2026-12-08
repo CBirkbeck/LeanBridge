@@ -128,7 +128,7 @@ lemma embeddingOf_bijective (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) :
   · have hxy : ζ ^ x.val * α = ζ ^ y.val * α :=
       (embeddingOf_root hα hζ x).symm.trans <| (DFunLike.congr_fun h _).trans <|
         embeddingOf_root hα hζ y
-    rwa [mul_left_inj' (ne_zero_of_pow_eq_three hα), hζ.pow_eq_pow_iff_natCast_eq,
+    rwa [mul_left_inj' (ne_zero_of_pow_eq_three hα), hζ.pow_eq_pow_iff_natCast_eq (by norm_num),
       ZMod.natCast_zmod_val, ZMod.natCast_zmod_val] at hxy
   · have hr : AdjoinRoot.root (X ^ 8 - C 3 : ℚ[X]) ^ 8 = 3 := by
       simp
@@ -157,7 +157,7 @@ lemma smul_embeddingEquiv (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (hL : 
   have hσ : σ (ζ ^ x.val * α) = ζ ^ (galEquiv hα hζ hL σ • x).val * α := by
     rw [map_mul, map_pow, ← hζ.autToPow_spec ℚ σ, ← pow_galTranslation_mul σ hα hζ, ← pow_mul,
       ← mul_assoc, ← pow_add, AffineGroup.smul_def, toAdd_galEquiv_left, galEquiv_right]
-    refine congrArg (· * α) (hζ.pow_eq_pow_iff_natCast_eq.mpr ?_)
+    refine congrArg (· * α) ((hζ.pow_eq_pow_iff_natCast_eq (by norm_num) _ _).mpr ?_)
     simp only [ZMod.natCast_zmod_val, Nat.cast_add]
     exact add_comm _ _
   exact AdjoinRoot.algHom_ext <| (AlgEquiv.smul_algHom_apply σ _ _).trans <|

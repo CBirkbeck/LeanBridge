@@ -70,7 +70,7 @@ variable (R : Subalgebra ℤ K)
 
 lemma natCast_mem_nonZeroDivisors {n : ℕ} (hn : n ≠ 0) : (n : R) ∈ R⁰ :=
   mem_nonZeroDivisors_iff_right.mpr fun r hr ↦ Subtype.ext <|
-    (isUnit_natCast_of_ne_zero hn).mul_left_eq_zero.mp (by simpa using congrArg Subtype.val hr)
+    (isUnit_natCast_of_ne_zero ℚ hn).mul_left_eq_zero.mp (by simpa using congrArg Subtype.val hr)
 
 variable [(toSubmodule R).IsFullLattice ℚ]
 
@@ -88,7 +88,7 @@ instance : IsFractionRing R K := by
     rcases R.exists_natCast_mul_mem_of_span_eq_top hR k with ⟨n, hn, hnk⟩
     have h0 : (⟨n * k, hnk⟩ : R) * y = 0 :=
       Subtype.ext <| by simpa [mul_assoc] using congrArg ((n : K) * ·) hk
-    exact (isUnit_natCast_of_ne_zero hn).mul_right_eq_zero.mp <|
+    exact (isUnit_natCast_of_ne_zero ℚ hn).mul_right_eq_zero.mp <|
       congrArg Subtype.val (mem_nonZeroDivisors_iff_right.mp y.2 _ h0)
   · rcases R.exists_natCast_mul_mem_of_span_eq_top hR z with ⟨n, hn, hnz⟩
     exact ⟨⟨⟨n * z, hnz⟩, ⟨n, R.natCast_mem_nonZeroDivisors hn⟩⟩, by simp [mul_comm]⟩

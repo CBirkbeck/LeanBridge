@@ -38,7 +38,7 @@ met.
 
 ## Main results
 
-* `QuaternionAlgebra.padicNorm_reducedTrace_sq_le`: `|trd(z)|_p² ≤ |nrd(z)|_p` at a ramified
+* `QuaternionAlgebra.padicNorm_ratReducedTrace_sq_le`: `|trd(z)|_p² ≤ |nrd(z)|_p` at a ramified
   prime `p`.
 * `QuaternionAlgebra.padicNorm_reducedNorm_add_le`: `|nrd(x + y)|_p ≤ max(|nrd(x)|_p, |nrd(y)|_p)`
   at a ramified prime `p`.
@@ -133,11 +133,11 @@ lemma mem_range_algebraMap_of_aeval_eq_zero (hp : IsRamifiedAt B ⟨p, Fact.out�
   exact mem_range_algebraMap_of_one_tmul_eq hc
 
 variable (y) in
-lemma reducedNorm_algebraMap_reducedTrace_sub (h4 : finrank ℚ B = 4) :
-    reducedNorm B (algebraMap ℚ B (reducedTrace B y) - y) = reducedNorm B y := by
-  rw [sub_eq_add_neg, reducedNorm_add, reducedNorm_algebraMap _ h4, reducedTrace_algebraMap _ h4,
-    ← Algebra.smul_def, ← neg_one_smul ℚ y, reducedNorm_smul, reducedTrace_smul, smul_smul,
-    reducedTrace_smul]
+lemma reducedNorm_algebraMap_ratReducedTrace_sub (h4 : finrank ℚ B = 4) :
+    reducedNorm B (algebraMap ℚ B (ratReducedTrace B y) - y) = reducedNorm B y := by
+  rw [sub_eq_add_neg, reducedNorm_add, reducedNorm_algebraMap _ h4, ratReducedTrace_algebraMap _ h4,
+    ← Algebra.smul_def, ← neg_one_smul ℚ y, reducedNorm_smul, ratReducedTrace_smul, smul_smul,
+    ratReducedTrace_smul]
   ring1
 
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B]
@@ -146,21 +146,21 @@ variable (z) in
 /-- **At a ramified prime `p`, `|trd(z)|_p² ≤ |nrd(z)|_p`** for every element `z` of a quaternion
 algebra `B` over `ℚ`. Otherwise `X² - trd(z) X + nrd(z)` would split over `ℚ_p` by Hensel's lemma,
 and its root `z` would be a rational number in the division algebra `B ⊗ ℚ_p`. -/
-lemma padicNorm_reducedTrace_sq_le (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B ⟨p, Fact.out⟩) :
-    padicNorm p (reducedTrace B z) ^ 2 ≤ padicNorm p (reducedNorm B z) := by
+lemma padicNorm_ratReducedTrace_sq_le (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B ⟨p, Fact.out⟩) :
+    padicNorm p (ratReducedTrace B z) ^ 2 ≤ padicNorm p (reducedNorm B z) := by
   by_contra hlt
   rcases exists_add_eq_mul_eq_of_padicNorm_lt (not_le.mp hlt) with ⟨a, b, hab, hab'⟩
-  have hf : (X ^ 2 - C (reducedTrace B z) * X + C (reducedNorm B z) : ℚ[X]).map
+  have hf : (X ^ 2 - C (ratReducedTrace B z) * X + C (reducedNorm B z) : ℚ[X]).map
       (algebraMap ℚ ℚ_[p]) = (X - C a) * (X - C b) := by
     rw [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_X,
       map_C, map_C, eq_ratCast, eq_ratCast, ← hab, ← hab', C_add, C_mul]
     ring1
-  have hz : aeval z (X ^ 2 - C (reducedTrace B z) * X + C (reducedNorm B z) : ℚ[X]) = 0 := by
+  have hz : aeval z (X ^ 2 - C (ratReducedTrace B z) * X + C (reducedNorm B z) : ℚ[X]) = 0 := by
     rw [map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C, aeval_C, sq,
-      mul_self_eq_reducedTrace_smul_sub z h4, Algebra.smul_def]
+      mul_self_eq_ratReducedTrace_smul_sub z h4, Algebra.smul_def]
     abel
   rcases mem_range_algebraMap_of_aeval_eq_zero hp hz hf with ⟨q, hq⟩
-  rw [← hq, reducedTrace_algebraMap _ h4, reducedNorm_algebraMap _ h4, sq, sq, padicNorm.mul,
+  rw [← hq, ratReducedTrace_algebraMap _ h4, reducedNorm_algebraMap _ h4, sq, sq, padicNorm.mul,
     padicNorm.mul] at hlt
   have h2 : padicNorm p 2 ≤ 1 := by exact_mod_cast padicNorm.of_nat (p := p) 2
   exact hlt (mul_self_le_mul_self (mul_nonneg (padicNorm.nonneg _) (padicNorm.nonneg _))
@@ -174,17 +174,18 @@ lemma padicNorm_reducedNorm_add_le (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B
     padicNorm p (reducedNorm B (x + y)) ≤
       max (padicNorm p (reducedNorm B x)) (padicNorm p (reducedNorm B y)) := by
   have hadd : reducedNorm B (x + y) = reducedNorm B x + reducedNorm B y +
-      reducedTrace B (x * (algebraMap ℚ B (reducedTrace B y) - y)) := by
-    rw [reducedNorm_add, mul_sub, ← Algebra.commutes, ← Algebra.smul_def, reducedTrace_sub,
-      reducedTrace_smul]
+      ratReducedTrace B (x * (algebraMap ℚ B (ratReducedTrace B y) - y)) := by
+    rw [reducedNorm_add, mul_sub, ← Algebra.commutes, ← Algebra.smul_def, ratReducedTrace_sub,
+      ratReducedTrace_smul]
     ring1
   have hmax : 0 ≤ max (padicNorm p (reducedNorm B x)) (padicNorm p (reducedNorm B y)) :=
     le_max_of_le_left (padicNorm.nonneg _)
-  have h : padicNorm p (reducedTrace B (x * (algebraMap ℚ B (reducedTrace B y) - y))) ^ 2 ≤
+  have h : padicNorm p (ratReducedTrace B (x * (algebraMap ℚ B (ratReducedTrace B y) - y))) ^ 2 ≤
       padicNorm p (reducedNorm B x) * padicNorm p (reducedNorm B y) := by
-    rw [← padicNorm.mul, ← reducedNorm_algebraMap_reducedTrace_sub y h4, ← reducedNorm_mul _ _ h4]
-    exact padicNorm_reducedTrace_sq_le _ h4 hp
-  have hcross : padicNorm p (reducedTrace B (x * (algebraMap ℚ B (reducedTrace B y) - y))) ≤
+    rw [← padicNorm.mul, ← reducedNorm_algebraMap_ratReducedTrace_sub y h4,
+      ← reducedNorm_mul _ _ h4]
+    exact padicNorm_ratReducedTrace_sq_le _ h4 hp
+  have hcross : padicNorm p (ratReducedTrace B (x * (algebraMap ℚ B (ratReducedTrace B y) - y))) ≤
       max (padicNorm p (reducedNorm B x)) (padicNorm p (reducedNorm B y)) := by
     refine (pow_le_pow_iff_left₀ (padicNorm.nonneg _) hmax two_ne_zero).mp (h.trans ?_)
     rw [sq]
@@ -192,12 +193,12 @@ lemma padicNorm_reducedNorm_add_le (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B
   rw [hadd]
   exact padicNorm.nonarchimedean.trans (max_le padicNorm.nonarchimedean hcross)
 
-lemma isIntegral_of_reducedTrace_eq_of_reducedNorm_eq (h4 : finrank ℚ B = 4) {t n : ℤ}
-    (ht : reducedTrace B y = t) (hn : reducedNorm B y = n) : IsIntegral ℤ y := by
+lemma isIntegral_of_ratReducedTrace_eq_of_reducedNorm_eq (h4 : finrank ℚ B = 4) {t n : ℤ}
+    (ht : ratReducedTrace B y = t) (hn : reducedNorm B y = n) : IsIntegral ℤ y := by
   refine ⟨X ^ 2 - C t * X + C n, by monicity!, ?_⟩
   have h : y * y = (t : ℚ) • y - algebraMap ℚ B n := by
     rw [← ht, ← hn]
-    exact mul_self_eq_reducedTrace_smul_sub y h4
+    exact mul_self_eq_ratReducedTrace_smul_sub y h4
   rw [← aeval_def, map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C, aeval_C, sq, h]
   simp [Algebra.smul_def]
 
@@ -256,17 +257,17 @@ lemma IsMaximalQuaternionOrder.mem_of_padicNorm_le_one (h4 : finrank ℚ B = 4)
         exact O.mul_mem hm hm'
   have hint (y : B) (hy : y ∈ Algebra.adjoin ℤ (insert x (O : Set B))) : IsIntegral ℤ y := by
     rcases hO' y hy with ⟨hy, m, hm⟩
-    rcases exists_reducedTrace_eq_intCast h4 hO.prop hm with ⟨t, ht⟩
+    rcases exists_ratReducedTrace_eq_intCast h4 hO.prop hm with ⟨t, ht⟩
     rcases exists_reducedNorm_eq_intCast h4 hO.prop hm with ⟨n, hn⟩
-    have htr : padicNorm p (reducedTrace B y) ≤ 1 :=
-      (sq_le_one_iff₀ (padicNorm.nonneg _)).mp ((padicNorm_reducedTrace_sq_le y h4 hp).trans hy)
-    rw [← Nat.cast_smul_eq_nsmul ℚ, reducedTrace_smul] at ht
+    have htr : padicNorm p (ratReducedTrace B y) ≤ 1 :=
+      (sq_le_one_iff₀ (padicNorm.nonneg _)).mp ((padicNorm_ratReducedTrace_sq_le y h4 hp).trans hy)
+    rw [← Nat.cast_smul_eq_nsmul ℚ, ratReducedTrace_smul] at ht
     rw [← Nat.cast_smul_eq_nsmul ℚ, reducedNorm_smul] at hn
     rcases exists_intCast_eq_of_padicNorm_le_one htr (k := m) (by rw [← ht]; push_cast; ring1)
       with ⟨t', ht'⟩
     rcases exists_intCast_eq_of_padicNorm_le_one hy (k := 2 * m) (by rw [← hn]; push_cast; ring1)
       with ⟨n', hn'⟩
-    exact isIntegral_of_reducedTrace_eq_of_reducedNorm_eq h4 ht' hn'
+    exact isIntegral_of_ratReducedTrace_eq_of_reducedNorm_eq h4 ht' hn'
   have : FiniteDimensional ℚ B := .of_finrank_pos (by omega)
   have : IsArtinianRing B := IsArtinianRing.of_finite ℚ B
   have hspan : Submodule.span ℚ (Algebra.adjoin ℤ (insert x (O : Set B)) : Set B) = ⊤ :=

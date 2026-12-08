@@ -548,6 +548,12 @@ open NumberField UniqueFactorizationMonoid
 Mathlib instance, `CharZero` holds as a `ℚ`-algebra). -/
 instance splittingField_numberField (g : ℚ[X]) : NumberField g.SplittingField := ⟨⟩
 
+-- `arithFrobAt ℤ` needs the Galois action on `𝓞E` to commute with `ℤ`, which instance search does
+-- not find through that action.
+local instance {G A : Type*} [Group G] [CommRing A] [MulSemiringAction G A] :
+    SMulCommClass G ℤ A :=
+  ⟨fun g n x ↦ map_zsmul (MulSemiringAction.toRingHom G A g) n x⟩
+
 /-- **T013 helper.** For a multiset `s` of irreducible polynomials over `𝔽ₚ`, the degrees of the
 normalized factors of their product equal the degrees of the members of `s`. This turns the abstract
 `normalizedFactors (f mod p)` appearing in R3 into the concrete factor-degree multiset that a

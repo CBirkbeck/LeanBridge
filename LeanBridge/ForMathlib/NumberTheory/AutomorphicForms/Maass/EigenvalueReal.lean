@@ -45,6 +45,8 @@ For `F` in `M(N, χ, a)` and `G` in `M(N, χ, b)`, write
 
 open MeasureTheory Filter CongruenceSubgroup Matrix Real Topology
 
+open UpperHalfPlane (I)
+
 open scoped ComplexConjugate ContDiff MatrixGroups
 
 namespace UpperHalfPlane

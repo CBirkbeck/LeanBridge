@@ -3,7 +3,7 @@ import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import TauCeti.NumberTheory.NumberField.Quadratic.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Signature
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
-import TauCeti.NumberTheory.NumberField.Units.Torsion
+import TauCeti.NumberTheory.NumberField.Units.Basic
 
 /-!
 # The unit signature rank of a real quadratic field
@@ -69,8 +69,9 @@ lemma Units.closure_fundSystem_sup_torsion_eq_top_of_finrank_eq_two (hK : finran
 
 lemma norm_torsion_eq_one_of_finrank_eq_two (hK : finrank ℚ K = 2) (ζ : torsion K) :
     Algebra.norm ℚ ((ζ : (𝓞 K)ˣ) : K) = 1 := by
-  rcases torsion_eq_one_or_neg_one_of_isReal
-    (IsTotallyReal.isReal (Classical.arbitrary (InfinitePlace K))) ζ with h | h <;> rw [h]
+  rcases torsion_eq_one_or_neg_one_of_torsionOrder_eq_two
+    (torsionOrder_eq_two_of_isReal (IsTotallyReal.isReal (Classical.arbitrary (InfinitePlace K))))
+    ζ with h | h <;> rw [h]
   · rw [coe_one, map_one]
   · rw [coe_neg_one, ← map_one (algebraMap ℚ K), ← map_neg, Algebra.norm_algebraMap, hK]
     norm_num

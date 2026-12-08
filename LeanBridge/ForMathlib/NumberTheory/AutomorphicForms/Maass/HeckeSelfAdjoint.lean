@@ -82,8 +82,8 @@ lemma IsRightCosetTransversal.isFundamentalDomain_iUnion_smul [Countable ι]
   have h : IsFundamentalDomain (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) ⊓
       Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ))) : Subgroup PSL(2, ℤ)) (⋃ i, r' i • S)
       volume :=
-    (hS.iUnion_smul_of_transversal (fun i ↦ hS.nullMeasurableSet.smul (r' i : PSL(2, ℤ)))
-      ⟨fun i j hij ↦ ?_, fun q ↦ ?_⟩).of_subgroupOf
+    isFundamentalDomain_subgroupOf_iff.mp <| hS.iUnion_smul_of_transversal
+      (fun i ↦ hS.nullMeasurableSet.smul (r' i : PSL(2, ℤ))) ⟨fun i j hij ↦ ?_, fun q ↦ ?_⟩
   · rwa [inf_of_le_left (Subgroup.map_mono hΓ)] at h
   · rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at hij
     simp only [inv_inv] at hij

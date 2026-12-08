@@ -57,7 +57,7 @@ proved.
 
 open Complex Matrix Real SymplecticGroup
 
-open SpecialLinearGroup (lowerUnipotent)
+open Matrix.SpecialLinearGroup (lowerUnipotent)
 
 namespace SiegelUpperHalfSpace.IgusaLevelTwo
 

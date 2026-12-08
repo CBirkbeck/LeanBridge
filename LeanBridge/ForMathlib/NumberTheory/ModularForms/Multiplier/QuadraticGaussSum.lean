@@ -251,9 +251,13 @@ lemma quadraticGaussSum_prime (hp : p ≠ 2) (hβ : (β : ZMod p) ≠ 0) :
     quadraticGaussSum β p = J(β | p) * quadraticGaussSum 1 p := by
   have hF : ringChar (ZMod p) ≠ 2 := by
     rwa [ZMod.ringChar_zmod_n]
+  have hψ : (stdAddChar : AddChar (ZMod p) ℂ) ≠ 1 := by
+    simpa using isPrimitive_stdAddChar p one_ne_zero
   rw [← legendreSym.to_jacobiSym, legendreSym]
   simp only [quadraticGaussSum, Int.cast_one, one_mul]
-  exact TauCeti.sum_addChar_mul_sq hF (isPrimitive_stdAddChar p) hβ
+  rw [← TauCeti.quadraticExpSum_def, ← TauCeti.quadraticExpSum_one,
+    TauCeti.quadraticExpSum_eq_quadraticChar_mul_gaussSum hF hψ hβ,
+    TauCeti.quadraticExpSum_one_eq_gaussSum hF hψ]
 
 private lemma aux_eq_jacobiSym_mul (n : ℕ) : ∀ (a : ℕ) [NeZero a], a ≤ n → Odd a → ∀ β : ℤ,
     IsCoprime β a → quadraticGaussSum β a = J(β | a) * quadraticGaussSum 1 a := by

@@ -189,7 +189,7 @@ lemma exists_isSquare_mul_of_ne_two (hp : p ≠ 2) (hu : ¬IsSquare (toZMod u)) 
     ∃ c ∈ ({1, (u : ℚ_[p]), (p : ℚ_[p]), p * (u : ℚ_[p])} : Set ℚ_[p]), IsSquare (a * c) := by
   have hu1 : IsUnit u := isUnit_of_not_isSquare_toZMod hu
   rcases exists_isSquare_mul_of_isUnit_two (isUnit_two_integerRing hp)
-    (Padic.isUniformizer_natCast_self p) (u := Units.mk0 _ (coe_ne_zero.2 hu1.ne_zero))
+    (isUniformizer_padicPrimeUnit p) (u := Units.mk0 _ (coe_ne_zero.2 hu1.ne_zero))
     (by simp [valuation_eq_zero_of_isUnit hu1])
     (fun h ↦ not_isSquare_coe_of_not_isSquare_toZMod hu
       (by simpa using Units.isSquare_coe_iff.mpr h)) (Units.mk0 a ha) with
@@ -200,7 +200,8 @@ lemma exists_isSquare_mul_of_ne_two (hp : p ≠ 2) (hu : ¬IsSquare (toZMod u)) 
   · exact Or.inl Units.val_one
   · exact Or.inr (Or.inl (Units.val_mk0 _))
   · exact Or.inr (Or.inr (Or.inl (Units.val_mk0 _)))
-  · exact Or.inr (Or.inr (Or.inr (by rw [Units.val_mul, Units.val_mk0, Units.val_mk0, mul_comm])))
+  · refine Or.inr (Or.inr (Or.inr ?_))
+    rw [Units.val_mul, Units.val_mk0, coe_padicPrimeUnit, mul_comm]
 
 /-- **The quadratic extensions of `ℚ_p` for odd `p`** (LMFDB `lf.discriminant_root_field`): if `u`
 is a `p`-adic integer that is not a square modulo `p` (hence a unit) and `x 0`, `x 1`, `x 2` are

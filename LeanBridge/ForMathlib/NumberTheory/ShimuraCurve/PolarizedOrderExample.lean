@@ -149,7 +149,7 @@ lemma quaternionDiscrd_negOneThree : negOneThree.liftHom.range.quaternionDiscrd 
     have h : (x k : ℍ[ℚ,-1,3]) = negOneThree.liftHom (basisOneIJK (-1 : ℤ) 0 3 k) := rfl
     rw [h, liftHom_negOneThree_apply]
     fin_cases k <;> ext <;> simp [basisOneIJK]
-  have hm : (Matrix.of fun i j ↦ reducedTrace ℍ[ℚ,-1,3] ((x i : ℍ[ℚ,-1,3]) * x j)) =
+  have hm : (Matrix.of fun i j ↦ ratReducedTrace ℍ[ℚ,-1,3] ((x i : ℍ[ℚ,-1,3]) * x j)) =
       BilinForm.toMatrix (basisOneIJK (-1 : ℚ) 0 3) (traceForm ℍ[ℚ,-1,3]) := by
     ext i j
     rw [Matrix.of_apply, BilinForm.toMatrix_apply, traceForm_apply, hx, hx]
@@ -177,7 +177,7 @@ def negOneThree : PolarizedQuaternionOrder ℍ[ℚ,-1,3] where
   isQuaternionOrder := Basis.isQuaternionOrder_negOneThree
   polarization := ⟨⟨0, 1, 0, 0⟩, ⟨0, -1, 0, 0⟩, by ext <;> simp, by ext <;> simp⟩
   isPolarization := ⟨⟨-1, by norm_num, by ext <;> simp [sq]⟩, fun x hx ↦
-    Subalgebra.exists_reducedTrace_eq_intCast (finrank_eq_four _ _ _)
+    Subalgebra.exists_ratReducedTrace_eq_intCast (finrank_eq_four _ _ _)
       Basis.isQuaternionOrder_negOneThree (mul_mem Basis.negOneThree.i_mem_range_liftHom hx)⟩
 
 lemma reducedNorm_polarization_negOneThree :

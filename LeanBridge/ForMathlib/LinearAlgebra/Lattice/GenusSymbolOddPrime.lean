@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign
 import TauCeti.LinearAlgebra.BilinearForm.Henselian
-import TauCeti.NumberTheory.Padics.PadicIntegers
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.Henselian.Basic
 
 /-!

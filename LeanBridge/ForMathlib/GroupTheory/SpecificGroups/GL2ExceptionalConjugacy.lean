@@ -163,39 +163,39 @@ lemma exists_lifts_of_order_five (hneg : (-1 : GL (Fin 2) (ZMod p)) ∈ K)
 
 /-- The element `(0 1)(2 3)` of `A₅`. -/
 private def a5s : alternatingGroup (Fin 5) :=
-  ⟨swap 0 1 * swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 1 * Equiv.swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- The element `(0 2)(1 3)` of `A₅`. -/
 private def a5v : alternatingGroup (Fin 5) :=
-  ⟨swap 0 2 * swap 1 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 2 * Equiv.swap 1 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- A `3`-cycle of `A₅`, with `a5s * a5t` a `5`-cycle. -/
 private def a5t : alternatingGroup (Fin 5) :=
-  ⟨swap 1 2 * swap 2 4, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 1 2 * Equiv.swap 2 4, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- The conjugate of `a5t` by the transposition `(0 1)`. -/
 private def a5t₁ : alternatingGroup (Fin 5) :=
-  ⟨swap 0 2 * swap 2 4, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 2 * Equiv.swap 2 4, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- The element of `A₅` with `a5s * a5t₁ = a5y * (a5s * a5t) ^ 2 * a5y⁻¹`. -/
 private def a5y : alternatingGroup (Fin 5) :=
-  ⟨swap 1 4 * swap 4 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 1 4 * Equiv.swap 4 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₅` used to write `a5s`, `a5t`, `a5t₁` as commutators. -/
 private def a5c₁ : alternatingGroup (Fin 5) :=
-  ⟨swap 1 2 * swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 1 2 * Equiv.swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₅` used to write `a5s`, `a5t`, `a5t₁` as commutators. -/
 private def a5c₂ : alternatingGroup (Fin 5) :=
-  ⟨swap 0 2 * swap 2 1, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 2 * Equiv.swap 2 1, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₅` used to write `a5s`, `a5t`, `a5t₁` as commutators. -/
 private def a5c₃ : alternatingGroup (Fin 5) :=
-  ⟨swap 2 4 * swap 4 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 2 4 * Equiv.swap 4 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₅` used to write `a5s`, `a5t`, `a5t₁` as commutators. -/
 private def a5c₄ : alternatingGroup (Fin 5) :=
-  ⟨swap 0 1 * swap 1 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 1 * Equiv.swap 1 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 private lemma closure_eq_top_of_orders {x y : alternatingGroup (Fin 5)} (hx : orderOf x = 2)
     (hy : orderOf y = 3) (hxy : orderOf (x * y) = 5) :
@@ -366,23 +366,23 @@ lemma detCenterIndex_eq_one_of_A5 (hp : p ≠ 2) (f : projectiveImage K ≃* alt
 
 /-- The element `(0 1)(2 3)` of `A₄`. -/
 private def a4s : alternatingGroup (Fin 4) :=
-  ⟨swap 0 1 * swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 1 * Equiv.swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- The element `(0 2)(1 3)` of `A₄`. -/
 private def a4v : alternatingGroup (Fin 4) :=
-  ⟨swap 0 2 * swap 1 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 2 * Equiv.swap 1 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- A `3`-cycle of `A₄`. -/
 private def a4t : alternatingGroup (Fin 4) :=
-  ⟨swap 0 1 * swap 1 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 1 * Equiv.swap 1 2, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₄` used to write `a4s` as a commutator. -/
 private def a4c₁ : alternatingGroup (Fin 4) :=
-  ⟨swap 1 2 * swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 1 2 * Equiv.swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 /-- An element of `A₄` used to write `a4s` as a commutator. -/
 private def a4c₂ : alternatingGroup (Fin 4) :=
-  ⟨swap 0 2 * swap 2 1, Perm.mem_alternatingGroup.mpr (by decide)⟩
+  ⟨Equiv.swap 0 2 * Equiv.swap 2 1, Perm.mem_alternatingGroup.mpr (by decide)⟩
 
 private lemma closure_a4s_a4t :
     Subgroup.closure ({a4s, a4t} : Set (alternatingGroup (Fin 4))) = ⊤ := by
@@ -606,11 +606,11 @@ lemma mem_subgroupConjClass_of_A4 (hp : p ≠ 2) (f : projectiveImage K ≃* alt
 
 /-- The transposition `(0 1)` of `S₄`. -/
 private def s4s : Perm (Fin 4) :=
-  swap 0 1
+  Equiv.swap 0 1
 
 /-- A `3`-cycle of `S₄`, with `s4s * s4t` a `4`-cycle. -/
 private def s4t : Perm (Fin 4) :=
-  swap 1 2 * swap 2 3
+  Equiv.swap 1 2 * Equiv.swap 2 3
 
 private lemma closure_s4s_s4t : Subgroup.closure ({s4s, s4t} : Set (Perm (Fin 4))) = ⊤ := by
   have hw : ∀ x : Perm (Fin 4), ∃ i j k l : Fin 3, ∃ m n o : Fin 2,
@@ -628,8 +628,9 @@ private lemma closure_s4s_s4t : Subgroup.closure ({s4s, s4t} : Set (Perm (Fin 4)
 
 lemma neg_one_mem_of_S4 (hp : p ≠ 2) (f : projectiveImage K ≃* Perm (Fin 4)) :
     (-1 : GL (Fin 2) (ZMod p)) ∈ K :=
-  neg_one_mem_of_lifts f hp (s₁ := swap 0 1 * swap 2 3) (s₂ := swap 0 2 * swap 1 3) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
+  neg_one_mem_of_lifts f hp (s₁ := Equiv.swap 0 1 * Equiv.swap 2 3)
+    (s₂ := Equiv.swap 0 2 * Equiv.swap 1 3) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide)
 
 private lemma exists_lifts_of_S4 (hp : p ≠ 2) (f : projectiveImage K ≃* Perm (Fin 4)) :
     ∃ S ∈ K, ∃ X ∈ K, ∃ D : (ZMod p)ˣ, ProjGenLinGroup.mk S = (f.symm s4s : PGL(Fin 2, ZMod p)) ∧
@@ -638,8 +639,8 @@ private lemma exists_lifts_of_S4 (hp : p ≠ 2) (f : projectiveImage K ≃* Perm
           (S.val * X.val).trace * (S.val * X.val).trace = 2 * D ∧ scalar (Fin 2) D ∈ K ∧
             (detCenterIndex p K = 1 ↔ ∃ w, scalar (Fin 2) w ∈ K ∧ w ^ 2 = D) := by
   have hneg : (-1 : GL (Fin 2) (ZMod p)) ∈ K := neg_one_mem_of_S4 hp f
-  rcases exists_lift_trace_eq_one f hneg (t := s4t) ⟨swap 2 3, swap 1 2, by decide⟩ (by decide)
-    (by decide) with ⟨X, hX, hmX, htrX, hdX⟩
+  rcases exists_lift_trace_eq_one f hneg (t := s4t) ⟨Equiv.swap 2 3, Equiv.swap 1 2, by decide⟩
+    (by decide) (by decide) with ⟨X, hX, hmX, htrX, hdX⟩
   rcases exists_lift f s4s with ⟨S, hS, hmS⟩
   have htrS : S.val.trace = 0 := trace_eq_zero_of_sq_mem_center
     (notMem_center_of_lift f hmS (by decide)) (pow_mem_center_of_lift f hmS (by decide))

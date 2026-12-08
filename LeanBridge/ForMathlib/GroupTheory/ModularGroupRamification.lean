@@ -41,6 +41,8 @@ Euler characteristics with the finite CW types it assumes, is
 open Equiv MulAction OnePoint UpperHalfPlane TauCeti RiemannSurface Subgroup CompactifiedQuotient
   Fuchsian ModularGroup
 
+open UpperHalfPlane (I)
+
 open scoped MatrixGroups
 
 namespace ModularGroup

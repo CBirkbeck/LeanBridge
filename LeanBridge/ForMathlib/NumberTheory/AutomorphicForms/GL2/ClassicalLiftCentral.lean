@@ -41,6 +41,8 @@ open FiniteAdeleRing (integralAdeles integralUnits toFractionalIdeal)
 
 open mixedEmbedding (mixedSpace)
 
+open UpperHalfPlane (I)
+
 open scoped AdeleRing Classical MatrixGroups ModularForm nonZeroDivisors
 
 namespace AdelicGL2
@@ -148,7 +150,8 @@ lemma ofDirichletCharacter_ofAdicCompletion (hv : ¬Ideal.span {(N : 𝓞 ℚ)} 
   have ha : (toFractionalIdeal (IdeleGroup.toFiniteIdele (𝓞 ℚ) ℚ
       (IdeleGroup.ofAdicCompletion (𝓞 ℚ) ℚ v u)) : FractionalIdeal (𝓞 ℚ)⁰ ℚ) =
         (Ideal.span {((Ideal.absNorm v.asIdeal ^ n : ℕ) : 𝓞 ℚ)} : Ideal (𝓞 ℚ)) := by
-    rw [toFractionalIdeal_toFiniteIdele_ofAdicCompletion, hu, WithZero.log_exp, neg_neg,
+    rw [IdeleGroup.toFiniteIdele_ofAdicCompletion,
+      FiniteAdeleRing.toFractionalIdeal_unitsOfAdicCompletion, hu, WithZero.log_exp, neg_neg,
       Nat.cast_pow, ← Ideal.span_singleton_pow, RingOfIntegers.ideal_span_absNorm_eq_self,
       zpow_natCast, Units.val_pow_eq_pow_val, HeightOneSpectrum.coe_unitOfPrime,
       FractionalIdeal.coeIdeal_pow]

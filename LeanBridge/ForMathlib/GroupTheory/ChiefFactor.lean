@@ -96,26 +96,7 @@ end IsSimpleGroup
 
 namespace Subgroup
 
-variable {G K : Type*} [Group G] [Group K]
-
-lemma IsMinimalNormal.map_mulEquiv {S : Subgroup K} (hS : S.IsMinimalNormal) (e : K ≃* K) :
-    (S.map e.toMonoidHom).IsMinimalNormal := by
-  rcases (isMinimalNormal_iff S).mp hS with ⟨hn, hne, h⟩
-  refine (isMinimalNormal_iff _).mpr ⟨hn.map _ e.surjective,
-    (map_eq_bot_iff_of_injective _ e.injective).not.mpr hne, fun U hU hUS ↦ ?_⟩
-  have hU' : U.map e.symm.toMonoidHom ≤ S := by
-    rw [map_le_iff_le_comap]
-    intro u hu
-    rcases hUS hu with ⟨s, hs, rfl⟩
-    simpa using hs
-  rcases h _ (hU.map _ e.symm.surjective) hU' with h' | h'
-  · left
-    rwa [map_eq_bot_iff_of_injective _ e.symm.injective] at h'
-  · right
-    rw [← h', map_map]
-    simp
-
-variable {N : Subgroup G}
+variable {G K : Type*} [Group G] [Group K] {N : Subgroup G}
 
 lemma IsMinimalNormal.iSup_map_conjNormal [N.Normal] (hN : N.IsMinimalNormal) {S : Subgroup N}
     (hS : S ≠ ⊥) : ⨆ g : G, S.map (MulAut.conjNormal g).toMonoidHom = ⊤ := by
@@ -130,7 +111,7 @@ lemma IsMinimalNormal.iSup_map_conjNormal [N.Normal] (hN : N.IsMinimalNormal) {S
     ⟨fun x ⟨p, hp, hx⟩ g ↦ ⟨MulAut.conjNormal g p, hinv g p hp, by simp [← hx]⟩⟩
   have hle : S ≤ ⨆ g : G, S.map (MulAut.conjNormal g).toMonoidHom :=
     le_iSup_of_le 1 fun s hs ↦ ⟨s, hs, by simp⟩
-  rcases (isMinimalNormal_iff N).mp hN |>.2.2 _ hP (map_subtype_le _) with h | h
+  rcases hN.eq_bot_or_eq hP (map_subtype_le _) with h | h
   · rw [map_eq_bot_iff_of_injective _ N.subtype_injective] at h
     exact absurd (eq_bot_iff.mpr (h ▸ hle)) hS
   · refine map_injective N.subtype_injective ?_
@@ -138,10 +119,10 @@ lemma IsMinimalNormal.iSup_map_conjNormal [N.Normal] (hN : N.IsMinimalNormal) {S
 
 lemma isSimpleGroup_of_isMinimalNormal_of_sup_eq_top {U C : Subgroup K} (hU : U.IsMinimalNormal)
     (hC : C.Normal) (hUC : Disjoint U C) (hsup : U ⊔ C = ⊤) : IsSimpleGroup U := by
-  have : Nontrivial U := (nontrivial_iff_ne_bot U).mpr hU.prop.2
+  have : Nontrivial U := (nontrivial_iff_ne_bot U).mpr hU.ne_bot
   refine { eq_bot_or_eq_top_of_normal := fun A hA ↦ ?_ }
   have hcomm (x y : K) (hx : x ∈ U) (hy : y ∈ C) : y * x * y⁻¹ = x := by
-    rw [← (commute_of_normal_of_disjoint U C hU.prop.1 hC hUC x y hx hy).eq, mul_inv_cancel_right]
+    rw [← (commute_of_normal_of_disjoint U C hU.normal hC hUC x y hx hy).eq, mul_inv_cancel_right]
   have hUle : U ≤ normalizer (A.map U.subtype : Set K) := by
     have h : (normalizer (A : Set U)).map U.subtype ≤ normalizer (A.map U.subtype : Set K) :=
       le_normalizer_map U.subtype
@@ -156,7 +137,7 @@ lemma isSimpleGroup_of_isMinimalNormal_of_sup_eq_top {U C : Subgroup K} (hU : U.
         exact h ▸ ha⟩
   have hn : (A.map U.subtype).Normal :=
     normalizer_eq_top_iff.mp (eq_top_iff.mpr (hsup ▸ sup_le hUle hCle))
-  rcases (isMinimalNormal_iff U).mp hU |>.2.2 _ hn (map_subtype_le A) with h | h
+  rcases hU.eq_bot_or_eq hn (map_subtype_le A) with h | h
   · exact .inl ((map_eq_bot_iff_of_injective _ U.subtype_injective).mp h)
   · refine .inr (map_injective U.subtype_injective ?_)
     rw [h, ← MonoidHom.range_eq_map, range_subtype]
@@ -203,7 +184,7 @@ lemma IsChief.compositionFactorMultiplicity_eq (h₁ : s₁.IsChief) (h₂ : s�
   exact Fintype.sum_equiv e _ _ fun i ↦ dite_find_eq_of_mulEquiv (he i).some
 
 lemma IsChief.nontrivial_factor (hs : s.IsChief) (i : Fin s.length) : Nontrivial (s.factor i) := by
-  have h : ¬s i.succ ≤ s i.castSucc := fun h ↦ (hs i).prop.2 <| by
+  have h : ¬s i.succ ≤ s i.castSucc := fun h ↦ (hs i).ne_bot <| by
     rw [map_eq_bot_iff, QuotientGroup.ker_mk']
     exact h
   rcases IsConcreteLE.not_le_iff_exists.mp h with ⟨x, hx, hxN⟩
@@ -254,8 +235,8 @@ instance : BoundedOrder (NormalLattice G) :=
 
 lemma isMinimalNormal_map_of_covBy {N M : NormalLattice G} (h : N ⋖ M) :
     (M.1.map (QuotientGroup.mk' N.1)).IsMinimalNormal := by
-  refine (isMinimalNormal_iff _).mpr ⟨M.2.map _ (QuotientGroup.mk'_surjective _), fun h' ↦
-    h.lt.not_ge ?_, fun K hK hKM ↦ ?_⟩
+  refine isMinimalNormal_iff.mpr ⟨M.2.map _ (QuotientGroup.mk'_surjective _), fun h' ↦
+    h.lt.not_ge ?_, fun K hKM hK ↦ ?_⟩
   · rw [map_eq_bot_iff, QuotientGroup.ker_mk'] at h'
     exact h'
   · by_cases hK1 : K = ⊥
@@ -300,28 +281,26 @@ internal direct product of conjugates of a minimal normal subgroup `S` of `N`, w
 lemma IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi (hN : N.IsMinimalNormal) :
     ∃ (S : Subgroup N) (k : ℕ), IsSimpleGroup S ∧ Nonempty (N ≃* (Fin k → S)) := by
   classical
-  have : N.Normal := hN.prop.1
-  have : Nontrivial N := (nontrivial_iff_ne_bot N).mpr hN.prop.2
+  have : N.Normal := hN.normal
+  have : Nontrivial N := (nontrivial_iff_ne_bot N).mpr hN.ne_bot
   have : Finite (Subgroup N) := Finite.of_injective _ SetLike.coe_injective
-  rcases exists_minimal_le_of_wellFoundedLT (fun T : Subgroup N ↦ T.Normal ∧ T ≠ ⊥) ⊤
-    ⟨normal_top, top_ne_bot⟩ with ⟨S, -, hS⟩
+  rcases exists_isMinimalNormal_le (M := (⊤ : Subgroup N)) top_ne_bot with ⟨S, hS, -⟩
   rcases exists_minimal_le_of_wellFoundedLT (fun J : Set (Subgroup N) ↦
       J ⊆ Set.range (fun g : G ↦ S.map (MulAut.conjNormal g).toMonoidHom) ∧ sSup J = ⊤)
     (Set.range fun g : G ↦ S.map (MulAut.conjNormal g).toMonoidHom)
-    ⟨subset_rfl, by rw [sSup_range]; exact hN.iSup_map_conjNormal hS.prop.2⟩ with ⟨J, -, hJ⟩
+    ⟨subset_rfl, by rw [sSup_range]; exact hN.iSup_map_conjNormal hS.ne_bot⟩ with ⟨J, -, hJ⟩
   have hJmin (U : Subgroup N) (hU : U ∈ J) : U.IsMinimalNormal := by
     rcases hJ.prop.1 hU with ⟨g, rfl⟩
-    exact IsMinimalNormal.map_mulEquiv hS _
+    exact hS.map_mulEquiv (MulAut.conjNormal g)
   have hJsup (U : Subgroup N) (hU : U ∈ J) : U ⊔ sSup (J \ {U}) = ⊤ := by
     rw [← sSup_insert, Set.insert_sdiff_singleton, Set.insert_eq_of_mem hU, hJ.prop.2]
   have hCn (U : Subgroup N) : (sSup (J \ {U})).Normal :=
-    sSup_normal _ fun V hV ↦ (hJmin V hV.1).prop.1
+    sSup_normal _ fun V hV ↦ (hJmin V hV.1).normal
   have hind : sSupIndep J := by
     intro U hU
-    have : U.Normal := (hJmin U hU).prop.1
+    have : U.Normal := (hJmin U hU).normal
     have : (sSup (J \ {U})).Normal := hCn U
-    rcases (isMinimalNormal_iff U).mp (hJmin U hU) |>.2.2 _
-      (normal_inf_normal U (sSup (J \ {U}))) inf_le_left with h | h
+    rcases (hJmin U hU).eq_bot_or_eq (normal_inf_normal U (sSup (J \ {U}))) inf_le_left with h | h
     · exact disjoint_iff.mpr h
     · have htop : sSup (J \ {U}) = ⊤ := by
         rw [← hJsup U hU, sup_eq_right.mpr (inf_eq_left.mp h)]
@@ -341,7 +320,7 @@ lemma IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi (hN : N.IsMinimalNormal) 
   let _ : Fintype J := (Set.toFinite J).fintype
   have hcomm : Pairwise fun U V : J ↦
       ∀ x y : N, x ∈ (U : Subgroup N) → y ∈ (V : Subgroup N) → Commute x y :=
-    fun U V hUV ↦ commute_of_normal_of_disjoint _ _ (hJmin U U.2).prop.1 (hJmin V V.2).prop.1
+    fun U V hUV ↦ commute_of_normal_of_disjoint _ _ (hJmin U U.2).normal (hJmin V V.2).normal
       (hind.pairwiseDisjoint U.2 V.2 (Subtype.coe_injective.ne hUV))
   have hbij : Function.Bijective (noncommPiCoprod hcomm) := by
     refine ⟨injective_noncommPiCoprod_of_iSupIndep ((sSupIndep_iff J).mp hind), ?_⟩

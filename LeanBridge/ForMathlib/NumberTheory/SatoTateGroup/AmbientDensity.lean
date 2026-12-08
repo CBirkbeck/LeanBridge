@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.IrreducibleMomentMatrix
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.TensorModel
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import TauCeti.RepresentationTheory.Compact.Character.IsotypicProjection
+import TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic
 
 /-!
 # Every irreducible character of the ambient group occurs in a tensor power

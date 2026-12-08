@@ -1,6 +1,7 @@
 import Mathlib.GroupTheory.Perm.Centralizer
 import Mathlib.Tactic.Linarith
 import LeanBridge.ForMathlib.GroupTheory.Complete
+import TauCeti.GroupTheory.Perm.Centralizer.Basic
 
 /-!
 # The automorphisms of the symmetric groups
@@ -18,9 +19,9 @@ be the transposition of the other points of these two, which is
 `π x = φ (a x) z`, the map `π` is a permutation, and `φ` agrees with conjugation by `π` on the
 transpositions `(a x)`, hence on all transpositions, which generate `S_n`.
 
-The centre of `S_n` is trivial for `n ≥ 3`, so `S_n` is complete for `n ≠ 2, 6`. For `n = 6` the
-symmetric group has an outer automorphism, unique up to inner automorphisms
-(`Equiv.Perm.outerAutFinSix`).
+The centre of `S_n` is trivial for `n ≥ 3` (Tau Ceti's `Equiv.Perm.center_eq_bot`), so `S_n` is
+complete for `n ≠ 2, 6`. For `n = 6` the symmetric group has an outer automorphism, unique up to
+inner automorphisms (`Equiv.Perm.outerAutFinSix`).
 
 ## Main results
 
@@ -30,7 +31,6 @@ symmetric group has an outer automorphism, unique up to inner automorphisms
   `α`, that sends transpositions to transpositions is inner.
 * `Equiv.Perm.surjective_conj_of_card_ne_six` (LMFDB `group.complete`, `nf.sextic_twin`): for
   `n ≠ 6`, every automorphism of `S_n` is inner.
-* `Equiv.Perm.center_eq_bot`: for `n ≥ 3`, the centre of `S_n` is trivial.
 * `Equiv.Perm.isComplete` (LMFDB `group.complete`): for `n ≠ 2, 6`, the symmetric group `S_n` is
   complete.
 
@@ -240,24 +240,6 @@ lemma surjective_conj_of_card_ne_six (hα : Nat.card α ≠ 6) :
     Function.Surjective (MulAut.conj : Perm α →* MulAut (Perm α)) :=
   fun _ ↦ mem_range_conj_of_forall_isSwap fun _ ↦ isSwap_mulAut_apply hα
 
-/-- **For `n ≥ 3`, the centre of `S_n` is trivial**: a permutation `g` moving a point `a`
-does not commute with the transposition `(a c)` for a point `c` other than `a` and `g a`. -/
-lemma center_eq_bot (hα : 3 ≤ Nat.card α) : center (Perm α) = ⊥ := by
-  refine eq_bot_iff.mpr fun g hg ↦ mem_bot.mpr ?_
-  by_contra hg1
-  rcases not_forall.mp (mt Equiv.ext hg1) with ⟨a, ha⟩
-  rw [one_apply] at ha
-  have hcard : ({a, g a} : Finset α).card < (Finset.univ : Finset α).card := by
-    rw [Finset.card_univ, ← Nat.card_eq_fintype_card]
-    exact Finset.card_le_two.trans_lt hα
-  rcases Finset.exists_mem_notMem_of_card_lt_card hcard with ⟨c, -, hc⟩
-  rw [Finset.mem_insert, Finset.mem_singleton, not_or] at hc
-  have h1 : swap (g a) (g c) = swap a c := by
-    rw [swap_apply_apply, (mem_center_iff.mp hg (swap a c)).symm, mul_inv_cancel_right]
-  have h2 : swap (g a) (g c) (g a) = swap a c (g a) := DFunLike.congr_fun h1 (g a)
-  rw [swap_apply_left, swap_apply_of_ne_of_ne ha (Ne.symm hc.2)] at h2
-  exact hc.1 (g.injective h2)
-
 /-- **The symmetric group `S_n` is complete for `n ≠ 2, 6`** (LMFDB `group.complete`): its centre
 is trivial (`Equiv.Perm.center_eq_bot`, and `S_0`, `S_1` are trivial) and all its automorphisms
 are inner (`Equiv.Perm.surjective_conj_of_card_ne_six`). -/
@@ -266,6 +248,8 @@ lemma isComplete (h2 : Nat.card α ≠ 2) (h6 : Nat.card α ≠ 6) : Group.IsCom
   rcases le_or_gt (Nat.card α) 1 with h1 | h3
   · have : Subsingleton α := Finite.card_le_one_iff_subsingleton.mp h1
     exact eq_bot_of_subsingleton _
-  · exact center_eq_bot (by omega)
+  · refine center_eq_bot ?_
+    rw [← Nat.cast_card]
+    exact_mod_cast (by omega : 3 ≤ Nat.card α)
 
 end Equiv.Perm

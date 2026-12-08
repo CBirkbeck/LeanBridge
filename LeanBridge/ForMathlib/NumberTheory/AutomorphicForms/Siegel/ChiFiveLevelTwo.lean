@@ -46,7 +46,7 @@ behaviour of the theta constants at the boundary.
 
 open Complex Matrix Real SymplecticGroup
 
-open SpecialLinearGroup (lowerUnipotent)
+open Matrix.SpecialLinearGroup (lowerUnipotent)
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 
