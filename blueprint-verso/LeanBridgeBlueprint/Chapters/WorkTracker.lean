@@ -33,7 +33,7 @@ Every LMFDB knowl, the site ones included, by its status: formalised (in Mathlib
 * Partially in LeanBridge: 380
 * Stated in roadmap: 32
 * To be formalised: 31
-* LMFDB issues: 637
+* LMFDB issues: 638
 * GitHub issues: 45
 
 {include 1 LeanBridgeBlueprint.Chapters.WorkTrackerNothingToFormalise}
