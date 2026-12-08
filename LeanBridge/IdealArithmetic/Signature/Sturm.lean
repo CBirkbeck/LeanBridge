@@ -18,8 +18,8 @@ open Polynomial
 
 # Sturm's Theorem
 
-In this file, we develop some theory about real closed fields and prove a version of Sturm's theorem to
-count the roots of a polynomial in an interval.
+In this file, we develop some theory about real closed fields and prove a version of Sturm's theorem
+to count the roots of a polynomial in an interval.
 
 ## Remark
 Note that an alternative definition `IsRealClosed` now exists in Mathlib by
@@ -40,24 +40,24 @@ for an  eventual PR to Mathlib.
 - `sturm_theorem` : given a sturm sequence starting with `f` and `derivative f`,
   the number of roots of the polynomial in an interval `[a,b]` is given by the difference of
   sign changes in the sequence evaluated at `a` and `b`.
-  * We assume that none of the polynomials in the sequence vanish at `a` nor `b`. This is to avoid the
-    technical difficulties of working with the sign changes of lists with zeros.
+  * We assume that none of the polynomials in the sequence vanish at `a` nor `b`. This is to avoid
+    the technical difficulties of working with the sign changes of lists with zeros.
 - `sturm_theorem_total` : Sturm's theorem for the interval `(-∞, ∞)`.
-- `sturm_theorem_map`: if the polynomial is defined over a subring of a real closed field, then this result allows
-  us to perform all of the computations in this subring. This is useful for polynomials over `ℤ` as
-  we do not want to compute in `ℝ` where we do not have decidable equality.
+- `sturm_theorem_map`: if the polynomial is defined over a subring of a real closed field, then this
+  result allows us to perform all of the computations in this subring. This is useful for
+  polynomials over `ℤ` as we do not want to compute in `ℝ` where we do not have decidable equality.
 
 ## Examples:
 - `real_roots1`: the polynomial `X ^ 5 - 3 * X ^ 3 + 9 * X - 8` has `1` real root in `(-∞, ∞)`.
-- `real_roots2`: the polynomial `X ^ 8 - X ^ 7 - 3 * X ^ 6 + 3 * X ^ 5 + 3 * X ^ 4 - 6 * X ^ 3 - 2 * X ^ 2 + 3 * X + 1`
-    has `4` real root in `(-∞, ∞)`.
+- `real_roots2`: the polynomial
+  `X ^ 8 - X ^ 7 - 3 * X ^ 6 + 3 * X ^ 5 + 3 * X ^ 4 - 6 * X ^ 3 - 2 * X ^ 2 + 3 * X + 1` has `4`
+  real root in `(-∞, ∞)`.
 
 ## Notes
-- The remark in `sturm_theorem` does not represent a big impediment in applications.
-  If one wants to prove that the number of roots of `P` in the interval `[a,b]`
-  (where `a` and `b` are not roots of `P`) is equal to `n`, and `a` happens to be a root of one of the
-  polynomials in the sequence, then one can choose an appropiate
-  `ε > 0` and count roots in `[a - ε, b + ε ]`and `[a + ε, b - ε ]`.
+- The remark in `sturm_theorem` does not represent a big impediment in applications. If one wants to
+  prove that the number of roots of `P` in the interval `[a,b]` (where `a` and `b` are not roots of
+  `P`) is equal to `n`, and `a` happens to be a root of one of the polynomials in the sequence, then
+  one can choose an appropiate `ε > 0` and count roots in `[a - ε, b + ε ]`and `[a + ε, b - ε ]`.
 - For the proof of Sturm's theorem, we follows a similar path to `John Harrison` proof in HOL.
 - For proving `Rolle's theorem` and the `Mean value theorem` we follow a similar strategy as
   `Assia Mahboubi` and `Cyril Cohen's`, Formal proofs in real algebraic geometry.
@@ -96,7 +96,8 @@ lemma polynomial_has_root_of_pos_le_zero (hc : IsRealClosedField F) {a b : F} (h
   exact ⟨s, hs1, hs2 ⟩
 
 lemma intermediate_value_theorem_swap (hc : IsRealClosedField F) {a b t : F} (hab : a ≤ b)
-    {P : F[X]} (hmem : t ∈ Set.Ioo (P.eval b) (P.eval a)) : ∃ s, s ∈ Set.Ioo a b ∧ P.eval s = t := by
+    {P : F[X]} (hmem : t ∈ Set.Ioo (P.eval b) (P.eval a)) :
+    ∃ s, s ∈ Set.Ioo a b ∧ P.eval s = t := by
   obtain ⟨s, hs1, hs2⟩ := @hc a b (-t) (- P) hab (by simp [hmem.1, hmem.2])
   simp at hs2
   exact ⟨s, hs1, hs2⟩
@@ -163,7 +164,7 @@ lemma nonpos_of_ne_zero_of_exists_neg (hc : IsRealClosedField F) {a b m : F} {P 
 lemma pos_of_ne_zero_of_exists_pos (hc : IsRealClosedField F) {a b m : F} {P : F[X]}
     (hP : ∀ x ∈ Ioo a b , P.eval x ≠ 0) (hm : m ∈ Ioo a b) (hpos : P.eval m > 0) :
     ∀ x ∈ Ioo a b , P.eval x > 0 := by
-  have := neg_of_ne_zero_of_exists_neg hc (P := - P)
+  have : ∀ x ∈ Ioo a b, (-P).eval x < 0 := neg_of_ne_zero_of_exists_neg hc (P := - P)
     (by simp only [eval_neg, ne_eq, neg_eq_zero] ; exact hP ) hm (by simp[hpos])
   simp at this ⊢
   exact this
@@ -171,7 +172,7 @@ lemma pos_of_ne_zero_of_exists_pos (hc : IsRealClosedField F) {a b m : F} {P : F
 lemma nonneg_of_ne_zero_of_exists_pos (hc : IsRealClosedField F) {a b m : F} {P : F[X]}
     (hP : ∀ x ∈ Ioo a b , P.eval x ≠ 0) (hm : m ∈ Ioo a b) (hpos : P.eval m > 0) :
     ∀ x ∈ Icc a b , P.eval x ≥ 0 := by
-  have := nonpos_of_ne_zero_of_exists_neg hc (P := - P)
+  have : ∀ x ∈ Icc a b, (-P).eval x ≤ 0 := nonpos_of_ne_zero_of_exists_neg hc (P := - P)
     (by simp only [eval_neg, ne_eq, neg_eq_zero] ; exact hP ) hm (by simp[hpos])
   simp at this ⊢
   exact this
@@ -263,8 +264,9 @@ lemma rolle_theorem_weak (hc : IsRealClosedField F) {a b : F} (hab : a < b) {P :
   have hzQ : ∃ c ∈ Ioo a b , Q1.eval c = 0 := by
     apply polynomial_has_root_of_mul_neg hc (le_of_lt hab)
     simp [hQ1a, hQ1b]
-    have : ↑(rootMultiplicity a P) * (b - a) * eval a Q * (↑(rootMultiplicity b Q') * (b - a) * eval b Q) =
-      ↑(rootMultiplicity a P) * (↑(rootMultiplicity b Q') * (b - a) * (b - a) * ((eval a Q) * (eval b Q))) := by ring
+    have : ↑(rootMultiplicity a P) * (b - a) * eval a Q *
+        (↑(rootMultiplicity b Q') * (b - a) * eval b Q) = ↑(rootMultiplicity a P) *
+        (↑(rootMultiplicity b Q') * (b - a) * (b - a) * ((eval a Q) * (eval b Q))) := by ring
     rw [this]
     refine mul_pos ?_ (mul_pos ((mul_pos ((mul_pos ?_ ?_)) ?_)) ?_)
     · rw [Nat.cast_pos]
@@ -327,7 +329,9 @@ lemma rolle_theorem_induction (hc : IsRealClosedField F) (n : ℕ)
 theorem rolle_theorem (hc : IsRealClosedField F) {a b : F} {P : F[X]} (hab : a < b)
     (hPab : P.eval a = P.eval b) : ∃ c ∈ Ioo a b, (derivative P).eval c = 0 := by
   wlog h : P.eval a = 0
-  · have := this hc (P := P - C (P.eval a) ) hab
+  · have : (P - C (P.eval a)).eval a = (P - C (P.eval a)).eval b → (P - C (P.eval a)).eval a = 0 →
+        ∃ c ∈ Ioo a b, (derivative (P - C (P.eval a))).eval c = 0 :=
+      this hc (P := P - C (P.eval a) ) hab
     simp at this
     simp [this, hPab]
   · rw [h] at hPab
@@ -374,7 +378,8 @@ lemma change_sign_of_unique_root_of_squarefree (hc : IsRealClosedField F) {a b c
           refine hd t ?_ htmem2
           exact mem_Icc_of_Ioo htmem
         · rw [← hr] at hpos1
-          obtain ⟨s, hsmem, hs⟩  := intermediate_value_theorem_swap hc (le_of_lt hmem.1) ⟨hpos1.2, hpos'⟩
+          obtain ⟨s, hsmem, hs⟩  := intermediate_value_theorem_swap hc (le_of_lt hmem.1)
+            ⟨hpos1.2, hpos'⟩
           obtain ⟨t, htmem, htmem2⟩ := rolle_theorem hc (lt_trans hsmem.2 hmem.2 ) hs
           refine hd t ?_ htmem2
           exact ⟨le_of_lt (lt_trans hsmem.1 htmem.1), le_of_lt (htmem.2)⟩
@@ -390,7 +395,8 @@ lemma change_sign_of_unique_root_of_squarefree (hc : IsRealClosedField F) {a b c
           refine hd t ?_ htmem2
           exact mem_Icc_of_Ioo htmem
         · rw [← hr] at hpos2
-          obtain ⟨s, hsmem, hs⟩  := intermediate_value_theorem_swap hc (le_of_lt hmem.2) ⟨hpos', hpos2.1⟩
+          obtain ⟨s, hsmem, hs⟩  := intermediate_value_theorem_swap hc (le_of_lt hmem.2)
+            ⟨hpos', hpos2.1⟩
           obtain ⟨t, htmem, htmem2⟩ := rolle_theorem hc (lt_trans hmem.1 hsmem.1 ) hs.symm
           refine hd t ?_ htmem2
           exact ⟨le_of_lt htmem.1, le_of_lt (lt_trans htmem.2 hsmem.2) ⟩
@@ -403,7 +409,8 @@ lemma sign_derivative_of_opposite_sign_neg (hc : IsRealClosedField F) {a b : F}
   refine lt_of_le_of_ne ?_ ?_
   · have : P.eval b < P.eval a := by nlinarith
     obtain ⟨c, hcmem, hcp⟩ := mean_value_theorem hc hab (P := P)
-    refine nonpos_of_ne_zero_of_exists_neg hc (fun y hy => hd y (mem_Icc_of_Ioo hy) ) (hcmem) ?_ x hxmem
+    refine nonpos_of_ne_zero_of_exists_neg hc (fun y hy => hd y (mem_Icc_of_Ioo hy) ) (hcmem) ?_ x
+      hxmem
     nlinarith
   · exact hd x hxmem
 
@@ -415,7 +422,8 @@ lemma sign_derivative_of_opposite_pos (hc : IsRealClosedField F) {a b : F}
   refine lt_of_le_of_ne ?_ ?_
   · have : P.eval a < P.eval b  := by nlinarith
     obtain ⟨c, hcmem, hcp⟩ := mean_value_theorem hc hab (P := P)
-    refine nonneg_of_ne_zero_of_exists_pos hc (fun y hy => hd y (mem_Icc_of_Ioo hy) ) (hcmem) ?_ x hxmem
+    refine nonneg_of_ne_zero_of_exists_pos hc (fun y hy => hd y (mem_Icc_of_Ioo hy) ) (hcmem) ?_ x
+      hxmem
     nlinarith
   · symm
     exact hd x hxmem
@@ -429,7 +437,8 @@ lemma derivative_mul_neg_of_sign_neg_left (hc : IsRealClosedField F) {a b c : F}
     intro heval
     rw [hur a (by simp[le_of_lt hab]) heval] at hmem
     simp at hmem
-  have aux := change_sign_of_unique_root_of_squarefree hc hab hmem hr hur hd
+  have aux : P.eval a * P.eval b < 0 :=
+    change_sign_of_unique_root_of_squarefree hc hab hmem hr hur hd
   rcases lt_trichotomy (P.eval a) 0 with hn | hz | hpos
   · nlinarith [sign_derivative_of_opposite_pos hc hab aux hn hd a (by simp[le_of_lt hab])]
   · exfalso ; rw [hz] at aux
@@ -445,7 +454,8 @@ lemma derivative_mul_neg_of_sign_neg_right (hc : IsRealClosedField F) {a b c : F
     intro heval
     rw [hur a (by simp[le_of_lt hab]) heval] at hmem
     simp at hmem
-  have aux := change_sign_of_unique_root_of_squarefree hc hab hmem hr hur hd
+  have aux : P.eval a * P.eval b < 0 :=
+    change_sign_of_unique_root_of_squarefree hc hab hmem hr hur hd
   rcases lt_trichotomy (P.eval a) 0 with hn | hz | hpos
   · nlinarith [sign_derivative_of_opposite_pos hc hab aux hn hd b (by simp[le_of_lt hab])]
   · exfalso ; rw [hz] at aux
@@ -464,15 +474,18 @@ variable {R : Type*}  [Zero R] [Preorder R] [DecidableLT R] [DecidableEq R]
 def signChanges' (L : List R) : ℕ :=
   match L  with
   | [] => 0
-  | (a :: as) => if SignType.sign a * SignType.sign (as.headD 0) < 0 then 1 + signChanges' as else signChanges' as
+  | (a :: as) => if SignType.sign a * SignType.sign (as.headD 0) < 0 then 1 + signChanges' as
+    else signChanges' as
 
 def signChanges (L : List R) : ℕ  :=
   signChanges' (List.filter (fun x => if x ≠ 0 then true else false) L)
 
-lemma signChanges_def (L : List R) : signChanges L = signChanges' (List.filter (fun x => if x ≠ 0 then true else false) L) := by
+lemma signChanges_def (L : List R) :
+    signChanges L = signChanges' (List.filter (fun x => if x ≠ 0 then true else false) L) := by
   rfl
 
-lemma signChanges_eq_signChanges' (L : List R) (hz : ∀ x ∈ L, x ≠ 0) : signChanges L = signChanges' L := by
+lemma signChanges_eq_signChanges' (L : List R) (hz : ∀ x ∈ L, x ≠ 0) :
+    signChanges L = signChanges' L := by
   rw [signChanges_def]
   congr ; simp ; exact hz
 
@@ -516,9 +529,9 @@ end
 section
 
 variable {R : Type*} [CommRing R]
-/-- A list of polynomials is a sturm sequence starting with `p` and `q`
-  if it has length at least two, it ends in a non-zero constant polynomial, it has strictly decreasing degree
-  and `Pᵢ₊₁ ∣ (e₁ * Pᵢ + fᵢ * Pᵢ₊₂)` with `eᵢ` and `f₁` strictly positive numbers. -/
+/-- A list of polynomials is a sturm sequence starting with `p` and `q` if it has length at least
+  two, it ends in a non-zero constant polynomial, it has strictly decreasing degree and
+  `Pᵢ₊₁ ∣ (e₁ * Pᵢ + fᵢ * Pᵢ₊₂)` with `eᵢ` and `f₁` strictly positive numbers. -/
 structure IsSturmSequence [LinearOrder R] (P : List R[X]) (p q : R[X])  where
   hlen : 2 ≤ P.length
   h0 : P[0] = p
@@ -530,7 +543,7 @@ structure IsSturmSequence [LinearOrder R] (P : List R[X]) (p q : R[X])  where
 
 lemma sturm_sequence_ne_nil [LinearOrder R] {P : List R[X]} {p q : R[X]}
   (hs : IsSturmSequence P p q) : P ≠ [] := by
-  have := hs.hlen
+  have : 2 ≤ P.length := hs.hlen
   intro h
   simp only [h, List.length_nil, nonpos_iff_eq_zero, OfNat.ofNat_ne_zero] at this
 
@@ -553,13 +566,13 @@ lemma zero_not_member_of_mono {P : List R[X]}
   obtain ⟨i, hile, hi⟩ := h
   by_cases hieq : i = P.length - 1
   · simp_rw [hieq] at hi
-    have hsl :=hlen
+    have hsl : 2 ≤ P.length :=hlen
     obtain ⟨c, hcz, hzl⟩ := hc
     rw [← List.getLast_eq_getElem (fun  h => by simp [h] at hsl)] at hi
     rw [getLastD_eq_getLast_of_ne_nil (by grind), hi, Eq.comm,
       Polynomial.C_eq_zero] at hzl
     exact hcz hzl
-  · have := hmono i (by omega)
+  · have : P[i + 1].natDegree < P[i].natDegree := hmono i (by omega)
     rw [hi] at this
     simp at this
 
@@ -573,13 +586,13 @@ lemma zero_not_member {P : List R[X]} {p q : R[X]}
   obtain ⟨i, hile, hi⟩ := h
   by_cases hieq : i = P.length - 1
   · simp_rw [hieq] at hi
-    have hsl := hs.hlen
+    have hsl : 2 ≤ P.length := hs.hlen
     obtain ⟨c, hcz, hzl⟩ := hs.hc
     rw [← List.getLast_eq_getElem (fun  h => by simp [h] at hsl)] at hi
     rw [getLastD_eq_getLast_of_ne_nil (sturm_sequence_ne_nil hs), hi, Eq.comm,
       Polynomial.C_eq_zero] at hzl
     exact hcz hzl
-  · have := hs.hmono i (by omega)
+  · have : P[i + 1].natDegree < P[i].natDegree := hs.hmono i (by omega)
     rw [hi] at this
     simp at this
 
@@ -592,7 +605,7 @@ lemma zero_not_member' {P : List R[X]} {p q : R[X]}
 lemma p_ne_zero {P : List R[X]} {p q : R[X]}
     (hs : IsSturmSequence P p q) : p ≠ 0 := by
   rw [← hs.h0]
-  have hPl := hs.hlen
+  have hPl : 2 ≤ P.length := hs.hlen
   have : P[0] ∈ P := by simp
   intro h
   rw [h] at this
@@ -601,7 +614,7 @@ lemma p_ne_zero {P : List R[X]} {p q : R[X]}
 lemma q_ne_zero {P : List R[X]} {p q : R[X]}
     (hs : IsSturmSequence P p q) : q ≠ 0 := by
   rw [← hs.h1]
-  have hPl := hs.hlen
+  have hPl : 2 ≤ P.length := hs.hlen
   have : P[1] ∈ P := by simp
   intro h
   rw [h] at this
@@ -624,7 +637,8 @@ lemma q_ne_zero {P : List R[X]} {p q : R[X]}
   hmono := by
     intro i hi
     simp at hi
-    simp only [List.getElem_map, Polynomial.natDegree_map_eq_of_injective (StrictMono.injective hmono)]
+    simp only [List.getElem_map,
+      Polynomial.natDegree_map_eq_of_injective (StrictMono.injective hmono)]
     exact h.hmono i hi
   hrem := by
     intro i hi
@@ -655,17 +669,18 @@ lemma no_consecutive_zero1 [IsStrictOrderedRing R] (P : List R[X]) (p q : R[X])
       | 0 => exact heval2
       | 1 => exact heval1
       | j + 1 + 1 =>
-      have := hjin j (by omega) (by omega)
-      have :=  hjin (j + 1) (by omega) (by omega)
+      have : P[i + j].eval a = 0 := hjin j (by omega) (by omega)
+      have : P[i + (j + 1)].eval a = 0 :=  hjin (j + 1) (by omega) (by omega)
       obtain ⟨e, f, Q, hepos, hfpos, hef⟩ := hs.hrem (i + j) (by omega)
       apply_fun (fun (x : R[X]) => x.eval a) at hef
       simp at hef
-      simp_rw [ hjin j (by omega) (by omega), add_assoc, hjin (j + 1) (by omega) (by omega)  ] at hef
+      simp_rw [ hjin j (by omega) (by omega), add_assoc,
+        hjin (j + 1) (by omega) (by omega)  ] at hef
       simp[Ne.symm (ne_of_lt hfpos)] at hef
       exact hef
   obtain ⟨c, hcz, hzl⟩ := hs.hc
   rw [getLastD_eq_getLast_of_ne_nil (sturm_sequence_ne_nil hs), List.getLast_eq_getElem] at hzl
-  have aux := hin (P.length- 1 - i) (by omega)
+  have aux : P[i + (P.length - 1 - i)].eval a = 0 := hin (P.length- 1 - i) (by omega)
   have : i + (P.length - 1 - i) = P.length - 1 := by omega
   simp_rw [this, hzl] at aux
   simp only [eval_C] at aux
@@ -684,7 +699,8 @@ lemma sturm_sequence_cons (P : List R[X]) (p q : R[X]) (a : R[X]) (hPl : 2 ≤ P
     exact ⟨c, neq, hcl⟩
   hmono := by
     intro i h
-    have := hs.hmono (i + 1) (by simp ; omega)
+    have : ((a :: P)[i + 1 + 1]'_).natDegree < ((a :: P)[i + 1]'_).natDegree :=
+      hs.hmono (i + 1) (by simp ; omega)
     simp at this
     exact this
   hrem := by
@@ -704,7 +720,7 @@ lemma signChanges_nil [Zero R] [Preorder R] [DecidableLT R]  [DecidableEq R]
   : signChanges (R := R) [] = 0 := rfl
 
 @[simp]
-lemma signChanges_single' [Zero R] [Preorder R] [DecidableLT R]  (a : R) : signChanges' [a] = 0 := by
+lemma signChanges_single' [Zero R] [Preorder R] [DecidableLT R] (a : R) : signChanges' [a] = 0 := by
   simp[signChanges']
 
 @[simp]
@@ -770,9 +786,9 @@ lemma signChanges_modify_zero [Zero R] [Preorder R] [DecidableLT R] [DecidableEq
     simp_rw [signChanges, aux]
     simp[ha]
 
-lemma signChanges_cons [Zero R] [Preorder R] [DecidableLT R] [DecidableEq R]
-  {a : R} {as : List R} (ha : a ≠ 0) (hh : as.headD 0 ≠ 0) :
-  signChanges (a :: as) = if sign a * sign (as.headD 0) < 0 then 1 + signChanges as else signChanges as := by
+lemma signChanges_cons [Zero R] [Preorder R] [DecidableLT R] [DecidableEq R] {a : R} {as : List R}
+    (ha : a ≠ 0) (hh : as.headD 0 ≠ 0) : signChanges (a :: as) =
+    if sign a * sign (as.headD 0) < 0 then 1 + signChanges as else signChanges as := by
   have aux : (List.filter (fun x => if x ≠ 0 then true else false)) (a :: as) =
       a :: (List.filter (fun x => if x ≠ 0 then true else false) as) := by
     simp[ha]
@@ -802,14 +818,14 @@ lemma signChanges_map' {S : Type*} [Zero R] [Preorder R] [DecidableLT R] [Decida
     | (b :: bs) =>
     simp
     by_cases ha : sign a * sign b = -1
-    · have hac := ha
+    · have hac : sign a * sign b = -1 := ha
       have ha : sign (f a) * sign (f b) = -1 := by
          rw [aux a, aux b]
          exact ha
       unfold signChanges'
       simp [ha, hac]
       simp[hi]
-    · have hac := ha
+    · have hac : ¬sign a * sign b = -1 := ha
       have ha : ¬ sign (f a) * sign (f b) = -1 := by
         rw [aux a, aux b]
         exact ha
@@ -827,15 +843,15 @@ lemma signChanges_map {S : Type*} [Zero R] [LinearOrder R] [DecidableLT R] [Deci
     constructor
     · intro hx
       rcases lt_trichotomy x 0 with h1 | h2 | h3
-      · have := (hmono2 x).1 h1 ; simp [hx] at this
+      · have : f x < 0 := (hmono2 x).1 h1 ; simp [hx] at this
       · exact h2
-      · have := (hmono1 x).1 h3 ; simp [hx] at this
+      · have : 0 < f x := (hmono1 x).1 h3 ; simp [hx] at this
     · rintro rfl
       rcases lt_trichotomy (f 0) 0 with h1 | h2 | h3
-      · have := (hmono2 0).2 h1
+      · have : (0 : R) < 0 := (hmono2 0).2 h1
         simp at this
       · exact h2
-      · have := (hmono1 0).2 h3
+      · have : (0 : R) < 0 := (hmono1 0).2 h3
         simp at this
   unfold signChanges
   rw [List.filter_map]
@@ -1012,7 +1028,7 @@ lemma aux_induction_three_base (a1 a2 a3 b1 b2 b3 : R)
     (hi : sign a2 ≠ sign b2 → a1 * a3 < 0 ∧ sign a1 = sign b1 ∧ sign a3 = sign b3) :
   signChanges [a1, a2, a3] = signChanges [b1, b2, b3] := by
   by_cases heq : sign a2 ≠ sign b2
-  · have := (hi heq)
+  · have : a1 * a3 < 0 ∧ sign a1 = sign b1 ∧ sign a3 = sign b3 := (hi heq)
     have aux : b1 * b3 < 0 := by
       rw [← sign_eq_neg_one_iff, sign_mul, ← this.2.1, ← this.2.2, ← sign_mul ]
       simp[this.1]
@@ -1027,8 +1043,8 @@ lemma aux_induction_three_base (a1 a2 a3 b1 b2 b3 : R)
       · exact hlast
     · rfl
 
-lemma List.three_le_length_iff {α : Type*} {l : List α} :  3 ≤ l.length ↔ ∃ (a b c : α), ∃ (as : List α) ,
-  l = (a :: b :: c :: as) := by
+lemma List.three_le_length_iff {α : Type*} {l : List α} :
+    3 ≤ l.length ↔ ∃ (a b c : α), ∃ (as : List α) , l = (a :: b :: c :: as) := by
   constructor
   · intro hlen
     match l with
@@ -1041,13 +1057,12 @@ lemma List.three_le_length_iff {α : Type*} {l : List α} :  3 ≤ l.length ↔ 
     simp [has]
 
 -- If I just case match, the proof is too slow.
-lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
-  (hzL1 : ∀ x ∈ L₁, x ≠ 0) (hzL2 : ∀ x ∈ L₂, x ≠ 0)
-  (hlenn : L₁.length = n)
-  (hlen : L₁.length = L₂.length) (hlast : sign (L₁.getLastD 0) = sign (L₂.getLastD 0))
-  (hi : ∀ i , ∀ hi : i + 1 < L₁.length , sign (L₁[i]) ≠ sign (L₂[i]) →
-    (1 ≤ i ∧ L₁[i - 1] * L₁[i + 1] < 0 ∧ sign (L₁[i - 1]) = sign (L₂[i - 1]) ∧ sign (L₁[i + 1]) = sign (L₂[i + 1]))) :
-    signChanges L₁ = signChanges L₂ := by
+lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R) (hzL1 : ∀ x ∈ L₁, x ≠ 0)
+    (hzL2 : ∀ x ∈ L₂, x ≠ 0) (hlenn : L₁.length = n) (hlen : L₁.length = L₂.length)
+    (hlast : sign (L₁.getLastD 0) = sign (L₂.getLastD 0))
+    (hi : ∀ i , ∀ hi : i + 1 < L₁.length , sign (L₁[i]) ≠ sign (L₂[i]) → (1 ≤ i ∧
+      L₁[i - 1] * L₁[i + 1] < 0 ∧ sign (L₁[i - 1]) = sign (L₂[i - 1]) ∧
+      sign (L₁[i + 1]) = sign (L₂[i + 1]))) : signChanges L₁ = signChanges L₂ := by
   rw [signChanges_eq_signChanges' _ hzL2 , signChanges_eq_signChanges' _ hzL1]
   revert L₁ L₂
   induction n using Nat.strong_induction_on with
@@ -1072,7 +1087,8 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
           linarith [(hi 0 (by linarith) hcc).1]
       by_cases ht : 3 ≤ n
       · obtain ⟨a1, a2,a3, as, has ⟩:= List.three_le_length_iff.1 (le_of_le_of_eq ht hlenn.symm)
-        obtain ⟨b1, b2,b3, bs, hbs ⟩:= List.three_le_length_iff.1 (le_of_le_of_eq ht (Eq.trans hlenn.symm hlen))
+        obtain ⟨b1, b2,b3, bs, hbs ⟩:= List.three_le_length_iff.1
+          (le_of_le_of_eq ht (Eq.trans hlenn.symm hlen))
         simp_rw [has] at hlenn hlen hlast hi hszero hzL1 ⊢
         simp_rw [hbs] at hlenn hlen hlast hi hszero hzL2 ⊢
         by_cases han : as = []
@@ -1083,7 +1099,10 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
           apply aux_induction_three_base
           · simp at hszero ; exact hszero
           · exact hlast
-          · have := hi 1 (by simp)
+          · have : sign ([a1, a2, a3][1]) ≠ sign ([b1, b2, b3][1]) → 1 ≤ 1 ∧
+                [a1, a2, a3][1 - 1] * [a1, a2, a3][1 + 1] < 0 ∧
+                sign ([a1, a2, a3][1 - 1]) = sign ([b1, b2, b3][1 - 1]) ∧
+                sign ([a1, a2, a3][1 + 1]) = sign ([b1, b2, b3][1 + 1]) := hi 1 (by simp)
             simp at this ; exact this
           · simp[hzL2]
           · simp[hzL1]
@@ -1096,7 +1115,10 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
               · exact hszero
               · exact hseq
               · intro hneq
-                have := hi 1 (by simp) hneq
+                have : 1 ≤ 1 ∧ (a1 :: a2 :: a3 :: as)[1 - 1] * (a1 :: a2 :: a3 :: as)[1 + 1] < 0 ∧
+                    sign ((a1 :: a2 :: a3 :: as)[1 - 1]) = sign ((b1 :: b2 :: b3 :: bs)[1 - 1]) ∧
+                    sign ((a1 :: a2 :: a3 :: as)[1 + 1]) = sign ((b1 :: b2 :: b3 :: bs)[1 + 1]) :=
+                  hi 1 (by simp) hneq
                 simp at this
                 exact this
               simp [hzL2] ; simp [hzL1]
@@ -1117,7 +1139,10 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
             · simp at hzL2 ; simp [hzL2] ; exact hzL2.2.2.2
             · simp at hlenn ; simp only [List.length_cons] ; omega
           · have has2 : sign (a2) = sign (b2) := by
-              have := hi 2 (by simp ; exact List.length_pos_iff.mpr han) hseq
+              have : 1 ≤ 2 ∧ (a1 :: a2 :: a3 :: as)[2 - 1] * (a1 :: a2 :: a3 :: as)[2 + 1]'_ < 0 ∧
+                  sign ((a1 :: a2 :: a3 :: as)[2 - 1]) = sign ((b1 :: b2 :: b3 :: bs)[2 - 1]) ∧
+                  sign ((a1 :: a2 :: a3 :: as)[2 + 1]'_) = sign ((b1 :: b2 :: b3 :: bs)[2 + 1]'_) :=
+                hi 2 (by simp ; exact List.length_pos_iff.mpr han) hseq
               simp at this
               rw[this.2.1]
             rw [signChanges_cons_eq_add', signChanges_cons_eq_add' b1]
@@ -1160,12 +1185,12 @@ lemma aux_induction_list_opposite_sign {n : ℕ}(L₁ L₂ : List R)
             exact hszero
             exact hlast
 
-lemma signChanges_eq_of_lists_opposite_sign (L₁ L₂ : List R)
-  (hzL1 : ∀ x ∈ L₁, x ≠ 0) (hzL2 : ∀ x ∈ L₂, x ≠ 0)
-  (hlen : L₁.length = L₂.length) (hlast : sign (L₁.getLastD 0) = sign (L₂.getLastD 0))
-  (hi : ∀ i , ∀ hi : i + 1 < L₁.length , sign (L₁[i]) ≠ sign (L₂[i]) →
-    (1 ≤ i ∧ L₁[i - 1] * L₁[i + 1] < 0 ∧ sign (L₁[i - 1]) = sign (L₂[i - 1]) ∧ sign (L₁[i + 1]) = sign (L₂[i + 1]))) :
-    signChanges L₁ = signChanges L₂ := by
+lemma signChanges_eq_of_lists_opposite_sign (L₁ L₂ : List R) (hzL1 : ∀ x ∈ L₁, x ≠ 0)
+    (hzL2 : ∀ x ∈ L₂, x ≠ 0) (hlen : L₁.length = L₂.length)
+    (hlast : sign (L₁.getLastD 0) = sign (L₂.getLastD 0))
+    (hi : ∀ i , ∀ hi : i + 1 < L₁.length , sign (L₁[i]) ≠ sign (L₂[i]) → (1 ≤ i ∧
+      L₁[i - 1] * L₁[i + 1] < 0 ∧ sign (L₁[i - 1]) = sign (L₂[i - 1]) ∧
+      sign (L₁[i + 1]) = sign (L₂[i + 1]))) : signChanges L₁ = signChanges L₂ := by
   exact aux_induction_list_opposite_sign L₁ L₂ hzL1 hzL2 rfl hlen hlast hi
 
 variable (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
@@ -1229,7 +1254,7 @@ lemma sturm_sequence_unique_root_ne_p (hc : IsRealClosedField F) {a b : F} (hab 
     intro i hi hbeval
     rw [← hr b (by simp [le_of_lt hab]) i hi hbeval] at hcmem
     simp at hcmem
-  have hlgt := hs.hlen
+  have hlgt : 2 ≤ P.length := hs.hlen
   have hanenil : (List.map (fun x => x.eval a) P) ≠ [] := by
     simp [sturm_sequence_ne_nil hs]
   have hbnenil : (List.map (fun x => x.eval b) P) ≠ [] := by
@@ -1267,20 +1292,26 @@ lemma sturm_sequence_unique_root_ne_p (hc : IsRealClosedField F) {a b : F} (hab 
     · exact higt
     · obtain ⟨r, hrmem, hrr⟩ := polynomial_has_root_of_ne_sign hc (le_of_lt hab)
         hsneq (hevala i (by omega)) ((hevalb i (by omega)))
-      have hreqc := hr r (mem_Icc_of_Ioo hrmem) i (by omega) hrr
+      have hreqc : r = c := hr r (mem_Icc_of_Ioo hrmem) i (by omega) hrr
       rw [hreqc] at hrr
       obtain ⟨e, f, Q, hepos, hfpos, hdvd⟩ := hs.hrem (i - 1) (by omega)
       have aux : i - 1 + 2 = i + 1 := by omega
-      have := polynomial_change_sign_aux F hc _ _ _  Q hab hepos hfpos hdvd
+      have : (∀ x ∈ Icc a b, P[i - 1].eval x ≠ 0) → (∀ x ∈ Icc a b, P[i - 1 + 2].eval x ≠ 0) →
+          P[i - 1 + 1].eval a ≠ 0 → P[i - 1 + 1].eval b ≠ 0 →
+          sign (P[i - 1 + 1].eval a) ≠ sign (P[i - 1 + 1].eval b) →
+          P[i - 1].eval a * P[i - 1 + 2].eval a < 0 ∧
+          sign (P[i - 1].eval a) = sign (P[i - 1].eval b) ∧
+          sign (P[i - 1 + 2].eval a) = sign (P[i - 1 + 2].eval b) :=
+        polynomial_change_sign_aux F hc _ _ _  Q hab hepos hfpos hdvd
       simp_rw [Nat.sub_add_cancel higt, aux] at this
       apply this
       · intro x hxmem heval
-        have aux2 := hr x hxmem (i - 1) (by omega) heval
+        have aux2 : x = c := hr x hxmem (i - 1) (by omega) heval
         rw [aux2] at heval
         exact no_consecutive_zero1 P p q hs c (i - 1) (by omega)
           (by simp[Nat.sub_add_cancel higt, hrr]) heval
       · intro x hxmem heval
-        have aux2 := hr x hxmem (i + 1) (by omega) heval
+        have aux2 : x = c := hr x hxmem (i + 1) (by omega) heval
         rw [aux2] at heval
         exact no_consecutive_zero1 P p q hs c i (by omega) heval hrr
       · exact hevala i (by omega)
@@ -1288,10 +1319,11 @@ lemma sturm_sequence_unique_root_ne_p (hc : IsRealClosedField F) {a b : F} (hab 
       · exact hsneq
   · simp
 
-lemma signChanges_derivative  (hc : IsRealClosedField F) {a b : F} (hab : a < b) {p : F[X]}
-  {c : F} (hcmem : c ∈ Ioo a b) (hpr : p.eval c = 0) (hdc : (derivative p).eval c ≠ 0)
-  (hr : ∀ x ∈ Icc a b, ∀ i , ∀ h : i < [p, derivative p].length , [p, derivative p][i].eval x = 0 → x = c) :
-  signChangesPolySeq [p, derivative p] a = signChangesPolySeq [p, derivative p] b + 1 := by
+lemma signChanges_derivative (hc : IsRealClosedField F) {a b : F} (hab : a < b) {p : F[X]} {c : F}
+    (hcmem : c ∈ Ioo a b) (hpr : p.eval c = 0) (hdc : (derivative p).eval c ≠ 0)
+    (hr : ∀ x ∈ Icc a b, ∀ i , ∀ h : i < [p, derivative p].length ,
+      [p, derivative p][i].eval x = 0 → x = c) :
+    signChangesPolySeq [p, derivative p] a = signChangesPolySeq [p, derivative p] b + 1 := by
   have hpevala : p.eval a ≠ 0 := by
     intro haeval
     rw [hr a (by simp [le_of_lt hab]) 0 (by simp) haeval] at hcmem
@@ -1302,7 +1334,7 @@ lemma signChanges_derivative  (hc : IsRealClosedField F) {a b : F} (hab : a < b)
     simp at hcmem
   have hderivn : ∀ x ∈ Icc a b, (derivative p).eval x ≠ 0 := by
     intro x hxmem  heval
-    have := hr x hxmem 1 (by simp) heval
+    have : x = c := hr x hxmem 1 (by simp) heval
     rw [this] at heval
     exact hdc heval
   have hxru : ∀ x ∈ Icc a b, p.eval x = 0 → x = c := by
@@ -1319,10 +1351,11 @@ lemma signChanges_derivative  (hc : IsRealClosedField F) {a b : F} (hab : a < b)
   · simp ; exact hderivn a (by simp[le_of_lt hab] )
 
 lemma sturm_sequence_unique_root_p (hc : IsRealClosedField F) {a b : F} (hab : a < b)
-   {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p)) {c : F} (hcmem : c ∈ Ioo a b)
-   (hpr : p.eval c = 0) (hr : ∀ x ∈ Icc a b, ∀ i , ∀ h : i < P.length , P[i].eval x = 0 → x = c) :
-  signChangesPolySeq P a = signChangesPolySeq P b + 1 := by
-  have havePl := hs.hlen
+    {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p)) {c : F}
+    (hcmem : c ∈ Ioo a b) (hpr : p.eval c = 0)
+    (hr : ∀ x ∈ Icc a b, ∀ i , ∀ h : i < P.length , P[i].eval x = 0 → x = c) :
+    signChangesPolySeq P a = signChangesPolySeq P b + 1 := by
+  have havePl : 2 ≤ P.length := hs.hlen
   have hdpevala : (derivative p).eval a ≠ 0 := by
     intro haeval
     rw [hr a (by simp [le_of_lt hab]) 1 (by omega) (by erw[hs.h1] ; exact haeval )] at hcmem
@@ -1339,8 +1372,8 @@ lemma sturm_sequence_unique_root_p (hc : IsRealClosedField F) {a b : F} (hab : a
     simp at havePl
     | (a :: b :: as) =>
       use as
-      have aux1 := hs.h0
-      have aux2 := hs.h1
+      have aux1 : (a :: b :: as)[0] = p := hs.h0
+      have aux2 : (a :: b :: as)[1] = derivative p := hs.h1
       simp at aux1 aux2 ⊢
       exact ⟨aux1, aux2⟩
   obtain ⟨as, has⟩ := hPL
@@ -1455,9 +1488,11 @@ lemma finset_sorted_list_cons_cons  {F : Type u_2} [Field F] [LinearOrder F]
 
   lemma u_le_v_of_sort  {u v : F} {as : List F}
     {S : Finset F}  (heqc : (u :: v :: as) = (S.sort (fun x y => x ≤ y))) : u < v := by
-    have hauxu := getElem_congr_coll (w := by simp) (i := 0) heqc
+    have hauxu : (u :: v :: as)[0] = (S.sort (fun x y => x ≤ y))[0]'_ :=
+      getElem_congr_coll (w := by simp) (i := 0) heqc
     simp at hauxu
-    have hauxv := getElem_congr_coll (w := by simp) (i := 1) heqc
+    have hauxv : (u :: v :: as)[1] = (S.sort (fun x y => x ≤ y))[1]'_ :=
+      getElem_congr_coll (w := by simp) (i := 1) heqc
     simp at hauxv
     refine lt_of_le_of_ne ?_ ?_
     · simp_rw [hauxu, hauxv]
@@ -1465,17 +1500,21 @@ lemma finset_sorted_list_cons_cons  {F : Type u_2} [Field F] [LinearOrder F]
       refine Finset.min'_le _ _ ?_
       rw [← mem_sort (r := fun x y => x ≤ y) ]
       simp only [List.getElem_mem]
-    · have := Finset.sort_nodup S (fun x y => x ≤ y)
+    · have : (S.sort (fun x y => x ≤ y)).Nodup := Finset.sort_nodup S (fun x y => x ≤ y)
       rw [← heqc] at this
       simp at this
       exact this.1.1
 
-lemma not_mem_finset_card_eq_one_of_sorted_mem_interval {a b d u v : F} {as : List F}
-  {S : Finset F}  (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
-  (hle1 : u < d) (hle2 : d < v) : d ∈ Icc a b := by
-  have hauxu := getElem_congr_coll (w := by simp) (i := 0) heqc
+lemma not_mem_finset_card_eq_one_of_sorted_mem_interval {a b d u v : F} {as : List F} {S : Finset F}
+    (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
+    (hle1 : u < d) (hle2 : d < v) : d ∈ Icc a b := by
+  have hauxu :
+      (u :: v :: as)[0] = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y))[0]'_ :=
+    getElem_congr_coll (w := by simp) (i := 0) heqc
   simp at hauxu
-  have hauxv := getElem_congr_coll (w := by simp) (i := 1) heqc
+  have hauxv :
+      (u :: v :: as)[1] = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y))[1]'_ :=
+    getElem_congr_coll (w := by simp) (i := 1) heqc
   simp at hauxv
   have humem : u ∈ ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)) := by
     rw [hauxu]
@@ -1488,11 +1527,13 @@ lemma not_mem_finset_card_eq_one_of_sorted_mem_interval {a b d u v : F} {as : Li
   · refine le_of_lt (lt_of_le_of_lt humem.2.1 hle1)
   · refine le_of_lt (lt_of_lt_of_le hle2 hwmem.2.2)
 
-lemma not_mem_finset_card_eq_one_of_sorted  {a b d u v : F} [Field F] [IsStrictOrderedRing F] {as : List F}
-  {S : Finset F} (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
-  (hle1 : u < d) (hle2 : d < v) (x : F) :
-    x ∈ (S.filter (fun x => x ∈ Icc a d)) ↔ x = u := by
-  have hauxu := getElem_congr_coll (w := by simp) (i := 0) heqc
+lemma not_mem_finset_card_eq_one_of_sorted {a b d u v : F} [Field F] [IsStrictOrderedRing F]
+    {as : List F} {S : Finset F}
+    (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
+    (hle1 : u < d) (hle2 : d < v) (x : F) : x ∈ (S.filter (fun x => x ∈ Icc a d)) ↔ x = u := by
+  have hauxu :
+      (u :: v :: as)[0] = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y))[0]'_ :=
+    getElem_congr_coll (w := by simp) (i := 0) heqc
   simp at hauxu
   have humem : u ∈ ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)) := by
     rw [hauxu]
@@ -1511,13 +1552,14 @@ lemma not_mem_finset_card_eq_one_of_sorted  {a b d u v : F} [Field F] [IsStrictO
     simp [heq]
     exact ⟨humem.1, ⟨humem.2.1, le_of_lt hle1⟩⟩
 
-lemma not_mem_finset_card_eq_one_of_sorted_not_mem  {a b d u v : F} [Field F]
-  [IsStrictOrderedRing F] {as : List F}
-  {S : Finset F} (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
-  (hle1 : u < d) (hle2 : d < v) : d ∉ S := by
+lemma not_mem_finset_card_eq_one_of_sorted_not_mem {a b d u v : F} [Field F] [IsStrictOrderedRing F]
+    {as : List F} {S : Finset F}
+    (heqc : (u :: v :: as) = ((S.filter (fun x => x ∈ Icc a b)).sort (fun x y => x ≤ y)))
+    (hle1 : u < d) (hle2 : d < v) : d ∉ S := by
   intro hc
-  have aux1 := not_mem_finset_card_eq_one_of_sorted_mem_interval F heqc hle1 hle2
-  have aux2 := not_mem_finset_card_eq_one_of_sorted F heqc hle1 hle2 d
+  have aux1 : d ∈ Icc a b := not_mem_finset_card_eq_one_of_sorted_mem_interval F heqc hle1 hle2
+  have aux2 : d ∈ S.filter (fun x => x ∈ Icc a d) ↔ d = u :=
+    not_mem_finset_card_eq_one_of_sorted F heqc hle1 hle2 d
   simp at aux1 aux2
   rw [aux2.1 ⟨hc, aux1.1⟩] at hle1
   simp at hle1
@@ -1536,7 +1578,7 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
     (hi : #(((Multiset.toFinset (P.prod).roots).filter (fun x => x ∈ Icc a b))) = n) :
     #((Multiset.toFinset p.roots).filter (fun x => x ∈ Icc a b))
       + signChangesPolySeq P b = signChangesPolySeq P a := by
-  have hPl := hs.hlen
+  have hPl : 2 ≤ P.length := hs.hlen
   have auxNz : ∀ i, ∀ h : i < P.length , P[i] ≠ 0 := by
     intro i hi h
     have : P[i] ∈ P := by simp
@@ -1561,7 +1603,7 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
         exact zero_not_member hs
       rw [hnr] at hcmem
       simp at hcmem
-    have := aux 0 (by omega)
+    have : P[0].roots.toFinset.filter (fun x ↦ x ∈ Icc a b) = ∅ := aux 0 (by omega)
     rw [hs.h0] at this
     rw [this, Finset.card_empty, Eq.comm, zero_add]
     apply signChanges_congr
@@ -1586,7 +1628,8 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
       rw [hs.h0]
       simp at hxmem
       exact ⟨hxmem.1.2, hxmem.2⟩
-    set L := (filter (fun x ↦ x ∈ Set.Icc a b) P.prod.roots.toFinset).sort (fun x y => x ≤ y) with hl
+    set L := (filter (fun x ↦ x ∈ Set.Icc a b) P.prod.roots.toFinset).sort (fun x y => x ≤ y)
+      with hl
     match L with
     | [] =>
     rw [← length_sort (r := fun x y => x ≤ y), ← hl] at hnr
@@ -1609,13 +1652,15 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
         exact hb i hi heval
       · exact hc3
       exact zero_not_member hs
-    have hlc := hl
+    have hlc :
+        [c] = (P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a b)).sort (fun x y => x ≤ y) := hl
     apply_fun (fun x => x.toFinset) at hl
     simp only [List.toFinset_cons, List.toFinset_nil,
       LawfulSingleton.insert_empty_eq, sort_toFinset] at hl
     have hcu : ∀ x ∈ Set.Icc a b, ∀ (i : ℕ) (h : i < P.length), eval x P[i] = 0 → x = c := by
       intro x hx i hi hxeval
-      have := (roots_of_prod_mem_iff F _ _ P _ (zero_not_member hs)).2 ⟨i, ⟨hi, ⟨hxeval, hx⟩ ⟩ ⟩
+      have : x ∈ P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a b) :=
+        (roots_of_prod_mem_iff F _ _ P _ (zero_not_member hs)).2 ⟨i, ⟨hi, ⟨hxeval, hx⟩ ⟩ ⟩
       rw [← hl, Finset.mem_singleton] at this
       exact this
     by_cases hcmem : p.eval c = 0
@@ -1626,7 +1671,8 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
           simp [(not_mem_finset_card_eq_one_of_sorted_single F hlc _).1 (hsubs a b hx)]
         · intro hx
           simp at hx ⊢
-          have := (not_mem_finset_card_eq_one_of_sorted_single F hlc _).2 hx
+          have : x ∈ P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a b) :=
+            (not_mem_finset_card_eq_one_of_sorted_single F hlc _).2 hx
           simp at this
           exact ⟨ ⟨p_ne_zero hs, hx.symm ▸ hcmem⟩ , this.2⟩
       rw [hfilter, Finset.card_singleton]
@@ -1636,18 +1682,20 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
     · have hfilter : Finset.filter (fun x ↦ x ∈ Set.Icc a b) p.roots.toFinset = ∅ := by
         by_contra! hc
         obtain ⟨x, hx⟩ := hc
-        have := hsubs a b hx
+        have : x ∈ P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a b) := hsubs a b hx
         rw [← hl] at this
         simp at this hx
         exact (this.symm ▸ hcmem ) hx.1.2
       rw [hfilter, Finset.card_empty, zero_add, Eq.comm]
       apply sturm_sequence_unique_root_ne_p F hc hab hs hcIoo hcmem hcu
     | (c :: f :: as) =>
-      have := u_le_v_of_sort F hl
+      have : c < f := u_le_v_of_sort F hl
       obtain ⟨d, hd1, hd2⟩ := exists_between (u_le_v_of_sort F hl)
-      have hdnemm := not_mem_finset_card_eq_one_of_sorted_not_mem F hl hd1 hd2
+      have hdnemm : d ∉ P.prod.roots.toFinset :=
+        not_mem_finset_card_eq_one_of_sorted_not_mem F hl hd1 hd2
       have hdnp : d ∉ p.roots.toFinset := by
-        have := roots_mem_le_roots_prod F (i := 0) (zero_not_member hs) (by omega)
+        have : P[0].roots.toFinset ⊆ P.prod.roots.toFinset :=
+          roots_mem_le_roots_prod F (i := 0) (zero_not_member hs) (by omega)
         rw [hs.h0] at this
         intro h
         exact hdnemm (this h)
@@ -1681,7 +1729,10 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
         simp only [List.length_cons, add_left_inj] at hnr
         linarith
       have hcard2 : #(filter (fun x ↦ x ∈ Set.Icc d b) P.prod.roots.toFinset) ≤ n := by
-        have := finset_card_add_interval F hdmemi hdnemm
+        have : #(P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a b)) =
+            #(P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc a d)) +
+            #(P.prod.roots.toFinset.filter (fun x ↦ x ∈ Icc d b)) :=
+          finset_card_add_interval F hdmemi hdnemm
         rw [hnr, hcardaux] at this
         linarith
       have hdnz : ∀ (i : ℕ) (h : i < P.length), eval d P[i] ≠ 0 := by
@@ -1698,9 +1749,10 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
 
 /-- `Sturm Theorem` for intervals (we assume that none of the polynomials in the sequence
   have zeros at the extremes of the interval.)-/
-theorem sturm_theorem [Field F] [IsStrictOrderedRing F] (hc : IsRealClosedField F) {a b : F} (hab : a < b)
-    {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p))
-    (ha : ∀ i , ∀ h : i < P.length , P[i].eval a ≠ 0) (hb : ∀ i , ∀ h : i < P.length , P[i].eval b ≠ 0) :
+theorem sturm_theorem [Field F] [IsStrictOrderedRing F] (hc : IsRealClosedField F) {a b : F}
+    (hab : a < b) {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p))
+    (ha : ∀ i , ∀ h : i < P.length , P[i].eval a ≠ 0)
+    (hb : ∀ i , ∀ h : i < P.length , P[i].eval b ≠ 0) :
     #((Multiset.toFinset p.roots).filter (fun x => x ∈ Icc a b)) =
       signChangesPolySeq P a - signChangesPolySeq P b := by
   symm
@@ -1720,7 +1772,7 @@ lemma pos_at_infinity_of_leading_coeff_pos [Field F] [IsStrictOrderedRing F]
     simp at hP ⊢
     use 1 ; simp[hP]
   · let coeffs : Fin (P.natDegree + 1) → F := fun i => |P.coeff i|
-    let y := ∑ i, coeffs i
+    let y : F := ∑ i, coeffs i
     have aux : ∀ i : (Fin (P.natDegree + 1)), |P.coeff i| ≤ y := by
       intro i
       refine le_trans ?_ (Finset.sum_le_sum (f := fun j => if j = i then |P.coeff i| else 0) ?_ )
@@ -1737,7 +1789,7 @@ lemma pos_at_infinity_of_leading_coeff_pos [Field F] [IsStrictOrderedRing F]
       intro i hi
       refine le_trans (neg_le_neg (aux ⟨i, hi⟩ )) ?_
       exact neg_abs_le (P.coeff _)
-    let N := (max 2 ((natDegree P) * y * (P.leadingCoeff )⁻¹))
+    let N : F := (max 2 ((natDegree P) * y * (P.leadingCoeff )⁻¹))
     have None : 1 < N := by
       unfold N
       refine lt_of_lt_of_le (one_lt_two) ?_
@@ -1764,20 +1816,23 @@ lemma pos_at_infinity_of_leading_coeff_pos [Field F] [IsStrictOrderedRing F]
     have hN : (↑P.natDegree * y * P.leadingCoeff⁻¹) ≤ N := by
       unfold N
       exact Std.right_le_max
-    suffices (↑P.natDegree * y ≤ P.leadingCoeff * ((↑P.natDegree * y * P.leadingCoeff⁻¹))) by nlinarith
+    suffices (↑P.natDegree * y ≤ P.leadingCoeff * ((↑P.natDegree * y * P.leadingCoeff⁻¹))) by
+      nlinarith
     field_simp
     exact Std.IsPreorder.le_refl y
 
   lemma neg_at_infinity_of_leading_coeff_neg [Field F] [IsStrictOrderedRing F]
   (P : F[X]) (hP : P.leadingCoeff < 0) : ∃ N : F, ∀ x, (N < x → P.eval x < 0) := by
-    have := pos_at_infinity_of_leading_coeff_pos F (-P)
+    have : (-P).leadingCoeff > 0 → ∃ N : F, ∀ x, N < x → 0 < (-P).eval x :=
+      pos_at_infinity_of_leading_coeff_pos F (-P)
     simp at this
     exact this hP
 
   lemma pos_at_neg_infinity_of_leading_coeff_mul_pos [Field F] [IsStrictOrderedRing F]
       (P : F[X]) (hP : 0 < (-1) ^ (P.natDegree) * P.leadingCoeff ) :
         ∃ N : F, ∀ x, (x < N → 0 < P.eval x) := by
-    have := pos_at_infinity_of_leading_coeff_pos F (P.comp (-X))
+    have : (P.comp (-X)).leadingCoeff > 0 → ∃ N : F, ∀ x, N < x → 0 < (P.comp (-X)).eval x :=
+      pos_at_infinity_of_leading_coeff_pos F (P.comp (-X))
     simp at this
     obtain ⟨M, hM⟩ := this hP
     use  - M
@@ -1789,7 +1844,8 @@ lemma pos_at_infinity_of_leading_coeff_pos [Field F] [IsStrictOrderedRing F]
   lemma neg_at_neg_infinity_of_leading_coef_mul_neg [Field F] [IsStrictOrderedRing F]
      (P : F[X]) (hP : (-1) ^ (P.natDegree) * P.leadingCoeff < 0) :
       ∃ N : F, ∀ x, (x < N → P.eval x < 0) := by
-    have := pos_at_neg_infinity_of_leading_coeff_mul_pos F (-P)
+    have : 0 < (-1) ^ (-P).natDegree * (-P).leadingCoeff → ∃ N : F, ∀ x, x < N → 0 < (-P).eval x :=
+      pos_at_neg_infinity_of_leading_coeff_mul_pos F (-P)
     simp at this
     exact this hP
 
@@ -1835,13 +1891,13 @@ lemma sign_at_neg_infinity_eq_sign_leading_coeff_mul [Field F] [IsStrictOrderedR
 theorem sturm_theorem_total [Field F] [IsStrictOrderedRing F]  (hc : IsRealClosedField F)
     {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p)) :
     #(Multiset.toFinset p.roots) = signChangesNInfty P - signChangesInfty P  := by
-  have hlenP := hs.hlen
+  have hlenP : 2 ≤ P.length := hs.hlen
   let f : F[X] → F := fun q => if h : q ≠ 0 then
     (sign_at_infinity_eq_sign_leading_coeff F q h).choose else 0
-  let M := List.maximum_of_length_pos (l := List.map f P) (by simp ; linarith)
+  let M : F := List.maximum_of_length_pos (l := List.map f P) (by simp ; linarith)
   let g : F[X] → F := fun q => if h : q ≠ 0 then
     (sign_at_neg_infinity_eq_sign_leading_coeff_mul F q h).choose else 0
-  let N := min M (List.minimum_of_length_pos (l := List.map g P) (by simp ; linarith))
+  let N : F := min M (List.minimum_of_length_pos (l := List.map g P) (by simp ; linarith))
   have hnz : ∀ i : ℕ , ∀ h : i < P.length, P[i] ≠ 0 := by
     intro i hi
     exact zero_not_member' hs i hi
@@ -1851,15 +1907,18 @@ theorem sturm_theorem_total [Field F] [IsStrictOrderedRing F]  (hc : IsRealClose
     have hile : i < (List.map f P).length := by simp[hi]
     have aux2 : (List.map f P)[i] ≤ M := List.getElem_le_maximum_of_length_pos _ _
     simp[f, hnz] at aux2
-    exact (sign_at_infinity_eq_sign_leading_coeff F P[i] (hnz i hi)).choose_spec x (lt_of_le_of_lt aux2 hx)
-  have aux2 : ∀ i : ℕ , ∀ h : i < P.length ,
-    ∀ x, x < N → sign (P[i].eval x) = sign ((-1) ^ (P[i].natDegree) * P[i].leadingCoeff) ∧ P[i].eval x ≠ 0  := by
+    exact (sign_at_infinity_eq_sign_leading_coeff F P[i] (hnz i hi)).choose_spec x
+      (lt_of_le_of_lt aux2 hx)
+  have aux2 : ∀ i : ℕ , ∀ h : i < P.length , ∀ x, x < N →
+      sign (P[i].eval x) = sign ((-1) ^ (P[i].natDegree) * P[i].leadingCoeff) ∧
+      P[i].eval x ≠ 0  := by
     intro i hi x hx
     have hile : i < (List.map g P).length := by simp[hi]
     have aux2 : N ≤ (List.map g P)[i] := le_trans  (min_le_right _ _)
       (List.minimum_of_length_pos_le_getElem _ _)
     simp[g, hnz] at aux2
-    exact (sign_at_neg_infinity_eq_sign_leading_coeff_mul F P[i] (hnz i hi)).choose_spec x (lt_of_lt_of_le hx aux2)
+    exact (sign_at_neg_infinity_eq_sign_leading_coeff_mul F P[i] (hnz i hi)).choose_spec x
+      (lt_of_lt_of_le hx aux2)
   have hseteq : (Multiset.toFinset p.roots).filter (fun x => x ∈ Icc (N - 1) (M + 1)) =
     (Multiset.toFinset p.roots) := by
     refine subset_antisymm ?_ ?_
@@ -1896,31 +1955,35 @@ theorem sturm_theorem_total [Field F] [IsStrictOrderedRing F]  (hc : IsRealClose
     · simp
 
 /-- We can compute over a subring of the real closed field. -/
-theorem sturm_theorem_map {R : Type*} [Field F] [IsStrictOrderedRing F]
-  [CommRing R] [LinearOrder R]
-   (hc : IsRealClosedField F) (f : R →+* F) (hmono : StrictMono f) {a b : R} (hab : a < b)
+theorem sturm_theorem_map {R : Type*} [Field F] [IsStrictOrderedRing F] [CommRing R] [LinearOrder R]
+    (hc : IsRealClosedField F) (f : R →+* F) (hmono : StrictMono f) {a b : R} (hab : a < b)
     {P : List R[X]} {p : R[X]} (hs : IsSturmSequence P p (derivative p))
-    (ha : ∀ i , ∀ h : i < P.length , P[i].eval a ≠ 0) (hb : ∀ i , ∀ h : i < P.length , P[i].eval b ≠ 0) :
+    (ha : ∀ i , ∀ h : i < P.length , P[i].eval a ≠ 0)
+    (hb : ∀ i , ∀ h : i < P.length , P[i].eval b ≠ 0) :
     #((Multiset.toFinset (map f p).roots).filter (fun x => x ∈ Icc (f a) (f b))) =
       signChangesPolySeq P a - signChangesPolySeq P b := by
-  have := IsSturmSequence_map hs f hmono
+  have : IsSturmSequence (List.map (Polynomial.map f) P) (map f p) (map f (derivative p)) :=
+    IsSturmSequence_map hs f hmono
   rw [← Polynomial.derivative_map] at this
   rw [sturm_theorem F hc (hmono.imp hab) this]
   · simp_rw [signChangesPolySeq_map f hmono]
   · intro i hi
     simp_rw [List.getElem_map]
     rw [Polynomial.eval_map, Polynomial.eval₂_hom]
-    refine (map_ne_zero_iff f (StrictMono.injective hmono)).mpr (ha i (List.length_map (Polynomial.map f) ▸ hi))
+    refine (map_ne_zero_iff f (StrictMono.injective hmono)).mpr
+      (ha i (List.length_map (Polynomial.map f) ▸ hi))
   · intro i hi
     simp_rw [List.getElem_map]
     rw [Polynomial.eval_map, Polynomial.eval₂_hom]
-    refine (map_ne_zero_iff f (StrictMono.injective hmono)).mpr (hb i (List.length_map (Polynomial.map f) ▸ hi))
+    refine (map_ne_zero_iff f (StrictMono.injective hmono)).mpr
+      (hb i (List.length_map (Polynomial.map f) ▸ hi))
 
-theorem sturm_theorem_total_map {R : Type*} [Field F] [IsStrictOrderedRing F]
-    [CommRing R] [LinearOrder R] (hc : IsRealClosedField F)
-    (f : R →+* F) (hmono : StrictMono f) {P : List R[X]} {p : R[X]} (hs : IsSturmSequence P p (derivative p)) :
+theorem sturm_theorem_total_map {R : Type*} [Field F] [IsStrictOrderedRing F] [CommRing R]
+    [LinearOrder R] (hc : IsRealClosedField F) (f : R →+* F) (hmono : StrictMono f) {P : List R[X]}
+    {p : R[X]} (hs : IsSturmSequence P p (derivative p)) :
     #(Multiset.toFinset (map f p).roots) = signChangesNInfty P - signChangesInfty P := by
-  have := IsSturmSequence_map hs f hmono
+  have : IsSturmSequence (List.map (Polynomial.map f) P) (map f p) (map f (derivative p)) :=
+    IsSturmSequence_map hs f hmono
   rw [← Polynomial.derivative_map] at this
   rw [sturm_theorem_total F hc this]
   · rw [signChangesInfty_map f hmono, signChangesNInfty_map f hmono]
@@ -1949,7 +2012,7 @@ structure SturmBuilderOfList (P : List (List R)) (p : List R) (q : List R) where
 
 lemma SturmBuilderOfList_ne_nil {P : List (List R)} {p : List R} {q : List R}
   (h : SturmBuilderOfList P p q) : P ≠ [] := by
-  have := h.hlen
+  have : 2 ≤ P.length := h.hlen
   rintro ⟨h, rfl⟩
   simp at this
 
@@ -1958,10 +2021,11 @@ lemma SturmBuilderOfList_not_mem_nil {P : List (List R)} {p : List R} {q : List 
   intro hi
   by_cases hieq : i = P.length - 1
   · simp_rw [hieq] at hi
-    rw [← List.getLast_eq_getElem (SturmBuilderOfList_ne_nil h), ← getLastD_eq_getLast_of_ne_nil (a := [])] at hi
-    have := hi ▸ h.hlast
+    rw [← List.getLast_eq_getElem (SturmBuilderOfList_ne_nil h),
+      ← getLastD_eq_getLast_of_ne_nil (a := [])] at hi
+    have : ([] : List R).length = 1 := hi ▸ h.hlast
     simp at this
-  · have := h.hmono i (by omega)
+  · have : P[i + 1].length < P[i].length := h.hmono i (by omega)
     rw [hi] at this
     simp at this
 
@@ -1975,14 +2039,15 @@ lemma SturmBuilderOfList_isSturm {P : List (List R)} {p : List R} {q : List R}
   h1 := by
     simp ; erw [h.h1]
   hc := by
-    have := h.hlen
+    have : 2 ≤ P.length := h.hlen
     obtain ⟨c, hc⟩ := List.length_eq_one_iff.1 h.hlast
     rw [getLastD_eq_getLast_of_ne_nil (SturmBuilderOfList_ne_nil h)] at hc
     use c
     constructor
     · rw [List.getLast_eq_getElem] at hc
       intro hcc
-      have := hcc ▸ hc ▸ (h.hdrop (P.length -1) (by omega))
+      have : [(0 : R)] = [(0 : R)].dropTrailingZeros' :=
+        hcc ▸ hc ▸ (h.hdrop (P.length -1) (by omega))
       simp [List.dropTrailingZeros'] at this
     · rw [getLastD_eq_getLast_of_ne_nil, List.getLast_map, hc]
       · simp
@@ -2001,7 +2066,8 @@ lemma SturmBuilderOfList_isSturm {P : List (List R)} {p : List R} {q : List R}
   hrem := by
     intro i hi
     simp at hi
-    have := h.hel ; have := h.hfl ; have := h.hQl
+    have : P.length ≤ h.e.length + 2 := h.hel ; have : P.length ≤ h.f.length + 2 := h.hfl ;
+    have : P.length ≤ h.Q.length + 2 := h.hQl
     use h.e[i], h.f[i], ofList (h.Q[i]), (h.epos (by omega)), (h.fpos (by omega))
     simp
     rw [← ofList_mulPointwise_eq_C_mul, h.hrem i hi]
@@ -2011,13 +2077,15 @@ def signChangesInftyOfList (P : List (List R)) :=
     signChanges (List.map (fun x => if h : x ≠ [] then x.getLast h else 0) P)
 
 def signChangesNInftyOfList (P : List (List R)) :=
-  signChanges (List.map (fun x => if h : x ≠ [] then ((-1 : R) ^ (x.length - 1)) * x.getLast h else 0) P)
+  signChanges
+    (List.map (fun x => if h : x ≠ [] then ((-1 : R) ^ (x.length - 1)) * x.getLast h else 0) P)
 
 def signChangesSeqOfList (P : List (List R)) (a : R) :=
   signChanges (List.map (fun x => x.eval a) P)
 
 lemma signChangesInftyOfList_eq_signChangesInfty  {P : List (List R)} {p : List R} {q : List R}
-  (h : SturmBuilderOfList P p q) :  signChangesInftyOfList P = signChangesInfty (List.map (ofList) P) := by
+    (h : SturmBuilderOfList P p q) :
+    signChangesInftyOfList P = signChangesInfty (List.map (ofList) P) := by
   unfold signChangesInfty signChangesInftyOfList
   congr 1
   simp[List.mem_iff_getElem]
@@ -2029,7 +2097,8 @@ lemma signChangesInftyOfList_eq_signChangesInfty  {P : List (List R)} {p : List 
   exact h.hdrop i hi
 
 lemma signChangesNInftyOfList_eq_signChangesNInfty  {P : List (List R)} {p : List R} {q : List R}
-  (h : SturmBuilderOfList P p q) :  signChangesNInftyOfList P = signChangesNInfty (List.map (ofList) P) := by
+    (h : SturmBuilderOfList P p q) :
+    signChangesNInftyOfList P = signChangesNInfty (List.map (ofList) P) := by
   unfold signChangesNInfty signChangesNInftyOfList
   congr 1
   simp[List.mem_iff_getElem]
@@ -2070,11 +2139,12 @@ lemma sturm_theorem_map_ofList {R : Type*} [Field F] [IsStrictOrderedRing F]
   · simp [eval_of_list_eq_eval]
     exact hb
 
-lemma sturm_theorem_total_map_ofList {R : Type*} [Field F] [IsStrictOrderedRing F]
-  [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (hc : IsRealClosedField F)
-    (f : R →+* F) (hmono : StrictMono f) {P : List (List R)} {p : List R}
+lemma sturm_theorem_total_map_ofList {R : Type*} [Field F] [IsStrictOrderedRing F] [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R] (hc : IsRealClosedField F) (f : R →+* F)
+    (hmono : StrictMono f) {P : List (List R)} {p : List R}
     (h : SturmBuilderOfList P p (List.derivative p).dropTrailingZeros) :
-  #(Multiset.toFinset (map f (ofList p)).roots) = signChangesNInftyOfList P - signChangesInftyOfList P := by
+    #(Multiset.toFinset (map f (ofList p)).roots) =
+      signChangesNInftyOfList P - signChangesInftyOfList P := by
   rw [signChangesInftyOfList_eq_signChangesInfty h, signChangesNInftyOfList_eq_signChangesNInfty h,
     sturm_theorem_total_map F hc f hmono]
   · rw [← ofList_derivative_eq_derivative, ← ofList_dropTrailingZeros_eq_ofList p.derivative]
@@ -2086,8 +2156,9 @@ lemma sturm_theorem_total_map_ofList {R : Type*} [Field F] [IsStrictOrderedRing 
 def P1 : List (List ℤ):= [[-8, 9, 0, -3, 0, 1], [9, 0, -9, 0, 5], [20, -18, 0, 3],
     [-27, 100, -63], [-4752, 3103], [1]]
 
-def SturmBuilderExample1 : SturmBuilderOfList [[-8, 9, 0, -3, 0, 1], [9, 0, -9, 0, 5], [20, -18, 0, 3],
-    [-27, 100, -63], [-4752, 3103], [1]] [-8, 9, 0, -3, 0, 1] [9, 0, -9, 0, 5] where
+def SturmBuilderExample1 : SturmBuilderOfList
+    [[-8, 9, 0, -3, 0, 1], [9, 0, -9, 0, 5], [20, -18, 0, 3], [-27, 100, -63], [-4752, 3103], [1]]
+    [-8, 9, 0, -3, 0, 1] [9, 0, -9, 0, 5] where
   hlen := by decide
   h0 := by decide
   h1 := by decide
@@ -2131,7 +2202,8 @@ theorem real_roots1 :
 
 @[reducible]
 def P2 : List (List ℤ):= [[1, 3, -2, -6, 3, 3, -3, -1, 1], [3, -4, -18, 12, 15, -18, -7, 8],
-  [-67, -164, 114, 228, -111, -54, 55], [-191, -392, -193, 384, 777, 48], [971, 1944, 821, -2032, -3741],
+  [-67, -164, 114, 228, -111, -54, 55], [-191, -392, -193, 384, 777, 48],
+  [971, 1944, 821, -2032, -3741],
   [-14243, -38910, 11875, 48646], [-11255, 808, 33203], [1649, 3522], [1]]
 
 def SturmBuilderExample2 : SturmBuilderOfList P2 [1, 3, -2, -6, 3, 3, -3, -1, 1]
@@ -2161,9 +2233,10 @@ def SturmBuilderExample2 : SturmBuilderOfList P2 [1, 3, -2, -6, 3, 3, -3, -1, 1]
     have hi : i < 7 := by omega
     interval_cases i <;> dsimp <;> decide
 
-/-- The polynomial `X^8 - X^7 - 3*X^6 + 3*X^5 + 3*X^4 - 6*X^3 - 2*X^2 + 3*X + 1` has exactly `4` real root -/
-theorem real_roots2 :
-    #(Multiset.toFinset (X^8 - X^7 - 3*X^6 + 3*X^5 + 3*X^4 - 6*X^3 - 2*X^2 + 3*X + 1 : ℝ[X]).roots) = 4 := by
+/-- The polynomial `X^8 - X^7 - 3*X^6 + 3*X^5 + 3*X^4 - 6*X^3 - 2*X^2 + 3*X + 1` has exactly `4`
+  real root -/
+theorem real_roots2 : #(Multiset.toFinset
+    (X^8 - X^7 - 3*X^6 + 3*X^5 + 3*X^4 - 6*X^3 - 2*X^2 + 3*X + 1 : ℝ[X]).roots) = 4 := by
   have hd : (List.derivative [1, 3, -2, -6, 3, 3, -3, -1, 1]).dropTrailingZeros =
     [3, -4, -18, 12, 15, -18, -7, 8] := by decide
   have hpoly : (X^8 - X^7 - 3*X^6 + 3*X^5 + 3*X^4 - 6*X^3 - 2*X^2 + 3*X + 1 : ℝ[X]) =

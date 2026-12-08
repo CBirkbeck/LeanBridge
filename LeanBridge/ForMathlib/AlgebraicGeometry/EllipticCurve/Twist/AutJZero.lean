@@ -78,7 +78,9 @@ lemma exists_mul_ne_mul_autGroup_of_charTwo [CharP K 2] (hj : E.j = 0) :
     ext <;> simp [E₀, variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
       variableChange_a₆] <;> grind
   · rw [VariableChange.mul_def, VariableChange.mul_def] at h
-    have ht := congrArg VariableChange.t h
+    have ht : ω * ((1 : Kˣ) : K) ^ 3 + ω ^ 2 * ω ^ 2 * ((1 : Kˣ) : K) ^ 2 + ω ^ 2 =
+        ω ^ 2 * ((1 : Kˣ) : K) ^ 3 + ω * ω * ((1 : Kˣ) : K) ^ 2 + ω :=
+      congrArg VariableChange.t h
     simp at ht
     grind
 
@@ -108,7 +110,8 @@ lemma exists_mul_ne_mul_autGroup_of_charThree [CharP K 3] (hj : E.j = 0) :
     ext <;> simp [E₀, variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
       variableChange_a₆] <;> grind
   · rw [VariableChange.mul_def, VariableChange.mul_def] at h
-    have hr := congrArg VariableChange.r h
+    have hr : (0 : K) * ((1 : Kˣ) : K) ^ 2 + 1 = 1 * (Units.mk0 i hi₀ : K) ^ 2 + 0 :=
+      congrArg VariableChange.r h
     simp at hr
     grind
 

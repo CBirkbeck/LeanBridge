@@ -607,7 +607,9 @@ lemma IsBianchiSlashInvariant.extend_add_eq (hF : IsBianchiSlashInvariant σ Γ 
       ext i j
       fin_cases i <;> fin_cases j <;> simp [sl2Exp, he']
     by_cases hp : 0 < p.2
-    · have h := congrFun hinv (.mk (WithLp.toLp 2 p) hp)
+    · have h : bianchiSlash k (sl2Exp 1 (σ a)) F (.mk (WithLp.toLp 2 p) hp) =
+          F (.mk (WithLp.toLp 2 p) hp) :=
+        congrFun hinv (.mk (WithLp.toLp 2 p) hp)
       rw [bianchiSlash_sl2Exp_one] at h
       rw [add_comm (σ a)]
       exact h.trans (extend_coords _ F).symm

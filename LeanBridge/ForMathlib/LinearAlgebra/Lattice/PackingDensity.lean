@@ -109,7 +109,7 @@ variable [MeasurableSpace E] [BorelSpace E]
 lemma volume_iUnion_ball_inter_ball_le :
     volume ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R) ≤
       Nat.card (closedBall (0 : E) (R + r) ∩ Λ : Set E) * volume (ball (0 : E) r) := by
-  have hfin := finite_closedBall_inter Λ (R + r)
+  have hfin : (closedBall (0 : E) (R + r) ∩ Λ).Finite := finite_closedBall_inter Λ (R + r)
   refine (measure_mono fun y hy ↦ ?_).trans
     ((measure_biUnion_finset_le hfin.toFinset fun x ↦ ball x r).trans ?_)
   · rcases hy with ⟨hy, hyR⟩
@@ -125,7 +125,7 @@ lemma volume_iUnion_ball_inter_ball_le :
 lemma card_mul_volume_ball_le (hΛ : (Λ : Set E).Pairwise fun x y ↦ 2 * r ≤ dist x y) :
     Nat.card (closedBall (0 : E) (R - r) ∩ Λ : Set E) * volume (ball (0 : E) r) ≤
       volume ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R) := by
-  have hfin := finite_closedBall_inter Λ (R - r)
+  have hfin : (closedBall (0 : E) (R - r) ∩ Λ).Finite := finite_closedBall_inter Λ (R - r)
   rw [Nat.card_coe_set_eq, ncard_eq_toFinset_card _ hfin, ← nsmul_eq_mul, ← Finset.sum_const,
     ← Finset.sum_congr rfl fun x _ ↦ Measure.addHaar_ball_center volume x r,
     ← measure_biUnion_finset (fun x hx y hy hxy ↦ ball_disjoint_ball (by
@@ -158,13 +158,17 @@ variable (Λ) in
 lemma tendsto_card_closedBall_inter_div_pow :
     Tendsto (fun t : ℝ ↦ (Nat.card (closedBall (0 : E) t ∩ Λ : Set E) : ℝ) / t ^ finrank ℝ E)
       atTop (𝓝 (volume.real (ball (0 : E) 1) / covolume Λ)) := by
-  have h₁ := setOf_norm_pow_le_pow (E := E) zero_le_one
+  have h₁ : {x ∈ (univ : Set E) | ‖x‖ ^ finrank ℝ E ≤ 1 ^ finrank ℝ E} = closedBall (0 : E) 1 :=
+    setOf_norm_pow_le_pow (E := E) zero_le_one
   rw [one_pow] at h₁
-  have h := (covolume.tendsto_card_le_div' Λ (X := univ) (F := fun x ↦ ‖x‖ ^ finrank ℝ E)
-    (fun _ _ _ _ ↦ mem_univ _) (fun x c hc ↦ by rw [norm_smul, Real.norm_of_nonneg hc, mul_pow])
-    (h₁ ▸ isBounded_closedBall) (h₁ ▸ measurableSet_closedBall)
-    (by rw [h₁, frontier_closedBall _ one_ne_zero, Measure.addHaar_sphere])).comp
-      (tendsto_pow_atTop (finrank_pos (R := ℝ) (M := E)).ne')
+  have h : Tendsto ((fun c : ℝ ↦ Nat.card ({x ∈ univ | ‖x‖ ^ finrank ℝ E ≤ c} ∩ Λ : Set E) / c) ∘
+      fun t : ℝ ↦ t ^ finrank ℝ E) atTop
+        (𝓝 (volume.real {x ∈ (univ : Set E) | ‖x‖ ^ finrank ℝ E ≤ 1} / covolume Λ)) :=
+    (covolume.tendsto_card_le_div' Λ (X := univ) (F := fun x ↦ ‖x‖ ^ finrank ℝ E)
+      (fun _ _ _ _ ↦ mem_univ _) (fun x c hc ↦ by rw [norm_smul, Real.norm_of_nonneg hc, mul_pow])
+      (h₁ ▸ isBounded_closedBall) (h₁ ▸ measurableSet_closedBall)
+      (by rw [h₁, frontier_closedBall _ one_ne_zero, Measure.addHaar_sphere])).comp
+        (tendsto_pow_atTop (finrank_pos (R := ℝ) (M := E)).ne')
   rw [h₁, Measure.addHaar_real_closedBall_eq_addHaar_real_ball] at h
   refine h.congr' ((eventually_ge_atTop 0).mono fun t ht ↦ ?_)
   rw [Function.comp_apply, setOf_norm_pow_le_pow ht]
@@ -179,8 +183,13 @@ lemma tendsto_card_mul_measureReal_ball_div {s : ℝ → ℝ} (hs : Tendsto s at
       (volume.real (ball (0 : E) r) / volume.real (ball (0 : E) 1)) =
         volume.real (ball (0 : E) r) / covolume Λ := by
     field_simp
-  have h := (((tendsto_card_closedBall_inter_div_pow Λ).comp hs).mul (hsR.pow (finrank ℝ E))).mul
-    (tendsto_const_nhds (x := volume.real (ball (0 : E) r) / volume.real (ball (0 : E) 1)))
+  have h : Tendsto (fun R ↦ ((fun t : ℝ ↦ Nat.card (closedBall (0 : E) t ∩ Λ : Set E) /
+      t ^ finrank ℝ E) ∘ s) R * (s R / R) ^ finrank ℝ E *
+        (volume.real (ball (0 : E) r) / volume.real (ball (0 : E) 1))) atTop
+          (𝓝 (volume.real (ball (0 : E) 1) / covolume Λ * 1 ^ finrank ℝ E *
+            (volume.real (ball (0 : E) r) / volume.real (ball (0 : E) 1)))) :=
+    (((tendsto_card_closedBall_inter_div_pow Λ).comp hs).mul (hsR.pow (finrank ℝ E))).mul
+      (tendsto_const_nhds (x := volume.real (ball (0 : E) r) / volume.real (ball (0 : E) 1)))
   rw [one_pow, mul_one, h₂] at h
   refine h.congr' ((hs.eventually_gt_atTop 0).mp ((eventually_gt_atTop 0).mono fun R hR hs₀ ↦ ?_))
   dsimp only [Function.comp_apply]
@@ -188,7 +197,8 @@ lemma tendsto_card_mul_measureReal_ball_div {s : ℝ → ℝ} (hs : Tendsto s at
   field_simp
 
 lemma tendsto_add_div_self (c : ℝ) : Tendsto (fun R ↦ (R + c) / R) atTop (𝓝 1) := by
-  have h := tendsto_const_nhds (x := (1 : ℝ)).add (tendsto_const_nhds (x := c).div_atTop tendsto_id)
+  have h : Tendsto (fun R : ℝ ↦ 1 + c / id R) atTop (𝓝 (1 + 0)) :=
+    tendsto_const_nhds (x := (1 : ℝ)).add (tendsto_const_nhds (x := c).div_atTop tendsto_id)
   rw [add_zero] at h
   refine h.congr' ((eventually_gt_atTop 0).mono fun R hR ↦ ?_)
   dsimp only [id]
@@ -202,20 +212,30 @@ lemma tendsto_volume_iUnion_ball_inter_ball_div
       atTop (𝓝 (ENNReal.ofReal (volume.real (ball (0 : E) r) / covolume Λ))) := by
   have hU (R : ℝ) : volume ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R) ≠ ⊤ :=
     ((measure_mono inter_subset_right).trans_lt measure_ball_lt_top).ne
-  have hlow := tendsto_card_mul_measureReal_ball_div (Λ := Λ) (r := r) (s := fun R ↦ R - r)
-    (by simpa [sub_eq_add_neg] using tendsto_atTop_add_const_right _ (-r) tendsto_id)
-    (by simpa [sub_eq_add_neg] using tendsto_add_div_self (-r))
-  have hup := tendsto_card_mul_measureReal_ball_div (Λ := Λ) (r := r) (s := fun R ↦ R + r)
-    (tendsto_atTop_add_const_right _ r tendsto_id) (tendsto_add_div_self r)
+  have hlow : Tendsto (fun R ↦ Nat.card (closedBall (0 : E) (R - r) ∩ Λ : Set E) *
+      volume.real (ball (0 : E) r) / volume.real (ball (0 : E) R)) atTop
+        (𝓝 (volume.real (ball (0 : E) r) / covolume Λ)) :=
+    tendsto_card_mul_measureReal_ball_div (Λ := Λ) (r := r) (s := fun R ↦ R - r)
+      (by simpa [sub_eq_add_neg] using tendsto_atTop_add_const_right _ (-r) tendsto_id)
+      (by simpa [sub_eq_add_neg] using tendsto_add_div_self (-r))
+  have hup : Tendsto (fun R ↦ Nat.card (closedBall (0 : E) (R + r) ∩ Λ : Set E) *
+      volume.real (ball (0 : E) r) / volume.real (ball (0 : E) R)) atTop
+        (𝓝 (volume.real (ball (0 : E) r) / covolume Λ)) :=
+    tendsto_card_mul_measureReal_ball_div (Λ := Λ) (r := r) (s := fun R ↦ R + r)
+      (tendsto_atTop_add_const_right _ r tendsto_id) (tendsto_add_div_self r)
   have h : Tendsto (fun R ↦ volume.real ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R) /
       volume.real (ball (0 : E) R)) atTop (𝓝 (volume.real (ball (0 : E) r) / covolume Λ)) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow hup
       (.of_forall fun R ↦ div_le_div_of_nonneg_right ?_ measureReal_nonneg)
       (.of_forall fun R ↦ div_le_div_of_nonneg_right ?_ measureReal_nonneg)
-    · have h := ENNReal.toReal_mono (hU R) (card_mul_volume_ball_le R hΛ)
+    · have h : (Nat.card (closedBall 0 (R - r) ∩ Λ : Set E) * volume (ball (0 : E) r)).toReal ≤
+          (volume ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R)).toReal :=
+        ENNReal.toReal_mono (hU R) (card_mul_volume_ball_le R hΛ)
       rwa [ENNReal.toReal_mul, ENNReal.toReal_natCast] at h
-    · have h := ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _)
-        measure_ball_lt_top.ne) (volume_iUnion_ball_inter_ball_le (Λ := Λ) (r := r) R)
+    · have h : (volume ((⋃ x ∈ (Λ : Set E), ball x r) ∩ ball 0 R)).toReal ≤
+          (Nat.card (closedBall 0 (R + r) ∩ Λ : Set E) * volume (ball (0 : E) r)).toReal :=
+        ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _)
+          measure_ball_lt_top.ne) (volume_iUnion_ball_inter_ball_le (Λ := Λ) (r := r) R)
       rwa [ENNReal.toReal_mul, ENNReal.toReal_natCast] at h
   refine (ENNReal.tendsto_ofReal h).congr' ((eventually_gt_atTop 0).mono fun R hR ↦ ?_)
   rw [ENNReal.ofReal_div_of_pos (measureReal_ball_pos hR), ofReal_measureReal (hU R),

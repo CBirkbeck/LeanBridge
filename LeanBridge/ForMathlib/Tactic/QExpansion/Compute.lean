@@ -7,8 +7,9 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.QExpansion.IntEval
 User-facing tooling for computing and certifying q-expansion coefficients of level-1 modular forms
 expressed as polynomials in `E₄, E₆`.
 
-* `#qexp P precision N` — print the first `N` q-coefficients of the polynomial `P : List (ℕ × ℕ × ℚ)`
-  (a list of monomials `(a, b, c)` meaning `c · E₄^a · E₆^b`), e.g. `#qexp [(37, 0, 1)] precision 5`.
+* `#qexp P precision N` — print the first `N` q-coefficients of the polynomial
+  `P : List (ℕ × ℕ × ℚ)` (a list of monomials `(a, b, c)` meaning `c · E₄^a · E₆^b`), e.g.
+  `#qexp [(37, 0, 1)] precision 5`.
 * `#qexp P coeff n` — print just the `n`-th coefficient.
 * `qexp_coeff P N` — close a goal `(coeff n) (qExpansion 1 (f : ℍ → ℂ)) = v` where `f` is a sum of
   `(c : ℂ) • mkMonomForm a b k _` matching `P`; auto-derives the `evalEisPS` bridge and discharges

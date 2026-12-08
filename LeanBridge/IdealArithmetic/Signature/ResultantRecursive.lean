@@ -46,8 +46,8 @@ lemma resultant_pseudoremainder_of_split {K : Type*} [Field K]
   rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← C_mul, ← C_mul] at heq
   simp [Polynomial.resultant_C_mul_left _ _ _ _ x₁, Polynomial.resultant_C_mul_right _ _ _ _ x₂,
     Polynomial.resultant_C_mul_left _ _ _ _ x₂, Polynomial.resultant_C_mul_right _ _ _ _ x₃]
-  rw [Polynomial.natDegree_C_mul hx1, Polynomial.natDegree_C_mul hx2, Polynomial.natDegree_C_mul hx3,
-    resultant_pseudoremainder_of_split_monic _ heq ]
+  rw [Polynomial.natDegree_C_mul hx1, Polynomial.natDegree_C_mul hx2,
+    Polynomial.natDegree_C_mul hx3, resultant_pseudoremainder_of_split_monic _ heq ]
   simp only [natDegree_finsetProd_X_sub_C_eq_card, zpow_sub₀ hx2, zpow_natCast]
   field_simp
   ring_nf
@@ -90,9 +90,18 @@ lemma resultant_pseudoremainder {K : Type*} [Field K] {P₁ P₂ P₃ Q : K[X]}
   have aux3 : Splits (P₃.map (algebraMap K (AlgebraicClosure K))) := IsAlgClosed.splits _
   apply RingHom.injective (algebraMap K (AlgebraicClosure K))
   simp only [map_mul, map_pow, map_neg, map_one, ← Polynomial.resultant_map_map]
-  have prod1 := Polynomial.Splits.eq_prod_roots aux1
-  have prod2 := Polynomial.Splits.eq_prod_roots aux2
-  have prod3 := Polynomial.Splits.eq_prod_roots aux3
+  have prod1 : map (algebraMap K (AlgebraicClosure K)) P₁ =
+      C (map (algebraMap K (AlgebraicClosure K)) P₁).leadingCoeff *
+      (Multiset.map (fun x => X - C x) (map (algebraMap K (AlgebraicClosure K)) P₁).roots).prod :=
+    Polynomial.Splits.eq_prod_roots aux1
+  have prod2 : map (algebraMap K (AlgebraicClosure K)) P₂ =
+      C (map (algebraMap K (AlgebraicClosure K)) P₂).leadingCoeff *
+      (Multiset.map (fun x => X - C x) (map (algebraMap K (AlgebraicClosure K)) P₂).roots).prod :=
+    Polynomial.Splits.eq_prod_roots aux2
+  have prod3 : map (algebraMap K (AlgebraicClosure K)) P₃ =
+      C (map (algebraMap K (AlgebraicClosure K)) P₃).leadingCoeff *
+      (Multiset.map (fun x => X - C x) (map (algebraMap K (AlgebraicClosure K)) P₃).roots).prod :=
+    Polynomial.Splits.eq_prod_roots aux3
   rw [← Multiset.coe_toList ((map (algebraMap K (AlgebraicClosure K)) P₁).roots),
     ← Multiset.prod_map_toList, ← Fin.prod_univ_getElem] at prod1
   rw [← Multiset.coe_toList ((map (algebraMap K (AlgebraicClosure K)) P₂).roots),
@@ -108,11 +117,12 @@ lemma resultant_pseudoremainder {K : Type*} [Field K] {P₁ P₂ P₃ Q : K[X]}
   (Finset.univ (α := Fin (List.map (fun x ↦ X - C x)
       ((map (algebraMap K (AlgebraicClosure K)) P).roots.toList :
         Multiset (AlgebraicClosure K)).toList).length)).card :=
-    fun P h => by simp only [Finset.card_univ, Multiset.coe_toList, List.length_map, Multiset.length_toList,
-      ← Polynomial.Splits.natDegree_eq_card_roots h, natDegree_map, Fintype.card_fin]
-  have auxr1 := aux P₁ aux1
-  have auxr2 := aux P₂ aux2
-  have auxr3 := aux P₃ aux3
+    fun P h => by simp only [Finset.card_univ, Multiset.coe_toList, List.length_map,
+      Multiset.length_toList, ← Polynomial.Splits.natDegree_eq_card_roots h, natDegree_map,
+      Fintype.card_fin]
+  have auxr1 : P₁.natDegree = Finset.univ.card := aux P₁ aux1
+  have auxr2 : P₂.natDegree = Finset.univ.card := aux P₂ aux2
+  have auxr3 : P₃.natDegree = Finset.univ.card := aux P₃ aux3
   convert resultant_pseudoremainder_of_split' auxr1 auxr2 auxr2 auxr3 _ _ _ _ heq
   · simp
   · rw [← aux P₁ aux1, ← aux P₃ aux3, map_zpow₀]
@@ -127,8 +137,8 @@ lemma resultant_psuedoremainder' {R : Type*} [CommRing R] [IsDomain R] {P₁ P�
    e ^ (P₂.natDegree) * resultant P₁ P₂ =
     ((-1) ^ ((P₁.natDegree + 1) * P₂.natDegree) * f ^ (P₂.natDegree) *
       P₂.leadingCoeff ^ (P₁.natDegree - P₃.natDegree) * resultant P₂ P₃) := by
-  let K := FractionRing R
-  have auxInj := FaithfulSMul.algebraMap_injective R K
+  let K : Type _ := FractionRing R
+  have auxInj : Function.Injective (algebraMap R K) := FaithfulSMul.algebraMap_injective R K
   apply_fun (algebraMap R K)
   rw [map_mul, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow,
     ← Polynomial.leadingCoeff_map_of_injective auxInj]
@@ -268,12 +278,12 @@ theorem resultant_eq_ResultantOfPRemainder_of_SturmBuilderOfList {R : Type*} [Co
     {P : List (List R)}  {p q : List R} (h : SturmBuilderOfList P p q) :
       resultant (ofList p) (ofList q) = ResultantOfPRemainder P h.e h.f := by
   obtain ⟨c, hc⟩ := List.length_eq_one_iff.1 h.hlast
-  have hPl := h.hlen
+  have hPl : 2 ≤ P.length := h.hlen
   have hcz : c ≠ 0 := by
     rw [getLastD_eq_getLast_of_ne_nil (SturmBuilderOfList_ne_nil h)] at hc
     rw [List.getLast_eq_getElem] at hc
     intro hcc
-    have := hcc ▸ hc ▸ (h.hdrop (P.length -1) (by omega))
+    have : [(0 : R)] = [(0 : R)].dropTrailingZeros' := hcc ▸ hc ▸ (h.hdrop (P.length -1) (by omega))
     simp [List.dropTrailingZeros'] at this
   rw [resultant_eq_div_of_premainder_sequence (P := List.map (ofList) P)
     (hcz := hcz) (e := h.e) (f := h.f) (Q := List.map (ofList) h.Q)]
@@ -291,11 +301,11 @@ theorem resultant_eq_ResultantOfPRemainder_of_SturmBuilderOfList {R : Type*} [Co
       unfold ResultantOfPRemainderCoeff
       simp only [Nat.cast_one, Fin.getElem_fin, List.getElem_map, finCongr_apply, Fin.val_cast, E]
       have hiP : i + 2 < P.length := by
-        have := i.2
+        have : (i : ℕ) < (List.map ofList P).length - 2 := i.2
         simp at this
         omega
       have hiF : i < h.f.length := by
-        have := h.hfl
+        have : P.length ≤ h.f.length + 2 := h.hfl
         omega
       simp only [hiP, hiF, and_self, ↓reduceDIte]
       congr 1
@@ -362,14 +372,15 @@ theorem resultant_eq_ResultantOfPRemainder_of_SturmBuilderOfList {R : Type*} [Co
   · simp [h.hel]
   · intro i hi
     simp only [List.length_map] at hi
-    have := h.hel
-    have := h.epos (i := i) (by omega)
+    have : P.length ≤ h.e.length + 2 := h.hel
+    have : 0 < h.e[i] := h.epos (i := i) (by omega)
     exact Ne.symm (ne_of_lt this)
   · simp [h.hfl]
   · simp [h.hQl]
   · intro i hi
     simp at hi
-    have := h.hel ; have := h.hfl ; have := h.hQl
+    have : P.length ≤ h.e.length + 2 := h.hel ; have : P.length ≤ h.f.length + 2 := h.hfl ;
+      have : P.length ≤ h.Q.length + 2 := h.hQl
     simp only [List.getElem_map, ← ofList_mulPointwise_eq_C_mul, h.hrem i hi]
     simp only [ofList_sub, ofList_convolve_eq_mul, ofList_mulPointwise_eq_C_mul]
 
@@ -379,7 +390,7 @@ theorem discriminant_eq_DiscriminantOfPRemainder_of_SturmBuilderOfList
     [HasUniqueDiv R] [LinearOrder R] [Inhabited R] {P : List (List R)} {p : List R}
     (h : SturmBuilderOfList P p (List.derivative p).dropTrailingZeros) :
       discr (ofList p) = DiscriminantOfPRemainder P h.e h.f := by
-  have := h.hlen
+  have : 2 ≤ P.length := h.hlen
   have hleo : 1 ≤ P.length := by omega
   simp only [DiscriminantOfPRemainder, hleo, ↓reduceDIte, Nat.cast_one]
   rw [getLastD_eq_getLast_of_ne_nil (a := 0) (SturmBuilderOfList_not_mem_nil h _ _),
@@ -395,7 +406,7 @@ theorem discriminant_eq_DiscriminantOfPRemainder_of_SturmBuilderOfList
     rw [dropTrailingZeros_eq_dropTrailingZeros']
     exact (h.h0 ▸ h.hdrop 0 (by omega))
   · rw [← h.h0, natDegree_eq_length_sub_one _ (SturmBuilderOfList_not_mem_nil h _ _)]
-    have := h.hmono 0 (by omega)
+    have : P[0 + 1].length < P[0].length := h.hmono 0 (by omega)
     simp only [zero_add] at this
     have : 1 ≤ P[1].length := by
       by_contra! hc
@@ -410,7 +421,20 @@ theorem discriminant_eq_DiscriminantOfPRemainder_of_SturmBuilderOfList
 
 -------------- EXAMPLE
 
-def T12 : SturmBuilderOfList [[-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1], [-3, 8, -9, 16, -35, 48, -35, 16, -9, 20, -22, 12], [75, 190, -231, 146, -157, 246, -253, 134, -39, -2, -2], [71, 154, -281, 214, -195, 282, -319, 210, -81, 10], [-10211, -24224, 35581, -23964, 23455, -36012, 38859, -22620, 7221], [-2267, -4492, 8045, 382, 1384, -5348, 5424, -1734], [246562, 814245, -405514, -231107, -606672, 731024, -399754], [14471167, 16037714, -36741730, -13829396, 17035399, -23152604], [-3486108299, -5816633006, 9229540306, -954771996, 311520877], [71085451054, 150856520123, -136214103852, -61173383617], [208293783922595, 367093071086944, -527066681760297], [-15465343873515557, -79274710004591368], [-1]] [-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1] [-3, 8, -9, 16, -35, 48, -35, 16, -9, 20, -22, 12] where
+def T12 : SturmBuilderOfList [[-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1],
+      [-3, 8, -9, 16, -35, 48, -35, 16, -9, 20, -22, 12],
+      [75, 190, -231, 146, -157, 246, -253, 134, -39, -2, -2],
+      [71, 154, -281, 214, -195, 282, -319, 210, -81, 10],
+      [-10211, -24224, 35581, -23964, 23455, -36012, 38859, -22620, 7221],
+      [-2267, -4492, 8045, 382, 1384, -5348, 5424, -1734],
+      [246562, 814245, -405514, -231107, -606672, 731024, -399754],
+      [14471167, 16037714, -36741730, -13829396, 17035399, -23152604],
+      [-3486108299, -5816633006, 9229540306, -954771996, 311520877],
+      [71085451054, 150856520123, -136214103852, -61173383617],
+      [208293783922595, 367093071086944, -527066681760297],
+      [-15465343873515557, -79274710004591368], [-1]]
+    [-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1]
+    [-3, 8, -9, 16, -35, 48, -35, 16, -9, 20, -22, 12] where
   hlen := by decide
   h0 := by decide
   h1 := by decide
@@ -421,11 +445,17 @@ def T12 : SturmBuilderOfList [[-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1], [-
     intro i hic
     have hi : i < 12 := by omega
     interval_cases i <;> (dsimp ; decide)
-  e := [144, 4, 100, 52142841, 3006756, 159803260516, 536043071980816, 97045256806849129, 3742182863152644002689, 277799287021810194306565528209, 6284479646312058733427640660111424]
-  f := [2, 72, 2, 17400, 124002, 9688436, 79901630258, 804064607971224, 97045256806849129, 7484365726305288005378, 732895876018653850638624204849589761586603129983]
+  e := [144, 4, 100, 52142841, 3006756, 159803260516, 536043071980816, 97045256806849129,
+    3742182863152644002689, 277799287021810194306565528209, 6284479646312058733427640660111424]
+  f := [2, 72, 2, 17400, 124002, 9688436, 79901630258, 804064607971224, 97045256806849129,
+    7484365726305288005378, 732895876018653850638624204849589761586603129983]
   epos := by decide
   fpos := by decide
-  Q := [[-2, 12], [68, -24], [-182, -20], [-358701, 72210], [56376, -12521214], [-900670080, 693173436], [-10115140294650, 9255346059416], [-16798575497152661, -7212519502913708], [100840170669820907736, -19056786113425272109], [94250240986970406200560492, 32242452315061905220854249], [-37252464232808112746708894339821, 41783058349629791285370411316296]]
+  Q := [[-2, 12], [68, -24], [-182, -20], [-358701, 72210], [56376, -12521214],
+    [-900670080, 693173436], [-10115140294650, 9255346059416],
+    [-16798575497152661, -7212519502913708], [100840170669820907736, -19056786113425272109],
+    [94250240986970406200560492, 32242452315061905220854249],
+    [-37252464232808112746708894339821, 41783058349629791285370411316296]]
   hel := by decide
   hfl := by decide
   hQl := by decide
@@ -437,14 +467,20 @@ def T12 : SturmBuilderOfList [[-1, -3, 4, -3, 4, -7, 8, -5, 2, -1, 2, -2, 1], [-
 
 set_option maxRecDepth 1000
 
-theorem discr12 : discr (C (-1) + C (-3) * X + C 4 * X ^ 2 + C (-3) * X ^ 3
-  + C 4 * X ^ 4 + C (-7) * X ^ 5 + C 8 * X ^ 6 + C (-5) * X ^ 7 +
-  C 2 * X ^ 8 + C (-1) * X ^ 9 + C 2 * X ^ 10 + C (-2) * X ^ 11 + X ^ 12) = -2638220867575926287 := by
+theorem discr12 : discr (C (-1) + C (-3) * X + C 4 * X ^ 2 + C (-3) * X ^ 3 + C 4 * X ^ 4 +
+    C (-7) * X ^ 5 + C 8 * X ^ 6 + C (-5) * X ^ 7 + C 2 * X ^ 8 + C (-1) * X ^ 9 + C 2 * X ^ 10 +
+    C (-2) * X ^ 11 + X ^ 12) = -2638220867575926287 := by
     convert discriminant_eq_DiscriminantOfPRemainder_of_SturmBuilderOfList T12
     · simp ; ring
     · decide
 
-def T8 : SturmBuilderOfList [[-1, 2, 56, 2, 3, 4, 5, -7, 1], [2, 112, 6, 12, 20, 30, -49, 8], [50, -896, -2730, -164, -236, -306, 263], [-10317, 26744, 409348, -75968, 11487, 9730], [118039, -210658, -4396196, 3136696, -497669], [-891307726, 226789062, 30505154223, -38072891440], [-45100387975686, 152751896379902, 1843938372217163], [159617440905728815, 8192722259337557422], [1]] [-1, 2, 56, 2, 3, 4, 5, -7, 1] [2, 112, 6, 12, 20, 30, -49, 8] where
+def T8 : SturmBuilderOfList [[-1, 2, 56, 2, 3, 4, 5, -7, 1], [2, 112, 6, 12, 20, 30, -49, 8],
+      [50, -896, -2730, -164, -236, -306, 263], [-10317, 26744, 409348, -75968, 11487, 9730],
+      [118039, -210658, -4396196, 3136696, -497669],
+      [-891307726, 226789062, 30505154223, -38072891440],
+      [-45100387975686, 152751896379902, 1843938372217163],
+      [159617440905728815, 8192722259337557422], [1]]
+    [-1, 2, 56, 2, 3, 4, 5, -7, 1] [2, 112, 6, 12, 20, 30, -49, 8] where
   hlen := by decide
   h0 := by decide
   h1 := by decide
@@ -455,11 +491,16 @@ def T8 : SturmBuilderOfList [[-1, 2, 56, 2, 3, 4, 5, -7, 1], [2, 112, 6, 12, 20,
     intro i hic
     have hi : i < 8 := by omega
     interval_cases i <;> (dsimp ; decide)
-  e := [64, 69169, 94672900, 247674433561, 1449545062602025273600, 3400108720534880761404431768569, 67120698018645091490934057609147286084]
-  f := [1, 64, 484183, 1932100, 1733721034927, 1449545062602025273600, 3179944025378457415939922163175606093704156735676809]
+  e := [64, 69169, 94672900, 247674433561, 1449545062602025273600, 3400108720534880761404431768569,
+    67120698018645091490934057609147286084]
+  f := [1, 64, 484183, 1932100, 1733721034927, 1449545062602025273600,
+    3179944025378457415939922163175606093704156735676809]
   epos := by decide
   fpos := by decide
-  Q := [[-7, 8], [-10439, 2104], [-5998461, 2558990], [-36236775883, -4842319370], [-104241616691276053, 18947697810053360], [62065330790318273606368229, -70204065467474359003784720], [957129137466468373062228885080799, 15106874946910213575183718966433786]]
+  Q := [[-7, 8], [-10439, 2104], [-5998461, 2558990], [-36236775883, -4842319370],
+    [-104241616691276053, 18947697810053360],
+    [62065330790318273606368229, -70204065467474359003784720],
+    [957129137466468373062228885080799, 15106874946910213575183718966433786]]
   hel := by decide
   hfl := by decide
   hQl := by decide

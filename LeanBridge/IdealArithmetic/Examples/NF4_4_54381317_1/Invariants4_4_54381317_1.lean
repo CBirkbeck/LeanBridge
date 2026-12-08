@@ -47,12 +47,16 @@ instance K_numberField : NumberField K := by
 
 -- These instances were not needed previously. Additional in this new Lean/Mathlib version
 instance : Module ℚ K := Algebra.toModule
-instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring := Ring.toIntAlgebra K
-instance : @CharZero K CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne := charZero_of_expChar_one' K
+instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring :=
+  Ring.toIntAlgebra K
+instance : @CharZero K
+    CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne :=
+  charZero_of_expChar_one' K
 
 lemma K_finrank : Module.finrank ℚ K = 4 := by
   unfold K
-  erw [Module.finrank_eq_card_basis (AdjoinRoot.powerBasisAux _), Polynomial.natDegree_map_eq_of_injective, T_degree]
+  erw [Module.finrank_eq_card_basis (AdjoinRoot.powerBasisAux _),
+    Polynomial.natDegree_map_eq_of_injective, T_degree]
   · simp
   · exact RingHom.injective_int (algebraMap ℤ ℚ)
   · exact Irreducible.ne_zero hirr.out
@@ -67,10 +71,7 @@ theorem O_integral_closure : O = integralClosure ℤ K := by
      (satisfiesDedekindAlmostAllLists_of_certificate T _ T_ofList [] D p hp hc)
     rw [T_degree, rank_subalgebra_eq_card_basis Om B']
 
-
 theorem  O_ringOfIntegers' : O = NumberField.RingOfIntegers K := by rw [O_integral_closure] ; rfl
-
-
 
 instance : Module.Finite ℤ (Additive ((↥O)ˣ ⧸ CommGroup.torsion (↥O)ˣ)) := by
   rw [O_integral_closure]
@@ -98,8 +99,9 @@ instance : Module.Free ℤ ↥O := Module.Free.of_basis B
 instance  : IdemCommSemiring (Ideal O) := Ideal.instIdemCommSemiring
 instance : CharZero O := SubsemiringClass.instCharZero O
 
-
-def SturmRC : SturmBuilderOfList [[-383, -332, -80, -1, 1], [-332, -160, -3, 4], [6460, 4144, 643], [1107673, 380140], [54381317]] [-383, -332, -80, -1, 1] [-332, -160, -3, 4] where
+def SturmRC : SturmBuilderOfList [[-383, -332, -80, -1, 1], [-332, -160, -3, 4], [6460, 4144, 643],
+      [1107673, 380140], [54381317]]
+    [-383, -332, -80, -1, 1] [-332, -160, -3, 4] where
   hlen := by decide
   h0 := by decide
   h1 := by decide
@@ -132,14 +134,16 @@ def RC : RankUnitsCertificate O where
   hz := by decide
   hAdj := Adj
   heq := O_integral_closure
-  P := [[-383, -332, -80, -1, 1], [-332, -160, -3, 4], [6460, 4144, 643], [1107673, 380140], [54381317]]
+  P := [[-383, -332, -80, -1, 1], [-332, -160, -3, 4], [6460, 4144, 643], [1107673, 380140],
+    [54381317]]
   SB := SturmRC
   k := 4
   r := 4
   hr := by decide
   hreq := by decide
 
-def IC : Ideal O := Ideal.span (Set.range (fun i ↦ B.equivFun.symm (![![5, 0, 0, 0], ![2, 1, 0, 0]] i)))
+def IC : Ideal O :=
+  Ideal.span (Set.range (fun i ↦ B.equivFun.symm (![![5, 0, 0, 0], ![2, 1, 0, 0]] i)))
 
 def AIC: IdealEqSpanCertificate timesTableO IC
  ![![5, 0, 0, 0], ![2, 1, 0, 0]]
@@ -147,16 +151,20 @@ def AIC: IdealEqSpanCertificate timesTableO IC
   T := Table
   heq := timesTableT_eq_Table
   hieq := rfl
-  M :=![![![5, 0, 0, 0], ![0, 5, 0, 0], ![0, 0, 5, 0], ![0, 0, 0, 5]], ![![2, 1, 0, 0], ![0, 2, 1, 0], ![0, 0, 2, 1], ![383, 332, 80, 3]]]
+  M :=![![![5, 0, 0, 0], ![0, 5, 0, 0], ![0, 0, 5, 0], ![0, 0, 0, 5]],
+    ![![2, 1, 0, 0], ![0, 2, 1, 0], ![0, 0, 2, 1], ![383, 332, 80, 3]]]
   hmulB := by decide
-  f := ![![![3, 1, 6, 3], ![-5, 0, -15, 0]], ![![-2, -3, 5, 3], ![6, 5, -15, 0]], ![![-1, -1, 0, 0], ![3, 1, 0, 0]], ![![1, -1, 3, 2], ![-1, 3, -9, 0]]]
-  g := ![![![1, 0, 0, 0], ![-2, 5, 0, 0], ![-1, 0, 5, 0], ![-3, 0, 0, 5]], ![![0, 1, 0, 0], ![-1, 2, 1, 0], ![-1, 0, 2, 1], ![-74, 332, 80, 3]]]
+  f := ![![![3, 1, 6, 3], ![-5, 0, -15, 0]], ![![-2, -3, 5, 3], ![6, 5, -15, 0]],
+    ![![-1, -1, 0, 0], ![3, 1, 0, 0]], ![![1, -1, 3, 2], ![-1, 3, -9, 0]]]
+  g := ![![![1, 0, 0, 0], ![-2, 5, 0, 0], ![-1, 0, 5, 0], ![-3, 0, 0, 5]],
+    ![![0, 1, 0, 0], ![-1, 2, 1, 0], ![-1, 0, 2, 1], ![-74, 332, 80, 3]]]
   hle1 := by decide
   hle2 := by decide
 
  lemma ne_dvd_torsion3 : ¬3 ∣ Nat.card ↥(CommGroup.torsion (↥O)ˣ) := by
   refine prime_not_dvd_torsion_of_not_dvd (by decide) IC
-     (ideal_norm_eq_prod' B _ _ (by decide) 0 0 (by decide) (ideal_eq_of_IdealEqSpanCertificate AIC))
+     (ideal_norm_eq_prod' B _ _ (by decide) 0 0 (by decide)
+       (ideal_eq_of_IdealEqSpanCertificate AIC))
      (by decide) (by decide)
 
 def NPCU3 : pMaximalUnitsCertificateNDvdT O 3 where
@@ -282,22 +290,26 @@ theorem K_minowski : MinkowskiBound K ≤ (691.357086451742 : ℝ) := by
   norm_num
   try {linarith}
 
-
 def e := ![19, 5, 2, 12, 10, 6, 8, 14, 16, 14, 6, 10, 10]
 def s := ![10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5]
 def g : (i : Fin 13) → Fin (e i) → Ideal O := by
   rintro ⟨i, hi⟩
   interval_cases i
-  exact ![I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0, I17N1, I19N0, I19N1, I23N0, I23N1]
+  exact ![I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0,
+    I17N1, I19N0, I19N1, I23N0, I23N1]
   exact ![I43N1, I43N2, I53N1, I53N2, I61N1]
   exact ![I97N1, I97N2]
-  exact ![I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2, I173N3]
+  exact ![I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2,
+    I173N3]
   exact ![I181N0, I181N1, I181N2, I181N3, I193N0, I193N1, I193N2, I193N3, I229N0, I229N1]
   exact ![I241N1, I241N2, I277N0, I277N1, I277N2, I277N3]
   exact ![I307N1, I307N2, I311N0, I311N1, I311N2, I311N3, I347N1, I347N2]
-  exact ![I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2, I401N3, I409N1, I409N2]
-  exact ![I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1, I457N2, I463N0, I463N1, I463N2, I463N3]
-  exact ![I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0, I541N1, I541N2, I541N3]
+  exact ![I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2,
+    I401N3, I409N1, I409N2]
+  exact ![I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1,
+    I457N2, I463N0, I463N1, I463N2, I463N3]
+  exact ![I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0,
+    I541N1, I541N2, I541N3]
   exact ![I557N1, I557N2, I587N1, I587N2, I593N1, I593N2]
   exact ![I607N1, I607N2, I617N0, I617N1, I617N2, I617N3, I619N1, I619N2, I631N1, I631N2]
   exact ![I661N1, I661N2, I673N0, I673N1, I673N2, I673N3, I683N1, I683N2, I691N1, I691N2]
@@ -305,112 +317,140 @@ def g : (i : Fin 13) → Fin (e i) → Ideal O := by
 def BM : (i : Fin 13) → Fin (e i) → (Fin 2 → ℕ) := by
   rintro ⟨i, hi⟩
   interval_cases i
-  exact ![![0, 0], ![2, 2], ![0, 1], ![1, 0], ![1, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![1, 1], ![2, 2], ![2, 1], ![1, 2], ![1, 1], ![1, 1], ![2, 2], ![1, 1], ![1, 2], ![2, 1]]
+  exact ![![0, 0], ![2, 2], ![0, 1], ![1, 0], ![1, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![1, 1],
+    ![2, 2], ![2, 1], ![1, 2], ![1, 1], ![1, 1], ![2, 2], ![1, 1], ![1, 2], ![2, 1]]
   exact ![![0, 2], ![2, 0], ![1, 2], ![2, 1], ![2, 2]]
   exact ![![2, 2], ![2, 2]]
-  exact ![![1, 1], ![1, 1], ![0, 1], ![1, 0], ![1, 0], ![0, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 2]]
+  exact ![![1, 1], ![1, 1], ![0, 1], ![1, 0], ![1, 0], ![0, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2],
+    ![2, 1], ![1, 2]]
   exact ![![0, 2], ![1, 0], ![0, 1], ![2, 0], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 1], ![1, 2]]
   exact ![![0, 0], ![0, 0], ![1, 0], ![0, 2], ![2, 0], ![0, 1]]
   exact ![![1, 0], ![0, 1], ![0, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 0], ![0, 0]]
-  exact ![![0, 0], ![0, 0], ![2, 2], ![2, 2], ![2, 0], ![0, 2], ![0, 0], ![0, 0], ![2, 0], ![0, 1], ![1, 0], ![0, 2], ![0, 1], ![1, 0]]
-  exact ![![1, 0], ![0, 1], ![2, 2], ![2, 2], ![1, 1], ![1, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 0], ![0, 2], ![2, 2], ![0, 2], ![2, 2], ![2, 0]]
-  exact ![![0, 2], ![2, 0], ![1, 1], ![0, 1], ![1, 1], ![1, 0], ![0, 0], ![0, 0], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 1], ![1, 2]]
+  exact ![![0, 0], ![0, 0], ![2, 2], ![2, 2], ![2, 0], ![0, 2], ![0, 0], ![0, 0], ![2, 0], ![0, 1],
+    ![1, 0], ![0, 2], ![0, 1], ![1, 0]]
+  exact ![![1, 0], ![0, 1], ![2, 2], ![2, 2], ![1, 1], ![1, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1],
+    ![2, 0], ![0, 2], ![2, 2], ![0, 2], ![2, 2], ![2, 0]]
+  exact ![![0, 2], ![2, 0], ![1, 1], ![0, 1], ![1, 1], ![1, 0], ![0, 0], ![0, 0], ![1, 2], ![2, 1],
+    ![1, 2], ![2, 1], ![2, 1], ![1, 2]]
   exact ![![2, 0], ![0, 2], ![2, 0], ![0, 2], ![1, 2], ![2, 1]]
   exact ![![2, 1], ![1, 2], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 1], ![1, 1]]
   exact ![![1, 1], ![1, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 1], ![0, 1], ![1, 0], ![2, 1], ![1, 2]]
 
 lemma primesGenerationAux0  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 0)) => PB692.Il ((indexPair_inv s) ⟨0,x⟩))).flatten ↔ y ∈ List.ofFn (g 0) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 0)) => PB692.Il ((indexPair_inv s) ⟨0,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 0) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0, I17N1, I17N1, I19N0, I19N1, I23N0, I23N1] ↔ y ∈ [I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0, I17N1, I19N0, I19N1, I23N0, I23N1]
+  show y ∈ [I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0,
+      I17N1, I17N1, I19N0, I19N1, I23N0, I23N1] ↔
+    y ∈ [I2N0, I3N0, I3N1, I3N2, I5N0, I5N1, I5N2, I7N0, I7N1, I11N0, I11N1, I13N0, I13N1, I17N0,
+      I17N1, I19N0, I19N1, I23N0, I23N1]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
-
 lemma primesGenerationAux1  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 1)) => PB692.Il ((indexPair_inv s) ⟨1,x⟩))).flatten ↔ y ∈ List.ofFn (g 1) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 1)) => PB692.Il ((indexPair_inv s) ⟨1,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 1) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
   show y ∈ [I43N1, I43N2, I53N1, I53N2, I61N1, I61N1] ↔ y ∈ [I43N1, I43N2, I53N1, I53N2, I61N1]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
-
 lemma primesGenerationAux2  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 2)) => PB692.Il ((indexPair_inv s) ⟨2,x⟩))).flatten ↔ y ∈ List.ofFn (g 2) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 2)) => PB692.Il ((indexPair_inv s) ⟨2,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 2) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
   show y ∈ [I97N1, I97N2] ↔ y ∈ [I97N1, I97N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
-
 lemma primesGenerationAux3  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 3)) => PB692.Il ((indexPair_inv s) ⟨3,x⟩))).flatten ↔ y ∈ List.ofFn (g 3) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 3)) => PB692.Il ((indexPair_inv s) ⟨3,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 3) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2, I173N3] ↔ y ∈ [I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2, I173N3]
+  show y ∈ [I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2,
+      I173N3] ↔
+    y ∈ [I149N0, I149N1, I149N2, I149N3, I151N1, I151N2, I167N1, I167N2, I173N0, I173N1, I173N2,
+      I173N3]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux4  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 4)) => PB692.Il ((indexPair_inv s) ⟨4,x⟩))).flatten ↔ y ∈ List.ofFn (g 4) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 4)) => PB692.Il ((indexPair_inv s) ⟨4,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 4) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I181N0, I181N1, I181N2, I181N3, I193N0, I193N1, I193N2, I193N3, I229N0, I229N0, I229N1, I229N1] ↔ y ∈ [I181N0, I181N1, I181N2, I181N3, I193N0, I193N1, I193N2, I193N3, I229N0, I229N1]
+  show y ∈ [I181N0, I181N1, I181N2, I181N3, I193N0, I193N1, I193N2, I193N3, I229N0, I229N0, I229N1,
+      I229N1] ↔
+    y ∈ [I181N0, I181N1, I181N2, I181N3, I193N0, I193N1, I193N2, I193N3, I229N0, I229N1]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux5  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 5)) => PB692.Il ((indexPair_inv s) ⟨5,x⟩))).flatten ↔ y ∈ List.ofFn (g 5) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 5)) => PB692.Il ((indexPair_inv s) ⟨5,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 5) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I241N1, I241N2, I277N0, I277N1, I277N2, I277N3] ↔ y ∈ [I241N1, I241N2, I277N0, I277N1, I277N2, I277N3]
+  show y ∈ [I241N1, I241N2, I277N0, I277N1, I277N2, I277N3] ↔
+    y ∈ [I241N1, I241N2, I277N0, I277N1, I277N2, I277N3]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux6  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 6)) => PB692.Il ((indexPair_inv s) ⟨6,x⟩))).flatten ↔ y ∈ List.ofFn (g 6) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 6)) => PB692.Il ((indexPair_inv s) ⟨6,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 6) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I307N1, I307N2, I311N0, I311N1, I311N2, I311N3, I347N1, I347N2] ↔ y ∈ [I307N1, I307N2, I311N0, I311N1, I311N2, I311N3, I347N1, I347N2]
+  show y ∈ [I307N1, I307N2, I311N0, I311N1, I311N2, I311N3, I347N1, I347N2] ↔
+    y ∈ [I307N1, I307N2, I311N0, I311N1, I311N2, I311N3, I347N1, I347N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux7  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 7)) => PB692.Il ((indexPair_inv s) ⟨7,x⟩))).flatten ↔ y ∈ List.ofFn (g 7) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 7)) => PB692.Il ((indexPair_inv s) ⟨7,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 7) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2, I401N3, I409N1, I409N2] ↔ y ∈ [I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2, I401N3, I409N1, I409N2]
+  show y ∈ [I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2,
+      I401N3, I409N1, I409N2] ↔
+    y ∈ [I359N1, I359N2, I367N1, I367N2, I373N1, I373N2, I383N0, I383N2, I401N0, I401N1, I401N2,
+      I401N3, I409N1, I409N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux8  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 8)) => PB692.Il ((indexPair_inv s) ⟨8,x⟩))).flatten ↔ y ∈ List.ofFn (g 8) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 8)) => PB692.Il ((indexPair_inv s) ⟨8,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 8) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1, I457N2, I463N0, I463N1, I463N2, I463N3] ↔ y ∈ [I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1, I457N2, I463N0, I463N1, I463N2, I463N3]
+  show y ∈ [I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1,
+      I457N2, I463N0, I463N1, I463N2, I463N3] ↔
+    y ∈ [I421N1, I421N2, I431N1, I431N2, I433N1, I433N2, I439N1, I439N2, I449N1, I449N2, I457N1,
+      I457N2, I463N0, I463N1, I463N2, I463N3]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux9  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 9)) => PB692.Il ((indexPair_inv s) ⟨9,x⟩))).flatten ↔ y ∈ List.ofFn (g 9) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 9)) => PB692.Il ((indexPair_inv s) ⟨9,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 9) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0, I541N1, I541N2, I541N3] ↔ y ∈ [I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0, I541N1, I541N2, I541N3]
+  show y ∈ [I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0,
+      I541N1, I541N2, I541N3] ↔
+    y ∈ [I467N1, I467N2, I491N0, I491N1, I491N2, I491N3, I503N1, I503N2, I509N1, I509N2, I541N0,
+      I541N1, I541N2, I541N3]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux10  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 10)) => PB692.Il ((indexPair_inv s) ⟨10,x⟩))).flatten ↔ y ∈ List.ofFn (g 10) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 10)) => PB692.Il ((indexPair_inv s) ⟨10,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 10) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I557N1, I557N2, I587N1, I587N2, I593N1, I593N2] ↔ y ∈ [I557N1, I557N2, I587N1, I587N2, I593N1, I593N2]
+  show y ∈ [I557N1, I557N2, I587N1, I587N2, I593N1, I593N2] ↔
+    y ∈ [I557N1, I557N2, I587N1, I587N2, I593N1, I593N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux11  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 11)) => PB692.Il ((indexPair_inv s) ⟨11,x⟩))).flatten ↔ y ∈ List.ofFn (g 11) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 11)) => PB692.Il ((indexPair_inv s) ⟨11,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 11) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I607N1, I607N2, I617N0, I617N1, I617N2, I617N3, I619N1, I619N2, I631N1, I631N2] ↔ y ∈ [I607N1, I607N2, I617N0, I617N1, I617N2, I617N3, I619N1, I619N2, I631N1, I631N2]
+  show y ∈ [I607N1, I607N2, I617N0, I617N1, I617N2, I617N3, I619N1, I619N2, I631N1, I631N2] ↔
+    y ∈ [I607N1, I607N2, I617N0, I617N1, I617N2, I617N3, I619N1, I619N2, I631N1, I631N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
-
 
 lemma primesGenerationAux12  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 12)) => PB692.Il ((indexPair_inv s) ⟨12,x⟩))).flatten ↔ y ∈ List.ofFn (g 12) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 12)) => PB692.Il ((indexPair_inv s) ⟨12,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 12) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I661N1, I661N2, I673N0, I673N1, I673N2, I673N3, I683N1, I683N2, I691N1, I691N2] ↔ y ∈ [I661N1, I661N2, I673N0, I673N1, I673N2, I673N3, I683N1, I683N2, I691N1, I691N2]
+  show y ∈ [I661N1, I661N2, I673N0, I673N1, I673N2, I673N3, I683N1, I683N2, I691N1, I691N2] ↔
+    y ∈ [I661N1, I661N2, I673N0, I673N1, I673N2, I673N3, I683N1, I683N2, I691N1, I691N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
-
-lemma primesGenerationAux {x} : x ∈ (List.ofFn PB692.Il).flatten ↔ x ∈ List.ofFn (Fin.addCasesIter e g) := by
+lemma primesGenerationAux {x} :
+    x ∈ (List.ofFn PB692.Il).flatten ↔ x ∈ List.ofFn (Fin.addCasesIter e g) := by
   refine (list_flatten_eq_list_addCasesIter g (s := s) PB692.Il ?_ x)
   rintro ⟨i, hi⟩ x
   interval_cases i
@@ -428,12 +468,15 @@ lemma primesGenerationAux {x} : x ∈ (List.ofFn PB692.Il).flatten ↔ x ∈ Lis
   · exact primesGenerationAux11
   · exact primesGenerationAux12
 
-lemma primesGenerationBelow : {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < 692} ⊆ Set.range (Fin.addCasesIter e g) :=
-  le_primes_below_bound_of_PrimesBelowBoundCertificate_le' (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv ((Fin.addCasesIter e g)) PB692 (fun _ hx => primesGenerationAux.1 hx)
+lemma primesGenerationBelow : {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < 692} ⊆
+    Set.range (Fin.addCasesIter e g) :=
+  le_primes_below_bound_of_PrimesBelowBoundCertificate_le'
+    (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv ((Fin.addCasesIter e g)) PB692
+    (fun _ hx => primesGenerationAux.1 hx)
 
 def g' : Fin 132 → nonZeroDivisors (Ideal O) := by
   intro i
-  have : (Fin.addCasesIter e g) i ∈ (List.ofFn PB692.Il).flatten := by
+  haveI : (Fin.addCasesIter e g) i ∈ (List.ofFn PB692.Il).flatten := by
     simp only [primesGenerationAux, List.mem_ofFn]
     exact ⟨i, rfl⟩
   exact Ideal.toNonZeroDivisorOfNeZero ((Fin.addCasesIter e g) i)
@@ -444,7 +487,8 @@ def x : Fin 2 → Ideal O := ![J0,J1]
 def x' :  Fin 2 → nonZeroDivisors (Ideal O) := by
   refine fun i => Ideal.toNonZeroDivisorOfNeZero (x i) (?_ )
   unfold x
-  rw [← Submodule.zero_eq_bot, ← pow_ne_zero_iff (n := ![3, 3] i) (by fin_cases i <;> decide) , NPSU3.h]
+  rw [← Submodule.zero_eq_bot, ← pow_ne_zero_iff (n := ![3, 3] i) (by fin_cases i <;> decide) ,
+    NPSU3.h]
   simp only [ Submodule.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, NPSU3]
   fin_cases i
   · dsimp [alpha0] ; rw [(LinearEquiv.map_eq_zero_iff B.equivFun.symm)] ; decide
@@ -459,9 +503,13 @@ lemma x'_apply : ∀ (i : Fin 2), ↑(x' i) = x i := by
   rfl
 
 lemma relations_proof0 (i : Fin 19) : IsInClass O x (g 0 i) (BM 0 i) := by
-  show IsInClass O x (g 0 i) (![![0, 0], ![2, 2], ![0, 1], ![1, 0], ![1, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![1, 1], ![2, 2], ![2, 1], ![1, 2], ![1, 1], ![1, 1], ![2, 2], ![1, 1], ![1, 2], ![2, 1]] i)
+  show IsInClass O x (g 0
+    i) (![![0, 0], ![2, 2], ![0, 1], ![1, 0], ![1, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![1, 1],
+      ![2, 2], ![2, 1], ![1, 2], ![1, 1], ![1, 1], ![2, 2], ![1, 1], ![1, 2], ![2, 1]]
+    i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
   · dsimp
     simp only [pow_zero, mul_one]
@@ -490,152 +538,200 @@ lemma relations_proof0 (i : Fin 19) : IsInClass O x (g 0 i) (BM 0 i) := by
   · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R7N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R11N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R11N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R11N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R11N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R17N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R17N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R17N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R17N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R19N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R19N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R19N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R19N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R23N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R23N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R23N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R23N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof1 (i : Fin 5) : IsInClass O x (g 1 i) (BM 1 i) := by
   show IsInClass O x (g 1 i) (![![0, 2], ![2, 0], ![1, 2], ![2, 1], ![2, 2]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R53N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R53N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R53N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R53N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R61N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R61N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof2 (i : Fin 2) : IsInClass O x (g 2 i) (BM 2 i) := by
   show IsInClass O x (g 2 i) (![![2, 2], ![2, 2]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R97N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R97N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R97N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R97N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof3 (i : Fin 12) : IsInClass O x (g 3 i) (BM 3 i) := by
-  show IsInClass O x (g 3 i) (![![1, 1], ![1, 1], ![0, 1], ![1, 0], ![1, 0], ![0, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 2]] i)
+  show IsInClass O x (g 3
+    i) (![![1, 1], ![1, 1], ![0, 1], ![1, 0], ![1, 0], ![0, 1], ![2, 0], ![0, 2], ![2, 1], ![1, 2],
+      ![2, 1], ![1, 2]]
+    i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R149N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R151N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R151N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R151N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R151N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R167N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R167N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R167N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R167N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R173N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof4 (i : Fin 10) : IsInClass O x (g 4 i) (BM 4 i) := by
-  show IsInClass O x (g 4 i) (![![0, 2], ![1, 0], ![0, 1], ![2, 0], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 1], ![1, 2]] i)
+  show IsInClass O x (g 4 i)
+    (![![0, 2], ![1, 0], ![0, 1], ![2, 0], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 1], ![1, 2]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R181N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R193N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R229N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R229N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R229N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R229N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof5 (i : Fin 6) : IsInClass O x (g 5 i) (BM 5 i) := by
   show IsInClass O x (g 5 i) (![![0, 0], ![0, 0], ![1, 0], ![0, 2], ![2, 0], ![0, 1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -644,41 +740,53 @@ lemma relations_proof5 (i : Fin 6) : IsInClass O x (g 5 i) (BM 5 i) := by
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R277N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof6 (i : Fin 8) : IsInClass O x (g 6 i) (BM 6 i) := by
-  show IsInClass O x (g 6 i) (![![1, 0], ![0, 1], ![0, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 0], ![0, 0]] i)
+  show IsInClass O x (g 6 i)
+    (![![1, 0], ![0, 1], ![0, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 0], ![0, 0]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R307N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R307N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R307N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R307N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R311N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -689,9 +797,13 @@ lemma relations_proof6 (i : Fin 8) : IsInClass O x (g 6 i) (BM 6 i) := by
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
 
 lemma relations_proof7 (i : Fin 14) : IsInClass O x (g 7 i) (BM 7 i) := by
-  show IsInClass O x (g 7 i) (![![0, 0], ![0, 0], ![2, 2], ![2, 2], ![2, 0], ![0, 2], ![0, 0], ![0, 0], ![2, 0], ![0, 1], ![1, 0], ![0, 2], ![0, 1], ![1, 0]] i)
+  show IsInClass O x (g 7
+    i) (![![0, 0], ![0, 0], ![2, 2], ![2, 2], ![2, 0], ![0, 2], ![0, 0], ![0, 0], ![2, 0], ![0, 1],
+      ![1, 0], ![0, 2], ![0, 1], ![1, 0]]
+    i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -700,16 +812,20 @@ lemma relations_proof7 (i : Fin 14) : IsInClass O x (g 7 i) (BM 7 i) := by
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R367N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R367N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R367N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R367N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R373N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R373N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R373N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R373N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -718,101 +834,137 @@ lemma relations_proof7 (i : Fin 14) : IsInClass O x (g 7 i) (BM 7 i) := by
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R401N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R409N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R409N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R409N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R409N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof8 (i : Fin 16) : IsInClass O x (g 8 i) (BM 8 i) := by
-  show IsInClass O x (g 8 i) (![![1, 0], ![0, 1], ![2, 2], ![2, 2], ![1, 1], ![1, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 0], ![0, 2], ![2, 2], ![0, 2], ![2, 2], ![2, 0]] i)
+  show IsInClass O x (g 8
+    i) (![![1, 0], ![0, 1], ![2, 2], ![2, 2], ![1, 1], ![1, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1],
+      ![2, 0], ![0, 2], ![2, 2], ![0, 2], ![2, 2], ![2, 0]]
+    i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R421N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R421N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R421N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R421N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R431N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R431N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R431N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R431N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R433N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R433N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R433N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R433N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R439N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R439N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R439N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R439N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R449N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R449N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R449N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R449N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R457N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R457N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R457N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R457N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R463N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof9 (i : Fin 14) : IsInClass O x (g 9 i) (BM 9 i) := by
-  show IsInClass O x (g 9 i) (![![0, 2], ![2, 0], ![1, 1], ![0, 1], ![1, 1], ![1, 0], ![0, 0], ![0, 0], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![2, 1], ![1, 2]] i)
+  show IsInClass O x (g 9
+    i) (![![0, 2], ![2, 0], ![1, 1], ![0, 1], ![1, 1], ![1, 0], ![0, 0], ![0, 0], ![1, 2], ![2, 1],
+      ![1, 2], ![2, 1], ![2, 1], ![1, 2]]
+    i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R467N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R467N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R467N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R467N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R491N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -821,125 +973,163 @@ lemma relations_proof9 (i : Fin 14) : IsInClass O x (g 9 i) (BM 9 i) := by
   · simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R509N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R509N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R509N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R509N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R541N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof10 (i : Fin 6) : IsInClass O x (g 10 i) (BM 10 i) := by
   show IsInClass O x (g 10 i) (![![2, 0], ![0, 2], ![2, 0], ![0, 2], ![1, 2], ![2, 1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R557N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R557N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R557N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R557N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R587N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R587N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R587N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R587N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R593N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R593N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R593N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R593N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof11 (i : Fin 10) : IsInClass O x (g 11 i) (BM 11 i) := by
-  show IsInClass O x (g 11 i) (![![2, 1], ![1, 2], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 1], ![1, 1]] i)
+  show IsInClass O x (g 11 i)
+    (![![2, 1], ![1, 2], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 2], ![2, 1], ![1, 1], ![1, 1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R607N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R607N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R607N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R607N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R617N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R619N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R619N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R619N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R619N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R631N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R631N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R631N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R631N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof12 (i : Fin 10) : IsInClass O x (g 12 i) (BM 12 i) := by
-  show IsInClass O x (g 12 i) (![![1, 1], ![1, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 1], ![0, 1], ![1, 0], ![2, 1], ![1, 2]] i)
+  show IsInClass O x (g 12 i)
+    (![![1, 1], ![1, 1], ![0, 2], ![2, 0], ![1, 0], ![0, 1], ![0, 1], ![1, 0], ![2, 1], ![1, 2]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   dsimp
   fin_cases i
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R661N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R661N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R661N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R661N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R673N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R683N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R683N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R683N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R683N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R691N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R691N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R691N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R691N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
-theorem class_group_generator : Subgroup.closure (Set.range (fun i => ClassGroup.mk0 (x' i))) = ⊤ := by
+theorem class_group_generator :
+    Subgroup.closure (Set.range (fun i => ClassGroup.mk0 (x' i))) = ⊤ := by
   refine subgroup_closure_eq_classGroup'' (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv
       g'_apply x'_apply ?_ primesGenerationBelow (Fin.addCasesIter e BM) ?_
   · refine lt_of_le_of_lt K_minowski ?_
@@ -967,9 +1157,9 @@ def ClassGroupO_equiv : (∀ i : Fin 2 , (ZMod (![3, 3] i))) ≃+ Additive (Clas
     fin_cases i <;>  exact {out := by decide}
   refine ClassGroup_equiv_of_pSaturatedCertificate x'_apply NPSU3.h class_group_generator ?_
   rintro ⟨p, hp1, hp2⟩
-  have : ∏ i, ![3, 3] i = ∏ i, (![3] i) ^ (![2] i)  := by decide
+  haveI : ∏ i, ![3, 3] i = ∏ i, (![3] i) ^ (![2] i)  := by decide
   rw [this] at hp2
-  have hp_cases : p ∈ [3] := by
+  haveI hp_cases : p ∈ [3] := by
     obtain ⟨j ,hj1, hj2⟩  := Prime.exists_mem_finset_dvd (Nat.prime_iff.mp hp1) hp2
     show p ∈ List.ofFn ![3]
     rw [(Nat.prime_dvd_prime_iff_eq hp1 ?_).1 (Nat.Prime.dvd_of_dvd_pow hp1 hj2), List.mem_ofFn]
@@ -981,7 +1171,8 @@ def ClassGroupO_equiv : (∀ i : Fin 2 , (ZMod (![3, 3] i))) ≃+ Additive (Clas
   exact NPSU3
   omega
 
-def class_group_equiv : (∀ i : Fin 2 , (ZMod (![3, 3] i))) ≃+ Additive (ClassGroup (NumberField.RingOfIntegers K)) := by
+def class_group_equiv :
+    (∀ i : Fin 2 , (ZMod (![3, 3] i))) ≃+ Additive (ClassGroup (NumberField.RingOfIntegers K)) := by
  refine AddEquiv.trans ClassGroupO_equiv ?_
  exact MulEquiv.toAdditive (ClassGroup.congr
     ((Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv))

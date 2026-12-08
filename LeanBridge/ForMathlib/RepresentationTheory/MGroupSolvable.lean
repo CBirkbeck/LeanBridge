@@ -54,8 +54,6 @@ lemma Subgroup.indClassFun_eq_index_of_forall_conj {k : Type*} [Semiring k] {H :
     exact congrArg f <| Subtype.ext hy.symm
   simp [indClassFun_apply, h1, index_eq_card, Fintype.card_eq_nat_card]
 
-variable [Finite G]
-
 lemma FDRep.character_eq_character_one_of_forall_irreducibleCharacter_eq
     [Invertible (Nat.card G : ℂ)] (V : FDRep ℂ G) {g : G}
     (h : ∀ i, characterDegree ℂ i ≤ finrank ℂ V → irreducibleCharacter ℂ i g =
@@ -77,6 +75,8 @@ lemma FDRep.character_eq_character_one_of_forall_irreducibleCharacter_eq
   · rw [irreducibleCharacter_one, h i <| (Nat.le_mul_of_pos_left _ hm).trans <| h1 ▸
       Finset.single_le_sum (f := fun i ↦ m i * characterDegree ℂ i) (fun _ _ ↦ Nat.zero_le _)
         (Finset.mem_univ i)]
+
+variable [Finite G]
 
 namespace IsMGroup
 

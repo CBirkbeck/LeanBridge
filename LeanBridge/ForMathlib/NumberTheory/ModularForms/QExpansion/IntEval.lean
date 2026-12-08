@@ -42,9 +42,11 @@ def powTruncG (n : ℕ) (l : List R) : ℕ → List R
   | 0 => oneTruncG n
   | k + 1 => mulTruncG n l (powTruncG n l k)
 /-- q-expansion of `E₄` truncated to length `n`, over any ring. -/
-def E4G (n : ℕ) : List R := (range n).map fun m => if m = 0 then (1 : R) else 240 * (sigmaKK 3 m : R)
+def E4G (n : ℕ) : List R :=
+  (range n).map fun m => if m = 0 then (1 : R) else 240 * (sigmaKK 3 m : R)
 /-- q-expansion of `E₆` truncated to length `n`, over any ring. -/
-def E6G (n : ℕ) : List R := (range n).map fun m => if m = 0 then (1 : R) else -504 * (sigmaKK 5 m : R)
+def E6G (n : ℕ) : List R :=
+  (range n).map fun m => if m = 0 then (1 : R) else -504 * (sigmaKK 5 m : R)
 /-- Truncated q-expansion of the monomial `c · E₄^a · E₆^b`, over any ring. -/
 def monomialEisG (a b : ℕ) (c : R) (n : ℕ) : List R :=
   smulTruncG n c (mulTruncG n (powTruncG n (E4G n) a) (powTruncG n (E6G n) b))
@@ -128,7 +130,7 @@ end RingHomMap
 /-! ## `evalEisListG` commutes with ring homomorphisms -/
 
 section Hom
-variable {R S : Type*} [CommRing R] [DecidableEq R] [CommRing S] [DecidableEq S]
+variable {R S : Type*} [CommRing R] [CommRing S]
 
 lemma mulTruncG_map (f : R →+* S) (n : ℕ) (a b : List R) :
     (mulTruncG n a b).map f = mulTruncG n (a.map f) (b.map f) := by
@@ -187,11 +189,12 @@ end Hom
 /-! ## `evalEisListG` and constant scaling of coefficients -/
 
 section Scale
-variable {R : Type*} [CommRing R] [DecidableEq R]
+variable {R : Type*} [CommRing R]
 
-lemma addTruncG_map_mul (c : R) (n : ℕ) (a b : List R) :
-    (addTruncG n a b).map (fun x => c * x) = addTruncG n (a.map (fun x => c * x)) (b.map (fun x => c * x)) := by
-  simp only [addTruncG, List.map_take, addPointwise_map_add (fun x => c * x) (fun x y => mul_add c x y)]
+lemma addTruncG_map_mul (c : R) (n : ℕ) (a b : List R) : (addTruncG n a b).map (fun x => c * x) =
+    addTruncG n (a.map (fun x => c * x)) (b.map (fun x => c * x)) := by
+  simp only [addTruncG, List.map_take,
+    addPointwise_map_add (fun x => c * x) (fun x y => mul_add c x y)]
 
 lemma monomialEisG_smul (c c0 : R) (a b n : ℕ) :
     monomialEisG a b (c * c0) n = (monomialEisG a b c0 n).map (fun x => c * x) := by
@@ -205,7 +208,8 @@ lemma evalEisListG_smul_coeff (c : R) (P : List (ℕ × ℕ × R)) (n : ℕ) :
   | cons abc tl ih =>
     show addTruncG n (monomialEisG abc.1 abc.2.1 (c * abc.2.2) n)
           (evalEisListG (tl.map (fun t => (t.1, t.2.1, c * t.2.2))) n)
-      = (addTruncG n (monomialEisG abc.1 abc.2.1 abc.2.2 n) (evalEisListG tl n)).map (fun x => c * x)
+      = (addTruncG n (monomialEisG abc.1 abc.2.1 abc.2.2 n)
+          (evalEisListG tl n)).map (fun x => c * x)
     rw [addTruncG_map_mul, ih, monomialEisG_smul]
 
 end Scale

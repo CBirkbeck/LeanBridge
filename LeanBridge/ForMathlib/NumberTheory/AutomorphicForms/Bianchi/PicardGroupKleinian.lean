@@ -344,8 +344,9 @@ lemma isFundamentalDomain_picardGroup_iff : IsFundamentalDomain PicardGroup s hy
     exact h.aedisjoint fun e ↦ hγδ (by rw [e])
   · rcases picardToPSL.rangeRestrict_surjective γ' with ⟨γ, rfl⟩
     exact ⟨γ, by rwa [← rangeRestrict_picardToPSL_smul]⟩
-  · have h' := h.aedisjoint ((MonoidHom.rangeRestrict_injective_iff.mpr picardToPSL_injective).ne
-      hγδ)
+  · have h' : (AEDisjoint hyperbolicVolume).onFun (fun g : picardSubgroup ↦ g • s)
+        (picardToPSL.rangeRestrict γ) (picardToPSL.rangeRestrict δ) :=
+      h.aedisjoint ((MonoidHom.rangeRestrict_injective_iff.mpr picardToPSL_injective).ne hγδ)
     dsimp only [Function.onFun] at h'
     rwa [rangeRestrict_picardToPSL_smul_set, rangeRestrict_picardToPSL_smul_set] at h'
 

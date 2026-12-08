@@ -52,7 +52,8 @@ lemma orderOf_of_IsOrderOf {G : Type*} [Monoid G] {x : G} {n : ℕ} (h : IsOrder
     exact h.hnid a
 
 lemma is_primitive_root_finite_field {F : Type*} [Field F] [Fintype F] {n : ℕ}
-  (hcard : n = Fintype.card F - 1) (ζ : F) (h : IsOrderOf ζ n) : IsPrimitiveRoot ζ (Fintype.card Fˣ) := by
+    (hcard : n = Fintype.card F - 1) (ζ : F) (h : IsOrderOf ζ n) :
+    IsPrimitiveRoot ζ (Fintype.card Fˣ) := by
   convert IsPrimitiveRoot.orderOf ζ
   rw [orderOf_of_IsOrderOf h, hcard]
   exact Fintype.card_units F
@@ -66,7 +67,7 @@ noncomputable def LogFiniteZMod {O : Type*} [CommRing O] {q : ℕ}
   [hq : Fact $ Nat.Prime q] {I : Ideal O} (hcard : Nat.card (O ⧸ I) = q)
   {ζ : ℕ} (hr : IsPrimitiveRoot (ζ : ZMod q) (q - 1)) (p : ℕ) : O → ZMod p := by
   intro x
-  let φ := ((modIdealToZMod (hq).out (I) (hcard)).comp (Ideal.Quotient.mk (I)))
+  letI φ : O →+* ZMod q := ((modIdealToZMod (hq).out (I) (hcard)).comp (Ideal.Quotient.mk (I)))
   refine LogFiniteRing (ζ := (ζ : ZMod q)) ?_ p (φ x)
   convert hr
   simp only [ZMod.card_units_eq_totient, Nat.totient_prime hq.out]
@@ -86,7 +87,8 @@ structure DiscreteLogCertificate {O : Type*} [CommRing O] {q ζ : ℕ}
   hxeq : x =  B.equivFun.symm xcoord
   m : ℤ
   C : Fin r → ℤ
-  hCeq : List.ofFn C = List.ofFn xcoord + List.ofFn (fun (i : Fin r) => if i = 0 then (- m : ℤ) else 0)
+  hCeq : List.ofFn C =
+    List.ofFn xcoord + List.ofFn (fun (i : Fin r) => if i = 0 then (- m : ℤ) else 0)
   hmem :  B.equivFun.symm C ∈ I
   k : ℕ
   hpow : (ζ : ZMod q) ^ k = m
@@ -120,7 +122,7 @@ lemma eq_of_DiscreteLogCertificate {O : Type*} [CommRing O] {q ζ : ℕ}
 
 section
 
-variable {ι τ κ : Type*} {O : Type*} [CommRing O] [Fintype ι] [Fintype τ]
+variable {ι τ κ : Type*} {O : Type*} [CommRing O] [Fintype ι]
   (p : ℕ) {q : τ → ℕ} [hF : ∀ i, Fact $ Nat.Prime (q i)]
   {I : τ → Ideal O} (hcard : ∀ j, Nat.card (O ⧸ (I j)) = q j)
   (x : ι → O) {ζ : τ → ℕ} (hr : ∀ i, IsPrimitiveRoot (ζ i : ZMod (q i)) (q i - 1))
@@ -153,9 +155,11 @@ lemma hr_aux : ∀ i , IsPrimitiveRoot (ζ i : ZMod (q i)) (Fintype.card (F q i)
 noncomputable def MatrixLogZMod : Matrix τ ι (ZMod p) :=
   fun i j => LogFiniteZMod (hcard i) (hr i) p (x j)
 
+variable [Fintype τ] in
 lemma MatrixLog_eq :
   MatrixLogZMod p hcard x hr = MatrixLogProd p (F q) (φ hcard) x _ (hr_aux hr) := by rfl
 
+variable [Fintype τ] in
 lemma not_principal_of_full_rank_matrixLogZMod {p n : ℕ} [hp : Fact $ Nat.Prime p]
     [IsDomain O] (u : ι → O) (hu : ∀ i, IsUnit (u i))
     (hugen : ∀ (w : Oˣ), (∃ (e : ι → ℕ) , (∃ (t : Oˣ) , w = (∏ (i : ι), (u i) ^ (e i)) * t ^ p)))
@@ -165,7 +169,8 @@ lemma not_principal_of_full_rank_matrixLogZMod {p n : ℕ} [hp : Fact $ Nat.Prim
     (hrank : (MatrixLogZMod p hcard (Sum.elim (fun i => u i)
       (fun (_ : Fin 1) => a)) hr).rank = Fintype.card ι + 1) :
     ¬ ∃ b, J = Ideal.span {b} := by
-  refine not_principal_of_full_rank_matrix (F q) u hu hugen (φ hcard) (fun i => ↑(ζ i)) (hr_aux hr) ?_ J a ?_ hdvdp h ?_
+  refine not_principal_of_full_rank_matrix (F q) u hu hugen (φ hcard) (fun i => ↑(ζ i)) (hr_aux hr)
+    ?_ J a ?_ hdvdp h ?_
   · intro i
     unfold F
     simp only [ZMod.card_units_eq_totient, Nat.totient_prime (hF i).out]
@@ -176,6 +181,7 @@ lemma not_principal_of_full_rank_matrixLogZMod {p n : ℕ} [hp : Fact $ Nat.Prim
   · erw [← MatrixLog_eq p hcard _ hr]
     exact hrank
 
+variable [Fintype τ] in
 /-- Specialized version of `not_principal_of_full_rank_matrix''`. -/
 lemma pSaturated_of_full_rank_matrixLogZMod [IsIntegrallyClosed O] {κ γ} [Fintype κ] [Fintype γ]
     {p : ℕ} [hp : Fact $ Nat.Prime p]
@@ -202,6 +208,7 @@ lemma pSaturated_of_full_rank_matrixLogZMod [IsIntegrallyClosed O] {κ γ} [Fint
     apply (isUnit_iff_ne_zero (a := (φ hcard i) (a (ψ j)))).2
     exact hua i j
 
+variable [Fintype τ] in
 /-- Specialized version of `units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion`. -/
 lemma units_linear_independent_not_dvd_torsion_of_full_rank {p : ℕ} [hp : Fact $ Nat.Prime p]
     [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
@@ -220,6 +227,7 @@ lemma units_linear_independent_not_dvd_torsion_of_full_rank {p : ℕ} [hp : Fact
   · erw [← MatrixLog_eq p hcard _ hr]
     exact hrank
 
+variable [Fintype τ] in
 /-- Specialized version of `units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion`. -/
 lemma units_up_to_p_power_not_dvd_torsion_of_full_rank {p : ℕ} [hp : Fact $ Nat.Prime p]
     [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
@@ -238,6 +246,7 @@ lemma units_up_to_p_power_not_dvd_torsion_of_full_rank {p : ℕ} [hp : Fact $ Na
   · erw [← MatrixLog_eq p hcard _ hr]
     exact hrank
 
+variable [Fintype τ] in
 /-- Specialized version of `units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion`. -/
 lemma units_up_to_p_power_dvd_torsion_of_full_rank [Fintype κ] {p : ℕ} [hp : Fact $ Nat.Prime p]
     [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
@@ -259,8 +268,10 @@ lemma units_up_to_p_power_dvd_torsion_of_full_rank [Fintype κ] {p : ℕ} [hp : 
   · erw [← MatrixLog_eq p hcard _ hr]
     exact hrank
 
+variable [Fintype τ] in
 lemma units_linear_independent_dvd_torsion_of_full_rank [Fintype κ] {p : ℕ}
-    [hp : Fact $ Nat.Prime p] [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
+    [hp : Fact $ Nat.Prime p] [IsDomain O]
+    [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
     [Module.Free ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
     (u : ι → O) (hu : ∀ i, IsUnit (u i)) (hdvd : ∀ i, p ∣ q i - 1)
     (v : κ → O) (hv : ∀ i, IsUnit (v i))
@@ -392,7 +403,8 @@ structure pMaximalUnitsCertificateDvdT (O : Type*) [CommRing O] (p : ℕ) where
   hdvd : ∀ i, p ∣ q i - 1
   M : Matrix (Fin t) (Fin (r + 1)) (ZMod p)
   /-- First columns of the matrix-/
-  hM1 : ∀ i, ∀ {j} , ∀ hj : j < r , M i (Fin.ofNat _ j) = LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩)
+  hM1 : ∀ i, ∀ {j} , ∀ hj : j < r , M i (Fin.ofNat _ j) =
+    LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩)
   hM2 : ∀ i, M i ((Fin.ofNat _ r)) = LogFiniteZMod (hcard i) (hr i) p v
   Minv : Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p)
   hInv : (M.submatrix (Fin.castLE hrle) id) * Minv = 1
@@ -420,7 +432,8 @@ lemma torsion_of_pMaximalUnitsCertificateDvdT {O : Type*} [CommRing O] {p : ℕ}
     (C.hr (Fin.castLE C.hrle i)) p C.v ≠ 0 := by
     by_contra! h
     simp_rw [← C.hM2] at h
-    have : (C.Minv *(C.M.submatrix (Fin.castLE C.hrle) id)) (Fin.ofNat _ C.r) (Fin.ofNat _ C.r) = 1 := by
+    have : (C.Minv *(C.M.submatrix (Fin.castLE C.hrle) id)) (Fin.ofNat _ C.r) (Fin.ofNat _ C.r) =
+        1 := by
       rw [mul_eq_one_comm.1 C.hInv]
       simp only [Matrix.one_apply_eq]
     rw [Matrix.mul_apply] at this
@@ -714,7 +727,7 @@ lemma pSaturated_of_CertificateDvdT {O : Type*} [CommRing O]
 /-- An isomorphism between the class group and an explicit finite group from
   certificates of `p`-saturation at every prime.  -/
 noncomputable def ClassGroup_equiv_of_pSaturatedCertificate  {O : Type*} [CommRing O]
-    [IsDomain O] [IsDedekindDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
+    [IsDedekindDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
     [Module.Free ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))] [IsCyclic (CommGroup.torsion Oˣ)]
     {c : ℕ} {J : Fin c → Ideal O} {n : Fin c → ℕ} [∀ i, NeZero (n i)]
     {J' : Fin c → nonZeroDivisors (Ideal O)} (hJ' : ∀ i, ↑(J' i) = J i)
@@ -725,7 +738,8 @@ noncomputable def ClassGroup_equiv_of_pSaturatedCertificate  {O : Type*} [CommRi
     (∀ i : Fin c , (ZMod (n i))) ≃+ Additive (ClassGroup O) := by
   refine equivClassGroupOfSaturated hJ' h hgen ?_
   intro p hp hpdvd r b hr hdvd
-  let C' := C ⟨p, ⟨hp, hpdvd⟩⟩
+  let C' : pSaturatedClassGroupCertificateDvdT p J n ⊕ pSaturatedClassGroupCertificateNDvdT p J n :=
+    C ⟨p, ⟨hp, hpdvd⟩⟩
   cases C' with
   | inl C => exact pSaturated_of_CertificateDvdT C r b hr hdvd
   | inr C => exact pSaturated_of_CertificateNDvdT C r b hr hdvd
@@ -748,7 +762,8 @@ noncomputable def ClassGroup_equiv_of_pSaturatedCertificate  {O : Type*} [CommRi
  hu : ∀ (i : Fin r), IsUnit (u i)
  q : Fin (r + 1) → ℕ -- List of prime norms
  hqP : ∀ i, Fact (Nat.Prime (q i))
- I : Fin (r + 1) → Ideal O -- Corresponding list of ideals (advantage of degree 1: we dont have to prove they are prime)
+ I : Fin (r + 1) → Ideal O -- Corresponding list of ideals (advantage of degree 1: we dont have
+   -- to prove they are prime)
  hcard : ∀ j, Nat.card (O ⧸ I j) = q j
  ζ : Fin (r + 1) → ℕ
  hr : ∀ i, IsPrimitiveRoot (ζ i : ZMod (q i)) (q i - 1)
@@ -759,8 +774,10 @@ noncomputable def ClassGroup_equiv_of_pSaturatedCertificate  {O : Type*} [CommRi
  hJ : J ^ n = Ideal.span {a}
  hpndvdt : ¬p ∣ Nat.card (CommGroup.torsion Oˣ)
  M : Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p)
- hM1 : ∀ i, ∀ hj : j < r , M i j = LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩) -- First columns of the matrix
- hM2 : ∀ i , DiscreteLogCertificate (hcard i) (hr i) p a (M i r) -- Last column of the matrix. The certificate contains discrete log info.
+ hM1 : ∀ i, ∀ hj : j < r , M i j = LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩) -- First columns
+   -- of the matrix
+ hM2 : ∀ i , DiscreteLogCertificate (hcard i) (hr i) p a (M i r) -- Last column of the matrix. The
+   -- certificate contains discrete log info.
  hDl : ∀ i, ((hM2 i).m : ZMod (q i)) ≠ 0
  Minv : Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p)
  hInv : M * Minv = 1
@@ -803,10 +820,11 @@ lemma submatrix_of_NonPrincipalCertificateNDvdT {O : Type*} [CommRing O]
 lemma units_linear_independent_of_NonPrincipalCertificateNDvdT {O : Type*} [CommRing O]
   [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
   [Module.Free ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))] {J : Ideal O}
-  (C : NonPrincipalCertificateNDvdT J) :
-LinearIndependent ℤ (fun i => Additive.ofMul (QuotientGroup.mk (s := (CommGroup.torsion Oˣ)) (C.hu i).unit)) := by
+  (C : NonPrincipalCertificateNDvdT J) : LinearIndependent ℤ (fun i => Additive.ofMul
+    (QuotientGroup.mk (s := (CommGroup.torsion Oˣ)) (C.hu i).unit)) := by
   haveI : Fact $ Nat.Prime C.p := {out := C.hp}
-  refine units_linear_independent_not_dvd_torsion_of_full_rank (hF := fun i : Fin C.r => C.hqP i)  (fun i => C.hcard i)
+  refine units_linear_independent_not_dvd_torsion_of_full_rank (hF := fun i : Fin C.r => C.hqP i)
+    (fun i => C.hcard i)
     (fun i => C.hr i) C.u C.hu (fun i => C.hdvd i) C.hpndvdt ?_
   rw [← submatrix_of_NonPrincipalCertificateNDvdT C]
   refine le_antisymm ?_ ?_
@@ -844,7 +862,8 @@ lemma not_principal_of_NonPrincipalCertificateNDvdT  {O : Type*} [CommRing O]
     ?_ C.hdvd J C.a ?_ C.hpdvd C.hJ ?_
   · intro w
     obtain ⟨e, t, h1⟩ := units_of_NonPrincipalCertificateNDvdT C w
-    obtain ⟨e',h1, t', h2 ⟩ := (nat_up_to_power_of_int_up_to_power C.hu (Ne.symm (NeZero.ne' C.p)) e t h1)
+    obtain ⟨e',h1, t', h2 ⟩ := (nat_up_to_power_of_int_up_to_power C.hu (Ne.symm (NeZero.ne' C.p))
+      e t h1)
     use e' , t'
   · intro i
     rw [apply_map_ZMod (hq := C.hqP i) (C.hM2 i)]
@@ -878,7 +897,8 @@ v : O -- Generator of the torsion group (mod p-powers)
 m : ℕ
 hm : m ≠ 0
 hmv : v ^ m = 1 -- v is a torsion unit. Insetad of proving this directly,
-  --you could, for each prime power dividing m, give elements that order and consider the product. Or just use square and multiply.
+  --you could, for each prime power dividing m, give elements that order and consider the product.
+  -- Or just use square and multiply.
 q : Fin (r + 1 + 1) → ℕ -- List of prime norms
 hqP : ∀ i, Fact (Nat.Prime (q i))
 I : Fin (r + 1 + 1) → Ideal O -- Corresponding list of prime ideals
@@ -891,9 +911,11 @@ n : ℕ -- Power to raise the ideal (usually prime)
 hpdvd : p ∣ n
 hJ : J ^ n = Ideal.span {a}
 M : Matrix (Fin (r + 1 + 1)) (Fin (r + 1 + 1)) (ZMod p)
-hM1 : ∀ i, ∀ hj : j < r , M i j = LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩) -- First columns of the matrix
+hM1 : ∀ i, ∀ hj : j < r , M i j = LogFiniteZMod (hcard i) (hr i) p (u ⟨j, hj⟩) -- First columns
+  -- of the matrix
 hM2 : ∀ i, M i r = LogFiniteZMod (hcard i) (hr i) p v
-hM3 : ∀ i , DiscreteLogCertificate (hcard i) (hr i) p a (M i (r + 1)) -- Last column of the matrix. The certificate contains discrete log info.
+hM3 : ∀ i , DiscreteLogCertificate (hcard i) (hr i) p a (M i (r + 1)) -- Last column of the
+  -- matrix. The certificate contains discrete log info.
 hDl : ∀ i, ((hM3 i).m : ZMod (q i)) ≠ 0
 Minv : Matrix (Fin (r + 1 + 1)) (Fin (r + 1 + 1)) (ZMod p)
 hInv : M * Minv = 1
@@ -1007,10 +1029,12 @@ lemma units_linear_independent_of_NonPrincipalCertificateDvdT {O : Type*} [CommR
   [IsDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
   [Module.Free ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
   [IsCyclic (CommGroup.torsion Oˣ)] {J : Ideal O}
-  (C : NonPrincipalCertificateDvdT J) :
-  LinearIndependent ℤ (fun i => Additive.ofMul (QuotientGroup.mk (s := (CommGroup.torsion Oˣ)) (C.hu i).unit)) := by
+  (C : NonPrincipalCertificateDvdT J) : LinearIndependent ℤ (fun i => Additive.ofMul
+    (QuotientGroup.mk (s := (CommGroup.torsion Oˣ)) (C.hu i).unit)) := by
   haveI : Fact $ Nat.Prime C.p := {out := C.hp}
-  refine units_linear_independent_dvd_torsion_of_full_rank (hF := fun i : Fin (C.r + 1) => C.hqP i) (fun i => C.hcard i) (fun i => C.hr i) C.u C.hu (fun i => C.hdvd i) (fun (i : Fin 1) => C.v) ?_ ?_ ?_
+  refine units_linear_independent_dvd_torsion_of_full_rank (hF := fun i : Fin (C.r + 1) => C.hqP i)
+    (fun i => C.hcard i) (fun i => C.hr i) C.u C.hu (fun i => C.hdvd i) (fun (i : Fin 1) => C.v)
+    ?_ ?_ ?_
   · intro i
     exact (IsUnit.of_pow_eq_one C.hmv C.hm)
   · intro w' hwmem'

@@ -92,8 +92,8 @@ theorem quotient_mk_eq_iff_sameCycle (σ : Equiv.Perm α) (x y : α) :
 factor to the `⟨σ⟩`-orbit class of its representative and a fixed point to its own class is a
 bijection `cycleFactorsFinset σ ⊕ fixedPoints σ ≃ ⟨σ⟩-orbits`. Injectivity: two representatives with
 the same class are `SameCycle`, forcing equal cycle factors (resp. equal fixed points), and the
-factor/fixed-point cases cannot collide since representatives lie in `σ.support`. Surjectivity: every
-point is either fixed or lies in the support of `σ.cycleOf`, a cyclic factor. -/
+factor/fixed-point cases cannot collide since representatives lie in `σ.support`. Surjectivity:
+every point is either fixed or lies in the support of `σ.cycleOf`, a cyclic factor. -/
 private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
     (rep : {c // c ∈ σ.cycleFactorsFinset} → α)
     (hcycleOf_rep : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, σ.cycleOf (rep c) = ↑c)
@@ -137,13 +137,14 @@ private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
         refine ⟨Sum.inl ⟨σ.cycleOf y, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hys⟩, ?_⟩
         simp only [Sum.elim_inl]
         rw [quotient_mk_eq_iff_sameCycle]
-        have hmem := hrep_mem ⟨σ.cycleOf y, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hys⟩
+        have hmem : rep ⟨σ.cycleOf y, _⟩ ∈ (σ.cycleOf y).support :=
+          hrep_mem ⟨σ.cycleOf y, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hys⟩
         rw [Equiv.Perm.mem_support_cycleOf_iff] at hmem
         exact hmem.1.symm
 
-/-- The `⟨σ⟩`-orbits on `α` biject with `cycleFactorsFinset σ ⊕ fixedPoints σ` in such a way that the
-orbit corresponding to a cyclic factor has that factor's support cardinality, while the orbit of a
-fixed point is a singleton. Packages the bijection with its orbit-size data for
+/-- The `⟨σ⟩`-orbits on `α` biject with `cycleFactorsFinset σ ⊕ fixedPoints σ` in such a way that
+the orbit corresponding to a cyclic factor has that factor's support cardinality, while the orbit of
+a fixed point is a singleton. Packages the bijection with its orbit-size data for
 `partition_parts_eq_orbit_card`. -/
 private theorem exists_orbitQuotient_equiv_orbit_card (σ : Equiv.Perm α) :
     ∃ e : ({c // c ∈ σ.cycleFactorsFinset} ⊕ {x // σ x = x}) ≃
@@ -159,7 +160,7 @@ private theorem exists_orbitQuotient_equiv_orbit_card (σ : Equiv.Perm α) :
     fun c => (Equiv.Perm.cycle_is_cycleOf (hrep_mem c) c.2).symm
   have hrep_supp : ∀ c, rep c ∈ σ.support := by
     intro c
-    have := hrep_mem c
+    have : rep c ∈ (c : Equiv.Perm α).support := hrep_mem c
     rw [← hcycleOf_rep c] at this
     exact (Equiv.Perm.mem_support_cycleOf_iff.mp this).2
   refine ⟨Equiv.ofBijective _ (repClass_sumElim_bijective σ rep hcycleOf_rep hrep_supp hrep_mem),
@@ -330,8 +331,10 @@ theorem pow_pow_natDegree (x : k) :
   have hxF : x ∈ (ZMod p)⟮x⟯ := IntermediateField.mem_adjoin_simple_self (ZMod p) x
   let : Fintype (ZMod p)⟮x⟯ := Fintype.ofFinite _
   have hcard : Fintype.card (ZMod p)⟮x⟯ = p ^ (minpoly (ZMod p) x).natDegree := by
-    rw [Module.card_eq_pow_finrank (K := ZMod p), IntermediateField.adjoin.finrank hx_int, ZMod.card]
-  have hpc := FiniteField.pow_card (⟨x, hxF⟩ : (ZMod p)⟮x⟯)
+    rw [Module.card_eq_pow_finrank (K := ZMod p), IntermediateField.adjoin.finrank hx_int,
+      ZMod.card]
+  have hpc : (⟨x, hxF⟩ : (ZMod p)⟮x⟯) ^ Fintype.card (ZMod p)⟮x⟯ = ⟨x, hxF⟩ :=
+    FiniteField.pow_card (⟨x, hxF⟩ : (ZMod p)⟮x⟯)
   rw [hcard] at hpc
   simpa using congrArg Subtype.val hpc
 
@@ -349,14 +352,16 @@ theorem minimalPeriod_eq_natDegree (g : (ZMod p)[X]) (x : g.rootSet k) :
   have hirr : Irreducible (minpoly (ZMod p) ((x : g.rootSet k) : k)) := minpoly.irreducible hx_int
   refine Nat.dvd_antisymm ?_ ?_
   · apply Function.IsPeriodicPt.minimalPeriod_dvd
-    have hfix : (frobeniusPerm p k g ^ (minpoly (ZMod p) ((x : g.rootSet k) : k)).natDegree) x = x :=
+    have hfix :
+        (frobeniusPerm p k g ^ (minpoly (ZMod p) ((x : g.rootSet k) : k)).natDegree) x = x :=
       Subtype.ext (by rw [frobeniusPerm_pow_coe, pow_pow_natDegree])
     show (frobeniusPerm p k g • ·)^[(minpoly (ZMod p) ((x : g.rootSet k) : k)).natDegree] x = x
     rw [smul_iterate]
     exact hfix
   · have hper : (frobeniusPerm p k g ^
         Function.minimalPeriod (frobeniusPerm p k g • ·) x) x = x := by
-      have h : (frobeniusPerm p k g • ·)^[Function.minimalPeriod (frobeniusPerm p k g • ·) x] x = x :=
+      have h :
+          (frobeniusPerm p k g • ·)^[Function.minimalPeriod (frobeniusPerm p k g • ·) x] x = x :=
         Function.isPeriodicPt_minimalPeriod (frobeniusPerm p k g • ·) x
       rwa [smul_iterate] at h
     have hxm : ((x : g.rootSet k) : k) ^ (p ^ Function.minimalPeriod (frobeniusPerm p k g • ·) x)
@@ -410,7 +415,8 @@ theorem exists_root_minpoly_eq (g : (ZMod p)[X]) (hg0 : g ≠ 0)
     apply minpoly.dvd; rw [aeval_def, eval₂_eq_eval_map]; exact ha
   have hassoc : Associated (minpoly (ZMod p) a) q :=
     Irreducible.associated_of_dvd (minpoly.irreducible hx_int) hq_irr hdvd_min
-  have hnorm := normalize_eq_normalize_iff_associated.mpr hassoc
+  have hnorm : normalize (minpoly (ZMod p) a) = normalize q :=
+    normalize_eq_normalize_iff_associated.mpr hassoc
   rwa [(minpoly.monic hx_int).normalize_eq_self, hq_norm] at hnorm
 
 /-- **B4.** The cardinality of a `⟨frobeniusPerm⟩`-orbit equals the degree of the minimal polynomial
@@ -474,7 +480,8 @@ theorem sameOrbit_of_minpoly_eq (g : (ZMod p)[X]) (hsep : g.Separable)
   have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hinj : Function.Injective (algebraMap (ZMod p) k) := (algebraMap (ZMod p) k).injective
   have ha_int : IsIntegral (ZMod p) ((a : g.rootSet k) : k) := IsIntegral.of_finite (ZMod p) _
-  have ha_root : ((a : g.rootSet k) : k) ∈ (minpoly (ZMod p) ((b : g.rootSet k) : k)).rootSet k := by
+  have ha_root :
+      ((a : g.rootSet k) : k) ∈ (minpoly (ZMod p) ((b : g.rootSet k) : k)).rootSet k := by
     rw [← h, mem_rootSet']
     exact ⟨(Polynomial.map_ne_zero_iff hinj).mpr (minpoly.ne_zero ha_int), minpoly.aeval _ _⟩
   rw [← orbit_image_eq_rootSet p k g hsep hsplit b] at ha_root
@@ -501,7 +508,7 @@ theorem univ_map_minpoly_out_eq_normalizedFactors (g : (ZMod p)[X]) (hsep : g.Se
     have hsame : Quotient.out ω₁ ∈ ω₂.orbit := by
       rw [orbitRel.Quotient.orbit_eq_orbit_out ω₂ Quotient.out_eq']
       exact sameOrbit_of_minpoly_eq p k g hsep hsplit hΨeq
-    have h2 := orbitRel.Quotient.mem_orbit.mp hsame
+    have h2 : Quotient.mk'' (Quotient.out ω₁) = ω₂ := orbitRel.Quotient.mem_orbit.mp hsame
     rwa [Quotient.out_eq'] at h2
   rw [Multiset.Nodup.ext (Finset.univ.nodup.map hinj) hnodup_nf]
   intro q
@@ -574,7 +581,10 @@ theorem reduction_arithFrob_eq_pow (p : ℕ) [Fact p.Prime] {E : Type*} [Field E
     (𝔔 : Ideal (𝓞 E)) [𝔔.IsPrime] [Finite (𝓞 E ⧸ 𝔔)]
     (hlies : 𝔔.under ℤ = Ideal.span {(p : ℤ)}) (x : 𝓞 E) :
     Ideal.Quotient.mk 𝔔 ((arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔) • x) = (Ideal.Quotient.mk 𝔔 x) ^ p := by
-  have h := (IsArithFrobAt.arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔).mk_apply x
+  have h : Ideal.Quotient.mk 𝔔
+      ((MulSemiringAction.toAlgHom ℤ (𝓞 E) (arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔)) x) =
+      (Ideal.Quotient.mk 𝔔 x) ^ Nat.card (ℤ ⧸ 𝔔.under ℤ) :=
+    (IsArithFrobAt.arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔).mk_apply x
   calc Ideal.Quotient.mk 𝔔 ((arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔) • x)
       = Ideal.Quotient.mk 𝔔
           ((MulSemiringAction.toAlgHom ℤ (𝓞 E) (arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔)) x) := rfl
@@ -642,9 +652,9 @@ include hf hsepf in
 open scoped Classical in
 /-- The `𝓞E`-factorisation of `f` and its reduction. Writing `E` for the splitting field, there is a
 multiset `M` of algebraic-integer roots of `f` such that `f` (mapped to `𝓞E`) is `∏ (X - m)`; hence
-reducing mod `𝔔` factors `f mod p` over the residue field `𝓞E ⧸ 𝔔` as `∏ (X - m̄)`, and these reduced
-roots are distinct (`f mod p` is separable). Membership in `M` is exactly being a root of `f` in `E`;
-this characterisation is what the injectivity/surjectivity of the reduction map in
+reducing mod `𝔔` factors `f mod p` over the residue field `𝓞E ⧸ 𝔔` as `∏ (X - m̄)`, and these
+reduced roots are distinct (`f mod p` is separable). Membership in `M` is exactly being a root of
+`f` in `E`; this characterisation is what the injectivity/surjectivity of the reduction map in
 `exists_reduction_rootSet_equiv_permCongr` consume. -/
 private theorem exists_reductionRoots_prod [𝔔.IsMaximal]
     [Algebra (ZMod p) (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔)] :
@@ -697,7 +707,8 @@ private theorem exists_reductionRoots_prod [𝔔.IsMaximal]
     have hsep : ((f.map (Int.castRingHom (ZMod p))).map
         (algebraMap (ZMod p) (𝓞 E ⧸ 𝔔))).Separable := hsepf.map
     rw [hFk] at hsep
-    have hnd := Polynomial.nodup_roots hsep
+    have hnd : (((M.map (Ideal.Quotient.mk 𝔔)).map fun a => X - C a).prod).roots.Nodup :=
+      Polynomial.nodup_roots hsep
     rwa [Polynomial.roots_multiset_prod_X_sub_C] at hnd
   refine ⟨M, fun x => ?_, hFk, hSnodup⟩
   rw [hMdef]
@@ -743,7 +754,8 @@ theorem exists_reduction_rootSet_equiv_permCongr [𝔔.IsMaximal]
   set σ := arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔
   have hroot : ∀ r : (f.map (Int.castRingHom ℚ)).rootSet E, (aeval (r : E)) f = 0 := by
     intro r
-    have h := Polynomial.aeval_eq_zero_of_mem_rootSet r.2
+    have h : (aeval (r : E)) (f.map (Int.castRingHom ℚ)) = 0 :=
+      Polynomial.aeval_eq_zero_of_mem_rootSet r.2
     rw [Polynomial.aeval_def, Polynomial.eval₂_map] at h
     rwa [Subsingleton.elim ((algebraMap ℚ E).comp (Int.castRingHom ℚ)) (algebraMap ℤ E),
       ← Polynomial.aeval_def] at h
@@ -846,7 +858,8 @@ theorem exists_reduction_rootSet_equiv_permCongr [𝔔.IsMaximal]
             (Polynomial.Gal.galActionHom (f.map (Int.castRingHom ℚ)) E σ r))
       rw [hequiv ((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm r)]
       congr 1
-      -- `galActionHom σ` unfolds definitionally to `rootsEquivRootsAux ∘ Hσ ∘ rootsEquivRootsAux.symm`.
+      -- `galActionHom σ` unfolds definitionally to
+      -- `rootsEquivRootsAux ∘ Hσ ∘ rootsEquivRootsAux.symm`.
       rw [show Polynomial.Gal.galActionHom (f.map (Int.castRingHom ℚ)) E σ r
             = Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E
                 (Hσ ((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm r))
@@ -855,19 +868,30 @@ theorem exists_reduction_rootSet_equiv_permCongr [𝔔.IsMaximal]
     apply Equiv.ext
     intro s
     rw [Equiv.permCongr_apply]
-    have h := hfun (((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
-      (Equiv.ofBijective ρ hbij)).symm s)
+    have h : frobeniusPerm p (𝓞 E ⧸ 𝔔) g
+        (((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
+          (Equiv.ofBijective ρ hbij))
+          (((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
+            (Equiv.ofBijective ρ hbij)).symm s)) =
+        ((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
+          (Equiv.ofBijective ρ hbij))
+          (Polynomial.Gal.galActionHom (f.map (Int.castRingHom ℚ)) E σ
+            (((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
+              (Equiv.ofBijective ρ hbij)).symm s)) :=
+      hfun (((Polynomial.Gal.rootsEquivRootsAux (f.map (Int.castRingHom ℚ)) E).symm.trans
+        (Equiv.ofBijective ρ hbij)).symm s)
     rwa [Equiv.apply_symm_apply] at h
 
 include hp hf hsepf hlies in
 open scoped Classical in
 /-- **R3 main / T012.** Dedekind's theorem: the cycle-type partition of an arithmetic Frobenius
-`σ = arithFrobAt` acting on the roots of `f` in its splitting field equals the multiset of degrees of
-the monic irreducible factors of `f mod p`. Hypotheses: `f` monic, `f mod p` separable (`p ∤ disc f`,
-via `SeparableReduction`), and `𝔔` a prime of `𝓞E` lying over `p` (`hlies`). The splitting/Galois
-structure of `E = (f mod ℚ).SplittingField` is supplied by instances. The residue field `k = 𝓞E ⧸ 𝔔`
-is set up as a finite `𝔽ₚ`-algebra, then L_b3 (reduction bijection) + `partition_parts_permCongr`
-(conjugacy transport) + L_b4 (residue-Frobenius partition = factor degrees) compose. -/
+`σ = arithFrobAt` acting on the roots of `f` in its splitting field equals the multiset of degrees
+of the monic irreducible factors of `f mod p`. Hypotheses: `f` monic, `f mod p` separable
+(`p ∤ disc f`, via `SeparableReduction`), and `𝔔` a prime of `𝓞E` lying over `p` (`hlies`). The
+splitting/Galois structure of `E = (f mod ℚ).SplittingField` is supplied by instances. The residue
+field `k = 𝓞E ⧸ 𝔔` is set up as a finite `𝔽ₚ`-algebra, then L_b3 (reduction bijection) +
+`partition_parts_permCongr` (conjugacy transport) + L_b4 (residue-Frobenius partition = factor
+degrees) compose. -/
 theorem galActionHom_arithFrob_partition_eq_factor_degrees :
     (Polynomial.Gal.galActionHom (f.map (Int.castRingHom ℚ))
         (f.map (Int.castRingHom ℚ)).SplittingField
@@ -893,9 +917,10 @@ open scoped Classical in
 /-- **R3 existence form (toward T013).** The user need not exhibit the prime `𝔔`: for any monic `f`
 with `f mod p` separable, there EXISTS an arithmetic Frobenius `σ` in the Galois group whose
 cycle-type partition on the roots is the multiset of factor degrees of `f mod p`. A prime `𝔔` of
-`𝓞E` lying over `p` is produced by going-up (`Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain`),
-its residue field is finite (`Ideal.finiteQuotientOfFreeOfNeBot`, `𝓞E` free of finite rank over `ℤ`),
-and `σ = arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔`; then R3 main applies. -/
+`𝓞E` lying over `p` is produced by going-up
+(`Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain`), its residue field is finite
+(`Ideal.finiteQuotientOfFreeOfNeBot`, `𝓞E` free of finite rank over `ℤ`), and
+`σ = arithFrobAt ℤ (E ≃ₐ[ℚ] E) 𝔔`; then R3 main applies. -/
 theorem exists_galActionHom_partition_eq_factor_degrees :
     ∃ σ : (f.map (Int.castRingHom ℚ)).Gal,
       (Polynomial.Gal.galActionHom (f.map (Int.castRingHom ℚ))

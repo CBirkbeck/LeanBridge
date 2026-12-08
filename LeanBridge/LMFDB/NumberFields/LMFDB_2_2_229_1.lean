@@ -41,7 +41,7 @@ noncomputable def C : CertificateIrreducibleIntOfPrime T l where
 theorem irreducible_T : Irreducible T := irreducible_of_CertificateIrreducibleIntOfPrime _ _ C
 
 lemma irreducible_poly : Irreducible min_poly_2_2_229_1 := by
-  have := irreducible_T
+  have : Irreducible T := irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp

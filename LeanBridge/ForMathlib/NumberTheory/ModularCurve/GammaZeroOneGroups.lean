@@ -146,7 +146,7 @@ lemma adelicReduction_neg (x : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) :
 lemma chineseRemainder_neg (x : GL (Fin 2) (ZMod N)) :
     chineseRemainder N (-x) = -chineseRemainder N x :=
   funext fun ℓ ↦ Units.ext <| Matrix.ext fun i j ↦ by
-    simp [chineseRemainder, ZMod.cast_neg (Nat.ordProj_dvd N ℓ)]
+    simp [chineseRemainder]
 
 variable [NeZero N]
 

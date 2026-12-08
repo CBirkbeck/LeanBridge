@@ -91,10 +91,10 @@ lemma normalizedFrickeOperatorCusp_eq_self : TauCeti.normalizedFrickeOperatorCus
 variable (s) in
 /-- **The functional equation of a cusp form of level `1`** (LMFDB
 `lfunction.history.hecke_operators`), Hecke's case: `Λ(k - s, f) = i^k Λ(s, f)` for a cusp form
-`f` of level `1` and weight `k > 0`, in particular for a Hecke eigenform, where
+`f` of level `1` and any weight `k`, in particular for a Hecke eigenform, where, for `k > 0`,
 `Λ(s, f) = (2π)^{-s} Γ(s) ∑ aₙ n⁻ˢ` on `Re s > k/2 + 1`
 (`CuspForm.frickeCompletedL_eq_mul_LSeries`). -/
-lemma frickeCompletedL_sub_eq_of_level_one (hk : 0 < k) :
+lemma frickeCompletedL_sub_eq_of_level_one :
     f.frickeCompletedL 1 ((k : ℂ) - s) = I ^ k * f.frickeCompletedL 1 s := by
   have h : f.frickeCompletedL 1 ((k : ℂ) - s) =
       I ^ k * (TauCeti.normalizedFrickeOperatorCusp k f).frickeCompletedL 1 s :=

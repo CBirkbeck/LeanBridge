@@ -478,7 +478,7 @@ lemma cornerTranslation_smul_parabolicDomain (u : ℝ) :
     refine ⟨cornerTranslation (-u) • Z, ⟨?_, ?_, ?_, fun U h₁ h₂ ↦ ?_⟩, hinv⟩
     · simpa [hre] using hZ.1
     · simpa [hre] using hZ.2.1
-    · have h₁ := hZ.2.2.1
+    · have h₁ : (Z.val 1 1).re - u ∈ Ico (0 : ℝ) 1 := hZ.2.2.1
       simp only [hre]
       simpa [sub_eq_add_neg] using h₁
     · rw [hweight₀, hweight Z (-u) U]

@@ -31,8 +31,9 @@ open BigOperators Module
 
 /-- If `v` is a family of vectors such that when represented with respect to a basis they
   are in echelon form, then they are linearly independent· -/
-lemma linearIndependent_of_repr_diag {τ ι: Type*} [CommRing R] [Module R A] (b : Basis ι R A) (v : τ → A)
-    [IsDomain R] (h : ∀ (i : τ), (∃ (j : ι), b.repr (v i) j ≠ 0 ∧ (∀ (k : τ), k ≠ i →  b.repr (v k) j = 0))) :
+lemma linearIndependent_of_repr_diag {τ ι: Type*} [CommRing R] [Module R A] (b : Basis ι R A)
+    (v : τ → A) [IsDomain R]
+    (h : ∀ (i : τ), (∃ (j : ι), b.repr (v i) j ≠ 0 ∧ (∀ (k : τ), k ≠ i →  b.repr (v k) j = 0))) :
     LinearIndependent R v := by
   rw [linearIndependent_iff']
   intros s g hg i
@@ -50,32 +51,31 @@ lemma linearIndependent_of_repr_diag {τ ι: Type*} [CommRing R] [Module R A] (b
     exact hj.2 k hk
   · simp only [h, not_true, Finsupp.coe_smul, IsEmpty.forall_iff]
 
-/-- Let `v` and `v'` are families of vectors, where `v` is linearly independent
-  and the sum of the cardinalities of `v` and `v'`equals the rank of the module·
-  If `f` is an `R`-linear map such that `f ∘ v'` is linearly independent and
-  `v` is contained in the kernel of `f`, then the elements of `v` form a basis for the kernel of `f`· -/
+/-- Let `v` and `v'` are families of vectors, where `v` is linearly independent and the sum of the
+  cardinalities of `v` and `v'`equals the rank of the module· If `f` is an `R`-linear map such that
+  `f ∘ v'` is linearly independent and `v` is contained in the kernel of `f`, then the elements of
+  `v` form a basis for the kernel of `f`· -/
 noncomputable def basisKernelOfLinearIndependentKerIm {B: Type*} [DivisionRing R]
-    [Module R A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁] [Fintype τ₂] [Fintype τ₃]
-    (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)(b : Basis τ₃ R A)
-    (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A )
-    (hlin1 : LinearIndependent R v) (hlin2 : LinearIndependent R (f ∘ v' ))
-    (hker : ∀ i , f (v i) = 0 ) :
-      Basis τ₁ R (LinearMap.ker f) := by
-  have hink : ∀ i, v i ∈ LinearMap.ker f := by
+    [Module R A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁] [Fintype τ₂]
+    [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)(b : Basis τ₃ R A)
+    (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A ) (hlin1 : LinearIndependent R v)
+    (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) :
+    Basis τ₁ R (LinearMap.ker f) := by
+  haveI hink : ∀ i, v i ∈ LinearMap.ker f := by
     simp_rw [LinearMap.mem_ker]
     exact hker
   set w := λ i => (⟨v i, hink i⟩ : LinearMap.ker f) with hw
-  have hinr : ∀ i , (f ∘ v') i ∈  LinearMap.range f := by
+  haveI hinr : ∀ i , (f ∘ v') i ∈  LinearMap.range f := by
     simp only [Function.comp_apply, LinearMap.mem_range, exists_apply_eq_apply, implies_true]
   set s := λ i => (⟨ (f ∘ v') i , hinr i ⟩ : LinearMap.range f) with hs
-  have hlin3 : LinearIndependent R s := by
+  haveI hlin3 : LinearIndependent R s := by
     have hwd : (LinearMap.range f).subtype ∘ s = f ∘ v' := by
       rw [Submodule.coe_subtype]
       ext
       simp only [s, Function.comp_apply]
     rwa [ ← hwd, LinearMap.linearIndependent_iff] at hlin2
     refine Submodule.ker_subtype  _
-  have hwd : (LinearMap.ker f).subtype ∘ w = v := by
+  haveI hwd : (LinearMap.ker f).subtype ∘ w = v := by
     rw [Submodule.coe_subtype]
     ext
     simp only [w, Function.comp_apply]
@@ -89,7 +89,9 @@ noncomputable def basisKernelOfLinearIndependentKerIm {B: Type*} [DivisionRing R
   have hspan : Submodule.span R (Set.range v) = LinearMap.ker f := by
     refine Submodule.eq_of_le_of_finrank_le ?_ ?_
     rwa [Submodule.span_le, Set.range_subset_iff]
-    have hdim := LinearMap.finrank_range_add_finrank_ker f
+    have hdim : Module.finrank R (LinearMap.range f) + Module.finrank R (LinearMap.ker f) =
+        Module.finrank R A :=
+      LinearMap.finrank_range_add_finrank_ker f
     rw [Module.finrank_eq_card_basis b] at hdim
     have hr1 : Fintype.card τ₂ ≤ Module.finrank R (LinearMap.range f) := by
       exact hlin3.fintype_card_le_finrank
@@ -97,9 +99,10 @@ noncomputable def basisKernelOfLinearIndependentKerIm {B: Type*} [DivisionRing R
     zify at hdim hr1 ⊢
     linarith
   rintro ⟨x, hxk⟩ _
-  have hxkc := hxk
+  have hxkc : x ∈ LinearMap.ker f := hxk
   rw [← hspan, ← hwd] at hxkc
-  have : Submodule.span R (Set.range (((LinearMap.ker f).subtype) ∘ w)) = Submodule.map ((LinearMap.ker f).subtype) (Submodule.span R (Set.range w)) := by
+  have : Submodule.span R (Set.range (((LinearMap.ker f).subtype) ∘ w)) =
+      Submodule.map ((LinearMap.ker f).subtype) (Submodule.span R (Set.range w)) := by
     rw [LinearMap.map_span] ; congr
     refine (Set.range_comp ((LinearMap.ker f).subtype) w)
   rw [this] at hxkc
@@ -111,49 +114,46 @@ noncomputable def basisKernelOfLinearIndependentKerIm {B: Type*} [DivisionRing R
   exact hy.1
 
 lemma basisKernelOfLinearIndependentKerImEq_apply {B : Type*} [DivisionRing R]
-    [Module R A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁] [Fintype τ₂] [Fintype τ₃]
-    (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)
-    (b : Basis τ₃  R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A )
-    (hlin1 : LinearIndependent R v) (hlin2 : LinearIndependent R (f ∘ v' ))
-    (hker : ∀ i , f (v i) = 0 ) :
-  ∀ i,
-  ↑((basisKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) i) = v i := by
+    [Module R A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁] [Fintype τ₂]
+    [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃) (b : Basis τ₃  R A)
+    (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A ) (hlin1 : LinearIndependent R v)
+    (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) :
+    ∀ i, ↑((basisKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) i) = v i := by
     intro i
     unfold basisKernelOfLinearIndependentKerIm
     simp only [Basis.coe_mk]
 
-/-- If `v` is a collection of vectors with the same cardinality as a basis, and `f` is an `R`-linear map
-such that ` f ∘ v` is linearly independent, then the kernel of `f` is trivial· -/
+/-- If `v` is a collection of vectors with the same cardinality as a basis, and `f` is an `R`-linear
+map such that ` f ∘ v` is linearly independent, then the kernel of `f` is trivial· -/
 lemma kernel_eq_bot_of_linearIndependent_im {B : Type*} [DivisionRing R]
-    [Module R A][AddCommGroup B][Module R B] {τ : Type* } [Fintype τ] (b : Basis τ R A) (f : A →ₗ[R] B ) (v' : τ → A )
-    (hlin2 : LinearIndependent R (f ∘ v' )) :
+    [Module R A][AddCommGroup B][Module R B] {τ : Type* } [Fintype τ] (b : Basis τ R A)
+    (f : A →ₗ[R] B ) (v' : τ → A ) (hlin2 : LinearIndependent R (f ∘ v' )) :
     LinearMap.ker f = ⊥ := by
   have : FiniteDimensional R A := Module.Basis.finiteDimensional_of_finite b
   rw [← Submodule.finrank_eq_zero]
   let v : Fin 0 → A := λ _ => 0
   have hker : ∀ (i : Fin 0), f (v i) = 0 := by simp only [IsEmpty.forall_iff]
-  have hba :=  basisKernelOfLinearIndependentKerIm ?_ b f v v' (linearIndependent_empty_type) hlin2 hker
+  have hba : Basis (Fin 0) R (LinearMap.ker f) :=
+    basisKernelOfLinearIndependentKerIm ?_ b f v v' (linearIndependent_empty_type) hlin2 hker
   . rw [Module.finrank_eq_card_basis hba]
     simp only [Fintype.card_fin]
   simp only [Fintype.card_fin, zero_add]
 
-/-- If `f` is a linear map and the vectors in the collection of `v` form a basis for the kernel of `f`,
-  then this collection can be extended with `v'` to a basis for the vector space,
-  if `f ∘ v'` is linearly independent and the sum of the cardinalities of
-  `v` and `v'` equals the dimension of the vector space· -/
-noncomputable def basisExtensionKernelOfLinearIndependentKerIm
-    {B: Type*} [DivisionRing R]
-    [Module R A] [Nontrivial A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁] [Fintype τ₂]
-    [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)(b : Basis τ₃ R A)
-    (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A )
-    (hlin1 : LinearIndependent R v) (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) :
-    Basis (τ₁ ⊕ τ₂) R A := by
-  have hlin : LinearIndependent R (Sum.elim v v') := by
+/-- If `f` is a linear map and the vectors in the collection of `v` form a basis for the kernel of
+  `f`, then this collection can be extended with `v'` to a basis for the vector space, if `f ∘ v'`
+  is linearly independent and the sum of the cardinalities of `v` and `v'` equals the dimension of
+  the vector space· -/
+noncomputable def basisExtensionKernelOfLinearIndependentKerIm {B: Type*} [DivisionRing R]
+    [Module R A] [Nontrivial A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
+    [Fintype τ₂] [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)
+    (b : Basis τ₃ R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A ) (hlin1 : LinearIndependent R v)
+    (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) : Basis (τ₁ ⊕ τ₂) R A := by
+  haveI hlin : LinearIndependent R (Sum.elim v v') := by
     rw [Fintype.linearIndependent_iff]
     intro g
     simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Sum.forall]
     intro h
-    have h' := h
+    have h' : ∑ i, g (Sum.inl i) • v i + ∑ i, g (Sum.inr i) • v' i = 0 := h
     apply_fun f at h'
     simp only [map_add, map_sum, LinearMap.map_smulₛₗ, RingHom.id_apply, map_zero] at h'
     simp_rw [hker] at h'
@@ -164,31 +164,31 @@ noncomputable def basisExtensionKernelOfLinearIndependentKerIm
     replace hlin1 := (Fintype.linearIndependent_iff.1 hlin1) (g ∘ (@Sum.inl τ₁ τ₂) ) h
     exact ⟨hlin1, hlin2⟩
   haveI : FiniteDimensional R A := Module.Basis.finiteDimensional_of_finite b
-  have hcard : Fintype.card (τ₁ ⊕ τ₂) = Fintype.card τ₃ :=  by rw [Fintype.card_sum, hc1]
+  haveI hcard : Fintype.card (τ₁ ⊕ τ₂) = Fintype.card τ₃ :=  by rw [Fintype.card_sum, hc1]
   haveI : Nonempty τ₃ := Basis.index_nonempty b
   haveI : Nonempty (τ₁ ⊕ τ₂) := Equiv.nonempty (Fintype.equivOfCardEq hcard)
   refine basisOfLinearIndependentOfCardEqFinrank hlin ?_
   rw [Module.finrank_eq_card_basis b]
   exact hcard
 
-lemma basisExtensionKernelOfLinearIndependentKerIm_apply_inl
-    {B: Type*} [DivisionRing R]
+lemma basisExtensionKernelOfLinearIndependentKerIm_apply_inl {B: Type*} [DivisionRing R]
     [Module R A] [Nontrivial A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
     [Fintype τ₂] [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)
-    (b : Basis τ₃ R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A )
-    (hlin1 : LinearIndependent R v) (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) (i : τ₁):
-      (basisExtensionKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) (Sum.inl i) = v i := by
+    (b : Basis τ₃ R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A ) (hlin1 : LinearIndependent R v)
+    (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) (i : τ₁):
+    (basisExtensionKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) (Sum.inl i) =
+      v i := by
     unfold basisExtensionKernelOfLinearIndependentKerIm
     erw [Basis.mk_apply]
     rfl
 
-lemma basisExtensionKernelOfLinearIndependentKerIm_apply_inr
-    {B: Type*} [DivisionRing R]
+lemma basisExtensionKernelOfLinearIndependentKerIm_apply_inr {B: Type*} [DivisionRing R]
     [Module R A] [Nontrivial A][AddCommGroup B][Module R B] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
     [Fintype τ₂] [Fintype τ₃] (hc1 : Fintype.card τ₁ + Fintype.card τ₂ = Fintype.card τ₃)
-    (b : Basis τ₃ R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A )
-    (hlin1 : LinearIndependent R v) (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 )  (j : τ₂) :
-      (basisExtensionKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) (Sum.inr j) = v' j := by
+    (b : Basis τ₃ R A) (f : A →ₗ[R] B ) (v : τ₁ → A ) (v' : τ₂ → A ) (hlin1 : LinearIndependent R v)
+    (hlin2 : LinearIndependent R (f ∘ v' )) (hker : ∀ i , f (v i) = 0 ) (j : τ₂) :
+    (basisExtensionKernelOfLinearIndependentKerIm hc1 b f v v' hlin1 hlin2 hker) (Sum.inr j) =
+      v' j := by
     unfold basisExtensionKernelOfLinearIndependentKerIm
     erw [Basis.mk_apply]
     rfl
@@ -206,7 +206,8 @@ lemma linearIndependent_linearMaps_of_repr_diag {R B : Type*} {τ : Type*}
     intros s g hg i hins
     obtain ⟨j, k, hjk1, hjk2⟩ := h i
     replace hg := LinearMap.congr_fun hg (b j)
-    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply] at hg
+    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
+      LinearMap.zero_apply] at hg
     have : b'.repr (∑ x ∈ s , g x • (v x) (b j)) k = 0 := by
       rw [hg]
       simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
@@ -222,11 +223,12 @@ a family of vectors `v` with the same cardinality as the dimension of `A` such t
 there is an entry in the matrix representation of `f ∘ v i` different from zero and such that
 that same entry in `f ∘ v l` is zero for all `l ≠ i`· -/
 lemma ker_eq_bot_of_linearMap_to_linearMaps {B C : Type*} [AddCommGroup B] [AddCommGroup C]
- [Field R] [Module R A] [Module R B] [Module R C] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
- (f : A →ₗ[R] (B →ₗ[R] C )) (b : Basis τ₁ R A) (b' : Basis τ₂ R B) (b'' : Basis τ₃ R C) (v : τ₁ → A )
- (h : ∀ (i : τ₁), (∃ (j : τ₂) (k : τ₃), b''.repr ((f ∘ v) i (b' j)) k ≠  0
-  ∧ ( ∀ l, l ≠ i →  b''.repr ((f ∘ v) l (b' j)) k = 0 ))) : LinearMap.ker f = ⊥ :=
-  kernel_eq_bot_of_linearIndependent_im b f v (linearIndependent_linearMaps_of_repr_diag (f ∘ v) b' b'' h)
+    [Field R] [Module R A] [Module R B] [Module R C] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
+    (f : A →ₗ[R] (B →ₗ[R] C )) (b : Basis τ₁ R A) (b' : Basis τ₂ R B) (b'' : Basis τ₃ R C)
+    (v : τ₁ → A ) (h : ∀ (i : τ₁), (∃ (j : τ₂) (k : τ₃), b''.repr ((f ∘ v) i (b' j)) k ≠  0 ∧
+      ( ∀ l, l ≠ i →  b''.repr ((f ∘ v) l (b' j)) k = 0 ))) : LinearMap.ker f = ⊥ :=
+  kernel_eq_bot_of_linearIndependent_im b f v
+    (linearIndependent_linearMaps_of_repr_diag (f ∘ v) b' b'' h)
 
  lemma linearIndependent_of_linearIndependent_eval {R B : Type*} {τ : Type*} [CommRing R]
   [Module R A][AddCommGroup B][Module R B] (v : τ → (A →ₗ[R] B) )
@@ -234,17 +236,15 @@ lemma ker_eq_bot_of_linearMap_to_linearMaps {B C : Type*} [AddCommGroup B] [AddC
     LinearIndependent R v := by
   rw [linearIndependent_iff'] at hi ⊢
   intros s g hg i hins
-  have := LinearMap.congr_fun hg a
+  have : (∑ i ∈ s, g i • v i) a = (0 : A →ₗ[R] B) a := LinearMap.congr_fun hg a
   simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
     LinearMap.zero_apply] at this
   exact hi s g this i hins
 
-lemma linearIndependent_of_linearIndependent_eval_repr  {R B : Type*} {τ : Type*}
-  [CommRing R] [IsDomain R]
-  [Module R A][AddCommGroup B][Module R B] (v : τ → (A →ₗ[R] B) )
-  (a : A) {ι : Type* } (b : Basis ι R B)
-  (hi :  ∀ (i : τ), (∃ (j : ι), b.repr ((v i) a) j ≠ 0 ∧ (∀ (k : τ), k ≠ i →  b.repr ((v k) a) j = 0))) :
-   LinearIndependent R v :=
+lemma linearIndependent_of_linearIndependent_eval_repr {R B : Type*} {τ : Type*} [CommRing R]
+    [IsDomain R] [Module R A][AddCommGroup B][Module R B] (v : τ → (A →ₗ[R] B) ) (a : A)
+    {ι : Type* } (b : Basis ι R B) (hi :  ∀ (i : τ), (∃ (j : ι), b.repr ((v i) a) j ≠ 0 ∧
+      (∀ (k : τ), k ≠ i →  b.repr ((v k) a) j = 0))) : LinearIndependent R v :=
    linearIndependent_of_linearIndependent_eval v a
   (linearIndependent_of_repr_diag b ((fun i => (v i) a)) hi)
 

@@ -33,11 +33,12 @@ variable (K F L M : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [Algebra K F] [Field M] [ValuativeRel M] [TopologicalSpace M]
   [IsNonarchimedeanLocalField M] [Algebra K M] [ValuativeExtension K M] [Module.Finite K M]
-  [IsGalois K M] [Algebra F M] [ValuativeExtension F M] [Module.Finite F M] [IsScalarTower K F M]
+  [IsGalois K M] [Algebra F M] [Module.Finite F M] [IsScalarTower K F M]
   [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [Algebra K L] [Algebra F L] [Algebra L M] [ValuativeExtension L M] [Module.Finite L M]
   [IsScalarTower K L M] [IsScalarTower F L M]
 
+variable [ValuativeExtension F M] in
 lemma herbrandOfSubgroup_eq (i : ℕ) :
     herbrandOfSubgroup F M (AlgEquiv.restrictScalarsHom (S := L) F).range i =
       herbrandOfSubgroup K M (AlgEquiv.restrictScalarsHom (S := L) K).range i := by
@@ -64,6 +65,7 @@ lemma lowerRamificationGroup_le_range (hj : 0 ≤ j) :
   rw [AlgEquiv.range_restrictScalarsHom_eq_ker_restrictNormalHom K F M, MonoidHom.mem_ker]
   exact h₁
 
+variable [ValuativeExtension F M] in
 lemma natCard_lowerRamificationGroup_eq (hj : 0 ≤ j) :
     Nat.card (lowerRamificationGroup F M j) = Nat.card (lowerRamificationGroup K M j) := by
   have h : (lowerRamificationGroup F M j).map (AlgEquiv.restrictScalarsHom K) =
@@ -72,6 +74,7 @@ lemma natCard_lowerRamificationGroup_eq (hj : 0 ≤ j) :
       inf_eq_right.mpr (lowerRamificationGroup_le_range K F M hj)]
   rw [← h, Subgroup.card_map_of_injective (AlgEquiv.restrictScalars_injective K)]
 
+variable [ValuativeExtension F M] in
 lemma largestLowerJump_eq : largestLowerJump F M = largestLowerJump K M := by
   rw [largestLowerJump, largestLowerJump]
   congr 3
@@ -79,6 +82,7 @@ lemma largestLowerJump_eq : largestLowerJump F M = largestLowerJump K M := by
   simp only [Set.mem_ofPred_eq, ← Subgroup.card_eq_one,
     natCard_lowerRamificationGroup_eq K F M (Int.natCast_nonneg n)]
 
+variable [ValuativeExtension F M] in
 lemma relIndex_lowerRamificationGroup_eq (hj : 0 ≤ j) :
     (AlgEquiv.restrictScalarsHom (S := L) F).range.relIndex (lowerRamificationGroup F M j) =
       (AlgEquiv.restrictScalarsHom (S := L) K).range.relIndex (lowerRamificationGroup K M j) := by
@@ -97,6 +101,7 @@ lemma relIndex_lowerRamificationGroup_eq (hj : 0 ≤ j) :
     Subgroup.card_map_of_injective (AlgEquiv.restrictScalars_injective K)] at h₂
   exact Nat.eq_of_mul_eq_mul_right Nat.card_pos (h₁.trans h₂.symm)
 
+variable [ValuativeExtension F M] in
 /-- **The rams over `K` and over `K_f`**: for an unramified extension `F / K` and a tower
 `M / L / F` with `M / K` finite Galois, the rams of `L / F` and of `L / K` are the same. The
 ramification groups of `M / F` at indices `j ≥ 0` are those of `M / K`, since these fix `F`. -/
@@ -171,7 +176,8 @@ lemma HasSameRams.isRamificationPolygon {R S : Type*} [CommRing R] [CommRing S] 
     rw [h'.ramificationIndex_eq, h'.mean_eq, hw]
     exact hJ.exists_addVal_eq (hw ▸ hk) hv'
 
-variable [ValuativeExtension K L] [ValuativeExtension F L] [IsScalarTower K F L] in
+variable [ValuativeExtension F M] [ValuativeExtension K L] [ValuativeExtension F L]
+  [IsScalarTower K F L] in
 /-- **The comparison of the invariants over `K_f` and over `K`**: for an unramified extension
 `F / K`, and a tower `M / L / F` with `M / K` finite Galois, the Herbrand invariants of `L / F` and
 of `L / K` have the same rams; only the residue degrees differ. -/

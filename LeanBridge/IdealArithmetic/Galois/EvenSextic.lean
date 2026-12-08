@@ -10,12 +10,12 @@ import Mathlib.FieldTheory.PolynomialGaloisGroup
 # Even sextics `f = g(X²)`: block system and the Frobenius-generated kernel (Route G)
 
 Reusable machinery for an even polynomial `f = g.comp (X ^ 2)`. The squaring map `α ↦ α²` sends the
-roots of `f` to the roots of `g`, giving a `Gal f`-invariant block system (the `±` pairs) and hence an
-embedding `Gal f ↪ C₂ ≀ (Gal g)`. When `g` is an irreducible cyclic cubic (`disc g` a square), the
-block action is `Gal g = C₃`, so `Gal f ↪ C₂³ ⋊ C₃` (order 24, the upper bound). The **kernel**
-`K = ker(restrictComp) = Gal(L/M)` is the sign-change subgroup `↪ (ZMod 2)³`; Route G *generates* it to
-all of `C₂³` from a single `p = 13` Frobenius involution (via `Certificate.lean`) together with the
-cubic's `C₃` symmetry — the lower bound — avoiding multiquadratic Kummer theory.
+roots of `f` to the roots of `g`, giving a `Gal f`-invariant block system (the `±` pairs) and hence
+an embedding `Gal f ↪ C₂ ≀ (Gal g)`. When `g` is an irreducible cyclic cubic (`disc g` a square),
+the block action is `Gal g = C₃`, so `Gal f ↪ C₂³ ⋊ C₃` (order 24, the upper bound). The **kernel**
+`K = ker(restrictComp) = Gal(L/M)` is the sign-change subgroup `↪ (ZMod 2)³`; Route G *generates* it
+to all of `C₂³` from a single `p = 13` Frobenius involution (via `Certificate.lean`) together with
+the cubic's `C₃` symmetry — the lower bound — avoiding multiquadratic Kummer theory.
 
 This file holds the general lemmas; the specific showcase is in `Examples/DegSixA4C2.lean`.
 See `.mathlib-quality/decomposition.md`, Result R4, and `.mathlib-quality/tickets.md`, T015–T020.
@@ -40,14 +40,15 @@ theorem natDegree_comp_X_sq [Nontrivial R] [NoZeroDivisors R] (g : R[X]) :
 
 /-- **(L4.2 transport helper).** Transport a Galois group along a polynomial equality. Built with
 `subst` (not `rw`): an inline rewrite along `p = q` triggers a "motive is not type correct" failure
-because `Polynomial.Gal`'s splitting-`Fact` instance depends on the polynomial (red-team ATTACK-1). -/
+because `Polynomial.Gal`'s splitting-`Fact` instance depends on the polynomial (red-team
+ATTACK-1). -/
 noncomputable def galCongr {F : Type*} [Field F] {p q : F[X]} (h : p = q) : p.Gal ≃* q.Gal := by
   subst h; exact MulEquiv.refl _
 
 open scoped Classical in
 /-- Transport of the root-permutation partition across `galCongr`: for `p = q`, the image
-`galCongr h σ` acts on the roots of `q` with the same cycle-type partition as `σ` on the roots of `p`.
-Used to carry a Frobenius certificate stated for `f` to the composed form `g(X²) = f`. -/
+`galCongr h σ` acts on the roots of `q` with the same cycle-type partition as `σ` on the roots of
+`p`. Used to carry a Frobenius certificate stated for `f` to the composed form `g(X²) = f`. -/
 theorem galActionHom_partition_galCongr {F : Type*} [Field F] {p q : F[X]} (h : p = q)
     [Fact ((p.map (algebraMap F p.SplittingField)).Splits)]
     [Fact ((q.map (algebraMap F q.SplittingField)).Splits)] (σ : p.Gal) :
@@ -107,7 +108,8 @@ theorem fixes_rootSet_of_mem_ker {σ : (h.comp (X ^ 2)).Gal}
     σ (x : (h.comp (X ^ 2)).SplittingField) = (x : (h.comp (X ^ 2)).SplittingField) := by
   have : Fact ((h.map (algebraMap F (h.comp (X ^ 2)).SplittingField)).Splits) :=
     ⟨Gal.splits_in_splittingField_of_comp h (X ^ 2) hq⟩
-  have hkey := Gal.restrict_smul (p := h) (E := (h.comp (X ^ 2)).SplittingField) σ x
+  have hkey : ↑(Gal.restrict h (h.comp (X ^ 2)).SplittingField σ • x) = σ ↑x :=
+    Gal.restrict_smul (p := h) (E := (h.comp (X ^ 2)).SplittingField) σ x
   rw [show Gal.restrict h (h.comp (X ^ 2)).SplittingField σ
       = Gal.restrictComp h (X ^ 2) hq σ from rfl, MonoidHom.mem_ker.mp hσ, one_smul] at hkey
   exact hkey.symm
@@ -145,11 +147,10 @@ theorem apply_eq_or_eq_neg_of_mem_ker {σ : (h.comp (X ^ 2)).Gal}
     (x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField) :
     σ (x : (h.comp (X ^ 2)).SplittingField) = (x : (h.comp (X ^ 2)).SplittingField)
       ∨ σ (x : (h.comp (X ^ 2)).SplittingField) = -(x : (h.comp (X ^ 2)).SplittingField) := by
-  have hθ := fixes_rootSet_of_mem_ker h hq hσ (sqRoot h x)
+  have hθ : σ ↑(sqRoot h x) = ↑(sqRoot h x) := fixes_rootSet_of_mem_ker h hq hσ (sqRoot h x)
   rw [sqRoot_val, map_pow] at hθ
-  have hfac :
-      (σ (x : (h.comp (X ^ 2)).SplittingField) - (x : (h.comp (X ^ 2)).SplittingField))
-        * (σ (x : (h.comp (X ^ 2)).SplittingField) + (x : (h.comp (X ^ 2)).SplittingField)) = 0 := by
+  have hfac : (σ (x : (h.comp (X ^ 2)).SplittingField) - (x : (h.comp (X ^ 2)).SplittingField)) *
+      (σ (x : (h.comp (X ^ 2)).SplittingField) + (x : (h.comp (X ^ 2)).SplittingField)) = 0 := by
     linear_combination hθ
   rcases mul_eq_zero.mp hfac with h' | h'
   · exact Or.inl (sub_eq_zero.mp h')
@@ -224,9 +225,15 @@ theorem blockSign_injective (hmon : h.Monic) :
         (h.comp (X ^ 2)).SplittingField)
       = (τ : (h.comp (X ^ 2)).Gal) (sqSection h hmon (sqRoot h y) :
         (h.comp (X ^ 2)).SplittingField) := by
-    have hσv := apply_eq_or_eq_neg_of_mem_ker h hq σ.2 (sqSection h hmon (sqRoot h y))
-    have hτv := apply_eq_or_eq_neg_of_mem_ker h hq τ.2 (sqSection h hmon (sqRoot h y))
-    have key := congrFun hστ (sqRoot h y)
+    have hσv : σ.1 ↑(sqSection h hmon (sqRoot h y)) = ↑(sqSection h hmon (sqRoot h y)) ∨
+        σ.1 ↑(sqSection h hmon (sqRoot h y)) = -↑(sqSection h hmon (sqRoot h y)) :=
+      apply_eq_or_eq_neg_of_mem_ker h hq σ.2 (sqSection h hmon (sqRoot h y))
+    have hτv : τ.1 ↑(sqSection h hmon (sqRoot h y)) = ↑(sqSection h hmon (sqRoot h y)) ∨
+        τ.1 ↑(sqSection h hmon (sqRoot h y)) = -↑(sqSection h hmon (sqRoot h y)) :=
+      apply_eq_or_eq_neg_of_mem_ker h hq τ.2 (sqSection h hmon (sqRoot h y))
+    have key : blockSign h hmon (σ : (h.comp (X ^ 2)).Gal) (sqRoot h y) =
+        blockSign h hmon (τ : (h.comp (X ^ 2)).Gal) (sqRoot h y) :=
+      congrFun hστ (sqRoot h y)
     simp only [blockSign] at key
     by_cases hσc : (σ : (h.comp (X ^ 2)).Gal) (sqSection h hmon (sqRoot h y) :
           (h.comp (X ^ 2)).SplittingField) = (sqSection h hmon (sqRoot h y) :
@@ -246,7 +253,8 @@ theorem blockSign_injective (hmon : h.Monic) :
   · rwa [← hy]
   · rw [hy, map_neg, map_neg] at hrep; exact neg_injective hrep
 
-/-- **(L4.4) `|K| ≤ 2^{deg h}`** — from injectivity of the block-sign into `rootSet h L → ZMod 2`. -/
+/-- **(L4.4) `|K| ≤ 2^{deg h}`** — from injectivity of the block-sign into
+`rootSet h L → ZMod 2`. -/
 theorem card_ker_le (hmon : h.Monic) :
     Nat.card (MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq)) ≤ 2 ^ h.natDegree := by
   calc Nat.card (MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq))
@@ -272,9 +280,15 @@ theorem blockSign_mul (hmon : h.Monic)
   classical
   funext θ
   simp only [blockSign, Pi.add_apply]
-  have hane := hnd (sqSection h hmon θ)
-  have hσv := apply_eq_or_eq_neg_of_mem_ker h hq hσ (sqSection h hmon θ)
-  have hτv := apply_eq_or_eq_neg_of_mem_ker h hq hτ (sqSection h hmon θ)
+  have hane : (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField) ≠
+      -(sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField) :=
+    hnd (sqSection h hmon θ)
+  have hσv : σ ↑(sqSection h hmon θ) = ↑(sqSection h hmon θ) ∨
+      σ ↑(sqSection h hmon θ) = -↑(sqSection h hmon θ) :=
+    apply_eq_or_eq_neg_of_mem_ker h hq hσ (sqSection h hmon θ)
+  have hτv : τ ↑(sqSection h hmon θ) = ↑(sqSection h hmon θ) ∨
+      τ ↑(sqSection h hmon θ) = -↑(sqSection h hmon θ) :=
+    apply_eq_or_eq_neg_of_mem_ker h hq hτ (sqSection h hmon θ)
   have hmul : (σ * τ) (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField)
       = σ (τ (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField)) := rfl
   rw [hmul]
@@ -396,8 +410,9 @@ theorem blockSign_eq_of_mem_block (hmon : h.Monic) (κ : (h.comp (X ^ 2)).Gal)
   · rw [hx, map_neg, neg_inj]
 
 /-- **(L4.6) Conjugation permutes the sign coordinates.** For any `c`, conjugating by `c` translates
-the block-sign of `κ` by the block-permutation `hRoot c⁻¹`: `blockSign (cκc⁻¹) θ = blockSign κ (c⁻¹·θ)`.
-(The block-action of `c` on the roots of `h` is `restrictComp c`; see `T019`/the example.) -/
+the block-sign of `κ` by the block-permutation `hRoot c⁻¹`:
+`blockSign (cκc⁻¹) θ = blockSign κ (c⁻¹·θ)`. (The block-action of `c` on the roots of `h` is
+`restrictComp c`; see `T019`/the example.) -/
 theorem blockSign_conj (hmon : h.Monic) (c κ : (h.comp (X ^ 2)).Gal)
     (θ : h.rootSet (h.comp (X ^ 2)).SplittingField) :
     blockSign h hmon (c * κ * c⁻¹) θ = blockSign h hmon κ (hRoot h c⁻¹ θ) := by
@@ -415,7 +430,8 @@ theorem blockSign_conj (hmon : h.Monic) (c κ : (h.comp (X ^ 2)).Gal)
       = c (κ (c⁻¹ (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField))) from rfl]
   constructor
   · intro hh
-    have := congrArg (fun z => (c⁻¹) z) hh
+    have : c⁻¹ (c (κ (c⁻¹ ↑(sqSection h hmon θ)))) = c⁻¹ ↑(sqSection h hmon θ) :=
+      congrArg (fun z => (c⁻¹) z) hh
     simpa only [hci] using this
   · intro hh
     rw [hh, hic]
@@ -461,8 +477,8 @@ noncomputable def blockSignHom (hmon : h.Monic)
     rw [blockSign_mul h hq hmon hnd σ.2 τ.2, ofAdd_add]
 
 open scoped Classical in
-/-- **`blockSignHom` is bijective** (nondegenerate blocks + all coordinate flips realised): injective
-by `blockSign_injective`, surjective because the realised flips `Pi.single θ 1` span. -/
+/-- **`blockSignHom` is bijective** (nondegenerate blocks + all coordinate flips realised):
+injective by `blockSign_injective`, surjective because the realised flips `Pi.single θ 1` span. -/
 theorem blockSignHom_bijective (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
@@ -473,7 +489,9 @@ theorem blockSignHom_bijective (hmon : h.Monic)
   refine ⟨?_, ?_⟩
   · intro σ τ hστ
     apply blockSign_injective h hq hmon
-    have := congrArg Multiplicative.toAdd hστ
+    have : Multiplicative.toAdd (blockSignHom h hq hmon hnd σ) =
+        Multiplicative.toAdd (blockSignHom h hq hmon hnd τ) :=
+      congrArg Multiplicative.toAdd hστ
     simpa only [blockSignHom, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd] using this
   · rw [← MonoidHom.range_eq_top, eq_top_iff]
     intro v _
@@ -495,8 +513,8 @@ theorem blockSignHom_bijective (hmon : h.Monic)
     exact Subgroup.prod_mem _ (fun θ _ => hmem θ)
 
 open scoped Classical in
-/-- **(L4.8) `|K| = 2^{#roots of h}`** — given that every coordinate flip `Pi.single θ 1` is realised
-by some kernel element (`hgen`), the block-sign homomorphism is bijective. -/
+/-- **(L4.8) `|K| = 2^{#roots of h}`** — given that every coordinate flip `Pi.single θ 1` is
+realised by some kernel element (`hgen`), the block-sign homomorphism is bijective. -/
 theorem card_ker_eq (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
@@ -512,8 +530,8 @@ theorem card_ker_eq (hmon : h.Monic)
 
 open scoped Classical in
 /-- **The block-sign isomorphism** `K ≃* Multiplicative (rootSet h L → ZMod 2)`. Packages
-`blockSignHom` (bijective under nondegeneracy + generation) as a `MulEquiv`; the concrete endpoint for
-identifying the kernel `K = Gal(L/M)` with `C₂^{#roots of h}`. -/
+`blockSignHom` (bijective under nondegeneracy + generation) as a `MulEquiv`; the concrete endpoint
+for identifying the kernel `K = Gal(L/M)` with `C₂^{#roots of h}`. -/
 noncomputable def blockSignEquiv (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
@@ -541,13 +559,13 @@ proof; the direct `rfl` is expensive because of the `SplittingField` instances).
 /-! ### Weight-from-cycle-type (L4.5): a `{2,1⁴}` kernel involution flips exactly one block
 
 The `p = 13` Frobenius certificate delivers a `σ₀` whose *twisted* `galActionHom` permutation of the
-roots has partition `{2,1,1,1,1}`. `galActionHom` is conjugate (via the `rootsEquivRootsAux` twist) to the
-**honest** action `fRootEquiv σ` (`x ↦ σ x`), so both have the same partition. On the honest side the
-block combinatorics are transparent: `σ₀ ∈ K` flips whole `±`-pairs, so a single transposition means a
-single flipped block, i.e. `blockSign σ₀` is a standard basis vector. -/
+roots has partition `{2,1,1,1,1}`. `galActionHom` is conjugate (via the `rootsEquivRootsAux` twist)
+to the **honest** action `fRootEquiv σ` (`x ↦ σ x`), so both have the same partition. On the honest
+side the block combinatorics are transparent: `σ₀ ∈ K` flips whole `±`-pairs, so a single
+transposition means a single flipped block, i.e. `blockSign σ₀` is a standard basis vector. -/
 
-/-- The honest action of `σ` on the roots of `h(X²)`, packaged as a permutation (inverse is the action
-of `σ⁻¹`). -/
+/-- The honest action of `σ` on the roots of `h(X²)`, packaged as a permutation (inverse is the
+action of `σ⁻¹`). -/
 noncomputable def fRootEquiv (σ : (h.comp (X ^ 2)).Gal) :
     Equiv.Perm ((h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField) where
   toFun := fRoot h σ
@@ -567,10 +585,10 @@ noncomputable def fRootEquiv (σ : (h.comp (X ^ 2)).Gal) :
     (x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField) :
     fRootEquiv h σ x = fRoot h σ x := rfl
 
-/-- **The twist, dissolved.** `galActionHom σ` (twisted by the `rootsEquivRootsAux` lift `Splitting↪E`)
-equals the honest `fRootEquiv σ` conjugated by `rootsEquivRootsAux` — the same `smul_def` cancellation used
-for Dedekind's theorem (`exists_reduction_rootSet_equiv_permCongr`). No `galActionHom_val`/`L = id`
-lemma is needed (both are unprovable). -/
+/-- **The twist, dissolved.** `galActionHom σ` (twisted by the `rootsEquivRootsAux` lift
+`Splitting↪E`) equals the honest `fRootEquiv σ` conjugated by `rootsEquivRootsAux` — the same
+`smul_def` cancellation used for Dedekind's theorem (`exists_reduction_rootSet_equiv_permCongr`). No
+`galActionHom_val`/`L = id` lemma is needed (both are unprovable). -/
 theorem galActionHom_eq_permCongr_fRootEquiv (σ : (h.comp (X ^ 2)).Gal) :
     Gal.galActionHom (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField σ
       = (Gal.rootsEquivRootsAux (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField).permCongr
@@ -584,24 +602,26 @@ theorem galActionHom_eq_permCongr_fRootEquiv (σ : (h.comp (X ^ 2)).Gal) :
       from rfl]
 
 open scoped Classical in
-/-- Conjugate permutations have the same partition: the certificate's `galActionHom σ` cycle structure
-transfers to the honest `fRootEquiv σ`. -/
+/-- Conjugate permutations have the same partition: the certificate's `galActionHom σ` cycle
+structure transfers to the honest `fRootEquiv σ`. -/
 theorem galActionHom_partition_parts_eq (σ : (h.comp (X ^ 2)).Gal) :
     (Gal.galActionHom (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField σ).partition.parts
       = (fRootEquiv h σ).partition.parts := by
   rw [galActionHom_eq_permCongr_fRootEquiv, partition_parts_permCongr]
 
 /-- `orderOf σ` equals the order of the honest root permutation `fRootEquiv σ`: they are conjugate
-(via `rootsEquivRootsAux`, `galActionHom_eq_permCongr_fRootEquiv`) and `galActionHom` is injective. This
-lets a caller read `orderOf σ` off the concrete cycle structure of `fRootEquiv σ` — never touching the
-twisted `galActionHom` in downstream (instance-diamond-prone) contexts. -/
+(via `rootsEquivRootsAux`, `galActionHom_eq_permCongr_fRootEquiv`) and `galActionHom` is injective.
+This lets a caller read `orderOf σ` off the concrete cycle structure of `fRootEquiv σ` — never
+touching the twisted `galActionHom` in downstream (instance-diamond-prone) contexts. -/
 theorem orderOf_eq_orderOf_fRootEquiv (σ : (h.comp (X ^ 2)).Gal) :
     orderOf σ = orderOf (fRootEquiv h σ) := by
   rw [← orderOf_injective (Gal.galActionHom (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField)
       (Gal.galActionHom_injective _ _) σ, galActionHom_eq_permCongr_fRootEquiv]
   exact orderOf_injective
-    (Gal.rootsEquivRootsAux (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField).permCongrHom.toMonoidHom
-    (Gal.rootsEquivRootsAux (h.comp (X ^ 2)) (h.comp (X ^ 2)).SplittingField).permCongrHom.injective _
+    (Gal.rootsEquivRootsAux (h.comp (X ^ 2))
+      (h.comp (X ^ 2)).SplittingField).permCongrHom.toMonoidHom
+    (Gal.rootsEquivRootsAux (h.comp (X ^ 2))
+      (h.comp (X ^ 2)).SplittingField).permCongrHom.injective _
 
 open scoped Classical in
 /-- Membership in the support of the honest permutation is "`σ` moves the root". -/
@@ -609,7 +629,8 @@ theorem mem_support_fRootEquiv {σ : (h.comp (X ^ 2)).Gal}
     {x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField} :
     x ∈ (fRootEquiv h σ).support
       ↔ σ (x : (h.comp (X ^ 2)).SplittingField) ≠ (x : (h.comp (X ^ 2)).SplittingField) := by
-  rw [Equiv.Perm.mem_support, ne_eq, ne_eq, not_iff_not, Subtype.ext_iff, fRootEquiv_apply, fRoot_val]
+  rw [Equiv.Perm.mem_support, ne_eq, ne_eq, not_iff_not, Subtype.ext_iff, fRootEquiv_apply,
+    fRoot_val]
 
 /-- Squaring identifies a root with its negative: they lie in the same block. -/
 theorem sqRoot_negRoot (x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField) :
@@ -617,9 +638,9 @@ theorem sqRoot_negRoot (x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingF
   Subtype.ext (by simp)
 
 open scoped Classical in
-/-- **Support of a size-`2` root permutation is a single `±`-pair.** When no root equals its negative
-(`hnd`), the support of `fRootEquiv σ` is closed under the fixed-point-free involution `negRoot`; if it
-has exactly `2` elements it is therefore `{x₀, -x₀}` for some `x₀` in it. -/
+/-- **Support of a size-`2` root permutation is a single `±`-pair.** When no root equals its
+negative (`hnd`), the support of `fRootEquiv σ` is closed under the fixed-point-free involution
+`negRoot`; if it has exactly `2` elements it is therefore `{x₀, -x₀}` for some `x₀` in it. -/
 private theorem exists_support_eq_negRoot_pair_of_card_two (σ : (h.comp (X ^ 2)).Gal)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
@@ -642,10 +663,10 @@ private theorem exists_support_eq_negRoot_pair_of_card_two (σ : (h.comp (X ^ 2)
   exact (Finset.eq_of_subset_of_card_le hsub (le_of_eq (hsupp.trans hcard2.symm))).symm
 
 open scoped Classical in
-/-- **`σ` fixes the section point of every non-flipped block.** If the support of `fRootEquiv σ` is the
-single `±`-pair `{x₀, -x₀}`, then for any block `θ` other than `sqRoot x₀` the chosen square root
-`sqSection θ` is fixed by `σ`: moving it would place it in the support, yet its square is `θ ≠ sqRoot x₀`
-(and `sqRoot (-x₀) = sqRoot x₀`), a contradiction. -/
+/-- **`σ` fixes the section point of every non-flipped block.** If the support of `fRootEquiv σ` is
+the single `±`-pair `{x₀, -x₀}`, then for any block `θ` other than `sqRoot x₀` the chosen square
+root `sqSection θ` is fixed by `σ`: moving it would place it in the support, yet its square is
+`θ ≠ sqRoot x₀` (and `sqRoot (-x₀) = sqRoot x₀`), a contradiction. -/
 private theorem apply_sqSection_eq_of_ne_sqRoot (hmon : h.Monic) (σ : (h.comp (X ^ 2)).Gal)
     {x₀ : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField}
     (hsupp_eq : (fRootEquiv h σ).support = {x₀, negRoot h x₀})
@@ -662,11 +683,11 @@ private theorem apply_sqSection_eq_of_ne_sqRoot (hmon : h.Monic) (σ : (h.comp (
   · rw [h', sqRoot_negRoot] at hsq; exact hθ hsq.symm
 
 open scoped Classical in
-/-- **(L4.5) Weight-one from a single transposition.** If the honest permutation of `σ` has support of
-size exactly `2` (a single transposition of a `±`-pair), then `blockSign σ` is a standard basis vector
-`Pi.single θ₀ 1`: exactly one block is flipped. (No kernel hypothesis: pure block combinatorics — the
-support is closed under the fixed-point-free involution `negRoot`, so being size `2` it is a single
-`±`-pair `{x₀, -x₀}`, both squaring to the one flipped block `θ₀`.) -/
+/-- **(L4.5) Weight-one from a single transposition.** If the honest permutation of `σ` has support
+of size exactly `2` (a single transposition of a `±`-pair), then `blockSign σ` is a standard basis
+vector `Pi.single θ₀ 1`: exactly one block is flipped. (No kernel hypothesis: pure block
+combinatorics — the support is closed under the fixed-point-free involution `negRoot`, so being size
+`2` it is a single `±`-pair `{x₀, -x₀}`, both squaring to the one flipped block `θ₀`.) -/
 theorem blockSign_eq_single_of_support_card_two (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
@@ -685,9 +706,9 @@ theorem blockSign_eq_single_of_support_card_two (hmon : h.Monic)
 /-! ### Conjugation covers all blocks (L4.6): the C₃ symmetry generates the full sign group
 
 A single weight-one kernel element `σ₀` (`blockSign σ₀ = e_{θ₀}`) generates *every* basis vector by
-conjugation: the block-action is transitive (the resolvent `h` is irreducible, so its roots are Galois
-conjugate), so for each block `θ` some `c` maps `θ₀ ↦ θ`, and `blockSign_conj` turns `c σ₀ c⁻¹` into
-`e_θ`. This is the `hgen` hypothesis of `card_ker_eq`. -/
+conjugation: the block-action is transitive (the resolvent `h` is irreducible, so its roots are
+Galois conjugate), so for each block `θ` some `c` maps `θ₀ ↦ θ`, and `blockSign_conj` turns
+`c σ₀ c⁻¹` into `e_θ`. This is the `hgen` hypothesis of `card_ker_eq`. -/
 
 /-- `hRoot c⁻¹` undoes `hRoot c`. -/
 theorem hRoot_leftInv (c : (h.comp (X ^ 2)).Gal)
@@ -720,10 +741,10 @@ theorem hRoot_transitive (hmon : h.Monic) (hirr : Irreducible h)
   exact ⟨c, Subtype.ext ((hRoot_val h c θ₀).trans hc)⟩
 
 open scoped Classical in
-/-- **(L4.6) One weight-one element generates all coordinate flips.** Given a kernel element `σ₀` with
-`blockSign σ₀ = Pi.single θ₀ 1` and irreducible `h`, every `Pi.single θ 1` is realised by a kernel
-element (a conjugate `c σ₀ c⁻¹`). This is exactly the `hgen` input to `card_ker_eq`, giving `|K| =
-2^{#blocks}`. -/
+/-- **(L4.6) One weight-one element generates all coordinate flips.** Given a kernel element `σ₀`
+with `blockSign σ₀ = Pi.single θ₀ 1` and irreducible `h`, every `Pi.single θ 1` is realised by a
+kernel element (a conjugate `c σ₀ c⁻¹`). This is exactly the `hgen` input to `card_ker_eq`, giving
+`|K| = 2^{#blocks}`. -/
 theorem blockSign_generates (hmon : h.Monic) (hirr : Irreducible h)
     {σ₀ : (h.comp (X ^ 2)).Gal}
     (hσ₀ : σ₀ ∈ MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq))
@@ -744,7 +765,7 @@ theorem blockSign_generates (hmon : h.Monic) (hirr : Irreducible h)
   refine if_congr ?_ rfl rfl
   constructor
   · intro hh
-    have := congrArg (hRoot h c) hh
+    have : hRoot h c (hRoot h c⁻¹ θ') = hRoot h c θ₀ := congrArg (hRoot h c) hh
     rwa [hRoot_rightInv, hc] at this
   · intro hh; subst hh; rw [← hc, hRoot_leftInv]
 

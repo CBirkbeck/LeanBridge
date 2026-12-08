@@ -109,14 +109,16 @@ theorem galAction_apply_prod_roots_sub (p : F[X]) (σ : p.Gal)
     · intro hx
       exact Polynomial.rootSet_mapsTo σ.toAlgHom hx
     · intro hx
-      have h2 := Polynomial.rootSet_mapsTo σ.symm.toAlgHom hx
+      have h2 : σ.symm.toAlgHom (σ x) ∈ p.rootSet p.SplittingField :=
+        Polynomial.rootSet_mapsTo σ.symm.toAlgHom hx
       have hx' : (σ.symm.toAlgHom (σ x) : p.SplittingField) = x := σ.symm_apply_apply x
       rwa [hx'] at h2
   set ρ : Equiv.Perm {x // x ∈ p.rootSet p.SplittingField} :=
     Equiv.Perm.subtypePerm σ.toEquiv (fun x => (hmaps x).symm) with hρ
   have hact : ∀ x : {x // x ∈ p.rootSet p.SplittingField}, σ (x : p.SplittingField) = ↑(ρ x) :=
     fun _ => rfl
-  have hπρ : galActionHom p p.SplittingField σ = (rootsEquivRootsAux p p.SplittingField).permCongr ρ := by
+  have hπρ :
+      galActionHom p p.SplittingField σ = (rootsEquivRootsAux p p.SplittingField).permCongr ρ := by
     refine Equiv.ext fun w => ?_
     simp only [Equiv.permCongr_apply, Polynomial.Gal.galActionHom, MulAction.toPermHom_apply,
       MulAction.toPerm_apply, Polynomial.Gal.smul_def]
@@ -153,8 +155,9 @@ theorem fixed_prod_roots_iff_mem_alternating (p : F[X]) (h2 : (2 : F) ≠ 0) (σ
     rw [sub_ne_zero]
     exact fun h => (Finset.mem_Ioi.mp hj).ne (e.injective (Subtype.ext h))
   have h2E : (2 : p.SplittingField) ≠ 0 := by
-    have h := (map_ne_zero_iff (algebraMap F p.SplittingField)
-      (algebraMap F p.SplittingField).injective).mpr h2
+    have h : algebraMap F p.SplittingField (2 : F) ≠ 0 :=
+      (map_ne_zero_iff (algebraMap F p.SplittingField)
+        (algebraMap F p.SplittingField).injective).mpr h2
     rwa [map_ofNat] at h
   constructor
   · intro h
@@ -195,7 +198,8 @@ open scoped Classical in
 /-- **T006 / Core Theorem 2 — the discriminant square test** (Conrad, *Galois groups as permutation
 groups*, Thm 4.7). For a monic separable polynomial over a characteristic-zero field, the image of
 the Galois group in the symmetric group on the roots lies in the alternating group iff the
-discriminant is a square. This determines whether `Gal f ⊆ Aₙ` from the base-field datum `disc f`. -/
+discriminant is a square. This determines whether `Gal f ⊆ Aₙ` from the base-field datum
+`disc f`. -/
 theorem range_galActionHom_le_alternatingGroup_iff [CharZero F] (p : F[X]) (hmonic : p.Monic)
     (hp : p.Separable) :
     MonoidHom.range (galActionHom p p.SplittingField) ≤ alternatingGroup _ ↔ IsSquare p.discr := by

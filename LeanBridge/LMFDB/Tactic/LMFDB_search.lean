@@ -1,4 +1,3 @@
-
 import Lean
 import Lean.Elab.Command
 import Lean.Data.Json
@@ -33,11 +32,13 @@ elab "#LMFDB_search" degree:num r2:num D_abs:num : command => do
     #[toString degree_val, toString r2_val, toString D_abs_val]
 
   if output_query.exitCode != 0 then
-    logError s!"LMFDB Query script failed with exit code {output_query.exitCode}:\n{output_query.stderr}"
+    logError s!"LMFDB Query script failed with exit code {output_query.exitCode}:\n\
+      {output_query.stderr}"
     return
 
   -- Logic to handle debug/success lines
-  let response_lines := (output_query.stdout.trimAscii.toString.splitOn "\n").filter (fun s => !s.isEmpty)
+  let response_lines :=
+    (output_query.stdout.trimAscii.toString.splitOn "\n").filter (fun s => !s.isEmpty)
 
   let mut data_lines := response_lines
 
@@ -74,7 +75,8 @@ elab "#LMFDB_search" degree:num r2:num D_abs:num : command => do
       let mut irreducibility_import := ""
       let mut irreducibility_block := ""
 
-      -- We must reverse the coefficients to build the polynomial string from highest power (descending order)
+      -- We must reverse the coefficients to build the polynomial string from highest power
+      -- (descending order)
       let coeffs_list_str := coeffs_str.splitOn ","
       let mut poly_terms : Array String := #[]
 
@@ -97,26 +99,29 @@ elab "#LMFDB_search" degree:num r2:num D_abs:num : command => do
       let poly_str := " + ".intercalate poly_terms.toList
 
       -- Run Sage with correct PATH for dependencies
-      let sage_command_str := s!"load('{sage_proof_path}'); main_sage('{coeffs_str}', '{valid_label}')"
+      let sage_command_str :=
+        s!"load('{sage_proof_path}'); main_sage('{coeffs_str}', '{valid_label}')"
 
       let output_proof ← LMFDBUtils.runSageCommand sage_cmd #["-c", sage_command_str]
 
       if output_proof.exitCode != 0 then
-        logWarning s!"Irreducibility proof generation failed for {valid_label} (Exit Code: {output_proof.exitCode}). Falling back to 'sorry'.\nSage Error: {output_proof.stderr}"
+        logWarning s!"Irreducibility proof generation failed for {valid_label} (Exit Code: \
+          {output_proof.exitCode}). Falling back to 'sorry'.\nSage Error: {output_proof.stderr}"
         irreducibility_block := s!"instance : Fact (Irreducible min_poly_{valid_label}) := by sorry"
       else
         let proof_module_name := s!"LMFDB_Proof_{valid_label}"
         let proof_file_path := proof_output_dir ++ "/" ++ s!"{proof_module_name}.lean"
 
-        -- Write the proof to the correct file path using Lean's IO, in the namespace `{proof_module_name}`: the
-        -- generated names `T_ofList'`, `C` and `irreducible_T` are the same in every proof, and several proofs
-        -- must import together
+        -- Write the proof to the correct file path using Lean's IO, in the namespace
+        -- `{proof_module_name}`: the generated names `T_ofList'`, `C` and `irreducible_T` are the
+        -- same in every proof, and several proofs must import together
         let proof := output_proof.stdout.replace "open Polynomial\n"
           s!"open Polynomial\n\nnamespace {proof_module_name}\n"
         IO.FS.writeFile proof_file_path s!"{proof}\nend {proof_module_name}\n"
 
         irreducibility_import := s!"import {module_prefix}.{proof_module_name}"
-        irreducibility_block := s!"theorem irreducible_poly : Irreducible min_poly_{valid_label} := {proof_module_name}.irreducible_T"
+        irreducibility_block := s!"theorem irreducible_poly : Irreducible min_poly_{valid_label} \
+          := {proof_module_name}.irreducible_T"
 
       -- Axiom Construction
       let signed_discr :=
@@ -131,11 +136,15 @@ elab "#LMFDB_search" degree:num r2:num D_abs:num : command => do
 
       let cm_axiom_type :=
         if cm_str == "True" then
-          s!"\naxiom LMFDB_NF_{valid_label}_totallyComplex : IsTotallyComplex K_{valid_label} \n\ninstance LMFDB_NF_{valid_label}_totallyComplexInstance : IsTotallyComplex K_{valid_label} := LMFDB_NF_{valid_label}_totallyComplex\n\naxiom LMFDB_NF_{valid_label}_isCM : NumberField.IsCMField K_{valid_label}"
+          s!"\naxiom LMFDB_NF_{valid_label}_totallyComplex : IsTotallyComplex K_{valid_label} \n\n\
+            instance LMFDB_NF_{valid_label}_totallyComplexInstance : IsTotallyComplex \
+            K_{valid_label} := LMFDB_NF_{valid_label}_totallyComplex\n\n\
+            axiom LMFDB_NF_{valid_label}_isCM : NumberField.IsCMField K_{valid_label}"
         else
           ""
 
-      let class_number_axiom_type := s!"NumberField.classNumber K_{valid_label} = {class_number_val_str}"
+      let class_number_axiom_type :=
+        s!"NumberField.classNumber K_{valid_label} = {class_number_val_str}"
 
       let declarations :=
 s!"noncomputable section
@@ -188,7 +197,8 @@ abbrev min_poly_2_2_13_1 : Polynomial ℚ := (1) * Polynomial.X ^ 2 + (-1) * Pol
 abbrev K_2_2_13_1 := AdjoinRoot min_poly_2_2_13_1
 
 lemma irreducible_poly :  Irreducible min_poly_2_2_13_1 := by
-  have := LMFDB_Proof_2_2_13_1.irreducible_T
+  have : Irreducible (Polynomial.X ^ 2 - Polynomial.X - 3 : Polynomial ℤ) :=
+    LMFDB_Proof_2_2_13_1.irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp

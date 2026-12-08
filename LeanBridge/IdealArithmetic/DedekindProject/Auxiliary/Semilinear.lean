@@ -53,8 +53,8 @@ disjoint with the submodule spanned by the vectors of `v`, then `f ∘ v` is a l
 family of vectors· See also `LinearIndependent.mapₛₗ'` for a similar statement with a different
 condition on the kernel of `f` . -/
 theorem LinearIndependent.mapₛₗ {v : ι → M} {f : M →ₛₗ[g] N}
-    (hf_inj : Submodule.comap (Finsupp.linearCombination R v) (LinearMap.ker f) ≤ RingHom.ker g • ⊤) :
-    LinearIndependent S (f ∘ v) := by
+    (hf_inj : Submodule.comap (Finsupp.linearCombination R v) (LinearMap.ker f) ≤
+      RingHom.ker g • ⊤) : LinearIndependent S (f ∘ v) := by
   rw [linearIndependent_iff_ker]
   let : Inhabited M := ⟨0⟩
   rw [← le_bot_iff, Finsupp.linearCombination_comp]
@@ -68,9 +68,9 @@ theorem LinearIndependent.mapₛₗ {v : ι → M} {f : M →ₛₗ[g] N}
     ext i
     rw [Finsupp.mapRange_apply, Finsupp.zero_apply, ← RingHom.mem_ker]
     apply h
-  rw [x_eq, LinearMap.mem_ker, LinearMap.comp_apply,
-      Finsupp.lmapDomain_apply, Finsupp.linearCombination_mapDomain, ← Finsupp.apply_linearCombination' g f,
-       ← LinearMap.comp_apply, ← LinearMap.mem_ker, LinearMap.ker_comp] at hx
+  rw [x_eq, LinearMap.mem_ker, LinearMap.comp_apply, Finsupp.lmapDomain_apply,
+    Finsupp.linearCombination_mapDomain, ← Finsupp.apply_linearCombination' g f,
+    ← LinearMap.comp_apply, ← LinearMap.mem_ker, LinearMap.ker_comp] at hx
   refine Submodule.smul_induction_on (hf_inj hx) ?_ ?_
   · intros r hr x _ i
     rw [Finsupp.smul_apply, smul_eq_mul]
@@ -88,7 +88,8 @@ theorem Submodule.finsupp_mem_smul_top (x : ι →₀ R) (I : Ideal R)
     refine add_mem ?_ (ih ?_)
     · specialize h i
       rw [← Finsupp.smul_single_one]
-      rw [Finsupp.add_apply, Finsupp.notMem_support_iff.mp hix', add_zero, Finsupp.single_eq_same] at h
+      rw [Finsupp.add_apply, Finsupp.notMem_support_iff.mp hix', add_zero,
+        Finsupp.single_eq_same] at h
       exact Submodule.smul_mem_smul h mem_top
     · intro j
       by_cases hij : i = j
@@ -117,7 +118,9 @@ theorem LinearIndependent.mapₛₗ' {τ : Type* } {v : ι → M} (b : Basis τ 
   rw [Submodule.mem_comap] at hx
   replace hx := hf_inj hx
   rw [hext, Finsupp.linearCombination_comp, LinearMap.comp_apply ] at hx
-  have := Submodule.coord_in_ideal_of_ideal_smul_top_mem b _ _ hx (φ i)
+  have :
+      b.coord (φ i) (Finsupp.linearCombination R b (Finsupp.lmapDomain R R φ x)) ∈ RingHom.ker g :=
+    Submodule.coord_in_ideal_of_ideal_smul_top_mem b _ _ hx (φ i)
   rw [LinearMap.map_finsupp_linearCombination] at this
   simp only [Finsupp.lmapDomain_apply, Finsupp.linearCombination_mapDomain] at this
   convert this
@@ -126,7 +129,7 @@ theorem LinearIndependent.mapₛₗ' {τ : Type* } {v : ι → M} (b : Basis τ 
   · simp only [Function.comp_apply, Basis.coord_apply, Basis.repr_self,
     Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intros j _ hjnei
-    have := Function.Injective.ne phi_inj hjnei
+    have : φ j ≠ φ i := Function.Injective.ne phi_inj hjnei
     simp only [Ne.intro fun a ↦ hjnei (phi_inj (id (Eq.symm a))),
       Function.comp_apply, Basis.coord_apply, Basis.repr_self, Finsupp.single_eq_of_ne,
     ne_eq, not_false_iff, smul_eq_mul, mul_zero]
@@ -190,25 +193,23 @@ lemma Basis.comp_semilinear_repr
 /-- Let `S = R/pR`· Given an `S`-basis for `W = I/pO`,
 which extends to an `S`-basis for `N = O/pO`, this constructs a basis for
 `J = I/pI` using lifts of the other two bases· -/
-noncomputable def basisSubmoduleModOfBasisMod  { R S M N J: Type _} {n m : ℕ} {p : R} [CommRing R]
-    [IsCancelMulZero R] [Field S] [AddCommGroup M] [AddCommGroup N] [AddCommGroup J] [Nonempty (Fin m ⊕ Fin n)]
-    [Module R M] [Module S N] [hN : IsTorsionFree R M] {g : R →+* S}
+noncomputable def basisSubmoduleModOfBasisMod { R S M N J: Type _} {n m : ℕ} {p : R} [CommRing R]
+    [IsCancelMulZero R] [Field S] [AddCommGroup M] [AddCommGroup N] [AddCommGroup J]
+    [Nonempty (Fin m ⊕ Fin n)] [Module R M] [Module S N] [hN : IsTorsionFree R M] {g : R →+* S}
     (kergp : RingHom.ker g = Ideal.span {p} ) (hpnez : p ≠ 0) (g' : ZeroHom S R)
     (hg : Function.RightInverse g' g) [RingHomSurjective g] (f : M →ₛₗ[g] N)
-    (hker1 : LinearMap.ker f ≤ RingHom.ker g • ⊤)
-    {I : Submodule R M} (hIle : RingHom.ker g • ⊤ ≤ I ) (W : Submodule S N) [Module S J]
-    (h : I →ₛₗ[g] J) (h' : J → I) (hh : Function.RightInverse h' h)
-    (hker2 : LinearMap.ker h ≤ RingHom.ker g • ⊤)
-    (hW : W.carrier = f '' I ) (b : (Fin m) → M) (b' : (Fin n) → M)
-    (b1 : Basis (Fin m) S W) (b2 : Basis (Fin m ⊕ Fin n) S N) (b4 : Basis (Fin (m + n)) R I)
-    (heq1 : ∀ i, b1 i = f (b i)  ) (heq2 : ∀ i,  b2 (Sum.inl i) = f (b i ) )
-    (heq3 : ∀ i,  b2 (Sum.inr i) = f (b' i ) )
-    : Basis (Fin m ⊕ Fin n) S J  := by
-  have hginv : ∀ x , g (g' x) = x := fun x => hg x
-  have g_eval : g p = 0 := by
+    (hker1 : LinearMap.ker f ≤ RingHom.ker g • ⊤) {I : Submodule R M}
+    (hIle : RingHom.ker g • ⊤ ≤ I ) (W : Submodule S N) [Module S J] (h : I →ₛₗ[g] J) (h' : J → I)
+    (hh : Function.RightInverse h' h) (hker2 : LinearMap.ker h ≤ RingHom.ker g • ⊤)
+    (hW : W.carrier = f '' I ) (b : (Fin m) → M) (b' : (Fin n) → M) (b1 : Basis (Fin m) S W)
+    (b2 : Basis (Fin m ⊕ Fin n) S N) (b4 : Basis (Fin (m + n)) R I) (heq1 : ∀ i, b1 i = f (b i)  )
+    (heq2 : ∀ i,  b2 (Sum.inl i) = f (b i ) ) (heq3 : ∀ i,  b2 (Sum.inr i) = f (b' i ) ) :
+    Basis (Fin m ⊕ Fin n) S J := by
+  haveI hginv : ∀ x , g (g' x) = x := fun x => hg x
+  haveI g_eval : g p = 0 := by
     rw [← RingHom.mem_ker, kergp]
     exact Ideal.mem_span_singleton_self p
-  have hmem1: ∀ i , b i ∈ I := by
+  haveI hmem1: ∀ i , b i ∈ I := by
     intro i
     have : f (b i) ∈ f '' I := by
       rw [← hW, ← heq1]
@@ -218,23 +219,23 @@ noncomputable def basisSubmoduleModOfBasisMod  { R S M N J: Type _} {n m : ℕ} 
       rw [LinearMap.mem_ker, map_sub, hx, sub_self]
     rw [show b i = (b i - x) + x by exact eq_add_of_sub_eq rfl ]
     refine Submodule.add_mem _ (le_trans hker1 hIle hmem) hxI
-  have hmem2: ∀ i,  p • (b' i) ∈ I := by
+  haveI hmem2: ∀ i,  p • (b' i) ∈ I := by
     intro i
     refine hIle ?_
     rw [kergp, Submodule.ideal_span_singleton_smul]
     use b' i
     simp only [Submodule.top_coe, Set.mem_univ, DistribSMul.toLinearMap_apply, and_self]
-  have hauxsmul : ∀ (s : S) (x : I), s • (h x) = h ((g' s) • x) := by
+  haveI hauxsmul : ∀ (s : S) (x : I), s • (h x) = h ((g' s) • x) := by
     simp only [LinearMap.map_smulₛₗ, hginv,  implies_true]
   set v1 := λ (i : Fin m) => h ⟨b i , hmem1 i⟩ with hv1
   set v2:= λ (j : Fin n) => h ⟨p • b' j, hmem2 j⟩ with hv2
   set v := Sum.elim v1 v2 with hv
-  have hi : LinearIndependent S v := by
+  haveI hi : LinearIndependent S v := by
     rw [Fintype.linearIndependent_iff]
     intros c hc
     rw [Fintype.sum_sum_type] at hc
     simp only [hv, Sum.elim_inl, Sum.elim_inr, hv1, hv2] at hc
-    have :=  h.map_smul'
+    have : ∀ (m : R) (x : I), h (m • x) = g m • h x :=  h.map_smul'
     simp_rw [hauxsmul, ← map_sum,  ← LinearMap.map_add] at hc
     rw [← LinearMap.mem_ker] at hc
     replace hc := hker2 hc
@@ -243,7 +244,7 @@ noncomputable def basisSubmoduleModOfBasisMod  { R S M N J: Type _} {n m : ℕ} 
     simp only [DistribSMul.toLinearMap_apply, SetLike.mk_smul_mk] at ht
     rw [ ← Subtype.val_inj] at ht
     simp only [AddMemClass.coe_add, AddSubmonoidClass.coe_finsetSum] at ht
-    have ht_copy := ht
+    have ht_copy : p • t = ∑ i, g' (c (Sum.inl i)) • b i + ∑ i, g' (c (Sum.inr i)) • p • b' i := ht
     apply_fun f at ht
     simp only [LinearMap.map_smulₛₗ, map_add, map_sum, g_eval, zero_smul, smul_zero,
      Finset.sum_const_zero, add_zero, hginv, ← heq1] at ht
@@ -264,7 +265,8 @@ noncomputable def basisSubmoduleModOfBasisMod  { R S M N J: Type _} {n m : ℕ} 
       rw [← SetLike.mem_coe, ← Submodule.mem_carrier, hW]
       use (⟨t, htmem⟩  : I)
       simp only [SetLike.mem_coe, and_true, htmem]
-    have htsum := Basis.sum_repr b1 (⟨f t, hftb1⟩)
+    have htsum : ∑ i, b1.repr ⟨f t, hftb1⟩ i • b1 i = ⟨f t, hftb1⟩ :=
+      Basis.sum_repr b1 (⟨f t, hftb1⟩)
     rw [ ← Subtype.val_inj] at htsum
     simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul ] at htsum
     simp_rw [heq1, ← heq2] at htsum

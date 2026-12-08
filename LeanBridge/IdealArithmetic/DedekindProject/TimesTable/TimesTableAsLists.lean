@@ -121,7 +121,8 @@ lemma FnOfList_table_mul_list_eq_sum_sum (a b c : Fin n → R)
     exact hc
 
 lemma table_add_list_eq_add {S : Type*} [AddCommMonoid S] [Module R S] [Mul S]
-    (B : Basis (Fin n) R S) (a b c : Fin n → R) (hc : List.ofFn c = (List.ofFn a) + (List.ofFn b) ) :
+    (B : Basis (Fin n) R S) (a b c : Fin n → R)
+    (hc : List.ofFn c = (List.ofFn a) + (List.ofFn b) ) :
     (B.equivFun.symm a ) + (B.equivFun.symm b) = B.equivFun.symm c := by
   simp only [ Basis.equivFun_symm_eq_repr_symm' B]
   apply_fun B.repr
@@ -234,14 +235,16 @@ lemma table_mul_eq_table_mul' {a b : List R} (T' :  Fin n → Fin n → Fin n �
 
 lemma table_sum_mul {S : Type*} {m : ℕ} [NonUnitalNonAssocSemiring S] [Module R S]
     [SMulCommClass R S S] [IsScalarTower R S S] (B : Basis (Fin n) R S)
-    (basisMulBasis: ∀ i j k , B.repr (B i * B j) k = T i j k)
-    (a : Fin m → Fin n → R) (b : Fin m → Fin n → R) (c : Fin n → R)
-    (hc : List.ofFn c = List.sum (List.ofFn (fun i => table_mul_list' T (List.ofFn (a i)) (List.ofFn (b i)) ))) :
+    (basisMulBasis: ∀ i j k , B.repr (B i * B j) k = T i j k) (a : Fin m → Fin n → R)
+    (b : Fin m → Fin n → R) (c : Fin n → R) (hc : List.ofFn c =
+      List.sum (List.ofFn (fun i => table_mul_list' T (List.ofFn (a i)) (List.ofFn (b i)) ))) :
     (B.equivFun.symm c) = ∑ (i : Fin m), ((B.equivFun.symm (a i)) * (B.equivFun.symm (b i))) := by
     let d : Fin m → Fin n → R := fun i =>
-        FnOfList n (table_mul_list' T (List.ofFn (a i)) (List.ofFn (b i))) (table_mul_list_length T _ _)
+        FnOfList n (table_mul_list' T (List.ofFn (a i)) (List.ofFn (b i)))
+          (table_mul_list_length T _ _)
     have hd : ∀ i, List.ofFn (d i) = table_mul_list' T (List.ofFn (a i)) (List.ofFn (b i)) := by
-      exact fun i ↦ listOfFn_of_FnOfList n _ (table_mul_list_length T (List.ofFn (a i)) (List.ofFn (b i)))
+      exact fun i ↦ listOfFn_of_FnOfList n _
+        (table_mul_list_length T (List.ofFn (a i)) (List.ofFn (b i)))
     have : ∀ i, (B.equivFun.symm (d i)) = (B.equivFun.symm (a i)) * (B.equivFun.symm (b i)) := by
       intro i
       symm
@@ -263,8 +266,8 @@ def nPow_sq_table (T : Fin n → Fin n → List R) (a : List R) (m : ℕ) : List
       (nPow_sq_table T a ((Nat.succ k) / 2) )
 
 lemma nPow_sq_table_length (T' : Fin n → Fin n → Fin n → R) (T : Fin n → Fin n → List R)
-    (a : List R) (m : ℕ) (hm : 0 < m) (heq : ∀ i j , T i j = List.ofFn (T' i j)) (ha : a.length = n) :
-    (nPow_sq_table T a m).length = n := by
+    (a : List R) (m : ℕ) (hm : 0 < m) (heq : ∀ i j , T i j = List.ofFn (T' i j))
+    (ha : a.length = n) : (nPow_sq_table T a m).length = n := by
   match m with
   | 0 => contradiction
   | Nat.succ m =>
@@ -332,12 +335,12 @@ lemma table_nPow_sq_table_eq_pow {S : Type*} [Semiring S] [Module R S] [SMulComm
               simp only [hp, ↓reduceDIte]
           dsimp
         rw [heq', table_mul_eq_table_mul' _ _ heq, table_mul_eq_table_mul' _ _ heq, ] at hc
-        let d := FnOfList n (nPow_sq_table T (List.ofFn a) (m / 2))
+        let d : Fin n → R := FnOfList n (nPow_sq_table T (List.ofFn a) (m / 2))
           (nPow_sq_table_length T' T (List.ofFn a) (m / 2)
             (Nat.div_pos (nataux2 m h hp) (Nat.ofNat_pos)) heq (List.length_ofFn) )
         have auxd: List.ofFn d = nPow_sq_table T (List.ofFn a) (m / 2) := by
           rw [listOfFn_of_FnOfList]
-        let e := FnOfList n (table_mul_list' T'  (nPow_sq_table T (List.ofFn a) (m / 2))
+        let e : Fin n → R := FnOfList n (table_mul_list' T'  (nPow_sq_table T (List.ofFn a) (m / 2))
           (nPow_sq_table T (List.ofFn a) (m / 2))) (table_mul_list_length _ _ _)
         have auxe : List.ofFn e = (table_mul_list' T'
           (nPow_sq_table T (List.ofFn a) (m / 2))  (nPow_sq_table T (List.ofFn a) (m / 2))) := by
@@ -358,7 +361,7 @@ lemma table_nPow_sq_table_eq_pow {S : Type*} [Semiring S] [Module R S] [SMulComm
           dsimp
         rw [heq',  table_mul_eq_table_mul' _ _ heq] at hc
         rw [Nat.mod_two_not_eq_zero, ← Nat.succ_mod_two_eq_zero_iff] at hp
-        let d := FnOfList n (nPow_sq_table T (List.ofFn a) (Nat.succ m / 2))
+        let d : Fin n → R := FnOfList n (nPow_sq_table T (List.ofFn a) (Nat.succ m / 2))
           (nPow_sq_table_length T' T (List.ofFn a) (Nat.succ m / 2) (Nat.div_pos
             (nataux2 (Nat.succ m) (Nat.succ_ne_zero m) hp) (Nat.ofNat_pos))
             heq (List.length_ofFn) )

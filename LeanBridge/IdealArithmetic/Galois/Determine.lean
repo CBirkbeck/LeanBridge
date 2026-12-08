@@ -31,10 +31,12 @@ private lemma le_alternatingGroup_of_card_eq_three {α : Type*} [DecidableEq α]
   rw [Equiv.Perm.mem_alternatingGroup]
   have hdvd : orderOf (⟨x, hx⟩ : G) ∣ 3 := hG ▸ orderOf_dvd_natCard (⟨x, hx⟩ : G)
   have hpow : x ^ orderOf (⟨x, hx⟩ : G) = 1 := by
-    have h := congrArg G.subtype (pow_orderOf_eq_one (⟨x, hx⟩ : G))
+    have h : G.subtype ((⟨x, hx⟩ : G) ^ orderOf (⟨x, hx⟩ : G)) = G.subtype 1 :=
+      congrArg G.subtype (pow_orderOf_eq_one (⟨x, hx⟩ : G))
     rwa [map_pow, map_one] at h
   have hsign : Equiv.Perm.sign x ^ orderOf (⟨x, hx⟩ : G) = 1 := by
-    have h := congrArg Equiv.Perm.sign hpow
+    have h : Equiv.Perm.sign (x ^ orderOf (⟨x, hx⟩ : G)) = Equiv.Perm.sign 1 :=
+      congrArg Equiv.Perm.sign hpow
     rwa [map_pow, map_one] at h
   rcases Int.units_eq_one_or (Equiv.Perm.sign x) with h1 | hm1
   · exact h1
@@ -58,7 +60,8 @@ orbit–stabiliser `3` divides its order. -/
 private lemma three_dvd_card_gal_of_irreducible_cubic (p : ℚ[X]) (hp : Irreducible p)
     (h3 : p.natDegree = 3) : 3 ∣ Nat.card p.Gal := by
   classical
-  have hcardRoot := card_rootSet_cubic p hp h3
+  have hcardRoot : Fintype.card {x // x ∈ p.rootSet p.SplittingField} = 3 :=
+    card_rootSet_cubic p hp h3
   have hcardRootN : Nat.card {x // x ∈ p.rootSet p.SplittingField} = 3 :=
     Nat.card_eq_fintype_card.trans hcardRoot
   have hpt : MulAction.IsPretransitive p.Gal (p.rootSet p.SplittingField) :=
@@ -67,10 +70,14 @@ private lemma three_dvd_card_gal_of_irreducible_cubic (p : ℚ[X]) (hp : Irreduc
     rw [← Fintype.card_pos_iff, hcardRoot]; norm_num
   -- Pin `galAction` explicitly: `galActionAux` also provides `MulAction p.Gal (rootSet p SF)`,
   -- so bare instance synthesis picks the wrong `MulAction` and `hpt` fails to match.
-  have hidx := @MulAction.index_stabilizer_of_transitive p.Gal _ _
-    (Polynomial.Gal.galAction p p.SplittingField) x hpt
-  have hdvd := Subgroup.index_dvd_card
-    (@MulAction.stabilizer p.Gal _ _ (Polynomial.Gal.galAction p p.SplittingField) x)
+  have hidx : (@MulAction.stabilizer p.Gal _ _ (Polynomial.Gal.galAction p p.SplittingField)
+      x).index = Nat.card (p.rootSet p.SplittingField) :=
+    @MulAction.index_stabilizer_of_transitive p.Gal _ _
+      (Polynomial.Gal.galAction p p.SplittingField) x hpt
+  have hdvd : (@MulAction.stabilizer p.Gal _ _ (Polynomial.Gal.galAction p p.SplittingField)
+      x).index ∣ Nat.card p.Gal :=
+    Subgroup.index_dvd_card
+      (@MulAction.stabilizer p.Gal _ _ (Polynomial.Gal.galAction p p.SplittingField) x)
   rwa [hidx, hcardRootN] at hdvd
 
 /-- The Galois group of a cubic embeds in the symmetric group on its three roots, so its order
@@ -81,7 +88,9 @@ private lemma card_gal_cubic_dvd_six (p : ℚ[X]) (hp : Irreducible p) (h3 : p.n
   have hcardRootN : Nat.card {x // x ∈ p.rootSet p.SplittingField} = 3 :=
     Nat.card_eq_fintype_card.trans (card_rootSet_cubic p hp h3)
   rw [card_gal_eq_card_range p]
-  have h := Subgroup.card_subgroup_dvd_card (galActionHom p p.SplittingField).range
+  have h : Nat.card (galActionHom p p.SplittingField).range ∣
+      Nat.card (Equiv.Perm (p.rootSet p.SplittingField)) :=
+    Subgroup.card_subgroup_dvd_card (galActionHom p p.SplittingField).range
   rwa [Nat.card_perm, hcardRootN] at h
 
 /-- **First conjunct of T007.** When the discriminant is a square, the image of `Gal` lies in the
@@ -91,7 +100,8 @@ private lemma card_gal_cubic_eq_three_of_isSquare_discr (p : ℚ[X]) (hp : Irred
     (hmonic : p.Monic) (h3 : p.natDegree = 3) (hsq : IsSquare p.discr) :
     Nat.card p.Gal = 3 := by
   classical
-  have hcardRoot := card_rootSet_cubic p hp h3
+  have hcardRoot : Fintype.card {x // x ∈ p.rootSet p.SplittingField} = 3 :=
+    card_rootSet_cubic p hp h3
   have : Nontrivial {x // x ∈ p.rootSet p.SplittingField} :=
     Fintype.one_lt_card_iff_nontrivial.mp (by rw [hcardRoot]; norm_num)
   have hcardA3 : Nat.card (alternatingGroup {x // x ∈ p.rootSet p.SplittingField}) = 3 := by
@@ -108,8 +118,8 @@ private lemma card_gal_cubic_eq_six_of_not_isSquare_discr (p : ℚ[X]) (hp : Irr
     (hmonic : p.Monic) (h3 : p.natDegree = 3) (hnsq : ¬ IsSquare p.discr) :
     Nat.card p.Gal = 6 := by
   classical
-  have h3dvd := three_dvd_card_gal_of_irreducible_cubic p hp h3
-  have hdvd6 := card_gal_cubic_dvd_six p hp h3
+  have h3dvd : 3 ∣ Nat.card p.Gal := three_dvd_card_gal_of_irreducible_cubic p hp h3
+  have hdvd6 : Nat.card p.Gal ∣ 6 := card_gal_cubic_dvd_six p hp h3
   have hn3 : Nat.card p.Gal ≠ 3 := by
     intro hEq
     refine hnsq ((range_galActionHom_le_alternatingGroup_iff p hmonic hp.separable).mp

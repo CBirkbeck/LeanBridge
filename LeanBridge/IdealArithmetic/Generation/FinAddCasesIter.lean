@@ -68,12 +68,13 @@ def indexPair {r : ℕ} (e : Fin r → ℕ) (j : Fin (∑ i, e i)) : Σ (i : Fin
     exact ⟨j, IsEmpty.elim (α := Fin 0) (p := fun (i : Fin 0) => Fin (e i)) (Fin.isEmpty') j⟩
   | succ r hr =>
     intro e j
-    let e' : Fin r → ℕ := fun i => e i.castSucc
+    letI e' : Fin r → ℕ := fun i => e i.castSucc
     by_cases h : j < ∑ (i : Fin r), e i.castSucc
     · obtain ⟨i, hi⟩ := hr e' ⟨↑j, h⟩
       exact ⟨i.castSucc, hi⟩
-    · let j' := Fin.subNat (∑ (i : Fin r), e i.castSucc) (Fin.cast (show ( ∑ i, e i =
-        e (Fin.last r) + ∑ (i : Fin r), e i.castSucc ) by rw [Fin.sum_univ_castSucc, add_comm]) j)
+    · letI j' : ∑ (i : Fin r), e i.castSucc ≤ ↑(j.cast _) → Fin (e (Fin.last r)) :=
+        Fin.subNat (∑ (i : Fin r), e i.castSucc) (Fin.cast (show ( ∑ i, e i =
+          e (Fin.last r) + ∑ (i : Fin r), e i.castSucc ) by rw [Fin.sum_univ_castSucc, add_comm]) j)
       refine ⟨Fin.last r, ?_⟩
       refine j' ?_
       simp only [Fin.val_cast]
@@ -85,7 +86,7 @@ lemma indexPair_left_aux {r : ℕ} {e : Fin (r + 1) → ℕ} {j : Fin (∑ i, e 
       (indexPair (fun (i : Fin r) => e i.castSucc) ⟨↑j, h⟩).2 ⟩ := by
   unfold indexPair
   unfold Nat.recAux
-  simp only [h, ↓reduceDIte, Fin.val_cast]
+  simp only [h, ↓reduceDIte]
 
 lemma indexPair_right_aux {r : ℕ} {e : Fin (r + 1) → ℕ} {j : Fin (∑ i, e i)}
     (h : ¬ j < ∑ (i : Fin r), e i.castSucc) :
@@ -157,14 +158,17 @@ lemma addCasesIter_apply {α : Type*} {r : ℕ} (e : Fin r → ℕ) (g : ∀ i, 
     exact Fin.isEmpty'.false j
   | succ r hr =>
     intro e g j
-    let e' := (fun (i : Fin r) => e i.castSucc)
-    let g' := (fun (i : Fin r) => g i.castSucc)
-    let f :=  Fin.addCasesIter e' g'
-    have : Fin.addCasesIter e g = (Fin.addCases f (g (Fin.last r))) ∘ (Fin.cast (Fin.sum_univ_castSucc e))  := rfl
+    let e' : Fin r → ℕ := (fun (i : Fin r) => e i.castSucc)
+    let g' : ∀ i : Fin r, Fin (e i.castSucc) → α := (fun (i : Fin r) => g i.castSucc)
+    let f : Fin (∑ i, e' i) → α :=  Fin.addCasesIter e' g'
+    have : Fin.addCasesIter e g =
+        (Fin.addCases f (g (Fin.last r))) ∘ (Fin.cast (Fin.sum_univ_castSucc e))  := rfl
     rw [this, Function.comp_apply]
-    let t := g (Fin.last r)
+    let t : Fin (e (Fin.last r)) → α := g (Fin.last r)
     by_cases h : j < ∑ (i : Fin r), e i.castSucc
-    · have : (Fin.cast (Fin.sum_univ_castSucc e) j) = (Fin.castAdd (e (Fin.last r)) (⟨j, h⟩ )) := by rfl
+    · have :
+          (Fin.cast (Fin.sum_univ_castSucc e) j) = (Fin.castAdd (e (Fin.last r)) (⟨j, h⟩ )) := by
+        rfl
       rw [this, Fin.addCases_left]
       simp only [hr e' g' ⟨j, h⟩, f, e', g']
       rw [indexPair_left_aux]
@@ -217,7 +221,8 @@ lemma list_addCasesIter_le_list_flatten {A : Type*} {r : ℕ} {e : Fin r → ℕ
   have : x ∈ List.ofFn (g (indexPair e i).fst) := by
     rw [← hi]
     simp only [List.mem_ofFn, exists_apply_eq_apply]
-  have aux := h this
+  have aux : x ∈ List.flatten (List.ofFn (fun (y : Fin (s (indexPair e i).1)) =>
+      f ((indexPair_inv s) ⟨(indexPair e i).1, y⟩))) := h this
   simp only [List.mem_flatten, List.mem_ofFn, exists_exists_eq_and] at aux
   obtain ⟨b, hb⟩ := aux
   use (indexPair_inv s ⟨(indexPair e i).fst, b⟩)

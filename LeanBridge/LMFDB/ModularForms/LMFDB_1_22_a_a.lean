@@ -36,7 +36,8 @@ lemma lmfdb_1_22_a_a_qExpansion_eq_evalEisPS :
   rw [FunLike.coe_add,
     ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL,
     FunLike.coe_smul, FunLike.coe_smul,
-    ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
+    ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
+    ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
     qExpansion_mkMonomForm, qExpansion_mkMonomForm]
   unfold evalEisPS lmfdb_1_22_a_a_polyData monomialEisPS
   simp only [List.foldr_cons, List.foldr_nil, add_zero]

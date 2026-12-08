@@ -20,8 +20,6 @@ An abelian variety of dimension `g` over a finite field `𝔽_q`, `q = p ^ r`, i
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
-open CategoryTheory
-
 universe u
 
 variable {K : Type u} [Field K] {A B : AbelianVariety K}

@@ -36,12 +36,16 @@ instance K_numberField : NumberField K := by
   exact AdjoinRoot.instNumberFieldRat
 
 instance : Module ℚ K := Algebra.toModule
-instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring := Ring.toIntAlgebra K
-instance : @CharZero K CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne := charZero_of_expChar_one' K
+instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring :=
+  Ring.toIntAlgebra K
+instance : @CharZero K
+    CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne :=
+  charZero_of_expChar_one' K
 
 lemma K_finrank : Module.finrank ℚ K = 6 := by
   unfold K
-  erw [Module.finrank_eq_card_basis (AdjoinRoot.powerBasisAux _), Polynomial.natDegree_map_eq_of_injective, T_degree]
+  erw [Module.finrank_eq_card_basis (AdjoinRoot.powerBasisAux _),
+    Polynomial.natDegree_map_eq_of_injective, T_degree]
   · simp
   · exact RingHom.injective_int (algebraMap ℤ ℚ)
   · exact Irreducible.ne_zero hirr.out
@@ -51,7 +55,8 @@ theorem O_integral_closure : O = integralClosure ℤ K := by
   intro p hp
   by_cases hc : p ∈ [5]
   · fin_cases hc
-    exact @pMaximal_of_MaximalOrderCertificateWLists K 5 _ IsAddTorsionFree.to_noZeroSMulDivisors_int _ O Om hm _ _ M5
+    exact @pMaximal_of_MaximalOrderCertificateWLists K 5 _
+      IsAddTorsionFree.to_noZeroSMulDivisors_int _ O Om hm _ _ M5
   · have : Fact $ Nat.Prime p := fact_iff.2 hp
     refine piMaximal_of_root_in_order_of_satisfiesDedekindCriterion_int Adj T_monic hm ?_ hroot_mem
      (satisfiesDedekindAlmostAllLists_of_certificate T _ T_ofList [5] D p hp hc)
@@ -84,7 +89,10 @@ instance : Module.Free ℤ ↥O := Module.Free.of_basis B
 instance  : IdemCommSemiring (Ideal O) := Ideal.instIdemCommSemiring
 instance : CharZero O := SubsemiringClass.instCharZero O
 
-def SturmRC : SturmBuilderOfList [[125, 0, -50, 0, -5, 0, 1], [0, -100, 0, -20, 0, 6], [-4500, 0, 1200, 0, 60], [0, -35000, 0, 14000], [245000000, 0, -73500000], [0, -321562500000], [-4689453125000000]] [125, 0, -50, 0, -5, 0, 1] [0, -100, 0, -20, 0, 6] where
+def SturmRC : SturmBuilderOfList [[125, 0, -50, 0, -5, 0, 1], [0, -100, 0, -20, 0, 6],
+      [-4500, 0, 1200, 0, 60], [0, -35000, 0, 14000], [245000000, 0, -73500000], [0, -321562500000],
+      [-4689453125000000]]
+    [125, 0, -50, 0, -5, 0, 1] [0, -100, 0, -20, 0, 6] where
   hlen := by decide
   h0 := by decide
   h1 := by decide
@@ -117,22 +125,23 @@ def RC : RankUnitsCertificate O where
   hz := by decide
   hAdj := Adj
   heq := O_integral_closure
-  P := [[125, 0, -50, 0, -5, 0, 1], [0, -100, 0, -20, 0, 6], [-4500, 0, 1200, 0, 60], [0, -35000, 0, 14000], [245000000, 0, -73500000], [0, -321562500000], [-4689453125000000]]
+  P := [[125, 0, -50, 0, -5, 0, 1], [0, -100, 0, -20, 0, 6], [-4500, 0, 1200, 0, 60],
+    [0, -35000, 0, 14000], [245000000, 0, -73500000], [0, -321562500000], [-4689453125000000]]
   SB := SturmRC
   k := 4
   r := 5
   hr := by decide
-  hreq := by decide 
+  hreq := by decide
 
-def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where 
+def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
  hp := by decide
  r := 4
- huc := by 
+ huc := by
   erw [units_finrank_of_RankUnitsCertificate RC]
   decide
  u := ![zeta1, zeta2, zeta3, zeta4]
- hu := fun i => 
-  match i with 
+ hu := fun i =>
+  match i with
   | 0 => isUnit_zeta1
   | 1 => isUnit_zeta2
   | 2 => isUnit_zeta3
@@ -144,9 +153,9 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
  t := 6
  hrle := by decide
  q := ![7, 13, 13, 13, 13, 29]
- hqP := by 
-  intro i 
-  match i with 
+ hqP := by
+  intro i
+  match i with
   | 0 => exact Sat2.hq7
   | 1 => exact Sat2.hq13
   | 2 => exact Sat2.hq13
@@ -155,7 +164,7 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
   | 5 => exact Sat2.hq29
  I := ![Sat2.I0, Sat2.I1, Sat2.I2, Sat2.I3, Sat2.I4, Sat2.I5]
  hcard := fun i =>
-  match i with  
+  match i with
   | 0 => Sat2.N0
   | 1 => Sat2.N1
   | 2 => Sat2.N2
@@ -164,7 +173,7 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
   | 5 => Sat2.N5
  ζ := ![3, 2, 2, 2, 2, 2]
  hr := fun i =>
-  match i with 
+  match i with
   | 0 => ((orderOf_of_IsOrderOf Sat2.R7) ▸ IsPrimitiveRoot.orderOf _)
   | 1 => ((orderOf_of_IsOrderOf Sat2.R13) ▸ IsPrimitiveRoot.orderOf _)
   | 2 => ((orderOf_of_IsOrderOf Sat2.R13) ▸ IsPrimitiveRoot.orderOf _)
@@ -172,10 +181,11 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
   | 4 => ((orderOf_of_IsOrderOf Sat2.R13) ▸ IsPrimitiveRoot.orderOf _)
   | 5 => ((orderOf_of_IsOrderOf Sat2.R29) ▸ IsPrimitiveRoot.orderOf _)
  hdvd := by decide
- M := ![![0, 1, 1, 0, 1], ![1, 0, 0, 1, 0], ![1, 0, 1, 1, 0], ![0, 1, 0, 1, 0], ![0, 1, 1, 0, 0], ![1, 1, 0, 1, 0]]
- hM1 := by 
+ M := ![![0, 1, 1, 0, 1], ![1, 0, 0, 1, 0], ![1, 0, 1, 1, 0], ![0, 1, 0, 1, 0], ![0, 1, 1, 0, 0],
+   ![1, 1, 0, 1, 0]]
+ hM1 := by
   intro i j hj
-  fin_cases i <;> interval_cases j 
+  fin_cases i <;> interval_cases j
   · erw [eq_of_DiscreteLogCertificate Sat2.Log00] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log01] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log02] ; decide
@@ -200,9 +210,9 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
   · erw [eq_of_DiscreteLogCertificate Sat2.Log51] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log52] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log53] ; decide
- hM2 := by 
-  intro i 
-  fin_cases i 
+ hM2 := by
+  intro i
+  fin_cases i
   · erw [eq_of_DiscreteLogCertificate Sat2.Log04] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log14] ; decide
   · erw [eq_of_DiscreteLogCertificate Sat2.Log24] ; decide
@@ -212,34 +222,35 @@ def NPCU2 : pMaximalUnitsCertificateDvdT O 2 where
  Minv := ![![0, 0, 1, 1, 1], ![0, 1, 1, 0, 1], ![0, 1, 1, 0, 0], ![0, 1, 1, 1, 1], ![1, 0, 0, 0, 1]]
  hInv := by decide
 
-def NPSU2 : pSaturatedClassGroupCertificateDvdT 2 ![J0] ![2] where 
+def NPSU2 : pSaturatedClassGroupCertificateDvdT 2 ![J0] ![2] where
  topMaximalUnitsCertificateDvdT := NPCU2
  a := ![alpha0]
  γ := 1
  hc := by decide
  ψ := ![0]
- iψ := ![0] 
- hψ := by decide 
- hψn := by 
-  intro i 
-  fin_cases i 
+ iψ := ![0]
+ hψ := by decide
+ hψn := by
+  intro i
+  fin_cases i
   · decide
  h := fun i =>
-  match i with 
+  match i with
   | 0 => by convert! J0_pow2
  N := ![![0], ![0], ![1], ![0], ![0], ![0]]
- hM3 := by 
+ hM3 := by
   intro (i : Fin 6) j
-  match i , j with 
+  match i , j with
   | 0, 0 => exact Sat2.Log05
   | 1, 0 => exact Sat2.Log15
   | 2, 0 => exact Sat2.Log25
   | 3, 0 => exact Sat2.Log35
   | 4, 0 => exact Sat2.Log45
   | 5, 0 => exact Sat2.Log55
- hDl := by decide 
- NInv := ![![0, 0, 0, 1, 0, 1], ![0, 1, 0, 0, 0, 1], ![0, 1, 0, 0, 1, 1], ![0, 1, 0, 1, 0, 1], ![1, 0, 0, 0, 1, 0], ![0, 0, 1, 0, 1, 1]]
- hN := by decide 
+ hDl := by decide
+ NInv := ![![0, 0, 0, 1, 0, 1], ![0, 1, 0, 0, 0, 1], ![0, 1, 0, 0, 1, 1], ![0, 1, 0, 1, 0, 1],
+   ![1, 0, 0, 0, 1, 0], ![0, 0, 1, 0, 1, 1]]
+ hN := by decide
 
 lemma T_discr : T.discr = -4689453125000000 :=  by
   convert! discriminant_eq_DiscriminantOfPRemainder_of_SturmBuilderOfList SturmRC
@@ -269,52 +280,63 @@ theorem K_minowski : MinkowskiBound K ≤ (86.12448056158439 : ℝ) := by
 def e := ![9, 6, 6]
 def s := ![9, 9, 5]
 
-def g : (i : Fin 3) → Fin (e i) → Ideal O := by 
-  rintro ⟨i, hi⟩ 
-  interval_cases i 
+def g : (i : Fin 3) → Fin (e i) → Ideal O := by
+  rintro ⟨i, hi⟩
+  interval_cases i
   exact ![I2N0, I3N0, I3N1, I7N0, I7N1, I13N0, I13N1, I13N2, I13N3]
   exact ![I29N1, I29N2, I41N2, I41N3, I43N1, I43N2]
   exact ![I71N1, I71N2, I71N3, I71N4, I83N0, I83N1]
 
-def BM : (i : Fin 3) → Fin (e i) → (Fin 1 → ℕ) := by 
-  rintro ⟨i, hi⟩ 
-  interval_cases i 
+def BM : (i : Fin 3) → Fin (e i) → (Fin 1 → ℕ) := by
+  rintro ⟨i, hi⟩
+  interval_cases i
   exact ![![1], ![1], ![1], ![1], ![1], ![1], ![1], ![1], ![1]]
   exact ![![0], ![0], ![0], ![0], ![1], ![1]]
   exact ![![0], ![0], ![0], ![0], ![1], ![1]]
 
 lemma primesGenerationAux0  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 0)) => PB87.Il ((indexPair_inv s) ⟨0,x⟩))).flatten ↔ y ∈ List.ofFn (g 0) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 0)) => PB87.Il ((indexPair_inv s) ⟨0,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 0) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I2N0, I2N0, I3N0, I3N1, I7N0, I7N0, I7N0, I7N1, I7N1, I7N1, I13N0, I13N1, I13N2, I13N3] ↔ y ∈ [I2N0, I3N0, I3N1, I7N0, I7N1, I13N0, I13N1, I13N2, I13N3]
+  show y ∈
+      [I2N0, I2N0, I3N0, I3N1, I7N0, I7N0, I7N0, I7N1, I7N1, I7N1, I13N0, I13N1, I13N2, I13N3] ↔
+    y ∈ [I2N0, I3N0, I3N1, I7N0, I7N1, I13N0, I13N1, I13N2, I13N3]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
 lemma primesGenerationAux1  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 1)) => PB87.Il ((indexPair_inv s) ⟨1,x⟩))).flatten ↔ y ∈ List.ofFn (g 1) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 1)) => PB87.Il ((indexPair_inv s) ⟨1,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 1) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I29N1, I29N2, I41N2, I41N3, I43N1, I43N2] ↔ y ∈ [I29N1, I29N2, I41N2, I41N3, I43N1, I43N2]
+  show y ∈ [I29N1, I29N2, I41N2, I41N3, I43N1, I43N2] ↔
+    y ∈ [I29N1, I29N2, I41N2, I41N3, I43N1, I43N2]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
 lemma primesGenerationAux2  {y} :
-    y ∈ (List.ofFn (fun (x : Fin (s 2)) => PB87.Il ((indexPair_inv s) ⟨2,x⟩))).flatten ↔ y ∈ List.ofFn (g 2) := by
+    y ∈ (List.ofFn (fun (x : Fin (s 2)) => PB87.Il ((indexPair_inv s) ⟨2,x⟩))).flatten ↔
+      y ∈ List.ofFn (g 2) := by
   erw [ primesBelowBoundCertificate_of_Interval_Il_apply' _ (by decide)]
-  show y ∈ [I71N1, I71N2, I71N3, I71N4, I83N0, I83N1] ↔ y ∈ [I71N1, I71N2, I71N3, I71N4, I83N0, I83N1]
+  show y ∈ [I71N1, I71N2, I71N3, I71N4, I83N0, I83N1] ↔
+    y ∈ [I71N1, I71N2, I71N3, I71N4, I83N0, I83N1]
   simp only [List.mem_cons, List.not_mem_nil, or_false, or_self, or_self_left]
 
-lemma primesGenerationAux {x} : x ∈ (List.ofFn PB87.Il).flatten ↔ x ∈ List.ofFn (Fin.addCasesIter e g) := by
+lemma primesGenerationAux {x} :
+    x ∈ (List.ofFn PB87.Il).flatten ↔ x ∈ List.ofFn (Fin.addCasesIter e g) := by
   refine (list_flatten_eq_list_addCasesIter g (s := s) PB87.Il ?_ x)
   rintro ⟨i, hi⟩ x
-  interval_cases i 
+  interval_cases i
   · exact primesGenerationAux0
   · exact primesGenerationAux1
   · exact primesGenerationAux2
 
-lemma primesGenerationBelow : {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < 87} ⊆ Set.range (Fin.addCasesIter e g) :=
-  le_primes_below_bound_of_PrimesBelowBoundCertificate_le' (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv ((Fin.addCasesIter e g)) PB87 (fun _ hx => primesGenerationAux.1 hx)
+lemma primesGenerationBelow :
+    {I : Ideal O | 0 < I.absNorm ∧ I.IsPrime ∧ I.absNorm < 87} ⊆ Set.range (Fin.addCasesIter e g) :=
+  le_primes_below_bound_of_PrimesBelowBoundCertificate_le'
+    (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv ((Fin.addCasesIter e g)) PB87
+    (fun _ hx => primesGenerationAux.1 hx)
 
 def g' : Fin 21 → nonZeroDivisors (Ideal O) := by
   intro i
-  have : (Fin.addCasesIter e g) i ∈ (List.ofFn PB87.Il).flatten := by
+  haveI : (Fin.addCasesIter e g) i ∈ (List.ofFn PB87.Il).flatten := by
     simp only [primesGenerationAux, List.mem_ofFn]
     exact ⟨i, rfl⟩
   exact Ideal.toNonZeroDivisorOfNeZero ((Fin.addCasesIter e g) i)
@@ -325,10 +347,11 @@ def x : Fin 1 → Ideal O := ![J0]
 def x' :  Fin 1 → nonZeroDivisors (Ideal O) := by
   refine fun i => Ideal.toNonZeroDivisorOfNeZero (x i) (?_ )
   unfold x
-  rw [← Submodule.zero_eq_bot, ← pow_ne_zero_iff (n := ![2] i) (by fin_cases i <;> decide) , NPSU2.h]
+  rw [← Submodule.zero_eq_bot, ← pow_ne_zero_iff (n := ![2] i) (by fin_cases i <;> decide) ,
+    NPSU2.h]
   simp only [ Submodule.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot, NPSU2]
   fin_cases i
-  · dsimp [alpha0] ; rw [(LinearEquiv.map_eq_zero_iff B.equivFun.symm)] ; decide 
+  · dsimp [alpha0] ; rw [(LinearEquiv.map_eq_zero_iff B.equivFun.symm)] ; decide
 
 lemma g'_apply : ∀ (i : Fin 21), ↑(g' i) = (Fin.addCasesIter e g) i := by
   intro i
@@ -341,7 +364,8 @@ lemma x'_apply : ∀ (i : Fin 1), ↑(x' i) = x i := by
 lemma relations_proof0 (i : Fin 9) : IsInClass O x (g 0 i) (BM 0 i) := by
   show IsInClass O x (g 0 i) (![![1], ![1], ![1], ![1], ![1], ![1], ![1], ![1], ![1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
   · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R2N0))))
     refine Nat.cast_ne_zero.2 (by decide)
@@ -358,23 +382,28 @@ lemma relations_proof0 (i : Fin 9) : IsInClass O x (g 0 i) (BM 0 i) := by
   · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R7N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N3))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R13N3))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof1 (i : Fin 6) : IsInClass O x (g 1 i) (BM 1 i) := by
   show IsInClass O x (g 1 i) (![![0], ![0], ![0], ![0], ![1], ![1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
   · dsimp
     simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -392,17 +421,20 @@ lemma relations_proof1 (i : Fin 6) : IsInClass O x (g 1 i) (BM 1 i) := by
     simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N2))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R43N2))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
 lemma relations_proof2 (i : Fin 6) : IsInClass O x (g 2 i) (BM 2 i) := by
   show IsInClass O x (g 2 i) (![![0], ![0], ![0], ![0], ![1], ![1]] i)
   unfold IsInClass
-  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty, Fin.succ_zero_eq_one, one_mul]
+  simp only [Fin.isValue, Fin.prod_univ_castSucc, Finset.univ_eq_empty, Finset.prod_empty,
+    Fin.succ_zero_eq_one, one_mul]
   fin_cases i
   · dsimp
     simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
@@ -420,14 +452,17 @@ lemma relations_proof2 (i : Fin 6) : IsInClass O x (g 2 i) (BM 2 i) := by
     simp only [Fin.isValue, Fin.reduceFinMk, Nat.succ_eq_add_one, Nat.reduceAdd, cons_val',
     cons_val_zero, cons_val_fin_one, cons_val, cons_val_one, pow_zero, mul_one]
     exact ideal_mem_principal_class'' B _ _ (by decide) rfl
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R83N0))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R83N0))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
-  · refine Exists.intro _ (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R83N1))))
+  · refine Exists.intro _
+      (Exists.intro ?_ (Exists.intro (?_) (Exists.intro ?_ (by convert! R83N1))))
     refine Nat.cast_ne_zero.2 (by decide)
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr (by decide)
 
-theorem class_group_generator : Subgroup.closure (Set.range (fun i => ClassGroup.mk0 (x' i))) = ⊤ := by
+theorem class_group_generator :
+    Subgroup.closure (Set.range (fun i => ClassGroup.mk0 (x' i))) = ⊤ := by
   refine subgroup_closure_eq_classGroup'' (Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv
       g'_apply x'_apply ?_ primesGenerationBelow (Fin.addCasesIter e BM) ?_
   · refine lt_of_le_of_lt K_minowski ?_
@@ -445,9 +480,9 @@ def ClassGroupO_equiv : (∀ i : Fin 1 , (ZMod (![2] i))) ≃+ Additive (ClassGr
     fin_cases i <;>  exact {out := by decide}
   refine ClassGroup_equiv_of_pSaturatedCertificate x'_apply NPSU2.h class_group_generator ?_
   rintro ⟨p, hp1, hp2⟩
-  have : ∏ i, ![2] i = ∏ i, (![2] i) ^ (![1] i)  := by decide
+  haveI : ∏ i, ![2] i = ∏ i, (![2] i) ^ (![1] i)  := by decide
   rw [this] at hp2
-  have hp_cases : p ∈ [2] := by
+  haveI hp_cases : p ∈ [2] := by
     obtain ⟨j ,hj1, hj2⟩  := Prime.exists_mem_finset_dvd (Nat.prime_iff.mp hp1) hp2
     show p ∈ List.ofFn ![2]
     rw [(Nat.prime_dvd_prime_iff_eq hp1 ?_).1 (Nat.Prime.dvd_of_dvd_pow hp1 hj2), List.mem_ofFn]
@@ -459,7 +494,8 @@ def ClassGroupO_equiv : (∀ i : Fin 1 , (ZMod (![2] i))) ≃+ Additive (ClassGr
   exact NPSU2
   omega
 
-def class_group_equiv : (∀ i : Fin 1 , (ZMod (![2] i))) ≃+ Additive (ClassGroup (NumberField.RingOfIntegers K)) := by
+def class_group_equiv :
+    (∀ i : Fin 1 , (ZMod (![2] i))) ≃+ Additive (ClassGroup (NumberField.RingOfIntegers K)) := by
  refine AddEquiv.trans ClassGroupO_equiv ?_
  exact MulEquiv.toAdditive (ClassGroup.congr
     ((Subalgebra.equivOfEq _ _ O_integral_closure).toRingEquiv))

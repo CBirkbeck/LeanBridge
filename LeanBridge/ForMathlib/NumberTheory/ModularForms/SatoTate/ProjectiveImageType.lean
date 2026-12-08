@@ -15,12 +15,12 @@ That it has at most one is proved here: the four kinds of groups are pairwise no
 their orders and, for a dihedral group of order `12`, `24` or `60`, by its nontrivial centre. The
 type is then defined, given that the projective image has one.
 
-That it has one combines the classification of the finite subgroups of `PGL₂(ℂ)` (cyclic,
-dihedral, `A₄`, `S₄` or `A₅`), proved in
-`LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification`, with the irreducibility of the Galois
-representation `ρ`, part of the Deligne–Serre theorem: the projective image of an irreducible
-representation is not cyclic, which is proved here, since an eigenvector of a lift of a generator of
-a cyclic projective image is an eigenvector of every `ρ(σ)`. The structure
+That it has one combines the classification of the finite subgroups of `PGL₂(ℂ)` (cyclic, dihedral,
+`A₄`, `S₄` or `A₅`), proved in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification`, with the
+irreducibility of the Galois representation `ρ`, part of the Deligne–Serre theorem: the projective
+image of an irreducible representation is not cyclic, which is proved here, since an eigenvector of
+a lift of a generator of a cyclic projective image is an eigenvector of every `ρ(σ)`. The structure
 `HeckeRing.GL2.Newform.GaloisRep` does not record irreducibility, which is taken as a hypothesis.
 
 ## Main definitions

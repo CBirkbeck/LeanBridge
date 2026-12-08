@@ -93,8 +93,9 @@ lemma IsMetacyclic.nat_card_le_four_of_forall_sq_eq_one [h : IsMetacyclic G]
 metabelian: the converse of `IsMetacyclic.isMetabelian` fails. -/
 lemma not_isMetacyclic_elementaryAbelian_two_three :
     ¬IsMetacyclic (Multiplicative (Fin 3 → ZMod 2)) := fun h ↦ by
-  have h4 := h.nat_card_le_four_of_forall_sq_eq_one fun g ↦ by
-    refine Multiplicative.toAdd.injective (funext fun i ↦ ?_)
-    simp only [toAdd_pow, toAdd_one, Pi.smul_apply, Pi.zero_apply, nsmul_eq_mul]
-    rw [show ((2 : ℕ) : ZMod 2) = 0 from rfl, zero_mul]
+  have h4 : Nat.card (Multiplicative (Fin 3 → ZMod 2)) ≤ 4 :=
+    h.nat_card_le_four_of_forall_sq_eq_one fun g ↦ by
+      refine Multiplicative.toAdd.injective (funext fun i ↦ ?_)
+      simp only [toAdd_pow, toAdd_one, Pi.smul_apply, Pi.zero_apply, nsmul_eq_mul]
+      rw [show ((2 : ℕ) : ZMod 2) = 0 from rfl, zero_mul]
   simp [Nat.card_eq_fintype_card] at h4

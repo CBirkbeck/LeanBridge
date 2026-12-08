@@ -11,7 +11,7 @@ Two nonzero isotypic vectors of the same type in two unitary representations of 
 related by an intertwiner, which is nonzero on the span of the orbit of the first and takes a value
 in the span of the orbit of the second. The intertwiner is the composite of the two nonzero maps
 from the model of the type given by averaging rank one operators, one of them adjoint. Moreover a
-nonzero vector of a unitary representation has a nonzero isotypic component.
+nonzero vector of any continuous representation has a nonzero isotypic component.
 
 ## Main results
 
@@ -149,8 +149,8 @@ lemma exists_intertwiner_of_isotypic (hρ : Continuous ρ) (hu : ρ.IsUnitary) (
     exact inner_self_eq_zero.mp h₂
 
 variable (ρ) in
-/-- **A nonzero vector of a unitary representation has a nonzero isotypic component.** -/
-lemma exists_isotypicProjector_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {x : V} (hx : x ≠ 0) :
+/-- **A nonzero vector of a continuous representation has a nonzero isotypic component.** -/
+lemma exists_isotypicProjector_ne_zero (hρ : Continuous ρ) {x : V} (hx : x ≠ 0) :
     ∃ χ : IrrepClass ℂ G,
       ContRepresentation.isotypicProjector ρ hρ χ.model.rep χ.model.continuous_rep x ≠ 0 := by
   by_contra h

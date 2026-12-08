@@ -79,7 +79,9 @@ private lemma exists_basis_le_two {G : Type*} [AddCommGroup G] {N : ℕ}
       simp_rw [Submodule.coe_smul, map_zsmul, ← hg, ← map_zsmul, ← map_sum, hb, map_zero]
     rcases reduction_eq_zero hred with ⟨u, hu⟩
     have hdvd : (N : ℤ) ∣ b j * snf.a j := by
-      have h := snf.repr_apply_embedding_eq_repr_smul (∑ i, b i • snf.bN i) (i := j)
+      have h : snf.bM.repr (∑ i, b i • snf.bN i : H) (snf.f j) =
+          snf.bN.repr (snf.a j • ∑ i, b i • snf.bN i) j :=
+        snf.repr_apply_embedding_eq_repr_smul (∑ i, b i • snf.bN i) (i := j)
       rw [hu, LinearEquiv.map_smul, LinearEquiv.map_smul, Finsupp.smul_apply, Finsupp.smul_apply,
         snf.bN.repr_sum_self, smul_eq_mul, smul_eq_mul] at h
       exact ⟨_, (mul_comm _ _).trans h.symm⟩

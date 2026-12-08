@@ -86,8 +86,8 @@ lemma subalgebraOfPolys_mem (i : ι) : h.map (b i) ∈ subalgebraOfPolys T h b s
 local notation "O" =>  subalgebraOfPolys T h b s a hc j hone
 
 lemma subalgebraOfPolys_linearIndependent [IsFractionRing R Q]
-    (hlin : LinearIndependent Q (λ i => h.map (b i))) :
-    LinearIndependent R  (λ i => (⟨ h.map (b i) , subalgebraOfPolys_mem T h b s a hc j hone i⟩ : O)) := by
+    (hlin : LinearIndependent Q (λ i => h.map (b i))) : LinearIndependent R
+    (λ i => (⟨ h.map (b i) , subalgebraOfPolys_mem T h b s a hc j hone i⟩ : O)) := by
   have : Subtype.val ∘ (fun i => (⟨ h.map (b i) , subalgebraOfPolys_mem T h b s a hc j hone i⟩ : O))
     = (λ i => h.map (b i)) := by rfl
   apply LinearIndependent.of_comp (SMulMemClass.subtype O)
@@ -169,11 +169,12 @@ local notation "s'" => λ i j => (C (algebraMap R Q d)⁻¹) ^ 2 * map (algebraM
 
 include hc
 
-lemma poly_identities_aux [IsFractionRing R Q] (i j : ι) :
-  (b i) * (b j) =
+lemma poly_identities_aux [IsFractionRing R Q] (i j : ι) : (b i) * (b j) =
     ∑ k, (C (algebraMap R Q (a i j k))) *
-      ((λ i => C (algebraMap R Q d)⁻¹ * map (algebraMap R Q) (B i)) k) - (map (algebraMap R Q) T) * (s' i j) := by
-  have : algebraMap R Q d ≠ 0 := (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
+        ((λ i => C (algebraMap R Q d)⁻¹ * map (algebraMap R Q) (B i)) k) -
+      (map (algebraMap R Q) T) * (s' i j) := by
+  have : algebraMap R Q d ≠ 0 :=
+    (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
   dsimp
   rw [mul_assoc, mul_comm (C (algebraMap R Q d)⁻¹) _,
   mul_comm (C (algebraMap R Q d)⁻¹) _, ← mul_assoc, ← Polynomial.map_mul, hc i j]
@@ -184,7 +185,8 @@ lemma poly_identities_aux [IsFractionRing R Q] (i j : ι) :
     refine funext ?_
     intro l
     rw [Polynomial.map_C, mul_assoc (C ((algebraMap R Q) d)) _ (map (algebraMap R Q) (B l)),
-      ← mul_assoc (C ((algebraMap R Q) d)⁻¹) (C ((algebraMap R Q) d)) _ , ←Polynomial.C_mul, inv_mul_cancel₀ _]
+      ← mul_assoc (C ((algebraMap R Q) d)⁻¹) (C ((algebraMap R Q) d)) _ , ←Polynomial.C_mul,
+      inv_mul_cancel₀ _]
     simp only [map_one, map_C, one_mul]
     ring
     exact this
@@ -196,13 +198,15 @@ include honed
 
 omit [Fintype ι] hc in
 lemma hone_aux [IsFractionRing R Q] : b j = 1 := by
-  have : algebraMap R Q d ≠ 0 := (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
+  have : algebraMap R Q d ≠ 0 :=
+    (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
   simp_rw [honed, Polynomial.map_C, ←Polynomial.C_mul]
   rw [inv_mul_cancel₀ _, map_one]
   exact this
 
 noncomputable def subalgebraOfPolysInt [IsFractionRing R Q]: Subalgebra R K := by
-  have : algebraMap R Q d ≠ 0 := (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
+  haveI : algebraMap R Q d ≠ 0 :=
+    (map_ne_zero_iff (algebraMap R Q) (IsFractionRing.injective R Q)).mpr hd
   refine subalgebraOfPolys (R := R) (map (algebraMap R Q) T) h b s' a ?_ j ?_
   exact poly_identities_aux T B d hd s a hc
   · exact hone_aux _ _ hd _ honed
@@ -270,7 +274,6 @@ variable
   (hm : Monic T)
   (hdeg : T.natDegree = n)
   (hdet : c.det ≠ 0)
-
   (h : IsAdjoinRoot K (map (algebraMap R Q) T))
 
 include hm hdeg hpoly hdet in
@@ -279,8 +282,9 @@ lemma linearIndependentOfUpperTriangular [IsFractionRing R Q] :
   have heq : (map (algebraMap R Q) T).natDegree = n := by
     rw [Polynomial.Monic.natDegree_map hm (algebraMap R Q) ]
     exact hdeg
-  let Ba := Basis.reindex (IsAdjoinRootMonic.basis ⟨h, Polynomial.Monic.map (algebraMap R Q) hm⟩)
-    (Fin.castOrderIso heq).toEquiv
+  let Ba : Basis (Fin n) Q K :=
+    Basis.reindex (IsAdjoinRootMonic.basis ⟨h, Polynomial.Monic.map (algebraMap R Q) hm⟩)
+      (Fin.castOrderIso heq).toEquiv
   set f := (LinearMap.toMatrix Ba Ba).symm (λ i j => algebraMap R Q (c i j)) with hf
   let feq : K ≃ₗ[Q] K := by
     refine LinearEquiv.ofIsUnitDet (f := f) (v := Ba) (v' := Ba) (ι := Fin n) ?_
@@ -322,7 +326,7 @@ lemma toSymmFun_apply_eq {α A: Type*} [LinearOrder α] (f : α → α  → A) (
     · unfold toSymmFun
       by_cases h' : i = j
       · simp only [le_refl, ite_self, h']
-      · have := not_le.2 (lt_of_le_of_ne h h')
+      · have : ¬j ≤ i := not_le.2 (lt_of_le_of_ne h h')
         simp only [ite_true, ite_false, this, h]
   exact if h : i ≤ j then this i j h
   else (this j i (le_of_lt (by grind))).symm
@@ -401,7 +405,8 @@ structure SubalgebraBuilderLists
   (hin : ∀ i, B i i ≠ 0)
   (hsymma : ∀ i j , a i j = a j i)
   (hc_le : ∀ i j, i ≤ j → ((List.ofFn (B i)) * (List.ofFn (B j))).dropTrailingZeros' =
-    ((List.ofFn (fun k => [(d * (a i j k))] * (List.ofFn (B k)))).sum - l * (s i j) ).dropTrailingZeros')
+    ((List.ofFn (fun k => [(d * (a i j k))] * (List.ofFn (B k)))).sum -
+      l * (s i j) ).dropTrailingZeros')
 
 variable {n : ℕ} [NeZero n] {R Q K : Type*} [CommRing R]
   [IsDomain R]
@@ -414,26 +419,33 @@ variable {n : ℕ} [NeZero n] {R Q K : Type*} [CommRing R]
 noncomputable def subalgebraOfBuilder
   (T : R[X])
   (A : SubalgebraBuilder n R Q K T) : Subalgebra R K :=
-  subalgebraOfPolysInt T A.B A.d A.hd (toSymmFun A.s) A.a (hc_aux A.B T A.hsymma A.hc_le) A.h 0 A.honed
+  subalgebraOfPolysInt T A.B A.d A.hd (toSymmFun A.s) A.a (hc_aux A.B T A.hsymma A.hc_le) A.h 0
+    A.honed
 
 /-- The basis for the subalgebra constructed with `SubalgebraBuilder`-/
 noncomputable def basisOfBuilder
   (T : R[X])
   (A : SubalgebraBuilder n R Q K T) : Basis (Fin n) R (subalgebraOfBuilder T A) := by
-  refine basisSubalgebraOfPolysInt T A.B A.d A.hd (toSymmFun A.s) A.a (hc_aux A.B T A.hsymma A.hc_le) A.h 0 A.honed ?_
+  refine basisSubalgebraOfPolysInt T A.B A.d A.hd (toSymmFun A.s) A.a
+    (hc_aux A.B T A.hsymma A.hc_le) A.h 0 A.honed ?_
   exact linearIndependentOfUpperTriangular A.c A.B A.hpoly T
     (Polynomial.monic_of_natDegree_le_of_coeff_eq_one n (le_of_eq A.hdeg) A.hm) A.hdeg
     (is_det_ne_zero_of_upper_triangular A.c A.hcc A.hin) A.h
 
 /-- The basis is precisely `wⱼ  = (1/d) * Bⱼ(θ) ` -/
 lemma basisOfBuilder_apply (T : R[X])(A : SubalgebraBuilder n R Q K T) (i : Fin n) :
-  ((basisOfBuilder T A) i).val =  (A.h).map (C (algebraMap R Q A.d)⁻¹ * map (algebraMap R Q) (A.B i)) := by
+    ((basisOfBuilder T A) i).val =
+    (A.h).map (C (algebraMap R Q A.d)⁻¹ * map (algebraMap R Q) (A.B i)) := by
   unfold basisOfBuilder
-  have := basisSubalgebraOfPolysInt_apply T A.B A.d A.hd (toSymmFun A.s) A.a
-    (hc_aux A.B T A.hsymma A.hc_le) A.h 0 A.honed
-    (linearIndependentOfUpperTriangular A.c A.B A.hpoly T
-    (Polynomial.monic_of_natDegree_le_of_coeff_eq_one n (le_of_eq A.hdeg) A.hm) A.hdeg
-    (is_det_ne_zero_of_upper_triangular A.c A.hcc A.hin) A.h) i
+  have : (basisOfBuilder T A) i =
+      ⟨(A.h).map (C (algebraMap R Q A.d)⁻¹ * map (algebraMap R Q) (A.B i)),
+        subalgebraOfPolysInt_mem T A.B A.d A.hd (toSymmFun A.s) A.a (hc_aux A.B T A.hsymma A.hc_le)
+          A.h 0 A.honed i⟩ :=
+    basisSubalgebraOfPolysInt_apply T A.B A.d A.hd (toSymmFun A.s) A.a
+      (hc_aux A.B T A.hsymma A.hc_le) A.h 0 A.honed
+      (linearIndependentOfUpperTriangular A.c A.B A.hpoly T
+      (Polynomial.monic_of_natDegree_le_of_coeff_eq_one n (le_of_eq A.hdeg) A.hm) A.hdeg
+      (is_det_ne_zero_of_upper_triangular A.c A.hcc A.hin) A.h) i
   rw [← Subtype.val_inj] at this
   dsimp at this
   rw [← this]
@@ -472,7 +484,8 @@ lemma root_in_subalgebra (T : R[X])(A : SubalgebraBuilder n R Q K T)
     rw [← mul_assoc, ← map_mul, inv_mul_cancel₀ (((map_ne_zero_iff (algebraMap R Q)
       (IsFractionRing.injective R Q)).mpr A.hd)),
      map_one, one_mul]
-  have : ∀ x,  (algebraMap Q K) ((algebraMap R Q) x) = (algebraMap Q K).comp (algebraMap R Q) x := by
+  have :
+      ∀ x,  (algebraMap Q K) ((algebraMap R Q) x) = (algebraMap Q K).comp (algebraMap R Q) x := by
     intro x
     simp only [RingHom.coe_comp, Function.comp_apply]
   simp_rw [this, ← IsScalarTower.algebraMap_eq, Finset.mul_sum] at h
@@ -491,11 +504,12 @@ noncomputable def SubalgebraBuilderOfList [DecidableEq R](T : R[X])(l : List R)
   (A : SubalgebraBuilderLists n R Q K T l) : SubalgebraBuilder n R Q K T :=
   {d := A.d ,
     hdeg := by
-    rw [← Nat.succ_inj, ← Nat.add_one , A.hofL,  natDegree_ofList l ,A.hlen] ; exact List.ne_nil_of_length_eq_add_one A.hlen
+    rw [← Nat.succ_inj, ← Nat.add_one , A.hofL,  natDegree_ofList l ,
+      A.hlen] ; exact List.ne_nil_of_length_eq_add_one A.hlen
     rw [dropTrailingZeros_eq_dropTrailingZeros'] ; exact A.htr,
     hm := by
       rw [A.hofL, ofList_coeff _ n (by simp only [A.hlen, lt_add_iff_pos_right, zero_lt_one])]
-      have aux := A.hm
+      have aux : l.getLast (List.ne_nil_of_length_eq_add_one A.hlen) = 1 := A.hm
       rw [List.getLast_eq_getElem] at aux
       convert aux
       rw [A.hlen, add_tsub_cancel_right],
@@ -549,9 +563,9 @@ lemma basisOfBuilderLists_zero_eq_one [DecidableEq R](T : R[X])(l : List R)
   rfl
 
 /-- The times table for the subalgebra constructed from the `SubalgebraBuilderLists` -/
-noncomputable def timesTableOfSubalgebraBuilderLists [DecidableEq R]
-    (T : R[X])(l : List R)
-    (A : SubalgebraBuilderLists n R Q K T l) : TimesTable (Fin n) R (subalgebraOfBuilderLists T l A) :=
+noncomputable def timesTableOfSubalgebraBuilderLists [DecidableEq R] (T : R[X])(l : List R)
+    (A : SubalgebraBuilderLists n R Q K T l) :
+    TimesTable (Fin n) R (subalgebraOfBuilderLists T l A) :=
   timesTableOfSubalgebraBuilder T (SubalgebraBuilderOfList T l A)
 
 lemma root_in_subalgebra_lists [DecidableEq R](T : R[X])(l : List R)
@@ -559,7 +573,7 @@ lemma root_in_subalgebra_lists [DecidableEq R](T : R[X])(l : List R)
     (h : (List.sum (List.ofFn (fun i => [a i] * (List.ofFn (A.B i))))).dropTrailingZeros' =
     ([(A.d)] * [0, 1] - l * g).dropTrailingZeros' ) :
     (A.h).root ∈ subalgebraOfBuilderLists T l A := by
-  let A' := (SubalgebraBuilderOfList T l A)
+  let A' : SubalgebraBuilder n R Q K T := (SubalgebraBuilderOfList T l A)
   refine root_in_subalgebra T A' a (ofList g) ?_
   apply_fun Polynomial.ofList at h
   simp only [← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
@@ -610,9 +624,10 @@ lemma OfBuilderList_discr_eq_prod_discr' :
   rw [discr_eq_discr_fraction_field hkdim]
   let AdjM : IsAdjoinRootMonic _ T :=
     {toIsAdjoinRoot := Algebra.adjoin_isAdjoinRootOfIsAdjoinRoot _ hMonic A.h ,  monic := hMonic}
-  let B := AdjM.powerBasis.3
-  let B' := B.reindex (finCongr (Eq.trans (IsAdjoinRootMonic.powerBasis_dim AdjM)
-   ((SubalgebraBuilderOfList T l A).hdeg) ))
+  let B : Basis (Fin AdjM.powerBasis.dim) R (Algebra.adjoin R {A.h.root}) := AdjM.powerBasis.3
+  let B' : Basis (Fin n) R (Algebra.adjoin R {A.h.root}) :=
+    B.reindex (finCongr (Eq.trans (IsAdjoinRootMonic.powerBasis_dim AdjM)
+      ((SubalgebraBuilderOfList T l A).hdeg) ))
   let M : Matrix (Fin n) (Fin n) Q := ((algebraMap R Q A.d)⁻¹ • (fun i j => (algebraMap R Q )
   (A.B i j) : Matrix (Fin n) (Fin n) Q))
   have : (Oₖ).val ∘ (basisOfBuilderLists T l A) =  Matrix.mulVec (M.map (algebraMap Q K))
@@ -620,10 +635,7 @@ lemma OfBuilderList_discr_eq_prod_discr' :
     ext i
     unfold Matrix.mulVec ; unfold dotProduct
     simp only [Subalgebra.coe_val, Function.comp_apply, basisOfBuilderLists_apply, map_mul,
-      Matrix.map_apply, Pi.smul_apply, smul_eq_mul, IsAdjoinRootMonic.powerBasis_dim,
-      IsAdjoinRootMonic.powerBasis_basis, Basis.coe_reindex, finCongr_symm, finCongr_apply,
-      IsAdjoinRootMonic.basis_apply, Fin.val_cast,
-      SubmonoidClass.coe_pow, M, B', B]
+      IsAdjoinRootMonic.powerBasis_basis, M, B', B]
     rw [ofList_eq_sum', Polynomial.map_sum, map_sum, Finset.mul_sum]
     simp only [Polynomial.map_mul, map_C, Polynomial.map_pow, map_X, map_mul, map_pow,
       IsAdjoinRoot.map_X, ← IsAdjoinRoot.algebraMap_apply]
@@ -648,10 +660,8 @@ lemma OfBuilderList_discr_eq_prod_discr' :
   rw [← Algebra.discr_reindex _ (((isAMK A).powerBasis).basis ) (finCongr pbdim)]
   congr
   · ext i
-    simp only [AdjM, Subalgebra.coe_val, IsAdjoinRootMonic.powerBasis_dim,
-      IsAdjoinRootMonic.powerBasis_basis, Basis.coe_reindex, finCongr_symm, Function.comp_apply,
-      finCongr_apply, IsAdjoinRootMonic.basis_apply, Algebra.adjoin_isAdjoinRootOfIsAdjoinRoot,
-      SubmonoidClass.coe_pow, Algebra.adjoin_isAdjoinRoot_root, isAMK, B', B]
+    simp only [AdjM, Subalgebra.coe_val, IsAdjoinRootMonic.powerBasis_basis, Function.comp_apply,
+      Algebra.adjoin_isAdjoinRootOfIsAdjoinRoot, isAMK, B', B]
     erw [Basis.reindex_apply, IsAdjoinRootMonic.basis_apply, SubmonoidClass.coe_pow]
     rw [Algebra.adjoin_isAdjoinRoot_root]
     erw [IsAdjoinRootMonic.basis_apply]
@@ -668,10 +678,9 @@ lemma OfBuilderList_discr_eq_prod_discr (f : IsAdjoinRootMonic O T) :
 
 /-- An expression for the discriminant over `ℤ` of a basis for
   the subalgebra `subalgebraOfBuilderLists` -/
-lemma OfBuilderList_discr_eq_prod_discr_int {K : Type*} [CommRing K] [Algebra ℚ K] [IsScalarTower ℤ ℚ K]
-  (T : ℤ[X]) (l : List ℤ) (A : SubalgebraBuilderLists n ℤ ℚ K T l)
-  (f : IsAdjoinRootMonic O T) :
-  Algebra.discr ℤ (basisOfBuilderLists T l A) =
+lemma OfBuilderList_discr_eq_prod_discr_int {K : Type*} [CommRing K] [Algebra ℚ K]
+    [IsScalarTower ℤ ℚ K] (T : ℤ[X]) (l : List ℤ) (A : SubalgebraBuilderLists n ℤ ℚ K T l)
+    (f : IsAdjoinRootMonic O T) : Algebra.discr ℤ (basisOfBuilderLists T l A) =
     ((∏ i, (A.B i i)) ^ 2  * (Algebra.discr ℤ (f.powerBasis).basis)) / A.d ^ (2 * n) := by
   symm
   have haux : A.d ^ (2 * n) ≠ 0 := by

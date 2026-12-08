@@ -74,7 +74,7 @@ lemma piMaximal_primes_iff_piMaximal_natPrimes {M : Type*} [AddCommGroup M][Modu
   constructor
   · intro hpn π hpi
     rw [Int.prime_iff_natAbs_prime] at hpi
-    have := hpn (Int.natAbs π) hpi
+    have : piMaximal (π.natAbs : ℤ) N := hpn (Int.natAbs π) hpi
     rw [piMaximal_def] at this ⊢
     by_contra h
     exact this (Int.natAbs_dvd.2 h)
@@ -83,7 +83,8 @@ lemma piMaximal_primes_iff_piMaximal_natPrimes {M : Type*} [AddCommGroup M][Modu
     exact Nat.prime_iff_prime_int.mp hp
 
 lemma eq_top_of_piMaximal_at_all_primes_int {M : Type*} [AddCommGroup M][Module.Free ℤ M]
-  [Module.Finite ℤ M] (N : Submodule ℤ M) (hpm : ∀ (p : ℕ ), Nat.Prime p → piMaximal ↑p N ) : N = ⊤ := by
+    [Module.Finite ℤ M] (N : Submodule ℤ M) (hpm : ∀ (p : ℕ ), Nat.Prime p → piMaximal ↑p N ) :
+    N = ⊤ := by
     apply eq_top_of_piMaximal_at_all_primes ?_ N ?_
     · exact ⟨2, Int.prime_two⟩
     · exact (piMaximal_primes_iff_piMaximal_natPrimes _).1 hpm
@@ -101,9 +102,8 @@ lemma piMaximal_of_piMaximal_lt {R M : Type _} [CommRing R] [IsDomain R] [IsPrin
   `O` is `π`-maximal with respect to `Om`for every prime `π`, then `O` and `Om` are equal· -/
 lemma eq_of_piMaximal_at_all_primes {R M : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
     [CommRing M] [Algebra R M] (O Om : Subalgebra R M) (hm : O ≤ Om) [Module.Free R Om]
-    [Module.Finite R Om] (hp : ∃ (q : R), Prime q)
-    (hq : ∀ (π : R), Prime π → piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hm).range))) :
-    O = Om := by
+    [Module.Finite R Om] (hp : ∃ (q : R), Prime q) (hq : ∀ (π : R), Prime π →
+      piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hm).range))) : O = Om := by
   have : (Subalgebra.toSubmodule ((Subalgebra.inclusion hm).range)) = ⊤ :=
     eq_top_of_piMaximal_at_all_primes hp _ hq
   simp only [Algebra.toSubmodule_eq_top] at this
@@ -112,13 +112,13 @@ lemma eq_of_piMaximal_at_all_primes {R M : Type*} [CommRing R] [IsDomain R] [IsP
   have htop : (⟨x ,hx⟩ : Om) ∈ (⊤ : Subalgebra R Om) := Algebra.mem_top
   rw [← this] at htop
   obtain ⟨⟨y, hy⟩ , hyh⟩ := htop
-  simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Subalgebra.inclusion_mk, Subtype.mk_eq_mk] at hyh
+  simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Subalgebra.inclusion_mk,
+    Subtype.mk_eq_mk] at hyh
   rwa [← hyh]
 
 lemma eq_of_piMaximal_at_all_primes_int {M : Type*} [CommRing M] (O Om : Subalgebra ℤ M)
-   (hm : O ≤ Om) [Module.Free ℤ Om] [Module.Finite ℤ Om]
-   (hq : ∀ (p : ℕ), Nat.Prime p → piMaximal ↑p (Subalgebra.toSubmodule ((Subalgebra.inclusion hm).range))) :
-    O = Om := by
+    (hm : O ≤ Om) [Module.Free ℤ Om] [Module.Finite ℤ Om] (hq : ∀ (p : ℕ), Nat.Prime p →
+      piMaximal ↑p (Subalgebra.toSubmodule ((Subalgebra.inclusion hm).range))) : O = Om := by
     apply eq_of_piMaximal_at_all_primes O Om hm ?_ ?_
     · exact ⟨2, Int.prime_two⟩
     · exact (piMaximal_primes_iff_piMaximal_natPrimes _).1 hq
@@ -285,7 +285,7 @@ variable {ι : Type _ } [Fintype ι]
     rw [hmeq, pow_add, mul_smul]
     refine O.smul_mem (aux i).choose_spec _
   let f : (Fin k) → ℕ := λ (i : Fin k) => (aux i).choose
-  let r:= ∑ i ∈ @Fintype.elems (Fin k) _, f (i : Fin k)
+  let r : ℕ := ∑ i ∈ @Fintype.elems (Fin k) _, f (i : Fin k)
   have hmb: ∀ (i : Fin k), f i ≤ r := by
     intro i
     refine Finset.single_le_sum ?_ ?_
@@ -294,7 +294,7 @@ variable {ι : Type _ } [Fintype ι]
     refine Fintype.complete _
   refine ⟨r, ?_⟩
   intros x hx
-  have := Basis.sum_repr bk (⟨x,hx⟩: overRing α hm)
+  have : ∑ i, bk.repr ⟨x, hx⟩ i • bk i = ⟨x, hx⟩ := Basis.sum_repr bk (⟨x,hx⟩: overRing α hm)
   rw [Subtype.ext_iff] at this
   simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul] at this
   rw [← this, Finset.smul_sum]
@@ -316,7 +316,8 @@ lemma overRing_mul_radical_pow_in_order {O : Subalgebra R K} {Om : Subalgebra R 
   have instNR : IsNoetherianRing O := subalgebraIsNoetherianRingOfLeFreeFiniteSubalgebra O Om hm hb
   have hfg : (Ideal.span ({(algebraMap R O α)}: Set O)).radical.FG :=
     (isNoetherianRing_iff_ideal_fg O).mp instNR (Ideal.span {(algebraMap R O α)}).radical
-  choose m hmm using Ideal.exists_radical_pow_le_of_fg (Ideal.span ({(algebraMap R O α)}: Set O)) hfg
+  choose m hmm using Ideal.exists_radical_pow_le_of_fg
+    (Ideal.span ({(algebraMap R O α)}: Set O)) hfg
   choose r hr using pow_mul_overRing_in_order α hm hb
   use (m * r)
   intros x y hx hy
@@ -346,13 +347,18 @@ lemma exists_radical_pow_not_in_order {O : Subalgebra R K}  {Om : Subalgebra R K
       (∀ (x : K) (y : O), x ∈ overRing α hm →
       y ∈ (Ideal.span ({(algebraMap R O α)} : Set O)).radical^(n + 1) → x * y ∈ O) := by
   obtain ⟨ m, hm'⟩:= overRing_mul_radical_pow_in_order α hm hb
-  have := exists_min_nat_prop_true m (λ n => ∀ (x : K) (y : O), x ∈ overRing α hm →
-    y ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical^(n) → x * y ∈ O) ?_ hm'
+  have : ∃ n : ℕ, ¬(∀ (x : K) (y : O), x ∈ overRing α hm →
+      y ∈ (Ideal.span ({(algebraMap R O α)} : Set O)).radical ^ n → x * y ∈ O) ∧
+      ∀ (x : K) (y : O), x ∈ overRing α hm →
+        y ∈ (Ideal.span ({(algebraMap R O α)} : Set O)).radical ^ (n + 1) → x * y ∈ O :=
+    exists_min_nat_prop_true m (λ n => ∀ (x : K) (y : O), x ∈ overRing α hm →
+      y ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical^(n) → x * y ∈ O) ?_ hm'
   swap
   · push Not
     use hn.choose
     use 1
-    simp only [pow_zero, Ideal.one_eq_top, Submodule.mem_top, OneMemClass.coe_one, mul_one, true_and]
+    simp only [pow_zero, Ideal.one_eq_top, Submodule.mem_top, OneMemClass.coe_one, mul_one,
+      true_and]
     exact hn.choose_spec
   push Not at this
   exact this
@@ -372,7 +378,8 @@ lemma order_eq_overRing_of_multiplierRing_eq_order {O : Subalgebra R K}
   obtain ⟨n, hn⟩ :=  exists_radical_pow_not_in_order α hm hb ⟨x, hc⟩
   have hfg : (Ideal.span ({(algebraMap R O α)}: Set O)).radical.FG :=
     (isNoetherianRing_iff_ideal_fg O).mp instNR (Ideal.span {(algebraMap R O α)}).radical
-  choose m hmm using Ideal.exists_radical_pow_le_of_fg (Ideal.span ({(algebraMap R O α)}: Set O)) hfg
+  choose m hmm using Ideal.exists_radical_pow_le_of_fg
+    (Ideal.span ({(algebraMap R O α)}: Set O)) hfg
   rcases hn with ⟨⟨t, y, ht, hy, hty ⟩, hn2⟩
   set z:= t * ↑y with hzeq
   have hzmem: z ∈ overRing α hm := (overRing α hm).mul_mem ht (subalgebra_le_overRing α hm y.2)
@@ -381,9 +388,11 @@ lemma order_eq_overRing_of_multiplierRing_eq_order {O : Subalgebra R K}
       (∃ j ∈ Ideal.span ({(algebraMap R O α)} : Set O), s * r = j) := by
     intros s r hs hr
     rw [pow_add] at hr
-    let C := λ (k : O) => λ (_ : k ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical ^ ( n + 1)
-      *(Ideal.span ({(algebraMap R O α)}: Set O)).radical ^ (m)) =>
-      (∃ j ∈ Ideal.span ({(algebraMap R O α)} : Set O), s * k = j)
+    let C : (k : O) → k ∈ (Ideal.span ({(algebraMap R O α)} : Set O)).radical ^ (n + 1) *
+        (Ideal.span ({(algebraMap R O α)} : Set O)).radical ^ m → Prop :=
+      λ (k : O) => λ (_ : k ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical ^ ( n + 1)
+        *(Ideal.span ({(algebraMap R O α)}: Set O)).radical ^ (m)) =>
+        (∃ j ∈ Ideal.span ({(algebraMap R O α)} : Set O), s * k = j)
     have hcr : C r hr := by
       refine Submodule.mul_induction_on' ?_ ?_ hr
       · intros p hp q hq
@@ -410,7 +419,8 @@ lemma order_eq_overRing_of_multiplierRing_eq_order {O : Subalgebra R K}
         exact Ideal.mul_mem_mul hy hi
       rw [hzeq, mul_assoc]
       exact hn2 t (y*i) ht this
-    have himem: i ^ (n + 1 + m) ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical^(n + 1 + m) := by
+    have himem:
+        i ^ (n + 1 + m) ∈ (Ideal.span ({(algebraMap R O α)}: Set O)).radical^(n + 1 + m) := by
       exact Ideal.pow_mem_pow hi (n + 1 +m)
     have hzpowm: z ^ (n + 1 + m) ∈ overRing α hm := (overRing α hm).pow_mem hzmem _
     obtain ⟨j, hj, hzieq⟩  := hin (z ^ (n + 1 + m)) (i ^ (n + 1 +m)) hzpowm himem
@@ -437,16 +447,26 @@ local notation "O*" => Subalgebra.toSubmodule (AlgHom.range (Subalgebra.inclusio
 lemma overRing_piMaximal [Module.Free R Om] [Module.Finite R Om]
     (heq : Module.rank R O = Module.rank R Om) (hp : Prime π) :
     piMaximal π (Subalgebra.toSubmodule Op) := by
-  have hle1:= Submodule.rank_mono ((OrderEmbedding.le_iff_le  _).2 (subalgebra_le_overRing π hm) : Subalgebra.toSubmodule O ≤ Subalgebra.toSubmodule (overRing π hm))
-  have hle2 := Submodule.rank_mono ((OrderEmbedding.le_iff_le  _).2 (overRing_le (π : R) hm) : Subalgebra.toSubmodule (overRing π hm) ≤ Subalgebra.toSubmodule Om)
+  have hle1 : Module.rank R (Subalgebra.toSubmodule O) ≤
+      Module.rank R (Subalgebra.toSubmodule (overRing π hm)) :=
+    Submodule.rank_mono ((OrderEmbedding.le_iff_le  _).2 (subalgebra_le_overRing π hm) :
+      Subalgebra.toSubmodule O ≤ Subalgebra.toSubmodule (overRing π hm))
+  have hle2 : Module.rank R (Subalgebra.toSubmodule (overRing π hm)) ≤
+      Module.rank R (Subalgebra.toSubmodule Om) :=
+    Submodule.rank_mono ((OrderEmbedding.le_iff_le  _).2 (overRing_le (π : R) hm) :
+      Subalgebra.toSubmodule (overRing π hm) ≤ Subalgebra.toSubmodule Om)
   rw [Subalgebra.rank_toSubmodule Om] at hle2
   rw [Subalgebra.rank_toSubmodule, heq] at hle1
-  have hle := le_antisymm hle2 hle1
-  let B := Basis.reindex (Module.Free.chooseBasis R Om) (Fintype.equivFin (Module.Free.ChooseBasisIndex R Om))
+  have hle : Module.rank R (Subalgebra.toSubmodule (overRing π hm)) = Module.rank R Om :=
+    le_antisymm hle2 hle1
+  let B : Basis (Fin (Fintype.card (Module.Free.ChooseBasisIndex R Om))) R Om := Basis.reindex
+    (Module.Free.chooseBasis R Om) (Fintype.equivFin (Module.Free.ChooseBasisIndex R Om))
   have heq' : Module.rank R (Subalgebra.toSubmodule Op) = Module.rank R Om := by
     rw [← LinearEquiv.rank_eq (Subalgebra.linearEquivOfInclusion _ _ (overRing_le (π : R) hm))]
     exact hle
-  let b := Submodule.basisOfPID_of_eq_rank (Subalgebra.toSubmodule Op) heq'.symm
+  let b : Basis (Fin (Fintype.card (Module.Free.ChooseBasisIndex R Om))) R
+      (Subalgebra.toSubmodule Op) :=
+    Submodule.basisOfPID_of_eq_rank (Subalgebra.toSubmodule Op) heq'.symm
   unfold piMaximal
   by_contra hdvd
   obtain ⟨⟨mk,hmk⟩,hm1, hm2⟩ := Submodule.prime_dvd_index _ hp B b hdvd
@@ -473,7 +493,8 @@ theorem order_piMaximal_of_order_eq_multiplierRing [Module.Free R Om] [Module.Fi
     (heqr : Module.rank R O = Module.rank R Om)
     (heq : O = multiplierRing (Ideal.span {algebraMap R O π}).radical) :
     piMaximal π O* := by
-  let B := Basis.reindex (Module.Free.chooseBasis R Om) (Fintype.equivFin (Module.Free.ChooseBasisIndex R Om))
+  let B : Basis (Fin (Fintype.card (Module.Free.ChooseBasisIndex R Om))) R Om := Basis.reindex
+    (Module.Free.chooseBasis R Om) (Fintype.equivFin (Module.Free.ChooseBasisIndex R Om))
   have aux2 :  (Subalgebra.inclusion hm).range = Op := by
     ext
     constructor
@@ -515,8 +536,8 @@ local notation f:70 " mod " _π  :70 => (map q f)
 
 /-- If `T` and `A` are a polynomials with coefficients in `R` and `θ` is a root of `T`,
  then `A(θ) ∈ πR[θ]` if and only if `T mod π ∣ A mod π`·  -/
-lemma in_span_iff_minpoly_dvd_polynomial' (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π})
-    (A : Polynomial R) :
+lemma in_span_iff_minpoly_dvd_polynomial' (hqsurj : Function.Surjective q)
+    (hqker : RingHom.ker q = Ideal.span {π}) (A : Polynomial R) :
     j.map A ∈ Ideal.span ({(algebraMap R O π)}) ↔  (T mod π ) ∣ (A mod π) := by
   constructor
   · intro h1
@@ -551,13 +572,13 @@ lemma in_span_iff_minpoly_dvd_polynomial' (hqsurj : Function.Surjective q) (hqke
     rw [Ideal.mem_span_singleton, ← IsAdjoinRoot.algebraMap_apply]
     simp only [dvd_mul_right]
 
-/-- If `T` and `A` are a polynomials with coefficients in `R`, `T` is monic and `θ` is a root of `T`,
- then `A(θ)` is in the radical of `πR[θ]` if and only if `g mod π ∣ A mod π`, where `g mod π` is
- the radical of `T mod π`·   -/
-lemma in_radical_span_iff_radical_minpoly_dvd_polynomial (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π})
-  (hm : T.Monic)
-  (A : R[X]) {g : R[X]} (hg : IsRadicalPart (g mod π ) (T mod π )):
-  j.map A ∈ (Ideal.span ({(algebraMap R O π)})).radical ↔  (g mod π) ∣ (A mod π ) := by
+/-- If `T` and `A` are a polynomials with coefficients in `R`, `T` is monic and `θ` is a root of
+ `T`, then `A(θ)` is in the radical of `πR[θ]` if and only if `g mod π ∣ A mod π`, where `g mod π`
+ is the radical of `T mod π`·   -/
+lemma in_radical_span_iff_radical_minpoly_dvd_polynomial (hqsurj : Function.Surjective q)
+    (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic) (A : R[X]) {g : R[X]}
+    (hg : IsRadicalPart (g mod π ) (T mod π )):
+    j.map A ∈ (Ideal.span ({(algebraMap R O π)})).radical ↔  (g mod π) ∣ (A mod π ) := by
   have htnz: (T mod π) ≠ 0 := map_monic_ne_zero hm
   constructor
   swap
@@ -573,14 +594,16 @@ lemma in_radical_span_iff_radical_minpoly_dvd_polynomial (hqsurj : Function.Surj
   · rintro ⟨n,hn⟩
     have : (j.map A) ^ n= j.map (A ^ n) := by
       simp only [map_pow]
-    rw [this , in_span_iff_minpoly_dvd_polynomial' j q hqsurj hqker (A ^ n), Polynomial.map_pow] at hn
+    rw [this , in_span_iff_minpoly_dvd_polynomial' j q hqsurj hqker (A ^ n),
+      Polynomial.map_pow] at hn
     exact isRadicalPart_dvd_of_dvd_pow hg hn
 
 /-- If `T` is a monic polynomial with coefficients in `R` and `θ` is a root of `T`, then
 the radical of `πR[θ]` is generated by `π` and `g(θ)`, where `g` is an integral lift of the
 radical of `(T mod π)`· -/
-lemma radical_span_eq_span_radical_minpoly (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic)
-    {g : Polynomial R}(hg : IsRadicalPart (g mod π ) (T mod π )) :
+lemma radical_span_eq_span_radical_minpoly (hqsurj : Function.Surjective q)
+    (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic) {g : Polynomial R}
+    (hg : IsRadicalPart (g mod π ) (T mod π )) :
     (Ideal.span ({(algebraMap R O π)})).radical  = Ideal.span ({(algebraMap R O π), j.map g}):= by
   ext x
   constructor
@@ -608,7 +631,8 @@ lemma radical_span_eq_span_radical_minpoly (hqsurj : Function.Surjective q) (hqk
     obtain ⟨a',ha'⟩ := j.map_surjective a
     obtain ⟨b',hb'⟩ := j.map_surjective b
     rw [← ha', ← hb'] at hab
-    have aux: (j.map a') * (algebraMap R O π) + j.map b' * j.map g = j.map (a'* (C π) + b' * g) := by
+    have aux:
+        (j.map a') * (algebraMap R O π) + j.map b' * j.map g = j.map (a'* (C π) + b' * g) := by
       simp only [map_add, map_mul, ← IsAdjoinRoot.algebraMap_apply]
     rw [← hab, aux, in_radical_span_iff_radical_minpoly_dvd_polynomial j q hqsurj hqker hm _ hg]
     use (b' mod p)
@@ -620,12 +644,12 @@ lemma radical_span_eq_span_radical_minpoly (hqsurj : Function.Surjective q) (hqk
 
 variable [IsDomain R] [DecidableEq K]
 
-/-- This lemma gives a necessary condition for an element of the form `A(θ)g(θ)/π` to be in
-the radical of `πR[θ]` :  if the element is in the radical, then the product of `(T mod π)/(g mod π)`
+/-- This lemma gives a necessary condition for an element of the form `A(θ)g(θ)/π` to be in the
+radical of `πR[θ]` :  if the element is in the radical, then the product of `(T mod π)/(g mod π)`
 with `(g mod π) / gcd (((g * h - T)/π mod π), (g mod π) )` divides `(A mod π)`· -/
-lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic)
-    {g h f A k : Polynomial R} (hg : IsRadicalPart (g mod π ) (T mod π )) (hpinz : π ≠ 0)
-    (hf : f * (C π) =  g * h - T)
+lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q)
+    (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic) {g h f A k : Polynomial R}
+    (hg : IsRadicalPart (g mod π ) (T mod π )) (hpinz : π ≠ 0) (hf : f * (C π) =  g * h - T)
     (hk : (k mod π) * (EuclideanDomain.gcd (f mod π ) (g mod π)) = (g mod π)) {y : O}
     (hy' : y * (algebraMap R O π) = j.map (A * g)) :
     y ∈ (Ideal.span ({(algebraMap R O π)})).radical →  ((h * k) mod π) ∣ (A mod π) := by
@@ -647,7 +671,8 @@ lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q) (h
   obtain ⟨A₂, hA2⟩:= j.map_surjective A₂'
   obtain ⟨A₃, hA3⟩:= j.map_surjective A₃'
   rw [← hA2, ← hA3] at hA23
-  have aux: (j.map) A₂ * (algebraMap R O π)  + (j.map) A₃ * (j.map) g= (j.map) ((C π) * A₂ + A₃ * g) := by
+  have aux:
+      (j.map) A₂ * (algebraMap R O π)  + (j.map) A₃ * (j.map) g= (j.map) ((C π) * A₂ + A₃ * g) := by
     simp only [map_add, map_mul, ← IsAdjoinRoot.algebraMap_apply, add_left_inj]
     rw [mul_comm]
   rw [aux] at hA23
@@ -666,7 +691,8 @@ lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q) (h
       ne_eq, zero_pow, OfNat.ofNat_ne_zero, not_false_eq_true, zero_mul, add_zero, zero_add]
     rw [mul_assoc (map q A₄) _ _, hh, mul_comm]
   simp only [Polynomial.map_mul, mul_eq_mul_right_iff, hgmnz, or_false] at hmodaux
-  rw [← Polynomial.map_mul, ← sub_eq_zero, ← Polynomial.map_sub, ← pi_dvd_iff_mod_zero hqker _] at hmodaux
+  rw [← Polynomial.map_mul, ← sub_eq_zero, ← Polynomial.map_sub,
+    ← pi_dvd_iff_mod_zero hqker _] at hmodaux
   obtain ⟨A₅, hA5⟩:= hmodaux
   have haux2: (C π) * (f * A₄)= (C π) * ((C π) * A₂ + g * (A₃-A₅)) := by
     rw [← mul_assoc, mul_comm (C π) f, hf, sub_mul, ← hA4]
@@ -690,7 +716,8 @@ lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q) (h
   have hkdvd: (k mod p) ∣ (A₄ mod π) := by
     obtain ⟨s,hs⟩ := hdvdgcd
     nth_rewrite 2 [← hk] at hs
-    have haux4 : EuclideanDomain.gcd (f mod π) (g mod π) * (A₄ mod π) = EuclideanDomain.gcd (f mod π) (g mod π) *((k mod π) *  s) := by
+    have haux4 : EuclideanDomain.gcd (f mod π) (g mod π) * (A₄ mod π) =
+        EuclideanDomain.gcd (f mod π) (g mod π) *((k mod π) *  s) := by
       rw [hs]
       ring
     simp only [mul_eq_mul_left_iff] at haux4
@@ -712,10 +739,10 @@ lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q) (h
 /-- This lemma proves the other direction:
 If the product of `(T mod π)/(g mod π)` with `(g mod π) / gcd (((g * h-T)/π mod π), (g mod π) )`
 divides `(A mod π)` then `A(θ)g(θ)/π` is in the radical of `πR[θ]`· -/
-lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π})
-    (hm: T.Monic)(hp : Prime T)
-    {g h f A k : Polynomial R }(hg : IsRadicalPart (g mod π ) (T mod π ))
-    (hf: f * (C π)  = g * h - T)(hk : (k mod p) * (EuclideanDomain.gcd (f mod π) (g mod π ))= (g mod π )):
+lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjective q)
+    (hqker : RingHom.ker q = Ideal.span {π}) (hm: T.Monic)(hp : Prime T) {g h f A k : Polynomial R }
+    (hg : IsRadicalPart (g mod π ) (T mod π )) (hf: f * (C π)  = g * h - T)
+    (hk : (k mod p) * (EuclideanDomain.gcd (f mod π) (g mod π ))= (g mod π )):
     ((h * k) mod π) ∣ (A mod π) → (∃ (y : O), y ∈ (Ideal.span ({(algebraMap R O π)})).radical ∧
        y * (algebraMap R O π) = j.map (A * g)) := by
   have auxq : q π = 0 := by
@@ -728,13 +755,13 @@ lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjectiv
   have hd : 0 < T.degree := by
     by_contra hz
     push Not at hz
-    have := Polynomial.eq_C_of_degree_le_zero hz
+    have : T = C (T.coeff 0) := Polynomial.eq_C_of_degree_le_zero hz
     unfold Monic at hm
     erw [this, Polynomial.leadingCoeff_C (T.coeff 0)] at hm
     rw [this, hm] at hp
     simp only [map_one, not_prime_one] at hp
   have hmm: (T mod π).Monic := Monic.map q hm
-  have hTmnz:= Monic.ne_zero hmm
+  have hTmnz : (T mod π) ≠ 0 := Monic.ne_zero hmm
   have hdegmod : (T mod π).natDegree = T.natDegree := Polynomial.Monic.natDegree_map hm _
   have hgmnz: (g mod π) ≠ 0 := by
     by_contra hc
@@ -781,10 +808,11 @@ lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjectiv
     have hmaphnz: j.map h ≠ 0 := by
       by_contra hc
       rw [IsAdjoinRoot.map_eq_zero_iff] at hc
-      have auxd := Polynomial.degree_eq_degree_of_associated
+      have auxd : (T mod π).degree = (h mod π).degree := Polynomial.degree_eq_degree_of_associated
         (associated_of_dvd_dvd (Polynomial.map_dvd (q) hc) (dvd_of_mul_right_eq _ hh))
-      erw [← hh, Polynomial.degree_mul,  ← add_zero (degree (map (q) h)), add_assoc, zero_add] at auxd
-      have hgdegz := WithBot.add_left_cancel ?_ auxd
+      erw [← hh, Polynomial.degree_mul,  ← add_zero (degree (map (q) h)), add_assoc,
+        zero_add] at auxd
+      have hgdegz : (g mod π).degree = 0 := WithBot.add_left_cancel ?_ auxd
       swap
       simp only [ne_eq, degree_eq_bot]
       by_contra hc
@@ -793,8 +821,9 @@ lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjectiv
       have hTmoddeg: (T mod p).natDegree ≠ 0 := by
         erw [←pos_iff_ne_zero , hdegmod, Polynomial.natDegree_pos_iff_degree_pos]
         exact hd
-      have := Polynomial.natDegree_pos_iff_degree_pos.1
-        (pos_iff_ne_zero.2 (degree_ne_zero_of_isRadicalPart_of_degree_ne_zero (T mod π) (g mod π) hTmoddeg hg))
+      have : 0 < (g mod π).degree := Polynomial.natDegree_pos_iff_degree_pos.1
+        (pos_iff_ne_zero.2 (degree_ne_zero_of_isRadicalPart_of_degree_ne_zero (T mod π) (g mod π)
+          hTmoddeg hg))
       erw [hgdegz] at this
       contradiction
     have aux5: ((j.map) (g * (A₄ + A₃) + (C π) * A₅) * (algebraMap R O π)) * (j.map h)
@@ -820,10 +849,10 @@ variable {F : Type*} [Field F]  [DecidableEq F] (q : R →+* F )
 local notation f:70 " mod " _π  :70 => (map q f)
 
 lemma order_eq_multiplierRing_of_dedekindCriterion' (hqsurj : Function.Surjective q)
-    (hqker : RingHom.ker q = Ideal.span {π}) (j : IsAdjoinRoot O T)
-    {g h f k : Polynomial R} {a b c: Polynomial F} (hm: T.Monic)
-    (hg : IsRadicalPart (g mod π ) (T mod π )) (hpinz : π ≠ 0)
-    (hf : f * (C π) = g * h - T) (hk : (k mod π ) * (EuclideanDomain.gcd (f mod π ) (g mod π )) = (g mod π ))
+    (hqker : RingHom.ker q = Ideal.span {π}) (j : IsAdjoinRoot O T) {g h f k : Polynomial R}
+    {a b c: Polynomial F} (hm: T.Monic) (hg : IsRadicalPart (g mod π ) (T mod π )) (hpinz : π ≠ 0)
+    (hf : f * (C π) = g * h - T)
+    (hk : (k mod π ) * (EuclideanDomain.gcd (f mod π ) (g mod π )) = (g mod π ))
     (hgcd: a * (f mod π ) + b * (h mod π ) + c * (g mod π ) = 1) :
     O = multiplierRing (Ideal.span ({(algebraMap R O π)} : Set O)).radical := by
   have auxq : q π = 0 := by
@@ -855,13 +884,15 @@ lemma order_eq_multiplierRing_of_dedekindCriterion' (hqsurj : Function.Surjectiv
     rw [← ht2,← hy2]
     norm_cast
     ring
-  have hhkdvdA: ((h * k) mod π) ∣ (A mod π) := mul_dvd_polynomial_of_mem_radical_span j q hqsurj hqker hm hg hpinz hf hk haux ht1
+  have hhkdvdA: ((h * k) mod π) ∣ (A mod π) :=
+    mul_dvd_polynomial_of_mem_radical_span j q hqsurj hqker hm hg hpinz hf hk haux ht1
   have hdvd1: (T mod π) ∣ (f mod π) * (A mod π) := by
     obtain ⟨s, hs⟩ := hhkdvdA
     obtain ⟨d, hd⟩ := EuclideanDomain.gcd_dvd_left (f mod π) (g mod π)
     rw [← hh, hs, ← hk]
     use d * s
-    have aux: (h mod π) * ((k mod π) * EuclideanDomain.gcd (f mod π) (g mod π)) * (d * s) = (h mod π) * (k mod π) * (EuclideanDomain.gcd (f mod π) (g mod π) * d ) * s := by ring
+    have aux: (h mod π) * ((k mod π) * EuclideanDomain.gcd (f mod π) (g mod π)) * (d * s) =
+        (h mod π) * (k mod π) * (EuclideanDomain.gcd (f mod π) (g mod π) * d ) * s := by ring
     rw [aux, ← hd, Polynomial.map_mul]
     ring
   have hdvd2: (T mod π) ∣ (h mod π) * (A mod π) := by
@@ -874,13 +905,15 @@ lemma order_eq_multiplierRing_of_dedekindCriterion' (hqsurj : Function.Surjectiv
     rw [← hh, hs, Polynomial.map_mul]
     use (k mod p) * s
     ring
-  have aux2: a * ((f mod π) * (A mod π)) + b * ((h mod π) * (A mod π)) + c * (((g mod π) * (A mod π))) = (A mod π) := by
+  have aux2: a * ((f mod π) * (A mod π)) + b * ((h mod π) * (A mod π)) +
+      c * (((g mod π) * (A mod π))) = (A mod π) := by
     refine Eq.trans ?_ (one_mul (A mod p))
     rw [← hgcd]
     ring
   have hdvd: (T mod π) ∣ (A mod π) := by
   { rw [← aux2]
-    refine dvd_add (dvd_add (dvd_mul_of_dvd_right hdvd1 _) (dvd_mul_of_dvd_right hdvd2 _)) (dvd_mul_of_dvd_right hdvd3 _) }
+    refine dvd_add (dvd_add (dvd_mul_of_dvd_right hdvd1 _) (dvd_mul_of_dvd_right hdvd2 _))
+      (dvd_mul_of_dvd_right hdvd3 _) }
   rw [← in_span_iff_minpoly_dvd_polynomial' j q hqsurj hqker A] at hdvd
   obtain ⟨z, hz⟩:= Ideal.mem_span_singleton.1 hdvd
   rw [hA, ← Subtype.coe_inj, ← hy2, MulMemClass.coe_mul] at hz
@@ -938,10 +971,11 @@ include hqsurj hqker
 /--  Let `T` be a monic prime polynomial in `R[X]` with root `θ` and `O = R[θ]`· If `T`
 satisifes Dedekind criterion for the prime `π`, then `O` is equal to the
 multiplier ring of the radical of `πO`· -/
-lemma order_eq_of_satisfiesDedekindCriterion (j : IsAdjoinRoot O T)
-    (hm : T.Monic) (hpinz : π ≠ 0):
-    satisfiesDedekindCriterion q π T →  O = multiplierRing (Ideal.span ({(algebraMap R O π)}: Set O)).radical :=
-  λ  ⟨_, _, _, _, _, _, hg, hf, hgcd⟩ => order_eq_multiplierRing_of_dedekindCriterion O q hqsurj hqker j hm hg hpinz hf hgcd
+lemma order_eq_of_satisfiesDedekindCriterion (j : IsAdjoinRoot O T) (hm : T.Monic) (hpinz : π ≠ 0):
+    satisfiesDedekindCriterion q π T →
+      O = multiplierRing (Ideal.span ({(algebraMap R O π)}: Set O)).radical :=
+  λ  ⟨_, _, _, _, _, _, hg, hf, hgcd⟩ =>
+    order_eq_multiplierRing_of_dedekindCriterion O q hqsurj hqker j hm hg hpinz hf hgcd
 
 variable (O : Subalgebra R K) {Om : Subalgebra R K} (hmc : O ≤ Om)
 local notation "O'" => AlgHom.range (Subalgebra.inclusion hmc)
@@ -964,8 +998,8 @@ theorem piMaximal_of_satisfiesDedekindCriteria [Module.Free R Om] [Module.Finite
   Dedekind's criterion for all but, at most, a finite amount of primes· -/
 
 omit [IsDomain R] [DecidableEq F] hqsurj hqker [IsPrincipalIdealRing R] in
-/-- If `(T mod π )` is its own radical part (i.e. it is separable), then `T` satisifes the Dedekind's
-  criterion at `π`· -/
+/-- If `(T mod π )` is its own radical part (i.e. it is separable), then `T` satisifes the
+  Dedekind's criterion at `π`· -/
 lemma satisfiesDedekindCriterion_of_poly_self_radical (T : Polynomial R)
     (hg : IsRadicalPart (T mod π) (T mod π)) :
     satisfiesDedekindCriterion q π T := by
@@ -1009,17 +1043,17 @@ include hm hp hqsurj hqker in
   Suppose that `O = R[θ]` with `θ` a root of `T`, and that `Om` has equal rank to
   the degree of `T`, then if `T` satisfies Dedekind criterion at `π`, then
   `Oₖ` is `π`-maximal (in `Om`).  -/
-lemma piMaximal_of_gt_adjoinRoot_of_satisfiesDedekindCriterion [IsTorsionFree R K] (Om : Subalgebra R K)
-    [Module.Free R Om] [Module.Finite R Om](j : IsAdjoinRoot O T)
-    (hmc' : O ≤ Oₖ ) (hmc : Oₖ ≤ Om)
-    (heqr : T.natDegree  = Module.rank R Om)
+lemma piMaximal_of_gt_adjoinRoot_of_satisfiesDedekindCriterion [IsTorsionFree R K]
+    (Om : Subalgebra R K) [Module.Free R Om] [Module.Finite R Om](j : IsAdjoinRoot O T)
+    (hmc' : O ≤ Oₖ ) (hmc : Oₖ ≤ Om) (heqr : T.natDegree  = Module.rank R Om)
     (hd : satisfiesDedekindCriterion q π T) :
-  piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range)) := by
+    piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range)) := by
   have hrO : Module.rank R O = T.natDegree := by
     rw [ rank_eq_card_basis (IsAdjoinRootMonic.basis ⟨j, hm⟩)]
     simp only [Fintype.card_fin]
   rw [← hrO] at heqr
-  have : (Subalgebra.toSubmodule (Subalgebra.inclusion (le_trans hmc' hmc)).range) ≤ (Subalgebra.toSubmodule (Subalgebra.inclusion hmc).range) := by
+  have : (Subalgebra.toSubmodule (Subalgebra.inclusion (le_trans hmc' hmc)).range) ≤
+      (Subalgebra.toSubmodule (Subalgebra.inclusion hmc).range) := by
     simp only [OrderEmbedding.le_iff_le]
     rintro x ⟨⟨s, hs'⟩ , hs⟩
     use ⟨s, hmc' hs' ⟩
@@ -1046,7 +1080,9 @@ lemma piMaximal_of_root_in_subalgebra_of_satisfiesDedekindCriterion
     (hd : satisfiesDedekindCriterion q π T) :
     piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range)) := by
   have : IsTorsionFree R K := IsTorsionFree.trans_faithfulSMul R Q K
-  have hminpoly := IsAdjoinRoot.minpoly_root A (Monic.ne_zero (Monic.map (algebraMap R Q) hm))
+  have hminpoly :
+      minpoly Q θ = T.map (algebraMap R Q) * C (T.map (algebraMap R Q)).leadingCoeff⁻¹ :=
+    IsAdjoinRoot.minpoly_root A (Monic.ne_zero (Monic.map (algebraMap R Q) hm))
   rw [(Polynomial.Monic.leadingCoeff (Monic.map (algebraMap R Q) hm))] at hminpoly
   simp only [ inv_one, map_one, mul_one] at hminpoly
   have hmc' : Algebra.adjoin R {θ} ≤ O := by
@@ -1096,7 +1132,7 @@ lemma order_eq_of_satisfiesDedekindCriteria {T : ℤ[X]} (j : IsAdjoinRoot O T) 
     [hpr : Fact $ Nat.Prime p] (hm : T.Monic) :
     satisfiesDedekindCriterionInt T p →
     O = multiplierRing (Ideal.span ({(algebraMap ℤ O ↑p)}: Set O)).radical := by
-  let q := algebraMap ℤ (ZMod p)
+  let q : ℤ →+* ZMod p := algebraMap ℤ (ZMod p)
   have hqsurj : Function.Surjective q := ZMod.ringHom_surjective q
   have hqker : RingHom.ker q = Ideal.span {↑p} := ZMod.ker_intCastRingHom p
   have hpinz : (p : ℤ) ≠ 0 := by
@@ -1163,15 +1199,17 @@ local notation " ℚ[θ] " => AdjoinRoot (map (algebraMap ℤ ℚ) T)
   the monic prime polynomial `T`, indexed by `(Fin (T.natDegree))`.  -/
 noncomputable def AdjoinRoot.basisIntegralClosure  :
     Basis (Fin (T.natDegree)) ℤ (integralClosure ℤ (ℚ[θ])) := by
-  have hirr : Irreducible (T.map (algebraMap ℤ ℚ)) :=
+  haveI hirr : Irreducible (T.map (algebraMap ℤ ℚ)) :=
     (Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map (hm)).1
     (UniqueFactorizationMonoid.irreducible_iff_prime.2 hpr)
-  have hdeg : (T.map (algebraMap ℤ ℚ)).natDegree = T.natDegree := by
+  haveI hdeg : (T.map (algebraMap ℤ ℚ)).natDegree = T.natDegree := by
     apply Polynomial.natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int _
   haveI : Fact (Irreducible (T.map (algebraMap ℤ ℚ))) := fact_iff.2 hirr
-  have hequiv: Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers ℚ[θ]) ≃ Fin (T.natDegree) := by
+  letI hequiv:
+      Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers ℚ[θ]) ≃ Fin (T.natDegree) := by
     refine Fintype.equivOfCardEq  ?_
-    rw [← Module.finrank_eq_card_chooseBasisIndex, NumberField.RingOfIntegers.rank, Fintype.card_fin, ← hdeg]
+    rw [← Module.finrank_eq_card_chooseBasisIndex, NumberField.RingOfIntegers.rank,
+      Fintype.card_fin, ← hdeg]
     convert (Module.finrank_eq_card_basis (AdjoinRoot.powerBasisAux (Irreducible.ne_zero hirr)))
     simp only [Fintype.card_fin]
   exact Basis.reindex (NumberField.RingOfIntegers.basis ℚ[θ]) hequiv
@@ -1186,11 +1224,12 @@ omit [IsTorsionFree ℤ K] in
   rank equal to the degree of `T`, and `T` satisfies Dedekind critetion at `p`,
   then `O` is `p`-maximal.  -/
 lemma piMaximal_of_root_in_order_of_satisfiesDedekindCriterion_int {p : ℕ } {O Om: Subalgebra ℤ K}
-  (hm : T.Monic) [hp : Fact $ Nat.Prime p] [Module.Free ℤ Om] [Module.Finite ℤ Om] (hmc : O ≤ Om)
-  (heqr : T.natDegree  = Module.rank ℤ Om) (hroot : θ ∈ O) (hd : satisfiesDedekindCriterionInt T p) :
-  piMaximal (p : ℤ)  (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range))  := by
+    (hm : T.Monic) [hp : Fact $ Nat.Prime p] [Module.Free ℤ Om] [Module.Finite ℤ Om] (hmc : O ≤ Om)
+    (heqr : T.natDegree  = Module.rank ℤ Om) (hroot : θ ∈ O)
+    (hd : satisfiesDedekindCriterionInt T p) :
+    piMaximal (p : ℤ)  (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range))  := by
     have hpz : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp.out
-    let q := algebraMap ℤ (ZMod p)
+    let q : ℤ →+* ZMod p := algebraMap ℤ (ZMod p)
     have hqsurj : Function.Surjective q := ZMod.ringHom_surjective q
     have hqker : RingHom.ker q = Ideal.span {↑p} := ZMod.ker_intCastRingHom p
     refine piMaximal_of_root_in_subalgebra_of_satisfiesDedekindCriterion hpz hm

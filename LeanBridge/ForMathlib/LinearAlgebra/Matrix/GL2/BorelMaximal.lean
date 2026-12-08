@@ -129,8 +129,9 @@ lemma exists_orderOf_eq_iff_forall_not_le_map_diagonalTorus (hH : H ≤ GL2Borel
     have h1 : (MulAut.conj g).toMonoidHom d ^ (p - 1) = 1 := by
       rw [← map_pow, pow_card_sub_one_mem_diagonalTorus hd, map_one]
     have h2 : p.Prime := Fact.out
-    have h3 := Nat.le_of_dvd (Nat.sub_pos_of_lt h2.one_lt) (hp ▸ orderOf_dvd_of_pow_eq_one h1)
-    have h4 := h2.one_lt
+    have h3 : p ≤ p - 1 :=
+      Nat.le_of_dvd (Nat.sub_pos_of_lt h2.one_lt) (hp.symm.dvd.trans (orderOf_dvd_of_pow_eq_one h1))
+    have h4 : 1 < p := h2.one_lt
     omega
   by_contra hno
   push Not at hno
@@ -141,7 +142,7 @@ lemma exists_orderOf_eq_iff_forall_not_le_map_diagonalTorus (hH : H ≤ GL2Borel
       mem_map.mpr ⟨_, ?_, (MulAut.conj _).apply_symm_apply y⟩
     have hx10 : x.1 1 0 = 0 := GL2Borel.mem_iff.mp (hH hx)
     have hy10 : y.1 1 0 = 0 := GL2Borel.mem_iff.mp (hH hy)
-    have e := congrArg (fun g : GL (Fin 2) (ZMod p) ↦ g.1 0 1)
+    have e : (x * y).1 0 1 = (y * x).1 0 1 := congrArg (fun g : GL (Fin 2) (ZMod p) ↦ g.1 0 1)
       (commute_of_forall_orderOf_ne hH hno hx hy)
     simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two] at e
     refine mem_diagonalTorus_of_fin_two _ ?_ ?_
@@ -156,7 +157,8 @@ lemma exists_orderOf_eq_iff_forall_not_le_map_diagonalTorus (hH : H ≤ GL2Borel
   have hy10 : y.1 1 0 = 0 := GL2Borel.mem_iff.mp (hH hy)
   let a : (ZMod p)ˣ := (GL2Borel.diag ⟨y, hH hy⟩).1
   have ha : (a : ZMod p) = y.1 0 0 := GL2Borel.diag_fst_val _
-  have hy' := eq_scalar_mul_upperRightHom ha.symm hy10 (ha.trans (hs y hy)).symm
+  have hy' : y = scalar (Fin 2) a * upperRightHom ((a⁻¹ : (ZMod p)ˣ) * y.1 0 1) :=
+    eq_scalar_mul_upperRightHom ha.symm hy10 (ha.trans (hs y hy)).symm
   have hpow : y ^ (p - 1) = upperRightHom ((p - 1 : ℕ) • ((a⁻¹ : (ZMod p)ˣ) * y.1 0 1)) := by
     nth_rw 1 [hy']
     rw [(commute_scalar a _).mul_pow, ← map_pow, ZMod.units_pow_card_sub_one_eq_one,

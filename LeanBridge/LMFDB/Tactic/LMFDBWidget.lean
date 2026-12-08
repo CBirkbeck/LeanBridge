@@ -223,7 +223,8 @@ def doSearchLMFDB (params : SearchParams) : IO (Except String (Array NumberField
   catch e =>
     return .error s!"{e}"
 
-def doGenerateLeanFiles (fields : Array NumberFieldResult) (generateUnits : Bool := false) : IO (Except String String) := do
+def doGenerateLeanFiles (fields : Array NumberFieldResult) (generateUnits : Bool := false) :
+    IO (Except String String) := do
   try
     let sage_cmd ← LMFDBUtils.findSage
 
@@ -252,7 +253,8 @@ def doGenerateLeanFiles (fields : Array NumberFieldResult) (generateUnits : Bool
       let polyStr := " + ".intercalate polyTerms.toList
 
       let unitsFlag := if generateUnits then "true" else "false"
-      let sageCommandStr := s!"load('{sage_proof_path}'); main_sage('{coeffsStr}', '{validLabel}', '{unitsFlag}')"
+      let sageCommandStr :=
+        s!"load('{sage_proof_path}'); main_sage('{coeffsStr}', '{validLabel}', '{unitsFlag}')"
 
       let outputProof ← LMFDBUtils.runSageCommand sage_cmd #["-c", sageCommandStr]
 
@@ -266,22 +268,27 @@ def doGenerateLeanFiles (fields : Array NumberFieldResult) (generateUnits : Bool
            -- Separate proof content from unit content
       let (proofContent, unitContent) :=
         if outputProof.exitCode != 0 then
-          (s!"-- Proof generation failed for {validLabel}\n-- Exit code: {outputProof.exitCode}\n-- Error: {outputProof.stderr}\nsorry", "")
+          (s!"-- Proof generation failed for {validLabel}\n-- Exit code: {outputProof.exitCode}\n\
+            -- Error: {outputProof.stderr}\nsorry", "")
         else if generateUnits then
           -- Split the output: look for unit-related content
           let lines := outputProof.stdout.splitOn "\n"
-          let splitIdx := lines.findIdx? (fun line => line.trimAscii.toString.startsWith "lemma K_int_")
+          let splitIdx :=
+            lines.findIdx? (fun line => line.trimAscii.toString.startsWith "lemma K_int_")
           match splitIdx with
           | some idx =>
-              let proofLines := (lines.take idx).filter (fun line => !line.trimAscii.toString.startsWith "import")
+              let proofLines :=
+                (lines.take idx).filter (fun line => !line.trimAscii.toString.startsWith "import")
               let unitLines := lines.drop idx
               ("\n".intercalate proofLines, "\n".intercalate unitLines)
           | none =>
-              let filteredLines := lines.filter (fun line => !line.trimAscii.toString.startsWith "import")
+              let filteredLines :=
+                lines.filter (fun line => !line.trimAscii.toString.startsWith "import")
               ("\n".intercalate filteredLines, "")
         else
           let lines := outputProof.stdout.splitOn "\n"
-          let filteredLines := lines.filter (fun line => !line.trimAscii.toString.startsWith "import")
+          let filteredLines :=
+            lines.filter (fun line => !line.trimAscii.toString.startsWith "import")
           ("\n".intercalate filteredLines, "")
 
       let signedDiscr :=
@@ -294,11 +301,15 @@ def doGenerateLeanFiles (fields : Array NumberFieldResult) (generateUnits : Bool
 
       let cmAxiom :=
         if field.cm then
-          s!"\naxiom LMFDB_NF_{validLabel}_totallyComplex : IsTotallyComplex K_{validLabel}\n\ninstance LMFDB_NF_{validLabel}_totallyComplexInstance : IsTotallyComplex K_{validLabel} := LMFDB_NF_{validLabel}_totallyComplex\n\naxiom LMFDB_NF_{validLabel}_isCM : NumberField.IsCMField K_{validLabel}"
+          s!"\naxiom LMFDB_NF_{validLabel}_totallyComplex : IsTotallyComplex K_{validLabel}\n\n\
+            instance LMFDB_NF_{validLabel}_totallyComplexInstance : IsTotallyComplex \
+            K_{validLabel} := LMFDB_NF_{validLabel}_totallyComplex\n\n\
+            axiom LMFDB_NF_{validLabel}_isCM : NumberField.IsCMField K_{validLabel}"
         else ""
 
       let kGenAbbrev :=
-        if generateUnits then s!"\nabbrev K_gen_{validLabel} : K_{validLabel} := AdjoinRoot.root min_poly_{validLabel}\n"
+        if generateUnits then s!"\nabbrev K_gen_{validLabel} : K_{validLabel} := AdjoinRoot.root \
+          min_poly_{validLabel}\n"
         else ""
 
       let fileContent := s!"import Mathlib
@@ -339,7 +350,8 @@ axiom LMFDB_NF_{validLabel}_discr : NumberField.discr K_{validLabel} = {signedDi
 
 axiom LMFDB_NF_{validLabel}_isGalois : {isGaloisAxiom}
 
-axiom LMFDB_NF_{validLabel}_classNumber : NumberField.classNumber K_{validLabel} = {field.class_number}
+axiom LMFDB_NF_{validLabel}_classNumber : NumberField.classNumber K_{validLabel} = \
+  {field.class_number}
 {cmAxiom}
 
 end

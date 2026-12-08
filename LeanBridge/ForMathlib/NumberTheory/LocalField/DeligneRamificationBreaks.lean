@@ -745,8 +745,7 @@ lemma map_swanSlope_ofRams : (Multiset.range (HerbrandInvariant.ofRams (ringChar
 
 variable (M' : Type*) [Field M'] [ValuativeRel M'] [TopologicalSpace M']
   [IsNonarchimedeanLocalField M'] [Algebra K M'] [ValuativeExtension K M'] [Module.Finite K M']
-  [IsGalois K M'] [Algebra M M'] [ValuativeExtension M M'] [Module.Finite M M']
-  [IsScalarTower K M M']
+  [IsGalois K M'] [Algebra M M'] [Module.Finite M M'] [IsScalarTower K M M']
 
 /-- **The Swan slopes do not depend on the Galois extension**: for finite Galois extensions
 `M' ⊇ M` of `K` and a subgroup `H` of `Gal(M / K)` with preimage `H'` in `Gal(M' / K)`, the fixed
@@ -771,6 +770,15 @@ lemma swanSlopesOfSubgroup_ker_restrictNormalHom :
   rw [← swanSlopesOfSubgroup_bot, ← swanSlopesOfSubgroup_comap_restrictNormalHom K M ⊥ M',
     MonoidHom.comap_bot]
 
+/-- **The Swan slopes of a Galois subextension**: for a tower `M' / M / K` with `M / K` and
+`M' / K` finite Galois, the Swan slopes of `M / K` computed in `M'` are the Swan slopes of the
+Galois extension `M / K`, `IsNonarchimedeanLocalField.swanSlopesOfIsGalois`. -/
+lemma swanSlopesOfSubgroup_range_restrictScalarsHom_of_isGalois :
+    swanSlopesOfSubgroup K M' (AlgEquiv.restrictScalarsHom (S := M) K).range =
+      swanSlopesOfIsGalois K M := by
+  rw [AlgEquiv.range_restrictScalarsHom_eq_ker_restrictNormalHom K M M',
+    swanSlopesOfSubgroup_ker_restrictNormalHom K M M']
+
 section Tower
 
 variable (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -794,7 +802,6 @@ lemma herbrandOfSubgroup_range_restrictScalarsHom :
   push_cast
   simp only [h]
 
-variable [ValuativeExtension K L] in
 /-- **The ramification index of an intermediate field**: for a tower `M / L / K` of nonarchimedean
 local fields with `M / K` finite Galois and `H = Gal(M / L)`, the index `[G_0 : G_0 ∩ H]` is the
 ramification index `e(L / K)`. -/
@@ -812,7 +819,6 @@ lemma relIndex_lowerRamificationGroup_zero_range_restrictScalarsHom :
     ramificationIndex_tower (K := K) (L := L) M] at h
   exact Nat.eq_of_mul_eq_mul_right ramificationIndex_pos h
 
-variable [ValuativeExtension K L] in
 /-- **The number of Swan slopes and rams**: for a tower `M / L / K` of nonarchimedean local fields
 with `M / K` finite Galois, `L / K` has `w = v_p(e(L / K))` Swan slopes, counted with multiplicity,
 as many as rams, where `e(L / K) = ε p ^ w` with `p ∤ ε`. -/
@@ -913,7 +919,7 @@ lemma countP_map_herbrandOfTower (hS : ∀ x ∈ S, 0 < x) {u : ℝ} (hu : 0 < u
     herbrandOfTower_le_herbrandOfTower_iff K M L (by linarith) (by linarith [hS x hx])
 
 variable [Algebra L M'] [IsScalarTower K L M'] [ValuativeExtension L M'] [Module.Finite L M']
-  [IsScalarTower L M M']
+  [IsScalarTower L M M'] [ValuativeExtension M M']
 
 /-- **Deligne's Herbrand function does not depend on the Galois extension**: for finite Galois
 extensions `M' ⊇ M ⊇ L` of `K`, `φ_{M'/K} ∘ ψ_{M'/L} = φ_{M/K} ∘ ψ_{M/L}`, by the transitivity of
@@ -983,16 +989,6 @@ lemma herbrandInvariantOfTower_eq :
   rw [herbrandInvariantOfTower, herbrandInvariantOfTower]
   congr 1
   exact ramsOfSubgroup_range_restrictScalarsHom_eq K M M' L
-
-variable [ValuativeExtension K L] [Module.Finite K L] [IsGalois K L] in
-/-- **The Swan slopes of a Galois subextension**: for a tower `M / L / K` with `L / K` and `M / K`
-finite Galois, the Swan slopes of `L / K` computed in `M` are the Swan slopes of the Galois
-extension `L / K`, `IsNonarchimedeanLocalField.swanSlopesOfIsGalois`. -/
-lemma swanSlopesOfSubgroup_range_restrictScalarsHom_of_isGalois :
-    swanSlopesOfSubgroup K M (AlgEquiv.restrictScalarsHom (S := L) K).range =
-      swanSlopesOfIsGalois K L := by
-  rw [AlgEquiv.range_restrictScalarsHom_eq_ker_restrictNormalHom K L M,
-    swanSlopesOfSubgroup_ker_restrictNormalHom K L M]
 
 variable [ValuativeExtension K L] [Module.Finite K L] [IsGalois K L] in
 /-- **The rams of a Galois subextension**: for a tower `M / L / K` with `L / K` and `M / K` finite
@@ -1157,13 +1153,11 @@ lemma visibleSwanSlopes_eq_swanSlopesOfIsGalois :
   have hLM : L ≤ Algebra.galoisClosure K L := Algebra.le_galoisClosure L
   let a : Algebra L (Algebra.galoisClosure K L) := (IntermediateField.inclusion hLM).toAlgebra
   have hs : IsScalarTower K L (Algebra.galoisClosure K L) := .of_algebraMap_eq fun _ ↦ rfl
-  have hv : ValuativeExtension L (Algebra.galoisClosure K L) :=
-    (IntermediateField.inclusion hLM).valuativeExtension
   have hf : Module.Finite L (Algebra.galoisClosure K L) :=
     .of_restrictScalars_finite K L _
   rw [visibleSwanSlopes_eq_swanSlopesOfSubgroup,
     fixingSubgroup_preimage_eq_range_restrictScalarsHom hLM]
-  exact swanSlopesOfSubgroup_range_restrictScalarsHom_of_isGalois K _ L
+  exact swanSlopesOfSubgroup_range_restrictScalarsHom_of_isGalois K L _
 
 variable [IsGalois K L] in
 /-- **The rams of a Galois extension inside `K̄`**: for `L / K` Galois, the rams of `L` computed in

@@ -30,7 +30,8 @@ lemma eq_of_sturm_bound_levelOne (f g : ModularForm 𝒮ℒ k) (h : ∀ i : ℕ,
     (PowerSeries.coeff (R := ℂ) i) (qExpansion 1 (f : ℍ → ℂ)) =
       (PowerSeries.coeff (R := ℂ) i) (qExpansion 1 (g : ℍ → ℂ))) : f = g := by
   rcases lt_or_ge k 0 with hk | hk
-  · have h0 := rank_zero_iff_forall_zero.mp (levelOne_neg_weight_rank_zero hk)
+  · have h0 : ∀ x : ModularForm 𝒮ℒ k, x = 0 :=
+      rank_zero_iff_forall_zero.mp (levelOne_neg_weight_rank_zero hk)
     exact (h0 f).trans (h0 g).symm
   have hmem (F : ModularForm 𝒮ℒ k) :
       mcast rfl F Gamma1_one_map_eq_SL ∈ modFormCharSpace k (1 : (ZMod 1)ˣ →* ℂˣ) :=

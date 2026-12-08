@@ -48,7 +48,7 @@ lemma continuous_trace (π : Representation ℂ G V)
   simp only [h₁]
   exact continuous_finsetSum _ fun i _ ↦ hc _ _
 
-variable [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
+variable [IsTopologicalGroup G] [CompactSpace G]
 
 /-- **An irreducible representation of a compact group with continuous matrix coefficients is
 equivalent to the chosen model of a class of the unitary dual.** -/

@@ -55,9 +55,10 @@ lemma iter_Frob (R : Type*) (p : ℕ) [CommRing R]
   rw [pow_apply_eq_iterate]
   exact iterate_frobenius p n x
 
-/--If `M` is an `R`-submodule, then an element is in `y • ⊤` if and only if it can be written as `y • a` for `a` in `M`· -/
-lemma smul_top_mem_iff_eq_smul {R M : Type*} [AddCommGroup M][CommRing R][Module R M](y : R) (x : M) :
-   x ∈ y • (⊤ : Submodule R M ) ↔ ∃ (a : M), y • a = x := by
+/--If `M` is an `R`-submodule, then an element is in `y • ⊤` if and only if it can be written as
+`y • a` for `a` in `M`· -/
+lemma smul_top_mem_iff_eq_smul {R M : Type*} [AddCommGroup M][CommRing R][Module R M](y : R)
+    (x : M) : x ∈ y • (⊤ : Submodule R M ) ↔ ∃ (a : M), y • a = x := by
   constructor
   · rintro ⟨a, _, ha⟩
     simp only [DistribSMul.toLinearMap_apply] at ha
@@ -72,11 +73,13 @@ noncomputable def idealSmulNatBasis {O τ R: Type*} [CommRing R] [IsDomain R]
     [IsPrincipalIdealRing R] (p : R) (hp : p ≠ 0) [CommRing O] [Algebra R O]
     [IsTorsionFree R O] (b : Basis τ R O ) :
     Basis τ R ((algebraMap R O p) • ⊤ : Ideal O ) := by
-  have := (LinearEquiv.ofInjective (LinearMap.lsmul R O p) ?_).symm
-  have heq : LinearMap.range ((LinearMap.lsmul R O p)) =
+  letI : LinearMap.range (LinearMap.lsmul R O p) ≃ₗ[R] O :=
+    (LinearEquiv.ofInjective (LinearMap.lsmul R O p) ?_).symm
+  haveI heq : LinearMap.range ((LinearMap.lsmul R O p)) =
     Submodule.restrictScalars R ((algebraMap R O p) • ⊤ : Ideal O ) := by
     ext x
-    simp only [LinearMap.mem_range, LinearMap.lsmul_apply, Submodule.restrictScalars_mem, smul_top_mem_iff_eq_smul]
+    simp only [LinearMap.mem_range, LinearMap.lsmul_apply, Submodule.restrictScalars_mem,
+      smul_top_mem_iff_eq_smul]
     constructor
     · intro hx
       rw [←  hx.choose_spec]
@@ -86,9 +89,10 @@ noncomputable def idealSmulNatBasis {O τ R: Type*} [CommRing R] [IsDomain R]
       rw [←  hx.choose_spec]
       use hx.choose
       exact algebra_compatible_smul O p (Exists.choose hx)
-  let e : Submodule.restrictScalars R ((algebraMap R O p) • ⊤ : Ideal O ) ≃ₗ[R]
+  letI e : Submodule.restrictScalars R ((algebraMap R O p) • ⊤ : Ideal O ) ≃ₗ[R]
     ((algebraMap R O p) • ⊤ : Ideal O ) := LinearEquiv.refl R _
-  let aux := LinearEquiv.trans ( LinearEquiv.trans  e.symm (LinearEquiv.ofEq _ _ heq.symm)) this
+  letI aux : ((algebraMap R O p) • ⊤ : Ideal O ) ≃ₗ[R] O :=
+    LinearEquiv.trans ( LinearEquiv.trans  e.symm (LinearEquiv.ofEq _ _ heq.symm)) this
   exact Basis.ofRepr (LinearEquiv.trans aux b.repr)
   · exact LinearMap.lsmul_injective hp
 
@@ -100,22 +104,27 @@ noncomputable def radicalFullRank {O τ R: Type*} [CommRing R] [IsDomain R][IsPr
   haveI : Module.Finite R O := Module.Finite.of_basis b
   obtain ⟨n, B⟩ := Submodule.basisOfPid b (Submodule.restrictScalars R I.radical)
   haveI : Module.Finite R (Submodule.restrictScalars R I.radical) := Module.Finite.of_basis B
-  have aux0 := Submodule.finrank_le (Submodule.restrictScalars R I.radical)
-  have aux1 : (Submodule.restrictScalars R I) ≤ (Submodule.restrictScalars R I.radical) := by
+  haveI aux0 : finrank R (Submodule.restrictScalars R I.radical) ≤ finrank R O :=
+    Submodule.finrank_le (Submodule.restrictScalars R I.radical)
+  haveI aux1 : (Submodule.restrictScalars R I) ≤ (Submodule.restrictScalars R I.radical) := by
     intro x hx
     simp only [Submodule.restrictScalars_mem] at hx ⊢
     exact Ideal.le_radical hx
-  have aux2 := Submodule.finrank_mono aux1
+  haveI aux2 : finrank R (Submodule.restrictScalars R I) ≤
+      finrank R (Submodule.restrictScalars R I.radical) :=
+    Submodule.finrank_mono aux1
   erw [Module.finrank_eq_card_basis b'] at aux2
   rw [Module.finrank_eq_card_basis b] at aux0
-  have aux3 := LE.le.antisymm aux0 aux2
+  haveI aux3 : finrank R (Submodule.restrictScalars R I.radical) = Fintype.card τ :=
+    LE.le.antisymm aux0 aux2
   rw [Module.finrank_eq_card_basis B] at aux3
   exact Basis.reindex B (Fintype.equivOfCardEq aux3)
 
 /-- A basis for the radical of `p • O`· -/
-noncomputable def radicalSmulFullRank {O τ R: Type*} [CommRing R] [IsDomain R][IsPrincipalIdealRing R]
-    (p : R) (hp : p ≠ 0) [Fintype τ] [CommRing O] [Algebra R O] [IsTorsionFree R O]
-    (b : Basis τ R O ) : Basis τ R ((algebraMap R O p) • ⊤ : Ideal O ).radical :=
+noncomputable def radicalSmulFullRank {O τ R: Type*} [CommRing R] [IsDomain R]
+    [IsPrincipalIdealRing R] (p : R) (hp : p ≠ 0) [Fintype τ] [CommRing O] [Algebra R O]
+    [IsTorsionFree R O] (b : Basis τ R O ) :
+    Basis τ R ((algebraMap R O p) • ⊤ : Ideal O ).radical :=
   radicalFullRank ((algebraMap R O p) • ⊤ : Ideal O ) b (idealSmulNatBasis p hp b)
 
 lemma smul_top_eq_span_singleton {R : Type*} [CommRing R] (y : R) :
@@ -211,8 +220,9 @@ def quotientMkToSemilinear [NeZero n] : M →ₛₗ[Int.castRingHom (ZMod n)] (M
     map_add' := by simp only [Submodule.Quotient.mk_add, forall_const]
     map_smul' := by simp only [zsmul_eq_zmod_smul, eq_intCast, forall_const]  }
 
-lemma quotientMkToSemilinear_apply [NeZero n] (x : M) :
-  quotientMkToSemilinear R M n x = (@Submodule.Quotient.mk R M _ _ _ ((n : R) • (⊤ : Submodule R M ) )) x := rfl
+lemma quotientMkToSemilinear_apply [NeZero n] (x : M) : quotientMkToSemilinear R M n x =
+    (@Submodule.Quotient.mk R M _ _ _ ((n : R) • (⊤ : Submodule R M ) )) x :=
+  rfl
 
 instance : RingHomSurjective (Int.castRingHom (ZMod n)) :=
   ⟨ZMod.ringHom_surjective (Int.castRingHom (ZMod n))⟩
@@ -235,8 +245,8 @@ lemma quotientMkToSemilinear_g_rightInverse [NeZero n] :
   unfold quotientMkToSemilinear_g'
   simp only [ZeroHom.coe_mk, eq_intCast, ZMod.coe_valMinAbs]
 
-lemma semilinear_ker_le_ker [NeZero n] :
-    LinearMap.ker (quotientMkToSemilinear R M n) ≤ RingHom.ker (Int.castRingHom (ZMod n)) • (⊤ : Submodule ℤ M) := by
+lemma semilinear_ker_le_ker [NeZero n] : LinearMap.ker (quotientMkToSemilinear R M n) ≤
+    RingHom.ker (Int.castRingHom (ZMod n)) • (⊤ : Submodule ℤ M) := by
   intros x hx
   erw [LinearMap.mem_ker, Submodule.Quotient.mk_eq_zero, smul_top_mem_iff_eq_smul ]  at hx
   obtain ⟨a, ha⟩ := hx
@@ -253,7 +263,8 @@ noncomputable def zmodpBasisOfIntBasis [NeZero n] {τ : Type*} (b : Basis τ ℤ
     Basis τ (ZMod n) (M mod' n) :=
   Basis.comp_semilinear _ (quotientMkToSemilinear_g' n)
   (quotientMkToSemilinear_g_rightInverse n) (quotientMkToSemilinear R M n)
-  (quotientMkToSemilinear_f' R M n) (quotientMkToSemilinear_f_rightInverse R M n) b (semilinear_ker_le_ker R M n)
+  (quotientMkToSemilinear_f' R M n) (quotientMkToSemilinear_f_rightInverse R M n) b
+  (semilinear_ker_le_ker R M n)
 
 end Part0
 
@@ -304,10 +315,10 @@ lemma nontrivial_R [NeZero p] (hpo : p ≠ 1)
     [Nontrivial O] [Module.Free ℤ O]  : Nontrivial R  := by
   by_contra h
   erw [not_nontrivial_iff_subsingleton, Submodule.Quotient.subsingleton_iff] at h
-  let b := Module.Free.chooseBasis ℤ O
-  let τ := Module.Free.ChooseBasisIndex ℤ O
+  let b : Basis (Module.Free.ChooseBasisIndex ℤ O) ℤ O := Module.Free.chooseBasis ℤ O
+  let τ : Type _ := Module.Free.ChooseBasisIndex ℤ O
   let : Inhabited τ := Classical.inhabited_of_nonempty (Basis.index_nonempty b)
-  let i := Classical.arbitrary τ
+  let i : τ := Classical.arbitrary τ
   have : b i ∈ (⊤ : Ideal O) := Submodule.mem_top
   rw [← h] at this
   cases this
@@ -318,7 +329,7 @@ lemma nontrivial_R [NeZero p] (hpo : p ≠ 1)
     simp only [Basis.coord_apply, Basis.repr_self,
     Finsupp.single_eq_same, ← nsmul_eq_mul, map_nsmul] at ha
     rw [nsmul_eq_mul] at ha
-    have := IsUnit.of_mul_eq_one _ ha
+    have : IsUnit (p : ℤ) := IsUnit.of_mul_eq_one _ ha
     rw [Int.ofNat_isUnit, Nat.isUnit_iff ] at this
     exact hpo this
 
@@ -350,11 +361,12 @@ lemma basis_zmodp_repr_eq_zmodp_basis_repr {τ : Type* } [NeZero p] (b : Basis �
   erw [← Basis.comp_semilinear_repr]
   rfl
 
-lemma basis_zmodp_repr_mul_eq_zmodp_basis_repr_mul {τ : Type* } [NeZero p]
-    (b : Basis τ ℤ O ) (i j k : τ) :
-    (basis_zmodp_algebra O p b).repr (((basis_zmodp_algebra O p b) i) * ((basis_zmodp_algebra O p b) j)) k
-    =  ((algebraMap ℤ (ZMod p)) ∘ (b.repr ((b i) * (b j)))) k := by
-  rw [basis_is_modp O p b i, basis_is_modp O p b j, ← map_mul, ← basis_zmodp_repr_eq_zmodp_basis_repr ]
+lemma basis_zmodp_repr_mul_eq_zmodp_basis_repr_mul {τ : Type* } [NeZero p] (b : Basis τ ℤ O )
+    (i j k : τ) : (basis_zmodp_algebra O p b).repr
+    (((basis_zmodp_algebra O p b) i) * ((basis_zmodp_algebra O p b) j)) k =
+    ((algebraMap ℤ (ZMod p)) ∘ (b.repr ((b i) * (b j)))) k := by
+  rw [basis_is_modp O p b i, basis_is_modp O p b j, ← map_mul,
+    ← basis_zmodp_repr_eq_zmodp_basis_repr ]
 
 end Part1
 
@@ -363,7 +375,8 @@ section PartIII
 variable (O : Type*) [CommRing O] (p : ℕ)
 
 -- This is `I / pO` as a submodule of `O / pO`
-local notation I "mod'" p => Submodule.map (quotientMkToSemilinear O O p) (Submodule.restrictScalars ℤ I)
+local notation I "mod'" p => Submodule.map (quotientMkToSemilinear O O p)
+  (Submodule.restrictScalars ℤ I)
 
 local notation "R" =>  O ⧸ (p : O) • (⊤ : Submodule O O)
 local notation x "mod" p  => (Ideal.Quotient.mk ((p : O) • (⊤ : Submodule O O))) x
@@ -382,11 +395,12 @@ lemma radical_eq_kernel_iter_frob_aux (n j: ℕ) [Fact $ Nat.Prime p]
     have hymem : y ∈ Ideal.radical ((p : O) • (⊤ : Submodule O O) : Ideal O) := ⟨p^j, hx⟩
     exact ⟨y, hymem, hy⟩
   · rintro ⟨y, ⟨m, hyn ⟩ , hy⟩
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_pow, ← Ideal.Quotient.mk_eq_mk , ←quotientMkToSemilinear_apply,  hy] at hyn
+    rw [← Ideal.Quotient.eq_zero_iff_mem, map_pow, ← Ideal.Quotient.mk_eq_mk ,
+      ←quotientMkToSemilinear_apply,  hy] at hyn
     have hmin : minpoly (ZMod p) x ∣ X ^ m := by
       apply minpoly.dvd
       rw [aeval_X_pow, hyn]
-    let f := LinearMap.mulLeft (ZMod p) x
+    let f : R →ₗ[ZMod p] R := LinearMap.mulLeft (ZMod p) x
     have hmin2 : minpoly (ZMod p) x ∣ f.charpoly := by
       apply minpoly.dvd
       let M : Polynomial (ZMod p) → Prop := λ q => (aeval f q 1 = aeval (f 1) q)
@@ -400,10 +414,13 @@ lemma radical_eq_kernel_iter_frob_aux (n j: ℕ) [Fact $ Nat.Prime p]
       simp only [M, f, LinearMap.mulLeft_apply, mul_one] at this
       rw [← this, LinearMap.aeval_self_charpoly f, LinearMap.zero_apply]
     rw [← LinearMap.charpoly_toMatrix f (basis_zmodp_algebra O p b)] at hmin2
-    have hle2 := Polynomial.natDegree_le_of_dvd hmin2 ?_
+    have hle2 : (minpoly (ZMod p) x).natDegree ≤ (LinearMap.toMatrix (basis_zmodp_algebra O p b)
+        (basis_zmodp_algebra O p b) f).charpoly.natDegree :=
+      Polynomial.natDegree_le_of_dvd hmin2 ?_
     · rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin n] at hle2
       obtain ⟨r, hrm, hr⟩ := ( dvd_prime_pow Polynomial.prime_X m ).1 hmin
-      replace hr := Polynomial.eq_of_monic_of_associated (minpoly.monic ?_) (Polynomial.monic_X_pow r) hr
+      replace hr := Polynomial.eq_of_monic_of_associated (minpoly.monic ?_)
+        (Polynomial.monic_X_pow r) hr
       swap
       · use (X ^ m : Polynomial $ ZMod p)
         refine ⟨Polynomial.monic_X_pow m, ?_⟩
@@ -419,7 +436,8 @@ lemma radical_eq_kernel_iter_frob_aux (n j: ℕ) [Fact $ Nat.Prime p]
 /- The kernel of the iterated Frobenius map is equal to `Ip / pO`· -/
 lemma radical_eq_kernel_iter_frob (n j : ℕ) [Fact $ Nat.Prime p] [Nontrivial O] [Module.Free ℤ O]
     (b : Basis (Fin n) ℤ O ) (hle : n ≤ p ^ j) : (Ip mod' p) = LinearMap.ker ((Frob R p) ^ j) := by
-  { ext x ; erw [LinearMap.mem_ker ,  iter_Frob]; exact radical_eq_kernel_iter_frob_aux O p n j b hle x }
+  { ext x ; erw [LinearMap.mem_ker ,  iter_Frob]; exact radical_eq_kernel_iter_frob_aux O p n j b
+      hle x }
 
 end PartIII
 
@@ -436,7 +454,8 @@ local notation "R" =>   O ⧸ (p : O) • (⊤ : Submodule O O)
 local notation x "mod''" p  => (Ideal.Quotient.mk ((p : O) • (⊤ : Submodule O O))) x
 
 -- This is I / pO as a submodule of O/pO
-local notation I "mod'''" p => Submodule.map (quotientMkToSemilinear O O p) (Submodule.restrictScalars ℤ I)
+local notation I "mod'''" p => Submodule.map (quotientMkToSemilinear O O p)
+  (Submodule.restrictScalars ℤ I)
 
 lemma p_smul_top' (y : O) (x : O) :
     x ∈  (y : O) • (⊤ : Submodule O O) ↔ ∃ (a : O), y * a = x := by
@@ -495,7 +514,7 @@ noncomputable def basis_radical_of_basis_radical_mod [IsTorsionFree ℤ O]{n m :
     simp only [smul_top_mem_iff_eq_smul, zsmul_eq_mul, Int.cast_natCast, smul_eq_mul] at hx ⊢
     exact_mod_cast hx
   · rfl
-  · have aux : (p : O) = algebraMap ℤ O (p : ℤ) := by simp only [algebraMap_int_eq, map_natCast]
+  · haveI aux : (p : O) = algebraMap ℤ O (p : ℤ) := by simp only [algebraMap_int_eq, map_natCast]
     rw [aux]
     exact radicalSmulFullRank (p : ℤ) (NeZero.natCast_ne p ℤ) b3
   · exact heq1'
@@ -510,7 +529,8 @@ lemma basis_radical_def_left {n m : ℕ}[Nonempty (Fin m ⊕ Fin n)]
     (heq2 : ∀ (i : Fin m), b2 (Sum.inl i) = (b i mod'' p))
     (heq3 : ∀ (i : Fin n), b2 (Sum.inr i) = (b' i mod'' p)) (i : Fin m) :
     (basis_radical_of_basis_radical_mod O p b b' b1 b2 b3 heq1' heq2 heq3) (Sum.inl i)
-    = (⟨b i, in_radical_of_in_radical_mod O p (in_radical_mod_of_mod_eq O p _ _ (heq1' i))⟩ mod p) := by
+    = (⟨b i, in_radical_of_in_radical_mod O p
+      (in_radical_mod_of_mod_eq O p _ _ (heq1' i))⟩ mod p) := by
   unfold basis_radical_of_basis_radical_mod
   unfold basisSubmoduleModOfBasisMod
   erw [Basis.mk_apply]
@@ -541,19 +561,21 @@ noncomputable def basis_radical_of_linear_independent_ker_im [IsTorsionFree ℤ 
     (hker : ∀ i, ((Frob R p) ^ j) (v i) = 0) (hle : m + n ≤ p ^ j)
     (b3 : Basis (Fin (m + n)) ℤ O):
     Basis (Fin m ⊕ Fin n) (ZMod p) (Ip mod' p) := by
-  have hfin_card : Fintype.card (Fin m) + Fintype.card (Fin n) = Fintype.card (Fin (m + n)) :=
+  haveI hfin_card : Fintype.card (Fin m) + Fintype.card (Fin n) = Fintype.card (Fin (m + n)) :=
   by simp only [Fintype.card_fin]
-  let b1 : Basis (Fin m) (ZMod p) (Ip mod''' p) := by
-    let e := LinearEquiv.ofEq _ _ (radical_eq_kernel_iter_frob O p (m + n) j b3 hle).symm
-    have := (@basisKernelOfLinearIndependentKerIm R (ZMod p) _ R _ _ _ _ (Fin m) (Fin n) (Fin (m + n))
-    _ _ _ hfin_card (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker).map e
+  letI b1 : Basis (Fin m) (ZMod p) (Ip mod''' p) := by
+    letI e : LinearMap.ker ((Frob R p) ^ j) ≃ₗ[ZMod p] (Ip mod''' p) :=
+      LinearEquiv.ofEq _ _ (radical_eq_kernel_iter_frob O p (m + n) j b3 hle).symm
+    letI : Basis (Fin m) (ZMod p) (Ip mod''' p) :=
+      (@basisKernelOfLinearIndependentKerIm R (ZMod p) _ R _ _ _ _ (Fin m) (Fin n) (Fin (m + n))
+        _ _ _ hfin_card (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker).map e
     convert this
-  have aux : ∀ i, (b1 i).1  = v i := by
+  haveI aux : ∀ i, (b1 i).1  = v i := by
     intro i
     simp only [b1]
     exact basisKernelOfLinearIndependentKerImEq_apply hfin_card (basis_zmodp_algebra O p b3)
       ((Frob R p) ^ j) v v' hlin1 hlin2 hker i
-  let b2 : Basis (Fin m ⊕ Fin n) (ZMod p) R :=
+  letI b2 : Basis (Fin m ⊕ Fin n) (ZMod p) R :=
   basisExtensionKernelOfLinearIndependentKerIm hfin_card
     (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker
   refine basis_radical_of_basis_radical_mod O p b b' b1 b2 b3 ?_ ?_ ?_
@@ -577,9 +599,11 @@ lemma basis_radical_of_linear_independent_ker_im_in_b_Ip [IsTorsionFree ℤ O]
   have hfin_card : Fintype.card (Fin m) + Fintype.card (Fin n) = Fintype.card (Fin (m + n)) :=  by
     simp only [Fintype.card_fin]
   let b1 : Basis (Fin m) (ZMod p) (Ip mod''' p) := by
-    let e := LinearEquiv.ofEq _ _ (radical_eq_kernel_iter_frob O p (m + n) j b3 hle).symm
-    have := (@basisKernelOfLinearIndependentKerIm R (ZMod p) _ R _ _ _ _ (Fin m) (Fin n) (Fin (m + n))
-    _ _ _ hfin_card (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker).map e
+    let e : LinearMap.ker ((Frob R p) ^ j) ≃ₗ[ZMod p] (Ip mod''' p) :=
+      LinearEquiv.ofEq _ _ (radical_eq_kernel_iter_frob O p (m + n) j b3 hle).symm
+    have : Basis (Fin m) (ZMod p) (Ip mod''' p) :=
+      (@basisKernelOfLinearIndependentKerIm R (ZMod p) _ R _ _ _ _ (Fin m) (Fin n) (Fin (m + n))
+        _ _ _ hfin_card (basis_zmodp_algebra O p b3) ((Frob R p) ^ j) v v' hlin1 hlin2 hker).map e
     convert this
   have heq' : ∀ i, (b1 i).1  = v i := by
     intro i
@@ -599,7 +623,8 @@ lemma basis_radical_of_linear_independent_ker_im_def_in_Ip [IsTorsionFree ℤ O]
     Sum.elim b (↑(p : Fin n → O) * b') k ∈ Ip := by
   cases k with
   | inl k =>
-  · exact basis_radical_of_linear_independent_ker_im_in_b_Ip O p b b' v v' hmod1 hlin1 hlin2 hker hle b3 k
+  · exact basis_radical_of_linear_independent_ker_im_in_b_Ip O p b b' v v' hmod1 hlin1 hlin2 hker
+      hle b3 k
   | inr k =>
   · exact Ideal.le_radical ((p_smul_top' O ↑p _ ).2 ⟨b' k, rfl⟩)
 
@@ -641,7 +666,7 @@ lemma basis_radical_of_linear_independent_ker_im_in_Ip [IsTorsionFree ℤ O]
     (((Frob R p) ^ j : R →ₗ[ZMod p] R ) ∘ v'))
     (hker : ∀ i, ((Frob R p) ^ j) (v i) = 0) (hle : m + n ≤ p ^ j)
     (b3 : Basis (Fin (m + n)) ℤ O)  (s : Fin m → ℤ ) (t : Fin n → ℤ ) :
-     Finset.univ.sum (λ i => (s i ) • b i) + Finset.univ.sum (λ j => (t j ) • (p * b' j)) ∈ Ip  := by
+    Finset.univ.sum (λ i => (s i ) • b i) + Finset.univ.sum (λ j => (t j ) • (p * b' j)) ∈ Ip  := by
   refine Ideal.add_mem _ (Ideal.sum_mem _ ?_) (Ideal.sum_mem _ ?_)
   · intros c _
     rw [zsmul_eq_mul]
@@ -666,7 +691,8 @@ lemma basis_radical_of_linear_independent_ker_im_in_repr [IsTorsionFree ℤ O]
     (algebraMap ℤ (ZMod p)) ∘ Sum.elim s t =
     ((ba b b' v v' hmod1 hmod2 hlin1 hlin2 hker hle b3).repr
     (( ⟨ Finset.univ.sum (λ i => (s i ) • b i) + Finset.univ.sum (λ j => (t j ) • (p * b' j)) ,
-      basis_radical_of_linear_independent_ker_im_in_Ip O p b b' v v' hmod1 hlin1 hlin2 hker hle b3 s t ⟩ : Ip) mod p) )  := by
+      basis_radical_of_linear_independent_ker_im_in_Ip O p b b' v v' hmod1 hlin1 hlin2 hker hle
+        b3 s t ⟩ : Ip) mod p) )  := by
   have aux1: ∀ i, b i ∈ Ip :=
     basis_radical_of_linear_independent_ker_im_in_b_Ip O p b b' v v' hmod1 hlin1 hlin2 hker hle b3
   have aux2 : ∀ j, ↑p * (b' j) ∈ Ip := by
@@ -685,7 +711,8 @@ lemma basis_radical_of_linear_independent_ker_im_in_repr [IsTorsionFree ℤ O]
     simp
   have aux4 : Finset.univ.sum (λ i => (↑(s i  : ZMod p) • (⟨b i, aux1 i ⟩ mod p ))) +
     Finset.univ.sum (λ j => (↑(t j  : ZMod p) • (⟨ p * b' j, aux2 j ⟩ mod p) ) ) =
-      Finset.univ.sum (λ (k : (Fin m) ⊕ (Fin n)) => ( ↑(((algebraMap ℤ (ZMod p)) ∘ Sum.elim s t) k) •
+      Finset.univ.sum (λ (k : (Fin m) ⊕ (Fin n)) =>
+        ( ↑(((algebraMap ℤ (ZMod p)) ∘ Sum.elim s t) k) •
         ((ba b b' v v' hmod1 hmod2 hlin1 hlin2 hker hle b3) k)) ) := by
     simp only [algebraMap_int_eq, Int.coe_castRingHom, Function.comp_apply,
       Fintype.sum_sum_type, Sum.elim_inl,
@@ -721,9 +748,11 @@ lemma mul_α_aux_map_add {α : O} {β γ : Ip} :
 
 /-- The lift of `mul_α_aux` to a map  `Iₚ / pIₚ → Iₚ / pIₚ `· -/
 def map_mul_α (α : O) : (Ip mod' p) → (Ip mod' p) := by
-  refine @Quotient.lift _ _ (Submodule.quotientRel ((p : ℤ ) • (⊤ : Submodule ℤ Ip ))) (mul_α_aux O p α) ?_
+  refine @Quotient.lift _ _ (Submodule.quotientRel ((p : ℤ ) • (⊤ : Submodule ℤ Ip )))
+    (mul_α_aux O p α) ?_
   intros a b hab
-  have := (@Submodule.quotientRel_def _ _ _ _ _ ((p : ℤ ) • (⊤ : Submodule ℤ Ip )) a b).1 hab
+  have : a - b ∈ (p : ℤ) • (⊤ : Submodule ℤ Ip) :=
+    (@Submodule.quotientRel_def _ _ _ _ _ ((p : ℤ ) • (⊤ : Submodule ℤ Ip )) a b).1 hab
   erw [Submodule.Quotient.eq ((p : ℤ )  • (⊤ : Submodule ℤ Ip ))]
   have aux1 : α * a - α * b  ∈ Ip := by
     exact Ideal.sub_mem _  (Ideal.mul_mem_left _ _ a.2) (Ideal.mul_mem_left _ _ b.2)
@@ -817,7 +846,8 @@ omit [Nontrivial O] [Module.Free ℤ O] in
 def map_to_end_mod : R → (((Ip mod' p)  →ₗ[(ZMod p)] (Ip mod' p))) := by
   apply @Quotient.lift _ _ (Submodule.quotientRel ((p : O) • (⊤ : Submodule O O)) ) (map_to_end O p)
   intros a b hab
-  have := (@Submodule.quotientRel_def _ _ _ _ _ ((p : O) • (⊤ : Submodule O O)) a b).1 hab
+  have : a - b ∈ (p : O) • (⊤ : Submodule O O) :=
+    (@Submodule.quotientRel_def _ _ _ _ _ ((p : O) • (⊤ : Submodule O O)) a b).1 hab
   obtain ⟨t, ht⟩ := (p_smul_top' O _ _).1
     ((Submodule.quotientRel_def ((p : O) • (⊤ : Submodule O O))).1 hab)
   replace ht := eq_add_of_sub_eq  ht.symm
@@ -910,7 +940,8 @@ lemma ker_map_to_end_lin_eq_bot_of_rad_eq_smul
   rw [← ha, mul_ideal_in_p_mul_of_kernel, hradeq] at hx
   obtain ⟨j ,hj1, hj2⟩ := hx (p : O) (by use 1 ; simp only [Submodule.top_coe, Set.mem_univ,
     DistribSMul.toLinearMap_apply, smul_eq_mul, mul_one, and_self])
-  rw [mul_comm, ← nsmul_eq_mul, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℤ, ← Nat.cast_smul_eq_nsmul ℤ, smul_right_inj] at hj2
+  rw [mul_comm, ← nsmul_eq_mul, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℤ,
+    ← Nat.cast_smul_eq_nsmul ℤ, smul_right_inj] at hj2
   rw [← ha]
   simp only [Submodule.mem_bot, Ideal.Quotient.eq_zero_iff_mem, hj2, hj1]
   exact NeZero.natCast_ne p ℤ
@@ -970,7 +1001,8 @@ theorem mult_ring_eq_ring_of_trivial_ker_map_to_end_lin
   · intros α ha
     rw [multiplierRing_mem] at ha
     have hpsmul : p • α ∈ O := by
-      obtain ⟨j, _, hj2⟩ := ha (p : O) (by {use 1 ; rw [pow_one] ;  exact Ideal.mem_span_singleton_self (p : O) })
+      obtain ⟨j, _, hj2⟩ := ha (p : O)
+        (by {use 1 ; rw [pow_one] ;  exact Ideal.mem_span_singleton_self (p : O) })
       rw [nsmul_eq_mul]
       erw [hj2]
       simp only [SetLike.coe_mem]
@@ -983,7 +1015,9 @@ theorem mult_ring_eq_ring_of_trivial_ker_map_to_end_lin
       rw [← hj2]
       ring
     rw [ideal_span_eq_smul_top] at hmem
-    have := ( mul_ideal_in_p_mul_of_kernel O p ⟨(p • α), hpsmul⟩ ).2 hmem
+    have : Ideal.Quotient.mk ((p : O) • (⊤ : Submodule O O)) ⟨p • α, hpsmul⟩ ∈
+        LinearMap.ker (map_to_end_lin O p) :=
+      ( mul_ideal_in_p_mul_of_kernel O p ⟨(p • α), hpsmul⟩ ).2 hmem
     simp only [nsmul_eq_mul, hk, Submodule.mem_bot] at this
     erw [Submodule.Quotient.mk_eq_zero, ← ideal_span_eq_smul_top, Ideal.mem_span_singleton] at this
     choose k hk using this

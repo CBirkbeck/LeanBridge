@@ -169,9 +169,12 @@ private lemma trace_sum_smul_traceDual_mul (k : BasisIndex 𝔟 → ℚ) (i : Ba
 open scoped Classical in
 private lemma sum_smul_traceDual_mem (k : BasisIndex 𝔟 → ℤ) :
     ∑ j, (k j : ℚ) • (basisOfFractionalIdeal F 𝔟⁻¹).traceDual j ∈ fourierDual 𝔟 := by
-  have h := Submodule.traceDual_span_of_basis ℤ
-    ((↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F) (basisOfFractionalIdeal F 𝔟⁻¹)
-    (Submodule.ext fun _ ↦ (mem_span_basisOfFractionalIdeal F).symm)
+  have h : (Submodule.traceDual ℤ ℚ
+      ((↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F)).restrictScalars ℤ =
+      Submodule.span ℤ (Set.range (basisOfFractionalIdeal F 𝔟⁻¹).traceDual) :=
+    Submodule.traceDual_span_of_basis ℤ
+      ((↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F) (basisOfFractionalIdeal F 𝔟⁻¹)
+      (Submodule.ext fun _ ↦ (mem_span_basisOfFractionalIdeal F).symm)
   rw [← FractionalIdeal.mem_coeToSubmodule, fourierDual, FractionalIdeal.coeToSubmodule_dual
     (A := ℤ) (K := ℚ) (Units.ne_zero _), ← Submodule.restrictScalars_mem ℤ, h]
   refine Submodule.sum_mem _ fun j _ ↦ ?_

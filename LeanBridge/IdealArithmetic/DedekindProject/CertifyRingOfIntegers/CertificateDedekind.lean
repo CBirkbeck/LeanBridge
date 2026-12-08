@@ -86,11 +86,13 @@ structure CertificateDedekindCriterionLists (T : List ℤ)(p : ℕ) where
   a : List (ZMod p)
   b : List (ZMod p)
   c : List (ZMod p)
-  hdvdpow : ((List.map (algebraMap ℤ (ZMod p)) T) * k).dropTrailingZeros' = ((List.map (algebraMap ℤ (ZMod p)) g) ^ n).dropTrailingZeros'
-  hcop : (a' * (List.map (algebraMap ℤ (ZMod p)) g) + b' * List.derivative (List.map (algebraMap ℤ (ZMod p)) g)).dropTrailingZeros' = 1
+  hdvdpow : ((List.map (algebraMap ℤ (ZMod p)) T) * k).dropTrailingZeros' =
+    ((List.map (algebraMap ℤ (ZMod p)) g) ^ n).dropTrailingZeros'
+  hcop : (a' * (List.map (algebraMap ℤ (ZMod p)) g) +
+    b' * List.derivative (List.map (algebraMap ℤ (ZMod p)) g)).dropTrailingZeros' = 1
   hf : (f * p + T).dropTrailingZeros' = (g * h).dropTrailingZeros'
-  habc : (a * (List.map (algebraMap ℤ (ZMod p)) f)+
-    b * (List.map (algebraMap ℤ (ZMod p)) g) + c * (List.map (algebraMap ℤ (ZMod p)) h)).dropTrailingZeros' = 1
+  habc : (a * (List.map (algebraMap ℤ (ZMod p)) f) + b * (List.map (algebraMap ℤ (ZMod p)) g) +
+    c * (List.map (algebraMap ℤ (ZMod p)) h)).dropTrailingZeros' = 1
 
 theorem satisfiesDedekindCriterion_of_certificate_lists (T : ℤ[X])(l : List ℤ) (p : ℕ)
     [hp : Fact $ Nat.Prime p] (heq : ofList l = T)
@@ -114,8 +116,9 @@ theorem satisfiesDedekindCriterion_of_certificate_lists (T : ℤ[X])(l : List �
       hf := by
         rw [← ofList_convolve_eq_mul]
         nth_rw 3 [← ofList_dropTrailingZeros_eq_ofList]
-        rw [dropTrailingZeros_eq_dropTrailingZeros', ← C.hf, ← dropTrailingZeros_eq_dropTrailingZeros',
-          ofList_dropTrailingZeros_eq_ofList, ofList_addPointwise_eq_add, ofList_convolve_eq_mul]
+        rw [dropTrailingZeros_eq_dropTrailingZeros', ← C.hf,
+          ← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
+          ofList_addPointwise_eq_add, ofList_convolve_eq_mul]
         simp only [ofList_natCast]
       habc := by
        simp [ofList_map, ← ofList_convolve_eq_mul, ← ofList_addPointwise_eq_add]
@@ -158,7 +161,7 @@ theorem satisfiesDedekindAlmostAll_of_certificate (T : ℤ[X])(pdbad : List ℕ)
      List.mem_ofFn, ] at hin
     simp only [ exists_apply_eq_apply, not_true_eq_false] at hin
   · push Not at hin
-    have aux := (List.mem_append.1 (C.hsub hin))
+    have aux : p ∈ C.pdgood ∨ p ∈ pdbad := (List.mem_append.1 (C.hsub hin))
     rcases aux with h1 | h2
     · exact C.hd _ h1
     · exfalso

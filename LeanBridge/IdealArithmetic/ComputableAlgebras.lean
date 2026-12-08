@@ -44,9 +44,11 @@ lemma table_mulPointwise_eq_smul_iff {S : Type*} [AddCommMonoid S] [Module R S] 
     exact table_mulPointwise_eq_smul TT.basis a c d h
   · intro h
     by_contra! hcc
-    let e := FnOfList n (List.mulPointwise d (List.ofFn a)) (by rw [List.mulPointwise_length, List.length_ofFn])
+    let e : Fin n → R := FnOfList n (List.mulPointwise d (List.ofFn a))
+      (by rw [List.mulPointwise_length, List.length_ofFn])
     have : List.ofFn e = (List.mulPointwise d (List.ofFn a)) := listOfFn_of_FnOfList _ _ _
-    have hc := table_mulPointwise_eq_smul TT.basis a e d this
+    have hc : d • TT.basis.equivFun.symm a = TT.basis.equivFun.symm e :=
+      table_mulPointwise_eq_smul TT.basis a e d this
     rw [hc] at h
     rw [LinearEquiv.injective TT.basis.equivFun.symm h] at this
     exact hcc this
@@ -60,9 +62,12 @@ lemma table_mul_list_eq_mul_iff {S : Type*} [NonUnitalNonAssocSemiring S] [Modul
     exact table_mul_list_eq_mul TT.table TT.basis a b c TT.basis_mul_basis h
   · intro h
     by_contra! hcc
-    let d := FnOfList n (table_mul_list' TT.table (List.ofFn a) (List.ofFn b)) (table_mul_list_length TT.table _ _ )
-    have : List.ofFn d = table_mul_list' TT.table (List.ofFn a) (List.ofFn b) := listOfFn_of_FnOfList _ _ _
-    have hc := table_mul_list_eq_mul TT.table TT.basis a b d TT.basis_mul_basis this
+    let d : Fin n → R := FnOfList n (table_mul_list' TT.table (List.ofFn a) (List.ofFn b))
+      (table_mul_list_length TT.table _ _ )
+    have : List.ofFn d = table_mul_list' TT.table (List.ofFn a) (List.ofFn b) :=
+      listOfFn_of_FnOfList _ _ _
+    have hc : TT.basis.equivFun.symm a * TT.basis.equivFun.symm b = TT.basis.equivFun.symm d :=
+      table_mul_list_eq_mul TT.table TT.basis a b d TT.basis_mul_basis this
     rw [hc] at h
     rw [LinearEquiv.injective TT.basis.equivFun.symm h] at this
     exact hcc this
@@ -110,4 +115,6 @@ example : T3.basis.equivFun.symm ![1,2,3] + T3.basis.equivFun.symm ![-1,3,4]  =
 
 -- This is slightly faster
 #count_heartbeats in
-example : List.ofFn ![101, -128, -89] = table_mul_list' T3.table (List.ofFn ![1,2,3]) (List.ofFn ![-1,3,4]) := by decide
+example : List.ofFn ![101, -128, -89] =
+    table_mul_list' T3.table (List.ofFn ![1,2,3]) (List.ofFn ![-1,3,4]) := by
+  decide

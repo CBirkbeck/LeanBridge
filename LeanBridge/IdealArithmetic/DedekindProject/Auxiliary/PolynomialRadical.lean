@@ -104,7 +104,8 @@ lemma dvd_pow_of_isRadicalPart {R : Type*} [Nontrivial R] [CommMonoidWithZero R]
   have hnez : Multiset.count p (UniqueFactorizationMonoid.normalizedFactors b) ≠ 0 := by
     by_contra h1
     rw [← hass] at h1
-    have :=
+    have : emultiplicity p b =
+        Multiset.count (normalize p) (UniqueFactorizationMonoid.normalizedFactors b) :=
       UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors
         (UniqueFactorizationMonoid.irreducible_iff_prime.2 haprime) this
     rw [h1] at this ; simp only [Nat.cast_zero] at this
@@ -141,13 +142,15 @@ lemma isRadicalPart_dvd_of_prime_dvd {R : Type*} [Nontrivial R] [CommMonoidWithZ
   have hnez : Multiset.count p (UniqueFactorizationMonoid.normalizedFactors c) ≠ 0 := by
     by_contra h1
     rw [← hass] at h1
-    have :=
+    have : emultiplicity p c =
+        Multiset.count (normalize p) (UniqueFactorizationMonoid.normalizedFactors c) :=
       UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors
         (UniqueFactorizationMonoid.irreducible_iff_prime.2 haprime) hc
     rw [h1] at this ; simp only [Nat.cast_zero] at this
     rw [emultiplicity_eq_zero] at this
     exact this (hpdvd p haprime ((((isRadicalPart_def b a).1 hr).1 p haprime).2 hadvdg))
-  have := (UniqueFactorizationMonoid.squarefree_iff_nodup_normalizedFactors hgz).1 hr.2
+  have : (UniqueFactorizationMonoid.normalizedFactors b).Nodup :=
+    (UniqueFactorizationMonoid.squarefree_iff_nodup_normalizedFactors hgz).1 hr.2
   simp only [*, Multiset.count_eq_one_of_mem]
   rw [← Nat.one_le_iff_ne_zero] at hnez
   linarith
@@ -194,7 +197,8 @@ lemma IsRadicalPart_dvd {M : Type*} [CommMonoidWithZero M] [NormalizationMonoid 
   · have hb : b ≠ 0 := Squarefree.ne_zero h1.2
     have hc : c ≠ 0 := Squarefree.ne_zero h2.2
     rw [UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors hc hb]
-    have := (UniqueFactorizationMonoid.squarefree_iff_nodup_normalizedFactors hc).1 h2.2
+    have : (normalizedFactors c).Nodup :=
+      (UniqueFactorizationMonoid.squarefree_iff_nodup_normalizedFactors hc).1 h2.2
     rw [Multiset.le_iff_subset this]
     rintro p hp
     rw [UniqueFactorizationMonoid.mem_normalizedFactors_iff'] at hp ⊢
@@ -223,7 +227,8 @@ lemma radical_isRadicalPart {M : Type*} [CommMonoidWithZero M]
     refine UniqueFactorizationMonoid.dvd_radical_iff (Prime.isRadical hp) ha
   · exact UniqueFactorizationMonoid.squarefree_radical
 
-/-- We prove that the radical is associated to an element satisfying the predicate `IsRadicalPart`. -/
+/-- We prove that the radical is associated to an element satisfying the predicate
+`IsRadicalPart`. -/
 lemma IsRadicalPart_associated_radical {M : Type*} [CommMonoidWithZero M]
   [NormalizationMonoid M] [UniqueFactorizationMonoid M] {a b : M} (ha : a ≠ 0)
     (h : IsRadicalPart b a) : Associated b (radical a) := by
@@ -260,7 +265,7 @@ lemma degree_ne_zero_of_isRadicalPart_of_degree_ne_zero {K : Type*} [CommRing K]
     by_contra hcc
     rw [hcc] at hrad
     exact hfz (eq_zero_of_zero_dvd (isRadicalPart_dvd hrad) )
-  have := Polynomial.natDegree_le_of_dvd hn (pow_ne_zero _ hgz )
+  have : f.natDegree ≤ (g ^ n).natDegree := Polynomial.natDegree_le_of_dvd hn (pow_ne_zero _ hgz )
   simp only [natDegree_pow] at this
   rw [hc, mul_zero] at this
   exact hdeg (Nat.eq_zero_of_le_zero this)
@@ -303,10 +308,10 @@ lemma self_isRadicalPart_of_coprime_ideal {K R : Type*} [CommRing R] [CommRing K
   rw [mul_assoc, mul_assoc, ← mul_add, hab', mul_comm, ← C_mul, ← hk, map_one]
 
 /-- A specialized version of `self_isRadicalPart_of_coprime_ideal` -/
-lemma self_isRadicalPart_of_coprime' {K R : Type*} [CommRing R] [CommRing K] [DecidableEq K] {π n : R }
-    (g : R →+* K ) (hgker : RingHom.ker g = Ideal.span {π} )
-    (f : Polynomial K) (hgcd : ∃ a b , a * f + b * (derivative f) = C (g n))
-    (hc : IsCoprime n π ) : IsRadicalPart f f := by
+lemma self_isRadicalPart_of_coprime' {K R : Type*} [CommRing R] [CommRing K] [DecidableEq K]
+    {π n : R } (g : R →+* K ) (hgker : RingHom.ker g = Ideal.span {π} ) (f : Polynomial K)
+    (hgcd : ∃ a b , a * f + b * (derivative f) = C (g n)) (hc : IsCoprime n π ) :
+    IsRadicalPart f f := by
   refine self_isRadicalPart_of_coprime_ideal g (Ideal.span {π}) hgker f hgcd ?_
   rw [Ideal.isCoprime_span_singleton_iff]
   exact hc

@@ -167,7 +167,7 @@ lemma exists_ne_zero_forall_apply_eq_smul [Nontrivial V] (hcomm : ∀ a b : H, �
       (Submodule.mem_inf.mpr ⟨w.2, End.mem_eigenspace_iff.mpr (congrArg Subtype.val hw)⟩)
   exact ⟨μ, End.mem_eigenspace_iff.mp (Submodule.mem_inf.mp (hE ▸ hvL : v ∈ E)).2⟩
 
-variable [Finite H] [NeZero (Nat.card H : ZMod p)]
+variable [NeZero (Nat.card H : ZMod p)]
 
 lemma card_eq_of_isAtom (hρ : ∀ σ : Subrepresentation ρ, IsCoatom σ → Nat.card V = p * Nat.card σ)
     {L : Subrepresentation ρ} (hL : IsAtom L) : Nat.card L = p := by

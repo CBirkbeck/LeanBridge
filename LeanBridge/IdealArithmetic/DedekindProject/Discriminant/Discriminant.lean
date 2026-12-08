@@ -15,8 +15,9 @@ We prove that the discriminant of the power basis `1, α, α^2, .., α^(n-1)` of
 `α` is a root of the monic polynomial `f`, is given by the discriminant polynomial of `f`.
 
 ## Main results.
-- `Algebra.discr_of_isAdjoinRootMonic` : the discriminant of a a power basis `1, α, α^2, .., α^(n-1)`,
-  of  `F[α]`, with `α` a a root of the monic polynomial `f`, is given by the discriminant of `f`.
+- `Algebra.discr_of_isAdjoinRootMonic` : the discriminant of a a power basis
+  `1, α, α^2, .., α^(n-1)`, of `F[α]`, with `α` a a root of the monic polynomial `f`, is given by
+  the discriminant of `f`.
 
 ## Note
 This file was originally written by Anne Baanen and included an implementation of
@@ -45,10 +46,11 @@ lemma resultant_prod_X_sub_C {K ι : Type*} [Field K] {m : ℕ} [DecidableEq ι]
   simp only [leadingCoeff_X_sub_C, Finset.prod_const_one, ne_eq, one_ne_zero, not_false_eq_true]
 
 lemma prod_X_sub_C_resultant {K ι : Type*} [Field K] {n : ℕ} [DecidableEq ι] (g : K[X])
-  (hn : g.natDegree ≤ n)  (s : Finset ι) (t : ι → K) :
-    resultant (∏ i ∈ s, (X - C (t i))) g ((∏ i ∈ s, (X - C (t i)))).natDegree n = ∏ i ∈ s, eval (t i) g := by
+    (hn : g.natDegree ≤ n) (s : Finset ι) (t : ι → K) : resultant (∏ i ∈ s, (X - C (t i))) g
+    ((∏ i ∈ s, (X - C (t i)))).natDegree n = ∏ i ∈ s, eval (t i) g := by
   rw [Polynomial.resultant_prod_left _ _ _ _ _ hn]
-  have : ∀ i, (X - C (t i)).resultant g (X - C (t i)).natDegree n = ((X - C (t i)) ^ 1).resultant g 1 n := by
+  have : ∀ i, (X - C (t i)).resultant g (X - C (t i)).natDegree n =
+      ((X - C (t i)) ^ 1).resultant g 1 n := by
     intro i
     rw [pow_one]
     simp only [natDegree_sub_C, natDegree_X]
@@ -124,10 +126,11 @@ theorem discriminant_map' {R : Type*} [CommRing R]
   · obtain ⟨r, hr⟩ := Polynomial.natDegree_eq_zero.1 hf0
     rw [← hr]
     simp only [map_C, discr_C, map_one]
-  have hf0' : f ≠ 0 := by contrapose! hf0; simp [hf0]
+  have hf0' : f ≠ 0 := by contrapose hf0; simp [hf0]
   apply mul_left_cancel₀ ((leadingCoeff_ne_zero.mpr ((Polynomial.map_ne_zero_iff hφ).mpr hf0')))
-  rw [Polynomial.discr_def, derivative_map, resultant_map_injective, Polynomial.leadingCoeff_map_of_injective hφ, ← map_mul,
-      Polynomial.discr_def, natDegree_map_eq_of_injective hφ, map_mul, map_pow, map_neg, map_one]
+  rw [Polynomial.discr_def, derivative_map, resultant_map_injective,
+    Polynomial.leadingCoeff_map_of_injective hφ, ← map_mul, Polynomial.discr_def,
+    natDegree_map_eq_of_injective hφ, map_mul, map_pow, map_neg, map_one]
   · assumption
   · assumption
   · rwa [natDegree_map_eq_of_injective hφ]
@@ -146,14 +149,15 @@ theorem discriminant_map'' {R : Type*} [CommRing R] {S : Type*} [CommRing S]
   · obtain ⟨r, hr⟩ := Polynomial.natDegree_eq_zero.1 hf0
     rw [← hr]
     simp only [map_C, discr_C, map_one]
-  have hf0' : f ≠ 0 := by contrapose! hf0; simp [hf0]
+  have hf0' : f ≠ 0 := by contrapose hf0; simp [hf0]
   have hf0'' : map φ f ≠ 0 := by
     rw [← Polynomial.leadingCoeff_ne_zero,
     Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ h1]
     exact h1
   apply mul_left_cancel₀ ((leadingCoeff_ne_zero.mpr (hf0'')))
-  rw [Polynomial.discr_def', derivative_map, Polynomial.resultant_map_map, Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ h1, ← map_mul,
-      Polynomial.discr_def', Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h1, map_mul, map_pow, map_neg, map_one]
+  rw [Polynomial.discr_def', derivative_map, Polynomial.resultant_map_map,
+    Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ h1, ← map_mul, Polynomial.discr_def',
+    Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h1, map_mul, map_pow, map_neg, map_one]
   simp only [mul_eq_mul_left_iff, pow_eq_zero_iff', neg_eq_zero, one_ne_zero, ne_eq,
     Nat.div_eq_zero_iff, OfNat.ofNat_ne_zero, Order.lt_two_iff, false_or, not_le, false_and,
     or_false]
@@ -176,7 +180,7 @@ theorem discriminant_map {K : Type*} [Field K] [CharZero K] {L : Type*}
   · obtain ⟨r, hr⟩ := Polynomial.natDegree_eq_zero.1 hf0
     rw [← hr]
     simp only [map_C, discr_C, map_one]
-  have hf0' : f ≠ 0 := by contrapose! hf0; simp [hf0]
+  have hf0' : f ≠ 0 := by contrapose hf0; simp [hf0]
   apply mul_left_cancel₀ ((leadingCoeff_ne_zero.mpr (map_ne_zero hf0')))
   rw [Polynomial.discr_def, derivative_map, resultant_map_injective,
     leadingCoeff_map, ← map_mul, Polynomial.discr_def,
@@ -194,10 +198,11 @@ lemma Monic.discr_def {R : Type*} [CommRing R]  [HasUniqueDiv R] (f : R[X]) (hf 
       natDegree_zero, resultant_zero_right_deg, coeff_zero, mul_one]
   · conv_lhs => rw [← one_mul f.discr, ← hf.leadingCoeff, Polynomial.discr_def _ hf0]
 
-lemma discriminant_prod_X_sub_C {K : Type*} [Field K] [CharZero K] {ι : Type*}
-    [DecidableEq ι] (s : Finset ι) (t : ι → K) :
-    discr (∏ i ∈ s, (X - C (t i))) = (-1) ^ (s.card * (s.card - 1) / 2) * ∏ i ∈ s, ∏ j ∈ s.erase i, (t i - t j) := by
-  rw [Monic.discr_def, derivative_prod_X_sub_C, prod_X_sub_C_resultant, natDegree_finsetProd_X_sub_C_eq_card s t]
+lemma discriminant_prod_X_sub_C {K : Type*} [Field K] [CharZero K] {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (t : ι → K) : discr (∏ i ∈ s, (X - C (t i))) =
+    (-1) ^ (s.card * (s.card - 1) / 2) * ∏ i ∈ s, ∏ j ∈ s.erase i, (t i - t j) := by
+  rw [Monic.discr_def, derivative_prod_X_sub_C, prod_X_sub_C_resultant,
+    natDegree_finsetProd_X_sub_C_eq_card s t]
   congr 1
   refine Finset.prod_congr rfl (fun i hi => ?_)
   simp [eval_finsetSum, eval_prod]
@@ -225,7 +230,8 @@ lemma Finset.Iio_union_Ioi {α : Type*} [Fintype α] [LinearOrder α]
     (Finset.Iio a) ∪ (Finset.Ioi a) = Finset.univ.erase a :=
   Finset.ext (fun _ =>
     ⟨fun h => Finset.mem_erase.mpr ⟨(Finset.mem_union.mp h).casesOn
-        (fun h => (Finset.mem_Iio.mp h).ne) (fun h => (Finset.mem_Ioi.mp h).ne'), Finset.mem_univ _⟩,
+        (fun h => (Finset.mem_Iio.mp h).ne) (fun h => (Finset.mem_Ioi.mp h).ne'),
+        Finset.mem_univ _⟩,
       fun h => Finset.mem_union.mpr ((lt_or_gt_of_ne (Finset.mem_erase.mp h).1).imp
         Finset.mem_Iio.mpr Finset.mem_Ioi.mpr)⟩)
 
@@ -275,7 +281,8 @@ theorem Algebra.discr_of_isAdjoinRootMonic {K F : Type*} [Field K] [Field F] [Ch
     (nodup_aroots_iff_of_splits (minpoly.ne_zero f.isIntegral_root)
       (IsAlgClosed.splits (k := AlgebraicClosure F) _)).mpr
     (minpoly.irreducible f.isIntegral_root).separable
-  have card_roots : Multiset.card (map (algebraMap F (AlgebraicClosure F)) T).roots = T.natDegree := by
+  have card_roots :
+      Multiset.card (map (algebraMap F (AlgebraicClosure F)) T).roots = T.natDegree := by
     rw [← natDegree_eq_of_degree_eq_some (Polynomial.Splits.degree_eq_card_roots
       (IsAlgClosed.splits (k := AlgebraicClosure F) _ ) ?_ )]
     simp only [natDegree_map]
@@ -284,7 +291,8 @@ theorem Algebra.discr_of_isAdjoinRootMonic {K F : Type*} [Field K] [Field F] [Ch
     rw [aroots, card_roots]
   have aux_card : f.powerBasis.dim = ((minpoly F f.root).aroots (AlgebraicClosure F)).card := by
     rw [f.minpoly_eq hT, card_aroots, f.powerBasis_dim]
-  have aux_card' := aux_card
+  have aux_card' : f.powerBasis.dim = ((minpoly F f.root).aroots (AlgebraicClosure F)).card :=
+    aux_card
   rw [f.minpoly_eq hT, card_aroots, hdeg] at aux_card'
   let e : Fin f.powerBasis.dim ≃ (K →ₐ[F] AlgebraicClosure F) := by
     refine (finCongr ?_).trans ((Multiset.equivFin nd_aroots').symm.trans
@@ -298,22 +306,23 @@ theorem Algebra.discr_of_isAdjoinRootMonic {K F : Type*} [Field K] [Field F] [Ch
         ((Multiset.equivFin nd_aroots').symm (Fin.cast aux_card i)))) ?_
     simp only [Multiset.equivFin_symm_apply_coe, Fin.val_cast, List.get_eq_getElem, f.minpoly_eq hT]
   rw [Algebra.discr_powerBasis_eq_prod _ _ _ e]
-  let aux := (finCongr (natDegree_eq_of_degree_eq_some  (Polynomial.Splits.degree_eq_card_roots
-    (IsAlgClosed.splits (k := AlgebraicClosure F) _ )
-    (show map (algebraMap F (AlgebraicClosure F)) T ≠ 0 by simp [hT0]) )))
+  let aux : Fin (map (algebraMap F (AlgebraicClosure F)) T).natDegree ≃
+      Fin (map (algebraMap F (AlgebraicClosure F)) T).roots.card :=
+    (finCongr (natDegree_eq_of_degree_eq_some  (Polynomial.Splits.degree_eq_card_roots
+      (IsAlgClosed.splits (k := AlgebraicClosure F) _ )
+      (show map (algebraMap F (AlgebraicClosure F)) T ≠ 0 by simp [hT0]) )))
   · conv_rhs => rw [← discriminant_map, Splits.eq_fin_prod_roots (IsAlgClosed.splits
       ((map (algebraMap F (AlgebraicClosure F)) T)))]
-    rw [leadingCoeff_map, f.monic.leadingCoeff, map_one, map_one, one_mul, discriminant_prod_X_sub_C,
-        ← Fintype.prod_equiv (finCongr (natDegree_eq_of_degree_eq_some
-        (Polynomial.Splits.degree_eq_card_roots _ _)))
-          _ _ (fun _ => rfl)]
+    rw [leadingCoeff_map, f.monic.leadingCoeff, map_one, map_one, one_mul,
+      discriminant_prod_X_sub_C, ← Fintype.prod_equiv (finCongr (natDegree_eq_of_degree_eq_some
+        (Polynomial.Splits.degree_eq_card_roots _ _))) _ _ (fun _ => rfl)]
     conv_rhs => rw [Finset.prod_congr rfl (fun i _ => by
       rw [← Finset.prod_equiv (s := Finset.univ.erase i) aux
             (by simp [aux, -finCongr_apply])
             (fun _ _ => rfl), ← Finset.Iio_union_Ioi, Finset.prod_union]
       · exact (Finset.disjoint_Ioi_Iio _).symm)]
-    simp only [IsAdjoinRootMonic.powerBasis_dim, IsAdjoinRootMonic.powerBasis_gen, pow_two,
-      Finset.prod_mul_distrib, finCongr_apply, Fin.cast_cast]
+    simp only [IsAdjoinRootMonic.powerBasis_gen, pow_two, Finset.prod_mul_distrib, finCongr_apply,
+      Fin.cast_cast]
     rw [mul_left_comm]
     congr 1
     · simp only [aux, finCongr_apply, Fin.cast_cast]
@@ -333,7 +342,8 @@ theorem Algebra.discr_of_isAdjoinRootMonic {K F : Type*} [Field K] [Field F] [Ch
         by simp [hT0]))) (Eq.symm (Multiset.length_toList (map (algebraMap F
         (AlgebraicClosure F)) T).roots)) ) x) -
         (map (algebraMap F (AlgebraicClosure F)) T).roots.toList.get
-        (Fin.cast (Eq.symm (Multiset.length_toList (map (algebraMap F (AlgebraicClosure F)) T).roots))
+        (Fin.cast (Eq.symm (Multiset.length_toList
+        (map (algebraMap F (AlgebraicClosure F)) T).roots))
         (aux x_1))) := by
         simp only [aux] ; dsimp
         refine Finset.prod_equiv (finCongr aux_card') ?_ ?_
@@ -343,8 +353,7 @@ theorem Algebra.discr_of_isAdjoinRootMonic {K F : Type*} [Field K] [Field F] [Ch
           · simp only [Finset.mem_Ioi, finCongr_apply, Fin.cast_lt_cast] ; exact fun i_2 ↦ trivial
           · intro i hi
             erw [e_apply, e_apply, neg_sub]
-            simp only [IsAdjoinRootMonic.powerBasis_dim, List.get_eq_getElem, Fin.val_cast,
-              finCongr_apply]
+            simp only [List.get_eq_getElem, Fin.val_cast, finCongr_apply]
       rw [← subaux]
       simp_rw [Finset.prod_neg, Finset.prod_mul_distrib, Fin.card_Ioi]
       simp only [Finset.prod_pow_eq_pow_sum, Fin.sum_card_sub_one_sub_self,

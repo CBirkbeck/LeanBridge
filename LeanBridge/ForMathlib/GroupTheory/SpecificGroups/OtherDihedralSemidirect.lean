@@ -36,7 +36,6 @@ lemma ZMod.involutionMulAut_otherDihedralUnit_ne_one :
     involutionMulAut _ (otherDihedralUnit_pow_two k) ≠ 1 :=
   unitPowMulAut_ne_one _ _ (OtherDihedralGroup.val_otherDihedralUnit_ne_one k)
 
-variable [Fact (3 ≤ 3)] in
 /-- **`OD_8` is the dihedral group `D_4`** (LMFDB `group.name`, `group.other_dihedral`): for
 `k = 3` the generator of `C_2` acts on `C_4` by `x ↦ x ^ 3 = x⁻¹`. So the LMFDB's description of
 `OD_{2^k}`, as a semidirect product isomorphic to neither `SD_{2^k}` nor `D_{2^{k-1}}`, needs

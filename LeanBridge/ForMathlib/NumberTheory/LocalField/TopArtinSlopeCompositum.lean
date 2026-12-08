@@ -59,8 +59,8 @@ lemma upperRamificationGroup_eq_bot_of_lt {v : RamificationIndexDomain}
   · exact Subsingleton.elim _ _
   exact (upperRamificationGroup_eq_bot_iff K L).mpr h
 
-variable [Algebra L M] [ValuativeExtension L M] [Module.Finite L M] [Algebra K M]
-  [ValuativeExtension K M] [Module.Finite K M] [IsScalarTower K L M] [IsGalois K M]
+variable [Algebra L M] [Module.Finite L M] [Algebra K M] [ValuativeExtension K M]
+  [Module.Finite K M] [IsScalarTower K L M] [IsGalois K M]
 
 /-- **The top Artin slope does not decrease in a tower of Galois extensions**: for finite Galois
 extensions `M / L / K` of nonarchimedean local fields, the top Artin slope of `L / K` is at most
@@ -99,7 +99,6 @@ lemma topArtinSlopeOfIsGalois_le_iSup (i : ι) :
     topArtinSlopeOfIsGalois K (M i) ≤ topArtinSlopeOfIsGalois K ↥(⨆ i, M i) := by
   let _ : Algebra (M i) ↥(⨆ i, M i) := (inclusion (le_iSup M i)).toAlgebra
   have : IsScalarTower K (M i) ↥(⨆ i, M i) := .of_algebraMap_eq fun _ ↦ rfl
-  have : ValuativeExtension (M i) ↥(⨆ i, M i) := (inclusion (le_iSup M i)).valuativeExtension
   have : Module.Finite (M i) ↥(⨆ i, M i) := .of_restrictScalars_finite K _ _
   exact topArtinSlopeOfIsGalois_le_of_isScalarTower (M i) ↥(⨆ i, M i)
 

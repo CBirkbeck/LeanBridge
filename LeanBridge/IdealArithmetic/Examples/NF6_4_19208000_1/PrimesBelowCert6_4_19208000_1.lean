@@ -12,7 +12,7 @@ def PB87 : PrimesBelowBoundCertificate' O 87 := by
   refine primesBelowBoundCertificate_of_Interval' O ![1, 23, 61, 86] 86 rfl rfl ?_ ?_
   · decide
   · rintro ⟨i,hi⟩
-    interval_cases i 
+    interval_cases i
     exact PB87I0
     exact PB87I1
     exact PB87I2

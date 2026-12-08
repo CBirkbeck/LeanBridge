@@ -1,14 +1,9 @@
-import Mathlib.NumberTheory.NumberField.CMField
-import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldAlmostAllPrimes
-import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbit
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign
-import LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield
-import TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
 import TauCeti.NumberTheory.ModularForms.Newforms.SelfDual
 
 /-!
-# Self-dual forms, and complex conjugation on the coefficient field of a newform
+# Self-dual forms
 
 The dual of a cusp form `f = ∑ aₙ qⁿ` of level `Γ₁(N)` is the form `f̄ = ∑ conj(aₙ) qⁿ`, Tau Ceti's
 `CuspForm.conj` (LMFDB `cmf.dualform`), and `f` is self dual if its coefficients are real (LMFDB
@@ -21,14 +16,7 @@ The coefficient field `K = ℚ(f)` of a newform `f` of nebentypus `χ` is totall
 dual, and a CM field otherwise (Ribet, *Galois representations attached to eigenforms with
 Nebentypus*, Proposition 3.2): Tau Ceti's
 `HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff` and
-`HeckeRing.GL2.Newform.isCMField_coefficientField_iff`. The first step of the proof is here. At a
-prime `p ∤ N`, `conj(a_p) = χ(p)⁻¹ a_p` (Tau Ceti's
-`HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_mul_conj`). The Galois conjugate `σ(f)` of `f`
-by an automorphism `σ` of `ℂ` is a newform of nebentypus `σ ∘ χ`
-(`HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`), so the same relation for `σ(f)` shows that `σ`
-and complex conjugation commute on `a_p` for all `p ∤ N`, hence on every `aₙ`, as two automorphisms
-of `ℂ` agreeing on almost all `a_p` agree on every coefficient
-(`HeckeRing.GL2.Newform.apply_coeff_eq_of_eventually_apply_coeff_eq`), and so on `K`.
+`HeckeRing.GL2.Newform.isCMField_coefficientField_iff`.
 
 ## Main definitions
 
@@ -46,8 +34,6 @@ of `ℂ` agreeing on almost all `a_p` agree on every coefficient
   newform is the dual of its L-function.
 * `HeckeRing.GL2.Newform.isSelfDual_iff_forall_conj_analyticCoeff` (LMFDB `cmf.selfdual`): a newform
   is self dual exactly when its L-function is self dual.
-* `HeckeRing.GL2.Newform.apply_conj_of_mem_coefficientField`: complex conjugation commutes on the
-  coefficient field with every automorphism of `ℂ`.
 -/
 
 open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
@@ -125,41 +111,5 @@ lemma analyticCoeff_conj (n : ℕ) : f.conj.analyticCoeff n = conj (f.analyticCo
 lemma isSelfDual_iff_forall_conj_analyticCoeff :
     f.IsSelfDual ↔ ∀ n : ℕ, conj (f.analyticCoeff n) = f.analyticCoeff n :=
   f.isSelfDual_iff_isSelfDual_toCuspForm.trans f.toCuspForm.isSelfDual_iff_forall_conj_div_cpow
-
-lemma conj_coeff_eq_inv_mul {p : ℕ} (hp : p.Prime) (hpN : p.Coprime N) :
-    conj ((qExpansion 1 f.toCuspForm).coeff p) =
-      (f.χ (ZMod.unitOfCoprime p hpN) : ℂ)⁻¹ * (qExpansion 1 f.toCuspForm).coeff p := by
-  have h : (qExpansion 1 f.toCuspForm).coeff p = f.eigenvalue ⟨p, hp.pos⟩ hpN :=
-    f.qExpansion_coeff_eq_eigenvalue ⟨p, hp.pos⟩ hpN
-  rw [eq_inv_mul_iff_mul_eq₀ (Units.ne_zero _), h]
-  exact (f.toEigenformAwayFromLevel.eigenvalue_eq_mul_conj hp hpN).symm
-
-lemma apply_conj_coeff (σ : Gal(ℂ/ℚ)) (n : ℕ) : σ (conj ((qExpansion 1 f.toCuspForm).coeff n)) =
-    conj (σ ((qExpansion 1 f.toCuspForm).coeff n)) := by
-  let c : Gal(ℂ/ℚ) := Complex.conjAe.restrictScalars ℚ
-  have hev : ∀ᶠ p in Filter.cofinite, p.Prime →
-      (σ * c) ((qExpansion 1 f.toCuspForm).coeff p) =
-        (c * σ) ((qExpansion 1 f.toCuspForm).coeff p) := by
-    refine Filter.eventually_cofinite.mpr <| (Nat.divisors N).finite_toSet.subset fun p hp ↦ ?_
-    refine Nat.mem_divisors.mpr ⟨by_contra fun hpN ↦ hp fun hpp ↦ ?_, NeZero.ne N⟩
-    have hcop : p.Coprime N := hpp.coprime_iff_not_dvd.mpr hpN
-    have hχ : ((σ • f).χ (ZMod.unitOfCoprime p hcop) : ℂ) = σ (f.χ (ZMod.unitOfCoprime p hcop)) :=
-      (f.isGaloisConjugateBy_smul σ).χ_apply _
-    simp only [AlgEquiv.mul_apply, c, AlgEquiv.restrictScalars_apply, Complex.conjAe_coe]
-    rw [f.conj_coeff_eq_inv_mul hpp hcop, map_mul, map_inv₀, ← f.coeff_smul σ,
-      conj_coeff_eq_inv_mul _ hpp hcop, hχ]
-  simpa [c] using f.apply_coeff_eq_of_eventually_apply_coeff_eq hev n
-
-/-- **Complex conjugation commutes on the coefficient field with every automorphism of `ℂ`**: for
-`x ∈ ℚ(f)` and `σ ∈ Gal(ℂ/ℚ)`, `σ(conj x) = conj(σ x)`. -/
-lemma apply_conj_of_mem_coefficientField (σ : Gal(ℂ/ℚ)) {x : ℂ} (hx : x ∈ CoefficientField f) :
-    σ (conj x) = conj (σ x) := by
-  let c : ℂ →ₐ[ℚ] ℂ := (Complex.conjAe.restrictScalars ℚ : Gal(ℂ/ℚ))
-  have h : ((σ : ℂ →ₐ[ℚ] ℂ).comp c).comp (CoefficientField f).val =
-      (c.comp (σ : ℂ →ₐ[ℚ] ℂ)).comp (CoefficientField f).val :=
-    IntermediateField.algHom_ext_of_eq_adjoin ℚ (CoefficientField_def f) <| by
-      rintro _ ⟨n, rfl⟩
-      exact f.apply_conj_coeff σ n
-  exact DFunLike.congr_fun h ⟨x, hx⟩
 
 end HeckeRing.GL2.Newform

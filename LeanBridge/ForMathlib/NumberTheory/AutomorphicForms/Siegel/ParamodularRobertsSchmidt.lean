@@ -547,7 +547,8 @@ lemma mem_heckeGammaOf_of_mem_mul {X : GL (Fin 2 ⊕ Fin 2) ℚ}
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     first
     | exact hz
-    | (simp [hx, paramodularScale]; try ring1)
+    | simp [hx, paramodularScale]
+  all_goals ring1
 
 variable {X : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℚ} (i : Fin 2 ⊕ Fin 2) (t : ℚ)
 

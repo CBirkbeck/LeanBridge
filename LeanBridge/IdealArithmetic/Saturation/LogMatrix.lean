@@ -89,7 +89,8 @@ lemma LogFiniteRing_of_pow  {R : Type*} {p : ℕ} [CommRing R] [Fintype R] {ζ :
   obtain ⟨ζ', hz ⟩ := IsPrimitiveRoot.isUnit hr (pos_iff_ne_zero.1 Fintype.card_pos)
   unfold LogFiniteRing
   simp only [hc, ↓reduceDIte]
-  have aux := choose_spec (unit_eq_primitive_root_pow hr hc.unit)
+  have aux : ζ ^ choose (unit_eq_primitive_root_pow hr hc.unit) = (hc.unit : R) :=
+    choose_spec (unit_eq_primitive_root_pow hr hc.unit)
   simp_rw [IsUnit.unit_spec, ← hz, ← Units.val_pow_eq_pow_val, ← zpow_natCast, Units.val_inj,
     ← orderOf_dvd_sub_iff_zpow_eq_zpow, ← orderOf_units, hz, ← IsPrimitiveRoot.eq_orderOf hr] at aux
   symm
@@ -155,7 +156,7 @@ lemma LogFiniteRing_pow {R : Type*} {p n : ℕ} [CommRing R] [Fintype R] {ζ : R
     · rw [hn]
       simp only [pow_zero, Nat.cast_zero, zero_mul]
       rw [LogFiniteRing_one hr hdvd ]
-    · have hcc := hc
+    · have hcc : ¬IsUnit x := hc
       rw [← isUnit_pow_iff hn] at hc
       rw [LogFiniteRing_of_ne_unit_eq_zero hr hc, LogFiniteRing_of_ne_unit_eq_zero hr hcc]
       simp only [mul_zero]
@@ -222,7 +223,8 @@ lemma exponent_vec_eq_zero_of_full_rank_matrix {S ι τ : Type*} {p : ℕ} [Fact
     rw [Matrix.mul_apply', Matrix.zero_apply]
     erw [← LogFiniteRing_hom_prod_eq_dot_product (hr i) (hdvd i) (φ i) _ (hu i), hy,
     map_pow, LogFiniteRing_p_power_eq_zero (hr i) (hdvd i) ]
-  have hle := Matrix.rank_add_rank_le_card_of_mul_eq_zero hzM
+  have hle : (MatrixLogProd p F φ x ζ hr).rank + E.rank ≤ Fintype.card ι :=
+    Matrix.rank_add_rank_le_card_of_mul_eq_zero hzM
   rw [hrank] at hle
   simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero] at hle
   rw [← Matrix.rank_transpose] at hle
@@ -275,7 +277,8 @@ lemma nat_up_to_power_of_int_up_to_power {S ι : Type*} [CommRing S]
   constructor
   · intro i
     dsimp
-    have := Int.toNat_of_nonneg (Int.emod_nonneg (e' i) (Int.ofNat_ne_zero.mpr hp))
+    have : ((e' i % p).toNat : ℤ) = e' i % p :=
+      Int.toNat_of_nonneg (Int.emod_nonneg (e' i) (Int.ofNat_ne_zero.mpr hp))
     apply_fun (algebraMap ℤ (ZMod p)) at this
     simp only [algebraMap_int_eq, eq_intCast, ZMod.intCast_mod] at this
     rw [← this]
@@ -304,7 +307,9 @@ lemma z_exponent_vec_eq_zero_of_full_rank_matrix {S ι τ : Type*} {p : ℕ} [hp
     (hrank : (MatrixLogProd p F φ u ζ hr).rank = Fintype.card ι)
     (hp : ∃ y, ∏ i : ι, ↑(hu i).unit ^ (e i)= y ^ p) : ∀ i, ↑p ∣ e i := by
   obtain ⟨y, hy⟩ := hp
-  have aux := nat_up_to_power_of_int_up_to_power hu (Nat.Prime.ne_zero hpp.out ) e (w := 1) (y⁻¹) ?_
+  have aux : ∃ e' : ι → ℕ, (∀ i, (e' i : ZMod p) = e i) ∧
+      ∃ t : Sˣ, ((1 : Sˣ) : S) = (∏ i, u i ^ e' i) * t ^ p :=
+    nat_up_to_power_of_int_up_to_power hu (Nat.Prime.ne_zero hpp.out ) e (w := 1) (y⁻¹) ?_
   swap
   · rw [hy]
     simp only [inv_pow, mul_inv_cancel]
@@ -361,7 +366,7 @@ lemma linearIndependent_int_iff_no_common_divisor {M ι R: Type*} [AddCommGroup 
     by_cases hc : ∃ i ∈ s, ¬ p ∣ (g i)
     · use s , g
     · push Not at hc
-      let S := Finset.filter (fun x => g x ≠ 0) s
+      let S : Finset ι := Finset.filter (fun x => g x ≠ 0) s
       have hS : S.Nonempty := by
         rw [Finset.filter_nonempty_iff]
         use bhneq.choose
@@ -408,14 +413,16 @@ lemma linearIndependent_int_iff_no_common_divisor {M ι R: Type*} [AddCommGroup 
           rw [ht, ← mul_assoc] at hgaux
           nth_rw 2 [← pow_one (a := p)] at hgaux
           rw [← pow_add] at hgaux
-          have haux2 := (FiniteMultiplicity.pow_dvd_iff_le_multiplicity ?_).1 (Dvd.intro t (id (Eq.symm hgaux)))
+          have haux2 : m + 1 ≤ multiplicity p (g a) :=
+            (FiniteMultiplicity.pow_dvd_iff_le_multiplicity ?_).1 (Dvd.intro t (id (Eq.symm hgaux)))
           rw [← ha2] at haux2
           simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, m] at haux2
           refine FiniteMultiplicity.of_prime_left (α := R) hp ?_
           rw [Finset.mem_filter] at ha1
           exact ha1.2
-        have hg' := Finset.sum_congr (s₂ := s) (f := fun x => g x • v x) (g := fun x =>
-          (p ^ m  * g' x) • v x) rfl (fun x hx => by simp only [hgaux x hx] )
+        have hg' : ∑ x ∈ s, g x • v x = ∑ x ∈ s, (p ^ m * g' x) • v x :=
+          Finset.sum_congr (s₂ := s) (f := fun x => g x • v x) (g := fun x =>
+            (p ^ m  * g' x) • v x) rfl (fun x hx => by simp only [hgaux x hx] )
         simp_rw [hg', ← smul_smul, ← Finset.smul_sum] at hg
         simp only [smul_eq_zero, pow_eq_zero_iff', Prime.ne_zero hp, ne_eq, false_and, false_or,
           m] at hg
@@ -454,9 +461,9 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
     ∀ i , n i ∣ r i := by
   intro i
   by_cases hdvdc : p ∣ n i
-  · have hdvdcc := hψ i hdvdc
+  · have hdvdcc : ∃ j, ψ j = i := hψ i hdvdc
     apply_fun (fun x => x ^ p) at hrprod
-    let q := fun i => (hdvdp i).choose
+    let q : κ → ℕ := fun i => (hdvdp i).choose
     have hq : ∀ (i : κ), p * r i = n i * q i := fun i => (hdvdp i).choose_spec
     simp_rw [← Finset.prod_pow, ← pow_mul, Ideal.span_singleton_pow, mul_comm, hq, pow_mul, h,
       Ideal.span_singleton_pow, Ideal.prod_span_singleton,
@@ -471,7 +478,7 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
       revert hi
       contrapose!
       exact hψ i
-    let χ := fun i => if hi : i ∈ (Finset.filter (fun j ↦ ∃ k , ψ k = j) Finset.univ)ᶜ
+    let χ : κ → ℕ := fun i => if hi : i ∈ (Finset.filter (fun j ↦ ∃ k , ψ k = j) Finset.univ)ᶜ
       then (haux i hi).choose else 0
     have : ∀ i, i ∈ (Finset.filter (fun j ↦ ∃ k , ψ k = j) Finset.univ)ᶜ → q i = p * (χ i) :=
       fun i hi => by
@@ -488,20 +495,21 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
     have hinj' : Function.Injective ψ := by
       unfold Function.Injective
       by_contra! hc
-      obtain ⟨a,b, habeq, hneq⟩ := hc
+      rcases hc with ⟨j₁, j₂, habeq, hneq⟩
       rw [← Matrix.finrank_span_range_col, Eq.comm] at hrank
-      have := hrank ▸ (finrank_span_le_card _)
+      have : Fintype.card ι + Fintype.card γ ≤ (Set.range (MatrixLogProd p F φ
+          (Sum.elim (fun i => u i) (fun i => a (ψ i))) ζ hr).col).toFinset.card :=
+        hrank ▸ (finrank_span_le_card _)
       simp at this
       have hunivcard : (Finset.univ (α := ι ⊕ γ)).card = Fintype.card ι + Fintype.card γ := by
         simp only [Finset.card_univ, Fintype.card_sum]
       rw [← hunivcard] at this
-      have heqcard := le_antisymm this (Finset.card_image_le)
+      have heqcard : (Finset.univ : Finset (ι ⊕ γ)).card = (Finset.image (MatrixLogProd p F φ
+          (Sum.elim (fun i => u i) (fun i => a (ψ i))) ζ hr).col Finset.univ).card :=
+        le_antisymm this (Finset.card_image_le)
       rw [Eq.comm, Finset.card_image_iff] at heqcard
-      have := heqcard (x₁ := Sum.inr a) (by simp only [Finset.coe_univ, Set.mem_univ])
-        (x₂ := Sum.inr b) (by simp only [Finset.coe_univ,
-        Set.mem_univ])
-      rw [Sum.inr.injEq] at this
-      refine hneq (this ?_ )
+      refine hneq (Sum.inr_injective (heqcard (by simp only [Finset.coe_univ, Set.mem_univ])
+        (by simp only [Finset.coe_univ, Set.mem_univ]) ?_))
       ext i
       simp only [col_apply, MatrixLogProd, Sum.elim_inr, habeq]
     have hauxprod2 : (∏ i ∈ Finset.filter (fun j ↦ ∃ k, ψ k = j) Finset.univ, a i ^ q i) =
@@ -516,8 +524,8 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
         obtain ⟨j, hj⟩ := hx
         exact ⟨j, by simp only [Finset.coe_univ, Set.mem_univ, true_and] ; exact hj⟩
       · simp
-    let e' := Sum.elim e (fun i => q (ψ i))
-    let x := (Sum.elim (fun i => u i) (fun i => a (ψ i)))
+    let e' : ι ⊕ γ → ℕ := Sum.elim e (fun i => q (ψ i))
+    let x : ι ⊕ γ → S := (Sum.elim (fun i => u i) (fun i => a (ψ i)))
     have auxp : ∏ i, x i ^ (e' i) = (∏ i : ι, u i ^ e i) * (∏ i : γ, a (ψ i) ^ q (ψ i)) := by
       simp only [Fintype.prod_sum_type, Sum.elim_inl, Sum.elim_inr, x, e']
     rw [hauxprod, hauxprod2, mul_assoc, mul_comm _ v.val, het, mul_assoc, ← mul_pow, ← mul_assoc,
@@ -577,13 +585,15 @@ lemma units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ
       rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd]
       exact hpndvdt
       exact hp.out
-    let y := (powCoprime auxcard)⁻¹ ⟨_ , hg⟩
+    let y : CommGroup.torsion Sˣ := (powCoprime auxcard)⁻¹ ⟨_ , hg⟩
     have aux2 : (powCoprime auxcard) y = ∏ i ∈ s, (hu i).unit ^ (g i) := by
       erw [Equiv.apply_symm_apply]
     rw [powCoprime_apply] at aux2
     simp only [SubmonoidClass.coe_pow] at aux2
-    have haux2 := nat_up_to_power_of_int_up_to_power hu (w := 1) (p := p)
-      (Ne.symm (NeZero.ne' p)) (fun i => if i ∈ s then g i else 0) (y⁻¹) ?_
+    have haux2 : ∃ e : ι → ℕ, (∀ i, (e i : ZMod p) = ↑(if i ∈ s then g i else 0)) ∧
+        ∃ t : Sˣ, ((1 : Sˣ) : S) = (∏ i, u i ^ e i) * t ^ p :=
+      nat_up_to_power_of_int_up_to_power hu (w := 1) (p := p)
+        (Ne.symm (NeZero.ne' p)) (fun i => if i ∈ s then g i else 0) (y⁻¹) ?_
     obtain ⟨e, hmod, t, h2⟩ :=  haux2
     symm at h2
     apply_fun (fun x => x * (↑t⁻¹) ^ p ) at h2
@@ -620,19 +630,21 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Ty
     (hrank : (MatrixLogProd p F φ u ζ hr).rank = Fintype.card ι)
     (huc : Module.finrank ℤ (Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))) ≤ Fintype.card ι) (w : Sˣ) :
     ∃ (e' : ι → ℤ), (∃ (t : Sˣ) , w = (∏ (i : ι), ((hu i).unit) ^ (e' i)) * t ^ p) := by
-  have hlin := units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion
-    F u hu φ ζ hr hdvd hpndvdt hrank
+  have hlin :
+      LinearIndependent ℤ (fun i => Additive.ofMul ((hu i).unit : Sˣ ⧸ CommGroup.torsion Sˣ)) :=
+    units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion
+      F u hu φ ζ hr hdvd hpndvdt hrank
   let M : Submodule ℤ (Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))) :=
     Submodule.span ℤ (Set.range (fun i => Additive.ofMul (QuotientGroup.mk
       (s := (CommGroup.torsion Sˣ)) (hu i).unit)))
   let BM : Basis ι ℤ M := ⟨(LinearIndependent.linearCombinationEquiv hlin).symm⟩
-  let N := ((Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))))
+  let N : Type _ := ((Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))))
   have hdim : Module.finrank ℤ N = Fintype.card ι := by
     refine le_antisymm huc ?_
     refine le_of_eq_of_le ?_ (Submodule.finrank_le M)
     symm
     exact Module.finrank_eq_card_basis BM
-  have B := Module.finBasisOfFinrankEq ℤ _ hdim
+  have B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
   have B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
   have hinz : Nat.card (N ⧸ M) ≠ 0 := by
     rw [← indexPID_eq_index_int _ B B' , Int.natAbs_ne_zero,
@@ -663,7 +675,7 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Ty
     rw [Submodule.mem_span_range_iff_exists_fun] at xpow
     obtain ⟨g, hg⟩ := xpow
     dsimp at hg
-    have hgc := hg
+    have hgc : ∑ i, g i • Additive.ofMul ((hu i).unit : Sˣ ⧸ CommGroup.torsion Sˣ) = p • y := hg
     conv at hg =>
       left  ; right ; intro i ; rw [← ofMul_zpow]
     rw [← ofMul_prod, ← ofMul_toMul y, ← ofMul_pow p _] at hg
@@ -695,7 +707,9 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Ty
       exact hp.out
   set α : N ⧸ M :=  (QuotientAddGroup.mk ((Additive.ofMul (QuotientGroup.mk
     (s := (CommGroup.torsion Sˣ)) w)) )) with hwdef
-  have hauxg := nsmulCoprime_apply auxcard' ((nsmulCoprime auxcard')⁻¹ α)
+  have hauxg :
+      nsmulCoprime auxcard' ((nsmulCoprime auxcard')⁻¹ α) = p • (nsmulCoprime auxcard')⁻¹ α :=
+    nsmulCoprime_apply auxcard' ((nsmulCoprime auxcard')⁻¹ α)
   erw [Equiv.apply_symm_apply] at hauxg
   --obtain ⟨α', hα ⟩ := QuotientAddGroup.mk'_surjective _ α
   obtain ⟨β', hβ ⟩ := QuotientAddGroup.mk'_surjective _ ((nsmulCoprime auxcard')⁻¹ α)
@@ -747,10 +761,13 @@ lemma units_linear_independent_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ:
       exact Eq.symm (QuotientGroup.mk_prod (CommGroup.torsion Sˣ) s)
     rw [this, QuotientGroup.eq_one_iff] at hg
     obtain ⟨a, t, ht, ha⟩ := hvt _ hg
-    have haux2 := nat_up_to_power_of_int_up_to_power (u := Sum.elim u v) (by simp only
-      [Sum.forall, Sum.elim_inl, hu, implies_true, Sum.elim_inr, hv, and_self])
-      (w := 1) (p := p) (Ne.symm (NeZero.ne' p)) (Sum.elim (fun i => if i ∈ s then g i else 0)
-        (fun j => - a j) ) (t⁻¹ : Sˣ) ?_
+    have haux2 : ∃ e : ι ⊕ κ → ℕ,
+        (∀ i, (e i : ZMod p) = ↑(Sum.elim (fun i => if i ∈ s then g i else 0) (fun j => -a j) i)) ∧
+        ∃ t : Sˣ, ((1 : Sˣ) : S) = (∏ i, Sum.elim u v i ^ e i) * t ^ p :=
+      nat_up_to_power_of_int_up_to_power (u := Sum.elim u v) (by simp only
+        [Sum.forall, Sum.elim_inl, hu, implies_true, Sum.elim_inr, hv, and_self])
+        (w := 1) (p := p) (Ne.symm (NeZero.ne' p)) (Sum.elim (fun i => if i ∈ s then g i else 0)
+          (fun j => - a j) ) (t⁻¹ : Sˣ) ?_
     swap
     · simp only [Fintype.prod_sum_type, Sum.elim_inl, pow_ite, zpow_zero, Finset.prod_ite_mem,
       Finset.univ_inter, Sum.elim_inr, zpow_neg, Finset.prod_inv_distrib]
@@ -797,19 +814,21 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
     (huc : Module.finrank ℤ (Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))) ≤ Fintype.card ι) (w : Sˣ) :
     ∃ (e' : ι ⊕ κ → ℤ), (∃ (t : Sˣ) , w = (∏ (i : ι ⊕ κ), (Sum.elim (fun i => (hu i).unit)
       (fun i => (hv i).unit) i) ^ (e' i)) * t ^ p) := by
-  have hlin := units_linear_independent_of_full_rank_matrix_of_p_dvd_torsion
-    F u hu v hv hvt φ ζ hr hdvd hrank
+  have hlin :
+      LinearIndependent ℤ (fun i => Additive.ofMul ((hu i).unit : Sˣ ⧸ CommGroup.torsion Sˣ)) :=
+    units_linear_independent_of_full_rank_matrix_of_p_dvd_torsion
+      F u hu v hv hvt φ ζ hr hdvd hrank
   let M : Submodule ℤ (Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))) :=
     Submodule.span ℤ (Set.range (fun i => Additive.ofMul (QuotientGroup.mk
       (s := (CommGroup.torsion Sˣ)) (hu i).unit)))
   let BM : Basis ι ℤ M := ⟨(LinearIndependent.linearCombinationEquiv hlin).symm⟩
-  let N := ((Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))))
+  let N : Type _ := ((Additive (Sˣ ⧸ (CommGroup.torsion Sˣ))))
   have hdim : Module.finrank ℤ N = Fintype.card ι := by
     refine le_antisymm huc ?_
     refine le_of_eq_of_le ?_ (Submodule.finrank_le M)
     symm
     exact Module.finrank_eq_card_basis BM
-  have B := Module.finBasisOfFinrankEq ℤ _ hdim
+  have B : Basis (Fin (Fintype.card ι)) ℤ N := Module.finBasisOfFinrankEq ℤ _ hdim
   have B' : Basis (Fin (Fintype.card ι)) ℤ M := Basis.reindex BM (Fintype.equivFin ι)
   have hinz : Nat.card (N ⧸ M) ≠ 0 := by
     rw [← indexPID_eq_index_int _ B B' , Int.natAbs_ne_zero,
@@ -836,7 +855,7 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
     rw [Submodule.mem_span_range_iff_exists_fun] at xpow
     obtain ⟨g, hg⟩ := xpow
     dsimp at hg
-    have hgc := hg
+    have hgc : ∑ i, g i • Additive.ofMul ((hu i).unit : Sˣ ⧸ CommGroup.torsion Sˣ) = p • y := hg
     conv at hg =>
       left  ; right ; intro i ; rw [← ofMul_zpow]
     rw [← ofMul_prod, ← ofMul_toMul y, ← ofMul_pow p _] at hg
@@ -849,9 +868,10 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
     obtain ⟨t, htmem, ht ⟩ := hg
     obtain ⟨a, k, hk, ha⟩ := hvt _ htmem
     dsimp at ht
-    have hdvdgi := z_exponent_vec_eq_zero_of_full_rank_matrix F φ (Sum.elim u v)
-      (by simp only [Sum.forall, Sum.elim_inl, hu, implies_true, Sum.elim_inr, hv, and_self] )
-        (Sum.elim g (fun j => - a j) ) ζ hr hdvd (by simp only [hrank, Fintype.card_sum]) ?_
+    have hdvdgi : ∀ i, (p : ℤ) ∣ Sum.elim g (fun j => -a j) i :=
+      z_exponent_vec_eq_zero_of_full_rank_matrix F φ (Sum.elim u v)
+        (by simp only [Sum.forall, Sum.elim_inl, hu, implies_true, Sum.elim_inr, hv, and_self] )
+          (Sum.elim g (fun j => - a j) ) ζ hr hdvd (by simp only [hrank, Fintype.card_sum]) ?_
     swap
     use z * k
     · simp only [Fintype.prod_sum_type, Sum.elim_inl, ← ht, ha, Sum.elim_inr, zpow_neg,
@@ -871,7 +891,9 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
       exact hp.out
   set α : N ⧸ M :=  (QuotientAddGroup.mk ((Additive.ofMul (QuotientGroup.mk
     (s := (CommGroup.torsion Sˣ)) w)) )) with hwdef
-  have hauxg := nsmulCoprime_apply auxcard' ((nsmulCoprime auxcard')⁻¹ α)
+  have hauxg :
+      nsmulCoprime auxcard' ((nsmulCoprime auxcard')⁻¹ α) = p • (nsmulCoprime auxcard')⁻¹ α :=
+    nsmulCoprime_apply auxcard' ((nsmulCoprime auxcard')⁻¹ α)
   erw [Equiv.apply_symm_apply] at hauxg
   obtain ⟨β', hβ ⟩ := QuotientAddGroup.mk'_surjective _ ((nsmulCoprime auxcard')⁻¹ α)
   nth_rw 1 [hwdef] at hauxg
@@ -967,8 +989,8 @@ lemma not_principal_of_full_rank_matrix {S ι τ : Type*} {p n : ℕ} [hp : Fact
   nth_rw 1 [inv_pow] at hw
   rw [(show ((t : S) ^ p  = ((t ^ p : Sˣ) : S)) by rfl), Units.mul_inv, mul_one] at hw
   erw [← mul_pow] at hw
-  let e' := Sum.elim e (fun (_ : Fin 1) => 1)
-  let x := (Sum.elim (fun i => u i) (fun (_ : Fin 1) => a))
+  let e' : ι ⊕ Fin 1 → ℕ := Sum.elim e (fun (_ : Fin 1) => 1)
+  let x : ι ⊕ Fin 1 → S := (Sum.elim (fun i => u i) (fun (_ : Fin 1) => a))
   have auxp : ∏ i, x i ^ (e' i) = (∏ i : ι, u i ^ e i) * a := by
     simp only [Fintype.prod_sum_type, Sum.elim_inl, Finset.univ_unique, Fin.default_eq_zero,
       Fin.isValue, Sum.elim_inr, pow_one, Finset.prod_const, Finset.card_singleton, x, e']

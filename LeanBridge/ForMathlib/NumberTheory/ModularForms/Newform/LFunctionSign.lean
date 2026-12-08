@@ -197,7 +197,7 @@ lemma analyticCompletedL_eq_cpow_mul_Gammaℂ_mul_analyticL (hk : 0 < k)
   field_simp
 
 /-- **The completed L-function is entire.** -/
-lemma differentiable_analyticCompletedL (hk : 0 < k) : Differentiable ℂ f.analyticCompletedL :=
+lemma differentiable_analyticCompletedL : Differentiable ℂ f.analyticCompletedL :=
   (f.toCuspForm.differentiable_frickeCompletedL _).comp (differentiable_id.add_const _)
   |>.const_mul _
 
@@ -210,7 +210,7 @@ lemma analyticCompletedL_conj :
 
 variable (s) in
 /-- **The functional equation with the dual form** `f_ρ`: `Λ(s, f) = ε Λ(1 - s, f_ρ)`. -/
-lemma analyticCompletedL_eq_rootNumber_mul_conj (hk : 0 < k) :
+lemma analyticCompletedL_eq_rootNumber_mul_conj :
     f.analyticCompletedL s = f.rootNumber * f.conj.analyticCompletedL (1 - s) := by
   have h : f.toCuspForm.frickeCompletedL (N.toPNat (NeZero.pos N)) (s + ((k : ℂ) - 1) / 2) =
       I ^ k * (f.frickePseudoEigenvalue *
@@ -227,9 +227,9 @@ lemma analyticCompletedL_eq_rootNumber_mul_conj (hk : 0 < k) :
 variable (s) in
 /-- **The functional equation** (LMFDB `cmf.lfunction`): `Λ(s, f) = ε Λ̄(1 - s, f)`, where
 `Λ̄(s, f) = conj (Λ(conj s, f))`. -/
-lemma analyticCompletedL_eq_rootNumber_mul (hk : 0 < k) : f.analyticCompletedL s =
+lemma analyticCompletedL_eq_rootNumber_mul : f.analyticCompletedL s =
     f.rootNumber * starRingEnd ℂ (f.analyticCompletedL (1 - starRingEnd ℂ s)) := by
-  rw [f.analyticCompletedL_eq_rootNumber_mul_conj s hk, analyticCompletedL_conj, map_sub, map_one]
+  rw [f.analyticCompletedL_eq_rootNumber_mul_conj s, analyticCompletedL_conj, map_sub, map_one]
 
 lemma exists_analyticCompletedL_ne_zero (hk : 0 < k) : ∃ s, f.analyticCompletedL s ≠ 0 := by
   rcases Function.ne_iff.mp (f.L_ne_zero hk) with ⟨w, hw⟩
@@ -252,7 +252,7 @@ lemma eq_rootNumber_of_forall_analyticCompletedL_eq (hk : 0 < k) {c : ℂ} (h : 
       c * starRingEnd ℂ (f.analyticCompletedL t) := by
     have h₂ : (1 : ℂ) - starRingEnd ℂ (1 - starRingEnd ℂ t) = t := by
       rw [map_sub, map_one, starRingEnd_self_apply, sub_sub_cancel]
-    rw [← h₂, ← f.analyticCompletedL_eq_rootNumber_mul _ hk, h]
+    rw [← h₂, ← f.analyticCompletedL_eq_rootNumber_mul _, h]
   exact (mul_right_cancel₀ ((map_ne_zero _).mpr ht) h₁).symm
 
 /-- **The sign has absolute value `1`.** -/

@@ -37,8 +37,8 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Field M] [ValuativeRel M] [TopologicalSpace M]
   [IsNonarchimedeanLocalField M] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
-  [IsGalois K L] [Algebra L M] [ValuativeExtension L M] [Module.Finite L M] [Algebra K M]
-  [ValuativeExtension K M] [Module.Finite K M] [IsGalois K M] [IsScalarTower K L M]
+  [IsGalois K L] [Algebra L M] [ValuativeExtension L M] [Algebra K M] [ValuativeExtension K M]
+  [Module.Finite K M] [IsGalois K M] [IsScalarTower K L M]
 
 namespace IsNonarchimedeanLocalField
 

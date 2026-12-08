@@ -159,7 +159,12 @@ lemma Multiset.sum_map_pow_eq_mul_esymm_sub_sum {R : Type*} [CommRing R] (s : Mu
       ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
         (-1) ^ a.1 * s.esymm a.1 * (s.map (· ^ a.2)).sum := by
   classical
-  have h := congrArg (aeval fun x : s.ToType ↦ (x : R)) (psum_eq_mul_esymm_sub_sum s.ToType R k hk)
+  have h : aeval (fun x : s.ToType ↦ (x : R)) (psum s.ToType R k) =
+      aeval (R := R) (fun x : s.ToType ↦ (x : R))
+        ((-1) ^ (k + 1) * k * MvPolynomial.esymm s.ToType R k -
+          ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+            (-1) ^ a.1 * MvPolynomial.esymm s.ToType R a.1 * psum s.ToType R a.2) :=
+    congrArg (aeval fun x : s.ToType ↦ (x : R)) (psum_eq_mul_esymm_sub_sum s.ToType R k hk)
   have hpsum (j : ℕ) :
       aeval (fun x : s.ToType ↦ (x : R)) (psum s.ToType R j) = (s.map (· ^ j)).sum := by
     rw [← Multiset.map_univ_comp_coe, Finset.sum_map_val]

@@ -155,15 +155,17 @@ lemma eq_zero_of_forall_hasSum_mul_exp {d : ℤ → ℂ}
     d m = 0 := by
   have hd : Summable fun n ↦ ‖d n‖ :=
     summable_norm_iff.mpr <| by simpa using (h 0).summable
-  have key := intervalIntegral.hasSum_integral_of_dominated_convergence
-    (μ := MeasureTheory.volume) (a := 0) (b := 1)
-    (F := fun n x ↦ d n * Complex.exp (2 * π * Complex.I * n * x) *
-      Complex.exp (-(2 * π * Complex.I * m * x)))
-    (f := fun _ ↦ 0) (fun n _ ↦ ‖d n‖) (fun n ↦ by fun_prop)
-    (fun n ↦ .of_forall fun t _ ↦ le_of_eq <| by simp [Complex.norm_exp])
-    (.of_forall fun _ _ ↦ hd) intervalIntegrable_const
-    (.of_forall fun t _ ↦ by
-      simpa using (h t).mul_right (Complex.exp (-(2 * π * Complex.I * m * t))))
+  have key : HasSum (fun n : ℤ ↦ ∫ x in (0 : ℝ)..1, d n * Complex.exp (2 * π * Complex.I * n * x) *
+      Complex.exp (-(2 * π * Complex.I * m * x))) (∫ _ in (0 : ℝ)..1, (0 : ℂ)) :=
+    intervalIntegral.hasSum_integral_of_dominated_convergence
+      (μ := MeasureTheory.volume) (a := 0) (b := 1)
+      (F := fun n x ↦ d n * Complex.exp (2 * π * Complex.I * n * x) *
+        Complex.exp (-(2 * π * Complex.I * m * x)))
+      (f := fun _ ↦ 0) (fun n _ ↦ ‖d n‖) (fun n ↦ by fun_prop)
+      (fun n ↦ .of_forall fun t _ ↦ le_of_eq <| by simp [Complex.norm_exp])
+      (.of_forall fun _ _ ↦ hd) intervalIntegrable_const
+      (.of_forall fun t _ ↦ by
+        simpa using (h t).mul_right (Complex.exp (-(2 * π * Complex.I * m * t))))
   have hI (n : ℤ) : ∫ x in (0 : ℝ)..1, d n * Complex.exp (2 * π * Complex.I * n * x) *
       Complex.exp (-(2 * π * Complex.I * m * x)) = if n = m then d m else 0 := by
     have hF (x : ℝ) : d n * Complex.exp (2 * π * Complex.I * n * x) *
@@ -246,15 +248,23 @@ lemma hasMaassFourierExpansion_of_pnat
       if 0 < n then u n.toNat.toPNat' else if n < 0 then v (-n).toNat.toPNat' else 0 := by
   intro z
   rw [← ((hu z).hasSum.add (hv z).hasSum).unique (h z)]
-  have hP := (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ (k : ℤ))
-    (f := fun n : ℤ ↦ if 0 < n then u n.toNat.toPNat' * √z.im *
+  have hP : HasSum (fun n : ℤ ↦ if 0 < n then u n.toNat.toPNat' * √z.im *
       (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
-      else 0) (Nat.cast_injective.comp PNat.coe_injective) ?_).mp ((hu z).hasSum.congr_fun ?_)
-  · have hN := (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ -(k : ℤ))
-      (f := fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
+      else 0) (∑' k : ℕ+, u k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im) *
+      Complex.exp (2 * π * Complex.I * k * z.re)) :=
+    (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ (k : ℤ))
+      (f := fun n : ℤ ↦ if 0 < n then u n.toNat.toPNat' * √z.im *
         (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
-        else 0) (neg_injective.comp <| Nat.cast_injective.comp PNat.coe_injective) ?_).mp
-      ((hv z).hasSum.congr_fun ?_)
+        else 0) (Nat.cast_injective.comp PNat.coe_injective) ?_).mp ((hu z).hasSum.congr_fun ?_)
+  · have hN : HasSum (fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
+        (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
+        else 0) (∑' k : ℕ+, v k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im) *
+        Complex.exp (2 * π * Complex.I * (-k : ℤ) * z.re)) :=
+      (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ -(k : ℤ))
+        (f := fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
+          (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
+          else 0) (neg_injective.comp <| Nat.cast_injective.comp PNat.coe_injective) ?_).mp
+        ((hv z).hasSum.congr_fun ?_)
     · convert hP.add hN using 1
       funext n
       rcases lt_trichotomy n 0 with hn | rfl | hn
@@ -281,7 +291,10 @@ lemma HasMaassCosineExpansion.hasMaassFourierExpansion (h : HasMaassCosineExpans
   have hs (z : ℍ) :
       Summable fun k : ℕ+ ↦ ‖c k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im)‖ := by
     refine summable_norm_iff.mpr ?_
-    have h0 := (h (mk (z.im * Complex.I) (by simpa using z.im_pos))).summable
+    have h0 : Summable fun n : ℕ+ ↦ c n * √(mk (z.im * Complex.I) _).im *
+        (Complex.I * r).besselK (2 * π * n * (mk (z.im * Complex.I) _).im) *
+        cos (2 * π * n * (mk (z.im * Complex.I) _).re) :=
+      (h (mk (z.im * Complex.I) (by simpa using z.im_pos))).summable
     simp only [mk_im, mk_re, Complex.mul_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero, sub_zero, cos_zero,
       Complex.ofReal_one] at h0

@@ -43,7 +43,7 @@ theorem irreducible_T : Irreducible T := irreducible_of_CertificateIrreducibleIn
 abbrev K_gen_2_0_55_1 : K_2_0_55_1 := AdjoinRoot.root min_poly_2_0_55_1
 
 lemma irreducible_poly : Irreducible min_poly_2_0_55_1 := by
-  have := irreducible_T
+  have : Irreducible T := irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp
@@ -65,7 +65,8 @@ axiom LMFDB_NF_2_0_55_1_classNumber : NumberField.classNumber K_2_0_55_1 = 4
 
 axiom LMFDB_NF_2_0_55_1_totallyComplex : IsTotallyComplex K_2_0_55_1
 
-instance LMFDB_NF_2_0_55_1_totallyComplexInstance : IsTotallyComplex K_2_0_55_1 := LMFDB_NF_2_0_55_1_totallyComplex
+instance LMFDB_NF_2_0_55_1_totallyComplexInstance : IsTotallyComplex K_2_0_55_1 :=
+  LMFDB_NF_2_0_55_1_totallyComplex
 
 axiom LMFDB_NF_2_0_55_1_isCM : NumberField.IsCMField K_2_0_55_1
 

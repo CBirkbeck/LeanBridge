@@ -1,4 +1,3 @@
-
 import Mathlib
 import LeanBridge.LMFDB.Tactic.LMFDB_search
 -- import LeanBridge.LMFDB.NumberFields.LMFDB_Proof_2_2_8_1
@@ -38,7 +37,7 @@ def K_gen_int : 𝓞 K_2_2_8_1 := ⟨K_gen, K_int⟩
 
 -- Lemma stating that the polynomial identity for the generator holds
 lemma K_gen_int_pol : K_gen_int^2 - 2 = 0 := by
-  simp [K_gen_int, min_poly_2_2_8_1]
+  simp [K_gen_int]
   suffices K_gen^2 - 2 = 0 by
     exact RingOfIntegers.coe_eq_zero_iff.mp this
   have hf : min_poly_2_2_8_1 = Polynomial.X ^ 2 - 2 := by

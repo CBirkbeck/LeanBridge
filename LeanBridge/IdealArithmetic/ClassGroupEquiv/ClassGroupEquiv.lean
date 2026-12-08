@@ -37,12 +37,14 @@ lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRi
     Submodule.span S (I : Set P) =
     FractionalIdeal.coeToSubmodule ((FractionalIdeal.spanSingleton  (S := S₂) ((hu.unit.inv) : P))
       *  FractionalIdeal.coeIdeal (Ideal.map (algebraMap R S) I.num)) := by
-  have aux1 := FractionalIdeal.den_mul_self_eq_num I
+  have aux1 : I.den • (I : Submodule R P) = Submodule.map (Algebra.linearMap R P) I.num :=
+    FractionalIdeal.den_mul_self_eq_num I
   apply_fun (fun x => x.carrier) at aux1
   apply_fun Submodule.span S at aux1
   simp only [ Submodule.carrier_eq_coe, Submodule.map_coe,
     Algebra.linearMap_apply] at aux1
-  have aux := Submodule.span_smul (R := S) ((I.den)) (I : Set P)
+  have aux : Submodule.span S (I.den • (I : Set P)) = I.den • Submodule.span S (I : Set P) :=
+    Submodule.span_smul (R := S) ((I.den)) (I : Set P)
   apply_fun (fun x => (((algebraMap R S) ↑(I.den)) • x : Submodule S P))
   simp
   convert aux1
@@ -58,7 +60,8 @@ lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRi
     rw [Ideal.submodule_span_eq, IsLocalization.coeSubmodule_span,
       ← Set.image_comp, Submodule.span_mul_span, ← Submodule.span_smul (algebraMap R S (I.den )) _]
     congr
-    have auxf := IsScalarTower.algebraMap_eq R S P
+    have auxf : algebraMap R P = (algebraMap S P).comp (algebraMap R S) :=
+      IsScalarTower.algebraMap_eq R S P
     apply_fun (fun x => x.toFun) at auxf
     simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
       MonoidHom.coe_ofClass, RingHom.coe_comp] at auxf
@@ -69,14 +72,16 @@ lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRi
     simp_rw [Algebra.smul_def, ← mul_assoc, IsUnit.mul_val_inv, one_mul, Algebra.linearMap_apply]
   · refine Function.Injective.of_eq_imp_le ( f := fun x ↦ (algebraMap R S) ↑I.den • x) ?_
     intro x y hxy i hi
-    have :=  hxy ▸ (Submodule.smul_mem_pointwise_smul i ((algebraMap R S) ↑I.den) x hi)
+    have : (algebraMap R S) ↑I.den • i ∈ (algebraMap R S) ↑I.den • y :=
+      hxy ▸ (Submodule.smul_mem_pointwise_smul i ((algebraMap R S) ↑I.den) x hi)
     rw [Submodule.mem_smul_pointwise_iff_exists] at this
     obtain ⟨b, hb1, hb2⟩ := this
     apply_fun (fun x => (hu.unit.inv) • x) at hb2
     simp_rw [Algebra.smul_def _ b, ← (IsScalarTower.algebraMap_apply R S P ↑I.den),
-      Algebra.smul_def _ i, ← (IsScalarTower.algebraMap_apply R S P ↑I.den) , Algebra.smul_def] at hb2
-    simp only [ ← mul_assoc, Algebra.algebraMap_self_apply, Units.inv_eq_val_inv, IsUnit.val_inv_mul,
-      one_mul] at hb2
+      Algebra.smul_def _ i, ← (IsScalarTower.algebraMap_apply R S P ↑I.den) ,
+      Algebra.smul_def] at hb2
+    simp only [ ← mul_assoc, Algebra.algebraMap_self_apply, Units.inv_eq_val_inv,
+      IsUnit.val_inv_mul, one_mul] at hb2
     rw [← hb2]
     exact hb1
 
@@ -88,13 +93,13 @@ noncomputable def FractionalIdeal.map_map {R S P : Type*} [CommRing R] [CommRing
     (h : (algebraMap R S)'' S₁ ≤ S₂) : FractionalIdeal S₁ P →* FractionalIdeal S₂ P where
   toFun := by
     intro I
-    have hu : IsUnit ((algebraMap R P) I.den) := by
+    haveI hu : IsUnit ((algebraMap R P) I.den) := by
       rw [← Eq.symm (IsScalarTower.algebraMap_apply R S P _)]
       refine IsLocalization.map_units _ (⟨(algebraMap R S) ↑I.den , ?_ ⟩ : S₂)
       apply h
       use I.den.1 , I.den.2
-    let J := FractionalIdeal.spanSingleton  (S := S₂) hu.unit.inv
-    let II := (Ideal.map (algebraMap R S) I.num : FractionalIdeal S₂ P)
+    letI J : FractionalIdeal S₂ P := FractionalIdeal.spanSingleton  (S := S₂) hu.unit.inv
+    letI II : FractionalIdeal S₂ P := (Ideal.map (algebraMap R S) I.num : FractionalIdeal S₂ P)
     exact J * II
   map_one' := by
     dsimp
@@ -163,8 +168,8 @@ noncomputable def FractionalIdeal.mapOfInjective' {R S : Type*} (F K : Type*) [C
     (hinj : Function.Injective (algebraMap R S)) [IsFractionRing R F] [IsFractionRing S K] :
       FractionalIdeal (nonZeroDivisors R) F →* FractionalIdeal (nonZeroDivisors S) K := by
   letI:  Algebra R K := ((algebraMap S K).comp (algebraMap R S)).toAlgebra
-  let ψ : F →+* K := IsFractionRing.map hinj
-  let ψa : F →ₐ[R] K := by
+  letI ψ : F →+* K := IsFractionRing.map hinj
+  letI ψa : F →ₐ[R] K := by
     refine AlgHom.mk' ψ ?_
     intro c x
     rw [Algebra.smul_def c (ψ x)]
@@ -172,7 +177,7 @@ noncomputable def FractionalIdeal.mapOfInjective' {R S : Type*} (F K : Type*) [C
     rw [IsLocalization.map_smul, Algebra.smul_def _ _]
     rfl
   haveI : IsScalarTower R S K := IsScalarTower.of_algebraMap_eq (congrFun rfl)
-  let f : (FractionalIdeal (nonZeroDivisors R) K) →*
+  letI f : (FractionalIdeal (nonZeroDivisors R) K) →*
     (FractionalIdeal (nonZeroDivisors S) K) :=
     FractionalIdeal.mapOfInjective (hinj)
   exact
@@ -213,15 +218,15 @@ lemma FractionalIdeal.mapOfInjective_apply_int' {R S : Type*} (F K : Type*) [Com
 noncomputable def ClassGroup.mapOfInjective {R S : Type*} [CommRing R]
     [CommRing S] [IsDomain R] [IsDomain S] {φ : R →+* S} (hinj : Function.Injective φ) :
     ClassGroup R →* ClassGroup S := by
-  let F := FractionRing R
-  let K := FractionRing S
+  letI F : Type _ := FractionRing R
+  letI K : Type _ := FractionRing S
   letI : Algebra R S := φ.toAlgebra
   letI : Algebra R K := ((algebraMap S K).comp (algebraMap R S)).toAlgebra
   letI : Module R K := Algebra.toModule
   haveI : @IsScalarTower R S K _ _ Algebra.toSMul := .of_algebraMap_eq (congrFun rfl)
-  let ψ : F →+* K := IsFractionRing.map hinj
+  letI ψ : F →+* K := IsFractionRing.map hinj
   unfold ClassGroup
-  let g : (FractionalIdeal (nonZeroDivisors R) F) →*
+  letI g : (FractionalIdeal (nonZeroDivisors R) F) →*
     (FractionalIdeal (nonZeroDivisors S) K) := FractionalIdeal.mapOfInjective' _ _ hinj
   refine QuotientGroup.map _ _ (Units.map g) ?_
   · intro x hx
@@ -248,8 +253,8 @@ noncomputable def ClassGroup.mapOfInjective {R S : Type*} [CommRing R]
 
 -- I need algebra instance to exist for FractionalIdeal.mapOfInjective'
 
-def ClassGroup.mapOfInjective_apply {R S : Type*} [CommRing R]
-    [CommRing S] [IsDomain R] [IsDomain S] [Algebra R S] (hinj : Function.Injective (algebraMap R S))
+lemma ClassGroup.mapOfInjective_apply {R S : Type*} [CommRing R] [CommRing S] [IsDomain R]
+    [IsDomain S] [Algebra R S] (hinj : Function.Injective (algebraMap R S))
     (I : (FractionalIdeal (nonZeroDivisors R) (FractionRing R))ˣ) :
     ClassGroup.mapOfInjective hinj (ClassGroup.mk (FractionRing R) I) =
       ClassGroup.mk (FractionRing S)
@@ -284,7 +289,7 @@ lemma ClassGroup.mapOfInjective_inverse_apply {R S : Type*} [CommRing R]
     (ClassGroup.mapOfInjective (φ := φ.toRingHom) (RingEquiv.injective φ) I) = I := by
   let : Algebra R S := φ.toRingHom.toAlgebra
   let : Algebra S R := φ.symm.toRingHom.toAlgebra
-  let J := Quot.out I
+  let J : (FractionalIdeal (nonZeroDivisors R) (FractionRing R))ˣ := Quot.out I
   have : ClassGroup.mk (FractionRing R) J = I := by
     rw [← ClassGroup.Quot_mk_eq_mk]
     exact Quot.out_eq I
@@ -308,8 +313,12 @@ lemma ClassGroup.mapOfInjective_inverse_apply {R S : Type*} [CommRing R]
         simp only [IsFractionRing.map, IsLocalization.map_smul] }
   have : RingHomSurjective φ.symm.toRingHom := by
     refine { is_surjective := RingEquiv.surjective φ.symm }
-  have := Submodule.map_coe φsymml ↑(Submodule.span S ((IsFractionRing.map (j := φ.toRingHom)
-    (RingEquiv.injective φ)) '' (↑J : Set (FractionRing R))))
+  have : ↑(Submodule.map φsymml (Submodule.span S ((IsFractionRing.map (j := φ.toRingHom)
+      (RingEquiv.injective φ)) '' (↑J : Set (FractionRing R))))) =
+      φsymml '' (Submodule.span S ((IsFractionRing.map (j := φ.toRingHom)
+      (RingEquiv.injective φ)) '' (↑J : Set (FractionRing R))) : Submodule S (FractionRing S)) :=
+    Submodule.map_coe φsymml ↑(Submodule.span S ((IsFractionRing.map (j := φ.toRingHom)
+      (RingEquiv.injective φ)) '' (↑J : Set (FractionRing R))))
   erw [← this, Submodule.span_image, Submodule.span_span, ← Submodule.span_image, ← Set.image_comp]
   suffices heqid : ⇑φsymml ∘ ⇑(IsFractionRing.map
     (j := φ.toRingHom) ((RingEquiv.injective φ))) = id by

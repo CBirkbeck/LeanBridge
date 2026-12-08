@@ -88,7 +88,7 @@ variable (A z) in
 lemma analyticOrderAt_prod_add_div_two_pi :
     analyticOrderAt (fun s : ℂ ↦ (A.map fun a ↦ (s + a) / (2 * π)).prod) z = A.count (-z) := by
   induction A using Multiset.induction_on with
-  | empty => simp [analyticOrderAt_eq_zero]
+  | empty => simp
   | cons b A ih =>
     have hπ : (2 * π : ℂ) ≠ 0 :=
       mod_cast Real.two_pi_pos.ne'
@@ -102,7 +102,7 @@ lemma analyticOrderAt_prod_add_div_two_pi :
           simp [div_eq_mul_inv, sub_eq_add_neg]
         rw [hf, analyticOrderAt_mul (by fun_prop) analyticAt_const,
           analyticOrderAt_id_sub_const_self]
-        simp [analyticOrderAt_eq_zero]
+        simp
       · refine analyticOrderAt_eq_zero.mpr <| .inr <| div_ne_zero (fun h' ↦ h ?_) hπ
         linear_combination -h'
     simp only [Multiset.map_cons, Multiset.prod_cons, Multiset.count_cons]

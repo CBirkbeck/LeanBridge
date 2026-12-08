@@ -22,6 +22,7 @@ theorem K_discr' : discr K = 3790297 := K_discr
 lemma K_nrComplexPlaces' : InfinitePlace.nrComplexPlaces K = 2 := K_nrComplexPlaces
 
 def class_group_equiv' :
-  (∀ i : Fin 2 , (ZMod (![2, 2] i))) ≃+ Additive (ClassGroup (RingOfIntegers K)) := class_group_equiv
+  (∀ i : Fin 2 , (ZMod (![2, 2] i))) ≃+
+    Additive (ClassGroup (RingOfIntegers K)) := class_group_equiv
 
-theorem class_number_K_eq_4' : classNumber K = 4 := class_number_K_eq_4 
+theorem class_number_K_eq_4' : classNumber K = 4 := class_number_K_eq_4

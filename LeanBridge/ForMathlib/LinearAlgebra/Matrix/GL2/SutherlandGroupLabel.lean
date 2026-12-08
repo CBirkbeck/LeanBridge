@@ -566,7 +566,7 @@ lemma IsSutherlandLabel.eq_of_length_eq (hL : IsSutherlandLabel p H L)
   refine SutherlandGroupLabel.ext rfl ?_ rfl
   clear hL hL'
   cases S <;> rcases ps with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨e, ps⟩⟩⟩⟩ <;>
-    rcases ps' with _ | ⟨a', _ | ⟨b', _ | ⟨c', _ | ⟨e', ps'⟩⟩⟩⟩ <;> try simp at hlen
+    rcases ps' with _ | ⟨a', _ | ⟨b', _ | ⟨c', _ | ⟨e', ps'⟩⟩⟩⟩ <;> simp at hlen
   all_goals simp only [SutherlandGroupLabel.ParamsOf] at h h'
   all_goals first
     | rfl
@@ -624,7 +624,7 @@ lemma IsSutherlandLabel.eq (hL : IsSutherlandLabel p H L) (hL' : IsSutherlandLab
   have h : SutherlandGroupLabel.ParamsOf p H ⟨S, ps, d⟩ := hL.2.2.2
   have h' : SutherlandGroupLabel.ParamsOf p H ⟨S, ps', d⟩ := hL'.2.2.2
   cases S <;> rcases ps with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨e, ps⟩⟩⟩⟩ <;>
-    rcases ps' with _ | ⟨a', _ | ⟨b', _ | ⟨c', _ | ⟨e', ps'⟩⟩⟩⟩ <;> try simp at hlen
+    rcases ps' with _ | ⟨a', _ | ⟨b', _ | ⟨c', _ | ⟨e', ps'⟩⟩⟩⟩ <;> simp at hlen
   all_goals simp only [SutherlandGroupLabel.ParamsOf] at h h'
   all_goals first
     | exact absurd rfl hNs

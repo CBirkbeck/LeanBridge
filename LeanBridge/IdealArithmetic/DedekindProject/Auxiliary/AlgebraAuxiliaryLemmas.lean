@@ -23,7 +23,7 @@ some assumptions, like that of some spaces being fields or integrally closed.  -
 lemma IsAdjoinRoot.minpoly_root {Q K : Type*} [Field Q] [CommRing K] [Algebra Q K]
     {f : Q[X]} (A : IsAdjoinRoot K f) (hf : f ≠ 0 ) :
     minpoly Q (A.root) = f * Polynomial.C (Polynomial.leadingCoeff f)⁻¹ := by
-  let φ := IsAdjoinRoot.algEquiv A (AdjoinRoot.isAdjoinRoot f)
+  let φ : K ≃ₐ[Q] AdjoinRoot f := IsAdjoinRoot.algEquiv A (AdjoinRoot.isAdjoinRoot f)
   rw [← minpoly.algEquiv_eq φ (root A), IsAdjoinRoot.algEquiv_root A (AdjoinRoot.isAdjoinRoot f)]
   exact AdjoinRoot.minpoly_root hf
 
@@ -47,14 +47,16 @@ lemma Polynomial.Monic_dvd_iff_fraction_map_dvd_fraction_map' {R K : Type*}
       Polynomial.degree_map_eq_of_injective (IsFractionRing.injective R K) (p %ₘ q)
     have hdeg2 : (map (algebraMap R K) q).degree = q.degree :=
       Polynomial.degree_map_eq_of_injective (IsFractionRing.injective R K) q
-    have hdle := Polynomial.degree_le_of_dvd hdvd ((Polynomial.map_ne_zero_iff
-      (IsFractionRing.injective R K)).2 h)
+    have hdle : (map (algebraMap R K) q).degree ≤ (map (algebraMap R K) (p %ₘ q)).degree :=
+      Polynomial.degree_le_of_dvd hdvd
+        ((Polynomial.map_ne_zero_iff (IsFractionRing.injective R K)).2 h)
     rw [hdeg1, hdeg2] at hdle
     exact (lt_self_iff_false _).1 (lt_of_le_of_lt hdle (Polynomial.degree_modByMonic_lt p hq))
   rw [Polynomial.modByMonic_eq_zero_iff_dvd hq, ← AdjoinRoot.mk_eq_zero] at this
   exact AdjoinRoot.mk_eq_zero.mp this
 
--- We don't use `minpoly.isIntegrallyClosed_eq_field_fractions` because we don't assume `K` is a domain·
+-- We don't use `minpoly.isIntegrallyClosed_eq_field_fractions` because we don't assume `K` is a
+-- domain·
 lemma Algebra.minpoly_fraction_field {R Q K : Type*}
     [CommRing R] [IsDomain R] [Field Q] [Algebra R Q] [IsFractionRing R Q] [CommRing K]
     [Algebra R K] [Algebra Q K] [IsScalarTower R Q K] (T : Polynomial R)
@@ -82,9 +84,9 @@ noncomputable def Algebra.adjoin_isAdjoinRoot {R Q K : Type*}
     [Algebra R K] [Algebra Q K] [IsScalarTower R Q K] (T : Polynomial R)
     (hm : Monic T) (x : K) (hmin: minpoly Q x = map (algebraMap R Q ) T) :
     IsAdjoinRoot (Algebra.adjoin R {x}) T := by
-    have hmin2 : minpoly R x = T := Algebra.minpoly_fraction_field T hm x hmin
+    haveI hmin2 : minpoly R x = T := Algebra.minpoly_fraction_field T hm x hmin
     refine IsAdjoinRoot.ofAlgEquiv (AdjoinRoot.isAdjoinRoot T) ?_
-    let e : AdjoinRoot T ≃ₐ[R] AdjoinRoot (minpoly R x) := by
+    letI e : AdjoinRoot T ≃ₐ[R] AdjoinRoot (minpoly R x) := by
       refine Ideal.quotientEquivAlgOfEq R (show Ideal.span {T} =
         Ideal.span {(minpoly R x)} by rw [hmin2])
     refine AlgEquiv.trans (A₂ := AdjoinRoot (minpoly R x)) e ?_
@@ -98,7 +100,7 @@ noncomputable def Algebra.adjoin_isAdjoinRoot {R Q K : Type*}
       coe_aeval_mk_apply, ZeroMemClass.coe_zero] at ha
     have : aeval x ((map (algebraMap R Q)) P) = 0 := by
       simp only [aeval_map_algebraMap, *]
-    have := minpoly.dvd Q x this
+    have : minpoly Q x ∣ map (algebraMap R Q) P := minpoly.dvd Q x this
     rw [hmin, Polynomial.Monic_dvd_iff_fraction_map_dvd_fraction_map' hm,
       ← AdjoinRoot.mk_eq_zero, ← hmin2 ] at this
     rw [this] at hP
@@ -116,10 +118,9 @@ lemma Algebra.adjoin_isAdjoinRoot_root {R Q K : Type*}
     AdjoinRoot.Minpoly.coe_toAdjoin_mk_X]
   rw [Algebra.minpoly_fraction_field T hm x hmin]
 
-noncomputable def Algebra.adjoin_isAdjoinRootOfIsAdjoinRoot {R Q K : Type*}
-    [CommRing R] [IsDomain R] [Field Q]
-    [Algebra R Q] [IsFractionRing R Q] [CommRing K] [Algebra R K] [Algebra Q K] [IsScalarTower R Q K]
-    (T : Polynomial R) (hm : Monic T)
+noncomputable def Algebra.adjoin_isAdjoinRootOfIsAdjoinRoot {R Q K : Type*} [CommRing R]
+    [IsDomain R] [Field Q] [Algebra R Q] [IsFractionRing R Q] [CommRing K] [Algebra R K]
+    [Algebra Q K] [IsScalarTower R Q K] (T : Polynomial R) (hm : Monic T)
     (k : IsAdjoinRoot K (T.map (algebraMap R Q))) : IsAdjoinRoot (Algebra.adjoin R {k.root}) T := by
   refine Algebra.adjoin_isAdjoinRoot (Q := Q) T hm k.root ?_
   rw [IsAdjoinRoot.minpoly_root k (Monic.ne_zero (Monic.map (algebraMap R Q) hm)),
@@ -182,8 +183,8 @@ lemma surj_fraction_ring_of_eq_rank {R Q K : Type*} {n : ℕ}
     · exact Submonoid.mul_mem (nonZeroDivisors R) hm2 h1z
 
 -- Similar to NumberField.RingOfIntegers.instIsLocalizationAlgebraMapSubmonoidIntNonZeroDivisors,
---which uses IsIntegralClosure.isLocalization_of_isSeparable· But we don't need to assume that `K` is a field
---nor that `O` is the integral closure of `R`·
+--which uses IsIntegralClosure.isLocalization_of_isSeparable· But we don't need to assume that `K`
+--is a field nor that `O` is the integral closure of `R`·
 
 lemma isLocalization_fraction_ring_of_eq_rank {R Q K : Type*} {n : ℕ}
     [NeZero n][CommRing R] [IsDomain R] [Field Q] [Algebra R Q]
@@ -215,11 +216,11 @@ lemma isLocalization_fraction_ring_of_eq_rank {R Q K : Type*} {n : ℕ}
     simp only [OneMemClass.coe_one, one_mul]
     exact SetCoe.ext hxy
 
-lemma discr_eq_discr_fraction_field {R Q K : Type*} {n : ℕ}
-    [NeZero n] [CommRing R] [IsDomain R] [Field Q] [Algebra R Q]
-    [IsFractionRing R Q] [CommRing K] [Algebra R K] [Algebra Q K] [IsScalarTower R Q K]
-    [FiniteDimensional Q K] (hd : Module.finrank Q K = n) (O : Subalgebra R K)
-    (b : Basis (Fin n) R O) : algebraMap R Q (Algebra.discr R b ) = Algebra.discr Q (O.val ∘ b) := by
+lemma discr_eq_discr_fraction_field {R Q K : Type*} {n : ℕ} [NeZero n] [CommRing R] [IsDomain R]
+    [Field Q] [Algebra R Q] [IsFractionRing R Q] [CommRing K] [Algebra R K] [Algebra Q K]
+    [IsScalarTower R Q K] [FiniteDimensional Q K] (hd : Module.finrank Q K = n) (O : Subalgebra R K)
+    (b : Basis (Fin n) R O) :
+    algebraMap R Q (Algebra.discr R b ) = Algebra.discr Q (O.val ∘ b) := by
   have : IsLocalization (Algebra.algebraMapSubmonoid O (nonZeroDivisors R)) K :=
     isLocalization_fraction_ring_of_eq_rank hd O b
   have : (Basis.localizationLocalization Q (nonZeroDivisors R) K ) b = (O.val ∘ b) := by
@@ -240,10 +241,10 @@ lemma discr_of_matrix_mulVec_fraction_field {R Q K : Type*} {n : ℕ}
 
 lemma discr_eq_discr_fraction_field_powerBasis {R Q K : Type*} {n : ℕ} [NeZero n] [CommRing R]
     [IsDomain R] [Field Q] [Algebra R Q] [IsFractionRing R Q] [CommRing K] [Algebra R K]
-    [Algebra Q K] [IsScalarTower R Q K]
-    (O : Type*) [CommRing O] [Algebra R O] (T : Polynomial R) (hdeg : T.natDegree = n)
-    (f : IsAdjoinRootMonic O T) (k : IsAdjoinRootMonic K (T.map (algebraMap R Q))) :
-    (algebraMap R Q) (Algebra.discr R f.powerBasis.basis) = (Algebra.discr Q k.powerBasis.basis) := by
+    [Algebra Q K] [IsScalarTower R Q K] (O : Type*) [CommRing O] [Algebra R O] (T : Polynomial R)
+    (hdeg : T.natDegree = n) (f : IsAdjoinRootMonic O T)
+    (k : IsAdjoinRootMonic K (T.map (algebraMap R Q))) : (algebraMap R Q)
+    (Algebra.discr R f.powerBasis.basis) = (Algebra.discr Q k.powerBasis.basis) := by
   have : FiniteDimensional Q K := Module.Basis.finiteDimensional_of_finite k.powerBasis.basis
   have hdegeq : (map (algebraMap R Q) T).natDegree = T.natDegree := by
     rw [natDegree_map_eq_iff, f.monic]
@@ -259,8 +260,8 @@ lemma discr_eq_discr_fraction_field_powerBasis {R Q K : Type*} {n : ℕ} [NeZero
   have : NeZero (f.powerBasis.dim ) := by rw [pbdim] ;  infer_instance
   rw [Algebra.discr_eq_discr_of_algEquiv f.powerBasis.basis (Algebra.adjoinRootEquivOfRootMem
     O T f.monic f.toIsAdjoinRoot k.toIsAdjoinRoot)]
-  let B := Basis.map f.powerBasis.basis (Algebra.adjoinRootEquivOfRootMem O T f.monic
-    f.toIsAdjoinRoot k.toIsAdjoinRoot).toLinearEquiv
+  let B : Basis (Fin f.powerBasis.dim) R (Algebra.adjoin R {k.root}) := Basis.map f.powerBasis.basis
+    (Algebra.adjoinRootEquivOfRootMem O T f.monic f.toIsAdjoinRoot k.toIsAdjoinRoot).toLinearEquiv
   erw [← Algebra.discr_reindex _ B (finCongr pbdim) ,  ← Basis.coe_reindex ]
   rw [← Algebra.discr_reindex _ ((k.powerBasis).basis ) (finCongr pbdim')]
   rw [discr_eq_discr_fraction_field hkdim]
@@ -280,7 +281,8 @@ noncomputable def Subalgebra.algEquivOfInclusion {R M : Type _} [CommRing R]
 noncomputable def Subalgebra.linearEquivOfInclusion {R M : Type _} [CommRing R]
     [CommRing M] [Algebra R M] (O Om : Subalgebra R M) (hm : O ≤ Om) :
     O ≃ₗ[R] Subalgebra.toSubmodule (Subalgebra.inclusion hm).range := by
-  have equiv := AlgEquiv.toLinearEquiv (Subalgebra.algEquivOfInclusion _ _ hm)
+  letI equiv : O ≃ₗ[R] (Subalgebra.inclusion hm).range :=
+    AlgEquiv.toLinearEquiv (Subalgebra.algEquivOfInclusion _ _ hm)
   exact equiv
 
 /-- If `O ≤ O'` and a basis for `O'` is obtained from a basis `(b₁, …, bₙ)` of `O`
@@ -294,7 +296,7 @@ lemma inv_matrix_eq_integral_fraction_field {n : ℕ} {R Q K : Type*} [NeZero n]
     A⁻¹ = Matrix.map (LinearMap.toMatrix (b.map (Subalgebra.linearEquivOfInclusion _ _ hm))
       b' (Submodule.subtype ((Subalgebra.toSubmodule (Subalgebra.inclusion hm).range)) )).transpose
       (algebraMap R Q) := by
-  have hbc := hb
+  have hbc : O'.val ∘ b' = (A.map (algebraMap Q K)).mulVec (O.val ∘ b) := hb
   have hlin : LinearIndependent Q (Subtype.val ∘ b') := by
       rw [← LinearIndependent.iff_fractionRing (R := R)]
       refine LinearIndependent.map' b'.linearIndependent
@@ -310,7 +312,7 @@ lemma inv_matrix_eq_integral_fraction_field {n : ℕ} {R Q K : Type*} [NeZero n]
   ext i
   unfold Matrix.mulVec ; unfold dotProduct
   simp only [ Matrix.map_apply, LinearMap.toMatrix_transpose_apply]
-  simp only [Subalgebra.coe_val, Function.comp_apply, Basis.map_apply, Submodule.coe_subtype]
+  simp only [Subalgebra.coe_val, Function.comp_apply, Basis.map_apply]
   have : (b i : K) =  algebraMap O' K ((O.linearEquivOfInclusion O' hm) (b i)) := rfl
   rw [this]
   nth_rw 1 [← Basis.sum_repr b' ((O.linearEquivOfInclusion O' hm) (b i))]
@@ -345,14 +347,14 @@ lemma inv_det_eq_integral_fraction_field {n : ℕ} {R Q K : Type*} [NeZero n] [C
     (b' : Basis (Fin n) R O') (A : Matrix (Fin n) (Fin n) Q)
     (hb : O'.val ∘ b' = (A.map (algebraMap Q K)).mulVec (O.val ∘ b) ) :
     ∃ (r : R), (algebraMap R Q r) = A.det⁻¹ := by
-  use ((LinearMap.toMatrix (b.map (Subalgebra.linearEquivOfInclusion _ _ hm))
-    b' (Submodule.subtype ((Subalgebra.toSubmodule (Subalgebra.inclusion hm).range)) )).transpose).det
+  use ((LinearMap.toMatrix (b.map (Subalgebra.linearEquivOfInclusion _ _ hm)) b'
+    (Submodule.subtype ((Subalgebra.toSubmodule (Subalgebra.inclusion hm).range)) )).transpose).det
   simp_rw [RingHom.map_det, RingHom.mapMatrix_apply,
     ← inv_matrix_eq_integral_fraction_field O O' hm b b' A hb]
   simp only [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
 
-/-- If `s` is a subset of an `R`-algebra `M`, then the `R`-span of `s` is closed under multiplication
-if and only if every pairwise product of elements in `s` lies in the span of `s`·  -/
+/-- If `s` is a subset of an `R`-algebra `M`, then the `R`-span of `s` is closed under
+multiplication if and only if every pairwise product of elements in `s` lies in the span of `s`· -/
 lemma span_closed_multiplication_iff_closed_mul_mems {R M : Type*} [CommSemiring R]
     [Semiring M] [Algebra R M] (s : Set M) :
     ( ∀ (x y : M) , x ∈ Submodule.span R s  → y ∈ Submodule.span R s → x * y ∈ Submodule.span R s )
@@ -361,7 +363,7 @@ lemma span_closed_multiplication_iff_closed_mul_mems {R M : Type*} [CommSemiring
   · intros h x y hx hy
     exact h x y (Submodule.subset_span hx) (Submodule.subset_span hy)
   · intros h x y hx hy
-    have := Submodule.mul_mem_mul hx hy
+    have : x * y ∈ Submodule.span R s * Submodule.span R s := Submodule.mul_mem_mul hx hy
     rw [Submodule.span_mul_span R s s]  at this
     refine (Submodule.span_le.2 ?_ ) this
     intros a ha
@@ -440,9 +442,10 @@ lemma le_integralClosure_of_basis  {K R ι: Type*} [Fintype ι] [CommRing K][Com
 
 /-- If `O` is obtained by adjoining to a domain `R` a root of a prime polynomial with
 coefficients in `R`, then it is a domain· -/
-theorem isDomainOfIsAdjointRootPrime {O R: Type _} [CommRing O][CommRing R][IsDomain R] [Algebra R O]
-    (T : R[X]) (hp : Prime T) (hj : IsAdjoinRoot O T) : IsDomain O := by
-  have := AlgEquiv.toRingEquiv (IsAdjoinRoot.algEquiv hj (AdjoinRoot.isAdjoinRoot T))
+theorem isDomainOfIsAdjointRootPrime {O R: Type _} [CommRing O][CommRing R][IsDomain R]
+    [Algebra R O] (T : R[X]) (hp : Prime T) (hj : IsAdjoinRoot O T) : IsDomain O := by
+  have : O ≃+* AdjoinRoot T :=
+    AlgEquiv.toRingEquiv (IsAdjoinRoot.algEquiv hj (AdjoinRoot.isAdjoinRoot T))
   have _ : IsDomain (AdjoinRoot T) := AdjoinRoot.isDomain_of_prime hp
   exact MulEquiv.isDomain (AdjoinRoot T) this
 

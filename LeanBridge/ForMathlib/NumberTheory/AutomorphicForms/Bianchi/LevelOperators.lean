@@ -193,7 +193,7 @@ lemma mem_gamma0Upper_iff : γ ∈ gamma0Upper M q ↔ (M : 𝓞 K) ∣ γ.val 1
   Iff.rfl
 
 noncomputable instance [NumberField K] (q : (𝓞 K)⁰) : Fintype (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
-  have : Finite (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
+  haveI : Finite (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
     Ideal.finiteQuotientOfFreeOfNeBot _ (by simp)
   Fintype.ofFinite _
 

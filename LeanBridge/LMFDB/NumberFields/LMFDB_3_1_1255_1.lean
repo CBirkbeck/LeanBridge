@@ -9,7 +9,8 @@ noncomputable section
 
 open NumberField Polynomial
 
-abbrev min_poly_3_1_1255_1 : Polynomial ℚ := (1) * Polynomial.X ^ 3 + (-1) * Polynomial.X ^ 2 + (4) * Polynomial.X + (5)
+abbrev min_poly_3_1_1255_1 : Polynomial ℚ :=
+  (1) * Polynomial.X ^ 3 + (-1) * Polynomial.X ^ 2 + (4) * Polynomial.X + (5)
 
 abbrev K_3_1_1255_1 := AdjoinRoot min_poly_3_1_1255_1
 
@@ -45,7 +46,7 @@ theorem irreducible_T : Irreducible T := irreducible_of_CertificateIrreducibleIn
 abbrev K_gen_3_1_1255_1 : K_3_1_1255_1 := AdjoinRoot.root min_poly_3_1_1255_1
 
 lemma irreducible_poly : Irreducible min_poly_3_1_1255_1 := by
-  have := irreducible_T
+  have : Irreducible T := irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp

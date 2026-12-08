@@ -37,9 +37,8 @@ open Ring
 
 namespace Ideal
 
-variable {S : Type*} [CommRing S] [IsDedekindDomain S] [Infinite S] [Module.Free ℤ S]
-  [Module.Finite ℤ S] (r : Ideal S → Ideal S → Prop) [IsStrictTotalOrder (Ideal S) r]
-  (I : Ideal S) {J : Ideal S}
+variable {S : Type*} [CommRing S] [IsDedekindDomain S] [Module.Finite ℤ S]
+  (r : Ideal S → Ideal S → Prop) [IsStrictTotalOrder (Ideal S) r] (I : Ideal S) {J : Ideal S}
 
 /-- The **index** `i` (LMFDB `nf.ideal_labels`) of an ideal `I` of a ring of integers `S` among the
 ideals of its norm `N`, for an ordering `r` of the ideals: `1` plus the number of ideals of norm `N`

@@ -51,21 +51,22 @@ open Polynomial Complex
 
 section AuxiliaryLemmas
 
-lemma List.pow_le_prod {R : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (l : List R) (d : R)
-    (hd : 0 ≤ d) (h : ∀ a ∈ l, d ≤ a) (hneq : l ≠ List.nil) : d ^ l.length ≤ l.prod := by
+lemma List.pow_le_prod {R : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
+    (l : List R) (d : R) (hd : 0 ≤ d) (h : ∀ a ∈ l, d ≤ a) (hneq : l ≠ List.nil) :
+    d ^ l.length ≤ l.prod := by
   induction l
   case _  =>
     contradiction
   case _ a  l' l_ih =>
     rw [List.prod_cons]
-    have h' :=  h a
-    simp only [List.find?, List.mem_cons, true_or, forall_true_left] at h'
+    have h' : a ∈ a :: l' → d ≤ a :=  h a
+    simp only [List.mem_cons, true_or, forall_true_left] at h'
     by_cases hk :  l' = List.nil
     rw [hk]
-    simp only [List.prod_nil, mul_one, length_singleton, pow_one, gt_iff_lt]
+    simp only [List.prod_nil, mul_one, length_singleton, pow_one]
     exact h'
-    have := l_ih (λ a ha => h a (List.mem_cons_of_mem _ ha) ) hk
-    simp only [length_cons, Nat.succ_eq_add_one, gt_iff_lt]
+    have : d ^ l'.length ≤ l'.prod := l_ih (λ a ha => h a (List.mem_cons_of_mem _ ha) ) hk
+    simp only [length_cons]
     rw [add_comm, pow_add, pow_one]
     refine mul_le_mul h' (this) ?_ ?_
     exact pow_nonneg hd l'.length
@@ -88,7 +89,7 @@ lemma pow_lt_abs_eval {R K : Type*} [CommRing R] [Field K] (m : R) (i : R →+* 
     (hroots : ∀ x ∈ Polynomial.roots (p.map i), (abs x) ≤ ρ )
     (h : ρ ≤ abs (i m) ) : (abs (i m) - ρ) ^ d ≤ abs (i (p.eval m)) := by
   rw [← Polynomial.eval₂_hom , ← Polynomial.eval_map, hsplit.eq_prod_roots]
-  simp only [algebraMap.coe_one, eval_mul, eval_C, AbsoluteValue.map_mul]
+  simp only [eval_mul, eval_C, AbsoluteValue.map_mul]
   rw [Polynomial.eval_multiset_prod]
   simp only [Multiset.map_map, Function.comp_apply, eval_sub, eval_X, eval_C]
   rw [← one_mul ((abs (i m) - ρ) ^ d )]
@@ -109,8 +110,8 @@ lemma pow_lt_abs_eval {R K : Type*} [CommRing R] [Field K] (m : R) (i : R →+* 
       choose ar har habs using ha
       obtain ⟨r, hr, hsub⟩ := har
       rw [← hsub] at habs ; clear hsub
-      have := hroots r hr
-      have := (AbsoluteValue.le_sub abs (i m) r)
+      have : abs r ≤ ρ := hroots r hr
+      have : abs (i m) - abs r ≤ abs (i m - r) := (AbsoluteValue.le_sub abs (i m) r)
       rw [← habs]
       linarith
     · apply List.ne_nil_of_length_pos
@@ -124,7 +125,7 @@ lemma ne_mul_prime (s p : ℕ) (hp : Nat.Prime p) (q r : ℤ)
   rw [← Int.natCast_natAbs, Int.natAbs_mul, ← Nat.cast_mul, Nat.cast_inj] at hc
   rw [← Int.natCast_natAbs, Nat.cast_lt] at hr hq
   wlog hdvd : p ∣ q.natAbs
-  · have aux := (Nat.Prime.dvd_mul hp).1 (Dvd.intro_left _ hc.symm)
+  · have aux : p ∣ q.natAbs ∨ p ∣ r.natAbs := (Nat.Prime.dvd_mul hp).1 (Dvd.intro_left _ hc.symm)
     simp only [hdvd, false_or] at aux
     rw [mul_comm] at hc
     exact this s p hp r q hr hq hc aux
@@ -136,9 +137,11 @@ lemma ne_mul_prime (s p : ℕ) (hp : Nat.Prime p) (q r : ℤ)
       rw [hct, mul_zero] at ht
       rw [ht] at hq
       simp only [not_lt_zero] at hq
-    have := Nat.mul_lt_mul_of_pos_left hr (show (t > 0) by exact Nat.zero_lt_of_ne_zero htz)
+    have : t * s < t * r.natAbs :=
+      Nat.mul_lt_mul_of_pos_left hr (show (t > 0) by exact Nat.zero_lt_of_ne_zero htz)
     rw [hc, ← not_le] at this
-    have aux := Nat.mul_le_mul_left s (show (1 ≤ t) by exact Nat.one_le_iff_ne_zero.mpr htz)
+    have aux : s * 1 ≤ s * t :=
+      Nat.mul_le_mul_left s (show (1 ≤ t) by exact Nat.one_le_iff_ne_zero.mpr htz)
     rw [mul_one, mul_comm] at aux
     exact this aux
 
@@ -168,8 +171,9 @@ lemma irreducible_of_eval_mul_prime (m : ℤ) (ρ : ℝ) (d p s : ℕ) (hdn : d 
     have ha1: ∀ x ∈  (Polynomial.map (algebraMap ℤ ℂ) a).roots , ‖x‖ ≤ ρ := by
       intros x hx
       apply h x
-      exact Multiset.subset_of_le (Polynomial.roots.le_of_dvd hfanez' (Polynomial.map_dvd _ hadvd )) hx
-    have hadeg := hd a hau hadvd
+      exact Multiset.subset_of_le (Polynomial.roots.le_of_dvd hfanez' (Polynomial.map_dvd _ hadvd ))
+        hx
+    have hadeg : d ≤ a.natDegree := hd a hau hadvd
     have hla : 1 ≤ ‖(map (algebraMap ℤ ℂ) a).leadingCoeff‖ := by
       have hazc : a.leadingCoeff ≠ 0 := by
         simp only [ne_eq, leadingCoeff_eq_zero, hanez, not_false_eq_true]
@@ -187,12 +191,12 @@ lemma irreducible_of_eval_mul_prime (m : ℤ) (ρ : ℝ) (d p s : ℕ) (hdn : d 
       linarith
     have hadn : a.natDegree ≠ 0 :=  fun hca => by (rw [hca, Nat.le_zero] at hadeg ; exact hdn hadeg)
     convert le_trans (pow_le_pow_right₀ ?_ hadeg) (pow_lt_abs_eval m (algebraMap ℤ ℂ)
-      ρ (a.natDegree) hadn (by exact NormedField.toAbsoluteValue ℂ) a ?_ (Polynomial.natDegree_map_eq_of_injective
-    (RingHom.injective_int (algebraMap ℤ ℂ)) _ ) hla ha1 hrhoaux)
-    all_goals try rfl
+      ρ (a.natDegree) hadn (by exact NormedField.toAbsoluteValue ℂ) a ?_
+      (Polynomial.natDegree_map_eq_of_injective (RingHom.injective_int (algebraMap ℤ ℂ)) _ ) hla ha1
+      hrhoaux)
     all_goals try exact IsAlgClosed.splits (k := ℂ) _
-    all_goals try simp [NormedField.toAbsoluteValue, Int.cast_abs, algebraMap_int_eq, eq_intCast]
-    all_goals try exact le_tsub_of_add_le_left hrho
+    all_goals simp [NormedField.toAbsoluteValue, Int.cast_abs, algebraMap_int_eq, eq_intCast]
+    exact le_tsub_of_add_le_left hrho
   rw [irreducible_iff]
   constructor
   · by_contra hu
@@ -212,7 +216,7 @@ open BigOperators
 /-- Given the polynomial `a₀ + a₁ * X + … + aₙ * X ^ n`, this returns `max {|a₀|,…,|aₙ₋₁|}`.
  For constant polynomials, it returns `0`.  -/
 noncomputable def maxCoeffsAux (P : Polynomial ℂ) : ℝ :=
-  let f : Fin (P.natDegree) → ℝ := fun n => ‖(P.coeff n)‖
+  letI f : Fin (P.natDegree) → ℝ := fun n => ‖(P.coeff n)‖
   (if h : P.natDegree = 0 then 0 else WithBot.unbot (List.maximum (List.ofFn f))
   (List.maximum_ne_bot_of_ne_nil (by simp only [ne_eq, List.ofFn_eq_nil_iff, h, not_false_eq_true,
     f] )))
@@ -229,8 +233,8 @@ lemma maxCoeffsAux_nonneg (P : Polynomial ℂ) : 0 ≤ maxCoeffsAux P := by
     use 0
     simp
 
-lemma coeffs_le_maxCoeffAux (P : Polynomial ℂ ) (n : ℕ) (hn : n < P.natDegree) (h : P.natDegree ≠ 0 ) :
-    ‖(P.coeff n)‖ ≤ maxCoeffsAux P := by
+lemma coeffs_le_maxCoeffAux (P : Polynomial ℂ ) (n : ℕ) (hn : n < P.natDegree)
+    (h : P.natDegree ≠ 0 ) : ‖(P.coeff n)‖ ≤ maxCoeffsAux P := by
   unfold maxCoeffsAux
   simp[h]
   refine List.le_maximum_of_mem'
@@ -258,8 +262,7 @@ lemma polynomial_roots_le_cauchy_bound (P : Polynomial ℂ ) (z : ℂ)
     refine le_trans (norm_sum_le  _ _) ?_
     by_cases he : P.eraseLead = 0
     · rw [he]
-      simp  [natDegree_zero, zero_add, Finset.range_one, coeff_zero, zero_mul, map_zero,
-        Finset.sum_const_zero]
+      simp  [natDegree_zero, zero_add, Finset.range_one, zero_mul, Finset.sum_const_zero]
       refine Finset.sum_nonneg ?_
       intro i _
       rw [← norm_pow, ← norm_mul]
@@ -267,7 +270,8 @@ lemma polynomial_roots_le_cauchy_bound (P : Polynomial ℂ ) (z : ℂ)
     refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg
       (s := Finset.range (P.eraseLead.natDegree + 1))
       (t := Finset.range P.natDegree) ?_ ?_ ) ?_
-    · have aux := Polynomial.eraseLead_natDegree_lt_or_eraseLead_eq_zero P
+    · have aux : P.eraseLead.natDegree < P.natDegree ∨ P.eraseLead = 0 :=
+        Polynomial.eraseLead_natDegree_lt_or_eraseLead_eq_zero P
       simp only [he, or_false] at aux
       simp only [Finset.range_subset_range]
       exact aux
@@ -275,7 +279,7 @@ lemma polynomial_roots_le_cauchy_bound (P : Polynomial ℂ ) (z : ℂ)
       exact norm_nonneg (P.eraseLead.coeff i * z ^ i)
     · apply Finset.sum_le_sum
       intro i hi
-      simp [eraseLead_coeff, ne_of_lt (Finset.mem_range.1 hi), ↓reduceIte, le_refl]
+      simp [eraseLead_coeff, ne_of_lt (Finset.mem_range.1 hi), ↓reduceIte]
   by_cases habs : 0 ≤  ‖z‖ - 1
   · have aux2 : (∑ i ∈ Finset.range (P.natDegree), (‖(P.coeff i)‖) * (‖z‖) ^ i) * (‖z‖ - 1)
       ≤ (maxCoeffsAux P) * ((‖z‖) ^ P.natDegree - 1) := by
@@ -304,7 +308,7 @@ lemma polynomial_roots_le_cauchy_bound (P : Polynomial ℂ ) (z : ℂ)
     linarith
 
 noncomputable def maxCoeffsAuxScale (P : Polynomial ℂ) (r : ℝ) : ℝ :=
-  let f : Fin (P.natDegree) → ℝ := fun n => ‖(P.coeff n)‖ * (1 / ↑r ^ (P.natDegree - n.val))
+  letI f : Fin (P.natDegree) → ℝ := fun n => ‖(P.coeff n)‖ * (1 / ↑r ^ (P.natDegree - n.val))
   (if h : P.natDegree = 0 then 0 else WithBot.unbot (List.maximum (List.ofFn f))
   (List.maximum_ne_bot_of_ne_nil (by simp only [ne_eq, List.ofFn_eq_nil_iff, h, not_false_eq_true,
     f] )))
@@ -333,7 +337,6 @@ lemma polynomial_roots_le_cauchy_bound_scale (P : Polynomial ℂ) (z : ℂ)
     refine Polynomial.scaleRoots_aeval_eq_zero hr
   convert polynomial_roots_le_cauchy_bound (P.scaleRoots r⁻¹) (r⁻¹ * z)
     (by rw [Polynomial.natDegree_scaleRoots] ; exact hd) hroots
-  all_goals try rfl
   unfold _root_.cauchyBound Polynomial.leadingCoeff
   rw [Polynomial.natDegree_scaleRoots, Polynomial.coeff_scaleRoots_natDegree]
   congr
@@ -363,12 +366,12 @@ lemma maxCoeffsAuxScale_ofList (l : List ℤ) (hl : l = l.dropTrailingZeros) (r 
       natDegree_zero, ↓reduceDIte, maxCoeffsAuxScaleOfList, List.length_nil, zero_le,
       tsub_eq_zero_of_le, Rat.cast_zero]
   · by_cases hlen : l.length - 1 = 0
-    · have hlenc := hlen
+    · have hlenc : l.length - 1 = 0 := hlen
       rw [← (natDegree_ofList _ hz hl), add_tsub_cancel_right,
       ← Polynomial.natDegree_map_eq_of_injective (RingHom.injective_int (algebraMap ℤ ℂ))] at hlen
       simp only [maxCoeffsAuxScale, hlen, ↓reduceDIte, maxCoeffsAuxScaleOfList, hlenc,
         Rat.cast_zero]
-    · have hlenc := hlen
+    · have hlenc : ¬l.length - 1 = 0 := hlen
       rw [← (natDegree_ofList _ hz hl), add_tsub_cancel_right,
       ← Polynomial.natDegree_map_eq_of_injective (RingHom.injective_int (algebraMap ℤ ℂ))] at hlen
       simp only [maxCoeffsAuxScale, hlen, ↓reduceDIte, coeff_map, eq_intCast, one_div,
@@ -470,9 +473,12 @@ structure CertificateIrreducibleIntOfPrimeDegreeAnalysis (f : Polynomial ℤ) (l
   D : ∀ i , Fin (m i) → ℕ
   hl : ∀ i j, (F i j).length = D i j + 1
   hirr : ∀ i j , Irreducible (ofList (F i j))
-  hm : ∀ i j, (F i j).getLast (List.ne_nil_of_length_pos (lt_of_lt_of_eq (Nat.succ_pos (D i j)) (hl i j).symm) ) ≠ 0
-  hprod : ∀ i, (List.prod (List.ofFn (fun j => F i j))).dropTrailingZeros' = List.map (algebraMap ℤ (ZMod (p i))) l
-  hinter : ((List.bagInterOfFn (fun i => partialSums (List.ofFn (D i)))).filter (fun a => a ≠ 0)).min? = some d
+  hm : ∀ i j, (F i j).getLast (List.ne_nil_of_length_pos (lt_of_lt_of_eq (Nat.succ_pos (D i j))
+    (hl i j).symm) ) ≠ 0
+  hprod : ∀ i, (List.prod (List.ofFn (fun j => F i j))).dropTrailingZeros' =
+    List.map (algebraMap ℤ (ZMod (p i))) l
+  hinter : ((List.bagInterOfFn (fun i => partialSums (List.ofFn (D i)))).filter
+    (fun a => a ≠ 0)).min? = some d
   hrhoeq : cauchyBoundScaledOfList l r = ρ
   hrho : ρ + 1 ≤ |M|
   hs : s < (|M| - ρ) ^ d
@@ -488,13 +494,13 @@ lemma irreducible_of_CertificateIrreducibleIntOfPrimeDegrees (f : Polynomial ℤ
   have hlnnil : l ≠ 0 := List.ne_nil_of_length_pos (lt_trans (zero_lt_one) (C.hdeg))
   have hldrop : l = l.dropTrailingZeros := by
     rw [eq_dropTrailingZeros_iff_last_entry_ne_zero _ hlnnil]
-    have := C.hlc 0
+    have : algebraMap ℤ (ZMod (C.p 0)) (l.getLast hlnnil) ≠ 0 := C.hlc 0
     by_contra hc
     rw [hc] at this
     simp only [algebraMap_int_eq, map_zero, ne_eq, not_true_eq_false] at this
   refine irreducible_of_eval_mul_prime C.M (C.ρ : ℝ) C.d C.P C.s C.hdn C.hPPrime _ ?_ ?_
     (le_natDegree_of_partialSums _ C.d ?_ C.n C.p (fun i => List.ofFn (C.D i)) ?_ ?_ ?_ ) ?_ ?_ ?_
-  · have hcd := C.hdeg
+  · have hcd : 1 < l.length := C.hdeg
     by_contra hc
     rw [← natDegree_ofList _ hlnnil hldrop, hc] at hcd
     contradiction
@@ -509,15 +515,15 @@ lemma irreducible_of_CertificateIrreducibleIntOfPrimeDegrees (f : Polynomial ℤ
       _ (C.F i) (C.D i) (C.hl i) (C.hirr i) (C.hm i) (C.hprod i)
     exact ofList_map _ _
   · exact C.hinter
-  · convert (Rat.cast_le (K := ℝ)).2 C.hrho <;> first | rfl | norm_num
+  · convert (Rat.cast_le (K := ℝ)).2 C.hrho <;> rfl
   · convert (Rat.cast_lt (K := ℝ)).2 C.hs <;> first | rfl | norm_num
   · rw [← C.hpol]
     exact C.heval
 
-/-- Similar to `CertificateIrreducibleIntOfPrimeDegreeAnalysis`, but without degree analysis information
- and taking `d = 1` as a known degree bound. This is convenient when knowing a bigger bound doesn't
- result in finding a smaller prime witness, so degree analysis
- doesn't provide an advantage.  -/
+/-- Similar to `CertificateIrreducibleIntOfPrimeDegreeAnalysis`, but without degree analysis
+ information and taking `d = 1` as a known degree bound. This is convenient when knowing a bigger
+ bound doesn't result in finding a smaller prime witness, so degree analysis doesn't provide an
+ advantage.  -/
 structure CertificateIrreducibleIntOfPrime (f : Polynomial ℤ) (l : List ℤ) where
   hpol : f = ofList l
   hdeg : 1 < l.length
@@ -544,7 +550,7 @@ lemma irreducible_of_CertificateIrreducibleIntOfPrime (f : Polynomial ℤ) (l : 
   rw [C.hpol]
   refine irreducible_of_eval_mul_prime C.M (C.ρ : ℝ) 1 C.P C.s (by decide) C.hPPrime _
     ?_ ?_ ?_ ?_ ?_ ?_
-  · have hcd := C.hdeg
+  · have hcd : 1 < l.length := C.hdeg
     by_contra hc
     rw [← natDegree_ofList _ hlnnil hldrop, hc] at hcd
     contradiction
@@ -556,7 +562,7 @@ lemma irreducible_of_CertificateIrreducibleIntOfPrime (f : Polynomial ℤ) (l : 
     simp only [not_le, Nat.lt_one_iff] at hc
     rw [Polynomial.eq_C_of_natDegree_eq_zero hc] at hqdvd hqu
     exact hqu (isUnit_C.2 (ofList_isPrimitive 1 l C.hprim (isUnit_one) _ hqdvd))
-  · convert (Rat.cast_le (K := ℝ)).2 C.hrho <;> first | rfl | norm_num
+  · convert (Rat.cast_le (K := ℝ)).2 C.hrho <;> rfl
   · convert (Rat.cast_lt (K := ℝ)).2 C.hs <;> first | rfl | norm_num
   · rw [← C.hpol]
     exact C.heval

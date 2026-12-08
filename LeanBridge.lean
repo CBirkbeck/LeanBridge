@@ -1,4 +1,3 @@
-import LeanBridge.Example
 import LeanBridge.Galois
 import LeanBridge.ForMathlib.Algebra.Algebra.NatCast
 import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingField

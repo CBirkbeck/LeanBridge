@@ -27,7 +27,8 @@ lemma algHomDvd_polynomial_apply (f g h : S[X]) (hgf : g ∣ f) :
     rw [aeval_eq] ; rfl
   rw [aux1, aux2, ← Polynomial.aeval_algHom_apply,algHomOfDvd_root]
 
-lemma algHomDvd_surjective (f g: S[X]) (hgf : g ∣ f): Function.Surjective (algHomOfDvd S f g hgf) := by
+lemma algHomDvd_surjective (f g : S[X]) (hgf : g ∣ f) :
+    Function.Surjective (algHomOfDvd S f g hgf) := by
   intro y
   obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective y
   use AdjoinRoot.mk _ p
@@ -66,7 +67,8 @@ variable  {R S : Type*} [CommRing R]  [CommRing S]
   (hx : (conductor R x).comap (algebraMap R S) ⊔ I = ⊤) (hx' : IsIntegral R x)
   [IsDomain R] [IsDomain S]
 
-/-- Same as `quotMapEquivQuotQuotMap'` in Mathlib but without the Dedekind domain assumption for `S`. -/
+/-- Same as `quotMapEquivQuotQuotMap'` in Mathlib but without the Dedekind domain assumption for
+  `S`. -/
 noncomputable def quotMapEquivQuotQuotMap' :
     S ⧸ I.map (algebraMap R S) ≃+* (R ⧸ I)[X] ⧸ span {(minpoly R x).map (Ideal.Quotient.mk I)} :=
   (quotAdjoinEquivQuotMap hx (FaithfulSMul.algebraMap_injective
@@ -74,7 +76,8 @@ noncomputable def quotMapEquivQuotQuotMap' :
     ((Algebra.adjoin.powerBasis' hx').quotientEquivQuotientMinpolyMap I).toRingEquiv.trans <|
     quotEquivOfEq (by rw [Algebra.adjoin.powerBasis'_minpoly_gen hx'])
 
-/-- Same as `quotMapEquivQuotQuotMap_symm_apply` in Mathlib but without the Dedekind domain assumption for `S`. -/
+/-- Same as `quotMapEquivQuotQuotMap_symm_apply` in Mathlib but without the Dedekind domain
+  assumption for `S`. -/
 lemma quotMapEquivQuotQuotMap_symm_apply' (Q : R[X]) :
     (quotMapEquivQuotQuotMap' hx hx').symm (Q.map (Ideal.Quotient.mk I)) = Q.aeval x := by
   apply (quotMapEquivQuotQuotMap' hx hx').injective
@@ -98,7 +101,8 @@ def quotMapHom (d : (R ⧸ I)[X])
     (quotMapEquivQuotQuotMap' hx hx').toRingHom
 
 lemma quotMapHom_ker (d : R[X])
-  (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣ (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))) :
+  (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣
+    (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))) :
   RingHom.ker (quotMapHom hx hx' (d.map (Ideal.Quotient.mk I)) hd) =
     Ideal.span (I.map (algebraMap R S) ∪ {d.aeval x}) := by
   have key : RingHom.ker (quotMapHom hx hx' (d.map (Ideal.Quotient.mk I)) hd) =
@@ -135,8 +139,10 @@ lemma quotMapHom_ker (d : R[X])
     simp only [dvd_mul_left]
 
 def quotMapEquiv (d : R[X])
-    (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣ (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))) :
-    S ⧸ Ideal.span (I.map (algebraMap R S) ∪ {d.aeval x}) ≃+* (R ⧸ I)[X] ⧸ span {d.map (Ideal.Quotient.mk I)} := by
+    (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣
+      (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))) :
+    S ⧸ Ideal.span (I.map (algebraMap R S) ∪ {d.aeval x}) ≃+*
+      (R ⧸ I)[X] ⧸ span {d.map (Ideal.Quotient.mk I)} := by
   refine RingEquiv.trans (quotEquivOfEq (quotMapHom_ker hx hx' d hd).symm) ?_
   refine RingHom.quotientKerEquivOfSurjective ?_
   unfold quotMapHom
@@ -148,13 +154,15 @@ include hx hx'
 attribute [local instance] Ideal.Quotient.field
 
 lemma ideal_span_pair_maximal (hI : IsMaximal I) (d : R[X])
-    (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣ (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x)))
+    (hd : Polynomial.map (Ideal.Quotient.mk I) d ∣
+      (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x)))
     (hirr : Irreducible (Polynomial.map (Ideal.Quotient.mk I) d)) :
     IsMaximal (Ideal.span (I.map (algebraMap R S) ∪ {d.aeval x})) := by
   refine Ideal.Quotient.maximal_of_isField _ ?_
   have : Fact $ Irreducible (Polynomial.map (Ideal.Quotient.mk I) d) := {out := hirr}
   refine MulEquiv.isField (Field.toIsField (R :=
-    (R ⧸ I)[X] ⧸ span {Polynomial.map (Ideal.Quotient.mk I) d})) (quotMapEquiv hx hx' _ hd).toMulEquiv
+    (R ⧸ I)[X] ⧸ span {Polynomial.map (Ideal.Quotient.mk I) d}))
+    (quotMapEquiv hx hx' _ hd).toMulEquiv
 
 end
 
@@ -174,8 +182,11 @@ noncomputable def quotMapEquivInt (d : ℤ[X]) (d' : (ZMod p)[X])
   (hd : d' ∣ (minpoly ℤ x).map (algebraMap ℤ (ZMod p))) :
   S ⧸ Ideal.span {↑p, d.aeval x} ≃+* (ZMod p)[X] ⧸ span {d'} := by
   rw [hdeq] at hd
-  choose g k hgk using exists_of_dvd_mod_pi (ZMod.ker_intCastRingHom p) (ZMod.ringHom_surjective (algebraMap ℤ (ZMod p))) _ _ hd
-  have := quotMapEquiv hx hx' d ?_
+  choose g k hgk using exists_of_dvd_mod_pi (ZMod.ker_intCastRingHom p)
+    (ZMod.ringHom_surjective (algebraMap ℤ (ZMod p))) _ _ hd
+  letI : S ⧸ Ideal.span ((span {(p : ℤ)}).map (algebraMap ℤ S) ∪ {d.aeval x}) ≃+*
+      (ℤ ⧸ span {(p : ℤ)})[X] ⧸ span {d.map (Ideal.Quotient.mk (span {(p : ℤ)}))} :=
+    quotMapEquiv hx hx' d ?_
   swap
   rw [hgk]
   have aux : Polynomial.map (Ideal.Quotient.mk (span {(↑p : ℤ)})) ↑p = 0 := by
@@ -186,8 +197,8 @@ noncomputable def quotMapEquivInt (d : ℤ[X]) (d' : (ZMod p)[X])
     dvd_mul_right]
   refine RingEquiv.trans (quotEquivOfEq ?_) (RingEquiv.trans this ?_)
   · refine quotMapInt.ideal_span_eq_span d
-  · convert Ideal.quotientEquiv (span {Polynomial.map (Ideal.Quotient.mk (span {↑p})) d}) (span {d'})
-      (Polynomial.mapEquiv (Int.quotientSpanNatEquivZMod p)) ?_
+  · convert Ideal.quotientEquiv (span {Polynomial.map (Ideal.Quotient.mk (span {↑p})) d})
+      (span {d'}) (Polynomial.mapEquiv (Int.quotientSpanNatEquivZMod p)) ?_
     simp only [Ideal.map_span, coe_coe, mapEquiv_apply, Set.image_singleton]
     rw [hdeq]
     congr 1

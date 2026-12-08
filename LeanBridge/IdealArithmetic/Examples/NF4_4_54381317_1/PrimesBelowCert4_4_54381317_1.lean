@@ -20,10 +20,11 @@ import LeanBridge.IdealArithmetic.Examples.NF4_4_54381317_1.PrimesBelow4_4_54381
 noncomputable section
 
 def PB692 : PrimesBelowBoundCertificate' O 692 := by
-  refine primesBelowBoundCertificate_of_Interval' O ![1, 29, 71, 113, 173, 229, 281, 349, 409, 463, 541, 601, 659, 691] 691 rfl rfl ?_ ?_
+  refine primesBelowBoundCertificate_of_Interval' O
+    ![1, 29, 71, 113, 173, 229, 281, 349, 409, 463, 541, 601, 659, 691] 691 rfl rfl ?_ ?_
   · decide
   · rintro ⟨i,hi⟩
-    interval_cases i 
+    interval_cases i
     exact PB692I0
     exact PB692I1
     exact PB692I2

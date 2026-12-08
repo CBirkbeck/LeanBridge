@@ -319,8 +319,8 @@ noncomputable def analyticLFunction (hk : 0 < k) : AnalyticLFunction where
     have hk' : (1 : ℝ) ≤ k :=
       mod_cast hk
     linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
-  differentiableOn_completed := (f.differentiable_analyticCompletedL hk).differentiableOn
-  completed_eq_sign_mul_conj _ _ := f.analyticCompletedL_eq_rootNumber_mul _ hk
+  differentiableOn_completed := f.differentiable_analyticCompletedL.differentiableOn
+  completed_eq_sign_mul_conj _ _ := f.analyticCompletedL_eq_rootNumber_mul _
 
 /-- **The conductor of the L-function of a newform is its level** (LMFDB `lfunction.conductor`). -/
 lemma conductor_analyticLFunction (hk : 0 < k) : (f.analyticLFunction hk).conductor = N :=

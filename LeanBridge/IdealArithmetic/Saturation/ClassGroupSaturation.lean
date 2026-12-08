@@ -81,7 +81,8 @@ lemma addHom_injective_of_dvd {G : Type*} [AddGroup G] {ι : Type*} [Fintype ι]
   · specialize hdvd p hp hc
     exact addHom_card_ker_dvd_of_dvd φ hdvd
   · intro hdvd
-    have := dvd_trans hdvd (AddSubgroup.card_addSubgroup_dvd_card φ.ker)
+    have : p ∣ Nat.card (∀ i : ι, ZMod (n i)) :=
+      dvd_trans hdvd (AddSubgroup.card_addSubgroup_dvd_card φ.ker)
     rw [Nat.card_pi] at this
     simp only [Nat.card_eq_fintype_card, ZMod.card] at this
     exact hc this
@@ -197,7 +198,7 @@ lemma card_of_generators_saturated {G : Type*} [CommGroup G] {ι : Type*} [Finty
 
 --#count_heartbeats in
 /-- Version of `AddEquivOfGeneratorsMult` for the class group of a Dedekind domain `S`. -/
-noncomputable def equivClassGroupOfSaturated {S : Type*} [CommRing S] [IsDomain S]
+noncomputable def equivClassGroupOfSaturated {S : Type*} [CommRing S]
     [IsDedekindDomain S] {ι : Type*} [Fintype ι]
     {n : ι → ℕ} [∀ i, NeZero (n i)]  {I : ι → Ideal S} {I' : ι → nonZeroDivisors (Ideal (S))}
     (hI' : ∀ i, ↑(I' i) = I i) {a : ι → S} (h : ∀ i, (I i) ^ (n i) = Ideal.span {a i})
@@ -223,7 +224,7 @@ noncomputable def equivClassGroupOfSaturated {S : Type*} [CommRing S] [IsDomain 
     exact hb
 
 @[simp]
-lemma equivClassGroupOfSaturated_apply {S : Type*} [CommRing S] [IsDomain S] [IsDedekindDomain S]
+lemma equivClassGroupOfSaturated_apply {S : Type*} [CommRing S] [IsDedekindDomain S]
     {ι : Type*} [Fintype ι]
     {n : ι → ℕ} [∀ i, NeZero (n i)]  {I : ι → Ideal S} {I' : ι → nonZeroDivisors (Ideal (S))}
     (hI' : ∀ i, ↑(I' i) = I i) {a : ι → S} (h : ∀ i, (I i) ^ (n i) = Ideal.span {a i})
@@ -258,10 +259,10 @@ lemma class_number_of_saturated {S : Subalgebra ℤ K} [IsDedekindDomain S]
 
 section Principal
 
--- Some results specialized to the case of a cyclic class group expressed in terms of nonprincipality
--- of the powers of a generator. Somewhat redundant now, might remove.
+-- Some results specialized to the case of a cyclic class group expressed in terms of
+-- nonprincipality of the powers of a generator. Somewhat redundant now, might remove.
 
-lemma class_order_of_not_principal {S : Type*} [CommRing S] [IsDomain S] [IsDedekindDomain S]
+lemma class_order_of_not_principal {S : Type*} [CommRing S] [IsDedekindDomain S]
     {n : ℕ} [NeZero n]  {I : Ideal S} {I' : nonZeroDivisors (Ideal (S))}
     (hI' : ↑I' = I) {α : S} (h : I ^ n = Ideal.span {α})
     (hdvd : ∀ p, Nat.Prime p → p ∣ n → ¬ ∃ b, I ^ (n / p) = Ideal.span {b}) :
@@ -275,7 +276,7 @@ lemma class_order_of_not_principal {S : Type*} [CommRing S] [IsDomain S] [IsDede
     obtain ⟨b, hb⟩ := hc
     use b
 
-noncomputable def equivClassGroupCyclicOfSaturated {S : Type*} [CommRing S] [IsDomain S]
+noncomputable def equivClassGroupCyclicOfSaturated {S : Type*} [CommRing S]
     [IsDedekindDomain S] {n : ℕ} [NeZero n]  {I : Ideal S} {I' : nonZeroDivisors (Ideal (S))}
     (hI' : ↑I' = I) {α : S} (h : I ^ n = Ideal.span {α})
     (hgen : Subgroup.closure (Set.range (fun (_ : Fin 1) => ClassGroup.mk0 I')) = ⊤)
@@ -297,7 +298,7 @@ noncomputable def equivClassGroupCyclicOfSaturated {S : Type*} [CommRing S] [IsD
     convert orderOf_dvd_of_pow_eq_one this
     exact (class_order_of_not_principal hI' h hdvd).symm
 
-lemma equivClassGroupCyclicOfSaturated_apply {S : Type*} [CommRing S] [IsDomain S]
+lemma equivClassGroupCyclicOfSaturated_apply {S : Type*} [CommRing S]
     [IsDedekindDomain S] {n : ℕ} [NeZero n]  {I : Ideal S} {I' : nonZeroDivisors (Ideal (S))}
     (hI' : ↑I' = I) {α : S} (h : I ^ n = Ideal.span {α})
     (hgen : Subgroup.closure (Set.range (fun (_ : Fin 1) => ClassGroup.mk0 I')) = ⊤)

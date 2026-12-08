@@ -10,8 +10,8 @@ import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 
 A smooth proper variety `X` over a number field `K` has good reduction at a prime `𝔭` of `K` if it
 is the generic fibre of a smooth proper scheme over the local ring `𝒪_{K,𝔭}`; otherwise `𝔭` is a
-prime of bad reduction. It has potential good reduction at `𝔭` if its base change to some finite extension
-`L / K` has good reduction at every prime of `L` above `𝔭`.
+prime of bad reduction. It has potential good reduction at `𝔭` if its base change to some finite
+extension `L / K` has good reduction at every prime of `L` above `𝔭`.
 
 Good reduction is defined here for a scheme `X` over the fraction field `K` of any Dedekind domain
 `O`, at a height-one prime `v` of `O`, through Tau Ceti's models (`TauCeti.Model`): a flat finitely

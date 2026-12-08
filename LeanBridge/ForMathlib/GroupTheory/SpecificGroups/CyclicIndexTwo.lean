@@ -298,7 +298,9 @@ lemma inl_mul_inr_ne_inr_mul_inl (hk : 4 ≤ k) :
   fun h ↦ val_semiDihedralUnit_ne_one k hk <| by
     simpa [involutionMulAut_ofAdd_one, unitMulAut_apply] using (congrArg (toAdd ∘ left) h).symm
 
-variable [Fact (3 ≤ 3)] in
+instance : Fact (3 ≤ 3) :=
+  ⟨le_rfl⟩
+
 /-- **`SD_8` is abelian** (LMFDB `group.semi_dihedral`): for `k = 3` the generator of `C₂` acts on
 `C₄` by `x ↦ x ^ (2 - 1) = x`, so the knowl's `SD_{2^k}` is non-abelian only for `k ≥ 4`. -/
 lemma mul_comm_three (g₁ g₂ : SemiDihedralGroup 3) : g₁ * g₂ = g₂ * g₁ := by

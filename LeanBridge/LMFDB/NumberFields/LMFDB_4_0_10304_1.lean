@@ -9,7 +9,9 @@ noncomputable section
 
 open NumberField Polynomial
 
-abbrev min_poly_4_0_10304_1 : Polynomial ℚ := (1) * Polynomial.X ^ 4 + (-2) * Polynomial.X ^ 3 + (7) * Polynomial.X ^ 2 + (-4) * Polynomial.X + (14)
+abbrev min_poly_4_0_10304_1 : Polynomial ℚ :=
+  (1) * Polynomial.X ^ 4 + (-2) * Polynomial.X ^ 3 + (7) * Polynomial.X ^ 2 + (-4) * Polynomial.X +
+    (14)
 
 abbrev K_4_0_10304_1 := AdjoinRoot min_poly_4_0_10304_1
 
@@ -45,7 +47,7 @@ theorem irreducible_T : Irreducible T := irreducible_of_CertificateIrreducibleIn
 abbrev K_gen_4_0_10304_1 : K_4_0_10304_1 := AdjoinRoot.root min_poly_4_0_10304_1
 
 lemma irreducible_poly : Irreducible min_poly_4_0_10304_1 := by
-  have := irreducible_T
+  have : Irreducible T := irreducible_T
   rw [Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast] at this
   · convert this
     simp
@@ -65,9 +67,9 @@ lemma K_int_4_0_10304_1 : IsIntegral ℤ K_gen_4_0_10304_1 := by
 def K_gen_int_4_0_10304_1 : 𝓞 K_4_0_10304_1 := ⟨K_gen_4_0_10304_1, K_int_4_0_10304_1⟩
 
 def fundamental_unit_4_0_10304_1_1 : (𝓞 K_4_0_10304_1)ˣ where
-  -- The unit's coordinates in the power basis are rational, so the value must be built in the
-  -- field `K` (which has division) and then coerced into `𝓞 K`; the ring of integers itself has
-  -- no `Div`. Integrality holds (it is a unit) but is left as `sorry`, matching this file's WIP state.
+  -- The unit's coordinates in the power basis are rational, so the value must be built in the field
+  -- `K` (which has division) and then coerced into `𝓞 K`; the ring of integers itself has no `Div`.
+  -- Integrality holds (it is a unit) but is left as `sorry`, matching this file's WIP state.
   val := ⟨(((1) / (4)) * K_gen_4_0_10304_1 ^ 3 - ((1) / (4)) * K_gen_4_0_10304_1 ^ 2
             + ((1) / (2)) * K_gen_4_0_10304_1 + ((3) / (2)) : K_4_0_10304_1), by sorry⟩
   inv := ⟨(((1) / (4)) * K_gen_4_0_10304_1 ^ 3 - ((1) / (4)) * K_gen_4_0_10304_1 ^ 2
@@ -83,7 +85,8 @@ axiom LMFDB_NF_4_0_10304_1_classNumber : NumberField.classNumber K_4_0_10304_1 =
 
 axiom LMFDB_NF_4_0_10304_1_totallyComplex : IsTotallyComplex K_4_0_10304_1
 
-instance LMFDB_NF_4_0_10304_1_totallyComplexInstance : IsTotallyComplex K_4_0_10304_1 := LMFDB_NF_4_0_10304_1_totallyComplex
+instance LMFDB_NF_4_0_10304_1_totallyComplexInstance : IsTotallyComplex K_4_0_10304_1 :=
+  LMFDB_NF_4_0_10304_1_totallyComplex
 
 axiom LMFDB_NF_4_0_10304_1_isCM : NumberField.IsCMField K_4_0_10304_1
 

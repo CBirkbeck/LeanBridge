@@ -48,8 +48,11 @@ lemma eq_zero_of_hasSum_mFourier {c : (ι → ℤ) → ℂ} (hc : Summable c)
     ext x
     exact (h x).unique (by simpa using (ContinuousMap.evalCLM ℂ x).hasSum hC.hasSum)
   funext m
-  have hm := ((innerSL ℂ (mFourierLp (d := ι) 2 m)).comp
-    (ContinuousMap.toLp (E := ℂ) 2 volume ℂ)).hasSum h0
+  have hm : HasSum (fun k ↦ ((innerSL ℂ (mFourierLp (d := ι) 2 m)).comp
+      (ContinuousMap.toLp (E := ℂ) 2 volume ℂ)) (c k • mFourier k))
+      (((innerSL ℂ (mFourierLp (d := ι) 2 m)).comp (ContinuousMap.toLp (E := ℂ) 2 volume ℂ)) 0) :=
+    ((innerSL ℂ (mFourierLp (d := ι) 2 m)).comp
+      (ContinuousMap.toLp (E := ℂ) 2 volume ℂ)).hasSum h0
   simp only [ContinuousLinearMap.comp_apply, map_smul, map_zero, innerSL_apply_apply,
     orthonormal_iff_ite.mp orthonormal_mFourier m, smul_eq_mul, mul_ite, mul_one, mul_zero,
     eq_comm (a := m)] at hm

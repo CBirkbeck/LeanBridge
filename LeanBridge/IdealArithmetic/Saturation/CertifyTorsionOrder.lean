@@ -31,9 +31,9 @@ open Classical Finset NumberField InfinitePlace Polynomial Module
 noncomputable def equivRealEmbeddingsRealRoots (K : Type*) [Field K] [NumberField K] {f : ℚ[X]}
     (hf : f ≠ 0) (hr : IsAdjoinRoot K f) :
     { φ : K →+* ℂ // ComplexEmbedding.IsReal φ } ≃ { x // x ∈ (map (algebraMap ℚ ℝ) f).roots} := by
-  let i : { φ // ComplexEmbedding.IsReal φ } → ℝ :=
+  letI i : { φ // ComplexEmbedding.IsReal φ } → ℝ :=
     fun ⟨φ, hφ⟩ => (ComplexEmbedding.IsReal.embedding hφ) hr.root
-  have hmem : ∀ φ, ∀ hφ : ComplexEmbedding.IsReal φ,  i ⟨φ, hφ⟩
+  haveI hmem : ∀ φ, ∀ hφ : ComplexEmbedding.IsReal φ,  i ⟨φ, hφ⟩
     ∈ (map (algebraMap ℚ ℝ) f).roots := by
     intro a ha
     simp [i, hf]
@@ -45,10 +45,12 @@ noncomputable def equivRealEmbeddingsRealRoots (K : Type*) [Field K] [NumberFiel
   · rintro φ τ heq
     rw [← Subtype.val_inj] at heq ⊢
     dsimp at heq
-    have aux1 := IsAdjoinRoot.eq_lift (x := i φ) (i := algebraMap ℚ ℝ) hr ?_
-      (ComplexEmbedding.IsReal.embedding φ.2) (by simp) rfl
-    have aux2 := IsAdjoinRoot.eq_lift (x := i τ) (i := algebraMap ℚ ℝ) hr ?_
-      (ComplexEmbedding.IsReal.embedding τ.2) (by simp) rfl
+    have aux1 : φ.2.embedding = hr.lift (algebraMap ℚ ℝ) (i φ) _ :=
+      IsAdjoinRoot.eq_lift (x := i φ) (i := algebraMap ℚ ℝ) hr ?_
+        (ComplexEmbedding.IsReal.embedding φ.2) (by simp) rfl
+    have aux2 : τ.2.embedding = hr.lift (algebraMap ℚ ℝ) (i τ) _ :=
+      IsAdjoinRoot.eq_lift (x := i τ) (i := algebraMap ℚ ℝ) hr ?_
+        (ComplexEmbedding.IsReal.embedding τ.2) (by simp) rfl
     simp_rw [heq, ← aux2] at aux1
     ext x
     rw [← NumberField.ComplexEmbedding.IsReal.coe_embedding_apply φ.2 x,
@@ -67,7 +69,7 @@ noncomputable def equivRealEmbeddingsRealRoots (K : Type*) [Field K] [NumberFiel
           IsAdjoinRoot.aeval_root_self, map_zero]
   · rintro ⟨x, hx⟩
     simp at hx
-    let φ := (algebraMap ℝ ℂ).comp (IsAdjoinRoot.lift hr (algebraMap ℚ ℝ) x
+    let φ : K →+* ℂ := (algebraMap ℝ ℂ).comp (IsAdjoinRoot.lift hr (algebraMap ℚ ℝ) x
       (by  rw [← Polynomial.aeval_def] ; exact hx.2))
     have hφ: ComplexEmbedding.IsReal φ := by
       rw [NumberField.ComplexEmbedding.isReal_iff]
@@ -122,7 +124,7 @@ lemma orderOf_prime_map  {S R : Type*} {q p : ℕ} [CommRing S] [IsDomain S] [Co
   rw [orderOf_eq_prime_iff] at ho ⊢
   rcases ho with ⟨ho1, ho2⟩
   rw [ne_eq, ← sub_eq_zero] at ho2
-  have hec := Polynomial.cyclotomic_prime_mul_X_sub_one S p
+  have hec : cyclotomic p S * (X - 1) = X ^ p - 1 := Polynomial.cyclotomic_prime_mul_X_sub_one S p
   apply_fun (fun P => Polynomial.eval x P) at hec
   simp[ho1, ho2] at hec
   constructor
@@ -139,7 +141,7 @@ lemma orderOf_prime_map  {S R : Type*} {q p : ℕ} [CommRing S] [IsDomain S] [Co
 lemma orderOf_map_CharP  {S R : Type*} {q n : ℕ} [CommRing S] [IsDomain S]
   [CommRing R] [IsDomain R] [CharP R q] [NeZero n] (hneq : ¬ q ∣ n)
   (φ : S →+* R) {x : S} (ho : orderOf x = n) : orderOf (φ x) = n  := by
-  have aux := IsPrimitiveRoot.isRoot_cyclotomic
+  have aux : IsRoot (cyclotomic n S) x := IsPrimitiveRoot.isRoot_cyclotomic
     (Nat.pos_of_neZero _) (ho ▸ IsPrimitiveRoot.orderOf x)
   symm
   apply IsPrimitiveRoot.eq_orderOf
@@ -175,12 +177,12 @@ lemma prime_not_dvd_torsion_of_not_dvd {S : Type*} [CommRing S] [IsDomain S] {p 
   intro hdvd
   obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card p hdvd
   rw [← orderOf_submonoid, ← orderOf_units] at hx
-  let φ := (modIdealToZMod hq I hcard).comp (Ideal.Quotient.mk I)
+  let φ : S →+* ZMod q := (modIdealToZMod hq I hcard).comp (Ideal.Quotient.mk I)
   have aux : orderOf (φ ((x : Sˣ) : S)) = p := by
     refine orderOf_prime_map (q := q) ?_ φ hx
     rw [Nat.prime_dvd_prime_iff_eq hq hp.out]
     exact hneq.symm
-  let y := IsOfFinOrder.unit (x := φ ((x : Sˣ) : S))
+  let y : (ZMod q)ˣ := IsOfFinOrder.unit (x := φ ((x : Sˣ) : S))
     (by by_contra hc ; rw [← orderOf_eq_zero_iff, aux] at hc ; exact Nat.Prime.ne_zero hp.out hc)
   have aux2 : orderOf y = p := by
     rw [← orderOf_units]
@@ -205,12 +207,12 @@ lemma not_dvd_torsion_of_not_dvd {S : Type*} [CommRing S] [IsDomain S]
   intro hdvd
   rw [← hg] at hdvd
   set x := g ^ (orderOf g / n) with hxd
-  have hx := hxd ▸ orderOf_pow_orderOf_div (Nat.ne_zero_of_lt (orderOf_pos g)) hdvd
+  have hx : orderOf x = n := hxd ▸ orderOf_pow_orderOf_div (Nat.ne_zero_of_lt (orderOf_pos g)) hdvd
   rw [← orderOf_submonoid, ← orderOf_units] at hx
-  let φ := (modIdealToZMod hq I hcard).comp (Ideal.Quotient.mk I)
+  let φ : S →+* ZMod q := (modIdealToZMod hq I hcard).comp (Ideal.Quotient.mk I)
   have aux : orderOf (φ ((x : Sˣ) : S)) = n := by
     refine orderOf_map_CharP (q := q) hneq φ hx
-  let y := IsOfFinOrder.unit (x := φ ((x : Sˣ) : S))
+  let y : (ZMod q)ˣ := IsOfFinOrder.unit (x := φ ((x : Sˣ) : S))
     (by by_contra hc ; rw [← orderOf_eq_zero_iff, aux] at hc ; exact (NeZero.ne n) hc )
   have aux2 : orderOf y = n := by
     rw [← orderOf_units]
@@ -277,7 +279,7 @@ theorem eq_card_torsion_of_pow_of_gcd {ι : Type*} {S : Type*} [CommRing S] [IsD
   · rw [← hgcd1, Finset.lcm_dvd_iff]
     intro b hbP
     obtain ⟨x, hx⟩ := hpow b hbP
-    let x' := Units.ofPowEqOne x _
+    let x' : Sˣ := Units.ofPowEqOne x _
       ((orderOf_eq_iff (Nat.pos_of_ne_zero (hPnz b hbP))).1 hx).1 ((hPnz b hbP))
     have hmem : x' ∈ CommGroup.torsion Sˣ := by
       rw [CommGroup.mem_torsion, ← orderOf_pos_iff, ← orderOf_units]
@@ -302,7 +304,8 @@ theorem prime_sub_dvd_finrank_of_prime_dvd_card_torsion {K : Type*} [Field K]
     erw [← orderOf_submonoid, ← orderOf_units, ← orderOf_submonoid] at hx
     rw [← hx]
     exact IsPrimitiveRoot.orderOf _
-  have := Polynomial.cyclotomic_eq_minpoly_rat aux (Nat.pos_of_neZero p)
+  have : cyclotomic p ℚ = minpoly ℚ ((x : (RingOfIntegers K)ˣ) : K) :=
+    Polynomial.cyclotomic_eq_minpoly_rat aux (Nat.pos_of_neZero p)
   convert minpoly.degree_dvd (x := ((x : (RingOfIntegers K)ˣ) : K)) ?_
   · rw [← this, Polynomial.natDegree_cyclotomic, Nat.totient_prime hp.out]
   · rw [← minpoly.ne_zero_iff, ← this]

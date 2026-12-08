@@ -347,7 +347,7 @@ lemma exists_isotypicMatrix_mulVec_ne_zero {x : (P → Fin d) → ℂ} (hx : x �
     ∃ χ : IrrepClass ℂ (ambientGroup w d), isotypicMatrix χ *ᵥ x ≠ 0 := by
   have hx₂ : WithLp.toLp 2 x ≠ 0 := fun h₀ ↦ hx (congrArg WithLp.ofLp h₀)
   rcases exists_isotypicProjector_ne_zero ambientTensorRep continuous_ambientTensorRep
-    isUnitary_ambientTensorRep hx₂ with ⟨χ, hχ⟩
+    hx₂ with ⟨χ, hχ⟩
   exact ⟨χ, fun h₀ ↦ hχ (WithLp.ofLp_injective 2 ((ambientProjector_apply_ofLp χ _).trans h₀))⟩
 
 variable {m m' : ℕ} {μ : m.Partition} {ν : m'.Partition}

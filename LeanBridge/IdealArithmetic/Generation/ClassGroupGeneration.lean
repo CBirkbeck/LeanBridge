@@ -47,7 +47,7 @@ theorem K_minkowski_decimal {F : Type*} [Field F] [NumberField F] (r : ℝ)
         ^ Module.finrank ℚ F * √|↑(NumberField.discr F)|) ≤ r) :
     MinkowskiBound F ≤ r  := by
   unfold MinkowskiBound
-  have := Real.pi_gt_d20
+  have : 3.14159265358979323846 < Real.pi := Real.pi_gt_d20
   have : (4 / Real.pi) ^ (NumberField.InfinitePlace.nrComplexPlaces F) ≤
     (4 / 3.14159265358979323846) ^ (NumberField.InfinitePlace.nrComplexPlaces F) := by
     refine pow_le_pow_left₀ ?_ ?_ _
@@ -79,8 +79,11 @@ lemma MinkowskiBound_isFactorBaseBound (K : Type*) [Field K] [NumberField K] :
   refine le_antisymm (le_top) ?_
   intro C hC
   obtain ⟨J , hJC, hJnorm⟩ := exists_ideal_in_class_of_norm_le C
-  have hJp := Ideal.prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero J)
-  have hJn := Ideal.absNorm_pos_iff_mem_nonZeroDivisors.2 J.2
+  have hJp :
+      (UniqueFactorizationMonoid.normalizedFactors (J : Ideal (RingOfIntegers K))).prod = J :=
+    Ideal.prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero J)
+  have hJn : 0 < Ideal.absNorm (J : Ideal (RingOfIntegers K)) :=
+    Ideal.absNorm_pos_iff_mem_nonZeroDivisors.2 J.2
   have hPf : ∀ p, p ∈ UniqueFactorizationMonoid.normalizedFactors
     (↑J : Ideal (RingOfIntegers K)) → p.IsPrime ∧ J ≤ p :=
   fun p hp => (Ideal.mem_normalizedFactors_iff (nonZeroDivisors.coe_ne_zero J)).1 hp
@@ -95,10 +98,9 @@ lemma MinkowskiBound_isFactorBaseBound (K : Type*) [Field K] [NumberField K] :
     by_contra hc
     simp_rw [zero_dvd_iff.1 (hc ▸ aux1 p hp )] at hJn
     contradiction
-  let M := List.pmap (fun p hp => (⟨p, aux2 _ hp⟩ :
-    nonZeroDivisors (Ideal (RingOfIntegers K))))
-    (UniqueFactorizationMonoid.normalizedFactors
-    (↑J : Ideal (RingOfIntegers K))).toList (by simp)
+  let M : List (nonZeroDivisors (Ideal (RingOfIntegers K))) :=
+    List.pmap (fun p hp => (⟨p, aux2 _ hp⟩ : nonZeroDivisors (Ideal (RingOfIntegers K))))
+      (UniqueFactorizationMonoid.normalizedFactors (↑J : Ideal (RingOfIntegers K))).toList (by simp)
   have hMs : List.map Subtype.val M = (UniqueFactorizationMonoid.normalizedFactors
     (↑J : Ideal (RingOfIntegers K))).toList := by
     simp only [List.pmap_eq_attachWith, mem_nonZeroDivisors_iff_ne_zero, Submodule.zero_eq_bot,
@@ -121,7 +123,8 @@ lemma MinkowskiBound_isFactorBaseBound (K : Type*) [Field K] [NumberField K] :
   constructor
   · constructor
     · exact (hPf _ hp1).1
-    · have aux3 := Nat.le_of_dvd (hJn) (aux1 _ hp1)
+    · have aux3 : (p : Ideal (RingOfIntegers K)).absNorm ≤ (J : Ideal (RingOfIntegers K)).absNorm :=
+        Nat.le_of_dvd (hJn) (aux1 _ hp1)
       rify at aux3
       refine le_trans (aux3) hJnorm
   · have : (p : Ideal (RingOfIntegers K)) ≠ 0 := by
@@ -145,9 +148,9 @@ lemma primes_below_bound_of_factorization' (B : ℕ)
   refine le_antisymm ?_ ?_
   · intro I hIn
     rcases hIn with ⟨hIn1, hIn2, hIn3 ⟩
-    let P := Ideal.under ℤ I
+    let P : Ideal ℤ := Ideal.under ℤ I
     have hPP: P.IsPrime :=  Ideal.IsPrime.under ℤ P
-    let p := Submodule.IsPrincipal.generator P
+    let p : ℤ := Submodule.IsPrincipal.generator P
     have hPeq : P = Ideal.span {p} := (Ideal.span_singleton_generator _ ).symm
     have : I.LiesOver (Ideal.span {p}) := by
       rw [← hPeq]
@@ -253,8 +256,9 @@ lemma addSubgroup_closure_le_of_invertible_relation {G R : Type*} {m n r : Type}
     simp_rw [Finset.smul_sum, Finset.sum_smul, ← smul_assoc]
     rw [Finset.sum_comm]
     rfl
-  have auxM := this m hm A g i
-  have auxB := this n hn B x
+  have auxM : ∑ k, (M i k) • (∑ j, (A k j) • (g j)) = ∑ k, ((M * A) i k) • (g k) := this m hm A g i
+  have auxB : ∀ i, ∑ k, (M i k) • (∑ j, (B k j) • (x j)) = ∑ k, ((M * B) i k) • (x k) :=
+    this n hn B x
   simp_rw [hg] at auxM
   rw [hM, auxB i] at auxM
   simp only [Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ,
@@ -424,7 +428,8 @@ lemma primes_below_bound_of_equiv {m} {R S : Type*} [CommRing R] [CommRing S]
     dsimp
     rw [← hcard I , ← hprime I]
     exact hImem
-  suffices haux : Ideal.map φ.symm (Ideal.map φ I) ∈ (Ideal.map φ.symm)'' (Set.range (Ideal.map φ ∘ g)) by
+  suffices haux :
+      Ideal.map φ.symm (Ideal.map φ I) ∈ (Ideal.map φ.symm)'' (Set.range (Ideal.map φ ∘ g)) by
     erw [← Set.range_comp, Ideal.map_of_equiv] at haux
     convert haux
     ext i
@@ -436,7 +441,7 @@ lemma primes_below_bound_of_equiv {m} {R S : Type*} [CommRing R] [CommRing S]
   computational model for it which is not definitionally equal. -/
 lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
     [hn : Fintype n] [hm : Fintype m] [DecidableEq m] {S : Type*}
-    [CommRing S] [Nontrivial S] [IsDedekindDomain S] [Module.Free ℤ S]
+    [CommRing S] [IsDedekindDomain S] [Module.Free ℤ S]
     ( φ : S ≃+* Oκ)
     {g : m → Ideal S} {g' : m → nonZeroDivisors (Ideal (S))}
     {x : n → Ideal S} {x' : n → nonZeroDivisors (Ideal (S))}
@@ -453,11 +458,13 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
   have hxaux : ∀ i, (x' i).val ≠ ⊥ := fun i => nonZeroDivisors.ne_zero (x' i).2
   have hgg: ∀ i, Ideal.map φ (g' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
     intro i
-    rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq, Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
+    rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq,
+      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
     exact hgaux i
   have hxx: ∀ i, Ideal.map φ (x' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
     intro i
-    rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq, Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
+    rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq,
+      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
     exact hxaux i
   let gg' : m → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map φ (g' i).val, hgg i⟩
   let xx' : n → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map φ (x' i).val, hxx i⟩
@@ -493,7 +500,7 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
       apply_fun (Ideal.map φ) at hαβ
       simp only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] at hαβ
       convert hαβ
-      let φaux := Ideal.mapHom φ
+      let φaux : Ideal S →+* Ideal Oκ := Ideal.mapHom φ
       have hIaux : ∀ I , Ideal.map φ I = φaux I := by
         intro I
         rfl
@@ -504,7 +511,7 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
 /-- A version of `subgroup_closure_eq_classGroup'` using the Minkowski bound-/
 lemma subgroup_closure_eq_classGroup'' {m n : Type} {b : ℕ}
     [hn : Fintype n] [hm : Fintype m] [DecidableEq m]
-    {S : Type*} [CommRing S] [Nontrivial S] [IsDedekindDomain S] [Module.Free ℤ S]
+    {S : Type*} [CommRing S] [IsDedekindDomain S] [Module.Free ℤ S]
     ( φ : S ≃+* Oκ)
     {g : m → Ideal S} {g' : m → nonZeroDivisors (Ideal (S))}
     {x : n → Ideal S} {x' : n → nonZeroDivisors (Ideal (S))}
@@ -660,7 +667,10 @@ def primesBelowBoundCertificate_of_Interval (S : Type*) [CommRing S] [Nontrivial
   constructor
   · rintro ⟨y, hy⟩
     rw [addCasesIter_apply] at hy
-    have := (hC ((indexPair (fun i ↦ (hC i).m) y).fst)).hP p
+    have : p ∈ Set.range (hC (indexPair (fun i ↦ (hC i).m) y).fst).P ↔
+        Nat.Prime p ∧ e (indexPair (fun i ↦ (hC i).m) y).fst.castSucc < p ∧
+        p ≤ e ((indexPair (fun i ↦ (hC i).m) y).fst.castSucc + 1) :=
+      (hC ((indexPair (fun i ↦ (hC i).m) y).fst)).hP p
     simp at this
     obtain ⟨hp, hl1,hl2⟩  := this.1 ⟨(indexPair (fun i ↦ (hC i).m) y).2, hy⟩
     refine ⟨lt_of_le_of_lt hl2 (auxe _) , hp⟩
@@ -677,7 +687,7 @@ def primesBelowBoundCertificate_of_Interval (S : Type*) [CommRing S] [Nontrivial
       rw [hr] at this
       linarith
     obtain ⟨k, hk⟩ := this
-    have := ((hC k).hP p ).2 ⟨hp, hk⟩
+    have : p ∈ Set.range (hC k).P := ((hC k).hP p ).2 ⟨hp, hk⟩
     simp at this
     obtain ⟨j, hj⟩ := this
     use (indexPairEquiv ((fun (i : Fin r) => (hC i).m))).symm ⟨k, j⟩
@@ -742,7 +752,10 @@ def primesBelowBoundCertificate_of_Interval' (S : Type*) [CommRing S] [Nontrivia
   constructor
   · rintro ⟨y, hy⟩
     rw [addCasesIter_apply] at hy
-    have := (hC ((indexPair (fun i ↦ (hC i).m) y).fst)).hP p
+    have : p ∈ Set.range (hC (indexPair (fun i ↦ (hC i).m) y).fst).P ↔
+        Nat.Prime p ∧ e (indexPair (fun i ↦ (hC i).m) y).fst.castSucc < p ∧
+        p ≤ e ((indexPair (fun i ↦ (hC i).m) y).fst.castSucc + 1) :=
+      (hC ((indexPair (fun i ↦ (hC i).m) y).fst)).hP p
     simp at this
     obtain ⟨hp, hl1,hl2⟩  := this.1 ⟨(indexPair (fun i ↦ (hC i).m) y).2, hy⟩
     refine ⟨lt_of_le_of_lt hl2 (auxe _) , hp⟩
@@ -759,7 +772,7 @@ def primesBelowBoundCertificate_of_Interval' (S : Type*) [CommRing S] [Nontrivia
       rw [hr] at this
       linarith
     obtain ⟨k, hk⟩ := this
-    have := ((hC k).hP p ).2 ⟨hp, hk⟩
+    have : p ∈ Set.range (hC k).P := ((hC k).hP p ).2 ⟨hp, hk⟩
     simp at this
     obtain ⟨j, hj⟩ := this
     use (indexPairEquiv ((fun (i : Fin r) => (hC i).m))).symm ⟨k, j⟩
@@ -854,7 +867,7 @@ lemma zero_ne_mem_of_PrimesBelowCertificate {S : Type*} [CommRing S] [Nontrivial
   simp at hmem
   obtain ⟨i, hi⟩ := hmem
   set ii : Fin (A.g a):= ⟨↑i, id (Eq.mp (congrArg (LT.lt ↑i) List.length_ofFn) i.isLt)⟩
-  have := (A.hC a).hPprod
+  have : ∏ j, A.I a j = Ideal.span {(A.P a : S)} := (A.hC a).hPprod
   erw [Finset.prod_eq_zero (Finset.mem_univ ii) hi, Eq.comm, Ideal.span_singleton_eq_bot] at this
   have haP : (A.P a).Prime := by
     have hmemP : A.P a ∈ Nat.primesBelow B := by
@@ -885,7 +898,7 @@ lemma zero_ne_mem_of_PrimesBelowCertificate' {S : Type*} [CommRing S] [Nontrivia
   simp at hmem
   obtain ⟨i, hi⟩ := hmem
   set ii : Fin (A.g a):= ⟨↑i, id (Eq.mp (congrArg (LT.lt ↑i) List.length_ofFn) i.isLt)⟩
-  have := ((A.hN a) ii).symm ▸  (A.hNz a) ii
+  have : Nat.card (S ⧸ A.I a ii) ≠ 0 := ((A.hN a) ii).symm ▸  (A.hNz a) ii
   rw [hi] at this
   simp at this
 
@@ -1036,7 +1049,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_lt {B r : ℕ}
     obtain ⟨j, hj⟩ := hq
     rw [← hj]
     --exact (A.hNz _) j
-    have := ((A.hN _) j).symm ▸  (A.hNz _) j
+    have : Nat.card (Oκ ⧸ A.I _ j) ≠ 0 := ((A.hN _) j).symm ▸  (A.hNz _) j
     intro hc
     rw [hc] at this
     simp at this
@@ -1067,10 +1080,10 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate'{O : Type*} [CommRing
     hC := fun i =>
       { Ip :=  by
           intro j
-          have := (A.hC i).Ip j
+          have : (A.I i j).IsPrime := (A.hC i).Ip j
           exact Ideal.map_isPrime_of_equiv φ (I := (A.I i) j)
         hPprod := by
-          have := (A.hC i ).hPprod
+          have : ∏ j, A.I i j = Ideal.span {(A.P i : O)} := (A.hC i ).hPprod
           apply_fun (Ideal.mapHom φ) at this
           rw [map_prod, Ideal.mapHom_apply, Ideal.map_span] at this
           simp only [Ideal.mapHom_apply, Set.image_singleton, map_natCast] at this
@@ -1113,10 +1126,11 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_le' {O : Type*} [Comm
     hC := fun i =>
       { Ip :=  by
           intro j
-          have := (A.hC i).Ip j
+          have : (A.I i j).IsPrime := (A.hC i).Ip j
           exact Ideal.map_isPrime_of_equiv φ (I := (A.I i) j)
         hPprod := by
-          have := Ideal.map_mono (f := φ) (A.hC i ).hPprod
+          have : Ideal.map φ (∏ j, A.I i j) ≤ Ideal.map φ (Ideal.span {(A.P i : O)}) :=
+            Ideal.map_mono (f := φ) (A.hC i ).hPprod
           rw [← Ideal.mapHom_apply, ← Ideal.mapHom_apply,
             map_prod, Ideal.mapHom_apply, Ideal.map_span] at this
           simp only [Ideal.mapHom_apply, Set.image_singleton, map_natCast] at this

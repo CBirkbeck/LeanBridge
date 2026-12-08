@@ -82,9 +82,10 @@ def issue_item(it):
              + (' Category: ' + text(it['cat']) + '.' if it.get('cat') else '')]
     if it.get('why'):
         lines.append('\n  ' + text(it['why']))
+    # The blocks' lines are indented into the list item; no line keeps trailing whitespace (house style).
     for old, new in it.get('pairs') or []:
-        lines.append('\n  Old:\n\n' + '\n'.join('  ' + l for l in block(old).split('\n')))
-        lines.append('\n  New:\n\n' + '\n'.join('  ' + l for l in block(new).split('\n')))
+        lines.append('\n  Old:\n\n' + '\n'.join(('  ' + l).rstrip() for l in block(old).split('\n')))
+        lines.append('\n  New:\n\n' + '\n'.join(('  ' + l).rstrip() for l in block(new).split('\n')))
     return '\n'.join(lines)
 
 
@@ -136,8 +137,8 @@ for sec in DATA:
             if len(g) > chunk:
                 head += f' ({i + 1}–{min(i + chunk, len(g))} of {len(g)})'
             parts.append(f'# {head}\n\n' + sep.join(fmt(it) for it in g[i:i + chunk]))
-    body = '\n\n'.join(parts)
-    new_file(m + '.lean', HEAD + OPEN + f'\n#doc (Manual) "{title}" =>\n\n{len(items)} entries. {blurb}\n\n{body}\n')
+    body = ''.join('\n\n' + p for p in parts)  # an empty list ends after its blurb, with no blank line at the end
+    new_file(m + '.lean', HEAD + OPEN + f'\n#doc (Manual) "{title}" =>\n\n{len(items)} entries. {blurb}{body}\n')
 
 chapter = HEAD + ''.join(f'import LeanBridgeBlueprint.Chapters.{m}\n' for m, _, _ in mods) + OPEN
 chapter += '\n#doc (Manual) "Work tracker" =>\n\n'

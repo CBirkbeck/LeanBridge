@@ -16,14 +16,15 @@ isomorphic to `A₄ × C₂`. Maschke splits `𝔽₂³ = ⟨(1,1,1)⟩ ⊕ {Σ 
 `(1,1,1)` is central, giving the `C₂` factor; the sum-zero plane `V₄ ⋊ C₃ = A₄`.
 
 This is the pure finite-group-theory endpoint used to name `Gal(X⁶−5X⁴−50X²+125)` as `A₄ × C₂`
-(`6T6`). See `.mathlib-quality/decomposition.md`, Result R4 leaf L4.9, and `.mathlib-quality/tickets.md`,
-T022.
+(`6T6`). See `.mathlib-quality/decomposition.md`, Result R4 leaf L4.9, and
+`.mathlib-quality/tickets.md`, T022.
 
 ## Foundation (done)
 
-`A₄` itself is realised as an internal semidirect product: Mathlib's `alternatingGroup.kleinFour (Fin 4)`
-(the normal `V₄`) has the order-3 subgroup `⟨c3⟩` (`c3 = (0 1 2)`) as a complement, so
-`A4iso : kleinFour ⋊ ⟨c3⟩ ≃* A₄` (`SemidirectProduct.mulEquivSubgroup`).
+`A₄` itself is realised as an internal semidirect product: Mathlib's
+`alternatingGroup.kleinFour (Fin 4)` (the normal `V₄`) has the order-3 subgroup `⟨c3⟩`
+(`c3 = (0 1 2)`) as a complement, so `A4iso : kleinFour ⋊ ⟨c3⟩ ≃* A₄`
+(`SemidirectProduct.mulEquivSubgroup`).
 -/
 
 open Equiv Equiv.Perm
@@ -171,11 +172,11 @@ noncomputable def C2cubedC3MulEquivA4timesC2 : C2cubedC3 ≃* A4timesC2 :=
 /-!
 ## Transport to an abstract block set: `C₂^S ⋊ C₃ ≅ A₄ × C₂`
 
-For an arbitrary 3-element set `S` and an order-3 permutation `τ` of it, `C₂^S ⋊ C₃` with `C₃` acting
-by precomposition-with-`τ` is `≅ A₄ × C₂`. This is the shape the Galois group `Gal(g(X²))` presents,
-with `S = rootSet g` the three blocks and `τ` the `C₃`-block-permutation. We reduce it to
-`C2cubedC3MulEquivA4timesC2` by choosing an indexing `e : Fin 3 ≃ S` that turns `τ` into the standard
-shift, then `SemidirectProduct.congr`. -/
+For an arbitrary 3-element set `S` and an order-3 permutation `τ` of it, `C₂^S ⋊ C₃` with `C₃`
+acting by precomposition-with-`τ` is `≅ A₄ × C₂`. This is the shape the Galois group `Gal(g(X²))`
+presents, with `S = rootSet g` the three blocks and `τ` the `C₃`-block-permutation. We reduce it to
+`C2cubedC3MulEquivA4timesC2` by choosing an indexing `e : Fin 3 ≃ S` that turns `τ` into the
+standard shift, then `SemidirectProduct.congr`. -/
 
 /-- The `+1` cyclic permutation of `Fin 3` (the standard order-3 block permutation). -/
 def succ3 : Equiv.Perm (Fin 3) := Equiv.mk (· + 1) (· - 1) (by decide) (by decide)
@@ -184,16 +185,16 @@ def succ3 : Equiv.Perm (Fin 3) := Equiv.mk (· + 1) (· - 1) (by decide) (by dec
 theorem eq_succ3_or_sq (ρ : Equiv.Perm (Fin 3)) (h3 : ρ ^ 3 = 1) (h1 : ρ ≠ 1) :
     ρ = succ3 ∨ ρ = succ3 ^ 2 := by revert ρ; decide
 
-/-- **Choosing an adapted indexing.** For an order-3 `τ` on a 3-element set `S`, there is a bijection
-`e : Fin 3 ≃ S` conjugating the standard shift `succ3` to `τ` (`τ ∘ e = e ∘ succ3`). Proven without a
-"no fixed point" argument: transport an arbitrary indexing, then case on `succ3 / succ3²` and correct
-the orientation by `swap 0 1` in the second case. -/
+/-- **Choosing an adapted indexing.** For an order-3 `τ` on a 3-element set `S`, there is a
+bijection `e : Fin 3 ≃ S` conjugating the standard shift `succ3` to `τ` (`τ ∘ e = e ∘ succ3`).
+Proven without a "no fixed point" argument: transport an arbitrary indexing, then case on
+`succ3 / succ3²` and correct the orientation by `swap 0 1` in the second case. -/
 theorem exists_indexing {S : Type*} [Fintype S] [DecidableEq S] (hcard : Fintype.card S = 3)
     (τ : Equiv.Perm S) (hτ : orderOf τ = 3) :
     ∃ e : Fin 3 ≃ S, ∀ i, τ (e i) = e (succ3 i) := by
   have hτ3 : τ ^ 3 = 1 := hτ ▸ pow_orderOf_eq_one τ
   have hτ1 : τ ≠ 1 := by rintro rfl; simp at hτ
-  have e₀ := (Fintype.equivFinOfCardEq hcard).symm
+  have e₀ : Fin 3 ≃ S := (Fintype.equivFinOfCardEq hcard).symm
   let φ : Equiv.Perm S ≃* Equiv.Perm (Fin 3) :=
     { Equiv.permCongr e₀.symm with map_mul' := fun a b => by ext i; simp [Equiv.permCongr] }
   set ρ₀ := φ τ with hρ0
@@ -229,23 +230,27 @@ noncomputable def coordEquiv {S : Type*} [DecidableEq S] (e : Fin 3 ≃ S) :
     Multiplicative (S → ZMod 2) ≃* Multiplicative (ZMod 2 × ZMod 2 × ZMod 2) :=
   AddEquiv.toMultiplicative (coordAdd e)
 
-/-- With an adapted indexing, `coordEquiv` conjugates precomposition-by-`τ` to the standard shift. -/
+/-- With an adapted indexing, `coordEquiv` conjugates precomposition-by-`τ` to the standard
+shift. -/
 theorem coord_intertwine {S : Type*} [DecidableEq S] (e : Fin 3 ≃ S) (τ : Equiv.Perm S)
     (he : ∀ i, τ (e i) = e (succ3 i)) (x : Multiplicative (S → ZMod 2)) :
     coordEquiv e (precompAut τ x) = shiftMul (coordEquiv e x) := by
   have hsymm : ∀ j : Fin 3, τ.symm (e j) = e (succ3.symm j) := by
-    intro j; have := he (succ3.symm j); rw [Equiv.apply_symm_apply] at this
+    intro j; have : τ (e (succ3.symm j)) = e (succ3 (succ3.symm j)) := he (succ3.symm j)
+    rw [Equiv.apply_symm_apply] at this
     rw [← this, Equiv.symm_apply_apply]
   obtain ⟨w, rfl⟩ := Multiplicative.ofAdd.surjective x
   show Multiplicative.ofAdd (coordAdd e (w ∘ τ.symm))
     = Multiplicative.ofAdd (shiftAdd (coordAdd e w))
   congr 1
   show (w (τ.symm (e 0)), w (τ.symm (e 1)), w (τ.symm (e 2)))
-    = ((w (e 0), w (e 1), w (e 2)).2.2, (w (e 0), w (e 1), w (e 2)).1, (w (e 0), w (e 1), w (e 2)).2.1)
+    = ((w (e 0), w (e 1), w (e 2)).2.2, (w (e 0), w (e 1), w (e 2)).1,
+      (w (e 0), w (e 1), w (e 2)).2.1)
   rw [hsymm 0, hsymm 1, hsymm 2, show succ3.symm 0 = 2 by decide,
      show succ3.symm 1 = 0 by decide, show succ3.symm 2 = 1 by decide]
 
-/-- The power version of `coord_intertwine`: `coordEquiv` conjugates `(precompAut τ)ⁿ` to `shiftMulⁿ`. -/
+/-- The power version of `coord_intertwine`: `coordEquiv` conjugates `(precompAut τ)ⁿ` to
+`shiftMulⁿ`. -/
 theorem coord_pow {S : Type*} [DecidableEq S] (e : Fin 3 ≃ S) (τ : Equiv.Perm S)
     (he : ∀ i, τ (e i) = e (succ3 i)) :
     ∀ (n : ℕ) (x : Multiplicative (S → ZMod 2)),
@@ -307,8 +312,8 @@ theorem conj_pow_trans {M N : Type*} [Group M] [Group N] (e : M ≃* N) (a : Mul
     rw [base, ih]
 
 /-- `Multiplicative.ofAdd 1` generates `Multiplicative (ZMod 3)`: every `y` is `(ofAdd 1) ^ y.val`
-(where `y.val` is the canonical representative in `{0,1,2}`). The discrete-log identity used to reduce
-`C₃`-equivariance to its generator. -/
+(where `y.val` is the canonical representative in `{0,1,2}`). The discrete-log identity used to
+reduce `C₃`-equivariance to its generator. -/
 theorem ofAdd_one_pow_toAdd_val (y : Multiplicative (ZMod 3)) :
     (Multiplicative.ofAdd (1 : ZMod 3)) ^ (Multiplicative.toAdd y).val = y := by
   rw [← ofAdd_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val]; rfl

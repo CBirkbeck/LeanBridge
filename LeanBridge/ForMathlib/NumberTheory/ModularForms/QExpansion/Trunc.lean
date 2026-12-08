@@ -28,13 +28,13 @@ def approxTo (N : ℕ) (l : List ℚ) (f : PowerSeries ℂ) : Prop :=
 lemma getD_addPointwise (l₁ l₂ : List ℚ) (i : ℕ) :
     (l₁.addPointwise l₂).getD i 0 = l₁.getD i 0 + l₂.getD i 0 := by
   induction l₁ generalizing l₂ i with
-  | nil => simp [List.addPointwise]
+  | nil => simp
   | cons a as ih =>
     cases l₂ with
     | nil => simp [List.addPointwise]
     | cons b bs =>
       cases i with
-      | zero => simp [List.addPointwise, List.getD_cons_zero]
+      | zero => simp [List.addPointwise]
       | succ k => simpa [List.addPointwise, List.getD_cons_succ] using ih bs k
 
 @[simp]
@@ -131,7 +131,7 @@ lemma approxTo_mul {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ}
 
 lemma approxTo_zero {N : ℕ} : approxTo N [] (0 : PowerSeries ℂ) := by
   intro i _
-  simp [List.getD_nil]
+  simp
 
 lemma approxTo_one {N : ℕ} : approxTo N (oneTrunc N) (1 : PowerSeries ℂ) := by
   intro i hi

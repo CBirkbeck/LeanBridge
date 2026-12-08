@@ -27,27 +27,28 @@ noncomputable def IsAdjoinRoot_of_adjoin_root_irreducible {F K : Type*} [CommRin
     (ha : ∃ (a : K) , Polynomial.aeval a f = 0 )
     (hr : Module.finrank F K = f.natDegree) : IsAdjoinRoot K f := by
   choose a h using ha
-  have hint : IsIntegral F a := by
+  haveI hint : IsIntegral F a := by
     use (normalize f)
     constructor
     · exact (Polynomial.monic_normalize (Irreducible.ne_zero hI))
     · rw [← Polynomial.aeval_def]
       simp only [normalize_apply, coe_normUnit, map_mul, h, aeval_C, zero_mul]
-  have hmin : minpoly F a = normalize f := by
+  haveI hmin : minpoly F a = normalize f := by
     simp only [normalize_apply, coe_normUnit]
     convert (minpoly.eq_of_irreducible hI h).symm
     refine CommGroupWithZero.coe_normUnit F (Polynomial.leadingCoeff_ne_zero.2 (
       Irreducible.ne_zero hI))
     · rw [← Module.finrank_pos_iff (R := F), hr]
       exact Irreducible.natDegree_pos hI
-  have := Algebra.adjoin_isAdjoinRoot (Q := F) (K := K) (normalize f)
-    (Polynomial.monic_normalize (Irreducible.ne_zero hI)) a ?_
+  letI : IsAdjoinRoot (Algebra.adjoin F {a}) (normalize f) :=
+    Algebra.adjoin_isAdjoinRoot (Q := F) (K := K) (normalize f)
+      (Polynomial.monic_normalize (Irreducible.ne_zero hI)) a ?_
   swap
   · rw [hmin]
     simp only [normalize_apply, coe_normUnit, Algebra.algebraMap_self, Polynomial.map_mul, map_id,
       map_C, RingHom.id_apply]
-  let e : Algebra.adjoin F {a} →ₐ[F] K := Subalgebra.val _
-  have heB : Function.Bijective e := by
+  letI e : Algebra.adjoin F {a} →ₐ[F] K := Subalgebra.val _
+  haveI heB : Function.Bijective e := by
     show Function.Bijective e.toLinearMap
     constructor
     · exact (AlgHom.injective_codRestrict _ _ _).mp fun ⦃a₁ a₂⦄ a ↦ a
@@ -58,7 +59,8 @@ noncomputable def IsAdjoinRoot_of_adjoin_root_irreducible {F K : Type*} [CommRin
       refine Polynomial.natDegree_mul_C_eq_of_mul_ne_zero ?_
       simp only [ne_eq, mul_eq_zero, leadingCoeff_eq_zero, Units.ne_zero, or_false]
       exact Irreducible.ne_zero hI
-  have IsA := IsAdjoinRoot.ofAlgEquiv this (AlgEquiv.ofBijective e heB)
+  letI IsA : IsAdjoinRoot K (normalize f) :=
+    IsAdjoinRoot.ofAlgEquiv this (AlgEquiv.ofBijective e heB)
   exact
   { map := IsA.map
     map_surjective := IsA.map_surjective
@@ -67,7 +69,7 @@ noncomputable def IsAdjoinRoot_of_adjoin_root_irreducible {F K : Type*} [CommRin
       refine Ideal.span_singleton_mul_right_unit ?_ _
       simp only [isUnit_map_iff, isUnit_iff_ne_zero, ne_eq, Units.ne_zero, not_false_eq_true] }
 
-noncomputable def field_of_adjoin_root_irreducible {F K : Type*} [CommRing K] [Field F]
+lemma field_of_adjoin_root_irreducible {F K : Type*} [CommRing K] [Field F]
   [DecidableEq F] [Algebra F K] [FiniteDimensional F K] (f : F[X]) (hI : Irreducible f)
   (ha : ∃ (a : K) , Polynomial.aeval a f = 0 )
   (hr : Module.finrank F K = f.natDegree) : IsField K := by
@@ -87,7 +89,7 @@ lemma ideal_index_associated_det (O R : Type*) [CommRing O]
     (V : Matrix τ τ R)
     (heq : I.carrier = Submodule.span R (Set.range (fun i => B.equivFun.symm (V i)))) :
     Associated (Submodule.indexPID (I.restrictScalars R)) (V.det) := by
-  let BI := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (V i)) heq
+  let BI : Basis τ R I := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (V i)) heq
   have eqV : LinearMap.toMatrix BI B (Submodule.subtype (I.restrictScalars R)) = V.transpose := by
     ext i j
     erw [Matrix.transpose_apply, LinearMap.toMatrix_apply]
@@ -131,7 +133,7 @@ lemma ideal_norm_eq_prod {r : ℕ} {O : Type*} [CommRing O]
     (V : Fin r → Fin r → ℤ) (hd : ∀ i j, i < j → V i j = 0)
     (heq : I.carrier = Submodule.span ℤ (Set.range (fun i => B.equivFun.symm (V i)))) :
     Nat.card (O ⧸ I) = (∏ i, V i i).natAbs := by
-  let BI := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (V i)) heq
+  let BI : Basis (Fin r) ℤ I := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (V i)) heq
   have : Module.Finite ℤ O := Module.Finite.of_basis B
   have : Module.Free ℤ O := Module.Free.of_basis B
   rw [Int.natAbs_eq_iff_associated.2 (ideal_index_associated_prod O ℤ B I hI V hd heq ).symm ]
@@ -152,7 +154,7 @@ lemma ideal_norm_eq_prod' {r : ℕ} {O : Type*} [CommRing O] [IsDomain O]
     apply Submodule.subset_span
     simp only [Basis.equivFun_symm_apply, zsmul_eq_mul, Set.mem_range, exists_apply_eq_apply]
   intro hc
-  have := Ideal.mem_bot.1 (hc ▸ this)
+  have : B.equivFun.symm (V i) = 0 := Ideal.mem_bot.1 (hc ▸ this)
   apply_fun B.equivFun at this
   simp only [LinearEquiv.apply_symm_apply, map_zero] at this
   apply_fun (fun f => f j) at this
@@ -160,7 +162,7 @@ lemma ideal_norm_eq_prod' {r : ℕ} {O : Type*} [CommRing O] [IsDomain O]
 
 /-- If `K` is an algebra over a finite field `F` and has size `(#F) ^ n`, then it has
   rank `n` over `F`. -/
-noncomputable def isAdjoinRoot_of_adjoin_root_irreducible_finite {F K : Type*} {n : ℕ}
+lemma isAdjoinRoot_of_adjoin_root_irreducible_finite {F K : Type*} {n : ℕ}
   [AddCommGroup K] [Field F] [Fintype F] [DecidableEq F] [Module F K]
   (hr : Nat.card K = Fintype.card F ^ n) : Module.finrank F K = n := by
   let : Fintype K := by
@@ -238,7 +240,7 @@ lemma CertifiedPrimeIdeal.polynomial_degree  {O : Type*} {p : ℕ} [CommRing O]
   have hPlen : I.P.length = (ofList (List.map (algebraMap ℤ (ZMod p)) I.P)).natDegree + 1 := by
     rw [natDegree_ofList]
     exact Eq.symm (List.length_map ⇑(algebraMap ℤ (ZMod p)))
-    have := I.hneq
+    have : (List.map (algebraMap ℤ (ZMod p)) I.P).getLastD 0 ≠ 0 := I.hneq
     by_contra hc
     erw [hc, List.getLastD_nil] at this
     exact this rfl
@@ -246,9 +248,9 @@ lemma CertifiedPrimeIdeal.polynomial_degree  {O : Type*} {p : ℕ} [CommRing O]
   rw [I.hfeq, ← Nat.succ_inj, Nat.succ_eq_add_one,  ← hPlen]
   exact I.hlen
 
-@[reducible]
-def CertifiedPrimeIdeal.residue_field_finite_dimensional {O : Type*} {p : ℕ}[Fact $ Nat.Prime p] [CommRing O]
-  (I : CertifiedPrimeIdeal O p) [Algebra (ZMod p) (O ⧸ I.I)] : FiniteDimensional (ZMod p) (O ⧸ I.I) := by
+lemma CertifiedPrimeIdeal.residue_field_finite_dimensional {O : Type*} {p : ℕ}[Fact $ Nat.Prime p]
+    [CommRing O] (I : CertifiedPrimeIdeal O p) [Algebra (ZMod p) (O ⧸ I.I)] :
+    FiniteDimensional (ZMod p) (O ⧸ I.I) := by
   have hcardaux :  Nat.card (O ⧸ I.I) = Fintype.card (ZMod p) ^ I.n := by
     rw [I.hcard]
     simp only [ZMod.card]
@@ -256,8 +258,8 @@ def CertifiedPrimeIdeal.residue_field_finite_dimensional {O : Type*} {p : ℕ}[F
   rw [isAdjoinRoot_of_adjoin_root_irreducible_finite  hcardaux]
   exact I.hpos
 
-lemma CertifiedPrimeIdeal.residue_field_dimension {O : Type*} {p : ℕ} [Fact $ Nat.Prime p] [CommRing O]
-    (I : CertifiedPrimeIdeal O p) [Algebra (ZMod p) (O ⧸ I.I)] :
+lemma CertifiedPrimeIdeal.residue_field_dimension {O : Type*} {p : ℕ} [Fact $ Nat.Prime p]
+    [CommRing O] (I : CertifiedPrimeIdeal O p) [Algebra (ZMod p) (O ⧸ I.I)] :
     Module.finrank (ZMod p) (O ⧸ I.I) = I.f.natDegree := by
   have hcardaux :  Nat.card (O ⧸ I.I) = Fintype.card (ZMod p) ^ I.n := by
     rw [I.hcard]
@@ -296,8 +298,10 @@ lemma CertifiedPrimeIdeal.polynomial_aeval {O : Type*} {p : ℕ} [Fact $ Nat.Pri
     rw [this x]
   simp_rw [Polynomial.aeval_eq_sum_range, ← map_pow, aux, ← map_sum,
     Ideal.Quotient.eq_zero_iff_mem, I.hfeq]
-  have hceq := table_polynomial_eval I.TT.table
-    I.T I.TT.basis I.P I.z I.hBz I.a I.c I.TT.basis_mul_basis I.heq ?_
+  have hceq : I.TT.basis.equivFun.symm I.c =
+      ∑ (i : Fin I.P.length), I.P[i] • (I.TT.basis.equivFun.symm I.a) ^ i.val :=
+    table_polynomial_eval I.TT.table
+      I.T I.TT.basis I.P I.z I.hBz I.a I.c I.TT.basis_mul_basis I.heq ?_
   convert I.hcmem
   rw [hceq, ← hPlen, Finset.sum_range]
   congr ; ext i
@@ -320,10 +324,10 @@ noncomputable def isAdjoinRoot_quot_ofCertifiedPrimeIdeal {O : Type*} {p : ℕ}
     · exact CertifiedPrimeIdeal.polynomial_aeval I
     · exact CertifiedPrimeIdeal.residue_field_dimension I
 
-noncomputable def CertifiedPrimeIdeal.residue_field_is_field {O : Type*} {p : ℕ}
+lemma CertifiedPrimeIdeal.residue_field_is_field {O : Type*} {p : ℕ}
     [Fact $ Nat.Prime p] [CommRing O] (I : CertifiedPrimeIdeal O p) : IsField (O ⧸ I.I) := by
   have hpmem : ↑p ∈ I.I := by
-    have := I.hpmem
+    have : I.TT.basis.equivFun.symm ((p : ℤ) • I.z) ∈ I.I := I.hpmem
     rw [LinearEquiv.map_smul, I.hBz] at this
     simp only [zsmul_eq_mul, Int.cast_natCast, mul_one] at this
     exact this
@@ -377,25 +381,22 @@ structure CertifiedPrimeIdeal' {r m : ℕ} [NeZero r] {T : Fin r → Fin r → L
       (nPow_sq_table T (List.ofFn a) i) ))
 
 /-- Correctness of `CertifiedPrimeIdeal` . -/
-lemma CertifiedPrimeIdeal'.idealNorm {O : Type*} {p : ℕ} [Fact $ Nat.Prime p] [CommRing O] [IsDomain O]
-  {r m : ℕ} [NeZero r] {TT  : TimesTable (Fin r) ℤ O}
-  {T : Fin r → Fin r → List ℤ}
-  (heq : ∀ i j , T i j = List.ofFn (TT.table i j))
-  {v : Fin m → Fin r → ℤ} {w : Fin r → Fin r → ℤ} {A : IdealEqSpanCertificate' T v w}
-  (C : CertifiedPrimeIdeal' A p)  :
+lemma CertifiedPrimeIdeal'.idealNorm {O : Type*} {p : ℕ} [Fact $ Nat.Prime p] [CommRing O]
+    [IsDomain O] {r m : ℕ} [NeZero r] {TT  : TimesTable (Fin r) ℤ O} {T : Fin r → Fin r → List ℤ}
+    (heq : ∀ i j , T i j = List.ofFn (TT.table i j)) {v : Fin m → Fin r → ℤ} {w : Fin r → Fin r → ℤ}
+    {A : IdealEqSpanCertificate' T v w} (C : CertifiedPrimeIdeal' A p) :
     Nat.card (O ⧸ Ideal.span (Set.range (fun j => TT.basis.equivFun.symm (v j)))) = p ^ C.n  := by
   convert ideal_norm_eq_prod' TT.basis _ _ (C.hd) C.i C.j (C.hij) ?_
   rw [C.hcard]
   exact ideal_eq_of_IdealEqSpanCertificate' heq rfl A
 
 /-- Correctness of `CertifiedPrimeIdeal` . -/
-lemma CertifiedPrimeIdeal'.isPrime {O : Type*} {p : ℕ} [Fact $ Nat.Prime p] [CommRing O] [IsDomain O]
-  {r m : ℕ} [NeZero r] {TT  : TimesTable (Fin r) ℤ O}
-  {T : Fin r → Fin r → List ℤ} (heq : ∀ i j , T i j = List.ofFn (TT.table i j))
-  {v : Fin m → Fin r → ℤ} {w : Fin r → Fin r → ℤ}
-  {I : Ideal O} (hieq : I = Ideal.span (Set.range (fun j => TT.basis.equivFun.symm (v j))))
-  {A : IdealEqSpanCertificate' T v w} (C : CertifiedPrimeIdeal' A p)
-  (hBz : TT.basis.equivFun.symm C.z = 1) :  Ideal.IsPrime I := by
+lemma CertifiedPrimeIdeal'.isPrime {O : Type*} {p : ℕ} [Fact $ Nat.Prime p] [CommRing O]
+    [IsDomain O] {r m : ℕ} [NeZero r] {TT  : TimesTable (Fin r) ℤ O} {T : Fin r → Fin r → List ℤ}
+    (heq : ∀ i j , T i j = List.ofFn (TT.table i j)) {v : Fin m → Fin r → ℤ} {w : Fin r → Fin r → ℤ}
+    {I : Ideal O} (hieq : I = Ideal.span (Set.range (fun j => TT.basis.equivFun.symm (v j))))
+    {A : IdealEqSpanCertificate' T v w} (C : CertifiedPrimeIdeal' A p)
+    (hBz : TT.basis.equivFun.symm C.z = 1) : Ideal.IsPrime I := by
   have : NeZero C.u := C.hu
   let CC : CertifiedPrimeIdeal O p :=
     { r := r , n := C.n, hpos := C.hpos, TT := TT
@@ -463,7 +464,8 @@ noncomputable def quotient_finrank_of_index {O R F : Type*} {n : ℕ} [CommRing 
     let B := Basis.reindex B' (Fintype.equivFin _)
     let b := Basis.reindex b' (Fintype.equivFin _)
     let e := moduleQuotientEquivPiSpan' (I.restrictScalars R) B b
-    have hpi := Associated.trans (prod_moduleSmithCoeffs_associated_index (I.restrictScalars R) B b).symm hr
+    have hpi :=
+      Associated.trans (prod_moduleSmithCoeffs_associated_index (I.restrictScalars R) B b).symm hr
     let C := moduleSmithCoeffs (I.restrictScalars R) B b
     have hs : ∀ i, IsUnit (C i) ∨ Associated (C i) π := by
       intro i
@@ -490,7 +492,8 @@ noncomputable def quotient_finrank_of_index {O R F : Type*} {n : ℕ} [CommRing 
             rw  [Ideal.span_singleton_eq_span_singleton.2 hma, Ideal.mem_span_singleton] at aux
             sorry
           apply hpi1
-          have heq : (1 : F) • e.symm (fun j => if j = i then 1 else 0) = e.symm (fun j => if j = i then 1 else 0) :=
+          have heq : (1 : F) • e.symm (fun j => if j = i then 1 else 0) =
+              e.symm (fun j => if j = i then 1 else 0) :=
             MulAction.one_smul _
           rw [← heq, ← IsScalarTower.smul_assoc π (1 : F) _]
           have hsz : π • (1 : F) = 0 := by

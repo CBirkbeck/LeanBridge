@@ -51,7 +51,7 @@ lemma submodule_span_le_span_iff [Module R O] [Module S O] {ι τ : Type _} [Fin
   · intro h i
     have hvin : v i ∈ (Submodule.span S (Set.range v)).carrier := by
       exact Submodule.subset_span (R := S) (by simp only [Set.mem_range, exists_apply_eq_apply] )
-    have hvw := h hvin
+    have hvw : v i ∈ (Submodule.span R (Set.range w) : Set O) := h hvin
     erw [Submodule.mem_span_range_iff_exists_fun] at hvw
     obtain ⟨a, ha⟩ :=  hvw
     use a
@@ -176,9 +176,12 @@ lemma ideal_eq_of_IdealEqSpanCertificate [Algebra R O] {r n m : ℕ} [NeZero r]
     {v : Fin m → Fin r → R} {w : Fin n → Fin r → R} (A : IdealEqSpanCertificate TT I v w) :
     I.carrier = Submodule.span R (Set.range (fun i => (TT.basis).equivFun.symm (w i))) := by
   rw [A.hieq]
-  have aux := A.hmulB
+  have aux : ∀ i j, table_mul_list A.T (List.ofFn (v i))
+      (List.ofFn (fun k => if k = j then 1 else 0)) = List.ofFn (A.M i j) :=
+    A.hmulB
   simp_rw [table_mul_eq_table_mul' TT.table A.T A.heq] at aux
-  have hmulaux :=
+  have hmulaux : ∀ i j, TT.basis.equivFun.symm (v i) *
+      TT.basis.equivFun.symm (fun k => if k = j then 1 else 0) = TT.basis.equivFun.symm (A.M i j) :=
     fun i j => table_mul_list_eq_mul TT.table TT.basis _ _ _ TT.basis_mul_basis (aux i j).symm
   have : ∀ j , TT.basis.equivFun.symm (fun k ↦ if k = j then 1 else 0) = TT.basis j := by
     simp only [Basis.equivFun_symm_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
@@ -188,7 +191,9 @@ lemma ideal_eq_of_IdealEqSpanCertificate [Algebra R O] {r n m : ℕ} [NeZero r]
   · exact Eq.symm (Basis.span_eq TT.basis)
   · intro k
     use (A.f k)
-    have hle1 := A.hle1
+    have hle1 : ∀ k, List.ofFn (w k) = List.sum (List.ofFn (fun i => List.sum
+        (List.ofFn (fun j => List.mulPointwise (A.f k i j) (List.ofFn (A.M i j)))))) :=
+      A.hle1
     simp_rw [List.mulPointwise_ofFn, ← List.sum_ofFn' (Ne.symm (NeZero.ne' r))] at hle1
     convert table_sum_smul' TT.basis _ _ (hle1 k)
     simp_rw [hmulaux]
@@ -386,17 +391,17 @@ lemma linear_independent_of_top_le_span_of_card_eq_rank
 noncomputable def BasisOfEqSpan {τ : Type*} [Fintype τ] [IsDomain R] [IsPrincipalIdealRing R]
     [IsDomain O] [Algebra R O] (B : Basis τ R O) (I : Ideal O) (hI : I ≠ ⊥) (v : τ → O)
     (heq : I.carrier = Submodule.span R (Set.range v)) : Basis τ R I := by
-  have hmem : ∀ i , v i ∈ I := by
+  haveI hmem : ∀ i , v i ∈ I := by
     intro i
     show (v i) ∈ I.carrier
     rw [heq]
     refine Submodule.subset_span ⟨i, rfl⟩
-  let v' := fun i => (⟨v i, hmem i⟩ : I)
-  let f : I →ₗ[R] O :=
+  letI v' : τ → I := fun i => (⟨v i, hmem i⟩ : I)
+  letI f : I →ₗ[R] O :=
     { toFun := Subtype.val
       map_add' := fun x y ↦ rfl
       map_smul' := fun m x ↦ rfl }
-  have hle : ⊤ ≤ Submodule.span R (Set.range v') := by
+  haveI hle : ⊤ ≤ Submodule.span R (Set.range v') := by
     have hf : Function.Injective f := by simp only [LinearMap.coe_mk, AddHom.coe_mk,
     Subtype.val_injective, f]
     have hvv : v = f ∘ v' := rfl
@@ -436,12 +441,16 @@ lemma ne_mem_of_certificate [IsDomain R] [IsPrincipalIdealRing R]
   by_cases hI : I = ⊥
   · rw [hI, Ideal.mem_bot]
     exact (LinearEquiv.map_ne_zero_iff B.equivFun.symm).mpr A.ha
-  · have hc := A.hmem
+  · have hc : List.mulPointwise A.d (List.ofFn a) =
+        List.sum (List.ofFn (fun k => List.mulPointwise (A.g k) (List.ofFn (v k)))) :=
+      A.hmem
     rw [List.mulPointwise_ofFn] at hc
-    let B' := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (v i)) A.hieq
-    have heqaux := table_sum_smul B v (A.d • a) (A.g) hc
+    let B' : Basis (Fin r) R I := BasisOfEqSpan B I hI (fun i => B.equivFun.symm (v i)) A.hieq
+    have heqaux : B.equivFun.symm (A.d • a) = ∑ i, A.g i • B.equivFun.symm (v i) :=
+      table_sum_smul B v (A.d • a) (A.g) hc
     by_contra hmema
-    have := Basis.dvd_coord_smul B' A.i ⟨B.equivFun.symm a, hmema⟩ A.d
+    have : A.d ∣ B'.coord A.i (A.d • (⟨B.equivFun.symm a, hmema⟩ : I)) :=
+      Basis.dvd_coord_smul B' A.i ⟨B.equivFun.symm a, hmema⟩ A.d
     simp_rw [SetLike.mk_smul_of_tower_mk,
       ← LinearEquiv.map_smul B.equivFun.symm A.d a, heqaux] at this
     apply A.hnedvd
@@ -477,9 +486,9 @@ structure IdealMulLeCertificate [Algebra R O] {r n m s : ℕ}
     (fun k => table_mul_list T (List.ofFn (g i j k)) (List.ofFn (w k))))
 
 /-- Given `O`-generators for `I` and `J`, it certifies that `I * J = ⟨w⟩`. -/
-structure IdealMulEqCertificate [Algebra R O] {r n m s : ℕ}
-  (TT  : TimesTable (Fin r) R O) (I₁ I₂ : Ideal O)
-  (u : Fin m → Fin r → R) (v : Fin n → Fin r → R) (w : Fin s → Fin r → R) extends IdealMulLeCertificate TT I₁ I₂ u v w where
+structure IdealMulEqCertificate [Algebra R O] {r n m s : ℕ} (TT : TimesTable (Fin r) R O)
+    (I₁ I₂ : Ideal O) (u : Fin m → Fin r → R) (v : Fin n → Fin r → R) (w : Fin s → Fin r → R)
+    extends IdealMulLeCertificate TT I₁ I₂ u v w where
   f : Fin s → Fin m → Fin n → Fin r → R
   hle1 : ∀ k , List.ofFn (w k) = List.sum (List.ofFn (fun i => List.sum
     (List.ofFn (fun j => table_mul_list T (List.ofFn (f k i j)) (List.ofFn (M i j) ) ))))
@@ -490,9 +499,11 @@ lemma ideal_eq_mul_of_IdealMulLeCertificate [Algebra R O] {r n m s : ℕ} [NeZer
     {u : Fin m → Fin r → R} {v : Fin n → Fin r → R} {w : Fin s → Fin r → R}
     (A : IdealMulLeCertificate TT I₁ I₂ u v w) :
     I₁ * I₂ ≤ Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w i))) := by
-  have aux := A.hmul
+  have aux : ∀ i j, table_mul_list A.T (List.ofFn (u i)) (List.ofFn (v j)) = List.ofFn (A.M i j) :=
+    A.hmul
   simp_rw [table_mul_eq_table_mul' TT.table A.T A.heq] at aux
-  have hmulaux :=
+  have hmulaux : ∀ i j, TT.basis.equivFun.symm (u i) * TT.basis.equivFun.symm (v j) =
+      TT.basis.equivFun.symm (A.M i j) :=
     fun i j => table_mul_list_eq_mul TT.table TT.basis _ _ _ TT.basis_mul_basis (aux i j).symm
   simp_rw [A.hI1, A.hI2, ideal_mul_eq_span, hmulaux]
   unfold Ideal.span
@@ -514,9 +525,11 @@ lemma ideal_eq_mul_of_IdealMulEqCertificate [Algebra R O] {r n m s : ℕ} [NeZer
     (u : Fin m → Fin r → R) (v : Fin n → Fin r → R) (w : Fin s → Fin r → R)
     (A : IdealMulEqCertificate TT I₁ I₂ u v w) :
     I₁ * I₂ = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w i))) := by
-  have aux := A.hmul
+  have aux : ∀ i j, table_mul_list A.T (List.ofFn (u i)) (List.ofFn (v j)) = List.ofFn (A.M i j) :=
+    A.hmul
   simp_rw [table_mul_eq_table_mul' TT.table A.T A.heq] at aux
-  have hmulaux :=
+  have hmulaux : ∀ i j, TT.basis.equivFun.symm (u i) * TT.basis.equivFun.symm (v j) =
+      TT.basis.equivFun.symm (A.M i j) :=
     fun i j => table_mul_list_eq_mul TT.table TT.basis _ _ _ TT.basis_mul_basis (aux i j).symm
   refine le_antisymm ?_ ?_
   · refine ideal_eq_mul_of_IdealMulLeCertificate (u := u) (v := v) (w := w) (TT := TT) ?_
@@ -532,7 +545,9 @@ lemma ideal_eq_mul_of_IdealMulEqCertificate [Algebra R O] {r n m s : ℕ} [NeZer
       use (fun ⟨i,j⟩ => TT.basis.equivFun.symm (A.f k i j) )
       dsimp
       rw [Fintype.sum_prod_type]
-      have aux := A.hle1 k
+      have aux : List.ofFn (w k) = List.sum (List.ofFn (fun i => List.sum (List.ofFn (fun j =>
+          table_mul_list A.T (List.ofFn (A.f k i j)) (List.ofFn (A.M i j)))))) :=
+        A.hle1 k
       let d : Fin m → Fin n → Fin r → R := fun i j => FnOfList r
         (table_mul_list' TT.table (List.ofFn (A.f k i j)) (List.ofFn (A.M i j)))
         (table_mul_list_length _ _ _)
@@ -540,8 +555,9 @@ lemma ideal_eq_mul_of_IdealMulEqCertificate [Algebra R O] {r n m s : ℕ} [NeZer
         table_mul_list' TT.table (List.ofFn (A.f k i j)) (List.ofFn (A.M i j)) :=
         fun i j ↦ listOfFn_of_FnOfList r _ (table_mul_list_length TT.table
           (List.ofFn (A.f k i j)) (List.ofFn (A.M i j)))
-      have hmulaux2 := fun i j =>
-        table_mul_list_eq_mul TT.table TT.basis _ _ _ TT.basis_mul_basis (hd i j)
+      have hmulaux2 : ∀ i j, TT.basis.equivFun.symm (A.f k i j) * TT.basis.equivFun.symm (A.M i j) =
+          TT.basis.equivFun.symm (d i j) :=
+        fun i j => table_mul_list_eq_mul TT.table TT.basis _ _ _ TT.basis_mul_basis (hd i j)
       simp_rw [table_mul_eq_table_mul' TT.table A.T A.heq, ← hd] at aux
       simp_rw [hmulaux2]
       exact table_sum_sum TT.basis _ _ aux
@@ -601,7 +617,8 @@ lemma ideal_eq_prod_IdealMulEqCertificate' [Algebra R O] {r n : ℕ} [NeZero r]
     {m : Fin n → ℕ} {u : (i : Fin n) → Fin (m i) →  Fin r → R}
     {s : Fin (n + 1) → ℕ} {w : (i : Fin (n + 1)) → Fin (s i) →  Fin r → R}
     (heq1 : I 0 = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w 0 i))))
-    (heq2 : ∀ (j : Fin n) , I j.succ = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u j i))))
+    (heq2 : ∀ (j : Fin n) , I j.succ =
+      Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u j i))))
     (C : ∀ i : Fin n, IdealMulEqCertificate' T (w i.castSucc) (u i) (w (i.succ))) :
       ∏ j, I j = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w (Fin.last n) i))) := by
   induction n with
@@ -638,7 +655,8 @@ noncomputable def IdealMulChainCertificate.Ideals [Algebra R O] {r m s : ℕ}
     {T : Fin r → Fin r → List R} {u : Fin m → Fin r → R} {w : Fin s → Fin r → R} :
     (A : IdealMulChainCertificate T u w) → List (Ideal O)
   | nil => [Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u i)))]
-  | cons (uu := uu) B _ => (B.Ideals TT) ++ [(Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (uu i))))]
+  | cons (uu := uu) B _ => (B.Ideals TT) ++
+    [(Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (uu i))))]
 
 /-- The intermediate ideals corresponding to a chain. -/
 noncomputable def IdealMulLeChainCertificate.Ideals [Algebra R O] {r m s : ℕ}
@@ -646,7 +664,8 @@ noncomputable def IdealMulLeChainCertificate.Ideals [Algebra R O] {r m s : ℕ}
     {T : Fin r → Fin r → List R} {u : Fin m → Fin r → R} {w : Fin s → Fin r → R} :
     (A : IdealMulLeChainCertificate T u w) → List (Ideal O)
   | nil => [Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u i)))]
-  | cons (uu := uu) B _ => (B.Ideals TT) ++ [(Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (uu i))))]
+  | cons (uu := uu) B _ => (B.Ideals TT) ++
+    [(Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (uu i))))]
 
 notation "𝟙" => IdealMulChainCertificate.nil
 infixl:65 " ⊗ " => IdealMulChainCertificate.cons
@@ -751,7 +770,8 @@ lemma ideal_eq_singleton_IdealMulEqCertificate' [Algebra R O] {r n : ℕ} [NeZer
     {m : Fin n → ℕ} {u : (i : Fin n) → Fin (m i) →  Fin r → R}
     {s : Fin (n + 1) → ℕ} [NeZero (s (Fin.last n))] {w : (i : Fin (n + 1)) → Fin (s i) →  Fin r → R}
     (heq1 : I 0 = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w 0 i))))
-    (heq2 : ∀ (j : Fin n) , I j.succ = Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u j i))))
+    (heq2 : ∀ (j : Fin n) , I j.succ =
+      Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (u j i))))
     (C : ∀ i : Fin n, IdealMulEqCertificate' T (w i.castSucc) (u i) (w (i.succ)))
     {z : Fin r → R} (hB : TT.basis.equivFun.symm z = 1) (p : ℕ)
     (hp : w (Fin.last n) = fun _ => p • z) :
@@ -779,7 +799,7 @@ lemma  ideal_eq_principal_mul_of_IdealMulPrincipalCertificate [Algebra R O] {r m
     (A : IdealMulPrincipalCertificate TT I α u w) :
       Ideal.span {(TT.basis).equivFun.symm α} * I =
         Ideal.span (Set.range (fun i => (TT.basis).equivFun.symm (w i))) := by
-  have aux := A.hmul
+  have aux : ∀ i, table_mul_list A.T (List.ofFn α) (List.ofFn (u i)) = List.ofFn (w i) := A.hmul
   simp_rw [table_mul_eq_table_mul' TT.table A.T A.heq] at aux
   rw [A.hI, Ideal.span_mul_span]
   congr

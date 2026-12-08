@@ -249,7 +249,7 @@ lemma subgroupDiscriminantExponent_sup_sub (hst : s ≤ t) (hts : t ≤ s + 1)
       Nat.card ↥((H ⊔ lowerRamificationGroup K M s) ⊓ lowerRamificationGroup K M i) =
         ∑ i ∈ range t, (H.index : ℚ) * Nat.card ↥(H ⊓ lowerRamificationGroup K M i) :=
     sum_congr rfl fun i hi ↦
-      index_sup_mul_card_inf_lowerRamificationGroup H (by have := mem_range.mp hi; omega)
+      index_sup_mul_card_inf_lowerRamificationGroup H (by have : i < t := mem_range.mp hi; omega)
   rw [subgroupDiscriminantExponent_sub_subgroupSlope_mul _ ht, h₁, h₂, zero_sub, subgroupIntercept]
 
 lemma subgroupDiscriminantExponent_top : subgroupDiscriminantExponent K M ⊤ = 0 := by

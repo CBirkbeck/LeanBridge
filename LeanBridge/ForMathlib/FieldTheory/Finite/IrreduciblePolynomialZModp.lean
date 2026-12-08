@@ -24,7 +24,8 @@ based on degree analysis.
 
 ## Certificates:
 - `IrreducibleCertificateIntPolynomial` : certifies irreducibility in `ℤ[X]` with degree analysis.
-  Requires factorization information modulo primes. Uses list-based approach for polynomial arithemtic.
+  Requires factorization information modulo primes. Uses list-based approach for polynomial
+  arithemtic.
 - `CertificateIrreducibleZMod` : Based on Rabin's test, certifies irreducibility of
   polynomials over `(ZMod p)`. Ranges through all divisors of the degree of the polynomial.
 - `CertificateIrreducibleZMod'` : a version of `CertificateIrreducibleZMod` which only ranges
@@ -81,14 +82,17 @@ lemma dvd_X_pow_natDegree_sub_X [Fintype F] (hi : Irreducible f) :
         AdjoinRoot.powerBasis_dim (Irreducible.ne_zero hi)]
   have hfin : Finite (AdjoinRoot f) := Module.finite_of_finite F
   let hfin : Fintype (AdjoinRoot f) := Fintype.ofFinite _
-  have hcard := @Module.card_eq_pow_finrank F (AdjoinRoot f) _ _ _ _ _
+  have hcard : Fintype.card (AdjoinRoot f) = Fintype.card F ^ Module.finrank F (AdjoinRoot f) :=
+    @Module.card_eq_pow_finrank F (AdjoinRoot f) _ _ _ _ _
   rw [hdim1, ← hmdef] at hcard
   set a := AdjoinRoot.root f
   have hpeval2 :
     Polynomial.eval₂ (AdjoinRoot.of f) a (X ^ (Fintype.card F) ^ f.natDegree - X) = 0 := by
     simp only [eval₂_sub, eval₂_X_pow, eval₂_X]
     rw [← hmdef, ← hcard, FiniteField.pow_card, sub_self]
-  have hgcdeval := Polynomial.eval₂_gcd_eq_zero (AdjoinRoot.eval₂_root f) hpeval2
+  have hgcdeval : Polynomial.eval₂ (AdjoinRoot.of f) a
+      (EuclideanDomain.gcd f (X ^ (Fintype.card F) ^ f.natDegree - X)) = 0 :=
+    Polynomial.eval₂_gcd_eq_zero (AdjoinRoot.eval₂_root f) hpeval2
   have hgcdnun: ¬ IsUnit (EuclideanDomain.gcd f (X ^ ( (Fintype.card F) ^ m) - X)) := by
     by_contra h
     rw [Polynomial.isUnit_iff] at h
@@ -97,7 +101,8 @@ lemma dvd_X_pow_natDegree_sub_X [Fintype F] (hi : Irreducible f) :
     simp only [eval₂_C, _root_.map_eq_zero] at hgcdeval
     exact IsUnit.ne_zero hr1 hgcdeval
   obtain ⟨g, hg⟩:= EuclideanDomain.gcd_dvd_left f (X ^ ((Fintype.card F) ^ m) - X)
-  have hunits:= Irreducible.isUnit_or_isUnit hi hg
+  have hunits : IsUnit (EuclideanDomain.gcd f (X ^ (Fintype.card F) ^ m - X)) ∨ IsUnit g :=
+    Irreducible.isUnit_or_isUnit hi hg
   simp only [hgcdnun, false_or] at hunits
   obtain ⟨t, ht⟩:=  EuclideanDomain.gcd_dvd_right f (X ^ ((Fintype.card F) ^ m) - X)
   obtain ⟨gi, hgi⟩:= IsUnit.exists_right_inv hunits
@@ -148,7 +153,7 @@ theorem irreducible_iff_dvd_X_pow_sub_X (f : F[X]) (hd : 0 < f.natDegree) :
       by_contra hc
       exact (Irreducible.not_isUnit hai )
         (IsCoprime.isUnit_of_dvd' hc ⟨b, heq⟩ ((natDegree_dvd_iff_dvd_X_pow_sub_X hai).1 dvd_rfl ))
-    have hdeq := Not.imp aux2 (hmh (a.natDegree) hadvd)
+    have hdeq : ¬a.natDegree ≠ f.natDegree := Not.imp aux2 (hmh (a.natDegree) hadvd)
     simp only [ne_eq, not_not] at hdeq
     exact Associated.irreducible
       (Polynomial.associated_of_dvd_of_natDegree_le ⟨b, heq⟩
@@ -189,8 +194,9 @@ theorem irreducible_iff_dvd_X_pow_sub_X' (f : F[X]) (hd : 0 < f.natDegree) :
       with h1 | h2
     · exfalso
       have hpdvd : (f.natDegree / p) ∣ f.natDegree := by exact Nat.div_dvd_of_dvd hpne
-      have := (dvd_antisymm hpdvd ((natDegree_dvd_iff_dvd_X_pow_sub_X hi).2 h1))
-      have := Nat.div_lt_self hd (Nat.Prime.one_lt hp)
+      have : f.natDegree / p = f.natDegree :=
+        (dvd_antisymm hpdvd ((natDegree_dvd_iff_dvd_X_pow_sub_X hi).2 h1))
+      have : f.natDegree / p < f.natDegree := Nat.div_lt_self hd (Nat.Prime.one_lt hp)
       linarith
     · exact h2
   · rintro ⟨hfdvd, hmh'⟩
@@ -215,10 +221,11 @@ lemma natDegree_eq_sum_natDegree_factors_of_dvd {R : Type*} [CommRing R] [IsDoma
     rw [h] at hdvd
     exact hfz (zero_dvd_iff.1 hdvd)
   use (UniqueFactorizationMonoid.normalizedFactors a)
-  refine ⟨(UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors haz hfz).1 hdvd, ?_ ⟩
-  rw [← Polynomial.degree_eq_iff_natDegree_eq haz,
-  Polynomial.degree_eq_degree_of_associated (UniqueFactorizationMonoid.prod_normalizedFactors haz).symm,
-  Polynomial.degree_eq_iff_natDegree_eq, Polynomial.natDegree_multiset_prod]
+  refine ⟨(UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors haz hfz).1 hdvd,
+    ?_ ⟩
+  rw [← Polynomial.degree_eq_iff_natDegree_eq haz, Polynomial.degree_eq_degree_of_associated
+      (UniqueFactorizationMonoid.prod_normalizedFactors haz).symm,
+    Polynomial.degree_eq_iff_natDegree_eq, Polynomial.natDegree_multiset_prod]
   · exact UniqueFactorizationMonoid.zero_notMem_normalizedFactors a
   · simp only [ne_eq, Multiset.prod_eq_zero_iff]
     exact UniqueFactorizationMonoid.zero_notMem_normalizedFactors a
@@ -344,7 +351,7 @@ def List.bagInterOfFn {R : Type*} [BEq R] {n : ℕ} : (Fin n → List R) → Lis
   | 1 => fun f => (f ↑0)
   | Nat.succ (Nat.succ n) =>
       fun f =>
-      let f' := fun i => f (i.castSucc);
+      letI f' : Fin (Nat.succ n) → List R := fun i => f (i.castSucc);
       List.bagInter (List.bagInterOfFn f') (f (Fin.last (Nat.succ n)))
 
 lemma bagInterOfFn_mem {R : Type*} [DecidableEq R] {n : ℕ} [NeZero n] (L : Fin n → List R) (a : R) :
@@ -376,8 +383,8 @@ lemma bagInterOfFn_mem {R : Type*} [DecidableEq R] {n : ℕ} [NeZero n] (L : Fin
           exact h i.castSucc
         · exact h (Fin.last (Nat.succ n))
 
-/-- For `f` monic of degree `n`, if the intersection of the lists of partial sums of the degrees
-  of the factors of `f` modulo a finite set of primes is equal to `[0, n]`, then `f` is irreducible. -/
+/-- For `f` monic of degree `n`, if the intersection of the lists of partial sums of the degrees of
+  the factors of `f` modulo a finite set of primes is equal to `[0, n]`, then `f` is irreducible. -/
 lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ)
     (hf : Monic f) (hdeg : f.natDegree = n) (hgt : n ≠ 0) (m : ℕ) [NeZero m]
     (p : Fin m → ℕ) [∀ i, Fact $ Nat.Prime (p i) ] (L : Fin m → List ℕ)
@@ -394,7 +401,8 @@ lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ)
   rw [Polynomial.Monic.irreducible_iff_natDegree' hf]
   refine ⟨this, ?_ ⟩
   intro g h _ _ hmul
-  have aux := natDegree_in_partialSums_int_monic f h hf (Dvd.intro_left _ hmul) p L ?_
+  have aux : ∀ i, h.natDegree ∈ partialSums (L i) :=
+    natDegree_in_partialSums_int_monic f h hf (Dvd.intro_left _ hmul) p L ?_
   have aux2 : h.natDegree ∈ (List.bagInterOfFn (fun i => partialSums (L i))).dedup := by
     simp only [List.mem_dedup, bagInterOfFn_mem]
     exact aux
@@ -424,24 +432,23 @@ lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimi
     (hmf : ∀ i, (algebraMap ℤ (ZMod (p i))) (f.leadingCoeff) ≠ 0)
     (hL : ∀ i , ↑(L i) = (Multiset.map natDegree
       (UniqueFactorizationMonoid.normalizedFactors (map (algebraMap ℤ (ZMod (p i))) f ))))
-    (hmin : ((List.bagInterOfFn (fun i => partialSums (L i))).filter (fun a => a ≠ 0)).min? = some d)
-    : ∀ q : ℤ[X], ¬ IsUnit q → q ∣ f → d ≤ q.natDegree := by
+    (hmin : ((List.bagInterOfFn (fun i => partialSums (L i))).filter (fun a => a ≠ 0)).min? =
+      some d) : ∀ q : ℤ[X], ¬ IsUnit q → q ∣ f → d ≤ q.natDegree := by
   intro q hqu hqdvd
-  have hdz : d ≠ 0 := by
-    have :=  List.of_mem_filter (List.min?_mem (α := ℕ) hmin)
-    simp only [ne_eq, decide_not, Bool.not_eq_true', decide_eq_false_iff_not] at this
-    exact this
+  have hdz : d ≠ 0 := of_decide_eq_true (List.of_mem_filter (List.min?_mem (α := ℕ) hmin) :)
   have hqdeg : q.natDegree ≠ 0 := by
     intro hc
     rw [Polynomial.eq_C_of_natDegree_eq_zero hc] at hqdvd hqu
     exact hqu (Polynomial.isUnit_C.2 (Polynomial.isPrimitive_iff_isUnit_of_C_dvd.1 hf
       (q.coeff 0) hqdvd))
-  have := List.mem_filter_of_mem ((bagInterOfFn_mem _ _).2
-    (natDegree_in_partialSums_int f q hqdvd p L hmf hL))
-    (p := fun a =>a ≠ 0 )
-    (by simp only [ne_eq, hqdeg, not_false_eq_true, decide_true])
+  have : q.natDegree ∈ (List.bagInterOfFn (fun i => partialSums (L i))).filter (fun a => a ≠ 0) :=
+    List.mem_filter_of_mem ((bagInterOfFn_mem _ _).2
+      (natDegree_in_partialSums_int f q hqdvd p L hmf hL))
+      (p := fun a =>a ≠ 0 )
+      (by simp only [ne_eq, hqdeg, not_false_eq_true, decide_true])
   apply_fun Option.getD at hmin
-  have aux := congr_fun hmin 0
+  have aux : ((List.bagInterOfFn (fun i => partialSums (L i))).filter
+      (fun a => a ≠ 0)).min?.getD 0 = (some d).getD 0 := congr_fun hmin 0
   rw [Option.getD_some, List.getD_min?_eq_untopD_minimum, WithTop.untopD_eq_iff ] at aux
   rcases aux with h1 | h2
   · exact List.minimum_le_of_mem this h1
@@ -533,12 +540,13 @@ lemma irreducible_of_CertificateIntPolynomial (T : Polynomial ℤ) (l : List ℤ
   have hlnnil : l ≠ 0 := List.ne_nil_of_length_eq_add_one C.hdeg
   have hldrop : l = l.dropTrailingZeros := by
     rw [eq_dropTrailingZeros_iff_last_entry_ne_zero _ hlnnil]
-    have := C.hlc 0
+    have : algebraMap ℤ (ZMod (C.p 0)) (l.getLast (List.ne_nil_of_length_eq_add_one C.hdeg)) ≠ 0 :=
+      C.hlc 0
     by_contra hc
     rw [hc] at this
     simp only [algebraMap_int_eq, map_zero, ne_eq, not_true_eq_false] at this
   have Tdeqd : (ofList l).natDegree = C.d := by
-    have hcd := C.hdeg
+    have hcd : l.length = C.d + 1 := C.hdeg
     rw [← natDegree_ofList _ hlnnil hldrop] at hcd
     exact Nat.add_right_cancel hcd
   have Tdeg : (ofList l).natDegree ≠ 0 := Ne.symm (ne_of_ne_of_eq (id (Ne.symm C.hdn))
@@ -615,8 +623,8 @@ lemma square_and_multiply_algorithm {R : Type*} [Monoid R] {s t : ℕ} (y : Fin 
     simp only [Fin.last_zero, Fin.isValue, Nat.reduceAdd, Finset.univ_unique, Fin.default_eq_zero,
       Fin.val_eq_zero, pow_zero, mul_one, Finset.sum_singleton]
   | succ s hsucc =>
-    let bit' := λ (i : Fin (s + 1)) => bit (Fin.succ i)
-    let y' := λ (i : Fin (s + 1)) => y (Fin.succ i)
+    let bit' : Fin (s + 1) → ℕ := λ (i : Fin (s + 1)) => bit (Fin.succ i)
+    let y' : Fin (s + 1) → R := λ (i : Fin (s + 1)) => y (Fin.succ i)
     have aux : FnToNat t bit = t * (FnToNat t bit') + (bit 0 : ℕ) := by
       unfold FnToNat bit'
       erw [Fin.sum_univ_succ, pow_zero, mul_one, add_comm, Finset.mul_sum]
@@ -624,7 +632,7 @@ lemma square_and_multiply_algorithm {R : Type*} [Monoid R] {s t : ℕ} (y : Fin 
       congr
       simp_rw [mul_comm, ← mul_assoc, pow_succ, mul_comm]
     rw [aux, mul_comm, pow_add, pow_mul]
-    have aux2 := hsucc y' bit' ?_ ?_
+    have aux2 : y' 0 = x ^ (FnToNat t bit') := hsucc y' bit' ?_ ?_
     swap
     · convert hs <;> rfl
     · rw [← aux2] ; exact (hmul 0)
@@ -653,7 +661,7 @@ lemma certificate_aux (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
   let y : Fin (s + 1) → ((ZMod p)[X]) ⧸ (Ideal.span {f}) :=
     λ j => Ideal.Quotient.mk (Ideal.span {f}) (h' i j)
   refine (square_and_multiply_algorithm y (bit) _ ?_ ?_).symm
-  · have := hs
+  · have : ∀ (i : Fin n), h' i (Fin.last s) = (h (Fin.castSucc i)) ^ (bit (Fin.last s)) := hs
     simp only [y]
     rw [hs i] ; rfl
   · intro j
@@ -669,9 +677,10 @@ lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p]
     (hmul : ∀ (i : Fin n) , ∀ (j : Fin s), f * (g i j) =
       (h' i (Fin.succ j)) ^ t * (h i.castSucc) ^ (bit (Fin.castSucc j) : ℕ) - h' i (Fin.castSucc j))
     (k : Fin (n + 1)) : f ∣ (h 0) ^ (p ^ (k : ℕ)) - h k := by
-  have aux := certificate_aux p n t s f bit hbits h g h' hs hz hmul
+  have aux : ∀ (i : Fin n), f ∣ (h (Fin.castSucc i)) ^ p - h (Fin.succ i) :=
+    certificate_aux p n t s f bit hbits h g h' hs hz hmul
   simp_rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, sub_eq_zero] at aux ⊢
-  let bit := (Finsupp.single (Fin.last k) (1 : ℕ))
+  let bit : Fin (k + 1) →₀ ℕ := (Finsupp.single (Fin.last k) (1 : ℕ))
   have hpow: FnToNat p bit = p ^ ( (Fin.last k) : ℕ) := FnToNat_eval_single p (Fin.last k)
   have : ((Fin.last k) : ℕ)  = ((k : Fin (n + 1)) : ℕ ) := by simp only [Fin.val_last]
   rw [this] at hpow
@@ -737,9 +746,10 @@ lemma irreducible_of_CertificateIrreducibleZMod (p n t s: ℕ)[Fact $ Nat.Prime 
     rw [C.hdeg]
     exact Fin.pos'
   rw [irreducible_iff_dvd_X_pow_sub_X f hd, ZMod.card, C.hdeg]
-  have aux := certificate_aux' p n t s f C.bit C.hbits C.h C.g C.h' C.hs C.hz C.hmul
+  have aux : ∀ (k : Fin (n + 1)), f ∣ (C.h 0) ^ (p ^ (k : ℕ)) - C.h k :=
+    certificate_aux' p n t s f C.bit C.hbits C.h C.g C.h' C.hs C.hz C.hmul
   constructor
-  · have aux1 := aux (Fin.last n)
+  · have aux1 : f ∣ (C.h 0) ^ (p ^ (Fin.last n : ℕ)) - C.h (Fin.last n) := aux (Fin.last n)
     rw [C.hhz, C.hhn, Fin.val_last] at aux1
     exact aux1
   · intro m hmdvd hneq
@@ -784,9 +794,10 @@ lemma irreducible_of_CertificateIrreducibleZMod' (p n t s: ℕ)[Fact $ Nat.Prime
     rw [C.hdeg]
     exact Fin.pos'
   rw [irreducible_iff_dvd_X_pow_sub_X' f hd, ZMod.card, C.hdeg]
-  have aux := certificate_aux' p n t s f C.bit C.hbits C.h C.g C.h' C.hs C.hz C.hmul
+  have aux : ∀ (k : Fin (n + 1)), f ∣ (C.h 0) ^ (p ^ (k : ℕ)) - C.h k :=
+    certificate_aux' p n t s f C.bit C.hbits C.h C.g C.h' C.hs C.hz C.hmul
   constructor
-  · have aux1 := aux (Fin.last n)
+  · have aux1 : f ∣ (C.h 0) ^ (p ^ (Fin.last n : ℕ)) - C.h (Fin.last n) := aux (Fin.last n)
     rw [C.hhz, C.hhn, Fin.val_last] at aux1
     exact aux1
   · intro q hq hqdvd
@@ -829,8 +840,8 @@ structure CertificateIrreducibleZModOfList (p n t s : ℕ) [Fact $ Nat.Prime p] 
     b : Fin n → List (ZMod p)
     hhz : h 0 = [0, 1]
     hhn : h (Fin.last n) = [0, 1]
-    hgcd : ∀ (m : Fin n),
-      ↑m ∣ n → ((a m) * l + (b m) * ((h (Fin.castSucc m)) - [(0 : ZMod p), 1])).dropTrailingZeros' = 1
+    hgcd : ∀ (m : Fin n), ↑m ∣ n →
+      ((a m) * l + (b m) * ((h (Fin.castSucc m)) - [(0 : ZMod p), 1])).dropTrailingZeros' = 1
 
 lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
     [Fact $ Nat.Prime p] [NeZero n] {l : List (ZMod p)}
@@ -858,7 +869,9 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
      hz := by intro i ; rw [C.hz i]
      hgcd := by
        intro m hdvd
-       have := C.hgcd m hdvd
+       have : ((C.a m) * l +
+           (C.b m) * ((C.h (Fin.castSucc m)) - [(0 : ZMod p), 1])).dropTrailingZeros' = 1 :=
+         C.hgcd m hdvd
        apply_fun ofList at this
        erw [← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
         ofList_one, ofList_addPointwise_eq_add,
@@ -870,17 +883,16 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
      hmul := by
        intro i j
        erw [← ofList_convolve_eq_mul, ← ofList_dropTrailingZeros_eq_ofList,
-        dropTrailingZeros_eq_dropTrailingZeros', C.hmul,
-       ← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
-       ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul, ofList_convolve_eq_mul, ofList_pow_eq_pow,
-       ofList_convolve_eq_mul, ofList_pow_eq_pow]
+         dropTrailingZeros_eq_dropTrailingZeros', C.hmul, ← dropTrailingZeros_eq_dropTrailingZeros',
+         ofList_dropTrailingZeros_eq_ofList, ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul,
+         ofList_convolve_eq_mul, ofList_pow_eq_pow, ofList_convolve_eq_mul, ofList_pow_eq_pow]
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul, one_mul]
        exact (sub_eq_add_neg _ _).symm }
 
 /-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`.
-This is the version of `CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges through
-maximal proper divisors of `n`. This requires a factorization of `n`.
-(See `CertificateIrreducibleZMod` for explanation). -/
+This is the version of `CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges
+through maximal proper divisors of `n`. This requires a factorization of `n`. (See
+`CertificateIrreducibleZMod` for explanation). -/
 structure CertificateIrreducibleZModOfList' (p n t s : ℕ) [NeZero n]
   (l : List (ZMod p)) where
   m : ℕ
@@ -931,15 +943,19 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList' {p n t s : ℕ} [Fa
      hbits := C.hbits,
      hhz := by
        rw [C.hhz]
-       simp only [ofList_cons, ofList_nil, map_zero, map_one, mul_zero, add_zero, mul_one, zero_add],
+       simp only [ofList_cons, ofList_nil, map_zero, map_one, mul_zero, add_zero, mul_one,
+         zero_add],
      hhn := by
        rw [C.hhn]
-       simp only [ofList_cons, ofList_nil, map_zero, map_one, mul_zero, add_zero, mul_one, zero_add],
+       simp only [ofList_cons, ofList_nil, map_zero, map_one, mul_zero, add_zero, mul_one,
+         zero_add],
      hs := by intro i ; rw [C.hs i, ofList_pow_eq_pow]
      hz := by intro i ; rw [C.hz i]
      hgcd := by
        intro i
-       have := C.hgcd i
+       have : ((C.a (Fin.ofNat _ (n / (C.P i)))) * l + (C.b (Fin.ofNat _ (n / (C.P i)))) *
+           ((C.h (Fin.ofNat _ (n / (C.P i)))) - [(0 : ZMod p), 1])).dropTrailingZeros' = 1 :=
+         C.hgcd i
        apply_fun ofList at this
        erw [← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
         ofList_one, ofList_addPointwise_eq_add,
@@ -951,10 +967,9 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList' {p n t s : ℕ} [Fa
      hmul := by
        intro i j
        erw [← ofList_convolve_eq_mul, ← ofList_dropTrailingZeros_eq_ofList,
-        dropTrailingZeros_eq_dropTrailingZeros', C.hmul,
-       ← dropTrailingZeros_eq_dropTrailingZeros', ofList_dropTrailingZeros_eq_ofList,
-       ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul, ofList_convolve_eq_mul, ofList_pow_eq_pow,
-       ofList_convolve_eq_mul, ofList_pow_eq_pow]
+         dropTrailingZeros_eq_dropTrailingZeros', C.hmul, ← dropTrailingZeros_eq_dropTrailingZeros',
+         ofList_dropTrailingZeros_eq_ofList, ofList_addPointwise_eq_add, List.neg_eq_neg_one_mul,
+         ofList_convolve_eq_mul, ofList_pow_eq_pow, ofList_convolve_eq_mul, ofList_pow_eq_pow]
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul, one_mul]
        exact (sub_eq_add_neg _ _).symm }
 

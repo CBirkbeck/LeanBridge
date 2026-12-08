@@ -12,6 +12,6 @@ def PB45 : PrimesBelowBoundCertificate' O 45 := by
   refine primesBelowBoundCertificate_of_Interval' O ![1, 31, 44] 44 rfl rfl ?_ ?_
   · decide
   · rintro ⟨i,hi⟩
-    interval_cases i 
+    interval_cases i
     exact PB45I0
     exact PB45I1

@@ -23,7 +23,7 @@ notions are given.
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
-open CategoryTheory NumberField
+open NumberField
 
 universe u
 

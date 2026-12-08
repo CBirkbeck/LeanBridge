@@ -65,12 +65,7 @@ lemma center_le_conjGL (hΓ : Subgroup.center SL(2, ℤ) ≤ Γ) :
     Subgroup.center SL(2, ℤ) ≤ conjGL Γ b := by
   intro y hy
   refine mem_conjGL.mpr ⟨y, hΓ hy, ?_⟩
-  rcases mem_center_iff_eq_one_or_eq_neg_one.mp hy with rfl | rfl
-  · simp
-  · have h : b * toGL (-1 : SL(2, ℝ)) = toGL (-1) * b := by
-      ext i j
-      simp
-    simp [h]
+  rcases mem_center_iff_eq_one_or_eq_neg_one.mp hy with rfl | rfl <;> simp
 
 lemma smul_smul_eq_of_mem_conjGL (hx : x ∈ conjGL Γ b) : ∃ y ∈ Γ, b • (x • z) = y • (b • z) := by
   rcases mem_conjGL.mp hx with ⟨y, hy, hyx⟩

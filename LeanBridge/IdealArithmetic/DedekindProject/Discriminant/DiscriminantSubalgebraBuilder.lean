@@ -76,18 +76,23 @@ lemma discr_numberField_eq_discrSubalgebraBuilder (hi : Irreducible T)
     have hdeg : (map (algebraMap ℤ ℚ) T).natDegree = T.natDegree := by
       apply Polynomial.natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int _
     rw [← algebraBuilder_discr_eq_mul_polynomial_discr' hi]
-    have  f := Subalgebra.equivOfEq _ _ heq
+    have f : subalgebraOfBuilderLists T l A ≃ₐ[ℤ] integralClosure ℤ K :=
+      Subalgebra.equivOfEq _ _ heq
     have icongr: Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers K) ≃ Fin n := by
       refine Fintype.equivOfCardEq  ?_
       rw  [← Module.finrank_eq_card_chooseBasisIndex,
         NumberField.RingOfIntegers.rank, Fintype.card_fin]
-      have :=  (Module.finrank_eq_card_basis (IsAdjoinRootMonic.powerBasis (isAMK A)).basis )
+      have : finrank ℚ K = Fintype.card (Fin (isAMK A).powerBasis.dim) :=
+        (Module.finrank_eq_card_basis (IsAdjoinRootMonic.powerBasis (isAMK A)).basis )
       rw [IsAdjoinRootMonic.powerBasis_dim, hdeg,
         (SubalgebraBuilderOfList T l A).hdeg, Fintype.card_fin] at this
       convert this
-    let Bi := Basis.map (M' := integralClosure ℤ K) (basisOfBuilderLists T l A) f
+    let Bi : Basis (Fin n) ℤ (integralClosure ℤ K) :=
+      Basis.map (M' := integralClosure ℤ K) (basisOfBuilderLists T l A) f
     let Baux : Basis (Fin n) ℤ (NumberField.RingOfIntegers K) :=  Bi
-    let Baux' := Basis.reindex Baux icongr.symm
+    let Baux' : Basis (Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers K)) ℤ
+        (NumberField.RingOfIntegers K) :=
+      Basis.reindex Baux icongr.symm
     unfold NumberField.discr
     rw [Algebra.discr_eq_discr (NumberField.RingOfIntegers K)
       (NumberField.RingOfIntegers.basis K) Baux',

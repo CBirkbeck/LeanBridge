@@ -9,7 +9,8 @@ open BigOperators
 
 open Module
 
-structure TimesTable (ι : Type _) (R : Type _) (S : Type _) [Semiring R] [AddCommMonoid S] [Mul S] [Module R S] : Type _ where
+structure TimesTable (ι : Type _) (R : Type _) (S : Type _) [Semiring R] [AddCommMonoid S] [Mul S]
+    [Module R S] : Type _ where
   basis : Basis ι R S
   table : ι → ι → ι → R
   basis_mul_basis : ∀ i j k, basis.repr (basis i * basis j) k = table i j k
@@ -35,7 +36,8 @@ lemma TimesTable.ext (t : TimesTable ι R S) {x y : S} (h : ∀ i, t.coord x i =
 end add_monoid
 
 section Semiring
-variable {ι R S : Type _} [Fintype ι] [CommSemiring R] [NonUnitalNonAssocSemiring S] [Module R S] [IsScalarTower R S S] [SMulCommClass R S S]
+variable {ι R S : Type _} [Fintype ι] [CommSemiring R] [NonUnitalNonAssocSemiring S] [Module R S]
+  [IsScalarTower R S S] [SMulCommClass R S S]
 
 lemma TimesTable.unfold_mul' (t : TimesTable ι R S) :
   ∀ x y k, t.basis.repr (x * y) k =
@@ -61,11 +63,11 @@ lemma TimesTable.unfold_mul (t : TimesTable ι R S) :
     simp [Pi.single_eq_of_ne hx]
 
 /-
-@[simp] lemma linear_equiv.map_bit0 {R M N : Type _} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-  (f : M ≃ₗ[R] N) (x : M) : f (bit0 x) = bit0 (f x) :=
+@[simp] lemma linear_equiv.map_bit0 {R M N : Type _} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N) (x : M) : f (bit0 x) = bit0 (f x) :=
 by { unfold bit0, simp only [_root_.map_add, finsupp.coe_add, pi.add_apply] }
-@[simp] lemma linear_equiv.map_bit1 {R M N : Type _} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [One M]
-  (f : M ≃ₗ[R] N) (x : M) : f (bit1 x) = bit0 (f x) + f 1 :=
+@[simp] lemma linear_equiv.map_bit1 {R M N : Type _} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] [One M] (f : M ≃ₗ[R] N) (x : M) : f (bit1 x) = bit0 (f x) + f 1 :=
 by { unfold bit1 bit0, simp only [_root_.map_add, finsupp.coe_add, pi.add_apply] }
 -/
 
@@ -104,7 +106,8 @@ end AddCommMonoid
 
 section NonUnitalNonAssocSemiring
 
-variable {ι R S : Type _} [Fintype ι] [CommSemiring R] [NonUnitalNonAssocSemiring S] [Module R S] [IsScalarTower R S S] [SMulCommClass R S S]
+variable {ι R S : Type _} [Fintype ι] [CommSemiring R] [NonUnitalNonAssocSemiring S] [Module R S]
+  [IsScalarTower R S S] [SMulCommClass R S S]
 
 protected lemma coord_mul (t : TimesTable ι R S) (k : ι) (e₁ e₂ : S) (e' : R)
   (eq : ∑ i : ι, ∑ j : ι, t.coord e₁ i * t.coord e₂ j * t.table i j k = e') :
@@ -153,7 +156,8 @@ variable {R S ι : Type _} [CommRing R] [AddCommGroup S] [Mul S] [Module R S]
 
 protected lemma coord_sub (t : TimesTable ι R S) (k : ι) (e₁ e₂ : S) :
   t.coord (e₁ - e₂) k =  t.coord e₁ k - t.coord e₂ k :=
-  by rw [← t.basis_repr_eq, map_sub t.basis.repr, Finsupp.sub_apply, t.basis_repr_eq, t.basis_repr_eq]
+  by rw [← t.basis_repr_eq, map_sub t.basis.repr, Finsupp.sub_apply, t.basis_repr_eq,
+       t.basis_repr_eq]
 
 protected lemma coord_neg (t : TimesTable ι R S) (k : ι) (e : S) :
   t.coord (-e) k = - t.coord e k :=
@@ -211,7 +215,8 @@ noncomputable def non_unital_non_assoc_semiring_of_table {ι R S : Type _} [Fint
       simp only [map_zero b.repr, Finsupp.zero_apply, mul_zero, zero_mul, Finset.sum_const_zero]),
     left_distrib := λ x y z => b.ext_elem (λ k => by
       rw [mul_def']
-      simp only [map_add b.repr, Finsupp.add_apply, mul_add, add_mul, Finset.sum_add_distrib, mul_def']),
+      simp only [map_add b.repr, Finsupp.add_apply, mul_add, add_mul, Finset.sum_add_distrib,
+        mul_def']),
     right_distrib := λ x y z => b.ext_elem (λ k => by
       rw [mul_def']
       simp only [map_add b.repr, Finsupp.add_apply, add_mul, Finset.sum_add_distrib, mul_def']) }
@@ -251,11 +256,9 @@ theorem PowerBasis.repr_aeval_gen {R S : Type _} [CommRing R] [Ring S] [Algebra 
     pb.basis.repr (aeval (R := R) pb.gen f) k = (f %ₘ minpoly R pb.gen).coeff (k : ℕ) := by
   conv_lhs => rw [← modByMonic_add_div f (minpoly _ (pb.gen))]
   simp only [map_add, map_mul, minpoly.aeval, zero_mul, add_zero]
-
   by_cases h : f %ₘ minpoly R pb.gen = 0
   · rw [h, map_zero, map_zero, Finsupp.zero_apply, coeff_zero]
   have : Nontrivial R := Polynomial.nontrivial_iff.mp ⟨_, _, h⟩
-
   apply PowerBasis.repr_aeval_gen_of_natDegree_lt
   rw [natDegree_lt_iff_degree_lt h, ← pb.degree_minpoly]
   exact degree_modByMonic_lt _ (minpoly.monic pb.isIntegral_gen)

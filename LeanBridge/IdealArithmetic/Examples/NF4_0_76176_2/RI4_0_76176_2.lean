@@ -9,11 +9,9 @@ import Mathlib.NumberTheory.NumberField.Basic
 import LeanBridge.IdealArithmetic.Examples.NF4_0_76176_2.Irreducible4_0_76176_2
 import LeanBridge.IdealArithmetic.DedekindProject.Discriminant
 
-
-
 open Polynomial Module
 
-noncomputable def T : ℤ[X] := X^4 - 2*X^3 + 7*X^2 - 6*X + 78 
+noncomputable def T : ℤ[X] := X^4 - 2*X^3 + 7*X^2 - 6*X + 78
 lemma T_def : T = X^4 - 2*X^3 + 7*X^2 - 6*X + 78 := rfl
 
 def K := AdjoinRoot (map (algebraMap ℤ ℚ) T)
@@ -24,7 +22,7 @@ noncomputable instance : CommRing K := by
 
 noncomputable instance : Algebra ℚ K := by
   unfold K
-  exact AdjoinRoot.instAlgebra _ 
+  exact AdjoinRoot.instAlgebra _
 
 instance : IsScalarTower ℤ ℚ K :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -39,7 +37,7 @@ local notation "θ" => Adj.root
 lemma T_ofList : ofList l = T := by
   rw [T_def] ; norm_num ; ring
 
--- We build the subalgebra with integral basis [1, a, a^2, 1/35*a^3 + 16/35*a^2 + 3/7*a - 16/35] 
+-- We build the subalgebra with integral basis [1, a, a^2, 1/35*a^3 + 16/35*a^2 + 3/7*a - 16/35]
 
 noncomputable def BQ : SubalgebraBuilderLists 4 ℤ  ℚ K T l where
  d :=  35
@@ -48,18 +46,19 @@ noncomputable def BQ : SubalgebraBuilderLists 4 ℤ  ℚ K T l where
  hofL := T_ofList.symm
  hm := rfl
  B := ![![35, 0, 0, 0], ![0, 35, 0, 0], ![0, 0, 35, 0], ![-16, 15, 16, 1]]
- a := ![ ![![1, 0, 0, 0],![0, 1, 0, 0],![0, 0, 1, 0],![0, 0, 0, 1]], 
-  ![![0, 1, 0, 0],![0, 0, 1, 0],![16, -15, -16, 35],![6, -8, -8, 18]], 
-  ![![0, 0, 1, 0],![16, -15, -16, 35],![-46, -24, -39, 70],![-20, -18, -24, 44]], 
+ a := ![ ![![1, 0, 0, 0],![0, 1, 0, 0],![0, 0, 1, 0],![0, 0, 0, 1]],
+  ![![0, 1, 0, 0],![0, 0, 1, 0],![16, -15, -16, 35],![6, -8, -8, 18]],
+  ![![0, 0, 1, 0],![16, -15, -16, 35],![-46, -24, -39, 70],![-20, -18, -24, 44]],
   ![![0, 0, 0, 1],![6, -8, -8, 18],![-20, -18, -24, 44],![-10, -12, -14, 26]]]
- s := ![![[], [], [], []],![[], [], [], [-35]],![[], [], [-1225], [-630, -35]],![[], [-35], [-630, -35], [-347, -34, -1]]]
+ s := ![![[], [], [], []],![[], [], [], [-35]],![[], [], [-1225], [-630, -35]],
+   ![[], [-35], [-630, -35], [-347, -34, -1]]]
  h := Adj
  honed := by decide
  hd := by norm_num
- hcc := by decide 
+ hcc := by decide
  hin := by decide
  hsymma := by decide
- hc_le := by decide 
+ hc_le := by decide
 
 lemma T_degree : T.natDegree = 4 := (SubalgebraBuilderOfList T l BQ).hdeg
 
@@ -73,7 +72,7 @@ noncomputable def Om : Subalgebra ℤ K := integralClosure ℤ K
 
 noncomputable def O := subalgebraOfBuilderLists T l BQ
 
-def hm : O ≤ Om := le_integralClosure_of_basis O (basisOfBuilderLists T l BQ)
+lemma hm : O ≤ Om := le_integralClosure_of_basis O (basisOfBuilderLists T l BQ)
 
 noncomputable def B' : Basis (Fin 4) ℤ Om :=
   Basis.reindex (AdjoinRoot.basisIntegralClosure T_monic
@@ -83,14 +82,14 @@ instance OmFree : Module.Free ℤ Om := Module.Free.of_basis B'
 instance OmFinite : Module.Finite ℤ Om := Module.Finite.of_basis B'
 
 noncomputable def timesTableO : TimesTable (Fin 4) ℤ O :=
-  timesTableOfSubalgebraBuilderLists T l BQ 
+  timesTableOfSubalgebraBuilderLists T l BQ
 
-noncomputable def B : Basis (Fin 4) ℤ O := timesTableO.basis 
+noncomputable def B : Basis (Fin 4) ℤ O := timesTableO.basis
 
-def Table : Fin 4 → Fin 4 → List ℤ := 
- ![ ![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], 
- ![[0, 1, 0, 0], [0, 0, 1, 0], [16, -15, -16, 35], [6, -8, -8, 18]], 
- ![[0, 0, 1, 0], [16, -15, -16, 35], [-46, -24, -39, 70], [-20, -18, -24, 44]], 
+def Table : Fin 4 → Fin 4 → List ℤ :=
+ ![ ![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+ ![[0, 1, 0, 0], [0, 0, 1, 0], [16, -15, -16, 35], [6, -8, -8, 18]],
+ ![[0, 0, 1, 0], [16, -15, -16, 35], [-46, -24, -39, 70], [-20, -18, -24, 44]],
  ![[0, 0, 0, 1], [6, -8, -8, 18], [-20, -18, -24, 44], [-10, -12, -14, 26]]]
 
 lemma timesTableT_eq_Table :  ∀ i j , Table i j = List.ofFn (timesTableO.table i j) := by decide
@@ -118,7 +117,7 @@ def CD2: CertificateDedekindCriterionLists l 2 where
  hdvdpow := rfl
  hcop := rfl
  hf := by rfl
- habc := by rfl 
+ habc := by rfl
 
 def CD3: CertificateDedekindCriterionLists l 3 where
  n :=  2
@@ -134,7 +133,7 @@ def CD3: CertificateDedekindCriterionLists l 3 where
  hdvdpow := rfl
  hcop := rfl
  hf := by rfl
- habc := by rfl 
+ habc := by rfl
 
 def CD23: CertificateDedekindCriterionLists l 23 where
  n :=  2
@@ -150,7 +149,7 @@ def CD23: CertificateDedekindCriterionLists l 23 where
  hdvdpow := rfl
  hcop := rfl
  hf := by rfl
- habc := by rfl 
+ habc := by rfl
 
 noncomputable def D : CertificateDedekindAlmostAllLists T l [5, 7] where
  n := 5
@@ -159,7 +158,7 @@ noncomputable def D : CertificateDedekindAlmostAllLists T l [5, 7] where
  pdgood := [2, 3, 23]
  hsub := by decide
  hp := by
-  intro i ; fin_cases i 
+  intro i ; fin_cases i
   exact hp2.out
   exact hp3.out
   exact hp5.out
@@ -168,9 +167,9 @@ noncomputable def D : CertificateDedekindAlmostAllLists T l [5, 7] where
  a := [1206672, 48576, -48576]
  b := [134136, -262200, -18216, 12144]
  hab := by decide
- hd := by 
-  intro p hp 
-  fin_cases hp 
+ hd := by
+  intro p hp
+  fin_cases hp
   exact satisfiesDedekindCriterion_of_certificate_lists T l 2 T_ofList CD2
   exact satisfiesDedekindCriterion_of_certificate_lists T l 3 T_ofList CD3
   exact satisfiesDedekindCriterion_of_certificate_lists T l 23 T_ofList CD23
@@ -183,9 +182,9 @@ noncomputable def M5 : MaximalOrderCertificateOfUnramifiedLists 5 O Om hm where
  B' := B'
  T := Table
  heq := timesTableT_eq_Table
- TMod := ![![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], 
-  ![[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 4, 0], [1, 2, 2, 3]], 
-  ![[0, 0, 1, 0], [1, 0, 4, 0], [4, 1, 1, 0], [0, 2, 1, 4]], 
+ TMod := ![![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+  ![[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 4, 0], [1, 2, 2, 3]],
+  ![[0, 0, 1, 0], [1, 0, 4, 0], [4, 1, 1, 0], [0, 2, 1, 4]],
   ![[0, 0, 0, 1], [1, 2, 2, 3], [0, 2, 1, 4], [0, 3, 1, 1]]]
  hTMod := by decide
  hle := by decide
@@ -193,7 +192,7 @@ noncomputable def M5 : MaximalOrderCertificateOfUnramifiedLists 5 O Om hm where
  wFrob := ![![1, 0, 0, 0],![0, 1, 0, 0],![0, 0, 1, 0],![0, 0, 0, 1]]
  w_ind := ![0, 1, 2, 3]
  hindw := by decide
- hwFrobComp := by decide 
+ hwFrobComp := by decide
 noncomputable def M7 : MaximalOrderCertificateOfUnramifiedLists 7 O Om hm where
  n := 4
  t :=  1
@@ -202,9 +201,9 @@ noncomputable def M7 : MaximalOrderCertificateOfUnramifiedLists 7 O Om hm where
  B' := B'
  T := Table
  heq := timesTableT_eq_Table
- TMod := ![![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], 
-  ![[0, 1, 0, 0], [0, 0, 1, 0], [2, 6, 5, 0], [6, 6, 6, 4]], 
-  ![[0, 0, 1, 0], [2, 6, 5, 0], [3, 4, 3, 0], [1, 3, 4, 2]], 
+ TMod := ![![[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+  ![[0, 1, 0, 0], [0, 0, 1, 0], [2, 6, 5, 0], [6, 6, 6, 4]],
+  ![[0, 0, 1, 0], [2, 6, 5, 0], [3, 4, 3, 0], [1, 3, 4, 2]],
   ![[0, 0, 0, 1], [6, 6, 6, 4], [1, 3, 4, 2], [4, 2, 0, 5]]]
  hTMod := by decide
  hle := by decide
@@ -212,7 +211,7 @@ noncomputable def M7 : MaximalOrderCertificateOfUnramifiedLists 7 O Om hm where
  wFrob := ![![1, 0, 0, 0],![0, 1, 0, 0],![0, 0, 1, 0],![0, 0, 0, 1]]
  w_ind := ![0, 1, 2, 3]
  hindw := by decide
- hwFrobComp := by decide 
+ hwFrobComp := by decide
 
 open BigOperators Classical Matrix Polynomial
 
@@ -226,7 +225,7 @@ lemma B_one_repr : B.equivFun.symm ![1, 0, 0, 0] = 1 := by
   simp only [Basis.repr_symm_apply, Basis.repr_linearCombination, Fin.isValue, Basis.repr_self]
   ext i
   fin_cases i <;> norm_num
-  · exact LinearEquiv.injective B.repr 
+  · exact LinearEquiv.injective B.repr
 
 lemma B_int_repr {n : ℤ} : B.equivFun.symm ![n, 0,0,0] = n := by
   suffices B.equivFun.symm ![n, 0,0,0] = n • 1 by convert this ; simp only [zsmul_eq_mul,mul_one]
@@ -241,12 +240,10 @@ instance : IsDomain O := by
     unfold K
     exact AdjoinRoot.instField
   have : IsDomain K := by infer_instance
-  refine Subalgebra.isDomain O 
+  refine Subalgebra.isDomain O
 
---  We add these shortcuts for faster typeclass inference  
+--  We add these shortcuts for faster typeclass inference
  noncomputable instance : Mul (Ideal ↥O) := Submodule.mul (R := O) (A := O)
  noncomputable instance  : AddCommMonoid ↥O := AddSubmonoidClass.toAddCommMonoid O
  noncomputable instance : Module ℤ O := inferInstance
- noncomputable instance  : Algebra ℤ O := O.algebra'  
-
-
+ noncomputable instance  : Algebra ℤ O := O.algebra'
