@@ -172,11 +172,9 @@ lemma one_notMem_smul_span_integralClosure (𝔪 : Ideal R) [h𝔪 : 𝔪.IsMaxi
 
 variable [IsArtinianRing K] [IsReduced K] in
 open Ideal in
-lemma span_mk_eq_top (𝔪 : Ideal R) {n : ℤ} (hn0 : n ≠ 0) (hn : (n : R) ∈ 𝔪)
-    (𝔐 : MaximalSpectrum K)
-    (hcon : ∀ z : K, (∀ m ∈ 𝔪, z * m ∈ integralClosure ℤ K) → z ∈ integralClosure ℤ K) :
-    Ideal.span {a : integralClosure ℤ (K ⧸ 𝔐.asIdeal) |
-      ∃ m ∈ 𝔪, (a : K ⧸ 𝔐.asIdeal) = (m : K)} = ⊤ := by
+lemma span_mk_eq_top (𝔪 : Ideal R) {n : ℤ} (hn0 : n ≠ 0) (hn : (n : R) ∈ 𝔪) (𝔐 : MaximalSpectrum K)
+    (hcon : ∀ z : K, (∀ m ∈ 𝔪, z * m ∈ integralClosure ℤ K) → z ∈ integralClosure ℤ K) : Ideal.span
+      {a : integralClosure ℤ (K ⧸ 𝔐.asIdeal) | ∃ m ∈ 𝔪, (a : K ⧸ 𝔐.asIdeal) = (m : K)} = ⊤ := by
   have h𝔐 : 𝔐.asIdeal.IsMaximal := 𝔐.isMaximal
   let : Field (K ⧸ 𝔐.asIdeal) := Quotient.field 𝔐.asIdeal
   have hfin : Module.Finite ℚ K := FormallyUnramified.finite_of_free ℚ K

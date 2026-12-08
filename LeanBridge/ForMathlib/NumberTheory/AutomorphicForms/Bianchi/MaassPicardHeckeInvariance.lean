@@ -39,7 +39,7 @@ fundamental domain, the last condition for `T_ϖ f` to be a Maass cusp form, is 
   `mf.maass.picard.fourierexpansion`): the constant terms of `T_ϖ f` vanish for a cusp form `f`.
 -/
 
-open Complex Matrix
+open Complex Ideal Matrix
 
 open scoped ContDiff MatrixGroups
 
@@ -79,9 +79,9 @@ lemma exists_eq_mul_picardHeckeMatrix (hϖ : Prime ϖ) {N : Matrix (Fin 2) (Fin 
         simp [picardHeckeMatrix, hk₀, hk₁, mul_comm]
   · have : (Ideal.span {ϖ}).IsMaximal :=
       PrincipalIdealRing.isMaximal_of_irreducible hϖ.irreducible
-    let _ : Field (GaussianInt ⧸ Ideal.span {ϖ}) := Ideal.Quotient.field _
+    let _ : Field (GaussianInt ⧸ Ideal.span {ϖ}) := Quotient.field _
     have hmk (x : GaussianInt) : Ideal.Quotient.mk (Ideal.span {ϖ}) x = 0 ↔ ϖ ∣ x := by
-      rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
+      rw [Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
     have hdet : Ideal.Quotient.mk (Ideal.span {ϖ}) (N 0 0) *
         Ideal.Quotient.mk (Ideal.span {ϖ}) (N 1 1) = Ideal.Quotient.mk (Ideal.span {ϖ}) (N 0 1) *
           Ideal.Quotient.mk (Ideal.span {ϖ}) (N 1 0) := by
@@ -127,9 +127,8 @@ lemma eq_of_mul_picardHeckeMatrix_eq (hϖ : Prime ϖ) {γ₁ γ₂ : SL(2, Gauss
       γ₂ * picardHeckeMatrix ϖ k) : j = k := by
   have h' : ((γ₂⁻¹ * γ₁ : SL(2, GaussianInt)) : Matrix (Fin 2) (Fin 2) GaussianInt) *
       picardHeckeMatrix ϖ j = picardHeckeMatrix ϖ k := by
-    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_assoc, h, ← Matrix.mul_assoc,
-      ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
-      Matrix.one_mul]
+    rw [(γ₂⁻¹).coe_mul, Matrix.mul_assoc, h, ← Matrix.mul_assoc, ← (γ₂⁻¹).coe_mul, inv_mul_cancel,
+      Matrix.SpecialLinearGroup.coe_one, Matrix.one_mul]
   generalize γ₂⁻¹ * γ₁ = δ at h'
   have e (i l : Fin 2) :
       ((δ : Matrix (Fin 2) (Fin 2) GaussianInt) * picardHeckeMatrix ϖ j) i l =
@@ -232,10 +231,9 @@ lemma picardHeckeOperator_smul_eq (hϖ : Prime ϖ)
           picardHeckeMatrix ϖ j = picardHeckeMatrix ϖ (σ j) *
             ((a⁻¹ : SL(2, GaussianInt)) : Matrix (Fin 2) (Fin 2) GaussianInt) := by
       rw [← Matrix.mul_one (picardHeckeMatrix ϖ j), ← Matrix.SpecialLinearGroup.coe_one,
-        ← mul_inv_cancel a, Matrix.SpecialLinearGroup.coe_mul,
-        ← Matrix.mul_assoc (picardHeckeMatrix ϖ j), hσ j, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-        ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
-        Matrix.one_mul]
+        ← mul_inv_cancel a, a.coe_mul, ← Matrix.mul_assoc (picardHeckeMatrix ϖ j), hσ j,
+        ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← ((γ' j)⁻¹).coe_mul, inv_mul_cancel,
+        Matrix.SpecialLinearGroup.coe_one, Matrix.one_mul]
     have hinj : Function.Injective σ := fun j k hjk ↦
       eq_of_mul_picardHeckeMatrix_eq hϖ ((he j).trans (by rw [hjk]; exact (he k).symm))
     have hmul (j : Option (GaussianInt ⧸ Ideal.span {ϖ})) :

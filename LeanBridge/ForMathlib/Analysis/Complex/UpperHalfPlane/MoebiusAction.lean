@@ -11,6 +11,8 @@ and complex conjugation otherwise. On a subgroup `Γ` of `GL(2, ℝ)` whose elem
 `j(γδ, z) = j(γ, δz) j(δ, z)`.
 -/
 
+open Subgroup
+
 open scoped MatrixGroups
 
 namespace UpperHalfPlane
@@ -20,7 +22,7 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] (z : ℍ)
 lemma denom_coe_mul (γ δ : Γ) :
     denom ↑(γ * δ) z = denom γ ↑((δ : GL (Fin 2) ℝ) • z) * denom δ z := by
   rw [Subgroup.coe_mul, denom_cocycle_σ]
-  simp [σ, Subgroup.HasDetOne.det_eq δ.2]
+  simp [σ, HasDetOne.det_eq δ.2]
 
 lemma denom_mul_SL (A B : SL(2, ℤ)) :
     denom (A * B : SL(2, ℤ)) z = denom A ↑(B • z) * denom B z := by

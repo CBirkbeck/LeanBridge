@@ -34,19 +34,18 @@ namespace Polynomial.IsWeilPolynomial
 
 open EtaleAlgebra
 
-variable {q : ℕ} {h : ℤ[X]} (hh : h.IsWeilPolynomial q) {R : Subalgebra ℤ h.EtaleAlgebra}
-  (x : h.EtaleAlgebra)
+variable {q : ℕ} {h : ℤ[X]}
 
-include hh
-
-lemma liftAlgHom_frobenius : AdjoinRoot.liftAlgHom _ (Algebra.ofId ℚ _) (verschiebung q h)
-    hh.aeval_verschiebung (frobenius h) = verschiebung q h :=
+lemma liftAlgHom_frobenius (hh : h.IsWeilPolynomial q) : AdjoinRoot.liftAlgHom _ (Algebra.ofId ℚ _)
+    (verschiebung q h) hh.aeval_verschiebung (frobenius h) = verschiebung q h :=
   AdjoinRoot.liftAlgHom_root ..
 
-lemma algHom_verschiebung (φ : h.EtaleAlgebra →ₐ[ℚ] h.EtaleAlgebra)
+lemma algHom_verschiebung (hh : h.IsWeilPolynomial q) (φ : h.EtaleAlgebra →ₐ[ℚ] h.EtaleAlgebra)
     (hφ : φ (frobenius h) = verschiebung q h) : φ (verschiebung q h) = frobenius h := by
   rw [hh.verschiebung_eq_mk, ← aeval_frobenius, ← aeval_algHom_apply, hφ,
     hh.aeval_verschiebung_verschiebungPoly]
+
+variable (hh : h.IsWeilPolynomial q) {R : Subalgebra ℤ h.EtaleAlgebra} (x : h.EtaleAlgebra)
 
 /-- The **CM-involution** (LMFDB `av.fq.conjugate_stable`) `x ↦ x̄` of the étale algebra `ℚ[F]` of
 a Weil `q`-polynomial `h` (for the LMFDB, the Weil polynomial of an isogeny class of abelian
@@ -104,8 +103,7 @@ lemma isConjugateStable_frobeniusOrder : hh.IsConjugateStable (h.frobeniusOrder 
   simp [cmInvolution_frobenius, cmInvolution_verschiebung, Set.pair_comm]
 
 /-- The maximal order is conjugate stable. -/
-lemma isConjugateStable_integralClosure :
-    hh.IsConjugateStable (integralClosure ℤ h.EtaleAlgebra) :=
+lemma isConjugateStable_integralClosure : hh.IsConjugateStable (integralClosure ℤ h.EtaleAlgebra) :=
   integralClosure_map_algEquiv _
 
 end Polynomial.IsWeilPolynomial

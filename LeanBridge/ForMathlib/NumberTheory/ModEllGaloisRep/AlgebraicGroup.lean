@@ -54,7 +54,7 @@ isomorphic to the terminal one).
   `𝔽_ℓ`-points of an algebraic group, such as `GL_n`, is a mod-`ℓ` Galois representation.
 -/
 
-open CategoryTheory AlgebraicGeometry MonoidalCategory NumberField
+open CategoryTheory AlgebraicGeometry MonoidalCategory NumberField Over
 
 open scoped MonObj
 
@@ -83,7 +83,7 @@ lemma finite_points_of_finiteType (X : Over (Spec (.of k))) [QuasiCompact X.hom]
   have : LocallyOfFiniteType (X.left ↘ Spec (.of k)) := ‹LocallyOfFiniteType X.hom›
   have : Finite (X.left.PointOver k k) := X.left.finite_pointOver k
   Finite.of_injective (β := X.left.PointOver k k) (fun s ↦ ⟨s.left, by simp⟩) fun _ _ h ↦
-    Over.OverMorphism.ext (congrArg Subtype.val h)
+    OverMorphism.ext (congrArg Subtype.val h)
 
 end AlgebraicGeometry
 
@@ -124,8 +124,7 @@ variable [NumberField K] in
 `modlgal.frobenius_order`): it is the order of `ρ(Frob_𝔭)` in the finite group `G(𝔽_ℓ)`. -/
 lemma frobeniusElementOrder_pos (hρ : ρ.IsModEllGaloisRepIn) (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal]
     (hur : ∀ (Q : Ideal (𝓞 (kerSplittingField ρ hρ.isOpen_ker))) [Q.IsPrime] [Q.LiesOver 𝔭],
-      Algebra.IsUnramifiedAt (𝓞 K) Q) :
-    0 < frobeniusElementOrder hρ.isOpen_ker 𝔭 hur := by
+      Algebra.IsUnramifiedAt (𝓞 K) Q) : 0 < frobeniusElementOrder hρ.isOpen_ker 𝔭 hur := by
   have : Finite (rationalPoints G) := hρ.finite_points
   rcases ConjClasses.exists_rep (frobeniusConjClass hρ.isOpen_ker 𝔭 hur) with ⟨A, hA⟩
   rw [frobeniusElementOrder_eq hρ.isOpen_ker 𝔭 hur hA]

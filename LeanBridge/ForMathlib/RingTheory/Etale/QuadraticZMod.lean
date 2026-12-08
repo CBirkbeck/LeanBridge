@@ -43,7 +43,7 @@ dividing `N` (LMFDB `gl2.cartan`).
   `NonsplitAtAlgebra N S` for exactly one set `S` of primes dividing `N`.
 -/
 
-open Module TensorProduct
+open Module TensorProduct Algebra Ideal
 
 namespace Matrix.GeneralLinearGroup
 
@@ -107,7 +107,7 @@ lemma isSplitAt_or_isNonsplitAt (b : Basis (Fin 2) (ZMod N) A) (hp : p ∈ N.pri
     IsSplitAt N p A ∨ IsNonsplitAt N p A := by
   have : NeZero (N.factorization p) := neZero_factorization hp
   exact nonempty_algEquiv_prod_or_nonempty_algEquiv_nonsplitCartanAlgebraPow
-    (Algebra.TensorProduct.basis _ b)
+    (TensorProduct.basis _ b)
 
 variable [Fact p.Prime] in
 /-- **An algebra over `ℤ/Nℤ` is not both split and non-split at a prime dividing `N`.** -/
@@ -127,23 +127,23 @@ lemma isNonsplitAt_iff_isField_quotient_span_natCast (b : Basis (Fin 2) (ZMod N)
     (hp : p ∈ N.primeFactors) : IsNonsplitAt N p A ↔ IsField (A ⧸ Ideal.span {(p : A)}) := by
   have he : NeZero (N.factorization p) := neZero_factorization hp
   have hC : ((p : ℕ) : A ⧸ Ideal.span {(p : A)}) = 0 :=
-    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
+    Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
   let _ : Algebra (ZMod (p ^ N.factorization p)) (A ⧸ Ideal.span {(p : A)}) :=
     ZMod.algebra' _ _ (ringChar.dvd (by rw [Nat.cast_pow, hC, zero_pow he.out]))
   let g : ZMod (p ^ N.factorization p) ⊗[ZMod N] A →ₐ[ZMod (p ^ N.factorization p)]
       A ⧸ Ideal.span {(p : A)} :=
     (Algebra.TensorProduct.lift ((algebraMap _ _).toZModAlgHom N)
-      (Ideal.Quotient.mkₐ (ZMod N) _) fun _ _ ↦ .all _ _).toRingHom.toZModAlgHom _
+      (Quotient.mkₐ (ZMod N) _) fun _ _ ↦ .all _ _).toRingHom.toZModAlgHom _
   have hg : Function.Surjective g := fun c ↦ by
     rcases Ideal.Quotient.mk_surjective c with ⟨a, rfl⟩
     exact ⟨1 ⊗ₜ a, by simp [g]⟩
   have hker (m : ZMod (p ^ N.factorization p) ⊗[ZMod N] A) (hm : g m = 0) :
       ∃ m', m = (p : ZMod (p ^ N.factorization p)) • m' := by
-    rcases Algebra.TensorProduct.includeRight_surjective A (ZMod.ringHom_surjective _) m with
+    rcases TensorProduct.includeRight_surjective A (ZMod.ringHom_surjective _) m with
       ⟨a, rfl⟩
     have ha : Ideal.Quotient.mk (Ideal.span {(p : A)}) a = 0 := by simpa [g] using hm
-    rcases Ideal.mem_span_singleton'.mp (Ideal.Quotient.eq_zero_iff_mem.mp ha) with ⟨c, rfl⟩
-    exact ⟨Algebra.TensorProduct.includeRight c, by
+    rcases Ideal.mem_span_singleton'.mp (Quotient.eq_zero_iff_mem.mp ha) with ⟨c, rfl⟩
+    exact ⟨TensorProduct.includeRight c, by
       rw [Nat.cast_smul_eq_nsmul, ← map_nsmul, nsmul_eq_mul, mul_comm]⟩
   refine ⟨fun ⟨φ⟩ ↦ ?_, fun h ↦ ?_⟩
   · let _ : Algebra (ZMod (p ^ N.factorization p)) (ZMod p) :=

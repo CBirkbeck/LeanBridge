@@ -54,7 +54,7 @@ the modified one, since that ratio is at most `σₘ`.
   Astérisque 161–162 (1988), 165–186.
 -/
 
-open MulAction WeierstrassCurve
+open MulAction WeierstrassCurve TauCeti
 
 namespace WeierstrassCurve
 
@@ -70,8 +70,8 @@ lemma finite_image_mk_orbitRel_iff {P : ∀ E : WeierstrassCurve ℚ, [E.IsEllip
       (reducedMinimalModel E) = Quotient.mk _ E := by
     rcases exists_smul_eq_reducedMinimalModel E with ⟨C, hC⟩
     exact Quotient.sound ⟨C, hC⟩
-  refine ⟨fun h ↦ Set.Finite.of_finite_image (f := Quotient.mk (orbitRel (VariableChange ℚ) _))
-    (h.subset ?_) ?_, fun h ↦ (h.image (Quotient.mk _)).subset ?_⟩
+  refine ⟨fun h ↦ (h.subset ?_).of_finite_image (f := Quotient.mk (orbitRel (VariableChange ℚ) _))
+    ?_, fun h ↦ (h.image (Quotient.mk _)).subset ?_⟩
   · rintro _ ⟨_, ⟨E, _, hE, rfl⟩, rfl⟩
     exact ⟨E, ⟨inferInstance, hE⟩, (hmk E).symm⟩
   · rintro _ ⟨E, _, -, rfl⟩ _ ⟨E', _, -, rfl⟩ h
@@ -84,8 +84,6 @@ lemma finite_image_mk_orbitRel_iff {P : ∀ E : WeierstrassCurve ℚ, [E.IsEllip
 end WeierstrassCurve
 
 namespace LeanBridge
-
-open TauCeti
 
 /-- **The modified Szpiro conjecture** in the form of LMFDB `ec.q.szpiro_ratio`, against the
 algorithmic conductor: for every `ε > 0`, only finitely many elliptic curves over `ℚ`, up to

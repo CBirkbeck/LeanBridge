@@ -80,10 +80,10 @@ section AddValAbs
 variable {T : Type*} [CommRing T] [IsDomain T] [IsDiscreteValuationRing T] {x y : T}
 
 open Classical in
-variable (T) in
+variable (T x) in
 /-- The function `x ↦ 2 ^ (-v(x))` of a discrete valuation ring, for its normalised valuation `v`,
 and `0` at `0`. -/
-noncomputable def addValAbsFun (x : T) : ℝ :=
+noncomputable def addValAbsFun : ℝ :=
   if x = 0 then 0 else 2⁻¹ ^ (addVal T x).toNat
 
 lemma addValAbsFun_of_ne_zero (hx : x ≠ 0) : addValAbsFun T x = 2⁻¹ ^ (addVal T x).toNat :=

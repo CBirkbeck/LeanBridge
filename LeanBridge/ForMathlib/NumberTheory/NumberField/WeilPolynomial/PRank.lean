@@ -27,6 +27,7 @@ Newton polygon of `h` at `p`.
 -/
 
 open Valuation
+
 open scoped Valued
 
 namespace PadicAlgCl
@@ -72,22 +73,21 @@ lemma natTrailingDegree_map_of_injective {R S : Type*} [Semiring R] [Semiring S]
     (hf : Function.Injective f) (P : R[X]) : (P.map f).natTrailingDegree = P.natTrailingDegree := by
   simp [natTrailingDegree, trailingDegree, support_map_of_injective P hf]
 
-variable (hh : h.Monic) {x : PadicAlgCl p} (hx : x ∈ (h.map (Int.castRingHom (PadicAlgCl p))).roots)
+variable {x : PadicAlgCl p}
 
-include hh hx in
-lemma mem_integer_of_mem_roots : x ∈ 𝒪[PadicAlgCl p] :=
+lemma mem_integer_of_mem_roots (hh : h.Monic)
+    (hx : x ∈ (h.map (Int.castRingHom (PadicAlgCl p))).roots) : x ∈ 𝒪[PadicAlgCl p] :=
   (integer.integers _).mem_of_integral <| IsIntegral.tower_top ⟨h, hh, (eval_map _ x).symm.trans <|
     isRoot_of_mem_roots hx⟩
 
-include hh hx in
-lemma norm_le_one_of_mem_roots : ‖x‖ ≤ 1 :=
+lemma norm_le_one_of_mem_roots (hh : h.Monic)
+    (hx : x ∈ (h.map (Int.castRingHom (PadicAlgCl p))).roots) : ‖x‖ ≤ 1 :=
   NNReal.coe_le_one.mpr <| mem_integer_of_mem_roots hh hx
 
-include hh in
 /-- The `p`-rank of a monic polynomial `h ∈ ℤ[x]` is `deg h - ord_x (h mod p)`: the number of
 nonzero roots of `h mod p` in an algebraic closure of `𝔽_p`, or the length of the horizontal
 segment of the Newton polygon of `h` at `p`. -/
-lemma pRank_eq :
+lemma pRank_eq (hh : h.Monic) :
     h.pRank p = h.natDegree - (h.map (Int.castRingHom (ZMod p))).natTrailingDegree := by
   classical
   let S : Multiset 𝒪[PadicAlgCl p] := (h.map (Int.castRingHom (PadicAlgCl p))).roots.attach.map

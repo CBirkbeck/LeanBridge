@@ -59,11 +59,9 @@ lemma approxTo_evalEisList (P : List (ℕ × ℕ × ℚ)) (N : ℕ) :
 /-- If `f`'s q-expansion equals `evalEisPS P` (the symbolic E₄/E₆ polynomial expression),
 then for any `n < N`, the `n`-th coefficient of `qExpansion 1 f` equals the `n`-th entry of
 `evalEisList P N` (cast to `ℂ`). -/
-theorem qexp_coeff_via_E4E6 (P : List (ℕ × ℕ × ℚ)) (f : ℍ → ℂ)
-    (heq : qExpansion 1 f = evalEisPS P)
+lemma qexp_coeff_via_E4E6 (P : List (ℕ × ℕ × ℚ)) (f : ℍ → ℂ) (heq : qExpansion 1 f = evalEisPS P)
     (N n : ℕ) (hn : n < N) :
-    (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 f)
-      = ((evalEisList P N).getD n 0 : ℚ) := by
+    (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 f) = ((evalEisList P N).getD n 0 : ℚ) := by
   rw [heq]
   exact approxTo_evalEisList P N n hn
 
@@ -71,16 +69,15 @@ theorem qexp_coeff_via_E4E6 (P : List (ℕ × ℕ × ℚ)) (f : ℍ → ℂ)
 
 open scoped MatrixGroups in
 /-- A single `E₄^a · E₆^b` monomial, cast to weight `k = 4a + 6b`. -/
-noncomputable def mkMonomForm (a b : ℕ) (k : ℤ)
-    (h : (a : ℤ) * 4 + (b : ℤ) * 6 = k) : ModularForm 𝒮ℒ k :=
+noncomputable def mkMonomForm (a b : ℕ) (k : ℤ) (h : (a : ℤ) * 4 + (b : ℤ) * 6 = k) :
+    ModularForm 𝒮ℒ k :=
   ModularForm.mcast h ((E₄.pow a).mul (E₆.pow b))
 
 open scoped MatrixGroups in
 /-- The q-expansion of a monomial form factors through the q-expansions of `E₄, E₆`. -/
-lemma qExpansion_mkMonomForm (a b : ℕ) (k : ℤ)
-    (h : (a : ℤ) * 4 + (b : ℤ) * 6 = k) :
-    qExpansion 1 ((mkMonomForm a b k h : ℍ → ℂ))
-      = (qExpansion 1 (↑E₄ : ℍ → ℂ)) ^ a * (qExpansion 1 (↑E₆ : ℍ → ℂ)) ^ b := by
+lemma qExpansion_mkMonomForm (a b : ℕ) (k : ℤ) (h : (a : ℤ) * 4 + (b : ℤ) * 6 = k) :
+    qExpansion 1 ((mkMonomForm a b k h : ℍ → ℂ)) =
+      (qExpansion 1 (↑E₄ : ℍ → ℂ)) ^ a * (qExpansion 1 (↑E₆ : ℍ → ℂ)) ^ b := by
   show qExpansion 1 ⇑((E₄.pow a).mul (E₆.pow b)) = _
   rw [ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_SL (E₄.pow a) (E₆.pow b),
     ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL E₄ a,

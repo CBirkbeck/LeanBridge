@@ -63,11 +63,10 @@ noncomputable def highestWeight : Fin n → ℤ :=
   if h : ∃ l, weightSpace ρ l ≠ ⊥ ∧ ∀ l', weightSpace ρ l' ≠ ⊥ → toLex l' ≤ toLex l then
     h.choose else 0
 
-variable {ρ} {l : Fin n → ℤ} (hl : weightSpace ρ l ≠ ⊥)
+variable {ρ} {l : Fin n → ℤ}
 
-include hl in
-lemma highestWeight_eq (hmax : ∀ l', weightSpace ρ l' ≠ ⊥ → toLex l' ≤ toLex l) :
-    ρ.highestWeight = l := by
+lemma highestWeight_eq (hl : weightSpace ρ l ≠ ⊥)
+    (hmax : ∀ l', weightSpace ρ l' ≠ ⊥ → toLex l' ≤ toLex l) : ρ.highestWeight = l := by
   rw [highestWeight]
   split_ifs with hex
   · exact toLex.injective <| le_antisymm (hmax _ hex.choose_spec.1) (hex.choose_spec.2 l hl)
@@ -90,31 +89,29 @@ lemma highestWeight_eq_of_equiv {V : Type*} [AddCommGroup V] [Module ℂ V]
         hσ.choose_spec.2 l' ((he l').mp hl')⟩ hρ
     · rfl
 
-variable (h : IsRationalRep ρ) [Nontrivial W]
+variable [Nontrivial W]
 
-include h in
-private lemma exists_weightSpace_ne_bot_forall_toLex_le :
+private lemma exists_weightSpace_ne_bot_forall_toLex_le (h : IsRationalRep ρ) :
     ∃ l, weightSpace ρ l ≠ ⊥ ∧ ∀ l', weightSpace ρ l' ≠ ⊥ → toLex l' ≤ toLex l := by
   have : Module.Finite ℂ W := h.finite
   exact Set.exists_max_image _ toLex (finite_setOf_weightSpace_ne_bot weightChar_injective ρ)
     h.exists_weightSpace_ne_bot
 
-include h in
-lemma weightSpace_highestWeight_ne_bot : weightSpace ρ ρ.highestWeight ≠ ⊥ := by
+lemma weightSpace_highestWeight_ne_bot (h : IsRationalRep ρ) :
+    weightSpace ρ ρ.highestWeight ≠ ⊥ := by
   rcases exists_weightSpace_ne_bot_forall_toLex_le h with ⟨l, hl, hmax⟩
   rwa [highestWeight_eq hl hmax]
 
-include h hl in
-lemma toLex_le_highestWeight : toLex l ≤ toLex ρ.highestWeight := by
+lemma toLex_le_highestWeight (hl : weightSpace ρ l ≠ ⊥) (h : IsRationalRep ρ) :
+    toLex l ≤ toLex ρ.highestWeight := by
   rcases exists_weightSpace_ne_bot_forall_toLex_le h with ⟨l₀, hl₀, hmax⟩
   rw [highestWeight_eq hl₀ hmax]
   exact hmax l hl
 
-include h in
 /-- **The highest weight of a nonzero rational representation is dominant**: transposing two
 entries in increasing position gives another weight, which would otherwise be lexicographically
 larger. -/
-lemma antitone_highestWeight : Antitone ρ.highestWeight := by
+lemma antitone_highestWeight (h : IsRationalRep ρ) : Antitone ρ.highestWeight := by
   intro a b hab
   rcases hab.lt_or_eq with hab | rfl
   · have hw : weightSpace ρ (ρ.highestWeight ∘ Equiv.swap a b) ≠ ⊥ :=
@@ -123,11 +120,10 @@ lemma antitone_highestWeight : Antitone ρ.highestWeight := by
       simp [Equiv.swap_apply_of_ne_of_ne hj.ne (hj.trans hab).ne]
   · exact le_rfl
 
-include h in
 /-- **The highest weight of a nonzero rational representation is the weight of a highest weight
 vector**: a vector of the lexicographically largest weight is fixed by the upper unitriangular
 transvections, which raise weights. -/
-lemma exists_isGLHighestWeightVector_highestWeight :
+lemma exists_isGLHighestWeightVector_highestWeight (h : IsRationalRep ρ) :
     ∃ v, ρ.IsGLHighestWeightVector v ρ.highestWeight := by
   rcases (Submodule.ne_bot_iff _).mp (weightSpace_highestWeight_ne_bot h) with ⟨v, hv, hv0⟩
   refine ⟨v, hv0, hv, fun i j hij c ↦ h.apply_transvectionUnit_eq_self hij.ne hv

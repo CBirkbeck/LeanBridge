@@ -173,8 +173,6 @@ lemma exists_fg_forall_qExpansion_coeff_mem (hk : 2 ≤ k) (hg : g ∈ cuspFormC
 
 end LeanBridge
 
-open LeanBridge
-
 namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k)
@@ -184,8 +182,8 @@ lemma exists_fg_forall_coeff_mem (hk : 1 ≤ k) :
   have h1 : (1 : ℝ) ∈ ((Gamma1 N).map (mapGL ℝ)).strictPeriods := one_mem_strictPeriods_Gamma1_map N
   rcases (isCuspForm_coe f.toCuspForm).mul_isForm
     ((isForm_coe E₄).restrict (Subgroup.map_le_range _ _)) with ⟨G, hG⟩
-  rcases exists_fg_forall_qExpansion_coeff_mem (by omega)
-    (mem_cuspFormCharSpace_of_coe_eq_mul f.mem_charSpace E₄ hG) with ⟨M, hM, hcoeff⟩
+  rcases LeanBridge.exists_fg_forall_qExpansion_coeff_mem (by omega)
+    (LeanBridge.mem_cuspFormCharSpace_of_coe_eq_mul f.mem_charSpace E₄ hG) with ⟨M, hM, hcoeff⟩
   have hQ : qExpansion 1 G = qExpansion 1 f.toCuspForm * qExpansion 1 E₄ := by
     rw [hG]
     exact qExpansion_mul (ModularFormClass.analyticAt_cuspFunction_zero f.toCuspForm one_pos h1)
@@ -205,7 +203,7 @@ lemma ofUnitHom_apply_mul_zpow_mem (hk : 1 ≤ k) (p : ℕ) :
     (MulChar.ofUnitHom f.χ : DirichletCharacter ℂ N) p * (p : ℂ) ^ (k - 1) ∈ integralClosure ℤ ℂ :=
   mul_mem (MulChar.apply_mem_of_forall_unit _ _ (fun u ↦ by
     rw [MulChar.ofUnitHom_coe]
-    exact f.χ.isIntegral_coe_apply u) _) (natCast_zpow_mem hk _ p)
+    exact f.χ.isIntegral_coe_apply u) _) (LeanBridge.natCast_zpow_mem hk _ p)
 
 lemma isIntegral_coeff_prime (hk : 1 ≤ k) {p : ℕ} (hp : p.Prime) :
     IsIntegral ℤ ((qExpansion 1 f.toCuspForm).coeff p) := by

@@ -49,6 +49,7 @@ being defined in the same way in `⨂ᵢ Vᵢ`; as in the knowl, its factors are
 -/
 
 open Module TensorProduct
+
 open LinearMap (BilinForm)
 
 namespace TauCeti.IntegralLattice

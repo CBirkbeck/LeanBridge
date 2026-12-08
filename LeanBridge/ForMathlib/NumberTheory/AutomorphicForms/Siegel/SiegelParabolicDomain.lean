@@ -149,8 +149,8 @@ private lemma invariantMeasure_setOf_linear_eq_zero {a b c : ℝ} (h : ¬(a = 0 
   rw [mem_ofPred_eq, hev]
   simpa [toCoords_apply] using hZ
 
-private lemma invariantMeasure_setOf_parabolicWeight_eq {U : GL (Fin 2) ℤ} (h₁ : U ≠ 1)
-    (h₂ : U ≠ -1) :
+variable {U} in
+private lemma invariantMeasure_setOf_parabolicWeight_eq (h₁ : U ≠ 1) (h₂ : U ≠ -1) :
     invariantMeasure (Fin 2) {Z | parabolicWeight (leviR U • Z) = parabolicWeight Z} = 0 := by
   have hne : ¬(((3 * U.1 0 0 ^ 2 + 2 * U.1 0 0 * U.1 1 0 + 4 * U.1 1 0 ^ 2 : ℤ) : ℝ) - 3 = 0 ∧
       ((6 * U.1 0 0 * U.1 0 1 + 2 * (U.1 0 0 * U.1 1 1 + U.1 0 1 * U.1 1 0) +
@@ -180,7 +180,8 @@ private lemma ae_parabolicWeight_ne : ∀ᵐ Z ∂invariantMeasure (Fin 2), ∀ 
 
 /-! ### The minimum on an orbit -/
 
-private lemma le_parabolicWeight_leviR_smul (Z : SiegelUpperHalfSpace (Fin 2)) :
+variable (Z) in
+private lemma le_parabolicWeight_leviR_smul :
     ((Z.val 0 0).im * (Z.val 1 1).im - (Z.val 0 1).im ^ 2) / ((Z.val 0 0).im + (Z.val 1 1).im) *
       (((U.1 0 0 : ℝ)) ^ 2 + (U.1 0 1 : ℝ) ^ 2 + (U.1 1 0 : ℝ) ^ 2 + (U.1 1 1 : ℝ) ^ 2) ≤
         parabolicWeight (leviR U • Z) := by
@@ -208,7 +209,8 @@ private lemma le_parabolicWeight_leviR_smul (Z : SiegelUpperHalfSpace (Fin 2)) :
   nlinarith [hq p q, hq r s, mul_nonneg hT.le (hq₀ (p + r) (q + s)), mul_nonneg hT.le (hq₀ p q),
     mul_nonneg hT.le (hq₀ r s)]
 
-private lemma finite_setOf_parabolicWeight_le (Z : SiegelUpperHalfSpace (Fin 2)) (c : ℝ) :
+variable (Z) in
+private lemma finite_setOf_parabolicWeight_le (c : ℝ) :
     {U : GL (Fin 2) ℤ | parabolicWeight (leviR U • Z) ≤ c}.Finite := by
   have hT : 0 < (Z.val 0 0).im + (Z.val 1 1).im := add_pos (im_zero_zero_pos Z) (im_one_one_pos Z)
   generalize hm : ((Z.val 0 0).im * (Z.val 1 1).im - (Z.val 0 1).im ^ 2) /
@@ -236,9 +238,9 @@ private lemma finite_setOf_parabolicWeight_le (Z : SiegelUpperHalfSpace (Fin 2))
       linarith [hsq 0 0, hsq 0 1, hsq 1 0, hsq 1 1]
   nlinarith [mul_le_mul_of_nonneg_left h₃ hm₀.le]
 
-private lemma exists_forall_parabolicWeight_le (Z : SiegelUpperHalfSpace (Fin 2)) :
-    ∃ V : GL (Fin 2) ℤ, ∀ U : GL (Fin 2) ℤ, parabolicWeight (leviR V • Z) ≤
-      parabolicWeight (leviR U • Z) := by
+variable (Z) in
+private lemma exists_forall_parabolicWeight_le : ∃ V : GL (Fin 2) ℤ, ∀ U : GL (Fin 2) ℤ,
+    parabolicWeight (leviR V • Z) ≤ parabolicWeight (leviR U • Z) := by
   have h₁ : (1 : GL (Fin 2) ℤ) ∈ {U | parabolicWeight (leviR U • Z) ≤ parabolicWeight Z} := by
     simp [leviR_one]
   rcases Set.exists_min_image _ (fun U : GL (Fin 2) ℤ ↦ parabolicWeight (leviR U • Z))
@@ -301,7 +303,7 @@ private lemma re_map_symTranslation_smul (i j : Fin 2) :
   rw [val_map_symTranslation_smul]
   simp
 
-private lemma symTranslation_mul_levi_mem (U : GL (Fin 2) ℤ) :
+private lemma symTranslation_mul_levi_mem :
     symTranslation S hS * levi (Fin 2) ℤ U ∈ siegelParabolic (Fin 2) ℤ :=
   Subgroup.mul_mem _ (toBlocks_fromBlocks₂₁ _ _ _ _) (toBlocks_fromBlocks₂₁ _ _ _ _)
 
@@ -410,8 +412,8 @@ lemma isFundamentalDomain_parabolicDomain (t : ℝ) :
     have hS : Sᵀ = S := by
       ext i j
       fin_cases i <;> fin_cases j <;> rfl
-    refine ⟨⟨_, _, symTranslation_mul_levi_mem S hS V, rfl⟩, ?_⟩
-    have e : (⟨_, _, symTranslation_mul_levi_mem S hS V, rfl⟩ :
+    refine ⟨⟨_, _, symTranslation_mul_levi_mem V S hS, rfl⟩, ?_⟩
+    have e : (⟨_, _, symTranslation_mul_levi_mem V S hS, rfl⟩ :
         (siegelParabolic (Fin 2) ℤ).map integralTransformation) • Z =
           SymplecticGroup.map (Int.castRingHom ℝ) (symTranslation S hS) • Z₁ := by
       rw [← hZ₂, ← mul_smul, ← map_mul]

@@ -55,6 +55,7 @@ order `p` of an `𝔽_p`-vector space is a line, and a line has `p` elements.
 -/
 
 open Equiv
+
 open scoped LinearAlgebra.Projectivization WeierstrassCurve
 
 variable (p : ℕ) [Fact p.Prime]

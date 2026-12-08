@@ -380,8 +380,8 @@ lemma coe_gamma : (A.gamma : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ) =
     xiMatrix !![(q : ℤ) * A.a, M * A.b; M * A.c, q * A.d] :=
   rfl
 
-lemma gsp_eq : A.gsp = spToGSpPlusGL (SymplecticGroup.map (Int.castRingHom ℚ) A.gamma) *
-    thetaPrimeDiag q := by
+lemma gsp_eq :
+    A.gsp = spToGSpPlusGL (SymplecticGroup.map (Int.castRingHom ℚ) A.gamma) * thetaPrimeDiag q := by
   have h : A.matrix = !![(q : ℚ) * A.a, M * A.b; M * A.c, q * A.d] * !![(q : ℚ), 0; 0, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;>

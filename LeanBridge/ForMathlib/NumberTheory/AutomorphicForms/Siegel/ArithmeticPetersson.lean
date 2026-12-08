@@ -184,7 +184,7 @@ lemma integrableOn_peterssonIntegrand_of_isArithmetic (hb : IsModerateForm ρ b)
         (measurableEmbedding_const_smul (integralTransformation q.out))]
     rcases exists_norm_peterssonIntegrand_smul_le hb hadm hρ (modularForms_le_of_le hle hF)
       (cuspForms_le_of_le hle hG) q.out with ⟨c, C, N, hc, h⟩
-    refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_)
+    refine (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_).trans_lt
       (lintegral_siegelSet_mul_pow_lt_top C N hc)
     rw [← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (h τ hτ)

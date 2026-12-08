@@ -86,8 +86,7 @@ lemma mem_cuspTranslationSubmodule_iff : a ∈ cuspTranslationSubmodule g 𝔑 �
           ((g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) = (1 + W).map (algebraMap (𝓞 K) K) := by
         rw [hmap, mul_unipotent_mul_inv]
       have h₃ : ((1 + W).map (algebraMap (𝓞 K) K)).det = 1 := by
-        rw [← h₂, det_mul, det_mul, Matrix.SpecialLinearGroup.det_coe,
-          Matrix.SpecialLinearGroup.det_coe]
+        rw [← h₂, det_mul, det_mul, g.det_coe, (g⁻¹).det_coe]
         simp
       simp only [map_one]
       exact h₁.trans h₃
@@ -120,7 +119,7 @@ lemma IsBianchiSlashInvariant.bianchiCuspSection_add_eq {Γ : Subgroup (GL (Fin 
     refine hF γ hγ _ 1 ?_
     have h₂ : ((g * n * g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) =
         (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)).map (algebraMap (𝓞 K) K) := by
-      rw [he, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
+      rw [he, (g * n).coe_mul, g.coe_mul]
     ext i j
     have h₃ : σ (((g * n * g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) i j) =
         σ (algebraMap (𝓞 K) K ((γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) i j)) :=

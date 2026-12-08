@@ -318,8 +318,8 @@ lemma exists_mem_permCharSpan_forall_mem_not_dvd (T : Finset {z : G // ¬p ∣ o
         exact hT z hz
     · exact ⟨ψ, hψ, Finset.forall_mem_insert _ _ _ |>.mpr ⟨ha, hT⟩⟩
 
-lemma exists_mem_permCharSpan_forall_not_dvd : ∃ ψ : G → ℕ,
-    (fun g ↦ (ψ g : ℤ)) ∈ permCharSpan G (IsPHyperelementary p ·) ∧ ∀ g, ¬p ∣ ψ g := by
+lemma exists_mem_permCharSpan_forall_not_dvd :
+    ∃ ψ : G → ℕ, (fun g ↦ (ψ g : ℤ)) ∈ permCharSpan G (IsPHyperelementary p ·) ∧ ∀ g, ¬p ∣ ψ g := by
   let _ : Fintype G := Fintype.ofFinite G
   rcases exists_mem_permCharSpan_forall_mem_not_dvd (G := G) (p := p) Finset.univ with ⟨ψ, hψ, h⟩
   refine ⟨ψ, hψ, fun g ↦ ?_⟩

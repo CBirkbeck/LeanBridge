@@ -60,8 +60,8 @@ def gl : Subgroup (GL n R) where
 
 variable {O n} {k : GL n R}
 
-lemma mem_gl_iff : k ∈ O.gl n ↔
-    ∀ i j, (k : Matrix n n R) i j ∈ O ∧ ((k⁻¹ : GL n R) : Matrix n n R) i j ∈ O :=
+lemma mem_gl_iff :
+    k ∈ O.gl n ↔ ∀ i j, (k : Matrix n n R) i j ∈ O ∧ ((k⁻¹ : GL n R) : Matrix n n R) i j ∈ O :=
   Iff.rfl
 
 lemma apply_mem_of_mem_gl (hk : k ∈ O.gl n) (i j : n) : (k : Matrix n n R) i j ∈ O :=
@@ -338,9 +338,8 @@ lemma IsUniformizer.existsUnique_heckeRep (hϖ : O.IsUniformizer ϖ) (hr : O.IsR
         simp [heckeRep, Matrix.mul_apply, hα, hβ, hγ, hδ, hγO, hδO, he₁, he₂, hi₁, hi₂]
 
 private lemma sum_eq_sum_of_cosetSystems {G α β : Type*} [Group G] [Fintype α] [Fintype β]
-    {K : Subgroup G} {S : Set G} {x : α → G} {x' : β → G}
-    (hx : ∀ y ∈ S, ∃! a, (x a)⁻¹ * y ∈ K) (hx' : ∀ y ∈ S, ∃! b, (x' b)⁻¹ * y ∈ K)
-    (hxS : ∀ a, x a ∈ S) (hxS' : ∀ b, x' b ∈ S) {ψ : G → ℂ}
+    {K : Subgroup G} {S : Set G} {x : α → G} {x' : β → G} (hx : ∀ y ∈ S, ∃! a, (x a)⁻¹ * y ∈ K)
+    (hx' : ∀ y ∈ S, ∃! b, (x' b)⁻¹ * y ∈ K) (hxS : ∀ a, x a ∈ S) (hxS' : ∀ b, x' b ∈ S) {ψ : G → ℂ}
     (hψ : ∀ h, ∀ k ∈ K, ψ (h * k) = ψ h) : ∑ a, ψ (x a) = ∑ b, ψ (x' b) := by
   choose f hf hf' using fun a ↦ hx' (x a) (hxS a)
   choose g hg hg' using fun b ↦ hx (x' b) (hxS' b)

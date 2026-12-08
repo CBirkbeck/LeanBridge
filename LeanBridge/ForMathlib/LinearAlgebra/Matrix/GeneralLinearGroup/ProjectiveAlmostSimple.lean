@@ -43,7 +43,7 @@ of `𝔽_q^×` is an `n`-th power (Mathlib's `Matrix.ProjectiveSpecialLinearGrou
 * L. E. Dickson, *Linear groups, with an exposition of the Galois field theory* (1901).
 -/
 
-open Subgroup
+open Subgroup Matrix ProjectiveSpecialLinearGroup
 
 open scoped MatrixGroups
 
@@ -130,8 +130,6 @@ lemma centralizer_range_toPGL :
 end ProjectiveSpecialLinearGroup
 
 namespace ProjGenLinGroup
-
-open ProjectiveSpecialLinearGroup
 
 /-- **`PGL(n, F)` is almost simple when `PSL(n, F)` is simple** (LMFDB `group.linear`): the image of
 `PSL(n, F)` is a simple normal subgroup of `PGL(n, F)` with trivial centraliser. -/

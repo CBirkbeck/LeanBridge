@@ -207,8 +207,6 @@ lemma sum_atkinLehnerDim :
 
 end LeanBridge
 
-open LeanBridge
-
 namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) (hχ : f.χ = 1)
@@ -226,9 +224,9 @@ lemma coe_atkinLehnerSignVector (p : N.primeFactors) : ((f.atkinLehnerSignVector
 
 /-- **A newform of trivial character lies in the Atkin–Lehner subspace of its sign vector.** -/
 lemma toCuspFormGamma0_mem_atkinLehnerSubspace :
-    f.toCuspFormGamma0 hχ ∈ atkinLehnerSubspace N k (f.atkinLehnerSignVector hχ) := by
+    f.toCuspFormGamma0 hχ ∈ LeanBridge.atkinLehnerSubspace N k (f.atkinLehnerSignVector hχ) := by
   refine Submodule.mem_inf.mpr ⟨?_, (Submodule.mem_iInf _).mpr fun p ↦ ?_⟩
-  · rw [cuspFormsNewGamma0, Submodule.mem_comap, CuspForm.restrictₗ_apply,
+  · rw [LeanBridge.cuspFormsNewGamma0, Submodule.mem_comap, CuspForm.restrictₗ_apply,
       restrict_toCuspFormGamma0]
     exact f.isNew
   · rw [End.mem_eigenspace_iff,

@@ -59,7 +59,8 @@ open UpperHalfPlane hiding I
 
 open scoped MatrixGroups
 
-attribute [local instance] unitAddCircleHaarMeasureSpace
+noncomputable local instance : MeasureSpace UnitAddCircle :=
+  ⟨AddCircle.haarAddCircle⟩
 
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
@@ -424,7 +425,7 @@ private lemma im_le_norm_denom (hτ : τ.im ≤ 1) : τ.im ≤ ‖denom γ τ‖
     rw [ModularGroup.denom_apply, hc]
     rcases Int.eq_one_or_neg_one_of_mul_eq_one hdet with hd | hd <;> simpa [hd] using hτ
   · have h1 : (1 : ℝ) ≤ |(γ 1 0 : ℝ)| := by exact_mod_cast Int.one_le_abs hc
-    refine le_trans ?_ (abs_im_le_norm _)
+    refine (abs_im_le_norm _).trans' ?_
     rw [ModularGroup.denom_apply]
     simp [abs_of_pos τ.im_pos]
     nlinarith [τ.im_pos]
@@ -590,7 +591,7 @@ lemma eq_zero_of_mem_jacobiFormSpace_of_nonpos (hN : 0 < N) (hφ : φ ∈ jacobi
   rcases exists_nat_gt (jacobiSupBound φ ^ 2 /
     (‖jacobiCoeff φ (n, r)‖ ^ 2 * rexp (-(2 * π)) ^ 2)) with ⟨K, hK⟩
   have hK1 : 1 ≤ K := by
-    have h0 : (0 : ℝ) < K := lt_of_le_of_lt (by positivity) hK
+    have h0 : (0 : ℝ) < K := hK.trans_le' (by positivity)
     exact_mod_cast h0
   rw [div_lt_iff₀ ha] at hK
   linarith [natCast_mul_le_jacobiSupBound_sq n r hN hφ hk hK1]

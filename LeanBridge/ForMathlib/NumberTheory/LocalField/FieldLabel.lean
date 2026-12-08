@@ -79,8 +79,8 @@ lemma ringChar_residueField_eq : ringChar 𝓀[K] = p := by
   exact (TauCeti.absoluteRamificationIndex_pos K p).ne'
 
 private lemma isSeparable_padic : Algebra.IsSeparable ℚ_[p] K :=
-  have : Algebra.IsIntegral ℚ_[p] K := Algebra.IsIntegral.of_finite ℚ_[p] K
-  Algebra.IsSeparable.of_integral ℚ_[p] K
+  have : Algebra.IsIntegral ℚ_[p] K := .of_finite ℚ_[p] K
+  .of_integral ℚ_[p] K
 
 /-- The **label prefix** `p.f.e.c` of a `p`-adic field `K` (LMFDB `lf.field_label`,
 `lf.field.label`): its residue characteristic `p` (`ringChar_residueField_eq`), and the residue

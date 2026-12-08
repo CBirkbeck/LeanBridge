@@ -62,9 +62,7 @@ with trivial character, and doubling sends `M_k(Γ₀(2))` to `M_k(Γ₀(4))`, w
   `Y(2Ω) ∈ M₄(Γ₀(4))` and `K(2Ω) ∈ M₆(Γ₀(4))`.
 -/
 
-open Complex Matrix Module Real SymplecticGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent)
+open Complex Matrix Module Real SymplecticGroup SpecialLinearGroup
 
 open scoped MatrixGroups
 
@@ -280,9 +278,8 @@ lemma mem_modularForms_map_of_le_slashCharStabilizer (hf : IsHolomorphic f)
   rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, e, map_algebraMap_map_intCast]
   exact h
 
-lemma detPowerRep_denomGL {n : ℕ} (g : symplecticGroup (Fin n) ℝ)
-    (τ : SiegelUpperHalfSpace (Fin n)) (x : ℂ) :
-    TauCeti.detPowerRep ℂ n k (denomGL g τ) x = (denom g τ.val).det ^ k * x := by
+lemma detPowerRep_denomGL {n : ℕ} (g : symplecticGroup (Fin n) ℝ) (τ : SiegelUpperHalfSpace (Fin n))
+    (x : ℂ) : TauCeti.detPowerRep ℂ n k (denomGL g τ) x = (denom g τ.val).det ^ k * x := by
   rw [TauCeti.detPowerRep_apply, Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply,
     coe_denomGL]
 

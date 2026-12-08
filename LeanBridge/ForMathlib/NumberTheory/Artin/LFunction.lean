@@ -47,6 +47,7 @@ which converges for `re s > 1`.
 -/
 
 open Module Nat NumberField Polynomial
+
 open scoped Pointwise
 
 lemma Polynomial.reverse_multisetProd_X_sub_C {F : Type*} [Field F] (s : Multiset F) :

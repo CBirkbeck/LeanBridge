@@ -64,8 +64,8 @@ lemma gspDenom_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x₀₀ x�
   fin_cases i <;> fin_cases j <;> simp [gspDenom, h, borelNF]
 
 lemma gspSmul_val_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁) (hd₀ : d₀ ≠ 0)
-    (hd₁ : d₁ ≠ 0) : (gspSmul β Z).val =
-      gspNum β Z * !![(d₀ : ℂ)⁻¹, 0; -(c : ℂ) / (d₀ * d₁), (d₁ : ℂ)⁻¹] := by
+    (hd₁ : d₁ ≠ 0) :
+    (gspSmul β Z).val = gspNum β Z * !![(d₀ : ℂ)⁻¹, 0; -(c : ℂ) / (d₀ * d₁), (d₁ : ℂ)⁻¹] := by
   have hd₀' : (d₀ : ℂ) ≠ 0 := Rat.cast_ne_zero.mpr hd₀
   have hd₁' : (d₁ : ℂ) ≠ 0 := Rat.cast_ne_zero.mpr hd₁
   rw [gspSmul_val, gspDenom_of_eq_borelNF Z h, inv_eq_left_inv]
@@ -73,12 +73,13 @@ lemma gspSmul_val_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x₀₀
   fin_cases i <;> fin_cases j <;> simp <;> field_simp
   ring1
 
+variable (r d₀ d₁ c) in
 /-- The exponential `e^{2πi tr(N Z)}` of the rational matrix `N = r D⁻¹ T D⁻ᵀ`, for
 `D = (d₀, 0; c, d₁)` and `T = (n, r'/2; r'/2, m)`: its entries are `N = (rn/d₀², R/2; R/2, M)` with
 `R = r(r'd₀ - 2nc)/(d₀²d₁)` and `M = r(nc² - r'cd₀ + md₀²)/(d₀²d₁²)`. It is the exponential that
 replaces `e^{2πi tr(TZ)}` under `Z ↦ r D⁻ᵀ Z D⁻¹ + X`, up to the phase `e^{2πi tr(TX)}`
 (`SiegelUpperHalfSpace.liftExp_gspSmul_of_eq_borelNF`). -/
-noncomputable def borelExp (r d₀ d₁ c : ℚ) (T : ℤ × ℤ × ℤ) (Z : SiegelUpperHalfSpace (Fin 2)) : ℂ :=
+noncomputable def borelExp (T : ℤ × ℤ × ℤ) : ℂ :=
   cexp (2 * π * I * (((r * T.1 / d₀ ^ 2 : ℚ) : ℂ) * Z.val 0 0 +
     ((r * (T.2.1 * d₀ - 2 * T.1 * c) / (d₀ ^ 2 * d₁) : ℚ) : ℂ) * Z.val 0 1 +
       ((r * (T.1 * c ^ 2 - T.2.1 * c * d₀ + T.2.2 * d₀ ^ 2) / (d₀ ^ 2 * d₁ ^ 2) : ℚ) : ℂ) *
@@ -86,10 +87,10 @@ noncomputable def borelExp (r d₀ d₁ c : ℚ) (T : ℤ × ℤ × ℤ) (Z : Si
 
 /-- **The exponentials at a Borel normal form**: under `Z ↦ r D⁻ᵀ Z D⁻¹ + X`, the exponential
 `e^{2πi tr(TZ)}` becomes `e^{2πi tr(TX)} e^{2πi tr(r D⁻¹ T D⁻ᵀ Z)}`. -/
-lemma liftExp_gspSmul_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁)
-    (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) (T : ℤ × ℤ × ℤ) : liftExp 1 T.1 T.2.1 T.2.2 (gspSmul β Z) =
+lemma liftExp_gspSmul_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁) (hd₀ : d₀ ≠ 0)
+    (hd₁ : d₁ ≠ 0) (T : ℤ × ℤ × ℤ) : liftExp 1 T.1 T.2.1 T.2.2 (gspSmul β Z) =
       cexp (2 * π * I * ((T.1 * x₀₀ + T.2.1 * x₀₁ + T.2.2 * x₁₁ : ℚ) : ℂ)) *
-        borelExp r d₀ d₁ c T Z := by
+        borelExp r d₀ d₁ c Z T := by
   have hd₀' : (d₀ : ℂ) ≠ 0 := Rat.cast_ne_zero.mpr hd₀
   have hd₁' : (d₁ : ℂ) ≠ 0 := Rat.cast_ne_zero.mpr hd₁
   have h10 : Z.val 1 0 = Z.val 0 1 := Z.val_one_zero
@@ -102,7 +103,7 @@ lemma liftExp_gspSmul_of_eq_borelNF (h : (β : M₄) = borelNF r d₀ d₁ c x�
 lemma borelExp_eq_liftExp {T : ℤ × ℤ × ℤ} {N R M : ℤ} (h₁ : r * T.1 / d₀ ^ 2 = N)
     (h₂ : r * (T.2.1 * d₀ - 2 * T.1 * c) / (d₀ ^ 2 * d₁) = R)
     (h₃ : r * (T.1 * c ^ 2 - T.2.1 * c * d₀ + T.2.2 * d₀ ^ 2) / (d₀ ^ 2 * d₁ ^ 2) = M) :
-    borelExp r d₀ d₁ c T Z = liftExp 1 N R M Z := by
+    borelExp r d₀ d₁ c Z T = liftExp 1 N R M Z := by
   rw [borelExp, liftExp, h₁, h₂, h₃]
   simp
 
@@ -128,12 +129,11 @@ variable {a : ℤ × ℤ × ℤ → ℂ} {G : SiegelUpperHalfSpace (Fin 2) → �
 `M_s = (r D⁻ᵀ, X_s D; 0, D)` is the sum over `T` of
 `r^{2κ - 3} det(D)^{-κ} a(T) e^{2πi tr(r D⁻¹ T D⁻ᵀ Z)} ∑_s e^{2πi tr(T X_s)}`. -/
 lemma hasSum_sum_heckeMonoidSlash {S : Type*} [Fintype S] {x : S → Δ} {y : S → ℚ × ℚ × ℚ}
-    (hx : ∀ s, ((x s : GL₄) : M₄) = borelNF r d₀ d₁ c (y s).1 (y s).2.1 (y s).2.2)
-    (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0)
-    (hG : ∀ W, HasSum (fun T : ℤ × ℤ × ℤ ↦ a T * liftExp 1 T.1 T.2.1 T.2.2 W) (G W)) :
-    HasSum (fun T ↦ (r : ℂ) ^ (2 * κ - 3) * ((d₀ * d₁ : ℚ) : ℂ) ^ (-κ) * a T *
-      borelExp r d₀ d₁ c T Z * ∑ s, cexp (2 * π * I *
-        ((T.1 * (y s).1 + T.2.1 * (y s).2.1 + T.2.2 * (y s).2.2 : ℚ) : ℂ)))
+    (hx : ∀ s, ((x s : GL₄) : M₄) = borelNF r d₀ d₁ c (y s).1 (y s).2.1 (y s).2.2) (hd₀ : d₀ ≠ 0)
+    (hd₁ : d₁ ≠ 0)
+    (hG : ∀ W, HasSum (fun T : ℤ × ℤ × ℤ ↦ a T * liftExp 1 T.1 T.2.1 T.2.2 W) (G W)) : HasSum
+      (fun T ↦ (r : ℂ) ^ (2 * κ - 3) * ((d₀ * d₁ : ℚ) : ℂ) ^ (-κ) * a T * borelExp r d₀ d₁ c Z T *
+        ∑ s, cexp (2 * π * I * ((T.1 * (y s).1 + T.2.1 * (y s).2.1 + T.2.2 * (y s).2.2 : ℚ) : ℂ)))
       (∑ s, heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ) (x s) G Z) := by
   have hβ (s : S) : ((submonoidToGSpPlus (x s) : gspPlus (Fin 2)) : M₄) =
       borelNF r d₀ d₁ c (y s).1 (y s).2.1 (y s).2.2 :=

@@ -44,15 +44,13 @@ open scoped LinearAlgebra.Projectivization
 attribute [local instance] gradedAlgebra
 
 variable {σ K L : Type*} [Field K] [Field L] [Algebra K L] {S : Set (MvPolynomial σ L)}
-  {I : Ideal (MvPolynomial σ L)} (hI : I.IsHomogeneous (homogeneousSubmodule σ L))
-  {V : Set (ℙ L (σ → L))} {v : σ → L} (hv : v ≠ 0)
+  {I : Ideal (MvPolynomial σ L)} {V : Set (ℙ L (σ → L))} {v : σ → L} (hv : v ≠ 0)
 
 lemma eval_eq_zero_of_mem_span (h : ∀ g ∈ S, eval v g = 0) {f : MvPolynomial σ L}
     (hf : f ∈ Ideal.span S) : eval v f = 0 :=
   (Ideal.span_le.mpr h : Ideal.span S ≤ RingHom.ker (eval v)) hf
 
-include hI in
-lemma span_setOf_isHomogeneous_of_isHomogeneous :
+lemma span_setOf_isHomogeneous_of_isHomogeneous (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     Ideal.span {f | f ∈ I ∧ ∃ n, f.IsHomogeneous n} = I := by
   refine le_antisymm (Ideal.span_le.mpr fun f hf ↦ hf.1)
     (hI.toIdeal_homogeneousCore_eq_self.ge.trans (Ideal.span_mono ?_))
@@ -89,10 +87,9 @@ lemma mk_mem_projectiveZeroLocus_iff_of_forall_isHomogeneous
   rw [← ha, Units.smul_def, hn.eval_smul, mul_eq_zero, or_iff_right]
   exact pow_ne_zero n a.ne_zero
 
-include hI in
 /-- A point of `ℙ(L^σ)` lies on the zero locus of a homogeneous ideal `I` if and only if every
 element of `I` vanishes at a given nonzero vector representing it. -/
-lemma mk_mem_projectiveZeroLocus_iff :
+lemma mk_mem_projectiveZeroLocus_iff (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     Projectivization.mk L v hv ∈ projectiveZeroLocus I ↔ ∀ f ∈ I, eval v f = 0 := by
   rw [← span_setOf_isHomogeneous_of_isHomogeneous hI, projectiveZeroLocus_span]
   refine (mk_mem_projectiveZeroLocus_iff_of_forall_isHomogeneous hv fun _ hf ↦ ?_).trans
@@ -113,8 +110,8 @@ lemma subset_projectiveZeroLocus_projectiveVanishingIdeal :
     V ⊆ projectiveZeroLocus (projectiveVanishingIdeal V) :=
   fun p hp ↦ projectiveZeroLocus_span.ge fun _ hf ↦ hf.2 p hp
 
-include hI in
-lemma le_projectiveVanishingIdeal_projectiveZeroLocus :
+lemma le_projectiveVanishingIdeal_projectiveZeroLocus
+    (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     I ≤ projectiveVanishingIdeal (projectiveZeroLocus I) :=
   (span_setOf_isHomogeneous_of_isHomogeneous hI).ge.trans <| Ideal.span_mono fun g hg ↦
     ⟨hg.2, fun _ hp ↦ hp g hg.1⟩

@@ -40,6 +40,7 @@ the kissing number of `ℝⁿ`; the inequality can be strict.
 -/
 
 open Module
+
 open scoped InnerProductSpace
 
 /-- The **kissing number** of `ℝⁿ` (LMFDB `lattice.kissing`, the general kissing number problem):

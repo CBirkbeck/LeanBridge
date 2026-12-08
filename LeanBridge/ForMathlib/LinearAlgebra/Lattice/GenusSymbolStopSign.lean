@@ -482,9 +482,7 @@ lemma IsJordanSplitting.prod_dyadicSign_le_eq (hB : B.IsSymm) (hB' : B'.IsSymm)
 
 end LinearMap.BilinForm
 
-namespace TauCeti.IntegralLattice
-
-namespace DyadicBlock
+namespace TauCeti.IntegralLattice.DyadicBlock
 
 variable (a b : DyadicBlock) (l l' : List DyadicBlock) (X : List ℤ)
 
@@ -679,8 +677,7 @@ lemma SameGenus.prod_dyadicJordanSign_le_eq (h : L.SameGenus M) (hk : L.dyadicJo
     (h.localIntegralForm_equivalent 2) (forall_mem_pow_dvd_of_dyadicJordanType_eq hk1)
     (forall_mem_pow_dvd_of_dyadicJordanType_eq ((h.dyadicJordanType_eq k).symm.trans hk))
 
-lemma pairwise_dyadicConstituents :
-    L.dyadicConstituents.Pairwise fun b c ↦ b.scale < c.scale := by
+lemma pairwise_dyadicConstituents : L.dyadicConstituents.Pairwise fun b c ↦ b.scale < c.scale := by
   rw [dyadicConstituents, List.pairwise_map]
   exact List.pairwise_lt_range.filter _
 

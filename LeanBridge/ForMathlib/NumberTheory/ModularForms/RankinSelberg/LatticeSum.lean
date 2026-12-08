@@ -273,10 +273,10 @@ lemma exists_bound_latticeTerm_sub (hL : L ≠ 0) : ∃ g : (Fin 2 → ℤ) → 
       let A : ℝ := ‖((a + (L : ℤ) • m) 0 : ℂ) * z + (a + (L : ℤ) • m) 1‖
       let B : ℝ := ‖(((L : ℤ) • m) 0 : ℂ) * z + ((L : ℤ) • m) 1‖
       have hAν : r z / 2 * ‖m‖ ≤ A := by
-        refine le_trans ?_ (r_mul_max_le z hA0)
+        refine (r_mul_max_le z hA0).trans' ?_
         nlinarith
       have hBν : r z / 2 * ‖m‖ ≤ B := by
-        refine le_trans ?_ (r_mul_max_le z hB0)
+        refine (r_mul_max_le z hB0).trans' ?_
         nlinarith
       have hAB : |A - B| ≤ δ := by
         have heq : ((a + (L : ℤ) • m) 0 : ℂ) * z + (a + (L : ℤ) • m) 1 = ((a 0 : ℂ) * z + a 1) +
@@ -538,7 +538,7 @@ lemma le_tsum_latticeTerm_add_smul (ha : 0 ≤ a 0) {ρ : ℝ} (hσ : 1 < σ) (h
       have hLn : (0 : ℤ) < L * n := by positivity
       linarith
     have hpos : 0 < ‖((a + (L : ℤ) • e ⟨n, j⟩) 0 : ℂ) * z + (a + (L : ℤ) • e ⟨n, j⟩) 1‖ :=
-      lt_of_lt_of_le (mul_pos (r_pos z) (norm_pos_iff.mpr hx0)) (r_mul_max_le z hx0)
+      (mul_pos (r_pos z) (norm_pos_iff.mpr hx0)).trans_le (r_mul_max_le z hx0)
     exact Real.rpow_le_rpow_of_nonpos hpos hup (by linarith)
   -- sum over the family
   have hfib : ∀ n : ℕ, HasSum (fun j : Fin n ↦ (C * ((⟨n, j⟩ : Σ n : ℕ, Fin n).1 : ℝ)) ^ (-(2 * σ)))

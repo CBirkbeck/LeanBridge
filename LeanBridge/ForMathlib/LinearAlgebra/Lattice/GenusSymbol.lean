@@ -45,6 +45,7 @@ signature determine the genus is proved at the odd primes
 -/
 
 open Module
+
 open LinearMap (BilinForm)
 
 namespace LinearMap.BilinForm

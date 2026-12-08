@@ -19,6 +19,7 @@ expressed as polynomials in `E₄, E₆`.
 namespace LeanBridge.QExpansion
 
 open Lean Elab Command Meta ModularForm EisensteinSeries PowerSeries UpperHalfPlane
+
 open scoped MatrixGroups
 
 /-! ## `#qexp` query command -/
@@ -26,6 +27,7 @@ open scoped MatrixGroups
 /-- `#qexp P precision N` prints the first `N` rational q-coefficients of the `E₄/E₆` polynomial
 `P : List (ℕ × ℕ × ℚ)`. `#qexp P coeff n` prints just the `n`-th coefficient. -/
 syntax (name := qexpListCmd) "#qexp " term:max " precision " num : command
+
 syntax (name := qexpCoeffCmd) "#qexp " term:max " coeff " num : command
 
 macro_rules
@@ -69,6 +71,6 @@ macro_rules
       rw [qexp_coeff_via_E4E6 $P ($f : ℍ → ℂ) hb $N $n (by decide),
         show (evalEisList $P $N).getD $n 0 = ($v : ℚ) from by decide +kernel]
       push_cast
-      ring))
+      ring1))
 
 end LeanBridge.QExpansion

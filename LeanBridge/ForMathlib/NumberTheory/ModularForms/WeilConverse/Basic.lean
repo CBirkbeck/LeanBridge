@@ -93,7 +93,7 @@ lemma IsEntireCompletion.hasFunctionalEquation {Λ Λ' : ℂ → ℂ} (h₁ : Is
   have hadd : ∀ s : ℂ, addPoles Λ (a 0) (ε * (A : ℂ) ^ (-(k : ℂ) / 2) * b 0) k s = Λ s := fun s ↦ by
     simp [addPoles, ha, hb]
   refine ⟨Λ, max σ₁ σ₂, h₁.differentiable, h₁.exists_bound, fun s hs ↦ ?_, fun s hs ↦ ?_⟩
-  · rw [hadd, hσ₁ s (lt_of_le_of_lt (le_max_left _ _) hs)]
+  · rw [hadd, hσ₁ s ((le_max_left _ _).trans_lt hs)]
   · rw [hadd, hfe, hσ₂]
     have h1 : σ₂ ≤ max σ₁ σ₂ := le_max_right _ _
     simp only [sub_re, intCast_re]

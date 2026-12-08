@@ -56,7 +56,7 @@ supersingular reduction.
 * [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5 and Appendix C.16.
 -/
 
-open ArithmeticFunction IsDedekindDomain NumberField Rat HeightOneSpectrum
+open ArithmeticFunction IsDedekindDomain NumberField Rat HeightOneSpectrum IsLocalization
 
 namespace ArithmeticFunction
 
@@ -141,7 +141,7 @@ lemma pow_dvd_localizationToCompletionIntegers_iff {ϖ : Localization.AtPrime v.
 lemma card_residueField_localizationAtPrime :
     Nat.card (IsLocalRing.ResidueField (Localization.AtPrime v.asIdeal)) =
       Nat.card (R ⧸ v.asIdeal) :=
-  (Nat.card_congr (IsLocalization.AtPrime.equivQuotMaximalIdeal v.asIdeal
+  (Nat.card_congr (AtPrime.equivQuotMaximalIdeal v.asIdeal
     (Localization.AtPrime v.asIdeal)).toEquiv).symm
 
 lemma card_residueField_adicCompletionIntegers :

@@ -61,7 +61,7 @@ lemma isCongruenceOfLevel_Gamma0 :
 variable {l N Γ} in
 lemma IsCongruenceOfLevel.mul {M : ℕ} (h : IsCongruenceOfLevel N Γ) :
     IsCongruenceOfLevel (N * M) Γ := by
-  refine le_trans (Subgroup.map_mono fun A hA ↦ ?_) h
+  refine h.trans' (Subgroup.map_mono fun A hA ↦ ?_)
   rw [mem_Gamma_iff] at hA ⊢
   simpa [Function.comp_def] using
     congrArg (Matrix.map · (ZMod.castHom (dvd_mul_right N M) (ZMod N))) hA

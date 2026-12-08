@@ -206,9 +206,8 @@ lemma rationalCharacter_eq_sum_filter (i : Fin (Nat.card (ConjClasses G)))
 variable {f : G → ℂ} (ψ : irreducibleRationalCharacters G)
 
 variable [Fintype G] in
-lemma sum_algEquiv_character_mul_eq {V : Type} [AddCommGroup V] [Module ℂ V]
-    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V)
-    (hfc : ∀ x y, IsRationallyConj x y → f x = f y) (σ : ℂ ≃ₐ[ℚ] ℂ) :
+lemma sum_algEquiv_character_mul_eq {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ G V) (hfc : ∀ x y, IsRationallyConj x y → f x = f y) (σ : ℂ ≃ₐ[ℚ] ℂ) :
     ∑ g, σ (ρ.character g) * f g⁻¹ = ∑ g, ρ.character g * f g⁻¹ := by
   have hN : Nat.card G ≠ 0 := Nat.card_pos.ne'
   have : NeZero (Nat.card G) := ⟨hN⟩

@@ -52,8 +52,7 @@ variable {p f}
 lemma discrim_lineForm (ℓ : Option (Fin p)) : (f.lineForm p ℓ).discrim = p ^ 2 * f.discrim := by
   rcases ℓ with - | c <;> simp only [lineForm, discrim_def, discrim] <;> ring1
 
-lemma content_dvd_content_lineForm (ℓ : Option (Fin p)) :
-    f.content ∣ (f.lineForm p ℓ).content := by
+lemma content_dvd_content_lineForm (ℓ : Option (Fin p)) : f.content ∣ (f.lineForm p ℓ).content := by
   rw [dvd_content_iff]
   rcases ℓ with - | c
   · exact ⟨f.content_dvd_a, f.content_dvd_b.mul_left _, f.content_dvd_c.mul_left _⟩
@@ -61,8 +60,7 @@ lemma content_dvd_content_lineForm (ℓ : Option (Fin p)) :
       (f.content_dvd_b.add (f.content_dvd_a.mul_left _)).mul_left _,
         (f.content_dvd_c.add (f.content_dvd_b.mul_right _)).add (f.content_dvd_a.mul_right _)⟩
 
-lemma content_lineForm_dvd (ℓ : Option (Fin p)) :
-    (f.lineForm p ℓ).content ∣ p ^ 2 * f.content := by
+lemma content_lineForm_dvd (ℓ : Option (Fin p)) : (f.lineForm p ℓ).content ∣ p ^ 2 * f.content := by
   have h : p ^ 2 * f.content = (((p : ℤ) ^ 2) • f).content := by
     rw [content_smul', Int.natAbs_pow, Int.natAbs_natCast]
   rw [h, dvd_content_iff]
@@ -90,8 +88,7 @@ lemma content_lineForm_dvd (ℓ : Option (Fin p)) :
       rw [e]
       exact (dvd_sub (hc.mul_left _) (hb.mul_left _)).add (ha.mul_left _)
 
-lemma lineForm_smul (r : ℤ) (ℓ : Option (Fin p)) :
-    (r • f).lineForm p ℓ = r • f.lineForm p ℓ := by
+lemma lineForm_smul (r : ℤ) (ℓ : Option (Fin p)) : (r • f).lineForm p ℓ = r • f.lineForm p ℓ := by
   rcases ℓ with - | c <;> ext <;> simp only [lineForm, smul_a', smul_b', smul_c'] <;> ring1
 
 lemma lineCount_zero : f.lineCount p 0 = p + 1 := by

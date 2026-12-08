@@ -24,6 +24,7 @@ reduction of `H` to `GL₂(ℤ/Nℤ)` together with the coset counts of the LMFD
 -/
 
 open Matrix TauCeti
+
 open scoped WeierstrassCurve
 
 namespace WeierstrassCurve

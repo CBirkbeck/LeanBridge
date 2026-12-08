@@ -54,7 +54,7 @@ by that rescaling and eigenvalues by that power. For a prime `𝔭 ⊇ 𝔑`, Sh
 
 open Matrix hiding mul_inv_rev
 
-open NumberField InfinitePlace UpperHalfPlane HilbertModularGroup DoubleCoset
+open NumberField InfinitePlace UpperHalfPlane HilbertModularGroup DoubleCoset Set
 
 open scoped nonZeroDivisors Pointwise
 
@@ -284,8 +284,8 @@ lemma doubleCoset_subset_heckeSet (h𝔟 : 𝔟 ≠ 0) (h𝔠 : 𝔠 ≠ 0) {α 
   rw [Set.mem_singleton_iff.mp hy]
   exact mul_mem_heckeSet h𝔟 (mul_mem_heckeSet_left h𝔠 hα hγ) hγ'
 
-lemma smul_inv_smul_lattice_le (h𝔟 : 𝔟 ≠ 0) {α : GL (Fin 2) F} (hα : α ∈ heckeSet 𝔑 𝔫 𝔟 𝔠)
-    {e : 𝓞 F} (he : e ∈ 𝔫) : e • α⁻¹ • lattice 𝔠 ≤ lattice 𝔟 := by
+lemma smul_inv_smul_lattice_le (h𝔟 : 𝔟 ≠ 0) {α : GL (Fin 2) F} (hα : α ∈ heckeSet 𝔑 𝔫 𝔟 𝔠) {e : 𝓞 F}
+    (he : e ∈ 𝔫) : e • α⁻¹ • lattice 𝔠 ≤ lattice 𝔟 := by
   intro x hx
   rcases (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hx with ⟨u, hu, rfl⟩
   rcases (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hu with ⟨w, hw, rfl⟩
@@ -299,8 +299,7 @@ noncomputable def heckeCosets : Set (gammaZeroRightCosets 𝔑 𝔠) :=
 /-- **The coset space `Γ₀(𝔑)_𝔠 \ heckeSet 𝔑 𝔫 𝔟 𝔠` is finite**: `Γ₀(𝔑)_𝔠 α` is determined by the
 lattices `α⁻¹(𝒪_F ⊕ 𝔠)` and `α⁻¹(𝒪_F ⊕ 𝔑𝔠)`, which lie between `e n (𝒪_F ⊕ 𝔟)` and
 `(e n)⁻¹ (𝒪_F ⊕ 𝔟)` for fixed nonzero `e ∈ 𝔫` and `n ∈ 𝔑`. -/
-lemma finite_heckeCosets (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) (h𝔫 : 𝔫 ≠ ⊥) :
-    (heckeCosets 𝔑 𝔫 𝔟 𝔠).Finite := by
+lemma finite_heckeCosets (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) (h𝔫 : 𝔫 ≠ ⊥) : (heckeCosets 𝔑 𝔫 𝔟 𝔠).Finite := by
   rcases Submodule.exists_mem_ne_zero_of_ne_bot h𝔑 with ⟨n, hn, hn0⟩
   rcases Submodule.exists_mem_ne_zero_of_ne_bot h𝔫 with ⟨e, he, he0⟩
   have hB : {N | (n * e) • lattice 𝔟 ≤ N ∧ (n * e) • N ≤ lattice 𝔟}.Finite :=
@@ -308,7 +307,7 @@ lemma finite_heckeCosets (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) (h𝔫 : �
   have hout (α : GL (Fin 2) F) : (⟦α⟧ : gammaZeroRightCosets 𝔑 𝔠).out =
       (⟦α⟧ : gammaZeroRightCosets 𝔑 𝔠).out * α⁻¹ * α :=
     (inv_mul_cancel_right _ _).symm
-  refine Set.Finite.of_finite_image (f := fun q : gammaZeroRightCosets 𝔑 𝔠 ↦
+  refine .of_finite_image (f := fun q : gammaZeroRightCosets 𝔑 𝔠 ↦
     (q.out⁻¹ • lattice 𝔠, q.out⁻¹ • gammaZeroLattice 𝔠 𝔑)) ((hB.prod hB).subset ?_) ?_
   · rintro - ⟨-, ⟨α, hα, rfl⟩, rfl⟩
     beta_reduce
@@ -411,22 +410,22 @@ noncomputable def heckeIdealOperator : slashInvariants k (gammaZero 𝔠 (glPlus
       (f := fun q : gammaZeroRightCosets 𝔑 𝔠 ↦ slash k (q.out * γ) φ)
       (fun q ↦ ⟦q.out * γ⟧) (fun q ↦ ⟦q.out * γ⁻¹⟧) ?_ ?_ (fun q _ ↦ mk_out_mul_mul_inv q γ)
       (fun q _ ↦ by simpa using mk_out_mul_mul_inv q γ⁻¹) fun q hq ↦ ?_
-    · exact (slash_mul k _ _ φ (isTotallyPositive_det_out (Set.Finite.mem_toFinset _ |>.mp hq))
+    · exact (slash_mul k _ _ φ (isTotallyPositive_det_out (Finite.mem_toFinset _ |>.mp hq))
         hγ').symm
     · rintro q hq
-      rw [Set.Finite.mem_toFinset] at hq ⊢
+      rw [Finite.mem_toFinset] at hq ⊢
       rcases hq with ⟨α, hα, rfl⟩
       rw [mk_out_mul]
       exact ⟨_, mul_mem_heckeSet (NeZero.ne 𝔟) hα hγ, rfl⟩
     · rintro q hq
-      rw [Set.Finite.mem_toFinset] at hq ⊢
+      rw [Finite.mem_toFinset] at hq ⊢
       rcases hq with ⟨α, hα, rfl⟩
       rw [mk_out_mul]
       exact ⟨_, mul_mem_heckeSet (NeZero.ne 𝔟) hα (inv_mem hγ), rfl⟩
     · rw [slashLinearMap_apply, slash_out_mk φ.2]
       rw [map_mul]
       exact mem_totallyPositiveUnits.mp (mul_mem (mem_totallyPositiveUnits.mpr
-        (isTotallyPositive_det_out (Set.Finite.mem_toFinset _ |>.mp hq))) hγ.1.2)⟩
+        (isTotallyPositive_det_out (Finite.mem_toFinset _ |>.mp hq))) hγ.1.2)⟩
   map_add' φ₁ φ₂ := Subtype.ext <| by
     simp [Finset.sum_add_distrib]
   map_smul' c φ := Subtype.ext <| by
@@ -446,7 +445,7 @@ lemma IsHolomorphic.heckeIdeal
   rw [coe_heckeIdealOperator]
   exact Finset.sum_induction _ IsHolomorphic (fun _ _ ↦ IsHolomorphic.add)
     (differentiableOn_const 0) fun _ hq ↦
-      h.slash (isTotallyPositive_det_out ((Set.Finite.mem_toFinset _).mp hq))
+      h.slash (isTotallyPositive_det_out ((Finite.mem_toFinset _).mp hq))
 
 lemma IsBoundedAtCusps.heckeIdeal
     (h : IsBoundedAtCusps k (φ : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ)) :
@@ -455,7 +454,7 @@ lemma IsBoundedAtCusps.heckeIdeal
   rw [coe_heckeIdealOperator]
   exact Finset.sum_induction _ (fun f ↦ IsBoundedAtCusps k f) (fun _ _ ↦ IsBoundedAtCusps.add)
     isBoundedAtCusps_zero fun _ hq ↦
-      h.slash (isTotallyPositive_det_out ((Set.Finite.mem_toFinset _).mp hq))
+      h.slash (isTotallyPositive_det_out ((Finite.mem_toFinset _).mp hq))
 
 lemma VanishesAtCusps.heckeIdeal
     (h : VanishesAtCusps k (φ : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ)) :
@@ -464,7 +463,7 @@ lemma VanishesAtCusps.heckeIdeal
   rw [coe_heckeIdealOperator]
   exact Finset.sum_induction _ (fun f ↦ VanishesAtCusps k f) (fun _ _ ↦ VanishesAtCusps.add)
     vanishesAtCusps_zero fun _ hq ↦
-      h.slash (isTotallyPositive_det_out ((Set.Finite.mem_toFinset _).mp hq))
+      h.slash (isTotallyPositive_det_out ((Finite.mem_toFinset _).mp hq))
 
 end HilbertModularForm
 

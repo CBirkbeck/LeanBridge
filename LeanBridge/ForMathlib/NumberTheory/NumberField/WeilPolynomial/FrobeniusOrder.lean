@@ -165,7 +165,6 @@ lemma aeval_frobenius_frobeniusMinpoly : aeval (frobenius h) h.frobeniusMinpoly 
   (aeval_frobenius h _).trans AdjoinRoot.mk_self
 
 variable {q h P} {A : Type*} [CommRing A] [Algebra ℚ A] {z : ℂ}
-  (hz : aeval z h.frobeniusMinpoly = 0)
 
 lemma EtaleAlgebra.algHom_ext {φ ψ : h.EtaleAlgebra →ₐ[ℚ] A}
     (hφψ : φ (frobenius h) = ψ (frobenius h)) : φ = ψ :=
@@ -188,34 +187,29 @@ lemma aeval_eq_zero_of_aeval_frobeniusMinpoly {x : A} (hx : aeval x h.frobeniusM
   rcases h.frobeniusMinpoly_dvd with ⟨s, hs⟩
   rw [← aeval_map_algebraMap ℚ, algebraMap_int_eq, hs, map_mul, hx, zero_mul]
 
-include hz in
-lemma aeval_conj_frobeniusMinpoly : aeval (conj z) h.frobeniusMinpoly = 0 :=
+lemma aeval_conj_frobeniusMinpoly (hz : aeval z h.frobeniusMinpoly = 0) :
+    aeval (conj z) h.frobeniusMinpoly = 0 :=
   (aeval_algHom_apply (Complex.conjAe.restrictScalars ℚ).toAlgHom z h.frobeniusMinpoly).trans <| by
     rw [hz, map_zero]
 
 namespace IsWeilPolynomial
 
-variable (hh : h.IsWeilPolynomial q) (hq : q ≠ 0)
-
-include hh
-
-include hz in
-lemma norm_eq_sqrt : ‖z‖ = √q :=
+lemma norm_eq_sqrt (hz : aeval z h.frobeniusMinpoly = 0) (hh : h.IsWeilPolynomial q) : ‖z‖ = √q :=
   hh.2 z <| (mem_roots (hh.1.map _).ne_zero).mpr <| (eval_map _ z).trans <|
     aeval_eq_zero_of_aeval_frobeniusMinpoly hz
 
-include hz hq in
-lemma ne_zero_of_aeval_frobeniusMinpoly : z ≠ 0 :=
+lemma ne_zero_of_aeval_frobeniusMinpoly (hz : aeval z h.frobeniusMinpoly = 0)
+    (hh : h.IsWeilPolynomial q) (hq : q ≠ 0) : z ≠ 0 :=
   norm_ne_zero_iff.mp <| (hh.norm_eq_sqrt hz).trans_ne <| Real.sqrt_ne_zero'.mpr <|
     Nat.cast_pos.mpr <| Nat.pos_of_ne_zero hq
 
-include hq in
-lemma coeff_zero_frobeniusMinpoly_ne_zero : h.frobeniusMinpoly.coeff 0 ≠ 0 :=
+lemma coeff_zero_frobeniusMinpoly_ne_zero (hh : h.IsWeilPolynomial q) (hq : q ≠ 0) :
+    h.frobeniusMinpoly.coeff 0 ≠ 0 :=
   fun h0 ↦ hh.ne_zero_of_aeval_frobeniusMinpoly
     (by rw [← coeff_zero_eq_aeval_zero', h0, map_zero]) hq rfl
 
-include hz in
-lemma aeval_verschiebungPoly : aeval z (h.verschiebungPoly q) = conj z := by
+lemma aeval_verschiebungPoly (hz : aeval z h.frobeniusMinpoly = 0) (hh : h.IsWeilPolynomial q) :
+    aeval z (h.verschiebungPoly q) = conj z := by
   rcases eq_or_ne q 0 with rfl | hq
   · have hz0 : z = 0 := norm_eq_zero.mp <| (hh.norm_eq_sqrt hz).trans <| by simp
     simp [verschiebungPoly, hz0]
@@ -231,7 +225,7 @@ lemma aeval_verschiebungPoly : aeval z (h.verschiebungPoly q) = conj z := by
   rw [hconj, mul_left_comm, eq_neg_of_add_eq_zero_left hX, ← map_neg, ← map_mul, neg_div,
     neg_mul_neg, div_mul_cancel₀ _ (hh.coeff_zero_frobeniusMinpoly_ne_zero hq), map_natCast]
 
-lemma frobenius_mul_mk_verschiebungPoly :
+lemma frobenius_mul_mk_verschiebungPoly (hh : h.IsWeilPolynomial q) :
     frobenius h * AdjoinRoot.mk h.frobeniusMinpoly (h.verschiebungPoly q) = q := by
   rcases eq_or_ne q 0 with rfl | hq
   · simp [verschiebungPoly]
@@ -243,13 +237,12 @@ lemma frobenius_mul_mk_verschiebungPoly :
     map_neg, map_natCast]
   ring1
 
-include hq in
-lemma isUnit_frobenius : IsUnit (frobenius h) :=
+lemma isUnit_frobenius (hh : h.IsWeilPolynomial q) (hq : q ≠ 0) : IsUnit (frobenius h) :=
   isUnit_of_mul_isUnit_left <| by
     rw [hh.frobenius_mul_mk_verschiebungPoly, ← map_natCast (algebraMap ℚ h.EtaleAlgebra)]
     exact (IsUnit.mk0 (q : ℚ) (Nat.cast_ne_zero.mpr hq)).map _
 
-lemma verschiebung_eq_mk :
+lemma verschiebung_eq_mk (hh : h.IsWeilPolynomial q) :
     verschiebung q h = AdjoinRoot.mk h.frobeniusMinpoly (h.verschiebungPoly q) := by
   rcases eq_or_ne q 0 with rfl | hq
   · simp [verschiebung, verschiebungPoly]
@@ -257,18 +250,20 @@ lemma verschiebung_eq_mk :
     Ring.inverse_mul_cancel _ (hh.isUnit_frobenius hq), one_mul]
 
 /-- The Frobenius and the Verschiebung of a Weil `q`-polynomial `h` satisfy `F V = q`. -/
-lemma frobenius_mul_verschiebung : frobenius h * verschiebung q h = q := by
+lemma frobenius_mul_verschiebung (hh : h.IsWeilPolynomial q) :
+    frobenius h * verschiebung q h = q := by
   rw [hh.verschiebung_eq_mk, hh.frobenius_mul_mk_verschiebungPoly]
 
 /-- The Verschiebung `V = q / F` of a Weil `q`-polynomial `h` is a root of the radical of `h`, the
 minimal polynomial of the Frobenius: `z ↦ q / z` is complex conjugation on the roots of `h`. -/
-lemma aeval_verschiebung : aeval (verschiebung q h) h.frobeniusMinpoly = 0 := by
+lemma aeval_verschiebung (hh : h.IsWeilPolynomial q) :
+    aeval (verschiebung q h) h.frobeniusMinpoly = 0 := by
   rw [hh.verschiebung_eq_mk, ← aeval_frobenius, ← aeval_comp, aeval_frobenius,
     AdjoinRoot.mk_eq_zero]
   refine h.separable_frobeniusMinpoly.dvd_of_forall_aeval_complex_eq_zero fun z hz ↦ ?_
   rw [aeval_comp, hh.aeval_verschiebungPoly hz, aeval_conj_frobeniusMinpoly hz]
 
-lemma aeval_verschiebung_verschiebungPoly :
+lemma aeval_verschiebung_verschiebungPoly (hh : h.IsWeilPolynomial q) :
     aeval (verschiebung q h) (h.verschiebungPoly q) = frobenius h := by
   rw [hh.verschiebung_eq_mk, ← aeval_frobenius, ← aeval_comp, aeval_frobenius, ← mk_X_eq_frobenius,
     AdjoinRoot.mk_eq_mk]
@@ -277,19 +272,20 @@ lemma aeval_verschiebung_verschiebungPoly :
     hh.aeval_verschiebungPoly (aeval_conj_frobeniusMinpoly hz), Complex.conj_conj, aeval_X,
     sub_self]
 
-lemma isIntegral_frobenius : IsIntegral ℤ (frobenius h) :=
+lemma isIntegral_frobenius (hh : h.IsWeilPolynomial q) : IsIntegral ℤ (frobenius h) :=
   ⟨h, hh.1, aeval_eq_zero_of_aeval_frobeniusMinpoly h.aeval_frobenius_frobeniusMinpoly⟩
 
-lemma isIntegral_verschiebung : IsIntegral ℤ (verschiebung q h) :=
+lemma isIntegral_verschiebung (hh : h.IsWeilPolynomial q) : IsIntegral ℤ (verschiebung q h) :=
   ⟨h, hh.1, aeval_eq_zero_of_aeval_frobeniusMinpoly hh.aeval_verschiebung⟩
 
 /-- The Frobenius order `ℤ[F, V]` of a Weil `q`-polynomial `h` lies in the maximal order of its
 étale algebra. -/
-lemma frobeniusOrder_le_integralClosure : h.frobeniusOrder q ≤ integralClosure ℤ h.EtaleAlgebra :=
+lemma frobeniusOrder_le_integralClosure (hh : h.IsWeilPolynomial q) :
+    h.frobeniusOrder q ≤ integralClosure ℤ h.EtaleAlgebra :=
   Algebra.adjoin_le <| Set.pair_subset hh.isIntegral_frobenius hh.isIntegral_verschiebung
 
 /-- The Frobenius order of a Weil `q`-polynomial `h` is maximal if and only if its index is `1`. -/
-lemma hasMaximalFrobeniusOrder_iff :
+lemma hasMaximalFrobeniusOrder_iff (hh : h.IsWeilPolynomial q) :
     h.HasMaximalFrobeniusOrder q ↔ h.frobeniusOrderIndex q = 1 := by
   rw [frobeniusOrderIndex, AddSubgroup.relIndex_eq_one, Submodule.toAddSubgroup_le,
     Subalgebra.toSubmodule.le_iff_le]

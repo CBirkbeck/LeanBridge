@@ -51,7 +51,8 @@ translates by `w / 2`.
   L-function (the nontrivial zeros of the L-function) lie in the closure of the critical strip.
 -/
 
-open Complex LSeries Set TauCeti.LSeries
+open Complex Set TauCeti LSeries
+
 open scoped ComplexConjugate Polynomial
 
 lemma Polynomial.eval_mul_tsum_eq_one {F : ℂ[X]} {a : ℕ → ℂ} {x : ℂ}

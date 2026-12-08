@@ -133,7 +133,7 @@ lemma continuous_prod_toSphere (r : ℝ) (d : ι →₀ ℕ) : Continuous fun x 
 variable [Nonempty ι]
 
 lemma average_toSphere_one :
-    ⨍ _x, (1 : ℝ) ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere = 1 := by
+    ⨍ _, (1 : ℝ) ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere = 1 := by
   have : NeZero (volume : Measure (EuclideanSpace ℝ ι)).toSphere := ⟨Measure.toSphere_ne_zero _⟩
   exact average_const _ 1
 

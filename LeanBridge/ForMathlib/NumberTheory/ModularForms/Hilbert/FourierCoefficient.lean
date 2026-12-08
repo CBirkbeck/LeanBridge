@@ -135,7 +135,7 @@ lemma coe_smul_heckeDiagonal (hu : IsTotallyPositive (unitF u : F))
   simp only [UpperHalfPlane.num, mapGL]
   simp [heckeDiagonal]
 
-variable [NumberField F]
+variable [NumberField F] {𝔟 : NarrowClassGroup F → (FractionalIdeal (𝓞 F)⁰ F)ˣ}
 
 open scoped Classical in
 lemma automorphyFactor_heckeDiagonal [IsTotallyReal F] (hu : IsTotallyPositive (unitF u : F))
@@ -156,8 +156,43 @@ lemma fourierExp_smul_heckeDiagonal (hu : IsTotallyPositive (unitF u : F)) (ν :
     ofReal_inv]
   exact congrArg (fun s ↦ cexp (2 * π * I * s)) (Finset.sum_congr rfl fun _ _ ↦ by ring1)
 
-variable {k : {w : InfinitePlace F // w.IsReal} → ℤ}
-  {𝔟 : NarrowClassGroup F → (FractionalIdeal (𝓞 F)⁰ F)ˣ} {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c}
+variable (F) in
+/-- The different `𝔡` of `𝒪_F`, as a nonzero ideal. -/
+noncomputable def differentNZ : (Ideal (𝓞 F))⁰ :=
+  ⟨differentIdeal ℤ (𝓞 F), mem_nonZeroDivisors_of_ne_zero differentIdeal_ne_bot⟩
+
+/-- The narrow class `[𝔡𝔪⁻¹]` of the component carrying the coefficient `a_𝔪`. -/
+noncomputable def idealComponent (𝔪 : (Ideal (𝓞 F))⁰) : NarrowClassGroup F :=
+  NarrowClassGroup.mk0 (differentNZ F) * (NarrowClassGroup.mk0 𝔪)⁻¹
+
+variable (𝔟) in
+/-- `ν ∈ F` **indexes the ideal** `𝔪` in the component `c = [𝔡𝔪⁻¹]`: `ν` is totally positive and
+`(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`, that is, `(ν) = 𝔪 (𝔟_c⁻¹ 𝔡)⁻¹` as in the knowl (with `𝔞 = 𝔟_c⁻¹`). -/
+def IsIdealIndex (𝔪 : (Ideal (𝓞 F))⁰) (ν : F) : Prop :=
+  IsTotallyPositive ν ∧ FractionalIdeal.spanSingleton (𝓞 F)⁰ ν * ↑(𝔟 (idealComponent 𝔪))⁻¹ *
+    (differentIdeal ℤ (𝓞 F) : FractionalIdeal (𝓞 F)⁰ F) = (𝔪 : Ideal (𝓞 F))
+
+variable (𝔟) in
+/-- **A totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪` exists** in the component `c = [𝔡𝔪⁻¹]`. -/
+lemma exists_isIdealIndex (𝔪 : (Ideal (𝓞 F))⁰) (h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c) :
+    ∃ ν, IsIdealIndex 𝔟 𝔪 ν := by
+  have h : NarrowClassGroup.mk (FractionalIdeal.mk0 F 𝔪 * 𝔟 (idealComponent 𝔪) *
+      (FractionalIdeal.mk0 F (differentNZ F))⁻¹) = 1 := by
+    rw [map_mul, map_mul, map_inv, h𝔟, NarrowClassGroup.mk_mk0, NarrowClassGroup.mk_mk0,
+      idealComponent]
+    simp
+  rcases mem_narrowPrincipalSubgroup.mp (NarrowClassGroup.mk_eq_one_iff.mp h) with ⟨x, hx, hxJ⟩
+  have h' : toPrincipalIdeal (𝓞 F) F x * (𝔟 (idealComponent 𝔪))⁻¹ *
+      FractionalIdeal.mk0 F (differentNZ F) = FractionalIdeal.mk0 F 𝔪 := by
+    rw [hxJ, mul_right_comm _ (𝔟 (idealComponent 𝔪))⁻¹, inv_mul_cancel_right,
+      mul_inv_cancel_right]
+  have h'' : FractionalIdeal.spanSingleton (𝓞 F)⁰ (x : F) * ↑(𝔟 (idealComponent 𝔪))⁻¹ *
+      (differentIdeal ℤ (𝓞 F) : FractionalIdeal (𝓞 F)⁰ F) = (𝔪 : Ideal (𝓞 F)) := by
+    rw [← coe_toPrincipalIdeal, ← Units.val_mul]
+    exact congrArg Units.val h'
+  exact ⟨x, hx, h''⟩
+
+variable {k : {w : InfinitePlace F // w.IsReal} → ℤ} {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c}
   (f : HilbertModularForm 𝔑 k 𝔟 h𝔟)
 
 /-- **The Fourier coefficients of a Hilbert modular form of parallel weight are invariant under the
@@ -182,22 +217,6 @@ lemma fourierCoeff_mulUnit [IsTotallyReal F] (hu : IsTotallyPositive (unitF u : 
     exact congrFun (hb.unique _ ha) ν
   · simp [fourierCoeff, h]
 
-variable (F) in
-/-- The different `𝔡` of `𝒪_F`, as a nonzero ideal. -/
-noncomputable def differentNZ : (Ideal (𝓞 F))⁰ :=
-  ⟨differentIdeal ℤ (𝓞 F), mem_nonZeroDivisors_of_ne_zero differentIdeal_ne_bot⟩
-
-/-- The narrow class `[𝔡𝔪⁻¹]` of the component carrying the coefficient `a_𝔪`. -/
-noncomputable def idealComponent (𝔪 : (Ideal (𝓞 F))⁰) : NarrowClassGroup F :=
-  NarrowClassGroup.mk0 (differentNZ F) * (NarrowClassGroup.mk0 𝔪)⁻¹
-
-variable (𝔟) in
-/-- `ν ∈ F` **indexes the ideal** `𝔪` in the component `c = [𝔡𝔪⁻¹]`: `ν` is totally positive and
-`(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`, that is, `(ν) = 𝔪 (𝔟_c⁻¹ 𝔡)⁻¹` as in the knowl (with `𝔞 = 𝔟_c⁻¹`). -/
-def IsIdealIndex (𝔪 : (Ideal (𝓞 F))⁰) (ν : F) : Prop :=
-  IsTotallyPositive ν ∧ FractionalIdeal.spanSingleton (𝓞 F)⁰ ν * ↑(𝔟 (idealComponent 𝔪))⁻¹ *
-    (differentIdeal ℤ (𝓞 F) : FractionalIdeal (𝓞 F)⁰ F) = (𝔪 : Ideal (𝓞 F))
-
 variable {𝔪 : (Ideal (𝓞 F))⁰} {ν : F}
 
 lemma mem_fourierDual_of_isIdealIndex (hν : IsIdealIndex 𝔟 𝔪 ν) :
@@ -211,25 +230,7 @@ lemma mem_fourierDual_of_isIdealIndex (hν : IsIdealIndex 𝔟 𝔪 ν) :
   rw [fourierDual_eq, ← FractionalIdeal.spanSingleton_le_iff_mem, h]
   exact mul_le_of_le_one_left' FractionalIdeal.coeIdeal_le_one
 
-variable (𝔟 𝔪) in
-/-- **A totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪` exists** in the component `c = [𝔡𝔪⁻¹]`. -/
-lemma exists_isIdealIndex (h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c) : ∃ ν, IsIdealIndex 𝔟 𝔪 ν := by
-  have h : NarrowClassGroup.mk (FractionalIdeal.mk0 F 𝔪 * 𝔟 (idealComponent 𝔪) *
-      (FractionalIdeal.mk0 F (differentNZ F))⁻¹) = 1 := by
-    rw [map_mul, map_mul, map_inv, h𝔟, NarrowClassGroup.mk_mk0, NarrowClassGroup.mk_mk0,
-      idealComponent]
-    simp
-  rcases mem_narrowPrincipalSubgroup.mp (NarrowClassGroup.mk_eq_one_iff.mp h) with ⟨x, hx, hxJ⟩
-  have h' : toPrincipalIdeal (𝓞 F) F x * (𝔟 (idealComponent 𝔪))⁻¹ *
-      FractionalIdeal.mk0 F (differentNZ F) = FractionalIdeal.mk0 F 𝔪 := by
-    rw [hxJ, mul_right_comm _ (𝔟 (idealComponent 𝔪))⁻¹, inv_mul_cancel_right,
-      mul_inv_cancel_right]
-  have h'' : FractionalIdeal.spanSingleton (𝓞 F)⁰ (x : F) * ↑(𝔟 (idealComponent 𝔪))⁻¹ *
-      (differentIdeal ℤ (𝓞 F) : FractionalIdeal (𝓞 F)⁰ F) = (𝔪 : Ideal (𝓞 F)) := by
-    rw [← coe_toPrincipalIdeal, ← Units.val_mul]
-    exact congrArg Units.val h'
-  exact ⟨x, hx, h''⟩
-
+variable (𝔪) in
 /-- The **Fourier coefficient `a_𝔪`** (LMFDB `mf.hilbert.q_expansion`; Shimura's `C(𝔪, f)`) of a
 Hilbert modular form `f` at a nonzero ideal `𝔪` of `𝒪_F`: the coefficient `a_c(ν)` of the
 component `c = [𝔡𝔪⁻¹]` at a totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`. In the knowl's notation,
@@ -238,7 +239,7 @@ choice of `ν` (`HilbertModularForm.idealCoeff_eq`); in non-parallel weight `a_c
 `a_c(ν)` by `∏_w w(ε)^{k_w/2}`, so the LMFDB's `a_𝔪` needs a choice there. It is the junk value `0`
 if `f_c` has no Fourier expansion, which does not happen for `F` totally real
 (`HilbertModularForm.hasHilbertFourierExpansion_toFun`). -/
-noncomputable def idealCoeff (𝔪 : (Ideal (𝓞 F))⁰) : ℂ :=
+noncomputable def idealCoeff : ℂ :=
   fourierCoeff (𝔟 (idealComponent 𝔪)) (f.toFun (idealComponent 𝔪))
     ⟨(exists_isIdealIndex 𝔟 𝔪 h𝔟).choose,
       mem_fourierDual_of_isIdealIndex (exists_isIdealIndex 𝔟 𝔪 h𝔟).choose_spec⟩

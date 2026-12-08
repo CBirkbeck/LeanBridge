@@ -92,7 +92,7 @@ lemma exists_natCast_sum_apply_spDelta {φ : Dual ℂ (spCartan (g := g))}
       · by_cases h₃ : (⟨k + 1, h⟩ : Fin g) ≤ i
         · exact ⟨0, by simp [h₂, h₃]⟩
         · exact ⟨1, by simp [h₂, h₃]⟩
-      · have h₃ : ¬(⟨k + 1, h⟩ : Fin g) ≤ i := fun h₄ ↦ h₂ (le_trans (Fin.le_def.mpr (by simp)) h₄)
+      · have h₃ : ¬(⟨k + 1, h⟩ : Fin g) ≤ i := fun h₄ ↦ h₂ (h₄.trans' (Fin.le_def.mpr (by simp)))
         exact ⟨0, by simp [h₂, h₃]⟩
     · rw [root_spSimpleIdx_of_not_lt k h]
       simp only [LinearMap.add_apply, Finset.sum_add_distrib, h₁]

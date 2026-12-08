@@ -48,8 +48,8 @@ def multiplierCuspSpace (v : Γ →* Circle) : Submodule ℂ (ℍ → ℂ) where
 /-- **For the trivial multiplier these are Mathlib's cusp forms**: a function lies in the space of
 cusp forms of weight `k` and multiplier `1` on `Γ` exactly when it is a cusp form of weight `k` on
 `Γ`. -/
-lemma mem_multiplierCuspSpace_one_iff : f ∈ multiplierCuspSpace k (1 : Γ →* Circle) ↔
-    ∃ g : CuspForm Γ k, ⇑g = f := by
+lemma mem_multiplierCuspSpace_one_iff :
+    f ∈ multiplierCuspSpace k (1 : Γ →* Circle) ↔ ∃ g : CuspForm Γ k, ⇑g = f := by
   refine ⟨fun hf ↦ ⟨⟨⟨f, fun γ hγ ↦ by simpa using hf.1.2.1 ⟨γ, hγ⟩⟩, hf.1.1, hf.2⟩, rfl⟩, ?_⟩
   rintro ⟨g, rfl⟩
   exact ⟨⟨g.holo', fun γ ↦ by simpa using g.slash_action_eq' γ γ.2,

@@ -99,7 +99,7 @@ lemma integrableOn_petersson_exp_re_mem_Ico (hw : 0 < w) (hn : 0 < n) (hk : 3 â‰
       Complex.norm_conj, Complex.norm_exp]
     simp [abs_of_pos hy]
   rw [hnorm, Complex.norm_real, Real.norm_eq_abs]
-  refine le_trans ?_ (le_abs_self _)
+  refine (le_abs_self _).trans' ?_
   linarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg (Real.exp_pos
     (-(2 * Real.pi * (n / w) * z.im))).le (Real.rpow_nonneg hy.le ((k : â„) / 2)))]
 

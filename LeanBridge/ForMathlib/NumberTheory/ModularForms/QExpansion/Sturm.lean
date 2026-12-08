@@ -20,6 +20,7 @@ the space is zero.
 namespace ModularForm
 
 open CongruenceSubgroup UpperHalfPlane TauCeti
+
 open scoped MatrixGroups
 
 variable {k : ℤ}

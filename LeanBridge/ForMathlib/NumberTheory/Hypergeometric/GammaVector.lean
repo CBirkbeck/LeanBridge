@@ -26,6 +26,7 @@ multiplicity `e(n)` when `e(n) > 0` and `-n` with multiplicity `-e(n)` when `e(n
 -/
 
 open Finset Polynomial
+
 open scoped ArithmeticFunction.Moebius
 
 namespace Hypergeometric

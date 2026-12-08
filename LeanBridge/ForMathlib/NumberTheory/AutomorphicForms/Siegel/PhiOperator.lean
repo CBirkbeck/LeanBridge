@@ -24,6 +24,7 @@ the target space `V`, as in `SiegelUpperHalfSpace.SiegelOperatorVanishes`.
 -/
 
 open Filter Matrix Module
+
 open scoped Topology
 
 namespace SiegelUpperHalfSpace

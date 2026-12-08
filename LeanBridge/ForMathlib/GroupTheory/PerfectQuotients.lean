@@ -40,7 +40,9 @@ subgroup and an isomorphism.
 
 universe u
 
-open Subgroup
+open Subgroup Matrix SpecialLinearGroup
+
+open scoped MatrixGroups
 
 namespace Subgroup
 
@@ -137,8 +139,8 @@ lemma not_isPerfect_rat : ¬IsPerfect (Multiplicative ℚ) := fun _ ↦
 
 /-- **`ℚ` has no nontrivial cyclic quotient** (LMFDB `group.perfect`), as it is divisible: so the
 characterisation of perfect groups by cyclic quotients needs finiteness. -/
-lemma subsingleton_of_surjective_rat {H : Type*} [Group H] [IsCyclic H]
-    (f : Multiplicative ℚ →* H) (hf : Function.Surjective f) : Subsingleton H := by
+lemma subsingleton_of_surjective_rat {H : Type*} [Group H] [IsCyclic H] (f : Multiplicative ℚ →* H)
+    (hf : Function.Surjective f) : Subsingleton H := by
   rcases IsCyclic.exists_generator (α := H) with ⟨g, hg⟩
   rcases hf g with ⟨q, rfl⟩
   have hpow (n : ℕ) (hn : n ≠ 0) : ∃ m : ℤ, f q = f q ^ (m * n) := by
@@ -161,10 +163,6 @@ lemma subsingleton_of_surjective_rat {H : Type*} [Group H] [IsCyclic H]
   rcases hg x with ⟨a, rfl⟩
   rcases hg y with ⟨b, rfl⟩
   simp [h₁]
-
-open Matrix SpecialLinearGroup
-
-open scoped MatrixGroups
 
 /-- **`SL(2, 5)` is perfect** (LMFDB `group.perfect`). -/
 lemma isPerfect_SL_two_five : IsPerfect SL(2, ZMod 5) := by

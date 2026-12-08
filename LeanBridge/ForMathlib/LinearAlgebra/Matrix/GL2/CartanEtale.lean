@@ -65,7 +65,7 @@ consists of the invertible diagonal and antidiagonal matrices, as for the algebr
   Cartan and the extended Cartan subgroups of `R × R` in its standard basis.
 -/
 
-open Matrix Module TauCeti
+open Algebra Ideal Matrix Module TauCeti TensorProduct
 
 namespace AlgEquiv
 
@@ -90,7 +90,7 @@ variable {F : Type u} [Field F] {A : Type v} [CommRing A] [Algebra F A] [Algebra
 separable field extensions, of degrees adding up to `2`. -/
 lemma isField_or_nonempty_algEquiv_prod (hA : finrank F A = 2) :
     IsField A ∨ Nonempty (A ≃ₐ[F] F × F) := by
-  rcases (Algebra.Etale.iff_exists_algEquiv_prod F A).mp inferInstance with
+  rcases (Etale.iff_exists_algEquiv_prod F A).mp inferInstance with
     ⟨I, _, Ai, _, _, e, hAi⟩
   let : Fintype I := Fintype.ofFinite I
   have (i : I) : Module.Finite F (Ai i) := (hAi i).1
@@ -139,7 +139,7 @@ lemma exists_canonicalInvolution_ne_of_field (b : Basis (Fin 2) F A) :
       with hfield | ⟨⟨e⟩⟩
     · let _ : Field A := hfield.toField
       have : FiniteDimensional F A := .of_basis b
-      have : Algebra.IsSeparable F A := (Algebra.FormallyEtale.iff_isSeparable F A).mp inferInstance
+      have : Algebra.IsSeparable F A := (FormallyEtale.iff_isSeparable F A).mp inferInstance
       exact Algebra.trace_ne_zero F A (LinearMap.ext htr)
     · have h : Algebra.trace F A (e.symm (1, 0)) = 0 := htr (e.symm (1, 0))
       rw [← Algebra.trace_eq_of_algEquiv e, AlgEquiv.apply_symm_apply, Algebra.trace_prod_apply]
@@ -153,8 +153,6 @@ lemma exists_canonicalInvolution_ne_of_field (b : Basis (Fin 2) F A) :
 end Field
 
 section Ring
-
-open TensorProduct
 
 variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] {A' : Type*}
   [CommRing A'] [Algebra R A']
@@ -175,7 +173,7 @@ lemma trace_one_tmul_eq_algebraMap (k : Type*) [CommRing k] [Algebra R k] (b : B
 lemma canonicalInvolution_one_tmul (k : Type*) [CommRing k] [Algebra R k] (b : Basis (Fin 2) R A)
     (x : A) : canonicalInvolution k (k ⊗[R] A) (1 ⊗ₜ x) = 1 ⊗ₜ canonicalInvolution R A x := by
   rw [canonicalInvolution_apply, canonicalInvolution_apply, trace_one_tmul_eq_algebraMap k b,
-    Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, tmul_sub,
+    TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, tmul_sub,
     Algebra.algebraMap_eq_smul_one (A := k), Algebra.algebraMap_eq_smul_one (A := A), smul_tmul]
 
 variable [Nontrivial R] [Algebra.Etale R A] in
@@ -184,7 +182,7 @@ nonzero commutative ring: otherwise it would be the identity over a residue fiel
 lemma exists_canonicalInvolution_ne (b : Basis (Fin 2) R A) :
     ∃ x, canonicalInvolution R A x ≠ x := by
   rcases Ideal.exists_maximal R with ⟨m, hm⟩
-  let _ : Field (R ⧸ m) := Ideal.Quotient.field m
+  let _ : Field (R ⧸ m) := Quotient.field m
   by_contra! h
   have h' (y : (R ⧸ m) ⊗[R] A) : canonicalInvolution (R ⧸ m) ((R ⧸ m) ⊗[R] A) y = y := by
     induction y using TensorProduct.inductionOn with
@@ -192,8 +190,7 @@ lemma exists_canonicalInvolution_ne (b : Basis (Fin 2) R A) :
       rw [← mul_one c, ← smul_eq_mul, ← smul_tmul', LinearMap.map_smul,
         canonicalInvolution_one_tmul _ b, h]
     | add y z hy hz => rw [map_add, hy, hz]
-  rcases exists_canonicalInvolution_ne_of_field (Algebra.TensorProduct.basis (R ⧸ m) b) with
-    ⟨y, hy⟩
+  rcases exists_canonicalInvolution_ne_of_field (TensorProduct.basis (R ⧸ m) b) with ⟨y, hy⟩
   exact hy (h' y)
 
 variable [Nontrivial R] [Algebra.Etale R A] in
@@ -346,8 +343,7 @@ lemma not_nonempty_algEquiv_prod_galoisField :
   fun ⟨e⟩ ↦ not_isField_zmod_prod (MulEquiv.isField (Field.toIsField _) e.toMulEquiv)
 
 lemma etale_galoisField : Algebra.Etale (ZMod p) (GaloisField p 2) :=
-  ⟨Algebra.FormallyEtale.of_isSeparable _ _, Algebra.FinitePresentation.of_finiteType.mp
-    inferInstance⟩
+  ⟨FormallyEtale.of_isSeparable _ _, FinitePresentation.of_finiteType.mp inferInstance⟩
 
 variable (b : Basis (Fin 2) (ZMod p) A) [Algebra.Etale (ZMod p) A] in
 /-- **The normalizer of a Cartan subgroup of `GL₂(𝔽_p)` is the extended Cartan subgroup, except for

@@ -80,6 +80,8 @@ illustrate the formula.
   (lines 456–472) and the decision (lines 529–603).
 -/
 
+open Subgroup
+
 open scoped Pointwise
 
 variable {G : Type*} [Group G] {x y k : G} {M K : Subgroup G} {d d' : RatConjClasses G}
@@ -383,8 +385,6 @@ lemma isSmall_of_classSize_le (hd : d.IsMaximal) (hs : ¬d.IsLargeBySize) (h : d
 end RatConjClasses
 
 namespace DihedralGroup
-
-open Subgroup
 
 private lemma prime_index_zpowers_r_one : (zpowers (r 1 : DihedralGroup 3)).index.Prime := by
   rw [index_eq_card_div, nat_card, Nat.card_zpowers, orderOf_r_one]

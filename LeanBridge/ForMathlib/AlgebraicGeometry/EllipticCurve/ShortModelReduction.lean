@@ -39,7 +39,7 @@ independently.
   `ec.simple_equation`): the short equation over `ℤ` of 11.a2 has bad reduction at `3`.
 -/
 
-open TauCeti.WorkedExamples
+open TauCeti WorkedExamples
 
 namespace WeierstrassCurve
 

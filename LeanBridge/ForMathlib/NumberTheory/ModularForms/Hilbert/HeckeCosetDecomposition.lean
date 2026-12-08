@@ -255,8 +255,7 @@ lemma exists_inv_mul_one_sub_mul_mem
 
 lemma exists_algebraMap_eq_det_mul_inv
     (hπ𝔭 : FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) = (𝔭 : FractionalIdeal (𝓞 F)⁰ F))
-    (hα : α ∈ heckeSet 𝔑 𝔭 𝔟 𝔟) :
-    ∃ z : (𝓞 F)ˣ, algebraMap (𝓞 F) F z = α.det.val * (π : F)⁻¹ := by
+    (hα : α ∈ heckeSet 𝔑 𝔭 𝔟 𝔟) : ∃ z : (𝓞 F)ˣ, algebraMap (𝓞 F) F z = α.det.val * (π : F)⁻¹ := by
   have h : FractionalIdeal.spanSingleton (𝓞 F)⁰ α.det.val =
       FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) :=
     mul_right_cancel₀ (Units.ne_zero 𝔟) (hα.2.2.2.trans (by rw [hπ𝔭]))

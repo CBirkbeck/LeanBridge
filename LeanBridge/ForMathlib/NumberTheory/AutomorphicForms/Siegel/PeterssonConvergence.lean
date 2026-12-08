@@ -543,7 +543,7 @@ lemma integrableOn_peterssonIntegrand_of_decay (hb : IsModerateForm ρ b)
     (fun γ τ ↦ by rw [peterssonIntegrand_map_smul hadm hf hg])
     (.of_forall exists_smul_mem_siegelSet_transformationGroup) ?_
   rcases exists_norm_peterssonIntegrand_le hb hfg with ⟨C, N, hC⟩
-  refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_)
+  refine (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_).trans_lt
     (lintegral_siegelSet_mul_pow_lt_top C N hc)
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (hC τ hτ)

@@ -26,6 +26,7 @@ commutative ring `R` at `a, b ∈ R` is `∑_{r ∈ Rˣ} χ(r) ψ(a r + b r⁻¹
 -/
 
 open AddChar Complex MulChar
+
 open scoped Real
 
 section

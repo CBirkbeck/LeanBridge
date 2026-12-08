@@ -44,7 +44,7 @@ places, of any degree.
   subgroup.
 -/
 
-open TauCeti TauCeti.AlgebraicGeometry TensorProduct
+open TauCeti AlgebraicGeometry TensorProduct
 
 namespace TauCeti.Place
 
@@ -136,11 +136,7 @@ structure IsIntrinsicPairingDatum : Prop where
 
 namespace IsIntrinsicPairingDatum
 
-variable (h : IsIntrinsicPairingDatum P Q n f D)
-
-include h
-
-lemma isUnitAtSupport : D.IsUnitAtSupport f := by
+lemma isUnitAtSupport (h : IsIntrinsicPairingDatum P Q n f D) : D.IsUnitAtSupport f := by
   intro R hR
   have hRP : R ≠ (W.pointEquivDegreeOnePlace P).1 := fun h' ↦ h.notMem_support (h' ▸ hR)
   have hRO : R ≠ Place.infinity W := fun h' ↦ h.infinity_notMem_support (h' ▸ hR)
@@ -148,7 +144,7 @@ lemma isUnitAtSupport : D.IsUnitAtSupport f := by
     ofPointSubInfinity, WeilDivisor.coeff_sub, WeilDivisor.coeff_ofPoint_of_ne hRP,
     WeilDivisor.coeff_ofPoint_of_ne hRO, sub_zero, mul_zero]
 
-lemma degree_eq_zero : Divisor.degree D = 0 := by
+lemma degree_eq_zero (h : IsIntrinsicPairingDatum P Q n f D) : Divisor.degree D = 0 := by
   rcases h.exists_principal_eq with ⟨z, hz⟩
   rw [← sub_add_cancel D (W.ofPointSubInfinity Q), ← hz, map_add, Divisor.degree_principal,
     degree_ofPointSubInfinity, add_zero]
@@ -156,8 +152,9 @@ lemma degree_eq_zero : Divisor.degree D = 0 := by
 /-- **The value of the intrinsic pairing computed from admissible data is the LMFDB's product**
 `∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)) ^ eⱼ ⊗ 1/n`, the function `f` being a unit at every point of the support of
 `D`. -/
-lemma intrinsicPairingValue_eq_prod : W.intrinsicPairingValue n f D = Additive.ofMul
-    (∏ R : D.support, R.1.normResidue f (h.isUnitAtSupport R.1 R.2) ^ D.coeff R.1) ⊗ₜ
+lemma intrinsicPairingValue_eq_prod (h : IsIntrinsicPairingDatum P Q n f D) :
+    W.intrinsicPairingValue n f D = Additive.ofMul
+      (∏ R : D.support, R.1.normResidue f (h.isUnitAtSupport R.1 R.2) ^ D.coeff R.1) ⊗ₜ
       (((n : ℚ)⁻¹ : ℚ) : AddCircle (1 : ℚ)) := by
   rw [intrinsicPairingValue, Divisor.eval_eq_prod_normResidue h.isUnitAtSupport]
 
@@ -165,8 +162,8 @@ lemma intrinsicPairingValue_eq_prod : W.intrinsicPairingValue n f D = Additive.o
 `(n, f, D)` and `(n', f', D)`, the function `f ^ n' / f' ^ n` has trivial divisor, so it is a
 constant, whose value at the degree-zero divisor `D` is `1`; hence `f(D) ^ n' = f'(D) ^ n`, and
 `f(D) ⊗ 1/n = f(D) ^ n' ⊗ 1/(n n') = f'(D) ^ n ⊗ 1/(n n') = f'(D) ⊗ 1/n'`. -/
-lemma intrinsicPairingValue_eq {n' : ℤ} {f' : W.FunctionFieldˣ}
-    (h' : IsIntrinsicPairingDatum P Q n' f' D) :
+lemma intrinsicPairingValue_eq (h : IsIntrinsicPairingDatum P Q n f D) {n' : ℤ}
+    {f' : W.FunctionFieldˣ} (h' : IsIntrinsicPairingDatum P Q n' f' D) :
     W.intrinsicPairingValue n f D = W.intrinsicPairingValue n' f' D := by
   have hu : Divisor.principal W.isFunctionField (f ^ n' / f' ^ n) = 0 := by
     rw [Divisor.principal_div, Divisor.principal_zpow, Divisor.principal_zpow, h.principal_eq,

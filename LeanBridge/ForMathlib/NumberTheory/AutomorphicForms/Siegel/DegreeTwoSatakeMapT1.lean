@@ -140,8 +140,7 @@ lemma coe_t1Rep (i : T1Index p) : (Int.castRingHom ℚ).mapMatrix (t1Mat i) = (t
   rw [t1Rep, coe_borelNFGL (pow_ne_zero 2 hp) (pow_ne_zero _ hp) (pow_ne_zero _ hp), t1Mat_cast]
 
 lemma minorsDvd_of_cast_eq {x : GL₄} {M : Mℤ} (hM : (Int.castRingHom ℚ).mapMatrix M = x)
-    (u w : Fin 2 ⊕ Fin 2 → ZMod p) (h : ∀ i j, (M i j : ZMod p) = u i * w j) :
-    MinorsDvd p 1 x :=
+    (u w : Fin 2 ⊕ Fin 2 → ZMod p) (h : ∀ i j, (M i j : ZMod p) = u i * w j) : MinorsDvd p 1 x :=
   ⟨M, hM, fun i i' j j' ↦ by
     rw [pow_one, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
     push_cast
@@ -198,8 +197,8 @@ lemma mul_mem_doubleCoset {x y γ : GL₄} (hγ : γ ∈ Γ₂)
   rcases DoubleCoset.mem_doubleCoset.mp h with ⟨γ₁, hγ₁, γ₂, hγ₂, rfl⟩
   exact DoubleCoset.mem_doubleCoset.mpr ⟨γ * γ₁, mul_mem hγ hγ₁, γ₂, hγ₂, by simp only [mul_assoc]⟩
 
-lemma t1Rep_mem (i : T1Index p) : t1Rep i ∈ DoubleCoset.doubleCoset
-    ((heckeCosetDiag p 0 1 0).rep : GL₄) (Γ₂ : Set GL₄) Γ₂ := by
+lemma t1Rep_mem (i : T1Index p) :
+    t1Rep i ∈ DoubleCoset.doubleCoset ((heckeCosetDiag p 0 1 0).rep : GL₄) (Γ₂ : Set GL₄) Γ₂ := by
   have hmon : t1Rep i ∈ heckeMonoidAt (Fin 2) p :=
     borelNFGL_mem_heckeMonoidAt ⟨t1Mat i, t1Mat_cast i⟩
   have hdet₀ : ((t1Rep i : GL₄) : M₄).det = (p : ℚ) ^ (2 * 2) :=

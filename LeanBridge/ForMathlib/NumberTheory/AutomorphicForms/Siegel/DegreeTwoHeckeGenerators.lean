@@ -122,8 +122,8 @@ lemma eq_of_multiplicity_ne_zero (h : multiplicity Γ₂ Γ₂ Γ₂ ((heckeCose
     Nat.pow_right_injective (Fact.out : p.Prime).two_le (by exact_mod_cast hdet)
   omega
 
-lemma coe_symplecticDiag_zero_zero (a : ℕ) :
-    ((symplecticDiag p a 0 0 : GL₄) : M₄) = ((p : ℚ) ^ a) • 1 := by
+variable (a) in
+lemma coe_symplecticDiag_zero_zero : ((symplecticDiag p a 0 0 : GL₄) : M₄) = ((p : ℚ) ^ a) • 1 := by
   rw [coe_symplecticDiag]
   ext i j
   rcases eq_or_ne i j with rfl | hij

@@ -328,8 +328,8 @@ lemma involution_of_zero_pow : (of 0 : PresentedGroup (involutionRelators N c)) 
 lemma involution_of_one_sq : (of 1 : PresentedGroup (involutionRelators N c)) ^ 2 = 1 :=
   (map_pow _ _ 2).symm.trans (one_of_mem (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
 
-lemma involution_conj : (of 1 * of 0 * (of 1)⁻¹ : PresentedGroup (involutionRelators N c)) =
-    of 0 ^ (c : ℤ) := by
+lemma involution_conj :
+    (of 1 * of 0 * (of 1)⁻¹ : PresentedGroup (involutionRelators N c)) = of 0 ^ (c : ℤ) := by
   have h : (of 1 * of 0 * of 1 * (of 0 ^ c)⁻¹ : PresentedGroup (involutionRelators N c)) = 1 :=
     one_of_mem (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl))
   rw [inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans involution_of_one_sq), zpow_natCast]

@@ -35,7 +35,7 @@ denoting the coefficients divided by the powers of `ϖ` the stopping conditions 
   *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
 -/
 
-open IsDedekindDomain IsDiscreteValuationRing IsLocalRing TauCeti
+open IsDedekindDomain IsDiscreteValuationRing IsLocalRing IsLocalization TauCeti
 
 namespace WeierstrassCurve
 
@@ -240,8 +240,8 @@ lemma count_algorithmicConductor_eq_two (O : Type*) [CommRing O] [IsDedekindDoma
   rw [count_algorithmicConductor]
   refine algorithmicOggExponent_eq_two ?_ ?_ E ha
   · rw [← map_ofNat (algebraMap O (Localization.AtPrime v.asIdeal)) 2]
-    exact (IsLocalization.AtPrime.isUnit_to_map_iff _ v.asIdeal 2).mpr h2
+    exact (AtPrime.isUnit_to_map_iff _ v.asIdeal 2).mpr h2
   · rw [← map_ofNat (algebraMap O (Localization.AtPrime v.asIdeal)) 3]
-    exact (IsLocalization.AtPrime.isUnit_to_map_iff _ v.asIdeal 3).mpr h3
+    exact (AtPrime.isUnit_to_map_iff _ v.asIdeal 3).mpr h3
 
 end WeierstrassCurve

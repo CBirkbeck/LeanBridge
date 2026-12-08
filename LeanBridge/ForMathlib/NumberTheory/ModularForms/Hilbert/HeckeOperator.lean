@@ -189,8 +189,7 @@ lemma heckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → glTotallyPositi
     (hcover : doubleCoset (D.out : GL (Fin 2) F) (Γ : Set (GL (Fin 2) F)) Γ =
       ⋃ i, MulOpposite.op (a i : GL (Fin 2) F) • (Γ : Set (GL (Fin 2) F)))
     (hinj : Function.Injective fun i ↦ MulOpposite.op (a i : GL (Fin 2) F) •
-      (Γ : Set (GL (Fin 2) F)))
-    (φ : slashInvariants k Γ) :
+      (Γ : Set (GL (Fin 2) F))) (φ : slashInvariants k Γ) :
     (heckeOperator k Γ D φ : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) =
       ∑ i, slash k (a i) φ := by
   rcases exists_bijective_rightCosetRep_smul_eq D (fun i ↦ (a i : GL (Fin 2) F)) hcover hinj with

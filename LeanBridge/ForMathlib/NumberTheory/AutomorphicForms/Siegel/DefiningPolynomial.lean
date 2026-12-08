@@ -42,8 +42,8 @@ open Matrix Module Polynomial
 
 /-- **A field generated over `ℚ` by a root of a nonzero polynomial is a number field**: it is
 `ℚ[X] / (p)`, of dimension `deg p` over `ℚ`. -/
-lemma IsAdjoinRoot.numberField {K : Type*} [Field K] [CharZero K] {p : ℚ[X]}
-    (h : IsAdjoinRoot K p) (hp : p ≠ 0) : NumberField K :=
+lemma IsAdjoinRoot.numberField {K : Type*} [Field K] [CharZero K] {p : ℚ[X]} (h : IsAdjoinRoot K p)
+    (hp : p ≠ 0) : NumberField K :=
   have : FiniteDimensional ℚ K :=
     (AdjoinRoot.powerBasis hp).finite.equiv h.adjoinRootAlgEquiv.toLinearEquiv
   ⟨⟩
@@ -96,8 +96,8 @@ def IsHeckeDefiningPolynomial : Prop :=
 variable {Γ b f}
 
 /-- **A coefficient field with a nonzero defining polynomial is a number field.** -/
-lemma IsVectorDefiningPolynomial.numberField (h : IsVectorDefiningPolynomial Γ b f p)
-    (hp : p ≠ 0) : NumberField (vectorCoefficientField Γ b f) :=
+lemma IsVectorDefiningPolynomial.numberField (h : IsVectorDefiningPolynomial Γ b f p) (hp : p ≠ 0) :
+    NumberField (vectorCoefficientField Γ b f) :=
   h.elim fun h ↦ h.numberField hp
 
 /-- **A coefficient field that is a number field has defining polynomials**: every defining

@@ -23,7 +23,7 @@ file defines the dimension of that subgroup over `𝔽₂`.
 * `NumberField.unitSignatureRank_eq_zero_iff`: it is `0` exactly for totally complex `K`.
 -/
 
-open TauCeti.GlobalNumberFields NumberField.InfinitePlace
+open TauCeti GlobalNumberFields NumberField InfinitePlace
 
 namespace NumberField
 

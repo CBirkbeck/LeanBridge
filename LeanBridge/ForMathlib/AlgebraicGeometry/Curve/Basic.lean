@@ -26,8 +26,7 @@ is proper and of dimension one over `K`.
 
 namespace AlgebraicGeometry.Scheme
 
-open TauCeti (IsFunctionField)
-open TauCeti.AlgebraicGeometry (isFunctionField_functionField_iff)
+open TauCeti
 
 universe u
 
@@ -45,20 +44,19 @@ lemma IsCurveOver.isAlgebraicCurveOver [X.IsCurveOver K]
     [GeometricallyIntegral (X ↘ Spec (.of K))] : X.IsAlgebraicCurveOver K where
   topologicalKrullDim_eq_one := IsCurveOver.topologicalKrullDim_eq_one K
 
-variable [X.IsAlgebraicCurveOver K]
-
+variable [X.IsAlgebraicCurveOver K] in
 /-- The function field of an algebraic curve over `K` is an algebraic function field of one
 variable over `K`. -/
 lemma IsAlgebraicCurveOver.isFunctionField [IsIntegral X] : IsFunctionField K X.functionField :=
-  (isFunctionField_functionField_iff K).mpr (topologicalKrullDim_eq_one K)
+  (AlgebraicGeometry.isFunctionField_functionField_iff K).mpr (topologicalKrullDim_eq_one K)
 
 variable [IsProper (X ↘ Spec (.of K))]
 
+variable [X.IsAlgebraicCurveOver K] in
 instance : X.IsCurveOver K where
   toIsIntegral := IsVarietyOver.isIntegral K
   topologicalKrullDim_eq_one := IsAlgebraicCurveOver.topologicalKrullDim_eq_one K
 
-omit [X.IsAlgebraicCurveOver K] in
 /-- A proper scheme over `K` is an algebraic curve if and only if it is a curve in the sense of Tau
 Ceti, an integral proper scheme of dimension one over `K`, that is geometrically integral. -/
 lemma isAlgebraicCurveOver_iff_isCurveOver_and_geometricallyIntegral :

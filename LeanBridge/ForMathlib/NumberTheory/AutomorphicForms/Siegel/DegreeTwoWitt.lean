@@ -512,8 +512,7 @@ every `j` and an admissible positive definite form `c`: the Siegel operator vani
 `M_{j,k}(Γ₂)`, and it is injective on `N_{j,k}(Γ₂)`. -/
 lemma cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_modularForm_weight
     (hadm : IsAdmissibleForm (rhoKJ k j) c) (hpos : ∀ v, v ≠ 0 → 0 < c v v)
-    (hM : Subsingleton (ModularForm 𝒮ℒ k)) :
-    cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ :=
+    (hM : Subsingleton (ModularForm 𝒮ℒ k)) : cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ :=
   cuspFormsOrthogonalKJ_eq_bot_of_forall_siegelOperatorSeries_eq_zero hadm hpos fun _ hG _ ha τ' ↦
     siegelOperatorSeries_eq_zero_of_subsingleton τ' hG ha hM
 

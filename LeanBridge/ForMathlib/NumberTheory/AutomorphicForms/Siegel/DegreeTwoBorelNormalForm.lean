@@ -56,8 +56,7 @@ lemma borelNF_transpose_mul_J_mul (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) :
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
     simp [borelNF, J, Matrix.mul_apply] <;> field_simp <;> ring1
 
-lemma det_borelNF (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) :
-    (borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁).det = r ^ 2 := by
+lemma det_borelNF (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) : (borelNF r d₀ d₁ c x₀₀ x₀₁ x₁₁).det = r ^ 2 := by
   rw [borelNF, det_fromBlocks_zero₂₁, det_fin_two_of, det_fin_two_of]
   field_simp
   ring1
@@ -238,10 +237,9 @@ lemma exists_borelNF_pos (hd₀ : d₀ ≠ 0) (hd₁ : d₁ ≠ 0) : ∃ γ ∈ 
     exact embedSecond_neg_one_mul_borelNF
   · exact ⟨γ, hγ, _, _, _, _, hd₀', h', h⟩
 
-lemma eq_borelNF_of_entries {b : M₄} (hr : r ≠ 0)
-    (hb : bᵀ * J (Fin 2) ℚ * b = r • J (Fin 2) ℚ) (hC : ∀ i j, b (.inr i) (.inl j) = 0)
-    (hA : b (.inl 1) (.inl 0) = 0) :
-    b = borelNF r (b (.inr 0) (.inr 0)) (b (.inr 1) (.inr 1)) (b (.inr 1) (.inr 0))
+lemma eq_borelNF_of_entries {b : M₄} (hr : r ≠ 0) (hb : bᵀ * J (Fin 2) ℚ * b = r • J (Fin 2) ℚ)
+    (hC : ∀ i j, b (.inr i) (.inl j) = 0) (hA : b (.inl 1) (.inl 0) = 0) : b =
+    borelNF r (b (.inr 0) (.inr 0)) (b (.inr 1) (.inr 1)) (b (.inr 1) (.inr 0))
       (b (.inl 0) (.inr 0) / b (.inr 0) (.inr 0) -
         b (.inl 0) (.inr 1) * b (.inr 1) (.inr 0) / (b (.inr 0) (.inr 0) * b (.inr 1) (.inr 1)))
       (b (.inl 0) (.inr 1) / b (.inr 1) (.inr 1)) (b (.inl 1) (.inr 1) / b (.inr 1) (.inr 1)) := by

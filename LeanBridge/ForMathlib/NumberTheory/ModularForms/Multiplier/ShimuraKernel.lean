@@ -207,7 +207,7 @@ private lemma abs_natCast_add_fract (n : ℕ) : (n : ℝ) ≤ |(n : ℝ) + Int.f
 private lemma abs_neg_natCast_add_fract (n : ℕ) :
     (n : ℝ) ≤ |((-((n : ℤ) + 1) : ℤ) : ℝ) + Int.fract ξ| := by
   have h1 : Int.fract ξ < 1 := Int.fract_lt_one ξ
-  refine le_trans ?_ (neg_le_abs _)
+  refine (neg_le_abs _).trans' ?_
   push_cast
   linarith
 
@@ -603,7 +603,7 @@ lemma norm_shimuraKernelTerm_mul_pow_le (l : ℕ) (hr : 0 ≤ r) :
     rw [norm_div, norm_real, Real.norm_of_nonneg hv.le]
     norm_num
   rw [shimuraKernelTerm, norm_mul, norm_mul, e, mul_assoc]
-  refine le_trans ?_ (mul_exp_alpha_le z w C μ b hr)
+  refine (mul_exp_alpha_le z w C μ b hr).trans' ?_
   refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (by positivity) (norm_nonneg _))
   simpa only [hβ] using norm_gaussCoeff_mul_pow_le l (shimuraKernelAlpha z w C μ b)
     (shimuraKernelBeta z w : ℂ) hr
@@ -766,7 +766,7 @@ lemma summable_inv_mul_gen_term : Summable fun p : (ℤ × ℤ) × ℤ ↦ ψ⁻
     (summable_shimuraKernelMajorant z w (NeZero.ne N) ‖s‖) fun p ↦ ?_
   rw [norm_mul]
   refine (mul_le_of_le_one_left (norm_nonneg _) (norm_inv_apply_le ψ _)).trans ?_
-  refine le_trans ?_ (mul_exp_alpha_le z w _ _ _ (norm_nonneg s))
+  refine (mul_exp_alpha_le z w _ _ _ (norm_nonneg s)).trans' ?_
   have hv : 0 < w.im := w.im_pos
   have e : ‖(w.im : ℂ) / 2‖ = w.im / 2 := by
     rw [norm_div, norm_real, Real.norm_of_nonneg hv.le]
@@ -795,7 +795,7 @@ lemma summable_inv_mul_shimuraKernelTerm : Summable fun p : (ℤ × ℤ) × ℤ 
     ψ⁻¹ (p.1.2 : ZMod N) * shimuraKernelTerm z w ((N : ℤ) * p.1.1) p.1.2 p.2 l := by
   refine Summable.of_norm_bounded (summable_shimuraKernelMajorant z w (NeZero.ne N) 1) fun p ↦ ?_
   rw [norm_mul]
-  refine le_trans ?_ (norm_shimuraKernelTerm_mul_pow_le z w _ _ _ l zero_le_one)
+  refine (norm_shimuraKernelTerm_mul_pow_le z w _ _ _ l zero_le_one).trans' ?_
   rw [one_pow, mul_one]
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_inv_apply_le ψ _)
 
@@ -805,7 +805,7 @@ lemma hasSum_shimuraTheta_mul_pow :
       shimuraKernelTerm z w ((N : ℤ) * p.1.1) p.1.2 p.2 l‖ * (2 * ‖s‖) ^ l ≤
         shimuraKernelMajorant z w ((N : ℤ) * p.1.1) p.1.2 p.2 (2 * ‖s‖) := by
     rw [norm_mul]
-    refine le_trans ?_ (norm_shimuraKernelTerm_mul_pow_le z w _ _ _ l (by positivity))
+    refine (norm_shimuraKernelTerm_mul_pow_le z w _ _ _ l (by positivity)).trans' ?_
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     exact mul_le_of_le_one_left (norm_nonneg _) (norm_inv_apply_le ψ _)
   have e1 (l : ℕ) : ∑' p : (ℤ × ℤ) × ℤ, ψ⁻¹ (p.1.2 : ZMod N) *

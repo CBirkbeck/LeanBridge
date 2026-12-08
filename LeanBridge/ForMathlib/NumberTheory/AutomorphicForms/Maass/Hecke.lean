@@ -101,7 +101,7 @@ lemma contDiffAt_comp_affine (hf : ContDiffOn ℝ n f {w | 0 < w.im}) {c : ℝ} 
     ((contDiffAt_const.mul contDiffAt_id).add contDiffAt_const)
   simpa using mul_pos hc hz
 
-variable (p f) in
+variable (p f z) in
 /-- The **Hecke operator** `T_p` on functions on the upper half-plane, given on `ℂ`:
 `(T_p f)(z) = p^{-1/2} (f(pz) + ∑_{j < p} f((z + j)/p))`, the sum of `f` composed with the `p + 1`
 matrices `diag(p, 1)` and `!![1, j; 0, p]` acting on `ℍ`, scaled by `p^{-1/2}`. This is the
@@ -109,7 +109,7 @@ normalisation of the LMFDB (`mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coeff
 `p`-th Fourier coefficient of an eigenform with `a(1) = 1` is its `T_p`-eigenvalue
 (`HasMaassFourierExpansion.coeff_prime_eq`). It is meant for primes `p ∤ N` on `Γ₀(N)`, where it
 preserves `Γ₀(N)`-invariance (`maassHeckeOperator_smul_eq`). -/
-noncomputable def maassHeckeOperator (z : ℂ) : ℂ :=
+noncomputable def maassHeckeOperator : ℂ :=
   ((√p)⁻¹ : ℝ) * (f (p * z) + ∑ j ∈ Finset.range p, f ((z + j) / p))
 
 lemma maassHeckeOperator_eq_affine (hp : p ≠ 0) :

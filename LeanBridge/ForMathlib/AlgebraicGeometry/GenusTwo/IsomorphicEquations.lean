@@ -47,6 +47,7 @@ equations of the same curve over `ℚ` have the same discriminant (LMFDB `g2c.di
 -/
 
 open Polynomial TauCeti
+
 open scoped IntermediateField
 
 variable {K : Type*} [Field K] {a b c d : K}

@@ -38,7 +38,7 @@ variable (p) in
 noncomputable def quasiModularPolynomial (F : Fin (p + 1) → ℍ → ℂ) (γ : GL (Fin 2) ℝ) (z : ℍ) : ℂ :=
   ∑ j, F j z * ((γ 1 0 : ℂ) / denom γ z) ^ (j : ℕ)
 
-variable (Γ k p) in
+variable (Γ k p f) in
 /-- A function `f : ℍ → ℂ` is a **quasi-modular form** (LMFDB `mf.quasi_modular`) of weight `k`,
 depth at most `p` and multiplier `v : Γ → S¹` on a subgroup `Γ` of `GL(2, ℝ)` if it is holomorphic,
 bounded at every cusp of `Γ` (the growth condition), and there are holomorphic `f_0, …, f_p` such
@@ -46,16 +46,16 @@ that `(f ∣[k] γ)(z) = v(γ) P(z, c / (cz + d))` for every `γ = (a, b; c, d) 
 `P(z, X) = Σ_j f_j(z) X^j`. The LMFDB's polynomial `P` "whose coefficients depend only on `f`" is
 read as a polynomial in `X` whose coefficients are holomorphic functions of `z`, as in
 Kaneko–Zagier; the depth is its degree in `X` (`HasQuasiModularDepth`). -/
-def IsQuasiModularForm (v : Γ →* Circle) (f : ℍ → ℂ) : Prop :=
+def IsQuasiModularForm (v : Γ →* Circle) : Prop :=
   MDiff f ∧ (∀ {c : OnePoint ℝ}, IsCusp c Γ → c.IsBoundedAt f k) ∧
     ∃ F : Fin (p + 1) → ℍ → ℂ, (∀ j, MDiff (F j)) ∧
       ∀ γ : Γ, f ∣[k] (γ : GL (Fin 2) ℝ) = (v γ : ℂ) • quasiModularPolynomial p F γ
 
-variable (Γ k p) in
+variable (Γ k p f) in
 /-- A quasi-modular form `f` of weight `k` and multiplier `v` **has depth** `p` (LMFDB
 `mf.quasi_modular`) if `p` is the least degree of a polynomial `P` in its transformation law. -/
-def HasQuasiModularDepth (v : Γ →* Circle) (f : ℍ → ℂ) : Prop :=
-  IsQuasiModularForm Γ k p v f ∧ ∀ q < p, ¬IsQuasiModularForm Γ k q v f
+def HasQuasiModularDepth (v : Γ →* Circle) : Prop :=
+  IsQuasiModularForm Γ k p f v ∧ ∀ q < p, ¬IsQuasiModularForm Γ k q f v
 
 lemma isBoundedAtImInfty_div_denom (α : GL (Fin 2) ℝ) :
     IsBoundedAtImInfty fun z : ℍ ↦ (α 1 0 : ℂ) / denom α z := by
@@ -72,7 +72,7 @@ private lemma isBoundedAtImInfty_D2 (γ : SL(2, ℤ)) : IsBoundedAtImInfty (D2 �
 
 /-- **`E₂` is quasi-modular** of weight `2` and depth at most `1` on `SL(2, ℤ)`, with trivial
 multiplier and `P(z, X) = E₂(z) - (6i/π) X` (written `E₂(z) - (2πi / 2ζ(2)) X`). -/
-lemma isQuasiModularForm_E2 : IsQuasiModularForm 𝒮ℒ 2 1 1 E2 := by
+lemma isQuasiModularForm_E2 : IsQuasiModularForm 𝒮ℒ 2 1 E2 1 := by
   refine ⟨E2_mdifferentiable, ?_, ![E2, fun _ ↦ -(1 / (2 * riemannZeta 2)) * (2 * π * Complex.I)],
     ?_, ?_⟩
   · intro c hc

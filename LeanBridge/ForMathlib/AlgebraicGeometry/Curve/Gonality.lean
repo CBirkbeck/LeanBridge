@@ -58,8 +58,6 @@ end LeanBridge
 
 namespace TauCeti
 
-open LeanBridge
-
 /-- **The gonality of an algebraic function field is attained** by some transcendental `t`. -/
 lemma IsFunctionField.exists_finrank_eq_gonality (hF : IsFunctionField k F) : ∃ t : F,
     Transcendental k t ∧ FiniteDimensional k⟮t⟯ F ∧
@@ -77,7 +75,7 @@ lemma IsFunctionField.gonality_pos (hF : IsFunctionField k F) : 0 < LeanBridge.g
 lemma IsHyperellipticFunctionField.gonality_le_two (hF : IsHyperellipticFunctionField k F) :
     LeanBridge.gonality k F ≤ 2 := by
   rcases hF.exists_separable_finrank_adjoin_eq_two with ⟨t, ht, h2, -⟩
-  exact h2 ▸ gonality_le ht (Module.finite_of_finrank_eq_succ h2)
+  exact h2 ▸ LeanBridge.gonality_le ht (Module.finite_of_finrank_eq_succ h2)
 
 end TauCeti
 

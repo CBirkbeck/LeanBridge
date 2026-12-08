@@ -38,15 +38,17 @@ are equal (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`,
   `M_k(N, χ) = E_k(N, χ) ⊕ S_k(N, χ)`.
 -/
 
-open MeasureTheory Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
+open MeasureTheory Matrix SpecialLinearGroup UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
+
 open scoped MatrixGroups ModularForm Pointwise
 
 namespace ModularForm
 
 section Subgroup
 
-variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] (k : ℤ)
+variable (Γ : Subgroup SL(2, ℤ)) (k : ℤ)
 
+variable [Γ.FiniteIndex] in
 /-- The **Eisenstein subspace** `E_k(Γ)` (LMFDB `cmf.eisenstein_form`) of the space `M_k(Γ)` of
 modular forms of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`: the orthogonal complement
 of the cusp forms under the Petersson scalar product `peterssonScalarProduct`. Its elements are the
@@ -57,6 +59,7 @@ noncomputable def eisensteinFormSubmodule : Submodule ℂ (ModularForm (Γ.map (
 
 variable {Γ k} {f g f' g' : ModularForm (Γ.map (mapGL ℝ)) k}
 
+variable [Γ.FiniteIndex] in
 lemma mem_eisensteinFormSubmodule_iff : f ∈ eisensteinFormSubmodule Γ k ↔
     ∀ g : CuspForm (Γ.map (mapGL ℝ)) k, peterssonScalarProduct f g = 0 := by
   rw [eisensteinFormSubmodule, LinearMap.mem_ker, LinearMap.ext_iff]
@@ -64,6 +67,7 @@ lemma mem_eisensteinFormSubmodule_iff : f ∈ eisensteinFormSubmodule Γ k ↔
 
 variable (Γ k)
 
+variable [Γ.FiniteIndex] in
 /-- **Every modular form is uniquely the sum of an Eisenstein form and a cusp form**:
 `M_k(Γ) = E_k(Γ) ⊕ S_k(Γ)`. The cusp forms meet their orthogonal complement only in `0` because
 the Petersson scalar product is positive definite on them, and they have a complement because they
@@ -94,7 +98,6 @@ lemma isCompl_eisensteinFormSubmodule_cuspFormSubmodule :
 
 variable {Γ k}
 
-omit [Γ.FiniteIndex] in
 /-- **The Petersson scalar product is invariant under a normalising slash**: if `γ ∈ SL₂(ℤ)`
 normalises `Γ`, then `⟨f ∣ γ, g ∣ γ⟩_Γ = ⟨f, g⟩_Γ`. -/
 lemma peterssonScalarProduct_slash_slash {γ : SL(2, ℤ)}

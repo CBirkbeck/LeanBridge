@@ -219,8 +219,7 @@ lemma frobeniusDet_eq (hA : IsFrobeniusMatrix hρ 𝔭 hur A) :
   rfl
 
 /-- **The Frobenius order is that of any Frobenius matrix.** -/
-lemma frobeniusOrder_eq (hA : IsFrobeniusMatrix hρ 𝔭 hur A) :
-    frobeniusOrder hρ 𝔭 hur = orderOf A :=
+lemma frobeniusOrder_eq (hA : IsFrobeniusMatrix hρ 𝔭 hur A) : frobeniusOrder hρ 𝔭 hur = orderOf A :=
   frobeniusElementOrder_eq hρ 𝔭 hur hA
 
 end MonoidHom

@@ -38,8 +38,8 @@ open scoped nonZeroDivisors
 namespace FractionalIdeal
 
 lemma finrank_quotient_smul_top_le_one_of_isUnit {R K : Type*} [CommRing R] [CommRing K]
-    [Algebra R K] [IsFractionRing R K] {I : FractionalIdeal R⁰ K} (𝔩 : Ideal R)
-    [h𝔩 : 𝔩.IsMaximal] (hI : IsUnit I) : finrank (R ⧸ 𝔩) (I ⧸ 𝔩 • (⊤ : Submodule R I)) ≤ 1 :=
+    [Algebra R K] [IsFractionRing R K] {I : FractionalIdeal R⁰ K} (𝔩 : Ideal R) [h𝔩 : 𝔩.IsMaximal]
+    (hI : IsUnit I) : finrank (R ⧸ 𝔩) (I ⧸ 𝔩 • (⊤ : Submodule R I)) ≤ 1 :=
   residueFinrank_le_one_of_isLocallyPrincipalAt <| isLocallyPrincipalAt_of_isUnit hI h𝔩.ne_top
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Field K] [Algebra R K]

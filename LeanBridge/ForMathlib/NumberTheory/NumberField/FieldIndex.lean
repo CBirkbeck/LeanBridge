@@ -25,7 +25,7 @@ defines their greatest common divisor, the index of `K`.
 * `NumberField.fieldIndex_eq_one_of_isMonogenic`: a monogenic field has index `1`.
 -/
 
-open TauCeti.NumberField IntermediateField
+open TauCeti NumberField IntermediateField
 
 namespace NumberField
 

@@ -634,9 +634,9 @@ private lemma nebentypusDefect_eq_zero_of_prime (hf : MDiff f) (hk : 0 < k)
   rcases Nat.forall_exists_prime_gt_and_eq_mod (hu.unit⁻¹ : (ZMod N)ˣ).isUnit (max (max R 5) N) with
     ⟨r₁, hgt, hp₁, heq⟩
   have hfact : Fact r₁.Prime := ⟨hp₁⟩
-  have hR₁ : R < r₁ := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_left _ _)) hgt
-  have h5₁ : 5 < r₁ := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_left _ _)) hgt
-  have hN₁ : N < r₁ := lt_of_le_of_lt (le_max_right _ _) hgt
+  have hR₁ : R < r₁ := ((le_max_left _ _).trans (le_max_left _ _)).trans_lt hgt
+  have h5₁ : 5 < r₁ := ((le_max_right _ _).trans (le_max_left _ _)).trans_lt hgt
+  have hN₁ : N < r₁ := (le_max_right _ _).trans_lt hgt
   have hdvd : ¬r₁ ∣ N := Nat.not_dvd_of_pos_of_lt (NeZero.pos N) hN₁
   have hNr₁ : (N : ZMod r₁) ≠ 0 := fun h0 ↦ hdvd ((ZMod.natCast_eq_zero_iff N r₁).mp h0)
   have h1 : (r₁ : ZMod N) * r = 1 := by
@@ -674,8 +674,8 @@ private lemma nebentypusDefect_eq_zero_of_ne_zero (hf : MDiff f) (hk : 0 < k)
   rcases Nat.forall_exists_prime_gt_and_zmodEq (max R N) (Int.natAbs_ne_zero.mpr hc) hcop with
     ⟨p, hgt, hp, hmod⟩
   have hfact : Fact p.Prime := ⟨hp⟩
-  have hR : R < p := lt_of_le_of_lt (le_max_left _ _) hgt
-  have hN : N < p := lt_of_le_of_lt (le_max_right _ _) hgt
+  have hR : R < p := (le_max_left _ _).trans_lt hgt
+  have hN : N < p := (le_max_right _ _).trans_lt hgt
   have hdvd : ¬p ∣ N := Nat.not_dvd_of_pos_of_lt (NeZero.pos N) hN
   rcases Int.natAbs_dvd.mp hmod.dvd with ⟨m, hm⟩
   rcases (ZMod.intCast_zmod_eq_zero_iff_dvd _ N).mp (Gamma0_mem.mp hγ) with ⟨c₁, hc₁⟩

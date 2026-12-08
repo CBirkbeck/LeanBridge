@@ -42,8 +42,7 @@ variable (G X : Type*) [Group G] [MulAction G X]
 
 /-- The restriction `X - φ⁻¹(B) → Y - B` of the natural projection `φ : X → Y = X/G` of a space
 with an action of a group `G` to the complement of the set `B` of its branch points. -/
-def unbranchedProjection :
-    (Quotient.mk'' ⁻¹' (branchPoints G X)ᶜ : Set X) → ↥(branchPoints G X)ᶜ :=
+def unbranchedProjection : (Quotient.mk'' ⁻¹' (branchPoints G X)ᶜ : Set X) → ↥(branchPoints G X)ᶜ :=
   (branchPoints G X)ᶜ.restrictPreimage Quotient.mk''
 
 variable [Finite G]

@@ -71,8 +71,8 @@ lemma coe_eq_of_eventually_coeff_eq (h : ∀ᶠ p in Filter.cofinite, p.Prime �
     ⇑g₁.toCuspForm = ⇑g₂.toCuspForm :=
   congrArg (fun y : Σ L : ℕ+, Newform L k ↦ ⇑y.2.toCuspForm) (sigma_eq_of_eventually_coeff_eq h)
 
-private lemma norm_apply_natCast_eq_one {L p : ℕ} (χ : DirichletCharacter ℂ L)
-    (hp : p.Coprime L) : ‖χ p‖ = 1 := by
+private lemma norm_apply_natCast_eq_one {L p : ℕ} (χ : DirichletCharacter ℂ L) (hp : p.Coprime L) :
+    ‖χ p‖ = 1 := by
   rw [← ZMod.coe_unitOfCoprime p hp]
   exact χ.unit_norm_eq_one _
 

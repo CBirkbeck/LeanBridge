@@ -132,8 +132,7 @@ noncomputable def exteriorSquareEquiv : ⋀[R]^2 M ≃ₗ[R] R :=
     (LinearMap.toSpanSingleton R _ (ιMulti R 2 b)) (LinearMap.ext_ring <| by simp [Basis.det_self])
     (LinearMap.ext fun ξ ↦ (LinearMap.id.apply_eq_smul b ξ).symm)
 
-lemma exteriorSquareEquiv_ιMulti (v : Fin 2 → M) :
-    b.exteriorSquareEquiv (ιMulti R 2 v) = b.det v :=
+lemma exteriorSquareEquiv_ιMulti (v : Fin 2 → M) : b.exteriorSquareEquiv (ιMulti R 2 v) = b.det v :=
   alternatingMapLinearEquiv_apply_ιMulti _ v
 
 end Module.Basis

@@ -59,7 +59,7 @@ similarity, which is what makes `GO(n, q)` unique.
   anisotropic.
 -/
 
-open TauCeti.QuadraticMap
+open TauCeti QuadraticMap
 
 namespace LinearEquiv
 
@@ -127,24 +127,22 @@ by its subgroup of scalar automorphisms. -/
 abbrev projectiveSpecialOrthogonalGroup : Type _ :=
   specialOrthogonalGroup Q ⧸ (LinearEquiv.scalarSubgroup F V).subgroupOf (specialOrthogonalGroup Q)
 
-variable {Q} (hQ : Q ≠ 0) (a : Fˣ)
+variable {Q}
 
-include hQ in
 /-- **The scalar automorphisms of a nonzero quadratic form are `±1`**: the scalar `a` preserves
 `Q ≠ 0` exactly when `a² = 1`. -/
-lemma toModuleAut_mem_orthogonalGroup_iff :
+lemma toModuleAut_mem_orthogonalGroup_iff (hQ : Q ≠ 0) (a : Fˣ) :
     DistribMulAction.toModuleAut F V a ∈ orthogonalGroup Q ↔ (a : F) ^ 2 = 1 := by
   simp only [mem_orthogonalGroup_iff, DistribMulAction.toModuleAut_apply,
     DistribMulAction.toLinearEquiv_apply, Units.smul_def, QuadraticMap.map_smul, smul_eq_mul]
-  refine ⟨fun h ↦ ?_, fun h v ↦ by rw [← sq, h, one_mul]⟩
+  refine ⟨fun h ↦ ?_, fun h v ↦ by rw [← pow_two, h, one_mul]⟩
   rcases DFunLike.ne_iff.mp hQ with ⟨v, hv⟩
-  rw [sq]
+  rw [pow_two]
   exact mul_right_cancel₀ hv ((h v).trans (one_mul _).symm)
 
-include hQ in
 /-- **The scalar special orthogonal automorphisms**: the scalar `a` lies in `SO(Q)`, for `Q ≠ 0`,
 exactly when `a² = 1` and `aⁿ = 1`, `n` the dimension. -/
-lemma toModuleAut_mem_specialOrthogonalGroup_iff :
+lemma toModuleAut_mem_specialOrthogonalGroup_iff (hQ : Q ≠ 0) (a : Fˣ) :
     DistribMulAction.toModuleAut F V a ∈ specialOrthogonalGroup Q ↔ (a : F) ^ 2 = 1 ∧
       (a : F) ^ Module.finrank F V = 1 := by
   have ha : (DistribMulAction.toModuleAut F V a : V →ₗ[F] V) = (a : F) • LinearMap.id := by
@@ -194,7 +192,7 @@ noncomputable def anisotropicPlane : QuadraticForm F (F × F) :=
 
 lemma anisotropicPlane_apply (x : F × F) :
     anisotropicPlane F x = x.1 ^ 2 + x.1 * x.2 + anisotropicCoeff F * x.2 ^ 2 := by
-  simp [anisotropicPlane, sq]
+  simp [anisotropicPlane, pow_two]
 
 /-- **The plane `x² + x y + ζ y²` is anisotropic**: it represents `0` only at `0`, since
 `t² + t + ζ` has no root in `F`. -/

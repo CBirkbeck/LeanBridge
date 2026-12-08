@@ -30,8 +30,7 @@ spectrum of a field, in particular along a field extension `L / K`, is a variety
 
 namespace AlgebraicGeometry.Scheme
 
-open CategoryTheory Limits
-open TauCeti.AlgebraicGeometry (geometricallyIntegral_of_isIso)
+open CategoryTheory Limits TauCeti AlgebraicGeometry
 
 universe u
 
@@ -45,13 +44,11 @@ class IsVarietyOver : Prop extends GeometricallyIntegral (X ↘ Spec (.of K)),
     IsSeparated (X ↘ Spec (.of K)), LocallyOfFiniteType (X ↘ Spec (.of K)),
     QuasiCompact (X ↘ Spec (.of K))
 
-variable [X.IsVarietyOver K]
-
 variable (K) in
-include K in
-lemma IsVarietyOver.isIntegral : IsIntegral X :=
+lemma IsVarietyOver.isIntegral [X.IsVarietyOver K] : IsIntegral X :=
   GeometricallyIntegral.isIntegral_of_subsingleton (X ↘ Spec (.of K))
 
+variable [X.IsVarietyOver K] in
 instance : (X.asOver (Spec (.of K))).left.IsVarietyOver K :=
   ‹X.IsVarietyOver K›
 

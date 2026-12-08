@@ -14,6 +14,7 @@ base cases for the bridge from list-based computation to `qExpansion` of any pol
 namespace LeanBridge.QExpansion
 
 open List PowerSeries EisensteinSeries ModularForm UpperHalfPlane
+
 open scoped ArithmeticFunction.sigma
 
 /-- `sigmaKK k m = σ k m`. -/
@@ -40,7 +41,7 @@ lemma approxTo_E4 (N : ℕ) :
     rw [show ((4 : ℕ) - 1 : ℕ) = 3 from rfl, ← sigmaKK_eq_sigma]
     push_cast
     rw [hb]
-    ring
+    ring1
 
 lemma approxTo_E6 (N : ℕ) :
     approxTo N (E6_qexpList N) (qExpansion 1 (↑(E (by norm_num : 3 ≤ 6)) : ℍ → ℂ)) := by
@@ -58,6 +59,6 @@ lemma approxTo_E6 (N : ℕ) :
     rw [show ((6 : ℕ) - 1 : ℕ) = 5 from rfl, ← sigmaKK_eq_sigma]
     push_cast
     rw [hb]
-    ring
+    ring1
 
 end LeanBridge.QExpansion

@@ -24,7 +24,7 @@ by the Hecke recurrence.
   newform of the same level and weight (LeanBridge issue #38).
 -/
 
-open UpperHalfPlane LeanBridge TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
+open UpperHalfPlane LeanBridge TauCeti CongruenceSubgroup Matrix SpecialLinearGroup GaloisAction
 
 namespace TauCeti.GaloisAction
 
@@ -63,8 +63,6 @@ lemma exists_mem_cuspFormsOld_qExpansion_eq_map {x : CuspForm ((Gamma1 N).map (m
 end TauCeti.GaloisAction
 
 namespace HeckeRing.GL2.Newform
-
-open GaloisAction
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (s : ℂ →+* ℂ) (f : Newform N k)
 

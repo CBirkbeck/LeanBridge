@@ -157,8 +157,8 @@ private lemma exists_coords_of_isNeighbor (hL : ∀ x, x ∈ L.carrier ↔ ∀ i
     by rw [h.form_eq, integralForm_cast]⟩
 
 private lemma notMem_carrier_of_three_mul {x : Fin 2 → ℚ}
-    (hL : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ n : ℤ, (n : ℚ) = x i) {i : Fin 2} {m : ℤ}
-    (hx : 3 * x i = m) (hm : ¬(3 : ℤ) ∣ m) : x ∉ L.carrier := by
+    (hL : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ n : ℤ, (n : ℚ) = x i) {i : Fin 2} {m : ℤ} (hx : 3 * x i = m)
+    (hm : ¬(3 : ℤ) ∣ m) : x ∉ L.carrier := by
   intro h
   rcases (hL x).mp h i with ⟨n, hn⟩
   refine hm ⟨n, ?_⟩

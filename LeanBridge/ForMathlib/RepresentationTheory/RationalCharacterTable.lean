@@ -34,8 +34,7 @@ def irreducibleRationalCharacters : Set (G → ℂ) :=
 /-- The **rational character table** of `G` (LMFDB `group.rational_character_table`): the value
 of each irreducible rational character on each rational conjugacy class, evaluated at a chosen
 representative of the class. -/
-noncomputable def rationalCharacterTable :
-    irreducibleRationalCharacters G → RatConjClasses G → ℂ :=
+noncomputable def rationalCharacterTable : irreducibleRationalCharacters G → RatConjClasses G → ℂ :=
   fun ψ c => (ψ : G → ℂ) c.out
 
 end FDRep

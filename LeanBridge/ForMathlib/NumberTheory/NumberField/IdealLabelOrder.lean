@@ -132,19 +132,19 @@ lemma idealKey_apply_primeSlot (hα : ℚ⟮(α : K)⟯ = ⊤) (𝔞 : Ideal (�
 
 /-- **The Cremona–Page–Sutherland key determines a nonzero ideal**: its values at the slots of the
 primes are the exponents of its factorisation. -/
-lemma idealKey_injOn (hα : ℚ⟮(α : K)⟯ = ⊤) :
-    Set.InjOn (idealKey α) {I : Ideal (𝓞 K) | I ≠ ⊥} := fun I hI J hJ h ↦ by
-  classical
-  refine associated_iff_eq.mp (associated_of_factorization_eq I J hI hJ (Finsupp.ext fun P ↦ ?_))
-  by_cases hP : P.IsPrime ∧ P ≠ ⊥
-  · have h' : ofLex (idealKey α I) (primeSlot α P) = ofLex (idealKey α J) (primeSlot α P) :=
-      DFunLike.congr_fun (congrArg ofLex h) (primeSlot α P)
-    simpa only [idealKey_apply_primeSlot α hα _ hP, neg_inj, Nat.cast_inj] using h'
-  · rw [Finsupp.notMem_support_iff.mp fun hm ↦ hP (support_factorization_subset I hm),
-      Finsupp.notMem_support_iff.mp fun hm ↦ hP (support_factorization_subset J hm)]
+lemma idealKey_injOn (hα : ℚ⟮(α : K)⟯ = ⊤) : Set.InjOn (idealKey α) {I : Ideal (𝓞 K) | I ≠ ⊥} :=
+  fun I hI J hJ h ↦ by
+    classical
+    refine associated_iff_eq.mp (associated_of_factorization_eq I J hI hJ (Finsupp.ext fun P ↦ ?_))
+    by_cases hP : P.IsPrime ∧ P ≠ ⊥
+    · have h' : ofLex (idealKey α I) (primeSlot α P) = ofLex (idealKey α J) (primeSlot α P) :=
+        DFunLike.congr_fun (congrArg ofLex h) (primeSlot α P)
+      simpa only [idealKey_apply_primeSlot α hα _ hP, neg_inj, Nat.cast_inj] using h'
+    · rw [Finsupp.notMem_support_iff.mp fun hm ↦ hP (support_factorization_subset I hm),
+        Finsupp.notMem_support_iff.mp fun hm ↦ hP (support_factorization_subset J hm)]
 
-lemma eq_of_absNorm_eq_of_idealKey_eq (hα : ℚ⟮(α : K)⟯ = ⊤)
-    (hN : Ideal.absNorm I = Ideal.absNorm J) (h : idealKey α I = idealKey α J) : I = J := by
+lemma eq_of_absNorm_eq_of_idealKey_eq (hα : ℚ⟮(α : K)⟯ = ⊤) (hN : Ideal.absNorm I = Ideal.absNorm J)
+    (h : idealKey α I = idealKey α J) : I = J := by
   rcases eq_or_ne I ⊥ with rfl | hI
   · exact (Ideal.absNorm_eq_zero_iff.mp (hN.symm.trans Ideal.absNorm_bot)).symm
   · exact idealKey_injOn α hα hI
@@ -164,7 +164,7 @@ lemma isStrictTotalOrder_idealLT (hα : ℚ⟮(α : K)⟯ = ⊤) :
     exact eq_of_absNorm_eq_of_idealKey_eq α hα (congrArg (fun k ↦ (ofLex k).1) h)
       (congrArg (fun k ↦ (ofLex k).2) h)
   irrefl _ := lt_irrefl _
-  trans _ _ _ := lt_trans
+  trans _ _ _ h₁ h₂ := h₁.trans h₂
 
 variable (I) in
 /-- The **ideal label** `N.i` (LMFDB `nf.ideal_labels`) of an ideal `I` of `𝓞 K`, for the integral

@@ -34,13 +34,14 @@ number fields `F`; the definitions make sense over any field.
   every automorphism of determinant `1`.
 -/
 
-open Matrix TauCeti TauCeti.Isogeny
+open Matrix TauCeti Isogeny
+
 open scoped WeierstrassCurve
 
 namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] [DecidableEq (SeparableClosure F)] (W : WeierstrassCurve F)
-  [W.IsElliptic] (ℓ : ℕ) (h : ¬W.HasGeometricCM)
+  [W.IsElliptic] (ℓ : ℕ)
 
 /-- `Aut_O(E[ℓ])`: the `𝔽_ℓ`-linear automorphisms of the `ℓ`-torsion of `W` over a separable
 closure that commute with the action of the geometric endomorphism ring `O`. -/
@@ -57,10 +58,10 @@ def IsMaximalModGaloisRepresentation : Prop :=
   (Units.map LinearMap.det).ker ⊓ W.torsionGeometricEndCentralizer ℓ ≤
     (W.modGaloisRepresentation (K := SeparableClosure F) ℓ).range
 
-include h in
 /-- **Without potential complex multiplication, `Aut_O(E[ℓ])` is all of `Aut(E[ℓ])`**: the
 geometric endomorphisms are integers, which act on `E[ℓ]` by scalars. -/
-lemma torsionGeometricEndCentralizer_eq_top : W.torsionGeometricEndCentralizer ℓ = ⊤ := by
+lemma torsionGeometricEndCentralizer_eq_top (h : ¬W.HasGeometricCM) :
+    W.torsionGeometricEndCentralizer ℓ = ⊤ := by
   have hS : Submonoid.centralizer
       (Set.range (Hom.torsionRepresentation (W⁄(SeparableClosure F)).toAffine ℓ)) = ⊤ := by
     refine eq_top_iff.mpr fun g _ ↦ ?_
@@ -70,10 +71,9 @@ lemma torsionGeometricEndCentralizer_eq_top : W.torsionGeometricEndCentralizer �
     exact (Int.cast_commute n g).eq
   rw [torsionGeometricEndCentralizer, hS, Submonoid.units_top]
 
-include h in
 /-- **Without potential complex multiplication, the mod-`ℓ` representation is maximal exactly when
 its image contains `SL₂(𝔽_ℓ)`**, that is, every automorphism of `E[ℓ]` of determinant `1`. -/
-lemma isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM :
+lemma isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM (h : ¬W.HasGeometricCM) :
     W.IsMaximalModGaloisRepresentation ℓ ↔ (Units.map LinearMap.det).ker ≤
     (W.modGaloisRepresentation (K := SeparableClosure F) ℓ).range := by
   rw [IsMaximalModGaloisRepresentation, W.torsionGeometricEndCentralizer_eq_top ℓ h, inf_top_eq]

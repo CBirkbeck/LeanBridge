@@ -27,29 +27,38 @@ open List
 /-! ## Generic (`CommRing`) truncated power-series operations -/
 
 section Generic
+
 variable {R : Type*} [CommRing R] [DecidableEq R]
 
 /-- Truncating addition over any ring. -/
 def addTruncG (n : ℕ) (a b : List R) : List R := (a.addPointwise b).take n
+
 /-- Truncating multiplication (convolution) over any ring. -/
 def mulTruncG (n : ℕ) (a b : List R) : List R := (a.convolve b).take n
+
 /-- Truncating scalar multiplication over any ring. -/
 def smulTruncG (n : ℕ) (c : R) (l : List R) : List R := (l.mulPointwise c).take n
+
 /-- Unit power series truncated to length `n`, over any ring. -/
 def oneTruncG (n : ℕ) : List R := (range n).map fun i => if i = 0 then (1 : R) else 0
+
 /-- Truncating power over any ring. -/
 def powTruncG (n : ℕ) (l : List R) : ℕ → List R
   | 0 => oneTruncG n
   | k + 1 => mulTruncG n l (powTruncG n l k)
+
 /-- q-expansion of `E₄` truncated to length `n`, over any ring. -/
 def E4G (n : ℕ) : List R :=
   (range n).map fun m => if m = 0 then (1 : R) else 240 * (sigmaKK 3 m : R)
+
 /-- q-expansion of `E₆` truncated to length `n`, over any ring. -/
 def E6G (n : ℕ) : List R :=
   (range n).map fun m => if m = 0 then (1 : R) else -504 * (sigmaKK 5 m : R)
+
 /-- Truncated q-expansion of the monomial `c · E₄^a · E₆^b`, over any ring. -/
 def monomialEisG (a b : ℕ) (c : R) (n : ℕ) : List R :=
   smulTruncG n c (mulTruncG n (powTruncG n (E4G n) a) (powTruncG n (E6G n) b))
+
 /-- Truncated q-expansion of `Σ (a,b,c) ∈ P, c · E₄^a · E₆^b`, over any ring. -/
 def evalEisListG (P : List (ℕ × ℕ × R)) (n : ℕ) : List R :=
   P.foldr (fun abc acc => addTruncG n (monomialEisG abc.1 abc.2.1 abc.2.2 n) acc) []
@@ -70,8 +79,7 @@ lemma monomialEisList_eq_G (a b : ℕ) (c : ℚ) (n : ℕ) :
   simp only [monomialEisList, monomialEisG, powTrunc_eq_G, mulTrunc, mulTruncG, smulTrunc,
     smulTruncG, E4_qexpList, E4G, E6_qexpList, E6G]
 
-lemma evalEisList_eq_G (P : List (ℕ × ℕ × ℚ)) (n : ℕ) :
-    evalEisList P n = evalEisListG P n := by
+lemma evalEisList_eq_G (P : List (ℕ × ℕ × ℚ)) (n : ℕ) : evalEisList P n = evalEisListG P n := by
   induction P with
   | nil => rfl
   | cons abc tl ih =>
@@ -92,6 +100,7 @@ lemma addPointwise_map_add {M N : Type*} [AddMonoid M] [AddMonoid N] (g : M → 
     | cons y ys => simp [List.addPointwise, hadd, ih]
 
 section RingHomMap
+
 variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-- A ring hom commutes with `mulPointwise`. -/
@@ -130,6 +139,7 @@ end RingHomMap
 /-! ## `evalEisListG` commutes with ring homomorphisms -/
 
 section Hom
+
 variable {R S : Type*} [CommRing R] [CommRing S]
 
 lemma mulTruncG_map (f : R →+* S) (n : ℕ) (a b : List R) :
@@ -144,8 +154,7 @@ lemma smulTruncG_map (f : R →+* S) (n : ℕ) (c : R) (l : List R) :
     (smulTruncG n c l).map f = smulTruncG n (f c) (l.map f) := by
   simp only [smulTruncG, List.map_take, mulPointwise_map]
 
-lemma oneTruncG_map (f : R →+* S) (n : ℕ) :
-    (oneTruncG (R := R) n).map f = oneTruncG n := by
+lemma oneTruncG_map (f : R →+* S) (n : ℕ) : (oneTruncG (R := R) n).map f = oneTruncG n := by
   simp only [oneTruncG, List.map_map]
   apply List.map_congr_left
   intro i _
@@ -189,6 +198,7 @@ end Hom
 /-! ## `evalEisListG` and constant scaling of coefficients -/
 
 section Scale
+
 variable {R : Type*} [CommRing R]
 
 lemma addTruncG_map_mul (c : R) (n : ℕ) (a b : List R) : (addTruncG n a b).map (fun x => c * x) =
@@ -219,7 +229,7 @@ end Scale
 /-- The slow rational evaluation of a polynomial with coefficients `(z : ℚ) / D` equals the fast
 integer evaluation (over `ℤ`) with each result divided by `D`. The heavy `decide +kernel` work
 can therefore be performed over `ℤ`. -/
-theorem evalEisList_eq_intCast_div (Pz : List (ℕ × ℕ × ℤ)) (D : ℤ) (N : ℕ) :
+lemma evalEisList_eq_intCast_div (Pz : List (ℕ × ℕ × ℤ)) (D : ℤ) (N : ℕ) :
     evalEisList (Pz.map (fun t => (t.1, t.2.1, (t.2.2 : ℚ) / D))) N
       = (evalEisListZ Pz N).map (fun z : ℤ => (z : ℚ) / D) := by
   rw [evalEisList_eq_G]

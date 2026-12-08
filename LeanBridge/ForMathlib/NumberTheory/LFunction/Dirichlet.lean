@@ -44,7 +44,7 @@ divide the conductor, such as the trivial character modulo `2`, whose L-function
   character has absolute value `1`.
 -/
 
-open Complex TauCeti
+open Complex TauCeti DirichletCharacter
 
 open Polynomial (C X)
 
@@ -143,8 +143,6 @@ lemma completedLFunction_conj (hs : s ≠ 1) :
 end DirichletCharacter
 
 namespace AnalyticLFunction
-
-open DirichletCharacter
 
 variable [NeZero N]
 

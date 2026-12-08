@@ -61,7 +61,7 @@ representations, which are not proved here.
   field are invariants of the Galois orbit.
 -/
 
-open UpperHalfPlane TauCeti.Multiquadratic
+open UpperHalfPlane TauCeti Multiquadratic
 
 namespace DirichletCharacter
 
@@ -131,8 +131,7 @@ namespace HeckeRing.GL2.Newform
 
 variable {N N' N₁ N₂ M : ℕ} [NeZero N] [NeZero N'] [NeZero N₁] [NeZero N₂] {k k' k₁ k₂ : ℤ}
   {f : Newform N k} {χ : DirichletCharacter ℂ M} {g : Newform N' k'} {f₁ : Newform N₁ k₁}
-  {g₁ : Newform N₂ k₂} {σ : Gal(ℂ/ℚ)} {D : ℤ} (hσ : f.IsGaloisConjugateBy σ g)
-  (hfg : f.IsGaloisConjugate g)
+  {g₁ : Newform N₂ k₂} {σ : Gal(ℂ/ℚ)} {D : ℤ}
 
 /-- **Twists are Galois equivariant**: if `g` is a twist of `f` by `χ` at almost all primes, then
 `σ(g)` is a twist of `σ(f)` by `σ ∘ χ`. -/
@@ -161,10 +160,10 @@ variable (f) in
 lemma hasSelfTwist_one : f.HasSelfTwist (1 : DirichletCharacter ℂ 1) :=
   ⟨one_ne_zero, DirichletCharacter.isPrimitive_one_level_one, f.isTwistAtAlmostAllPrimes_one⟩
 
-include hσ in
 /-- **Self twists are Galois equivariant**: if `f` has a self twist by `χ`, then its Galois
 conjugate `σ(f)` has a self twist by `σ ∘ χ`. -/
-lemma IsGaloisConjugateBy.hasSelfTwist (hf : f.HasSelfTwist χ) : g.HasSelfTwist (χ.ringHomComp σ) :=
+lemma IsGaloisConjugateBy.hasSelfTwist (hσ : f.IsGaloisConjugateBy σ g) (hf : f.HasSelfTwist χ) :
+    g.HasSelfTwist (χ.ringHomComp σ) :=
   ⟨hf.1, hf.2.1.ringHomComp _ (RingHom.injective (σ : ℂ →+* ℂ)), hf.2.2.map hσ hσ⟩
 
 variable (f D) in
@@ -212,35 +211,31 @@ lemma HasRM.exists_hasSelfTwist (hf : f.HasRM) :
   hf.elim fun D ⟨hD, hD1, hχ⟩ ↦ ⟨D.natAbs, hD.kroneckerChar, hχ, hD.isQuadratic_kroneckerChar,
     hD.even_kroneckerChar (by omega), hD.kroneckerChar_ne_one hD1.ne'⟩
 
-include hσ in
-lemma IsGaloisConjugateBy.hasSelfTwist_kroneckerChar (hD : D.IsFundamentalDiscr)
-    (hχ : f.HasSelfTwist hD.kroneckerChar) : g.HasSelfTwist hD.kroneckerChar :=
+lemma IsGaloisConjugateBy.hasSelfTwist_kroneckerChar (hσ : f.IsGaloisConjugateBy σ g)
+    (hD : D.IsFundamentalDiscr) (hχ : f.HasSelfTwist hD.kroneckerChar) :
+    g.HasSelfTwist hD.kroneckerChar :=
   hD.ringHomComp_kroneckerChar σ ▸ hσ.hasSelfTwist hχ
 
-include hσ in
-lemma IsGaloisConjugateBy.hasCMBy (hf : f.HasCMBy D) : g.HasCMBy D :=
+lemma IsGaloisConjugateBy.hasCMBy (hσ : f.IsGaloisConjugateBy σ g) (hf : f.HasCMBy D) :
+    g.HasCMBy D :=
   hf.elim fun hD ⟨hD0, hχ⟩ ↦ ⟨hD, hD0, hσ.hasSelfTwist_kroneckerChar hD hχ⟩
 
-include hσ in
-lemma IsGaloisConjugateBy.hasRMBy (hf : f.HasRMBy D) : g.HasRMBy D :=
+lemma IsGaloisConjugateBy.hasRMBy (hσ : f.IsGaloisConjugateBy σ g) (hf : f.HasRMBy D) :
+    g.HasRMBy D :=
   hf.elim fun hD ⟨hD1, hχ⟩ ↦ ⟨hD, hD1, hσ.hasSelfTwist_kroneckerChar hD hχ⟩
 
-include hfg in
 /-- **Complex multiplication by a given field is an invariant of the Galois orbit.** -/
-lemma IsGaloisConjugate.hasCMBy_iff : f.HasCMBy D ↔ g.HasCMBy D :=
+lemma IsGaloisConjugate.hasCMBy_iff (hfg : f.IsGaloisConjugate g) : f.HasCMBy D ↔ g.HasCMBy D :=
   hfg.elim fun _ h ↦ ⟨h.hasCMBy, h.symm.hasCMBy⟩
 
-include hfg in
 /-- **Real multiplication by a given field is an invariant of the Galois orbit.** -/
-lemma IsGaloisConjugate.hasRMBy_iff : f.HasRMBy D ↔ g.HasRMBy D :=
+lemma IsGaloisConjugate.hasRMBy_iff (hfg : f.IsGaloisConjugate g) : f.HasRMBy D ↔ g.HasRMBy D :=
   hfg.elim fun _ h ↦ ⟨h.hasRMBy, h.symm.hasRMBy⟩
 
-include hfg in
-lemma IsGaloisConjugate.hasCM_iff : f.HasCM ↔ g.HasCM :=
+lemma IsGaloisConjugate.hasCM_iff (hfg : f.IsGaloisConjugate g) : f.HasCM ↔ g.HasCM :=
   exists_congr fun _ ↦ hfg.hasCMBy_iff
 
-include hfg in
-lemma IsGaloisConjugate.hasRM_iff : f.HasRM ↔ g.HasRM :=
+lemma IsGaloisConjugate.hasRM_iff (hfg : f.IsGaloisConjugate g) : f.HasRM ↔ g.HasRM :=
   exists_congr fun _ ↦ hfg.hasRMBy_iff
 
 end HeckeRing.GL2.Newform

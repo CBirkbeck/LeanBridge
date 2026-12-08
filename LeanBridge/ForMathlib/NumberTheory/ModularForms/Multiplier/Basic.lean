@@ -29,7 +29,8 @@ nonzero function satisfying that law, since `-I` fixes every point of `ℍ` and 
   `χ` is a multiplier system of weight `k` exactly when `χ(-1) = (-1) ^ k`.
 -/
 
-open Matrix.SpecialLinearGroup TauCeti
+open Matrix SpecialLinearGroup TauCeti
+
 open scoped MatrixGroups ModularForm UpperHalfPlane
 
 namespace MonoidHom
@@ -57,7 +58,7 @@ lemma isMultiplierSystem_of_slash_eq_smul {f : ℍ → ℂ} (hf : f ≠ 0)
 
 lemma IsMultiplierSystem.mul (hv : v.IsMultiplierSystem k) (hw : w.IsMultiplierSystem l) :
     (v * w).IsMultiplierSystem (k + l) :=
-  fun h ↦ by rw [mul_apply, hv h, hw h, zpow_add]
+  fun h ↦ by rw [mul_apply, hv h, hw h, zpow_add (_ : Circle)]
 
 lemma isMultiplierSystem_one_iff :
     (1 : Γ →* Circle).IsMultiplierSystem k ↔ ((-1 : GL (Fin 2) ℝ) ∈ Γ → Even k) := by

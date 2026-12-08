@@ -63,7 +63,7 @@ variable (γ : GL (Fin 2) ℝ) (z : ℍ) in
 noncomputable def maassSlash : ℂ :=
   Complex.exp (-(Complex.I * k * (denom γ z).arg)) * f ↑(γ • z)
 
-variable (Γ) in
+variable (Γ eigenvalue) in
 /-- A function `f` on the upper half-plane, given on `ℂ`, is a **Maass form of weight `k`** (LMFDB
 `mf.maass.mwf`, `mf.maass.mwf.weight`) with **multiplier system** `v` on a subgroup `Γ` of
 `GL(2, ℝ)` and eigenvalue `λ` if it is smooth on `ℍ`, square-integrable on `Γ \ ℍ`, satisfies
@@ -77,7 +77,7 @@ unitary, and it is part of the notion of a Maass form. The condition at `γ` det
 `f ≠ 0`; for instance `-1 ∈ Γ` acts trivially with `Arg(-1) = π`, forcing `v(-1) = exp(-ikπ)` for
 `f ≠ 0`. For `k ≠ 0` the knowl's groups lie in `SL(2, ℝ)`: an element of negative determinant
 exchanges `Δ_k` and `Δ_{-k}`, so it leaves only degenerate forms. -/
-def IsMaassFormOfWeight (v : Γ → Circle) (eigenvalue : ℂ) : Prop :=
+def IsMaassFormOfWeight (v : Γ → Circle) : Prop :=
   ContDiffOn ℝ ∞ f {z | 0 < z.im} ∧
     (∃ D : Set ℍ, IsFundamentalDomain (Γ.map ProjGenLinGroup.mk) D ∧
       IntegrableOn (fun z : ℍ ↦ ‖f z‖ ^ 2) D) ∧
@@ -86,14 +86,14 @@ def IsMaassFormOfWeight (v : Γ → Circle) (eigenvalue : ℂ) : Prop :=
 
 /-- **Weight `0` with trivial multiplier**: these Maass forms are those of `IsMaassForm`. -/
 lemma isMaassFormOfWeight_zero_iff :
-    IsMaassFormOfWeight Γ 0 f 1 eigenvalue ↔ IsMaassForm Γ f eigenvalue := by
+    IsMaassFormOfWeight Γ 0 f eigenvalue 1 ↔ IsMaassForm Γ f eigenvalue := by
   simp [IsMaassFormOfWeight, IsMaassForm, maassSlash, maassLaplacian]
 
 variable {k f} in
 /-- **The complex conjugate of a Maass form of weight `k`** and multiplier `v` on `Γ` is a Maass
 form of weight `-k` on `Γ`, with the multiplier `v⁻¹ = conj v` and the conjugate eigenvalue. -/
-lemma IsMaassFormOfWeight.conj {μ : Γ → Circle} (hf : IsMaassFormOfWeight Γ k f μ eigenvalue) :
-    IsMaassFormOfWeight Γ (-k) (fun u ↦ conj (f u)) (fun γ ↦ (μ γ)⁻¹) (conj eigenvalue) := by
+lemma IsMaassFormOfWeight.conj {μ : Γ → Circle} (hf : IsMaassFormOfWeight Γ k f eigenvalue μ) :
+    IsMaassFormOfWeight Γ (-k) (fun u ↦ conj (f u)) (conj eigenvalue) (fun γ ↦ (μ γ)⁻¹) := by
   refine ⟨conjCLE.contDiff.comp_contDiffOn hf.1, by simpa using hf.2.1, fun γ z ↦ ?_,
     fun u hu ↦ ?_⟩
   · simpa [maassSlash, ← exp_conj, ← Circle.coe_inv_eq_conj] using congrArg conj (hf.2.2.1 γ z)

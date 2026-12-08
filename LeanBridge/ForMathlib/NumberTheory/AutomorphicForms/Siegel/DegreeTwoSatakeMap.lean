@@ -273,8 +273,8 @@ lemma tpRep_int (i : TpIndex p) : ∃ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fi
   · exact ⟨fromBlocks 1 !![(t₀ : ℤ), t₁; t₁, t₂] 0 !![(p : ℤ), 0; 0, p], by
       ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp [borelNF, tpExp, tpData]⟩
 
-lemma tpRep_mem (i : TpIndex p) : tpRep i ∈ DoubleCoset.doubleCoset
-    ((heckeCosetDiag p 0 0 1).rep : GL₄) (Γ₂ : Set GL₄) Γ₂ := by
+lemma tpRep_mem (i : TpIndex p) :
+    tpRep i ∈ DoubleCoset.doubleCoset ((heckeCosetDiag p 0 0 1).rep : GL₄) (Γ₂ : Set GL₄) Γ₂ := by
   have hmon : tpRep i ∈ heckeMonoidAt (Fin 2) p := borelNFGL_mem_heckeMonoidAt (tpRep_int i)
   have hdet₀ : ((tpRep i : GL₄) : M₄).det = (p : ℚ) ^ (2 * 1) :=
     det_borelNFGL (δ := 1) _ _ _ _

@@ -60,8 +60,7 @@ lemma one_le_topArtinSlopeOfIsGalois (h : 0 ≤ largestLowerJump K L) :
 
 /-- **Top Artin slope `0` means unramified** (LMFDB `modlgal.top_slope`): the top Artin slope of a
 finite Galois extension of nonarchimedean local fields is `0` exactly when it is unramified. -/
-lemma topArtinSlopeOfIsGalois_eq_zero_iff :
-    topArtinSlopeOfIsGalois K L = 0 ↔ IsUnramified K L := by
+lemma topArtinSlopeOfIsGalois_eq_zero_iff : topArtinSlopeOfIsGalois K L = 0 ↔ IsUnramified K L := by
   rw [← lowerRamificationGroup_zero_eq_bot_iff]
   constructor
   · intro h

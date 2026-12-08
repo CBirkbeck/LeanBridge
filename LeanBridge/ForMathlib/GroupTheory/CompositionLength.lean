@@ -30,6 +30,8 @@ factors.
   nor simple has the descriptor "Non-solvable - n", `n` the length of its composition series.
 -/
 
+open Subgroup
+
 variable {G : Type*} [Group G]
 
 namespace Subgroup
@@ -93,8 +95,6 @@ end SubnormalSeries
 end Subgroup
 
 namespace Group
-
-open Subgroup
 
 variable {s : SubnormalSeries G}
 

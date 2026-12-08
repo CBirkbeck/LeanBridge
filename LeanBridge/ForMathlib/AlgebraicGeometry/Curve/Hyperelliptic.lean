@@ -40,6 +40,7 @@ is defined over `K`; away from characteristic two it then has a Weierstrass mode
 namespace AlgebraicGeometry.Scheme
 
 open CategoryTheory TauCeti
+
 open scoped IntermediateField
 
 universe u

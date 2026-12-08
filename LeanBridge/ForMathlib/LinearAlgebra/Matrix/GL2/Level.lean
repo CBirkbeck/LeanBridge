@@ -62,7 +62,7 @@ end Subgroup
 
 namespace Matrix.GeneralLinearGroup
 
-variable {n : Type*} [Fintype n] [DecidableEq n] (ℓ : ℕ) [Fact ℓ.Prime] (N : ℕ)
+variable {n : Type*} [DecidableEq n] (ℓ : ℕ) [Fact ℓ.Prime] (N : ℕ)
 
 private lemma exists_inf_comap_map_eq {Γ : Type*} [Group Γ] [TopologicalSpace Γ] {Q : ℕ → Type*}
     [∀ N, Group (Q N)] (π : ∀ N, Γ →* Q N)
@@ -74,17 +74,18 @@ private lemma exists_inf_comap_map_eq {Γ : Type*} [Group Γ] [TopologicalSpace 
   rcases Subgroup.mem_inf.mp hg with ⟨hgG, hg⟩
   exact (Set.ext_iff.mp hUH ⟨g, hgG⟩).mp (hker g hg)
 
+variable [Fintype n] in
 /-- **Reduction modulo `N`** of `GL_n(ℤ_ℓ)`: as `ℤ_ℓ / N ℤ_ℓ = ℤ / ℓ ^ v_ℓ(N) ℤ`, it reduces the
 entries modulo `ℓ ^ v_ℓ(N)`. -/
 noncomputable def padicReduction : GL n ℤ_[ℓ] →* GL n (ZMod (ℓ ^ N.factorization ℓ)) :=
   map (PadicInt.toZModPow (N.factorization ℓ))
 
-omit [Fintype n] in
 lemma map_toZModPow_eq_one_of_le {e e' : ℕ} (h : e ≤ e') {A : Matrix n n ℤ_[ℓ]}
     (hA : A.map (PadicInt.toZModPow e') = 1) : A.map (PadicInt.toZModPow e) = 1 := by
   rw [← PadicInt.zmod_cast_comp_toZModPow e e' h, RingHom.coe_comp, ← Matrix.map_map, hA,
     Matrix.map_one _ (map_zero _) (map_one _)]
 
+variable [Fintype n] in
 lemma ker_map_toZModPow_mono {e e' : ℕ} (h : e ≤ e') :
     (map (n := n) (PadicInt.toZModPow (p := ℓ) e')).ker ≤ (map (PadicInt.toZModPow e)).ker :=
   fun _ hg ↦ Units.ext (map_toZModPow_eq_one_of_le ℓ h (congr_arg Units.val hg))
@@ -100,9 +101,8 @@ lemma exists_toZModPow_eq_imp_mem {x : ℤ_[ℓ]} {V : Set ℤ_[ℓ]} (hV : V �
   have hle : ‖y - x‖ ≤ (ℓ : ℝ)⁻¹ ^ e := by
     simpa using (PadicInt.norm_le_pow_iff_mem_span_pow _ e).mpr hmem
   rw [Metric.mem_ball, dist_eq_norm]
-  exact lt_of_le_of_lt hle he
+  exact hle.trans_lt he
 
-omit [Fintype n] in
 lemma exists_map_toZModPow_eq_one_imp_mem {U : Set (Matrix n n ℤ_[ℓ])} (hU : U ∈ 𝓝 1) :
     ∃ e : ℕ, ∀ A : Matrix n n ℤ_[ℓ], A.map (PadicInt.toZModPow e) = 1 → A ∈ U := by
   have hdir :
@@ -120,6 +120,7 @@ lemma exists_map_toZModPow_eq_one_imp_mem {U : Set (Matrix n n ℤ_[ℓ])} (hU :
   rcases (Filter.mem_iInf_of_directed hdir U).mp (hle hU) with ⟨e, he⟩
   exact ⟨e, fun A hA ↦ Filter.mem_principal.mp he hA⟩
 
+variable [Fintype n] in
 lemma exists_map_toZModPow_eq_one_imp_mem_GL {U : Set (GL n ℤ_[ℓ])} (hU : U ∈ 𝓝 1) :
     ∃ e : ℕ, ∀ g : GL n ℤ_[ℓ], map (PadicInt.toZModPow e) g = 1 → g ∈ U := by
   rw [Units.isInducing_embedProduct.nhds_eq_comap, Filter.mem_comap] at hU
@@ -134,6 +135,7 @@ lemma exists_map_toZModPow_eq_one_imp_mem_GL {U : Set (GL n ℤ_[ℓ])} (hU : U 
   · exact congr_arg Units.val
       (ker_map_toZModPow_mono ℓ (le_max_right _ _) (inv_mem (MonoidHom.mem_ker.mpr hg)))
 
+variable [Fintype n] in
 lemma exists_padicReduction_eq_one_imp_mem {U : Set (GL n ℤ_[ℓ])} (hU : U ∈ 𝓝 1) :
     ∃ N, 0 < N ∧ ∀ g, padicReduction ℓ N g = 1 → g ∈ U := by
   rcases exists_map_toZModPow_eq_one_imp_mem_GL ℓ hU with ⟨e, he⟩
@@ -142,8 +144,7 @@ lemma exists_padicReduction_eq_one_imp_mem {U : Set (GL n ℤ_[ℓ])} (hU : U �
 
 section Padic
 
-variable (G : Subgroup (GL n ℤ_[ℓ])) {H : Subgroup (GL n ℤ_[ℓ])} (hHG : H ≤ G)
-  (hH : IsOpen (H.subgroupOf G : Set G))
+variable [Fintype n] (G : Subgroup (GL n ℤ_[ℓ])) {H : Subgroup (GL n ℤ_[ℓ])}
 
 variable (H) in
 /-- The **level** (LMFDB `gl2.level`) of a subgroup `H` of a matrix group `G ≤ GL_n(ℤ_ℓ)`: the least
@@ -170,36 +171,34 @@ lemma exists_padicLevel_eq_pow
   rw [padicReduction, he]
   exact hmem.2
 
-include hHG hH in
 /-- **An open subgroup of a matrix group `G ≤ GL_n(ℤ_ℓ)` is the inverse image in `G` of its
 reduction modulo some positive integer**, so it has a level. -/
-lemma exists_inf_comap_map_padicReduction_eq :
+lemma exists_inf_comap_map_padicReduction_eq (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
     ∃ N, 0 < N ∧ G ⊓ (H.map (padicReduction ℓ N)).comap (padicReduction ℓ N) = H :=
   exists_inf_comap_map_eq _ (fun _ ↦ exists_padicReduction_eq_one_imp_mem ℓ) hHG hH
 
-include hHG hH in
 /-- **The level of an open subgroup of a matrix group over `ℤ_ℓ` is positive.** -/
-lemma padicLevel_pos : 0 < padicLevel ℓ G H :=
+lemma padicLevel_pos (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) : 0 < padicLevel ℓ G H :=
   (Nat.sInf_mem (exists_inf_comap_map_padicReduction_eq ℓ G hHG hH) : padicLevel ℓ G H ∈ _).1
 
-include hHG hH in
 /-- **An open subgroup of a matrix group over `ℤ_ℓ` is the inverse image of its reduction modulo
 its level.** -/
-lemma inf_comap_map_padicReduction_padicLevel : G ⊓
-    (H.map (padicReduction ℓ (padicLevel ℓ G H))).comap (padicReduction ℓ (padicLevel ℓ G H)) = H :=
+lemma inf_comap_map_padicReduction_padicLevel (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
+    G ⊓ (H.map (padicReduction ℓ (padicLevel ℓ G H))).comap (padicReduction ℓ (padicLevel ℓ G H)) =
+      H :=
   (Nat.sInf_mem (exists_inf_comap_map_padicReduction_eq ℓ G hHG hH) : padicLevel ℓ G H ∈ _).2
 
-include hHG hH in
 /-- **The level of an open subgroup of a matrix group over `ℤ_ℓ` is a power of `ℓ`.** -/
-lemma exists_padicLevel_eq_pow_of_isOpen : ∃ k, padicLevel ℓ G H = ℓ ^ k :=
+lemma exists_padicLevel_eq_pow_of_isOpen (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
+    ∃ k, padicLevel ℓ G H = ℓ ^ k :=
   exists_padicLevel_eq_pow ℓ G (exists_inf_comap_map_padicReduction_eq ℓ G hHG hH)
 
 end Padic
 
 section Adelic
 
-variable (G : Subgroup (∀ ℓ : Nat.Primes, GL n ℤ_[ℓ])) {H : Subgroup (∀ ℓ : Nat.Primes, GL n ℤ_[ℓ])}
-  (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G))
+variable [Fintype n] (G : Subgroup (∀ ℓ : Nat.Primes, GL n ℤ_[ℓ]))
+  {H : Subgroup (∀ ℓ : Nat.Primes, GL n ℤ_[ℓ])}
 
 /-- **Reduction modulo `N`** of `GL_n(ℤ̂) = ∏_ℓ GL_n(ℤ_ℓ)`: reduction modulo `ℓ ^ v_ℓ(N)` at each
 prime `ℓ`, with values in `∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ) = GL_n(ℤ / N ℤ)`. -/
@@ -227,22 +226,20 @@ lemma exists_adelicReduction_eq_one_imp_mem {U : Set (∀ ℓ : Nat.Primes, GL n
   exact ker_map_toZModPow_mono ℓ ((ℓ.prop.pow_dvd_iff_le_factorization hN.ne').mp
     (Finset.dvd_prod_of_mem _ hℓ)) hgℓ
 
-include hHG hH in
 /-- **An open subgroup of a matrix group `G ≤ GL_n(ℤ̂)` is the inverse image in `G` of its
 reduction modulo some positive integer**, so it has a level. -/
-lemma exists_inf_comap_map_adelicReduction_eq :
+lemma exists_inf_comap_map_adelicReduction_eq (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
     ∃ N, 0 < N ∧ G ⊓ (H.map (adelicReduction N)).comap (adelicReduction N) = H :=
   exists_inf_comap_map_eq _ (fun _ ↦ exists_adelicReduction_eq_one_imp_mem) hHG hH
 
-include hHG hH in
 /-- **The level of an open subgroup of a matrix group over `ℤ̂` is positive.** -/
-lemma adelicLevel_pos : 0 < adelicLevel G H :=
+lemma adelicLevel_pos (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) : 0 < adelicLevel G H :=
   (Nat.sInf_mem (exists_inf_comap_map_adelicReduction_eq G hHG hH) : adelicLevel G H ∈ _).1
 
-include hHG hH in
 /-- **An open subgroup of a matrix group over `ℤ̂` is the inverse image of its reduction modulo its
 level.** -/
-lemma inf_comap_map_adelicReduction_adelicLevel :
+lemma inf_comap_map_adelicReduction_adelicLevel (hHG : H ≤ G)
+    (hH : IsOpen (H.subgroupOf G : Set G)) :
     G ⊓ (H.map (adelicReduction (adelicLevel G H))).comap (adelicReduction (adelicLevel G H)) = H :=
   (Nat.sInf_mem (exists_inf_comap_map_adelicReduction_eq G hHG hH) : adelicLevel G H ∈ _).2
 

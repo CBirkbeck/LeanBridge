@@ -31,9 +31,10 @@ namespace TauCeti.GaloisAction
 variable {𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)} {w w' : ℤ} {a b : ℍ → ℂ} {ι : Type*} {s : Finset ι}
   {c : ι → ℍ → ℂ}
 
+variable (a) in
 /-- The cusp function at period one of a function on the upper half-plane is analytic at `0`: the
 functions for which the `q`-expansion is multiplicative. -/
-abbrev HasQExpansion (a : ℍ → ℂ) : Prop :=
+abbrev HasQExpansion : Prop :=
   AnalyticAt ℂ (cuspFunction 1 a) 0
 
 lemma HasQExpansion.mul (ha : HasQExpansion a) (hb : HasQExpansion b) : HasQExpansion (a * b) := by
@@ -48,12 +49,14 @@ lemma HasQExpansion.smul (ha : HasQExpansion a) (c : ℂ) : HasQExpansion (c •
   rw [HasQExpansion, cuspFunction_smul ha.continuousAt]
   exact AnalyticAt.const_smul ha
 
+variable (𝒢 w a) in
 /-- A function on the upper half-plane **is a modular form** of level `𝒢` and weight `w`. -/
-def IsForm (𝒢 : Subgroup (GL (Fin 2) ℝ)) (w : ℤ) (a : ℍ → ℂ) : Prop :=
+def IsForm : Prop :=
   ∃ g : ModularForm 𝒢 w, ⇑g = a
 
+variable (𝒢 w a) in
 /-- A function on the upper half-plane **is a cusp form** of level `𝒢` and weight `w`. -/
-def IsCuspForm (𝒢 : Subgroup (GL (Fin 2) ℝ)) (w : ℤ) (a : ℍ → ℂ) : Prop :=
+def IsCuspForm : Prop :=
   ∃ g : CuspForm 𝒢 w, ⇑g = a
 
 lemma isForm_coe (g : ModularForm 𝒢 w) : IsForm 𝒢 w g :=
@@ -106,9 +109,10 @@ lemma IsCuspForm.sum (hc : ∀ i ∈ s, IsCuspForm 𝒢 w (c i)) : IsCuspForm �
     rw [Finset.sum_insert hi]
     exact (hc i <| s.mem_insert_self i).add <| ih fun j hj ↦ hc j <| Finset.mem_insert_of_mem hj
 
+variable (𝒢) in
 /-- The coset of `δ⁻¹` in `SL₂(ℤ) ⧸ 𝒢`, the index of the translate `f ∣ δ` in the norm and the trace
 down to level one. -/
-noncomputable def cosetOf (𝒢 : Subgroup (GL (Fin 2) ℝ)) (δ : SL(2, ℤ)) : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ :=
+noncomputable def cosetOf (δ : SL(2, ℤ)) : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ :=
   ⟦⟨SpecialLinearGroup.mapGL ℝ δ⁻¹, δ⁻¹, rfl⟩⟧
 
 lemma quotientFunc_cosetOf {F : Type*} [FunLike F ℍ ℂ] [SlashInvariantFormClass F 𝒢 w] (g : F)

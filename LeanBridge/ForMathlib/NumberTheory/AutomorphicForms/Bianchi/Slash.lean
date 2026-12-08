@@ -22,6 +22,7 @@ the `k`-th symmetric power of the standard representation of `GL(2, ℂ)` on `�
 -/
 
 open Complex Matrix TauCeti WithLp
+
 open scoped ComplexConjugate MatrixGroups
 
 namespace HyperbolicThreeSpace
@@ -79,8 +80,7 @@ lemma bianchiSlash_smul (c : ℂ) : bianchiSlash k γ (c • F) = c • bianchiS
 noncomputable def extend {V : Type*} [Zero V] (f : HyperbolicThreeSpace → V) : ℂ × ℝ → V :=
   fun q ↦ if h : 0 < q.2 then f (.mk (toLp 2 q) h) else 0
 
-lemma extend_coords {V : Type*} [Zero V] (f : HyperbolicThreeSpace → V) :
-    extend f z.coords = f z :=
+lemma extend_coords {V : Type*} [Zero V] (f : HyperbolicThreeSpace → V) : extend f z.coords = f z :=
   dite_eq_left z.height_pos
 
 /-- **The weight 2 slash operator**: `F ∣_2 γ` is the weight 2 slash operator of LMFDB

@@ -63,8 +63,7 @@ lemma mem_adelicIdeal_iff : r ∈ adelicIdeal 𝔑 ↔
       Valued.v (r v) ≤ exp (-(n : ℤ)) :=
   Iff.rfl
 
-lemma mem_integralAdeles_of_mem_adelicIdeal (hr : r ∈ adelicIdeal 𝔑) :
-    r ∈ integralAdeles (𝓞 F) F :=
+lemma mem_integralAdeles_of_mem_adelicIdeal (hr : r ∈ adelicIdeal 𝔑) : r ∈ integralAdeles (𝓞 F) F :=
   mem_integralAdeles.mpr fun v ↦ by
     simpa [mem_adicCompletionIntegers] using hr v 0 (by simp)
 
@@ -365,8 +364,8 @@ lemma localGL_mem_levelOne (hv : ¬𝔑 ≤ v.asIdeal) {m : GL (Fin 2) (v.adicCo
         FiniteAdeleRing.one_apply]
       simp
 
-lemma awayFrom_mem_levelOne (hv : ¬𝔑 ≤ v.asIdeal) {y : GL (Fin 2) 𝔸ᶠ[F]}
-    (hy : y ∈ levelOne 𝔑) : awayFrom v y ∈ levelOne 𝔑 :=
+lemma awayFrom_mem_levelOne (hv : ¬𝔑 ≤ v.asIdeal) {y : GL (Fin 2) 𝔸ᶠ[F]} (hy : y ∈ levelOne 𝔑) :
+    awayFrom v y ∈ levelOne 𝔑 :=
   mul_mem (inv_mem (localGL_mem_levelOne hv (atPlace_mem_gl2_of_mem_integralGL hy.1))) hy
 
 variable (v)
@@ -427,8 +426,7 @@ noncomputable def residueRep (b : 𝓞 F ⧸ v.asIdeal) : v.adicCompletion F :=
 
 variable {v}
 
-private lemma inv_mul_mem_iff_of_valued_eq {ϖ x : v.adicCompletion F}
-    (hϖ : Valued.v ϖ = exp (-1)) :
+private lemma inv_mul_mem_iff_of_valued_eq {ϖ x : v.adicCompletion F} (hϖ : Valued.v ϖ = exp (-1)) :
     ϖ⁻¹ * x ∈ v.adicCompletionIntegers F ↔ Valued.v x ≤ exp (-1) := by
   have h₁ : (exp 1 : ℤᵐ⁰) * exp (-1) = 1 := by
     rw [← exp_add]

@@ -41,7 +41,7 @@ proves the four modularity fields of `X`, `Y`, `Z`, `K` in Ibukiyama's structure
 * `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`: `Z ∈ M₄(Γ₀(2))`.
 -/
 
-open Complex Matrix Real
+open Complex Matrix Real SymplecticGroup
 
 namespace SiegelUpperHalfSpace
 
@@ -266,8 +266,6 @@ end IgusaLevelTwo
 
 namespace Ibukiyama
 
-open SymplecticGroup
-
 variable {p : symplecticGroup (Fin 2) ℤ} {A D S : Matrix (Fin 2) (Fin 2) (ZMod 2)}
 
 private lemma thetaConstant_liftChar_smul_pow_four (m n : Fin 2 → ZMod 2)
@@ -296,8 +294,8 @@ private lemma cexp_pow_four_sq (q d : ℤ) : (cexp (-(π * I * (q / 4 + d / 2)))
     push_cast
     ring1⟩
 
-private lemma sub_sq_eq (x : (Fin 2 → ZMod 2) × (Fin 2 → ZMod 2) × (Fin 2 → ZMod 2))
-    (hm : x.1 ≠ 0) (h₀ : x.1 ⬝ᵥ x.2.1 = 0) (h₁ : x.1 ⬝ᵥ x.2.2 = 0) (hn : x.2.1 ≠ x.2.2) :
+private lemma sub_sq_eq (x : (Fin 2 → ZMod 2) × (Fin 2 → ZMod 2) × (Fin 2 → ZMod 2)) (hm : x.1 ≠ 0)
+    (h₀ : x.1 ⬝ᵥ x.2.1 = 0) (h₁ : x.1 ⬝ᵥ x.2.2 = 0) (hn : x.2.1 ≠ x.2.2) :
     (thetaConstant (liftChar x.1) (liftChar x.2.1) Ω ^ 4 -
       thetaConstant (liftChar x.1) (liftChar x.2.2) Ω ^ 4) ^ 2 =
         (thetaConstant ![0, 1] ![0, 0] Ω ^ 4 - thetaConstant ![0, 1] ![1, 0] Ω ^ 4) ^ 2 := by

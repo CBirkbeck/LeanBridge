@@ -38,7 +38,7 @@ namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 universe u
 
-variable {K : Type u} [Field K] {A B : AbelianVariety K} (e : A ≅ B)
+variable {K : Type u} [Field K] {A B : AbelianVariety K}
 
 variable (A) in
 /-- The **endomorphism algebra** `End(A) ⊗ ℚ` of an abelian variety `A`, a `ℚ`-algebra.
@@ -48,10 +48,9 @@ through `Algebra.TensorProduct.leftAlgebra`. -/
 abbrev EndAlgebra : Type u :=
   ℚ ⊗[ℤ] End A
 
-include e in
 /-- An isomorphism of abelian varieties `A ≅ B` induces an isomorphism of `ℚ`-algebras between
 their endomorphism algebras, by conjugation. -/
-noncomputable def EndAlgebra.congr : A.EndAlgebra ≃ₐ[ℚ] B.EndAlgebra :=
+noncomputable def EndAlgebra.congr (e : A ≅ B) : A.EndAlgebra ≃ₐ[ℚ] B.EndAlgebra :=
   tensorCongr AlgEquiv.refl (End.congr e).toIntAlgEquiv
 
 variable (A) in
@@ -66,21 +65,18 @@ def HasComplexMultiplication : Prop :=
   A.IsSimple ∧ ∃ (F : Type u) (_ : Field F) (_ : NumberField F), IsCMField F ∧
     (Module.finrank ℚ F : WithBot ℕ∞) = 2 * A.dim ∧ Nonempty (A.EndAlgebra ≃ₐ[ℚ] F)
 
-variable (hA : A.HasComplexMultiplication)
-
-include hA in
-lemma HasComplexMultiplication.isSimple : A.IsSimple :=
+lemma HasComplexMultiplication.isSimple (hA : A.HasComplexMultiplication) : A.IsSimple :=
   hA.1
 
-include e hA in
-lemma HasComplexMultiplication.of_iso : B.HasComplexMultiplication := by
+lemma HasComplexMultiplication.of_iso (e : A ≅ B) (hA : A.HasComplexMultiplication) :
+    B.HasComplexMultiplication := by
   rcases hA with ⟨hA, F, _, _, hF, hdim, ⟨f⟩⟩
   exact ⟨hA.of_iso e, F, inferInstance, inferInstance, hF, dim_eq_of_iso e ▸ hdim,
     ⟨(EndAlgebra.congr e).symm.trans f⟩⟩
 
-include e in
 /-- Having complex multiplication only depends on the isomorphism class of the abelian variety. -/
-lemma hasComplexMultiplication_congr : A.HasComplexMultiplication ↔ B.HasComplexMultiplication :=
+lemma hasComplexMultiplication_congr (e : A ≅ B) :
+    A.HasComplexMultiplication ↔ B.HasComplexMultiplication :=
   ⟨.of_iso e, .of_iso e.symm⟩
 
 end TauCeti.AlgebraicGeometry.AbelianVariety

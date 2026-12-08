@@ -35,7 +35,9 @@ exponential decay of the `K`-Bessel functions bounds `y^k ⟨H, H⟩_k` in terms
 * `HyperbolicThreeSpace.exists_bianchiNormSq_le_half`: the Sturm bound.
 -/
 
-open MeasureTheory Set Real
+open MeasureTheory Set Real Complex Matrix Module NumberField HilbertModularGroup
+
+open scoped ComplexConjugate MatrixGroups nonZeroDivisors
 
 namespace Complex
 
@@ -63,7 +65,7 @@ lemma exp_le_norm_besselK {r : ℝ} (hr : 1 ≤ r) (hx : 0 < x) :
         ∫ t in Ioi 0, t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) :=
       setIntegral_mono_set hint ((ae_restrict_iff' measurableSet_Ioi).mpr (.of_forall hnn))
         (.of_forall hsub)
-    refine le_trans ?_ h₁
+    refine h₁.trans' ?_
     have h₂ : ∫ t in Ioc (1 : ℝ) 2, rexp (-(5 / 4 * x)) = rexp (-(5 / 4 * x)) := by
       norm_num
     rw [← h₂]
@@ -81,10 +83,6 @@ lemma exp_le_norm_besselK {r : ℝ} (hr : 1 ≤ r) (hx : 0 < x) :
   exact mul_le_mul_of_nonneg_left (hlow.trans (Real.le_norm_self _)) (by norm_num)
 
 end Complex
-
-open Complex Matrix Module NumberField HilbertModularGroup
-
-open scoped ComplexConjugate MatrixGroups nonZeroDivisors
 
 namespace HyperbolicThreeSpace
 
@@ -334,7 +332,7 @@ lemma summable_exp_neg_mul_norm (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) 
     Real.pow_div_factorial_le_exp _ (by positivity) 3
   have h₂ : rexp (-(b * ‖σ α.1‖)) ≤ 6 / (b * ‖σ α.1‖) ^ 3 := by
     rw [Real.exp_neg, inv_le_comm₀ (exp_pos _) (by positivity)]
-    refine le_trans (le_of_eq ?_) h₁
+    refine h₁.trans' (le_of_eq ?_)
     simp [Nat.factorial]
   refine h₂.trans_eq ?_
   rw [Real.rpow_neg hα.le, Real.rpow_ofNat, mul_pow]

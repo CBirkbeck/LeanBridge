@@ -39,6 +39,7 @@ The same automorphisms act semilinearly on `S_k(Γ₁(N))`, so that they map `S_
 -/
 
 open UpperHalfPlane TauCeti CongruenceSubgroup Module GaloisAction Matrix SpecialLinearGroup Algebra
+  HeckeRing GL2
 
 namespace HeckeRing.GL2.Newform
 
@@ -77,8 +78,6 @@ lemma exists_isEmbedding (ι : CoefficientField f →ₐ[ℚ] ℂ) : ∃ g : New
 end HeckeRing.GL2.Newform
 
 namespace TauCeti.GaloisAction
-
-open HeckeRing GL2
 
 variable (σ τ : Gal(ℂ/ℚ)) {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 

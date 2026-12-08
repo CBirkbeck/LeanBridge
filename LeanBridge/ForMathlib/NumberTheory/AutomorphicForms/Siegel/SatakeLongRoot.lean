@@ -156,17 +156,17 @@ lemma IsLongParabolic.mul (hj₀ : (j₀ : ℕ) + 1 = n) (hx : IsLongParabolic j
       (Finset.sum_eq_zero fun m _ ↦ ?_)).trans (add_zero 0)
     · rcases lt_or_ge m a with hma | hma
       · rw [hx.1 a m hma, zero_mul]
-      · rw [hy.1 m c (lt_of_lt_of_le hca hma), mul_zero]
-    · rw [hy.2.2 m c fun h ↦ (lt_irrefl _ (lt_of_lt_of_le (h.2 ▸ hca) (le_of_last hj₀ a))),
+      · rw [hy.1 m c (hca.trans_le hma), mul_zero]
+    · rw [hy.2.2 m c fun h ↦ (lt_irrefl _ ((h.2 ▸ hca).trans_le (le_of_last hj₀ a))),
         mul_zero]
   · rw [Matrix.mul_apply, Fintype.sum_sum_type]
     refine (congrArg₂ (· + ·) (Finset.sum_eq_zero fun m _ ↦ ?_)
       (Finset.sum_eq_zero fun m _ ↦ ?_)).trans (add_zero 0)
-    · rw [hx.2.2 a m fun h ↦ (lt_irrefl _ (lt_of_lt_of_le (h.1 ▸ hac) (le_of_last hj₀ c))),
+    · rw [hx.2.2 a m fun h ↦ (lt_irrefl _ ((h.1 ▸ hac).trans_le (le_of_last hj₀ c))),
         zero_mul]
     · rcases lt_or_ge a m with ham | ham
       · rw [hx.2.1 a m ham, zero_mul]
-      · rw [hy.2.1 m c (lt_of_le_of_lt ham hac), mul_zero]
+      · rw [hy.2.1 m c (ham.trans_lt hac), mul_zero]
   · rw [Matrix.mul_apply, Fintype.sum_sum_type]
     refine (congrArg₂ (· + ·) (Finset.sum_eq_zero fun m _ ↦ ?_)
       (Finset.sum_eq_zero fun m _ ↦ ?_)).trans (add_zero 0)

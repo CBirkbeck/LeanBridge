@@ -30,6 +30,7 @@ arithmetic progressions there is at most one.
 -/
 
 open PowerSeries
+
 open scoped Polynomial
 
 namespace AnalyticLFunction
@@ -45,8 +46,8 @@ noncomputable def eulerFactor : ℂ⟦X⟧ :=
 
 /-- The Euler factor at a prime is the polynomial `Fₚ` of the Euler product of an analytic
 L-function, the polynomial with `Fₚ(x) ∑ₖ a_{pᵏ} xᵏ = 1`. -/
-lemma eulerFactor_eq {F : ℂ[X]}
-    (hF : (F : ℂ⟦X⟧) * PowerSeries.mk (fun k ↦ L.coeff (p ^ k)) = 1) : L.eulerFactor p = F :=
+lemma eulerFactor_eq {F : ℂ[X]} (hF : (F : ℂ⟦X⟧) * PowerSeries.mk (fun k ↦ L.coeff (p ^ k)) = 1) :
+    L.eulerFactor p = F :=
   ((eq_inv_iff_mul_eq_one <| by simp [L.coeff_one]).mpr hF).symm
 
 /-- At a prime dividing the conductor, the coefficient of `x ^ d` of the Euler factor vanishes,
@@ -57,13 +58,14 @@ lemma coeff_degree_eulerFactor_of_dvd (hp : p.Prime) (hpN : p ∣ L.conductor) :
   rw [L.eulerFactor_eq hF, Polynomial.coeff_coe]
   exact F.coeff_eq_zero_of_natDegree_lt <| hFd.lt_of_ne fun h ↦ hFN.mp h hpN
 
+variable (χ) in
 /-- A Dirichlet character `χ` modulo the conductor `N` is the **central character** (LMFDB
 `lfunction.central_character`) of an analytic L-function of degree `d` when every Euler factor
 has the form `Lₚ(x) = 1 + a_p x + ⋯ + (-1) ^ d χ(p) x ^ d`. At a prime `p ∣ N` both sides of the
 condition vanish (`coeff_degree_eulerFactor_of_dvd`), so it is a condition on the primes `p ∤ N`.
 The axioms of an analytic L-function do not imply that such a character exists, but there is at
 most one (`IsCentralCharacter.eq`). -/
-def IsCentralCharacter (χ : DirichletCharacter ℂ L.conductor) : Prop :=
+def IsCentralCharacter : Prop :=
   ∀ p : ℕ, p.Prime → PowerSeries.coeff L.degree (L.eulerFactor p) = (-1) ^ L.degree * χ p
 
 variable {L} in

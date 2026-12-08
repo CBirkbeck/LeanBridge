@@ -25,6 +25,7 @@ term of `F ∣_k g` vanishes for every `g ∈ SL(2, K)`, that is at every cusp.
 -/
 
 open Complex Matrix MeasureTheory NumberField
+
 open scoped MatrixGroups
 
 namespace HyperbolicThreeSpace

@@ -40,7 +40,7 @@ polygon of an extension of `p`-adic fields (LMFDB `lf.ramification_polygon`).
   sequence are its unit slopes.
 -/
 
-open Set
+open Set TauCeti
 
 /-- The **lower convex hull** of a set `S` of points of the plane: the lower boundary of the convex
 hull of `S`, that is the points `(x, y)` of the convex hull such that the convex hull has no point
@@ -122,8 +122,6 @@ lemma mk_mem_segment (h : x₁ < x₂) (hx : x ∈ Icc x₁ x₂) :
     ring1
 
 namespace LeanBridge
-
-open TauCeti
 
 variable {a h : ℕ → WithTop ℝ} {c m y : ℝ} {n : ℕ}
 

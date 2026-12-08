@@ -69,7 +69,7 @@ orbit would be a single class; the action is the action on coefficients.
   image of `π`.
 -/
 
-open IntermediateField Module
+open IntermediateField Module Subgroup
 
 namespace Representation
 
@@ -93,7 +93,7 @@ lemma IsArtin.finiteIndex_ker (h : π.IsArtin) : π.ker.FiniteIndex :=
 
 lemma IsArtin.neZero_index_ker (h : π.IsArtin) : NeZero π.ker.index :=
   have : π.ker.FiniteIndex := h.finiteIndex_ker
-  ⟨Subgroup.FiniteIndex.index_ne_zero⟩
+  ⟨this.index_ne_zero⟩
 
 end Artin
 
@@ -278,7 +278,7 @@ lemma nonempty_equiv_galoisConj_of_apply_eq (hn : ∀ g, ρ g ^ n = 1) {ζ : ℂ
     exact DFunLike.congr_fun hF ⟨_, character_mem_adjoin_nth_roots hn g⟩
 
 lemma character_mem_algebraicClosure (g : G) : ρ.character g ∈ algebraicClosure ℚ ℂ :=
-  have : NeZero ρ.ker.index := ⟨Subgroup.FiniteIndex.index_ne_zero⟩
+  have : NeZero ρ.ker.index := ⟨FiniteIndex.index_ne_zero⟩
   le_algebraicClosure ℚ ℂ _ (character_mem_adjoin_nth_roots pow_index_ker_eq_one g)
 
 /-- **Galois orbits through `Gal(ℚ̄/ℚ)`**: if the kernels of `ρ` and `ρ'` have finite index, then

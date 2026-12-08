@@ -370,7 +370,7 @@ lemma exists_forall_card_le : ∃ M : ℕ, ∀ (ι : Type) [Fintype ι] [Decidab
     refine (ae_restrict_iff' hDm).mpr (.of_forall fun z hz ↦ ?_)
     rw [Real.norm_of_nonneg (by positivity)]
     exact hbound i z hz
-  have hsum : ∑ _i : ι, (1 / 4 : ℝ) ≤ ∫ _ in gammaZeroDomain N, C := by
+  have hsum : ∑ _ : ι, (1 / 4 : ℝ) ≤ ∫ _ in gammaZeroDomain N, C := by
     refine (Finset.sum_le_sum fun i _ ↦ one_div_four_le_integral_sq_kernelAverage (hf1 i).1 (hE i)
       (hlabs i) (hint i)).trans ?_
     rw [← integral_finsetSum _ fun i _ ↦ hint i]
@@ -381,7 +381,7 @@ lemma exists_forall_card_le : ∃ M : ℕ, ∀ (ι : Type) [Fintype ι] [Decidab
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, setIntegral_const, smul_eq_mul]
     at hsum
   have h2 : (Fintype.card ι : ℝ) ≤ ⌈4 * (C * volume.real (gammaZeroDomain N))⌉₊ :=
-    le_trans (by linarith) (Nat.le_ceil _)
+    (Nat.le_ceil _).trans' (by linarith)
   exact_mod_cast h2
 
 /-- **A family of pairwise orthogonal Maass cusp forms with bounded eigenvalues is finite**: for

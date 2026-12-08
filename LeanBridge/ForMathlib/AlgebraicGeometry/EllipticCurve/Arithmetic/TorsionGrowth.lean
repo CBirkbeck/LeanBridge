@@ -31,7 +31,7 @@ which is `W` itself.
   from `k` to `K` exactly when `#E(k)_tors < #E(K)_tors`.
 -/
 
-open WeierstrassCurve.Affine
+open WeierstrassCurve Affine
 
 namespace WeierstrassCurve
 

@@ -54,8 +54,7 @@ and `x = (τ, z)`. -/
 noncomputable def jacobiFourierExp : ℂ :=
   cexp (2 * π * I * (p.1 * x.1 + p.2 * x.2))
 
-lemma jacobiFourierExp_add_intCast :
-    jacobiFourierExp p (τ, z + b) = jacobiFourierExp p (τ, z) := by
+lemma jacobiFourierExp_add_intCast : jacobiFourierExp p (τ, z + b) = jacobiFourierExp p (τ, z) := by
   have h : 2 * π * I * (p.1 * τ + p.2 * (z + b)) =
       2 * π * I * (p.1 * τ + p.2 * z) + (p.2 * b : ℤ) * (2 * π * I) := by
     push_cast

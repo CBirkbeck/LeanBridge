@@ -134,7 +134,7 @@ lemma hasPotentialEverywhereGoodReduction_of_isInteger_j (hj : IsLocalization.Is
     three_ne_zero with ⟨L, _, _, _, -, C₂, a, ha⟩
   let _ : Algebra K L := ((algebraMap L₁ L).comp (algebraMap K L₁)).toAlgebra
   have : IsScalarTower K L₁ L := .of_algebraMap_eq' rfl
-  have : FiniteDimensional K L := Module.Finite.trans L₁ L
+  have : FiniteDimensional K L := .trans K L₁ L
   have : NumberField L := .of_module_finite K L
   have hL : (W.baseChange L₁).map (algebraMap L₁ L) = W.baseChange L := rfl
   have hB' : C₁.map (algebraMap L₁ L) • W.baseChange L = freyCurve 1 (algebraMap L₁ L B) := by

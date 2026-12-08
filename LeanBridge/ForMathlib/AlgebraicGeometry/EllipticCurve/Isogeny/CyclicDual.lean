@@ -17,6 +17,7 @@ order `n` is cyclic.
 -/
 
 open AddSubgroup (torsionBy)
+
 open TauCeti
 
 variable {n : ℕ} [NeZero n]

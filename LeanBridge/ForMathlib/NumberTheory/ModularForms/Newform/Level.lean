@@ -26,7 +26,7 @@ form on `Γ(M)` for any `M < N`, but that is not proved here.
 * `HeckeRing.GL2.Newform.level_le`: the level of a newform of Tau Ceti's level `N` is at most `N`.
 -/
 
-open UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup
+open UpperHalfPlane CongruenceSubgroup Matrix SpecialLinearGroup
 
 open scoped MatrixGroups
 

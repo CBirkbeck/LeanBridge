@@ -43,7 +43,7 @@ knowl's standard and spinor Euler factors at every Satake parameter, not only at
   Miyawaki lift of type II at every Satake parameter.
 -/
 
-open DoubleCoset Module MonoidAlgebra Polynomial
+open DoubleCoset Module MonoidAlgebra Polynomial HeckeRing GL2
 
 open HeckeCosetModule (single)
 
@@ -276,8 +276,6 @@ lemma eulerFactorsWellDefined : EulerFactorsWellDefined :=
 /-! ### The Euler factors of a Miyawaki lift of type II -/
 
 section Miyawaki
-
-open HeckeRing GL2
 
 variable {k : ℤ} {f : Newform 1 (2 * k - 2)} {g : Newform 1 (k - 2)}
     {F : SiegelUpperHalfSpace (Fin 3) → ℂ} {γ₀ : ℂˣ} {γ : Fin 3 → ℂˣ}

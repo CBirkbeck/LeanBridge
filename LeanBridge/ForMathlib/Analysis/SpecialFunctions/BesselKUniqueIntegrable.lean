@@ -69,7 +69,7 @@ lemma eq_div_mul_besselK_of_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivA
         ((φ y + y * (2 * A + 1 - 2 * y) : ℝ) : ℂ) * besselK ν y)
       let H : ℝ → ℂ := fun y ↦ W 1 * (((y - A) ^ 2 / 2 - (y - A) ^ 3 / 3 : ℝ) : ℂ) +
         (y : ℂ) * v y * besselK ν y * (φ y : ℂ)
-      have hA0 : 0 < A := lt_of_le_of_lt (le_max_right a 0) haA
+      have hA0 : 0 < A := (le_max_right a 0).trans_lt haA
       have hH (y : ℝ) (hy : y ∈ uIcc A (A + 1)) : HasDerivAt H (g y) y := by
         rw [uIcc_of_le (by linarith)] at hy
         have hy0 : 0 < y := by linarith [hy.1]

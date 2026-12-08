@@ -22,6 +22,7 @@ slash operator of `ρ` and `Φ(G)(τ') = lim_{t → ∞} G(diag(τ', it))` is th
 -/
 
 open Filter Module
+
 open scoped TensorProduct Topology
 
 namespace SiegelUpperHalfSpace

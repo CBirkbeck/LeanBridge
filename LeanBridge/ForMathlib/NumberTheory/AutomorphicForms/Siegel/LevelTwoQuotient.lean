@@ -203,8 +203,7 @@ noncomputable def quotientGammaTwoEquiv :
 /-- For a surjective `φ : G →* H` and a subgroup `K` of `H`, the isomorphism
 `φ⁻¹(K)/(ker φ ∩ φ⁻¹(K)) ≅ K` induced by `φ`. -/
 private noncomputable def comapQuotientEquiv {G H : Type*} [Group G] [Group H] (φ : G →* H)
-    (hφ : Function.Surjective φ) (K : Subgroup H) :
-    K.comap φ ⧸ φ.ker.subgroupOf (K.comap φ) ≃* K :=
+    (hφ : Function.Surjective φ) (K : Subgroup H) : K.comap φ ⧸ φ.ker.subgroupOf (K.comap φ) ≃* K :=
   (QuotientGroup.quotientMulEquivOfEq (Subgroup.ext fun x ↦ by
     rw [Subgroup.mem_subgroupOf, MonoidHom.mem_ker, MonoidHom.mem_ker, Subtype.ext_iff,
       OneMemClass.coe_one]

@@ -37,9 +37,7 @@ open exteriorPower TauCeti Isogeny
 namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] (W : WeierstrassCurve F)
-  [W.IsElliptic] (N : ℕ)
-
-variable [IsSepClosed K] [NeZero N] (hN : (N : K) ≠ 0)
+  [W.IsElliptic] (N : ℕ) [IsSepClosed K] [NeZero N] (hN : (N : K) ≠ 0)
 
 /-- The **Weil pairing as a symplectic structure** (LMFDB `alg.symplectic_isomorphism`): for an
 elliptic curve `W` over `F`, a separably closed extension `K` of `F` and `N` invertible in `K`, the

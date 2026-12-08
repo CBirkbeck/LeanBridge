@@ -45,9 +45,7 @@ decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`; the cusp condition at the stan
 * `SiegelUpperHalfSpace.Ibukiyama.f3_comp_double_mem_gamma0_four`: `f₃(2Ω) ∈ M₃(Γ₀(4), ψ₄)`.
 -/
 
-open Complex Matrix Real SymplecticGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent)
+open Complex Matrix Real SymplecticGroup SpecialLinearGroup
 
 namespace SymplecticGroup
 
@@ -197,8 +195,7 @@ lemma f3_coordSwap_smul :
   simp only [f3, Pi.mul_apply, Pi.pow_apply, theta_coordSwap_smul]
   ring1
 
-lemma f3_rotation_smul :
-    f3 (map (Int.castRingHom ℝ) (rotation (upperUnipotent 1)) • Ω) = f3 Ω := by
+lemma f3_rotation_smul : f3 (map (Int.castRingHom ℝ) (rotation (upperUnipotent 1)) • Ω) = f3 Ω := by
   simp only [f3, Pi.mul_apply, Pi.pow_apply, theta_rotation_smul, add_zero, sub_zero, sub_self,
     zero_sub, thetaConstant_zero_neg_one]
   ring1

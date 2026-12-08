@@ -296,7 +296,7 @@ variable {k : ℝ} {f : ℂ → ℂ} {v : 𝒮ℒ → Circle} {eigenvalue : ℂ}
 form of weight `k` and multiplier `v` on `SL(2, ℤ)`, not zero at some point of `ℍ`, then `v` is one
 of the six multiplier systems `v_η^{2(k + 2m)}`, `m = 0, …, 5`, of weight `k`. Only the
 transformation law is used, not square-integrability nor the Laplace equation. -/
-lemma IsMaassFormOfWeight.exists_eq_etaMultiplier (hf : IsMaassFormOfWeight 𝒮ℒ k f v eigenvalue)
+lemma IsMaassFormOfWeight.exists_eq_etaMultiplier (hf : IsMaassFormOfWeight 𝒮ℒ k f eigenvalue v)
     (hz : f z ≠ 0) : ∃ m : Fin 6, ∀ γ : 𝒮ℒ, v γ = etaMultiplier (k + 2 * (m : ℕ)) γ :=
   (isMultiplierSystemOfWeight_iff_exists_etaMultiplier k).mp <|
     hf.isMultiplierSystemOfWeight (isMultiplierSystemOfWeight_etaMultiplier k) hz

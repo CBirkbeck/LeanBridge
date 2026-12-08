@@ -55,9 +55,7 @@ proved.
 * `SiegelUpperHalfSpace.Ibukiyama.Z_mem_principal`: `Z ∈ M₄(Γ[2])`.
 -/
 
-open Complex Matrix Real SymplecticGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent)
+open Complex Matrix Real SymplecticGroup SpecialLinearGroup
 
 namespace SiegelUpperHalfSpace.IgusaLevelTwo
 

@@ -66,7 +66,7 @@ and `sᵢ`, and of the integer polynomials in them.
   moments `E[a₁^{e₁} ⋯ a_g^{e_g}]` are integers.
 -/
 
-open Matrix MeasureTheory Module MvPolynomial Set TauCeti
+open Matrix MeasureTheory Module MvPolynomial Set TauCeti ContRepresentation
 
 open scoped Kronecker
 
@@ -174,8 +174,6 @@ lemma Multiset.sum_map_pow_eq_mul_esymm_sub_sum {R : Type*} [CommRing R] (s : Mu
 
 namespace SatoTateGroup
 
-open ContRepresentation
-
 variable (G : SatoTateGroup) (i n : ℕ) (g : G.toSubgroup) (P : MvPolynomial ℕ ℤ)
   {X : G.toSubgroup → ℂ}
 
@@ -205,8 +203,7 @@ lemma esymmEigen_eq_trace : G.esymmEigen i g = (compoundMonoidHom i (G.matrix g)
     rw [esymmEigen, Multiset.esymm_of_card_lt (IsAlgClosed.card_roots_eq_natDegree.trans_lt
       (by rwa [G.natDegree_charpoly])), trace_eq_zero_of_isEmpty]
 
-lemma charpolyCoeff_eq_neg_one_pow_mul_esymmEigen :
-    G.charpolyCoeff i = (-1) ^ i * G.esymmEigen i :=
+lemma charpolyCoeff_eq_neg_one_pow_mul_esymmEigen : G.charpolyCoeff i = (-1) ^ i * G.esymmEigen i :=
   funext fun g ↦ by
     rw [Pi.mul_apply, Pi.pow_apply, Pi.neg_apply, Pi.one_apply, esymmEigen_eq_trace,
       charpolyCoeff_eq_neg_one_pow_mul_trace]
@@ -260,8 +257,7 @@ lemma esymmEigen_mem_matrixCharacters : G.esymmEigen i ∈ matrixCharacters G.to
     (compoundMonoidHom i).comp G.matrixHom, G.continuous_matrixHom.matrix_compoundMonoidHom i,
     fun g ↦ (G.esymmEigen_eq_trace i g).symm⟩
 
-lemma esymmEigen_mem_virtualCharacterRing :
-    G.esymmEigen i ∈ virtualCharacterRing G.toSubgroup :=
+lemma esymmEigen_mem_virtualCharacterRing : G.esymmEigen i ∈ virtualCharacterRing G.toSubgroup :=
   Subring.subset_closure (G.esymmEigen_mem_matrixCharacters i)
 
 lemma charpolyCoeff_mem_virtualCharacterRing :

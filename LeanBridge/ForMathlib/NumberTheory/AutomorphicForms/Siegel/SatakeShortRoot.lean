@@ -201,12 +201,12 @@ def shortEmbedSp : SL(2, ℤ) →* symplecticGroup (Fin n) ℤ where
     (pairBlock hkk' ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))ᵀ, by
       refine SymplecticGroup.fromBlocks_mem_iff.mpr ⟨by simp, by simp, ?_⟩
       rw [transpose_zero, Matrix.zero_mul, sub_zero, ← transpose_mul, ← pairBlock_mul,
-        ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+        ← (h⁻¹).coe_mul h, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
         pairBlock_one, transpose_one]⟩
   map_one' := Subtype.ext <| by simp [pairBlock_one]
   map_mul' h h' := Subtype.ext <| by
     simp only [Submonoid.coe_mul, fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero,
-      zero_add, mul_inv_rev h h', Matrix.SpecialLinearGroup.coe_mul, pairBlock_mul, transpose_mul]
+      zero_add, mul_inv_rev h h', h.coe_mul h', (h'⁻¹).coe_mul h⁻¹, pairBlock_mul, transpose_mul]
 
 /-- `SL(2, ℤ)` **embedded in `Γ = Sp(2g, ℤ)` on the coordinates `(e_k, e_{k'})`** (LMFDB
 `mf.siegel.lift`, through the Weyl invariance of the Satake map), by `h ↦ (U, 0; 0, U⁻ᵀ)`, `U`
@@ -342,10 +342,10 @@ lemma shortBlock_one (hkk' : k ≠ k') : shortBlock k k' 1 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [shortBlock, Matrix.one_apply, hkk', hkk'.symm]
 
-variable (k k') in
+variable (k k' x) in
 /-- The **integral `2 × 2` block at `(k, k')`** of an integral matrix (LMFDB `mf.siegel.lift`,
 through the Weyl invariance of the Satake map). -/
-def shortBlockZ (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) : Matrix (Fin 2) (Fin 2) ℤ :=
+def shortBlockZ : Matrix (Fin 2) (Fin 2) ℤ :=
   (shortBlock k k' x).map Rat.num
 
 lemma map_shortBlockZ (hx : x ∈ (Int.castRingHom ℚ).mapMatrix.range) :

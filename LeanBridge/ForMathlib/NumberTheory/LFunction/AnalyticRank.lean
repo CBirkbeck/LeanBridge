@@ -59,15 +59,12 @@ lemma AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv_div_factorial {f : 
 
 namespace AnalyticLFunction
 
-variable (L : AnalyticLFunction) {L' : AnalyticLFunction} (h : ∀ n ≠ 0, L.coeff n = L'.coeff n)
-  (w : ℕ) {s : ℂ} (hs : s ≠ 1) {k : ℕ}
+variable (L : AnalyticLFunction) {L' : AnalyticLFunction} (w : ℕ) {s : ℂ} {k : ℕ}
 
-include hs in
-lemma analyticAt_toFun : AnalyticAt ℂ L.toFun s :=
+lemma analyticAt_toFun (hs : s ≠ 1) : AnalyticAt ℂ L.toFun s :=
   L.analyticOnNhd_toFun s hs
 
-include hs in
-lemma analyticOrderAt_toFun_ne_top : analyticOrderAt L.toFun s ≠ ⊤ := by
+lemma analyticOrderAt_toFun_ne_top (hs : s ≠ 1) : analyticOrderAt L.toFun s ≠ ⊤ := by
   rcases L.exists_toFun_ne_zero with ⟨x, hx₁, hx⟩
   have hxU : (x : ℂ) ∈ ({1}ᶜ : Set ℂ) := by
     simpa using hx₁.ne'
@@ -144,18 +141,16 @@ lemma iteratedDeriv_arithmeticNormalization :
     iteratedDeriv k (L.arithmeticNormalization w) s = iteratedDeriv k L.toFun (s - w / 2) :=
   congrFun (iteratedDeriv_comp_sub_const ..) s
 
-include h hs in
-lemma eventuallyEq_toFun_of_coeff_eq : L.toFun =ᶠ[𝓝 s] L'.toFun :=
+lemma eventuallyEq_toFun_of_coeff_eq (h : ∀ n ≠ 0, L.coeff n = L'.coeff n) (hs : s ≠ 1) :
+    L.toFun =ᶠ[𝓝 s] L'.toFun :=
   (L.eqOn_toFun_of_coeff_eq h).eventuallyEq_of_mem <| isOpen_compl_singleton.mem_nhds hs
 
-include h in
 /-- The analytic rank only depends on the Dirichlet coefficients. -/
-lemma analyticRank_congr : L.analyticRank = L'.analyticRank :=
+lemma analyticRank_congr (h : ∀ n ≠ 0, L.coeff n = L'.coeff n) : L.analyticRank = L'.analyticRank :=
   congrArg ENat.toNat <| analyticOrderAt_congr <| L.eventuallyEq_toFun_of_coeff_eq h (by norm_num)
 
-include h in
 /-- The leading coefficient only depends on the Dirichlet coefficients. -/
-lemma leadingCoeff_congr : L.leadingCoeff = L'.leadingCoeff :=
+lemma leadingCoeff_congr (h : ∀ n ≠ 0, L.coeff n = L'.coeff n) : L.leadingCoeff = L'.leadingCoeff :=
   meromorphicTrailingCoeffAt_congr_nhdsNE <|
     (L.eventuallyEq_toFun_of_coeff_eq h (s := 1 / 2) (by norm_num)).filter_mono nhdsWithin_le_nhds
 

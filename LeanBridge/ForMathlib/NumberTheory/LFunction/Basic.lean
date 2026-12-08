@@ -47,7 +47,8 @@ Selberg data of the L-function.
   normalisation of weight `w`, which relates `s` and `1 + w - s`.
 -/
 
-open Complex Filter Set TauCeti.LSeries
+open Complex Filter Set TauCeti LSeries
+
 open scoped ComplexConjugate Polynomial Topology
 
 /-- The **Selberg data** (LMFDB `lfunction.selbergdata`) of a functional equation

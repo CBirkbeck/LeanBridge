@@ -72,8 +72,9 @@ noncomputable def equivRootSet (ha : ℚ⟮a⟯ = ⊤) : (K →+* ℂ) ≃ (minp
       rcases (Embeddings.range_eval_eq_rootSet_minpoly K ℂ a).symm ▸ hz with ⟨φ, rfl⟩
       exact ⟨φ, rfl⟩⟩
 
+variable (φ) in
 @[simp]
-lemma coe_equivRootSet_apply (ha : ℚ⟮a⟯ = ⊤) (φ : K →+* ℂ) : (equivRootSet a ha φ : ℂ) = φ a :=
+lemma coe_equivRootSet_apply (ha : ℚ⟮a⟯ = ⊤) : (equivRootSet a ha φ : ℂ) = φ a :=
   rfl
 
 /-- **An embedding of `K = ℚ(a)` is real exactly when its value at `a` is real**

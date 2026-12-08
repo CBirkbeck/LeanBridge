@@ -205,8 +205,7 @@ lemma IsOrthogonalDecomposition.range_eq_range (hL : L.IsPosDef ∨ L.IsNegDef)
     (hS : L.IsOrthogonalDecomposition S)
     (hS' : ∀ i, (L.restrict (S i)).IsOrthogonallyIndecomposable)
     (hT : L.IsOrthogonalDecomposition T)
-    (hT' : ∀ j, (L.restrict (T j)).IsOrthogonallyIndecomposable) :
-    Set.range S = Set.range T := by
+    (hT' : ∀ j, (L.restrict (T j)).IsOrthogonallyIndecomposable) : Set.range S = Set.range T := by
   rcases hL with h | h
   · exact (hS.range_eq_orthComponents h hS').trans (hT.range_eq_orthComponents h hT').symm
   · have hneg {n : ℕ} {F : Fin n → Submodule ℤ L} (hF : L.IsOrthogonalDecomposition F)

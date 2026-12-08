@@ -62,7 +62,6 @@ namespace AdelicGL2
 variable {F : Type*} [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
   {ω : HeckeCharacter F} {𝔑 : Ideal (𝓞 F)} {φ : AdelicGL2 F → ℂ}
 
-/-- The residue field `𝒪_F / v` as a `Fintype`, for the sums over it, scoped to `AdelicGL2`. -/
 noncomputable scoped instance : Fintype (𝓞 F ⧸ v.asIdeal) :=
   Fintype.ofFinite _
 
@@ -91,8 +90,8 @@ lemma IsSphericalAt.mul_localGL (h : IsSphericalAt v φ) (g : AdelicGL2 F)
 /-- **The Hecke operator does not depend on the choices** on a function spherical at `v`: it is
 the sum over the representatives `(ϖ, r i; 0, 1)` and `(1, 0; 0, ϖ)` of the cosets of the double
 coset, for any uniformizer `ϖ` and any system of representatives `r` of the residue field. -/
-lemma heckeOp_eq_sum (h : IsSphericalAt v φ) {ι : Type*} [Fintype ι]
-    {ϖ : (v.adicCompletion F)ˣ} {r : ι → v.adicCompletion F}
+lemma heckeOp_eq_sum (h : IsSphericalAt v φ) {ι : Type*} [Fintype ι] {ϖ : (v.adicCompletion F)ˣ}
+    {r : ι → v.adicCompletion F}
     (hϖ : (v.adicCompletionIntegers F).IsUniformizer (ϖ : v.adicCompletion F))
     (hr : (v.adicCompletionIntegers F).IsResidueSystem (ϖ : v.adicCompletion F) r)
     (g : AdelicGL2 F) :
@@ -192,8 +191,8 @@ lemma IsHeckeEigenform.heckeOp_eq (h : IsHeckeEigenform ω 𝔑 φ) (hv : ¬𝔑
   exact (h.exists_eigenvalue v hv).choose_spec
 
 /-- **The eigenvalue of a Hecke eigenform at `v ∤ 𝔑` is unique.** -/
-lemma IsHeckeEigenform.eq_heckeEigenvalue (h : IsHeckeEigenform ω 𝔑 φ) (hv : ¬𝔑 ≤ v.asIdeal)
-    {a : ℂ} (ha : heckeOp v φ = a • φ) : a = heckeEigenvalue v φ :=
+lemma IsHeckeEigenform.eq_heckeEigenvalue (h : IsHeckeEigenform ω 𝔑 φ) (hv : ¬𝔑 ≤ v.asIdeal) {a : ℂ}
+    (ha : heckeOp v φ = a • φ) : a = heckeEigenvalue v φ :=
   smul_left_injective ℂ h.ne_zero (ha.symm.trans (h.heckeOp_eq hv))
 
 variable (v) in

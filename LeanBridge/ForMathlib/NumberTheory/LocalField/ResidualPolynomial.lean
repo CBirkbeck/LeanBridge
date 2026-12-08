@@ -74,11 +74,11 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
   {i k l n : ℕ} {ϖ : 𝒪[L]} {kl : ℕ × ℕ} {s : ℝ}
 
 open Classical in
-variable (L) in
+variable (L x) in
 /-- The **reduction** `δ ↦ δ‾` of the ring of integers `𝒪_L` of a nonarchimedean local field onto
 its residue field `L̲`, extended by `0` to the elements of `L` outside `𝒪_L` (a junk value: the
 residual polynomials only reduce elements of `𝒪_L`). -/
-noncomputable def residueOf (x : L) : 𝓀[L] :=
+noncomputable def residueOf : 𝓀[L] :=
   if h : x ∈ 𝒪[L] then IsLocalRing.residue 𝒪[L] ⟨x, h⟩ else 0
 
 lemma residueOf_coe (z : 𝒪[L]) : residueOf L (z : L) = IsLocalRing.residue 𝒪[L] z :=

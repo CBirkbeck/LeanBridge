@@ -24,6 +24,7 @@ classes of perfect lattices in each dimension (Voronoi,
 -/
 
 open Matrix
+
 open scoped InnerProductSpace
 
 namespace ZLattice

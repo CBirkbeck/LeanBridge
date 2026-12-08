@@ -112,7 +112,7 @@ private lemma sum_mul_SL_apply (P : SL(n, ℤ)) (c : Fin n) :
     ∑ m, (((P * U : SL(n, ℤ)) : Matrix (Fin n) (Fin n) ℤ) c m : ℚ) * a m =
       ∑ l, ((P : Matrix (Fin n) (Fin n) ℤ) c l : ℚ) *
         ∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) l m : ℚ) * a m := by
-  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Int.cast_sum, Int.cast_mul,
+  simp only [P.coe_mul U, Matrix.mul_apply, Int.cast_sum, Int.cast_mul,
     Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
@@ -137,7 +137,7 @@ private lemma exists_SL_fix_mulVec_eq_zero (j : Fin n) : ∃ U : SL(n, ℤ),
       rcases SymplecticGroup.exists_SL2Z (∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) j m : ℚ) * a m)
         (∑ m, ((U : Matrix (Fin n) (Fin n) ℤ) ⟨t, htn⟩ m : ℚ) * a m) with ⟨M, hM⟩
       refine ⟨pairEmbed hji M * U, fun k hk c ↦ ?_, fun c hjc hct ↦ ?_⟩
-      · rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Finset.sum_eq_single k, hU k hk k,
+      · rw [(pairEmbed hji M).coe_mul U, Matrix.mul_apply, Finset.sum_eq_single k, hU k hk k,
           ite_eq_left rfl, mul_one, pairEmbed_apply_other hji M hk.ne (hk.trans hjt).ne]
         · intro m _ hmk
           rw [hU k hk m, ite_eq_right hmk, mul_zero]
@@ -183,7 +183,7 @@ private lemma rotSL_mem : rotSL U ∈ symplecticGroup (Fin n) ℤ := by
   refine SymplecticGroup.fromBlocks_mem_iff.mpr ⟨?_, ?_, ?_⟩
   on_goal 3 =>
     rw [transpose_zero, Matrix.zero_mul, sub_zero, ← transpose_mul,
-      ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
+      ← (U⁻¹).coe_mul U, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one,
       transpose_one]
   all_goals simp
 
@@ -316,7 +316,7 @@ private lemma exists_isBorelPrefix_succ (hy : yᵀ * J (Fin n) ℚ * y = r • J
     · rw [rotSL_mul_apply_inl]
       refine Finset.sum_eq_zero fun m _ ↦ ?_
       rcases le_or_gt m k with hmk | hmk
-      · rw [hU m (lt_of_le_of_lt hmk hk) c, ite_eq_right fun h ↦ (h ▸ hkc).not_ge hmk,
+      · rw [hU m (hmk.trans_lt hk) c, ite_eq_right fun h ↦ (h ▸ hkc).not_ge hmk,
           Int.cast_zero, zero_mul]
       · rw [(h₁ k hk).2 m hmk, mul_zero]
   · have hk' : k = ⟨j, hjn⟩ := Fin.ext hk

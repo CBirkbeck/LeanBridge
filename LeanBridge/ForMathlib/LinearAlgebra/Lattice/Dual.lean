@@ -36,7 +36,9 @@ positive one, which keeps the signature of `L`, is the one formalised.
 -/
 
 open Module
+
 open LinearMap (BilinForm)
+
 open Submodule (IsPrincipal)
 
 namespace TauCeti.IntegralLattice

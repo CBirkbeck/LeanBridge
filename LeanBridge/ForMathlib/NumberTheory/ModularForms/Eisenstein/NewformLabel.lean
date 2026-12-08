@@ -109,7 +109,7 @@ letter `E` by `ModularForm.eisensteinLabelString` and `ModularForm.eisensteinEmb
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries HeckeRing
-  GL2 Module
+  GL2 Module ModularForm EisensteinNewform
 
 namespace DirichletCharacter
 
@@ -397,11 +397,11 @@ lemma coeff_mem_coefficientField (n : ℕ) :
 
 variable {ι ι' : coefficientField f →ₐ[ℚ] ℂ}
 
-variable (f g) in
+variable (f g ι) in
 /-- For an embedding `ι : ℚ(f) → ℂ` of the coefficient field of the Eisenstein newform `f`, the
 Eisenstein newform `g` is the **embedding** `ι(f)` of `f` (LMFDB `cmf.embedding`) if its
 `q`-expansion is `∑ ι(aₙ) qⁿ`. -/
-def IsEmbedding (ι : coefficientField f →ₐ[ℚ] ℂ) : Prop :=
+def IsEmbedding : Prop :=
   ∀ n : ℕ, (qExpansion 1 g.toModularForm).coeff n = ι ⟨_, f.coeff_mem_coefficientField n⟩
 
 lemma IsGaloisConjugateBy.isEmbedding (h : f.IsGaloisConjugateBy σ g) :
@@ -416,11 +416,11 @@ lemma IsEmbedding.isGaloisConjugate (hι : f.IsEmbedding g ι) : f.IsGaloisConju
   (IntermediateField.exists_algEquiv_apply_eq_of_countable ι).elim fun _ hσ ↦
     (hι.isGaloisConjugateBy hσ).isGaloisConjugate
 
-variable (f) in
+variable (f ι) in
 /-- **Every embedding of the coefficient field gives an Eisenstein newform** `ι(f)` (LMFDB
 `cmf.embedding`, `cmf.eisenstein_label`): `ι` extends to an automorphism `σ` of `ℂ`, and `σ(f)` is
 an Eisenstein newform. -/
-lemma exists_isEmbedding (ι : coefficientField f →ₐ[ℚ] ℂ) : ∃ g, f.IsEmbedding g ι := by
+lemma exists_isEmbedding : ∃ g, f.IsEmbedding g ι := by
   rcases IntermediateField.exists_algEquiv_apply_eq_of_countable ι with ⟨τ, hτ⟩
   rcases f.exists_isGaloisConjugateBy τ with ⟨g, hg⟩
   exact ⟨g, fun n ↦ by rw [hg.coeff, ← hτ]⟩
@@ -612,8 +612,6 @@ lemma EisensteinNewform.newformOrbit_eq_iff {f g : EisensteinNewform N k} :
   Quotient.eq
 
 namespace EisensteinNewformOrbit
-
-open EisensteinNewform
 
 variable (O : EisensteinNewformOrbit N k) {O' : EisensteinNewformOrbit N k}
 

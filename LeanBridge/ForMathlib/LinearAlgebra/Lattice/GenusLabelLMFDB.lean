@@ -71,9 +71,7 @@ constituent of rank `1` and type `II`), of the signs on `3.3.5.77`, and `s = nâ‚
 
 open Module
 
-namespace TauCeti.IntegralLattice
-
-namespace GenusLabelData
+namespace TauCeti.IntegralLattice.GenusLabelData
 
 variable (D : GenusLabelData) (p : â„•)
 

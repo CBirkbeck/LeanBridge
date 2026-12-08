@@ -42,9 +42,7 @@ coordinate reduces to `P(ℤ)`.
   the partial inversion `J₁`.
 -/
 
-open Matrix ModularGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent lowerUnipotent_add)
+open Matrix ModularGroup SpecialLinearGroup
 
 open scoped MatrixGroups
 
@@ -204,7 +202,7 @@ def upperUnipotent (b : ℤ) : SL(2, ℤ) :=
 lemma S_mul_lowerUnipotent (c : ℤ) : S * lowerUnipotent c = upperUnipotent (-c) * S :=
   Subtype.ext <| by
     ext i j
-    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
+    rw [S.coe_mul, (upperUnipotent (-c)).coe_mul]
     fin_cases i <;> fin_cases j <;> simp [lowerUnipotent, upperUnipotent, Matrix.mul_apply]
 
 lemma embedFirst_S : embedFirst S = partialInversion :=
@@ -250,8 +248,8 @@ private lemma natAbs_lt_natAbs {N c c' a : ℤ} (hN : 0 < N) (hN₄ : N ≤ 4) (
         omega
 
 private lemma euclid {N : ℤ} (hN : 0 < N) (hN₄ : N ≤ 4) {Q : ℤ → ℤ → Prop} (h₀ : ∀ a, Q a 0)
-    (ht : ∀ a c t, Q (a + t * c) c → Q a c) (hs : ∀ a c s, Q a (c + N * s * a) → Q a c)
-    (n : ℕ) : ∀ a c, c.natAbs = n → N ∣ c → IsCoprime a N → Q a c := by
+    (ht : ∀ a c t, Q (a + t * c) c → Q a c) (hs : ∀ a c s, Q a (c + N * s * a) → Q a c) (n : ℕ) :
+    ∀ a c, c.natAbs = n → N ∣ c → IsCoprime a N → Q a c := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro a c hn hc ha

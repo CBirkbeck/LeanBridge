@@ -65,7 +65,9 @@ Galois unramified degree (`ResidualPolynomialSplittingInertia.lean`).
 -/
 
 open Finset IsDiscreteValuationRing LeanBridge Polynomial TauCeti UniqueFactorizationMonoid
-  ValuativeRel
+  ValuativeRel IsNonarchimedeanLocalField
+
+open HerbrandInvariant (map_eq_prod_quotient mongeShift)
 
 namespace Polynomial
 
@@ -110,8 +112,6 @@ lemma not_gaussNorm_sub_C_mul_X_pow_lt (hv : IsNonarchimedean v) (hc : 0 < c) (h
 end Polynomial
 
 namespace IsNonarchimedeanLocalField
-
-open HerbrandInvariant (map_eq_prod_quotient mongeShift)
 
 section AddValAbs
 

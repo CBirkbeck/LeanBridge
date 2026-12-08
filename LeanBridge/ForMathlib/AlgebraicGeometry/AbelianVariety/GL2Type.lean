@@ -25,7 +25,7 @@ characteristic, so that the `ℓ`-adic Galois representation of `A` takes values
   `GL₂`-type.
 -/
 
-open CategoryTheory Limits AlgebraicGeometry
+open CategoryTheory Limits BinaryFan AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
@@ -50,7 +50,7 @@ def IsGL2Type : Prop :=
 /-- The product `B × C` of two abelian varieties, with its projections, is a categorical product. -/
 private noncomputable def isLimitBinaryFanProd (B C : AbelianVariety K) :
     IsLimit (BinaryFan.mk (prod.fst B C) (prod.snd B C)) :=
-  BinaryFan.IsLimit.mk _ prod.lift prod.lift_fst prod.lift_snd fun f g _ hf hg ↦
+  IsLimit.mk _ prod.lift prod.lift_fst prod.lift_snd fun f g _ hf hg ↦
     prod.hom_ext (hf.trans (prod.lift_fst f g).symm) (hg.trans (prod.lift_snd f g).symm)
 
 /-- The product `∏ᶜ B` of a family `B : Fin m → AbelianVariety K` is isomorphic to the product

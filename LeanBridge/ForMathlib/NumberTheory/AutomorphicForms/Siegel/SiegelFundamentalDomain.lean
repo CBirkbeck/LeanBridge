@@ -237,14 +237,16 @@ private lemma smul_eq_iff_parts : γ • τ = τ ↔
 
 variable {γ}
 
-private lemma apply_eq_zero_of_commute {a : Matrix l l ℝ}
-    (ha : ∀ X : Matrix l l ℝ, Xᵀ = X → a * X = X * a) {i j : l} (hij : i ≠ j) : a i j = 0 := by
+variable {a} in
+private lemma apply_eq_zero_of_commute (ha : ∀ X : Matrix l l ℝ, Xᵀ = X → a * X = X * a) {i j : l}
+    (hij : i ≠ j) : a i j = 0 := by
   have h₁ : (a * single j j 1 : Matrix l l ℝ) i j = (single j j 1 * a : Matrix l l ℝ) i j :=
     congrFun (congrFun (ha (single j j 1) (transpose_single j j 1)) i) j
   rwa [mul_single_apply_same, single_mul_apply_of_ne _ _ _ _ _ hij, mul_one] at h₁
 
-private lemma apply_eq_apply_of_commute {a : Matrix l l ℝ}
-    (ha : ∀ X : Matrix l l ℝ, Xᵀ = X → a * X = X * a) {i j : l} (hij : i ≠ j) : a i i = a j j := by
+variable {a} in
+private lemma apply_eq_apply_of_commute (ha : ∀ X : Matrix l l ℝ, Xᵀ = X → a * X = X * a) {i j : l}
+    (hij : i ≠ j) : a i i = a j j := by
   have hs : (single i j (1 : ℝ) + single j i 1)ᵀ = single i j 1 + single j i 1 := by
     rw [transpose_add, transpose_single, transpose_single, add_comm]
   have h₁ : (a * (single i j 1 + single j i 1) : Matrix l l ℝ) i j =

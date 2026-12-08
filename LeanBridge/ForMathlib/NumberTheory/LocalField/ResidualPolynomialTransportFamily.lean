@@ -408,6 +408,7 @@ def subfamilies : Set (ExtensionFamily K) :=
     ∃ (hE : I.IsInvariantOf K E.1) (α : 𝒪[E.1]), Irreducible α ∧
       I.subfamily K (hE.residualClass α) = S}
 
+open Set in
 /-- **The two readings of "whose list of residual polynomials is in `𝒜`" give the same subfamily**
 (LMFDB `lf.subfamily`): for every set `𝒜` of lists of polynomials over the residue field of `K_f`
 and every residue degree `f`, the subfamily of `I / K` defined with some member of a
@@ -416,7 +417,7 @@ and every residue degree `f`, the subfamily of `I / K` defined with some member 
 then the list of the image of `E` under an automorphism of `K̄` restricting to `g⁻¹` on `K_f` lies
 in `𝒜`. -/
 lemma subfamily_eq_galoisSubfamily : I.subfamily K 𝒜 = I.galoisSubfamily K 𝒜 := by
-  refine Set.Subset.antisymm ?_ ?_
+  refine Subset.antisymm ?_ ?_
   · rintro _ ⟨E, ⟨hE, α, hα, hmem⟩, rfl⟩
     exact ⟨E, ⟨hE, α, hα, 1, by rwa [image_map_residueFieldHom_one]⟩, rfl⟩
   · rintro _ ⟨E, ⟨hE, α, hα, g, hmem⟩, rfl⟩
@@ -435,6 +436,7 @@ lemma subfamily_eq_galoisSubfamily : I.subfamily K 𝒜 = I.galoisSubfamily K �
       ← inv_mul_cancel g, ← image_map_residueFieldHom_image_map]
     exact Set.mem_image_of_mem _ ((hE.residualPolynomials_mem_image_iff α _).mp hmem)
 
+open Set in
 /-- **A subfamily depends only on the orbit of its class under `Gal(K_f / K)`** (LMFDB
 `lf.subfamily`): for every set `𝒜` of lists of polynomials over the residue field of `K_f` and every
 element `g` of `Gal(K_f / K)`, the subfamily of `I / K` corresponding to the image of `𝒜` under the
@@ -445,7 +447,7 @@ lemma subfamily_image_map_residueFieldHom
     (g : Gal(unramifiedExtension K (AlgebraicClosure K) I.f/K)) : I.subfamily K (List.map (map
       (g.toAlgHom.residueFieldHom : _ →+* _)) '' 𝒜) = I.subfamily K 𝒜 := by
   rw [subfamily_eq_galoisSubfamily, subfamily_eq_galoisSubfamily]
-  refine Set.Subset.antisymm ?_ ?_
+  refine Subset.antisymm ?_ ?_
   · rintro _ ⟨E, ⟨hE, α, hα, g', hmem⟩, rfl⟩
     exact ⟨E, ⟨hE, α, hα, g' * g, by rwa [image_map_residueFieldHom_image_map] at hmem⟩, rfl⟩
   · rintro _ ⟨E, ⟨hE, α, hα, g', hmem⟩, rfl⟩

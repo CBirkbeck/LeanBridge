@@ -44,21 +44,17 @@ def IsTwist : Prop :=
   ∃ C : VariableChange (AlgebraicClosure K), C • W.map (algebraMap K (AlgebraicClosure K)) =
     W'.map (algebraMap K (AlgebraicClosure K))
 
-variable (h : W.IsTwist W')
-
 variable (W) in
 @[refl]
 lemma IsTwist.refl : W.IsTwist W :=
   ⟨1, one_smul _ _⟩
 
-include h in
 @[symm]
-lemma IsTwist.symm : W'.IsTwist W :=
+lemma IsTwist.symm (h : W.IsTwist W') : W'.IsTwist W :=
   h.elim fun C hC ↦ ⟨C⁻¹, hC ▸ inv_smul_smul C _⟩
 
-include h in
 @[trans]
-lemma IsTwist.trans (h' : W'.IsTwist W'') : W.IsTwist W'' :=
+lemma IsTwist.trans (h : W.IsTwist W') (h' : W'.IsTwist W'') : W.IsTwist W'' :=
   h.elim fun C hC ↦ h'.elim fun C' hC' ↦ ⟨C' * C, by rw [mul_smul, hC, hC']⟩
 
 lemma isTwist_smul (C : VariableChange K) : W.IsTwist (C • W) :=

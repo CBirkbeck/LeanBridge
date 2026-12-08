@@ -103,7 +103,7 @@ lemma pow_twelve_eq_one {w : ℤ} (hF0 : F ≠ 0) {c : SL(2, ℤ) → Circle}
   exact congrFun (congrArg DFunLike.coe h12) γ
 
 lemma isBoundedAtImInfty_pow (hF : IsBoundedAtImInfty F) (n : ℕ) : IsBoundedAtImInfty (F ^ n) := by
-  have h : BoundedAtFilter atImInfty (∏ _i ∈ Finset.range n, F) :=
+  have h : BoundedAtFilter atImInfty (∏ _ ∈ Finset.range n, F) :=
     BoundedAtFilter.prod _ fun _ _ ↦ hF
   rw [Finset.prod_const, Finset.card_range] at h
   exact h

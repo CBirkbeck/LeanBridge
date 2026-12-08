@@ -42,7 +42,7 @@ on a normalised eigenform. Only narrow-principal `𝔭` are treated, as in `Hilb
   normalised eigenform is its Fourier coefficient `a_𝔭`.
 -/
 
-open Matrix Complex NumberField InfinitePlace HilbertModularGroup Set
+open Matrix Complex NumberField InfinitePlace HilbertModularGroup Set Ideal
 
 open scoped nonZeroDivisors UpperHalfPlane
 
@@ -73,9 +73,8 @@ def shimuraHeckeSet : Set (GL (Fin 2) F) :=
 
 /-- **Shimura's set is stable under `Γ₀(𝔑)_𝔟` on the right**: for `γ ∈ Γ₀(𝔑)_𝔟`, the entry `γ₀₀`
 is a unit modulo `𝔑` and `(αγ)₀₀ ≡ a γ₀₀` modulo `𝔑`. -/
-lemma mul_mem_shimuraHeckeSet (h𝔟 : 𝔟 ≠ 0) {α γ : GL (Fin 2) F}
-    (hα : α ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠) (hγ : γ ∈ gammaZero 𝔟 (glPlus 𝔟) 𝔑) :
-    α * γ ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠 := by
+lemma mul_mem_shimuraHeckeSet (h𝔟 : 𝔟 ≠ 0) {α γ : GL (Fin 2) F} (hα : α ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠)
+    (hγ : γ ∈ gammaZero 𝔟 (glPlus 𝔟) 𝔑) : α * γ ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠 := by
   rcases hα with ⟨hα, r, hr, hu⟩
   have hL : ∀ v ∈ lattice 𝔟, γ.val *ᵥ v ∈ lattice 𝔟 := fun v ↦ (hγ.1.1 v).mp
   have hc : γ.val 1 0 ∈ 𝔑 • (𝔟 : Submodule (𝓞 F) F) := by
@@ -103,7 +102,7 @@ lemma mul_mem_shimuraHeckeSet (h𝔟 : 𝔟 ≠ 0) {α γ : GL (Fin 2) F}
     exact 𝔑.mul_mem_left z hn₂
   refine ⟨mul_mem_heckeSet h𝔟 hα hγ, r * s + n₁, ?_, ?_⟩
   · rw [map_add, map_mul, hr, hs, hn₁', Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-  · rw [map_add, Ideal.Quotient.eq_zero_iff_mem.mpr hn₁, add_zero, map_mul]
+  · rw [map_add, Quotient.eq_zero_iff_mem.mpr hn₁, add_zero, map_mul]
     exact hu.mul (.of_mul_eq_one _ hst)
 
 variable (𝔑 𝔫 𝔟 𝔠) in
@@ -267,14 +266,13 @@ def IsUEigenform : Prop :=
 variable {ψ} in
 /-- The **eigenvalue of `U_𝔭`** on an eigenform `ψ` of the `U_𝔭`, for a prime `𝔭 ⊇ 𝔑`: the unique
 `λ ∈ ℂ` with `U_𝔭 ψ = λ ψ` (`HasShimuraHeckeEigenvalue.eq`), unnormalised. -/
-noncomputable def uEigenvalue (hψ : ψ.IsUEigenform) (h𝔞 : (𝔞 : Ideal (𝓞 F)).IsPrime)
-    (h𝔑𝔞 : 𝔑 ≤ 𝔞) : ℂ :=
+noncomputable def uEigenvalue (hψ : ψ.IsUEigenform) (h𝔞 : (𝔞 : Ideal (𝓞 F)).IsPrime) (h𝔑𝔞 : 𝔑 ≤ 𝔞) :
+    ℂ :=
   (hψ.2 𝔞 h𝔞 h𝔑𝔞).choose
 
 variable {ψ} in
-lemma hasShimuraHeckeEigenvalue_uEigenvalue (hψ : ψ.IsUEigenform)
-    (h𝔞 : (𝔞 : Ideal (𝓞 F)).IsPrime) (h𝔑𝔞 : 𝔑 ≤ 𝔞) :
-    ψ.HasShimuraHeckeEigenvalue 𝔞 (uEigenvalue 𝔞 hψ h𝔞 h𝔑𝔞) :=
+lemma hasShimuraHeckeEigenvalue_uEigenvalue (hψ : ψ.IsUEigenform) (h𝔞 : (𝔞 : Ideal (𝓞 F)).IsPrime)
+    (h𝔑𝔞 : 𝔑 ≤ 𝔞) : ψ.HasShimuraHeckeEigenvalue 𝔞 (uEigenvalue 𝔞 hψ h𝔞 h𝔑𝔞) :=
   (hψ.2 𝔞 h𝔞 h𝔑𝔞).choose_spec
 
 variable (m : ℤ) {ψ} in

@@ -90,8 +90,6 @@ lemma riemannRochSpace_canonicalDivisor_ne_bot (hg : genus k F ≠ 0) :
 
 end LeanBridge
 
-open LeanBridge
-
 namespace AlgebraicGeometry.Scheme
 
 universe u
@@ -201,8 +199,8 @@ as a smooth projective curve, whose function field `F` has exact constant field 
 elements correspond to the regular differentials `f_i ω` for the differential `ω` of divisor `K`,
 it is `P ↦ [f_1(P) : ⋯ : f_g(P)]`. -/
 noncomputable def canonicalMap : X ⟶ Proj (SymmetricAlgebra.homogeneousSubmodule k
-    (riemannRochSpace (canonicalDivisor IsCurveOver.isFunctionField hex))) :=
-  linearSystemMap _ (riemannRochSpace_canonicalDivisor_ne_bot _ hex hg)
+    (riemannRochSpace (LeanBridge.canonicalDivisor IsCurveOver.isFunctionField hex))) :=
+  linearSystemMap _ (LeanBridge.riemannRochSpace_canonicalDivisor_ne_bot _ hex hg)
 
 /-- The **canonical model** (LMFDB `ag.canonical_model`) of a regular proper curve `X` over `k`,
 such as a smooth projective curve, whose function field has exact constant field `k` and genus

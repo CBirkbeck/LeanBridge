@@ -61,8 +61,8 @@ Eisenstein newforms of LMFDB `cmf.eisenstein_newform` are `ModularForm.Eisenstei
 * `ModularForm.eisensteinFormsNewWeightTwo_le_modFormCharSpace`: `E_2^new(N, 1) ⊆ M_2(N, 1)`.
 -/
 
-open Matrix.SpecialLinearGroup UpperHalfPlane CongruenceSubgroup HeckeRing TauCeti
-    TauCeti.EisensteinSeries
+open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup HeckeRing TauCeti EisensteinSeries
+
 open scoped MatrixGroups ModularForm
 
 namespace ModularForm

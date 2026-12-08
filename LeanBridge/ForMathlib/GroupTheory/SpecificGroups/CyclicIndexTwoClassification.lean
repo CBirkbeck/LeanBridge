@@ -284,15 +284,15 @@ lemma QuaternionGroup.isPGroup_two_pow (j : ℕ) : IsPGroup 2 (QuaternionGroup (
 /-- **The generalised quaternion group `QuaternionGroup m` is non-abelian for `m ≥ 2`** (LMFDB
 `group.semi_dihedral`, `group.other_dihedral`): `a 1` and `xa 0` do not commute, as `-1 ≠ 1` in
 `ZMod (2 m)`. -/
-lemma QuaternionGroup.not_isMulCommutative (hm : 2 ≤ m) :
-    ¬IsMulCommutative (QuaternionGroup m) := fun h ↦ by
-  have h' : (a 1 : QuaternionGroup m) * xa 0 = xa 0 * a 1 := h.is_comm.comm _ _
-  rw [a_mul_xa, xa_mul_a, xa.injEq, zero_sub, zero_add, neg_eq_iff_add_eq_zero,
-    one_add_one_eq_two] at h'
-  have h2 : ((2 : ℕ) : ZMod (2 * m)) = 0 := by
-    exact_mod_cast h'
-  have h2m : 2 * m ≤ 2 := Nat.le_of_dvd two_pos ((natCast_eq_zero_iff _ _).mp h2)
-  omega
+lemma QuaternionGroup.not_isMulCommutative (hm : 2 ≤ m) : ¬IsMulCommutative (QuaternionGroup m) :=
+  fun h ↦ by
+    have h' : (a 1 : QuaternionGroup m) * xa 0 = xa 0 * a 1 := h.is_comm.comm _ _
+    rw [a_mul_xa, xa_mul_a, xa.injEq, zero_sub, zero_add, neg_eq_iff_add_eq_zero,
+      one_add_one_eq_two] at h'
+    have h2 : ((2 : ℕ) : ZMod (2 * m)) = 0 := by
+      exact_mod_cast h'
+    have h2m : 2 * m ≤ 2 := Nat.le_of_dvd two_pos ((natCast_eq_zero_iff _ _).mp h2)
+    omega
 
 /-- **The semi-dihedral group `SD_{2^k}` is non-abelian for `k ≥ 4`** (LMFDB
 `group.semi_dihedral`). -/

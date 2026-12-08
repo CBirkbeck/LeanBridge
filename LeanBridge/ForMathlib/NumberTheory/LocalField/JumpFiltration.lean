@@ -452,7 +452,8 @@ lemma exists_eq_jumpProd_succ (h : jumpProd p γ j ≠ 1) :
 lemma IsReduced.mono (h : F.IsReduced γ j n) (hmn : m ≤ n) : F.IsReduced γ j m :=
   ⟨fun l hl ↦ (h.eq_one_or l hl).imp id fun ⟨s, hs, hl'⟩ ↦ ⟨s, hs, hmn.trans hl'⟩, h.lt⟩
 
-lemma IsReduced.of_update (h : F.IsReduced γ j n) (x : G) : F.IsReduced (update γ j x) j n := by
+variable (x) in
+lemma IsReduced.of_update (h : F.IsReduced γ j n) : F.IsReduced (update γ j x) j n := by
   have hne {l : ℕ} (hl : l < j) : update γ j x l = γ l :=
     update_of_ne hl.ne _ _
   refine ⟨fun l hl ↦ by simpa only [hne hl] using h.eq_one_or l hl, fun hl hl' hs hs' ↦ ?_⟩
@@ -601,7 +602,7 @@ lemma exists_isReduced (j₀ : ℕ) : ∀ k n, e' + 1 + j₀ * ((p - 1) * e') �
       · rw [max_eq_left h]
         rw [iterate_jumpShift_of_ge (Nat.le_of_succ_le_succ h)] at ht
         omega
-    rcases exists_eq_pow_pow (lt_of_lt_of_le e'.lt_succ_self (le_max_right (t + 1) (e' + 1)))
+    rcases exists_eq_pow_pow (e'.lt_succ_self.trans_le (le_max_right (t + 1) (e' + 1)))
       (F.mem_of_le hle hx) with ⟨y, hy, rfl⟩
     have hne {l : ℕ} (hl : l < j) : update (1 : ℕ → G) j y l = 1 :=
       update_of_ne hl.ne _ _

@@ -49,10 +49,10 @@ lemma im_smul_le_im_add_inv (M : SL(2, ℤ)) (z : ℍ) : (M • z).im ≤ z.im +
     exact le_add_of_nonneg_right (inv_nonneg.mpr hy.le)
   · have hyden : z.im ≤ ‖denom M z‖ := by
       rw [denom_apply]
-      refine le_trans ?_ (Complex.abs_im_le_norm _)
+      refine (Complex.abs_im_le_norm _).trans' ?_
       have h1 : (1 : ℝ) ≤ |(M 1 0 : ℝ)| := by exact_mod_cast Int.one_le_abs hc
       simpa [abs_of_pos hy] using le_mul_of_one_le_left hy.le h1
-    refine le_trans ?_ (le_add_of_nonneg_left hy.le)
+    refine (le_add_of_nonneg_left hy.le).trans' ?_
     refine (div_le_div_of_nonneg_left hy.le (pow_pos hy 2)
       (pow_le_pow_left₀ hy.le hyden 2)).trans_eq ?_
     field_simp

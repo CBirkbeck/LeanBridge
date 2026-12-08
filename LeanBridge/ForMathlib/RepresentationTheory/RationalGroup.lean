@@ -69,8 +69,6 @@ lemma isConj_of_forall_irreducibleCharacter_eq {g h : G}
 
 end LeanBridge
 
-open LeanBridge
-
 namespace Group
 
 variable [Finite G] in
@@ -82,7 +80,8 @@ rational character satisfies `χ(gᵏ) = χ(g)`, and the irreducible characters 
 classes. -/
 lemma isRational_iff_forall_isConj_pow :
     IsRational G ↔ ∀ g : G, ∀ k : ℕ, k.Coprime (Nat.card G) → IsConj g (g ^ k) := by
-  refine ⟨fun hG g k hk ↦ isConj_of_forall_irreducibleCharacter_eq fun i ↦ ?_, fun h X g ↦ ?_⟩
+  refine ⟨fun hG g k hk ↦ LeanBridge.isConj_of_forall_irreducibleCharacter_eq fun i ↦ ?_,
+    fun h X g ↦ ?_⟩
   · have hχ : (FDRep.of (irreducibleRepresentation ℂ i)).character = irreducibleCharacter ℂ i := by
       rw [FDRep.character_of, character_irreducibleRepresentation]
     rw [← hχ]

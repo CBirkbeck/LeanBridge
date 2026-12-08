@@ -533,7 +533,7 @@ lemma le_re_cosetSum (hu : ∀ τ, 0 ≤ u τ)
     have hval : rowVal (fun τ ↦ (u τ : ℂ)) L τ (reduceMod L (row 1)) = u τ := by
       rw [rowVal_reduceMod_row hh, one_smul]
     simp only [Complex.re_sum, Complex.re_mul_ofReal]
-    refine le_trans (le_of_eq ?_) <| Finset.single_le_sum
+    refine (le_of_eq ?_).trans <| Finset.single_le_sum
       (fun v _ ↦ mul_nonneg (re_rowVal_nonneg hu) (hZ v)) (Finset.mem_univ (reduceMod L (row 1)))
     simp only [hval, Complex.ofReal_re]
   refine hlow.trans ((Complex.re_le_norm _).trans ?_)
@@ -588,7 +588,7 @@ lemma exists_le_sub_one_mul_re_integral_stripFun (hucont : Continuous u) (hu : �
     have hum : u τ₀ / 2 ≤ u τ := le_of_lt hτ.2.1
     have hlow : u τ₀ / 2 * (C ^ (-4 : ℝ) * ∑' n : ℕ, 1 / (n : ℝ) ^ (2 * σ - 1)) ≤
         π ^ 2 / 6 * (cosetSum (fun τ ↦ (u τ : ℂ)) L τ σ).re := by
-      refine le_trans ?_ (le_re_cosetSum hu hh hσ)
+      refine (le_re_cosetSum hu hh hσ).trans' ?_
       refine mul_le_mul hum ?_ (by positivity) (hu τ)
       exact (mul_le_mul_of_nonneg_right hC4 hζ).trans hlat
     have him : (1 / 2 : ℝ) ≤ τ.im := (half_le_r (fdo_subset_fd hτ.1)).trans (min_le_left _ _)

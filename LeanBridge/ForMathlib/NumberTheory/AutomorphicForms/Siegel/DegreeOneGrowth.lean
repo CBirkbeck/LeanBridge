@@ -93,8 +93,7 @@ def modularFormsDegreeOne : Submodule ℂ (SiegelUpperHalfSpace (Fin 1) → V) w
     rw [slash_smul]
     exact (hF.2 γ).const_smul c⟩
 
-lemma modularFormsDegreeOne_le_modularForms :
-    modularFormsDegreeOne ρ Γ ψ ≤ modularForms ρ Γ ψ :=
+lemma modularFormsDegreeOne_le_modularForms : modularFormsDegreeOne ρ Γ ψ ≤ modularForms ρ Γ ψ :=
   fun _ hF ↦ hF.1
 
 lemma HasModerateGrowth.of_mem_modularFormsDegreeOne (hF : F ∈ modularFormsDegreeOne ρ Γ ψ) :

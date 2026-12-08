@@ -35,7 +35,7 @@ order only depends on the point.
   bijection between the two models carries the elliptic points of one to those of the other.
 -/
 
-open Module MulAction UpperHalfPlane
+open Module MulAction UpperHalfPlane UpperLowerHalfPlane
 
 open Matrix hiding mul_smul
 
@@ -45,8 +45,6 @@ private lemma ne_one_iff_mem_of_mem {n : ℕ} (h : n ∈ ({1, 2, 3, 4, 6} : Fins
   omega
 
 namespace Subalgebra
-
-open UpperLowerHalfPlane
 
 variable {B : Type*} [Ring B] [Algebra ℚ B] {O : Subalgebra ℤ B} (hO : O.IsQuaternionOrder)
   (ι : B →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (μ : B) (H : Subgroup (O.EnhancedGroup μ))

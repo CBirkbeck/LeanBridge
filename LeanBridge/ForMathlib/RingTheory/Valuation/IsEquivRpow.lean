@@ -37,10 +37,11 @@ namespace AddValuation
 
 variable {R : Type*} [Ring R] {v₁ v₂ : AddValuation R (WithTop ℝ)} {r a : R} {p c x₁ y₁ x₂ y₂ : ℝ}
 
+variable (p) in
 /-- The **real absolute value** `|x| = p ^ (-v(x))` (LMFDB `nf.valuation_equivalence`) attached to
 an additive valuation `v` of a ring with values in `ℝ ∪ {∞}` and a real number `p`, with `|x| = 0`
 when `v(x) = ∞`. -/
-noncomputable def rpowAbs (v : AddValuation R (WithTop ℝ)) (p : ℝ) (x : R) : ℝ :=
+noncomputable def rpowAbs (v : AddValuation R (WithTop ℝ)) (x : R) : ℝ :=
   ((v x).map fun t ↦ p ^ (-t)).untopD 0
 
 /-- **Mathlib's equivalence of additive valuations is the knowl's second form** (LMFDB

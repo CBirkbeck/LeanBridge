@@ -38,6 +38,7 @@ coefficient system of weight `k` forms.
 -/
 
 open Complex Matrix TauCeti WithLp
+
 open scoped ComplexConjugate MatrixGroups
 
 namespace HyperbolicThreeSpace

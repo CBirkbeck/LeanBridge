@@ -112,7 +112,7 @@ the unitary slash action of weight `k`, and satisfies `(Δ_k + λ) f = 0`. It ha
 (`etaMaassForm_ne_zero`), so Maass forms of weight `k` "with the eta multiplier" exist; for
 `k = 1/2` it is `y^(1/4) η(z)`, with eigenvalue `3/16`. -/
 lemma isMaassFormOfWeight_etaMaassForm (hk : 0 ≤ k) : IsMaassFormOfWeight 𝒮ℒ k (etaMaassForm k)
-    (fun γ ↦ etaMultiplier k γ) (k / 2 * (1 - k / 2)) := by
+    (k / 2 * (1 - k / 2)) (fun γ ↦ etaMultiplier k γ) := by
   refine ⟨contDiffOn_etaMaassForm k, ⟨gammaZeroDomain 1, ?_, ?_⟩, ?_, fun w hw ↦ ?_⟩
   · exact map_gamma0_one ▸ isFundamentalDomain_pgl_iff.mpr (isFundamentalDomain_gammaZeroDomain 1)
   · rcases exists_norm_etaMaassForm_le hk with ⟨C, hC⟩
@@ -134,7 +134,7 @@ the complex conjugate of `y^(-k/2) η(z)^{-2k}` is a Maass form of weight `k` an
 `IsMaassFormOfWeight`. With `isMaassFormOfWeight_etaMaassForm`, there is a Maass form without
 zeros that transforms according to the eta multiplier of weight `k`, for every real `k`. -/
 lemma isMaassFormOfWeight_conj_etaMaassForm (hk : k ≤ 0) : IsMaassFormOfWeight 𝒮ℒ k
-    (fun u ↦ conj (etaMaassForm (-k) u)) (fun γ ↦ etaMultiplier k γ) (-k / 2 * (1 + k / 2)) := by
+    (fun u ↦ conj (etaMaassForm (-k) u)) (-k / 2 * (1 + k / 2)) (fun γ ↦ etaMultiplier k γ) := by
   simpa [etaMultiplier_neg, RCLike.conj_ofNat, neg_div] using
     (isMaassFormOfWeight_etaMaassForm <| neg_nonneg.mpr hk).conj
 

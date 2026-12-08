@@ -84,7 +84,7 @@ noncomputable def loop : Path D.basePoint D.basePoint where
   source' := by
     simp [basePoint]
   target' := by
-    simp only [basePoint, Set.Icc.coe_one, mul_one, (periodic_circleMap _ _).eq]
+    simp only [basePoint, Icc.coe_one, mul_one, (periodic_circleMap _ _).eq]
 
 end IsolatingDisc
 

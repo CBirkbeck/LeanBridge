@@ -43,6 +43,7 @@ dividing `𝔪`.
 -/
 
 open IsDedekindDomain HeightOneSpectrum FiniteAdeleRing NumberField
+
 open scoped NumberField
 
 namespace TauCeti.GlobalNumberFields

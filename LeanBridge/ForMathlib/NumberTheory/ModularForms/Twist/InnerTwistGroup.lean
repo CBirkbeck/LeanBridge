@@ -86,19 +86,19 @@ trivial character, of modulus `1`, and the identity of `ℂ`. -/
 noncomputable def innerTwistOne : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
   (⟨1, 1⟩, 1)
 
+variable (x y) in
 /-- The **product of inner twists** (LMFDB `cmf.inner_twist_group`):
 `(χ, σ) (χ', σ') = (χ σ(χ'), σ σ')`, where `χ σ(χ')` is the primitive character inducing the
 product of `χ` and `σ ∘ χ'` (Mathlib's `DirichletCharacter.primitive_mul`). -/
-noncomputable def innerTwistMul (x y : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ)) :
-    (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
+noncomputable def innerTwistMul : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
   haveI : NeZero (Nat.lcm x.1.1 y.1.1) := ⟨Nat.lcm_ne_zero x.1.1.ne_zero y.1.1.ne_zero⟩
   (⟨⟨_, Nat.pos_of_ne_zero (conductor_ne_zero _)⟩,
     x.1.2.primitive_mul (y.1.2.ringHomComp (x.2 : ℂ →+* ℂ))⟩, x.2 * y.2)
 
+variable (x) in
 /-- The **inverse of an inner twist** (LMFDB `cmf.inner_twist_group`):
 `(χ, σ)⁻¹ = (σ⁻¹(χ)⁻¹, σ⁻¹)`. -/
-noncomputable def innerTwistInv (x : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ)) :
-    (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
+noncomputable def innerTwistInv : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
   (⟨x.1.1, (x.1.2.ringHomComp ((x.2⁻¹ : Gal(ℂ/ℚ)) : ℂ →+* ℂ))⁻¹⟩, x.2⁻¹)
 
 lemma innerTwistOne_apply : innerTwistOne.1.2 p = 1 :=

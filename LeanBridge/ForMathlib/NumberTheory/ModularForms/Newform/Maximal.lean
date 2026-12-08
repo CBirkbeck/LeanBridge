@@ -30,7 +30,7 @@ respectively the newforms whose nebentypus is a Galois conjugate `σ ∘ χ` of 
   subspace.
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup
+open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
 
 open scoped MatrixGroups TauCeti.ExactDivisor
 

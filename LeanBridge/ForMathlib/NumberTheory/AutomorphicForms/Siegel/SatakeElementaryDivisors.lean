@@ -215,7 +215,7 @@ lemma le_plane_of_apply_ne_zero_right (hg : g ∈ lowFix n k) {i : ℕ} (hik : i
     {m l : Fin n ⊕ Fin n} (hm : i ≤ plane m)
     (h : (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ) m l ≠ 0) : i ≤ plane l := by
   by_contra hl
-  rw [apply_of_mem_lowFix hg (.inr (lt_of_lt_of_le (not_le.mp hl) hik)), Matrix.one_apply] at h
+  rw [apply_of_mem_lowFix hg (.inr ((not_le.mp hl).trans_le hik)), Matrix.one_apply] at h
   split_ifs at h with hml
   · exact hl (hml ▸ hm)
   · exact h rfl
@@ -224,7 +224,7 @@ lemma le_plane_of_apply_ne_zero_left (hg : g ∈ lowFix n k) {i : ℕ} (hik : i 
     {l v : Fin n ⊕ Fin n} (hv : i ≤ plane v)
     (h : (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ) l v ≠ 0) : i ≤ plane l := by
   by_contra hl
-  rw [apply_of_mem_lowFix hg (.inl (lt_of_lt_of_le (not_le.mp hl) hik)), Matrix.one_apply] at h
+  rw [apply_of_mem_lowFix hg (.inl ((not_le.mp hl).trans_le hik)), Matrix.one_apply] at h
   split_ifs at h with hlv
   · exact hl (hlv ▸ hv)
   · exact h rfl

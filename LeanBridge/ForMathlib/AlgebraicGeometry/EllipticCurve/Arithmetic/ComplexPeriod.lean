@@ -63,6 +63,7 @@ period lattice `u Λ`, and correspondingly the covolume and the complex period a
 -/
 
 open MeasureTheory Polynomial
+
 open scoped ComplexConjugate ENNReal
 
 namespace WeierstrassCurve

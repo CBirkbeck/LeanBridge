@@ -73,22 +73,20 @@ lemma IsTorsionBasis.isOfFinAddOrder (h : IsTorsionBasis T) (j : Fin s) :
 
 namespace IsMordellWeilGenerators
 
-variable (h : IsMordellWeilGenerators P T)
-
-include h
-
-lemma not_isOfFinAddOrder (i : Fin r) : ¬IsOfFinAddOrder (P i) := by
+lemma not_isOfFinAddOrder (h : IsMordellWeilGenerators P T) (i : Fin r) :
+    ¬IsOfFinAddOrder (P i) := by
   intro hP
   refine h.linearIndependent.ne_zero i ?_
   rw [Function.comp_apply, ← LinearMap.mem_ker, ker_mkQ, ← mem_toAddSubgroup, torsion_int]
   exact hP
 
 /-- **The number of non-torsion generators is the rank** of `E(F)/E(F)_tors`, that of `E(F)`. -/
-lemma finrank_eq : finrank ℤ (PointModTorsion W) = r := by
+lemma finrank_eq (h : IsMordellWeilGenerators P T) : finrank ℤ (PointModTorsion W) = r := by
   rw [finrank_eq_card_basis (Basis.mk h.linearIndependent h.span_eq_top.ge), Fintype.card_fin]
 
 /-- **Mordell–Weil generators generate** `E(F)`. -/
-lemma closure_eq_top : AddSubgroup.closure (Set.range P ∪ Set.range T) = ⊤ := by
+lemma closure_eq_top (h : IsMordellWeilGenerators P T) :
+    AddSubgroup.closure (Set.range P ∪ Set.range T) = ⊤ := by
   refine eq_top_iff.mpr fun Q _ ↦ ?_
   rcases (mem_span_range_iff_exists_fun ℤ).mp
     (h.span_eq_top ▸ mem_top : (torsion ℤ W.Point).mkQ Q ∈ _) with ⟨c, hc⟩

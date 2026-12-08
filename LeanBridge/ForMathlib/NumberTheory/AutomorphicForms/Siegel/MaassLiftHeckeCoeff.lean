@@ -508,8 +508,9 @@ lemma ite_maassFormCoeff_divForm_eq_zero (hp : p ≠ 0) (hf : ¬(0 < f.a ∧ f.d
   rw [← smul_divForm (f := f) (m := (p : ℤ)) (by simpa using hpc)]
   exact (posDef_smul_iff (Int.natCast_pos.mpr (Nat.pos_of_ne_zero hp))).mpr h
 
+variable (f) in
 /-- The form `[c, b, a]` of `f = [a, b, c]`. -/
-def swapForm (f : BinaryQuadraticForm ℤ) : BinaryQuadraticForm ℤ :=
+def swapForm : BinaryQuadraticForm ℤ :=
   ⟨f.c, f.b, f.a⟩
 
 lemma content_swapForm : (swapForm f).content = f.content := by

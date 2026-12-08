@@ -197,8 +197,8 @@ private lemma fΘ_diagSL (ht : 0 < t) : fΘ μ (diagSL t) = 0 := by
 
 private lemma bianchiRadialOperator_eq_zero_of_radialGen
     (hR : ∀ j, ContDiffOn ℝ 2 (R j) (Set.Ioi 0)) (h : ∀ w₁ w₂ : ℂ,
-      casimirOne (radialGen w₁ w₂ μ k R) = harmonicEigenvalue k • radialGen w₁ w₂ μ k R)
-    {j : ℕ} (hj : j ≤ k) {y : ℝ} (hy : 0 < y) : bianchiRadialOperator μ k R j y = 0 := by
+      casimirOne (radialGen w₁ w₂ μ k R) = harmonicEigenvalue k • radialGen w₁ w₂ μ k R) {j : ℕ}
+    (hj : j ≤ k) {y : ℝ} (hy : 0 < y) : bianchiRadialOperator μ k R j y = 0 := by
   have ht : 0 < √y := Real.sqrt_pos.mpr hy
   have ht' : ((√y : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht.ne'
   have hY : fYr (diagSL √y) = y := by

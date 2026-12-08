@@ -305,16 +305,17 @@ namespace Padic
 
 variable {p : ℕ} [hp : Fact p.Prime] {x : ℚ_[p]}
 
-lemma norm_mul_zpow_neg_valuation_le_one (x : ℚ_[p]) :
-    ‖x * (p : ℚ_[p]) ^ (-x.valuation)‖ ≤ 1 := by
+variable (x) in
+lemma norm_mul_zpow_neg_valuation_le_one : ‖x * (p : ℚ_[p]) ^ (-x.valuation)‖ ≤ 1 := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   · exact (norm_mul_zpow_neg_valuation hx).le
 
+variable (x) in
 /-- The **`p`-adic digits** (LMFDB `lf.qp`) of a nonzero `p`-adic number `x`: `x.digit k` is the
 digit `a_{n₀ + k}` of the expansion `x = ∑_{n ≥ n₀} a_n p ^ n`, where `n₀ = v_p(x)`, so that
 `|x|_p = p ^ (-n₀)`. It is the `k`-th digit of the unit `x p ^ (-n₀)` of `ℤ_p`. -/
-noncomputable def digit (x : ℚ_[p]) (k : ℕ) : ℕ :=
+noncomputable def digit (k : ℕ) : ℕ :=
   x.unitPart.digit k
 
 /-- **The `p`-adic expansion** (LMFDB `lf.qp`): a nonzero `x ∈ ℚ_p` is the sum of the convergent

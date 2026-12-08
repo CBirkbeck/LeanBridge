@@ -58,8 +58,7 @@ lemma isCongruenceOfLevel_minimalLevel (h : {N | 0 < N ∧ IsCongruenceOfLevel N
     IsCongruenceOfLevel (minimalLevel Γ) Γ :=
   (Nat.sInf_mem h).2
 
-lemma minimalLevel_pos (h : {N | 0 < N ∧ IsCongruenceOfLevel N Γ}.Nonempty) :
-    0 < minimalLevel Γ :=
+lemma minimalLevel_pos (h : {N | 0 < N ∧ IsCongruenceOfLevel N Γ}.Nonempty) : 0 < minimalLevel Γ :=
   (Nat.sInf_mem h).1
 
 /-- **The minimal level is at most every positive level.** -/

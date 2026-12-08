@@ -70,9 +70,9 @@ lemma Δ_sexticTwist : (W.sexticTwist D).Δ = -(2 ^ 4 * 3 ^ 3) * (-54 * W.c₆ *
   rw [Δ_of_isShortNF, sexticTwist]
   ring1
 
-variable [NeZero (2 : K)] [NeZero (3 : K)]
+variable [NeZero (3 : K)]
 
-variable (W) in
+variable (W) [NeZero (2 : K)] in
 lemma exists_smul_eq_short : ∃ C : VariableChange K, C • W = ⟨0, 0, 0, -27 * W.c₄, -54 * W.c₆⟩ := by
   have h6 : (6 : K) ≠ 0 := by
     rw [show (6 : K) = 2 * 3 by norm_num]
@@ -87,6 +87,7 @@ lemma exists_smul_eq_short : ∃ C : VariableChange K, C • W = ⟨0, 0, 0, -27
   ext <;> simp only [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
     variableChange_a₆, inv_inv, Units.val_mk0, c₄, c₆, b₂, b₄, b₆] <;> field_simp <;> ring1
 
+variable [NeZero (2 : K)] in
 lemma exists_smul_short_eq_short_iff {a b a' b' : K} :
     (∃ C : VariableChange K, C • (⟨0, 0, 0, a, b⟩ : WeierstrassCurve K) = ⟨0, 0, 0, a', b'⟩) ↔
     ∃ u : K, u ≠ 0 ∧ a' = u ^ 4 * a ∧ b' = u ^ 6 * b := by
@@ -103,46 +104,47 @@ lemma exists_smul_short_eq_short_iff {a b a' b' : K} :
   · ext <;> simp [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
       variableChange_a₆, ha, hb]
 
+variable [NeZero (2 : K)] in
 private lemma ne_zero_1728 : (1728 : K) ≠ 0 := by
   rw [show (1728 : K) = 2 ^ 6 * 3 ^ 3 by norm_num]
   exact mul_ne_zero (pow_ne_zero 6 two_ne_zero) (pow_ne_zero 3 three_ne_zero)
 
-omit [NeZero (2 : K)] in
 private lemma ne_zero_27 : (27 : K) ≠ 0 := by
   rw [show (27 : K) = 3 ^ 3 by norm_num]
   exact pow_ne_zero 3 three_ne_zero
 
+variable [NeZero (2 : K)] in
 private lemma ne_zero_54 : (54 : K) ≠ 0 := by
   rw [show (54 : K) = 2 * 27 by norm_num]
   exact mul_ne_zero two_ne_zero ne_zero_27
 
-variable [W.IsElliptic] [W'.IsElliptic] (h₁₇₂₈ : W.j = 1728) (h₀ : W.j = 0) (hD : D ≠ 0)
-  (h : W.IsTwist W')
+variable [W.IsElliptic] [W'.IsElliptic]
 
 /-! ### Quartic twists -/
 
-include h₁₇₂₈ in
-private lemma c₄_ne_zero_of_j_eq_1728 : W.c₄ ≠ 0 :=
+variable [NeZero (2 : K)] in
+private lemma c₄_ne_zero_of_j_eq_1728 (h₁₇₂₈ : W.j = 1728) : W.c₄ ≠ 0 :=
   fun h ↦ ne_zero_1728 <| h₁₇₂₈.symm.trans <| W.j_eq_zero_iff.mpr h
 
-include h₁₇₂₈ hD in
-lemma isElliptic_quarticTwist : (W.quarticTwist D).IsElliptic := by
+variable [NeZero (2 : K)] in
+lemma isElliptic_quarticTwist (h₁₇₂₈ : W.j = 1728) (hD : D ≠ 0) :
+    (W.quarticTwist D).IsElliptic := by
   rw [isElliptic_iff, isUnit_iff_ne_zero, Δ_quarticTwist]
   exact mul_ne_zero (neg_ne_zero.mpr <| pow_ne_zero 6 two_ne_zero) <| pow_ne_zero 3 <|
     mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr ne_zero_27) (c₄_ne_zero_of_j_eq_1728 h₁₇₂₈)) hD
 
-include h₁₇₂₈ hD in
+variable [NeZero (2 : K)] in
 /-- **The quartic twists of a curve with `j`-invariant `1728` are twists of it**: they are elliptic
 with `j`-invariant `1728`. -/
-lemma isTwist_quarticTwist : W.IsTwist (W.quarticTwist D) := by
+lemma isTwist_quarticTwist (h₁₇₂₈ : W.j = 1728) (hD : D ≠ 0) : W.IsTwist (W.quarticTwist D) := by
   have : (W.quarticTwist D).IsElliptic := isElliptic_quarticTwist h₁₇₂₈ hD
   rw [isTwist_iff_j_eq, h₁₇₂₈, eq_comm, j_eq_1728_iff, c₆_quarticTwist]
 
-include h₁₇₂₈ h in
+variable [NeZero (2 : K)] in
 /-- **Every twist of a curve with `j`-invariant `1728` is isomorphic to one of its quartic
 twists**: a twist `W'` has `j`-invariant `1728`, so `c₆(W') = 0` and `W'` has the model
 `y² = x³ - 27 c₄(W') x`, the quartic twist of `W` by `c₄(W') / c₄(W)`. -/
-lemma exists_smul_eq_quarticTwist_of_isTwist :
+lemma exists_smul_eq_quarticTwist_of_isTwist (h₁₇₂₈ : W.j = 1728) (h : W.IsTwist W') :
     ∃ D : K, D ≠ 0 ∧ ∃ C : VariableChange K, C • W' = W.quarticTwist D := by
   have hW' : W'.j = 1728 := (isTwist_iff_j_eq.mp h).symm.trans h₁₇₂₈
   have hc₄ : W.c₄ ≠ 0 := c₄_ne_zero_of_j_eq_1728 h₁₇₂₈
@@ -150,10 +152,10 @@ lemma exists_smul_eq_quarticTwist_of_isTwist :
   refine ⟨W'.c₄ / W.c₄, div_ne_zero (c₄_ne_zero_of_j_eq_1728 hW') hc₄, C, ?_⟩
   rw [hC, W'.j_eq_1728_iff.mp hW', quarticTwist, mul_zero, mul_assoc, mul_div_cancel₀ _ hc₄]
 
-include h₁₇₂₈ in
+variable [NeZero (2 : K)] in
 /-- **Two quartic twists of a curve with `j`-invariant `1728` are isomorphic exactly when the ratio
 of their parameters is a fourth power**, so that the twists are parametrised by `K*/(K*)⁴`. -/
-lemma exists_smul_quarticTwist_eq_quarticTwist_iff :
+lemma exists_smul_quarticTwist_eq_quarticTwist_iff (h₁₇₂₈ : W.j = 1728) :
     (∃ C : VariableChange K, C • W.quarticTwist D = W.quarticTwist D') ↔ ∃ u : K, u ≠ 0 ∧
     D' = u ^ 4 * D := by
   rw [quarticTwist, quarticTwist, exists_smul_short_eq_short_iff]
@@ -163,29 +165,29 @@ lemma exists_smul_quarticTwist_eq_quarticTwist_iff :
 
 /-! ### Sextic twists -/
 
-include h₀ in
-private lemma c₆_ne_zero_of_j_eq_zero : W.c₆ ≠ 0 :=
+variable [NeZero (2 : K)] in
+private lemma c₆_ne_zero_of_j_eq_zero (h₀ : W.j = 0) : W.c₆ ≠ 0 :=
   fun h ↦ ne_zero_1728 <| (W.j_eq_1728_iff.mpr h).symm.trans h₀
 
-include h₀ hD in
-lemma isElliptic_sexticTwist : (W.sexticTwist D).IsElliptic := by
+variable [NeZero (2 : K)] in
+lemma isElliptic_sexticTwist (h₀ : W.j = 0) (hD : D ≠ 0) : (W.sexticTwist D).IsElliptic := by
   rw [isElliptic_iff, isUnit_iff_ne_zero, Δ_sexticTwist]
   exact mul_ne_zero (neg_ne_zero.mpr <| mul_ne_zero (pow_ne_zero 4 two_ne_zero)
     (pow_ne_zero 3 three_ne_zero)) <| pow_ne_zero 2 <|
     mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr ne_zero_54) (c₆_ne_zero_of_j_eq_zero h₀)) hD
 
-include h₀ hD in
+variable [NeZero (2 : K)] in
 /-- **The sextic twists of a curve with `j`-invariant `0` are twists of it**: they are elliptic
 with `j`-invariant `0`. -/
-lemma isTwist_sexticTwist : W.IsTwist (W.sexticTwist D) := by
+lemma isTwist_sexticTwist (h₀ : W.j = 0) (hD : D ≠ 0) : W.IsTwist (W.sexticTwist D) := by
   have : (W.sexticTwist D).IsElliptic := isElliptic_sexticTwist h₀ hD
   rw [isTwist_iff_j_eq, h₀, eq_comm, j_eq_zero_iff, c₄_sexticTwist]
 
-include h₀ h in
+variable [NeZero (2 : K)] in
 /-- **Every twist of a curve with `j`-invariant `0` is isomorphic to one of its sextic twists**: a
 twist `W'` has `j`-invariant `0`, so `c₄(W') = 0` and `W'` has the model `y² = x³ - 54 c₆(W')`,
 the sextic twist of `W` by `c₆(W') / c₆(W)`. -/
-lemma exists_smul_eq_sexticTwist_of_isTwist :
+lemma exists_smul_eq_sexticTwist_of_isTwist (h₀ : W.j = 0) (h : W.IsTwist W') :
     ∃ D : K, D ≠ 0 ∧ ∃ C : VariableChange K, C • W' = W.sexticTwist D := by
   have hW' : W'.j = 0 := (isTwist_iff_j_eq.mp h).symm.trans h₀
   have hc₆ : W.c₆ ≠ 0 := c₆_ne_zero_of_j_eq_zero h₀
@@ -193,10 +195,10 @@ lemma exists_smul_eq_sexticTwist_of_isTwist :
   refine ⟨W'.c₆ / W.c₆, div_ne_zero (c₆_ne_zero_of_j_eq_zero hW') hc₆, C, ?_⟩
   rw [hC, W'.j_eq_zero_iff.mp hW', sexticTwist, mul_zero, mul_assoc, mul_div_cancel₀ _ hc₆]
 
-include h₀ in
+variable [NeZero (2 : K)] in
 /-- **Two sextic twists of a curve with `j`-invariant `0` are isomorphic exactly when the ratio of
 their parameters is a sixth power**, so that the twists are parametrised by `K*/(K*)⁶`. -/
-lemma exists_smul_sexticTwist_eq_sexticTwist_iff :
+lemma exists_smul_sexticTwist_eq_sexticTwist_iff (h₀ : W.j = 0) :
     (∃ C : VariableChange K, C • W.sexticTwist D = W.sexticTwist D') ↔ ∃ u : K, u ≠ 0 ∧
     D' = u ^ 6 * D := by
   rw [sexticTwist, sexticTwist, exists_smul_short_eq_short_iff]

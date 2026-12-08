@@ -70,8 +70,8 @@ lemma unitBallVolume_two_mul : unitBallVolume (2 * k) = π ^ k / k.factorial := 
 
 /-- **`V_{2k+1} = 2^{2k+1} π^k k! / (2k+1)!`** (LMFDB `lattice.density`): the knowl's formula for
 the volume of the unit ball in odd dimension. -/
-lemma unitBallVolume_two_mul_add_one : unitBallVolume (2 * k + 1) =
-    2 ^ (2 * k + 1) * π ^ k * k.factorial / (2 * k + 1).factorial := by
+lemma unitBallVolume_two_mul_add_one :
+    unitBallVolume (2 * k + 1) = 2 ^ (2 * k + 1) * π ^ k * k.factorial / (2 * k + 1).factorial := by
   have h₁ : ((2 * k + 1 : ℕ) : ℝ) / 2 + 1 = k + 1 + 1 / 2 := by
     push_cast
     ring1

@@ -53,9 +53,8 @@ private lemma reduction_smul (N : ℕ) (u : Fin 2 → ℤ) : reduction N ((N : �
   simp [reduction_apply]
 
 /-- A group embedding in `(ℤ/N)²` has a `ℤ`-basis of at most two elements. -/
-private lemma exists_basis_le_two {G : Type*} [AddCommGroup G] {N : ℕ}
-    (ι : G →+ ZMod N × ZMod N) (hι : Function.Injective ι) :
-    ∃ s ≤ 2, ∃ g : Fin s → G, AddSubgroup.closure (Set.range g) = ⊤ ∧
+private lemma exists_basis_le_two {G : Type*} [AddCommGroup G] {N : ℕ} (ι : G →+ ZMod N × ZMod N)
+    (hι : Function.Injective ι) : ∃ s ≤ 2, ∃ g : Fin s → G, AddSubgroup.closure (Set.range g) = ⊤ ∧
       ∀ b : Fin s → ℤ, ∑ j, b j • g j = 0 → ∀ j, b j • g j = 0 := by
   let H : Submodule ℤ (Fin 2 → ℤ) := (LinearMap.range ι.toIntLinearMap).comap (reduction N)
   rcases H.smithNormalForm (Pi.basisFun ℤ (Fin 2)) with ⟨n, snf⟩

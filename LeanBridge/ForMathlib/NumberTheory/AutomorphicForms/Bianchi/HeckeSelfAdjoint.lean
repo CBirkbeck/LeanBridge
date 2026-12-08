@@ -188,7 +188,8 @@ lemma mem_of_glToPSL_eq_one {Γ' : Subgroup (GL (Fin 2) (𝓞 K))}
     simp [hs₀] at h₀₁ h₁₀
     exact hsc z h₀₁ h₁₀
 
-instance (N : (𝓞 K)⁰) : NeZero (N : 𝓞 K) :=
+variable (N) in
+instance : NeZero (N : 𝓞 K) :=
   ⟨nonZeroDivisors.ne_zero N.2⟩
 
 lemma heckeDiagonal_eq_heckeUpper (ϖ : Kˣ) (hϖ : IsTotallyPositive (ϖ : K)) :

@@ -392,8 +392,8 @@ private lemma hermForm_diagPoint : hermForm ((diagPoint τ' t).val.map im)
   simp [diagPoint, normSq_apply]
   ring1
 
-private lemma imLam_diagPoint : imLam (diagPoint τ' t).val =
-    √(τ'.im * (t : ℝ) / (τ'.im + (t : ℝ))) := by
+private lemma imLam_diagPoint :
+    imLam (diagPoint τ' t).val = √(τ'.im * (t : ℝ) / (τ'.im + (t : ℝ))) := by
   simp [imLam, diagPoint]
 
 private lemma imLam_diagPoint_le (ht : tOne ≤ t) :

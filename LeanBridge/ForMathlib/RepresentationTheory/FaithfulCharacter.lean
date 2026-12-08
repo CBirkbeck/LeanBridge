@@ -48,7 +48,7 @@ lemma eq_one_of_hasEigenvalue_of_trace_eq_finrank (hn : n ≠ 0) (hf : f ^ n = 1
   rw [pow_one, htr] at h1
   rw [pow_zero, LinearMap.trace_one] at h0
   have hmemT {ν : K} : ν ∈ f.finite_hasEigenvalue.toFinset ↔ f.HasEigenvalue ν :=
-    Set.Finite.mem_toFinset _
+    f.finite_hasEigenvalue.mem_toFinset
   have hint (ν : K) (hν : ν ∈ (f.finite_hasEigenvalue.toFinset : Set K)) : IsIntegral ℚ ν := by
     refine IsIntegral.of_pow (Nat.pos_of_ne_zero hn) ?_
     rw [pow_eq_one_of_hasEigenvalue hf (hmemT.mp hν)]

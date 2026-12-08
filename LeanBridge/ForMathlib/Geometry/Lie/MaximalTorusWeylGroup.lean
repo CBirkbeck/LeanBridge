@@ -108,9 +108,8 @@ lemma IsMaximalTorus.setOf_isMaximalTorus_eq (I : ModelWithCorners ℝ E H) [Lie
 
 /-- **A maximal torus of a compact Lie group has finite index in its normalizer**: its Weyl group
 `N_G(T) / T` is finite (Tau Ceti's `TauCeti.Lie.IsMaximalTorus.finite_normalizerQuotient`). -/
-lemma IsMaximalTorus.finiteIndex_subgroupOf_normalizer (I : ModelWithCorners ℝ E H)
-    [LieGroup I ∞ G] (hT : IsMaximalTorus T) :
-    (T.subgroupOf (Subgroup.normalizer (T : Set G))).FiniteIndex := by
+lemma IsMaximalTorus.finiteIndex_subgroupOf_normalizer (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G]
+    (hT : IsMaximalTorus T) : (T.subgroupOf (Subgroup.normalizer (T : Set G))).FiniteIndex := by
   have : T2Space G := I.t2Space_of_lieGroup ∞
   have : Finite T.normalizerQuotient := hT.finite_normalizerQuotient I
   exact Subgroup.finiteIndex_of_finite_quotient

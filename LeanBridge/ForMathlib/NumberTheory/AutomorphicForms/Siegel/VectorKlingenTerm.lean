@@ -33,7 +33,7 @@ upper triangular with diagonal `(c W₀₀ + d, ±1)`, and `(γW)₀₀ = (a W�
 * `SiegelUpperHalfSpace.vectorKlingenTerm_smul`: `t_δ(βZ) = ρ_{k,j}(C_β Z + D_β) t_{δβ}(Z)`.
 -/
 
-open Complex Module
+open Complex Module SymplecticGroup
 
 open Matrix hiding mul_inv_rev inv_zpow' zpow_neg one_zpow
 
@@ -142,8 +142,6 @@ lemma bottomRow_out_injective : Function.Injective fun x : KlingenCosetsTwo ↦ 
 end SymplecticGroup
 
 namespace SiegelUpperHalfSpace
-
-open SymplecticGroup
 
 variable (W Z : SiegelUpperHalfSpace (Fin 2))
 
@@ -311,8 +309,7 @@ lemma vectorKlingenTerm_smul (β : symplecticGroup (Fin 2) ℤ) :
     ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
 
 /-- The right translation `P δ ↦ P δ β` of the cosets of the Klingen parabolic subgroup. -/
-noncomputable def klingenCosetsMul (β : symplecticGroup (Fin 2) ℤ) :
-    Equiv.Perm KlingenCosetsTwo :=
+noncomputable def klingenCosetsMul (β : symplecticGroup (Fin 2) ℤ) : Equiv.Perm KlingenCosetsTwo :=
   Quotient.congr (Equiv.mulRight β) fun a b ↦ by
     simp [QuotientGroup.rightRel_apply]
 

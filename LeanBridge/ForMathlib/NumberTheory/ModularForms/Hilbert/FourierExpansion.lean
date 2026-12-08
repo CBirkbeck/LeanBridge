@@ -50,7 +50,7 @@ parts are at least `1`, since `|e^{2πi Tr(νz)}| = e^{-2π ∑_w w(ν) Im z_w}`
 * `HilbertModularForm.HasHilbertFourierExpansion.tendsto_atImInfty`: it tends to its constant term.
 -/
 
-open Asymptotics Complex Filter NumberField InfinitePlace Real UnitAddTorus
+open Asymptotics Complex Filter Module NumberField InfinitePlace Real UnitAddTorus
 
 open scoped nonZeroDivisors Topology UpperHalfPlane
 
@@ -166,7 +166,7 @@ private lemma fourierExp_torusPoint [IsTotallyReal F] (e : ι → F) (x : ι →
       linear_combination 2 * π * (embedding_of_isReal w.2 ν : ℂ) * I_sq)
 
 lemma exists_intCast_eq_trace (ν : fourierDual 𝔟)
-    (j : Module.Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F)) :
+    (j : Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F)) :
     ∃ z : ℤ, (z : ℚ) = Algebra.trace ℚ F (ν * basisOfFractionalIdeal F 𝔟⁻¹ j) := by
   rw [basisOfFractionalIdeal_apply]
   rcases (FractionalIdeal.mem_dual (Units.ne_zero _)).mp ν.2 _
@@ -182,9 +182,9 @@ lemma eq_zero_of_hasSum_fourierExp [IsTotallyReal F] {c : fourierDual 𝔟 → �
   choose k hk using exists_intCast_eq_trace 𝔟
   have hinj : Function.Injective k := fun ν μ h ↦ Subtype.ext <|
     eq_of_trace_mul_eq (basisOfFractionalIdeal F 𝔟⁻¹) fun j ↦ by rw [← hk, ← hk, h]
-  let d : (Module.Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) → ℤ) → ℂ :=
+  let d : (Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) → ℤ) → ℂ :=
     Function.extend k (fun ν ↦ c ν * cexp (-2 * π * Algebra.trace ℚ F ν)) 0
-  have hd (x : Module.Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) → ℝ) :
+  have hd (x : Free.ChooseBasisIndex ℤ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) → ℝ) :
       HasSum (fun m ↦ d m * mFourier m (fun j ↦ (x j : UnitAddCircle))) 0 := by
     refine (hinj.hasSum_iff fun m hm ↦ ?_).mp
       ((hc (torusPoint (basisOfFractionalIdeal F 𝔟⁻¹) x)).congr_fun fun ν ↦ ?_)

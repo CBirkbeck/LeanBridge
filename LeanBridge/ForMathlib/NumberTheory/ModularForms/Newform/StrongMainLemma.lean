@@ -141,8 +141,8 @@ lemma eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime (hℓ : ℓ.Prime)
     rw [map_zero]
     refine ModularForm.sturm_bound_finiteIndex_SL2Z _ ?_
     rw [strictWidthInfty_Gamma1]
-    refine lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self _)
-      (PowerSeries.nat_le_order _ _ fun i hi ↦ ?_)
+    refine (PowerSeries.nat_le_order _ _ fun i hi ↦ ?_).trans_lt'
+      (by exact_mod_cast Nat.lt_succ_self _)
     rw [CuspForm.toModularFormₗ_eq_coe, ModularFormClass.coe_modularForm, hHF i]
     split_ifs with h
     · rw [Nat.eq_zero_of_dvd_of_lt h (hi.trans (Nat.lt_pow_self hℓ.one_lt)), Nat.zero_div]

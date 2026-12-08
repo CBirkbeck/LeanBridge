@@ -66,8 +66,8 @@ noncomputable def detModThreeKer : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) �
   (det.comp ((map (PadicInt.toZModPow 1 : ℤ_[3] →+* ZMod (3 ^ 1))).comp
     (Pi.evalMonoidHom (fun ℓ : Nat.Primes ↦ GL (Fin 2) ℤ_[ℓ]) ℓ₃))).ker
 
-lemma mem_detModThreeKer {g : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]} : g ∈ detModThreeKer ↔
-    PadicInt.toZModPow 1 ((g ℓ₃ : Matrix (Fin 2) (Fin 2) ℤ_[3]).det) = 1 := by
+lemma mem_detModThreeKer {g : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]} :
+    g ∈ detModThreeKer ↔ PadicInt.toZModPow 1 ((g ℓ₃ : Matrix (Fin 2) (Fin 2) ℤ_[3]).det) = 1 := by
   rw [detModThreeKer, MonoidHom.mem_ker, MonoidHom.comp_apply, MonoidHom.comp_apply,
     GeneralLinearGroup.map_det, Units.ext_iff, Units.coe_map, val_det_apply]
   rfl

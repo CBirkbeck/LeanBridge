@@ -30,6 +30,7 @@ Tau Ceti's `IntermediateField.normalClosure_fixedField`.
 -/
 
 open Subgroup
+
 open scoped Pointwise
 
 namespace Subgroup

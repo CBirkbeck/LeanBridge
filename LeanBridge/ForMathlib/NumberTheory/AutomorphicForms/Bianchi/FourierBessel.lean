@@ -29,6 +29,7 @@ to `bianchiSlash 2`). The knowl's sign fails even for `μ = 1`, and a constant v
 -/
 
 open Complex NumberField Real
+
 open scoped ComplexConjugate
 
 namespace HyperbolicThreeSpace

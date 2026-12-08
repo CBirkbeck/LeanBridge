@@ -54,7 +54,7 @@ has the equality `TauCeti.IntermediateField.adjoin_simple_eq_of_isSquare_mul`).
   `lf.discriminant_root_field`): the seven quadratic extensions of `ℚ_2`.
 -/
 
-open IntermediateField Module TauCeti ValuativeRel
+open IntermediateField Module TauCeti ValuativeRel PadicInt
 
 namespace IntermediateField
 
@@ -167,8 +167,6 @@ lemma isSquare_coe_of_toZModPow_three_eq_one {v : ℤ_[2]} (hv : toZModPow 3 v =
 end PadicInt
 
 namespace Padic
-
-open PadicInt
 
 variable {Ω : Type*} [Field Ω]
 

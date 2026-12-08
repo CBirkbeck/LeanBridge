@@ -24,7 +24,7 @@ instance [FiniteDimensional K L] : FiniteDimensional K (galoisClosure K L) :=
 instance [Algebra.IsSeparable K L] : IsGalois K (galoisClosure K L) where
   to_isSeparable := (IntermediateField.isSeparable_adjoin_iff_isSeparable K _).mpr <| by
     rintro - ⟨-, ⟨f, rfl⟩, x, rfl⟩
-    exact (Algebra.IsSeparable.isSeparable K x).map f f.injective
+    exact (IsSeparable.isSeparable K x).map f f.injective
   to_normal := (isNormalClosure_galoisClosure (F := K) L).normal
 
 variable {K} {E N : IntermediateField K (AlgebraicClosure K)}

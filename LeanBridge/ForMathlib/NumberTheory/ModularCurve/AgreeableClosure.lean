@@ -71,7 +71,7 @@ assumes `det(H) = ℤ̂ˣ`, which only the statements about `[H̃, H̃]` and the
 * D. Zywina, *Explicit open images for elliptic curves over `ℚ`*, arXiv:2206.14959, §8.
 -/
 
-open Matrix Ideal
+open Matrix Ideal Subgroup
 
 open TauCeti (diagGL)
 
@@ -527,7 +527,7 @@ an open subgroup `H` of `GL₂(ℤ̂)` with `det(H) = ℤ̂ˣ`: it contains `[H�
 lemma normal_subgroupOf_agreeableClosure
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hdet : H.map adelicDet = ⊤) :
     (H.subgroupOf (agreeableClosure H)).Normal :=
-  Subgroup.Normal.of_commutator_le _ (commutator_le_subgroupOf_agreeableClosure hH hdet)
+  .of_commutator_le _ (commutator_le_subgroupOf_agreeableClosure hH hdet)
 
 /-- **The agreeable quotient is abelian** (LMFDB `modcurve.agreeable`, Zywina, Prop. 8.1): for an
 open subgroup `H` of `GL₂(ℤ̂)` with `det(H) = ℤ̂ˣ`, the quotient group `H̃ / H` is commutative, as
@@ -537,7 +537,7 @@ lemma isMulCommutative_agreeableQuotient
     haveI : (H.subgroupOf (agreeableClosure H)).Normal := normal_subgroupOf_agreeableClosure hH hdet
     IsMulCommutative (AgreeableQuotient H) := by
   have : (H.subgroupOf (agreeableClosure H)).Normal := normal_subgroupOf_agreeableClosure hH hdet
-  exact Subgroup.Normal.quotient_commutative_iff_commutator_le.mpr
+  exact Normal.quotient_commutative_iff_commutator_le.mpr
     (commutator_le_subgroupOf_agreeableClosure hH hdet)
 
 /-- **The agreeable quotient is finite** (LMFDB `modcurve.agreeable`): an open subgroup of the

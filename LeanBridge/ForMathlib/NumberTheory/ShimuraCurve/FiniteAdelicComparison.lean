@@ -44,7 +44,7 @@ A `ℤ`-basis `(b_k)` of `O` gives the bijection `(z_k) ↦ ∑_k b_k z_k`, `ℤ
   onto `Ô`.
 -/
 
-open Algebra Module OreLocalization TauCeti TensorProduct
+open Algebra Ideal Quotient Module OreLocalization TauCeti TensorProduct
 
 open Submodule (IsFullLattice IsLattice)
 
@@ -63,7 +63,7 @@ variable {B : Type*} [Ring B] (O : Subalgebra ℤ B)
 private lemma natCast_eq_zero_quotient (N : ℕ+) :
     (((N : ℕ) : O ⧸ Ideal.span {((N : ℕ) : O)})) = 0 := by
   rw [← map_natCast (Ideal.Quotient.mk (Ideal.span {((N : ℕ) : O)})),
-    Ideal.Quotient.eq_zero_iff_mem]
+    eq_zero_iff_mem]
   exact Ideal.mem_span_singleton_self _
 
 /-- The ring homomorphism `ℤ/Nℤ → O/NO`. -/
@@ -71,7 +71,7 @@ noncomputable def zmodToQuotient (N : ℕ+) : ZMod N →+* O ⧸ Ideal.span {((N
   ZMod.castHom (ringChar.dvd (natCast_eq_zero_quotient O N)) _
 
 private lemma factor_comp_zmodToQuotient {M N : ℕ+} (h : (M : ℕ) ∣ N) :
-    (Ideal.Quotient.factor (O.span_natCast_le_of_dvd h)).comp (O.zmodToQuotient N) =
+    (factor (O.span_natCast_le_of_dvd h)).comp (O.zmodToQuotient N) =
       (O.zmodToQuotient M).comp (ZMod.castHom h (ZMod M)) :=
   RingHom.ext_zmod _ _
 
@@ -80,7 +80,7 @@ noncomputable def zHatToCompletedOrder : ℤ̂ →+* O.completedOrder :=
   (RingHom.pi fun N ↦ (O.zmodToQuotient N).comp (zHat.toZMod N)).codRestrict _ fun z M N h ↦ by
     have h₁ : ZMod.castHom h (ZMod M) (zHat.toZMod N z) = zHat.toZMod M z :=
       RingHom.congr_fun (zHat.castHom_comp_toZMod h) z
-    have h₂ : (Ideal.Quotient.factor (O.span_natCast_le_of_dvd h)) (O.zmodToQuotient N
+    have h₂ : (factor (O.span_natCast_le_of_dvd h)) (O.zmodToQuotient N
         (zHat.toZMod N z)) = O.zmodToQuotient M (ZMod.castHom h (ZMod M) (zHat.toZMod N z)) :=
       RingHom.congr_fun (factor_comp_zmodToQuotient O h) (zHat.toZMod N z)
     rw [h₁] at h₂
@@ -129,7 +129,7 @@ private lemma repr_mul_natCast (N : ℕ) (y : O) (k : κ) :
 private lemma dvd_repr_of_mk_eq_zero {N : ℕ+} {x : O}
     (hx : Ideal.Quotient.mk (Ideal.span {((N : ℕ) : O)}) x = 0) (k : κ) :
     ((N : ℕ) : ℤ) ∣ b.repr ⟨x, x.2⟩ k := by
-  rcases Ideal.mem_span_singleton'.mp (Ideal.Quotient.eq_zero_iff_mem.mp hx) with ⟨y, rfl⟩
+  rcases Ideal.mem_span_singleton'.mp (eq_zero_iff_mem.mp hx) with ⟨y, rfl⟩
   exact ⟨_, repr_mul_natCast b N y k⟩
 
 private lemma zmodCast_repr_eq_of_mk_eq {M : ℕ+} {x y : O}
@@ -196,8 +196,8 @@ private lemma coordsToCompletedOrder_eq_zero {z : κ → ℤ̂} (hz : coordsToCo
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (hxr k ▸ dvd_repr_of_mk_eq_zero b hx k)
   rw [← hr, h₁, Pi.zero_apply, map_zero]
 
-lemma coordsToCompletedOrder_sub (z w : κ → ℤ̂) : coordsToCompletedOrder b (z - w) =
-    coordsToCompletedOrder b z - coordsToCompletedOrder b w := by
+lemma coordsToCompletedOrder_sub (z w : κ → ℤ̂) :
+    coordsToCompletedOrder b (z - w) = coordsToCompletedOrder b z - coordsToCompletedOrder b w := by
   simp only [coordsToCompletedOrder, Pi.sub_apply, map_sub, mul_sub, Finset.sum_sub_distrib]
 
 /-- **The map `(z_k) ↦ ∑_k b_k z_k`, `ℤ̂^κ → Ô`, is injective**: `O/NO` is free over `ℤ/Nℤ` with the

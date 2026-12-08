@@ -280,9 +280,7 @@ lemma bianchiHeckeTPrime_bianchiFricke [IsPrincipalIdealRing (𝓞 K)] {𝔭 : I
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   rw [← bianchiSlash_mul, ← bianchiSlash_mul, inv_mul_cancel_right]
 
-variable [IsPrincipalIdealRing (𝓞 K)]
-
-variable {σ}
+variable [IsPrincipalIdealRing (𝓞 K)] {σ}
 
 /-- **`W_n` preserves the cusp forms** of level `Γ₀(n)`, for `K` imaginary quadratic of class number
 `1`. -/

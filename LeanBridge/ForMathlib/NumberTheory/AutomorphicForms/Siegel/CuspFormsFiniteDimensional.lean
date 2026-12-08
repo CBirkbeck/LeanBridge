@@ -382,7 +382,7 @@ private lemma symNormSq_symPowerRep_le {A : GL (Fin 2) ℂ}
     rw [e, mul_assoc]
     exact mul_le_mul_of_nonneg_left hS (by positivity)
   have h₄ : ∑ r : Fin j → Fin 2, ‖symCoord r (TauCeti.symPowerRep ℂ 2 j A u)‖ ^ 2 ≤
-      ∑ _r : Fin j → Fin 2, 8 ^ j * symNormSq u :=
+      ∑ _ : Fin j → Fin 2, 8 ^ j * symNormSq u :=
     Finset.sum_le_sum fun r _ ↦ h r
   have e : (16 : ℝ) ^ j = 2 ^ j * 8 ^ j := by
     rw [← mul_pow]

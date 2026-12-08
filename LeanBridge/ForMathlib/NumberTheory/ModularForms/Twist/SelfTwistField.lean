@@ -99,8 +99,7 @@ lemma sigma_eq_kroneckerChar_quadraticDiscr (hχ : χ.IsPrimitive) (hq : χ.IsQu
 with `χ = (D/·)`.** -/
 lemma quadraticDiscr_eq (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) (hD : D.IsFundamentalDiscr)
     (h : (⟨⟨M, NeZero.pos M⟩, χ⟩ : Σ M : ℕ+, DirichletCharacter ℂ M) =
-      ⟨⟨D.natAbs, Int.natAbs_pos.mpr hD.ne_zero⟩, hD.kroneckerChar⟩) :
-    χ.quadraticDiscr hχ hq = D :=
+      ⟨⟨D.natAbs, Int.natAbs_pos.mpr hD.ne_zero⟩, hD.kroneckerChar⟩) : χ.quadraticDiscr hχ hq = D :=
   (isFundamentalDiscr_quadraticDiscr hχ hq).eq_of_sigma_kroneckerChar_eq hD
     ((sigma_eq_kroneckerChar_quadraticDiscr hχ hq).symm.trans h)
 

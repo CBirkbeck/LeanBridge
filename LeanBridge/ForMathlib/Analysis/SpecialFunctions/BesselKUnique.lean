@@ -98,9 +98,8 @@ exponentially, `norm_besselK_le`), so it vanishes and `u / K_ν` is constant (`K
 lemma eq_div_mul_besselK_of_ode (r : ℝ) (hu : ∀ x, 0 < x → HasDerivAt u (u' x) x)
     (hu' : ∀ x, 0 < x → HasDerivAt u' (u'' x) x)
     (hode : ∀ x : ℝ, 0 < x → (x : ℂ) ^ 2 * u'' x + x * u' x - ((x : ℂ) ^ 2 + (r : ℂ) ^ 2) * u x = 0)
-    {C : ℝ} {N : ℕ} (hu₁ : ∀ x, 1 ≤ x → ‖u x‖ ≤ C * x ^ N)
-    (hu₂ : ∀ x, 1 ≤ x → ‖u' x‖ ≤ C * x ^ N) (hx : 0 < x) :
-    u x = u 1 / besselK r 1 * besselK r x := by
+    {C : ℝ} {N : ℕ} (hu₁ : ∀ x, 1 ≤ x → ‖u x‖ ≤ C * x ^ N) (hu₂ : ∀ x, 1 ≤ x → ‖u' x‖ ≤ C * x ^ N)
+    (hx : 0 < x) : u x = u 1 / besselK r 1 * besselK r x := by
   have hK (y : ℝ) (hy : 0 < y) : HasDerivAt (fun y : ℝ ↦ besselK (r : ℂ) y)
       (-besselK ((r : ℂ) + 1) y + (r : ℂ) / y * besselK (r : ℂ) y) y :=
     hasDerivAt_besselK_eq_add r hy

@@ -166,8 +166,6 @@ end LeanBridge
 
 namespace TauCeti
 
-open LeanBridge
-
 /-- **The modified Szpiro conjecture implies the abc conjecture** (Oesterlé). For coprime positive
 integers `a + b = c`, the curve of
 `LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel` has
@@ -178,8 +176,8 @@ lemma AlgorithmicModifiedSzpiroConjecture.abcConjecture (h : AlgorithmicModified
   refine abcConjecture_iff_nat.2 fun ε hε ↦ ?_
   rcases h (6 * ε) (by positivity) with ⟨K, hK⟩
   refine ⟨(8 * max K 0 * (2 ^ 11 : ℝ) ^ (6 + 6 * ε)) ^ (1 / 6 : ℝ), fun a b c ha hb hab habc ↦ ?_⟩
-  rcases exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel (A := a) (B := b)
-    (Nat.Coprime.isCoprime hab) (by positivity) with ⟨E, _, hN, hc₄⟩
+  rcases LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel (A := a) (B := b)
+    hab.isCoprime (by positivity) with ⟨E, _, hN, hc₄⟩
   rw [← Nat.cast_add, ← Nat.cast_mul, ← Nat.cast_mul, Int.natAbs_natCast, habc] at hN
   have h6 : (0 : ℝ) ≤ 6 + 6 * ε := by positivity
   have hR : (0 : ℝ) ≤ ((radical (a * b * c) : ℕ) : ℝ) := Nat.cast_nonneg _

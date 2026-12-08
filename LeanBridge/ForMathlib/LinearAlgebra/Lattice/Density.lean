@@ -51,6 +51,7 @@ balls that it covers.
 -/
 
 open Module MeasureTheory
+
 open scoped ENNReal InnerProductSpace Real
 
 namespace EuclideanSpace

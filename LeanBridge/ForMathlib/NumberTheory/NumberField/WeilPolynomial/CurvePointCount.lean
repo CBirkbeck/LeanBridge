@@ -176,7 +176,7 @@ variable {E} in
 lemma pointCount_le_pointCount (φ : E →ₐ[F] E') : (W⁄E).pointCount ≤ (W⁄E').pointCount := by
   rw [pointCount_def, pointCount_def]
   refine Nat.add_le_add_right (Nat.card_le_card_of_injective
-    (fun p ↦ ⟨(φ p.1.1, φ p.1.2), Affine.Equation.baseChange φ p.2⟩) fun p p' h ↦ ?_) 1
+    (fun p ↦ ⟨(φ p.1.1, φ p.1.2), p.2.baseChange φ⟩) fun p p' h ↦ ?_) 1
   rcases Prod.mk.inj (congrArg Subtype.val h) with ⟨h₁, h₂⟩
   exact Subtype.ext <| Prod.ext (φ.toRingHom.injective h₁) (φ.toRingHom.injective h₂)
 

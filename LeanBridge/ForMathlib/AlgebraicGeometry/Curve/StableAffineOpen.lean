@@ -73,7 +73,6 @@ lemma hom_one_inv : (ρ (1 : G)⁻¹).asIso.hom = 𝟙 X := by
   rw [inv_one, map_one]
   rfl
 
-/-- The action of `G` on the sections over a stable affine open `W`: `g • a = a ∘ g⁻¹`. -/
 noncomputable instance : MulSemiringAction G Γ(X, W.carrier) where
   smul g a := (ρ g⁻¹).asIso.hom.appLE W.carrier W.carrier (W.preimage_eq _).ge a
   one_smul a := by

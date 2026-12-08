@@ -105,7 +105,7 @@ lemma eq_mul_slInversion_mul (hc : g 1 0 ≠ 0) {p q : SL(2, ℂ)}
     g = p * slInversion * q := by
   have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := g.fin_two_mul_sub_mul_eq_one
   refine Subtype.ext ?_
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, hp, hq]
+  rw [(p * slInversion).coe_mul, p.coe_mul, hp, hq]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slInversion]
   · field_simp

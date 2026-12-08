@@ -32,10 +32,14 @@ contained in both the centre and the commutator subgroup `commutator E = ⁅⊤,
 def Subgroup.IsStem (K : Subgroup E) : Prop :=
   K ≤ center E ⊓ ⁅(⊤ : Subgroup E), ⊤⁆
 
+namespace Subgroup
+
 /-- **A stem subgroup is central** (LMFDB `group.subgroup_properties_interdependencies`), by
 definition: it lies in both the centre and the commutator subgroup. -/
-lemma Subgroup.IsStem.le_center {K : Subgroup E} (h : K.IsStem) : K ≤ center E :=
+lemma IsStem.le_center {K : Subgroup E} (h : K.IsStem) : K ≤ center E :=
   (le_inf_iff.mp h).1
+
+end Subgroup
 
 namespace GroupExtension
 

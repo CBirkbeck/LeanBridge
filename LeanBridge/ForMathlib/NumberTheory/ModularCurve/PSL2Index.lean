@@ -41,8 +41,7 @@ open scoped MatrixGroups
 namespace Matrix.GeneralLinearGroup
 
 variable {H : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ])}
-
-variable {s : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]} (N : ℕ)
+  {s : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]} (N : ℕ)
 
 lemma val_padicReduction_sl2zToAdelic (ℓ : Nat.Primes) (γ : SL(2, ℤ)) :
     (padicReduction ℓ N (sl2zToAdelic γ ℓ) :

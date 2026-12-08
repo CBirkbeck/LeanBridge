@@ -49,9 +49,7 @@ lemma zpow_two_mul_sub_one_eq_one {G : Type*} [Group G] {g : G} {m : ℤ} (h : g
     g ^ (2 * m - 1) = 1 := by
   rw [zpow_sub_one, mul_inv_eq_one, mul_comm 2 m, zpow_mul, zpow_two, ← h]
 
-namespace NumberField
-
-namespace Units.MazurUllomType
+namespace NumberField.Units.MazurUllomType
 
 /-- **The arithmetic heart of Kubota's theorem**: there are no positive rationals `x₀, x₁, x₂`,
 none a square but with `x₀ x₁ x₂` a square, such that for each `i` some integer `n` has `n + 2`

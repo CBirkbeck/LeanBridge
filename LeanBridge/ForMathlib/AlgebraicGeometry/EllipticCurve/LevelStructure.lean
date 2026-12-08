@@ -43,7 +43,8 @@ field.
   isomorphisms `E[N] ≃ (ℤ/Nℤ)²`.
 -/
 
-open Matrix TauCeti TauCeti.Isogeny
+open Matrix TauCeti Isogeny
+
 open scoped WeierstrassCurve
 
 namespace Matrix.GeneralLinearGroup

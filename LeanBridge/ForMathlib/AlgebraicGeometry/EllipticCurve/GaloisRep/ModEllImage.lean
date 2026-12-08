@@ -37,6 +37,7 @@ image, which does not depend on the basis, is `WeierstrassCurve.modGaloisImageLa
 -/
 
 open Matrix TauCeti
+
 open scoped WeierstrassCurve
 
 namespace WeierstrassCurve

@@ -295,8 +295,7 @@ lemma not_isPrimitive_one : ¬(1 : AnalyticLFunction).IsPrimitive := fun h ↦
   h.1 isTrivial_one
 
 /-- **A product of two nontrivial analytic L-functions is not primitive.** -/
-lemma not_isPrimitive_mul (h₁ : ¬L₁.IsTrivial) (h₂ : ¬L₂.IsTrivial) :
-    ¬(L₁ * L₂).IsPrimitive := fun h ↦
-  (h.2 L₁ L₂ fun _ _ ↦ rfl).elim h₁ h₂
+lemma not_isPrimitive_mul (h₁ : ¬L₁.IsTrivial) (h₂ : ¬L₂.IsTrivial) : ¬(L₁ * L₂).IsPrimitive :=
+  fun h ↦ (h.2 L₁ L₂ fun _ _ ↦ rfl).elim h₁ h₂
 
 end AnalyticLFunction

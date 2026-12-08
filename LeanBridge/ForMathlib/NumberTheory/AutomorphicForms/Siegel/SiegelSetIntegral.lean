@@ -160,7 +160,7 @@ lemma lintegral_siegelSet_lt_top (hc : 0 < c) : ∫⁻ τ in siegelSet,
       Integrable fun h : Sym2 (Fin 2) → ℂ ↦ (25 / 12 : ℝ) ^ 3 * ∏ s, stripBound (c / 3) (h s) :=
     (Integrable.fintype_prod fun _ ↦ integrable_stripBound (by positivity)).const_mul _
   rw [h₁, setLIntegral_withDensity_eq_setLIntegral_mul volume measurable_coordDensity hg hA]
-  refine lt_of_le_of_lt ((setLIntegral_mono' hA ?_).trans (setLIntegral_le_lintegral _ _))
+  refine ((setLIntegral_mono' hA ?_).trans (setLIntegral_le_lintegral _ _)).trans_lt
     hprod.lintegral_lt_top
   rintro _ ⟨τ, hτ, rfl⟩
   have hb : g τ.toCoords = ENNReal.ofReal (rexp (-c * ((τ.val 0 0).im + (τ.val 1 1).im))) := by
@@ -196,7 +196,7 @@ lemma lintegral_siegelSet_mul_pow_lt_top (C : ℝ) (N : ℕ) (hc : 0 < c) : ∫�
     rw [← ENNReal.ofReal_mul (by positivity), add_assoc]
     exact ENNReal.ofReal_le_ofReal <| mul_rexp_mul_pow_le C N hc <| by
       linarith [four_fifths_le_im_zero_zero hτ, four_fifths_le_im_one_one hτ]
-  refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet hbound) ?_
+  refine (setLIntegral_mono' measurableSet_siegelSet hbound).trans_lt ?_
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (lintegral_siegelSet_lt_top (by positivity))
 

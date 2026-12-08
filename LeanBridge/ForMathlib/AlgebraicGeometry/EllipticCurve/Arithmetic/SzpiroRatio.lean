@@ -34,7 +34,7 @@ the ratio `log |Δ_min| / log N`, which is why the modified Szpiro conjecture
 
 namespace WeierstrassCurve
 
-variable (E : WeierstrassCurve ℚ) [E.IsElliptic] (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E))
+variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
 /-- The (modified) **Szpiro ratio** `σₘ(E) = log max (|c₄|³, c₆²) / log N` (LMFDB
 `ec.q.szpiro_ratio`) of an elliptic curve over `ℚ`, where `c₄` and `c₆` are the invariants of the
@@ -61,12 +61,11 @@ lemma max_c₄_c₆_pos :
   have h₆' : ((reducedMinimalModel E).c₆ : ℝ) ^ 2 = 0 := le_antisymm h₆ (sq_nonneg _)
   exact hΔ (by linarith [E.c_relation_reducedMinimalModel])
 
-include h in
 /-- **The modified Szpiro ratio is the exponent of `N` giving `max (|c₄|³, c₆²)`**:
 `N ^ σₘ = max (|c₄|³, c₆²)`, when `N > 1`. -/
-lemma rpow_algorithmicModifiedSzpiroRatio : (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^
-    E.algorithmicModifiedSzpiroRatio = max (|((reducedMinimalModel E).c₄ : ℝ)| ^ 3)
-    (((reducedMinimalModel E).c₆ : ℝ) ^ 2) := by
+lemma rpow_algorithmicModifiedSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
+    (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ E.algorithmicModifiedSzpiroRatio =
+      max (|((reducedMinimalModel E).c₄ : ℝ)| ^ 3) (((reducedMinimalModel E).c₆ : ℝ) ^ 2) := by
   have hN : (1 : ℝ) < Ideal.absNorm (algorithmicConductor ℤ E) := mod_cast h
   rw [algorithmicModifiedSzpiroRatio, Real.rpow_def_of_pos (by linarith),
     mul_div_cancel₀ _ (Real.log_pos hN).ne', Real.exp_log E.max_c₄_c₆_pos]
@@ -81,7 +80,8 @@ lemma algorithmicModifiedSzpiroRatio_smul (C : VariableChange ℚ) :
 
 /-- **The Szpiro ratio is at most the modified Szpiro ratio**: `log |Δ_min| / log N ≤ σₘ`, since
 `1728 Δ = c₄³ - c₆²` on the reduced minimal model gives `|Δ_min| ≤ max (|c₄|³, c₆²)`. -/
-lemma algorithmicSzpiroRatio_le_algorithmicModifiedSzpiroRatio :
+lemma algorithmicSzpiroRatio_le_algorithmicModifiedSzpiroRatio
+    (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
     E.algorithmicSzpiroRatio h ≤ E.algorithmicModifiedSzpiroRatio := by
   have hΔ :
       (Ideal.absNorm (minimalDiscriminantIdeal ℤ E) : ℝ) = |((reducedMinimalModel E).Δ : ℝ)| :=

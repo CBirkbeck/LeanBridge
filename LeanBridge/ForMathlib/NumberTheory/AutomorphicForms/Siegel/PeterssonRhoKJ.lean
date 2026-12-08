@@ -241,8 +241,7 @@ lemma symCoord_symPowerRep (A : GL (Fin 2) ℂ) (r : Fin j → Fin 2) (u : Sym[�
     tensorCoord_map]
   rfl
 
-lemma exists_symCoord_ne_zero {u : Sym[ℂ]^j (Fin 2 → ℂ)} (hu : u ≠ 0) :
-    ∃ r, symCoord r u ≠ 0 := by
+lemma exists_symCoord_ne_zero {u : Sym[ℂ]^j (Fin 2 → ℂ)} (hu : u ≠ 0) : ∃ r, symCoord r u ≠ 0 := by
   by_contra hall
   push Not at hall
   refine hu (SymmetricPower.toTensorPower_injective (R := ℂ) (ι := Fin j) (M := Fin 2 → ℂ)

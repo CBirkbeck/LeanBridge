@@ -60,9 +60,9 @@ lemma abscissaOfAbsConv_coeff_lt_top :
 
 /-- **Distinct newforms of a given level and weight have distinct `L`-functions**
 (LMFDB `cmf.embedding`). -/
-lemma LSeries_coeff_injective : Function.Injective fun g : Newform N k ↦
-    LSeries fun n ↦ (qExpansion 1 g.toCuspForm).coeff n := fun g g' h ↦
-  injective_qExpansion_coeff_pnat <| funext fun n ↦
+lemma LSeries_coeff_injective :
+    Function.Injective fun g : Newform N k ↦ LSeries fun n ↦ (qExpansion 1 g.toCuspForm).coeff n :=
+  fun g g' h ↦ injective_qExpansion_coeff_pnat <| funext fun n ↦
     (LSeries_eq_iff_of_abscissaOfAbsConv_lt_top (abscissaOfAbsConv_coeff_lt_top g)
       (abscissaOfAbsConv_coeff_lt_top g')).mp h n n.ne_zero
 

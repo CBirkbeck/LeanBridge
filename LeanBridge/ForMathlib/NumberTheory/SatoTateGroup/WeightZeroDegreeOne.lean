@@ -39,7 +39,7 @@ long as the identity character `g ↦ g` is one; and every Sato–Tate group of 
   `0` and degree `1` in LeanBridge's sense is rational.
 -/
 
-open Matrix MeasureTheory TauCeti
+open Matrix MeasureTheory TauCeti LeanBridge
 
 namespace LeanBridge
 
@@ -70,8 +70,6 @@ lemma character_rationalWeylRep_fin_one (l : DominantWeight 1) (g : GL (Fin 1) �
   rw [char_rationalWeylRep, hW, mul_one]
 
 end LeanBridge
-
-open LeanBridge
 
 namespace SatoTateGroup
 

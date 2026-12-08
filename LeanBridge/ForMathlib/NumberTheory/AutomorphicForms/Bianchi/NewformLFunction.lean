@@ -41,7 +41,7 @@ analytic rank of `F` is even when `F` has sign `+1`, and odd otherwise
   `2`.
 -/
 
-open AnalyticLFunction Complex Module NumberField
+open AnalyticLFunction Complex Module NumberField Ring
 
 open Submodule (IsPrincipal)
 
@@ -131,7 +131,7 @@ lemma idealTerm_bot (hz : z ≠ 0) : N.idealTerm z ⊥ = 0 := by
 `mf.bianchi.anr`), by the second moment of its coefficients. -/
 lemma summable_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k : ℝ) / 4 + 1 < z.re) :
     Summable (N.idealTerm z) := by
-  have hz₀ : 0 < z.re := lt_of_le_of_lt (by positivity) hz
+  have hz₀ : 0 < z.re := hz.trans_le' (by positivity)
   have hz' : z ≠ 0 := fun h ↦ hz₀.ne' (by rw [h, zero_re])
   have h₁ : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖N.coeff α‖ * ‖σ α.1‖ ^ (-(2 * z.re)) :=
     N.summable_norm_coeff_mul_rpow hK hk (by linarith)
@@ -172,7 +172,7 @@ lemma summable_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k : ℝ)
 lemma tsum_fiber_idealTerm (m : ℕ) :
     ∑' 𝔞 : Ideal.absNorm ⁻¹' {m}, N.idealTerm z 𝔞.1 = N.normCoeff m * (m : ℂ) ^ (-z) := by
   have hfin : Finite (Ideal.absNorm ⁻¹' {m} : Set (Ideal (𝓞 K))) :=
-    (Ring.HasFiniteQuotients.finite_absNorm_eq m).to_subtype
+    (HasFiniteQuotients.finite_absNorm_eq m).to_subtype
   rw [tsum_eq_finsum (Set.toFinite _), finsum_set_coe_eq_finsum_mem, normCoeff, finsum_mem_mul]
   refine finsum_mem_congr rfl fun 𝔞 h𝔞 ↦ ?_
   have h₁ : Ideal.absNorm 𝔞 = m := h𝔞
@@ -221,7 +221,7 @@ lemma lSeries_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
 lemma conj_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (m : ℕ) (hm : m ≠ 0) :
     conj (N.lCoeff m) = N.lCoeff m := by
   have hS : {𝔫 : Ideal (𝓞 K) | Ideal.absNorm 𝔫 = m}.Finite :=
-    Ring.HasFiniteQuotients.finite_absNorm_eq m
+    HasFiniteQuotients.finite_absNorm_eq m
   have h₁ : conj (N.normCoeff m) = N.normCoeff m := by
     rw [normCoeff, finsum_mem_eq_finite_toFinset_sum _ hS, map_sum]
     refine Finset.sum_congr rfl fun 𝔞 h𝔞 ↦ N.conj_idealCoeff hK hk fun h₀ ↦ hm ?_
@@ -325,7 +325,7 @@ lemma arithmeticL_add_eq_lSeries (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F
         exact EReal.coe_lt_coe_iff.mp hy)
   have hg : AnalyticOnNhd ℂ (LSeries F.lCoeff) {w | 1 < w.re} :=
     (LSeries_analyticOnNhd F.lCoeff).mono fun w hw ↦
-      lt_of_le_of_lt habs (EReal.coe_lt_coe_iff.mpr hw)
+      habs.trans_lt (EReal.coe_lt_coe_iff.mpr hw)
   have he : (fun w ↦ F.arithmeticL (w + (k : ℂ) / 4)) =ᶠ[nhds (2 : ℂ)] LSeries F.lCoeff := by
     filter_upwards [(continuous_re.isOpen_preimage (Set.Ioi (3 / 2)) isOpen_Ioi).mem_nhds
       (by norm_num : (2 : ℂ) ∈ re ⁻¹' Set.Ioi (3 / 2))] with w hw

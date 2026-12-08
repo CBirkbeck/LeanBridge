@@ -268,8 +268,7 @@ lemma iSupIndep_newformCharLevelRaise (h : CrossLevelMultiplicityOne N k) :
 
 /-- **The images `α_{M,d}(S_k^new(M, χ_M))` span `S_k(N, χ)`** (LMFDB
 `cmf.decomposition.old.gamma0chi`). -/
-lemma iSup_newformCharLevelRaise :
-    ⨆ i, newformCharLevelRaise k χ i = cuspFormCharSpace k χ := by
+lemma iSup_newformCharLevelRaise : ⨆ i, newformCharLevelRaise k χ i = cuspFormCharSpace k χ := by
   have hle : ⨆ i, newformCharLevelRaise k χ i ≤ cuspFormCharSpace k χ :=
     iSup_le (newformCharLevelRaise_le_cuspFormCharSpace χ)
   refine hle.antisymm fun F hF ↦ ?_

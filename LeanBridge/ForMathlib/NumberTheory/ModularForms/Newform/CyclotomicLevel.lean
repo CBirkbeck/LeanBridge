@@ -97,15 +97,13 @@ lemma adjoin_nth_roots_cyclotomicLevel :
 
 end LeanBridge
 
-open LeanBridge
-
 namespace HeckeRing.GL2.Newform
 
 /-- **The coefficient field of a newform contains the cyclotomic field `ℚ(ζ_m)`** (LMFDB
 `cmf.coefficient_field`), for the least positive `m` such that `ℚ(ζ_m)` contains the values of the
 nebentypus. -/
 lemma adjoin_nth_roots_cyclotomicLevel_le_coefficientField [NeZero N] {k : ℤ} (f : Newform N k) :
-    adjoin ℚ {b : ℂ | b ^ cyclotomicLevel f.χ = 1} ≤ CoefficientField f :=
-  (adjoin_nth_roots_cyclotomicLevel f.χ).trans_le <| CharacterField_le_CoefficientField f
+    adjoin ℚ {b : ℂ | b ^ LeanBridge.cyclotomicLevel f.χ = 1} ≤ CoefficientField f :=
+  (LeanBridge.adjoin_nth_roots_cyclotomicLevel f.χ).trans_le <| CharacterField_le_CoefficientField f
 
 end HeckeRing.GL2.Newform

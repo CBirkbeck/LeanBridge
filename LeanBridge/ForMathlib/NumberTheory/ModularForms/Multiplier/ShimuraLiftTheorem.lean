@@ -370,8 +370,7 @@ noncomputable def shimuraCorrespondenceCusp (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 
   (shimuraLiftCusp χ h4 hl ht hsq).codRestrict _ fun g ↦
     shimuraLiftCusp_mem_cuspFormCharSpace g h4 hl ht hsq
 
-lemma coe_shimuraCorrespondenceCusp (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 0 < t)
-    (hsq : Squarefree t) :
+lemma coe_shimuraCorrespondenceCusp (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 0 < t) (hsq : Squarefree t) :
     haveI : NeZero (N / 2) := neZero_div_two h4
     ↑(shimuraCorrespondenceCusp χ h4 hl ht hsq g) = shimuraLiftCusp χ h4 hl ht hsq g :=
   rfl

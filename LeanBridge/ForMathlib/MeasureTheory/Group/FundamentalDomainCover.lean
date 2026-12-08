@@ -128,7 +128,7 @@ lemma integrableOn_of_setLIntegral_tsum_lt_top (hF : IsFundamentalDomain H F μ)
     rw [Submonoid.mk_smul, mul_smul]
     exact smul_mem_smul_set hg
   refine integrableOn_of_setLIntegral_lt_top hF hm (fun h x ↦ by rw [hφ]) hcover ?_
-  refine (lt_of_le_of_lt ?_ hfin)
+  refine hfin.trans_le' ?_
   refine (lintegral_iUnion_le _ _).trans ?_
   rw [lintegral_tsum hmt]
   refine tsum_le_tsum fun i ↦ ?_

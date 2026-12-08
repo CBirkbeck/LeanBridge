@@ -47,7 +47,8 @@ infinitely many translations `z ↦ z + n`.
   discontinuously on `ℍ*`.
 -/
 
-open Filter Set Topology OnePoint Matrix.SpecialLinearGroup
+open Filter Set Topology OnePoint Matrix SpecialLinearGroup
+
 open scoped MatrixGroups UpperHalfPlane
 
 namespace UpperHalfPlane

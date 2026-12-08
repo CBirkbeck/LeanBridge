@@ -55,8 +55,7 @@ lemma cuspFormsOrthogonalKJ_eq_bot_of_forall_siegelOperatorSeries_eq_zero
     (hadm : IsAdmissibleForm (rhoKJ k j) c) (hpos : ∀ v, v ≠ 0 → 0 < c v v)
     (hΦ : ∀ F ∈ modularFormsKJ k j (integral (Fin 2)), ∀ b,
       HasSiegelFourierExpansion (integral (Fin 2)) F b → ∀ τ : UpperHalfPlane,
-        siegelOperatorSeries b τ = 0) :
-    cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ := by
+        siegelOperatorSeries b τ = 0) : cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun F hF ↦ ?_
   rcases exists_hasSiegelFourierExpansion (rhoKJ k j) (isArithmetic_integral (Fin 2)) hF.1 with
     ⟨b, hb⟩

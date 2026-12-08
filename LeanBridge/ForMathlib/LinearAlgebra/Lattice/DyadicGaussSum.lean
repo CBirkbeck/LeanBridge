@@ -462,8 +462,7 @@ lemma toMatrix₂_map_prodEquivOfIsCompl {ι κ : Type*} [Fintype ι] [Decidable
 lemma apply_orthogonal_eq_zero : ∀ x ∈ S, ∀ y ∈ C.orthogonal S, C x y = 0 :=
   fun x hx _ hy ↦ (mem_orthogonal_iff.mp hy) x hx
 
-lemma IsSymm.orthogonal_apply_eq_zero (hCs : C.IsSymm) :
-    ∀ x ∈ C.orthogonal S, ∀ y ∈ S, C x y = 0 :=
+lemma IsSymm.orthogonal_apply_eq_zero (hCs : C.IsSymm) : ∀ x ∈ C.orthogonal S, ∀ y ∈ S, C x y = 0 :=
   fun x hx y hy ↦ (hCs.eq x y).trans ((mem_orthogonal_iff.mp hx) y hy)
 
 variable [Free ℤ_[2] K] [Module.Finite ℤ_[2] K] [Free ℤ_[2] K'] [Module.Finite ℤ_[2] K']

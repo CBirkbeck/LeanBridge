@@ -23,9 +23,10 @@ import TauCeti.GroupTheory.OrderOfElement.Basic
 
 variable {G : Type*} [Group G] {x y z : G}
 
+variable (x y) in
 /-- Two elements `x` and `y` of `G` are **rationally conjugate** (LMFDB `group.division`) if
 `y = g⁻¹ xⁿ g` for some `g ∈ G` and some `n ∈ ℤ` coprime to the order of `x`. -/
-def IsRationallyConj (x y : G) : Prop :=
+def IsRationallyConj : Prop :=
   ∃ n : ℤ, n.gcd (orderOf x) = 1 ∧ IsConj (x ^ n) y
 
 /-- Conjugate elements are rationally conjugate. -/
@@ -58,7 +59,8 @@ lemma zpowers_zpow_of_gcd_eq_one {n : ℤ} (hn : n.gcd (orderOf x) = 1) :
   le_antisymm (Subgroup.zpowers_le.mpr <| zpow_mem (Subgroup.mem_zpowers x) n) <|
     Subgroup.zpowers_le.mpr ⟨_, zpow_zpow_gcdA hn⟩
 
-lemma IsRationallyConj.refl (x : G) : IsRationallyConj x x :=
+variable (x) in
+lemma IsRationallyConj.refl : IsRationallyConj x x :=
   IsConj.refl x |>.isRationallyConj
 
 lemma IsRationallyConj.symm (h : IsRationallyConj x y) : IsRationallyConj y x := by
@@ -100,8 +102,9 @@ in a cyclic subgroup of `G`. -/
 def Subgroup.IsMaximalCyclic (H : Subgroup G) : Prop :=
   Maximal (fun K : Subgroup G ↦ IsCyclic K) H
 
+variable (x) in
 /-- The rational conjugacy class of `x`. -/
-def RatConjClasses.mk (x : G) : RatConjClasses G :=
+def RatConjClasses.mk : RatConjClasses G :=
   Quotient.mk _ x
 
 /-- A division of `G` is **maximal** (LMFDB `group.division_maximal`) if a representative

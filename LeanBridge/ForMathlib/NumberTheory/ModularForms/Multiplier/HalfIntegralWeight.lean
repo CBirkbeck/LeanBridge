@@ -102,8 +102,8 @@ def halfIntegralWeightCuspSpace : Submodule ℂ (ℍ → ℂ) where
 
 /-- **The forms of `M_{k/2}(N, χ)` have weight `k/2`**: for odd `k` and `4 ∣ N` they satisfy the
 transformation law of weight `k/2` of `ModularForm.HasWeight`. -/
-lemma hasWeight_of_mem_halfIntegralWeightSpace (hf : f ∈ halfIntegralWeightSpace χ k)
-    (hN : 4 ∣ N) : HasWeight f N χ (k / 2) :=
+lemma hasWeight_of_mem_halfIntegralWeightSpace (hf : f ∈ halfIntegralWeightSpace χ k) (hN : 4 ∣ N) :
+    HasWeight f N χ (k / 2) :=
   ⟨k, by ring1, fun _ ↦ hN, hf.2.1⟩
 
 end ModularForm

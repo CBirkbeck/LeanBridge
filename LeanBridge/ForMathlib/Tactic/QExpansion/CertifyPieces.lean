@@ -18,12 +18,12 @@ qexp_certify_pieces decomp_lemma [thm_0, thm_1, …, thm_{d-1}]
                      [val_0, val_1, …, val_{d-1}]
 ```
 
-Produces the rewrite chain + `push_cast; ring` to close the goal.
+Produces the rewrite chain + `push_cast; ring1` to close the goal.
 -/
 
 namespace LeanBridge.QExpansion
 
-open Lean Elab Tactic Meta
+open Lean Elab Tactic Meta Parser
 
 /-- Multi-piece q-coefficient certification.
 For `f = f_0 + α · f_1 + ... + α^(d-1) · f_(d-1)` with each `f_i` having rational E₄/E₆
@@ -39,26 +39,27 @@ elab_rules : tactic
   | `(tactic| qexp_certify_pieces $decomp:term
               [$coeffThms:term,*] [$polyDatas:term,*]
               $sturm:num $idx:num [$values:term,*]) => do
-    let coeffThms := coeffThms.getElems
-    let polyDatas := polyDatas.getElems
-    let values := values.getElems
+    let coeffThms : Array Term := coeffThms.getElems
+    let polyDatas : Array Term := polyDatas.getElems
+    let values : Array Term := values.getElems
     unless coeffThms.size = polyDatas.size ∧ polyDatas.size = values.size do
       throwError "qexp_certify_pieces: lists must be the same length"
     -- Build the rewrite chain by sequencing individual rw calls
     -- Each `rw [t]` takes a `term` directly via the convenient overload.
-    let mkRule (t : Term) : MetaM (TSyntax `Lean.Parser.Tactic.rwRule) := do
-      `(Lean.Parser.Tactic.rwRule| $t:term)
+    let mkRule (t : Term) : MetaM (TSyntax ``Tactic.rwRule) := do
+      `(Tactic.rwRule| $t:term)
     evalTactic (← `(tactic| rw [$(← mkRule decomp):rwRule]))
     for thm in coeffThms do
-      let rule ← mkRule (← `($thm $sturm $idx (by decide)))
+      let rule : TSyntax ``Tactic.rwRule ← mkRule (← `($thm $sturm $idx (by decide)))
       evalTactic (← `(tactic| rw [$rule:rwRule]))
     for i in [0:polyDatas.size] do
-      let polyData := polyDatas[i]!
-      let value := values[i]!
-      let rule ← mkRule (← `(show (evalEisList $polyData $sturm).getD $idx 0 = ($value : ℚ)
-                              from by decide +kernel))
+      let polyData : Term := polyDatas[i]!
+      let value : Term := values[i]!
+      let rule : TSyntax ``Tactic.rwRule ←
+        mkRule (← `(show (evalEisList $polyData $sturm).getD $idx 0 = ($value : ℚ)
+                    from by decide +kernel))
       evalTactic (← `(tactic| rw [$rule:rwRule]))
     evalTactic (← `(tactic| push_cast))
-    evalTactic (← `(tactic| ring))
+    evalTactic (← `(tactic| ring1))
 
 end LeanBridge.QExpansion

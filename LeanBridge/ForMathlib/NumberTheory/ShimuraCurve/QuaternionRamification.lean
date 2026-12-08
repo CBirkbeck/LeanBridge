@@ -29,9 +29,9 @@ symbol `(a, b)_p` is `1`. By Hensel's lemma it is `1` at every odd prime at whic
   quaternion algebra over `ℚ` is the product of its ramified primes.
 -/
 
-open Module TauCeti
+open Algebra Module TauCeti TensorProduct
 
-open scoped TensorProduct Quaternion
+open scoped Quaternion
 
 namespace QuaternionAlgebra
 
@@ -51,7 +51,7 @@ lemma not_isRamifiedAt_of_exists_eq_sq_sub_mul_sq {p : ℕ} [Fact p.Prime] {a b 
         simpa [a', b'] using h
   let ψ : ℍ[ℚ_[p],(a' : ℚ_[p]),(b' : ℚ_[p])] ≃+* ℚ_[p] ⊗[ℚ] B :=
     (QuaternionAlgebra.baseChangeTwoParams ℚ ℚ_[p] (a : ℚ) (b : ℚ)).symm.toRingEquiv.trans
-      (Algebra.TensorProduct.congr (AlgEquiv.refl : ℚ_[p] ≃ₐ[ℚ] ℚ_[p]) e).toRingEquiv
+      (congr (AlgEquiv.refl : ℚ_[p] ≃ₐ[ℚ] ℚ_[p]) e).toRingEquiv
   exact fun hram ↦ hsplit fun x hx ↦ (isUnit_map_iff ψ x).mp <|
     hram (ψ x) ((map_ne_zero_iff ψ ψ.injective).mpr hx)
 

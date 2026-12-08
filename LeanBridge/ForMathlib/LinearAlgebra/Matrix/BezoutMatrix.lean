@@ -35,15 +35,14 @@ upper triangular Toeplitz blocks, the upper ones commute, so its determinant is 
 -/
 
 open Equiv Finset Polynomial
+
 open scoped Matrix
 
 namespace Matrix
 
 variable {m R : Type*} [Fintype m] [DecidableEq m] [CommRing R] (A B C D : Matrix m m R)
-  (hCD : Commute C D)
-include hCD
 
-lemma det_fromBlocks_mul_det_of_commute :
+lemma det_fromBlocks_mul_det_of_commute (hCD : Commute C D) :
     (fromBlocks A B C D).det * D.det = (A * D - B * C).det * D.det := by
   have h : fromBlocks A B C D * fromBlocks D 0 (-C) 1 = fromBlocks (A * D - B * C) B 0 D := by
     rw [fromBlocks_multiply, hCD.eq]
@@ -54,7 +53,8 @@ lemma det_fromBlocks_mul_det_of_commute :
 `det [[A, B], [C, D]] = det (A D - B C)` when `C` and `D` commute. It holds when `D` is invertible
 by the Schur complement, hence in general by replacing `D` with `D + X` over `R[X]`, whose
 determinant is monic. -/
-lemma det_fromBlocks_of_commute : (fromBlocks A B C D).det = (A * D - B * C).det := by
+lemma det_fromBlocks_of_commute (hCD : Commute C D) :
+    (fromBlocks A B C D).det = (A * D - B * C).det := by
   let c : Matrix m m R →+* Matrix m m R[X] := Polynomial.C.mapMatrix
   have hD : charmatrix (-D) = scalar m (X : R[X]) + c D := by
     rw [charmatrix, map_neg, sub_neg_eq_add]
@@ -211,11 +211,11 @@ lemma sylvesterHigh_mul_comm :
       omega
     · rw [dite_eq_right h, dite_eq_right h]
 
-variable {f g n} (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n)
-include hf hg
+variable {f g n}
 
 variable {i} in
-lemma bezoutCoeff_eq_zero_of_le_left (hi : n ≤ i) : bezoutCoeff f g i j = 0 := by
+lemma bezoutCoeff_eq_zero_of_le_left (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) (hi : n ≤ i) :
+    bezoutCoeff f g i j = 0 := by
   refine sum_eq_zero fun k hk ↦ ?_
   have hkj : k ≤ j := (Nat.lt_succ_iff.mp (mem_range.mp hk)).trans (min_le_right i j)
   have hf' : f.coeff (i + j + 1 - k) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
@@ -223,10 +223,12 @@ lemma bezoutCoeff_eq_zero_of_le_left (hi : n ≤ i) : bezoutCoeff f g i j = 0 :=
   rw [hf', hg', zero_mul, mul_zero, sub_zero]
 
 variable {j} in
-lemma bezoutCoeff_eq_zero_of_le_right (hj : n ≤ j) : bezoutCoeff f g i j = 0 :=
+lemma bezoutCoeff_eq_zero_of_le_right (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) (hj : n ≤ j) :
+    bezoutCoeff f g i j = 0 :=
   (bezoutCoeff_comm f g i j).trans (bezoutCoeff_eq_zero_of_le_left i hf hg hj)
 
-lemma bezoutMatrix_apply_eq_sub_mul_apply (a b : Fin n) : bezoutMatrix f g n a b =
+lemma bezoutMatrix_apply_eq_sub_mul_apply (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n)
+    (a b : Fin n) : bezoutMatrix f g n a b =
     (sylvesterLow g n * sylvesterHigh f n - sylvesterLow f n * sylvesterHigh g n) b a.rev := by
   let F : ℕ → R := fun k ↦ if k ≤ b then
     g.coeff (b - k) * f.coeff (k + a + 1) - f.coeff (b - k) * g.coeff (k + a + 1) else 0
@@ -254,7 +256,8 @@ lemma bezoutMatrix_apply_eq_sub_mul_apply (a b : Fin n) : bezoutMatrix f g n a b
 `g` of degree at most `n`, the determinant of their degree `n` Bézout matrix is `(-1)^(n(n-1)/2)`
 times their resultant `Polynomial.resultant f g n n`, the determinant of their Sylvester matrix.
 The LMFDB knowl `alg.bezout_matrix` states that it is the resultant, leaving out the sign. -/
-lemma det_bezoutMatrix : (bezoutMatrix f g n).det = (-1) ^ n.choose 2 * resultant f g n n := by
+lemma det_bezoutMatrix (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
+    (bezoutMatrix f g n).det = (-1) ^ n.choose 2 * resultant f g n n := by
   have hB : bezoutMatrix f g n = (sylvesterLow g n * sylvesterHigh f n -
       sylvesterLow f n * sylvesterHigh g n)ᵀ.submatrix Fin.revPerm id := by
     ext i j
@@ -267,7 +270,7 @@ lemma det_bezoutMatrix : (bezoutMatrix f g n).det = (-1) ^ n.choose 2 * resultan
 
 variable {A : Type*} [CommRing A] [Algebra R A] (x y : A)
 
-lemma mul_sum_bezoutCoeff_left :
+lemma mul_sum_bezoutCoeff_left (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     x * ∑ i ∈ range n, ∑ j ∈ range n, bezoutCoeff f g i j • (x ^ i * y ^ j) =
       ∑ s ∈ range (n + 1), ∑ t ∈ range (n + 1),
         (if s = 0 then 0 else bezoutCoeff f g (s - 1) t) • (x ^ s * y ^ t) := by
@@ -279,7 +282,7 @@ lemma mul_sum_bezoutCoeff_left :
   refine sum_congr rfl fun j _ ↦ ?_
   rw [mul_smul_comm, ← mul_assoc, ← pow_succ']
 
-lemma mul_sum_bezoutCoeff_right :
+lemma mul_sum_bezoutCoeff_right (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     y * ∑ i ∈ range n, ∑ j ∈ range n, bezoutCoeff f g i j • (x ^ i * y ^ j) =
       ∑ s ∈ range (n + 1), ∑ t ∈ range (n + 1),
         (if t = 0 then 0 else bezoutCoeff f g s (t - 1)) • (x ^ s * y ^ t) := by
@@ -295,7 +298,7 @@ lemma mul_sum_bezoutCoeff_right :
 /-- **The defining identity of the Bézoutian**: for polynomials `f` and `g` of degree at most `n`
 and elements `x`, `y` of a commutative algebra,
 `(x - y) ∑_{i, j < n} c_ij xⁱ yʲ = f(x)g(y) − f(y)g(x)`. -/
-lemma sub_mul_sum_bezoutCoeff :
+lemma sub_mul_sum_bezoutCoeff (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     (x - y) * ∑ i ∈ range n, ∑ j ∈ range n, bezoutCoeff f g i j • (x ^ i * y ^ j) =
       aeval x f * aeval y g - aeval y f * aeval x g := by
   have hf' (z : A) : aeval z f = ∑ i ∈ range (n + 1), f.coeff i • z ^ i :=
@@ -310,7 +313,7 @@ lemma sub_mul_sum_bezoutCoeff :
       (f.coeff t * g.coeff s) • (x ^ s * y ^ t) := by
     rw [hf', hg', sum_mul_sum, sum_comm]
     simp_rw [smul_mul_smul_comm, mul_comm (y ^ _)]
-  rw [sub_mul, mul_sum_bezoutCoeff_left hf hg, mul_sum_bezoutCoeff_right hf hg, h1, h2,
+  rw [sub_mul, mul_sum_bezoutCoeff_left x y hf hg, mul_sum_bezoutCoeff_right x y hf hg, h1, h2,
     ← sum_sub_distrib, ← sum_sub_distrib]
   simp_rw [← sum_sub_distrib, ← sub_smul, bezoutCoeff_sub]
 
@@ -318,10 +321,10 @@ lemma sub_mul_sum_bezoutCoeff :
 `n` and elements `x`, `y` of a commutative algebra, the entries `c_ij` of the degree `n` Bézout
 matrix satisfy `(x - y) ∑_{i, j < n} c_ij xⁱ yʲ = f(x)g(y) − f(y)g(x)`. As `x - y` is a
 non-zero-divisor in the polynomial ring in `x` and `y`, this determines the matrix. -/
-lemma sub_mul_sum_bezoutMatrix :
+lemma sub_mul_sum_bezoutMatrix (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     (x - y) * ∑ i : Fin n, ∑ j : Fin n, bezoutMatrix f g n i j • (x ^ (i : ℕ) * y ^ (j : ℕ)) =
       aeval x f * aeval y g - aeval y f * aeval x g := by
-  rw [← sub_mul_sum_bezoutCoeff hf hg, ← Fin.sum_univ_eq_sum_range]
+  rw [← sub_mul_sum_bezoutCoeff x y hf hg, ← Fin.sum_univ_eq_sum_range]
   simp_rw [← Fin.sum_univ_eq_sum_range (fun j ↦ bezoutCoeff f g _ j • (x ^ _ * y ^ j))]
   rfl
 

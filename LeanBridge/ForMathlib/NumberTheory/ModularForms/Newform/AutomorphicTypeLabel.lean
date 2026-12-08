@@ -105,8 +105,8 @@ example : TypedLabel.toLmfdbString ⟨⟨⟨11, 2, 0⟩, 0⟩, .cuspidal⟩ = "1
 example : TypedLabel.toShortString ⟨⟨⟨11, 2, 0⟩, 0⟩, .cuspidal⟩ = "11.2.a.a" := by
   decide
 
-example : TypedEmbeddedLabel.toLmfdbString ⟨⟨⟨⟨1, 4, 0⟩, 0⟩, 1, 1⟩, .eisenstein⟩ =
-    "1.4.E.a.a.1.1" := by
+example :
+    TypedEmbeddedLabel.toLmfdbString ⟨⟨⟨⟨1, 4, 0⟩, 0⟩, 1, 1⟩, .eisenstein⟩ = "1.4.E.a.a.1.1" := by
   decide
 
 variable (N : ℕ) [NeZero N] (k : ℕ)

@@ -201,8 +201,8 @@ form exactly when its determinant is `1`. -/
 lemma mem_satoTateSU2_iff : U ∈ satoTateSU2.toSubgroup ↔ (U : Matrix (Fin 2) (Fin 2) ℂ).det = 1 :=
   mem_ambientGroup_one_two_iff U
 
-lemma isSatoTateTorusMatrix_or_isSatoTateAntidiagonalMatrix (hA : A * star A = 1)
-    (hdet : A.det = 1) (h : (A * diagonal ![I, starRingEnd ℂ I] * star A) 0 1 = 0) :
+lemma isSatoTateTorusMatrix_or_isSatoTateAntidiagonalMatrix (hA : A * star A = 1) (hdet : A.det = 1)
+    (h : (A * diagonal ![I, starRingEnd ℂ I] * star A) 0 1 = 0) :
     IsSatoTateTorusMatrix A ∨ IsSatoTateAntidiagonalMatrix A := by
   have h' : star A = adjugate A :=
     (left_inv_eq_right_inv (by rw [adjugate_mul, hdet, one_smul]) hA).symm

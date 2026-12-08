@@ -169,9 +169,9 @@ lemma iwasawaLog_of_mem_unitFiltration {i : ℕ} (hi : absoluteRamificationIndex
 
 /-- **The Iwasawa logarithm does not depend on the choices made**: whenever `u ^ M = w * p ^ k`
 with `M ≠ 0` and `w` a deep unit in `U(K, i)` with `e < (p - 1) i`, `log_p u = log w / M`. -/
-lemma iwasawaLog_eq_of_pow_eq {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i)
-    {u w : Kˣ} (hw : w ∈ unitFiltration K i) {M : ℕ} (hM : M ≠ 0) {k : ℤ}
-    (h : u ^ M = w * primeUnit p ^ k) : iwasawaLog p u = log (w : K) / M := by
+lemma iwasawaLog_eq_of_pow_eq {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i) {u w : Kˣ}
+    (hw : w ∈ unitFiltration K i) {M : ℕ} (hM : M ≠ 0) {k : ℤ} (h : u ^ M = w * primeUnit p ^ k) :
+    iwasawaLog p u = log (w : K) / M := by
   have : CharZero K := FinitePadicExtension.charZero K p
   have hu : (M : K) * iwasawaLog p u = log (w : K) := by
     rw [← iwasawaLog_pow, h, iwasawaLog_mul, iwasawaLog_primeUnit_zpow, add_zero,

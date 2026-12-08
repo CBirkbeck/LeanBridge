@@ -77,7 +77,7 @@ lemma exists_mem_mulVec_eq_single (hc : ∀ d : ℤ, (∀ i, d ∣ c i) → IsUn
 
 /-! ### Integral matrices and double cosets -/
 
-variable {p : ℕ} {x y : GL (Fin 2 ⊕ Fin 2) ℚ} {k l : ℕ}
+variable {p k l : ℕ} {x y : GL (Fin 2 ⊕ Fin 2) ℚ}
 
 variable (p) in
 /-- The diagonal entries `(p^a, p^{a+s}, p^{a+2s+t}, p^{a+s+t})`, at `(e_0, e_1, f_0, f_1)`, of the
@@ -94,14 +94,13 @@ lemma exists_intMatrix (g : heckeMonoidAt (Fin 2) p) : ∃ M : Mℤ, ∃ k : ℕ
       Mᵀ * J (Fin 2) ℤ * M = ((p : ℤ) ^ k) • J (Fin 2) ℤ :=
   exists_intMatrix_of_mem g
 
-lemma mem_doubleCoset_of_mul_mul_eq {M N γ γ' : Mℤ} (hx : (Int.castRingHom ℚ).mapMatrix M = x)
+lemma mem_doubleCoset_of_mul_mul_eq {N γ γ' : Mℤ} (hx : (Int.castRingHom ℚ).mapMatrix M = x)
     (hy : (Int.castRingHom ℚ).mapMatrix N = y) (hγ : γ ∈ symplecticGroup (Fin 2) ℤ)
     (hγ' : γ' ∈ symplecticGroup (Fin 2) ℤ) (h : γ * M * γ' = N) :
     x ∈ DoubleCoset.doubleCoset y (Γ₂ : Set (GL (Fin 2 ⊕ Fin 2) ℚ)) Γ₂ :=
   mem_doubleCoset_of_intMatrix hx hy hγ hγ' h
 
-lemma det_eq_one_of_mem (hx : x ∈ Γ₂) :
-    (x : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℚ).det = 1 := by
+lemma det_eq_one_of_mem (hx : x ∈ Γ₂) : (x : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℚ).det = 1 := by
   rcases hx with ⟨g, -, rfl⟩
   exact SymplecticGroup.det_eq_one (SymplecticGroup.map_mem g.2 (Int.castRingHom ℚ))
 
@@ -114,14 +113,14 @@ lemma det_eq_of_mem_doubleCoset (h : x ∈ DoubleCoset.doubleCoset y (Γ₂ : Se
 
 /-! ### Invariants of the double cosets -/
 
-variable (p) in
+variable (p k x) in
 /-- `p^k` divides every entry of the integral matrix underlying `x ∈ GL(4, ℚ)`. -/
-def EntriesDvd (k : ℕ) (x : GL (Fin 2 ⊕ Fin 2) ℚ) : Prop :=
+def EntriesDvd : Prop :=
   ∃ M : Mℤ, (Int.castRingHom ℚ).mapMatrix M = x ∧ ∀ i j, (p : ℤ) ^ k ∣ M i j
 
-variable (p) in
+variable (p k x) in
 /-- `p^k` divides every `2 × 2` minor of the integral matrix underlying `x ∈ GL(4, ℚ)`. -/
-def MinorsDvd (k : ℕ) (x : GL (Fin 2 ⊕ Fin 2) ℚ) : Prop :=
+def MinorsDvd : Prop :=
   ∃ M : Mℤ, (Int.castRingHom ℚ).mapMatrix M = x ∧
     ∀ i i' j j', (p : ℤ) ^ k ∣ M i j * M i' j' - M i j' * M i' j
 
@@ -133,7 +132,8 @@ lemma EntriesDvd.mul (hx : EntriesDvd p k x) (hy : EntriesDvd p l y) :
   rw [Matrix.mul_apply, pow_add]
   exact Finset.dvd_sum fun m _ ↦ mul_dvd_mul (hMk i m) (hNl m j)
 
-private lemma minor_mul (M N : Mℤ) (i i' j j' : Fin 2 ⊕ Fin 2) :
+variable (M) in
+private lemma minor_mul (N : Mℤ) (i i' j j' : Fin 2 ⊕ Fin 2) :
     (M * N) i j * (M * N) i' j' - (M * N) i j' * (M * N) i' j =
       (M i (.inl 0) * M i' (.inl 1) - M i (.inl 1) * M i' (.inl 0)) *
           (N (.inl 0) j * N (.inl 1) j' - N (.inl 0) j' * N (.inl 1) j) +
@@ -177,8 +177,7 @@ lemma EntriesDvd.of_mem_doubleCoset (hy : EntriesDvd p k y)
   simpa using ((entriesDvd_zero_of_mem hγ).mul hy).mul (entriesDvd_zero_of_mem hγ')
 
 lemma MinorsDvd.of_mem_doubleCoset (hy : MinorsDvd p k y)
-    (h : x ∈ DoubleCoset.doubleCoset y (Γ₂ : Set (GL (Fin 2 ⊕ Fin 2) ℚ)) Γ₂) :
-    MinorsDvd p k x := by
+    (h : x ∈ DoubleCoset.doubleCoset y (Γ₂ : Set (GL (Fin 2 ⊕ Fin 2) ℚ)) Γ₂) : MinorsDvd p k x := by
   rcases DoubleCoset.mem_doubleCoset.mp h with ⟨γ, hγ, γ', hγ', rfl⟩
   simpa using ((minorsDvd_zero_of_mem hγ).mul hy).mul (minorsDvd_zero_of_mem hγ')
 
@@ -186,8 +185,8 @@ lemma MinorsDvd.of_mem_doubleCoset (hy : MinorsDvd p k y)
 
 variable [Fact p.Prime]
 
-lemma exists_mul_mul_eq_diagonal (δ : ℕ) (M : Mℤ)
-    (hM : Mᵀ * J (Fin 2) ℤ * M = ((p : ℤ) ^ δ) • J (Fin 2) ℤ) :
+variable (M) in
+lemma exists_mul_mul_eq_diagonal (δ : ℕ) (hM : Mᵀ * J (Fin 2) ℤ * M = ((p : ℤ) ^ δ) • J (Fin 2) ℤ) :
     ∃ a s t : ℕ, 2 * a + 2 * s + t = δ ∧ ∃ γ ∈ symplecticGroup (Fin 2) ℤ,
       ∃ γ' ∈ symplecticGroup (Fin 2) ℤ, γ * M * γ' = diagonal fun i ↦ (diagExp p a s t i : ℤ) := by
   rcases exists_mul_mul_eq_diagonal_of_mul_J hM with ⟨b, hb, h2b, γ, hγ, γ', hγ', h⟩
@@ -226,7 +225,7 @@ lemma coe_symplecticDiag (a s t : ℕ) :
 lemma exists_eq_heckeCosetDiag (D : HeckeCoset (heckeMonoidAt (Fin 2) p) Γ₂ Γ₂) :
     ∃ a s t : ℕ, D = heckeCosetDiag p a s t := by
   rcases exists_intMatrix D.rep with ⟨M, k, hM, hk⟩
-  rcases exists_mul_mul_eq_diagonal k M hk with ⟨a, s, t, -, γ, hγ, γ', hγ', h⟩
+  rcases exists_mul_mul_eq_diagonal M k hk with ⟨a, s, t, -, γ, hγ, γ', hγ', h⟩
   refine ⟨a, s, t, ?_⟩
   rw [← HeckeCoset.mk_rep D]
   exact HeckeCoset.mk_eq_mk_of_mem

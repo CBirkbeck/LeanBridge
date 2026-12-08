@@ -22,6 +22,7 @@ lies at distance at most `t` from `L`. That the infimum is attained, and Jarník
 -/
 
 open Metric Set
+
 open scoped Pointwise
 
 namespace ZLattice
@@ -46,8 +47,7 @@ noncomputable def coveringRadius : ℝ :=
 
 /-- **The covering radius of `L` is the least `t` such that every point lies at distance at most `t`
 from `L`.** -/
-lemma coveringRadius_eq :
-    coveringRadius L = sInf {t | 0 < t ∧ ∀ y : E, ∃ x ∈ L, dist y x ≤ t} := by
+lemma coveringRadius_eq : coveringRadius L = sInf {t | 0 < t ∧ ∀ y : E, ∃ x ∈ L, dist y x ≤ t} := by
   refine congrArg sInf <| ext fun t ↦ and_congr_right fun ht ↦ ?_
   simp only [smul_unitClosedBall_of_nonneg ht.le, vadd_closedBall_zero, eq_univ_iff_forall,
     mem_iUnion₂, mem_closedBall, exists_prop]

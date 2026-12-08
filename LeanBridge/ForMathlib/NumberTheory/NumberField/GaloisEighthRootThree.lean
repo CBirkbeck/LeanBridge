@@ -115,7 +115,7 @@ lemma add_pow_seven_sq (hζ : IsPrimitiveRoot ζ 8) : (ζ + ζ ^ 7) ^ 2 = 2 := b
 
 lemma add_pow_seven_mul_pow_eight (hζ : IsPrimitiveRoot ζ 8) (hα : α ^ 8 = 3) :
     ((ζ + ζ ^ 7) * α) ^ 8 = 48 := by
-  rw [mul_pow, show (ζ + ζ ^ 7) ^ 8 = ((ζ + ζ ^ 7) ^ 2) ^ 4 by ring, hζ.add_pow_seven_sq, hα]
+  rw [mul_pow, show (ζ + ζ ^ 7) ^ 8 = ((ζ + ζ ^ 7) ^ 2) ^ 4 by ring1, hζ.add_pow_seven_sq, hα]
   norm_num
 
 end IsPrimitiveRoot

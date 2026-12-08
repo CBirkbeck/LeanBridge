@@ -255,14 +255,14 @@ lemma exists_le_height_smul [IsPrincipalIdealRing (𝓞 K)] (hK : finrank ℚ K 
   refine ⟨γ, ?_⟩
   have hg₁ : 1 ≤ ‖σ g‖ := one_le_norm_apply hK hg
   have hc' : ‖σ c'‖ ^ 2 * z.coords.2 ^ 2 ≤ C * z.coords.2 := by
-    refine le_trans (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)) h₂
+    refine h₂.trans' (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _))
     have e : ‖σ ((g * c' : 𝓞 K) : K)‖ = ‖σ g‖ * ‖σ c'‖ := by
       rw [← norm_mul, ← map_mul]
       rfl
     rw [e, mul_pow]
     exact le_mul_of_one_le_left (sq_nonneg _) (one_le_pow₀ hg₁)
   have hd' : ‖σ c' * z.coords.1 + σ d'‖ ^ 2 ≤ C * z.coords.2 := by
-    refine le_trans ?_ h₁
+    refine h₁.trans' ?_
     have e : σ ((g * c' : 𝓞 K) : K) * z.coords.1 + σ ((g * d' : 𝓞 K) : K) =
         σ g * (σ c' * z.coords.1 + σ d') := by
       simp only [map_mul]

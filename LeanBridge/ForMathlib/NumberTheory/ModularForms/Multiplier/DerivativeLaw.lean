@@ -228,7 +228,7 @@ lemma eq_zero_of_derivOfComplex_smul (hf : f ∈ multiplierSpace k v)
 modular form of weight `k` and multiplier system `v` on `Γ`, then `f'` is a quasi-modular form of
 weight `k + 2`, depth at most `1` and multiplier system `v`, with `P(z, X) = f'(z) + k f(z) X`. -/
 lemma isQuasiModularForm_derivOfComplex (hf : f ∈ multiplierSpace k v) :
-    IsQuasiModularForm Γ (k + 2) 1 v (derivOfComplex f) :=
+    IsQuasiModularForm Γ (k + 2) 1 (derivOfComplex f) v :=
   ⟨mdifferentiable_derivOfComplex hf.1, fun hc ↦ isBoundedAt_derivOfComplex hf.1 (hf.2.2 hc),
     ![derivOfComplex f, (k : ℂ) • f], Fin.forall_fin_two.mpr
       ⟨mdifferentiable_derivOfComplex hf.1, hf.1.const_smul _⟩, (derivOfComplex_slash_eq · hf)⟩

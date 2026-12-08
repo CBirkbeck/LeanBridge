@@ -81,8 +81,7 @@ noncomputable abbrev chevalleyB (n : ℕ) : Subgroup (specialOrthogonalGroup (pa
 variable (F) in
 /-- The Chevalley group **`D(n, q) = Ω⁺(2n, q)`** (LMFDB `group.chevalley`), for `F = 𝔽_q` with
 `q` odd: the group `Ω` of the hyperbolic form `x₁ y₁ + ⋯ + xₙ yₙ`. -/
-noncomputable abbrev chevalleyD (n : ℕ) :
-    Subgroup (specialOrthogonalGroup (hyperbolicForm F n)) :=
+noncomputable abbrev chevalleyD (n : ℕ) : Subgroup (specialOrthogonalGroup (hyperbolicForm F n)) :=
   omegaGroup (hyperbolicForm F n) (nondegenerate_hyperbolicForm F n)
 
 end QuadraticForm

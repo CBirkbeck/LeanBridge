@@ -18,7 +18,7 @@ curve `X_H`.
   adelic image of an elliptic curve.
 -/
 
-open TauCeti
+open Matrix TauCeti
 
 namespace WeierstrassCurve
 
@@ -30,6 +30,6 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] (W : We
 `GL₂(ℤ̂)`, that of the modular curve `X_H`. It does not depend on the bases, which change `H` by a
 conjugation (this invariance is not formalised). -/
 noncomputable def adelicGaloisImageGenus : ℚ :=
-  Matrix.GeneralLinearGroup.adelicGenus (W.adelicGaloisImage b)
+  GeneralLinearGroup.adelicGenus (W.adelicGaloisImage b)
 
 end WeierstrassCurve

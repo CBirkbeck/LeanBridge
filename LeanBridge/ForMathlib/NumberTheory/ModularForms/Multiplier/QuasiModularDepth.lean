@@ -52,7 +52,7 @@ lemma E2_smul (γ : SL(2, ℤ)) (z : ℍ) :
 /-- **`E₂` is not quasi-modular of depth `0`**: with trivial multiplier, a polynomial `P` of degree
 `0` in its transformation law would make `E₂` invariant in weight `2` under `SL(2, ℤ)`, while
 `E₂ ∣[2] S - E₂ = -6i / (π z)` does not vanish. -/
-lemma not_isQuasiModularForm_E2_zero : ¬IsQuasiModularForm 𝒮ℒ 2 0 1 E2 := by
+lemma not_isQuasiModularForm_E2_zero : ¬IsQuasiModularForm 𝒮ℒ 2 0 E2 1 := by
   rintro ⟨-, -, F, -, hF⟩
   have hP (γ : 𝒮ℒ) : E2 ∣[(2 : ℤ)] (γ : GL (Fin 2) ℝ) = F 0 := by
     rw [hF γ]
@@ -65,7 +65,7 @@ lemma not_isQuasiModularForm_E2_zero : ¬IsQuasiModularForm 𝒮ℒ 2 0 1 E2 := 
 
 /-- **`E₂` has depth `1`** (LMFDB `mf.quasi_modular`): it is quasi-modular of weight `2` and depth
 `1` on `SL(2, ℤ)`, with trivial multiplier. -/
-lemma hasQuasiModularDepth_E2 : HasQuasiModularDepth 𝒮ℒ 2 1 1 E2 :=
+lemma hasQuasiModularDepth_E2 : HasQuasiModularDepth 𝒮ℒ 2 1 E2 1 :=
   ⟨isQuasiModularForm_E2, fun _ hq ↦ Nat.lt_one_iff.mp hq ▸ not_isQuasiModularForm_E2_zero⟩
 
 end ModularForm

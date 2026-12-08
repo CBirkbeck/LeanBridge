@@ -39,6 +39,8 @@ its open compact subgroups make sense, is `Subalgebra.enhancedGroupTopology`, in
   kernel of reduction modulo its level.
 -/
 
+open Ideal
+
 namespace Subalgebra
 
 variable {B : Type*} [Ring B] (O : Subalgebra ℤ B) {M N : ℕ}
@@ -51,7 +53,7 @@ lemma span_natCast_le_of_dvd (h : M ∣ N) : Ideal.span {(N : O)} ≤ Ideal.span
 /-- Reduction `(O/NO)^× → (O/MO)^×` for positive integers `M ∣ N`. -/
 noncomputable def quotientUnitsReduction (h : M ∣ N) :
     (O ⧸ Ideal.span {(N : O)})ˣ →* (O ⧸ Ideal.span {(M : O)})ˣ :=
-  Units.map (Ideal.Quotient.factor <| O.span_natCast_le_of_dvd h).toMonoidHom
+  Units.map (Quotient.factor <| O.span_natCast_le_of_dvd h).toMonoidHom
 
 /-- The unit group **`Ô^×`** (LMFDB `shimcurve.enhanced_group`) of `Ô = O ⊗ ℤ̂`, as the inverse
 limit `lim_N (O/NO)^×`: the families `(x_N)_N ∈ ∏_N (O/NO)^×` over the positive integers `N` such

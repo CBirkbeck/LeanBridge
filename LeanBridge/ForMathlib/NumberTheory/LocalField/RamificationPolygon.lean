@@ -625,7 +625,7 @@ lemma sum_card_add_le (h : IsMongeRoot f y p) (hy : Algebra.adjoin 𝒪[K] {y} =
       TauCeti.ramificationIndex L M • (f.natDegree • addVal 𝒪[K] (f.coeff i) + i) :=
     nsmul_le_nsmul_right h₂ _
   rw [nsmul_add] at h₃
-  refine le_trans ?_ (add_le_add_right h₃ _)
+  refine (add_le_add_right h₃ _).trans' ?_
   rw [← add_assoc, Nat.cast_add]
   refine add_le_add h₁ ?_
   simp

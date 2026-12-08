@@ -85,8 +85,7 @@ lemma IsSLRepresentative.mul (hg : IsSLRepresentative σ α g) (hh : IsSLReprese
   rcases hg with ⟨s, hs⟩
   rcases hh with ⟨t, ht⟩
   refine ⟨s * t, ?_⟩
-  rw [Matrix.SpecialLinearGroup.coe_mul, hs, ht, Units.val_mul, Matrix.map_mul, smul_mul_smul_comm,
-    mul_inv]
+  rw [g.coe_mul, hs, ht, Units.val_mul, Matrix.map_mul, smul_mul_smul_comm, mul_inv]
 
 lemma ne_zero_of_coe_eq_inv_smul {s : ℂ}
     (hs : (g : Matrix (Fin 2) (Fin 2) ℂ) = s⁻¹ • (α : Matrix (Fin 2) (Fin 2) K).map σ) : s ≠ 0 := by
@@ -102,8 +101,7 @@ lemma IsSLRepresentative.inv (hg : IsSLRepresentative σ α g) : IsSLRepresentat
     rw [hs, smul_mul_smul_comm, ← Matrix.map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
       inv_inv, inv_mul_cancel₀ (ne_zero_of_coe_eq_inv_smul hs), one_smul,
       Matrix.map_one _ σ.map_zero σ.map_one]
-  rw [Matrix.SpecialLinearGroup.coe_inv, ← inv_eq_right_inv h₁, Matrix.inv_def, g.det_coe,
-    Ring.inverse_one, one_smul]
+  rw [g.coe_inv, ← inv_eq_right_inv h₁, Matrix.inv_def, g.det_coe, Ring.inverse_one, one_smul]
 
 variable (α) in
 lemma det_map_ne_zero : ((α : Matrix (Fin 2) (Fin 2) K).map σ).det ≠ 0 := by
@@ -230,8 +228,8 @@ noncomputable abbrev bianchiGammaZero : Subgroup (GL (Fin 2) K) :=
 
 variable {𝔑} {v : Fin 2 → K} {γ : GL (Fin 2) (𝓞 K)}
 
-lemma mem_lattice_one_iff : v ∈ lattice (1 : FractionalIdeal (𝓞 K)⁰ K) ↔
-    ∃ w : Fin 2 → 𝓞 K, algebraMap (𝓞 K) K ∘ w = v := by
+lemma mem_lattice_one_iff :
+    v ∈ lattice (1 : FractionalIdeal (𝓞 K)⁰ K) ↔ ∃ w : Fin 2 → 𝓞 K, algebraMap (𝓞 K) K ∘ w = v := by
   rw [mem_lattice, FractionalIdeal.mem_one_iff, Submodule.mem_one]
   refine ⟨fun ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ ↦ ⟨![a, b], funext fun i ↦ ?_⟩, fun ⟨w, hw⟩ ↦
     ⟨⟨w 0, congrFun hw 0⟩, ⟨w 1, congrFun hw 1⟩⟩⟩

@@ -67,35 +67,31 @@ the LMFDB's form. -/
 noncomputable def specialValue : ℂ :=
   if h : ∃ L, W.IsAnalyticLFunction L then h.choose.leadingCoeff else 0
 
-variable {W} (hL : W.IsAnalyticLFunction L)
+variable {W}
 
-include hL in
-lemma IsAnalyticLFunction.coeff_eq (hL' : W.IsAnalyticLFunction L') {n : ℕ} (hn : n ≠ 0) :
-    L.coeff n = L'.coeff n :=
+lemma IsAnalyticLFunction.coeff_eq (hL : W.IsAnalyticLFunction L) (hL' : W.IsAnalyticLFunction L')
+    {n : ℕ} (hn : n ≠ 0) : L.coeff n = L'.coeff n :=
   mul_right_cancel₀ ((Complex.cpow_ne_zero_iff_of_exponent_ne_zero (by simp)).mpr
     (Nat.cast_ne_zero.mpr hn)) ((hL n).trans (hL' n).symm)
 
-include hL in
 /-- An analytic L-function of a Weierstrass curve `W` continues Mathlib's L-series of `W`: in the
 arithmetic normalisation of weight `1`, it is `WeierstrassCurve.LSeries` for `re s > 3 / 2`. -/
-lemma IsAnalyticLFunction.arithmeticNormalization_eq_LSeries {s : ℂ} (hs : 3 / 2 < s.re) :
-    L.arithmeticNormalization 1 s = W.LSeries s :=
+lemma IsAnalyticLFunction.arithmeticNormalization_eq_LSeries (hL : W.IsAnalyticLFunction L) {s : ℂ}
+    (hs : 3 / 2 < s.re) : L.arithmeticNormalization 1 s = W.LSeries s :=
   (L.arithmeticNormalization_eq_LSeries 1 (by norm_num [hs])).trans <|
     LSeries_congr (fun {n} _ ↦ hL n) s
 
-include hL in
 /-- The analytic rank of a Weierstrass curve is the analytic rank of any of its analytic
 L-functions. -/
-lemma analyticRank_eq : W.analyticRank = L.analyticRank := by
+lemma analyticRank_eq (hL : W.IsAnalyticLFunction L) : W.analyticRank = L.analyticRank := by
   have h : ∃ L, W.IsAnalyticLFunction L :=
     ⟨L, hL⟩
   rw [analyticRank, dite_eq_left h]
   exact h.choose.analyticRank_congr fun _ ↦ h.choose_spec.coeff_eq hL
 
-include hL in
 /-- The special value of a Weierstrass curve is the leading coefficient of any of its analytic
 L-functions. -/
-lemma specialValue_eq : W.specialValue = L.leadingCoeff := by
+lemma specialValue_eq (hL : W.IsAnalyticLFunction L) : W.specialValue = L.leadingCoeff := by
   have h : ∃ L, W.IsAnalyticLFunction L :=
     ⟨L, hL⟩
   rw [specialValue, dite_eq_left h]
@@ -107,32 +103,28 @@ lemma iteratedDeriv_arithmeticNormalization_one :
   rw [L.iteratedDeriv_arithmeticNormalization]
   norm_num
 
-include hL in
 /-- The analytic rank of a Weierstrass curve is the order of vanishing of its L-function at `s = 1`
 in the arithmetic normalisation. -/
-lemma analyticRank_eq_analyticOrderNatAt :
+lemma analyticRank_eq_analyticOrderNatAt (hL : W.IsAnalyticLFunction L) :
     W.analyticRank = analyticOrderNatAt (L.arithmeticNormalization 1) 1 := by
   rw [analyticRank_eq hL, ← L.analyticOrderNatAt_arithmeticNormalization 1]
   norm_num
 
-include hL in
 /-- The derivatives of `L(E, s)` of order less than the analytic rank vanish at `s = 1`. -/
-lemma iteratedDeriv_eq_zero_of_lt_analyticRank (hk : k < W.analyticRank) :
-    iteratedDeriv k (L.arithmeticNormalization 1) 1 = 0 :=
+lemma iteratedDeriv_eq_zero_of_lt_analyticRank (hL : W.IsAnalyticLFunction L)
+    (hk : k < W.analyticRank) : iteratedDeriv k (L.arithmeticNormalization 1) 1 = 0 :=
   (iteratedDeriv_arithmeticNormalization_one k).trans <|
     L.iteratedDeriv_eq_zero_of_lt_analyticRank <| analyticRank_eq hL ▸ hk
 
-include hL in
 /-- The special value of a Weierstrass curve is `L⁽ʳ⁾(E, 1) / r!`, where `r` is its analytic
 rank. -/
-lemma specialValue_eq_iteratedDeriv : W.specialValue = iteratedDeriv W.analyticRank
-    (L.arithmeticNormalization 1) 1 / W.analyticRank ! := by
+lemma specialValue_eq_iteratedDeriv (hL : W.IsAnalyticLFunction L) : W.specialValue =
+    iteratedDeriv W.analyticRank (L.arithmeticNormalization 1) 1 / W.analyticRank ! := by
   rw [specialValue_eq hL, iteratedDeriv_arithmeticNormalization_one, analyticRank_eq hL]
   exact L.leadingCoeff_eq_iteratedDeriv
 
-include hL in
 /-- The special value of a Weierstrass curve with an analytic L-function is nonzero. -/
-lemma specialValue_ne_zero : W.specialValue ≠ 0 :=
+lemma specialValue_ne_zero (hL : W.IsAnalyticLFunction L) : W.specialValue ≠ 0 :=
   specialValue_eq hL ▸ L.leadingCoeff_ne_zero
 
 end WeierstrassCurve

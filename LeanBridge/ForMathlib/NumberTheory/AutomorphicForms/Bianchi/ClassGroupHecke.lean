@@ -72,13 +72,14 @@ namespace HyperbolicThreeSpace
 variable {K : Type*} [Field K] (σ : K →+* ℂ) (k : ℕ) (Γ : Subgroup (GL (Fin 2) K))
   {F G : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
 
+variable (F) in
 /-- `F : ℋ₃ → ℂ^{k+1}` is a **Bianchi modular form** of weight `k` for a subgroup `Γ` of `GL₂(K)`,
 `K` being embedded in `ℂ` by `σ`: it is real analytic, invariant under every `SL(2, ℂ)`
 representative of every element of `Γ` (`bianchiSlashInvariants`), harmonic and of polynomial
 growth at the cusps, as in LMFDB `mf.bianchi` (`IsBianchiModularForm`, for subgroups of `GL₂(𝒪_K)`;
 `isBianchiModularFormGL_iff`). The groups `Γ₀(𝔑)_𝔟` of the components of Bianchi modular forms
 over fields of class number `> 1` are not contained in `GL₂(𝒪_K)`. -/
-structure IsBianchiModularFormGL (F : HyperbolicThreeSpace → Fin (k + 1) → ℂ) : Prop where
+structure IsBianchiModularFormGL : Prop where
   /-- `F` is real analytic. -/
   analyticAt (z : HyperbolicThreeSpace) : AnalyticAt ℝ (extend F) z.coords
   /-- `F ∣_k g = F` for the representatives `g` of the elements of `Γ`. -/

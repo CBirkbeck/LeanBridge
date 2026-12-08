@@ -44,9 +44,7 @@ behaviour of the theta constants at the boundary.
 * `SiegelUpperHalfSpace.Ibukiyama.chi5_mem_scalarModularForms`: `χ₅ ∈ M₅(Γ[2])`.
 -/
 
-open Complex Matrix Real SymplecticGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent)
+open Complex Matrix Real SymplecticGroup SpecialLinearGroup
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 

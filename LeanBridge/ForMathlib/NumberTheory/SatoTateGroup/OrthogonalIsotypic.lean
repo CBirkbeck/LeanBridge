@@ -37,9 +37,7 @@ namespace SatoTateGroup
 
 section Isotypic
 
-variable {w d : ℕ} {P : Type u} [Fintype P] (χ χ' : IrrepClass ℂ (ambientGroup w d))
-
-variable [DecidableEq P]
+variable {w d : ℕ} {P : Type u} [Fintype P] (χ χ' : IrrepClass ℂ (ambientGroup w d)) [DecidableEq P]
 
 lemma isotypicMatrix_mul_self : (isotypicMatrix χ : Matrix (P → Fin d) (P → Fin d) ℂ) *
     isotypicMatrix χ = isotypicMatrix χ := by

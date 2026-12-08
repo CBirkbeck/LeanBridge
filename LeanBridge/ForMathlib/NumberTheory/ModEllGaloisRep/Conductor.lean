@@ -32,6 +32,7 @@ the exponents are rational numbers and the conductor is a real number.
 -/
 
 open Module NumberField
+
 open scoped Pointwise
 
 namespace Representation

@@ -260,7 +260,7 @@ lemma mul_unipotent_mul_inv (a : K) : (g : Matrix (Fin 2) (Fin 2) K) * !![1, a; 
     ext i j
     fin_cases i <;> fin_cases j <;> simp
   have h₂ : (g : Matrix (Fin 2) (Fin 2) K) * ((g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) = 1 := by
-    rw [← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one]
+    rw [← g.coe_mul, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one]
   rw [h₁, mul_add, add_mul, mul_one, h₂, mul_smul_comm, smul_mul_assoc]
 
 variable [NumberField K]

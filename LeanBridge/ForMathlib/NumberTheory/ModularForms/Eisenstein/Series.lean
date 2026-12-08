@@ -42,8 +42,12 @@ series is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` and, apart fr
   `E_k^{χ₁, χ₂}` is Tau Ceti's normalised series, a modular form.
 -/
 
-open Complex Function TauCeti.EisensteinSeries ZMod
+open Complex Function ZMod
+
 open UpperHalfPlane hiding I re
+
+open TauCeti EisensteinSeries
+
 open scoped MatrixGroups
 
 namespace EisensteinSeries
@@ -99,16 +103,14 @@ lemma hasSum_charEisensteinSeries : HasSum
   rw [norm_mul, norm_pow, ← add_mul]
   exact mul_le_mul_of_nonneg_right (norm_charEisensteinCoeff_le k χ₁ χ₂ n) (by positivity)
 
-variable {v : ℕ} [NeZero v] (φ : DirichletCharacter ℂ v) (hφ : φ.IsPrimitive)
-    (hφk : φ (-1) = (-1) ^ k) (hk₂ : 2 ≤ k)
+variable {v : ℕ} (φ : DirichletCharacter ℂ v)
 
-include hk₂ in
-private lemma one_lt_re_natCast : 1 < (k : ℂ).re := by
+private lemma one_lt_re_natCast (hk₂ : 2 ≤ k) : 1 < (k : ℂ).re := by
   rw [natCast_re]
   exact_mod_cast hk₂
 
-include hφ in
-private lemma gaussSum_inv_mul_gaussSum :
+variable [NeZero v] in
+private lemma gaussSum_inv_mul_gaussSum (hφ : φ.IsPrimitive) :
     gaussSum φ⁻¹ stdAddChar * gaussSum φ stdAddChar = φ (-1) * v := by
   have hφ' : (φ⁻¹).IsPrimitive := by
     rw [DirichletCharacter.isPrimitive_def, DirichletCharacter.conductor_inv]
@@ -123,9 +125,7 @@ private lemma gaussSum_inv_mul_gaussSum :
     simpa [← AddChar.inv_mulShift] using gaussSum_mulShift φ (stdAddChar : AddChar (ZMod v) ℂ) (-1)
   rw [← hshift, mul_left_comm, h]
 
-omit [NeZero v] in
-include hφk hk₂ in
-private lemma tsum_int_eq_two_mul_LSeries :
+private lemma tsum_int_eq_two_mul_LSeries (hφk : φ (-1) = (-1) ^ k) (hk₂ : 2 ≤ k) :
     ∑' d : ℤ, φ d * (d : ℂ) ^ (-(k : ℤ)) = 2 * LSeries (fun n ↦ φ n) k := by
   have hsum : LSeriesSummable (fun n ↦ φ n) k := φ.LSeriesSummable_of_one_lt_re
     (one_lt_re_natCast k hk₂)
@@ -153,10 +153,10 @@ private lemma tsum_int_eq_two_mul_LSeries :
     simpa using (hasSum_nat_add_iff' 1).mpr hsum.LSeriesHasSum
   exact (h₁.of_nat_of_neg_add_one h₂).tsum_eq.trans (two_mul _).symm
 
-include hφ hφk hk₂ in
-private lemma LFunction_one_sub_natCast : φ.LFunction (1 - k) = 2 * (v : ℂ) ^ (k - 1) *
-    ((2 * Real.pi : ℂ) ^ k)⁻¹ * (k - 1).factorial * gaussSum φ stdAddChar * (-I) ^ k * LSeries
-    (fun n ↦ φ⁻¹ n) k := by
+variable [NeZero v] in
+private lemma LFunction_one_sub_natCast (hφ : φ.IsPrimitive) (hφk : φ (-1) = (-1) ^ k)
+    (hk₂ : 2 ≤ k) : φ.LFunction (1 - k) = 2 * (v : ℂ) ^ (k - 1) * ((2 * Real.pi : ℂ) ^ k)⁻¹ *
+      (k - 1).factorial * gaussSum φ stdAddChar * (-I) ^ k * LSeries (fun n ↦ φ⁻¹ n) k := by
   have hk' (n : ℕ) : (k : ℂ) ≠ -n := fun h ↦ by
     have hre : (k : ℂ).re = (-(n : ℂ)).re := congrArg re h
     simp at hre
@@ -194,10 +194,9 @@ private lemma LFunction_one_sub_natCast : φ.LFunction (1 - k) = 2 * (v : ℂ) ^
   ring1
 
 variable {N : ℕ} [NeZero N] (hk : 3 ≤ (k : ℤ)) (huv : N₁ * N₂ ∣ N)
-    (hpar : χ₁ (-1) * χ₂ (-1) = (-1) ^ (k : ℤ)) (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive)
 
-include hpar hχ₁ hχ₂ in
-private lemma qExpansion_normalizedCharEisensteinSeriesMF_coeff_zero :
+private lemma qExpansion_normalizedCharEisensteinSeriesMF_coeff_zero
+    (hpar : χ₁ (-1) * χ₂ (-1) = (-1) ^ (k : ℤ)) (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive) :
     (qExpansion 1 (normalizedCharEisensteinSeriesMF χ₁ χ₂ hk huv)).coeff 0 = charEisensteinCoeff k
     χ₁ χ₂ 0 := by
   have hk1 : ¬(k = 1 ∧ χ₂ = 1) := fun h ↦ by omega
@@ -238,13 +237,13 @@ private lemma qExpansion_normalizedCharEisensteinSeriesMF_coeff_zero :
       rw [← hχ₁, h, DirichletCharacter.conductor_one]
     rw [hχ₁0, zero_mul, smul_zero, ite_eq_right hχ₁1, zero_div]
 
-include hpar hχ₁ hχ₂ in
 /-- **Tau Ceti's normalised Eisenstein series has the `q`-expansion of `E_k^{χ₁, χ₂}`**, in weight
 `k ≥ 3`, for primitive characters `χ₁` and `χ₂` with the parity of `k`: all its Fourier
 coefficients, including the constant term `½ δ_{χ₁ = 1} L(1 - k, χ₂)`, are those of the LMFDB. -/
-lemma qExpansion_normalizedCharEisensteinSeriesMF : qExpansion 1
-    (normalizedCharEisensteinSeriesMF χ₁ χ₂ hk huv) = PowerSeries.mk
-    (charEisensteinCoeff k χ₁ χ₂) := by
+lemma qExpansion_normalizedCharEisensteinSeriesMF (hpar : χ₁ (-1) * χ₂ (-1) = (-1) ^ (k : ℤ))
+    (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive) : qExpansion 1
+      (normalizedCharEisensteinSeriesMF χ₁ χ₂ hk huv) = PowerSeries.mk
+      (charEisensteinCoeff k χ₁ χ₂) := by
   ext n
   rw [PowerSeries.coeff_mk]
   rcases eq_or_ne n 0 with rfl | hn
@@ -252,11 +251,11 @@ lemma qExpansion_normalizedCharEisensteinSeriesMF : qExpansion 1
   · rw [qExpansion_normalizedCharEisensteinSeriesMF_coeff χ₁ χ₂ hk huv hpar hχ₂ hn,
       charEisensteinCoeff, ite_eq_right hn]
 
-include hpar hχ₁ hχ₂ in
 /-- **`E_k^{χ₁, χ₂}` is a modular form in weight `k ≥ 3`**: for primitive characters `χ₁` and
 `χ₂` with the parity of `k`, it is Tau Ceti's normalised Eisenstein series, a modular form of
 weight `k`, character `χ₁ χ₂` and level any multiple `N` of `N₁ N₂`. -/
-lemma charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF :
+lemma charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF
+    (hpar : χ₁ (-1) * χ₂ (-1) = (-1) ^ (k : ℤ)) (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive) :
     charEisensteinSeries k χ₁ χ₂ = normalizedCharEisensteinSeriesMF χ₁ χ₂ hk huv := by
   funext τ
   refine (hasSum_charEisensteinSeries k χ₁ χ₂ τ).unique ?_

@@ -333,7 +333,8 @@ lemma emultiplicity_eq_addVal (hπ : Irreducible π) (y : S) : emultiplicity π 
     rw [← pow_dvd_iff_le_emultiplicity, ← addVal_le_iff_dvd, addVal_pow, addVal_uniformizer hπ,
       nsmul_one]
 
-lemma mongeLevel_add_le (h : IsMongeRoot g π p) (m k : ℕ) :
+variable (m) in
+lemma mongeLevel_add_le (h : IsMongeRoot g π p) (k : ℕ) :
     mongeLevel g π m + k ≤ mongeLevel g π (m + k) := by
   refine le_iInf fun r ↦ ?_
   rcases eq_or_ne r 0 with rfl | hr
@@ -353,7 +354,7 @@ lemma mongeLevel_add_le (h : IsMongeRoot g π p) (m k : ℕ) :
 lemma natCast_lt_mongeLevel (h : IsMongeRoot g π p) (hN : mongeLevel g π m = N) {m' : ℕ}
     (hmm' : m < m') : (N : ℕ∞) < mongeLevel g π m' := by
   rcases Nat.exists_eq_add_of_lt hmm' with ⟨k, rfl⟩
-  refine lt_of_lt_of_le ?_ (mongeLevel_add_le h m (k + 1))
+  refine (mongeLevel_add_le m h (k + 1)).trans_lt' ?_
   rw [hN]
   exact_mod_cast Nat.lt_add_of_pos_right k.succ_pos
 

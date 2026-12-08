@@ -63,7 +63,7 @@ lemma card_sq_eq_apply_of_odd (hF : ringChar F ≠ 2) (h : ¬IsSquare (-1 : F)) 
     simp only [card_filter, Fintype.sum_prod_type]
   have hneg : ∑ x : F, #{y : F | y ^ 2 = f (-x)} = ∑ x : F, #{y : F | y ^ 2 = f x} :=
     Equiv.sum_comp (Equiv.neg F) fun x ↦ #{y : F | y ^ 2 = f x}
-  have htwo : ∑ x : F, (#{y : F | y ^ 2 = f x} + #{y : F | y ^ 2 = f (-x)}) = ∑ _x : F, 2 :=
+  have htwo : ∑ x : F, (#{y : F | y ^ 2 = f x} + #{y : F | y ^ 2 = f (-x)}) = ∑ _ : F, 2 :=
     sum_congr rfl fun x _ ↦ by
       rw [hf]
       exact card_sq_eq_add_card_sq_eq_neg hF h (f x)

@@ -83,7 +83,7 @@ lemma hasSum_heckeMonoidSlash_tpRepΔ_inl
         (heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ) (tpRepΔ (.inl () : TpIndex p)) G Z) := by
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hp' : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have h : HasSum (fun T : ℤ × ℤ × ℤ ↦ (p : ℂ) ^ (2 * κ - 3) * a T * borelExp p 1 1 0 T Z)
+  have h : HasSum (fun T : ℤ × ℤ × ℤ ↦ (p : ℂ) ^ (2 * κ - 3) * a T * borelExp p 1 1 0 Z T)
       (heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ) (tpRepΔ (.inl () : TpIndex p)) G Z) := by
     simpa only [tpExp, tpData, pow_zero, pow_one, mul_one, Rat.cast_one, one_zpow,
       Rat.cast_natCast, mul_zero, add_zero, Rat.cast_zero, Complex.exp_zero, Finset.sum_const,
@@ -123,7 +123,7 @@ lemma hasSum_sum_heckeMonoidSlash_tpRepΔ_inr_inl
   have hp' : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have hpC : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have h : HasSum (fun T : ℤ × ℤ × ℤ ↦ ((p : ℚ) : ℂ) ^ (2 * κ - 3) * ((1 * p : ℚ) : ℂ) ^ (-κ) *
-      a T * borelExp p 1 p 0 T Z * if (p : ℤ) ∣ T.2.2 then (p : ℂ) else 0)
+      a T * borelExp p 1 p 0 Z T * if (p : ℤ) ∣ T.2.2 then (p : ℂ) else 0)
       (∑ t : Fin p, heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ) (tpRepΔ (.inr (.inl t))) G Z) := by
     simpa only [mul_zero, zero_add, sum_fin_cexp_mul_div hp₀] using
       hasSum_sum_heckeMonoidSlash Z κ (y := fun t : Fin p ↦ (0, 0, ((t : ℕ) / p : ℚ)))
@@ -171,7 +171,7 @@ lemma hasSum_sum_heckeMonoidSlash_tpRepΔ_inr_inr_inl (c : Fin p)
   have hp' : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have hpC : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have h : HasSum (fun T : ℤ × ℤ × ℤ ↦ ((p : ℚ) : ℂ) ^ (2 * κ - 3) * ((p * 1 : ℚ) : ℂ) ^ (-κ) *
-      a T * borelExp p p 1 (c : ℕ) T Z * if (p : ℤ) ∣ T.1 then (p : ℂ) else 0)
+      a T * borelExp p p 1 (c : ℕ) Z T * if (p : ℤ) ∣ T.1 then (p : ℂ) else 0)
       (∑ t : Fin p, heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ)
         (tpRepΔ (.inr (.inr (.inl (c, t))))) G Z) := by
     simpa only [mul_zero, add_zero, sum_fin_cexp_mul_div hp₀] using
@@ -245,7 +245,7 @@ lemma hasSum_sum_heckeMonoidSlash_tpRepΔ_inr_inr_inr
   have hp' : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have hpC : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp₀
   have h : HasSum (fun T : ℤ × ℤ × ℤ ↦ ((p : ℚ) : ℂ) ^ (2 * κ - 3) * ((p * p : ℚ) : ℂ) ^ (-κ) *
-      a T * borelExp p p p 0 T Z * ((if (p : ℤ) ∣ T.1 then (p : ℂ) else 0) *
+      a T * borelExp p p p 0 Z T * ((if (p : ℤ) ∣ T.1 then (p : ℂ) else 0) *
         (if (p : ℤ) ∣ T.2.1 then (p : ℂ) else 0) * (if (p : ℤ) ∣ T.2.2 then (p : ℂ) else 0)))
       (∑ s : Fin p × Fin p × Fin p, heckeMonoidSlash (TauCeti.detPowerRep ℂ 2 κ)
         (tpRepΔ (.inr (.inr (.inr s)))) G Z) := by

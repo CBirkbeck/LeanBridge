@@ -485,7 +485,7 @@ instance : hyperbolicVolume.IsOpenPosMeasure where
     have hm : Measurable fun q : ℂ × ℝ ↦ ENNReal.ofReal (q.2 ^ 3)⁻¹ := by
       fun_prop
     refine ne_of_gt ((setLIntegral_pos_iff hm).mpr ?_)
-    refine lt_of_lt_of_le hpos (measure_mono fun q hq ↦ ?_)
+    refine hpos.trans_le (measure_mono fun q hq ↦ ?_)
     rcases hq with ⟨z, hz, rfl⟩
     refine ⟨?_, ⟨z, hz, rfl⟩⟩
     simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le]

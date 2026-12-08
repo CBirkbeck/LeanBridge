@@ -34,7 +34,8 @@ both cases a nonzero `f` determines `k`.
 * N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., GTM 97, Chapter IV.
 -/
 
-open Complex UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
+open Complex UpperHalfPlane CongruenceSubgroup Matrix SpecialLinearGroup TauCeti
+
 open scoped MatrixGroups ModularForm
 
 namespace ModularForm
@@ -111,13 +112,13 @@ private lemma lowerUnipotent_mem_Gamma0 (hc : (N : ℤ) ∣ c) : lowerUnipotent 
 variable (N N') in
 private lemma one_lt_norm [NeZero N] [NeZero N'] :
     1 < ‖((((⌈z.im⁻¹⌉₊ + 1) * N * N' : ℕ) : ℤ) : ℂ) * z + 1‖ := by
-  refine lt_of_lt_of_le ?_ (abs_im_le_norm _)
+  refine (abs_im_le_norm _).trans_lt' ?_
   have hN : (1 : ℝ) ≤ N := Nat.one_le_cast.mpr NeZero.one_le
   have hN' : (1 : ℝ) ≤ N' := Nat.one_le_cast.mpr NeZero.one_le
   have hm : 1 < ((⌈z.im⁻¹⌉₊ : ℝ) + 1) * z.im := by
     nlinarith [Nat.le_ceil z.im⁻¹, z.im_pos, inv_mul_cancel₀ z.im_pos.ne']
   simp only [Int.cast_natCast, add_im, mul_im, natCast_re, natCast_im, coe_im, one_im]
-  refine lt_of_lt_of_le ?_ (le_abs_self _)
+  refine (le_abs_self _).trans_lt' ?_
   push_cast
   nlinarith [mul_le_mul hN hN' zero_le_one (zero_le_one.trans hN), z.im_pos]
 
@@ -163,7 +164,7 @@ private lemma slash_eq_smul_iff (a : ℂ) :
   have e : f ∣[k] mapGL ℝ γ = f ∣[k] γ := rfl
   rw [e, funext_iff]
   refine forall_congr' fun z ↦ ?_
-  rw [SL_slash_apply, Pi.smul_apply, smul_eq_mul, zpow_neg, ← div_eq_mul_inv,
+  rw [SL_slash_apply, Pi.smul_apply, smul_eq_mul, zpow_neg (_ : ℂ), ← div_eq_mul_inv,
     div_eq_iff (zpow_ne_zero _ (denom_ne_zero _ _)), mul_right_comm]
 
 /-- **In integral weight the transformation law is the nebentypus law**: a modular form of weight

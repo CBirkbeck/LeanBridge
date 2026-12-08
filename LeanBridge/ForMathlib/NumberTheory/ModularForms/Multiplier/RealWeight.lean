@@ -271,7 +271,7 @@ variable [Γ.HasDetOne] in
 `f` is a Maass form of weight `k` and multiplier `v` on `Γ` and `f` is not zero at some point of
 `ℍ`, then `v` is a multiplier system of weight `k`. On a subgroup of `SL(2, ℤ)` the eta multiplier
 is such a `u`. -/
-lemma IsMaassFormOfWeight.isMultiplierSystemOfWeight (hf : IsMaassFormOfWeight Γ k f v eigenvalue)
+lemma IsMaassFormOfWeight.isMultiplierSystemOfWeight (hf : IsMaassFormOfWeight Γ k f eigenvalue v)
     (hu : IsMultiplierSystemOfWeight Γ k u) (hz : f z ≠ 0) : IsMultiplierSystemOfWeight Γ k v :=
   hu.of_maassSlash hf.2.2.1 hz
 

@@ -57,7 +57,7 @@ lattices only: an odd lattice of odd discriminant, such as `ℤ` with `B(x, y) =
 * O. T. O'Meara, *Introduction to Quadratic Forms*, §91C and §93.
 -/
 
-open Module TensorProduct
+open Module TensorProduct TauCeti IntegralLattice
 
 open LinearMap (BilinForm)
 
@@ -418,8 +418,6 @@ lemma level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant (hL : ¬L.IsEve
     (L.not_two_dvd_exponent_of_odd_determinant hd))
 
 end TauCeti.IntegralLattice
-
-open TauCeti IntegralLattice
 
 namespace LeanBridge.IntegralLattice
 

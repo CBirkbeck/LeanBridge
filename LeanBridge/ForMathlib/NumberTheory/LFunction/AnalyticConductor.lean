@@ -22,7 +22,8 @@ the positive real number `exp (2 re (L_∞'(1 / 2) / L_∞(1 / 2))) N`.
   conductor `N (exp (ψ (k / 2)) / (2π))²` of a newform of level `N` and weight `k`.
 -/
 
-open Complex HeckeRing.GL2
+open Complex HeckeRing GL2
+
 open scoped Real
 
 namespace AnalyticLFunction.SelbergData

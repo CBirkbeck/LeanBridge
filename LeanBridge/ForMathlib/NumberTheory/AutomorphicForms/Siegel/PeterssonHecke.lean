@@ -659,7 +659,7 @@ private lemma lintegral_siegelSet_peterssonIntegrand_lt_top (hb : IsModerateForm
       refine ⟨C₁ * C₂, fun τ hτ ↦ ?_⟩
       rw [mul_assoc]
       exact mul_le_mul (h₁ τ hτ) (h₂ τ hτ) (norm_nonneg _) hC₁) with ⟨C, N, hC⟩
-  refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_)
+  refine (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_).trans_lt
     (lintegral_siegelSet_mul_pow_lt_top C N hε)
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (hC τ hτ)

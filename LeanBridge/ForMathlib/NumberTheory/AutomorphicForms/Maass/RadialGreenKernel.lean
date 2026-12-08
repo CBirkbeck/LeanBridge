@@ -263,7 +263,7 @@ lemma radialGreen_le_neg (hc : 1 ≤ c) (hc' : c ≤ 1 + 1 / (4 * (n + 1))) :
       (intervalIntegrable_radialGreenDeriv n _ _)
     refine (ae_restrict_iff' measurableSet_Ioc).mpr (.of_forall fun e he ↦ ?_)
     exact radialGreenDeriv_nonneg n (hc.trans he.1.le)
-  refine le_trans ?_ hsub
+  refine hsub.trans' ?_
   have hconst : ∫ _ in (1 + 1 / (4 * ((n : ℝ) + 1)))..(1 + 1 / (2 * ((n : ℝ) + 1))),
       ((n : ℝ) + 1) / 3 ≤ ∫ e in (1 + 1 / (4 * ((n : ℝ) + 1)))..(1 + 1 / (2 * ((n : ℝ) + 1))),
         radialGreenDeriv n e := by
@@ -285,7 +285,7 @@ lemma radialGreen_le_neg (hc : 1 ≤ c) (hc' : c ≤ 1 + 1 / (4 * (n + 1))) :
       div_eq_mul_inv]
     refine mul_le_mul_of_nonneg_left ?_ h0'.le
     exact inv_anti₀ (by linarith) (by linarith [he.2])
-  refine le_trans ?_ hconst
+  refine hconst.trans' ?_
   rw [intervalIntegral.integral_const, smul_eq_mul]
   have h3 : (1 + 1 / (2 * ((n : ℝ) + 1)) - (1 + 1 / (4 * ((n : ℝ) + 1)))) * (((n : ℝ) + 1) / 3) =
       1 / 12 := by
@@ -405,7 +405,7 @@ lemma neg_radialGreen_le_coshDistBump (hc : 1 ≤ c) :
     linarith [neg_one_le_radialGreen (2 * n + 1) hc]
   · have h1 : 1 + 2 / (((2 * n + 1 : ℕ) : ℝ) + 1) ≤ c := by
       rw [he]
-      refine le_trans (le_of_eq ?_) h
+      refine h.trans' (le_of_eq ?_)
       field_simp
     rw [radialGreen_eq_zero (2 * n + 1) h1, neg_zero]
     exact coshDistBump_nonneg c

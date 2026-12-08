@@ -30,9 +30,7 @@ open Finset
 namespace AddCommGroup
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] {q : ι → ℕ} {q' : κ → ℕ} {G H : Type*}
-  [AddCommGroup G] [AddCommGroup H] (n : ℕ) (hq : ∀ i, IsPrimePow (q i))
-  (hq' : ∀ j, IsPrimePow (q' j)) (hgcd : ∀ n, ∏ i, (q i).gcd n = ∏ j, (q' j).gcd n)
-  (e : G ≃+ Π i, ZMod (q i))
+  [AddCommGroup G] [AddCommGroup H] (n : ℕ)
 
 variable (q) in
 lemma card_ker_nsmul_pi_zmod [∀ i, NeZero (q i)] :
@@ -48,10 +46,10 @@ lemma card_ker_nsmul_congr (f : G ≃+ H) :
     Nat.card (nsmulAddMonoidHom n : G →+ G).ker = Nat.card (nsmulAddMonoidHom n : H →+ H).ker :=
   Nat.card_congr <| f.toEquiv.subtypeEquiv fun x ↦ by simp [← map_nsmul]
 
-include hq in
-private lemma sum_min_add_card_eq {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
-    ∑ i, min ((q i).factorization p) (k + 1) + ∑ i, min ((q i).factorization p) (k - 1) +
-      Fintype.card {i // q i = p ^ k} = 2 * ∑ i, min ((q i).factorization p) k := by
+private lemma sum_min_add_card_eq (hq : ∀ i, IsPrimePow (q i)) {p k : ℕ} (hp : p.Prime)
+    (hk : k ≠ 0) : ∑ i, min ((q i).factorization p) (k + 1) +
+      ∑ i, min ((q i).factorization p) (k - 1) + Fintype.card {i // q i = p ^ k} =
+      2 * ∑ i, min ((q i).factorization p) k := by
   classical
   rw [Fintype.card_subtype, card_filter, ← sum_add_distrib, ← sum_add_distrib, mul_sum]
   refine sum_congr rfl fun i _ ↦ ?_
@@ -65,8 +63,8 @@ private lemma sum_min_add_card_eq {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
       hℓ.dvd_of_dvd_pow <| h ▸ dvd_pow_self ℓ hr.ne'
     simp [hℓp, hne]
 
-include hq hq' hgcd in
-lemma card_fiber_eq_of_prod_gcd_eq (a : ℕ) :
+lemma card_fiber_eq_of_prod_gcd_eq (hq : ∀ i, IsPrimePow (q i)) (hq' : ∀ j, IsPrimePow (q' j))
+    (hgcd : ∀ n, ∏ i, (q i).gcd n = ∏ j, (q' j).gcd n) (a : ℕ) :
     Fintype.card {i // q i = a} = Fintype.card {j // q' j = a} := by
   by_cases ha : IsPrimePow a
   · rcases (isPrimePow_nat_iff a).mp ha with ⟨p, k, hp, hk, rfl⟩
@@ -79,22 +77,20 @@ lemma card_fiber_eq_of_prod_gcd_eq (a : ℕ) :
     have : IsEmpty {j // q' j = a} := ⟨fun j ↦ ha (j.2 ▸ hq' j)⟩
     simp only [Fintype.card_of_isEmpty]
 
-include hq hq' hgcd in
-lemma exists_equiv_of_prod_gcd_eq : ∃ σ : ι ≃ κ, ∀ i, q' (σ i) = q i :=
+lemma exists_equiv_of_prod_gcd_eq (hq : ∀ i, IsPrimePow (q i)) (hq' : ∀ j, IsPrimePow (q' j))
+    (hgcd : ∀ n, ∏ i, (q i).gcd n = ∏ j, (q' j).gcd n) : ∃ σ : ι ≃ κ, ∀ i, q' (σ i) = q i :=
   ⟨Equiv.ofFiberEquiv fun a ↦ Fintype.equivOfCardEq <| card_fiber_eq_of_prod_gcd_eq hq hq' hgcd a,
     Equiv.ofFiberEquiv_map _⟩
 
-include e in
-lemma prod_gcd_eq_card_ker_nsmul (hq₀ : ∀ i, q i ≠ 0) :
+lemma prod_gcd_eq_card_ker_nsmul (e : G ≃+ Π i, ZMod (q i)) (hq₀ : ∀ i, q i ≠ 0) :
     ∏ i, (q i).gcd n = Nat.card (nsmulAddMonoidHom n : G →+ G).ker := by
   have (i : ι) : NeZero (q i) := ⟨hq₀ i⟩
   rw [card_ker_nsmul_congr n e, card_ker_nsmul_pi_zmod]
 
-include hq hq' e in
 /-- **Uniqueness of the primary decomposition**: two decompositions of an abelian group as finite
 products of cyclic groups of prime-power order have the same factors up to reordering. -/
-lemma exists_equiv_of_addEquiv_pi_zmod (e' : G ≃+ Π j, ZMod (q' j)) :
-    ∃ σ : ι ≃ κ, ∀ i, q' (σ i) = q i :=
+lemma exists_equiv_of_addEquiv_pi_zmod (hq : ∀ i, IsPrimePow (q i)) (hq' : ∀ j, IsPrimePow (q' j))
+    (e : G ≃+ Π i, ZMod (q i)) (e' : G ≃+ Π j, ZMod (q' j)) : ∃ σ : ι ≃ κ, ∀ i, q' (σ i) = q i :=
   exists_equiv_of_prod_gcd_eq hq hq' fun n ↦
     (prod_gcd_eq_card_ker_nsmul n e (hq · |>.ne_zero)).trans
       (prod_gcd_eq_card_ker_nsmul n e' (hq' · |>.ne_zero)).symm

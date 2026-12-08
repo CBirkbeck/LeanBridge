@@ -246,8 +246,8 @@ lemma siegelOperatorVanishes_slash_of_posDef (hP : P ∈ siegelParabolic (Fin 2)
     hpd).congr fun t ↦ ?_
   simp only [slash_apply, hd, LinearMap.comp_apply]
 
-lemma map_mem_siegelParabolic {p : symplecticGroup (Fin 2) ℚ}
-    (hp : p ∈ siegelParabolic (Fin 2) ℚ) : map (algebraMap ℚ ℝ) p ∈ siegelParabolic (Fin 2) ℝ := by
+lemma map_mem_siegelParabolic {p : symplecticGroup (Fin 2) ℚ} (hp : p ∈ siegelParabolic (Fin 2) ℚ) :
+    map (algebraMap ℚ ℝ) p ∈ siegelParabolic (Fin 2) ℝ := by
   ext i j
   have h : (p : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℚ) (.inr i) (.inl j) = 0 :=
     congrFun (congrFun hp i) j

@@ -153,8 +153,7 @@ lemma doubleCosetOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → Δ)
     (hcover : doubleCoset (D.out : GL (Fin n ⊕ Fin n) ℚ) (Γ₁ : Set (GL (Fin n ⊕ Fin n) ℚ)) Γ₂ =
       ⋃ i, MulOpposite.op (a i : GL (Fin n ⊕ Fin n) ℚ) • (Γ₁ : Set (GL (Fin n ⊕ Fin n) ℚ)))
     (hinj : Function.Injective fun i ↦ MulOpposite.op (a i : GL (Fin n ⊕ Fin n) ℚ) •
-      (Γ₁ : Set (GL (Fin n ⊕ Fin n) ℚ)))
-    (F : slashInvariantsOf ρ Δ Γ₁) :
+      (Γ₁ : Set (GL (Fin n ⊕ Fin n) ℚ))) (F : slashInvariantsOf ρ Δ Γ₁) :
     (doubleCosetOperator ρ D F : SiegelUpperHalfSpace (Fin n) → V) =
       ∑ i, heckeMonoidSlash ρ (a i) F := by
   rcases exists_bijective_rightCosetRep_smul_eq D (fun i ↦ (a i : GL (Fin n ⊕ Fin n) ℚ)) hcover

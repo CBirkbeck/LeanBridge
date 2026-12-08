@@ -50,8 +50,7 @@ instance : (solvableRadical G).Normal :=
   sSup_normal _ fun _ h ↦ h.1
 
 variable {G} in
-lemma le_solvableRadical {N : Subgroup G} [N.Normal] [Group.IsSolvable N] :
-    N ≤ solvableRadical G :=
+lemma le_solvableRadical {N : Subgroup G} [N.Normal] [Group.IsSolvable N] : N ≤ solvableRadical G :=
   le_sSup ⟨inferInstance, inferInstance⟩
 
 /-- **The radical of a finite group is solvable**, hence it is the largest normal solvable

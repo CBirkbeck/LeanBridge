@@ -306,7 +306,7 @@ lemma IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow (hK : finrank ℚ K 
         rw [← e] at h₂
         exact sub_nonneg.mp h₂
       have hK₁ : κ ≤ ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α.1 : K) / δ‖ * X⁻¹)‖ := by
-        refine le_trans ?_ (exp_le_norm_besselK hk₂ ht₀)
+        refine (exp_le_norm_besselK hk₂ ht₀).trans' ?_
         rw [hκdef]
         refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by norm_num)
         linarith

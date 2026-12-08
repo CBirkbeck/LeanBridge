@@ -72,13 +72,11 @@ lemma hyperellipticInvolution_mul_self :
     E.hyperellipticInvolution * E.hyperellipticInvolution = 1 :=
   AlgEquiv.ext fun x ↦ AlgHom.congr_fun E.hyperellipticInvolutionHom_comp_self x
 
-variable [Invertible (2 : K)] {E} (hE : E.discriminant ≠ 0)
-
-include hE
+variable [Invertible (2 : K)] {E}
 
 /-- **The hyperelliptic involution of an equation with nonzero discriminant is not the identity**:
 it fixes `y` only if `w = 2y + h(x)` vanishes, but `w² = 4f + h²` is nonzero. -/
-lemma hyperellipticInvolution_ne_one : E.hyperellipticInvolution ≠ 1 := by
+lemma hyperellipticInvolution_ne_one (hE : E.discriminant ≠ 0) : E.hyperellipticInvolution ≠ 1 := by
   have : Fact (Irreducible E.equationPolynomial) := ⟨irreducible_equationPolynomial hE⟩
   intro h
   have hy : E.hyperellipticInvolution E.y = E.y := by rw [h, AlgEquiv.one_apply]
@@ -94,13 +92,15 @@ lemma hyperellipticInvolution_ne_one : E.hyperellipticInvolution ≠ 1 := by
   rcases natDegree_simplifiedPolynomial_eq hE with h | h <;> simp [hF] at h
 
 /-- **The hyperelliptic involution has order two** when the discriminant is nonzero. -/
-lemma orderOf_hyperellipticInvolution : orderOf E.hyperellipticInvolution = 2 :=
+lemma orderOf_hyperellipticInvolution (hE : E.discriminant ≠ 0) :
+    orderOf E.hyperellipticInvolution = 2 :=
   orderOf_eq_prime (by rw [sq, hyperellipticInvolution_mul_self])
     (hyperellipticInvolution_ne_one hE)
 
 /-- **The automorphism group of the function field of an equation with nonzero discriminant is
 nontrivial**: it contains the hyperelliptic involution. -/
-lemma nontrivial_algEquiv : Nontrivial (E.FunctionField ≃ₐ[K] E.FunctionField) :=
+lemma nontrivial_algEquiv (hE : E.discriminant ≠ 0) :
+    Nontrivial (E.FunctionField ≃ₐ[K] E.FunctionField) :=
   ⟨⟨E.hyperellipticInvolution, 1, hyperellipticInvolution_ne_one hE⟩⟩
 
 end HyperellipticEquation

@@ -35,7 +35,8 @@ character of the idele class group), is a function `φ : GL₂(𝔸_F) → ℂ` 
   §4.2).
 
 It is **cuspidal** if its constant term `∫_{F \ 𝔸_F} φ(n(x) g) dx` vanishes for all `g`, where
-`n(x) = (1, x; 0, 1)` and `dx` is a Haar measure.
+`n(x) = (1, x; 0, 1)` and `dx` is a Haar measure. Mathlib and Tau Ceti give no `σ`-algebra on
+`𝔸_F / F`: the scoped instance `MeasurableSpace (AdeleQuotient F)` is the Borel one.
 
 The archimedean calculus is done over the mixed space `E = ℝ^{r₁} × ℂ^{r₂}`, identified with
 `F_∞ = ∏_v F_v`, with `GL₂(F_∞) = GL₂(E)` an open subset of the normed space of `2 × 2` matrices
@@ -116,8 +117,8 @@ noncomputable def complexPoint (v : {v : InfinitePlace F // v.IsComplex}) (c : �
   (0, Pi.single v c)
 
 /-- The extension by zero to all `2 × 2` matrices over `E` of a function on `GL₂(E)`. -/
-noncomputable def extendGL (Φ : GL (Fin 2) (mixedSpace F) → ℂ)
-    (m : Fin 2 → Fin 2 → mixedSpace F) : ℂ :=
+noncomputable def extendGL (Φ : GL (Fin 2) (mixedSpace F) → ℂ) (m : Fin 2 → Fin 2 → mixedSpace F) :
+    ℂ :=
   if h : IsUnit (of m) then Φ h.unit else 0
 
 private lemma mixedExp_zero : mixedExp (0 : mixedSpace F) = 1 :=
@@ -272,7 +273,6 @@ variable (F) in
 abbrev AdeleQuotient : Type _ :=
   𝔸[F] ⧸ AdeleRing.principalSubgroup (𝓞 F) F
 
-/-- The Borel `σ`-algebra of `𝔸_F / F`, scoped to `AdelicGL2`: Mathlib and Tau Ceti give none. -/
 noncomputable scoped instance : MeasurableSpace (AdeleQuotient F) := borel _
 
 scoped instance : BorelSpace (AdeleQuotient F) := ⟨rfl⟩

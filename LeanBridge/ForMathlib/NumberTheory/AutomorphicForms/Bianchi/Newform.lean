@@ -66,7 +66,7 @@ variable {K : Type*} [Field K] (σ : K →+* ℂ) (k : ℕ) (Γ : Subgroup (GL (
 
 lemma smul_eq_of_inv_mul_mem_center {a b : SL(2, ℂ)} (hab : a⁻¹ * b ∈ Subgroup.center SL(2, ℂ)) :
     b • z = a • z := by
-  rw [Matrix.SpecialLinearGroup.mem_center_iff] at hab
+  rw [(a⁻¹ * b).mem_center_iff] at hab
   rcases hab with ⟨r, hr, hrab⟩
   refine coords_injective ?_
   rw [coords_smul, coords_smul]
@@ -75,7 +75,7 @@ lemma smul_eq_of_inv_mul_mem_center {a b : SL(2, ℂ)} (hab : a⁻¹ * b ∈ Sub
       rw [← map_pow, ← Fintype.card_fin 2, hr, map_one]
     exact (pow_eq_one_iff_of_nonneg (normSq_nonneg _) two_ne_zero).mp h2
   · have hb : (b : Matrix (Fin 2) (Fin 2) ℂ) = a * scalar (Fin 2) r := by
-      rw [hrab, ← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel_left]
+      rw [hrab, ← a.coe_mul, mul_inv_cancel_left]
     rw [hb]
     ext i j
     simp [mul_comm]

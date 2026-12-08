@@ -25,7 +25,7 @@ once; the two are not compared here.
   closures.
 -/
 
-open IsDedekindDomain NumberField TauCeti TauCeti.ContCohomology
+open IsDedekindDomain NumberField TauCeti ContCohomology
 
 namespace WeierstrassCurve
 

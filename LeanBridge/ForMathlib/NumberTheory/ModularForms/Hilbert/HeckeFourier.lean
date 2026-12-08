@@ -89,8 +89,7 @@ namespace HilbertModularForm
 
 variable {F : Type*} [Field F] {π : Fˣ} (b : F) (z : {w : InfinitePlace F // w.IsReal} → ℍ)
 
-lemma coe_smul_heckeUpper (hπ : IsTotallyPositive (π : F))
-    (w : {w : InfinitePlace F // w.IsReal}) :
+lemma coe_smul_heckeUpper (hπ : IsTotallyPositive (π : F)) (w : {w : InfinitePlace F // w.IsReal}) :
     (smul (heckeUpper π b) z w : ℂ) =
       (z w + embedding_of_isReal w.2 b) / embedding_of_isReal w.2 (π : F) := by
   rw [coe_smul_apply _ _ (by rwa [det_heckeUpper])]
@@ -101,8 +100,7 @@ lemma coe_smul_heckeUpper_one (w : {w : InfinitePlace F // w.IsReal}) :
   rw [coe_smul_heckeUpper b z (by simp) w]
   simp
 
-lemma coe_smul_heckeLower (hπ : IsTotallyPositive (π : F))
-    (w : {w : InfinitePlace F // w.IsReal}) :
+lemma coe_smul_heckeLower (hπ : IsTotallyPositive (π : F)) (w : {w : InfinitePlace F // w.IsReal}) :
     (smul (heckeLower π) z w : ℂ) = embedding_of_isReal w.2 (π : F) * z w := by
   rw [coe_smul_apply _ _ (by rwa [det_heckeLower])]
   simp [UpperHalfPlane.num, UpperHalfPlane.denom, mapGL, heckeLower]
@@ -421,8 +419,8 @@ def IsHeckeCosetDecomposition : Prop :=
 variable {π 𝔟 𝔭 𝔑}
 
 lemma mul_mem_fourierDual
-    (hπ𝔭 : FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) = (𝔭 : FractionalIdeal (𝓞 F)⁰ F))
-    {μ : F} (hμ : μ ∈ fourierDual 𝔟) : (π : F) * μ ∈ fourierDual 𝔟 := by
+    (hπ𝔭 : FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) = (𝔭 : FractionalIdeal (𝓞 F)⁰ F)) {μ : F}
+    (hμ : μ ∈ fourierDual 𝔟) : (π : F) * μ ∈ fourierDual 𝔟 := by
   have h : (π : F) ∈ (𝔭 : FractionalIdeal (𝓞 F)⁰ F) :=
     hπ𝔭 ▸ FractionalIdeal.mem_spanSingleton_self _ _
   rcases (FractionalIdeal.mem_coeIdeal _).mp h with ⟨p, -, hp⟩
@@ -598,8 +596,8 @@ normalised eigenvalue of `T_𝔭` is `a_𝔭`, given the coset decomposition of 
 lemma heckeIdealEigenvalueNormalised_eq_idealCoeff [IsTotallyReal F] (hk : ∀ w, k w = m)
     (hf : f.IsHeckeIdealEigenform) (hn : f.IsNormalised)
     (hexp : ∀ c, ∃ a, HasHilbertFourierExpansion (𝔟 c) (f.toFun c) a)
-    (h𝔞 : (𝔞 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤) (h𝔞' : (𝔞 : Ideal (𝓞 F)) ≠ ⊤)
-    (hπ : IsTotallyPositive (π : F)) (hπ𝔞 : FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) =
+    (h𝔞 : (𝔞 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤) (h𝔞' : (𝔞 : Ideal (𝓞 F)) ≠ ⊤) (hπ : IsTotallyPositive (π : F))
+    (hπ𝔞 : FractionalIdeal.spanSingleton (𝓞 F)⁰ (π : F) =
       ((𝔞 : Ideal (𝓞 F)) : FractionalIdeal (𝓞 F)⁰ F))
     (hcos : ∀ 𝔠 : (FractionalIdeal (𝓞 F)⁰ F)ˣ, IsHeckeCosetDecomposition π 𝔠 𝔞 𝔑) :
     heckeIdealEigenvalueNormalised m 𝔞 hf h𝔞 = f.idealCoeff 𝔞 := by

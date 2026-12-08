@@ -32,7 +32,7 @@ residue degrees over `𝒪_ℚ` being those over `ℤ`.
   `mf.bianchi.base_change` is one in the sense of `mf.base_change`.
 -/
 
-open HeckeRing GL2 NumberField Ideal Polynomial UpperHalfPlane
+open HeckeRing GL2 NumberField Ideal Polynomial UpperHalfPlane Ring
 
 open scoped nonZeroDivisors
 
@@ -137,7 +137,7 @@ lemma IsBaseChange.isBaseChangeOfEulerFactors (hK : Module.finrank ℚ K = 2)
         1 - C (hΦ.eigenvalue ⟨⟨𝔮, h𝔮.1⟩, h𝔮.2⟩) * X +
           C (f.dirichletLift (absNorm 𝔮) * (absNorm 𝔮 : ℂ) ^ (w - 1)) * X ^ 2 else 1) := by
   have hfin : {𝔮 : Ideal (𝓞 K) | 𝔑 ≤ 𝔮}.Finite :=
-    (Ring.HasFiniteQuotients.finite_absNorm_le (absNorm 𝔑)).subset fun 𝔮 h𝔮 ↦ Nat.le_of_dvd
+    (HasFiniteQuotients.finite_absNorm_le (absNorm 𝔑)).subset fun 𝔮 h𝔮 ↦ Nat.le_of_dvd
       (Nat.pos_of_ne_zero (absNorm_ne_zero_of_nonZeroDivisors
         ⟨𝔑, mem_nonZeroDivisors_of_ne_zero (NeZero.ne 𝔑)⟩)) (absNorm_dvd_absNorm_of_le h𝔮)
   filter_upwards [hfin.compl_mem_cofinite] with 𝔮 h𝔮𝔑 h𝔮 h𝔮0 hN

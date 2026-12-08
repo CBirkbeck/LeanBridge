@@ -57,12 +57,12 @@ lie on the unit circle, and `a_p = 2 p^{(k-1)/2} cos θ_p` when `χ(p) = 1`.
 -/
 
 open Polynomial UpperHalfPlane
+
 open scoped ComplexConjugate Real
 
 namespace HeckeRing.GL2.Newform
 
-variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) (p : ℕ) (hp : p ≠ 0) {α β : ℂ} {θ r : ℝ}
-    (hr : 0 < r) (hpp : p.Prime) (hpN : p.Coprime N) (hχ : f.dirichletLift p = 1)
+variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) (p : ℕ) {α β : ℂ} {θ r : ℝ}
     (hreal : conj ((qExpansion 1 f.toCuspForm).coeff p) = (qExpansion 1 f.toCuspForm).coeff p)
 
 private lemma X_sq_sub_C_mul_X_add_C_eq (b c : ℂ) :
@@ -77,8 +77,7 @@ private lemma ofReal_rpow_sq :
   rw [← Complex.ofReal_pow, ← Real.rpow_natCast, ← Real.rpow_mul p.cast_nonneg, hk,
     Real.rpow_intCast, Complex.ofReal_zpow, Complex.ofReal_natCast]
 
-include hp in
-private lemma ofReal_rpow_ne_zero : (((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) : ℂ) ≠ 0 :=
+private lemma ofReal_rpow_ne_zero (hp : p ≠ 0) : (((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) : ℂ) ≠ 0 :=
   Complex.ofReal_ne_zero.mpr (by positivity)
 
 /-- The **Satake parameters** (LMFDB `cmf.satake_parameters`) of a newform `f` at `p`, in the
@@ -96,8 +95,6 @@ good primes `p ∤ N`, where they are `α_p` and `α_p⁻¹ χ(p)`
 noncomputable def normalizedSatakeParameters : Multiset ℂ :=
   (X ^ 2 - C ((qExpansion 1 f.toCuspForm).coeff p / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ)) * X + C
     (f.dirichletLift p)).roots
-
-variable (hα : α ∈ f.normalizedSatakeParameters p)
 
 /-- **The Satake parameters are characterised by their sum and product**: `{α, β}` are the
 Satake parameters of `f` at `p` exactly when `α + β = a_p p^{-(k-1)/2}` and `α β = χ(p)`. -/
@@ -133,10 +130,9 @@ lemma prod_normalizedSatakeParameters :
   rw [h, Multiset.insert_eq_cons, Multiset.prod_cons, Multiset.prod_singleton,
     ((f.normalizedSatakeParameters_eq_pair_iff p).mp h).2]
 
-include hp in
 /-- **The Satake parameters are the reciprocal roots of `L_p(p^{-(k-1)/2} t)`**:
 `(1 - α_p t) (1 - β_p t) = L_p(p^{-(k-1)/2} t)`, where `L_p(t) = 1 - a_p t + χ(p) p^{k-1} t²`. -/
-lemma prod_map_one_sub_mul_normalizedSatakeParameters (x : ℂ) :
+lemma prod_map_one_sub_mul_normalizedSatakeParameters (hp : p ≠ 0) (x : ℂ) :
     ((f.normalizedSatakeParameters p).map fun α ↦ 1 - α * x).prod = 1 -
     (qExpansion 1 f.toCuspForm).coeff p * (x / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ)) +
     f.dirichletLift p * (p : ℂ) ^ (k - 1) * (x / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ)) ^ 2 := by
@@ -147,10 +143,9 @@ lemma prod_map_one_sub_mul_normalizedSatakeParameters (x : ℂ) :
     mul_div_cancel₀ _ (pow_ne_zero 2 (ofReal_rpow_ne_zero p hp))]
   linear_combination (-x) * hsum + x ^ 2 * hprod
 
-include hp in
 /-- **The Satake parameters are Tau Ceti's divided by `p^{(k-1)/2}`**: the LMFDB's unitary
 normalisation of Tau Ceti's arithmetically normalised `satakeParameters`. -/
-lemma normalizedSatakeParameters_eq_map_div : f.normalizedSatakeParameters p =
+lemma normalizedSatakeParameters_eq_map_div (hp : p ≠ 0) : f.normalizedSatakeParameters p =
     (f.satakeParameters p).map fun α : ℂ ↦ α / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) := by
   rcases f.exists_satakeParameters_eq_pair p with ⟨α, β, h⟩
   rcases (f.satakeParameters_eq_pair_iff p).mp h with ⟨hsum, hprod⟩
@@ -160,10 +155,10 @@ lemma normalizedSatakeParameters_eq_map_div : f.normalizedSatakeParameters p =
     mul_div_cancel_right₀ _ (mul_ne_zero (ofReal_rpow_ne_zero p hp) (ofReal_rpow_ne_zero p hp))]
   exact ⟨rfl, rfl⟩
 
-include hpN hα in
 /-- **The Satake parameters at a good prime are `α_p` and `α_p⁻¹ χ(p)`**, for either of them
 `α_p`: the factorisation `L_p(t) = (1 - α_p p^{(k-1)/2} t) (1 - α_p⁻¹ χ(p) p^{(k-1)/2} t)`. -/
-lemma normalizedSatakeParameters_eq_pair_inv_mul :
+lemma normalizedSatakeParameters_eq_pair_inv_mul (hpN : p.Coprime N)
+    (hα : α ∈ f.normalizedSatakeParameters p) :
     f.normalizedSatakeParameters p = {α, α⁻¹ * f.dirichletLift p} := by
   rcases f.exists_normalizedSatakeParameters_eq_pair p with ⟨β, γ, h⟩
   rcases (f.normalizedSatakeParameters_eq_pair_iff p).mp h with ⟨-, hprod⟩
@@ -187,21 +182,17 @@ the Ramanujan–Deligne bound, they are the `e^{i θ_p}`
 noncomputable def satakeAngles : Multiset ℝ :=
   (f.normalizedSatakeParameters p).map Complex.arg
 
-variable (hθ : θ ∈ f.satakeAngles p)
-
 @[simp]
 lemma card_satakeAngles : Multiset.card (f.satakeAngles p) = 2 := by
   rw [satakeAngles, Multiset.card_map, card_normalizedSatakeParameters]
 
-include hθ in
-lemma mem_Ioc_of_mem_satakeAngles : θ ∈ Set.Ioc (-π) π := by
+lemma mem_Ioc_of_mem_satakeAngles (hθ : θ ∈ f.satakeAngles p) : θ ∈ Set.Ioc (-π) π := by
   rcases Multiset.mem_map.mp hθ with ⟨α, -, rfl⟩
   exact ⟨α.neg_pi_lt_arg, α.arg_le_pi⟩
 
-include hp in
 /-- **The Satake angles are the arguments of Tau Ceti's Satake parameters**: dividing by the
 positive real number `p^{(k-1)/2}` does not change the arguments. -/
-lemma satakeAngles_eq_map_arg_satakeParameters :
+lemma satakeAngles_eq_map_arg_satakeParameters (hp : p ≠ 0) :
     f.satakeAngles p = (f.satakeParameters p).map Complex.arg := by
   rw [satakeAngles, f.normalizedSatakeParameters_eq_map_div p hp, Multiset.map_map]
   refine Multiset.map_congr rfl fun α _ ↦ ?_
@@ -218,26 +209,24 @@ lemma normalizedSatakeParameters_eq_map_exp_satakeAngles
   rw [id, Function.comp_apply, ← one_mul (Complex.exp _), ← Complex.ofReal_one, ← h α hα,
     Complex.norm_mul_exp_arg_mul_I]
 
-include hr in
-private lemma arg_ofReal_mul_exp_mul_I (hθ' : θ ∈ Set.Ioc (-π) π) :
+private lemma arg_ofReal_mul_exp_mul_I (hr : 0 < r) (hθ' : θ ∈ Set.Ioc (-π) π) :
     Complex.arg (r * Complex.exp (θ * Complex.I)) = θ := by
   rw [Complex.exp_mul_I]
   exact Complex.arg_mul_cos_add_sin_mul_I hr hθ'
 
-include hr in
-private lemma map_arg_pair_ofReal_mul_exp (h₀ : 0 ≤ θ) (hπ : θ < π) : Multiset.map Complex.arg
-    {(r : ℂ) * Complex.exp (θ * Complex.I), (r : ℂ) * Complex.exp (-θ * Complex.I)} = {θ, -θ} := by
+private lemma map_arg_pair_ofReal_mul_exp (hr : 0 < r) (h₀ : 0 ≤ θ) (hπ : θ < π) : Multiset.map
+    Complex.arg {(r : ℂ) * Complex.exp (θ * Complex.I), (r : ℂ) * Complex.exp (-θ * Complex.I)} =
+    {θ, -θ} := by
   rw [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, ← Multiset.insert_eq_cons,
     ← Complex.ofReal_neg, arg_ofReal_mul_exp_mul_I hr ⟨by linarith [Real.pi_pos], hπ.le⟩,
     arg_ofReal_mul_exp_mul_I hr ⟨by linarith, by linarith [Real.pi_pos]⟩]
 
-include hχ in
 /-- **The Satake angles at a prime with `χ(p) = 1`**: under the Ramanujan–Deligne bound
 `|a_p| ≤ 2 p^{(k-1)/2}`, they are `±θ_p` for Tau Ceti's Satake angle `θ_p`, the unique angle in
 `[0, π]` with `a_p = 2 p^{(k-1)/2} cos θ_p`, provided `θ_p ≠ π`. Tau Ceti's angle takes as an
 argument that `a_p` is real, which follows from `χ(p) = 1`
 (`conj_qExpansion_coeff_eq_self_of_dirichletLift_eq_one`). -/
-lemma satakeAngles_eq_pair_satakeAngle
+lemma satakeAngles_eq_pair_satakeAngle (hpp : p.Prime) (hχ : f.dirichletLift p = 1)
     (hR : ‖(qExpansion 1 f.toCuspForm).coeff p‖ ≤ 2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2))
     (hπ : f.satakeAngle hpp hreal hR ≠ π) :
     f.satakeAngles p = {f.satakeAngle hpp hreal hR, -f.satakeAngle hpp hreal hR} := by
@@ -262,8 +251,8 @@ def RamanujanDeligne : Prop :=
   ∀ {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) {p : ℕ}, p.Prime → p.Coprime N →
     f.RamanujanBoundAt p
 
-private lemma norm_eq_one_of_norm_mul_eq_one (hc : ‖α * β‖ = 1)
-    (ha : α + β = α * β * conj (α + β)) (h2 : ‖α + β‖ ≤ 2) : ‖α‖ = 1 := by
+private lemma norm_eq_one_of_norm_mul_eq_one (hc : ‖α * β‖ = 1) (ha : α + β = α * β * conj (α + β))
+    (h2 : ‖α + β‖ ≤ 2) : ‖α‖ = 1 := by
   have hcc : α * β * (conj α * conj β) = 1 := by
     rw [← map_mul, Complex.mul_conj', hc, Complex.ofReal_one, one_pow]
   rw [map_add] at ha
@@ -285,19 +274,19 @@ private lemma norm_eq_one_of_norm_mul_eq_one (hc : ‖α * β‖ = 1)
     rw [← heq] at hαβ
     nlinarith [norm_nonneg α]
 
-variable {f p} (hR : f.RamanujanBoundAt p)
+variable {f p}
 
-include hpp in
-private lemma rpow_pos_of_prime : 0 < (p : ℝ) ^ (((k : ℝ) - 1) / 2) :=
+private lemma rpow_pos_of_prime (hpp : p.Prime) : 0 < (p : ℝ) ^ (((k : ℝ) - 1) / 2) :=
   Real.rpow_pos_of_pos (mod_cast hpp.pos) _
 
-include hpp hpN hα hR in
 /-- **The Satake parameters lie on the unit circle** at a prime `p ∤ N` under the Ramanujan bound,
 so at every such prime by Deligne's theorem (`RamanujanDeligne`). The Satake parameters are `α` and
 `α⁻¹ χ(p)`, with `|χ(p)| = 1`, and `a_p = χ(p) conj a_p`
 (`qExpansion_coeff_eq_dirichletLift_mul_conj`): together with the bound
 `|α + α⁻¹ χ(p)| = |a_p| p^{-(k-1)/2} ≤ 2`, this forces `|α| = 1`. -/
-lemma RamanujanBoundAt.norm_eq_one_of_mem_normalizedSatakeParameters : ‖α‖ = 1 := by
+lemma RamanujanBoundAt.norm_eq_one_of_mem_normalizedSatakeParameters (hpp : p.Prime)
+    (hpN : p.Coprime N) (hα : α ∈ f.normalizedSatakeParameters p) (hR : f.RamanujanBoundAt p) :
+    ‖α‖ = 1 := by
   rcases (f.normalizedSatakeParameters_eq_pair_iff p).mp
     (f.normalizedSatakeParameters_eq_pair_inv_mul p hpN hα) with ⟨hsum, hprod⟩
   refine norm_eq_one_of_norm_mul_eq_one (β := α⁻¹ * f.dirichletLift p) ?_ ?_ ?_
@@ -309,26 +298,27 @@ lemma RamanujanBoundAt.norm_eq_one_of_mem_normalizedSatakeParameters : ‖α‖ 
       div_le_iff₀ (rpow_pos_of_prime hpp)]
     exact hR
 
-include hpp hpN hR in
 /-- **The Satake parameters have absolute value `p^{(k-1)/2}`** in Tau Ceti's arithmetic
 normalisation, at a prime `p ∤ N` under the Ramanujan bound, so at every such prime by Deligne's
 theorem (`RamanujanDeligne`). -/
-lemma RamanujanBoundAt.norm_eq_rpow_of_mem_satakeParameters (hα' : α ∈ f.satakeParameters p) :
+lemma RamanujanBoundAt.norm_eq_rpow_of_mem_satakeParameters (hpp : p.Prime) (hpN : p.Coprime N)
+    (hR : f.RamanujanBoundAt p) (hα' : α ∈ f.satakeParameters p) :
     ‖α‖ = (p : ℝ) ^ (((k : ℝ) - 1) / 2) := by
   rw [← div_eq_one_iff_eq (rpow_pos_of_prime hpp).ne',
     ← Complex.norm_of_nonneg (rpow_pos_of_prime hpp).le, ← norm_div]
   exact hR.norm_eq_one_of_mem_normalizedSatakeParameters hpp hpN <|
     f.normalizedSatakeParameters_eq_map_div p hpp.ne_zero ▸ Multiset.mem_map_of_mem _ hα'
 
-include hpp hχ hθ hR in
 /-- **`a_p = 2 p^{(k-1)/2} cos θ_p` for every Satake angle `θ_p = arg α_p`** at a prime with
 `χ(p) = 1`, under the Ramanujan bound, so at every such prime by Deligne's theorem
 (`RamanujanDeligne`). There the Satake parameters are `α_p` and `α_p⁻¹ = conj α_p`, so
 `a_p p^{-(k-1)/2} = 2 Re α_p = 2 cos θ_p`. Unlike `satakeAngles_eq_pair_satakeAngle`, this includes
 the angle `θ_p = π`. At a prime with `χ(p) ≠ 1` the identity fails in general, even where `a_p` is
 real. -/
-lemma RamanujanBoundAt.qExpansion_coeff_eq_two_mul_rpow_mul_cos : (qExpansion 1 f.toCuspForm).coeff
-    p = ((2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2) * Real.cos θ : ℝ) : ℂ) := by
+lemma RamanujanBoundAt.qExpansion_coeff_eq_two_mul_rpow_mul_cos (hpp : p.Prime)
+    (hχ : f.dirichletLift p = 1) (hθ : θ ∈ f.satakeAngles p) (hR : f.RamanujanBoundAt p) :
+    (qExpansion 1 f.toCuspForm).coeff p =
+      ((2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2) * Real.cos θ : ℝ) : ℂ) := by
   have hpN : p.Coprime N :=
     not_not.mp fun h ↦ zero_ne_one <| (f.dirichletLift_apply_eq_zero p h).symm.trans hχ
   rcases Multiset.mem_map.mp hθ with ⟨α, hα, rfl⟩
@@ -343,9 +333,10 @@ lemma RamanujanBoundAt.qExpansion_coeff_eq_two_mul_rpow_mul_cos : (qExpansion 1 
 /-- **Deligne's theorem gives `a_p = 2 p^{(k-1)/2} cos θ_p`** at a prime `p ∤ N` where `a_p` is
 real, for Tau Ceti's Satake angle `θ_p ∈ [0, π]` (`satakeAngle`), whose Ramanujan bound hypothesis
 Deligne's theorem supplies. -/
-lemma RamanujanDeligne.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle
-    (hD : RamanujanDeligne) : (qExpansion 1 f.toCuspForm).coeff p = ((2 * (p : ℝ) ^ (((k : ℝ) - 1) /
-    2) * Real.cos (f.satakeAngle hpp hreal (hD f hpp hpN)) : ℝ) : ℂ) :=
+lemma RamanujanDeligne.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle (hpp : p.Prime)
+    (hpN : p.Coprime N) (hD : RamanujanDeligne) : (qExpansion 1 f.toCuspForm).coeff p =
+    ((2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2) *
+        Real.cos (f.satakeAngle hpp hreal (hD f hpp hpN)) : ℝ) : ℂ) :=
   f.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle hpp hreal _
 
 end HeckeRing.GL2.Newform

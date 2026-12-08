@@ -81,8 +81,8 @@ noncomputable def Parameters.bezoutDeterminant : ℤ :=
 
 /-- **The Bézout determinant is the resultant up to sign**: it is `(-1)^(d(d-1)/2)` times the
 resultant of `Φ_A` and `Φ_B`. -/
-lemma Parameters.bezoutDeterminant_eq : P.bezoutDeterminant =
-    (-1) ^ d.choose 2 * resultant P.A.cyclotomicProd P.B.cyclotomicProd d d :=
+lemma Parameters.bezoutDeterminant_eq :
+    P.bezoutDeterminant = (-1) ^ d.choose 2 * resultant P.A.cyclotomicProd P.B.cyclotomicProd d d :=
   det_bezoutMatrix P.A.natDegree_cyclotomicProd.le P.B.natDegree_cyclotomicProd.le
 
 /-- The **Bézout module** of a hypergeometric family (LMFDB `hgm.bezout_module`): the `ℤ`-module

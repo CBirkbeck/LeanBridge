@@ -96,7 +96,7 @@ The remaining hypothesis of these theorems, that the Fourier series of the smoot
   the expansion of a cusp form whose full Fourier series converges.
 -/
 
-open Bornology Complex Matrix MeasureTheory Metric Module NumberField Set
+open Bornology Complex Function Matrix MeasureTheory Metric Module NumberField Set
 
 open scoped ComplexConjugate MatrixGroups Pointwise Real
 
@@ -343,7 +343,7 @@ private lemma isUnipotentC2_bianchiLift
     fun i j ↦ (contDiff_sl2Exp_mul_apply b₂ w₂ i j).comp (contDiff_snd.comp contDiff_snd)
 
 private lemma sl2Exp_one_mul_apply_one (j : Fin 2) : (sl2Exp 1 t * g : SL(2, ℂ)) 1 j = g 1 j := by
-  rw [Matrix.SpecialLinearGroup.coe_mul]
+  rw [(sl2Exp 1 t).coe_mul]
   simp [sl2Exp, Matrix.mul_apply]
 
 private lemma automorphyFactor_sl2Exp_one_mul (p : ℂ × ℝ) :
@@ -1034,7 +1034,7 @@ private lemma cuspTranslations_le_span (hK : finrank ℚ K = 2) (hx : (σ x).im 
 lemma hasSum_subtype_ne_zero {M : Type*} [AddCommMonoid M] [TopologicalSpace M] {p : ℂ → Prop}
     {m : ℂ → M} {v : M} (h₀ : m 0 = 0) (h : HasSum (fun ν : {ν // p ν} ↦ m ν) v) :
     HasSum (fun ν : {ν // ν ≠ 0 ∧ p ν} ↦ m ν) v := by
-  refine ((Function.Injective.hasSum_iff (f := fun ν : {ν // p ν} ↦ m ν)
+  refine ((Injective.hasSum_iff (f := fun ν : {ν // p ν} ↦ m ν)
     (g := fun ν : {ν // ν ≠ 0 ∧ p ν} ↦ ⟨ν, ν.2.2⟩)
       fun _ _ h ↦ Subtype.ext (congrArg (fun ν : {ν // p ν} ↦ ν.1) h)) fun ν hν ↦ ?_).mpr h
   by_cases hν₀ : ν.1 = 0

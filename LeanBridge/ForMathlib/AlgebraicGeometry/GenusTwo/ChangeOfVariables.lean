@@ -79,7 +79,7 @@ lemma binaryComp_mul {m : ℕ} (hp : p.natDegree ≤ m) (hq : q.natDegree ≤ n)
 
 lemma binaryComp_prod (f : Fin n → R[X]) (hf : ∀ i, (f i).natDegree ≤ 1) :
     (∏ i, f i).binaryComp n a b c d = ∏ i, (f i).binaryComp 1 a b c d := by
-  have h : (∏ i, f i).homogenize (∑ _i : Fin n, 1) = ∏ i, (f i).homogenize 1 :=
+  have h : (∏ i, f i).homogenize (∑ _ : Fin n, 1) = ∏ i, (f i).homogenize 1 :=
     homogenize_finsetProd fun i _ ↦ hf i
   rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at h
   rw [binaryComp, h, map_prod]
@@ -142,13 +142,13 @@ lemma binaryDiscr_C_mul (hn : 2 ≤ n) (ha : a ≠ 0) :
 
 private lemma prod_prod_Ioi_mul (x : Fin n → K) :
     ∏ i, ∏ j ∈ Ioi i, (x i * x j) = (∏ i, x i) ^ (n - 1) := by
-  have h : ∏ i, ∏ j ∈ Ioi i, (x i * x j) = ∏ i, ∏ _j ∈ ({i}ᶜ : Finset (Fin n)), x i :=
+  have h : ∏ i, ∏ j ∈ Ioi i, (x i * x j) = ∏ i, ∏ _ ∈ ({i}ᶜ : Finset (Fin n)), x i :=
     prod_prod_Ioi_mul_eq_prod_prod_off_diag fun _ j ↦ x j
   simp only [prod_const, card_compl, card_singleton, Fintype.card_fin] at h
   exact h.trans (prod_pow _ _ _)
 
 variable (c) in
-private lemma prod_prod_Ioi_const : ∏ i : Fin n, ∏ _j ∈ Ioi i, c = c ^ (n * (n - 1) / 2) := by
+private lemma prod_prod_Ioi_const : ∏ i : Fin n, ∏ _ ∈ Ioi i, c = c ^ (n * (n - 1) / 2) := by
   simp only [prod_const, prod_pow_eq_pow_sum, Fin.card_Ioi,
     Fin.sum_univ_eq_sum_range fun i ↦ n - 1 - i]
   rw [sum_range_reflect (fun i ↦ i) n, sum_range_id]
@@ -285,7 +285,7 @@ lemma binaryDiscr_binaryComp_of_prod {m k : ℕ} (hn : 2 ≤ m + k) (l : K) (r :
   have hd (i : Fin (m + k)) : (C (u i) * X + C (v i)).natDegree ≤ 1 := by
     compute_degree
   have hdet : (a * d - b * c) ^ ((m + k) * (m + k - 1)) =
-      ∏ i : Fin (m + k), ∏ _j ∈ Ioi i, (a * d - b * c) ^ 2 := by
+      ∏ i : Fin (m + k), ∏ _ ∈ Ioi i, (a * d - b * c) ^ 2 := by
     rw [prod_prod_Ioi_const, ← pow_mul, Nat.mul_div_cancel' (Nat.even_mul_pred_self _).two_dvd]
   rw [hq, binaryComp_C_mul, binaryComp_prod _ hd, binaryDiscr_C_mul hn hl, binaryDiscr_C_mul hn hl]
   simp only [binaryComp_C_mul_X_add_C]

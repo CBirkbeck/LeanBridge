@@ -244,7 +244,7 @@ private lemma lintegral_tsum_klingenSeed_lt_top (hadm : IsAdmissibleForm (rhoKJ 
   let D : ℝ := C * (∑ r, |C₁ r|) * (2 ^ j * 27 ^ k)
   have hS : Summable fun x : KlingenCosetsTwo ↦ ‖bottomRow x.out‖ ^ (-k) :=
     summable_norm_bottomRow_zpow hk
-  refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_)
+  refine (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_).trans_lt
     (lintegral_siegelSet_mul_pow_lt_top
       (D * ∑' x : KlingenCosetsTwo, ‖bottomRow x.out‖ ^ (-k)) N Real.pi_pos)
   have hP : 1 ≤ 1 + (τ.val 0 0).im + (τ.val 1 1).im := by

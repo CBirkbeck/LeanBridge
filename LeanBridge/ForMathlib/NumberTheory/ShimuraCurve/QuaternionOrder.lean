@@ -69,6 +69,8 @@ LeanBridge's orders and maximal orders are Tau Ceti's `TauCeti.IntegralOrder.IsO
   Ceti's.
 -/
 
+open QuaternionAlgebra
+
 open scoped TensorProduct Quaternion
 
 namespace QuaternionAlgebra
@@ -128,8 +130,6 @@ lemma reducedNorm_quaternionAlgebra : reducedNorm _ q = (q * star q).re := by
   ring1
 
 end QuaternionAlgebra
-
-open QuaternionAlgebra
 
 namespace Subalgebra
 

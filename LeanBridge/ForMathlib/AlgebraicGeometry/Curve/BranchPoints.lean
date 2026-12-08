@@ -33,17 +33,15 @@ The complex structure of `X/G` is not needed to define the branch points, and is
 -/
 
 open Filter Function Set Topology
+
 open scoped ContDiff Manifold
 
 namespace MDifferentiable
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] {f : X → X}
-  (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
 
-include hf
-
-lemma eventually_apply_eq_self {x : X} (hx : f x = x) (h : ∃ᶠ y in 𝓝[≠] x, f y = y) :
-    ∀ᶠ y in 𝓝 x, f y = y := by
+lemma eventually_apply_eq_self (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) {x : X} (hx : f x = x)
+    (h : ∃ᶠ y in 𝓝[≠] x, f y = y) : ∀ᶠ y in 𝓝 x, f y = y := by
   let c : OpenPartialHomeomorph X ℂ := chartAt ℂ x
   have hcx : x ∈ c.source := mem_chart_source ℂ x
   have hcs : c.source ∈ 𝓝 x := c.open_source.mem_nhds hcx
@@ -74,7 +72,8 @@ variable [T2Space X] [CompactSpace X] [PreconnectedSpace X]
 /-- **A holomorphic self-map of a compact connected Riemann surface other than the identity has
 finitely many fixed points**: near an accumulation point of its fixed points it is the identity by
 the identity theorem in a chart, and the set of points near which it is the identity is clopen. -/
-lemma finite_fixedPoints (hne : f ≠ id) : (fixedPoints f).Finite := by
+lemma finite_fixedPoints (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) (hne : f ≠ id) :
+    (fixedPoints f).Finite := by
   by_contra hinf
   apply hne
   rcases Infinite.exists_accPt_of_subset_isCompact hinf isCompact_univ (subset_univ _) with

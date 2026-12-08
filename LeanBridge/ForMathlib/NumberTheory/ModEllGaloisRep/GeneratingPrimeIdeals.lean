@@ -62,7 +62,7 @@ many primes of norm at most its own, so this order qualifies.
   field*, arXiv:2005.09491.
 -/
 
-open IsDedekindDomain NumberField
+open IsDedekindDomain NumberField Prod Ring
 
 open scoped IntermediateField
 
@@ -75,9 +75,9 @@ variable {K : Type*} [Field K] [NumberField K] (α : 𝓞 K) (hα : ℚ⟮(α : 
 lemma finite_setOf_lt_primeLinearOrder (v : HeightOneSpectrum (𝓞 K)) :
     letI : LinearOrder (HeightOneSpectrum (𝓞 K)) := primeLinearOrder α hα
     {w | w < v}.Finite := by
-  refine ((Ring.HasFiniteQuotients.finite_absNorm_le (Ideal.absNorm v.asIdeal)).preimage
+  refine ((HasFiniteQuotients.finite_absNorm_le (Ideal.absNorm v.asIdeal)).preimage
     fun _ _ _ _ ↦ HeightOneSpectrum.ext).subset fun w hw ↦ ?_
-  rcases Prod.Lex.lt_iff.mp hw with h | ⟨h, -⟩
+  rcases Lex.lt_iff.mp hw with h | ⟨h, -⟩
   · exact h.le
   · exact h.le
 
@@ -264,7 +264,7 @@ lemma exists_isGeneratingPrimeIdeals (hℓ : ℓ ≠ 0)
     ∃ ps, IsGeneratingPrimeIdeals hρ ps := by
   have : WellFoundedLT (HeightOneSpectrum (𝓞 K)) :=
     Subrelation.wf (fun {v w} hvw ↦ Set.ncard_lt_ncard ((Set.ssubset_iff_of_subset
-      fun u hu ↦ lt_trans hu hvw).mpr ⟨v, hvw, lt_irrefl v⟩) (hfin w))
+      fun u hu ↦ hvw.trans' hu).mpr ⟨v, hvw, lt_irrefl v⟩) (hfin w))
         (InvImage.wf (fun v ↦ {w | w < v}.ncard) wellFounded_lt)
   have hfin' (v : HeightOneSpectrum (𝓞 K)) : {w | w ≤ v}.Finite :=
     ((hfin v).union (Set.finite_singleton v)).subset fun _ hw ↦ le_iff_lt_or_eq.mp hw

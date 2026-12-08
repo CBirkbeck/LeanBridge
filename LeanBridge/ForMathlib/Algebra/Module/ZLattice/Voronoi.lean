@@ -65,7 +65,7 @@ to sign: the coefficients of `x` and `-x` can be merged or split.
   Series 48, AMS, 2009.
 -/
 
-open Module MeasureTheory Set
+open Module MeasureTheory Set Matrix
 
 open scoped InnerProductSpace
 
@@ -271,8 +271,6 @@ lemma exists_forall_minimum_map_pow_le (hL : L ≠ ⊥) (hE : IsEutactic L)
   exact mul_le_mul_of_nonneg_right hqn (pow_nonneg (sq_nonneg _) _)
 
 end General
-
-open Matrix
 
 section Euclidean
 

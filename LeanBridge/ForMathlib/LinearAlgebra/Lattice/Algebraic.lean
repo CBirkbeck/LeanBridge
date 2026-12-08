@@ -39,6 +39,7 @@ lattice `ℤ` with the form `(x, y) ↦ xy` is algebraic, realized as `ℤ ⊆ �
 -/
 
 open NumberField InfinitePlace mixedEmbedding
+
 open scoped ComplexConjugate InnerProductSpace
 
 namespace NumberField

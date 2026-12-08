@@ -690,7 +690,7 @@ lemma exists_height_pow_mul_norm_le_exp (hK : finrank ℚ K = 2) (hk : k ≠ 0) 
       mul_nonneg hE (bianchiTailConstant_nonneg _)
     refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ hT).trans_eq ?_)
     ring1
-  · refine le_trans ?_ (le_mul_norm_div_mul (σ := σ) hK hδ₀ hy₁ hα)
+  · refine (le_mul_norm_div_mul (σ := σ) hK hδ₀ hy₁ hα).trans' ?_
     refine div_le_div_of_nonneg_right ?_ hδ'.le
     nlinarith [Real.pi_pos]
   · refine (norm_coeff_le_of_bianchiNormSq_le hK hx hk' hk hδ hH hper hc hM hα).trans ?_
@@ -709,7 +709,7 @@ lemma bianchiCentralFunction_isBigO_atTop (hK : finrank ℚ K = 2) (hk : k ≠ 0
     have h₂ : z.height ^ (k / 2) * ‖F z‖ ≤ C * rexp (-a * z.height) := h z (by rwa [e])
     rw [e] at h₂
     rw [Real.norm_of_nonneg (Real.exp_pos _).le]
-    refine le_trans ?_ h₂
+    refine h₂.trans' ?_
     rw [bianchiCentralFunction, norm_mul, norm_pow, norm_real, Real.norm_of_nonneg hy₀.le]
     exact mul_le_mul_of_nonneg_left (norm_extend_apply_le _ hy₀) (pow_nonneg hy₀.le _)
   exact h₁.trans (isLittleO_exp_neg_mul_rpow_atTop ha r).isBigO
@@ -840,7 +840,7 @@ lemma summable_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : 
     (hs : (k / 2 : ℕ) + 3 < (2 * s).re) :
     Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ N.coeff α * ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s)) :=
   (summable_mul_left_iff (mul_ne_zero_of_two_mul_re_pos
-    (lt_of_le_of_lt (by positivity) hs))).mp (hasSum_mul_coeff_mul_norm_cpow hK hk hs).summable
+    (hs.trans_le' (by positivity)))).mp (hasSum_mul_coeff_mul_norm_cpow hK hk hs).summable
 
 /-- **The completed L-function of a Bianchi newform in terms of its Dirichlet series** (LMFDB
 `mf.bianchi.sign`): for `Re(2s) > k/2 + 3`,
@@ -981,7 +981,7 @@ lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ s,
       exact norm_nonneg _
   have hL : (∑' α, (g α : ℂ)) ≠ 0 := by
     rw [← ofReal_tsum]
-    refine ofReal_ne_zero.mpr (ne_of_gt (lt_of_lt_of_le one_pos ?_))
+    refine ofReal_ne_zero.mpr (ne_of_gt (one_pos.trans_le ?_))
     have h₁ : g ⟨1, one_ne_zero⟩ = 1 := by
       simp [g]
     exact h₁ ▸ hgs.le_tsum ⟨1, one_ne_zero⟩ fun α _ ↦ hg₀ α
@@ -993,7 +993,7 @@ lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ s,
   refine ⟨t, ?_⟩
   rw [completedL_eq_tsum hK hk hst]
   exact mul_ne_zero (cpow_ne_zero_iff.mpr (Or.inl (ofReal_norm_apply_ne_zero σ n)))
-    (mul_ne_zero (mul_ne_zero_of_two_mul_re_pos (lt_of_le_of_lt (by positivity) hst)) ht₁)
+    (mul_ne_zero (mul_ne_zero_of_two_mul_re_pos (hst.trans_le' (by positivity))) ht₁)
 
 end BianchiNewformOfWeight
 

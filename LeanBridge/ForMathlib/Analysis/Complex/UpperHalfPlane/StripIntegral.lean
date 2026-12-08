@@ -37,8 +37,8 @@ namespace UpperHalfPlane
 variable (w n : ℕ) (a : ℕ → ℂ) (k : ℤ) (b y : ℝ) {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (g : ℍ → E) {F : ℍ → ℂ} {s t : Set ℝ}
 
-lemma image_coe_re_im_mem_prod (ht : t ⊆ Ioi 0) : ((↑) : ℍ → ℂ) '' {z : ℍ | z.re ∈ s ∧ z.im ∈ t} =
-    measurableEquivRealProd ⁻¹' (s ×ˢ t) := by
+lemma image_coe_re_im_mem_prod (ht : t ⊆ Ioi 0) :
+    ((↑) : ℍ → ℂ) '' {z : ℍ | z.re ∈ s ∧ z.im ∈ t} = measurableEquivRealProd ⁻¹' (s ×ˢ t) := by
   ext c
   refine ⟨?_, fun hc ↦ ⟨⟨c, ht hc.2⟩, hc, rfl⟩⟩
   rintro ⟨z, hz, rfl⟩

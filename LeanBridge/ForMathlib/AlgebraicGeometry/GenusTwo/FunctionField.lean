@@ -30,6 +30,7 @@ that the function field has genus `g`, and is hyperelliptic for `g ≥ 2`.
 -/
 
 open Polynomial
+
 open scoped IntermediateField
 
 namespace HyperellipticEquation
@@ -74,30 +75,31 @@ lemma natDegree_equationPolynomial : E.equationPolynomial.natDegree = 2 := by
   rw [equationPolynomial]
   compute_degree!
 
-variable [Invertible (2 : K)] {E} (hE : E.discriminant ≠ 0)
-
-include hE
+variable [Invertible (2 : K)] {E}
 
 /-- **An equation with nonzero discriminant has `f + h²/4` separable.** -/
-lemma separable_rhs : E.rhs.Separable :=
+lemma separable_rhs (hE : E.discriminant ≠ 0) : E.rhs.Separable :=
   (discr_ne_zero_iff <| ne_zero_of_natDegree_gt <| (2 * g).succ_pos.trans_le <|
     le_natDegree_rhs hE).mp fun h ↦ hE <| by simp [discriminant, binaryDiscr, h]
 
 /-- **An equation with nonzero discriminant has `4f + h²` separable.** -/
-lemma separable_simplifiedPolynomial : E.simplifiedPolynomial.Separable := by
+lemma separable_simplifiedPolynomial (hE : E.discriminant ≠ 0) :
+    E.simplifiedPolynomial.Separable := by
   rw [← four_mul_rhs, ← C_ofNat]
   exact (separable_rhs hE).unit_mul <| isUnit_C.mpr isUnit_four
 
-lemma squarefree_simplifiedPolynomial : Squarefree E.simplifiedPolynomial :=
+lemma squarefree_simplifiedPolynomial (hE : E.discriminant ≠ 0) :
+    Squarefree E.simplifiedPolynomial :=
   (separable_simplifiedPolynomial hE).squarefree
 
-lemma simplifiedPolynomial_ne_zero : E.simplifiedPolynomial ≠ 0 :=
+lemma simplifiedPolynomial_ne_zero (hE : E.discriminant ≠ 0) : E.simplifiedPolynomial ≠ 0 :=
   (squarefree_simplifiedPolynomial hE).ne_zero
 
 /-- **The equation polynomial of an equation with nonzero discriminant is irreducible**, so that
 its function field is a field: `4f + h²` is squarefree of positive degree, hence not a square in
 `K(x)`. -/
-lemma irreducible_equationPolynomial : Irreducible E.equationPolynomial := by
+lemma irreducible_equationPolynomial (hE : E.discriminant ≠ 0) :
+    Irreducible E.equationPolynomial := by
   refine irreducible_of_degree_le_three_of_not_isRoot ?_ fun r hr ↦ ?_
   · simp [natDegree_equationPolynomial]
   rw [IsRoot, ← coe_aeval_eq_eval, aeval_equationPolynomial] at hr
@@ -111,8 +113,6 @@ lemma irreducible_equationPolynomial : Irreducible E.equationPolynomial := by
   have hc' : IsUnit c := squarefree_simplifiedPolynomial hE c (dvd_of_eq (by rw [hF, sq]))
   have h₀ : E.simplifiedPolynomial.natDegree = 0 := natDegree_eq_zero_of_isUnit (hF ▸ hc'.pow 2)
   rcases natDegree_simplifiedPolynomial_eq hE with h | h <;> omega
-
-omit hE
 
 variable [Fact (Irreducible E.equationPolynomial)]
 
@@ -133,19 +133,17 @@ lemma adjoin_w_eq_top : (RatFunc K)⟮E.w⟯ = ⊤ :=
   top_le_iff.mp <| (IntermediateField.adjoin_root_eq_top E.equationPolynomial).symm.le.trans <|
     IntermediateField.adjoin_simple_le_iff.mpr y_mem_adjoin_w
 
-include hE
-
 /-- **The function field of a Weierstrass equation of genus `g` with nonzero discriminant has genus
 `g`**: it is `K(x, w)` with `w² = 4f + h²`, a squarefree polynomial of degree `2g + 1` or
 `2g + 2`. -/
-lemma genus_functionField : TauCeti.genus K E.FunctionField = g := by
+lemma genus_functionField (hE : E.discriminant ≠ 0) : TauCeti.genus K E.FunctionField = g := by
   rcases natDegree_simplifiedPolynomial_eq hE with h | h <;>
   rw [TauCeti.genus_eq_of_sq_eq two_ne_zero (squarefree_simplifiedPolynomial hE) (by omega)
     adjoin_w_eq_top E.w_sq, h] <;> omega
 
 /-- **The function field of a Weierstrass equation of genus `g ≥ 2` with nonzero discriminant is
 hyperelliptic**: `K(x)` is a rational subfield of index two. -/
-lemma isHyperellipticFunctionField (hg : 2 ≤ g) :
+lemma isHyperellipticFunctionField (hE : E.discriminant ≠ 0) (hg : 2 ≤ g) :
     TauCeti.IsHyperellipticFunctionField K E.FunctionField := by
   refine TauCeti.isHyperellipticFunctionField_of_sq_eq two_ne_zero
     (squarefree_simplifiedPolynomial hE) ?_ adjoin_w_eq_top E.w_sq

@@ -70,10 +70,9 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O] {K : Type*} [Field K] [Al
 /-- **An integral equation with `v(c₄) = 4` and `v(c₆) ≥ 6` at a prime not containing `6` has
 obstruction exponent one there**: the scaling `x ↦ ϖ²x`, `y ↦ ϖ³y` of its short form by a
 uniformiser `ϖ` is integral at the prime with a unit `c₄`, hence minimal there. -/
-lemma obstructionExponentAt_baseChange_eq_one (W : WeierstrassCurve O)
-    [(W.baseChange K).IsElliptic] (h6 : (6 : O) ∉ v₀.asIdeal)
-    (hc₄ : v₀.intValuation W.c₄ = WithZero.exp (-4)) (hc₆ : W.c₆ ∈ v₀.asIdeal ^ 6) :
-    obstructionExponentAt O v₀ (W.baseChange K) = 1 := by
+lemma obstructionExponentAt_baseChange_eq_one (W : WeierstrassCurve O) [(W.baseChange K).IsElliptic]
+    (h6 : (6 : O) ∉ v₀.asIdeal) (hc₄ : v₀.intValuation W.c₄ = WithZero.exp (-4))
+    (hc₆ : W.c₆ ∈ v₀.asIdeal ^ 6) : obstructionExponentAt O v₀ (W.baseChange K) = 1 := by
   have hv2 : v₀.valuation K 2 = 1 := by
     rw [← map_ofNat (algebraMap O K) 2, HeightOneSpectrum.valuation_of_algebraMap,
       HeightOneSpectrum.intValuation_eq_one_iff]

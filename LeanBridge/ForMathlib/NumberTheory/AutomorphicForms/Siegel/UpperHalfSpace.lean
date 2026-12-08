@@ -37,6 +37,7 @@ holomorphic functions on it. The action is well defined because, for `γ ∈ Sp(
 -/
 
 open Matrix Complex
+
 open scoped ComplexOrder
 
 variable {l : Type*} [Fintype l] [DecidableEq l]
@@ -117,8 +118,8 @@ noncomputable def denom : Matrix l l ℂ :=
   (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₂₁.map ofReal * M +
     (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₂₂.map ofReal
 
-private lemma map_mul_fromRows : (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).map ofReal * fromRows M 1 =
-    fromRows (num γ M) (denom γ M) := by
+private lemma map_mul_fromRows :
+    (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).map ofReal * fromRows M 1 = fromRows (num γ M) (denom γ M) := by
   conv_lhs => rw [← fromBlocks_toBlocks (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ)]
   rw [fromBlocks_map, fromBlocks_mul_fromRows]
   simp [num, denom]
@@ -338,11 +339,11 @@ lemma isHolomorphic_zero : IsHolomorphic (0 : SiegelUpperHalfSpace l → V) := f
   exact differentiableOn_const 0
 
 omit [DecidableEq l] in
-lemma IsHolomorphic.add (hf : IsHolomorphic f) (hg : IsHolomorphic g) :
-    IsHolomorphic (f + g) := fun φ ↦ by
-  have h : φ ∘ (f + g) = φ ∘ f + φ ∘ g := funext fun τ ↦ map_add φ (f τ) (g τ)
-  rw [h, extend_add]
-  exact (hf φ).add (hg φ)
+lemma IsHolomorphic.add (hf : IsHolomorphic f) (hg : IsHolomorphic g) : IsHolomorphic (f + g) :=
+  fun φ ↦ by
+    have h : φ ∘ (f + g) = φ ∘ f + φ ∘ g := funext fun τ ↦ map_add φ (f τ) (g τ)
+    rw [h, extend_add]
+    exact (hf φ).add (hg φ)
 
 omit [DecidableEq l] in
 lemma IsHolomorphic.const_smul (hf : IsHolomorphic f) : IsHolomorphic (c • f) := fun φ ↦ by

@@ -79,8 +79,8 @@ map with `⟪v, v⟫ = ∑ₓ cₓ ⟪v, x⟫²` for `v ∈ E`, `⟪w, w⟫ = �
 be positive. -/
 lemma inner_map_map_eq_of_forall_inner_self_eq {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E]
-    [FiniteDimensional ℝ F] {g : E →ₗ[ℝ] F} (hg : Function.Injective g) {s : Finset E}
-    {c d : E → ℝ} {k : ℝ} (hc : ∀ v, ⟪v, v⟫_ℝ = ∑ x ∈ s, c x * ⟪v, x⟫_ℝ ^ 2)
+    [FiniteDimensional ℝ F] {g : E →ₗ[ℝ] F} (hg : Function.Injective g) {s : Finset E} {c d : E → ℝ}
+    {k : ℝ} (hc : ∀ v, ⟪v, v⟫_ℝ = ∑ x ∈ s, c x * ⟪v, x⟫_ℝ ^ 2)
     (hd : ∀ w, ⟪w, w⟫_ℝ = ∑ x ∈ s, d x * ⟪w, g x⟫_ℝ ^ 2) (hs : ∀ x ∈ s, ‖g x‖ = k * ‖x‖) (v w : E) :
     ⟪g v, g w⟫_ℝ = k ^ 2 * ⟪v, w⟫_ℝ := by
   have hP : (adjoint g ∘ₗ g).IsSymmetric := isSymmetric_adjoint_comp_self g
@@ -127,9 +127,9 @@ lemma inner_map_map_eq_of_forall_inner_self_eq {E F : Type*} [NormedAddCommGroup
       rw [real_inner_comm (g x), hge]
       ring1
     exact eq_inv_of_mul_eq_one_left (mul_left_cancel₀ (hμ i).ne' (by linear_combination -h))
-  have hA : ∑ i, μ i = k ^ 2 * ∑ _i : Fin (finrank ℝ E), (1 : ℝ) := by
+  have hA : ∑ i, μ i = k ^ 2 * ∑ _ : Fin (finrank ℝ E), (1 : ℝ) := by
     simpa only [hc1, mul_one] using hcol c
-  have hB : ∑ _i : Fin (finrank ℝ E), (1 : ℝ) = k ^ 2 * ∑ i, (μ i)⁻¹ := by
+  have hB : ∑ _ : Fin (finrank ℝ E), (1 : ℝ) = k ^ 2 * ∑ i, (μ i)⁻¹ := by
     simpa only [hd1, mul_inv_cancel₀ (hμ _).ne'] using hcol d
   have hsum : ∑ i, (μ i - k ^ 2) ^ 2 / μ i = 0 := by
     have hterm (i : Fin (finrank ℝ E)) :

@@ -100,8 +100,6 @@ to `f` in this sense is not proved here. -/
 def IsTwistEquivalent : Prop :=
   ∃ (M : ℕ+) (ψ : DirichletCharacter ℂ M), f.IsTwistAtAlmostAllPrimes ψ g
 
-variable (hψ : f.IsTwistAtAlmostAllPrimes ψ g) (hg : f.IsTwistBy ψ g) (hfg : f.IsTwistEquivalent g)
-
 lemma eventually_prime_coprime (hm : m ≠ 0) : ∀ᶠ p : ℕ in Filter.cofinite, p.Prime → p.Coprime m :=
   (Nat.cofinite_eq_atTop ▸ Filter.eventually_gt_atTop m).mono fun _ hmp hp ↦
     Nat.coprime_of_lt_prime hm hmp hp
@@ -111,10 +109,9 @@ lemma isTwistBy_one : f.IsTwistBy (1 : DirichletCharacter ℂ 1) f :=
   ⟨one_ne_zero, DirichletCharacter.isPrimitive_one_level_one, fun _ _ ↦ by
     rw [MulChar.one_apply (isUnit_of_subsingleton _), one_mul]⟩
 
-include hg in
 /-- **The twist `f ⊗ ψ` is a twist of `f` by `ψ` at almost all primes**: `a_p(g) = ψ(p) a_p(f)` at
 every prime `p` not dividing `N M`. -/
-lemma IsTwistBy.isTwistAtAlmostAllPrimes : f.IsTwistAtAlmostAllPrimes ψ g :=
+lemma IsTwistBy.isTwistAtAlmostAllPrimes (hg : f.IsTwistBy ψ g) : f.IsTwistAtAlmostAllPrimes ψ g :=
   (eventually_prime_coprime (mul_ne_zero (NeZero.ne N) hg.1)).mono fun p hpNM hp ↦
     hg.2.2 p (hpNM hp)
 
@@ -122,9 +119,8 @@ variable (f) in
 lemma isTwistAtAlmostAllPrimes_one : f.IsTwistAtAlmostAllPrimes (1 : DirichletCharacter ℂ 1) f :=
   f.isTwistBy_one.isTwistAtAlmostAllPrimes
 
-include hg in
 /-- **A newform and its twist are twist equivalent.** -/
-lemma IsTwistBy.isTwistEquivalent : f.IsTwistEquivalent g :=
+lemma IsTwistBy.isTwistEquivalent (hg : f.IsTwistBy ψ g) : f.IsTwistEquivalent g :=
   ⟨⟨M, Nat.pos_of_ne_zero hg.1⟩, ψ, hg.isTwistAtAlmostAllPrimes⟩
 
 variable (f) in
@@ -197,22 +193,20 @@ lemma qExpansion_coeff_eq_apply_mul_of_forall_prime (hNL : N ∣ L) (hN'L : N' �
 
 variable [NeZero M]
 
-include hψ in
-lemma IsTwistAtAlmostAllPrimes.symm : g.IsTwistAtAlmostAllPrimes ψ⁻¹ f := by
+lemma IsTwistAtAlmostAllPrimes.symm (hψ : f.IsTwistAtAlmostAllPrimes ψ g) :
+    g.IsTwistAtAlmostAllPrimes ψ⁻¹ f := by
   filter_upwards [hψ, eventually_prime_coprime (NeZero.ne M)] with p hψp hpM hp
   rw [hψp hp, ← mul_assoc, ← MulChar.mul_apply, MulChar.inv_mul, MulChar.one_apply <|
     (ZMod.isUnit_iff_coprime p M).mpr <| hpM hp, one_mul]
 
-include hψ in
-lemma IsTwistAtAlmostAllPrimes.trans [NeZero M'] (hgh : g.IsTwistAtAlmostAllPrimes ψ' h) :
-    f.IsTwistAtAlmostAllPrimes (ψ.mul ψ') h := by
+lemma IsTwistAtAlmostAllPrimes.trans (hψ : f.IsTwistAtAlmostAllPrimes ψ g) [NeZero M']
+    (hgh : g.IsTwistAtAlmostAllPrimes ψ' h) : f.IsTwistAtAlmostAllPrimes (ψ.mul ψ') h := by
   filter_upwards [hψ, hgh, eventually_prime_coprime (Nat.lcm_ne_zero (NeZero.ne M) (NeZero.ne M'))]
     with p hψp hghp hpM hp
   rw [hghp hp, hψp hp, mul_apply_natCast (hpM hp)]
   ring1
 
-include hψ in
-lemma IsTwistAtAlmostAllPrimes.primitiveCharacter :
+lemma IsTwistAtAlmostAllPrimes.primitiveCharacter (hψ : f.IsTwistAtAlmostAllPrimes ψ g) :
     f.IsTwistAtAlmostAllPrimes ψ.primitiveCharacter g := by
   filter_upwards [hψ, eventually_prime_coprime (NeZero.ne M)] with p hψp hpM hp
   have hpc : ψ.primitiveCharacter (p : ℤ) = ψ (p : ℤ) :=
@@ -243,12 +237,11 @@ lemma exists_isTwistBy (hprim : ψ.IsPrimitive) :
   simpa [mul_comm] using
     congrArg (fun χ ↦ (χ (ZMod.unitOfCoprime p hpL) : ℂ) * (p : ℂ) ^ (k - 1)) hχ
 
-include hfg in
-lemma IsTwistEquivalent.symm : g.IsTwistEquivalent f :=
+lemma IsTwistEquivalent.symm (hfg : f.IsTwistEquivalent g) : g.IsTwistEquivalent f :=
   hfg.elim fun M ⟨ψ, hψ⟩ ↦ ⟨M, ψ⁻¹, hψ.symm⟩
 
-include hfg in
-lemma IsTwistEquivalent.trans (hgh : g.IsTwistEquivalent h) : f.IsTwistEquivalent h :=
+lemma IsTwistEquivalent.trans (hfg : f.IsTwistEquivalent g) (hgh : g.IsTwistEquivalent h) :
+    f.IsTwistEquivalent h :=
   hfg.elim fun M ⟨ψ, hψ⟩ ↦ hgh.elim fun M' ⟨ψ', hψ'⟩ ↦ ⟨M.lcm M', ψ.mul ψ', hψ.trans hψ'⟩
 
 lemma isTwistEquivalent_comm : f.IsTwistEquivalent g ↔ g.IsTwistEquivalent f :=

@@ -246,7 +246,7 @@ lemma hyperbolicVolume_lt_top (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) {s
     hyperbolicVolume s < ⊤ := by
   have : Countable (bianchiPSLGroup σ (bianchiGammaZero 𝔑)) := countable_bianchiPSLGroup
   rcases exists_hyperbolicVolume_lt_top_forall_exists σ hK h𝔑 with ⟨U, hU, hcov⟩
-  refine lt_of_le_of_lt ?_ hU
+  refine hU.trans_le' ?_
   rw [hs.measure_eq_tsum U]
   refine (measure_mono fun z hz ↦ ?_).trans (measure_iUnion_le _)
   rcases hcov z with ⟨γ, hγ, w, hw, rfl⟩

@@ -212,8 +212,7 @@ lemma HasMaassFourierExpansion.mul_besselK_eq (ha : HasMaassFourierExpansion f r
 `a(p) = λ_p a(1)`, provided `K_{ir}(2πy) ≠ 0` for some `y > 0`. -/
 lemma HasMaassFourierExpansion.coeff_prime_eq (hp : p.Prime) (ha : HasMaassFourierExpansion f r a)
     (hT : ∀ z : ℂ, 0 < z.im → maassHeckeOperator p f z = heckeEigenvalue * f z) (hy : 0 < y)
-    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) :
-    a p = heckeEigenvalue * a 1 := by
+    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) : a p = heckeEigenvalue * a 1 := by
   have hb : HasMaassFourierExpansion (maassHeckeOperator p f) r fun n ↦ heckeEigenvalue * a n := by
     intro z
     rw [hT z z.im_pos]
@@ -252,19 +251,18 @@ lemma hasMaassFourierExpansion_of_pnat
       (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
       else 0) (∑' k : ℕ+, u k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im) *
       Complex.exp (2 * π * Complex.I * k * z.re)) :=
-    (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ (k : ℤ))
+    ((Nat.cast_injective.comp PNat.coe_injective).hasSum_iff (g := fun k : ℕ+ ↦ (k : ℤ))
       (f := fun n : ℤ ↦ if 0 < n then u n.toNat.toPNat' * √z.im *
         (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
-        else 0) (Nat.cast_injective.comp PNat.coe_injective) ?_).mp ((hu z).hasSum.congr_fun ?_)
+        else 0) ?_).mp ((hu z).hasSum.congr_fun ?_)
   · have hN : HasSum (fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
         (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
         else 0) (∑' k : ℕ+, v k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im) *
         Complex.exp (2 * π * Complex.I * (-k : ℤ) * z.re)) :=
-      (Function.Injective.hasSum_iff (g := fun k : ℕ+ ↦ -(k : ℤ))
-        (f := fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
+      ((neg_injective.comp <| Nat.cast_injective.comp PNat.coe_injective).hasSum_iff
+        (g := fun k : ℕ+ ↦ -(k : ℤ)) (f := fun n : ℤ ↦ if n < 0 then v (-n).toNat.toPNat' * √z.im *
           (Complex.I * r).besselK (2 * π * |n| * z.im) * Complex.exp (2 * π * Complex.I * n * z.re)
-          else 0) (neg_injective.comp <| Nat.cast_injective.comp PNat.coe_injective) ?_).mp
-        ((hv z).hasSum.congr_fun ?_)
+          else 0) ?_).mp ((hv z).hasSum.congr_fun ?_)
     · convert hP.add hN using 1
       funext n
       rcases lt_trichotomy n 0 with hn | rfl | hn
@@ -350,8 +348,7 @@ lemma HasMaassSineExpansion.hasMaassFourierExpansion (h : HasMaassSineExpansion 
 `c(p) = λ_p c(1)`, provided `K_{ir}(2πy) ≠ 0` for some `y > 0`. -/
 lemma HasMaassCosineExpansion.coeff_prime_eq (hp : p.Prime) (h : HasMaassCosineExpansion f r c)
     (hT : ∀ z : ℂ, 0 < z.im → maassHeckeOperator p f z = heckeEigenvalue * f z) (hy : 0 < y)
-    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) :
-    c ⟨p, hp.pos⟩ = heckeEigenvalue * c 1 := by
+    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) : c ⟨p, hp.pos⟩ = heckeEigenvalue * c 1 := by
   have hp' : p.toPNat' = ⟨p, hp.pos⟩ := PNat.eq <| PNat.toPNat'_coe hp.pos
   have h1 : Nat.toPNat' 1 = 1 := rfl
   have h' : c ⟨p, hp.pos⟩ / 2 = heckeEigenvalue * (c 1 / 2) := by
@@ -363,11 +360,9 @@ lemma HasMaassCosineExpansion.coeff_prime_eq (hp : p.Prime) (h : HasMaassCosineE
 sine expansion `∑ c(n) √y K_{ir}(2πny) sin(2πnx)` and `T_p f = λ_p f` on `ℍ` for a prime `p`,
 then `c(p) = λ_p c(1)`, provided `K_{ir}(2πy) ≠ 0` for some `y > 0`. -/
 lemma HasMaassSineExpansion.coeff_prime_eq (hp : p.Prime) (h : HasMaassSineExpansion f r c)
-    (hs : ∀ z : ℍ,
-      Summable fun k : ℕ+ ↦ ‖c k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im)‖)
+    (hs : ∀ z : ℍ, Summable fun k : ℕ+ ↦ ‖c k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im)‖)
     (hT : ∀ z : ℂ, 0 < z.im → maassHeckeOperator p f z = heckeEigenvalue * f z) (hy : 0 < y)
-    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) :
-    c ⟨p, hp.pos⟩ = heckeEigenvalue * c 1 := by
+    (hK : (Complex.I * r).besselK (2 * π * y) ≠ 0) : c ⟨p, hp.pos⟩ = heckeEigenvalue * c 1 := by
   have hp' : p.toPNat' = ⟨p, hp.pos⟩ := PNat.eq <| PNat.toPNat'_coe hp.pos
   have h1 : Nat.toPNat' 1 = 1 := rfl
   have h' : c ⟨p, hp.pos⟩ / (2 * Complex.I) = heckeEigenvalue * (c 1 / (2 * Complex.I)) := by

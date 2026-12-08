@@ -35,17 +35,16 @@ based on degree analysis.
 - `CertificateIrreducibleZModList'`: A version of `CertificateIrreducibleZMod'` using the
   list-based approach.  -/
 
-open BigOperators Polynomial
+open BigOperators Polynomial Ideal Quotient
 
 universe u
 
 section AuxiliaryLemmas
 
-lemma isCoprime_sub_of_isCoprime_sub_dvd_sub {R : Type}[CommRing R]
-    {a b c f : R}(h1: f ∣ a - b) (h2 : IsCoprime f (b - c)) :
-    IsCoprime f (a - c) := by
+lemma isCoprime_sub_of_isCoprime_sub_dvd_sub {R : Type} [CommRing R] {a b c f : R} (h1 : f ∣ a - b)
+    (h2 : IsCoprime f (b - c)) : IsCoprime f (a - c) := by
   rcases h1 with ⟨z, hz⟩
-  have : a - c = (b - c) + f * z := by rw [← hz] ; ring
+  have : a - c = (b - c) + f * z := by rw [← hz] ; ring1
   rw [this]
   apply IsCoprime.add_mul_left_right
   exact h2
@@ -66,11 +65,10 @@ end Morphisms
 section IrreducibilityTheory
 
 variable {p : ℕ} {F : Type*} [hf : Field F]  [CharP F p]
- {f : F[X]} (K : Type) [Field K] [Fintype K] [CharP K p] (hd : 0 < f.natDegree)
+ {f : F[X]} (K : Type) [Field K] [Fintype K] [CharP K p]
  (φ : F →+* K)
 
-variable [DecidableEq F]
-
+variable [DecidableEq F] in
 lemma dvd_X_pow_natDegree_sub_X [Fintype F] (hi : Irreducible f) :
      f ∣ (X ^ ((Fintype.card F) ^ (f.natDegree)) - X : F[X]) := by
   have : Fact (Irreducible f) := fact_iff.2 hi
@@ -93,33 +91,35 @@ lemma dvd_X_pow_natDegree_sub_X [Fintype F] (hi : Irreducible f) :
   have hgcdeval : Polynomial.eval₂ (AdjoinRoot.of f) a
       (EuclideanDomain.gcd f (X ^ (Fintype.card F) ^ f.natDegree - X)) = 0 :=
     Polynomial.eval₂_gcd_eq_zero (AdjoinRoot.eval₂_root f) hpeval2
-  have hgcdnun: ¬ IsUnit (EuclideanDomain.gcd f (X ^ ( (Fintype.card F) ^ m) - X)) := by
+  have hgcdnun: ¬IsUnit (EuclideanDomain.gcd f (X ^ ( (Fintype.card F) ^ m) - X)) := by
     by_contra h
     rw [Polynomial.isUnit_iff] at h
-    obtain ⟨r,hr1,hrp⟩:= h
+    rcases h with ⟨r, hr1, hrp⟩
     rw [←hmdef, ← hrp] at hgcdeval
-    simp only [eval₂_C, _root_.map_eq_zero] at hgcdeval
+    simp only [eval₂_C, map_eq_zero] at hgcdeval
     exact IsUnit.ne_zero hr1 hgcdeval
-  obtain ⟨g, hg⟩:= EuclideanDomain.gcd_dvd_left f (X ^ ((Fintype.card F) ^ m) - X)
+  rcases EuclideanDomain.gcd_dvd_left f (X ^ ((Fintype.card F) ^ m) - X) with ⟨g, hg⟩
   have hunits : IsUnit (EuclideanDomain.gcd f (X ^ (Fintype.card F) ^ m - X)) ∨ IsUnit g :=
     Irreducible.isUnit_or_isUnit hi hg
   simp only [hgcdnun, false_or] at hunits
-  obtain ⟨t, ht⟩:=  EuclideanDomain.gcd_dvd_right f (X ^ ((Fintype.card F) ^ m) - X)
-  obtain ⟨gi, hgi⟩:= IsUnit.exists_right_inv hunits
+  rcases EuclideanDomain.gcd_dvd_right f (X ^ ((Fintype.card F) ^ m) - X) with ⟨t, ht⟩
+  rcases IsUnit.exists_right_inv hunits with ⟨gi, hgi⟩
   use (gi * t)
   rw [hg,  mul_assoc, ← mul_assoc g gi, hgi, one_mul]
   exact ht
 
 variable [Fintype F]
 
+variable [DecidableEq F] in
 lemma dvd_X_pow_natDegree_sub_X_of_natDegree_dvd {n : ℕ} (hi : Irreducible f)
     (hdvd : f.natDegree ∣ n) : f ∣ (X ^ ((Fintype.card F) ^ n) - X : F[X]) :=
   dvd_trans (dvd_X_pow_natDegree_sub_X hi)
   (dvd_pow_pow_sub_self_of_dvd hdvd)
 
+variable [DecidableEq F] in
 /-- If `f` is irreducible, then its degree divides `n` if and only if `f` divides
   `X ^ ((Fintype.card F) ^ n) - X` -/
-theorem natDegree_dvd_iff_dvd_X_pow_sub_X {n : ℕ} (hi : Irreducible f) :
+lemma natDegree_dvd_iff_dvd_X_pow_sub_X {n : ℕ} (hi : Irreducible f) :
     f.natDegree ∣ n ↔ f ∣ (X ^ ((Fintype.card F) ^ n) - X : F[X]) := by
   by_cases hn : n = 0
   · rw [hn]
@@ -131,8 +131,9 @@ theorem natDegree_dvd_iff_dvd_X_pow_sub_X {n : ℕ} (hi : Irreducible f) :
     · rw [Fintype.card_eq_nat_card]
       refine Irreducible.natDegree_dvd_of_dvd_X_pow_card_pow_sub_X hi
 
+variable (f) [DecidableEq F] in
 /-- A useful result to prove irreducibility of polynomials over finite fields. -/
-theorem irreducible_iff_dvd_X_pow_sub_X (f : F[X]) (hd : 0 < f.natDegree) :
+lemma irreducible_iff_dvd_X_pow_sub_X (hd : 0 < f.natDegree) :
     Irreducible f ↔
     f ∣ (X ^ ((Fintype.card F) ^ (f.natDegree)) - X) ∧
     (∀ (m : ℕ), m ∣ (f.natDegree) →
@@ -146,10 +147,10 @@ theorem irreducible_iff_dvd_X_pow_sub_X (f : F[X]) (hd : 0 < f.natDegree) :
       exact hmne (dvd_antisymm hmdvd ((natDegree_dvd_iff_dvd_X_pow_sub_X hi).2 h1))
     · exact h2
   · rintro ⟨hfdvd, hmh⟩
-    obtain ⟨a, hai, b , heq⟩ := Polynomial.exists_irreducible_of_natDegree_pos hd
+    rcases Polynomial.exists_irreducible_of_natDegree_pos hd with ⟨a, hai, b, heq⟩
     have hadvd : natDegree a ∣ natDegree f :=
       (natDegree_dvd_iff_dvd_X_pow_sub_X hai).2 (dvd_trans ⟨b, heq⟩ hfdvd)
-    have aux2: ¬ IsCoprime f (X^(Fintype.card F)^(natDegree a) - X) := by
+    have aux2: ¬IsCoprime f (X^(Fintype.card F)^(natDegree a) - X) := by
       by_contra hc
       exact (Irreducible.not_isUnit hai )
         (IsCoprime.isUnit_of_dvd' hc ⟨b, heq⟩ ((natDegree_dvd_iff_dvd_X_pow_sub_X hai).1 dvd_rfl ))
@@ -159,8 +160,8 @@ theorem irreducible_iff_dvd_X_pow_sub_X (f : F[X]) (hd : 0 < f.natDegree) :
       (Polynomial.associated_of_dvd_of_natDegree_le ⟨b, heq⟩
         (ne_zero_of_natDegree_gt hd) (Nat.le_of_eq (id hdeq.symm)) ) hai
 
-omit [DecidableEq F] in
-lemma isCoprime_X_pow_sub_X_of_dvd_of_maximal_dvd (f : F[X])
+variable (f) in
+lemma isCoprime_X_pow_sub_X_of_dvd_of_maximal_dvd
   (h : ∀ (p : ℕ), Nat.Prime p → p ∣ (f.natDegree) →
   IsCoprime f (X ^ (((Fintype.card F)) ^ ((f.natDegree) / p)) - X)) :
   ∀ (m : ℕ), m ∣ (f.natDegree) →
@@ -179,9 +180,10 @@ lemma isCoprime_X_pow_sub_X_of_dvd_of_maximal_dvd (f : F[X])
         (Nat.div_dvd_of_dvd hmdvd)) ))
         (dvd_pow_pow_sub_self_of_dvd (haux)))
 
+variable (f) [DecidableEq F] in
 /-- A version of `irreducible_iff_dvd_X_pow_sub_X` which only ranges through maximal proper
   divisors of the degree of `f`. This is the statament used for Rabin's test. -/
-theorem irreducible_iff_dvd_X_pow_sub_X' (f : F[X]) (hd : 0 < f.natDegree) :
+lemma irreducible_iff_dvd_X_pow_sub_X' (hd : 0 < f.natDegree) :
     Irreducible f ↔
     f ∣ (X ^ ((Fintype.card F) ^ (f.natDegree)) - X) ∧
     (∀ (p : ℕ), Nat.Prime p → p ∣ (f.natDegree) →
@@ -196,7 +198,7 @@ theorem irreducible_iff_dvd_X_pow_sub_X' (f : F[X]) (hd : 0 < f.natDegree) :
       have hpdvd : (f.natDegree / p) ∣ f.natDegree := by exact Nat.div_dvd_of_dvd hpne
       have : f.natDegree / p = f.natDegree :=
         (dvd_antisymm hpdvd ((natDegree_dvd_iff_dvd_X_pow_sub_X hi).2 h1))
-      have : f.natDegree / p < f.natDegree := Nat.div_lt_self hd (Nat.Prime.one_lt hp)
+      have : f.natDegree / p < f.natDegree := Nat.div_lt_self hd hp.one_lt
       linarith
     · exact h2
   · rintro ⟨hfdvd, hmh'⟩
@@ -212,10 +214,9 @@ section DegreeAnalysisTheory
 /-- If `a` divides `f`, there is a multiset of factors of `f` such that the
   degree of `a` is the sum of the degrees of the factors in this set.  -/
 lemma natDegree_eq_sum_natDegree_factors_of_dvd {R : Type*} [CommRing R] [IsDomain R]
-    [DecidableEq R] [UniqueFactorizationMonoid R] [NormalizationMonoid R]
-    (f a : R[X]) (hfz : f ≠ 0) (hdvd : a ∣ f) :
-    ∃ (S : Multiset R[X]) , S ≤ UniqueFactorizationMonoid.normalizedFactors f
-      ∧ a.natDegree = Multiset.sum (Multiset.map natDegree S) := by
+    [DecidableEq R] [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : R[X]) (hfz : f ≠ 0)
+    (hdvd : a ∣ f) : ∃ (S : Multiset R[X]), S ≤ UniqueFactorizationMonoid.normalizedFactors f ∧
+      a.natDegree = Multiset.sum (Multiset.map natDegree S) := by
   have haz: a ≠ 0 := by
     by_contra h
     rw [h] at hdvd
@@ -230,28 +231,27 @@ lemma natDegree_eq_sum_natDegree_factors_of_dvd {R : Type*} [CommRing R] [IsDoma
   · simp only [ne_eq, Multiset.prod_eq_zero_iff]
     exact UniqueFactorizationMonoid.zero_notMem_normalizedFactors a
 
-lemma natDegree_eq_sum_natDegree_factors_of_dvd' {R : Type*} [CommRing R]
-    [IsDomain R] [DecidableEq R] [UniqueFactorizationMonoid R] [NormalizationMonoid R]
-    (f a : R[X]) (hfz : f ≠ 0) (hdvd : a ∣ f) :
-    ∃ (S : Multiset ℕ), S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors f))
-    ∧ a.natDegree = Multiset.sum S := by
-  obtain ⟨S, hS1, hS2⟩ := natDegree_eq_sum_natDegree_factors_of_dvd f a hfz hdvd
+lemma natDegree_eq_sum_natDegree_factors_of_dvd' {R : Type*} [CommRing R] [IsDomain R]
+    [DecidableEq R] [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : R[X]) (hfz : f ≠ 0)
+    (hdvd : a ∣ f) : ∃ (S : Multiset ℕ),
+      S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors f)) ∧
+      a.natDegree = Multiset.sum S := by
+  rcases natDegree_eq_sum_natDegree_factors_of_dvd f a hfz hdvd with ⟨S, hS1, hS2⟩
   use (Multiset.map natDegree S)
   exact ⟨Multiset.map_le_map hS1, hS2⟩
 
 /-- If `a` divides `f` and `σ : R →+* K` maps the leading coefficient of `f` to a non-zero element,
   then the degree of `a` is the sum of the degrees of a subset of the factors of `map σ f`. -/
-lemma natDegree_eq_sum_natDegree_map_factors_of_dvd {R : Type*} [CommRing R]
-    [NoZeroDivisors R] {K : Type*} [CommRing K] [IsDomain K] [DecidableEq K]
-    [UniqueFactorizationMonoid K] [NormalizationMonoid K]
-    (f a : R[X]) (hdvd : a ∣ f) (σ : R →+* K) (hmf : σ (f.leadingCoeff) ≠ 0) :
-    ∃ (S : Multiset ℕ),
-    S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f)))
-    ∧ a.natDegree = Multiset.sum S := by
+lemma natDegree_eq_sum_natDegree_map_factors_of_dvd {R : Type*} [CommRing R] [NoZeroDivisors R]
+    {K : Type*} [CommRing K] [IsDomain K] [DecidableEq K] [UniqueFactorizationMonoid K]
+    [NormalizationMonoid K] (f a : R[X]) (hdvd : a ∣ f) (σ : R →+* K)
+    (hmf : σ (f.leadingCoeff) ≠ 0) : ∃ (S : Multiset ℕ),
+      S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f))) ∧
+      a.natDegree = Multiset.sum S := by
   have hm : σ (a.leadingCoeff) ≠ 0 := by
     by_contra hc
     refine hmf (eq_zero_of_zero_dvd ?_)
-    convert _root_.map_dvd σ (Polynomial.leadingCoeff_dvd_leadingCoeff hdvd)
+    convert map_dvd σ (Polynomial.leadingCoeff_dvd_leadingCoeff hdvd)
     exact hc.symm
   convert natDegree_eq_sum_natDegree_factors_of_dvd' (map σ f) (map σ a)
     ?_ (Polynomial.map_dvd σ hdvd)
@@ -261,85 +261,76 @@ lemma natDegree_eq_sum_natDegree_map_factors_of_dvd {R : Type*} [CommRing R]
     Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero σ hmf] at hc
   exact hmf hc
 
-lemma natDegree_eq_sum_natDegree_map_factors_of_dvd_monic {R : Type*} [CommRing R]
-    {K : Type*} [CommRing K] [IsDomain K] [DecidableEq K]
-    [UniqueFactorizationMonoid K] [NormalizationMonoid K]
+lemma natDegree_eq_sum_natDegree_map_factors_of_dvd_monic {R : Type*} [CommRing R] {K : Type*}
+    [CommRing K] [IsDomain K] [DecidableEq K] [UniqueFactorizationMonoid K] [NormalizationMonoid K]
     (f a : R[X]) (hf : Monic f) (hdvd : a ∣ f) (σ : R →+* K) (hm : σ (a.leadingCoeff) ≠ 0) :
     ∃ (S : Multiset ℕ),
-    S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f)))
-    ∧ a.natDegree = Multiset.sum S := by
+      S ≤ (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f))) ∧
+      a.natDegree = Multiset.sum S := by
   convert natDegree_eq_sum_natDegree_factors_of_dvd' (map σ f) (map σ a)
-    (Polynomial.Monic.ne_zero (Polynomial.Monic.map σ hf)) (Polynomial.map_dvd σ hdvd)
+    (hf.map σ).ne_zero (Polynomial.map_dvd σ hdvd)
   rw [← Polynomial.natDegree_map_of_leadingCoeff_ne_zero σ hm]
 
 /-- Computes all the partial sums of list. -/
 def partialSums {R : Type*} [AddMonoid R] (L : List R) : List R :=
   List.map (List.sum) (List.sublists L)
 
-lemma multisetSum_mem_partialSums
-    {R : Type*} [AddCommMonoid R] (S : Multiset R) (L : List R)
-    (hle : S ≤ ↑L) :
-    Multiset.sum S ∈ (partialSums L) := by
+lemma multisetSum_mem_partialSums {R : Type*} [AddCommMonoid R] (S : Multiset R) (L : List R)
+    (hle : S ≤ ↑L) : Multiset.sum S ∈ (partialSums L) := by
   have auxeq: ↑(Multiset.toList S ) = S := by exact Multiset.coe_toList S
   rw [← auxeq, Multiset.coe_le] at hle
-  obtain ⟨L₂, hL1, hL2⟩ := hle
+  rcases hle with ⟨L₂, hL1, hL2⟩
   rw [← List.mem_sublists] at hL2
-  rw [← auxeq, Multiset.sum_coe, ← List.Perm.sum_eq hL1]
+  rw [← auxeq, Multiset.sum_coe, ← hL1.sum_eq]
   exact List.mem_map_of_mem hL2
 
 /-- If `a` divides `f` and `σ : R →+* K` maps the leading coefficient of `f` to a non-zero element,
   then the degree of `a` is contained in the list of partial sums of the degrees of the factors
   of `f`. -/
-lemma natDegree_in_partialSums  {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
-    [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : Polynomial R)
-    (hdvd : a ∣ f)  (K : Type*) [CommRing K] [IsDomain K] [DecidableEq K]
-    [UniqueFactorizationMonoid K][NormalizationMonoid K]
-    (σ : R →+* K) (L : List ℕ)
-    (hmf : σ (f.leadingCoeff) ≠ 0 )
-    (hfL :↑L = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f)))) :
-      a.natDegree ∈ partialSums L := by
+lemma natDegree_in_partialSums {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
+    [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : Polynomial R) (hdvd : a ∣ f)
+    (K : Type*) [CommRing K] [IsDomain K] [DecidableEq K] [UniqueFactorizationMonoid K]
+    [NormalizationMonoid K] (σ : R →+* K) (L : List ℕ) (hmf : σ (f.leadingCoeff) ≠ 0)
+    (hfL : ↑L = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f)))) :
+    a.natDegree ∈ partialSums L := by
   have : σ (a.leadingCoeff) ≠ 0 := by
     by_contra hc
     refine hmf (eq_zero_of_zero_dvd ?_)
-    convert _root_.map_dvd σ (Polynomial.leadingCoeff_dvd_leadingCoeff hdvd)
+    convert map_dvd σ (Polynomial.leadingCoeff_dvd_leadingCoeff hdvd)
     exact hc.symm
-  obtain ⟨S, hS1, hS2⟩ := natDegree_eq_sum_natDegree_map_factors_of_dvd f a hdvd σ hmf
+  rcases natDegree_eq_sum_natDegree_map_factors_of_dvd f a hdvd σ hmf with ⟨S, hS1, hS2⟩
   rw [← hfL] at hS1
   rw [hS2]
   exact multisetSum_mem_partialSums S L hS1
 
 lemma natDegree_in_partialSums_monic {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
-    [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : Polynomial R)
-    (hf : Monic f) (hdvd : a ∣ f) (K : Type*) [CommRing K] [IsDomain K] [DecidableEq K]
-    [UniqueFactorizationMonoid K] [NormalizationMonoid K]
-    (σ : R →+* K) (L : List ℕ)
+    [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : Polynomial R) (hf : Monic f)
+    (hdvd : a ∣ f) (K : Type*) [CommRing K] [IsDomain K] [DecidableEq K]
+    [UniqueFactorizationMonoid K] [NormalizationMonoid K] (σ : R →+* K) (L : List ℕ)
     (hfL : ↑L = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (map σ f)))) :
-       a.natDegree ∈ partialSums L := by
+    a.natDegree ∈ partialSums L := by
   have : σ (a.leadingCoeff) ≠ 0 := by
     apply IsUnit.ne_zero
     apply IsUnit.map
-    exact Polynomial.Monic.isUnit_leadingCoeff_of_dvd hf hdvd
-  obtain ⟨S, hS1, hS2⟩ := natDegree_eq_sum_natDegree_map_factors_of_dvd_monic f a hf hdvd σ this
+    exact hf.isUnit_leadingCoeff_of_dvd hdvd
+  rcases natDegree_eq_sum_natDegree_map_factors_of_dvd_monic f a hf hdvd σ this with ⟨S, hS1, hS2⟩
   rw [← hfL] at hS1
   rw [hS2]
   exact multisetSum_mem_partialSums S L hS1
 
-lemma natDegree_in_partialSums_int {n : ℕ} (f a : Polynomial ℤ)
-    (hdvd : a ∣ f) (p : Fin n → ℕ) [∀ i, Fact $ Nat.Prime (p i )]
-    (L : Fin n → List ℕ) (hmf : ∀ i, (algebraMap ℤ (ZMod (p i))) (f.leadingCoeff) ≠ 0)
-    (hfL : ∀ i , ↑(L i) = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors
-    (map (algebraMap ℤ (ZMod (p i))) f)))) :
-    ∀ i, a.natDegree ∈ partialSums (L i) := by
+lemma natDegree_in_partialSums_int {n : ℕ} (f a : Polynomial ℤ) (hdvd : a ∣ f) (p : Fin n → ℕ)
+    [∀ i, Fact $ Nat.Prime (p i)] (L : Fin n → List ℕ)
+    (hmf : ∀ i, (algebraMap ℤ (ZMod (p i))) (f.leadingCoeff) ≠ 0)
+    (hfL : ∀ i, ↑(L i) = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors
+      (map (algebraMap ℤ (ZMod (p i))) f)))) : ∀ i, a.natDegree ∈ partialSums (L i) := by
   intro i
   refine natDegree_in_partialSums  f a hdvd
     (ZMod (p i)) (algebraMap ℤ (ZMod (p i))) (L i) (hmf i) (hfL i)
 
-lemma natDegree_in_partialSums_int_monic {n : ℕ} (f a : Polynomial ℤ)
-    (hf : Monic f) (hdvd : a ∣ f) (p : Fin n → ℕ)
-    [∀ i, Fact $ Nat.Prime (p i )] (L : Fin n → List ℕ)
-    (hfL : ∀ i , ↑(L i) = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors
-    (map (algebraMap ℤ (ZMod (p i))) f)))) :
-      ∀ i, a.natDegree ∈ partialSums (L i) := by
+lemma natDegree_in_partialSums_int_monic {n : ℕ} (f a : Polynomial ℤ) (hf : Monic f) (hdvd : a ∣ f)
+    (p : Fin n → ℕ) [∀ i, Fact $ Nat.Prime (p i)] (L : Fin n → List ℕ)
+    (hfL : ∀ i, ↑(L i) = (Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors
+      (map (algebraMap ℤ (ZMod (p i))) f)))) : ∀ i, a.natDegree ∈ partialSums (L i) := by
   intro i
   refine natDegree_in_partialSums_monic f a hf hdvd
     (ZMod (p i)) (algebraMap ℤ (ZMod (p i))) (L i) (hfL i)
@@ -385,20 +376,18 @@ lemma bagInterOfFn_mem {R : Type*} [DecidableEq R] {n : ℕ} [NeZero n] (L : Fin
 
 /-- For `f` monic of degree `n`, if the intersection of the lists of partial sums of the degrees of
   the factors of `f` modulo a finite set of primes is equal to `[0, n]`, then `f` is irreducible. -/
-lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ)
-    (hf : Monic f) (hdeg : f.natDegree = n) (hgt : n ≠ 0) (m : ℕ) [NeZero m]
-    (p : Fin m → ℕ) [∀ i, Fact $ Nat.Prime (p i) ] (L : Fin m → List ℕ)
-    (hL : ∀ i ,
-    ↑(L i) = (Multiset.map natDegree
-    (UniqueFactorizationMonoid.normalizedFactors (map (algebraMap ℤ (ZMod (p i))) f ))))
-    (hinter : (List.bagInterOfFn (fun i => partialSums (L i))).dedup = [0 , n].dedup) :
+lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ) (hf : Monic f) (hdeg : f.natDegree = n)
+    (hgt : n ≠ 0) (m : ℕ) [NeZero m] (p : Fin m → ℕ) [∀ i, Fact $ Nat.Prime (p i)]
+    (L : Fin m → List ℕ) (hL : ∀ i, ↑(L i) = (Multiset.map natDegree
+      (UniqueFactorizationMonoid.normalizedFactors (map (algebraMap ℤ (ZMod (p i))) f))))
+    (hinter : (List.bagInterOfFn (fun i => partialSums (L i))).dedup = [0, n].dedup) :
     Irreducible f := by
   have : f ≠ 1 := by
     by_contra h
     rw [h, natDegree_one] at hdeg
     rw [← hdeg] at hgt
     contradiction
-  rw [Polynomial.Monic.irreducible_iff_natDegree' hf]
+  rw [hf.irreducible_iff_natDegree']
   refine ⟨this, ?_ ⟩
   intro g h _ _ hmul
   have aux : ∀ i, h.natDegree ∈ partialSums (L i) :=
@@ -426,14 +415,13 @@ lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ)
   zero modulo those primes, if the minimal element (excluding zero) of the
   intersection of the lists of partial sums of the degrees of the factors of `f` modulo those primes
   is equal to `d`, then any non-unit divisor of `f` has degree greater or equal to `d`. -/
-lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimitive)
-    (m : ℕ) [NeZero m] (p : Fin m → ℕ)
-    [∀ i, Fact $ Nat.Prime (p i) ] (L : Fin m → List ℕ)
+lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimitive) (m : ℕ) [NeZero m]
+    (p : Fin m → ℕ) [∀ i, Fact $ Nat.Prime (p i)] (L : Fin m → List ℕ)
     (hmf : ∀ i, (algebraMap ℤ (ZMod (p i))) (f.leadingCoeff) ≠ 0)
     (hL : ∀ i , ↑(L i) = (Multiset.map natDegree
       (UniqueFactorizationMonoid.normalizedFactors (map (algebraMap ℤ (ZMod (p i))) f ))))
     (hmin : ((List.bagInterOfFn (fun i => partialSums (L i))).filter (fun a => a ≠ 0)).min? =
-      some d) : ∀ q : ℤ[X], ¬ IsUnit q → q ∣ f → d ≤ q.natDegree := by
+      some d) : ∀ q : ℤ[X], ¬IsUnit q → q ∣ f → d ≤ q.natDegree := by
   intro q hqu hqdvd
   have hdz : d ≠ 0 := of_decide_eq_true (List.of_mem_filter (List.min?_mem (α := ℕ) hmin) :)
   have hqdeg : q.natDegree ≠ 0 := by
@@ -457,15 +445,12 @@ lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimi
 
 /-- The list of degrees of the normalized factors of `ofList l` is obtained from the lengths of
   the lists corresponding to irreducible polynomials that when multiplied together equal `l`. -/
-lemma natDegree_list_factors_of_lists {K : Type u} [Field K] [DecidableEq K]
-    (l : List K) (m : ℕ) (F : Fin m → List K) (deg : Fin m → ℕ)
-    (hl : ∀ i, (F i).length = deg i + 1 )
-    (hirr : ∀ i , Irreducible (ofList (F i)))
-    (hm : ∀ i , (F i).getLast ((List.ne_nil_of_length_pos
-    (lt_of_lt_of_eq (Nat.succ_pos (deg i)) (hl i).symm) )) ≠ 0)
-    (hprod : (List.prod (List.ofFn (fun i => F i))).dropTrailingZeros' = l) :
-    ↑(List.ofFn deg) = Multiset.map natDegree
-    (UniqueFactorizationMonoid.normalizedFactors (ofList l)) := by
+lemma natDegree_list_factors_of_lists {K : Type u} [Field K] [DecidableEq K] (l : List K) (m : ℕ)
+    (F : Fin m → List K) (deg : Fin m → ℕ) (hl : ∀ i, (F i).length = deg i + 1)
+    (hirr : ∀ i, Irreducible (ofList (F i))) (hm : ∀ i, (F i).getLast ((List.ne_nil_of_length_pos
+      (lt_of_lt_of_eq (Nat.succ_pos (deg i)) (hl i).symm))) ≠ 0)
+    (hprod : (List.prod (List.ofFn (fun i => F i))).dropTrailingZeros' = l) : ↑(List.ofFn deg) =
+      Multiset.map natDegree (UniqueFactorizationMonoid.normalizedFactors (ofList l)) := by
   apply_fun ofList at hprod
   rw [← dropTrailingZeros_eq_dropTrailingZeros',
   ofList_dropTrailingZeros_eq_ofList, list_sum_eq_ofList_prod] at hprod
@@ -639,27 +624,24 @@ lemma square_and_multiply_algorithm {R : Type*} [Monoid R] {s t : ℕ} (y : Fin 
     · intro i
       exact hmul (Fin.succ i)
 
-lemma certificate_aux (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
-    (f : (ZMod p)[X]) (bit : Fin (s + 1) → ℕ)
-    (hbits : FnToNat t bit = p) (h : Fin (n + 1) → (ZMod p)[X])
-    (g : Fin n → Fin s → (ZMod p)[X])
-    (h' : Fin n → Fin (s + 1) → (ZMod p)[X])
+lemma certificate_aux (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n] (f : (ZMod p)[X])
+    (bit : Fin (s + 1) → ℕ) (hbits : FnToNat t bit = p) (h : Fin (n + 1) → (ZMod p)[X])
+    (g : Fin n → Fin s → (ZMod p)[X]) (h' : Fin n → Fin (s + 1) → (ZMod p)[X])
     (hs : ∀ (i : Fin n), h' i (Fin.last s) = (h (Fin.castSucc i)) ^ (bit (Fin.last s)))
     (hz : ∀ (i : Fin n), h' i 0 = h (Fin.succ i))
     (hmul : ∀ (i : Fin n) , ∀ (j : Fin s), f * (g i j) =
     (h' i (Fin.succ j)) ^ t * (h i.castSucc) ^ (bit (Fin.castSucc j) : ℕ) - h' i (Fin.castSucc j))
-    (i : Fin n) :
-    f ∣ (h (Fin.castSucc i)) ^ p - h (Fin.succ i) := by
+    (i : Fin n) : f ∣ (h (Fin.castSucc i)) ^ p - h (Fin.succ i) := by
   have aux : ∀ i , ∀ j , f ∣ (h' i (Fin.succ j)) ^ t *
     (h i.castSucc) ^ (bit (Fin.castSucc j) : ℕ) - h' i (Fin.castSucc j) := by
     intro i j
     use (g i j)
     exact (hmul i j).symm
-  simp_rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, sub_eq_zero] at aux ⊢
+  simp_rw [← eq_zero_iff_dvd, map_sub, map_pow, sub_eq_zero] at aux ⊢
   simp_rw [map_mul, map_pow] at aux
   simp_rw [← hbits, ← hz]
   let y : Fin (s + 1) → ((ZMod p)[X]) ⧸ (Ideal.span {f}) :=
-    λ j => Ideal.Quotient.mk (Ideal.span {f}) (h' i j)
+    λ j => mk (Ideal.span {f}) (h' i j)
   refine (square_and_multiply_algorithm y (bit) _ ?_ ?_).symm
   · have : ∀ (i : Fin n), h' i (Fin.last s) = (h (Fin.castSucc i)) ^ (bit (Fin.last s)) := hs
     simp only [y]
@@ -667,11 +649,9 @@ lemma certificate_aux (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
   · intro j
     exact (aux i j).symm
 
-lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p]
-    (f : (ZMod p)[X]) (bit : Fin (s + 1) → ℕ)
-    (hbits : FnToNat t bit = p) (h : Fin (n + 1) → (ZMod p)[X])
-    (g : Fin n → Fin s → (ZMod p)[X])
-    (h' : Fin n → Fin (s + 1) → (ZMod p)[X])
+lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p] (f : (ZMod p)[X])
+    (bit : Fin (s + 1) → ℕ) (hbits : FnToNat t bit = p) (h : Fin (n + 1) → (ZMod p)[X])
+    (g : Fin n → Fin s → (ZMod p)[X]) (h' : Fin n → Fin (s + 1) → (ZMod p)[X])
     (hs : ∀ (i : Fin n), h' i (Fin.last s) = (h (Fin.castSucc i)) ^ (bit (Fin.last s)))
     (hz : ∀ (i : Fin n), h' i 0 = h (Fin.succ i))
     (hmul : ∀ (i : Fin n) , ∀ (j : Fin s), f * (g i j) =
@@ -679,14 +659,14 @@ lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p]
     (k : Fin (n + 1)) : f ∣ (h 0) ^ (p ^ (k : ℕ)) - h k := by
   have aux : ∀ (i : Fin n), f ∣ (h (Fin.castSucc i)) ^ p - h (Fin.succ i) :=
     certificate_aux p n t s f bit hbits h g h' hs hz hmul
-  simp_rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, sub_eq_zero] at aux ⊢
+  simp_rw [← eq_zero_iff_dvd, map_sub, map_pow, sub_eq_zero] at aux ⊢
   let bit : Fin (k + 1) →₀ ℕ := (Finsupp.single (Fin.last k) (1 : ℕ))
   have hpow: FnToNat p bit = p ^ ( (Fin.last k) : ℕ) := FnToNat_eval_single p (Fin.last k)
   have : ((Fin.last k) : ℕ)  = ((k : Fin (n + 1)) : ℕ ) := by simp only [Fin.val_last]
   rw [this] at hpow
   rw [← hpow]
   let y : (Fin (k + 1) → ((ZMod p)[X]) ⧸ (Ideal.span {f}) ) :=
-    λ i => Ideal.Quotient.mk (Ideal.span {f}) (h ( Fin.ofNat _ ((k.val - i.val) : ℕ)))
+    λ i => mk (Ideal.span {f}) (h ( Fin.ofNat _ ((k.val - i.val) : ℕ)))
   convert (square_and_multiply_algorithm y bit _ ?_ ?_).symm
   · simp only [Fin.val_zero, tsub_zero]
     exact (Fin.cast_val_eq_self k).symm
@@ -722,8 +702,8 @@ lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p]
 The degree of the polynomials needed in the certificate is at most `2 * n * (t - 1)`.
 The number of polynomials required is `2 * n * logₜ(p) + 3 * n`· Sometimes it might be advantageous
 to take `t = p` because computing `p`-powers is easy in characteristic `p`.  -/
-structure CertificateIrreducibleZMod (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
-    (f : (ZMod p)[X]) where
+structure CertificateIrreducibleZMod (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n] (f : (ZMod p)[X])
+    where
   hdeg : f.natDegree = n
   bit : Fin (s + 1) → ℕ
   hbits : FnToNat t bit = p
@@ -803,14 +783,14 @@ lemma irreducible_of_CertificateIrreducibleZMod' (p n t s: ℕ)[Fact $ Nat.Prime
   · intro q hq hqdvd
     have hmlt1 : (n / q) < n := by
       rw [← C.hdeg]
-      exact Nat.div_lt_self hd (Nat.Prime.one_lt hq)
+      exact Nat.div_lt_self hd hq.one_lt
     have hmlt : (n / q) < n + 1 := Nat.lt_add_right 1 hmlt1
     convert isCoprime_sub_of_isCoprime_sub_dvd_sub (aux ⟨(n / q), hmlt⟩) ?_
     exact (C.hhz).symm
     use (C.a ⟨(n / q), hmlt1⟩ ) , (C.b ⟨(n / q), hmlt1⟩ )
     rw [← C.hneq, Prime.dvd_finsetProd_iff (Nat.prime_iff.mp hq)] at hqdvd
-    obtain ⟨i, _, hi2⟩ := hqdvd
-    simp_rw [(Nat.prime_dvd_prime_iff_eq hq (C.hP i)).1 (Nat.Prime.dvd_of_dvd_pow hq hi2)]
+    rcases hqdvd with ⟨i, _, hi2⟩
+    simp_rw [(Nat.prime_dvd_prime_iff_eq hq (C.hP i)).1 (hq.dvd_of_dvd_pow hi2)]
       at hmlt1 hmlt ⊢
     convert (C.hgcd i)
     · simp only [Fin.ofNat_eq_cast, Fin.val_natCast]
@@ -843,9 +823,9 @@ structure CertificateIrreducibleZModOfList (p n t s : ℕ) [Fact $ Nat.Prime p] 
     hgcd : ∀ (m : Fin n), ↑m ∣ n →
       ((a m) * l + (b m) * ((h (Fin.castSucc m)) - [(0 : ZMod p), 1])).dropTrailingZeros' = 1
 
-lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
-    [Fact $ Nat.Prime p] [NeZero n] {l : List (ZMod p)}
-    (C : CertificateIrreducibleZModOfList p n t s l) : Irreducible (ofList l) := by
+lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ} [Fact $ Nat.Prime p]
+    [NeZero n] {l : List (ZMod p)} (C : CertificateIrreducibleZModOfList p n t s l) :
+    Irreducible (ofList l) := by
    refine irreducible_of_CertificateIrreducibleZMod (p := p) (n := n) (t:= t) (s:= s) ?_
    exact
    { hdeg := by
@@ -893,8 +873,7 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ}
 This is the version of `CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges
 through maximal proper divisors of `n`. This requires a factorization of `n`. (See
 `CertificateIrreducibleZMod` for explanation). -/
-structure CertificateIrreducibleZModOfList' (p n t s : ℕ) [NeZero n]
-  (l : List (ZMod p)) where
+structure CertificateIrreducibleZModOfList' (p n t s : ℕ) [NeZero n] (l : List (ZMod p)) where
   m : ℕ
   P : Fin m → ℕ
   exp : Fin m → ℕ

@@ -204,8 +204,8 @@ lemma adelicLift_unipotent_realAdele_mul (γ : GL (Fin 2) ℚ) {x : GL (Fin 2) (
     ratInfEquiv_map_mixedEmbedding, classicalFun_of_pos k _ hd, mul_assoc, mul_assoc,
     normalizedSlash_mul, CuspForm.coe_translate]
 
-lemma exists_intervalIntegral_adelicLift_eq_zero : ∃ T > 0, ∀ a : 𝔸[ℚ], ∫ t in 0..T,
-    adelicLift N k f (unipotent (realAdele t + a) * g) = 0 := by
+lemma exists_intervalIntegral_adelicLift_eq_zero :
+    ∃ T > 0, ∀ a : 𝔸[ℚ], ∫ t in 0..T, adelicLift N k f (unipotent (realAdele t + a) * g) = 0 := by
   rcases exists_eq_ofGlobal_mul_ofInf_mul_ofFin_of_pos N g with ⟨γ, x, hx, u, hu, rfl⟩
   have hΓ : (toConjAct (γ.map (algebraMap ℚ ℝ))⁻¹⁻¹ •
       (CongruenceSubgroup.Gamma1 N).map (SpecialLinearGroup.mapGL ℝ)).IsArithmetic := by

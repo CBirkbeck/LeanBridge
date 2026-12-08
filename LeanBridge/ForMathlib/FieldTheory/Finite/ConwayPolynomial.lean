@@ -62,7 +62,7 @@ open Algebra Polynomial
 
 namespace Nat
 
-variable {ι : Type*} {s : Finset ι} {n r : ι → ℕ} {a b c : ℕ} (hn : ∀ i ∈ s, n i ≠ 0)
+variable {ι : Type*} {s : Finset ι} {n r : ι → ℕ} {a b c : ℕ}
 
 lemma gcd_lcm_dvd_lcm_gcd (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
     (a.lcm b).gcd c ∣ (a.gcd c).lcm (b.gcd c) := by
@@ -80,8 +80,8 @@ lemma gcd_mem_properDivisors (ha : a ∈ c.properDivisors) : a.gcd b ∈ c.prope
   exact mem_properDivisors.mpr
     ⟨(gcd_dvd_left a b).trans hac, (gcd_le_left b (pos_of_mem_properDivisors ha)).trans_lt hlt⟩
 
-include hn in
-lemma finset_lcm_gcd_dvd (hc : c ≠ 0) : (s.lcm n).gcd c ∣ s.lcm fun i ↦ (n i).gcd c := by
+lemma finset_lcm_gcd_dvd (hn : ∀ i ∈ s, n i ≠ 0) (hc : c ≠ 0) :
+    (s.lcm n).gcd c ∣ s.lcm fun i ↦ (n i).gcd c := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
@@ -95,13 +95,12 @@ lemma modEq_finset_lcm (h : ∀ i ∈ s, a ≡ b [MOD n i]) : a ≡ b [MOD s.lcm
   modEq_iff_dvd.mpr <| Int.natCast_dvd.mpr <| Finset.lcm_dvd fun i hi ↦
     Int.natCast_dvd.mp <| modEq_iff_dvd.mp <| h i hi
 
-include hn in
 variable (s n r) in
 /-- **The Chinese remainder theorem for pairwise compatible congruences**: congruences
 `x ≡ rᵢ (mod nᵢ)`, `i ∈ s`, with `rᵢ ≡ rⱼ (mod gcd(nᵢ, nⱼ))` for all `i, j ∈ s`, have a common
 solution. -/
-lemma exists_modEq_of_pairwise (h : ∀ i ∈ s, ∀ j ∈ s, r i ≡ r j [MOD (n i).gcd (n j)]) :
-    ∃ x, ∀ i ∈ s, x ≡ r i [MOD n i] := by
+lemma exists_modEq_of_pairwise (hn : ∀ i ∈ s, n i ≠ 0)
+    (h : ∀ i ∈ s, ∀ j ∈ s, r i ≡ r j [MOD (n i).gcd (n j)]) : ∃ x, ∀ i ∈ s, x ≡ r i [MOD n i] := by
   classical
   induction s using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
@@ -119,8 +118,7 @@ lemma exists_modEq_of_pairwise (h : ∀ i ∈ s, ∀ j ∈ s, r i ≡ r j [MOD (
     · exact k.2.2
     · exact (k.2.1.of_dvd (Finset.dvd_lcm hi)).trans (hx₀ i hi)
 
-lemma pow_modEq_pow_iff {p d : ℕ} (hp : 1 < p) :
-    p ^ a ≡ p ^ b [MOD p ^ d - 1] ↔ a ≡ b [MOD d] := by
+lemma pow_modEq_pow_iff {p d : ℕ} (hp : 1 < p) : p ^ a ≡ p ^ b [MOD p ^ d - 1] ↔ a ≡ b [MOD d] := by
   have ha : p ^ a - 1 + 1 = p ^ a := Nat.sub_add_cancel (one_le_pow _ _ (by omega))
   have hb : p ^ b - 1 + 1 = p ^ b := Nat.sub_add_cancel (one_le_pow _ _ (by omega))
   have hsub : p ^ a ≡ p ^ b [MOD p ^ d - 1] ↔ p ^ a - 1 ≡ p ^ b - 1 [MOD p ^ d - 1] :=
@@ -176,12 +174,8 @@ noncomputable def conwayPolynomial (n : ℕ) : (ZMod p)[X] :=
 termination_by n
 
 variable {p c n f} {m a b : ℕ} {x : AlgebraicClosure (ZMod p)} {η : ℕ → AlgebraicClosure (ZMod p)}
-  (hm : 0 < m) (hn : 0 < n) (hηo : ∀ m ∈ n.properDivisors, orderOf (η m) = p ^ m - 1)
-  (hηc : ∀ m ∈ n.properDivisors, ∀ m' ∈ n.properDivisors, m' ∣ m →
-    η m ^ ((p ^ m - 1) / (p ^ m' - 1)) = η m')
 
-include hn in
-lemma pow_sub_one_pos : 0 < p ^ n - 1 :=
+lemma pow_sub_one_pos (hn : 0 < n) : 0 < p ^ n - 1 :=
   Nat.sub_pos_of_lt <| one_lt_pow₀ hp.out.one_lt hn.ne'
 
 omit hp in
@@ -192,8 +186,7 @@ lemma pow_eq_pow_iff_of_isPrimitiveRoot {ζ : K} {k : ℕ} (h : IsPrimitiveRoot 
     ζ ^ a = ζ ^ b ↔ a ≡ b [MOD k] := by
   rw [(h.isOfFinOrder hk.ne').pow_eq_pow_iff_modEq, ← h.eq_orderOf]
 
-include hm in
-lemma pow_pow_eq_pow_pow_iff (hx : orderOf x = p ^ m - 1) :
+lemma pow_pow_eq_pow_pow_iff (hm : 0 < m) (hx : orderOf x = p ^ m - 1) :
     x ^ p ^ a = x ^ p ^ b ↔ a ≡ b [MOD m] := by
   rw [(orderOf_pos_iff.mp (hx ▸ pow_sub_one_pos hm)).pow_eq_pow_iff_modEq, hx,
     Nat.pow_modEq_pow_iff hp.out.one_lt]
@@ -204,9 +197,8 @@ lemma aeval_pow_pow (i : ℕ) : aeval (x ^ p ^ i) f = aeval x f ^ p ^ i := by
   | zero => simp
   | succ i ih => rw [pow_succ, pow_mul, ← expand_aeval, ZMod.expand_card, map_pow, ih, ← pow_mul]
 
-include hm in
-lemma exists_eq_pow_pow (hf : f.natDegree = m) (hx : aeval x f = 0) (hxo : orderOf x = p ^ m - 1)
-    {y : K} (hy : aeval y f = 0) : ∃ j < m, x ^ p ^ j = y := by
+lemma exists_eq_pow_pow (hm : 0 < m) (hf : f.natDegree = m) (hx : aeval x f = 0)
+    (hxo : orderOf x = p ^ m - 1) {y : K} (hy : aeval y f = 0) : ∃ j < m, x ^ p ^ j = y := by
   classical
   have hf0 : f ≠ 0 := ne_zero_of_natDegree_gt (hf ▸ hm)
   have hinj : Set.InjOn (fun j ↦ x ^ p ^ j) (Finset.range m) := fun i hi j hj h ↦
@@ -223,8 +215,7 @@ lemma exists_eq_pow_pow (hf : f.natDegree = m) (hx : aeval x f = 0) (hxo : order
     simp [hf0, hy]
   simpa using hy'
 
-include hn in
-lemma natDegree_minpoly_of_orderOf_eq (hx : orderOf x = p ^ n - 1) :
+lemma natDegree_minpoly_of_orderOf_eq (hn : 0 < n) (hx : orderOf x = p ^ n - 1) :
     (minpoly (ZMod p) x).natDegree = n := by
   have hcop : p.Coprime (p ^ n - 1) := Nat.coprime_pow_sub_one hp.out.ne_zero hn.ne'
   have hdvd : minpoly (ZMod p) x ∣ cyclotomic (p ^ n - 1) (ZMod p) := by
@@ -242,9 +233,10 @@ lemma natDegree_minpoly_of_orderOf_eq (hx : orderOf x = p ^ n - 1) :
   exact ⟨(key n).mpr dvd_rfl, fun k hk hk0 h ↦
     (Nat.eq_zero_of_dvd_of_lt ((key k).mp h) hk).not_gt hk0⟩
 
-include hn hηo hηc in
-lemma exists_orderOf_eq_pow_eq : ∃ ξ : K, orderOf ξ = p ^ n - 1 ∧
-    ∀ m ∈ n.properDivisors, ξ ^ ((p ^ n - 1) / (p ^ m - 1)) = η m := by
+lemma exists_orderOf_eq_pow_eq (hn : 0 < n)
+    (hηo : ∀ m ∈ n.properDivisors, orderOf (η m) = p ^ m - 1) (hηc : ∀ m ∈ n.properDivisors,
+      ∀ m' ∈ n.properDivisors, m' ∣ m → η m ^ ((p ^ m - 1) / (p ^ m' - 1)) = η m') : ∃ ξ : K,
+      orderOf ξ = p ^ n - 1 ∧ ∀ m ∈ n.properDivisors, ξ ^ ((p ^ n - 1) / (p ^ m - 1)) = η m := by
   classical
   have : NeZero ((p ^ n - 1 : ℕ) : ZMod p) :=
     ⟨by rw [Ne, CharP.cast_eq_zero_iff (ZMod p) p]
@@ -305,8 +297,10 @@ lemma exists_orderOf_eq_pow_eq : ∃ ξ : K, orderOf ξ = p ^ n - 1 ∧
     (pow_sub_one_pos (Nat.pos_of_mem_properDivisors hm))).mpr
     ((hvk.of_dvd (Finset.dvd_lcm hm)).trans (hk m hm))
 
-include hn hηo hηc in
-lemma exists_aeval_eq_zero_pow_eq (hc : ∀ m ∈ n.properDivisors, (c m).natDegree = m)
+lemma exists_aeval_eq_zero_pow_eq (hn : 0 < n)
+    (hηo : ∀ m ∈ n.properDivisors, orderOf (η m) = p ^ m - 1) (hηc : ∀ m ∈ n.properDivisors,
+      ∀ m' ∈ n.properDivisors, m' ∣ m → η m ^ ((p ^ m - 1) / (p ^ m' - 1)) = η m')
+    (hc : ∀ m ∈ n.properDivisors, (c m).natDegree = m)
     (hηr : ∀ m ∈ n.properDivisors, aeval (η m) (c m) = 0)
     (hf : ∀ m ∈ n.properDivisors, f ∣ (c m).comp (X ^ ((p ^ n - 1) / (p ^ m - 1))))
     (hx : aeval x f = 0) (hxo : orderOf x = p ^ n - 1) : ∃ y : K, aeval y f = 0 ∧
@@ -352,8 +346,6 @@ lemma exists_aeval_eq_zero_pow_eq (hc : ∀ m ∈ n.properDivisors, (c m).natDeg
     rw [Nat.add_sub_cancel' (hjl m hm).le] at h
     exact h.trans (Nat.modEq_zero_iff_dvd.mpr dvd_rfl)
 
-variable (hf : IsConwayCompatible p (conwayPolynomial p) n f)
-
 lemma isConwayCompatible_congr {c' : ℕ → (ZMod p)[X]} (h : ∀ m ∈ n.properDivisors, c m = c' m) :
     IsConwayCompatible p c n f ↔ IsConwayCompatible p c' n f :=
   ⟨fun hc ↦ ⟨hc.natDegree_eq, hc.exists_root, fun m hm ↦ h m hm ▸ hc.dvd_comp m hm⟩,
@@ -365,20 +357,19 @@ lemma isConwayCompatible_dite_iff :
       IsConwayCompatible p (conwayPolynomial p) n f :=
   isConwayCompatible_congr fun _ hm ↦ dite_eq_left (Nat.mem_properDivisors.mp hm).2
 
-include hf in
-lemma nonempty_setOf_isConwayCompatible :
+lemma nonempty_setOf_isConwayCompatible (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
     {g | IsConwayCompatible p (fun m ↦ if _ : m < n then conwayPolynomial p m else 0) n
       g}.Nonempty :=
   ⟨f, (isConwayCompatible_dite_iff n f).mpr hf⟩
 
-include hf in
-lemma isConwayCompatible_conwayPolynomial_of_isConwayCompatible :
+lemma isConwayCompatible_conwayPolynomial_of_isConwayCompatible
+    (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
     IsConwayCompatible p (conwayPolynomial p) n (conwayPolynomial p n) := by
   rw [conwayPolynomial, dite_eq_left (nonempty_setOf_isConwayCompatible hf)]
   exact (isConwayCompatible_dite_iff n _).mp (Function.argminOn_mem _ _ _).out
 
-include hf in
-lemma conwayKey_conwayPolynomial_le : conwayKey p n (conwayPolynomial p n) ≤ conwayKey p n f := by
+lemma conwayKey_conwayPolynomial_le (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
+    conwayKey p n (conwayPolynomial p n) ≤ conwayKey p n f := by
   rw [conwayPolynomial, dite_eq_left (nonempty_setOf_isConwayCompatible hf)]
   exact Function.argminOn_le _ _ ((isConwayCompatible_dite_iff n f).mpr hf)
 
@@ -507,28 +498,26 @@ lemma eq_conwayPolynomial_of_minimalFor
     conwayKey_conwayPolynomial_le h.1
   exact conwayKey_injOn p n h.1.natDegree_eq.le hC.natDegree_eq.le (le_antisymm (h.2 hC hle) hle)
 
-include hn
-
 variable (p)
 
 /-- **Conway polynomials exist**: for `n ≥ 1`, the Conway polynomial `f_{p,n}` has degree `n`, a
 root of order `p ^ n - 1` in `𝔽̄_p`, and divides `f_{p,m}(x^((p^n-1)/(p^m-1)))` for every proper
 divisor `m` of `n`. -/
-lemma isConwayCompatible_conwayPolynomial :
+lemma isConwayCompatible_conwayPolynomial (hn : 0 < n) :
     IsConwayCompatible p (conwayPolynomial p) n (conwayPolynomial p n) :=
   (exists_isConwayRootFamily p n).elim fun _ hη ↦
     hη.isConwayCompatible n (Finset.mem_Icc.mpr ⟨hn, le_rfl⟩)
 
 /-- **The Conway polynomial is the first polynomial with its defining properties**, for the key
 `FiniteField.conwayKey`. -/
-lemma minimalFor_conwayPolynomial :
+lemma minimalFor_conwayPolynomial (hn : 0 < n) :
     MinimalFor (IsConwayCompatible p (conwayPolynomial p) n) (conwayKey p n)
       (conwayPolynomial p n) :=
   ⟨isConwayCompatible_conwayPolynomial p hn, fun _ hg _ ↦ conwayKey_conwayPolynomial_le hg⟩
 
 /-- **The Conway polynomial is monic**, as the first polynomial among the multiples of a polynomial
 by the nonzero constants. -/
-lemma monic_conwayPolynomial : (conwayPolynomial p n).Monic := by
+lemma monic_conwayPolynomial (hn : 0 < n) : (conwayPolynomial p n).Monic := by
   have hC : IsConwayCompatible p (conwayPolynomial p) n (conwayPolynomial p n) :=
     isConwayCompatible_conwayPolynomial p hn
   have ha : (conwayPolynomial p n).leadingCoeff ≠ 0 :=
@@ -553,7 +542,7 @@ lemma monic_conwayPolynomial : (conwayPolynomial p n).Monic := by
 
 /-- **The Conway polynomial is irreducible**: it is the minimal polynomial of its root of order
 `p ^ n - 1`, which has degree `n`. -/
-lemma irreducible_conwayPolynomial : Irreducible (conwayPolynomial p n) := by
+lemma irreducible_conwayPolynomial (hn : 0 < n) : Irreducible (conwayPolynomial p n) := by
   have hC : IsConwayCompatible p (conwayPolynomial p) n (conwayPolynomial p n) :=
     isConwayCompatible_conwayPolynomial p hn
   rcases hC.exists_root with ⟨x, hx, hxo⟩
@@ -565,7 +554,7 @@ lemma irreducible_conwayPolynomial : Irreducible (conwayPolynomial p n) := by
 variable {p}
 
 /-- **The Conway polynomial is the minimal polynomial of each of its roots** in `𝔽̄_p`. -/
-lemma conwayPolynomial_eq_minpoly (hx : aeval x (conwayPolynomial p n) = 0) :
+lemma conwayPolynomial_eq_minpoly (hn : 0 < n) (hx : aeval x (conwayPolynomial p n) = 0) :
     conwayPolynomial p n = minpoly (ZMod p) x :=
   minpoly.eq_of_irreducible_of_monic (irreducible_conwayPolynomial p hn) hx
     (monic_conwayPolynomial p hn)

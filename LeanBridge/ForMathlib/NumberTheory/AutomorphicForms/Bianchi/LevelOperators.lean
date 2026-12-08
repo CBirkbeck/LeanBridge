@@ -192,7 +192,8 @@ def gamma0Upper : Subgroup (GL (Fin 2) (𝓞 K)) where
 lemma mem_gamma0Upper_iff : γ ∈ gamma0Upper M q ↔ (M : 𝓞 K) ∣ γ.val 1 0 ∧ (q : 𝓞 K) ∣ γ.val 0 1 :=
   Iff.rfl
 
-noncomputable instance [NumberField K] (q : (𝓞 K)⁰) : Fintype (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
+variable (q) in
+noncomputable instance [NumberField K] : Fintype (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
   haveI : Finite (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :=
     Ideal.finiteQuotientOfFreeOfNeBot _ (by simp)
   Fintype.ofFinite _

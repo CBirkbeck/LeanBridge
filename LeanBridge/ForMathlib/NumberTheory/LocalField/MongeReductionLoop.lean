@@ -140,11 +140,11 @@ lemma hasDigits_one (hst : IsMongeStage g π) (hϖ : Irreducible ϖ)
   rw [hsum, coeff_sub, coeff_C]
   split_ifs with hi₀
   · subst hi₀
-    refine le_trans ?_ (le_nsmul_addVal_add_of_pow_dvd hϖ hr)
+    refine (le_nsmul_addVal_add_of_pow_dvd hϖ hr).trans' ?_
     exact_mod_cast (by omega : 1 + I.ramificationIndex ≤ I.ramificationIndex * 2 + 0)
   · rw [sub_zero]
-    refine le_trans ?_ (le_nsmul_addVal_add_of_pow_dvd (j := 1) hϖ
-      (by rw [pow_one, ha i (he ▸ hi)]; exact dvd_mul_right _ _))
+    refine (le_nsmul_addVal_add_of_pow_dvd (j := 1) hϖ
+      (by rw [pow_one, ha i (he ▸ hi)]; exact dvd_mul_right _ _)).trans' ?_
     exact_mod_cast (by omega : 1 + I.ramificationIndex ≤ I.ramificationIndex * 1 + i)
 
 variable [Fact p.Prime]
@@ -611,7 +611,7 @@ lemma exists_mem_mongeSemicanonicalPolynomials [CharP 𝓀[K] p] (htr : IsTotall
     intro σ hσ
     have hlt : σ < ⌊(I.ramificationIndex : ℚ) * I.swanSlope I.w⌋₊ + 1 :=
       mem_range.mp (mem_filter.mp hσ).1
-    refine mem_range.mpr (lt_of_lt_of_le hlt (Nat.succ_le_succ ?_))
+    refine mem_range.mpr (hlt.trans_le (Nat.succ_le_succ ?_))
     have hs : (I.ramificationIndex : ℚ) * I.swanSlope I.w = σw + I.ram I.w := by
       rw [I.mul_swanSlope_eq le_rfl, polygonLine, Nat.sub_self, pow_zero, one_mul, ← hσw]
     have h₁ : (⌊(I.ramificationIndex : ℚ) * I.swanSlope I.w⌋₊ : ℚ) ≤ σw + m₀ := by

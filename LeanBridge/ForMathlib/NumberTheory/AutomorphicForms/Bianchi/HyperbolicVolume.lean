@@ -247,7 +247,7 @@ lemma hyperbolicVolume_smul (hA : MeasurableSet A) :
       exact eq_inv_of_mul_eq_one_right hdet
     have hg : g = slTranslation (g 0 1 * g 0 0) * slDiagonal (g 0 0) ha := by
       refine Subtype.ext ?_
-      rw [Matrix.SpecialLinearGroup.coe_mul]
+      rw [(slTranslation (g 0 1 * g 0 0)).coe_mul]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [slTranslation, slDiagonal, hc, hd, ha]
     rw [hg, mul_smul, hyperbolicVolume_slTranslation_smul _ (hA.const_smul _),
@@ -255,8 +255,8 @@ lemma hyperbolicVolume_smul (hA : MeasurableSet A) :
   · have hg : g = slTranslation (g 0 0 / g 1 0) * (slDiagonal (g 1 0)⁻¹ (inv_ne_zero hc) *
         (slInversion * slTranslation (g 1 1 / g 1 0))) := by
       refine Subtype.ext ?_
-      rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-        Matrix.SpecialLinearGroup.coe_mul]
+      rw [(slTranslation (g 0 0 / g 1 0)).coe_mul, (slDiagonal (g 1 0)⁻¹ (inv_ne_zero hc)).coe_mul,
+        slInversion.coe_mul]
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [slTranslation, slDiagonal, slInversion, hc]

@@ -24,6 +24,7 @@ the sense of the LMFDB is Mathlib's `RiemannHypothesis`.
 -/
 
 open Complex Set
+
 open scoped ComplexConjugate Polynomial Real
 
 namespace AnalyticLFunction

@@ -218,18 +218,15 @@ lemma heckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → Δ)
     (hcover : doubleCoset (D.out : GL (Fin n ⊕ Fin n) ℚ) (Γ : Set (GL (Fin n ⊕ Fin n) ℚ)) Γ =
       ⋃ i, MulOpposite.op (a i : GL (Fin n ⊕ Fin n) ℚ) • (Γ : Set (GL (Fin n ⊕ Fin n) ℚ)))
     (hinj : Function.Injective fun i ↦ MulOpposite.op (a i : GL (Fin n ⊕ Fin n) ℚ) •
-      (Γ : Set (GL (Fin n ⊕ Fin n) ℚ)))
-    (F : slashInvariantsOf ρ Δ Γ) :
-    (heckeOperator ρ D F : SiegelUpperHalfSpace (Fin n) → V) =
-      ∑ i, heckeMonoidSlash ρ (a i) F := by
+      (Γ : Set (GL (Fin n ⊕ Fin n) ℚ))) (F : slashInvariantsOf ρ Δ Γ) :
+    (heckeOperator ρ D F : SiegelUpperHalfSpace (Fin n) → V) = ∑ i, heckeMonoidSlash ρ (a i) F := by
   rcases exists_bijective_rightCosetRep_smul_eq D (fun i ↦ (a i : GL (Fin n ⊕ Fin n) ℚ)) hcover
     hinj with ⟨φ, hφ, h⟩
   exact (Fintype.sum_bijective φ hφ _ _ fun i ↦
     heckeMonoidSlash_eq_of_mul_inv_mem F.2 ((rightCoset_eq_iff _).mp (h i))).symm
 
-lemma isHolomorphic_heckeOperator
-    (hρ : ∀ α f, IsHolomorphic f → IsHolomorphic (gspSlash ρ α f)) {F : slashInvariantsOf ρ Δ Γ}
-    (hF : IsHolomorphic (F : SiegelUpperHalfSpace (Fin n) → V)) :
+lemma isHolomorphic_heckeOperator (hρ : ∀ α f, IsHolomorphic f → IsHolomorphic (gspSlash ρ α f))
+    {F : slashInvariantsOf ρ Δ Γ} (hF : IsHolomorphic (F : SiegelUpperHalfSpace (Fin n) → V)) :
     IsHolomorphic (heckeOperator ρ D F : SiegelUpperHalfSpace (Fin n) → V) := by
   rw [coe_heckeOperator]
   exact Finset.sum_induction _ IsHolomorphic (fun _ _ ↦ IsHolomorphic.add) isHolomorphic_zero
@@ -275,8 +272,7 @@ lemma heckeAlgebraActionOf_single (c : ℂ) :
 
 /-- The action of the Hecke algebra `𝓗(Γ)` of `Γ = Sp(2g, ℤ)` on the `Γ`-invariant functions
 (LMFDB `mf.siegel.hecke_operator`). -/
-noncomputable abbrev heckeAlgebraAction :
-    siegelHeckeRing (Fin n) →ₗ[ℂ] End ℂ (slashInvariants ρ) :=
+noncomputable abbrev heckeAlgebraAction : siegelHeckeRing (Fin n) →ₗ[ℂ] End ℂ (slashInvariants ρ) :=
   heckeAlgebraActionOf ρ (heckeMonoid (Fin n)) (heckeGamma (Fin n))
 
 lemma heckeAlgebraAction_single

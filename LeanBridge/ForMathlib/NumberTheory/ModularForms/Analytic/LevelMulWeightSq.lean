@@ -38,8 +38,7 @@ lemma ofReal_ne_neg_natCast_of_pos (hx : 0 < x) (m : ℕ) : (x : ℂ) ≠ -m := 
     simpa using congrArg re h
   linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
 
-lemma hasDerivAt_log_Gamma (hx : 0 < x) :
-    HasDerivAt (Real.log ∘ Real.Gamma) (digamma x).re x := by
+lemma hasDerivAt_log_Gamma (hx : 0 < x) : HasDerivAt (Real.log ∘ Real.Gamma) (digamma x).re x := by
   have h : HasDerivAt Real.Gamma (deriv Gamma x).re x := by
     simpa [Gamma_ofReal] using
       (differentiableAt_Gamma x (ofReal_ne_neg_natCast_of_pos hx)).hasDerivAt.real_of_complex

@@ -32,7 +32,7 @@ of their Galois orbit, of dimension `[ℚ(f) : ℚ]`.
   of the character of a newform `f` on `T_ℚ` is the span of the Galois orbit of `f`.
 -/
 
-open HeckeRing GL2 Algebra TensorProduct TauCeti Module
+open HeckeRing GL2 Algebra TensorProduct TauCeti Module LeanBridge
 
 namespace LeanBridge
 
@@ -102,8 +102,6 @@ lemma hasRationalHeckeForm : HasRationalHeckeForm N k := by
   exact LinearMap.ker_eq_bot.mp <| Submodule.finrank_eq_zero.mp h₆
 
 end LeanBridge
-
-open LeanBridge
 
 namespace HeckeRing.GL2.Newform
 

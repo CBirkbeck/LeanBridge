@@ -42,7 +42,7 @@ over `ℂ`, as here, they still give its canonical decomposition, the decomposit
   `cmf.decomposition.new.gamma0chi`).
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup Module
+open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup Module
 
 open scoped MatrixGroups
 

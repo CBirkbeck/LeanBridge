@@ -142,7 +142,7 @@ private lemma continuous_completedLSeries_vertical (hC : ∀ n : ℕ, n ≠ 0 �
     have h1 : (m : ℝ) + 1 < (σ + t * I : ℂ).re := by
       rw [hre t]
       linarith
-    exact lt_of_le_of_lt habs (EReal.coe_lt_coe_iff.mpr h1)
+    exact habs.trans_lt (EReal.coe_lt_coe_iff.mpr h1)
   have hG : Continuous fun t : ℝ ↦ Gamma (σ + t * I) := by
     refine continuous_iff_continuousAt.mpr fun t ↦ ContinuousAt.comp
       (differentiableAt_Gamma _ fun n hn ↦ ?_).continuousAt hline.continuousAt

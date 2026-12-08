@@ -93,9 +93,10 @@ lemma IsMaassForm.eigenvalue_eq (ha : IsMaassForm Γ f a) (hb : IsMaassForm Γ f
     linear_combination ha.2.2.2 z hz - hb.2.2.2 z hz
   exact sub_eq_zero.mp <| (mul_eq_zero.mp h).resolve_right hf
 
+variable (R) in
 /-- The **eigenvalue** `λ = 1/4 + R²` (LMFDB `mf.maass.mwf.eigenvalue`) of the spectral parameter
 `R` of a Maass form. -/
-noncomputable def maassEigenvalue (R : ℂ) : ℂ :=
+noncomputable def maassEigenvalue : ℂ :=
   1 / 4 + R ^ 2
 
 variable (Γ f R) in

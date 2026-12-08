@@ -36,6 +36,7 @@ theorem extends it to `re s > 0`, `s ≠ 1`, and in particular to the critical l
 -/
 
 open Complex Filter Set
+
 open scoped ComplexConjugate Topology
 
 lemma Complex.differentiableAt_Gammaℝ_of_re_pos {s : ℂ} (hs : 0 < s.re) :
@@ -72,8 +73,7 @@ noncomputable def completingFactor : ℂ :=
 lemma completingFactor_ne_zero (hs : 0 < s.re) : L.completingFactor s ≠ 0 :=
   mul_ne_zero (L.conductor_cpow_ne_zero s) (L.selbergData.gammaFactor_ne_zero hs)
 
-lemma differentiableAt_completingFactor (hs : 0 < s.re) :
-    DifferentiableAt ℂ L.completingFactor s :=
+lemma differentiableAt_completingFactor (hs : 0 < s.re) : DifferentiableAt ℂ L.completingFactor s :=
   L.analyticAt_conductor_cpow.differentiableAt.mul (L.selbergData.differentiableAt_gammaFactor hs)
 
 lemma eqOn_completed {U : Set ℂ} (hU : IsOpen U) (hUc : Convex ℝ U) (hU₀ : U ⊆ re ⁻¹' Ioi 0)

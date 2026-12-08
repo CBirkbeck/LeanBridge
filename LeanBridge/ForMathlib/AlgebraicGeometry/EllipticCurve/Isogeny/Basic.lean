@@ -36,6 +36,7 @@ Its degree is `TauCeti.Isogeny.degree`, its dual `TauCeti.Isogeny.dual`, and iso
 -/
 
 open TauCeti
+
 open scoped Classical
 
 namespace WeierstrassCurve
@@ -102,7 +103,7 @@ namespace TauCeti.Isogeny
 
 variable {K : Type*} [Field K] {W₀ W₁ W₂ W₃ : WeierstrassCurve.Affine K} [W₀.IsElliptic]
   [W₁.IsElliptic] [W₂.IsElliptic] [W₃.IsElliptic] (φ : Isogeny W₁ W₂) {ψ : Isogeny W₂ W₃}
-  {ψ' : Isogeny W₃ W₂} (hψ : ψ'.comp ψ = id W₂)
+  {ψ' : Isogeny W₃ W₂}
 
 /-- The **kernel** (LMFDB `ec.isogeny`) of an isogeny `φ : W₁ → W₂` over `K`: the subgroup of the
 points of `W₁` over an algebraic closure `K̄` of `K` that `φ` sends to the point at infinity of
@@ -136,25 +137,24 @@ lemma isCyclic_id : (id W₁).IsCyclic := by
   rw [IsCyclic, geometricKer_id]
   exact Bot.isAddCyclic
 
-include hψ in
-lemma leftInverse_pointMap_map : Function.LeftInverse
+lemma leftInverse_pointMap_map (hψ : ψ'.comp ψ = id W₂) : Function.LeftInverse
     (Hom.ofIsogeny (ψ'.map (algebraMap K (AlgebraicClosure K)))).pointMap
     (Hom.ofIsogeny (ψ.map (algebraMap K (AlgebraicClosure K)))).pointMap := fun P ↦ by
   rw [← Hom.comp_pointMap, Hom.ofIsogeny_comp_ofIsogeny, ← comp_map, hψ, id_map, ← Hom.id_def,
     Hom.id_pointMap]
 
-include hψ in
-lemma geometricKer_comp_of_comp_eq_id : (ψ.comp φ).geometricKer = φ.geometricKer := by
+lemma geometricKer_comp_of_comp_eq_id (hψ : ψ'.comp ψ = id W₂) :
+    (ψ.comp φ).geometricKer = φ.geometricKer := by
   ext P
   simp only [geometricKer, AddMonoidHom.mem_ker, Hom.pointMapHom_apply, comp_map,
     ← Hom.ofIsogeny_comp_ofIsogeny, Hom.comp_pointMap]
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, Hom.pointMap_zero]⟩
   rw [← leftInverse_pointMap_map hψ ((Hom.ofIsogeny _).pointMap P), h, Hom.pointMap_zero]
 
-include hψ in
 /-- **Composing with an isomorphism after an isogeny keeps it cyclic**, the kernel being the
 same. -/
-lemma isCyclic_comp_iff_of_comp_eq_id : (ψ.comp φ).IsCyclic ↔ φ.IsCyclic := by
+lemma isCyclic_comp_iff_of_comp_eq_id (hψ : ψ'.comp ψ = id W₂) :
+    (ψ.comp φ).IsCyclic ↔ φ.IsCyclic := by
   rw [IsCyclic, IsCyclic, geometricKer_comp_of_comp_eq_id φ hψ]
 
 /-- **Composing with an isomorphism before an isogeny keeps it cyclic**, the isomorphism carrying

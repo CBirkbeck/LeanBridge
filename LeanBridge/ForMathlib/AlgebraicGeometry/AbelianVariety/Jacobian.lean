@@ -44,7 +44,6 @@ universe u
 variable {K : Type u} [Field K] {X : Scheme.{u}} [X.Over (Spec (.of K))]
   [IsProper (X ↘ Spec (.of K))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of K))]
   [GeometricallyConnected (X ↘ Spec (.of K))] {J J' : AbelianVariety K}
-  (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K)))
 
 variable (X J) in
 /-- An abelian variety `J` over `K` is the **Jacobian** (LMFDB `ag.jacobian`) of a smooth proper
@@ -59,24 +58,22 @@ def IsJacobian : Prop :=
     yonedaGrpObj J.toOver ⋙ GrpCat.uliftFunctor.{u + 1}, ∀ T : Over (Spec (.of K)), Nonempty (T ⟶
     X.asOver (Spec (.of K))) → Function.Bijective (ι.app (op T))
 
-variable (hJ : J.IsJacobian X)
-
-include x₀ hJ in
 /-- When `X` has a rational point `x₀`, the degree-zero Picard functor `T ↦ Pic⁰(X_T) / Pic(T)` of
 `X` is isomorphic, as a presheaf of groups on schemes over `K`, to the functor of points of a
 Jacobian `J` of `X`; at `T = Spec K`, this identifies `J(K)` with `Pic⁰_{X/K}(K) = Pic⁰(X)`. -/
-lemma IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso : Nonempty
-    (relativePicardDegreeZeroFunctor (X ↘ Spec (.of K)) ⋙ forget₂ CommGrpCat GrpCat ≅ yonedaGrpObj
-    J.toOver ⋙ GrpCat.uliftFunctor.{u + 1}) := by
+lemma IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso
+    (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K))) (hJ : J.IsJacobian X) : Nonempty
+      (relativePicardDegreeZeroFunctor (X ↘ Spec (.of K)) ⋙ forget₂ CommGrpCat GrpCat ≅ yonedaGrpObj
+      J.toOver ⋙ GrpCat.uliftFunctor.{u + 1}) := by
   rcases hJ with ⟨ι, hι⟩
   have : ∀ T, IsIso (ι.app T) := fun T ↦
     (ConcreteCategory.isIso_iff_bijective _).mpr (hι T.unop ⟨toUnit T.unop ≫ x₀⟩)
   have : IsIso ι := NatIso.isIso_of_isIso_app ι
   exact ⟨asIso ι⟩
 
-include x₀ hJ in
 /-- The Jacobian of a curve `X` with a rational point `x₀` is unique up to isomorphism. -/
-lemma IsJacobian.nonempty_iso (hJ' : J'.IsJacobian X) : Nonempty (J ≅ J') := by
+lemma IsJacobian.nonempty_iso (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K)))
+    (hJ : J.IsJacobian X) (hJ' : J'.IsJacobian X) : Nonempty (J ≅ J') := by
   rcases hJ.nonempty_relativePicardDegreeZeroFunctor_iso x₀ with ⟨e⟩
   rcases hJ'.nonempty_relativePicardDegreeZeroFunctor_iso x₀ with ⟨e'⟩
   let f : yonedaGrpObj J.toOver ≅ yonedaGrpObj J'.toOver :=

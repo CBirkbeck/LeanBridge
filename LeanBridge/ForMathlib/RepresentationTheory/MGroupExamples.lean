@@ -49,8 +49,8 @@ lemma not_forall_isSupersolvable_of_isMGroup :
 
 /-- **Not every solvable A-group is supersolvable** (LMFDB `group.monomial`): the alternating
 group `A₄` is a solvable A-group but is not supersolvable. -/
-lemma not_forall_isSupersolvable_of_isSolvable_of_isAGroup : ¬∀ (G : Type) [Group G] [Finite G],
-    Group.IsSolvable G → IsAGroup G → Group.IsSupersolvable G :=
+lemma not_forall_isSupersolvable_of_isSolvable_of_isAGroup :
+    ¬∀ (G : Type) [Group G] [Finite G], Group.IsSolvable G → IsAGroup G → Group.IsSupersolvable G :=
   fun h ↦ alternatingGroup.not_isSupersolvable_fin_four <|
     h _ inferInstance alternatingGroup.isAGroup_fin_four
 

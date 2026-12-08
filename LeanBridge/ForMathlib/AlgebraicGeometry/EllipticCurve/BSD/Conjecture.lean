@@ -105,7 +105,7 @@ def StrongBirchSwinnertonDyer : Prop :=
     W.toAffine.regulator * W.numberFieldTamagawaProduct /
     (√|(discr K : ℝ)| * Nat.card (AddCommGroup.torsion W.toAffine.Point) ^ 2))
 
-variable {W} {L : AnalyticLFunction} (h : W.StrongBirchSwinnertonDyer)
+variable {W} {L : AnalyticLFunction}
 
 /-- The Birch and Swinnerton-Dyer conjecture, for an analytic L-function of the curve. -/
 lemma strongBirchSwinnertonDyer_iff (hL : W.IsAnalyticLFunction L) : W.StrongBirchSwinnertonDyer ↔
@@ -116,17 +116,16 @@ lemma strongBirchSwinnertonDyer_iff (hL : W.IsAnalyticLFunction L) : W.StrongBir
   rw [StrongBirchSwinnertonDyer, analyticRank_eq hL, specialValue_eq hL]
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨⟨L, hL⟩, h⟩⟩
 
-include h in
 /-- The strong form of the Birch and Swinnerton-Dyer conjecture implies the weak form. -/
-lemma StrongBirchSwinnertonDyer.weakBirchSwinnertonDyer : W.WeakBirchSwinnertonDyer :=
+lemma StrongBirchSwinnertonDyer.weakBirchSwinnertonDyer (h : W.StrongBirchSwinnertonDyer) :
+    W.WeakBirchSwinnertonDyer :=
   ⟨h.1, h.2.1⟩
 
-include h in
 /-- The Birch and Swinnerton-Dyer conjecture predicts that the analytic order of Ш is the order of
 Ш, given that the Tamagawa product does not vanish; the regulator does not, by
 `WeierstrassCurve.Affine.regulator_pos`. -/
-lemma StrongBirchSwinnertonDyer.analyticShaOrder_eq (hc : W.numberFieldTamagawaProduct ≠ 0) :
-    W.analyticShaOrder = Nat.card W.numberFieldSha := by
+lemma StrongBirchSwinnertonDyer.analyticShaOrder_eq (h : W.StrongBirchSwinnertonDyer)
+    (hc : W.numberFieldTamagawaProduct ≠ 0) : W.analyticShaOrder = Nat.card W.numberFieldSha := by
   have hD : √|(discr K : ℝ)| ≠ 0 :=
     Real.sqrt_ne_zero'.mpr <| abs_pos.mpr <| Int.cast_ne_zero.mpr <| discr_ne_zero K
   have hΩ : W.globalPeriod ≠ 0 :=
@@ -140,7 +139,7 @@ lemma StrongBirchSwinnertonDyer.analyticShaOrder_eq (hc : W.numberFieldTamagawaP
   rw [analyticShaOrder, h.2.2.2, Complex.ofReal_re]
   field_simp
 
-variable {E : WeierstrassCurve ℚ} [E.IsElliptic] (hE : IsGlobalMinimal (𝓞 ℚ) E)
+variable {E : WeierstrassCurve ℚ} [E.IsElliptic]
 
 variable (E) in
 /-- Every elliptic curve over `ℚ` has a globally minimal equation over `𝓞 ℚ`, a principal ideal
@@ -151,34 +150,32 @@ lemma exists_isGlobalMinimal_smul_rat : ∃ C : VariableChange ℚ, IsGlobalMini
     .of_surjective _ Rat.ringOfIntegersEquiv.symm.surjective
   exists_isGlobalMinimal_smul (𝓞 ℚ) E
 
-include hE in
 /-- Over `ℚ`, the global period of a globally minimal equation is its real period `Ω_E` (LMFDB
 `ec.q.real_period`). -/
-lemma globalPeriod_eq_realPeriod_of_isGlobalMinimal : E.globalPeriod = (E⁄ℝ).realPeriod := by
+lemma globalPeriod_eq_realPeriod_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 ℚ) E) :
+    E.globalPeriod = (E⁄ℝ).realPeriod := by
   rw [E.globalPeriod_eq_prod_of_isGlobalMinimal hE, Fintype.prod_unique,
     localPeriod_of_isReal E default Rat.isReal_infinitePlace,
     RingHom.ext_rat (InfinitePlace.embedding_of_isReal _) (algebraMap ℚ ℝ)]
   rfl
 
-include hE in
 /-- The Birch and Swinnerton-Dyer conjecture over `ℚ` (LMFDB `ec.q.bsdconjecture`), for a globally
 minimal equation: `L⁽ʳ⁾(E, 1) / r! = #Ш(E / ℚ) Ω_E Reg(E / ℚ) ∏_p c_p / #E(ℚ)_tors ^ 2`, where `Ω_E`
 is the real period of the equation. -/
-lemma strongBirchSwinnertonDyer_iff_of_isGlobalMinimal : E.StrongBirchSwinnertonDyer ↔ (∃ L,
-    E.IsAnalyticLFunction L) ∧ E.analyticRank = Module.finrank ℤ E.toAffine.Point ∧
-    Finite E.numberFieldSha ∧ E.specialValue = ↑(Nat.card E.numberFieldSha * (E⁄ℝ).realPeriod *
-    E.toAffine.regulator * E.numberFieldTamagawaProduct /
-    Nat.card (AddCommGroup.torsion E.toAffine.Point) ^ 2) := by
+lemma strongBirchSwinnertonDyer_iff_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 ℚ) E) :
+    E.StrongBirchSwinnertonDyer ↔ (∃ L, E.IsAnalyticLFunction L) ∧ E.analyticRank =
+    Module.finrank ℤ E.toAffine.Point ∧ Finite E.numberFieldSha ∧ E.specialValue =
+    ↑(Nat.card E.numberFieldSha * (E⁄ℝ).realPeriod * E.toAffine.regulator *
+    E.numberFieldTamagawaProduct / Nat.card (AddCommGroup.torsion E.toAffine.Point) ^ 2) := by
   rw [StrongBirchSwinnertonDyer, globalPeriod_eq_realPeriod_of_isGlobalMinimal hE, discr_rat]
   simp
 
-include hE in
 /-- The analytic order of Ш over `ℚ` (LMFDB `ec.q.analytic_sha_order`), for a globally minimal
 equation: `Ш_an = (L⁽ʳ⁾(E, 1) / r!) #E(ℚ)_tors ^ 2 / (Reg(E / ℚ) Ω_E ∏_p c_p)`, where `Ω_E` is the
 real period of the equation. -/
-lemma analyticShaOrder_eq_of_isGlobalMinimal : E.analyticShaOrder = E.specialValue.re * Nat.card
-    (AddCommGroup.torsion E.toAffine.Point) ^ 2 / (E.toAffine.regulator * (E⁄ℝ).realPeriod *
-    E.numberFieldTamagawaProduct) := by
+lemma analyticShaOrder_eq_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 ℚ) E) : E.analyticShaOrder =
+    E.specialValue.re * Nat.card (AddCommGroup.torsion E.toAffine.Point) ^ 2 /
+    (E.toAffine.regulator * (E⁄ℝ).realPeriod * E.numberFieldTamagawaProduct) := by
   rw [analyticShaOrder, globalPeriod_eq_realPeriod_of_isGlobalMinimal hE, discr_rat]
   simp
 

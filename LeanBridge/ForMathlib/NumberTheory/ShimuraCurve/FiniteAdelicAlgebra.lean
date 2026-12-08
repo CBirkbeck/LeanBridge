@@ -44,7 +44,7 @@ componentwise, and agrees there with the conjugation in `B̂`.
   `Ô`, where it is the componentwise conjugation.
 -/
 
-open OreLocalization
+open Ideal Quotient OreLocalization
 
 namespace Subalgebra
 
@@ -55,7 +55,7 @@ variable {B : Type*} [Ring B] (O : Subalgebra ℤ B)
 reduces to `x_M` modulo `M` whenever `M ∣ N`. Its units are `Subalgebra.completedUnits`. -/
 def completedOrder : Subring (∀ N : ℕ+, O ⧸ Ideal.span {((N : ℕ) : O)}) where
   carrier := {x | ∀ M N : ℕ+, ∀ h : (M : ℕ) ∣ N,
-    Ideal.Quotient.factor (O.span_natCast_le_of_dvd h) (x N) = x M}
+    factor (O.span_natCast_le_of_dvd h) (x N) = x M}
   mul_mem' hx hy M N h := by
     rw [Pi.mul_apply, map_mul, hx M N h, hy M N h, Pi.mul_apply]
   one_mem' _ _ _ := map_one _
@@ -187,7 +187,7 @@ noncomputable def completedOrderConj : O.completedOrder →+* O.completedOrder :
     N)).comp (Pi.evalRingHom _ N)).comp O.completedOrder.subtype).codRestrict _
       fun (c : O.completedOrder) M N h ↦ by
         rcases Ideal.Quotient.mk_surjective (c.1 N) with ⟨z, hz⟩
-        have h1 : Ideal.Quotient.factor (O.span_natCast_le_of_dvd h) (Ideal.quotientMap _ _
+        have h1 : factor (O.span_natCast_le_of_dvd h) (Ideal.quotientMap _ _
             (O.span_natCast_le_comap_unitsNormalizerConj γ N) (c.1 N)) = Ideal.quotientMap _ _
             (O.span_natCast_le_comap_unitsNormalizerConj γ M) (c.1 M) := by
           rw [← c.2 M N h, ← hz]
@@ -222,7 +222,7 @@ lemma eq_zero_of_natCast_mul_eq_zero {k : ℕ} (hk : k ≠ 0) (h : (k : O.comple
   have h1 : Ideal.Quotient.mk (Ideal.span {(((K * N : ℕ+) : ℕ) : O)}) ((k : O) * z) = 0 := by
     rw [map_mul, map_natCast, hz]
     exact congrFun (congrArg Subtype.val h) (K * N)
-  rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton'] at h1
+  rw [eq_zero_iff_mem, Ideal.mem_span_singleton'] at h1
   rcases h1 with ⟨a, ha⟩
   have hz' : z = a * ((N : ℕ) : O) := by
     refine Subtype.ext <| (TauCeti.isUnit_natCast_of_ne_zero ℚ hk).mul_left_cancel ?_
@@ -230,8 +230,8 @@ lemma eq_zero_of_natCast_mul_eq_zero {k : ℕ} (hk : k ≠ 0) (h : (k : O.comple
       simpa using congrArg Subtype.val ha
     rw [← ha', MulMemClass.coe_mul, ← mul_assoc, ← mul_assoc, Nat.cast_comm k (a : B)]
     rfl
-  rw [← c.2 N (K * N) (dvd_mul_left _ _), ← hz, hz', Ideal.Quotient.factor_mk]
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr <| Ideal.mul_mem_left _ _ <|
+  rw [← c.2 N (K * N) (dvd_mul_left _ _), ← hz, hz', factor_mk]
+  exact eq_zero_iff_mem.mpr <| Ideal.mul_mem_left _ _ <|
     Ideal.mem_span_singleton_self _
 
 lemma exists_natCast_mul_mem (hO : O.IsQuaternionOrder) (x : B) :
@@ -353,12 +353,12 @@ lemma mem_of_toFiniteAdelicAlgebra_mem
   let N : ℕ+ := ⟨n, Nat.pos_of_ne_zero hn⟩
   have h5 : Ideal.Quotient.mk (Ideal.span {((N : ℕ) : O)}) ⟨_, hnx⟩ = 0 := by
     have h6 : ((n : ℕ) : O ⧸ Ideal.span {((N : ℕ) : O)}) = 0 := by
-      rw [← map_natCast (Ideal.Quotient.mk _), Ideal.Quotient.eq_zero_iff_mem]
+      rw [← map_natCast (Ideal.Quotient.mk _), eq_zero_iff_mem]
       exact Ideal.mem_span_singleton_self _
     refine (congrFun (congrArg Subtype.val h4) N).trans ?_
     rw [MulMemClass.coe_mul, Pi.mul_apply, SubringClass.coe_natCast, Pi.natCast_apply, h6,
       zero_mul]
-  rcases Ideal.mem_span_singleton'.mp (Ideal.Quotient.eq_zero_iff_mem.mp h5) with ⟨a, ha⟩
+  rcases Ideal.mem_span_singleton'.mp (eq_zero_iff_mem.mp h5) with ⟨a, ha⟩
   have hxa : x = a := (TauCeti.isUnit_natCast_of_ne_zero ℚ hn).mul_left_cancel <|
     (congrArg Subtype.val ha).symm.trans <| by
       rw [MulMemClass.coe_mul, SubringClass.coe_natCast, Nat.cast_comm n (a : B)]

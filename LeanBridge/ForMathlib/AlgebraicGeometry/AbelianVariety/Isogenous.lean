@@ -35,12 +35,11 @@ namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 universe u
 
-variable {K : Type u} [Field K] {A B C : AbelianVariety K} {f : A ⟶ B} (hf : IsIsogeny f)
+variable {K : Type u} [Field K] {A B C : AbelianVariety K} {f : A ⟶ B}
 
-include hf in
 /-- The kernel `A ×_B Spec K` of an isogeny `f : A ⟶ B`, its fibre over the zero section of `B`, is
 finite over `K`: an isogeny is a surjective homomorphism with finite kernel. -/
-lemma IsIsogeny.isFinite_pullback_snd_zeroSection :
+lemma IsIsogeny.isFinite_pullback_snd_zeroSection (hf : IsIsogeny f) :
     IsFinite (pullback.snd (Hom.toSchemeHom f) B.zeroSection) :=
   have : IsFinite (Hom.toSchemeHom f) := hf.isFinite
   inferInstance
@@ -52,8 +51,7 @@ surjective. -/
 def IsIsogenous : Prop :=
   ∃ f : A ⟶ B, IsIsogeny f
 
-include hf in
-lemma IsIsogeny.isIsogenous : IsIsogenous A B :=
+lemma IsIsogeny.isIsogenous (hf : IsIsogeny f) : IsIsogenous A B :=
   ⟨f, hf⟩
 
 variable (A) in

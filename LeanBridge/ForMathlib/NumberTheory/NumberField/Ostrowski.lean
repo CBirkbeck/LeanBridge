@@ -48,7 +48,7 @@ and `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
   are the real and the complex places.
 -/
 
-open Filter Finset IsDedekindDomain Module NumberField Polynomial Topology
+open Algebra Filter Finset IsDedekindDomain Module NumberField Polynomial Topology
 
 namespace AbsoluteValue
 
@@ -160,7 +160,7 @@ lemma one_le_finrank_mul_rpow {t : ℝ} (ht : 0 < t)
     (hvt : ∀ q : ℚ, v (algebraMap ℚ K q) = |(q : ℝ)| ^ t) {a : K} (ha : 1 < v a) {B : ℝ}
     (hB0 : 0 ≤ B) (hB1 : B ≤ 1) (hB : ∀ φ : K →+* ℂ, ‖φ a‖ ≤ B) (n : ℕ) :
     1 ≤ finrank ℚ K * (2 ^ finrank ℚ K * B ^ n) ^ t := by
-  have hi : IsIntegral ℚ (a ^ n) := Algebra.IsIntegral.isIntegral _
+  have hi : IsIntegral ℚ (a ^ n) := IsIntegral.isIntegral _
   have he : (a ^ n) ^ (minpoly ℚ (a ^ n)).natDegree = -∑ i ∈ range (minpoly ℚ (a ^ n)).natDegree,
       algebraMap ℚ K ((minpoly ℚ (a ^ n)).coeff i) * (a ^ n) ^ i :=
     pow_natDegree_eq_neg_sum (minpoly.monic hi) (minpoly.aeval ℚ (a ^ n))
@@ -204,6 +204,7 @@ lemma one_le_finrank_mul_rpow {t : ℝ} (ht : 0 < t)
   exact hy1.trans <| hle'.trans <| mul_le_mul_of_nonneg_right (by exact_mod_cast hmd)
     (by positivity)
 
+open Rat in
 /-- An archimedean absolute value on a number field is equivalent to an infinite place. -/
 lemma exists_infinitePlace_isEquiv (hv : ¬IsNonarchimedean v) :
     ∃ w : InfinitePlace K, w.1.IsEquiv v := by
@@ -211,7 +212,7 @@ lemma exists_infinitePlace_isEquiv (hv : ¬IsNonarchimedean v) :
   push Not at hne
   have hbdd : ¬∀ n : ℕ, v.comp (algebraMap ℚ K).injective n ≤ 1 :=
     fun h ↦ hv <| isNonarchimedean_of_forall_natCast_le_one fun n ↦ by simpa using h n
-  rcases isEquiv_iff_exists_rpow_eq.mp (Rat.AbsoluteValue.equiv_real_of_unbounded hbdd).symm with
+  rcases isEquiv_iff_exists_rpow_eq.mp (AbsoluteValue.equiv_real_of_unbounded hbdd).symm with
     ⟨t, ht, hrt⟩
   have hvt (q : ℚ) : v (algebraMap ℚ K q) = |(q : ℝ)| ^ t := by
     simpa using (congrFun hrt q).symm

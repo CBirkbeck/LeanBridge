@@ -39,7 +39,8 @@ the choice. Its value is the parity of the representation.
   representation is either even or odd, and not both.
 -/
 
-open Algebra Field.absoluteGaloisGroup
+open Algebra Field absoluteGaloisGroup
+
 open scoped ComplexConjugate
 
 namespace Field.absoluteGaloisGroup

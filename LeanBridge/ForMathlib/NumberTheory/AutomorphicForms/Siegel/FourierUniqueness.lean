@@ -13,6 +13,9 @@ The proof restricts the expansion to `τ = X + i` with `X = N (A + Aᵀ)` for re
 an absolutely convergent Fourier series on the torus `(ℝ / ℤ)^{g × g}`, whose coefficients
 `a(n) e^{-2π tr n}` are recovered from the orthonormality of the monomials in `L²`.
 
+The measure on `ℝ / ℤ` is the Haar probability measure, given by the local instance
+`MeasureSpace UnitAddCircle` as in `Mathlib.Analysis.Fourier.AddCircleMulti`.
+
 ## Main results
 
 * `UnitAddTorus.eq_zero_of_hasSum_mFourier`: an absolutely convergent Fourier series on the torus
@@ -26,8 +29,7 @@ an absolutely convergent Fourier series on the torus `(ℝ / ℤ)^{g × g}`, who
 
 open Complex Matrix MeasureTheory Real UnitAddTorus
 
-/-- The Haar probability measure on `ℝ / ℤ`, as in `Mathlib.Analysis.Fourier.AddCircleMulti`. -/
-noncomputable local instance unitAddCircleHaarMeasureSpace : MeasureSpace UnitAddCircle :=
+noncomputable local instance : MeasureSpace UnitAddCircle :=
   ⟨AddCircle.haarAddCircle⟩
 
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
@@ -79,8 +81,8 @@ private noncomputable def torusPoint (x : l × l → ℝ) : SiegelUpperHalfSpace
     ext i j
     simp [Matrix.one_apply, apply_ite]
 
-private lemma exp_trace_torusPoint (x : l × l → ℝ) {n : Matrix l l ℚ} (hn : nᵀ = n)
-    {k : l × l → ℤ} (hk : ∀ p, (k p : ℚ) = 2 * N * n p.1 p.2) :
+private lemma exp_trace_torusPoint (x : l × l → ℝ) {n : Matrix l l ℚ} (hn : nᵀ = n) {k : l × l → ℤ}
+    (hk : ∀ p, (k p : ℚ) = 2 * N * n p.1 p.2) :
     cexp (2 * π * I * (n.map ((↑) : ℚ → ℂ) * (torusPoint l N x).val).trace) =
       mFourier k (fun p ↦ (x p : UnitAddCircle)) * cexp (-2 * π * n.trace) := by
   have hs (i j : l) : n j i = n i j := congrFun (congrFun hn i) j

@@ -61,8 +61,8 @@ noncomputable def frickeMatrix : GL (Fin 2) K :=
   GeneralLinearGroup.mkOfDetNeZero !![0, -1; (n : K), 0] <| by
     simpa using NeZero.ne n
 
-lemma frickeMatrix_map : ((frickeMatrix n : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).map σ =
-    !![0, -1; σ n, 0] := by
+lemma frickeMatrix_map :
+    ((frickeMatrix n : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).map σ = !![0, -1; σ n, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [frickeMatrix]
 
@@ -77,7 +77,7 @@ lemma slRepresentative_frickeMatrix_mul_self :
   have hσ : σ n ≠ 0 := (map_ne_zero σ).mpr <| RingOfIntegers.coe_ne_zero_iff.mpr <| NeZero.ne n
   have hs : (σ n ^ (2⁻¹ : ℂ)) ^ 2 = σ n := by simp
   refine Subtype.ext ?_
-  rw [Matrix.SpecialLinearGroup.coe_mul, coe_slRepresentative_frickeMatrix,
+  rw [(slRepresentative σ (frickeMatrix n)).coe_mul, coe_slRepresentative_frickeMatrix,
     SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   generalize σ n ^ (2⁻¹ : ℂ) = r at hs
   rw [← hs] at hσ ⊢
@@ -89,8 +89,7 @@ variable [IsTotallyComplex K]
 
 /-- **The Fricke involution normalises `Γ₀(n)`**: for `x ∈ Γ₀(n)`, `W_n x W_n⁻¹ ∈ Γ₀(n)`, as
 `W_n (a, b; c, d) W_n⁻¹ = (d, -c/n; -nb, a)`. -/
-lemma frickeMatrix_mul_mul_inv_mem {x : GL (Fin 2) K}
-    (hx : x ∈ bianchiGammaZero (Ideal.span {n})) :
+lemma frickeMatrix_mul_mul_inv_mem {x : GL (Fin 2) K} (hx : x ∈ bianchiGammaZero (Ideal.span {n})) :
     frickeMatrix n * x * (frickeMatrix n)⁻¹ ∈ bianchiGammaZero (Ideal.span {n}) := by
   rcases (mem_bianchiGammaZero_iff x).mp hx with ⟨γ, hγ, rfl⟩
   rcases Ideal.mem_span_singleton'.mp hγ with ⟨c, hc⟩
@@ -179,6 +178,7 @@ namespace BianchiNewformOfWeight
 
 variable {σ k n} (F : BianchiNewformOfWeight σ k (Ideal.span {n}))
 
+variable (ε) in
 /-- A Bianchi newform `F` of weight `k` and principal level `(n)` has **sign** `ε` (LMFDB
 `mf.bianchi.sign`) if it is an eigenform of the Fricke involution `W_n` (`bianchiFricke`) with
 eigenvalue `-ε`. The sign is then `±1` (`HasSign.eq_one_or_eq_neg_one`) and unique (`HasSign.eq`).
@@ -186,7 +186,7 @@ Every newform of level `(n)` has a sign, that is, is an eigenform of `W_n`
 (`exists_bianchiFricke_eq_smul`); the LMFDB states that the sign is the sign of the functional
 equation of the L-function of `F`, which holds only for `k ≡ 2 mod 4`
 (`neg_one_pow_mul_eq_neg_one_pow`). -/
-def HasSign (ε : ℂ) : Prop :=
+def HasSign : Prop :=
   bianchiFricke σ k n F.toBianchiModularForm = -ε • F.toBianchiModularForm
 
 lemma hasSign_iff_hasBianchiSign : F.HasSign ε ↔ HasBianchiSign σ k (F := F.toFun) n ε :=

@@ -333,7 +333,7 @@ lemma exists_segment_of_pointType_eq_C {e₀ : ℕ} (he₀ : addVal R (p : R) = 
     exact lt_of_mul_lt_mul_left (lt_of_add_lt_add_left hPk') hpow.le
   refine ⟨k, m, hkw, hv, ?_, hrm, fun hlt ↦ ?_, hσeq⟩
   · have h₀ : (0 : ℚ) < m :=
-      lt_of_le_of_lt hrk hrm
+      hrk.trans_lt hrm
     exact Nat.one_le_iff_ne_zero.mpr fun hm₀ ↦ by simp [hm₀] at h₀
   · have h₁ : (σ : ℚ) / I.ramificationIndex < I.swanSlope (k + 1) :=
       hnext hlt

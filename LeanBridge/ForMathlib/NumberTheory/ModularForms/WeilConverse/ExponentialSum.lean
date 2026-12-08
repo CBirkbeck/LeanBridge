@@ -173,7 +173,7 @@ lemma exists_norm_expSum_le (hC : ∀ n : ℕ, n ≠ 0 → ‖c n‖ ≤ C * (n 
     (hc.summable_norm_mul_exp z.im_pos).congr fun n ↦ by
       rw [norm_mul, norm_cexp_two_pi_I_mul]
       rfl
-  refine (norm_tsum_le_tsum_norm h1).trans (le_trans (le_of_eq ?_) (hK _ z.im_pos))
+  refine (norm_tsum_le_tsum_norm h1).trans ((hK _ z.im_pos).trans' (le_of_eq ?_))
   simp only [norm_mul, norm_cexp_two_pi_I_mul]
   rfl
 

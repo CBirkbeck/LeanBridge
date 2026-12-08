@@ -85,19 +85,22 @@ lemma single_mem_coneAlgebra (hμ : μ ∈ satakeCone n) (c : ℂ) : single μ c
 
 /-! ### The dominant weight of an orbit -/
 
-lemma coeff_weylSign_of_mem (hf : f ∈ weylInvariants n) (j : Fin n) (μ : SatakeWeight n) :
+variable (μ) in
+lemma coeff_weylSign_of_mem (hf : f ∈ weylInvariants n) (j : Fin n) :
     f.coeff (weylSign j μ) = f.coeff μ := by
   have h : (domCongr ℂ ℂ (weylSign j) f).coeff (weylSign j μ) = f.coeff μ := by
     rw [coeff_domCongr, MulEquiv.symm_apply_apply]
   rwa [domCongr_weylSign_of_mem j hf] at h
 
-lemma coeff_weylPerm_of_mem (hf : f ∈ weylInvariants n) (σ : Equiv.Perm (Fin n))
-    (μ : SatakeWeight n) : f.coeff (weylPerm σ μ) = f.coeff μ := by
+variable (μ) in
+lemma coeff_weylPerm_of_mem (hf : f ∈ weylInvariants n) (σ : Equiv.Perm (Fin n)) :
+    f.coeff (weylPerm σ μ) = f.coeff μ := by
   have h : (domCongr ℂ ℂ (weylPerm σ) f).coeff (weylPerm σ μ) = f.coeff μ := by
     rw [coeff_domCongr, MulEquiv.symm_apply_apply]
   rwa [domCongr_weylPerm_of_mem σ hf] at h
 
-lemma coeff_ofAdd_ite_of_mem (hf : f ∈ weylInvariants n) (μ : SatakeWeight n) (s : Finset (Fin n)) :
+variable (μ) in
+lemma coeff_ofAdd_ite_of_mem (hf : f ∈ weylInvariants n) (s : Finset (Fin n)) :
     f.coeff (.ofAdd (μ.toAdd.1, fun j ↦ if j ∈ s then μ.toAdd.1 - μ.toAdd.2 j else μ.toAdd.2 j)) =
       f.coeff μ := by
   induction s using Finset.induction_on with
@@ -112,7 +115,7 @@ lemma coeff_ofAdd_ite_of_mem (hf : f ∈ weylInvariants n) (μ : SatakeWeight n)
       rcases eq_or_ne i j with rfl | hi
       · simp [hj]
       · simp [hi]
-    rw [← e, coeff_weylSign_of_mem hf, ih]
+    rw [← e, coeff_weylSign_of_mem _ hf, ih]
 
 lemma exists_coeff_eq_dominantWeight (hμ : μ ∈ satakeCone n) :
     ∃ (δ : ℕ) (a : Fin n → ℕ), Monotone a ∧ (∀ j, 2 * a j ≤ δ) ∧
@@ -141,7 +144,7 @@ lemma exists_coeff_eq_dominantWeight (hμ : μ ∈ satakeCone n) :
       simp only [Function.comp_apply, Equiv.symm_symm, Finset.mem_filter, Finset.mem_univ,
         true_and, Int.toNat_of_nonneg h.2, u]
       split_ifs <;> omega
-    rw [← e, coeff_weylPerm_of_mem hf, coeff_ofAdd_ite_of_mem hf]
+    rw [← e, coeff_weylPerm_of_mem _ hf, coeff_ofAdd_ite_of_mem _ hf]
 
 /-! ### Heights of exponents -/
 
@@ -267,8 +270,8 @@ lemma expHeight_lt_of_coeff_ne_zero (ha : ∀ j, a j ≤ δ) (hmono : Monotone a
   lt_of_le_of_ne (Finset.sum_le_sum fun k _ ↦ sum_le_sum_dominantWeight p ha hmono h2 h k _)
     fun he ↦ hne (eq_of_forall_sum_le (sum_le_sum_dominantWeight p ha hmono h2 h) he.ge).symm
 
-lemma exists_satakeMapUniv_eq_of_lt (N : ℕ) {f : SatakeLaurent n} (hf : f ∈ weylInvariants n)
-    (hc : f ∈ coneAlgebra n) (hN : ∀ δ a, Monotone a → (∀ j, 2 * a j ≤ δ) →
+lemma exists_satakeMapUniv_eq_of_lt (N : ℕ) (hf : f ∈ weylInvariants n) (hc : f ∈ coneAlgebra n)
+    (hN : ∀ δ a, Monotone a → (∀ j, 2 * a j ≤ δ) →
       f.coeff (dominantWeight δ a) ≠ 0 → (n + 1) * (n * δ) < expHeight n a + N) :
     ∃ T, satakeMapUniv p T = f := by
   induction N generalizing f with

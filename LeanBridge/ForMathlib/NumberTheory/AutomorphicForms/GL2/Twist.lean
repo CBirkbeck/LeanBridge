@@ -381,8 +381,8 @@ lemma hasModerateGrowth_charDet : HasModerateGrowth (charDet χ) := fun y ↦ by
 
 /-! ### The twist of an automorphic form -/
 
-lemma exists_openSubgroup_charDet : ∃ U : OpenSubgroup (GL (Fin 2) 𝔸ᶠ[F]),
-    ∀ u ∈ U, charDet χ (ofFin F u) = 1 := by
+lemma exists_openSubgroup_charDet :
+    ∃ U : OpenSubgroup (GL (Fin 2) 𝔸ᶠ[F]), ∀ u ∈ U, charDet χ (ofFin F u) = 1 := by
   rcases χ.exists_modulus_finitePart_eq_one with ⟨𝔪, h𝔪⟩
   let f : GL (Fin 2) 𝔸ᶠ[F] →* IdeleGroup (𝓞 F) F :=
     (IdeleGroup.ofFiniteIdele (𝓞 F) F).comp GeneralLinearGroup.det

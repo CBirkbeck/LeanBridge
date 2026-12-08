@@ -29,7 +29,7 @@ any modulus is minimal when the characters of prime power modulus into which it 
 * `DirichletCharacter.isMinimal_one`: the trivial character modulo `N` is minimal if `16 ∤ N`.
 -/
 
-open TauCeti.Nat (isExactDivisor_primePow)
+open TauCeti
 
 namespace DirichletCharacter
 
@@ -43,7 +43,7 @@ prime power modulus into which `ψ` factors uniquely
 noncomputable def primePowerPart (ψ : DirichletCharacter R N) :
     DirichletCharacter R (p ^ N.factorization p) :=
   MulChar.ofUnitHom <| (ψ.toUnitHom.comp
-    isExactDivisor_primePow.unitsEquivProd.symm.toMonoidHom).comp (MonoidHom.inl _ _)
+    Nat.isExactDivisor_primePow.unitsEquivProd.symm.toMonoidHom).comp (MonoidHom.inl _ _)
 
 lemma primePowerPart_one : primePowerPart p (1 : DirichletCharacter R N) = 1 := by
   ext u

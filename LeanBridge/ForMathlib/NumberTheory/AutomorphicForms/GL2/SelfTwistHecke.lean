@@ -249,8 +249,8 @@ private lemma isOpen_adicCompletionIntegers :
     IsOpen (v.adicCompletionIntegers F : Set (v.adicCompletion F)) :=
   Valued.isOpen_valuationSubring _
 
-private lemma continuous_of_mem_localSpan (h𝒰 : ∀ u ∈ 𝒰, IsSphericalAt v u)
-    (hw : w ∈ localSpan v 𝒰) (g : AdelicGL2 F) :
+private lemma continuous_of_mem_localSpan (h𝒰 : ∀ u ∈ 𝒰, IsSphericalAt v u) (hw : w ∈ localSpan v 𝒰)
+    (g : AdelicGL2 F) :
     Continuous fun k : (v.adicCompletionIntegers F).gl2 ↦ w (g * ofFin F (localGL v k)) := by
   induction hw using Submodule.span_induction with
   | mem w hw =>

@@ -108,7 +108,7 @@ private lemma lintegral_tsum_siegelSeed_lt_top (hadm : IsAdmissibleForm (rhoKJ k
       exact mul_le_mul_of_nonneg_left (h₂ τ hτ) (norm_nonneg _)) with ⟨C₁, N, hC₁⟩
   have hS : Summable fun x : SiegelParabolicCosets (Fin 2) ↦ ‖siegelPlucker x.out‖ ^ (-k) :=
     summable_norm_siegelPlucker_zpow hk
-  refine lt_of_le_of_lt (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_)
+  refine (setLIntegral_mono' measurableSet_siegelSet fun τ hτ ↦ ?_).trans_lt
     (lintegral_siegelSet_mul_pow_lt_top
       (|C₁| * 225 ^ k * ∑' x : SiegelParabolicCosets (Fin 2), ‖siegelPlucker x.out‖ ^ (-k)) N
         Real.pi_pos)

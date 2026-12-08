@@ -99,8 +99,7 @@ lemma ofDirichletCharacter_ideleOfMixed (hr : 0 < ratMixedEquiv (r : mixedSpace 
     simp [ideleOfMixed]
   exact Units.ext ((ofDirichletCharacter_apply_of_mem ψ hx ha).trans (by simp))
 
-lemma ofDirichletCharacter_ofFiniteIdele {u : 𝔸ᶠ[ℚ]ˣ} (hu : u ∈ integralUnits (𝓞 ℚ) ℚ)
-    (ha₀ : 0 < a)
+lemma ofDirichletCharacter_ofFiniteIdele {u : 𝔸ᶠ[ℚ]ˣ} (hu : u ∈ integralUnits (𝓞 ℚ) ℚ) (ha₀ : 0 < a)
     (ha : algebraMap ℚ 𝔸ᶠ[ℚ] (a : ℚ) * u - 1 ∈ adelicIdeal (Ideal.span {(N : 𝓞 ℚ)})) :
     (HeckeCharacter.ofDirichletCharacter N (NeZero.ne N) ψ
       (QuotientGroup.mk (IdeleGroup.ofFiniteIdele (𝓞 ℚ) ℚ u)) : ℂ) = ψ a := by

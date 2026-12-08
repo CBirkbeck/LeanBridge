@@ -45,7 +45,7 @@ The cyclic group `C_n` is `ZMod n`, and the product of the cyclic groups of a li
   multiplicative group `G`, whose invariants are those of `Additive G`.
 -/
 
-open Finset
+open Finset AddCommGroup
 
 namespace AddCommGroup
 
@@ -58,12 +58,9 @@ def insertDvd (a : ℕ) : List ℕ → List ℕ
   | m :: l => m.lcm a :: insertDvd (m.gcd a) l
 
 variable {G H : Type*} [AddCommGroup G] [AddCommGroup H] {a c m n x : ℕ} {l L L' : List ℕ}
-  (ha : a ≠ 0) (hl : ∀ m ∈ l, m ≠ 0) (hx : x ∈ insertDvd a l) (hL : ∀ m ∈ L, 1 < m)
-  (hL' : ∀ m ∈ L', 1 < m) (e : G ≃+ Π i : Fin L.length, ZMod L[i])
 
 variable (n) in
-include ha in
-private lemma gcd_lcm_mul_gcd_gcd (hm : m ≠ 0) :
+private lemma gcd_lcm_mul_gcd_gcd (ha : a ≠ 0) (hm : m ≠ 0) :
     (m.lcm a).gcd n * (m.gcd a).gcd n = m.gcd n * a.gcd n := by
   have hlcm : m.lcm a ≠ 0 := Nat.lcm_ne_zero hm ha
   have hgcd : m.gcd a ≠ 0 := Nat.gcd_ne_zero_left hm
@@ -83,8 +80,7 @@ private lemma gcd_lcm_mul_gcd_gcd (hm : m ≠ 0) :
     omega
 
 variable (n) in
-include ha hl in
-private lemma prod_map_gcd_insertDvd :
+private lemma prod_map_gcd_insertDvd (ha : a ≠ 0) (hl : ∀ m ∈ l, m ≠ 0) :
     ((insertDvd a l).map (·.gcd n)).prod = a.gcd n * (l.map (·.gcd n)).prod := by
   induction l generalizing a with
   | nil => by_cases h : a = 1 <;> simp [insertDvd, h]
@@ -97,8 +93,8 @@ private lemma prod_map_gcd_insertDvd :
 private lemma mem_insertDvd_nil : x ∈ insertDvd a [] ↔ x = a ∧ a ≠ 1 := by
   by_cases h : a = 1 <;> simp [insertDvd, h]
 
-include hx in
-private lemma dvd_of_mem_insertDvd (hac : a ∣ c) (hlc : ∀ m ∈ l, m ∣ c) : x ∣ c := by
+private lemma dvd_of_mem_insertDvd (hx : x ∈ insertDvd a l) (hac : a ∣ c) (hlc : ∀ m ∈ l, m ∣ c) :
+    x ∣ c := by
   induction l generalizing a with
   | nil => exact (mem_insertDvd_nil.mp hx).1 ▸ hac
   | cons m l ih =>
@@ -107,8 +103,8 @@ private lemma dvd_of_mem_insertDvd (hac : a ∣ c) (hlc : ∀ m ∈ l, m ∣ c) 
     · exact Nat.lcm_dvd hmc hac
     · exact ih hx ((Nat.gcd_dvd_right m a).trans hac) hlc'
 
-include ha hx in
-private lemma one_lt_of_mem_insertDvd (hl₁ : ∀ m ∈ l, 1 < m) : 1 < x := by
+private lemma one_lt_of_mem_insertDvd (ha : a ≠ 0) (hx : x ∈ insertDvd a l) (hl₁ : ∀ m ∈ l, 1 < m) :
+    1 < x := by
   induction l generalizing a with
   | nil =>
     rcases mem_insertDvd_nil.mp hx with ⟨rfl, h⟩
@@ -130,8 +126,8 @@ private lemma pairwise_insertDvd (hlp : l.Pairwise fun x y ↦ y ∣ x) :
       ((Nat.gcd_dvd_left m a).trans (Nat.dvd_lcm_left m a))
       fun z hz ↦ (hlp.1 z hz).trans (Nat.dvd_lcm_left m a), ih hlp.2⟩
 
-include hl in
-private lemma one_lt_of_mem_foldr_insertDvd (hxl : x ∈ l.foldr insertDvd []) : 1 < x := by
+private lemma one_lt_of_mem_foldr_insertDvd (hl : ∀ m ∈ l, m ≠ 0) (hxl : x ∈ l.foldr insertDvd []) :
+    1 < x := by
   induction l generalizing x with
   | nil => simp at hxl
   | cons a l ih =>
@@ -139,8 +135,7 @@ private lemma one_lt_of_mem_foldr_insertDvd (hxl : x ∈ l.foldr insertDvd []) :
     exact one_lt_of_mem_insertDvd ha hxl fun _ ↦ ih hl'
 
 variable (n) in
-include hl in
-private lemma prod_map_gcd_foldr_insertDvd :
+private lemma prod_map_gcd_foldr_insertDvd (hl : ∀ m ∈ l, m ≠ 0) :
     ((l.foldr insertDvd []).map (·.gcd n)).prod = (l.map (·.gcd n)).prod := by
   induction l with
   | nil => rfl
@@ -157,8 +152,7 @@ private lemma pairwise_foldr_insertDvd : (l.foldr insertDvd []).Pairwise fun x y
   | cons a l ih => exact pairwise_insertDvd ih
 
 variable (n) in
-include hl in
-private lemma prod_map_gcd_le : (l.map (·.gcd n)).prod ≤ l.prod := by
+private lemma prod_map_gcd_le (hl : ∀ m ∈ l, m ≠ 0) : (l.map (·.gcd n)).prod ≤ l.prod := by
   induction l with
   | nil => rfl
   | cons m l ih =>
@@ -166,8 +160,8 @@ private lemma prod_map_gcd_le : (l.map (·.gcd n)).prod ≤ l.prod := by
     rw [List.map_cons, List.prod_cons, List.prod_cons]
     exact Nat.mul_le_mul (Nat.gcd_le_left n (Nat.pos_of_ne_zero hm)) (ih hl')
 
-include hl in
-private lemma prod_map_gcd_eq_prod_iff : (l.map (·.gcd n)).prod = l.prod ↔ ∀ m ∈ l, m ∣ n := by
+private lemma prod_map_gcd_eq_prod_iff (hl : ∀ m ∈ l, m ≠ 0) :
+    (l.map (·.gcd n)).prod = l.prod ↔ ∀ m ∈ l, m ∣ n := by
   induction l with
   | nil => simp
   | cons m l ih =>
@@ -188,9 +182,8 @@ private lemma prod_map_gcd_eq_prod_iff_dvd (hal : ∀ m ∈ a :: l, 1 < m)
   rw [prod_map_gcd_eq_prod_iff fun m hm ↦ Nat.ne_zero_of_lt (hal m hm), List.forall_mem_cons]
   exact ⟨And.left, fun h ↦ ⟨h, fun m hm ↦ (List.pairwise_cons.mp hc |>.1 m hm).trans h⟩⟩
 
-include hL hL' in
-private lemma eq_of_prod_map_gcd_eq (hc : L.Pairwise fun x y ↦ y ∣ x)
-    (hc' : L'.Pairwise fun x y ↦ y ∣ x)
+private lemma eq_of_prod_map_gcd_eq (hL : ∀ m ∈ L, 1 < m) (hL' : ∀ m ∈ L', 1 < m)
+    (hc : L.Pairwise fun x y ↦ y ∣ x) (hc' : L'.Pairwise fun x y ↦ y ∣ x)
     (h : ∀ n, (L.map (·.gcd n)).prod = (L'.map (·.gcd n)).prod) : L = L' := by
   induction L generalizing L' with
   | nil =>
@@ -219,13 +212,11 @@ private lemma eq_of_prod_map_gcd_eq (hc : L.Pairwise fun x y ↦ y ∣ x)
           (zero_lt_one.trans (hL a List.mem_cons_self))) ?_
       simpa using h n
 
-include hL in
-private lemma neZero_getElem (i : Fin L.length) : NeZero L[i] :=
+private lemma neZero_getElem (hL : ∀ m ∈ L, 1 < m) (i : Fin L.length) : NeZero L[i] :=
   ⟨Nat.ne_zero_of_lt (hL _ (List.getElem_mem i.2))⟩
 
 variable (n) in
-include hL in
-lemma card_ker_nsmul_pi_fin_zmod :
+lemma card_ker_nsmul_pi_fin_zmod (hL : ∀ m ∈ L, 1 < m) :
     Nat.card (nsmulAddMonoidHom (α := Π i : Fin L.length, ZMod L[i]) n).ker =
       (L.map (·.gcd n)).prod := by
   have (i : Fin L.length) : NeZero L[i] := neZero_getElem hL i
@@ -233,13 +224,12 @@ lemma card_ker_nsmul_pi_fin_zmod :
   exact Fin.prod_univ_fun_getElem L (·.gcd n)
 
 variable (n) in
-include hL e in
-lemma prod_map_gcd_eq_card_ker_nsmul :
+lemma prod_map_gcd_eq_card_ker_nsmul (hL : ∀ m ∈ L, 1 < m)
+    (e : G ≃+ Π i : Fin L.length, ZMod L[i]) :
     (L.map (·.gcd n)).prod = Nat.card (nsmulAddMonoidHom n : G →+ G).ker :=
   (card_ker_nsmul_pi_fin_zmod n hL).symm.trans (card_ker_nsmul_congr n e).symm
 
-include e in
-lemma prod_eq_card_of_addEquiv : L.prod = Nat.card G := by
+lemma prod_eq_card_of_addEquiv (e : G ≃+ Π i : Fin L.length, ZMod L[i]) : L.prod = Nat.card G := by
   rw [Nat.card_congr e.toEquiv, Nat.card_pi]
   simp
 
@@ -248,9 +238,9 @@ private lemma map_univ_val_getElem : univ.val.map (fun i : Fin L.length ↦ L[i]
 
 variable [Finite G] [Finite H]
 
-include hL in
-lemma nonempty_addEquiv_pi_fin_zmod (h : ∀ n, Nat.card (nsmulAddMonoidHom n : G →+ G).ker =
-    (L.map (·.gcd n)).prod) : Nonempty (G ≃+ Π i : Fin L.length, ZMod L[i]) := by
+lemma nonempty_addEquiv_pi_fin_zmod (hL : ∀ m ∈ L, 1 < m)
+    (h : ∀ n, Nat.card (nsmulAddMonoidHom n : G →+ G).ker = (L.map (·.gcd n)).prod) :
+    Nonempty (G ≃+ Π i : Fin L.length, ZMod L[i]) := by
   have (i : Fin L.length) : NeZero L[i] := neZero_getElem hL i
   exact nonempty_addEquiv_of_card_ker_nsmul_eq fun n ↦
     (h n).trans (card_ker_nsmul_pi_fin_zmod n hL).symm
@@ -346,8 +336,8 @@ lemma primaryAbelianInvariants_eq_iff : primaryAbelianInvariants G = L ↔ (∀ 
   rcases (exists_isPrimePow_pairwise_addEquiv_pi_zmod G).choose_spec with ⟨hL', hs', ⟨e'⟩⟩
   rcases exists_equiv_of_addEquiv_pi_zmod (fun i ↦ hL' _ (List.getElem_mem i.2))
     (fun j ↦ hL _ (List.getElem_mem j.2)) e' e with ⟨σ, hσ⟩
-  refine List.Perm.eq_of_pairwise (fun a b _ _ hab hba ↦ congrArg Prod.snd <|
-    toLex.injective <| le_antisymm hab hba) hs' hs <| Multiset.coe_eq_coe.mp ?_
+  refine (Multiset.coe_eq_coe.mp ?_).eq_of_pairwise (fun a b _ _ hab hba ↦ congrArg Prod.snd <|
+    toLex.injective <| le_antisymm hab hba) hs' hs
   rw [← map_univ_val_getElem, ← map_univ_val_getElem, ← Multiset.map_univ_val_equiv σ,
     Multiset.map_map]
   exact Multiset.map_congr rfl fun i _ ↦ (hσ i).symm
@@ -364,8 +354,6 @@ lemma prod_primaryAbelianInvariants : (primaryAbelianInvariants G).prod = Nat.ca
 end AddCommGroup
 
 namespace CommGroup
-
-open AddCommGroup
 
 variable {G : Type*} [CommGroup G] {L : List ℕ}
 

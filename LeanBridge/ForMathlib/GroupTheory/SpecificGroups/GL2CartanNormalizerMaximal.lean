@@ -57,7 +57,7 @@ for `Ns` at `p = 3` and `p = 5`, where the image of `Ns` in `PGL₂(𝔽_p)`, a 
   split Cartan subgroup when `p = 3` or `p = 5`.
 -/
 
-open Matrix Module TauCeti
+open Algebra Matrix Module TauCeti
 
 namespace Matrix.GeneralLinearGroup
 
@@ -69,9 +69,8 @@ lemma orderOf_perm_fin_four_le_four (σ : Equiv.Perm (Fin 4)) : orderOf σ ≤ 4
   · exact orderOf_le_of_pow_eq_one (by norm_num) h
   · exact (orderOf_le_of_pow_eq_one (by norm_num) h).trans (by norm_num)
 
-lemma orderOf_alternatingGroup_fin_five_le_five (σ : alternatingGroup (Fin 5)) :
-    orderOf σ ≤ 5 := by
-  have h : ∀ τ : Equiv.Perm (Fin 5), Equiv.Perm.sign τ = 1 → τ ^ 2 = 1 ∨ τ ^ 3 = 1 ∨ τ ^ 5 = 1 := by
+lemma orderOf_alternatingGroup_fin_five_le_five (σ : alternatingGroup (Fin 5)) : orderOf σ ≤ 5 := by
+  have h : ∀ τ : Equiv.Perm (Fin 5), τ.sign = 1 → τ ^ 2 = 1 ∨ τ ^ 3 = 1 ∨ τ ^ 5 = 1 := by
     decide +kernel
   rw [← Subgroup.orderOf_coe]
   rcases h σ σ.2 with h | h | h
@@ -124,7 +123,7 @@ lemma not_dvd_orderOf_of_mem_cartanSubgroup {A : Type} [CommRing A] [Algebra (ZM
     (hx : x ∈ cartanSubgroup b) : ¬p ∣ orderOf x := by
   intro hdvd
   have : Nontrivial A := nontrivial_of_ne _ _ (b.ne_zero 0)
-  have : IsReduced A := Algebra.FormallyUnramified.isReduced_of_field (ZMod p) A
+  have : IsReduced A := FormallyUnramified.isReduced_of_field (ZMod p) A
   have : CharP A p := charP_of_injective_algebraMap (algebraMap (ZMod p) A).injective p
   have hy : orderOf (x ^ (orderOf x / p)) = p := orderOf_pow_orderOf_div (orderOf_pos x).ne' hdvd
   rcases pow_mem hx (orderOf x / p) with ⟨a, ha⟩
@@ -378,7 +377,7 @@ lemma exists_mem_labelNn_pow_notMem_center (hp : 5 ≤ p) :
     exact orderOf_dvd_of_pow_eq_one h₁
   rcases Nat.exists_eq_add_one_of_ne_zero (by omega : p ≠ 0) with ⟨q, rfl⟩
   have hq : 0 < q := by omega
-  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring)
+  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring1)
   rw [hsq, Nat.add_sub_cancel] at h₂
   nlinarith [Nat.le_of_dvd (by positivity) h₂]
 
@@ -407,7 +406,7 @@ lemma isCoatom_labelNs (h₃ : p ≠ 3) (h₅ : p ≠ 5) : IsCoatom (labelNs p) 
     exact Nat.prime_three
   rcases Nat.exists_eq_add_one_of_ne_zero (by omega : p ≠ 0) with ⟨q, rfl⟩
   have hq : 0 < q := by omega
-  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring)
+  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring1)
   refine ⟨fun h ↦ ?_, fun H hNH ↦ ?_⟩
   · have h' : Nat.card (labelNs (q + 1)) = Nat.card (⊤ : Subgroup (GL (Fin 2) (ZMod (q + 1)))) :=
       by rw [h]
@@ -456,7 +455,7 @@ lemma isCoatom_labelNn (hp : p ≠ 2) : IsCoatom (labelNn p) := by
     omega
   rcases Nat.exists_eq_add_one_of_ne_zero (by omega : p ≠ 0) with ⟨q, rfl⟩
   have hq : 0 < q := by omega
-  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring)
+  have hsq : (q + 1) ^ 2 - 1 = q * (q + 2) := Nat.sub_eq_of_eq_add (by ring1)
   refine ⟨fun h ↦ ?_, fun H hNH ↦ ?_⟩
   · have h' : Nat.card (labelNn (q + 1)) = Nat.card (⊤ : Subgroup (GL (Fin 2) (ZMod (q + 1)))) :=
       by rw [h]

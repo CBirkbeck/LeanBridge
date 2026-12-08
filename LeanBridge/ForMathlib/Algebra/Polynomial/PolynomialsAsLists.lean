@@ -29,7 +29,7 @@ universe u
 
 variable {R : Type*}
 
-def Finsupp.ofList {R : Type*} [DecidableEq R] [Zero R] (xs : List R) : ℕ →₀ R where
+def Finsupp.ofList [DecidableEq R] [Zero R] (xs : List R) : ℕ →₀ R where
   toFun := (fun i => xs.getD i 0)
   support := (Finset.range xs.length).filter (fun i => xs.getD i 0 ≠ 0)
   mem_support_toFun a := by
@@ -38,11 +38,11 @@ def Finsupp.ofList {R : Type*} [DecidableEq R] [Zero R] (xs : List R) : ℕ →�
     apply List.getD_eq_default
 
 /-- Sends the list `[a₀, …, aₙ]` to the polynomial `a₀ + … + aₙ * X ^ n`.  -/
-def Polynomial.ofList {R : Type*} [Semiring R] [DecidableEq R] (xs : List R) : R[X] :=
+def Polynomial.ofList [Semiring R] [DecidableEq R] (xs : List R) : R[X] :=
   .ofCoeff (Finsupp.ofList xs)
 
-@[simp] lemma Polynomial.coeff_ofList {R : Type*} [Semiring R] [DecidableEq R] (xs : List R)
-    (n : ℕ) : (ofList xs).coeff n = xs.getD n 0 := by
+@[simp] lemma Polynomial.coeff_ofList [Semiring R] [DecidableEq R] (xs : List R) (n : ℕ) :
+    (ofList xs).coeff n = xs.getD n 0 := by
   rfl
 
 @[simp]
@@ -79,16 +79,16 @@ def List.dropTrailingZeros [Zero R] [DecidableEq R] : List R → List R
 @[simp] lemma List.dropTrailingZeros_nil [Zero R]  [DecidableEq R]:
     List.dropTrailingZeros (R := R) [] = [] := rfl
 
-@[simp] lemma List.dropTrailingZeros_eq_empty [Zero R]  [DecidableEq R](xs : List R)
-  (hxs : xs.all fun x => x = 0) :
-    List.dropTrailingZeros (R := R) (0 :: xs) = [] := ite_eq_right (by aesop)
+@[simp] lemma List.dropTrailingZeros_eq_empty [Zero R] [DecidableEq R] (xs : List R)
+    (hxs : xs.all fun x => x = 0) : List.dropTrailingZeros (R := R) (0 :: xs) = [] :=
+  ite_eq_right (by aesop)
 
 /-- Convolution of lists, which corresponds to polynomial multiplication. -/
 def List.convolve [Semiring R]: List R → List R → List R
   | [], _ => []
   | _, [] => []
+  -- (a + X * as) * bs = a * bs + X * (as * bs)
   | (a :: as), bs => List.mulAddPointwise a 1 bs (0 :: as.convolve bs)
--- (a + X * as) * bs = a * bs + X * (as * bs)
 
 /-- A more efficient version of dropTrailingZeros in case the last entry is nonzero. -/
 def List.dropTrailingZeros' [Zero R][DecidableEq R] : List R → List R
@@ -124,8 +124,8 @@ lemma ofList_mulPointwise_eq_C_mul [DecidableEq R] [Semiring R] (c : R) (l : Lis
     simp only [mul_add, Polynomial.X_mul, mul_assoc]
 
 @[simp]
-lemma ofList_map [Semiring R ][DecidableEq R] {S : Type*} [Semiring S] [DecidableEq S]
- (l : List R) (f : R →+* S) : Polynomial.map f (ofList l) = ofList (List.map f l) := by
+lemma ofList_map [Semiring R] [DecidableEq R] {S : Type*} [Semiring S] [DecidableEq S] (l : List R)
+    (f : R →+* S) : Polynomial.map f (ofList l) = ofList (List.map f l) := by
   induction l with
   | nil => simp only [List.map_nil, ofList_nil, Polynomial.map_zero]
   | cons a as ha =>
@@ -144,15 +144,15 @@ lemma ofList_zeros [DecidableEq R] [Semiring R] (l : List R) (h : ∀ x ∈ l, x
   | nil => rfl
   | cons a as ha =>
     simp only [ofList_cons]
-    have : ∀ x ∈ as , x = 0 := by exact fun x a_1 => h x (List.Mem.tail a a_1)
-    rw [ha this, h a (List.Mem.head as), map_zero, mul_zero, add_zero]
+    have : ∀ x ∈ as , x = 0 := by exact fun x a_1 => h x (List.mem_cons_of_mem a a_1)
+    rw [ha this, h a List.mem_cons_self, map_zero, mul_zero, add_zero]
 
-lemma List.dropTrailingZeros_of_zero [Zero R] [DecidableEq R]
-    (l : List R) (h : ∀ x ∈ l, x = 0) : l.dropTrailingZeros = [] := by
+lemma List.dropTrailingZeros_of_zero [Zero R] [DecidableEq R] (l : List R) (h : ∀ x ∈ l, x = 0) :
+    l.dropTrailingZeros = [] := by
   match l with
   | [] => rfl
   | (a :: as) =>
-    by_cases h2 : ¬ a = 0 ∨ ∃ x ∈ as, ¬x = 0
+    by_cases h2 : ¬a = 0 ∨ ∃ x ∈ as, ¬x = 0
     · simp only [dropTrailingZeros, ne_eq, decide_not, any_eq_true, Bool.not_eq_eq_eq_not,
       Bool.not_true, decide_eq_false_iff_not, ite_eq_right_iff, reduceCtorEq, imp_false, not_or,
       Decidable.not_not, not_exists, not_and]
@@ -165,7 +165,7 @@ lemma ofList_eq_zero_iff [Semiring R] [DecidableEq R] (l : List R) :
   ofList l = 0 ↔ ∀ x ∈ l, x = 0 := by
   constructor
   · intro hl x hxmem
-    obtain ⟨i, hi, hia⟩ := List.mem_iff_getElem.mp hxmem
+    rcases List.mem_iff_getElem.mp hxmem with ⟨i, hi, hia⟩
     have hl' : (ofList l).coeff i = 0 := by
       rw [hl, coeff_zero]
     rw [coeff_ofList, List.getD_eq_getElem _ _ hi] at hl'
@@ -173,8 +173,8 @@ lemma ofList_eq_zero_iff [Semiring R] [DecidableEq R] (l : List R) :
   · intro h
     exact ofList_zeros l h
 
-lemma List.dropTrailingZeros_ne_zero_of_ne_zero [Zero R] [DecidableEq R]
-    (l : List R) (h : ∃ x ∈ l, x ≠ 0) : ∃ x ∈ l.dropTrailingZeros, x ≠ 0 := by
+lemma List.dropTrailingZeros_ne_zero_of_ne_zero [Zero R] [DecidableEq R] (l : List R)
+    (h : ∃ x ∈ l, x ≠ 0) : ∃ x ∈ l.dropTrailingZeros, x ≠ 0 := by
   induction l with
   | nil => simp only [not_mem_nil, ne_eq, false_and, exists_const] at h
   | cons a as ha =>
@@ -282,9 +282,8 @@ lemma dropTrailingZeros_length [Zero R] [DecidableEq R] (l : List R) :
     · simp only [List.dropTrailingZeros, ne_eq, decide_not, List.any_eq_true, Bool.not_eq_true',
         decide_eq_false_iff_not, h, ↓reduceIte, List.length_nil, List.length_cons, zero_le]
 
-lemma eq_dropTrailingZeros_iff_last_entry_ne_zero
-    [Zero R] [DecidableEq R] (l : List R) (hz : l ≠ []) :
-    l = l.dropTrailingZeros ↔ l.getLast hz ≠ 0 := by
+lemma eq_dropTrailingZeros_iff_last_entry_ne_zero [Zero R] [DecidableEq R] (l : List R)
+    (hz : l ≠ []) : l = l.dropTrailingZeros ↔ l.getLast hz ≠ 0 := by
   constructor
   · intro h
     by_contra hc
@@ -301,8 +300,7 @@ lemma eq_dropTrailingZeros_iff_last_entry_ne_zero
     nth_rw 2 [← List.dropLast_append_getLast hz]
     rw [dropTrailingZeros_append_ne_zero _ h, List.dropLast_append_getLast hz]
 
-lemma dropTrailingZeros_eq_dropTrailingZeros'
-    [Zero R][DecidableEq R](l : List R):
+lemma dropTrailingZeros_eq_dropTrailingZeros' [Zero R] [DecidableEq R] (l : List R) :
     l.dropTrailingZeros = l.dropTrailingZeros' := by
   match l with
   | [] => rfl
@@ -454,8 +452,7 @@ lemma List.add_ofFn {n : ℕ} [AddMonoid R] (a b : Fin n →  R) :
     erw [← hn (fun i => a (Fin.succ i)) (fun i => b (Fin.succ i))]
     rfl
 
-variable [Semiring R]
-
+variable [Semiring R] in
 lemma List.mulPointwise_ofFn {n : ℕ} (a : Fin n → R) (c : R) :
     List.mulPointwise c (List.ofFn a) = List.ofFn (c • a) := by
   match n with
@@ -469,6 +466,7 @@ lemma List.mulPointwise_ofFn {n : ℕ} (a : Fin n → R) (c : R) :
       true_and]
     rfl
 
+variable [Semiring R] in
 lemma List.sum_ofFn' {m n : ℕ} (hm : m ≠ 0) (f : Fin m → (Fin n → R)) :
     List.ofFn (∑ i, f i) = List.sum (List.ofFn (fun i => List.ofFn (f i))) := by
   induction m with
@@ -487,10 +485,9 @@ lemma List.sum_ofFn' {m n : ℕ} (hm : m ≠ 0) (f : Fin m → (Fin n → R)) :
 
 /- Properties of `ofList` -/
 
-omit [Semiring R] in
 lemma List.zero_eq : (0 : List R) = [] := rfl
 
-variable [DecidableEq R]
+variable [Semiring R] [DecidableEq R]
 
 lemma ofList_one : ofList (1 : List R) = 1 := by
   simp only [List.one_def, ofList_cons, ofList_nil, map_one, mul_zero, add_zero]
@@ -523,8 +520,7 @@ lemma ofList_addPointwise_eq_add (l₁ l₂ : List R) :
 
 /-- `ofList` respects multiplication. -/
 @[simp]
-lemma ofList_convolve_eq_mul (l₁ l₂ : List R) :
-    ofList (l₁ *  l₂) = ofList (l₁) * ofList (l₂) := by
+lemma ofList_convolve_eq_mul (l₁ l₂ : List R) : ofList (l₁ * l₂) = ofList (l₁) * ofList (l₂) := by
   induction l₁ with
   | nil => simp only [ofList_nil, zero_mul, List.nil_mul]
   | cons a as ha =>
@@ -562,8 +558,7 @@ def Polynomial.toList (p : Polynomial R) : List R :=
     (λ (i : Fin (p.natDegree + 1)) => p.coeff i : Fin (p.natDegree + 1) → R)).dropTrailingZeros
 
 /-- `toList` is the left inverse of ofList (modulo trailing zeros). -/
-lemma toList_comp_ofList (l : List R) :
-   toList (ofList l) = l.dropTrailingZeros := by
+lemma toList_comp_ofList (l : List R) : toList (ofList l) = l.dropTrailingZeros := by
   by_cases hN : Nontrivial R
   · induction l with
     | nil => simp [toList, List.dropTrailingZeros]
@@ -593,8 +588,8 @@ lemma toList_zero : toList (0 : R[X]) = [] := by
   simp only [toList, natDegree_zero, zero_add, List.ofFn_succ, Nat.reduceAdd, Fin.val_eq_zero,
     coeff_zero, List.ofFn_zero, dropTrailingZeros_zero]
 
-lemma nil_of_ofList_eq_zero (l : List R)
-    (hdt : l = l.dropTrailingZeros) (hz : ofList l = 0) : l = [] := by
+lemma nil_of_ofList_eq_zero (l : List R) (hdt : l = l.dropTrailingZeros) (hz : ofList l = 0) :
+    l = [] := by
   rw [← toList_comp_ofList l , hz, toList_zero] at hdt
   exact hdt
 
@@ -609,8 +604,7 @@ lemma Fn_eq_toList (p : R[X]) (hpz : p ≠ 0) : List.ofFn
     leadingCoeff_eq_zero, hpz, not_false_eq_true]
 
 /-- `ofList` is the right inverse of `toList'`. -/
-lemma ofList_comp_toList (p : Polynomial R) :
-    ofList (toList p) = p := by
+lemma ofList_comp_toList (p : Polynomial R) : ofList (toList p) = p := by
   -- Do induction over the degree of the polynomial
   have : ∀ (n : ℕ) (f : Polynomial R) , f.natDegree = n → ofList (toList f) = f := by
     intro n
@@ -623,7 +617,7 @@ lemma ofList_comp_toList (p : Polynomial R) :
       intro f hfrg
       simp only [toList, List.ofFn_succ, Fin.val_zero, Fin.val_succ,
         ofList_dropTrailingZeros_eq_ofList, ofList_cons]
-      obtain ⟨q, hq⟩ := (Polynomial.X_dvd_iff (f := f.erase 0)).2 (by simp)
+      rcases (Polynomial.X_dvd_iff (f := f.erase 0)).2 (by simp) with ⟨q, hq⟩
       have heq : f = C (coeff f 0) + X * q := by
         rw [← hq]
         exact (Polynomial.monomial_add_erase f 0).symm
@@ -683,8 +677,8 @@ lemma ofList_replicate_zero_append (n : ℕ) (l : List R) :
     simp only [List.replicate, ofList_cons, List.cons_append, map_zero, zero_add]
     rw [hn, ← mul_assoc, pow_succ']
 
-lemma List.self_eq_dropTrailingZeros_append_zero {R : Type*} [DecidableEq R] [Zero R]
-    (l : List R) : ∃ (n : ℕ) , l = l.dropTrailingZeros ++ replicate n 0 := by
+lemma List.self_eq_dropTrailingZeros_append_zero {R : Type*} [DecidableEq R] [Zero R] (l : List R) :
+    ∃ (n : ℕ), l = l.dropTrailingZeros ++ replicate n 0 := by
   induction l with
   | nil =>
     use 0
@@ -704,19 +698,18 @@ lemma List.self_eq_dropTrailingZeros_append_zero {R : Type*} [DecidableEq R] [Ze
       simp only [List.mem_cons, forall_eq_or_imp]
       exact ⟨h.1, h.2⟩
 
-lemma ofList_eq_zero {R : Type u} [Semiring R] [DecidableEq R]
-    (l : List R) (h : ofList l = 0) : ∃ (n : ℕ) , l = List.replicate n 0 := by
+lemma ofList_eq_zero (l : List R) (h : ofList l = 0) : ∃ (n : ℕ), l = List.replicate n 0 := by
   have aux : toList (ofList l) = l.dropTrailingZeros := toList_comp_ofList l
   rw [h, toList_zero] at aux
-  obtain ⟨n, hn⟩ := List.self_eq_dropTrailingZeros_append_zero l
+  rcases List.self_eq_dropTrailingZeros_append_zero l with ⟨n, hn⟩
   rw [← aux] at hn
   exact ⟨n, hn⟩
 
 lemma List.eq_of_eq_dropTrailingZeros_eq_length {R : Type*} [DecidableEq R] [Zero R]
     (l₁ l₂ : List R) (hdt : l₁.dropTrailingZeros = l₂.dropTrailingZeros)
     (hl : l₁.length = l₂.length) : l₁ = l₂ := by
-  obtain ⟨n, h1⟩ := List.self_eq_dropTrailingZeros_append_zero l₁
-  obtain ⟨m, h2⟩ := List.self_eq_dropTrailingZeros_append_zero l₂
+  rcases List.self_eq_dropTrailingZeros_append_zero l₁ with ⟨n, h1⟩
+  rcases List.self_eq_dropTrailingZeros_append_zero l₂ with ⟨m, h2⟩
   rw [h1, h2] at hl
   simp only [length_append, length_replicate] at hl
   rw [hdt, add_right_inj] at hl
@@ -724,7 +717,7 @@ lemma List.eq_of_eq_dropTrailingZeros_eq_length {R : Type*} [DecidableEq R] [Zer
 
 -----------------------
 
-lemma ofList_foldr_add {R : Type u}[Semiring R][DecidableEq R](l : List (List R)):
+lemma ofList_foldr_add (l : List (List R)) :
     ∀ a , ofList (List.foldr (fun (x y : List R) => x + y) a l ) = ofList a + ofList (l.sum) := by
   induction l with
   | nil => simp only [List.foldr_nil, List.sum_nil, ofList_zero, add_zero, forall_const]
@@ -743,8 +736,8 @@ lemma ofList_foldr_mul {R : Type u} [CommSemiring R] [DecidableEq R](l : List (L
     intro a
     simp only [List.foldr_cons, ofList_convolve_eq_mul, hb a, List.prod, mul_left_comm]
 
-lemma list_sum_eq_ofList_sum {R : Type u} [Semiring R] [DecidableEq R]
-    {n : ℕ}(f : Fin n → List R) : ofList ((List.ofFn f).sum) = ∑ k, ofList (f k) := by
+lemma list_sum_eq_ofList_sum {n : ℕ} (f : Fin n → List R) :
+    ofList ((List.ofFn f).sum) = ∑ k, ofList (f k) := by
   induction n with
   | zero =>
     simp only [ofList_zero, List.ofFn_zero, List.sum_nil, Finset.univ_eq_empty,
@@ -753,8 +746,8 @@ lemma list_sum_eq_ofList_sum {R : Type u} [Semiring R] [DecidableEq R]
     erw [List.ofFn_succ, List.sum, List.foldr_cons, ofList_addPointwise_eq_add, ofList_foldr_add,
       hn, zero_add, Fin.sum_univ_succ]
 
-lemma list_sum_eq_ofList_prod {R : Type u} [CommRing R] [DecidableEq R]
-    {n : ℕ}(f : Fin n → List R) : ofList ((List.ofFn f).prod) = ∏ k, ofList (f k) := by
+lemma list_sum_eq_ofList_prod {R : Type u} [CommRing R] [DecidableEq R] {n : ℕ}
+    (f : Fin n → List R) : ofList ((List.ofFn f).prod) = ∏ k, ofList (f k) := by
   induction n with
   | zero =>
     simp only [ofList_one, List.ofFn_zero, List.prod, List.foldr_nil, Finset.univ_eq_empty,
@@ -764,9 +757,8 @@ lemma list_sum_eq_ofList_prod {R : Type u} [CommRing R] [DecidableEq R]
       hn, ofList_one]
     simp only [one_mul, Fin.prod_univ_succ]
 
-lemma List.dvd_foldl_gcd {R : Type u} [CommSemiring R] [IsDomain R]
-    [DecidableEq R] [GCDMonoid R] (x : R) (l : List R) (hdvd : ∀ a, a ∈ l → x ∣ a) :
-    x ∣ List.foldr gcd 0 l := by
+lemma List.dvd_foldl_gcd {R : Type u} [CommSemiring R] [IsDomain R] [DecidableEq R] [GCDMonoid R]
+    (x : R) (l : List R) (hdvd : ∀ a, a ∈ l → x ∣ a) : x ∣ List.foldr gcd 0 l := by
   induction l with
   | nil => simp only [foldr_nil, dvd_zero]
   | cons b bs hb =>
@@ -775,13 +767,11 @@ lemma List.dvd_foldl_gcd {R : Type u} [CommSemiring R] [IsDomain R]
     exact (dvd_gcd_iff _ _ _ ).2 ⟨hdvd.1, (hb hdvd.2)⟩
 
 /-- The coefficients of `ofList l` are given by the entries of `l`. -/
-lemma ofList_coeff {R : Type u} [Semiring R] [DecidableEq R] (l : List R)
-    (n : ℕ) (hn : n < l.length) : coeff (ofList l) n = l[n] := by
+lemma ofList_coeff (l : List R) (n : ℕ) (hn : n < l.length) : coeff (ofList l) n = l[n] := by
   simp [hn]
 
 /-- The leading coefficient of `ofList l` is the last entry of `l`. -/
-lemma ofList_leadingCoeff {R : Type u}[Semiring R][DecidableEq R] (l : List R)
-    (hl : l ≠ []) (hlz : l = l.dropTrailingZeros) :
+lemma ofList_leadingCoeff (l : List R) (hl : l ≠ []) (hlz : l = l.dropTrailingZeros) :
     (ofList l).leadingCoeff = l.getLast hl := by
   simp_rw [List.getLast_eq_getElem, ← ofList_coeff, ← (natDegree_ofList _ hl hlz)]
   rfl
@@ -795,15 +785,14 @@ lemma ofList_isPrimitive {R : Type u} [CommSemiring R] [IsDomain R] [DecidableEq
   rw [Polynomial.C_dvd_iff_dvd_coeff] at hdvdc
   have hdvd : ∀ a , a ∈ l → r ∣ a := by
     intro a ha
-    obtain ⟨i, i_lt, hi⟩ := List.mem_iff_getElem.1 ha
+    rcases List.mem_iff_getElem.1 ha with ⟨i, i_lt, hi⟩
     rw [← hi, ← ofList_coeff]
     exact hdvdc ↑i
   refine isUnit_of_dvd_unit ?_ hu
   rw [← hp]
   exact List.dvd_foldl_gcd _ _ hdvd
 
-lemma ofList_eq_sum' {R : Type u} [Semiring R] [DecidableEq R]
-    (n : ℕ) (f : Fin n → R) : ofList (List.ofFn f) = ∑ i, C (f i) * X ^ i.val := by
+lemma ofList_eq_sum' (n : ℕ) (f : Fin n → R) : ofList (List.ofFn f) = ∑ i, C (f i) * X ^ i.val := by
   rw [← AddMonoidAlgebra.coeff_inj]
   ext k
   by_cases hk : k < (List.ofFn f).length
@@ -820,7 +809,7 @@ lemma ofList_eq_sum' {R : Type u} [Semiring R] [DecidableEq R]
       exact hx trivial
   · by_cases ht : (List.ofFn f).dropTrailingZeros = 0
     · rw [← ofList_dropTrailingZeros_eq_ofList, ht]
-      obtain ⟨m, hm⟩ := List.self_eq_dropTrailingZeros_append_zero (List.ofFn f)
+      rcases List.self_eq_dropTrailingZeros_append_zero (List.ofFn f) with ⟨m, hm⟩
       erw [ht, List.nil_append] at hm
       have : ∀ (i : Fin n), f i = 0 := by
         intro i
@@ -834,7 +823,7 @@ lemma ofList_eq_sum' {R : Type u} [Semiring R] [DecidableEq R]
       simp only [ofList_zero, coeff_zero, map_zero, zero_mul, Finset.sum_const_zero]
     · have : (ofList (List.ofFn f)).natDegree < k := by
         rw [← Nat.succ_le_iff, Nat.succ_eq_add_one, natDegree_ofList' _ ht]
-        refine le_trans (dropTrailingZeros_length (List.ofFn f) ) ?_
+        refine (dropTrailingZeros_length (List.ofFn f)).trans ?_
         exact not_lt.1 hk
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt this]
       simp only [List.length_ofFn] at hk
@@ -846,8 +835,7 @@ lemma ofList_eq_sum' {R : Type u} [Semiring R] [DecidableEq R]
       exact hk (lt_of_eq_of_lt hk2 a.2)
 
 /- If the last entry of `l` is 1, then `ofList l` is monic. -/
-lemma monic_ofList {R : Type u} [Semiring R] [DecidableEq R]
-    (l : List R) (h : l.getLastD 0 = 1) : Monic (ofList l) := by
+lemma monic_ofList (l : List R) (h : l.getLastD 0 = 1) : Monic (ofList l) := by
   simp only [Polynomial.Monic]
   match l with
   | [] =>
@@ -872,8 +860,8 @@ lemma monic_ofList {R : Type u} [Semiring R] [DecidableEq R]
       rw [hn (ofList (a :: ls)) 1]
       simp only [monic_one, Monic.leadingCoeff]
 
-lemma eq_dropTrailingZeros_of_getLastD_ne_zero  {R : Type u}[Semiring R]
-    [DecidableEq R] (l : List R) (h : l.getLastD 0 ≠ 0) : l = l.dropTrailingZeros := by
+lemma eq_dropTrailingZeros_of_getLastD_ne_zero (l : List R) (h : l.getLastD 0 ≠ 0) :
+    l = l.dropTrailingZeros := by
   match l with
   | [] => simp only [List.dropTrailingZeros]
   | (a :: ls) =>
@@ -887,8 +875,8 @@ lemma eq_dropTrailingZeros_of_getLastD_ne_zero  {R : Type u}[Semiring R]
 def FnOfList {α : Type*} (n : ℕ) (l : List α) (hl : l.length = n) : Fin n → α :=
   fun (i : Fin n) => (l.get (Fin.cast hl.symm i))
 
-lemma listOfFn_of_FnOfList
-  {α : Type*}(n : ℕ)(l : List α)(hl : l.length = n) : List.ofFn (FnOfList n l hl) = l := by
+lemma listOfFn_of_FnOfList {α : Type*} (n : ℕ) (l : List α) (hl : l.length = n) :
+    List.ofFn (FnOfList n l hl) = l := by
   unfold FnOfList
   rw [← List.ofFn_congr hl _, List.ofFn_get]
 
@@ -907,8 +895,8 @@ def List.expand {α : Type*} [DecidableEq α] [Zero α] (n : ℕ)  : List α →
   | [] => []
   | (a :: as) => if as = [] then [a] else [a] ++  (List.replicate (n - 1) (0 : α)) ++ expand n as
 
-lemma List.expand_char {R : Type u} [CommSemiring R] [DecidableEq R] (p : ℕ)
-    [h : ExpChar R p] (l : List R) :
+lemma List.expand_char {R : Type u} [CommSemiring R] [DecidableEq R] (p : ℕ) [h : ExpChar R p]
+    (l : List R) :
     (List.map (frobenius R p) (List.expand p l)).dropTrailingZeros = (l ^ p).dropTrailingZeros := by
   by_cases hz : p = 0
   · exfalso
@@ -974,13 +962,12 @@ lemma eval_of_list_eq_eval (x : R) (l : List R) : eval x (ofList l) = List.eval 
 
 section ComputablePolynomialsSemiring
 
+variable (R) in
 /-- A computable polynomial is a list without no trailing zeros
   (i.e. equal to itself after removing trailing zeros). -/
 @[reducible]
-def ComputablePolynomial (R : Type*) [Semiring R] [DecidableEq R]:=
+def ComputablePolynomial :=
   {p : List R // p = p.dropTrailingZeros }
-
-variable  {R : Type*} [Semiring R][DecidableEq R]
 
 instance : Add (ComputablePolynomial R) where
   add := λ p q =>
@@ -1035,8 +1022,7 @@ lemma ofComputablePolynomial_injective : Function.Injective (ofComputablePolynom
     toComputablePolynomial_comp_ofComputablePolynomial] at hab
   exact hab
 
-lemma ofComputablePolynomial_one :
-  ofComputablePolynomial 1 = (1 : R[X]) := by
+lemma ofComputablePolynomial_one : ofComputablePolynomial 1 = (1 : R[X]) := by
   unfold ofComputablePolynomial
   erw [ofList_dropTrailingZeros_eq_ofList]
   simp only [ofList_one]
@@ -1063,16 +1049,13 @@ lemma ofComputablePolynomial_npow (p : ComputablePolynomial R) (n : ℕ) :
   unfold ofComputablePolynomial
   erw [ofList_dropTrailingZeros_eq_ofList, ofList_pow_eq_pow]
 
-lemma ofComputablePolynomial_natCast (n : ℕ) :
-  ofComputablePolynomial n = (n : R[X]) := by
+lemma ofComputablePolynomial_natCast (n : ℕ) : ofComputablePolynomial n = (n : R[X]) := by
   unfold ofComputablePolynomial
   erw [ofList_dropTrailingZeros_eq_ofList]
   simp only [ofList_singleton, map_natCast]
 
-/-- Semiring instance for `ComputablePolynomial R`. -/
-noncomputable instance ComputablePolynomial.semiring : Semiring (ComputablePolynomial R) := by
-  refine Function.Injective.semiring
-    (ofComputablePolynomial (R:= R)) ofComputablePolynomial_injective ?_ ?_ ?_ ?_ ?_ ?_ ?_
+noncomputable instance : Semiring (ComputablePolynomial R) := by
+  refine ofComputablePolynomial_injective.semiring _ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rfl
   · exact ofComputablePolynomial_one
   · exact ofComputablePolynomial_add
@@ -1118,16 +1101,13 @@ lemma ofComputablePolynomial_zsmul (p : ComputablePolynomial R) (z : ℤ) :
     ofList_dropTrailingZeros_eq_ofList]
   simp only [ofList_singleton, map_intCast, zsmul_eq_mul]
 
-lemma ofComputablePolynomial_intCast (z : ℤ) :
-  ofComputablePolynomial z = (z : R[X]) := by
+lemma ofComputablePolynomial_intCast (z : ℤ) : ofComputablePolynomial z = (z : R[X]) := by
   unfold ofComputablePolynomial
   erw [ofList_dropTrailingZeros_eq_ofList]
   simp only [ofList_singleton, map_intCast]
 
-/-- Ring instance for `ComputablePolynomial R`. -/
-noncomputable instance ComputablePolynomial.ring : Ring (ComputablePolynomial R) := by
-  refine Function.Injective.ring (ofComputablePolynomial (R:= R))
-    (ofComputablePolynomial_injective (R := R)) ?_?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+noncomputable instance : Ring (ComputablePolynomial R) := by
+  refine (ofComputablePolynomial_injective (R := R)).ring _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rfl
   · exact ofComputablePolynomial_one
   · exact ofComputablePolynomial_add

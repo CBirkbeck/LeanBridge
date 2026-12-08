@@ -47,7 +47,7 @@ The ring of integers of Tau Ceti's unramified quadratic extension `TauCeti.unram
 `LeanBridge.ForMathlib.NumberTheory.LocalField.UnramifiedNonsplitCartan`.
 -/
 
-open Module
+open Module Algebra Ideal
 
 namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 
@@ -80,8 +80,8 @@ variable {p e : ℕ} {O Λ : Type*} [CommRing O] [CommRing Λ]
 lemma natCard_quotient_span_algebraMap [Algebra Λ O] (b : Basis (Fin 2) Λ O) (t : Λ) :
     Nat.card (O ⧸ Ideal.span {algebraMap Λ O t}) = Nat.card (Λ ⧸ Ideal.span {t}) ^ 2 := by
   rw [← Set.image_singleton, ← Ideal.map_span,
-    Nat.card_congr (Algebra.TensorProduct.quotIdealMapEquivQuotTensor O (Ideal.span {t})).toEquiv,
-    Nat.card_congr (Algebra.TensorProduct.basis _ b).equivFun.toEquiv, Nat.card_fun,
+    Nat.card_congr (TensorProduct.quotIdealMapEquivQuotTensor O (Ideal.span {t})).toEquiv,
+    Nat.card_congr (TensorProduct.basis _ b).equivFun.toEquiv, Nat.card_fun,
     Nat.card_fin]
 
 lemma natCard_int_quotient (n : ℕ) : Nat.card (ℤ ⧸ Ideal.span {(p : ℤ) ^ n}) = p ^ n := by
@@ -107,16 +107,16 @@ lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_isPrime (hp : (Ideal.span {
   have hle : Ideal.span {(p : O) ^ e} ≤ Ideal.span {(p : O)} :=
     Ideal.span_singleton_le_span_singleton.mpr (dvd_pow_self _ (NeZero.ne e))
   have hM : ((p ^ e : ℕ) : O ⧸ Ideal.span {(p : O) ^ e}) = 0 := by
-    rw [← map_natCast (Ideal.Quotient.mk _), Nat.cast_pow, Ideal.Quotient.eq_zero_iff_mem]
+    rw [← map_natCast (Ideal.Quotient.mk _), Nat.cast_pow, Quotient.eq_zero_iff_mem]
     exact Ideal.mem_span_singleton_self _
   have hC : ((p : ℕ) : O ⧸ Ideal.span {(p : O)}) = 0 := by
-    rw [← map_natCast (Ideal.Quotient.mk _), Ideal.Quotient.eq_zero_iff_mem]
+    rw [← map_natCast (Ideal.Quotient.mk _), Quotient.eq_zero_iff_mem]
     exact Ideal.mem_span_singleton_self _
   have : Finite (O ⧸ Ideal.span {(p : O)}) :=
     Nat.finite_of_card_ne_zero (by rw [h₁]; exact pow_ne_zero 2 (NeZero.ne p))
   have : (Ideal.span {(p : O)}).IsMaximal :=
-    Ideal.Quotient.maximal_of_isField _ (Finite.isField_of_domain _)
-  let _ : Field (O ⧸ Ideal.span {(p : O)}) := Ideal.Quotient.field _
+    Quotient.maximal_of_isField _ (Finite.isField_of_domain _)
+  let _ : Field (O ⧸ Ideal.span {(p : O)}) := Quotient.field _
   let _ : Algebra (ZMod p) (O ⧸ Ideal.span {(p : O)}) := ZMod.algebra' _ _ (ringChar.dvd hC)
   let _ : Algebra (ZMod (p ^ e)) (O ⧸ Ideal.span {(p : O)}) :=
     ZMod.algebra' _ _ (ringChar.dvd (by rw [Nat.cast_pow, hC, zero_pow (NeZero.ne e)]))
@@ -124,16 +124,16 @@ lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_isPrime (hp : (Ideal.span {
     ZMod.algebra' _ _ (ringChar.dvd hM)
   let _ : Algebra (ZMod (p ^ e)) (ZMod p) := ZMod.algebra' (ZMod p) p (dvd_pow_self p (NeZero.ne e))
   have hker (m : O ⧸ Ideal.span {(p : O) ^ e})
-      (hm : (Ideal.Quotient.factor hle).toZModAlgHom (p ^ e) m = 0) :
+      (hm : (Quotient.factor hle).toZModAlgHom (p ^ e) m = 0) :
       ∃ m', m = (p : ZMod (p ^ e)) • m' := by
     rcases Ideal.Quotient.mk_surjective m with ⟨x, rfl⟩
-    rw [RingHom.coe_toZModAlgHom, Ideal.Quotient.factor_mk, Ideal.Quotient.eq_zero_iff_mem,
+    rw [RingHom.coe_toZModAlgHom, Quotient.factor_mk, Quotient.eq_zero_iff_mem,
       Ideal.mem_span_singleton'] at hm
     rcases hm with ⟨y, rfl⟩
     refine ⟨Ideal.Quotient.mk _ y, ?_⟩
     rw [Algebra.smul_def, map_natCast, ← map_natCast (Ideal.Quotient.mk _), ← map_mul, mul_comm]
   rcases nonempty_algEquiv_nonsplitCartanAlgebraPow_of_surjective hₑ.ge
-    (g := (Ideal.Quotient.factor hle).toZModAlgHom (p ^ e)) (Ideal.Quotient.factor_surjective hle)
+    (g := (Quotient.factor hle).toZModAlgHom (p ^ e)) (Quotient.factor_surjective hle)
     hker (GaloisField.algEquivGaloisField p 2 h₁).toRingEquiv with ⟨φ⟩
   exact ⟨φ.symm.toRingEquiv⟩
 

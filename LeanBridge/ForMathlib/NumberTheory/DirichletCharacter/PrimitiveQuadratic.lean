@@ -67,8 +67,7 @@ lemma eq_of_isPrimitive_of_eventually_eq {x y : Σ M : ℕ+, DirichletCharacter 
   subst hM
   exact congrArg _ (changeLevel_injective _ hL)
 
-lemma IsQuadratic.apply_unit_eq_one_or (hq : χ.IsQuadratic) (u : (ZMod M)ˣ) :
-    χ u = 1 ∨ χ u = -1 :=
+lemma IsQuadratic.apply_unit_eq_one_or (hq : χ.IsQuadratic) (u : (ZMod M)ˣ) : χ u = 1 ∨ χ u = -1 :=
   (hq u).resolve_left (u.isUnit.map χ).ne_zero
 
 variable [NeZero M] in

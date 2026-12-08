@@ -62,7 +62,7 @@ subgroup, of order `3`, is `GL₂(𝔽₂)`.
   `p = 2`, the normalizer of a non-split Cartan subgroup is `GL₂(𝔽₂)`.
 -/
 
-open Matrix Module TauCeti
+open Algebra Matrix Module TauCeti
 
 namespace Matrix.GeneralLinearGroup
 
@@ -143,7 +143,7 @@ variable [Algebra.Etale F A] in
 lemma trace_sq_ne_four_mul_det (h2 : (2 : F) ≠ 0) (hw : w ∉ (⊥ : Subalgebra F A)) :
     (Algebra.leftMulMatrix b w).trace ^ 2 ≠ 4 * (Algebra.leftMulMatrix b w).det := by
   intro h
-  have : IsReduced A := Algebra.FormallyUnramified.isReduced_of_field F A
+  have : IsReduced A := FormallyUnramified.isReduced_of_field F A
   have h₀ : ((2 : F) • w - algebraMap F A (Algebra.leftMulMatrix b w).trace) ^ 2 = 0 := by
     refine Algebra.leftMulMatrix_injective b ?_
     rw [map_pow, map_sub, map_smul, AlgHom.commutes, Algebra.algebraMap_eq_smul_one,
@@ -246,8 +246,8 @@ lemma IsCartanSubgroup.relIndex_normalizer (hC : IsCartanSubgroup C) (h2 : (2 : 
 /-- **A subgroup containing a Cartan subgroup with index `2` is its normalizer** (LMFDB
 `gl2.normalizer_cartan`, `gl2.normalizer_split_cartan`), over a field of characteristic other than
 `2`: a subgroup of index `2` is normal, and the Cartan subgroup has index `2` in its normalizer. -/
-lemma IsCartanSubgroup.eq_normalizer_of_relIndex_eq_two (hC : IsCartanSubgroup C)
-    (h2 : (2 : F) ≠ 0) {K : Subgroup (GL (Fin 2) F)} (hCK : C ≤ K) (hK : C.relIndex K = 2) :
+lemma IsCartanSubgroup.eq_normalizer_of_relIndex_eq_two (hC : IsCartanSubgroup C) (h2 : (2 : F) ≠ 0)
+    {K : Subgroup (GL (Fin 2) F)} (hCK : C ≤ K) (hK : C.relIndex K = 2) :
     K = Subgroup.normalizer (C : Set (GL (Fin 2) F)) := by
   have : (C.subgroupOf K).Normal := Subgroup.normal_of_index_eq_two hK
   have hle : K ≤ Subgroup.normalizer (C : Set (GL (Fin 2) F)) :=

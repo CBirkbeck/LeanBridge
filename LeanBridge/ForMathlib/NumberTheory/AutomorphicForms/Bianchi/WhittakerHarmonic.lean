@@ -89,8 +89,8 @@ noncomputable def casimirOneBracket : SL(2, ℂ) → ℂ :=
   lieDerivOne 0 f₁ * lieDerivOne 0 f₂ + 2 * (lieDerivOne 1 f₁ * lieDerivOne 2 f₂) +
     2 * (lieDerivOne 2 f₁ * lieDerivOne 1 f₂)
 
-lemma casimirOne_mul (h₁ : IsLieSmooth f₁) (h₂ : IsLieSmooth f₂) : casimirOne (f₁ * f₂) =
-    casimirOne f₁ * f₂ + f₁ * casimirOne f₂ + casimirOneBracket f₁ f₂ := by
+lemma casimirOne_mul (h₁ : IsLieSmooth f₁) (h₂ : IsLieSmooth f₂) :
+    casimirOne (f₁ * f₂) = casimirOne f₁ * f₂ + f₁ * casimirOne f₂ + casimirOneBracket f₁ f₂ := by
   simp only [casimirOne, casimirOneBracket, lieDerivOne_lieDerivOne_mul _ _ h₁ h₂]
   funext g
   simp only [Pi.add_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul, Pi.ofNat_apply]
@@ -134,9 +134,8 @@ lemma casimirOne_comp (hφ : ∀ g, HasDerivAt φ (φ' (f g)) (f g))
   simp only [Pi.add_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul, Pi.ofNat_apply]
   ring1
 
-lemma casimirOneBracket_comp (hφ : ∀ g, HasDerivAt φ (φ' (f g)) (f g))
-    (hf : IsLieDifferentiable f) (f' : SL(2, ℂ) → ℂ) :
-    casimirOneBracket (φ ∘ f) f' = (φ' ∘ f) * casimirOneBracket f f' := by
+lemma casimirOneBracket_comp (hφ : ∀ g, HasDerivAt φ (φ' (f g)) (f g)) (hf : IsLieDifferentiable f)
+    (f' : SL(2, ℂ) → ℂ) : casimirOneBracket (φ ∘ f) f' = (φ' ∘ f) * casimirOneBracket f f' := by
   simp only [casimirOneBracket, lieDerivOne_comp _ hφ hf]
   funext g
   simp only [Pi.add_apply, Pi.mul_apply, Pi.ofNat_apply]
@@ -259,7 +258,7 @@ lemma hasDerivAt_mul_apply (g : SL(2, ℂ)) : HasDerivAt
         (g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 0 * M 0 j +
           g i 1 * (sl2Exp b (t * w) : Matrix (Fin 2) (Fin 2) ℂ) 1 1 * M 1 j) := by
     funext t
-    simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [g.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
     ring1
   rw [e]
   refine (((h 0 0).add (h 0 1)).add ((h 1 0).add (h 1 1))).congr_deriv ?_
@@ -497,8 +496,7 @@ lemma casimirOne_fUb : casimirOne fUb = (3 / 2 : ℂ) • fUb := by
     ((isLieSmooth_ent 1 1).mul (isLieSmooth_cent 0 1)), casimirOne_ent_mul_cent,
     casimirOne_ent_mul_cent, smul_add]
 
-lemma casimirOneBracket_fQ_fQ :
-    casimirOneBracket (fQ w₁ w₂) (fQ w₁ w₂) = fQ w₁ w₂ * fQ w₁ w₂ := by
+lemma casimirOneBracket_fQ_fQ : casimirOneBracket (fQ w₁ w₂) (fQ w₁ w₂) = fQ w₁ w₂ * fQ w₁ w₂ := by
   funext g
   simp only [casimirOneBracket, lieDerivOne_fQ, Pi.add_apply, Pi.mul_apply, Pi.ofNat_apply]
   simp [fQ, ent, sl2Basis, Matrix.mul_apply]
@@ -535,8 +533,7 @@ lemma det_cent (g : SL(2, ℂ)) : cent 0 0 g * cent 1 1 g - cent 0 1 g * cent 1 
   simp only [cent, ← map_mul, ← map_sub]
   rw [g.fin_two_mul_sub_mul_eq_one, map_one]
 
-lemma casimirOneBracket_fQ_fU :
-    casimirOneBracket (fQ w₁ w₂) fU = fQ w₁ w₂ * fU + 2 * fP w₁ w₂ := by
+lemma casimirOneBracket_fQ_fU : casimirOneBracket (fQ w₁ w₂) fU = fQ w₁ w₂ * fU + 2 * fP w₁ w₂ := by
   funext g
   simp only [casimirOneBracket, lieDerivOne_fQ, lieDerivOne_fU, Pi.add_apply, Pi.mul_apply,
     Pi.ofNat_apply]
@@ -810,8 +807,8 @@ lemma lieDerivOne_fP_pow (m : ℕ) : lieDerivOne b ((fun z ↦ z ^ m) ∘ fP w�
   rw [lieDerivOne_comp (φ' := fun z ↦ (m : ℂ) * z ^ (m - 1)) b (fun g ↦ hasDerivAt_pow m _)
     (isLieSmooth_fP w₁ w₂).isLieDifferentiable, lieDerivOne_fP, mul_zero]
 
-lemma casimirOne_exp_fΘ (g : SL(2, ℂ)) : casimirOne (cexp ∘ fΘ μ) g =
-    -(8 * π ^ 2 * normSq μ) * fY g ^ 2 * cexp (fΘ μ g) := by
+lemma casimirOne_exp_fΘ (g : SL(2, ℂ)) :
+    casimirOne (cexp ∘ fΘ μ) g = -(8 * π ^ 2 * normSq μ) * fY g ^ 2 * cexp (fΘ μ g) := by
   rw [casimirOne_comp (φ' := cexp) (φ'' := cexp) (fun g ↦ hasDerivAt_exp _)
     (fun g ↦ hasDerivAt_exp _) (isLieSmooth_fΘ μ), casimirOne_fΘ]
   simp only [Pi.add_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul, Function.comp_apply,
@@ -835,9 +832,8 @@ lemma hasDerivAt_ofReal_pow {s : ℝ} (n : ℕ) :
     (hasDerivAt_pow (n + 1) (s : ℂ)).comp_ofReal
   rwa [Nat.add_sub_cancel] at h
 
-lemma sum_range_succ_eq_of_shift (k : ℕ) (X Y : ℕ → ℂ) (h : ∀ i < k, X i = Y (i + 1))
-    (hk : X k = 0) (h₀ : Y 0 = 0) :
-    ∑ j ∈ Finset.range (k + 1), X j = ∑ j ∈ Finset.range (k + 1), Y j := by
+lemma sum_range_succ_eq_of_shift (k : ℕ) (X Y : ℕ → ℂ) (h : ∀ i < k, X i = Y (i + 1)) (hk : X k = 0)
+    (h₀ : Y 0 = 0) : ∑ j ∈ Finset.range (k + 1), X j = ∑ j ∈ Finset.range (k + 1), Y j := by
   rw [Finset.sum_range_succ, hk, add_zero, Finset.sum_range_succ', h₀, add_zero]
   exact Finset.sum_congr rfl fun i hi ↦ h i (Finset.mem_range.mp hi)
 
@@ -1219,8 +1215,7 @@ lemma sum_choose_mul_symPowMatrix (A : Matrix (Fin 2) (Fin 2) ℂ) (j : Fin (k +
 
 lemma eq_zero_of_sum_choose_mul {v : Fin (k + 1) → ℂ}
     (h : ∀ w₁ w₂ : ℂ,
-      ∑ i : Fin (k + 1), (k.choose i : ℂ) * w₁ ^ (k - i : ℕ) * w₂ ^ (i : ℕ) * v i = 0) :
-    v = 0 := by
+      ∑ i : Fin (k + 1), (k.choose i : ℂ) * w₁ ^ (k - i : ℕ) * w₂ ^ (i : ℕ) * v i = 0) : v = 0 := by
   have hp :
       (∑ l : Fin (k + 1), Polynomial.C ((k.choose l : ℂ) * v l) * Polynomial.X ^ (l : ℕ)) = 0 :=
     Polynomial.funext fun x ↦ by

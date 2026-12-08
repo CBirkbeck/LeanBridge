@@ -48,7 +48,7 @@ which can replace it.
   `SiegelUpperHalfSpace.le_of_coeff_satakeMapUniv_ne_zero`: the weights of `Ω(T)` lie in the cone.
 -/
 
-open DoubleCoset MonoidAlgebra
+open DoubleCoset MonoidAlgebra Matrix
 
 open HeckeCosetModule (single)
 
@@ -97,28 +97,26 @@ lemma DvdMinors.mul_left (h : M.DvdMinors k d) (X : Matrix ι ι R) : (X * M).Dv
 
 variable [DecidableEq ι] in
 lemma dvdMinors_diagonal {e : ι → R}
-    (he : ∀ c : Fin k → ι, Function.Injective c → d ∣ ∏ i, e (c i)) :
-    (diagonal e).DvdMinors k d := fun r c ↦ by
-  by_cases hc : Function.Injective c
-  · rw [det_apply']
-    refine Finset.dvd_sum fun σ _ ↦ ?_
-    have h (i : Fin k) : (diagonal e).submatrix r c (σ i) i =
-        (if r (σ i) = c i then 1 else 0) * e (c i) := by
-      rw [submatrix_apply, diagonal_apply]
-      split_ifs with h
-      · rw [h, one_mul]
-      · rw [zero_mul]
-    rw [Finset.prod_congr rfl fun i _ ↦ h i, Finset.prod_mul_distrib]
-    exact ((he c hc).mul_left _).mul_left _
-  · rcases Function.not_injective_iff.mp hc with ⟨i, j, hij, hne⟩
-    rw [det_zero_of_column_eq hne fun l ↦ by rw [submatrix_apply, submatrix_apply, hij]]
-    exact dvd_zero d
+    (he : ∀ c : Fin k → ι, Function.Injective c → d ∣ ∏ i, e (c i)) : (diagonal e).DvdMinors k d :=
+  fun r c ↦ by
+    by_cases hc : Function.Injective c
+    · rw [det_apply']
+      refine Finset.dvd_sum fun σ _ ↦ ?_
+      have h (i : Fin k) : (diagonal e).submatrix r c (σ i) i =
+          (if r (σ i) = c i then 1 else 0) * e (c i) := by
+        rw [submatrix_apply, diagonal_apply]
+        split_ifs with h
+        · rw [h, one_mul]
+        · rw [zero_mul]
+      rw [Finset.prod_congr rfl fun i _ ↦ h i, Finset.prod_mul_distrib]
+      exact ((he c hc).mul_left _).mul_left _
+    · rcases Function.not_injective_iff.mp hc with ⟨i, j, hij, hne⟩
+      rw [det_zero_of_column_eq hne fun l ↦ by rw [submatrix_apply, submatrix_apply, hij]]
+      exact dvd_zero d
 
 end Matrix
 
 namespace SiegelUpperHalfSpace
-
-open Matrix
 
 variable {n k : ℕ}
 
@@ -133,8 +131,8 @@ lemma sum_castLE_le_sum_of_injective {N : ℕ} {f : Fin N → ℕ} (hf : Monoton
     have hle : k ≤ (g i₀ : ℕ) := by
       by_contra hlt
       have hcard : Fintype.card (Fin (k + 1)) ≤ Fintype.card (Fin k) :=
-        Fintype.card_le_of_injective (fun i ↦ ⟨g i, lt_of_le_of_lt
-          (Fin.le_def.mp (hi₀ i (Finset.mem_univ i))) (not_le.mp hlt)⟩) fun i i' h ↦
+        Fintype.card_le_of_injective (fun i ↦ ⟨g i,
+          (Fin.le_def.mp (hi₀ i (Finset.mem_univ i))).trans_lt (not_le.mp hlt)⟩) fun i i' h ↦
             hg (Fin.ext (Fin.mk.inj_iff.mp h))
       simp at hcard
     rw [Fin.sum_univ_castSucc, Fin.sum_univ_succAbove _ i₀, add_comm (f (g i₀))]

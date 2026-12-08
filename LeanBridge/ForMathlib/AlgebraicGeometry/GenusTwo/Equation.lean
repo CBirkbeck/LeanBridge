@@ -50,6 +50,7 @@ projective plane is the smooth projective model of the curve, and the simplified
 -/
 
 open Polynomial
+
 open MvPolynomial (IsWeightedHomogeneous isWeightedHomogeneous_X)
 
 variable {g : ℕ} {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] [Algebra R A] (x y : A)
@@ -214,22 +215,22 @@ lemma discriminant_of_natDegree_eq_add_one (h : E.rhs.natDegree = 2 * g + 1) :
 lemma discriminant_of_natDegree_lt (h : E.rhs.natDegree < 2 * g + 1) : E.discriminant = 0 := by
   rw [discriminant, binaryDiscr_of_natDegree_add_one_lt (by omega), mul_zero]
 
-variable {E} (hE : E.discriminant ≠ 0)
-
-include hE
+variable {E}
 
 /-- **An equation with nonzero discriminant has `deg(f + h²/4) ≥ 2g + 1`.** -/
-lemma le_natDegree_rhs : 2 * g + 1 ≤ E.rhs.natDegree :=
+lemma le_natDegree_rhs (hE : E.discriminant ≠ 0) : 2 * g + 1 ≤ E.rhs.natDegree :=
   not_lt.mp fun h ↦ hE <| E.discriminant_of_natDegree_lt h
 
 /-- **An equation with nonzero discriminant has `4f + h²` of degree `2g + 1` or `2g + 2`.** -/
-lemma natDegree_simplifiedPolynomial_eq : E.simplifiedPolynomial.natDegree = 2 * g + 1 ∨
-    E.simplifiedPolynomial.natDegree = 2 * g + 2 := by
+lemma natDegree_simplifiedPolynomial_eq (hE : E.discriminant ≠ 0) :
+    E.simplifiedPolynomial.natDegree = 2 * g + 1 ∨
+      E.simplifiedPolynomial.natDegree = 2 * g + 2 := by
   grind [natDegree_simplifiedPolynomial, le_natDegree_rhs hE, natDegree_rhs_le]
 
 /-- **An equation with nonzero discriminant has `deg h = g + 1` or `deg f ≥ 2g + 1`**: for `g = 2`,
 `deg h = 3` or `deg f ∈ {5, 6}`. -/
-lemma natDegree_h_eq_or_le_natDegree_f : E.h.natDegree = g + 1 ∨ 2 * g + 1 ≤ E.f.natDegree := by
+lemma natDegree_h_eq_or_le_natDegree_f (hE : E.discriminant ≠ 0) :
+    E.h.natDegree = g + 1 ∨ 2 * g + 1 ≤ E.f.natDegree := by
   refine or_iff_not_imp_left.mpr fun hh ↦ ?_
   have hlt : (C (⅟2 ^ 2) * E.h ^ 2).natDegree < E.rhs.natDegree :=
     (natDegree_C_mul_le _ _).trans_lt <| natDegree_pow_le.trans_lt <| by

@@ -144,7 +144,7 @@ lemma norm_exp_mul_norm_denom_zpow_le (hk : 3 ≤ k) (hn : 0 ≤ n) (hz : z ∈ 
       exact Real.exp_le_one_iff.mpr <| neg_nonpos.mpr <| by positivity
     have hyden : z.im ≤ ‖denom δ z‖ := by
       rw [ModularGroup.denom_apply]
-      refine le_trans ?_ (Complex.abs_im_le_norm _)
+      refine (Complex.abs_im_le_norm _).trans' ?_
       have h1 : (1 : ℝ) ≤ |(δ 1 0 : ℝ)| := by exact_mod_cast Int.one_le_abs hc
       simpa [abs_of_pos hy] using le_mul_of_one_le_left hy.le h1
     have hsplit : ‖denom δ z‖ ^ (-k) =

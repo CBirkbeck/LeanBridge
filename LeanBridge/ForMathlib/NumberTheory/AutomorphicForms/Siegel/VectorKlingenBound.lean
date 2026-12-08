@@ -225,16 +225,16 @@ private lemma abs_coord_le {c₀ c₁ d₀ d₁ : ℝ} {z₀₀ z₀₁ z₁₁ 
       ((|z₀₀.im| + |z₀₁.im| + |z₁₁.im|) / (z₀₀.im * z₁₁.im - z₀₁.im * z₀₁.im))) * μ := by
   have hμ : 0 ≤ μ := (norm_nonneg _).trans h₀
   have him₀ : |c₀ * z₀₀.im + c₁ * z₀₁.im| ≤ μ := by
-    refine le_trans (le_of_eq ?_) ((abs_im_le_norm _).trans h₀)
+    refine (le_of_eq ?_).trans ((abs_im_le_norm _).trans h₀)
     simp
   have him₁ : |c₀ * z₀₁.im + c₁ * z₁₁.im| ≤ μ := by
-    refine le_trans (le_of_eq ?_) ((abs_im_le_norm _).trans h₁)
+    refine (le_of_eq ?_).trans ((abs_im_le_norm _).trans h₁)
     simp
   have hre₀ : |c₀ * z₀₀.re + c₁ * z₀₁.re + d₀| ≤ μ := by
-    refine le_trans (le_of_eq ?_) ((abs_re_le_norm _).trans h₀)
+    refine (le_of_eq ?_).trans ((abs_re_le_norm _).trans h₀)
     simp
   have hre₁ : |c₀ * z₀₁.re + c₁ * z₁₁.re + d₁| ≤ μ := by
-    refine le_trans (le_of_eq ?_) ((abs_re_le_norm _).trans h₁)
+    refine (le_of_eq ?_).trans ((abs_re_le_norm _).trans h₁)
     simp
   have hc₀ : |c₀| ≤ (|z₀₀.im| + |z₀₁.im| + |z₁₁.im|) / (z₀₀.im * z₁₁.im - z₀₁.im * z₀₁.im) * μ :=
     abs_le_div_mul_of_mul_eq hd hμ (p := z₁₁.im) (q := z₀₁.im) (by ring1) him₀ him₁ <| by

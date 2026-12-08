@@ -38,14 +38,14 @@ below is proved for the fields that do embed in a cyclotomic field.
   common multiple of the conductors of its Dirichlet characters.
 -/
 
-open IsCyclotomicExtension IsCyclotomicExtension.Rat IntermediateField
+open IsCyclotomicExtension Rat IntermediateField
 
 namespace NumberField
 
-variable (K : Type*) [Field K] [NumberField K] {n d : ℕ} (N : ℕ) [NeZero N]
-  (ψ : K →ₐ[ℚ] CyclotomicField N ℚ) {F L M : Type*} [Field F] [Algebra F K] [Field L] [Algebra F L]
-  [Field M] [Algebra F M] (f : K →ₐ[F] L)
+variable (K : Type*) [Field K] {n d : ℕ} (N : ℕ) [NeZero N] {F L M : Type*} [Field F] [Algebra F K]
+  [Field L] [Algebra F L] [Field M] [Algebra F M] (f : K →ₐ[F] L)
 
+variable [NumberField K] in
 /-- The **conductor** of an abelian number field `K` (LMFDB `nf.conductor`): the least positive
 integer `n` such that `K` embeds in the cyclotomic field `ℚ(ζ_n)`.
 
@@ -55,20 +55,23 @@ the junk value `0`. -/
 noncomputable def abelianConductor : ℕ :=
   sInf {n | 0 < n ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ)}
 
+variable [NumberField K] in
 lemma abelianConductor_pos_iff :
     0 < abelianConductor K ↔ ∃ n, 0 < n ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ) :=
   ⟨Nat.nonempty_of_pos_sInf, fun h ↦
     (Nat.sInf_mem (s := {n | 0 < n ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ)}) h).1⟩
 
+variable [NumberField K] in
 lemma nonempty_algHom_cyclotomicField_abelianConductor (h : 0 < abelianConductor K) :
     Nonempty (K →ₐ[ℚ] CyclotomicField (abelianConductor K) ℚ) :=
   (Nat.sInf_mem <| Nat.nonempty_of_pos_sInf h).2
 
+variable [NumberField K] in
 lemma abelianConductor_le (hn : 0 < n) (h : Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ)) :
     abelianConductor K ≤ n :=
   Nat.sInf_le ⟨hn, h⟩
 
-variable {K} [NumberField L] in
+variable {K} [NumberField K] [NumberField L] in
 lemma abelianConductor_eq_of_ringEquiv (e : K ≃+* L) : abelianConductor K = abelianConductor L := by
   rw [abelianConductor, abelianConductor]
   congr 1
@@ -87,23 +90,21 @@ variable [NeZero n] in
 local instance : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
   IsCyclotomicExtension.isAbelianGalois {n} ℚ _
 
+variable [NumberField K] in
 /-- A number field that embeds in a cyclotomic field is abelian. -/
 lemma isAbelianGalois_of_abelianConductor_pos (h : 0 < abelianConductor K) : IsAbelianGalois ℚ K :=
   have : NeZero (abelianConductor K) := ⟨h.ne'⟩
   IsAbelianGalois.of_algHom (nonempty_algHom_cyclotomicField_abelianConductor K h).some
 
-omit [NumberField K] in
 private lemma fieldRange_comp_algEquiv {E : Type*} [Field E] [Algebra F E] (e : E ≃ₐ[F] K) :
     (f.comp e.toAlgHom).fieldRange = f.fieldRange :=
   SetLike.ext' <| e.surjective.range_comp f
 
-omit [NumberField K] in
 private lemma fieldRange_eq_fieldRange [Normal F K] (g : K →ₐ[F] L) :
     g.fieldRange = f.fieldRange := by
   have : Normal F f.fieldRange := Normal.of_algEquiv f.equivFieldRange
   rw [← fieldRange_comp_algEquiv K g f.equivFieldRange.symm, AlgHom.fieldRange_of_normal]
 
-omit [NumberField K] in
 private lemma fieldRange_comp_le (g : L →ₐ[F] M) : (g.comp f).fieldRange ≤ g.fieldRange :=
   fun _ ⟨a, ha⟩ ↦ ⟨f a, ha⟩
 
@@ -142,6 +143,7 @@ private lemma fieldRange_eq_adjoin (hd : d ∣ N)
   have : Normal ℚ ℚ⟮zeta N ℚ (CyclotomicField N ℚ) ^ (N / d)⟯ := (isGalois {d} ℚ _).to_normal
   rw [← fieldRange_comp_algEquiv _ j (adjoinEquiv N hd).symm, AlgHom.fieldRange_of_normal]
 
+variable [NumberField K] (ψ : K →ₐ[ℚ] CyclotomicField N ℚ) in
 private lemma fieldRange_le_adjoin_iff (hd : d ∣ N) : ψ.fieldRange ≤
     ℚ⟮zeta N ℚ (CyclotomicField N ℚ) ^ (N / d)⟯ ↔ (intermediateFieldEquivSubgroupChar N
     (CyclotomicField N ℚ) ℂ ψ.fieldRange).dirichletConductor ∣ d := by
@@ -153,11 +155,13 @@ private lemma fieldRange_le_adjoin_iff (hd : d ∣ N) : ψ.fieldRange ≤
     (intermediateFieldEquivSubgroupChar N (CyclotomicField N ℚ) ℂ) ψ.fieldRange]
   exact Subgroup.characterSubfield_le_iff_dirichletConductor_dvd _ _ hd
 
+variable [NumberField K] (ψ : K →ₐ[ℚ] CyclotomicField N ℚ) in
 private lemma nonempty_algHom_of_fieldRange_le (hd : d ∣ N)
     (h : ψ.fieldRange ≤ ℚ⟮zeta N ℚ (CyclotomicField N ℚ) ^ (N / d)⟯) :
     Nonempty (K →ₐ[ℚ] CyclotomicField d ℚ) :=
   ⟨(adjoinEquiv N hd).symm.toAlgHom.comp <| ψ.codRestrict _ fun x ↦ h ⟨x, rfl⟩⟩
 
+variable [NumberField K] in
 /-- **The conductor divides every admissible level.** A number field `K` embeds in the cyclotomic
 field `ℚ(ζ_n)` exactly when its conductor divides `n`. -/
 lemma nonempty_algHom_cyclotomicField_iff (hn : 0 < n) :
@@ -188,6 +192,7 @@ lemma nonempty_algHom_cyclotomicField_iff (hn : 0 < n) :
               (fieldRange_comp_le K ιf jf).trans (fieldRange_eq_adjoin _ (dvd_mul_left _ n) jf).le)
   exact le_antisymm (Nat.le_of_dvd hf (Nat.gcd_dvd_right _ _)) hle ▸ Nat.gcd_dvd_left _ _
 
+variable [NumberField K] in
 /-- The **Dirichlet character group** of an abelian number field `K` (LMFDB `nf.dirichlet_group`):
 for an embedding of `K` into `ℚ(ζ_f)`, where `f` is the conductor of `K`, the group of Dirichlet
 characters modulo `f` that are trivial on the subgroup of `(ℤ/fℤ)ˣ ≅ Gal(ℚ(ζ_f)/ℚ)` fixing the image
@@ -203,6 +208,7 @@ noncomputable def dirichletCharacterGroup : Subgroup (DirichletCharacter ℂ (ab
       ℂ (nonempty_algHom_cyclotomicField_abelianConductor K h).some.fieldRange
   else ⊥
 
+variable [NumberField K] in
 /-- The Dirichlet character group of `K` is the group of characters attached to the image of any
 embedding of `K` into `ℚ(ζ_f)`. -/
 lemma dirichletCharacterGroup_eq [NeZero (abelianConductor K)]
@@ -211,6 +217,7 @@ lemma dirichletCharacterGroup_eq [NeZero (abelianConductor K)]
   have : IsAbelianGalois ℚ K := isAbelianGalois_of_abelianConductor_pos K (NeZero.pos _)
   rw [dirichletCharacterGroup, dite_eq_left (NeZero.pos _), fieldRange_eq_fieldRange K φ]
 
+variable [NumberField K] in
 /-- The Dirichlet character group of `K` has `[K : ℚ]` elements. -/
 lemma card_dirichletCharacterGroup (h : 0 < abelianConductor K) :
     Nat.card (dirichletCharacterGroup K) = Module.finrank ℚ K := by
@@ -219,6 +226,7 @@ lemma card_dirichletCharacterGroup (h : 0 < abelianConductor K) :
   rw [dirichletCharacterGroup_eq K φ, card_intermediateFieldEquivSubgroupChar]
   exact φ.equivFieldRange.toLinearEquiv.finrank_eq.symm
 
+variable [NumberField K] in
 /-- The conductor of `K` is the conductor of its Dirichlet character group, the least common
 multiple of the conductors of the characters of `K`. -/
 lemma dirichletConductor_dirichletCharacterGroup (h : 0 < abelianConductor K) :

@@ -243,11 +243,11 @@ noncomputable def artinRepresentation : Representation ℂ Gal(AlgebraicClosure 
   (Algebra.lmul ℂ ℂ).toMonoidHom.comp <|
     (Units.coeHom ℂ).comp (χ.toUnitHom.comp (cyclotomicCharacterMod n))
 
-lemma ker_le_ker_artinRepresentation :
-    (cyclotomicCharacterMod n).ker ≤ χ.artinRepresentation.ker := fun σ hσ ↦ by
-  rw [MonoidHom.mem_ker] at hσ ⊢
-  ext
-  simp [artinRepresentation, hσ]
+lemma ker_le_ker_artinRepresentation : (cyclotomicCharacterMod n).ker ≤ χ.artinRepresentation.ker :=
+  fun σ hσ ↦ by
+    rw [MonoidHom.mem_ker] at hσ ⊢
+    ext
+    simp [artinRepresentation, hσ]
 
 /-- **The representation of a Dirichlet character is an Artin representation**: its kernel contains
 the open subgroup `Gal(ℚ̄/ℚ(ζ_n))`. -/

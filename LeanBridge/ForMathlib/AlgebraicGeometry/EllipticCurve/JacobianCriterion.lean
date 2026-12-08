@@ -99,8 +99,8 @@ lemma eq_neg_inv_mul_smul_of_smul_add_smul_eq_zero (hc₂ : IsUnit c₂) (h : c�
   rw [← one_smul A w, ← hc₂.val_inv_mul, mul_smul, eq_neg_of_add_eq_zero_right h, smul_neg,
     neg_smul, mul_smul]
 
-lemma two_le_finrank_of_surjective_liftBaseChange [Nontrivial A] {K : Type*} [Field K]
-    [Algebra A K] [Free A M] [Module.Finite A M] {Φ : M →ₗ[A] K × K}
+lemma two_le_finrank_of_surjective_liftBaseChange [Nontrivial A] {K : Type*} [Field K] [Algebra A K]
+    [Free A M] [Module.Finite A M] {Φ : M →ₗ[A] K × K}
     (hΦ : Function.Surjective (Φ.liftBaseChange K)) : 2 ≤ finrank A M := by
   have h : finrank K (LinearMap.range (Φ.liftBaseChange K)) ≤ finrank K (K ⊗[A] M) :=
     LinearMap.finrank_range_le _
@@ -181,8 +181,7 @@ lemma derivationOfValues_X : W.derivationOfValues S u v huv (AdjoinRoot.of W.pol
   (TauCeti.derivationToTrivSqZeroExtEquivLift_symm_apply _ _).trans <| by
     rw [CoordinateRing.evalAlgHom_of_X, snd_add, snd_inl, snd_inr, zero_add]
 
-lemma derivationOfValues_root :
-    W.derivationOfValues S u v huv (AdjoinRoot.root W.polynomial) = v :=
+lemma derivationOfValues_root : W.derivationOfValues S u v huv (AdjoinRoot.root W.polynomial) = v :=
   (TauCeti.derivationToTrivSqZeroExtEquivLift_symm_apply _ _).trans <| by
     rw [CoordinateRing.evalAlgHom_root, snd_add, snd_inl, snd_inr, zero_add]
 

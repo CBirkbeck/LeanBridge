@@ -59,7 +59,7 @@ lemma mem_gammaSL : g ∈ 𝔑.gammaSL ↔ SpecialLinearGroup.map (Quotient.mk �
 /-- **`g` lies in the kernel of the reduction modulo `𝔑` exactly when `g ≡ 1 (mod 𝔑)`**: every
 entry of `g - 1` lies in `𝔑`. -/
 lemma mem_gammaSL_iff : g ∈ 𝔑.gammaSL ↔ ∀ i j, g i j - (1 : Matrix (Fin 2) (Fin 2) R) i j ∈ 𝔑 := by
-  refine (mem_gammaSL 𝔑 g).trans <| (Matrix.SpecialLinearGroup.ext_iff _ _).trans <|
+  refine (mem_gammaSL 𝔑 g).trans <| ((SpecialLinearGroup.map (Quotient.mk 𝔑) g).ext_iff 1).trans <|
     forall₂_congr fun i j ↦ ?_
   rw [← Quotient.eq]
   by_cases h : i = j <;> simp [Matrix.one_apply, h]
@@ -72,8 +72,8 @@ quadratic field, whose `SL₂` has centre `{±1}`, it is the group of the `γ �
 def gammaPSL : Subgroup PSL(2, R) :=
   𝔑.gammaSL.map (QuotientGroup.mk' _)
 
-lemma map_neg_eq_neg : SpecialLinearGroup.map (Quotient.mk 𝔑) (-g) =
-    -SpecialLinearGroup.map (Quotient.mk 𝔑) g :=
+lemma map_neg_eq_neg :
+    SpecialLinearGroup.map (Quotient.mk 𝔑) (-g) = -SpecialLinearGroup.map (Quotient.mk 𝔑) g :=
   Subtype.ext <| (Quotient.mk 𝔑).mapMatrix.map_neg (g : Matrix (Fin 2) (Fin 2) R)
 
 /-- **The principal congruence subgroup `Γ(𝔑)` is `{γ ≡ ±1 (mod 𝔑)}`**: for a domain `R`, the class

@@ -62,7 +62,7 @@ private noncomputable def quotientNatCastAut : RingAut R →* RingAut (R ⧸ Ide
   map_one' := RingEquiv.ext fun x ↦ Quotient.inductionOn x fun _ ↦ rfl
   map_mul' _ _ := RingEquiv.ext fun x ↦ Quotient.inductionOn x fun _ ↦ rfl
 
-open Ideal.Quotient in
+open Ideal Quotient in
 /-- Reduction modulo `NR` on the units of a ring `R`, `R^× → (R/NR)^×`. -/
 private noncomputable def unitsQuotientNatCast : Rˣ →* (R ⧸ Ideal.span {(N : R)})ˣ :=
   Units.map (mk _).toMonoidHom

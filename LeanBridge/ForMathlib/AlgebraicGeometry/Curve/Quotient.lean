@@ -66,13 +66,13 @@ structure IsQuotientCurve : Prop where
 
 namespace IsQuotientCurve
 
-variable (hπ : IsQuotientCurve H π) (hπ' : IsQuotientCurve H π') {Z : Over (Spec (.of K))}
-  {f : X ⟶ Z} (hf : ∀ h ∈ H, h.asIso.hom ≫ f = f)
-
-include hπ in
-lemma hom_ext {g g' : Y ⟶ Z} (h : π ≫ g = π ≫ g') : g = g' :=
+lemma hom_ext (hπ : IsQuotientCurve H π) {Z : Over (Spec (.of K))} {g g' : Y ⟶ Z}
+    (h : π ≫ g = π ≫ g') : g = g' :=
   (hπ.existsUnique_comp_eq (π ≫ g') fun σ hσ ↦ by rw [← Category.assoc, hπ.hom_comp σ hσ]).unique
     h rfl
+
+variable (hπ : IsQuotientCurve H π) (hπ' : IsQuotientCurve H π') {Z : Over (Spec (.of K))}
+  {f : X ⟶ Z} (hf : ∀ h ∈ H, h.asIso.hom ≫ f = f)
 
 /-- The morphism `X / H ⟶ Z` through which a morphism `f : X ⟶ Z` invariant under `H` factors. -/
 noncomputable def desc : Y ⟶ Z :=
@@ -82,7 +82,6 @@ noncomputable def desc : Y ⟶ Z :=
 lemma fac : π ≫ hπ.desc hf = f :=
   (hπ.existsUnique_comp_eq f hf).choose_spec.1
 
-include hπ hπ' in
 /-- Two quotient curves of `X` by `H` are isomorphic, compatibly with their projections from `X`. -/
 noncomputable def uniqueUpToIso : Y ≅ Y' where
   hom := hπ.desc hπ'.hom_comp

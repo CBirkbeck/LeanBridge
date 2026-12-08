@@ -33,18 +33,20 @@ namespace HyperbolicThreeSpace
 
 variable {f : ℂ × ℝ → ℂ} {p : ℂ × ℝ} {r s : ℂ}
 
+variable (r) in
 /-- The **true eigenvalue** `λ = r² + 1` (LMFDB `mf.maass.picard.eigenvalue`) attached to the
 **spectral parameter** `r` of a Maass form on hyperbolic 3-space, which the LMFDB calls the
 **eigenvalue**. -/
-def picardTrueEigenvalue (r : ℂ) : ℂ :=
+def picardTrueEigenvalue : ℂ :=
   r ^ 2 + 1
 
+variable (f r) in
 /-- A Maass form `f` on `PSL(2, ℤ[i])` has **spectral parameter** `r` (LMFDB
 `mf.maass.picard.eigenvalue`, where `r` is called the **eigenvalue**) if `(Δ + λ) f = 0` for the
 **true eigenvalue** `λ = r² + 1`. The spectral parameter is only determined up to sign
 (`HasPicardSpectralParameter.eq_or_eq_neg`); for the cusp forms in the LMFDB it is real, and the
 LMFDB lists the positive one. -/
-def HasPicardSpectralParameter (f : ℂ × ℝ → ℂ) (r : ℂ) : Prop :=
+def HasPicardSpectralParameter : Prop :=
   IsPicardMaassForm f (picardTrueEigenvalue r)
 
 /-- A **nonzero Maass form has a unique true eigenvalue**: if `f(p) ≠ 0` at some point `p` of
@@ -66,13 +68,14 @@ lemma HasPicardSpectralParameter.eq_or_eq_neg (hr : HasPicardSpectralParameter f
     simpa only [picardTrueEigenvalue, add_left_inj] using hs.eigenvalue_eq hr hp hf
   exact sq_eq_sq_iff_eq_or_eq_neg.mp h
 
+variable (p r) in
 /-- The `n`-th term `a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` at `(x, y)` of the **Fourier expansion**
 (LMFDB `mf.maass.picard.fourierexpansion`) of a Maass form on `PSL(2, ℤ[i])` with spectral parameter
 `r` and coefficients `a`. It is only meaningful for `n ≠ 0`: `K_{ir}(0)` diverges. -/
-noncomputable def picardFourierTerm (r : ℂ) (a : GaussianInt → ℂ) (p : ℂ × ℝ) (n : GaussianInt) :
-    ℂ :=
+noncomputable def picardFourierTerm (a : GaussianInt → ℂ) (n : GaussianInt) : ℂ :=
   a n * p.2 * besselK (I * r) (2 * π * ‖(n : ℂ)‖ * p.2) * exp (2 * π * I * ((n : ℂ) * p.1).re)
 
+variable (f r) in
 /-- A function `f` on `ℋ₃` has the **Fourier expansion** (LMFDB `mf.maass.picard.fourierexpansion`)
 `f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` with spectral parameter `r`
 and coefficients `a`, the series converging (unconditionally) at every point of `ℋ₃`.
@@ -82,8 +85,8 @@ The term `n = 0` of the LMFDB's sum is undefined, as `K_{ir}(0)` diverges, so th
 vanishes (`HasPicardFourierExpansion.integral_eq_zero`), so that the constant Maass form `1` has
 no such expansion. Every Maass cusp form with spectral parameter `r` has one, with the coefficients
 `picardMaassCoeff f r` (`IsPicardMaassCuspForm.hasPicardFourierExpansion`). -/
-def HasPicardFourierExpansion (f : ℂ × ℝ → ℂ) (r : ℂ) (a : GaussianInt → ℂ) : Prop :=
+def HasPicardFourierExpansion (a : GaussianInt → ℂ) : Prop :=
   ∀ p : ℂ × ℝ, 0 < p.2 →
-    HasSum (fun n : {n : GaussianInt // n ≠ 0} ↦ picardFourierTerm r a p n) (f p)
+    HasSum (fun n : {n : GaussianInt // n ≠ 0} ↦ picardFourierTerm p r a n) (f p)
 
 end HyperbolicThreeSpace

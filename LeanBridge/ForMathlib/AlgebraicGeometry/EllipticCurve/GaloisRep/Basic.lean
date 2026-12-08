@@ -39,7 +39,8 @@ the adelic representation, with values in `∏_ℓ GL₂(ℤ_ℓ) = GL₂(ℤ̂)
   well defined up to conjugation.
 -/
 
-open Matrix TauCeti LinearMap.GeneralLinearGroup WeierstrassCurve.Affine
+open Matrix TauCeti LinearMap GeneralLinearGroup WeierstrassCurve Affine
+
 open scoped WeierstrassCurve
 
 namespace Matrix.GeneralLinearGroup

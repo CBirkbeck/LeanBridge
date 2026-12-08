@@ -22,6 +22,7 @@ continuous branch of the argument that vanishes at `t = 0`. It is the argument o
 -/
 
 open Complex
+
 open scoped Real
 
 namespace Complex

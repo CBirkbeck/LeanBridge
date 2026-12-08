@@ -434,7 +434,7 @@ lemma IsPicardMaassCuspForm.hasPicardFourierExpansion
     simp
   have hn (n : GaussianInt) (hn : n ≠ 0) :
       picardFourierCoeff f n y * cexp (2 * π * I * ((n : ℂ) * x).re) =
-        picardFourierTerm r (picardMaassCoeff f r) (x, y) n := by
+        picardFourierTerm (x, y) r (picardMaassCoeff f r) n := by
     have hκ : 0 < 2 * π * ‖(n : ℂ)‖ := two_pi_mul_norm_pos hn
     have hy₀ : 0 < (exists_besselK_ne_zero (I * r)).choose / (2 * π * ‖(n : ℂ)‖) :=
       div_pos hx₀.1 hκ

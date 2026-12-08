@@ -247,7 +247,7 @@ lemma polygonLine_le_of_le_of_le {x : ℚ} (hk : k ≤ I.w) (hk' : k' ≤ I.w) (
       refine (ih hj'.le).trans (sub_nonneg.mp ?_)
       rw [I.polygonLine_succ_sub hj']
       refine mul_nonneg (mul_nonneg (by linarith) (by positivity)) (sub_nonneg.mpr ?_)
-      exact (hx₂ (lt_of_le_of_lt hj hj')).trans (I.monotone_ram (by omega))
+      exact (hx₂ (hj.trans_lt hj')).trans (I.monotone_ram (by omega))
   · refine Nat.decreasingInduction (fun j hj ih ↦ ih.trans (sub_nonpos.mp ?_)) le_rfl h
     have hj' : j < I.w :=
       hj.trans_le hk

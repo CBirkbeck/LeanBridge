@@ -23,7 +23,7 @@ generalised quaternion groups, which is the range used by the LMFDB.
 * `SemiDihedralGroup` (LMFDB `group.semi_dihedral`).
 -/
 
-open Multiplicative
+open Multiplicative ZMod
 
 /-- The homomorphism `C_n → G` sending the generator to `x`, for `x ^ n = 1`. -/
 def zmodPowHom {G : Type*} [Group G] {n : ℕ} [NeZero n] (x : G) (hx : x ^ n = 1) :
@@ -54,8 +54,7 @@ lemma unitMulAut_pow_apply (k : ℕ) :
 
 /-- The action of `C_m = Multiplicative (ZMod m)` on `C_n = Multiplicative (ZMod n)` in which the
 generator acts by `v ↦ v ^ u`, for a unit `u` of `ZMod n` with `u ^ m = 1`. -/
-def unitPowMulAut (hu : u ^ m = 1) :
-    Multiplicative (ZMod m) →* MulAut (Multiplicative (ZMod n)) :=
+def unitPowMulAut (hu : u ^ m = 1) : Multiplicative (ZMod m) →* MulAut (Multiplicative (ZMod n)) :=
   zmodPowHom (unitMulAut u) <| MulEquiv.ext fun v ↦ by
     rw [unitMulAut_pow_apply, hu, Units.val_one, one_mul]
     rfl
@@ -105,8 +104,6 @@ lemma semiDihedralUnit_pow_two : semiDihedralUnit k ^ 2 = 1 :=
   Units.ext <| (pow_two _).trans (Units.mul_inv _)
 
 end ZMod
-
-open ZMod
 
 variable (k : ℕ) [Fact (3 ≤ k)]
 

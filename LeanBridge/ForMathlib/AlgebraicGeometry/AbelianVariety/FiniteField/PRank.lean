@@ -34,7 +34,7 @@ namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 universe u
 
-variable {K : Type u} [Field K] (A : AbelianVariety K) {B : AbelianVariety K} (e : A ≅ B)
+variable {K : Type u} [Field K] (A : AbelianVariety K) {B : AbelianVariety K}
 
 /-- The **geometric points** `A(K̄)` of an abelian variety `A` over `K`: its points over the
 algebraic closure `K̄` of `K`, the morphisms `Spec K̄ ⟶ A` over `Spec K`, a commutative group under
@@ -63,9 +63,8 @@ noncomputable def pCorank : ℕ :=
 
 variable {A}
 
-include e in
 /-- The `p`-rank only depends on the isomorphism class of the abelian variety. -/
-lemma pRank_congr : A.pRank = B.pRank := by
+lemma pRank_congr (e : A ≅ B) : A.pRank = B.pRank := by
   have _ : IsMonHom (isoToOver e).hom := isoToOver_hom e ▸ inferInstance
   let f : torsionBy (Additive A.GeometricPoint) (ringChar K) ≃+
       torsionBy (Additive B.GeometricPoint) (ringChar K) :=
@@ -76,9 +75,8 @@ lemma pRank_congr : A.pRank = B.pRank := by
     torsionBy.zmodModule
   exact LinearEquiv.finrank_eq { f with map_smul' := ZMod.map_smul f }
 
-include e in
 /-- The `p`-corank only depends on the isomorphism class of the abelian variety. -/
-lemma pCorank_congr : A.pCorank = B.pCorank :=
+lemma pCorank_congr (e : A ≅ B) : A.pCorank = B.pCorank :=
   congrArg₂ (· - ·) (Nat.cast_injective <| (finrank_tangentSpace_eq_dim A).trans <|
     (dim_eq_of_iso e).trans (finrank_tangentSpace_eq_dim B).symm) (pRank_congr e)
 

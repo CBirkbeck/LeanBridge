@@ -23,6 +23,7 @@ whenever there is one, even when `L(1 / 2) = 0`.
 -/
 
 open Complex Filter Set
+
 open scoped Topology
 
 namespace AnalyticLFunction

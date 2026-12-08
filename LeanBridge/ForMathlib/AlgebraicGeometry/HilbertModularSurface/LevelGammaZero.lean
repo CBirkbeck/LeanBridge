@@ -36,7 +36,8 @@ namespace HilbertModularGroup
 variable {F : Type*} [Field F] (𝔟 : FractionalIdeal (𝓞 F)⁰ F) (G : Subgroup (GL (Fin 2) F))
   {𝔐 𝔑 : Ideal (𝓞 F)} {c : F}
 
-lemma lowerUnipotent_mulVec (c : F) (v : Fin 2 → F) :
+variable (c) in
+lemma lowerUnipotent_mulVec (v : Fin 2 → F) :
     (lowerUnipotent c).val *ᵥ v = ![v 0, c * v 0 + v 1] := by
   ext i
   fin_cases i <;> simp [lowerUnipotent, dotProduct]
@@ -114,17 +115,15 @@ lemma le_of_smul_le_smul (h𝔟 : 𝔟 ≠ 0)
 /-- **`𝔑` is the level of `Γ₀(𝔑)_𝔟`** (LMFDB `hmsurface.level`), for `G = GL⁺(𝒪_F ⊕ 𝔟)` or
 `G = SL(𝒪_F ⊕ 𝔟)`: `Γ₀(𝔑)_𝔟` contains `Γ_𝔟(𝔑)`, and if it contains `Γ_𝔟(𝔐)` then `𝔑 ∣ 𝔐`, as
 `(1, 0; c, 1) ∈ Γ_𝔟(𝔐)` for `c ∈ 𝔐𝔟`. -/
-lemma isLevel_gammaZero (h𝔟 : 𝔟 ≠ 0)
-    (hG : G ∈ ({glPlus 𝔟, sl 𝔟} : Set (Subgroup (GL (Fin 2) F)))) (h𝔑 : 𝔑 ≠ ⊥) :
-    IsLevel 𝔟 G (gammaZero 𝔟 G 𝔑) 𝔑 :=
+lemma isLevel_gammaZero (h𝔟 : 𝔟 ≠ 0) (hG : G ∈ ({glPlus 𝔟, sl 𝔟} : Set (Subgroup (GL (Fin 2) F))))
+    (h𝔑 : 𝔑 ≠ ⊥) : IsLevel 𝔟 G (gammaZero 𝔟 G 𝔑) 𝔑 :=
   ⟨h𝔑, principalCongruenceSubgroup_le_gammaZero 𝔟 G 𝔑, fun _ _ hle ↦
     le_of_smul_le_smul 𝔟 h𝔟 (smul_le_smul_of_le_gammaZero 𝔟 G hG hle)⟩
 
 /-- **The level of `Γ₀(𝔑)_𝔟` is `𝔑`** (LMFDB `hmsurface.level`), for `G = GL⁺(𝒪_F ⊕ 𝔟)` or
 `G = SL(𝒪_F ⊕ 𝔟)`. -/
-lemma level_gammaZero (h𝔟 : 𝔟 ≠ 0)
-    (hG : G ∈ ({glPlus 𝔟, sl 𝔟} : Set (Subgroup (GL (Fin 2) F)))) (h𝔑 : 𝔑 ≠ ⊥) :
-    level 𝔟 G (gammaZero 𝔟 G 𝔑) = 𝔑 :=
+lemma level_gammaZero (h𝔟 : 𝔟 ≠ 0) (hG : G ∈ ({glPlus 𝔟, sl 𝔟} : Set (Subgroup (GL (Fin 2) F))))
+    (h𝔑 : 𝔑 ≠ ⊥) : level 𝔟 G (gammaZero 𝔟 G 𝔑) = 𝔑 :=
   level_eq_of_isLevel 𝔟 G _ (isLevel_gammaZero 𝔟 G h𝔟 hG h𝔑)
 
 end HilbertModularGroup

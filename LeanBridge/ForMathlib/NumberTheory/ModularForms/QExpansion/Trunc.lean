@@ -38,8 +38,7 @@ lemma getD_addPointwise (l₁ l₂ : List ℚ) (i : ℕ) :
       | succ k => simpa [List.addPointwise, List.getD_cons_succ] using ih bs k
 
 @[simp]
-lemma getD_neg_map (l : List ℚ) (i : ℕ) :
-    (l.map Neg.neg).getD i 0 = -(l.getD i 0) := by
+lemma getD_neg_map (l : List ℚ) (i : ℕ) : (l.map Neg.neg).getD i 0 = -(l.getD i 0) := by
   induction l generalizing i with
   | nil => simp
   | cons a as ih =>
@@ -57,8 +56,7 @@ lemma getD_mulPointwise (c : ℚ) (l : List ℚ) (i : ℕ) :
     | zero => simp [List.mulPointwise]
     | succ k => simpa [List.mulPointwise] using ih k
 
-lemma getD_take (l : List ℚ) (N i : ℕ) (h : i < N) :
-    (l.take N).getD i 0 = l.getD i 0 := by
+lemma getD_take (l : List ℚ) (N i : ℕ) (h : i < N) : (l.take N).getD i 0 = l.getD i 0 := by
   rcases lt_or_ge i l.length with hil | hil
   · rw [List.getD_eq_getElem _ _ hil, List.getD_eq_getElem _ _ (by simp [hil, h])]
     simp [List.getElem_take]
@@ -68,38 +66,34 @@ lemma getD_take (l : List ℚ) (N i : ℕ) (h : i < N) :
 
 /-! ## Closure under operations -/
 
-lemma approxTo_add {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ}
-    (h₁ : approxTo N l₁ f) (h₂ : approxTo N l₂ g) :
-    approxTo N (addTrunc N l₁ l₂) (f + g) := by
+lemma approxTo_add {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ} (h₁ : approxTo N l₁ f)
+    (h₂ : approxTo N l₂ g) : approxTo N (addTrunc N l₁ l₂) (f + g) := by
   intro i hi
   rw [map_add, h₁ i hi, h₂ i hi, addTrunc, getD_take _ _ _ hi, getD_addPointwise]
   push_cast
-  ring
+  ring1
 
-lemma approxTo_neg {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ}
-    (h : approxTo N l f) :
+lemma approxTo_neg {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ} (h : approxTo N l f) :
     approxTo N (l.map Neg.neg) (-f) := by
   intro i hi
   rw [map_neg, h i hi, getD_neg_map]
   push_cast
-  ring
+  ring1
 
-lemma approxTo_sub {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ}
-    (h₁ : approxTo N l₁ f) (h₂ : approxTo N l₂ g) :
-    approxTo N (subTrunc N l₁ l₂) (f - g) := by
+lemma approxTo_sub {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ} (h₁ : approxTo N l₁ f)
+    (h₂ : approxTo N l₂ g) : approxTo N (subTrunc N l₁ l₂) (f - g) := by
   intro i hi
   rw [map_sub, h₁ i hi, h₂ i hi, subTrunc, getD_take _ _ _ hi, getD_addPointwise,
       getD_neg_map]
   push_cast
-  ring
+  ring1
 
-lemma approxTo_smul_C {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ} (c : ℚ)
-    (h : approxTo N l f) :
+lemma approxTo_smul_C {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ} (c : ℚ) (h : approxTo N l f) :
     approxTo N (smulTrunc N c l) ((c : ℂ) • f) := by
   intro i hi
   rw [map_smul, h i hi, smulTrunc, getD_take _ _ _ hi, getD_mulPointwise]
   push_cast
-  ring
+  ring1
 
 /-- The convolution of two lists, viewed coefficient-wise via `getD`, equals the antidiagonal
 sum (in any commutative semiring with decidable equality). -/
@@ -116,17 +110,16 @@ lemma getD_convolve (l₁ l₂ : List ℚ) (n : ℕ) :
   intros p _
   rw [Polynomial.coeff_ofList, Polynomial.coeff_ofList]
 
-lemma approxTo_mul {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ}
-    (h₁ : approxTo N l₁ f) (h₂ : approxTo N l₂ g) :
-    approxTo N (mulTrunc N l₁ l₂) (f * g) := by
+lemma approxTo_mul {N : ℕ} {l₁ l₂ : List ℚ} {f g : PowerSeries ℂ} (h₁ : approxTo N l₁ f)
+    (h₂ : approxTo N l₂ g) : approxTo N (mulTrunc N l₁ l₂) (f * g) := by
   intro n hn
   rw [PowerSeries.coeff_mul, mulTrunc, getD_take _ _ _ hn, getD_convolve]
   push_cast
   apply Finset.sum_congr rfl
   intros p hp
   simp only [Finset.mem_antidiagonal] at hp
-  have hp1 : p.1 < N := lt_of_le_of_lt (Nat.le_add_right _ _) (hp ▸ hn)
-  have hp2 : p.2 < N := lt_of_le_of_lt (Nat.le_add_left _ _) (hp ▸ hn)
+  have hp1 : p.1 < N := (Nat.le_add_right _ _).trans_lt (hp ▸ hn)
+  have hp2 : p.2 < N := (Nat.le_add_left _ _).trans_lt (hp ▸ hn)
   rw [h₁ p.1 hp1, h₂ p.2 hp2]
 
 lemma approxTo_zero {N : ℕ} : approxTo N [] (0 : PowerSeries ℂ) := by
@@ -143,8 +136,7 @@ lemma approxTo_one {N : ℕ} : approxTo N (oneTrunc N) (1 : PowerSeries ℂ) := 
   · simp [h]
   · simp [h]
 
-lemma approxTo_pow {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ}
-    (h : approxTo N l f) (k : ℕ) :
+lemma approxTo_pow {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ} (h : approxTo N l f) (k : ℕ) :
     approxTo N (powTrunc N l k) (f ^ k) := by
   induction k with
   | zero =>

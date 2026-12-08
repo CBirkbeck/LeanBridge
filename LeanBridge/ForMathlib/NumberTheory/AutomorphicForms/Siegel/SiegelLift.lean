@@ -66,7 +66,7 @@ eigenform of degree `≥ 3` and no Saito–Kurokawa lift is shown to be a lift i
 * `SiegelUpperHalfSpace.SiegelEigenform.isLift_const_two`: the constant of degree `2` is a lift.
 -/
 
-open Polynomial UpperHalfPlane
+open Polynomial UpperHalfPlane HeckeRing GL2
 
 namespace HeckeRing.GL2.Newform
 
@@ -261,8 +261,6 @@ end Miyawaki
 end HeckeRing.GL2.Newform
 
 namespace SiegelUpperHalfSpace
-
-open HeckeRing GL2
 
 /-! ### The Saito–Kurokawa and Miyawaki lifts -/
 

@@ -22,6 +22,7 @@ for every `γ ∈ PSL(2, 𝓞_K)`: `∫_{ℂ / Λ} (F ∣ γ)(x, y) dx = 0` for 
 -/
 
 open Complex Matrix MeasureTheory NumberField
+
 open scoped ComplexConjugate MatrixGroups
 
 namespace HyperbolicThreeSpace

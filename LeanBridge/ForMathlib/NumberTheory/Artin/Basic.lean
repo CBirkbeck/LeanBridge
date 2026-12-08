@@ -43,18 +43,17 @@ open IntermediateField
 namespace MonoidHom
 
 variable {K H : Type*} [Field K] [CharZero K] [MulOneClass H] (φ : Gal(AlgebraicClosure K/K) →* H)
-  (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K/K)))
 
-include hφ in
-lemma fixingSubgroup_fixedField_ker : (fixedField φ.ker).fixingSubgroup = φ.ker :=
+lemma fixingSubgroup_fixedField_ker (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K/K))) :
+    (fixedField φ.ker).fixingSubgroup = φ.ker :=
   InfiniteGalois.fixingSubgroup_fixedField ⟨φ.ker, φ.ker.isClosed_of_isOpen hφ⟩
 
-include hφ in
-lemma finiteDimensional_fixedField_ker : FiniteDimensional K (fixedField φ.ker) :=
+lemma finiteDimensional_fixedField_ker (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K/K))) :
+    FiniteDimensional K (fixedField φ.ker) :=
   (InfiniteGalois.isOpen_iff_finite _).mp <| (φ.fixingSubgroup_fixedField_ker hφ).symm ▸ hφ
 
-include hφ in
-lemma isGalois_fixedField_ker : IsGalois K (fixedField φ.ker) :=
+lemma isGalois_fixedField_ker (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K/K))) :
+    IsGalois K (fixedField φ.ker) :=
   (InfiniteGalois.normal_iff_isGalois _).mp <|
     (φ.fixingSubgroup_fixedField_ker hφ).symm ▸ φ.normal_ker
 
@@ -145,26 +144,22 @@ lemma isArtin_iff_continuous {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ
 
 namespace IsArtin
 
-variable (h : ρ.IsArtin)
-
-include h
-
 /-- **An Artin representation factors through the Galois group of its Artin field**: the subgroup
 fixing the Artin field is the kernel. -/
-lemma fixingSubgroup_artinField : ρ.artinField.fixingSubgroup = ρ.ker :=
+lemma fixingSubgroup_artinField (h : ρ.IsArtin) : ρ.artinField.fixingSubgroup = ρ.ker :=
   ρ.fixingSubgroup_fixedField_ker h.isOpen_ker
 
 /-- **The Artin field of an Artin representation is a finite extension.** -/
-lemma finiteDimensional : FiniteDimensional K ρ.artinField :=
+lemma finiteDimensional (h : ρ.IsArtin) : FiniteDimensional K ρ.artinField :=
   ρ.finiteDimensional_fixedField_ker h.isOpen_ker
 
 /-- **The Artin field of an Artin representation is a Galois extension.** -/
-lemma isGalois : IsGalois K ρ.artinField :=
+lemma isGalois (h : ρ.IsArtin) : IsGalois K ρ.artinField :=
   ρ.isGalois_fixedField_ker h.isOpen_ker
 
 /-- **The Artin field is the smallest field through whose Galois group an Artin representation
 factors**: `ρ` is trivial on `Gal(K̄/L)` if and only if `L` contains the Artin field of `ρ`. -/
-lemma artinField_le_iff (L : IntermediateField K (AlgebraicClosure K)) :
+lemma artinField_le_iff (h : ρ.IsArtin) (L : IntermediateField K (AlgebraicClosure K)) :
     ρ.artinField ≤ L ↔ L.fixingSubgroup ≤ ρ.ker := by
   refine ⟨fun hL ↦ ?_, fun hL ↦ ?_⟩
   · exact h.fixingSubgroup_artinField ▸ fixingSubgroup_antitone hL

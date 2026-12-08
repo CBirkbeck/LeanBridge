@@ -47,7 +47,7 @@ coefficients of its expansion satisfy `a(ϖ) = λ_ϖ a(1)` for every Gaussian pr
   eigenform.
 -/
 
-open Complex MeasureTheory Real Set
+open Complex Function MeasureTheory Module Real Set
 
 variable {ϖ n m : GaussianInt} {f g : ℂ × ℝ → ℂ} {r eigenvalue : ℂ} {a c : GaussianInt → ℂ}
   {heckeEigenvalue : GaussianInt → ℂ} {y : ℝ} (k : GaussianInt)
@@ -80,10 +80,10 @@ variable (ϖ) in
 the basis `(1, i)`. -/
 lemma natCard_quotient_span_singleton :
     Nat.card (GaussianInt ⧸ Ideal.span {ϖ}) = ϖ.norm.natAbs := by
-  have : Module.Free ℤ GaussianInt := .of_basis (Module.Basis.ofEquivFun gaussianIntEquiv)
-  have : Module.Finite ℤ GaussianInt := .of_basis (Module.Basis.ofEquivFun gaussianIntEquiv)
+  have : Module.Free ℤ GaussianInt := .of_basis (Basis.ofEquivFun gaussianIntEquiv)
+  have : Module.Finite ℤ GaussianInt := .of_basis (Basis.ofEquivFun gaussianIntEquiv)
   rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply, Ideal.absNorm_span_singleton,
-    Algebra.norm_eq_matrix_det (Module.Basis.ofEquivFun gaussianIntEquiv), Matrix.det_fin_two]
+    Algebra.norm_eq_matrix_det (Basis.ofEquivFun gaussianIntEquiv), Matrix.det_fin_two]
   simp [Algebra.leftMulMatrix_apply, LinearMap.toMatrix_apply, Zsqrtd.norm_def,
     gaussianIntEquiv_apply, gaussianIntEquiv_symm_apply]
 
@@ -185,7 +185,7 @@ noncomputable def picardHeckeOperator (p : ℂ × ℝ) : ℂ :=
     f ((p.1 + (Quotient.out q : GaussianInt)) / ϖ, p.2 / ‖(ϖ : ℂ)‖))
 
 lemma hasPicardFourierExpansion_iff : HasPicardFourierExpansion f r a ↔ ∀ p : ℂ × ℝ, 0 < p.2 →
-    HasSum (fun n ↦ picardFourierTerm r (Function.update a 0 0) p n) (f p) := by
+    HasSum (fun n ↦ picardFourierTerm p r (Function.update a 0 0) n) (f p) := by
   refine forall₂_congr fun p _ ↦ ?_
   rw [← hasSum_subtype_iff_of_support_subset (s := {n : GaussianInt | n ≠ 0}) fun n hn h ↦
     hn (by rw [h, picardFourierTerm, Function.update_self, zero_mul, zero_mul, zero_mul])]
@@ -196,13 +196,13 @@ open scoped Classical in
 variable (n) in
 lemma sum_picardFourierTerm_div [Fintype (GaussianInt ⧸ Ideal.span {ϖ})] (hϖ : ϖ ≠ 0) (x : ℂ) :
     ∑ q : GaussianInt ⧸ Ideal.span {ϖ},
-      picardFourierTerm r c ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) n =
-        if ϖ ∣ n then ‖(ϖ : ℂ)‖ * picardFourierTerm r (fun m ↦ c (ϖ * m)) (x, y) (n / ϖ)
+      picardFourierTerm ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) r c n =
+        if ϖ ∣ n then ‖(ϖ : ℂ)‖ * picardFourierTerm (x, y) r (fun m ↦ c (ϖ * m)) (n / ϖ)
           else 0 := by
   have hϖ' : (ϖ : ℂ) ≠ 0 := toComplex_ne_zero hϖ
   have hν : ((‖(ϖ : ℂ)‖ : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hϖ')
   have he (q : GaussianInt ⧸ Ideal.span {ϖ}) :
-      picardFourierTerm r c ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) n =
+      picardFourierTerm ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) r c n =
         c n * ((y / ‖(ϖ : ℂ)‖ : ℝ) : ℂ) * besselK (I * r) (2 * π * ‖(n : ℂ)‖ * (y / ‖(ϖ : ℂ)‖)) *
           cexp (2 * π * I * ((n : ℂ) * x / ϖ).re) *
             cexp (2 * π * I * ((n : ℂ) * (Quotient.out q : GaussianInt) / ϖ).re) := by
@@ -239,7 +239,7 @@ lemma hasPicardFourierExpansion_picardHeckeOperator (h : HasPicardFourierExpansi
   let A : GaussianInt → ℂ := fun m ↦ if ϖ ∣ m then a' (m / ϖ) else 0
   let B : GaussianInt → ℂ := fun m ↦ a' (ϖ * m)
   have hinj : Function.Injective (ϖ * ·) := mul_right_injective₀ hϖ
-  have hA : HasSum (fun m ↦ (‖(ϖ : ℂ)‖ : ℂ) * picardFourierTerm r A (x, y) m)
+  have hA : HasSum (fun m ↦ (‖(ϖ : ℂ)‖ : ℂ) * picardFourierTerm (x, y) r A m)
       (f (ϖ * x, ‖(ϖ : ℂ)‖ * y)) := by
     refine (hinj.hasSum_iff fun m hm ↦ ?_).mp ((h (ϖ * x, ‖(ϖ : ℂ)‖ * y)
       (mul_pos hν hy)).congr_fun fun n ↦ ?_)
@@ -257,11 +257,11 @@ lemma hasPicardFourierExpansion_picardHeckeOperator (h : HasPicardFourierExpansi
       simp only [Function.comp_apply, picardFourierTerm, hA', e₁, e₂]
       push_cast
       ring1
-  have hB : HasSum (fun m ↦ (‖(ϖ : ℂ)‖ : ℂ) * picardFourierTerm r B (x, y) m)
+  have hB : HasSum (fun m ↦ (‖(ϖ : ℂ)‖ : ℂ) * picardFourierTerm (x, y) r B m)
       (∑ q : GaussianInt ⧸ Ideal.span {ϖ},
         f ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖)) := by
-    have hs : HasSum (fun n ↦ ∑ q : GaussianInt ⧸ Ideal.span {ϖ}, picardFourierTerm r a'
-        ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) n)
+    have hs : HasSum (fun n ↦ ∑ q : GaussianInt ⧸ Ideal.span {ϖ}, picardFourierTerm
+        ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖) r a' n)
           (∑ q : GaussianInt ⧸ Ideal.span {ϖ},
             f ((x + (Quotient.out q : GaussianInt)) / ϖ, y / ‖(ϖ : ℂ)‖)) :=
       hasSum_sum fun q _ ↦
@@ -282,7 +282,7 @@ lemma hasPicardFourierExpansion_picardHeckeOperator (h : HasPicardFourierExpansi
       · rcases hd with ⟨k, rfl⟩
         rw [mul_div_cancel_left₀ _ hϖ, Function.update_of_ne (right_ne_zero_of_mul hm), add_comm]
       · rw [zero_add, add_zero]
-  have hsum : HasSum (fun m ↦ picardFourierTerm r A (x, y) m + picardFourierTerm r B (x, y) m)
+  have hsum : HasSum (fun m ↦ picardFourierTerm (x, y) r A m + picardFourierTerm (x, y) r B m)
       (picardHeckeOperator ϖ f (x, y)) := by
     rw [picardHeckeOperator, finsum_eq_sum_of_fintype]
     convert (hA.add hB).mul_left ((‖(ϖ : ℂ)‖ : ℂ)⁻¹) using 1
@@ -329,10 +329,10 @@ lemma HasPicardFourierExpansion.picardFourierCoeff_eq (h : HasPicardFourierExpan
     simpa [picardFourierTerm] using (h (0, y) hy).summable.norm
   have hP : volume (Ico (0 : ℝ) 1 ×ℂ Ico 0 1) ≠ ⊤ :=
     isBounded_reProdIm_Ico.measure_lt_top.ne
-  have : Countable GaussianInt := Function.Injective.countable (f := fun z ↦ (z.re, z.im))
+  have : Countable GaussianInt := Injective.countable (f := fun z ↦ (z.re, z.im))
     fun z w h ↦ Zsqrtd.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
   have key : HasSum (fun n ↦ ∫ x in Ico 0 1 ×ℂ Ico 0 1,
-      cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm r c' (x, y) n)
+      cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm (x, y) r c' n)
         (∫ x in Ico 0 1 ×ℂ Ico 0 1, cexp (-(2 * π * I * ((m : ℂ) * x).re)) * g (x, y)) :=
     hasSum_integral_of_dominated_convergence
     (fun n _ ↦ ‖c' n * y * besselK (I * r) (2 * π * ‖(n : ℂ)‖ * y)‖)
@@ -345,9 +345,9 @@ lemma HasPicardFourierExpansion.picardFourierCoeff_eq (h : HasPicardFourierExpan
     (.of_forall fun _ ↦ hs) (integrableOn_const hP)
     (.of_forall fun x ↦ (h (x, y) hy).mul_left _)
   have hint (n : GaussianInt) : ∫ x in Ico 0 1 ×ℂ Ico 0 1,
-      cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm r c' (x, y) n =
+      cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm (x, y) r c' n =
         if n = m then c' m * y * besselK (I * r) (2 * π * ‖(m : ℂ)‖ * y) else 0 := by
-    have e (x : ℂ) : cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm r c' (x, y) n =
+    have e (x : ℂ) : cexp (-(2 * π * I * ((m : ℂ) * x).re)) * picardFourierTerm (x, y) r c' n =
         c' n * y * besselK (I * r) (2 * π * ‖(n : ℂ)‖ * y) *
           cexp (2 * π * I * (((n - m : GaussianInt) : ℂ) * x).re) := by
       rw [picardFourierTerm, map_sub, sub_mul, sub_re, ofReal_sub, mul_sub, sub_eq_add_neg,

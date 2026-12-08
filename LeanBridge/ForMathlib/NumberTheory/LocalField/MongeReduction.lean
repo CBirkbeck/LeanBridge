@@ -279,8 +279,7 @@ lemma map_mongeShift : (mongeShift g π m).map (e : S →+* S') = mongeShift g (
 lemma mongeLevel_algEquiv : mongeLevel g (e π) m = mongeLevel g π m := by
   simp [mongeLevel, ← map_mongeShift, emultiplicity_map_eq]
 
-lemma mongeImage_subset_mongeImage_algEquiv :
-    mongeImage ϖ 𝔪 g π σ ⊆ mongeImage ϖ 𝔪 g (e π) σ := by
+lemma mongeImage_subset_mongeImage_algEquiv : mongeImage ϖ 𝔪 g π σ ⊆ mongeImage ϖ 𝔪 g (e π) σ := by
   rintro x ⟨k, hk, hl, d, r, θ, u, hd, hr, hu, hπ⟩
   refine ⟨k, hk, (mongeLevel_algEquiv g π k e).trans hl, d, r, θ, e u, hd, hr, ?_, ?_⟩
   · rw [eval_mongeShift, ← e.commutes θ, ← map_pow, ← map_mul, ← map_add, aeval_algHom_apply,
@@ -302,8 +301,8 @@ variable [IsDomain R] [IsIntegrallyClosed R] [IsDomain S] [Module.IsTorsionFree 
 integral over an integrally closed domain `R` and with the same minimal polynomial, such as two
 roots in `K̄` of an irreducible Eisenstein polynomial over the ring of integers of `K_f`, Monge's
 subgroups `W_σ` of `g` at `x` in `R[x]` and at `x'` in `R[x']` agree. -/
-lemma mongeSubgroup_adjoin_eq_of_minpoly_eq {x x' : S} (hx : IsIntegral R x)
-    (hx' : IsIntegral R x') (h : minpoly R x = minpoly R x') :
+lemma mongeSubgroup_adjoin_eq_of_minpoly_eq {x x' : S} (hx : IsIntegral R x) (hx' : IsIntegral R x')
+    (h : minpoly R x = minpoly R x') :
     mongeSubgroup ϖ 𝔪 g (⟨x', subset_adjoin rfl⟩ : adjoin R {x'}) σ =
       mongeSubgroup ϖ 𝔪 g (⟨x, subset_adjoin rfl⟩ : adjoin R {x}) σ := by
   have h' : minpoly R (adjoin.powerBasis' hx).gen = minpoly R (adjoin.powerBasis' hx').gen :=

@@ -111,8 +111,8 @@ lemma isCoprime_cyclotomic [CharZero K] (hab : a ≠ b) :
     IsCoprime (cyclotomic a K) (cyclotomic b K) := by
   simpa using (cyclotomic.isCoprime_rat hab).map (mapRingHom (algebraMap ℚ K))
 
-lemma charpoly_inv_eq_of_reverse_eq {R : Type*} [CommRing R] {n : Type*} [Fintype n]
-    [DecidableEq n] (M : Matrix n n R) (hM : IsUnit M)
+lemma charpoly_inv_eq_of_reverse_eq {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
+    (M : Matrix n n R) (hM : IsUnit M)
     (h : M.charpoly.reverse = C (M.charpoly.coeff 0) * M.charpoly) : M⁻¹.charpoly = M.charpoly := by
   have hu : IsUnit ((-1) ^ Fintype.card n * M.charpoly.coeff 0) := by
     rw [← Matrix.det_eq_sign_charpoly_coeff]

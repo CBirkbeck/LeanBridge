@@ -103,8 +103,7 @@ def IsWeierstrassEllipticCurve : Prop :=
   ∃ (W : WeierstrassCurve R) (_ : W.IsElliptic) (φ : Y ≅ W.projModel), φ.hom ≫ W.projModelOver = p ∧
     o ≫ φ.hom = W.projModelZero
 
-lemma IsWeierstrassEllipticCurve.comp_eq_id (h : IsWeierstrassEllipticCurve p o) :
-    o ≫ p = 𝟙 _ := by
+lemma IsWeierstrassEllipticCurve.comp_eq_id (h : IsWeierstrassEllipticCurve p o) : o ≫ p = 𝟙 _ := by
   rcases h with ⟨W, -, φ, rfl, hφ⟩
   exact (reassoc_of% hφ) W.projModelOver |>.trans W.projModelZero_projModelOver
 

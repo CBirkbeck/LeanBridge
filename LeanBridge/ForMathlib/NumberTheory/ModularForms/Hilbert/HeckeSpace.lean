@@ -177,8 +177,7 @@ lemma IsBoundedAtCusps.add (hf : IsBoundedAtCusps k f) (hf' : IsBoundedAtCusps k
   rw [← slashLinearMap_apply, map_add]
   exact (hf α hα).add (hf' α hα)
 
-lemma IsBoundedAtCusps.smul (a : ℂ) (hf : IsBoundedAtCusps k f) :
-    IsBoundedAtCusps k (a • f) := by
+lemma IsBoundedAtCusps.smul (a : ℂ) (hf : IsBoundedAtCusps k f) : IsBoundedAtCusps k (a • f) := by
   intro α hα
   rw [← slashLinearMap_apply, map_smul]
   exact (hf α hα).smul a
@@ -262,14 +261,14 @@ variable (π hπ) in
 /-- The **Hecke operator `T_𝔭`**, for a prime `𝔭 = (π)` with `π` totally positive, as a linear
 endomorphism of the space of Hilbert modular forms of weight `k` and level `𝔑`. -/
 noncomputable def heckeTSpace : Module.End ℂ (space k 𝔑 𝔟) where
-  toFun f := ⟨fun c ↦ (heckeTEnd k 𝔟 c π hπ ⟨f.1 c, (f.2 c).2.2⟩ :
+  toFun f := ⟨fun c ↦ (heckeTEnd k 𝔟 π c hπ ⟨f.1 c, (f.2 c).2.2⟩ :
       ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ),
     fun c ↦ ⟨(f.2 c).1.hecke, IsBoundedAtCusps.hecke (φ := ⟨f.1 c, (f.2 c).2.2⟩) (f.2 c).2.1,
-      (heckeTEnd k 𝔟 c π hπ _).2⟩⟩
+      (heckeTEnd k 𝔟 π c hπ _).2⟩⟩
   map_add' f f' := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
-    map_add (heckeTEnd k 𝔟 c π hπ) ⟨f.1 c, (f.2 c).2.2⟩ ⟨f'.1 c, (f'.2 c).2.2⟩ :)
+    map_add (heckeTEnd k 𝔟 π c hπ) ⟨f.1 c, (f.2 c).2.2⟩ ⟨f'.1 c, (f'.2 c).2.2⟩ :)
   map_smul' a f := Subtype.ext <| funext fun c ↦ (congrArg Subtype.val <|
-    map_smul (heckeTEnd k 𝔟 c π hπ) a ⟨f.1 c, (f.2 c).2.2⟩ :)
+    map_smul (heckeTEnd k 𝔟 π c hπ) a ⟨f.1 c, (f.2 c).2.2⟩ :)
 
 lemma coe_heckeTSpace_toFun :
     (heckeTSpace π hπ ⟨ψ.toFun, ψ.toFun_mem_space⟩ : NarrowClassGroup F →
@@ -280,14 +279,14 @@ lemma coe_prod_heckeTSpace (l : List {π : Fˣ // IsHeckePrimeGenerator 𝔑 π}
     (c : NarrowClassGroup F) :
     ((l.map fun π ↦ heckeTSpace π.1 π.2.1).prod ⟨ψ.toFun, ψ.toFun_mem_space⟩ :
       NarrowClassGroup F → ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) c =
-      ((l.map fun π ↦ heckeTEnd k 𝔟 c π.1 π.2.1).prod ⟨ψ.toFun c, ψ.toFun_mem_slashInvariants c⟩ :
+      ((l.map fun π ↦ heckeTEnd k 𝔟 π.1 c π.2.1).prod ⟨ψ.toFun c, ψ.toFun_mem_slashInvariants c⟩ :
         ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) := by
   induction l with
   | nil => rfl
   | cons π l ih =>
     rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, List.map_cons, List.prod_cons,
       mul_apply_eq_comp]
-    exact congrArg (fun φ ↦ (heckeTEnd k 𝔟 c π.1 π.2.1 φ :
+    exact congrArg (fun φ ↦ (heckeTEnd k 𝔟 π.1 c π.2.1 φ :
       ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ)) (Subtype.ext ih)
 
 /-- **The Hecke orbit of a Hilbert modular form lies in the space of Hilbert modular forms.** -/

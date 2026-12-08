@@ -55,8 +55,7 @@ lemma sum_mul_eq_sum_mul_of_orbit {G X Y R : Type*} [Group G] [MulAction G X] [F
     [CommSemiring R] (φ : X → Y) (F : X → R) (f f' : Y → R) (hF : ∀ (g : G) x, F (g • x) = F x)
     (hφ : ∀ (g : G) x x', φ x = φ x' → φ (g • x) = φ (g • x'))
     (hf : ∀ x, ∃ T : Finset Y, (∀ y, y ∈ T ↔ ∃ g : G, φ (g • x) = y) ∧
-      ∑ y ∈ T, f y = ∑ y ∈ T, f' y) :
-    ∑ x, F x * f (φ x) = ∑ x, F x * f' (φ x) := by
+      ∑ y ∈ T, f y = ∑ y ∈ T, f' y) : ∑ x, F x * f (φ x) = ∑ x, F x * f' (φ x) := by
   classical
   rw [sum_partition (MulAction.orbitRel G X), sum_partition (MulAction.orbitRel G X)]
   refine sum_congr rfl fun ω _ ↦ ?_
@@ -100,33 +99,38 @@ variable (p : ℕ) {m N : Matrix (Fin 2) (Fin 2) ℤ} {t : ℕ × ℕ × ℕ}
 
 /-! ### Hermite normal forms of `2 × 2` matrices -/
 
+variable (N) in
 /-- The **data of an upper triangular integer matrix** `(a, b; 0, d)`, the triple
 `(v_p |a|, v_p |d|, sgn(a) b mod |d|)` (LMFDB `mf.siegel.lift`, through the Weyl invariance of the
 Satake map). -/
-def upperData (N : Matrix (Fin 2) (Fin 2) ℤ) : ℕ × ℕ × ℕ :=
+def upperData : ℕ × ℕ × ℕ :=
   (padicValNat p (N 0 0).natAbs, padicValNat p (N 1 1).natAbs,
     (((N 0 0).sign * N 0 1) % ((N 1 1).natAbs : ℤ)).toNat)
 
+variable (t) in
 /-- The **Hermite normal form** `(p^{e₁}, j; 0, p^{e₂})` of a triple `(e₁, e₂, j)` (LMFDB
 `mf.siegel.lift`, through the Weyl invariance of the Satake map). -/
-def hnfMat (t : ℕ × ℕ × ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=
+def hnfMat : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(p : ℤ) ^ t.1, t.2.2; 0, (p : ℤ) ^ t.2.1]
 
+variable (t) in
 /-- The **content** `gcd(p^{min(e₁, e₂)}, j)` of a triple `(e₁, e₂, j)`, the greatest common divisor
 of the entries of its Hermite normal form (LMFDB `mf.siegel.lift`, through the Weyl invariance of
 the Satake map). -/
-def hnfContent (t : ℕ × ℕ × ℕ) : ℕ :=
+def hnfContent : ℕ :=
   Nat.gcd (p ^ min t.1 t.2.1) t.2.2
 
-lemma exists_GL_mul_apply_one_zero (m : Matrix (Fin 2) (Fin 2) ℤ) :
+variable (m) in
+lemma exists_GL_mul_apply_one_zero :
     ∃ U : GL (Fin 2) ℤ, ((U : Matrix (Fin 2) (Fin 2) ℤ) * m) 1 0 = 0 := by
   rcases SymplecticGroup.exists_SL2Z_eq_gcd (m 0 0) (m 1 0) with ⟨U, -, hU⟩
   exact ⟨U.toGL, by simpa [Matrix.mul_apply] using hU⟩
 
+variable (m) in
 /-- The triple `(e₁, e₂, j)` of the **Hermite normal form** of `m` (LMFDB `mf.siegel.lift`, through
 the Weyl invariance of the Satake map): the data of an upper triangular `U m`, `U ∈ GL(2, ℤ)`. For
 `|det m| = p^K`, `GL(2, ℤ) m` contains `(p^{e₁}, j; 0, p^{e₂})`. -/
-noncomputable def hnfData (m : Matrix (Fin 2) (Fin 2) ℤ) : ℕ × ℕ × ℕ :=
+noncomputable def hnfData : ℕ × ℕ × ℕ :=
   upperData p (((exists_GL_mul_apply_one_zero m).choose : Matrix (Fin 2) (Fin 2) ℤ) * m)
 
 lemma isUnit_det_coe (V : GL (Fin 2) ℤ) : IsUnit (V : Matrix (Fin 2) (Fin 2) ℤ).det :=

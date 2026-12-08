@@ -299,9 +299,7 @@ lemma sq_norm_apply_eq_absNorm (hK : finrank ℚ K = 2) (a : 𝓞 K) :
 
 section
 
-variable {𝔭 : Ideal (𝓞 K)}
-
-variable (σ) [IsPrincipalIdealRing (𝓞 K)] [NeZero 𝔑]
+variable {𝔭 : Ideal (𝓞 K)} (σ) [IsPrincipalIdealRing (𝓞 K)] [NeZero 𝔑]
 
 /-- **The Hecke operator `T_𝔭` on the Fourier–Bessel coefficients of an eigenform** (LMFDB
 `mf.bianchi.newform`): for an imaginary quadratic field `K` whose ring of integers is a principal

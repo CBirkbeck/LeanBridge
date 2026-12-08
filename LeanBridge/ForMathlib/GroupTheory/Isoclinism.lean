@@ -70,8 +70,7 @@ def centralCommutatorMap : G ⧸ center G → G ⧸ center G → commutator G :=
       (QuotientGroup.leftRel_apply.mp h₂)).symm.trans <|
         congrArg₂ commutatorPairing (mul_inv_cancel_left a₁ b₁) (mul_inv_cancel_left a₂ b₂)
 
-lemma centralCommutatorMap_mk (x y : G) :
-    centralCommutatorMap G x y = commutatorPairing x y :=
+lemma centralCommutatorMap_mk (x y : G) : centralCommutatorMap G x y = commutatorPairing x y :=
   rfl
 
 lemma mk_centralCommutatorMap (x y : G ⧸ center G) :

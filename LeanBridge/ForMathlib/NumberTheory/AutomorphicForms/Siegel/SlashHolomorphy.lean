@@ -103,24 +103,24 @@ private lemma differentiableOn_inv_denom_apply : DifferentiableOn ℂ
 `f : ℋ_g → V` is holomorphic, so is `τ ↦ f(γτ)` for `γ ∈ Sp(2g, ℝ)`. The entries of
 `γτ = (aτ + b)(cτ + d)⁻¹` are holomorphic in the entries of `τ` where `det(cτ + d) ≠ 0`, which holds
 on `ℋ_g`. -/
-lemma IsHolomorphic.comp_smul_symplectic (hf : IsHolomorphic f) :
-    IsHolomorphic fun τ ↦ f (g • τ) := fun φ ↦ by
-  have hmem (Z : l → l → ℂ) (hZ : Z ∈ symmetrizePreimage l) :
-      symmetrize (num g (symmetrize Z) * (denom g (symmetrize Z))⁻¹) =
-        (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).val :=
-    symmetrize_eq_of_transpose_eq
-      (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).transpose_val
-  have hmaps : Set.MapsTo (fun Z : l → l → ℂ ↦
-      ((num g (symmetrize Z) * (denom g (symmetrize Z))⁻¹ : Matrix l l ℂ) : l → l → ℂ))
-        (symmetrizePreimage l) (symmetrizePreimage l) :=
-    fun Z hZ ↦ (congrArg (fun M : Matrix l l ℂ ↦ (M.map Complex.im).PosDef) (hmem Z hZ)).mpr
-      (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).posDef_im
-  refine ((hf φ).comp (differentiableOn_pi.mpr fun i ↦ differentiableOn_pi.mpr fun j ↦
-    differentiableOn_mul_apply' i j
-      (fun a b ↦ (differentiable_mul_symmetrize_add_apply a b _ _).differentiableOn)
-      fun a b ↦ differentiableOn_inv_denom_apply a b g) hmaps).congr fun Z hZ ↦ ?_
-  exact (extend_of_mem _ hZ).trans ((congrArg (φ ∘ f) (SiegelUpperHalfSpace.ext
-    (hmem Z hZ).symm)).trans (extend_of_mem _ (hmaps hZ)).symm)
+lemma IsHolomorphic.comp_smul_symplectic (hf : IsHolomorphic f) : IsHolomorphic fun τ ↦ f (g • τ) :=
+  fun φ ↦ by
+    have hmem (Z : l → l → ℂ) (hZ : Z ∈ symmetrizePreimage l) :
+        symmetrize (num g (symmetrize Z) * (denom g (symmetrize Z))⁻¹) =
+          (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).val :=
+      symmetrize_eq_of_transpose_eq
+        (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).transpose_val
+    have hmaps : Set.MapsTo (fun Z : l → l → ℂ ↦
+        ((num g (symmetrize Z) * (denom g (symmetrize Z))⁻¹ : Matrix l l ℂ) : l → l → ℂ))
+          (symmetrizePreimage l) (symmetrizePreimage l) :=
+      fun Z hZ ↦ (congrArg (fun M : Matrix l l ℂ ↦ (M.map Complex.im).PosDef) (hmem Z hZ)).mpr
+        (g • (⟨symmetrize Z, transpose_symmetrize Z, hZ⟩ : SiegelUpperHalfSpace l)).posDef_im
+    refine ((hf φ).comp (differentiableOn_pi.mpr fun i ↦ differentiableOn_pi.mpr fun j ↦
+      differentiableOn_mul_apply' i j
+        (fun a b ↦ (differentiable_mul_symmetrize_add_apply a b _ _).differentiableOn)
+        fun a b ↦ differentiableOn_inv_denom_apply a b g) hmaps).congr fun Z hZ ↦ ?_
+    exact (extend_of_mem _ hZ).trans ((congrArg (φ ∘ f) (SiegelUpperHalfSpace.ext
+      (hmem Z hZ).symm)).trans (extend_of_mem _ (hmaps hZ)).symm)
 
 /-! ### Holomorphic representations -/
 

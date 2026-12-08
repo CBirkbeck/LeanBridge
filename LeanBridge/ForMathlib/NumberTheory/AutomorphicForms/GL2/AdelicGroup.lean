@@ -28,7 +28,7 @@ makes sense.
 * `AdelicGL2.unipotent`: the matrices `(1, x; 0, 1)`, `x ∈ 𝔸_F`.
 -/
 
-open IsDedekindDomain Matrix NumberField
+open IsDedekindDomain Matrix NumberField GeneralLinearGroup
 
 open mixedEmbedding (mixedSpace)
 
@@ -98,8 +98,6 @@ abbrev AdelicGL2 (F : Type*) [Field F] [NumberField F] : Type _ :=
   GL (Fin 2) 𝔸[F]
 
 namespace AdelicGL2
-
-open GeneralLinearGroup
 
 variable (F : Type*) [Field F] [NumberField F]
 

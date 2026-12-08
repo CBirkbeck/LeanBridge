@@ -42,14 +42,16 @@ minimal model it differs from the Faltings height by `(1/12) (log denom(j) - log
 
 namespace WeierstrassCurve
 
-variable (E : WeierstrassCurve ℚ) [E.IsElliptic] (C : VariableChange ℚ)
+variable (E : WeierstrassCurve ℚ) (C : VariableChange ℚ)
 
+variable [E.IsElliptic] in
 /-- The **Faltings height** `h(E) = -(1/2) log A` (LMFDB `ec.q.faltings_height`) of an elliptic
 curve over `ℚ`, where `A` is the covolume of its Néron lattice, the period lattice of the invariant
 differential of its reduced minimal model. -/
 noncomputable def faltingsHeight : ℝ :=
   -Real.log ((reducedMinimalModel E)⁄ℂ).periodCovolume / 2
 
+variable [E.IsElliptic] in
 /-- The **stable Faltings height** `h_stable(E) = (1/12) (log denom(j) - log |Δ|) - (1/2) log A`
 (LMFDB `ec.q.faltings_height`) of an elliptic curve over `ℚ`, where `j` is its `j`-invariant, `Δ`
 the discriminant of the equation `E` and `A` the covolume of the period lattice of its invariant
@@ -58,17 +60,18 @@ differential. It does not depend on the equation
 noncomputable def stableFaltingsHeight : ℝ :=
   (Real.log E.j.den - Real.log |(E.Δ : ℝ)|) / 12 - Real.log (E⁄ℂ).periodCovolume / 2
 
+variable [E.IsElliptic] in
 /-- **The Faltings height is an isomorphism invariant**, unchanged by a change of variables. -/
 @[simp]
 lemma faltingsHeight_variableChange : (C • E).faltingsHeight = E.faltingsHeight := by
   rw [faltingsHeight, faltingsHeight, VariableChange.reducedMinimalModel_smul]
 
-omit [E.IsElliptic] in
 lemma periodCovolume_baseChange_variableChange :
     ((C • E)⁄ℂ).periodCovolume = |((C.u : ℚ) : ℝ)| ^ 2 * (E⁄ℂ).periodCovolume := by
   rw [baseChange, baseChange, ← map_variableChange, periodCovolume_variableChange]
   simp
 
+variable [E.IsElliptic] in
 /-- **The stable Faltings height does not depend on the model**: under a change of variables with
 scaling factor `u`, `log |Δ|` drops by `12 log |u|` and `log A` grows by `2 log |u|`. -/
 @[simp]
@@ -83,15 +86,18 @@ lemma stableFaltingsHeight_variableChange :
     Real.log_mul (pow_ne_zero 12 (inv_ne_zero hu)) hΔ, Real.log_pow, Real.log_pow, Real.log_inv]
   ring1
 
+variable [E.IsElliptic] in
 lemma j_reducedMinimalModel : (reducedMinimalModel E).j = E.j := by
   rcases exists_smul_eq_reducedMinimalModel E with ⟨D, hD⟩
   simp only [← hD, variableChange_j]
 
+variable [E.IsElliptic] in
 lemma stableFaltingsHeight_reducedMinimalModel :
     (reducedMinimalModel E).stableFaltingsHeight = E.stableFaltingsHeight := by
   rcases exists_smul_eq_reducedMinimalModel E with ⟨D, hD⟩
   simp only [← hD, stableFaltingsHeight_variableChange]
 
+variable [E.IsElliptic] in
 /-- **The stable Faltings height is the Faltings height plus
 `(1/12) (log denom(j) - log |Δ_min|)`**, where `|Δ_min|` is the norm of the minimal discriminant
 ideal. -/
@@ -118,6 +124,7 @@ private lemma den_intCast_div_intCast {a b : ℤ} (hb : b ≠ 0) (h : IsCoprime 
   · have hden : (((a : ℚ) / (b : ℚ)).den : ℤ) = b := Rat.den_div_eq_of_coprime hb' hab
     omega
 
+variable [E.IsElliptic] in
 /-- **The stable and unstable Faltings heights agree on a semistable curve**, for which
 `denom(j) = |Δ_min|`: on the reduced minimal model, `c₄` and `Δ` are coprime. -/
 lemma IsSemistable.stableFaltingsHeight_eq (h : IsSemistable ℤ E) :

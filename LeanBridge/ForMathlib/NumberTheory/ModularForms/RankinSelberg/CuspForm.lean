@@ -49,7 +49,7 @@ lemma one_add_sq_mul_exp_neg_le {a x : ℝ} (ha : 0 < a) (hx : 0 < x) :
   rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ hexp]
   have h2 : (1 + 2 / a ^ 2) * (1 + a * x + (a * x) ^ 2 / 2) ≤ (1 + 2 / a ^ 2) * Real.exp (a * x) :=
     mul_le_mul_of_nonneg_left h1 (by positivity)
-  refine le_trans ?_ h2
+  refine h2.trans' ?_
   have h3 : (1 + 2 / a ^ 2) * (1 + a * x + (a * x) ^ 2 / 2) = 1 + x ^ 2 + a * x + (a * x) ^ 2 / 2 +
       2 / a ^ 2 * (1 + a * x) := by
     field_simp

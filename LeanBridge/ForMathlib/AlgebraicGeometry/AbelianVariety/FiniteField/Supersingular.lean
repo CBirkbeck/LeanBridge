@@ -75,12 +75,11 @@ lemma normalizedAddValuation_natCast_self (hq : p ∣ q) (hq0 : q ≠ 0) :
 
 end LeanBridge.Padic
 
-open LeanBridge
-
 namespace Polynomial
 
 variable (p : ℕ) [Fact p.Prime] (q : ℕ) (h : ℤ[X])
 
+open LeanBridge in
 /-- A polynomial `h ∈ ℤ[x]`, such as the Weil polynomial of an abelian variety over `𝔽_q`,
 `q = p ^ r`, is **supersingular** (LMFDB `av.fq.supersingular`) if all the slopes of its Newton
 polygon equal `1/2`: the slopes (Tau Ceti's `Polynomial.newtonSlopes`) of the reverse of `h`, the
@@ -90,6 +89,7 @@ def IsSupersingular : Prop :=
   ∀ s ∈ (h.map (Int.castRingHom ℚ_[p])).reverse.newtonSlopes (Padic.normalizedAddValuation p q),
     s = 1 / 2
 
+open LeanBridge in
 variable {p q} in
 /-- **The Weil `q`-polynomial `x² + q` is supersingular**, for `q` a positive power of `p`: the
 Newton polygon of its reverse `1 + q t²` is the segment from `(0, 0)` to `(2, 1)`. For `q = p ≥ 5`,

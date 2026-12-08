@@ -57,9 +57,7 @@ lemma trace_apply_eq_sum [Fintype 𝒬] {F : Type*} [FunLike F ℍ ℂ] [Modular
   simp only [Finset.sum_apply]
   congr!
 
-variable [𝒢.HasDetOne]
-
-variable (f : ModularForm 𝒢 k) (θ : ModularForm 𝒢 K) (τ : ℍ)
+variable [𝒢.HasDetOne] (f : ModularForm 𝒢 k) (θ : ModularForm 𝒢 K) (τ : ℍ)
   (j : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)))
   (e : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ ≃ Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)))
 

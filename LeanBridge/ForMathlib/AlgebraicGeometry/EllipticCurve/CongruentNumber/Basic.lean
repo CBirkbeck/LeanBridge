@@ -43,11 +43,12 @@ namespace Rat
 
 variable {n t : ℚ}
 
+variable (n) in
 /-- A rational number `n` is a **congruent number** (LMFDB `ec.congruent_number`) if it is the area
 `X Y / 2` of a right triangle with rational legs `X`, `Y` and rational hypotenuse `Z`: there are
 positive rationals `X`, `Y`, `Z` with `X² + Y² = Z²` and `X Y / 2 = n`. A congruent number is
 positive (`Rat.IsCongruentNumber.pos`). -/
-def IsCongruentNumber (n : ℚ) : Prop :=
+def IsCongruentNumber : Prop :=
   ∃ X Y Z : ℚ, 0 < X ∧ 0 < Y ∧ 0 < Z ∧ X ^ 2 + Y ^ 2 = Z ^ 2 ∧ X * Y / 2 = n
 
 lemma IsCongruentNumber.pos (h : n.IsCongruentNumber) : 0 < n := by

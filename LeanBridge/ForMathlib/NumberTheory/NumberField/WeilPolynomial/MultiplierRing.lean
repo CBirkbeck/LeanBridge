@@ -68,9 +68,9 @@ variable {S : Submonoid R} {I J : FractionalIdeal S K}
 
 lemma exists_mem_primeCompl_mul_mem {𝔭 : Ideal R} [𝔭.IsPrime]
     (φ : LocalizedModule 𝔭.primeCompl (I : Submodule R K) ≃ₗ[Localization.AtPrime 𝔭]
-      LocalizedModule 𝔭.primeCompl (J : Submodule R K))
-    {x : K} (hx : ∀ i ∈ I, x * i ∈ I) {n : ℕ} (hn : IsUnit (n : K)) (hnx : (n : K) * x ∈ R)
-    {y : K} (hy : y ∈ J) : ∃ s ∈ 𝔭.primeCompl, (s : K) * (x * y) ∈ J := by
+      LocalizedModule 𝔭.primeCompl (J : Submodule R K)) {x : K} (hx : ∀ i ∈ I, x * i ∈ I) {n : ℕ}
+    (hn : IsUnit (n : K)) (hnx : (n : K) * x ∈ R) {y : K} (hy : y ∈ J) :
+    ∃ s ∈ 𝔭.primeCompl, (s : K) * (x * y) ∈ J := by
   rcases IsLocalizedModule.surj 𝔭.primeCompl
     (LocalizedModule.mkLinearMap 𝔭.primeCompl (I : Submodule R K))
     (φ.symm (LocalizedModule.mk ⟨y, hy⟩ 1)) with ⟨⟨i, t⟩, hit⟩

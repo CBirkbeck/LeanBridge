@@ -62,9 +62,7 @@ open List
 
 open LinearMap (BilinForm)
 
-namespace TauCeti.IntegralLattice
-
-namespace DyadicBlock
+namespace TauCeti.IntegralLattice.DyadicBlock
 
 variable {a b x x' z : DyadicBlock} {l l' t t' C T : List DyadicBlock}
   {p : DyadicBlock × DyadicBlock} (r : DyadicBlock → DyadicBlock → Bool) (u v : ℤ) (m B : ℕ)

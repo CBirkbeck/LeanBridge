@@ -49,6 +49,8 @@ symplectic matrices of that shape; the symplectic conditions then force the stro
 
 open Matrix
 
+open SymplecticGroup (paramodularDelta paramodularDeltaInv)
+
 open scoped Pointwise
 
 namespace SymplecticGroup
@@ -204,8 +206,6 @@ end SymplecticGroup
 
 namespace SiegelUpperHalfSpace
 
-open SymplecticGroup (paramodularDelta paramodularDeltaInv paramodularLattice)
-
 variable (N : ℕ+)
 
 /-- The matrix `[1, 1, 1, N⁻¹; 1, 1, 1, N⁻¹; 1, 1, 1, N⁻¹; N, N, N, 1]` of the scales of the
@@ -237,6 +237,7 @@ lemma isParamodularWeakShape_iff_exists_map_eq : IsParamodularWeakShape N X ↔
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [paramodularWeakScale] <;> constructor <;> intro h <;> rw [h] <;> field_simp
 
+open SymplecticGroup (paramodularLattice) in
 /-- **A rational matrix maps `ℤ ⊕ ℤ ⊕ ℤ ⊕ Nℤ` into itself exactly when it has the shape
 `[ℤ, ℤ, ℤ, N⁻¹ℤ; ℤ, ℤ, ℤ, N⁻¹ℤ; ℤ, ℤ, ℤ, N⁻¹ℤ; Nℤ, Nℤ, Nℤ, ℤ]`** (LMFDB `group.paramodular`). -/
 lemma forall_mulVec_mem_iff_isParamodularWeakShape :
@@ -244,6 +245,7 @@ lemma forall_mulVec_mem_iff_isParamodularWeakShape :
     IsParamodularWeakShape N X := by
   rw [SymplecticGroup.forall_mulVec_mem_iff_exists_map_eq, isParamodularWeakShape_iff_exists_map_eq]
 
+open SymplecticGroup (paramodularLattice) in
 variable (N) in
 /-- **The paramodular group `K(N)` is the stabiliser in `Sp(4, ℚ)` of the lattice
 `ℤ ⊕ ℤ ⊕ ℤ ⊕ Nℤ` of column vectors** (LMFDB `group.paramodular`). -/

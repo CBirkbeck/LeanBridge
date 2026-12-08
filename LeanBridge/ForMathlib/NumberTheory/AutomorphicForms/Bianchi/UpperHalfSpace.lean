@@ -32,6 +32,7 @@ and the hyperbolic Laplacian in coordinates, which commutes with the similaritie
 -/
 
 open Complex Matrix MeasureTheory TauCeti WithLp
+
 open scoped ComplexConjugate MatrixGroups
 
 /-- Hyperbolic 3-space `ℋ₃`, the upper half-space `{(x, y) ∈ ℂ × ℝ | y > 0}` with the metric
@@ -116,14 +117,14 @@ variable {a b} in
 private lemma moebius_eq_of_inv_mul_mem_center
     (hab : a⁻¹ * b ∈ Subgroup.center SL(2, GaussianInt)) :
     moebius (gaussianIntToSL2C b) p = moebius (gaussianIntToSL2C a) p := by
-  rw [Matrix.SpecialLinearGroup.mem_center_iff] at hab
+  rw [(a⁻¹ * b).mem_center_iff] at hab
   rcases hab with ⟨r, hr, hrab⟩
   refine moebius_eq_of_coe_eq_smul p (s := GaussianInt.toComplex r) ?_ ?_
   · have h2 : normSq (GaussianInt.toComplex r) ^ 2 = 1 := by
       rw [← map_pow, ← map_pow, ← Fintype.card_fin 2, hr, map_one, map_one]
     exact (pow_eq_one_iff_of_nonneg (normSq_nonneg _) two_ne_zero).mp h2
   · have hb : (b : Matrix (Fin 2) (Fin 2) GaussianInt) = a * scalar (Fin 2) r := by
-      rw [hrab, ← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel_left]
+      rw [hrab, ← a.coe_mul, mul_inv_cancel_left]
     ext i j
     fin_cases j <;> simp [hb, mul_comm]
 

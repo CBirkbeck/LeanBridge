@@ -26,9 +26,7 @@ these laws make `χ₅` a modular form of weight 5 on `Γ[2]` (the field `chi5_m
   `χ₅(γΩ) = det(CΩ + D)⁵ χ₅(Ω)` for `γ = ι₁(1, 0; 2k, 1)`.
 -/
 
-open Complex Matrix Real SymplecticGroup
-
-open Matrix.SpecialLinearGroup (lowerUnipotent)
+open Complex Matrix Real SymplecticGroup SpecialLinearGroup
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 

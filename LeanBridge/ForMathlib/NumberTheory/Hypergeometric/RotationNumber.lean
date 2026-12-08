@@ -25,6 +25,8 @@ the primitive `a`-th roots of unity for the entries `a` of `A`, with multiplicit
   positive.
 -/
 
+open Set
+
 namespace Hypergeometric
 
 variable {d : ℕ} (c : CuspIndex d) (P : Parameters d)
@@ -72,7 +74,7 @@ unity `s ∈ S_A` into the finite multiset `S_A`. -/
 lemma Parameters.finite_rotationGroup (hd : d ≠ 0) : Finite P.rotationGroup := by
   rcases Multiset.card_pos_iff_exists_mem.mp (P.A.card_rootsOfUnity.symm ▸ Nat.pos_of_ne_zero hd)
     with ⟨s, hs⟩
-  refine Set.Finite.subset (s := (fun ζ : ℂˣ ↦ (ζ : ℂ) * s) ⁻¹' P.A.rootsOfUnity.toFinset) ?_
+  refine Finite.subset (s :=(fun ζ : ℂˣ ↦ (ζ : ℂ) * s) ⁻¹' P.A.rootsOfUnity.toFinset) ?_
     fun ζ hζ ↦ ?_
   · have hs0 : s ≠ 0 := by
       rcases Multiset.mem_bind.mp hs with ⟨a, ha, has⟩

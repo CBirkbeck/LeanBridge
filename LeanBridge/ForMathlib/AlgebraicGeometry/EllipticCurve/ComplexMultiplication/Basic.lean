@@ -37,7 +37,7 @@ endomorphisms, it is the discriminant `t² - 4n` of the characteristic polynomia
   the `j`-invariant.
 -/
 
-open TauCeti TauCeti.Isogeny
+open TauCeti Isogeny
 
 namespace WeierstrassCurve
 
@@ -51,13 +51,11 @@ ring is larger than `ℤ`, is Tau Ceti's `WeierstrassCurve.HasGeometricCM`. -/
 def HasCM : Prop :=
   ∃ f : Hom W.toAffine W.toAffine, f ∉ Set.range ((↑) : ℤ → Hom W.toAffine W.toAffine)
 
-variable {W} {α β : Hom W.toAffine W.toAffine} (hα : Submodule.span ℤ {1, α} = ⊤) (hW : W.HasCM)
-  (a b : ℤ) {N m : ℤ}
+variable {W} {α β : Hom W.toAffine W.toAffine} (a b : ℤ) {N m : ℤ}
 
-include hW in
 /-- **Complex multiplication implies potential complex multiplication**: an endomorphism over `K`
 stays an endomorphism over a separable closure of `K`. -/
-lemma HasCM.hasGeometricCM : W.HasGeometricCM :=
+lemma HasCM.hasGeometricCM (hW : W.HasCM) : W.HasGeometricCM :=
   hW.elim fun _ hf ↦ hasGeometricCM_of_notMem_range_intCast hf
 
 local notation "Q" => Hom.degreeForm W.toAffine W.toAffine
@@ -93,8 +91,8 @@ private lemma mem_range_intCast_of_zsmul (hN : N ≠ 0) (h : N • β = m • 1)
     ⟨m, by rw [h, eq_intCast, zsmul_one]⟩ with ⟨n, hn⟩
   exact ⟨n, by rw [← hn, eq_intCast, zsmul_one]⟩
 
-include hα in
-private lemma discr_eq_of_span_eq_top (hβ : Submodule.span ℤ {1, β} = ⊤) :
+private lemma discr_eq_of_span_eq_top (hα : Submodule.span ℤ {1, α} = ⊤)
+    (hβ : Submodule.span ℤ {1, β} = ⊤) :
     QuadraticMap.polar Q β 1 ^ 2 - 4 * Q β = QuadraticMap.polar Q α 1 ^ 2 - 4 * Q α := by
   rcases Submodule.mem_span_pair.mp (Submodule.eq_top_iff'.mp hα β) with ⟨a, b, hab⟩
   rcases Submodule.mem_span_pair.mp (Submodule.eq_top_iff'.mp hβ α) with ⟨c, d, hcd⟩
@@ -106,8 +104,8 @@ private lemma discr_eq_of_span_eq_top (hβ : Submodule.span ℤ {1, β} = ⊤) :
     rcases mem_range_intCast_of_zsmul (sub_ne_zero.mpr (Ne.symm hbd)) h with ⟨n, rfl⟩
     rw [← hcd, smul_smul, ← add_smul, discr_smul_one, discr_smul_one]
 
-include hα hW in
-private lemma not_exists_eq_smul_one : ¬∃ m : ℤ, α = m • 1 := by
+private lemma not_exists_eq_smul_one (hα : Submodule.span ℤ {1, α} = ⊤) (hW : W.HasCM) :
+    ¬∃ m : ℤ, α = m • 1 := by
   rintro ⟨m, rfl⟩
   rcases hW with ⟨f, hf⟩
   rcases Submodule.mem_span_pair.mp (Submodule.eq_top_iff'.mp hα f) with ⟨a, b, rfl⟩
@@ -127,19 +125,19 @@ noncomputable def cmDiscriminant : ℤ :=
     QuadraticMap.polar Q h.choose 1 ^ 2 - 4 * Q h.choose
   else 0
 
-include hα in
 /-- **The CM discriminant is `t² - 4n` for every generator `α` of the endomorphism ring**, where
 `n = deg α` and `t = deg (α + 1) - deg α - 1`. -/
-lemma cmDiscriminant_eq : W.cmDiscriminant = QuadraticMap.polar Q α 1 ^ 2 - 4 * Q α := by
+lemma cmDiscriminant_eq (hα : Submodule.span ℤ {1, α} = ⊤) :
+    W.cmDiscriminant = QuadraticMap.polar Q α 1 ^ 2 - 4 * Q α := by
   have h : ∃ α : Hom W.toAffine W.toAffine, Submodule.span ℤ {1, α} = ⊤ := ⟨α, hα⟩
   rw [cmDiscriminant, dite_eq_left h]
   exact discr_eq_of_span_eq_top hα h.choose_spec
 
-include hα hW in
 /-- **The CM discriminant of a curve with complex multiplication by an order `ℤ[α]` is negative**:
 the degree is a positive definite quadratic form on the endomorphism ring, which is the norm form
 of the imaginary quadratic order. -/
-lemma cmDiscriminant_neg : W.cmDiscriminant < 0 := by
+lemma cmDiscriminant_neg (hα : Submodule.span ℤ {1, α} = ⊤) (hW : W.HasCM) :
+    W.cmDiscriminant < 0 := by
   have hv : (-QuadraticMap.polar Q α 1) • 1 + (2 : ℤ) • α ≠ 0 := by
     rw [neg_smul, neg_add_eq_sub, sub_ne_zero]
     exact fun h2 ↦ not_exists_eq_smul_one hα hW <| mem_range_intCast_of_zsmul two_ne_zero h2
@@ -171,8 +169,7 @@ lemma hasGeometricCM_iff_hasCM_baseChange :
 
 variable (C : VariableChange K)
 
-include hW in
-lemma HasCM.smul : (C • W).HasCM := by
+lemma HasCM.smul (hW : W.HasCM) : (C • W).HasCM := by
   rcases hW with ⟨f, hf⟩
   let ι : Hom W.toAffine (C • W).toAffine := Hom.ofIsogeny (variableChangeIsogeny C rfl)
   let ι' : Hom (C • W).toAffine W.toAffine :=

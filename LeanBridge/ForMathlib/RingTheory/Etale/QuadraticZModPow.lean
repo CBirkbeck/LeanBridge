@@ -41,7 +41,7 @@ lies in `p R[ω]`, hence is nilpotent, hence is `0`.
   `gl2.cartan`): the split and the non-split algebras are not isomorphic.
 -/
 
-open Module TensorProduct
+open Module TensorProduct Algebra
 
 namespace Algebra.FormallySmooth
 
@@ -184,9 +184,9 @@ lemma exists_eq_smul_of_one_tmul_eq_zero {B ι : Type*} [CommRing B] [Algebra (Z
     ∃ y, x = (p : ZMod (p ^ e)) • y := by
   have h (i : ι) : ∃ d, b.repr x i = p * d := by
     refine exists_eq_natCast_mul_of_algebraMap_eq_zero ?_
-    have hi : (Algebra.TensorProduct.basis (ZMod p) b).repr ((1 : ZMod p) ⊗ₜ x) i = 0 := by
+    have hi : (TensorProduct.basis (ZMod p) b).repr ((1 : ZMod p) ⊗ₜ x) i = 0 := by
       rw [hx, map_zero, Finsupp.coe_zero, Pi.zero_apply]
-    rwa [Algebra.TensorProduct.basis_repr_tmul, one_smul, Finsupp.mapRange_apply] at hi
+    rwa [TensorProduct.basis_repr_tmul, one_smul, Finsupp.mapRange_apply] at hi
   choose d hd using h
   refine ⟨∑ i, d i • b i, ?_⟩
   conv_lhs => rw [← b.sum_repr x]
@@ -208,7 +208,6 @@ instance : Fact (∀ r : ZMod p, r ^ 2 ≠ algebraMap (ZMod (p ^ e)) (ZMod p) (n
 variable {M C : Type*} [CommRing M] [Algebra (ZMod (p ^ e)) M] [CommRing C]
   [Algebra (ZMod (p ^ e)) C]
 
-open Algebra in
 /-- **Recognising the split algebra over `ℤ/p^eℤ`**: an algebra `M` over `ℤ/p^eℤ` with at least
 `p^{2e}` elements and a surjection onto `C ≅ 𝔽_p × 𝔽_p` with kernel in `p M` is isomorphic to
 `ℤ/p^eℤ × ℤ/p^eℤ`. -/
@@ -227,7 +226,6 @@ lemma nonempty_algEquiv_prod_of_surjective (hM : p ^ (2 * e) ≤ Nat.card M)
     (eC.symm.surjective.comp hf) hg hker ?_
   rwa [Nat.card_prod, Nat.card_zmod, ← sq, ← pow_mul, mul_comm]
 
-open Algebra in
 /-- **Recognising the non-split algebra over `ℤ/p^eℤ`**: an algebra `M` over `ℤ/p^eℤ` with at
 least `p^{2e}` elements and a surjection onto `C ≅ 𝔽_{p²}` with kernel in `p M` is isomorphic to
 `NonsplitCartanAlgebraPow p e`. -/
@@ -269,13 +267,13 @@ lemma nonempty_algEquiv_prod_or_nonempty_algEquiv_nonsplitCartanAlgebraPow {A : 
   have hA : p ^ (2 * e) ≤ Nat.card A := by
     rw [natCard_eq_sq_of_basis b, Nat.card_zmod, ← pow_mul, mul_comm]
   have hg : Function.Surjective
-      (Algebra.TensorProduct.includeRight : A →ₐ[ZMod (p ^ e)] ZMod p ⊗[ZMod (p ^ e)] A) :=
-    Algebra.TensorProduct.includeRight_surjective A (ZMod.ringHom_surjective _)
-  have hker (x : A) (hx : Algebra.TensorProduct.includeRight x = (0 : ZMod p ⊗[ZMod (p ^ e)] A)) :
+      (TensorProduct.includeRight : A →ₐ[ZMod (p ^ e)] ZMod p ⊗[ZMod (p ^ e)] A) :=
+    TensorProduct.includeRight_surjective A (ZMod.ringHom_surjective _)
+  have hker (x : A) (hx : TensorProduct.includeRight x = (0 : ZMod p ⊗[ZMod (p ^ e)] A)) :
       ∃ y, x = (p : ZMod (p ^ e)) • y :=
     exists_eq_smul_of_one_tmul_eq_zero b hx
   rcases nonempty_algEquiv_prod_or_nonempty_algEquiv_galoisField
-    (Algebra.TensorProduct.basis (ZMod p) b) with ⟨⟨eA⟩⟩ | ⟨⟨eA⟩⟩
+    (TensorProduct.basis (ZMod p) b) with ⟨⟨eA⟩⟩ | ⟨⟨eA⟩⟩
   · exact .inl ((nonempty_algEquiv_prod_of_surjective hA hg hker eA.toRingEquiv).map .symm)
   · exact .inr <| (nonempty_algEquiv_nonsplitCartanAlgebraPow_of_surjective hA hg hker
       eA.toRingEquiv).map .symm

@@ -18,6 +18,8 @@ an integer.
   the discriminant group or twice it (LMFDB `lattice.level`).
 -/
 
+open LinearMap
+
 namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
@@ -28,7 +30,7 @@ lemma level_dvd_two_mul_exponent :
   refine (L.level_dvd_iff _).mpr fun x hx ↦ ?_
   have hmem : AddMonoid.exponent L.DiscriminantGroup • x ∈ L.carrier :=
     L.nsmul_mem_carrier _ AddMonoid.exponent_nsmul_eq_zero ⟨x, hx⟩
-  rw [LinearMap.BilinForm.mem_dualSubmodule] at hx
+  rw [BilinForm.mem_dualSubmodule] at hx
   rcases Submodule.mem_one.mp (hx _ hmem) with ⟨k, hk⟩
   refine ⟨k, ?_⟩
   rw [eq_intCast, map_nsmul, nsmul_eq_mul] at hk

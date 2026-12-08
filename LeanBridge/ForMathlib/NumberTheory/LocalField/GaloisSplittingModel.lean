@@ -77,16 +77,17 @@ structure IsGaloisSplittingModel (f : ℚ[X]) : Prop where
   /-- The Galois groups of `f` over `ℚ` and over `ℚ_p` are isomorphic. -/
   nonempty_mulEquiv : Nonempty (f.Gal ≃* (f.map (algebraMap ℚ ℚ_[p])).Gal)
 
-variable {p K} {f : ℚ[X]} (hf : IsGaloisSplittingModel p K f)
-include hf
+variable {p K} {f : ℚ[X]}
 
 /-- **A Galois splitting model stays irreducible over `ℚ_p`**, as `ℚ_p[x]/(f)` is a field. -/
-lemma IsGaloisSplittingModel.irreducible_map : Irreducible (f.map (algebraMap ℚ ℚ_[p])) :=
+lemma IsGaloisSplittingModel.irreducible_map (hf : IsGaloisSplittingModel p K f) :
+    Irreducible (f.map (algebraMap ℚ ℚ_[p])) :=
   hf.nonempty_algEquiv.elim fun e ↦
     AdjoinRoot.isField_iff_irreducible.mp <| e.symm.toMulEquiv.isField <| Field.toIsField K
 
 /-- **The degree of a Galois splitting model is the degree of `K` over `ℚ_p`.** -/
-lemma IsGaloisSplittingModel.finrank_eq : Module.finrank ℚ_[p] K = f.natDegree := by
+lemma IsGaloisSplittingModel.finrank_eq (hf : IsGaloisSplittingModel p K f) :
+    Module.finrank ℚ_[p] K = f.natDegree := by
   rcases hf.nonempty_algEquiv with ⟨e⟩
   rw [e.toLinearEquiv.finrank_eq, (AdjoinRoot.powerBasis hf.irreducible_map.ne_zero).finrank,
     AdjoinRoot.powerBasis_dim, natDegree_map]

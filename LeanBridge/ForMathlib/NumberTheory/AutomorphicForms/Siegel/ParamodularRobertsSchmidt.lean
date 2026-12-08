@@ -300,8 +300,8 @@ that level times `p`. -/
 noncomputable def rsThetaPrime : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   rsSlash k u' (rsTheta k p (rsSlash k u F))
 
-lemma rsSlash_thetaRep (i : Option (Fin p)) : rsSlash k (thetaRep p i) F =
-    rsSlash k (rsThetaDiag p * spToGSpPlusGL (thetaIotaSp p i)) F := by
+lemma rsSlash_thetaRep (i : Option (Fin p)) :
+    rsSlash k (thetaRep p i) F = rsSlash k (rsThetaDiag p * spToGSpPlusGL (thetaIotaSp p i)) F := by
   rw [thetaRep, thetaPrimeDiag_eq, mul_assoc, rsSlash_mul, rsSlash_scalarGSp]
 
 variable (M : ℕ+)
@@ -575,8 +575,8 @@ def thetaTraceRep : Option (Fin p) → gspPlusGL (Fin 2)
   | some c => spToGSpPlusGL (traceTranslation (((c : ℕ) : ℤ) * ((N * p : ℕ+) : ℚ)⁻¹))
   | none => spToGSpPlusGL (traceWeyl (N * p))
 
-lemma thetaTraceRep_mem (j : Option (Fin p)) : (thetaTraceRep p N j : GL (Fin 2 ⊕ Fin 2) ℚ) ∈
-    heckeGammaOf (paramodularLevel (N * p)) := by
+lemma thetaTraceRep_mem (j : Option (Fin p)) :
+    (thetaTraceRep p N j : GL (Fin 2 ⊕ Fin 2) ℚ) ∈ heckeGammaOf (paramodularLevel (N * p)) := by
   rcases j with _ | c
   · exact ⟨_, traceWeyl_mem _, rfl⟩
   · exact ⟨_, traceTranslation_mem _ _, rfl⟩

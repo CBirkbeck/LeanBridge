@@ -30,6 +30,7 @@ the infimum of an empty set.
 -/
 
 open AddSubgroup TauCeti WeierstrassCurve
+
 open scoped Classical
 
 namespace AddCommGroup

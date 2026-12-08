@@ -92,8 +92,8 @@ lemma IsCasimirFinite.map (T : (AdelicGL2 F → ℂ) →ₗ[ℂ] AdelicGL2 F →
 lemma IsKFinite.map (T : (AdelicGL2 F → ℂ) →ₗ[ℂ] AdelicGL2 F → ℂ)
     (hT : ∀ k : unitaryGroup (Fin 2) (mixedSpace F), ∃ c : ℂ,
       rightTranslate (ofInf F (Unitary.toUnits k)) (T φ) =
-        c • T (rightTranslate (ofInf F (Unitary.toUnits k)) φ))
-    (h : IsKFinite φ) : IsKFinite (T φ) := by
+        c • T (rightTranslate (ofInf F (Unitary.toUnits k)) φ)) (h : IsKFinite φ) :
+    IsKFinite (T φ) := by
   have hle : kInfSpan (T φ) ≤ (kInfSpan φ).map T := by
     refine Submodule.span_le.mpr (Set.range_subset_iff.mpr fun k ↦ ?_)
     rcases hT k with ⟨c, hc⟩
@@ -106,8 +106,8 @@ lemma IsKFinite.map (T : (AdelicGL2 F → ℂ) →ₗ[ℂ] AdelicGL2 F → ℂ)
 private lemma stable_sup {W₁ W₂ : Submodule ℂ (AdelicGL2 F → ℂ)}
     {D : (AdelicGL2 F → ℂ) → AdelicGL2 F → ℂ} (hD : IsSmoothOperator D)
     (hs₁ : ∀ ψ ∈ W₁, IsSmoothAtInfinity ψ) (hs₂ : ∀ ψ ∈ W₂, IsSmoothAtInfinity ψ)
-    (h₁ : ∀ ψ ∈ W₁, D ψ ∈ W₁) (h₂ : ∀ ψ ∈ W₂, D ψ ∈ W₂) (ψ : AdelicGL2 F → ℂ)
-    (hψ : ψ ∈ W₁ ⊔ W₂) : D ψ ∈ W₁ ⊔ W₂ := by
+    (h₁ : ∀ ψ ∈ W₁, D ψ ∈ W₁) (h₂ : ∀ ψ ∈ W₂, D ψ ∈ W₂) (ψ : AdelicGL2 F → ℂ) (hψ : ψ ∈ W₁ ⊔ W₂) :
+    D ψ ∈ W₁ ⊔ W₂ := by
   rcases Submodule.mem_sup.mp hψ with ⟨ψ₁, hψ₁, ψ₂, hψ₂, rfl⟩
   rw [hD.add ψ₁ ψ₂ (hs₁ ψ₁ hψ₁) (hs₂ ψ₂ hψ₂)]
   exact Submodule.add_mem_sup (h₁ ψ₁ hψ₁) (h₂ ψ₂ hψ₂)
@@ -178,12 +178,12 @@ lemma HasModerateGrowth.add (h₁ : HasModerateGrowth φ₁) (h₂ : HasModerate
   refine (norm_add_le _ _).trans ?_
   nlinarith [hC₁ x, hC₂ x, le_abs_self C₁, le_abs_self C₂, abs_nonneg C₁, abs_nonneg C₂]
 
-lemma HasModerateGrowth.const_smul (c : ℂ) (h : HasModerateGrowth φ) :
-    HasModerateGrowth (c • φ) := fun y ↦ by
-  rcases h y with ⟨C, n, hC⟩
-  refine ⟨‖c‖ * C, n, fun x ↦ ?_⟩
-  rw [Pi.smul_apply, norm_smul, mul_assoc]
-  exact mul_le_mul_of_nonneg_left (hC x) (norm_nonneg c)
+lemma HasModerateGrowth.const_smul (c : ℂ) (h : HasModerateGrowth φ) : HasModerateGrowth (c • φ) :=
+  fun y ↦ by
+    rcases h y with ⟨C, n, hC⟩
+    refine ⟨‖c‖ * C, n, fun x ↦ ?_⟩
+    rw [Pi.smul_apply, norm_smul, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hC x) (norm_nonneg c)
 
 lemma IsAutomorphicForm.add (h₁ : IsAutomorphicForm ω φ₁) (h₂ : IsAutomorphicForm ω φ₂) :
     IsAutomorphicForm ω (φ₁ + φ₂) where
@@ -241,8 +241,8 @@ lemma rightTranslate_comm {h h' : AdelicGL2 F} (hc : h * h' = h' * h) (ψ : Adel
     simp only [rightTranslate, mul_assoc, hc]
 
 lemma lieDeriv_rightTranslate_ofFin (b : Fin 3) (w : mixedSpace F) (y : GL (Fin 2) 𝔸ᶠ[F])
-    (ψ : AdelicGL2 F → ℂ) : lieDeriv b w (rightTranslate (ofFin F y) ψ) =
-      rightTranslate (ofFin F y) (lieDeriv b w ψ) :=
+    (ψ : AdelicGL2 F → ℂ) :
+    lieDeriv b w (rightTranslate (ofFin F y) ψ) = rightTranslate (ofFin F y) (lieDeriv b w ψ) :=
   funext fun g ↦ by
     simp only [lieDeriv, rightTranslate, mul_assoc, ofFin_mul_ofInf]
 
@@ -327,9 +327,8 @@ lemma ofGlobal_upperRightHom (ξ : F) :
 /-- **A function left invariant under `GL₂(F)` does not see the representative chosen in the
 constant term**: `φ(n(x') g) = φ(n(x) g)` when `x' ∈ 𝔸_F` represents the class of `x` in
 `𝔸_F / F`. -/
-lemma unipotent_out_mul
-    (hφ : ∀ (γ : GL (Fin 2) F) (g : AdelicGL2 F), φ (ofGlobal F γ * g) = φ g) (a : 𝔸[F])
-    (g : AdelicGL2 F) :
+lemma unipotent_out_mul (hφ : ∀ (γ : GL (Fin 2) F) (g : AdelicGL2 F), φ (ofGlobal F γ * g) = φ g)
+    (a : 𝔸[F]) (g : AdelicGL2 F) :
     φ (unipotent (Quotient.out (a : AdeleQuotient F)) * g) = φ (unipotent a * g) := by
   have h : Quotient.out (a : AdeleQuotient F) - a ∈ AdeleRing.principalSubgroup (𝓞 F) F := by
     refine neg_add_eq_sub a _ ▸ QuotientAddGroup.eq.mp ?_

@@ -73,9 +73,10 @@ lemma smul_comm_submodule (c : 𝓞 F) (g : GL (Fin 2) F) (N : Submodule (𝓞 F
 
 variable {M : Type*} [AddCommGroup M] [Module (𝓞 F) M] {A B C : Submodule (𝓞 F) M}
 
+variable (A B) in
 /-- Two `𝒪_F`-submodules `A` and `B` of a module are **commensurable lattices** if `c A ⊆ B` and
 `c B ⊆ A` for some nonzero `c ∈ 𝒪_F`. -/
-def IsCommensurableLattice (A B : Submodule (𝓞 F) M) : Prop :=
+def IsCommensurableLattice : Prop :=
   ∃ c : 𝓞 F, c ≠ 0 ∧ c • A ≤ B ∧ c • B ≤ A
 
 lemma IsCommensurableLattice.symm (h : IsCommensurableLattice A B) :
@@ -111,7 +112,8 @@ lemma IsCommensurableLattice.smul_gl {A B : Submodule (𝓞 F) (Fin 2 → F)}
   · rw [smul_comm_submodule]
     exact Submodule.map_mono h₂
 
-lemma isCommensurableLattice_refl (A : Submodule (𝓞 F) M) : IsCommensurableLattice A A :=
+variable (A) in
+lemma isCommensurableLattice_refl : IsCommensurableLattice A A :=
   ⟨1, one_ne_zero, by rw [one_smul], by rw [one_smul]⟩
 
 lemma smul_le_of_dvd {c d : 𝓞 F} (hcd : c ∣ d) (h : c • A ≤ B) : d • A ≤ B := by
@@ -276,7 +278,7 @@ lemma finite_setOf_le_integralLattice {d : 𝓞 F} (hd : d ≠ 0) :
         Submodule.mem_one.mpr ⟨a i, rfl⟩
     rw [Submodule.comap_map_mkQ, sup_eq_right.mpr hP, Submodule.map_comap_eq,
       inf_eq_right.mpr (hM.2.trans integralLattice_le_range)]
-  refine Set.Finite.of_finite_image (f := fun M ↦ (M.comap ι).map P.mkQ) (Set.toFinite _)
+  refine .of_finite_image (f := fun M ↦ (M.comap ι).map P.mkQ) (Set.toFinite _)
     fun M₁ hM₁ M₂ hM₂ h ↦ ?_
   rw [← hφ hM₁, ← hφ hM₂]
   exact congrArg (fun N : Submodule (𝓞 F) ((Fin 2 → 𝓞 F) ⧸ P) ↦ (N.comap P.mkQ).map ι) h
@@ -290,7 +292,7 @@ lemma finite_setOf_isBand {L : Submodule (𝓞 F) (Fin 2 → F)}
   have h₃ {N : Submodule (𝓞 F) (Fin 2 → F)} (hN : c • L ≤ N) : (c * e) • integralLattice F ≤ N := by
     rw [mul_smul]
     exact (smul_le_smul_left c h₂).trans hN
-  refine Set.Finite.of_finite_image (f := fun N ↦ (c * e) • N)
+  refine .of_finite_image (f := fun N ↦ (c * e) • N)
     ((finite_setOf_le_integralLattice (mul_ne_zero hf hf)).subset ?_)
     fun N₁ _ N₂ _ h ↦ Submodule.map_injective_of_injective (smul_right_injective _ hf) h
   rintro - ⟨N, hN, rfl⟩
@@ -301,8 +303,8 @@ lemma finite_setOf_isBand {L : Submodule (𝓞 F) (Fin 2 → F)}
   · rw [mul_comm, mul_smul]
     exact (smul_le_smul_left e hN.2).trans h₁
 
-lemma isFiniteRelIndex_stabilizer {Γ : Subgroup (GL (Fin 2) F)}
-    {L N : Submodule (𝓞 F) (Fin 2 → F)} (hΓ : Γ ≤ MulAction.stabilizer (GL (Fin 2) F) L)
+lemma isFiniteRelIndex_stabilizer {Γ : Subgroup (GL (Fin 2) F)} {L N : Submodule (𝓞 F) (Fin 2 → F)}
+    (hΓ : Γ ≤ MulAction.stabilizer (GL (Fin 2) F) L)
     (hL : IsCommensurableLattice L (integralLattice F)) (hN : IsCommensurableLattice N L) :
     (MulAction.stabilizer (GL (Fin 2) F) N).IsFiniteRelIndex Γ := by
   rcases hN with ⟨c, hc, h₁, h₂⟩

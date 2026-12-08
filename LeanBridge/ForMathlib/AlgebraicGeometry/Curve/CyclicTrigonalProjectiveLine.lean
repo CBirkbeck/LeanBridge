@@ -45,7 +45,7 @@ the quotient of `ℙ¹_K` by `⟨σ⟩`, the regular proper curve with function 
   `ℙ¹` over `𝔽₇` is a cyclic trigonal curve.
 -/
 
-open CategoryTheory IntermediateField
+open CategoryTheory IntermediateField TauCeti AlgebraicGeometry RegularProperCurveCat
 
 open scoped Polynomial
 
@@ -140,8 +140,6 @@ lemma fixedField_zpowers_smulXAlgEquiv : fixedField
 end RatFunc
 
 namespace AlgebraicGeometry.Scheme
-
-open TauCeti AlgebraicGeometry RegularProperCurveCat
 
 variable (K : Type u) [Field K] {ζ : K}
 

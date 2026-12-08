@@ -563,7 +563,8 @@ becomes `E_2^{1, 1}(z) - p E_2^{1, 1}(p z)`. -/
 noncomputable def normalizedCharIndexSeries : ModularForm ((Gamma1 N).map (mapGL ℝ)) k :=
   ((qExpansion 1 (charIndexSeries a)).coeff 1)⁻¹ • charIndexSeries a
 
-lemma qExpansion_normalizedCharIndexSeries_coeff (n : ℕ) :
+variable (n) in
+lemma qExpansion_normalizedCharIndexSeries_coeff :
     (qExpansion 1 (normalizedCharIndexSeries a)).coeff n =
       ((qExpansion 1 (charIndexSeries a)).coeff 1)⁻¹ *
           (qExpansion 1 (charIndexSeries a)).coeff n := by

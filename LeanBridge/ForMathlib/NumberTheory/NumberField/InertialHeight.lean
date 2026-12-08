@@ -56,10 +56,9 @@ open TauCeti
 namespace Padic
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G] {p : ℕ} [Fact p.Prime]
-  (hp : ¬p ∣ Nat.card G) (φ : Field.absoluteGaloisGroup ℚ_[p] →ₜ* G)
-include hp
+  (φ : Field.absoluteGaloisGroup ℚ_[p] →ₜ* G)
 
-lemma wildInertiaSubgroup_le_ker :
+lemma wildInertiaSubgroup_le_ker (hp : ¬p ∣ Nat.card G) :
     wildInertiaSubgroup ℚ_[p] ≤ (φ : Field.absoluteGaloisGroup ℚ_[p] →* G).ker := by
   intro σ hσ
   let : Fintype (IsLocalRing.ResidueField (ValuativeRel.valuation ℚ_[p]).integer) :=
@@ -76,12 +75,12 @@ lemma wildInertiaSubgroup_le_ker :
   exact ((Fact.out : p.Prime).coprime_iff_not_dvd.mpr hp |>.pow_left k
     |>.coprime_dvd_left (orderOf_dvd_of_pow_eq_one hk')).eq_one_of_dvd (orderOf_dvd_natCard _)
 
-lemma map_inertiaSubgroup_eq_zpowers {τ : inertiaSubgroup ℚ_[p]}
+lemma map_inertiaSubgroup_eq_zpowers (hp : ¬p ∣ Nat.card G) {τ : inertiaSubgroup ℚ_[p]}
     (hτ : (Subgroup.zpowers (inertiaTameCharacter ℚ_[p] τ)).topologicalClosure = ⊤) :
     (inertiaSubgroup ℚ_[p]).map (φ : Field.absoluteGaloisGroup ℚ_[p] →* G) =
       Subgroup.zpowers (φ τ) :=
   (map_inertiaSubgroup_eq_topologicalClosure_zpowers _ φ.continuous
-    (wildInertiaSubgroup_le_ker hp φ) hτ).trans (isClosed_discrete _).subgroup_topologicalClosure_eq
+    (wildInertiaSubgroup_le_ker φ hp) hτ).trans (isClosed_discrete _).subgroup_topologicalClosure_eq
 
 end Padic
 
@@ -149,30 +148,28 @@ noncomputable def inertialHeight
       φ.comp (Field.absoluteGaloisGroup.map (algebraMap ℚ ℚ_[ℓ]))
     if ℓ ∣ Nat.card G then H ℓ φℓ else w.localHeight ℓ φℓ
 
-variable {p : ℕ} [Fact p.Prime] (hp : ¬p ∣ Nat.card G) (ψ : Field.absoluteGaloisGroup ℚ_[p] →ₜ* G)
+variable {p : ℕ} [Fact p.Prime] (ψ : Field.absoluteGaloisGroup ℚ_[p] →ₜ* G)
 
-include hp in
 /-- **The local height does not depend on the generator of tame inertia**: at a prime `p ∤ #G`, it
 is `p ^ w(ψ(τ))` for every element `τ` of inertia whose tame character topologically generates
 `ℤ̂^{(p')}(1)`. -/
-lemma localHeight_eq {τ : inertiaSubgroup ℚ_[p]}
+lemma localHeight_eq (hp : ¬p ∣ Nat.card G) {τ : inertiaSubgroup ℚ_[p]}
     (hτ : (Subgroup.zpowers (inertiaTameCharacter ℚ_[p] τ)).topologicalClosure = ⊤) :
     w.localHeight p ψ = (p : ℝ≥0) ^ (w.toFun (ψ τ) : ℝ) := by
   have : Finite G := Nat.finite_of_card_ne_zero fun h ↦ hp (h ▸ dvd_zero p)
-  rw [localHeight, w.toFun_eq_of_zpowers_eq ((Padic.map_inertiaSubgroup_eq_zpowers hp ψ
+  rw [localHeight, w.toFun_eq_of_zpowers_eq ((Padic.map_inertiaSubgroup_eq_zpowers ψ hp
     (exists_topologicalClosure_zpowers_inertiaTameCharacter_eq_top ℚ_[p]).choose_spec).symm.trans
-    (Padic.map_inertiaSubgroup_eq_zpowers hp ψ hτ))]
+    (Padic.map_inertiaSubgroup_eq_zpowers ψ hp hτ))]
 
 variable [DecidableEq G]
 
 open scoped Classical in
-include hp in
 /-- **The local height of the weight function equal to `1` away from the identity** at a prime
 `p ∤ #G` is `1` if `ψ` is unramified, i.e. kills the inertia subgroup, and `p` otherwise. -/
-lemma localHeight_indicator : indicator.localHeight p ψ =
+lemma localHeight_indicator (hp : ¬p ∣ Nat.card G) : indicator.localHeight p ψ =
     if (inertiaSubgroup ℚ_[p]).map (ψ : Field.absoluteGaloisGroup ℚ_[p] →* G) = ⊥ then 1
     else (p : ℝ≥0) := by
-  rw [Padic.map_inertiaSubgroup_eq_zpowers hp ψ
+  rw [Padic.map_inertiaSubgroup_eq_zpowers ψ hp
     (exists_topologicalClosure_zpowers_inertiaTameCharacter_eq_top ℚ_[p]).choose_spec,
     Subgroup.zpowers_eq_bot, localHeight]
   split_ifs with h <;> simp [indicator, h]
@@ -194,6 +191,6 @@ lemma inertialHeight_indicator (φ : Field.absoluteGaloisGroup ℚ →ₜ* G) :
   have : Fact ℓ.Prime := ⟨hℓ⟩
   by_cases h : ℓ ∣ Nat.card G
   · exact ite_eq_left h
-  · exact (ite_eq_right h).trans (localHeight_indicator h _)
+  · exact (ite_eq_right h).trans (localHeight_indicator _ h)
 
 end NumberField.WeightFunction

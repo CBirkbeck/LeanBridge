@@ -137,8 +137,8 @@ lemma IsArithmeticSubgroup.of_le (hΓ : IsArithmeticSubgroup M Γ) (hle : Γ' �
 
 /-- **A subgroup of finite index of a group giving a connected Shimura variety gives a connected
 Shimura variety**: it is torsion-free and arithmetic. -/
-lemma IsConnectedShimuraVarietyGroup.of_le (hΓ : IsConnectedShimuraVarietyGroup M Γ)
-    (hle : Γ' ≤ Γ) [Γ'.IsFiniteRelIndex Γ] : IsConnectedShimuraVarietyGroup M Γ' := by
+lemma IsConnectedShimuraVarietyGroup.of_le (hΓ : IsConnectedShimuraVarietyGroup M Γ) (hle : Γ' ≤ Γ)
+    [Γ'.IsFiniteRelIndex Γ] : IsConnectedShimuraVarietyGroup M Γ' := by
   have hΓ₁ : IsMulTorsionFree Γ := hΓ.2.1
   exact ⟨hΓ.1, (Subgroup.inclusion_injective hle).isMulTorsionFree (Subgroup.inclusion hle),
     hΓ.2.2.of_le hle⟩

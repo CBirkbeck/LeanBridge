@@ -42,9 +42,8 @@ lemma conj_mem_autGroup (hC₀ : C₀ • E = E') (hA : A ∈ E'.autGroup) :
   rw [MulAction.mem_stabilizer_iff] at hA ⊢
   rw [mul_smul, mul_smul, hC₀, hA, ← hC₀, inv_smul_smul]
 
-lemma exists_mul_ne_mul_of_smul_eq (hC₀ : C₀ • E = E') (hA : A ∈ E'.autGroup)
-    (hB : B ∈ E'.autGroup) (hAB : A * B ≠ B * A) :
-    ∃ C ∈ E.autGroup, ∃ D ∈ E.autGroup, C * D ≠ D * C := by
+lemma exists_mul_ne_mul_of_smul_eq (hC₀ : C₀ • E = E') (hA : A ∈ E'.autGroup) (hB : B ∈ E'.autGroup)
+    (hAB : A * B ≠ B * A) : ∃ C ∈ E.autGroup, ∃ D ∈ E.autGroup, C * D ≠ D * C := by
   refine ⟨_, conj_mem_autGroup hC₀ hA, _, conj_mem_autGroup hC₀ hB, fun h ↦ hAB ?_⟩
   simpa [mul_assoc] using congrArg (fun X ↦ C₀ * X * C₀⁻¹) h
 

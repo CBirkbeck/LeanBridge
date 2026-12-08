@@ -37,7 +37,7 @@ formalised in `LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Distingui
   newforms of a space exactly when they form a single Galois orbit.
 -/
 
-open UpperHalfPlane TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup Polynomial Module
+open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup Polynomial Module
 
 open scoped MatrixGroups
 

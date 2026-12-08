@@ -157,8 +157,7 @@ private lemma fromBlocks_map_mem :
   rw [← fromBlocks_map, fromBlocks_toBlocks]
   exact SymplecticGroup.map_mem γ.2 ofRealHom
 
-private lemma sub_num_mul_inv_denom_mul {S : Matrix l l ℂ} (hS : Sᵀ = S)
-    (hJ : IsUnit (denom γ S)) :
+private lemma sub_num_mul_inv_denom_mul {S : Matrix l l ℂ} (hS : Sᵀ = S) (hJ : IsUnit (denom γ S)) :
     (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₁₁.map ofReal - num γ S * (denom γ S)⁻¹ *
       (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₂₁.map ofReal = (denom γ S)⁻¹ᵀ := by
   rcases SymplecticGroup.fromBlocks_mem_iff.mp (fromBlocks_map_mem γ) with ⟨h1, -, h3⟩
@@ -239,8 +238,7 @@ lemma map_im_smul : ((γ • τ).val.map im).map ofReal =
 
 /-- **The determinant of the imaginary part of `γτ`** is
 `det Im(γτ) = det(Im τ) / |det(cτ + d)|²`, from `Im(γτ) = (cτ + d)⁻ᴴ (Im τ) (cτ + d)⁻¹`. -/
-lemma det_im_smul :
-    ((γ • τ).val.map im).det = (τ.val.map im).det / normSq (denom γ τ.val).det := by
+lemma det_im_smul : ((γ • τ).val.map im).det = (τ.val.map im).det / normSq (denom γ τ.val).det := by
   have h : (((γ • τ).val.map im).map ofReal).det =
       ((denom γ τ.val)⁻¹ᴴ * (τ.val.map im).map ofReal * (denom γ τ.val)⁻¹).det :=
     congrArg det (map_im_smul τ γ)

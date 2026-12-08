@@ -491,10 +491,10 @@ lemma eq_of_mk_mem_innerTwists (h : (χ, g) ∈ f.innerTwists) (h' : (χ, g') �
     filter_upwards [h.2.2, h'.2.2] with p hp hp' hpp
     rw [hp hpp, hp' hpp]
 
-variable (f) in
+variable (f t) in
 /-- The map from the group of inner twists of `f`, of pairs `(χ, τ)`, to its inner twists, of pairs
 `(χ, g)`, for the conjugate `g` of `f` by `τ`. -/
-noncomputable def innerTwistGroupToInnerTwists (t : f.innerTwistGroup) : f.innerTwists :=
+noncomputable def innerTwistGroupToInnerTwists : f.innerTwists :=
   ⟨(t.1.1, coefficientFieldAutLift t.1.2 • f), mk_mem_innerTwists_iff_exists.mpr
     ⟨_, f.isGaloisConjugateBy_smul _, (innerTwistGroupToPairs f t).2⟩⟩
 

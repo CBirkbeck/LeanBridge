@@ -332,12 +332,11 @@ lemma eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero (hw₀ : 0 
     (hv : ∀ h ∈ cuspStabilizer G γ, (v h : ℂ) = ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k)
     (hf : ∀ g : G, f ∣[k] (g : SL(2, ℤ)) = (v g : ℂ) • f)
     (ha : ∀ z : ℍ, HasSum (fun j : ℕ ↦ a j * Complex.exp (2 * Real.pi * Complex.I * (j / w) * z))
-      ((f ∣[k] γ) z))
-    (ha₀ : a 0 = 0) (hint : ∀ m : ℕ, 0 < m → IntegrableOn (petersson k (fun u : ℍ ↦
+      ((f ∣[k] γ) z)) (ha₀ : a 0 = 0)
+    (hint : ∀ m : ℕ, 0 < m → IntegrableOn (petersson k (fun u : ℍ ↦
       Complex.exp (2 * Real.pi * Complex.I * (m / w) * u)) (f ∣[k] γ))
         {z : ℍ | z.re ∈ Ico 0 (w : ℝ)})
-    (horth : ∀ m : ℕ, 0 < m → ∫ z in D, petersson k (poincareSeries γ v k m w) f z = 0) :
-    f = 0 :=
+    (horth : ∀ m : ℕ, 0 < m → ∫ z in D, petersson k (poincareSeries γ v k m w) f z = 0) : f = 0 :=
   eq_zero_of_forall_mul_coeff_eq_zero γ k w hw₀ hk ha ha₀ fun m hm ↦
     (setIntegral_petersson_poincareSeries_eq γ v k w m hw₀ hm hk hG hD ht hw hv hf ha
       (hint m hm)).symm.trans (horth m hm)
@@ -471,12 +470,11 @@ lemma eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero_psl (hw₀ 
     (hv : ∀ h ∈ cuspStabilizer G γ, (v h : ℂ) = ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k)
     (hf : ∀ g : G, f ∣[k] (g : SL(2, ℤ)) = (v g : ℂ) • f)
     (ha : ∀ z : ℍ, HasSum (fun j : ℕ ↦ a j * Complex.exp (2 * Real.pi * Complex.I * (j / w) * z))
-      ((f ∣[k] γ) z))
-    (ha₀ : a 0 = 0) (hint : ∀ m : ℕ, 0 < m → IntegrableOn (petersson k (fun u : ℍ ↦
+      ((f ∣[k] γ) z)) (ha₀ : a 0 = 0)
+    (hint : ∀ m : ℕ, 0 < m → IntegrableOn (petersson k (fun u : ℍ ↦
       Complex.exp (2 * Real.pi * Complex.I * (m / w) * u)) (f ∣[k] γ))
         {z : ℍ | z.re ∈ Ico 0 (w : ℝ)})
-    (horth : ∀ m : ℕ, 0 < m → ∫ z in D, petersson k (poincareSeries γ v k m w) f z = 0) :
-    f = 0 :=
+    (horth : ∀ m : ℕ, 0 < m → ∫ z in D, petersson k (poincareSeries γ v k m w) f z = 0) : f = 0 :=
   eq_zero_of_forall_mul_coeff_eq_zero γ k w hw₀ hk ha ha₀ fun m hm ↦
     (setIntegral_petersson_poincareSeries_eq_psl γ v k w m hw₀ hm hk hD ht hw hv hf ha
       (hint m hm)).symm.trans (horth m hm)

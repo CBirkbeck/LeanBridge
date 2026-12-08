@@ -30,6 +30,8 @@ these points the bijection is the one above, for every affine variety.
   closed field, the points of `V(I)` are in bijection with the maximal ideals of `K[X] ⧸ I`.
 -/
 
+open Ideal
+
 namespace MvPolynomial
 
 variable {K σ : Type*} [Field K] (I : Ideal (MvPolynomial σ K))
@@ -37,7 +39,7 @@ variable {K σ : Type*} [Field K] (I : Ideal (MvPolynomial σ K))
 /-- The evaluation at a point `x` of the zero locus of `I`, as a map from the coordinate ring
 `K[X] ⧸ I`. -/
 noncomputable def evalZeroLocus (x : zeroLocus K I) : MvPolynomial σ K ⧸ I →ₐ[K] K :=
-  Ideal.Quotient.liftₐ I (aeval x.1) x.2
+  Quotient.liftₐ I (aeval x.1) x.2
 
 /-- The maximal ideal of the coordinate ring `K[X] ⧸ I` of the functions vanishing at a point `x`
 of the zero locus of `I`: the kernel of the evaluation at `x`. -/
@@ -66,7 +68,7 @@ lemma bijective_zeroLocusToMaximalSpectrum : Function.Bijective (zeroLocusToMaxi
     rcases isMaximal_iff_eq_vanishingIdeal_singleton.mp hm with ⟨x, hx⟩
     have hxI : x ∈ zeroLocus K I := fun p hp ↦ by
       have h : p ∈ m.asIdeal.comap (Ideal.Quotient.mk I) := by
-        simp [Ideal.Quotient.eq_zero_iff_mem.mpr hp]
+        simp [Quotient.eq_zero_iff_mem.mpr hp]
       rwa [hx, mem_vanishingIdeal_singleton_iff] at h
     refine ⟨⟨x, hxI⟩, MaximalSpectrum.ext <| Ideal.ext fun q ↦ ?_⟩
     rcases Ideal.Quotient.mk_surjective q with ⟨p, rfl⟩

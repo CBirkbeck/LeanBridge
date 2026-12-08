@@ -34,6 +34,7 @@ Lie module, hence a `U(gl_n)`-module. Functions on `GL_n(ℝ)` are given on all 
 -/
 
 open TauCeti
+
 open scoped ContDiff
 
 attribute [local instance 100] LieRing.ofAssociativeRing

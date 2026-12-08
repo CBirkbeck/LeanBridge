@@ -51,9 +51,8 @@ lemma rat_slash_zero_apply {g : GL (Fin 2) ℚ} (hg : 0 < (g : Matrix (Fin 2) (F
   rw [ModularForm.rat_slash_apply_of_det_pos 0 hg]
   simp [hdet, habs, div_eq_mul_inv]
 
-lemma slash_zero_eq_of_mem_Gamma0
-    (hf : ∀ γ ∈ (Gamma0 N).map (mapGL ℝ), ∀ z : ℍ, f ↑(γ • z) = f z) {δ : GL (Fin 2) ℚ}
-    (hδ : δ ∈ (Gamma0 N).map (mapGL ℚ)) :
+lemma slash_zero_eq_of_mem_Gamma0 (hf : ∀ γ ∈ (Gamma0 N).map (mapGL ℝ), ∀ z : ℍ, f ↑(γ • z) = f z)
+    {δ : GL (Fin 2) ℚ} (hδ : δ ∈ (Gamma0 N).map (mapGL ℚ)) :
     (fun z : ℍ ↦ f z) ∣[(0 : ℤ)] δ = fun z : ℍ ↦ f z := by
   rcases hδ with ⟨σ, hσ, rfl⟩
   funext z

@@ -142,7 +142,7 @@ lemma le_nsmul_addVal_sub_add (hx : (N : ℕ∞) ≤ e • addVal R x + i)
     AddValuation.map_sub (addVal R) x y
   have hmono : e • min (addVal R x) (addVal R y) + i ≤ e • addVal R (x - y) + i :=
     add_le_add_left (nsmul_le_nsmul_right hmin e) _
-  refine le_trans ?_ hmono
+  refine hmono.trans' ?_
   rcases le_total (addVal R x) (addVal R y) with h | h
   · rwa [min_eq_left h]
   · rwa [min_eq_right h]
@@ -223,7 +223,7 @@ lemma HasDigits.succ {g' : R[X]} {t : R} (hϖ : Irreducible ϖ) (h : I.HasDigits
   rw [hsum, ← sub_sub, coeff_sub, coeff_C_mul_X_pow]
   split_ifs with hir
   · subst hir
-    refine le_trans ?_ (le_nsmul_addVal_add_of_pow_dvd hϖ ht)
+    refine (le_nsmul_addVal_add_of_pow_dvd hϖ ht).trans' ?_
     have h₂ : I.ramificationIndex * (r / I.ramificationIndex) + r % I.ramificationIndex = r :=
       Nat.div_add_mod r I.ramificationIndex
     have h₃ : r + 1 + I.ramificationIndex ≤ I.ramificationIndex *

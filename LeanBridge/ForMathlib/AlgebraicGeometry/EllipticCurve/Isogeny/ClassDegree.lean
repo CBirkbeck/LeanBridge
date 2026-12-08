@@ -78,16 +78,13 @@ complex multiplication over `K`: then there are cyclic isogenies of infinitely m
 noncomputable def isogenyClassDegree : ℕ :=
   sInf {m | 0 < m ∧ ∀ n ∈ W.isogenyClassCyclicDegrees, n ∣ m}
 
-variable (hn : n ∈ W.isogenyClassCyclicDegrees)
-
-include hn in
-lemma pos_of_mem_isogenyClassCyclicDegrees : 0 < n := by
+lemma pos_of_mem_isogenyClassCyclicDegrees (hn : n ∈ W.isogenyClassCyclicDegrees) : 0 < n := by
   simp only [isogenyClassCyclicDegrees, Set.mem_iUnion] at hn
   rcases hn with ⟨c, -, c', -, hn⟩
   exact IsomorphismClass.pos_of_mem_cyclicIsogenyDegrees hn
 
-include hn in
-lemma dvd_isogenyClassDegree (hW : W.isogenyClassDegree ≠ 0) : n ∣ W.isogenyClassDegree :=
+lemma dvd_isogenyClassDegree (hn : n ∈ W.isogenyClassCyclicDegrees)
+    (hW : W.isogenyClassDegree ≠ 0) : n ∣ W.isogenyClassDegree :=
   (Nat.sInf_mem <| Nat.nonempty_of_pos_sInf <| Nat.pos_of_ne_zero hW).2 n hn
 
 /-- **The degree of an isogeny class with finitely many cyclic degrees is their least common

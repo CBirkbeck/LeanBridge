@@ -32,7 +32,7 @@ determines `P`.
   of `K`.
 -/
 
-open Polynomial Prod.Lex
+open Polynomial Prod Lex
 
 namespace Polynomial
 

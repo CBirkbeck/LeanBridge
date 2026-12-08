@@ -104,8 +104,7 @@ noncomputable def padicToField : ℚ_[p] →+* K :=
   IsFractionRing.lift (A := ℤ_[p]) (g := (algebraMap 𝒪[K] K).comp (padicIntToIntegerRing K p hp))
     (Subtype.val_injective.comp (padicIntToIntegerRing_injective K p hp))
 
-lemma padicToField_coe (z : ℤ_[p]) :
-    padicToField K p hp z = (padicIntToIntegerRing K p hp z : K) :=
+lemma padicToField_coe (z : ℤ_[p]) : padicToField K p hp z = (padicIntToIntegerRing K p hp z : K) :=
   IsFractionRing.lift_algebraMap _ z
 
 open Valuation in

@@ -26,7 +26,7 @@ The existence of `Y_full(N)` is not formalised: we define its data, a representi
 * `FullModularCurve.isRigid`: a moduli problem `[Γ(N)]` with a full modular curve is rigid.
 -/
 
-open CategoryTheory AlgebraicGeometry TauCeti.AlgebraicGeometry
+open CategoryTheory TauCeti AlgebraicGeometry
 
 variable {N : ℕ} [NeZero N]
 
@@ -45,6 +45,12 @@ structure FullModularCurve where
 
 namespace FullModularCurve
 
+/-- **A moduli problem `[Γ(N)]` with a full modular curve is rigid**: no automorphism of an
+elliptic curve other than the identity fixes a full level `N` structure. -/
+lemma isRigid (Y : FullModularCurve N) :
+    (ModuliProblem.gamma (Spec (.of (Localization.Away (N : ℤ)))) N).IsRigid :=
+  ModuliProblem.isRigid_of_representableBy Y.representableBy
+
 variable (Y Y' : FullModularCurve N)
 
 /-- The **full modular curve** `Y_full(N)` (LMFDB `modcurve.xn`), the base of the universal
@@ -56,11 +62,5 @@ noncomputable def scheme : Scheme :=
 universal elliptic curves compatible with the universal level structures. -/
 noncomputable def iso : Y.obj ≅ Y'.obj :=
   Y.representableBy.uniqueUpToIso Y'.representableBy
-
-include Y in
-/-- **A moduli problem `[Γ(N)]` with a full modular curve is rigid**: no automorphism of an
-elliptic curve other than the identity fixes a full level `N` structure. -/
-lemma isRigid : (ModuliProblem.gamma (Spec (.of (Localization.Away (N : ℤ)))) N).IsRigid :=
-  ModuliProblem.isRigid_of_representableBy Y.representableBy
 
 end FullModularCurve

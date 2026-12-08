@@ -56,8 +56,8 @@ sections, and the tensor product is Tau Ceti's monoidal structure on `𝒪_X`-mo
   for all large `m`.
 -/
 
-open CategoryTheory MonoidalCategory Filter Asymptotics Topology
-open TauCeti.AlgebraicGeometry.Scheme.Modules (Cohomology)
+open CategoryTheory MonoidalCategory Filter Asymptotics Topology TauCeti AlgebraicGeometry Scheme
+  Modules
 
 namespace AlgebraicGeometry.Scheme
 

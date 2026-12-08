@@ -99,8 +99,8 @@ lemma quadChar_charAct : quadChar (charAct M m) x = quadChar m (M⁻¹.1 *ᵥ x)
   linear_combination CharTwo.add_self_eq_zero (quadChar 0 x)
 
 variable {m} in
-lemma quadChar_injective {m' : Fin 2 ⊕ Fin 2 → ZMod 2}
-    (h : ∀ z, quadChar m z = quadChar m' z) : m = m' := by
+lemma quadChar_injective {m' : Fin 2 ⊕ Fin 2 → ZMod 2} (h : ∀ z, quadChar m z = quadChar m' z) :
+    m = m' := by
   ext k
   have hk : quadChar m (Pi.single k.swap 1) = quadChar m' (Pi.single k.swap 1) := h _
   rcases k with i | i <;> fin_cases i <;>

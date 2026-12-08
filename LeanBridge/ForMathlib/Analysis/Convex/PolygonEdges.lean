@@ -32,7 +32,7 @@ of its reflection, and negates their slopes.
   convex height sequence with slope in `T` is the number of slopes of its unit edges in `T`.
 -/
 
-open Set
+open Set TauCeti
 
 /-- The **segments** of a subset `P` of the plane, its maximal straight pieces: the segments
 `[q, q']` with `q.1 < q'.1` that are contained in `P` and in no other such segment contained in
@@ -148,8 +148,6 @@ lemma ncard_polygonEdgesWithSlope_image_reflectVertical :
 
 namespace LeanBridge
 
-open TauCeti
-
 variable {h : ℕ → WithTop ℝ} {s t : ℝ} {n : ℕ}
 
 variable (h s) in
@@ -205,7 +203,7 @@ lemma untop₀_eq_add_mul (hh : IsConvexSeq h) (hfin : {n | h n ≠ ⊤}.Finite)
   have hu : sSup (slopeIndices h s) ∈ slopeIndices h s := sSup_mem_slopeIndices hfin hs
   have hn : h n ≠ ⊤ := hh.ordConnected.out hl.1.1 hu.1.2 ⟨h₁, h₂⟩
   have hsum : ∑ i ∈ Finset.Ico (sInf (slopeIndices h s)) n, unitSlope h i =
-      ∑ _i ∈ Finset.Ico (sInf (slopeIndices h s)) n, s :=
+      ∑ _ ∈ Finset.Ico (sInf (slopeIndices h s)) n, s :=
     Finset.sum_congr rfl fun i hi ↦ (mem_slopeIndices_of_le_of_le hh hfin hs
       (Finset.mem_Ico.mp hi).1 (Nat.lt_succ_iff.mp <| (Finset.mem_Ico.mp hi).2.trans_le h₂)).2
   rw [eq_coe_add_sum_unitSlope hn h₁, WithTop.untop₀_coe, hsum, Finset.sum_const, Nat.card_Ico,

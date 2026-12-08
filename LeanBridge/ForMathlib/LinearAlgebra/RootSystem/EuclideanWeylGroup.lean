@@ -43,7 +43,7 @@ the root lattice.
 * J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §10.3.
 -/
 
-open Set
+open Set EuclideanRootSystem
 
 open Submodule (span subset_span)
 
@@ -74,8 +74,6 @@ def rootLatticeAut (Φ : Set E) : Subgroup (rootLattice Φ ≃ₗ[ℤ] rootLatti
     simpa using (hσ (σ⁻¹ v)).symm
 
 end EuclideanRootSystem
-
-open EuclideanRootSystem
 
 namespace IsEuclideanRootSystem
 

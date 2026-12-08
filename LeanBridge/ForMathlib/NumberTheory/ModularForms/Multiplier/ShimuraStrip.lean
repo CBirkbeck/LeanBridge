@@ -50,7 +50,7 @@ lemma integrable_tsum_of_summable_integral_norm {α ι : Type*} [MeasurableSpace
   have h2 : ∑' i, ∫⁻ a, ‖F i a‖ₑ ∂μ ≠ ⊤ := by
     rw [funext h1]
     exact ENNReal.tsum_coe_ne_top_iff_summable.2 <| NNReal.summable_coe.1 hF_sum.abs
-  refine lt_of_le_of_lt ?_ h2.lt_top
+  refine h2.lt_top.trans_le' ?_
   rw [← lintegral_tsum fun i ↦ (hF_int i).aestronglyMeasurable.eNorm]
   exact lintegral_mono fun a ↦ eNorm_tsum_le_tsum_eNorm
 
@@ -357,8 +357,7 @@ lemma integral_conj_cexp_mul_of_hasSum {a : ℕ → ℂ}
 /-- **The Fourier coefficients of a function on `ℍ` are unique.** -/
 lemma eq_of_forall_hasSum_cexp {a b : ℕ → ℂ}
     (ha : ∀ z : ℍ, HasSum (fun j : ℕ ↦ a j * cexp (2 * π * I * j * z)) (g z))
-    (hb : ∀ z : ℍ, HasSum (fun j : ℕ ↦ b j * cexp (2 * π * I * j * z)) (g z)) (m : ℕ) :
-    a m = b m :=
+    (hb : ∀ z : ℍ, HasSum (fun j : ℕ ↦ b j * cexp (2 * π * I * j * z)) (g z)) (m : ℕ) : a m = b m :=
   mul_left_cancel₀ (ofReal_ne_zero.mpr (Real.exp_pos _).ne')
     ((integral_conj_cexp_mul_of_hasSum ha m one_pos).symm.trans
       (integral_conj_cexp_mul_of_hasSum hb m one_pos))

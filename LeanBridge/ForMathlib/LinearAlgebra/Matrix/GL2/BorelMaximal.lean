@@ -71,15 +71,13 @@ lemma orderOf_upperRightHom {b : ZMod p} (hb : b ≠ 0) : orderOf (upperRightHom
   orderOf_eq_prime (upperRightHom_pow_prime b) fun h ↦
     hb (injective_upperRightHom (h.trans (AddChar.map_zero_eq_one _).symm))
 
-lemma eq_upperRightHom {x : GL (Fin 2) (ZMod p)} (h₀₀ : x.1 0 0 = 1)
-    (h₁₀ : x.1 1 0 = 0) (h₁₁ : x.1 1 1 = 1) :
-    x = upperRightHom (x.1 0 1) := by
+lemma eq_upperRightHom {x : GL (Fin 2) (ZMod p)} (h₀₀ : x.1 0 0 = 1) (h₁₀ : x.1 1 0 = 0)
+    (h₁₁ : x.1 1 1 = 1) : x = upperRightHom (x.1 0 1) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [upperRightHom, h₀₀, h₁₀, h₁₁]
 
 lemma eq_one_of_forall_orderOf_ne (hno : ∀ h ∈ H, orderOf h ≠ p) {x : GL (Fin 2) (ZMod p)}
-    (hx : x ∈ H) (h₀₀ : x.1 0 0 = 1) (h₁₀ : x.1 1 0 = 0)
-    (h₁₁ : x.1 1 1 = 1) : x = 1 := by
+    (hx : x ∈ H) (h₀₀ : x.1 0 0 = 1) (h₁₀ : x.1 1 0 = 0) (h₁₁ : x.1 1 1 = 1) : x = 1 := by
   rw [eq_upperRightHom h₀₀ h₁₀ h₁₁] at hx ⊢
   by_cases hb : x.1 0 1 = 0
   · rw [hb, AddChar.map_zero_eq_one]
@@ -106,8 +104,8 @@ lemma pow_card_sub_one_mem_diagonalTorus {d : GL (Fin 2) (ZMod p)} (hd : d ∈ d
   rw [← map_pow, show t ^ (p - 1) = 1 from funext fun i ↦ ZMod.units_pow_card_sub_one_eq_one p _,
     map_one]
 
-lemma eq_scalar_mul_upperRightHom {x : GL (Fin 2) (ZMod p)} {a : (ZMod p)ˣ}
-    (h₀₀ : x.1 0 0 = a) (h₁₀ : x.1 1 0 = 0) (h₁₁ : x.1 1 1 = a) :
+lemma eq_scalar_mul_upperRightHom {x : GL (Fin 2) (ZMod p)} {a : (ZMod p)ˣ} (h₀₀ : x.1 0 0 = a)
+    (h₁₀ : x.1 1 0 = 0) (h₁₁ : x.1 1 1 = a) :
     x = scalar (Fin 2) a * upperRightHom ((a⁻¹ : (ZMod p)ˣ) * x.1 0 1) := by
   ext i j
   rw [Units.val_mul, coe_scalar, Matrix.scalar_apply, Matrix.diagonal_mul]

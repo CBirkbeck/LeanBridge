@@ -27,6 +27,7 @@ convention not formalised here. That `𝔑` is the level of `Γ₀(𝔑)_𝔟` i
 -/
 
 open Matrix NumberField
+
 open scoped nonZeroDivisors
 
 namespace HilbertModularGroup

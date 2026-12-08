@@ -122,20 +122,20 @@ private lemma exists_bound_of_growth (hφ : ContinuousOn φ (Ioi 0))
 
 variable {R₀ : ℝ → ℂ} {t : ℝ}
 
-variable (k R₀) in
+variable (k R₀ t) in
 /-- The quotient `R₀(t) / t^{k+1}`, which solves the modified Bessel equation of order `k / 2` in
 `4π|μ|t` when `R₀` is the radial function of index `0` of a harmonic Fourier mode. -/
-private noncomputable def radialQuot (t : ℝ) : ℂ :=
+private noncomputable def radialQuot : ℂ :=
   R₀ t / (t : ℂ) ^ (k + 1)
 
-variable (k R₀) in
+variable (k R₀ t) in
 /-- The derivative of `radialQuot`. -/
-private noncomputable def radialQuot' (t : ℝ) : ℂ :=
+private noncomputable def radialQuot' : ℂ :=
   deriv R₀ t / (t : ℂ) ^ (k + 1) - ((k : ℂ) + 1) * R₀ t / (t : ℂ) ^ (k + 2)
 
-variable (k R₀) in
+variable (k R₀ t) in
 /-- The second derivative of `radialQuot`. -/
-private noncomputable def radialQuot'' (t : ℝ) : ℂ :=
+private noncomputable def radialQuot'' : ℂ :=
   deriv (deriv R₀) t / (t : ℂ) ^ (k + 1) - 2 * ((k : ℂ) + 1) * deriv R₀ t / (t : ℂ) ^ (k + 2) +
     ((k : ℂ) + 1) * ((k : ℂ) + 2) * R₀ t / (t : ℂ) ^ (k + 3)
 

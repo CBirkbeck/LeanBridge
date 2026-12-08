@@ -40,14 +40,15 @@ identifies the conductor with that of the abelian field cut out by the represent
 -/
 
 open Module NumberField
+
 open scoped Pointwise
 
 namespace Subgroup
 
 variable {G : Type*} [Group G] [Fintype G]
 
-lemma sum_ite_mem_eq_sum_subtype (H : Subgroup G) [DecidablePred (· ∈ H)] [Fintype H]
-    (f : G → ℂ) : ∑ g, (if g ∈ H then f g else 0) = ∑ h : H, f h := by
+lemma sum_ite_mem_eq_sum_subtype (H : Subgroup G) [DecidablePred (· ∈ H)] [Fintype H] (f : G → ℂ) :
+    ∑ g, (if g ∈ H then f g else 0) = ∑ h : H, f h := by
   rw [← Finset.sum_filter]
   exact Finset.sum_subtype _ (fun g ↦ by simp) f
 
@@ -283,14 +284,12 @@ lemma artinConductorExponent_eq_zero [Algebra.IsUnramifiedAt (𝓞 ℚ) Q] :
     ρ.artinConductorExponent p = 0 :=
   (ρ.artinConductorExponent_eq Q p).trans (ρ.artinConductorExponentAt_eq_zero Q)
 
-variable [FiniteDimensional ℂ V] (hρ : Function.Injective ρ)
-  (hQ : ¬Algebra.IsUnramifiedAt (𝓞 ℚ) Q)
-
-include hρ hQ
+variable [FiniteDimensional ℂ V]
 
 /-- **The exponent of the Artin conductor of a faithful representation is positive at a ramified
 prime.** -/
-lemma artinConductorExponentAt_pos : 0 < ρ.artinConductorExponentAt Q := by
+lemma artinConductorExponentAt_pos (hρ : Function.Injective ρ)
+    (hQ : ¬Algebra.IsUnramifiedAt (𝓞 ℚ) Q) : 0 < ρ.artinConductorExponentAt Q := by
   rcases ρ.exists_artinConductorExponentAt_eq_sum Q with ⟨N, hN⟩
   have hG : Q.ramificationGroup Gal(K/ℚ) 0 ≠ ⊥ :=
     fun h ↦ hQ ((Ideal.ramificationGroup_zero_eq_bot_iff_isUnramifiedAt Q).mp h)
@@ -303,7 +302,8 @@ lemma artinConductorExponentAt_pos : 0 < ρ.artinConductorExponentAt Q := by
 
 /-- **The exponent of the Artin conductor of a faithful representation is positive at a prime
 ramified in `K`.** -/
-lemma artinConductorExponent_pos : 0 < ρ.artinConductorExponent p :=
+lemma artinConductorExponent_pos (hρ : Function.Injective ρ)
+    (hQ : ¬Algebra.IsUnramifiedAt (𝓞 ℚ) Q) : 0 < ρ.artinConductorExponent p :=
   (ρ.artinConductorExponent_eq Q p).symm ▸ ρ.artinConductorExponentAt_pos Q hρ hQ
 
 end Representation

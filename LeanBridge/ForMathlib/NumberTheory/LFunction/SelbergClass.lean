@@ -45,7 +45,8 @@ that `(s - 1) ζ(s)` has finite order is not proved here.
 * `LSeries.delta_mem_selbergClass`: the constant series `1` is in the Selberg class.
 -/
 
-open ArithmeticFunction Asymptotics Complex Filter TauCeti.LSeries
+open ArithmeticFunction Asymptotics Complex Filter TauCeti LSeries
+
 open scoped ComplexConjugate Real
 
 namespace LSeries

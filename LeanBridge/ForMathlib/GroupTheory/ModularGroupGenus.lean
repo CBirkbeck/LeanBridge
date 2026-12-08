@@ -33,6 +33,7 @@ It is the genus of the compact Riemann surface `X(Γ)`, Tau Ceti's Euler-charact
 -/
 
 open Equiv MulAction TauCeti
+
 open scoped MatrixGroups
 
 namespace ModularGroup

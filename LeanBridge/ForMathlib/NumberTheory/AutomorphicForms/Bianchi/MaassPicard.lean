@@ -16,6 +16,7 @@ on the quotient, and an eigenfunction `(Δ + λ) f = 0` of the hyperbolic Laplac
 -/
 
 open MeasureTheory
+
 open scoped ContDiff
 
 namespace HyperbolicThreeSpace

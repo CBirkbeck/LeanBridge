@@ -90,12 +90,12 @@ lemma symForm_transpose_mul_mul : ∀ S D : Matrix (Fin 2) (Fin 2) (ZMod 2), S�
     symForm (Dᵀ * S * D) = symForm S := by
   decide
 
-lemma diag_transpose_mul_mul : ∀ S D : Matrix (Fin 2) (Fin 2) (ZMod 2), Sᵀ = S →
-    (Dᵀ * S * D).diag = Dᵀ *ᵥ S.diag := by
+lemma diag_transpose_mul_mul :
+    ∀ S D : Matrix (Fin 2) (Fin 2) (ZMod 2), Sᵀ = S → (Dᵀ * S * D).diag = Dᵀ *ᵥ S.diag := by
   decide
 
-lemma eq_zero_of_symForm_eq_zero : ∀ S : Matrix (Fin 2) (Fin 2) (ZMod 2), Sᵀ = S → S.diag = 0 →
-    symForm S = 0 → S = 0 := by
+lemma eq_zero_of_symForm_eq_zero :
+    ∀ S : Matrix (Fin 2) (Fin 2) (ZMod 2), Sᵀ = S → S.diag = 0 → symForm S = 0 → S = 0 := by
   decide
 
 /-- The **sign** `p ↦ ℓ(S_p)` of the Siegel parabolic subgroup `P(ℤ/2ℤ)` of `Sp(4, ℤ/2ℤ)`, a

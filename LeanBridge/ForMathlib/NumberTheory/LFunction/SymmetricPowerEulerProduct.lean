@@ -338,7 +338,7 @@ lemma norm_symmetricPowerDirichletSeries_prime_pow_le (hp : p.Prime) (k : ℕ) :
   have key {a : ℕ} {r : ℝ} (hr₀ : 0 ≤ r) (hr : r ≤ (p : ℝ) ^ a)
       (ha : a ≤ L.symmetricPowerGrowthExponent n B) :
       r ^ k ≤ ((p ^ k : ℕ) : ℝ) ^ L.symmetricPowerGrowthExponent n B := by
-    refine (pow_le_pow_left₀ hr₀ hr k).trans <| le_trans (le_of_eq ?_) <|
+    refine (pow_le_pow_left₀ hr₀ hr k).trans <| (le_of_eq ?_).trans <|
       pow_le_pow_right₀ (Nat.one_le_cast.mpr <| Nat.pow_pos hp.pos) ha
     rw [Nat.cast_pow, ← pow_mul, ← pow_mul, mul_comm]
   by_cases hpN : p ∣ L.conductor

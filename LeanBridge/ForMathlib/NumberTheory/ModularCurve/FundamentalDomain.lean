@@ -19,7 +19,8 @@ of the LMFDB, as opposed to the measure-theoretic `MeasureTheory.IsFundamentalDo
   fundamental domain for `SL(2, ℤ)`.
 -/
 
-open UpperHalfPlane UpperHalfPlane.Completed Filter OnePoint Set
+open UpperHalfPlane Completed Filter OnePoint Set
+
 open scoped MatrixGroups Modular
 
 namespace ModularGroup

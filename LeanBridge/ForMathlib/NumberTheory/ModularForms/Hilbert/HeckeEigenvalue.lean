@@ -41,10 +41,10 @@ variable {F : Type*} [Field F] [NumberField F] {𝔑 : Ideal (𝓞 F)} [NeZero �
   {k : {w : InfinitePlace F // w.IsReal} → ℤ} {𝔟 : NarrowClassGroup F → (FractionalIdeal (𝓞 F)⁰ F)ˣ}
   {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c} (f : HilbertModularForm 𝔑 k 𝔟 h𝔟) {π : Fˣ}
 
-variable (𝔑) in
+variable (𝔑 π) in
 /-- `π ∈ Fˣ` is a **totally positive generator of a prime `𝔭 ∤ 𝔑`**: `π` is totally positive and
 `π = p` for some `p ∈ 𝒪_F` generating a prime ideal that does not divide `𝔑`. -/
-def IsHeckePrimeGenerator (π : Fˣ) : Prop :=
+def IsHeckePrimeGenerator : Prop :=
   IsTotallyPositive (π : F) ∧ ∃ p : 𝓞 F, algebraMap (𝓞 F) F p = π ∧ (Ideal.span {p}).IsPrime ∧
     ¬𝔑 ≤ Ideal.span {p}
 
@@ -72,10 +72,10 @@ lemma hasHeckeEigenvalue_heckeEigenvalue (hf : f.IsHeckeEigenform)
     (hπ : IsHeckePrimeGenerator 𝔑 π) : f.HasHeckeEigenvalue hπ.1 (f.heckeEigenvalue hf hπ) :=
   (hf.2 π hπ.1 hπ.2.choose hπ.2.choose_spec.1 hπ.2.choose_spec.2.1 hπ.2.choose_spec.2.2).choose_spec
 
-variable (k 𝔟) in
+variable (k 𝔟 π) in
 /-- The Hecke operator `T_𝔭`, `𝔭 = (π)` with `π` totally positive, as an endomorphism of the
 functions satisfying the transformation law of weight `k` for `Γ₀(𝔑)_{𝔟_c}`. -/
-noncomputable def heckeTEnd (c : NarrowClassGroup F) (π : Fˣ) (hπ : IsTotallyPositive (π : F)) :
+noncomputable def heckeTEnd (c : NarrowClassGroup F) (hπ : IsTotallyPositive (π : F)) :
     Module.End ℂ (slashInvariants k (gammaZero (𝔟 c : FractionalIdeal (𝓞 F)⁰ F)
       (glPlus (𝔟 c : FractionalIdeal (𝓞 F)⁰ F)) 𝔑)) :=
   heckeOperator k _ (heckeT (𝔟 c : FractionalIdeal (𝓞 F)⁰ F) 𝔑 π hπ)
@@ -88,7 +88,7 @@ and the orbit is a subspace of the tuples of functions on `ℍⁿ`. -/
 noncomputable def heckeOrbit :
     Submodule ℂ (NarrowClassGroup F → ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) :=
   Submodule.span ℂ <| Set.range fun l : List {π : Fˣ // IsHeckePrimeGenerator 𝔑 π} ↦ fun c ↦
-    ((l.map fun π ↦ heckeTEnd k 𝔟 c π.1 π.2.1).prod ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩ :
+    ((l.map fun π ↦ heckeTEnd k 𝔟 π.1 c π.2.1).prod ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩ :
       ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ)
 
 lemma toFun_mem_heckeOrbit : f.toFun ∈ f.heckeOrbit :=
@@ -96,7 +96,7 @@ lemma toFun_mem_heckeOrbit : f.toFun ∈ f.heckeOrbit :=
 
 lemma prod_heckeTEnd_apply (hf : f.IsHeckeEigenform)
     (l : List {π : Fˣ // IsHeckePrimeGenerator 𝔑 π}) (c : NarrowClassGroup F) :
-    (l.map fun π ↦ heckeTEnd k 𝔟 c π.1 π.2.1).prod ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩ =
+    (l.map fun π ↦ heckeTEnd k 𝔟 π.1 c π.2.1).prod ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩ =
       (l.map fun π ↦ f.heckeEigenvalue hf π.2).prod •
         ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩ := by
   induction l with

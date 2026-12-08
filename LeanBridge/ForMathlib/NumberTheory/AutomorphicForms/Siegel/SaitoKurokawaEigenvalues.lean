@@ -73,8 +73,8 @@ lemma maassCoeff_eq_maassFormCoeff (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1) 
       nlinarith
     rw [jacobiCoeff_eq_zero_of_mem_jacobiFourierSupported hφ.2 (by simpa using h₂), mul_zero]
 
-lemma hasSum_maassLift (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1)
-    (W : SiegelUpperHalfSpace (Fin 2)) : HasSum (fun T : ℤ × ℤ × ℤ ↦
+lemma hasSum_maassLift (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1) (W : SiegelUpperHalfSpace (Fin 2)) :
+    HasSum (fun T : ℤ × ℤ × ℤ ↦
       maassFormCoeff k (fun N ↦ jacobiDiscrCoeff φ N.toNat) ⟨T.1, T.2.1, T.2.2⟩ *
         liftExp 1 T.1 T.2.1 T.2.2 W) (maassLift (k + 1) φ W) :=
   (maassLiftTheorem.summable (k + 1) φ hφ.1 W).hasSum.congr_fun fun T ↦ by

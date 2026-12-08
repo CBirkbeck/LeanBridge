@@ -39,6 +39,7 @@ and the holomorphic automorphisms of `M` form a subgroup of its permutations.
 -/
 
 open Complex Function Metric TopologicalSpace
+
 open scoped ComplexConjugate ContDiff Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (M : Type*) [TopologicalSpace M]

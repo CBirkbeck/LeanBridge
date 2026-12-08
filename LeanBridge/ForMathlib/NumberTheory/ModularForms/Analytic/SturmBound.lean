@@ -30,7 +30,8 @@ order greater than `r k m / 12`, so it vanishes by the bound for `Γ₀(N)`, and
   whose `q`-expansions agree up to the Sturm bound are equal.
 -/
 
-open CongruenceSubgroup Matrix.SpecialLinearGroup UpperHalfPlane TauCeti
+open CongruenceSubgroup Matrix SpecialLinearGroup UpperHalfPlane TauCeti
+
 open scoped MatrixGroups ModularForm
 
 namespace CongruenceSubgroup
@@ -91,20 +92,17 @@ noncomputable def sturmBound : ℕ :=
   (k * (Gamma0 N).index).toNat / 12
 
 variable {N k} [NeZero N] {χ : (ZMod N)ˣ →* ℂˣ} {f g : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
-    (hf : f ∈ modFormCharSpace k χ) (hg : g ∈ modFormCharSpace k χ)
 
-include hf in
-private lemma pow_mem_modFormCharSpace_one :
+private lemma pow_mem_modFormCharSpace_one (hf : f ∈ modFormCharSpace k χ) :
     f.pow (Fintype.card (ZMod N)ˣ) ∈ modFormCharSpace ((Fintype.card (ZMod N)ˣ : ℤ) * k) 1 := by
   have h : χ ^ Fintype.card (ZMod N)ˣ = 1 := MonoidHom.ext fun u ↦ by
     rw [MonoidHom.pow_apply, ← map_pow, pow_card_eq_one, map_one, MonoidHom.one_apply]
   exact h ▸ pow_mem_modFormCharSpace hf _
 
-include hf in
 /-- **Sturm's theorem for `M_k(N, χ)`**: a modular form of level `N`, weight `k` and character `χ`
 whose `q`-expansion at `∞` has order greater than the Sturm bound is zero. -/
-lemma eq_zero_of_sturmBound_lt_order (hord : (sturmBound N k : ℕ∞) < (qExpansion 1 f).order) :
-    f = 0 := by
+lemma eq_zero_of_sturmBound_lt_order (hf : f ∈ modFormCharSpace k χ)
+    (hord : (sturmBound N k : ℕ∞) < (qExpansion 1 f).order) : f = 0 := by
   let r : ℕ := Fintype.card (ZMod N)ˣ
   have hr : 0 < r := Fintype.card_pos
   let F : ModularForm ((Gamma0 N).map (mapGL ℝ)) (r * k) :=
@@ -135,11 +133,10 @@ lemma eq_zero_of_sturmBound_lt_order (hord : (sturmBound N k : ℕ∞) < (qExpan
     rw [← Pi.pow_apply, ← hF, hF0, FunLike.coe_zero, Pi.zero_apply]
   exact pow_eq_zero_iff hr.ne' |>.mp hz
 
-include hf hg in
 /-- **Modular forms in `M_k(N, χ)` agreeing up to the Sturm bound are equal**: two forms of level
 `N`, weight `k` and character `χ` whose `q`-expansions agree in every coefficient of index at most
 `ModularForm.sturmBound N k` are equal. -/
-lemma eq_of_sturmBound
+lemma eq_of_sturmBound (hf : f ∈ modFormCharSpace k χ) (hg : g ∈ modFormCharSpace k χ)
     (h : ∀ n ≤ sturmBound N k, (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) : f = g := by
   rw [← sub_eq_zero]
   refine eq_zero_of_sturmBound_lt_order (sub_mem hf hg) <|

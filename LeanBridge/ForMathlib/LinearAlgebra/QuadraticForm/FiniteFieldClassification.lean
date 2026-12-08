@@ -229,9 +229,8 @@ lemma not_anisotropic_of_three_le_finrank (hV : 3 ≤ finrank F V) : ¬Q.Anisotr
     conv_rhs => rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring1
   have hdeg : f.totalDegree < Fintype.card (Fin (finrank F V)) := by
-    refine lt_of_le_of_lt (MvPolynomial.totalDegree_finsetSum_le fun i _ ↦
-      MvPolynomial.totalDegree_finsetSum_le fun j _ ↦ ?_)
-      (by rw [Fintype.card_fin]; omega : 2 < _)
+    refine (MvPolynomial.totalDegree_finsetSum_le fun i _ ↦ MvPolynomial.totalDegree_finsetSum_le
+      fun j _ ↦ ?_).trans_lt (by rw [Fintype.card_fin]; omega : 2 < _)
     refine (MvPolynomial.totalDegree_mul _ _).trans ?_
     refine (add_le_add (MvPolynomial.totalDegree_mul _ _) (MvPolynomial.totalDegree_X j).le).trans
       ?_

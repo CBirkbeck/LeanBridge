@@ -31,7 +31,8 @@ every fundamental domain.
 * `ModularForm.peterssonScalarProduct_coe_self_eq_zero`: it is positive definite on cusp forms.
 -/
 
-open MeasureTheory Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup
+open MeasureTheory Matrix SpecialLinearGroup UpperHalfPlane ModularGroup
+
 open scoped ComplexConjugate MatrixGroups ModularForm Pointwise
 
 lemma IsCompl.left_unique_of_le {α : Type*} [Lattice α] [BoundedOrder α] [IsModularLattice α]
@@ -43,7 +44,6 @@ namespace ModularForm
 
 variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ} (f f' g g' : ModularForm (Γ.map (mapGL ℝ)) k) (a : ℂ)
     (c c' : CuspForm (Γ.map (mapGL ℝ)) k) {𝔉 : Set ℍ}
-    (h𝔉 : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) 𝔉)
 
 /-- The **Petersson scalar product** (LMFDB `cmf.petersson_scalar_product`) of two modular forms
 `f` and `g` of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`:
@@ -65,11 +65,11 @@ noncomputable def peterssonScalarProduct : ℂ :=
 private lemma petersson_eq (τ : ℍ) : petersson k g f τ = f τ * conj (g τ) * τ.im ^ k := by
   rw [petersson, mul_comm (conj (g τ))]
 
-include h𝔉 in
 /-- **The Petersson scalar product is an integral over any fundamental domain**: for every
 fundamental domain `𝔉` of `Γ` acting on the upper half-plane,
 `⟨f, g⟩_Γ = [SL₂(ℤ) : Γ]⁻¹ ∫_𝔉 f(z) conj(g(z)) y^k dμ`. -/
-lemma peterssonScalarProduct_eq_integral :
+lemma peterssonScalarProduct_eq_integral
+    (h𝔉 : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) 𝔉) :
     peterssonScalarProduct f g = (Γ.index : ℂ)⁻¹ * ∫ τ in 𝔉, f τ * conj (g τ) * τ.im ^ k := by
   rw [peterssonScalarProduct, peterssonInner_eq_of_isFundamentalDomain k g f
     (isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter Γ) h𝔉, peterssonInner_def]
@@ -93,13 +93,13 @@ lemma peterssonScalarProduct_smul_right :
   rw [peterssonScalarProduct, peterssonScalarProduct, FunLike.coe_smul, peterssonInner_smul_left,
     mul_left_comm]
 
-variable [Γ.FiniteIndex] {g} (hg : IsCuspForm g)
+variable [Γ.FiniteIndex] {g}
 
-include h𝔉 in
 /-- **The Petersson scalar product exists when one of the forms is a cusp form**: the integrand
 `f(z) conj(g(z)) y^k` is then integrable over every fundamental domain of `Γ`. -/
-lemma integrableOn_of_isCuspForm (h : IsCuspForm f ∨ IsCuspForm g) :
-    IntegrableOn (fun τ ↦ f τ * conj (g τ) * τ.im ^ k) 𝔉 := by
+lemma integrableOn_of_isCuspForm
+    (h𝔉 : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) 𝔉)
+    (h : IsCuspForm f ∨ IsCuspForm g) : IntegrableOn (fun τ ↦ f τ * conj (g τ) * τ.im ^ k) 𝔉 := by
   simp_rw [← petersson_eq]
   refine ((isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter Γ).integrableOn_iff h𝔉
     (petersson_psl_smul_of_mem k g f)).mp <| integrableOn_finite_iUnion.mpr fun q ↦ ?_
@@ -108,9 +108,8 @@ lemma integrableOn_of_isCuspForm (h : IsCuspForm f ∨ IsCuspForm g) :
   · exact integrableOn_petersson_sl_smul_fd_right k _ g c _
   · exact integrableOn_petersson_sl_smul_fd_left k _ c f _
 
-include hg in
-lemma peterssonScalarProduct_add_left : peterssonScalarProduct (f + f') g = peterssonScalarProduct f
-    g + peterssonScalarProduct f' g := by
+lemma peterssonScalarProduct_add_left (hg : IsCuspForm g) : peterssonScalarProduct (f + f') g =
+    peterssonScalarProduct f g + peterssonScalarProduct f' g := by
   rw [peterssonScalarProduct, peterssonScalarProduct, peterssonScalarProduct, FunLike.coe_add,
     peterssonInner_add_right, mul_add]
   all_goals
@@ -118,9 +117,9 @@ lemma peterssonScalarProduct_add_left : peterssonScalarProduct (f + f') g = pete
     exact integrableOn_of_isCuspForm _ (isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter Γ)
       (Or.inr hg)
 
-include hg in
-lemma peterssonScalarProduct_add_right (hg' : IsCuspForm g') : peterssonScalarProduct f (g + g') =
-    peterssonScalarProduct f g + peterssonScalarProduct f g' := by
+lemma peterssonScalarProduct_add_right (hg : IsCuspForm g) (hg' : IsCuspForm g') :
+    peterssonScalarProduct f (g + g') = peterssonScalarProduct f g +
+      peterssonScalarProduct f g' := by
   rw [peterssonScalarProduct, peterssonScalarProduct, peterssonScalarProduct, FunLike.coe_add,
     peterssonInner_add_left, mul_add]
   all_goals
