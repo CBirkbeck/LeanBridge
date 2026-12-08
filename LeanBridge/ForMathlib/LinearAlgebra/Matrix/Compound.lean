@@ -40,17 +40,17 @@ the `n × n` minors of `A`. -/
 noncomputable def compoundMonoidHom :
     Matrix I I R →* Matrix (powersetCard I n) (powersetCard I n) R where
   toFun M := LinearMap.toMatrix ((Pi.basisFun R I).exteriorPower n)
-    ((Pi.basisFun R I).exteriorPower n) (exteriorPower.map n (toLin' M))
+    ((Pi.basisFun R I).exteriorPower n) (exteriorPower.map n M.mulVecLin)
   map_one' := by
-    rw [toLin'_one, exteriorPower.map_id, LinearMap.toMatrix_id]
+    rw [mulVecLin_one, exteriorPower.map_id, LinearMap.toMatrix_id]
   map_mul' M N := by
-    rw [toLin'_mul, exteriorPower.map_comp,
+    rw [mulVecLin_mul, exteriorPower.map_comp,
       LinearMap.toMatrix_comp _ ((Pi.basisFun R I).exteriorPower n)]
 
 lemma compoundMonoidHom_apply : compoundMonoidHom n A s t =
     (of fun i j : Fin n ↦ A (ofFinEmbEquiv.symm s j) (ofFinEmbEquiv.symm t i)).det := by
   rw [compoundMonoidHom, MonoidHom.coe_mk, OneHom.coe_mk, Basis.toMatrix_exteriorPower_map,
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+    LinearMap.toMatrix_eq_toMatrix', toMatrix'_mulVecLin]
 
 lemma compoundMonoidHom_apply_self :
     compoundMonoidHom n A s s = (A.submatrix (Subtype.val : s.val → I) Subtype.val).det := by

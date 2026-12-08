@@ -155,10 +155,10 @@ lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQ
     fun s i j ↦
       bR.coord i ((s : Matrix (Fin 2) (Fin 2) ℝ) * bR j * (↑s⁻¹ : Matrix (Fin 2) (Fin 2) ℝ))
   have hinv : Continuous fun s : SL(2, ℝ) ↦ ((s⁻¹ : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) :=
-    continuous_subtype_val.comp continuous_inv
+    continuous_subtypeVal.comp continuous_inv
   have hΦ : Continuous Φ :=
     continuous_pi fun i ↦ continuous_pi fun j ↦ (bR.coord i).continuous_of_finiteDimensional.comp
-      ((continuous_subtype_val.mul continuous_const).mul hinv)
+      ((continuous_subtypeVal.mul continuous_const).mul hinv)
   let V : Set SL(2, ℝ) := Φ ⁻¹' Metric.ball (Φ 1) (1 / 2)
   refine discreteTopology_of_isOpen_singleton_one <| isOpen_induced_iff.mpr
     ⟨(QuotientGroup.mk : SL(2, ℝ) → PSL(2, ℝ)) '' V,

@@ -205,8 +205,7 @@ lemma satakeAngles_eq_map_arg_satakeParameters :
     f.satakeAngles p = (f.satakeParameters p).map Complex.arg := by
   rw [satakeAngles, f.normalizedSatakeParameters_eq_map_div p hp, Multiset.map_map]
   refine Multiset.map_congr rfl fun α _ ↦ ?_
-  rw [Function.comp_apply, div_eq_mul_inv, ← Complex.ofReal_inv,
-    Complex.arg_mul_real (by positivity)]
+  rw [Function.comp_apply, div_eq_mul_inv, ← Complex.ofReal_inv, α.arg_mul_ofReal (by positivity)]
 
 /-- **The Satake parameters on the unit circle are the `e^{i θ_p}`**: when they have absolute
 value `1`, as the Ramanujan–Deligne bound gives at the good primes, the Satake parameters are

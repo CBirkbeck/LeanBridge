@@ -76,8 +76,8 @@ lemma sum_units_mul_exp (v : ℕ) (t : ℂ) : ∑ u : ℤˣ,
     ((u : ℤ) : ℂ) * Complex.exp (((u : ℤ) : ℂ) * v * t) =
       Complex.exp t ^ v - (Complex.exp t)⁻¹ ^ v := by
   have h₁ : (Finset.univ : Finset ℤˣ) = {1, -1} := rfl
-  rw [h₁, Finset.sum_pair (by decide), ← Complex.exp_nat_mul, ← Complex.exp_neg,
-    ← Complex.exp_nat_mul]
+  rw [h₁, Finset.sum_pair (by decide), ← Complex.exp_natCast_mul, ← Complex.exp_neg,
+    ← Complex.exp_natCast_mul]
   simp only [Units.val_one, Int.cast_one, one_mul, Units.val_neg, Int.cast_neg, neg_mul, mul_neg,
     sub_eq_add_neg]
 

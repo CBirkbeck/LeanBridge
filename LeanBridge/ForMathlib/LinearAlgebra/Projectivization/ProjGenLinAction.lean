@@ -40,7 +40,8 @@ lemma mem_center_of_forall_mk_smul_eq {A : GL ι K}
       · simpa [LinearIndependent.pair_iff' hv, Projectivization.mk_eq_mk_iff'] using!
           hA (.mk K v hv) with ⟨a, ha⟩
   have hscalar : (A : Matrix ι ι K) = a • (1 : Matrix ι ι K) := by
-    rw [← LinearMap.toMatrix'_toLin' (A : Matrix ι ι K), ha, map_smul, LinearMap.toMatrix'_one]
+    rw [← (A : Matrix ι ι K).toMatrix'_mulVecLin, ← toLin'_apply', ha, map_smul,
+      LinearMap.toMatrix'_one]
   refine Subgroup.mem_center_iff.mpr fun B ↦ Units.ext ?_
   rw [Units.val_mul, Units.val_mul, hscalar, Matrix.mul_smul, mul_one, smul_mul, one_mul]
 

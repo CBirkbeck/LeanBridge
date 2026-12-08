@@ -145,8 +145,8 @@ lemma continuous_pairBlockHom : Continuous pairBlockHom := by
   refine continuous_induced_rng.mpr <| (Continuous.matrix_blockDiagonal ?_).matrix_reindex _ _
   refine continuous_pi fun k ↦ ?_
   fin_cases k
-  · exact continuous_subtype_val.comp continuous_fst
-  · exact continuous_subtype_val.comp continuous_snd
+  · exact continuous_subtypeVal.comp continuous_fst
+  · exact continuous_subtypeVal.comp continuous_snd
 
 /-- **The embedding `SU(2) × SU(2) → U(4)` takes values in `USp(4)`**: a `2 × 2` matrix `P`
 satisfies `Pᵀ J P = det(P) J` for the standard alternating form `J`. -/
@@ -170,8 +170,8 @@ def diagonalTorus : Subgroup SU₂ where
     simp [hX.1, hX.2]
 
 lemma isClosed_diagonalTorus : IsClosed (diagonalTorus : Set SU₂) :=
-  (isClosed_eq (continuous_subtype_val.matrix_elem 0 1) continuous_const).inter
-    (isClosed_eq (continuous_subtype_val.matrix_elem 1 0) continuous_const)
+  (isClosed_eq (continuous_subtypeVal.matrix_elem 0 1) continuous_const).inter
+    (isClosed_eq (continuous_subtypeVal.matrix_elem 1 0) continuous_const)
 
 lemma diagonal_mem_specialUnitaryGroup {u : ℂ} (hu : ‖u‖ = 1) : diagonal ![u, conj u] ∈ SU₂ := by
   have h : u * conj u = 1 := by
@@ -218,8 +218,8 @@ lemma isClosed_diagonalPairs : IsClosed (diagonalPairs : Set (SU₂ × SU₂)) :
 
 lemma isClosed_ambientGroup (w d : ℕ) :
     IsClosed (ambientGroup w d : Set (unitaryGroup (Fin d) ℂ)) :=
-  isClosed_eq ((continuous_subtype_val.matrix_transpose.matrix_mul continuous_const).matrix_mul
-    continuous_subtype_val) continuous_const
+  isClosed_eq ((continuous_subtypeVal.matrix_transpose.matrix_mul continuous_const).matrix_mul
+    continuous_subtypeVal) continuous_const
 
 /-- The Sato–Tate group of weight `1` and degree `4` of a closed subgroup `H` of `SU(2) × SU(2)`:
 its image in `USp(4)` under the embedding `pairBlockHom`, closed as `H` is compact. -/

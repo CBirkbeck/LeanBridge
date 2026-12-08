@@ -109,7 +109,7 @@ private lemma cpow_identity (hy : 0 < y) (hA : 0 < A) (κ w : ℂ) : (y : ℂ) ^
       rw [arg_ofReal_of_nonneg hAy.le]
       exact Real.pi_pos.ne
     rw [h2, inv_cpow _ _ harg, cpow_neg, inv_inv, ofReal_mul,
-      mul_cpow_ofReal_nonneg hA.le hy.le]
+      ofReal_mul_cpow hA.le]
   have h3 : -(κ - w) = -κ + w := by ring1
   have h4 : κ / 2 - (κ - w) = -κ / 2 + w := by ring1
   rw [h1, h3, h4, cpow_add _ _ hyc, cpow_add _ _ hAc]

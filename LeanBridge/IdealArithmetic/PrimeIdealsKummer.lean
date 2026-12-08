@@ -152,7 +152,7 @@ lemma ideal_span_pair_maximal (hI : IsMaximal I) (d : R[X])
     (hirr : Irreducible (Polynomial.map (Ideal.Quotient.mk I) d)) :
     IsMaximal (Ideal.span (I.map (algebraMap R S) ∪ {d.aeval x})) := by
   refine Ideal.Quotient.maximal_of_isField _ ?_
-  haveI : Fact $ Irreducible (Polynomial.map (Ideal.Quotient.mk I) d) := {out := hirr}
+  have : Fact $ Irreducible (Polynomial.map (Ideal.Quotient.mk I) d) := {out := hirr}
   refine MulEquiv.isField (Field.toIsField (R :=
     (R ⧸ I)[X] ⧸ span {Polynomial.map (Ideal.Quotient.mk I) d})) (quotMapEquiv hx hx' _ hd).toMulEquiv
 
@@ -220,7 +220,7 @@ lemma card_quot_span [Fact $ Nat.Prime p]  (d : ℤ[X]) (d' : (ZMod p)[X])
     by_contra hc
     rw [hc, algebraMap_int_eq, zero_dvd_iff] at hd
     refine (Polynomial.map_monic_ne_zero (minpoly.monic hx') ) hd
-  haveI : Module.Finite (ZMod p) (AdjoinRoot d') := PowerBasis.finite (AdjoinRoot.powerBasis hdz)
+  have : Module.Finite (ZMod p) (AdjoinRoot d') := PowerBasis.finite (AdjoinRoot.powerBasis hdz)
   rw [Module.natCard_eq_pow_finrank (K := ZMod p), Module.finrank_eq_card_basis
     (AdjoinRoot.powerBasis hdz).basis, (AdjoinRoot.powerBasis_dim hdz)]
   simp only [Nat.card_eq_fintype_card, ZMod.card, Fintype.card_fin]

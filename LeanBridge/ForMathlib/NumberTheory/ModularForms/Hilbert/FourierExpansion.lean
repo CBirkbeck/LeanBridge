@@ -155,7 +155,7 @@ private lemma fourierExp_torusPoint [IsTotallyReal F] (e : ι → F) (x : ι →
       (embedding_of_isReal w.2 ν : ℂ) * embedding_of_isReal w.2 (e j) := by
     rw [← Rat.cast_intCast, hk, coe_trace_eq_sum]
     simp only [map_mul, ofReal_mul]
-  simp only [fourierExp, torusPoint, mFourier, ContinuousMap.coe_mk, fourier_coe_apply,
+  simp only [fourierExp, torusPoint, mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply,
     ← Complex.exp_sum, ← Complex.exp_add, hk', coe_trace_eq_sum]
   congr 1
   push_cast

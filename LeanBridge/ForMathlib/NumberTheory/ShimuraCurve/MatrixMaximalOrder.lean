@@ -122,9 +122,9 @@ lemma exists_le_map_conj_range_mapMatrix (hO : O.IsQuaternionOrder) :
   have hQP : Q * P = 1 := c.toMatrix_mul_toMatrix_flip (Pi.basisFun ℚ (Fin 2))
   refine ⟨⟨P, Q, hPQ, hQP⟩, fun x hx ↦ ⟨Q * x * P, ?_, ?_⟩⟩
   · have hc (j : Fin 2) : x *ᵥ c j ∈ L := hL hx (by simp [c])
-    have hx' : Q * x * P = LinearMap.toMatrix c c (toLin' x) := by
+    have hx' : Q * x * P = LinearMap.toMatrix c c x.mulVecLin := by
       rw [← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix c (Pi.basisFun ℚ (Fin 2)) c
-        (Pi.basisFun ℚ (Fin 2)), LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+        (Pi.basisFun ℚ (Fin 2)), LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin]
     refine ⟨of fun i j ↦ b.repr ⟨x *ᵥ c j, hc j⟩ i, ?_⟩
     rw [hx']
     ext i j

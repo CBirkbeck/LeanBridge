@@ -141,7 +141,7 @@ lemma finite_branchPoints [FaithfulSMul G X]
     · rcases (stabilizer G x).ne_bot_iff_exists_ne_one.mp hx with ⟨⟨g, hg⟩, hg1⟩
       exact mem_biUnion (fun h ↦ hg1 (Subtype.ext h)) hg
   refine (hfin.image Quotient.mk'').subset fun P hP ↦ ?_
-  induction P using Quotient.inductionOn' with | h x => ?_
+  induction P using Quotient.inductionOn with | h x => ?_
   exact ⟨x, (mk_mem_branchPoints_iff x).mp hP, rfl⟩
 
 /-- **A finite group of automorphisms of a compact connected Riemann surface has finitely many

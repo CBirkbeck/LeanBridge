@@ -56,7 +56,7 @@ lemma map_connectedComponentOfOne_eq_of_le (hKL : K ≤ L) (hK : IsClosed (K : S
     (connectedComponentOfOne L).map L.subtype = (connectedComponentOfOne K).map K.subtype :=
   have : (K.subgroupOf L).FiniteIndex := ⟨hKL'⟩
   map_connectedComponentOfOne_eq_of_le_subgroupOf hKL <| connectedComponentOfOne_le_of_isOpen <|
-    (K.subgroupOf L).isOpen_of_isClosed_of_finiteIndex (hK.preimage continuous_subtype_val)
+    (K.subgroupOf L).isOpen_of_isClosed_of_finiteIndex (hK.preimage continuous_subtypeVal)
 
 end Subgroup
 

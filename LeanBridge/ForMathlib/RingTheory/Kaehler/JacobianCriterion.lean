@@ -339,7 +339,7 @@ variable [Fintype σ]
 lemma rank_jacobianAt_le_finrank_span (hf : ∀ i, π (f i) = 0) : (π.jacobianAt f L).rank ≤
     finrank L (Submodule.span L ((fun g j ↦ algebraMap A L (π (pderiv j g))) ''
       (RingHom.ker π : Set (MvPolynomial ι F)))) := by
-  rw [Matrix.rank_eq_finrank_span_row]
+  rw [← Matrix.finrank_span_range_row]
   refine Submodule.finrank_mono (Submodule.span_mono ?_)
   rintro _ ⟨i, rfl⟩
   exact ⟨f i, hf i, rfl⟩
@@ -349,7 +349,7 @@ lemma rank_jacobianAt_eq_finrank_span (hf : Ideal.span (Set.range f) = RingHom.k
       algebraMap A L (π (pderiv j g))) '' (RingHom.ker π : Set (MvPolynomial ι F)))) := by
   have hf' (i : σ) : π (f i) = 0 := hf.le (Ideal.subset_span ⟨i, rfl⟩)
   refine (rank_jacobianAt_le_finrank_span f L hf').antisymm ?_
-  rw [Matrix.rank_eq_finrank_span_row]
+  rw [← Matrix.finrank_span_range_row]
   refine Submodule.finrank_mono (Submodule.span_le.mpr ?_)
   rintro _ ⟨g, hg, rfl⟩
   rw [SetLike.mem_coe, ← hf, Ideal.mem_span_range_iff_exists_fun] at hg

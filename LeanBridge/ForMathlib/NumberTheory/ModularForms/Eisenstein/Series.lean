@@ -174,10 +174,10 @@ private lemma LFunction_one_sub_natCast : φ.LFunction (1 - k) = 2 * (v : ℂ) ^
     funext n
     rw [hφ.fourierTransform_eq_inv_mul_gaussSum, neg_neg, Pi.smul_apply, smul_eq_mul, mul_comm]
   have hexp : cexp (Real.pi * I * k / 2) = I ^ k := by
-    rw [show (Real.pi : ℂ) * I * k / 2 = k * (Real.pi / 2 * I) by ring1, exp_nat_mul,
+    rw [show (Real.pi : ℂ) * I * k / 2 = k * (Real.pi / 2 * I) by ring1, exp_natCast_mul,
       exp_pi_div_two_mul_I]
   have hexp' : cexp (-Real.pi * I * k / 2) = (-I) ^ k := by
-    rw [show -(Real.pi : ℂ) * I * k / 2 = k * -(Real.pi / 2 * I) by ring1, exp_nat_mul, exp_neg,
+    rw [show -(Real.pi : ℂ) * I * k / 2 = k * -(Real.pi / 2 * I) by ring1, exp_natCast_mul, exp_neg,
       exp_pi_div_two_mul_I, inv_I]
   have hcast : ((k - 1 : ℕ) : ℂ) = k - 1 := by
     rw [Nat.cast_sub (by omega), Nat.cast_one]

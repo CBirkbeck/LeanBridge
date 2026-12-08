@@ -134,7 +134,8 @@ lemma minimalVectors_eq_image (hk : 0 < k) (hψ : ∀ v w, ⟪ψ v, ψ w⟫_ℝ 
   have hmin : minimum M = √k * minimum L := minimum_eq_sqrt_mul_minimum hψ hLM
   subst hLM
   ext y
-  simp only [minimalVectors, mem_map, LinearEquiv.coe_coe, LinearEquiv.restrictScalars_apply]
+  simp only [minimalVectors, mem_map, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.restrictScalars_apply]
   constructor
   · rintro ⟨⟨x, hx, rfl⟩, hy0, hy⟩
     refine ⟨x, ⟨hx, fun h ↦ hy0 (by rw [h, map_zero]), ?_⟩, rfl⟩
@@ -231,9 +232,10 @@ lemma IsSimilarLattice.exists_linearEquiv (h : IsSimilarLattice (innerₗ E) L (
   · ext y
     refine ⟨?_, fun hy ↦ ⟨g.symm ⟨y, hy⟩, (g.symm ⟨y, hy⟩).2, ?_⟩⟩
     · rintro ⟨x, hx, rfl⟩
-      rw [LinearEquiv.coe_coe, LinearEquiv.restrictScalars_apply, hψg ⟨x, hx⟩]
+      rw [LinearEquiv.coe_toLinearMap, LinearEquiv.restrictScalars_apply, hψg ⟨x, hx⟩]
       exact (g ⟨x, hx⟩).2
-    · rw [LinearEquiv.coe_coe, LinearEquiv.restrictScalars_apply, hψg, LinearEquiv.apply_symm_apply]
+    · rw [LinearEquiv.coe_toLinearMap, LinearEquiv.restrictScalars_apply, hψg,
+        LinearEquiv.apply_symm_apply]
 
 /-- **The index of the sublattice spanned by the minimal vectors is a similarity invariant**
 (LMFDB `lattice.similarity`): similar lattices `L` and `M` of full rank in real inner product
@@ -275,9 +277,9 @@ lemma IsPerfect.of_map_eq (h : IsPerfect L) (hk : 0 < k) (hψ : ∀ v w, ⟪ψ v
   let T : Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℝ := (LinearMap.mulLeft ℝ P) ∘ₗ LinearMap.mulRight ℝ Pᵀ
   have hT (x : EuclideanSpace ℝ ι) :
       T (vecMulVec x.ofLp x.ofLp) = vecMulVec (ψ x).ofLp (ψ x).ofLp := by
-    rw [← LinearEquiv.coe_coe ψ, ← hP, toLpLin_apply, WithLp.ofLp_toLp, LinearMap.comp_apply,
-      LinearMap.mulRight_apply, LinearMap.mulLeft_apply, vecMulVec_mul, mul_vecMulVec,
-      vecMul_transpose]
+    rw [← LinearEquiv.coe_toLinearMap ψ, ← hP, toLpLin_apply, WithLp.ofLp_toLp,
+      LinearMap.comp_apply, LinearMap.mulRight_apply, LinearMap.mulLeft_apply, vecMulVec_mul,
+      mul_vecMulVec, vecMul_transpose]
   have hQA : (Q * A * Qᵀ).IsSymm := by
     rw [IsSymm, transpose_mul, transpose_mul, transpose_transpose, hA.eq, mul_assoc]
   have hTQA : T (Q * A * Qᵀ) = A := by
@@ -320,7 +322,7 @@ lemma abs_det_eq_sqrt_pow (hk : 0 < k) (hψ : ∀ v w, ⟪ψ v, ψ w⟫_ℝ = k 
         k * ⟪EuclideanSpace.single j (1 : ℝ), EuclideanSpace.single i (1 : ℝ)⟫_ℝ :=
       hψ _ _
     rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct,
-      ← LinearEquiv.coe_coe ψ, ← hP, toLpLin_apply, toLpLin_apply, WithLp.ofLp_toLp,
+      ← LinearEquiv.coe_toLinearMap ψ, ← hP, toLpLin_apply, toLpLin_apply, WithLp.ofLp_toLp,
       WithLp.ofLp_toLp, PiLp.ofLp_single, PiLp.ofLp_single, star_trivial, star_trivial,
       mulVec_single_one, mulVec_single_one] at h
     simpa [Matrix.mul_apply, dotProduct, Matrix.one_apply, Pi.single_apply, eq_comm] using h

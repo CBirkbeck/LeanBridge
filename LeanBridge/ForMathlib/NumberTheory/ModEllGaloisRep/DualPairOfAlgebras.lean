@@ -93,9 +93,9 @@ lemma tensorPairing_leftComul (a : A) (y : B ⊗[R] B) :
     induction x with
     | tmul f g => simp
     | add x x' hx hx' => rw [map_add, map_add, hx, hx']
-  rw [tensorPairing, leftComul, comp_apply, comp_apply, comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe, comp_apply, h, ← toLinearMap_dualDistribEquiv, LinearEquiv.coe_coe,
-    LinearEquiv.apply_symm_apply, dualMap_apply]
+  rw [tensorPairing, leftComul, comp_apply, comp_apply, comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, comp_apply, h, ← toLinearMap_dualDistribEquiv,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, dualMap_apply]
 
 variable [Module.Finite R A] [Module.Projective R A] in
 /-- **`μ₂` is dual to the multiplication of `A`**: `Φ⁽²⁾(x, μ₂(b)) = φ(m_A(x), b)` for
@@ -111,8 +111,8 @@ lemma tensorPairing_rightComul (x : A ⊗[R] A) (b : B) :
       | tmul f g => simp [tensorPairing_tmul_tmul, mul_comm]
       | add w w' hw hw' => rw [map_add, map_add, map_add, LinearMap.add_apply, hw, hw']
     | add x x' hx hx' => rw [map_add, LinearMap.add_apply, map_add, hx, hx']
-  rw [rightComul, comp_apply, comp_apply, comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, h,
-    LinearEquiv.apply_symm_apply, dualMap_apply, flip_apply]
+  rw [rightComul, comp_apply, comp_apply, comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, h, LinearEquiv.apply_symm_apply, dualMap_apply, flip_apply]
 
 variable [Module.Finite R A] [Module.Projective R A] [Module.Finite R B] [Module.Projective R B] in
 /-- A perfect `R`-bilinear pairing `φ : A × B → R` of finite locally free (finite projective)

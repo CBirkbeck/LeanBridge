@@ -48,7 +48,7 @@ lemma isOpen_stabilizer_fixingSubgroup (b : 𝓞 (AlgebraicClosure K)) :
     ext σ
     exact RingOfIntegers.ext_iff
   rw [heq]
-  exact h.preimage continuous_subtype_val
+  exact h.preimage continuous_subtypeVal
 
 variable [CharZero K] in
 lemma isInvariant_fixingSubgroup :

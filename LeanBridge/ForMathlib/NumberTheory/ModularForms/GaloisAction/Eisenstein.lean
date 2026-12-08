@@ -118,7 +118,7 @@ lemma tsum_row_pnat (hK : 2 ≤ K) (c : ℕ+) : ∑' d : ℤ,
   congr 1
   refine tsum_congr fun m ↦ ?_
   have hN : (N : ℂ) ≠ 0 := NeZero.ne (N : ℂ)
-  rw [pow_mul, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [pow_mul, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   congr 2
   simp only [w]
   push_cast

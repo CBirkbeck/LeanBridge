@@ -151,10 +151,10 @@ modulo `N`, the determinants of the matrices `diag(u, 1)`. -/
 lemma isOpen_adelicDetSubgroup (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) :
     IsOpen (adelicDetSubgroup H : Set (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ])) := by
   have : NeZero (adelicLevel ⊤ H) :=
-    ⟨(adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val)).ne'⟩
+    ⟨(adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal)).ne'⟩
   have hker : (adelicReduction (adelicLevel ⊤ H)).ker ≤ H := fun g hg ↦
     (Subgroup.inf_comap_map_eq_iff le_top).mp
-      (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hH.preimage continuous_subtype_val))
+      (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hH.preimage continuous_subtypeVal))
       ⟨Subgroup.mem_top g, hg⟩
   refine Subgroup.isOpen_mono (fun g hg ↦ ?_) (isOpen_ker_adelicReduction (adelicLevel ⊤ H))
   rw [adelicDetSubgroup, Subgroup.mem_comap, Subgroup.mem_map]
@@ -222,12 +222,12 @@ noncomputable def glOneLabel : GLOneLabel where
 
 lemma adelicLevel_ne_zero (hD : IsOpen (D : Set (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ]))) :
     adelicLevel ⊤ D ≠ 0 :=
-  (adelicLevel_pos ⊤ le_top (hD.preimage continuous_subtype_val)).ne'
+  (adelicLevel_pos ⊤ le_top (hD.preimage continuous_subtypeVal)).ne'
 
 lemma adelicLevel_top {n : Type*} [Fintype n] [DecidableEq n] :
     adelicLevel ⊤ (⊤ : Subgroup (∀ ℓ : Nat.Primes, GL n ℤ_[ℓ])) = 1 := by
   have h : adelicPreimage 1 (⊤ : Subgroup (GL n (ZMod 1))) = ⊤ := Subgroup.comap_top _
-  refine le_antisymm ?_ (adelicLevel_pos ⊤ le_top (isOpen_univ.preimage continuous_subtype_val))
+  refine le_antisymm ?_ (adelicLevel_pos ⊤ le_top (isOpen_univ.preimage continuous_subtypeVal))
   simpa only [h] using adelicLevel_adelicPreimage_le 1 (⊤ : Subgroup (GL n (ZMod 1)))
 
 variable {D M} [NeZero M] in
@@ -236,7 +236,7 @@ lemma comap_map_adelicReductionZMod (hD : IsOpen (D : Set (∀ ℓ : Nat.Primes,
     (D.map (adelicReductionZMod M)).comap (adelicReductionZMod M) = D := by
   subst hM
   refine Subgroup.comap_map_eq_self fun g hg ↦ (Subgroup.inf_comap_map_eq_iff le_top).mp
-    (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hD.preimage continuous_subtype_val))
+    (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hD.preimage continuous_subtypeVal))
     ⟨Subgroup.mem_top g, MonoidHom.mem_ker.mpr ?_⟩
   rw [← chineseRemainder_adelicReductionZMod, MonoidHom.mem_ker.mp hg, map_one]
 
@@ -386,10 +386,10 @@ lemma glOneLabel_adelicPreimage_three_bot :
     exact absurd h3' (by decide)
   have hlevel : adelicLevel ⊤ D₃ = 3 := by
     refine (adelicLevel_adelicPreimage_le 3 ⊥).antisymm (Nat.le_of_dvd
-      (adelicLevel_pos ⊤ le_top (hopen.preimage continuous_subtype_val)) ?_)
+      (adelicLevel_pos ⊤ le_top (hopen.preimage continuous_subtypeVal)) ?_)
     by_contra h3
     refine hnot ((Subgroup.inf_comap_map_eq_iff le_top).mp
-      (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hopen.preimage continuous_subtype_val))
+      (inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hopen.preimage continuous_subtypeVal))
       ⟨Subgroup.mem_top _, funext fun ℓ ↦ ?_⟩)
     rcases eq_or_ne ℓ three with rfl | hℓ
     · have : Subsingleton (ZMod ((three : ℕ) ^ (adelicLevel ⊤ D₃).factorization three)) :=

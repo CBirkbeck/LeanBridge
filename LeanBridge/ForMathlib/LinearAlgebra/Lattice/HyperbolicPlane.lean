@@ -370,7 +370,7 @@ lemma nonempty_isometry_orthogonalSum_hyperbolicPlane (hL : L.IsEven) (hLu : L.I
       (((evenOverlattice L).transportIsometry _).isUnimodular_iff.mp
         (isUnimodular_evenOverlattice hLu)) (LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ ?_) ?_
     · rw [transport_form, BilinForm.comp_apply, form_evenOverlattice, form_evenOverlattice,
-        LinearEquiv.coe_coe, ← Isometry.coe_symm, ← χ.map_app, χ.apply_symm_apply,
+        LinearEquiv.coe_toLinearMap, ← Isometry.coe_symm, ← χ.map_app, χ.apply_symm_apply,
         χ.apply_symm_apply]
     · rintro _ ⟨m, hm, rfl⟩
       exact hχ m hm

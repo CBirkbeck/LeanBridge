@@ -131,7 +131,7 @@ lemma eq_one_of_trace_eq_finrank_of_charZero {g : End k V} (hn : n ≠ 0) (hg : 
       finrank (AlgebraicClosure k) (Fin (finrank k V) → AlgebraicClosure k) := by
     rw [Module.finrank_fin_fun, ← map_natCast (algebraMap k (AlgebraicClosure k)), ← htr,
       LinearMap.trace_eq_matrix_trace k b g, AddMonoidHom.map_trace]
-    exact Matrix.trace_toLin'_eq MK
+    exact Matrix.trace_mulVecLin_eq MK
   have hM : MK = 1 := Matrix.toLinAlgEquiv'.injective <|
     (eq_one_of_trace_eq_finrank_of_isAlgClosed hn hMK htrK).trans (map_one _).symm
   have hM' : M = 1 := Matrix.map_injective (algebraMap k (AlgebraicClosure k)).injective <|

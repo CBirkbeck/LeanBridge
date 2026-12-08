@@ -78,7 +78,7 @@ lemma continuous_completedUnitsAction (w : O.autPmMu μ) :
   have _ : ∀ N : ℕ+, DiscreteTopology (O ⧸ Ideal.span {((N : ℕ) : O)})ˣ := fun _ ↦ ⟨rfl⟩
   exact continuous_induced_rng.mpr <| continuous_pi fun N ↦
     (continuous_of_discreteTopology (f := O.autPmMuQuotientUnitsAction N μ w)).comp
-      ((continuous_apply N).comp continuous_subtype_val)
+      ((continuous_apply N).comp continuous_subtypeVal)
 
 lemma mem_enhancedGroupKernel_iff {g : O.EnhancedGroup μ} :
     g ∈ O.enhancedGroupKernel μ N ↔ O.completedUnitsReduction N g.left = 1 ∧ g.right = 1 := by

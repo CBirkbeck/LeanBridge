@@ -54,7 +54,7 @@ lemma bezoutDeterminant_ne_zero : P.bezoutDeterminant ≠ 0 := by
 lemma card_bezoutModule : Nat.card P.BezoutModule = P.bezoutDeterminant.natAbs := by
   rw [← Submodule.natAbs_det_equiv _ (LinearEquiv.ofInjective _
     (Matrix.mulVec_injective_of_det_ne_zero P.bezoutDeterminant_ne_zero)), bezoutDeterminant,
-    ← LinearMap.det_toLin']
+    ← Matrix.det_mulVecLin]
   rfl
 
 instance : Finite P.BezoutModule :=

@@ -161,8 +161,8 @@ private lemma HasHilbertFourierExpansion.eq_zero_of_unit (ha : HasHilbertFourier
       (embedding_of_isReal w₀.2 (ν : F) * embedding_of_isReal w₀.2 (unitF u : F) ^ s + β) :=
     mul_le_mul_of_nonneg_left (hT s) Real.two_pi_pos.le
   have hmem : 1 ≤ ‖a ((mulUnit u _)^[s] ν) * fourierExp (((mulUnit u _)^[s] ν : _) : F) z₀‖ := by
-    rw [hnorm, ha.apply_mulUnit_iterate _ hu _ hφ, norm_mul, norm_pow,
-      ← Real.exp_log hC, ← Real.exp_nat_mul, ← Real.exp_log haν', ← Real.exp_add, ← Real.exp_add]
+    rw [hnorm, ha.apply_mulUnit_iterate _ hu _ hφ, norm_mul, norm_pow, ← Real.exp_log hC,
+      ← Real.exp_natCast_mul, ← Real.exp_log haν', ← Real.exp_add, ← Real.exp_add]
     exact Real.one_le_exp (by linarith)
   have hBs : B ≤ T ((mulUnit u _)^[s] ν) := hB ⟨_, hmem, rfl⟩
   linarith [hT s]

@@ -256,7 +256,7 @@ lemma index_prime_of_isCoatom [Finite G] (hG : IsSupersolvable G) {M : Subgroup 
   induction n using Nat.strong_induction_on generalizing G with
   | _ n ih =>
   have : Nontrivial G := by
-    rcases IsConcreteLE.exists_of_lt <| lt_top_iff_ne_top.mpr hM.1 with ⟨g, -, hg⟩
+    rcases exists_mem_notMem_of_lt <| lt_top_iff_ne_top.mpr hM.1 with ⟨g, -, hg⟩
     exact nontrivial_of_ne g 1 fun h ↦ hg <| h ▸ one_mem M
   rcases hG.exists_ne_one_normal_zpowers with ⟨x, hx1, hx⟩
   rcases Nat.exists_prime_and_dvd (orderOf_eq_one_iff.not.mpr hx1) with ⟨p, hp, hpx⟩

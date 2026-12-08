@@ -138,7 +138,7 @@ lemma congrSym_diagonal : congrSym (diagonal d) =
   ring1
 
 lemma det_congrSym_diagonal : (congrSym (diagonal d)).det = (∏ i, d i) ^ (Fintype.card l + 1) := by
-  rw [congrSym_diagonal, LinearMap.det_toLin', det_diagonal, prod_sym2_lift_mul]
+  rw [congrSym_diagonal, toLin'_apply', det_mulVecLin, det_diagonal, prod_sym2_lift_mul]
 
 variable {i j}
 

@@ -224,7 +224,7 @@ lemma primes_below_append  (e P : List ℕ) (hneq : e ≠ []) (L : List (List �
       · simp[hess] at hlength
       · simp
         rw [List.getLast_cons hess]
-        haveI : NeZero (e :: es).length := Nat.instNeZeroSucc
+        have : NeZero (e :: es).length := Nat.instNeZeroSucc
         have hlees : e <  es[0]'(List.length_pos_iff.mpr hess) :=
           List.rel_of_pairwise_cons he (List.getElem_mem _)
         have hleql : es[0]'(List.length_pos_iff.mpr hess) ≤ es.getLast hess := by

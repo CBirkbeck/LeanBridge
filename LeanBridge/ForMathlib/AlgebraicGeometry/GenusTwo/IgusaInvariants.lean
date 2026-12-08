@@ -123,9 +123,9 @@ LMFDB's formulas `J₂ = I₂/8`, `J₄ = (4J₂² - I₄)/96`, `J₆ = (8J₂³
 meaningful in characteristic not `2` or `3`, such as for the LMFDB's curves over `ℚ`; Igusa's
 integral formulas for characteristics `2` and `3` are not formalised. -/
 noncomputable def igusa : Fin 5 → p.SplittingField :=
-  haveI J₂ : p.SplittingField := p.igusaClebsch 0 / 8
-  haveI J₄ : p.SplittingField := (4 * J₂ ^ 2 - p.igusaClebsch 1) / 96
-  haveI J₆ : p.SplittingField := (8 * J₂ ^ 3 - 160 * J₂ * J₄ - p.igusaClebsch 2) / 576
+  letI J₂ : p.SplittingField := p.igusaClebsch 0 / 8
+  letI J₄ : p.SplittingField := (4 * J₂ ^ 2 - p.igusaClebsch 1) / 96
+  letI J₆ : p.SplittingField := (8 * J₂ ^ 3 - 160 * J₂ * J₄ - p.igusaClebsch 2) / 576
   ![J₂, J₄, J₆, (J₂ * J₆ - J₄ ^ 2) / 4, p.igusaClebsch 3 / 4096]
 
 open scoped Classical in
@@ -148,8 +148,8 @@ integer `d` keeping them integral, then multiply each by `(-1) ^ w j` if the fir
 invariant of odd weight is negative. This is the action of `λ = i` on weighted projective space,
 where the knowl's text says "multiplying each `I_{2k}` by `(-i)^k`", which is not `i^(2k)`. -/
 def normalizeWeighted {n : ℕ} (w : Fin n → ℕ) (I : Fin n → ℤ) : Fin n → ℤ :=
-  haveI d : ℕ := Nat.findGreatest (fun d ↦ ∀ j, (d : ℤ) ^ w j ∣ I j) (∑ j, (I j).natAbs)
-  haveI s : ℤ := match (List.finRange n).find? fun j ↦ Odd (w j) ∧ I j ≠ 0 with
+  letI d : ℕ := Nat.findGreatest (fun d ↦ ∀ j, (d : ℤ) ^ w j ∣ I j) (∑ j, (I j).natAbs)
+  letI s : ℤ := match (List.finRange n).find? fun j ↦ Odd (w j) ∧ I j ≠ 0 with
     | some j => if I j < 0 then -1 else 1
     | none => 1
   fun j ↦ s ^ w j * (I j / (d : ℤ) ^ w j)

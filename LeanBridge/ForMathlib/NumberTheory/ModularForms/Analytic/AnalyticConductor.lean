@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation
 import TauCeti.NumberTheory.ModularForms.Newforms.AnalyticInvariants
 
 /-!
@@ -29,11 +30,6 @@ is lost.
 open scoped ComplexConjugate Real
 
 namespace Complex
-
-lemma digamma_conj (s : ℂ) : digamma (conj s) = conj (digamma s) := by
-  have hd : deriv Gamma (conj s) = conj (deriv Gamma s) := by
-    simpa [Function.comp_def, Gamma_conj] using congrFun (deriv_conj_conj (f := Gamma)) (conj s)
-  rw [digamma_def, logDeriv_apply, logDeriv_apply, hd, Gamma_conj, map_div₀]
 
 /-- The digamma function is real on the real line. -/
 lemma digamma_ofReal_im (x : ℝ) : (digamma x).im = 0 :=

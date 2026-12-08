@@ -65,9 +65,9 @@ lemma relIndex_eq_relIndex_of_forall_exists (hA : A ≤ D) (h : ∀ d ∈ D, ∃
     simp [QuotientGroup.leftRel_apply, mem_subgroupOf]
   refine (Nat.card_congr (Equiv.ofBijective
     (Quotient.map' (inclusion hA) fun x y ↦ (key x y).1) ⟨?_, ?_⟩)).symm
-  · refine Quotient.ind' fun x ↦ Quotient.ind' fun y hxy ↦ ?_
+  · refine Quotient.ind fun x ↦ Quotient.ind fun y hxy ↦ ?_
     exact Quotient.sound' ((key x y).2 (Quotient.exact' hxy))
-  · refine Quotient.ind' fun d ↦ ?_
+  · refine Quotient.ind fun d ↦ ?_
     rcases h d d.2 with ⟨a, ha, hd⟩
     exact ⟨Quotient.mk'' ⟨a, ha⟩, Quotient.sound' <| by
       simpa [QuotientGroup.leftRel_apply, mem_subgroupOf] using hd⟩

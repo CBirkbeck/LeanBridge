@@ -76,7 +76,7 @@ lemma NumberField.inertiaDeg_ne_eight_of_finrank_eq_eight {L : Type*} [Field L] 
   rcases exists_isPrimitiveRoot_natCard_residueField_sub_one (w.adicCompletion L) with ⟨ζ, hζ⟩
   rw [hcard] at hζ
   let e : v.adicCompletion ℚ →+* ℚ_[2] :=
-    (RingEquivClass.toRingEquiv (Padic.adicCompletionEquiv ℤ ⟨2, Nat.prime_two⟩)).symm
+    (RingEquiv.ofClass (Padic.adicCompletionEquiv ℤ ⟨2, Nat.prime_two⟩)).symm
   let _ : Algebra (v.adicCompletion ℚ) Ω := ((algebraMap ℚ_[2] Ω).comp e).toAlgebra
   let φ : w.adicCompletion L →ₐ[v.adicCompletion ℚ] Ω := IsAlgClosed.lift
   let ι : L →ₐ[ℚ] Ω := (φ.toRingHom.comp (algebraMap L (w.adicCompletion L))).toRatAlgHom

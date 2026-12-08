@@ -72,7 +72,7 @@ lemma arithmeticCoeff_one : L.arithmeticCoeff w 1 = 1 := by
 lemma arithmeticCoeff_mul (h : m.Coprime n) :
     L.arithmeticCoeff w (m * n) = L.arithmeticCoeff w m * L.arithmeticCoeff w n := by
   rw [arithmeticCoeff, arithmeticCoeff, arithmeticCoeff, L.coeff_mul_of_coprime h, Nat.cast_mul,
-    Complex.natCast_mul_natCast_cpow]
+    Complex.natCast_mul_cpow]
   ring1
 
 /-- **The Euler factor in the arithmetic normalisation inverts the local series**:

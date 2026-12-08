@@ -90,7 +90,7 @@ lemma chi5_embedFirst_upperUnipotent_smul :
     simp
     ring1
   have he : cexp (π * I * k / 2) ^ 4 = 1 := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     exact Complex.exp_eq_one_iff.mpr ⟨k, by push_cast; ring1⟩
   rw [h, he, one_mul]
 

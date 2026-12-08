@@ -230,7 +230,7 @@ lemma mem_thetaFourthStabilizer_of_mem_siegelParabolic (hp : p ∈ siegelParabol
   rcases hd with ⟨b, hb⟩
   have he : cexp (-(π * I * ((μ ⬝ᵥ (p.1.toBlocks₁₂ * p.1.toBlocks₁₁ᵀ) *ᵥ μ : ℤ) / 4 +
       (μ ⬝ᵥ (p.1.toBlocks₁₂ * p.1.toBlocks₁₁ᵀ).diag : ℤ) / 2))) ^ 4 = 1 := by
-    rw [ha, hb, ← Complex.exp_nat_mul]
+    rw [ha, hb, ← Complex.exp_natCast_mul]
     exact Complex.exp_eq_one_iff.mpr ⟨-(a + 2 * b), by push_cast; ring1⟩
   rw [slash_thetaConstant_pow_four_of_mem_siegelParabolic μ ν hp, he, one_smul]
   refine thetaConstant_pow_four_eq_of_cast_eq

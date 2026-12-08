@@ -620,7 +620,7 @@ lemma ofList_comp_toList (p : Polynomial R) :
       have hqz : q ≠ 0 := fun h => by
         rw [h, mul_zero, add_zero] at heq ; rw [heq, natDegree_C] at hfrg
         simp at hfrg
-      haveI : Nontrivial R := by
+      have : Nontrivial R := by
         rw [← Polynomial.nontrivial_iff]
         exact nontrivial_of_ne _ _ hqz
       have hcoeff : ∀ i , coeff f (i + 1) = coeff q i :=

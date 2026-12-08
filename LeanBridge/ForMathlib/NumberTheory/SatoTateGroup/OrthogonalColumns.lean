@@ -133,14 +133,14 @@ lemma rowOp_mul_mul_columnOp_eq_zero (σ : Perm P) {x y : P} (hxy : x ≠ y) (hc
     mul_assoc _ (ρ (Equiv.swap x y)), mul_columnOp_of_mem ρ h₁, h₃]
   simp
 
-variable [Fintype I] [DecidableEq I] in
+variable [Fintype I] in
 lemma trace_columnOp_mul_mulVecLin (T : Matrix (P → I) (P → I) ℂ) :
     LinearMap.trace ℂ _ (columnOp (slotRep P I) col * T.mulVecLin) = ∑ a : P → I,
       ∑ q : fiberSubgroup col, ((Perm.sign (q : Perm P) : ℤ) : ℂ) * T (a ∘ q) a := by
   have h₁ (q : Perm P) : slotRep P I q * T.mulVecLin = (T.submatrix (· ∘ q) id).mulVecLin := rfl
   have h₂ (q : Perm P) :
       LinearMap.trace ℂ _ (slotRep P I q * T.mulVecLin) = ∑ a : P → I, T (a ∘ q) a := by
-    rw [h₁, ← toLin'_apply', trace_toLin'_eq]
+    rw [h₁, trace_mulVecLin_eq]
     rfl
   rw [columnOp_eq_sum, Finset.sum_mul, map_sum, Finset.sum_comm]
   refine Finset.sum_congr rfl fun q _ ↦ ?_

@@ -218,9 +218,8 @@ lemma mellin_besselK_zero {u : ℂ} (hu : 0 < u.re) :
       have e₅ : ((4 : ℝ) : ℂ) ^ (u / 2) = 2 ^ u := by
         have e₆ : ((4 : ℝ) : ℂ) = ((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by
           norm_num
-        rw [e₆, mul_cpow_ofReal_nonneg (by norm_num) (by norm_num), ofReal_ofNat,
-          ← cpow_add _ _ two_ne_zero, add_halves]
-      rw [e₄, mul_cpow_ofReal_nonneg (by norm_num) hw₀.le, e₅]
+        rw [e₆, ofReal_mul_cpow (by norm_num), ofReal_ofNat, ← cpow_add _ _ two_ne_zero, add_halves]
+      rw [e₄, ofReal_mul_cpow (by norm_num), e₅]
     rw [e₁, mellin_exp_neg_mul_sq hu hb, e₃, sub_eq_add_neg (u / 2), cpow_add _ _ hw', zero_sub,
       cpow_neg_one]
     field_simp
@@ -832,7 +831,7 @@ lemma hasSum_mul_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s 
       (4 * π / √|(discr K : ℝ)|) * ‖σ (α.1 : K)‖ := by
     rw [norm_div, hδn]
     ring1
-  rw [e₁, ofReal_mul, mul_cpow_ofReal_nonneg (by positivity) (norm_nonneg _),
+  rw [e₁, ofReal_mul, ofReal_mul_cpow (by positivity),
     mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℂ) ≠ 0)]
   ring1
 
@@ -861,8 +860,7 @@ lemma cpow_neg_two_mul_eq {r : ℝ} (hr : 0 < r) (s : ℂ) :
     (r : ℂ) ^ (-(2 * s)) = ((r ^ 2 : ℝ) : ℂ) ^ (-s) := by
   have e : -(2 * s) = -s + -s := by
     ring1
-  rw [e, cpow_add _ _ (ofReal_ne_zero.mpr hr.ne'), sq, ofReal_mul,
-    mul_cpow_ofReal_nonneg hr.le hr.le]
+  rw [e, cpow_add _ _ (ofReal_ne_zero.mpr hr.ne'), sq, ofReal_mul, ofReal_mul_cpow hr.le]
 
 /-- **The Dirichlet series of a Bianchi newform over the ideals**: for `Re(2s) > k/2 + 3`,
 `∑_{α ≠ 0} c(α) |α|^{-2s}` is `w` times `L(F, s) = ∑_𝔞 c(𝔞) N(𝔞)^{-s}`, where `𝔞` runs over the

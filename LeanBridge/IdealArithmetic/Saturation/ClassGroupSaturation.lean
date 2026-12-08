@@ -58,7 +58,7 @@ lemma addHom_card_ker_dvd_of_dvd {G : Type*} [AddGroup G] {ι : Type*} [Finite �
     (hdvd : ∀ a : ι → ℕ, φ (fun i => a i) = 0 → (∀ i, n i ∣ p * (a i)) → ∀ i, n i ∣ a i) :
     ¬ p ∣ Nat.card (φ.ker) := by
   intro hc
-  haveI : Fintype (φ.ker) := Fintype.ofFinite ↥φ.ker
+  let : Fintype (φ.ker) := Fintype.ofFinite ↥φ.ker
   obtain ⟨b, hb⟩ := exists_prime_addOrderOf_dvd_card (G := φ.ker) p
     (by rw [Fintype.card_eq_nat_card] ; exact hc)
   refine addOrderOf_ne_eq_addSubgroup n (Nat.Prime.one_lt hp.out) φ.ker ?_ b.1 b.2 ?_
@@ -76,7 +76,7 @@ lemma addHom_injective_of_dvd {G : Type*} [AddGroup G] {ι : Type*} [Fintype ι]
   refine (AddMonoidHom.ker_eq_bot_iff φ).mp ?_
   rw [← AddSubgroup.card_eq_one, Nat.eq_one_iff_not_exists_prime_dvd]
   intro p hp
-  haveI : Fact $ Nat.Prime p := {out := hp}
+  have : Fact $ Nat.Prime p := {out := hp}
   by_cases hc : p ∣ ∏ i, n i
   · specialize hdvd p hp hc
     exact addHom_card_ker_dvd_of_dvd φ hdvd

@@ -272,7 +272,7 @@ lemma not_isField_of_cartanSubgroup_le (h : cartanSubgroup b ≤ diagonalTorus F
     have h₂ : finrank F A = 1 := Subalgebra.bot_eq_top_iff_finrank_eq_one.mp h₁
     rw [finrank_eq_card_basis b, Fintype.card_fin] at h₂
     exact absurd h₂ (by decide)
-  rcases IsConcreteLE.exists_of_lt hbot with ⟨u, -, hu⟩
+  rcases exists_mem_notMem_of_lt hbot with ⟨u, -, hu⟩
   have hu0 : u ≠ 0 := fun h ↦ hu (h ▸ zero_mem _)
   have hdiag : (Algebra.leftMulMatrix b u).IsDiag := by
     have hmem : unitsLeftMulMatrix b (Units.mk0 u hu0) ∈ diagonalTorus F 2 := h ⟨_, rfl⟩

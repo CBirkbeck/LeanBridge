@@ -96,7 +96,7 @@ private lemma norm_cexp_pi_mul_I_mul_lt_one (hτ : 0 < τ.im) : ‖cexp (π * I 
 variable (τ) in
 private lemma jacobiTheta₂_term_eq (n : ℤ) :
     jacobiTheta₂_term n z τ = cexp (2 * π * I * z) ^ n * cexp (π * I * τ) ^ n ^ 2 := by
-  rw [jacobiTheta₂_term, exp_add, ← exp_int_mul, ← exp_int_mul]
+  rw [jacobiTheta₂_term, exp_add, ← exp_intCast_mul, ← exp_intCast_mul]
   congr 2 <;> push_cast <;> ring1
 
 /-- **The Jacobi triple product for the two-variable theta function**: for `Im τ > 0`,
@@ -113,7 +113,7 @@ variable (τ) in
 private lemma jacobiTheta_eq_tsum :
     jacobiTheta τ = ∑' n : ℤ, (1 : ℂ) ^ n * cexp (π * I * τ) ^ n ^ 2 := by
   refine tsum_congr fun n ↦ ?_
-  rw [one_zpow, one_mul, ← exp_int_mul]
+  rw [one_zpow, one_mul, ← exp_intCast_mul]
   congr 1
   push_cast
   ring1
@@ -137,7 +137,7 @@ lemma jacobiTheta_eq_tprod (hτ : 0 < τ.im) : jacobiTheta τ =
 
 variable (τ) in
 private lemma cexp_two_pi_mul_I_mul : cexp (2 * π * I * τ) = cexp (π * I * τ) ^ 2 := by
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   congr 1
   push_cast
   ring1
@@ -151,7 +151,7 @@ lemma jacobiTheta_eq_tprod_half (hτ : 0 < τ.im) : jacobiTheta τ =
   rw [jacobiTheta_eq_tprod hτ]
   refine tprod_congr fun n ↦ ?_
   have h : cexp (2 * π * I * τ * (n + 1 / 2)) = cexp (π * I * τ) ^ (2 * n + 1) := by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring1
@@ -177,13 +177,13 @@ lemma jacobiTheta_eq_eta_pow_five_div (hτ : 0 < τ.im) :
     congr 1
     ring1
   have h₂ : cexp (2 * π * I * (2 * τ)) = cexp (π * I * τ) ^ 4 := by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring1
   have he : cexp (2 * π * I * (τ / 2) / 24) ^ 2 * cexp (2 * π * I * (2 * τ) / 24) ^ 2 =
       cexp (2 * π * I * τ / 24) ^ 5 := by
-    simp only [← exp_nat_mul, ← exp_add]
+    simp only [← exp_natCast_mul, ← exp_add]
     congr 1
     push_cast
     ring1
@@ -207,7 +207,7 @@ lemma jacobiTheta_eq_eta_sq_div (hτ : 0 < τ.im) :
   have h₂ : cexp (2 * π * I * (τ + 1)) = cexp (π * I * τ) ^ 2 := by
     rw [mul_add, exp_add, mul_one, exp_two_pi_mul_I, mul_one, cexp_two_pi_mul_I_mul]
   have he : cexp (2 * π * I * ((τ + 1) / 2) / 24) ^ 2 = cexp (2 * π * I * (τ + 1) / 24) := by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring1

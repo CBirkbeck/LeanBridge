@@ -240,7 +240,7 @@ lemma analyticCoeff_one : f.analyticCoeff 1 = 1 := by
 lemma analyticCoeff_mul (h : m.Coprime n) :
     f.analyticCoeff (m * n) = f.analyticCoeff m * f.analyticCoeff n := by
   rw [analyticCoeff, analyticCoeff, analyticCoeff, ← f.toEigenform_toCuspForm,
-    f.toEigenform.qExpansion_coeff_mul (by simp) h, Nat.cast_mul, natCast_mul_natCast_cpow,
+    f.toEigenform.qExpansion_coeff_mul (by simp) h, Nat.cast_mul, natCast_mul_cpow,
     mul_div_mul_comm]
 
 variable (p) in

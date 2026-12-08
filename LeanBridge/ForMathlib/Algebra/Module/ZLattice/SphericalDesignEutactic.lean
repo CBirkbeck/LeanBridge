@@ -88,7 +88,7 @@ lemma integrable_toSphere {f : sphere (0 : EuclideanSpace ℝ ι) 1 → ℝ} (hf
 
 lemma continuous_apply_toSphere :
     Continuous fun x : sphere (0 : EuclideanSpace ℝ ι) 1 ↦ (x : EuclideanSpace ℝ ι) i :=
-  (PiLp.continuous_apply 2 _ i).comp continuous_subtype_val
+  (PiLp.continuous_apply 2 _ i).comp continuous_subtypeVal
 
 lemma average_toSphere_apply :
     ⨍ x, (x : EuclideanSpace ℝ ι) i ∂(volume : Measure (EuclideanSpace ℝ ι)).toSphere = 0 := by

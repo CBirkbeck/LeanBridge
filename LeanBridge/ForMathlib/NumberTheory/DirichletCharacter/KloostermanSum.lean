@@ -68,7 +68,7 @@ the exponent is the residue `a r + b r⁻¹` modulo `q`, represented in `[0, q)`
 lemma kloostermanSum_stdAddChar : kloostermanSum χ ZMod.stdAddChar a b =
     ∑ r : (ZMod q)ˣ, χ r * cexp (2 * π * I / q) ^ (a * r + b * ↑r⁻¹).val := by
   refine Finset.sum_congr rfl fun r _ ↦ ?_
-  rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply, ← exp_nat_mul]
+  rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply, ← exp_natCast_mul]
   congr 2
   ring1
 

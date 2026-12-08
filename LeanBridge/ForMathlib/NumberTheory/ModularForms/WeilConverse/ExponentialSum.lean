@@ -62,7 +62,7 @@ variable {c : ℕ → ℂ} {y : ℝ}
 
 lemma qParam_one_pow (z : ℍ) (n : ℕ) :
     Periodic.qParam 1 (z : ℂ) ^ n = cexp (2 * π * I * n * z) := by
-  rw [Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring1
@@ -278,8 +278,7 @@ lemma mellin_resToImagAxis_expSum (hC : ∀ n : ℕ, n ≠ 0 → ‖c n‖ ≤ C
   · simp [h0]
   have hn' : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
   have h2 : ((2 * π * (n : ℝ) : ℝ) : ℂ) ^ s = (2 * π : ℂ) ^ s * (n : ℂ) ^ s := by
-    simpa using mul_cpow_ofReal_nonneg (a := 2 * π) (b := (n : ℝ)) (by positivity)
-      (Nat.cast_nonneg n) s
+    simpa using ofReal_mul_cpow (a := 2 * π) (by positivity) (n : ℝ) s
   rw [h2, LSeries.term_of_ne_zero hn, cpow_neg]
   have h4 : (2 * π : ℂ) ^ s ≠ 0 := by simp
   have h5 : (n : ℂ) ^ s ≠ 0 := by simp [hn']

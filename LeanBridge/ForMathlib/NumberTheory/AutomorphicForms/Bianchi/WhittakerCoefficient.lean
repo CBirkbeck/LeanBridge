@@ -106,7 +106,7 @@ lemma eq_zero_of_hasSum_smul_bianchiWhittakerFunction (hK : finrank ℚ K = 2) (
           conj (σ (β.1 : K) / (δ * σ p) *
             (∑ i, (v i : ℂ) * (σ p * σ (RingOfIntegers.basis K i)))))) =
         mFourier (m β) fun i ↦ (v i : UnitAddCircle) := by
-    simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply, ← Complex.exp_sum]
+    simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply, ← Complex.exp_sum]
     congr 1
     have h (i : Free.ChooseBasisIndex ℤ (𝓞 K)) :
         σ (β.1 : K) / (δ * σ p) * ((v i : ℂ) * (σ p * σ (RingOfIntegers.basis K i))) +

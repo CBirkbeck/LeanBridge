@@ -98,7 +98,7 @@ private lemma seriesTerm_mul_seriesTerm (a k l : Fin 2 → ℤ) :
     seriesTerm Ω μ ν (k + l + a) * seriesTerm Ω μ ν (l - k) =
       (-1) ^ ((a + μ) ⬝ᵥ ν) * (seriesTerm Ω.double a 0 k * seriesTerm Ω.double (a + μ) 0 l) := by
   have he (n : ℤ) : (-1 : ℂ) ^ n = cexp (π * I * n) := by
-    rw [mul_comm, Complex.exp_int_mul, exp_pi_mul_I]
+    rw [mul_comm, Complex.exp_intCast_mul, exp_pi_mul_I]
   rw [seriesTerm, seriesTerm, seriesTerm, seriesTerm, he, ← Complex.exp_add, ← Complex.exp_add,
     ← Complex.exp_add]
   refine Complex.exp_eq_exp_iff_exists_int.mpr ⟨l ⬝ᵥ ν, ?_⟩
@@ -291,7 +291,7 @@ private lemma thetaConstant_liftChar_smul_pow_four (m n : Fin 2 → ZMod 2)
     simp [congrFun (intCast_liftChar n) j, intCast_mulVec_apply _ (intCast_liftChar m) j]
 
 private lemma cexp_pow_four_sq (q d : ℤ) : (cexp (-(π * I * (q / 4 + d / 2))) ^ 4) ^ 2 = 1 := by
-  rw [← pow_mul, ← Complex.exp_nat_mul]
+  rw [← pow_mul, ← Complex.exp_natCast_mul]
   exact Complex.exp_eq_one_iff.mpr ⟨-(q + 2 * d), by
     push_cast
     ring1⟩

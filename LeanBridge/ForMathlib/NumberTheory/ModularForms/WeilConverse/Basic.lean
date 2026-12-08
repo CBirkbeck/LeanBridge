@@ -120,7 +120,7 @@ private lemma cpow_mul_sq_eq : ((N * r ^ 2 : ℕ) : ℂ) ^ ((k : ℂ) / 2 - 1) =
     rw [cpow_sub _ _ (by rw [hr2]; exact pow_ne_zero 2 hr), natCast_cpow_div_two_eq, h2, cpow_one,
       hr2, zpow_sub₀ hr]
     rfl
-  rw [Nat.cast_mul, natCast_mul_natCast_cpow, h1]
+  rw [Nat.cast_mul, natCast_mul_cpow, h1]
 
 variable [NeZero N]
 

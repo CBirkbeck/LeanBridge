@@ -160,7 +160,7 @@ noncomputable def etaPow : ℂ :=
 
 /-- **`η^n` is the `n`-th power of `η`** on the upper half-plane, for a natural number `n`. -/
 lemma etaPow_natCast : etaPow n z = η z ^ n := by
-  rw [etaPow, exp_nat_mul, exp_etaLog]
+  rw [etaPow, exp_natCast_mul, exp_etaLog]
 
 variable (u) in
 lemma etaPow_ne_zero : etaPow r u ≠ 0 :=
@@ -205,8 +205,8 @@ lemma exp_etaLog_smul_sub : cexp (24 * (etaLog ↑(γ • z) - etaLog z - log (d
       ((24 : ℕ) * etaLog z + (12 : ℕ) * log (denom γ z)) := by
     push_cast
     ring1
-  rw [h, exp_sub, exp_add, exp_nat_mul, exp_nat_mul, exp_nat_mul, exp_etaLog, exp_etaLog,
-    exp_log (denom_ne_zero γ z), hΔ]
+  rw [h, exp_sub, exp_add, exp_natCast_mul, exp_natCast_mul, exp_natCast_mul, exp_etaLog,
+    exp_etaLog, exp_log (denom_ne_zero γ z), hΔ]
   exact div_eq_one_iff_eq (mul_ne_zero (pow_ne_zero _ <| eta_ne_zero z.2) <|
     pow_ne_zero _ <| denom_ne_zero γ z) |>.mpr <| mul_comm _ _
 

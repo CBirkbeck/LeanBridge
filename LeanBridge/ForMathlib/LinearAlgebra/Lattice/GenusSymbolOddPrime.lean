@@ -86,7 +86,7 @@ lemma IsJordanSplitting.equivalent_of_forall_equivalent (h : B.IsJordanSplitting
   have key : B'.compl₁₂ F F = B.compl₁₂ (DirectSum.coeLinearMap N) (DirectSum.coeLinearMap N) := by
     refine DirectSum.linearMap_ext _ fun i ↦ LinearMap.ext fun a ↦ DirectSum.linearMap_ext _
       fun k ↦ LinearMap.ext fun c ↦ ?_
-    simp only [LinearMap.comp_apply, LinearMap.compl₁₂_apply, F, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearMap.compl₁₂_apply, F, LinearEquiv.coe_toLinearMap,
       DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof, DirectSum.coeLinearMap_lof]
     by_cases hik : i = k
     · subst hik
@@ -100,7 +100,7 @@ lemma IsJordanSplitting.equivalent_of_forall_equivalent (h : B.IsJordanSplitting
   have hE (x y : M) : B' (E x) (E y) = B x y := by
     rcases (LinearEquiv.ofBijective _ hN).surjective x with ⟨X, rfl⟩
     rcases (LinearEquiv.ofBijective _ hN).surjective y with ⟨Y, rfl⟩
-    simpa only [LinearMap.compl₁₂_apply, F, LinearMap.comp_apply, LinearEquiv.coe_coe, E,
+    simpa only [LinearMap.compl₁₂_apply, F, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, E,
       LinearEquiv.trans_apply, LinearEquiv.ofBijective_apply,
       LinearEquiv.ofBijective_symm_apply_apply] using LinearMap.congr_fun₂ key X Y
   exact ⟨⟨E, hE⟩⟩

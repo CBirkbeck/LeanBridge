@@ -265,7 +265,7 @@ private lemma continuous_of_mem_localSpan (h𝒰 : ∀ u ∈ 𝒰, IsSphericalAt
       funext fun k ↦ by
         simp only [rightTranslate, map_mul, mul_assoc]
     rw [he]
-    exact hc.comp (continuous_subtype_val.mul continuous_const)
+    exact hc.comp (continuous_subtypeVal.mul continuous_const)
   | zero => exact continuous_const
   | add x z _ _ hx hz => exact hx.add hz
   | smul c x _ hx => exact hx.const_smul c
@@ -347,7 +347,7 @@ noncomputable def detCharacter : (v.adicCompletionIntegers F).gl2 →* ℂˣ :=
 variable (v χ) in
 private lemma continuous_detCharacter : Continuous (detCharacter v χ) :=
   (χ.finiteComponent v).continuous_toFun.comp
-    (GeneralLinearGroup.continuous_det.comp continuous_subtype_val)
+    (GeneralLinearGroup.continuous_det.comp continuous_subtypeVal)
 
 private lemma diagGL_mem_gl2 {t : (v.adicCompletion F)ˣ}
     (ht : Valued.v (t : v.adicCompletion F) = 1) :

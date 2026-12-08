@@ -2,6 +2,7 @@ import LeanBridge.ForMathlib.Geometry.Manifold.Algebra.LieGroupFiniteIndex
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic
 import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Analysis.Matrix.Normed
+import TauCeti.Geometry.Lie.Subgroup.IdentityComponent
 
 /-!
 # Sato–Tate groups are compact Lie groups
@@ -74,7 +75,7 @@ noncomputable def toUnitsEquiv : G.toSubgroup ≃ₜ* G.toSubgroup.map Unitary.t
   letI e : G.toSubgroup ≃* G.toSubgroup.map Unitary.toUnits :=
     G.toSubgroup.equivMapOfInjective Unitary.toUnits Unitary.toUnits_injective
   haveI hcont : Continuous e :=
-    (Unitary.continuous_toUnits.comp continuous_subtype_val).subtype_mk _
+    (Unitary.continuous_toUnits.comp continuous_subtypeVal).subtype_mk _
   { e with
     continuous_toFun := hcont
     continuous_invFun := (hcont.homeoOfEquivCompactToT2 (f := e.toEquiv)).symm.continuous }

@@ -157,7 +157,7 @@ lemma exists_mulVec_eq_smul_of_isCyclic [IsCyclic ρ.projectiveImage] :
     rw [← mul_inv_cancel_left (A ^ m) (ρ.toMonoidHom σ), Units.val_mul, ← hc, scalar_apply,
       ← smul_one_eq_diagonal, Matrix.mul_smul, mul_one, Units.val_pow_eq_pow_val]
   refine ⟨c * μ ^ m, ?_⟩
-  rw [hρ, smul_mulVec, ← toLin'_apply, toLin'_pow, hv.pow_apply, smul_smul]
+  rw [hρ, smul_mulVec, ← mulVecLin_apply, mulVecLin_pow, ← toLin'_apply', hv.pow_apply, smul_smul]
 
 /-- **The projective image of an irreducible Galois representation is not cyclic**: otherwise the
 line spanned by a common eigenvector of the `ρ(σ)` would be a proper nonzero subrepresentation. The

@@ -580,7 +580,7 @@ lemma nonempty_of_isSolvable [Finite G] [Group.IsSolvable G] : Nonempty (Polycyc
         rw [← h, ← card_mul_index N]
         exact lt_mul_of_one_lt_right Nat.card_pos hp.one_lt
       rcases ih _ hcard rfl with ⟨t⟩
-      rcases IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr fun hN' ↦ hp.one_lt.ne'
+      rcases exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr fun hN' ↦ hp.one_lt.ne'
         (index_eq_one.mpr hN')) with ⟨g₀, -, hg₀⟩
       have hrel : N.relIndex (zpowers g₀ ⊔ N) * (zpowers g₀ ⊔ N).index = N.index :=
         relIndex_mul_index le_sup_right

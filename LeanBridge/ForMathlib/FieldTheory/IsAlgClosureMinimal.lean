@@ -101,6 +101,6 @@ lemma NumberField.not_isSepClosed [NumberField K] : ¬IsSepClosed K := by
 algebraic closures of `ℚ`. -/
 noncomputable def NumberField.ringEquivAlgebraicClosure [NumberField K] [IsAlgClosure K L] :
     L ≃+* algebraicClosure ℚ ℂ :=
-  letI : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
+  haveI : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
   haveI : IsAlgClosure ℚ L := .ofAlgebraic ℚ K L
   (IsAlgClosure.equiv ℚ L (algebraicClosure ℚ ℂ)).toRingEquiv

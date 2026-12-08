@@ -28,7 +28,7 @@ polynomial `F_p` of degree at most `4`, of degree `4` exactly for `p ∤ N(𝔑)
 * `HyperbolicThreeSpace.BianchiNewformOfWeight.exists_eulerFactor`: the local factors.
 -/
 
-open Module NumberField Polynomial TauCeti
+open Ideal Module NumberField Polynomial TauCeti
 
 open Submodule (IsPrincipal)
 
@@ -215,15 +215,17 @@ lemma isUnramifiedAt_iff (hp : p.Prime) {𝔯 : Ideal (𝓞 K)} (h𝔯 : 𝔯.Is
   have hmap : (Ideal.span {(p : ℤ)}).map (algebraMap ℤ (𝓞 K)) = Ideal.span {(p : 𝓞 K)} := by
     rw [Ideal.map_span, Set.image_singleton]
     simp
-  have hle : (Ideal.span {(p : ℤ)}).map (algebraMap ℤ (𝓞 K)) ≤ 𝔯 := by
-    rw [hmap]
-    exact (Ideal.span_singleton_le_iff_mem _).mpr hmem
-  have hbot : Ideal.span {(p : ℤ)} ≠ ⊥ := Ideal.span_singleton_eq_bot.not.mpr hp'.ne_zero
-  have h₁ : (Ideal.span {(p : ℤ)}).ramificationIdx' 𝔯 = 𝔯.ramificationIdx ℤ :=
-    Ideal.ramificationIdx'_eq_ramificationIdx _ 𝔯 hbot
+  have hbot : Ideal.span {(p : 𝓞 K)} ≠ ⊥ :=
+    Ideal.span_singleton_eq_bot.not.mpr (Nat.cast_ne_zero.mpr hp.ne_zero)
+  have hf : FiniteMultiplicity 𝔯 (Ideal.span {(p : 𝓞 K)}) :=
+    Ideal.finiteMultiplicity h𝔯.ne_top hbot
+  have h₁ : 0 < multiplicity 𝔯 (Ideal.span {(p : 𝓞 K)}) :=
+    multiplicity_pos_of_dvd (Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hmem)) hf
   have hfin : Ring.HasFiniteQuotients ℤ := .of_module_finite ℤ _
-  rw [← Ideal.ramificationIdx_eq_one_iff, ← h₁, ← not_ne_iff, Ideal.ramificationIdx'_ne_one_iff hle,
-    hmap]
+  rw [← Ideal.ramificationIdx_eq_one_iff,
+    IsDedekindDomain.ramificationIdx_eq_multiplicity _ 𝔯 (hmap ▸ hbot), hmap, ← Ideal.dvd_iff_le,
+    hf.pow_dvd_iff_le_multiplicity]
+  omega
 
 lemma not_dvd_discr_iff_forall (hp : p.Prime) : ¬(p : ℤ) ∣ discr K ↔ ∀ 𝔯 : Ideal (𝓞 K), 𝔯.IsPrime →
     (p : 𝓞 K) ∈ 𝔯 → ¬Ideal.span {(p : 𝓞 K)} ≤ 𝔯 ^ 2 := by

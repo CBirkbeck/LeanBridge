@@ -75,7 +75,7 @@ open scoped MatrixGroups Real
 lemma Circle.exp_neg_pi_mul_intCast (n : ℤ) : Circle.exp (-(π * n)) = (-1) ^ n := by
   refine Circle.ext ?_
   rw [Circle.coe_exp, Circle.coe_zpow, Circle.coe_neg, Circle.coe_one, ← inv_neg_one, inv_zpow',
-    ← exp_pi_mul_I, ← exp_int_mul]
+    ← exp_pi_mul_I, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring1

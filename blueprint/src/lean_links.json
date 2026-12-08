@@ -934,7 +934,7 @@
     "CuspForm.qExpansion_conj": "TauCeti.NumberTheory.ModularForms.Conjugate",
     "CuspForm.coeff_conj_div_cpow": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
     "HeckeRing.GL2.Newform.analyticCoeff_conj": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
-    "HeckeRing.GL2.Newform.isCMField_coefficientField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
+    "HeckeRing.GL2.Newform.isCMField_coefficientField_iff": "TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM",
     "HeckeRing.GL2.Newform.numberField_coefficientField": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbit"
   },
   "cmf.eisenstein": {
@@ -1282,8 +1282,8 @@
     "CuspForm.IsSelfDual": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
     "CuspForm.isSelfDual_iff_forall_conj_div_cpow": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
     "HeckeRing.GL2.Newform.IsSelfDual": "TauCeti.NumberTheory.ModularForms.Newforms.SelfDual",
-    "HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
-    "HeckeRing.GL2.Newform.isCMField_coefficientField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldCM",
+    "HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff": "TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM",
+    "HeckeRing.GL2.Newform.isCMField_coefficientField_iff": "TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM",
     "HeckeRing.GL2.Newform.numberField_coefficientField": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbit"
   },
   "cmf.sort_order": {

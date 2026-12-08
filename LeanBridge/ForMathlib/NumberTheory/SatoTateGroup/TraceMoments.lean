@@ -50,7 +50,7 @@ namespace SatoTateGroup
 variable (G : SatoTateGroup) (n : ℕ)
 
 lemma measurable_trace : Measurable G.trace :=
-  (continuous_subtype_val.comp continuous_subtype_val).matrix_trace.measurable
+  (continuous_subtypeVal.comp continuous_subtypeVal).matrix_trace.measurable
 
 /-- The **distribution** of the trace `t` of a Haar-random element of a Sato–Tate group (LMFDB
 `st_group.trace_moments`): the pushforward of the Haar probability measure under the trace map. -/
@@ -70,7 +70,7 @@ noncomputable def tensorPowerRep :
   ambientTensorRep.restrict (Subgroup.inclusion G.le_ambientGroup)
 
 lemma continuous_tensorPowerRep : Continuous (G.tensorPowerRep n) :=
-  continuous_ambientTensorRep.comp (continuous_subtype_val.subtype_mk _)
+  continuous_ambientTensorRep.comp (continuous_subtypeVal.subtype_mk _)
 
 lemma character_tensorPowerRep (g : G.toSubgroup) :
     (G.tensorPowerRep n).character (G.continuous_tensorPowerRep n) g = G.trace g ^ n := by

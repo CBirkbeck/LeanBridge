@@ -56,7 +56,7 @@ lemma coords_injective : Function.Injective coords :=
 
 lemma measurableEmbedding_coords : MeasurableEmbedding coords :=
   (MeasurableEquiv.toLp 2 (ℂ × ℝ)).symm.measurableEmbedding.comp <|
-    .subtype_coe (upperHalfSpaceOpens ℂ).isOpen.measurableSet
+    .subtypeVal (upperHalfSpaceOpens ℂ).isOpen.measurableSet
 
 /-- The denominator `|cx + d|² + |c|² y²` of the action of `γ = (a, b; c, d) ∈ SL(2, ℂ)` at
 `p = (x, y)`. -/

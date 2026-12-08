@@ -52,7 +52,7 @@ variable [Finite G]
 lemma card_fiber_unbranchedProjection (y₀ : ↥(branchPoints G X)ᶜ) :
     Nat.card (unbranchedProjection G X ⁻¹' {y₀}) = Nat.card G := by
   rcases y₀ with ⟨P, hP⟩
-  induction P using Quotient.inductionOn' with | h x => ?_
+  induction P using Quotient.inductionOn with | h x => ?_
   have hx (y : X) : (Quotient.mk'' y : orbitRel.Quotient G X) = Quotient.mk'' x ↔ y ∈ orbit G x :=
     Quotient.eq''
   let e : unbranchedProjection G X ⁻¹' {⟨Quotient.mk'' x, hP⟩} ≃ orbit G x :=
@@ -72,7 +72,7 @@ lemma isCoveringMap_unbranchedProjection : IsCoveringMap (unbranchedProjection G
   have : ProperlyDiscontinuousSMul G X := ⟨fun _ _ ↦ toFinite _⟩
   refine (isCoveringMapOn_quotientMk_of_properlyDiscontinuousSMul.mono fun P hP ↦ ?_)
     |>.isCoveringMap_restrictPreimage
-  induction P using Quotient.inductionOn' with | h x => ?_
+  induction P using Quotient.inductionOn with | h x => ?_
   exact ⟨x, not_not.mp fun h ↦ hP ((mk_mem_branchPoints_iff x).mpr h), rfl⟩
 
 /-- The **(geometric) monodromy group** (LMFDB `curve.highergenus.aut.monodromy`) of a finite group

@@ -129,7 +129,7 @@ private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
       rw [Equiv.Perm.zpow_apply_eq_self_of_apply_eq_self x₁.2] at hn
       exact congrArg Sum.inr (Subtype.ext hn)
   · intro ω
-    induction ω using Quotient.inductionOn' with
+    induction ω using Quotient.inductionOn with
     | h y =>
       by_cases hy : σ y = y
       · exact ⟨Sum.inr ⟨y, hy⟩, rfl⟩
@@ -250,7 +250,7 @@ L_b4 computes. (We take `[CommRing k] [IsDomain k]` rather than `[Field k]` so t
 quotient `𝓞E ⧸ 𝔔` the canonical quotient ring structure is used throughout — avoiding an expensive
 `Field`/quotient instance diamond — deriving the field structure locally.) -/
 noncomputable def frobeniusPerm (g : (ZMod p)[X]) : Equiv.Perm (g.rootSet k) := by
-  haveI : Fintype k := Fintype.ofFinite _
+  letI : Fintype k := Fintype.ofFinite _
   letI : Field k := (Finite.isField_of_domain k).toField
   haveI : Algebra.IsAlgebraic (ZMod p) k := Algebra.IsAlgebraic.of_finite _ _
   refine Equiv.Perm.subtypePerm (FiniteField.frobeniusAlgEquivOfAlgebraic (ZMod p) k).toEquiv ?_
@@ -265,9 +265,9 @@ noncomputable def frobeniusPerm (g : (ZMod p)[X]) : Equiv.Perm (g.rootSet k) := 
 /-- The underlying map of `frobeniusPerm` is indeed `x ↦ xᵖ`. -/
 @[simp] theorem frobeniusPerm_coe_apply (g : (ZMod p)[X]) (x : g.rootSet k) :
     ((frobeniusPerm p k g x : k)) = (x : k) ^ p := by
-  haveI : Fintype k := Fintype.ofFinite _
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Algebra.IsAlgebraic (ZMod p) k := Algebra.IsAlgebraic.of_finite _ _
+  let : Fintype k := Fintype.ofFinite _
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Algebra.IsAlgebraic (ZMod p) k := Algebra.IsAlgebraic.of_finite _ _
   show (FiniteField.frobeniusAlgEquivOfAlgebraic (ZMod p) k) (x : k) = (x : k) ^ p
   rw [FiniteField.coe_frobeniusAlgEquivOfAlgebraic, ZMod.card]
 
@@ -284,9 +284,9 @@ theorem frobeniusPerm_pow_coe (g : (ZMod p)[X]) (n : ℕ) (x : g.rootSet k) :
 (which is the `𝔽ₚ`-algebra automorphism `frobeniusAlgEquivOfAlgebraic`). -/
 theorem minpoly_pow_p (y : k) :
     minpoly (ZMod p) (y ^ p) = minpoly (ZMod p) y := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Algebra.IsAlgebraic (ZMod p) k := Algebra.IsAlgebraic.of_finite _ _
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Algebra.IsAlgebraic (ZMod p) k := Algebra.IsAlgebraic.of_finite _ _
   have he : (FiniteField.frobeniusAlgEquivOfAlgebraic (ZMod p) k) y = y ^ p := by simp
   rw [← he]
   exact minpoly.algEquiv_eq _ _
@@ -323,12 +323,12 @@ theorem minpoly_orbit_invariant (g : (ZMod p)[X]) {x a : g.rootSet k}
 `p ^ d`, so `FiniteField.pow_card` applies. -/
 theorem pow_pow_natDegree (x : k) :
     x ^ (p ^ (minpoly (ZMod p) x).natDegree) = x := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hx_int : IsIntegral (ZMod p) x := IsIntegral.of_finite (ZMod p) x
   have hxF : x ∈ (ZMod p)⟮x⟯ := IntermediateField.mem_adjoin_simple_self (ZMod p) x
-  haveI : Fintype (ZMod p)⟮x⟯ := Fintype.ofFinite _
+  let : Fintype (ZMod p)⟮x⟯ := Fintype.ofFinite _
   have hcard : Fintype.card (ZMod p)⟮x⟯ = p ^ (minpoly (ZMod p) x).natDegree := by
     rw [Module.card_eq_pow_finrank (K := ZMod p), IntermediateField.adjoin.finrank hx_int, ZMod.card]
   have hpc := FiniteField.pow_card (⟨x, hxF⟩ : (ZMod p)⟮x⟯)
@@ -342,9 +342,9 @@ its minimal polynomial: `d ∣ period` by the finite-field criterion
 theorem minimalPeriod_eq_natDegree (g : (ZMod p)[X]) (x : g.rootSet k) :
     Function.minimalPeriod (frobeniusPerm p k g • ·) x
       = (minpoly (ZMod p) ((x : g.rootSet k) : k)).natDegree := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hx_int : IsIntegral (ZMod p) ((x : g.rootSet k) : k) := IsIntegral.of_finite (ZMod p) _
   have hirr : Irreducible (minpoly (ZMod p) ((x : g.rootSet k) : k)) := minpoly.irreducible hx_int
   refine Nat.dvd_antisymm ?_ ?_
@@ -373,9 +373,9 @@ theorem minimalPeriod_eq_natDegree (g : (ZMod p)[X]) (x : g.rootSet k) :
 /-- **B1.** The minpoly of a root of `g` is one of the (monic, irreducible) normalized factors. -/
 theorem minpoly_mem_normalizedFactors (g : (ZMod p)[X]) (hg0 : g ≠ 0) (x : g.rootSet k) :
     minpoly (ZMod p) ((x : g.rootSet k) : k) ∈ UniqueFactorizationMonoid.normalizedFactors g := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hx_int : IsIntegral (ZMod p) ((x : g.rootSet k) : k) := IsIntegral.of_finite (ZMod p) _
   rw [UniqueFactorizationMonoid.mem_normalizedFactors_iff' hg0]
   exact ⟨minpoly.irreducible hx_int, (minpoly.monic hx_int).normalize_eq_self,
@@ -388,9 +388,9 @@ theorem exists_root_minpoly_eq (g : (ZMod p)[X]) (hg0 : g ≠ 0)
     (hsplit : (g.map (algebraMap (ZMod p) k)).Splits) {q : (ZMod p)[X]}
     (hq : q ∈ UniqueFactorizationMonoid.normalizedFactors g) :
     ∃ γ : g.rootSet k, minpoly (ZMod p) ((γ : g.rootSet k) : k) = q := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hinj : Function.Injective (algebraMap (ZMod p) k) := (algebraMap (ZMod p) k).injective
   rw [UniqueFactorizationMonoid.mem_normalizedFactors_iff' hg0] at hq
   obtain ⟨hq_irr, hq_norm, hq_dvd⟩ := hq
@@ -419,7 +419,7 @@ theorem natCard_orbit_eq_natDegree (g : (ZMod p)[X])
     (ω : orbitRel.Quotient (Subgroup.zpowers (frobeniusPerm p k g)) (g.rootSet k)) :
     Nat.card ω.orbit = (minpoly (ZMod p) ((Quotient.out ω : g.rootSet k) : k)).natDegree := by
   rw [orbitRel.Quotient.orbit_eq_orbit_out ω Quotient.out_eq']
-  haveI : Fintype (orbit (Subgroup.zpowers (frobeniusPerm p k g)) (Quotient.out ω)) :=
+  let : Fintype (orbit (Subgroup.zpowers (frobeniusPerm p k g)) (Quotient.out ω)) :=
     Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card, ← MulAction.minimalPeriod_eq_card, minimalPeriod_eq_natDegree]
 
@@ -431,9 +431,9 @@ theorem orbit_image_eq_rootSet (g : (ZMod p)[X]) (hsep : g.Separable)
     (hsplit : (g.map (algebraMap (ZMod p) k)).Splits) (x : g.rootSet k) :
     (fun a : g.rootSet k => (a : k)) '' (orbit (Subgroup.zpowers (frobeniusPerm p k g)) x)
       = (minpoly (ZMod p) ((x : g.rootSet k) : k)).rootSet k := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hinj : Function.Injective (algebraMap (ZMod p) k) := (algebraMap (ZMod p) k).injective
   have hx_int : IsIntegral (ZMod p) ((x : g.rootSet k) : k) := IsIntegral.of_finite (ZMod p) _
   have hdvd_g : minpoly (ZMod p) ((x : g.rootSet k) : k) ∣ g :=
@@ -452,7 +452,7 @@ theorem orbit_image_eq_rootSet (g : (ZMod p)[X]) (hsep : g.Separable)
     exact minpoly.aeval _ _
   have horb : Nat.card (orbit (Subgroup.zpowers (frobeniusPerm p k g)) x)
       = (minpoly (ZMod p) ((x : g.rootSet k) : k)).natDegree := by
-    haveI : Fintype (orbit (Subgroup.zpowers (frobeniusPerm p k g)) x) := Fintype.ofFinite _
+    let : Fintype (orbit (Subgroup.zpowers (frobeniusPerm p k g)) x) := Fintype.ofFinite _
     rw [Nat.card_eq_fintype_card, ← MulAction.minimalPeriod_eq_card, minimalPeriod_eq_natDegree]
   have himg : ((fun a : g.rootSet k => (a : k)) ''
       (orbit (Subgroup.zpowers (frobeniusPerm p k g)) x)).ncard
@@ -469,9 +469,9 @@ theorem sameOrbit_of_minpoly_eq (g : (ZMod p)[X]) (hsep : g.Separable)
     (hsplit : (g.map (algebraMap (ZMod p) k)).Splits) {a b : g.rootSet k}
     (h : minpoly (ZMod p) ((a : g.rootSet k) : k) = minpoly (ZMod p) ((b : g.rootSet k) : k)) :
     a ∈ orbit (Subgroup.zpowers (frobeniusPerm p k g)) b := by
-  haveI : Fintype k := Fintype.ofFinite k
-  letI : Field k := (Finite.isField_of_domain k).toField
-  haveI : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
+  let : Fintype k := Fintype.ofFinite k
+  let : Field k := (Finite.isField_of_domain k).toField
+  have : Module.Finite (ZMod p) k := Module.finite_iff_finite.mpr inferInstance
   have hinj : Function.Injective (algebraMap (ZMod p) k) := (algebraMap (ZMod p) k).injective
   have ha_int : IsIntegral (ZMod p) ((a : g.rootSet k) : k) := IsIntegral.of_finite (ZMod p) _
   have ha_root : ((a : g.rootSet k) : k) ∈ (minpoly (ZMod p) ((b : g.rootSet k) : k)).rootSet k := by
@@ -875,14 +875,14 @@ theorem galActionHom_arithFrob_partition_eq_factor_degrees :
           (f.map (Int.castRingHom ℚ)).SplittingField) 𝔔)).partition.parts =
       (normalizedFactors (f.map (Int.castRingHom (ZMod p)))).map Polynomial.natDegree := by
   classical
-  haveI : IsDomain (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
+  have : IsDomain (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
     Ideal.Quotient.isDomain 𝔔
   have hinj : Function.Injective
       (algebraMap ℤ (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField)) := RingHom.injective_int _
-  haveI : 𝔔.IsMaximal := hQp.isMaximal (ne_bot_of_under_eq_span p hp.out.ne_zero hinj 𝔔 hlies)
-  haveI : CharP (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) p :=
+  have : 𝔔.IsMaximal := hQp.isMaximal (ne_bot_of_under_eq_span p hp.out.ne_zero hinj 𝔔 hlies)
+  have : CharP (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) p :=
     charP_residue_of_under_eq_span p 𝔔 hlies
-  haveI : Algebra (ZMod p) (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
+  let : Algebra (ZMod p) (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
     ZMod.algebra _ p
   obtain ⟨e, hsplit, hperm⟩ := exists_reduction_rootSet_equiv_permCongr p f hf hsepf 𝔔 hlies
   rw [← partition_parts_permCongr e, ← hperm]
@@ -902,7 +902,7 @@ theorem exists_galActionHom_partition_eq_factor_degrees :
           (f.map (Int.castRingHom ℚ)).SplittingField σ).partition.parts =
         (normalizedFactors (f.map (Int.castRingHom (ZMod p)))).map Polynomial.natDegree := by
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  haveI hpp : (Ideal.span {(p : ℤ)}).IsPrime :=
+  have hpp : (Ideal.span {(p : ℤ)}).IsPrime :=
     (Ideal.span_singleton_prime hp0).mpr (Nat.prime_iff_prime_int.mp hp.out)
   have hinj : Function.Injective
       (algebraMap ℤ (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField)) := RingHom.injective_int _
@@ -911,14 +911,14 @@ theorem exists_galActionHom_partition_eq_factor_degrees :
     rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]; exact bot_le
   obtain ⟨𝔔, h𝔔p, h𝔔comap⟩ := Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain
     (Ideal.span {(p : ℤ)}) (S := 𝓞 (f.map (Int.castRingHom ℚ)).SplittingField) hker
-  haveI : 𝔔.IsPrime := h𝔔p
+  have : 𝔔.IsPrime := h𝔔p
   have hlies : 𝔔.under ℤ = Ideal.span {(p : ℤ)} := h𝔔comap
   have hbot : 𝔔 ≠ ⊥ := by
     rintro rfl
     rw [Ideal.under, ← RingHom.ker_eq_comap_bot,
       (RingHom.injective_iff_ker_eq_bot _).mp hinj] at hlies
     exact hp0 ((Ideal.span_singleton_eq_bot).mp hlies.symm)
-  haveI : Finite (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
+  have : Finite (𝓞 (f.map (Int.castRingHom ℚ)).SplittingField ⧸ 𝔔) :=
     Ideal.finiteQuotientOfFreeOfNeBot 𝔔 hbot
   exact ⟨arithFrobAt ℤ ((f.map (Int.castRingHom ℚ)).SplittingField ≃ₐ[ℚ]
       (f.map (Int.castRingHom ℚ)).SplittingField) 𝔔,

@@ -215,7 +215,7 @@ private lemma hasSum_twist {κ : Type*} (e : κ → ℤ) {c : κ → ℂ} (hN : 
     have hM : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne M)
     have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
     rw [har, ZMod.stdAddChar_coe, coe_vadd, Periodic.qParam, Periodic.qParam,
-      ← Complex.exp_int_mul, ← Complex.exp_int_mul, ← Complex.exp_add]
+      ← Complex.exp_intCast_mul, ← Complex.exp_intCast_mul, ← Complex.exp_add]
     congr 1
     push_cast
     field_simp

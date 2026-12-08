@@ -170,7 +170,7 @@ variable {t : ℝ} (ξ : ℝ)
 
 private lemma exp_nat_le_of_le {x : ℝ} {n : ℕ} (ht : 0 < t) (hx : (n : ℝ) ≤ |x|) :
     Real.exp (-t * x ^ 2) ≤ Real.exp (-t) ^ n := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   refine Real.exp_le_exp.mpr ?_
   have h1 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
     rcases n with _ | n

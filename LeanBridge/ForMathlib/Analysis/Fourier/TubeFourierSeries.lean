@@ -376,7 +376,8 @@ private noncomputable def torusLift (hg : DifferentiableOn ℂ g (tubeOver Ω))
 
 lemma mFourier_coe_apply :
     mFourier k (fun i ↦ (x i : UnitAddCircle)) = cexp (2 * π * I * ∑ i, (k i : ℂ) * x i) := by
-  simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply, ← Complex.exp_sum, Finset.mul_sum]
+  simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply, ← Complex.exp_sum,
+    Finset.mul_sum]
   congr 1
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp

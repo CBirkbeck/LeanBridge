@@ -604,7 +604,7 @@ lemma exists_eq_add_star_dotProduct_eq_zero {ι : Type*} [Fintype ι] (K : Submo
   rcases (K.comap L.toLinearMap).exists_add_mem_mem_orthogonal (L.symm v) with ⟨y, hy, z, hz, hyz⟩
   refine ⟨L y, hy, L z, fun x hx ↦ ?_, ?_⟩
   · have h₁ : L.symm x ∈ K.comap L.toLinearMap := by
-      rwa [Submodule.mem_comap, LinearEquiv.coe_coe, L.apply_symm_apply]
+      rwa [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, L.apply_symm_apply]
     have h₂ : inner ℂ (L.symm x) z = 0 := Submodule.inner_right_of_mem_orthogonal h₁ hz
     rwa [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm] at h₂
   · rw [← map_add, ← hyz, L.apply_symm_apply]

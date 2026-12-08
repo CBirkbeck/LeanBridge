@@ -218,7 +218,7 @@ lemma slashLevelTrace_twist_eq_zero (hq : q.Prime) (hP : M' ∣ P) (hqP : ¬q �
   have hM'M : M' ∣ q * M' := dvd_mul_left M' q
   have hqM : q ∣ q * M' := dvd_mul_right q M'
   have hqM' : ¬q ∣ M' := fun h ↦ hqP (h.trans hP)
-  rcases IsConcreteLE.not_le_iff_exists.mp
+  rcases not_le_iff_exists_mem_notMem.mp
     (mt (DirichletCharacter.factorsThrough_iff_ker_unitsMap hM'M).mpr hψ) with ⟨u, hu, hψu'⟩
   have hψu : ψ u ≠ 1 := fun h₁ ↦ hψu' <| MonoidHom.mem_ker.mpr <| Units.ext <| by
     rw [MulChar.coe_toUnitHom, h₁, Units.val_one]

@@ -214,7 +214,7 @@ lemma shimuraLift_mem_modFormCharSpace (h4 : 4 ∣ N) (hl : l ≠ 0) (ht : 0 < t
     haveI : NeZero (N / 2) := neZero_div_two h4
     shimuraLift χ h4 hl ht hsq g ∈
       modFormCharSpace (2 * (l : ℤ)) (shimuraLiftCharacter χ h4).toUnitHom :=
-  haveI : NeZero (N / 2) := neZero_div_two h4
+  have : NeZero (N / 2) := neZero_div_two h4
   modularFormOfNebentypus_mem (mdifferentiable_expSum (hasPolyGrowth_shimuraCoeff g.2 h4 ht))
     (by omega) (fun _ hγ ↦ shimuraLiftFun_slash g.2 h4 hl ht hsq hγ)
     (hasPolyGrowth_shimuraCoeff g.2 h4 ht).hasModerateGrowth

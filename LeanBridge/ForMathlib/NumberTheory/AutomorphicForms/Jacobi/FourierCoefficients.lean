@@ -41,8 +41,8 @@ private noncomputable def torusPoint : ℍ × ℂ :=
 private lemma jacobiFourierExp_torusPoint (p : Fin 2 → ℤ) :
     jacobiFourierExp (p 0, p 1) (torusPoint v) =
       cexp (-2 * π * p 0) * mFourier p fun i ↦ (v i : UnitAddCircle) := by
-  simp only [jacobiFourierExp, torusPoint, mFourier, ContinuousMap.coe_mk, fourier_coe_apply,
-    Complex.ofReal_one, Fin.prod_univ_two, ← Complex.exp_add]
+  simp only [jacobiFourierExp, torusPoint, mFourier, ContinuousMap.coe_mk,
+    AddCircle.fourier_coe_apply, Complex.ofReal_one, Fin.prod_univ_two, ← Complex.exp_add]
   congr 1
   linear_combination (2 * π * p 0 : ℂ) * I_sq
 

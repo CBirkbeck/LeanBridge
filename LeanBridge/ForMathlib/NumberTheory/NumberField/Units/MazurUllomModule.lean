@@ -334,9 +334,9 @@ lemma eq_of_forall_apply_rep (ψ : ℤˣ × ℤˣ ≃* ℤˣ × ℤˣ) (α : T.l
         · rw [hπ, Pi.single_eq_same, Pi.single_eq_same]
         · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne fun h' ↦ hj (π.symm_apply_eq.mp h'),
             mul_zero]
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, hL, LinearEquiv.coe_coe, T.fixedMap_single,
-        map_smul, ← hc i, T'.fixedMap_single _ (c i), T'.fixedMap_single _ (c i * x), smul_smul,
-        mul_comm]
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, hL, LinearEquiv.coe_toLinearMap,
+        T.fixedMap_single, map_smul, ← hc i, T'.fixedMap_single _ (c i),
+        T'.fixedMap_single _ (c i * x), smul_smul, mul_comm]
     exact LinearMap.congr_fun hlin w
   -- So the parity patterns of `T.toType` and `T'.toType` differ by `π`.
   have hpar (w : Fin 3 → ℤ) :

@@ -296,7 +296,7 @@ lemma adelicSL_inf_ker_le_commutator {M : ℕ} (hM : 0 < M) (hH : (adelicReducti
 lemma exists_adelicSL_inf_ker_le_commutator
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) :
     ∃ N, 0 < N ∧ adelicSL ⊓ (adelicReduction N).ker ≤ ⁅H, H⁆ := by
-  have hpos : 0 < adelicLevel ⊤ H := adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val)
+  have hpos : 0 < adelicLevel ⊤ H := adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal)
   exact ⟨_, pow_pos (mul_pos two_pos hpos) 4,
     adelicSL_inf_ker_le_commutator hpos (ker_adelicReduction_adelicLevel_le hH)⟩
 
@@ -419,7 +419,7 @@ lemma isAgreeable_adelicScalars_sup_sup_adelicAwayFrom
   have hdet' : (adelicScalars ⊔ H ⊔ adelicAwayFrom (agreeableClosurePrimes H)).map adelicDet = ⊤ :=
     top_le_iff.mp (hdet ▸ Subgroup.map_mono hle)
   refine ⟨Subgroup.isOpen_mono hle hH, hdet', le_sup_left.trans le_sup_left, ?_⟩
-  have hpos : 0 < adelicLevel ⊤ H := adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val)
+  have hpos : 0 < adelicLevel ⊤ H := adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal)
   have hker : (adelicReduction (adelicLevel ⊤ H)).ker ≤ H := ker_adelicReduction_adelicLevel_le hH
   have hex₁ : ∃ N, 0 < N ∧ ⊤ ⊓ (adelicReduction N).ker ≤
       adelicScalars ⊔ H ⊔ adelicAwayFrom (agreeableClosurePrimes H) :=
@@ -471,7 +471,7 @@ lemma adelicScalars_sup_sup_adelicAwayFrom_le
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hK : IsAgreeable K)
     (hHK : H ≤ K) : adelicScalars ⊔ H ⊔ adelicAwayFrom (agreeableClosurePrimes H) ≤ K := by
   have hpos : 0 < adelicLevel ⊤ K :=
-    adelicLevel_pos ⊤ le_top (hK.isOpen.preimage continuous_subtype_val)
+    adelicLevel_pos ⊤ le_top (hK.isOpen.preimage continuous_subtypeVal)
   have hker : (adelicReduction (adelicLevel ⊤ K)).ker ≤ K :=
     ker_adelicReduction_adelicLevel_le hK.isOpen
   have hex₁ : ∃ N, 0 < N ∧ ⊤ ⊓ (adelicReduction N).ker ≤ K := ⟨_, hpos, inf_le_right.trans hker⟩
@@ -547,6 +547,6 @@ lemma finite_agreeableQuotient (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (
   have (ℓ : Nat.Primes) : CompactSpace (Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) :=
     inferInstanceAs (CompactSpace (Fin 2 → Fin 2 → ℤ_[ℓ]))
   exact Subgroup.quotient_finite_of_isOpen' _ _ (Subgroup.isOpen_mono (le_agreeableClosure H) hH)
-    (hH.preimage continuous_subtype_val)
+    (hH.preimage continuous_subtypeVal)
 
 end Matrix.GeneralLinearGroup

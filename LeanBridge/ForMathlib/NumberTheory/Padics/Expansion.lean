@@ -338,7 +338,7 @@ lemma expansion_iff (hx : x ≠ 0) {n₀ : ℤ} {a : ℕ → ℕ} : (n₀, a) = 
     · rw [digit, PadicInt.digit, pow_zero, Nat.div_one]
       exact x.unitPart.appr_one_ne_zero (norm_mul_zpow_neg_valuation hx)
     · convert (x.unitPart.hasSum_digit.map (algebraMap ℤ_[p] ℚ_[p])
-        continuous_subtype_val).mul_left ((p : ℚ_[p]) ^ x.valuation) using 1
+        continuous_subtypeVal).mul_left ((p : ℚ_[p]) ^ x.valuation) using 1
       · funext k
         rw [← hterm, Function.comp_apply, map_mul, map_natCast, map_pow, map_natCast, digit]
       · rw [PadicInt.algebraMap_apply, coe_unitPart, mul_left_comm, ← zpow_add₀ hp₀,

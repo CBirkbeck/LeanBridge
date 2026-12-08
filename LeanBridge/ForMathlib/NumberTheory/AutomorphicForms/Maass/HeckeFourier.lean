@@ -39,7 +39,7 @@ lemma sum_range_exp_two_pi_I_mul_div (hp : p ≠ 0) (n : ℤ) :
   have hp' : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   have hpow (j : ℕ) : Complex.exp (2 * π * Complex.I * n * j / p) =
       Complex.exp (2 * π * Complex.I * n / p) ^ j := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     ring1
   simp only [hpow]
@@ -59,7 +59,7 @@ lemma sum_range_exp_two_pi_I_mul_div (hp : p ≠ 0) (n : ℤ) :
         field_simp at hm
         linear_combination hm
       exact_mod_cast hm'
-    rw [geom_sum_eq h1, ← Complex.exp_nat_mul, div_eq_zero_iff, sub_eq_zero]
+    rw [geom_sum_eq h1, ← Complex.exp_natCast_mul, div_eq_zero_iff, sub_eq_zero]
     left
     rw [Complex.exp_eq_one_iff]
     exact ⟨n, by field_simp⟩

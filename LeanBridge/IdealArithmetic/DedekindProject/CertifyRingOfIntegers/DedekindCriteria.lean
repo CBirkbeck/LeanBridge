@@ -313,7 +313,7 @@ lemma overRing_mul_radical_pow_in_order {O : Subalgebra R K} {Om : Subalgebra R 
     (α : R) (hm : O ≤ Om) (hb : Basis ι R Om)  :
       ∃ (n : ℕ), ∀ (x : K) (y : O), x ∈ overRing α hm →
       y ∈ Ideal.radical (Ideal.span {(algebraMap R O α)}) ^ n → x * y ∈ O := by
-  haveI instNR : IsNoetherianRing O := subalgebraIsNoetherianRingOfLeFreeFiniteSubalgebra O Om hm hb
+  have instNR : IsNoetherianRing O := subalgebraIsNoetherianRingOfLeFreeFiniteSubalgebra O Om hm hb
   have hfg : (Ideal.span ({(algebraMap R O α)}: Set O)).radical.FG :=
     (isNoetherianRing_iff_ideal_fg O).mp instNR (Ideal.span {(algebraMap R O α)}).radical
   choose m hmm using Ideal.exists_radical_pow_le_of_fg (Ideal.span ({(algebraMap R O α)}: Set O)) hfg
@@ -744,7 +744,7 @@ lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjectiv
     by_contra hc
     rw [EuclideanDomain.gcd_eq_zero_iff] at hc
     exact hgmnz hc.2
-  haveI := isDomainOfIsAdjointRootPrime T hp j
+  have : IsDomain O := isDomainOfIsAdjointRootPrime T hp j
   intro hi
   obtain ⟨A₂, A₃,hA3⟩:= exists_of_dvd_mod_pi hqker hqsurj _ _ hi
   obtain ⟨q', hq⟩ := EuclideanDomain.gcd_dvd_left (f mod π) (g mod π)
@@ -1045,7 +1045,7 @@ lemma piMaximal_of_root_in_subalgebra_of_satisfiesDedekindCriterion
     (hmc : O ≤ Om) (heqr : T.natDegree  = Module.rank R Om) (hroot : θ ∈ O)
     (hd : satisfiesDedekindCriterion q π T) :
     piMaximal π (Subalgebra.toSubmodule ((Subalgebra.inclusion hmc).range)) := by
-  haveI : IsTorsionFree R K := IsTorsionFree.trans_faithfulSMul R Q K
+  have : IsTorsionFree R K := IsTorsionFree.trans_faithfulSMul R Q K
   have hminpoly := IsAdjoinRoot.minpoly_root A (Monic.ne_zero (Monic.map (algebraMap R Q) hm))
   rw [(Polynomial.Monic.leadingCoeff (Monic.map (algebraMap R Q) hm))] at hminpoly
   simp only [ inv_one, map_one, mul_one] at hminpoly
@@ -1130,7 +1130,7 @@ theorem maximal_of_satisfiesDedekindCriteria_all_primes {T : ℤ[X]} (j: IsAdjoi
     O = Om := by
   apply eq_of_piMaximal_at_all_primes_int O Om hmc
   intros q hq
-  haveI := fact_iff.2 hq
+  have : Fact (Nat.Prime q) := fact_iff.2 hq
   apply piMaximal_of_satisfiesDedekindCriteria_int O hmc j q hm heqr (h q hq)
 
 /-- Let `a` and `b` be polynomials over `ℤ` such that `a * T + b * T' = n`
@@ -1168,7 +1168,7 @@ noncomputable def AdjoinRoot.basisIntegralClosure  :
     (UniqueFactorizationMonoid.irreducible_iff_prime.2 hpr)
   have hdeg : (T.map (algebraMap ℤ ℚ)).natDegree = T.natDegree := by
     apply Polynomial.natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int _
-  haveI := (@fact_iff (Irreducible (T.map (algebraMap ℤ ℚ)))).2 hirr
+  haveI : Fact (Irreducible (T.map (algebraMap ℤ ℚ))) := fact_iff.2 hirr
   have hequiv: Module.Free.ChooseBasisIndex ℤ (NumberField.RingOfIntegers ℚ[θ]) ≃ Fin (T.natDegree) := by
     refine Fintype.equivOfCardEq  ?_
     rw [← Module.finrank_eq_card_chooseBasisIndex, NumberField.RingOfIntegers.rank, Fintype.card_fin, ← hdeg]

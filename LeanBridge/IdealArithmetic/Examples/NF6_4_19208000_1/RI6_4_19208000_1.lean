@@ -216,12 +216,12 @@ lemma B_int_repr {n : ℤ} : B.equivFun.symm ![n, 0,0,0,0,0] = n := by
     mul_zero, Matrix.smul_empty]
 
 instance : IsDomain O := by
-  haveI hirr : Fact $ Irreducible (map (algebraMap ℤ ℚ) T) :=
+  have hirr : Fact $ Irreducible (map (algebraMap ℤ ℚ) T) :=
   {out := (Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map (T_monic)).1 T_irreducible}
-  letI hola : Field K := by
+  let hola : Field K := by
     unfold K
     exact AdjoinRoot.instField
-  haveI : IsDomain K := by infer_instance
+  have : IsDomain K := by infer_instance
   refine Subalgebra.isDomain O
 
  noncomputable instance : Mul (Ideal ↥O) := Submodule.mul (R := O) (A := O)

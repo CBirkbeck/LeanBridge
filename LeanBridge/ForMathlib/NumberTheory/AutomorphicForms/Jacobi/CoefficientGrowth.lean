@@ -451,8 +451,8 @@ private noncomputable def heightPoint (hy : 0 < y) : ℍ × ℂ :=
 private lemma jacobiFourierExp_heightPoint (hy : 0 < y) (p : Fin 2 → ℤ) :
     jacobiFourierExp (p 0, p 1) (heightPoint v hy) =
       cexp (-2 * π * p 0 * y) * mFourier p fun i ↦ (v i : UnitAddCircle) := by
-  simp only [jacobiFourierExp, heightPoint, mFourier, ContinuousMap.coe_mk, fourier_coe_apply,
-    Complex.ofReal_one, Fin.prod_univ_two, ← Complex.exp_add]
+  simp only [jacobiFourierExp, heightPoint, mFourier, ContinuousMap.coe_mk,
+    AddCircle.fourier_coe_apply, Complex.ofReal_one, Fin.prod_univ_two, ← Complex.exp_add]
   congr 1
   linear_combination (2 * π * p 0 * y : ℂ) * I_sq
 

@@ -42,7 +42,7 @@ lemma isMultiplicative_divisorFunction : (divisorFunction τ).IsMultiplicative :
     rw [coe_zeta_mul_apply, divisorFunction_apply]
     exact sum_congr rfl fun d hd ↦ by simp [f, (Nat.pos_of_mem_divisors hd).ne']
   exact h ▸ isMultiplicative_zeta.natCast.mul <| IsMultiplicative.iff_ne_zero.mpr
-    ⟨by simp [f], fun {m n} _ hn _ ↦ by simp [f, hn, Complex.natCast_mul_natCast_cpow]⟩
+    ⟨by simp [f], fun {m n} _ hn _ ↦ by simp [f, hn, Complex.natCast_mul_cpow]⟩
 
 /-- For a natural exponent `k`, the divisor function is Mathlib's `σ k`. -/
 lemma divisorFunction_natCast (k : ℕ) : divisorFunction k n = sigma k n := by

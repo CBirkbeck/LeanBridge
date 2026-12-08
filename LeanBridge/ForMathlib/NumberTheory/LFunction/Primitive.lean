@@ -166,7 +166,7 @@ protected noncomputable def mul : AnalyticLFunction where
   completed_eq hs := by
     rw [Pi.mul_apply, L₁.completed_eq hs, L₂.completed_eq hs]
     simp only [SelbergData.gammaFactor, Multiset.map_add, Multiset.prod_add, Nat.cast_mul,
-      natCast_mul_natCast_cpow, Pi.mul_apply]
+      natCast_mul_cpow, Pi.mul_apply]
     ring1
   differentiableOn_completed := L₁.differentiableOn_completed.mul L₂.differentiableOn_completed
   completed_eq_sign_mul_conj hs₀ hs₁ := by

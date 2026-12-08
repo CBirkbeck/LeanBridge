@@ -147,17 +147,17 @@ private lemma mem_ambientGroup_one_two_iff :
 
 lemma isClosed_setOf_isSatoTateTorusMatrix :
     IsClosed {A : unitaryGroup (Fin 2) ℂ | IsSatoTateTorusMatrix A} :=
-  (isClosed_eq (continuous_subtype_val.matrix_elem 0 1) continuous_const).inter
-    ((isClosed_eq (continuous_subtype_val.matrix_elem 1 0) continuous_const).inter
-      (isClosed_eq (continuous_subtype_val.matrix_elem 1 1)
-        (continuous_subtype_val.matrix_elem 0 0).star))
+  (isClosed_eq (continuous_subtypeVal.matrix_elem 0 1) continuous_const).inter
+    ((isClosed_eq (continuous_subtypeVal.matrix_elem 1 0) continuous_const).inter
+      (isClosed_eq (continuous_subtypeVal.matrix_elem 1 1)
+        (continuous_subtypeVal.matrix_elem 0 0).star))
 
 lemma isClosed_setOf_isSatoTateAntidiagonalMatrix :
     IsClosed {A : unitaryGroup (Fin 2) ℂ | IsSatoTateAntidiagonalMatrix A} :=
-  (isClosed_eq (continuous_subtype_val.matrix_elem 0 0) continuous_const).inter
-    ((isClosed_eq (continuous_subtype_val.matrix_elem 1 1) continuous_const).inter
-      (isClosed_eq (continuous_subtype_val.matrix_elem 1 0)
-        (continuous_subtype_val.matrix_elem 0 1).star.neg))
+  (isClosed_eq (continuous_subtypeVal.matrix_elem 0 0) continuous_const).inter
+    ((isClosed_eq (continuous_subtypeVal.matrix_elem 1 1) continuous_const).inter
+      (isClosed_eq (continuous_subtypeVal.matrix_elem 1 0)
+        (continuous_subtypeVal.matrix_elem 0 1).star.neg))
 
 /-- The Sato–Tate group **`SU(2)`** (LMFDB `ag.sato_tate_group`) of weight `1` and degree `2`: the
 whole ambient group `USp(2)`, which is `SU(2)` (`mem_satoTateSU2_iff`), the Sato–Tate group of an

@@ -92,7 +92,7 @@ lemma continuous_uspTorus :
   continuous_induced_rng.mpr (continuous_induced_rng.mpr continuous_uspTorusMatrix)
 
 lemma continuous_uspTorusHom : Continuous (uspTorusHom g) :=
-  continuous_subtype_val.comp (continuous_uspTorus odd_one)
+  continuous_subtypeVal.comp (continuous_uspTorus odd_one)
 
 end Continuity
 
@@ -334,7 +334,7 @@ lemma trace_pow_eq_sum_trace {P : Type*} [Fintype P] [DecidableEq P] {k : ℕ}
   have hmaps (i : Fin k) : Set.MapsTo φ (N i).toSubmodule (N i).toSubmodule := fun f hf ↦
     tensorRep_mulVec_mem_of_lieSubmodule hw (N i) h hf
   have h₁ : (tensorRep (P := P) (ambientToUsp h)).trace = LinearMap.trace ℂ (SpTensor P g) φ :=
-    (Matrix.trace_toLin'_eq _).symm
+    (Matrix.trace_mulVecLin_eq _).symm
   rw [← trace_ambientToUsp, ← trace_tensorRep, h₁, LinearMap.trace_eq_sum_trace_restrict hN hmaps]
   rfl
 

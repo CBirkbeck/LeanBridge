@@ -214,7 +214,7 @@ private lemma norm_dual_le_of_forall_shiftedPoint' (hΓ : IsArithmetic Γ)
     · simp [hn]
     have e : ((freqRadius Γ : ℝ) : ℂ) ^ traceFreq n = cexp (-(2 * π / (5 * dualDenom Γ)) *
         (traceFreq n : ℂ)) := by
-      rw [freqRadius, ofReal_exp, ← Complex.exp_nat_mul]
+      rw [freqRadius, ofReal_exp, ← Complex.exp_natCast_mul]
       congr 1
       push_cast
       ring1

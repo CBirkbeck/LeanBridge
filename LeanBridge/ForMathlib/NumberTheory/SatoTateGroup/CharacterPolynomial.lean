@@ -194,7 +194,7 @@ lemma IsEntryPolynomial.continuous {f : G.toSubgroup → ℂ} (hf : G.IsEntryPol
   rcases hf with ⟨P, hP⟩
   rw [funext hP]
   exact (MvPolynomial.continuous_eval P).comp <| continuous_pi fun p ↦
-    (continuous_subtype_val.comp continuous_subtype_val).matrix_elem p.1 p.2
+    (continuous_subtypeVal.comp continuous_subtypeVal).matrix_elem p.1 p.2
 
 lemma continuous_charpolyCoeff : Continuous (G.charpolyCoeff i) :=
   (G.isEntryPolynomial_charpolyCoeff i).continuous

@@ -258,10 +258,8 @@ lemma mul_cpow_aux {d : ℝ} (hd : 0 < d) : ((4 * π / √d : ℝ) : ℂ) ^ (-(2
     rw [e₆, cpow_nat_mul]
     push_cast
     rfl
-  have h2π : (0 : ℝ) ≤ 2 * π := by
-    positivity
-  rw [e₁, mul_cpow_ofReal_nonneg (by positivity) (inv_pos.mpr hs).le, ofReal_mul 2 (2 * π),
-    mul_cpow_ofReal_nonneg zero_le_two h2π, e₂, e₅]
+  rw [e₁, ofReal_mul_cpow (by positivity), ofReal_mul 2 (2 * π), ofReal_mul_cpow zero_le_two, e₂,
+    e₅]
   linear_combination ((2 * π : ℂ) ^ (-z)) ^ 2 * (d : ℂ) ^ z * e₃
 
 variable (F : BianchiNewformOfWeight σ k (Ideal.span {n})) {ε : ℂ}
@@ -281,7 +279,7 @@ lemma completedL_eq_tsum_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0)
   have h : ((4 * π / √|(discr K : ℝ)| : ℝ) : ℂ) ^ (-(2 * z)) * (2 ^ (2 * z - 2)) =
       ((|(discr K : ℝ)| : ℝ) : ℂ) ^ z * ((2 * π : ℂ) ^ (-z)) ^ 2 / 4 := mul_cpow_aux z hd
   rw [completedL_eq_tsum hK hk hz, tsum_coeff_mul_norm_cpow_eq hK hk hz, hsub, ofReal_mul,
-    mul_cpow_ofReal_nonneg (norm_nonneg _) hd.le, Gammaℂ_def]
+    ofReal_mul_cpow (norm_nonneg _), Gammaℂ_def]
   linear_combination (((‖σ (n : K)‖ : ℝ) : ℂ) ^ z * Gamma z ^ 2 * ((Nat.card (𝓞 K)ˣ : ℂ) *
     ∑' 𝔞, F.idealTerm z 𝔞)) * h
 

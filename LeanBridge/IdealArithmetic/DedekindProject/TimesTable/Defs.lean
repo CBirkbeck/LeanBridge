@@ -173,7 +173,7 @@ noncomputable def has_mul_of_table {ι R S : Type _} [Fintype ι] [Semiring R]
 lemma mul_def' {ι R S : Type _} [Fintype ι] [Semiring R]
     [hS : AddCommMonoid S] [Module R S] (b : Basis ι R S) (table : ι → ι → ι → R)
     (x y : S) (k : ι) :
-    b.repr (by { letI := has_mul_of_table b table; exact x * y }) k =
+    b.repr (by { letI : Mul S := has_mul_of_table b table; exact x * y }) k =
       ∑ i, ∑ j, b.repr x i * b.repr y j * table i j k :=
   show b.repr (b.equivFun.symm (λ k => ∑ i, ∑ j, b.repr x i * b.repr y j * table i j k)) k =
     ∑ i, ∑ j, b.repr x i * b.repr y j * table i j k
@@ -182,7 +182,7 @@ lemma mul_def' {ι R S : Type _} [Fintype ι] [Semiring R]
 lemma mul_def_of_table {ι R S : Type _} [Fintype ι] [Semiring R]
     [hS : AddCommMonoid S] [Module R S] (b : Basis ι R S) (table : ι → ι → ι → R)
     (i j k : ι) :
-    b.repr (by { letI := has_mul_of_table b table; exact b i * b j }) k = table i j k := by
+    b.repr (by { letI : Mul S := has_mul_of_table b table; exact b i * b j }) k = table i j k := by
   classical
   rw [mul_def', Fintype.sum_eq_single i, Fintype.sum_eq_single j]
   · simp

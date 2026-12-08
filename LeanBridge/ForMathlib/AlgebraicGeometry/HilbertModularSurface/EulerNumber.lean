@@ -79,7 +79,7 @@ lemma isOpen_setOf_le_preimage : IsOpen {x : X.ComplexPoint k | ⊤ ≤ x.1 ⁻�
 lemma continuous_eval :
     Continuous fun x : {x : X.ComplexPoint k // ⊤ ≤ x.1 ⁻¹ᵁ U} ↦ x.1.eval U f x.2 := by
   refine continuous_def.mpr fun W hW ↦ ?_
-  convert (isOpen_setOf_eval_mem U f hW).preimage continuous_subtype_val using 1
+  convert (isOpen_setOf_eval_mem U f hW).preimage continuous_subtypeVal using 1
   ext x
   exact ⟨fun h ↦ ⟨x.2, h⟩, fun ⟨_, h⟩ ↦ h⟩
 

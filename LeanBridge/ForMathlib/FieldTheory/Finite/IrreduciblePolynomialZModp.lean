@@ -72,15 +72,15 @@ variable [DecidableEq F]
 
 lemma dvd_X_pow_natDegree_sub_X [Fintype F] (hi : Irreducible f) :
      f ∣ (X ^ ((Fintype.card F) ^ (f.natDegree)) - X : F[X]) := by
-  haveI := fact_iff.2 hi
+  have : Fact (Irreducible f) := fact_iff.2 hi
   set m := f.natDegree with hmdef
-  haveI hfinite : FiniteDimensional F (AdjoinRoot f) :=
+  have hfinite : FiniteDimensional F (AdjoinRoot f) :=
   PowerBasis.finite (AdjoinRoot.powerBasis (Irreducible.ne_zero hi))
   have hdim1: Module.finrank F (AdjoinRoot f)= f.natDegree := by
     rw [PowerBasis.finrank (AdjoinRoot.powerBasis (Irreducible.ne_zero hi)),
         AdjoinRoot.powerBasis_dim (Irreducible.ne_zero hi)]
-  haveI hfin : Finite (AdjoinRoot f) := Module.finite_of_finite F
-  haveI hfin : Fintype (AdjoinRoot f) := Fintype.ofFinite _
+  have hfin : Finite (AdjoinRoot f) := Module.finite_of_finite F
+  let hfin : Fintype (AdjoinRoot f) := Fintype.ofFinite _
   have hcard := @Module.card_eq_pow_finrank F (AdjoinRoot f) _ _ _ _ _
   rw [hdim1, ← hmdef] at hcard
   set a := AdjoinRoot.root f
@@ -526,10 +526,10 @@ structure IrreducibleCertificateIntPolynomial (T : Polynomial ℤ) (l : List ℤ
 lemma irreducible_of_CertificateIntPolynomial (T : Polynomial ℤ) (l : List ℤ)
     (C : IrreducibleCertificateIntPolynomial T l) : Irreducible T := by
   rw [C.hpol]
-  haveI : ∀ i , Fact $ Nat.Prime (C.p i) := by
+  have : ∀ i , Fact $ Nat.Prime (C.p i) := by
     intro i
     exact fact_iff.2 (C.hp i)
-  haveI : NeZero (C.n) := neZero_iff.2 C.hnn
+  have : NeZero (C.n) := neZero_iff.2 C.hnn
   have hlnnil : l ≠ 0 := List.ne_nil_of_length_eq_add_one C.hdeg
   have hldrop : l = l.dropTrailingZeros := by
     rw [eq_dropTrailingZeros_iff_last_entry_ne_zero _ hlnnil]

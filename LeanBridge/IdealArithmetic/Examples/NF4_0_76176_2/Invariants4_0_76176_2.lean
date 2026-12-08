@@ -54,7 +54,7 @@ theorem O_integral_closure : O = integralClosure ℤ K := by
   · fin_cases hc
     exact @pMaximal_of_MaximalOrderCertificateOfUnramifiedLists K 5 _ IsAddTorsionFree.to_noZeroSMulDivisors_int _ O Om hm _ _ M5
     exact @pMaximal_of_MaximalOrderCertificateOfUnramifiedLists K 7 _ IsAddTorsionFree.to_noZeroSMulDivisors_int _ O Om hm _ _ M7
-  · haveI : Fact $ Nat.Prime p := fact_iff.2 hp
+  · have : Fact $ Nat.Prime p := fact_iff.2 hp
     refine piMaximal_of_root_in_order_of_satisfiesDedekindCriterion_int Adj T_monic hm ?_ hroot_mem
      (satisfiesDedekindAlmostAllLists_of_certificate T _ T_ofList [5, 7] D p hp hc)
     rw [T_degree, rank_subalgebra_eq_card_basis Om B']

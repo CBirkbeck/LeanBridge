@@ -160,7 +160,7 @@ lemma exists_notMem_bot_geometricEnd (hW : W.HasGeometricCM) : ∃ x : ZMod ℓ 
       Subalgebra.bot_eq_top_iff_finrank_eq_one.mp h
     rw [finrank_zmod_tensorProduct_geometricEnd ℓ hW] at h₁
     exact absurd h₁ (by decide)
-  rcases IsConcreteLE.exists_of_lt hbot with ⟨x, -, hx⟩
+  rcases exists_mem_notMem_of_lt hbot with ⟨x, -, hx⟩
   exact ⟨x, hx⟩
 
 variable [DecidableEq (SeparableClosure F)]

@@ -102,7 +102,7 @@ lemma comap_tateModuleGaloisImageMod_level
       (GeneralLinearGroup.padicReduction ℓ (W.tateModuleGaloisImageLevel ℓ b)) =
         W.tateModuleGaloisImage ℓ b :=
   (top_inf_eq _).symm.trans <| GeneralLinearGroup.inf_comap_map_padicReduction_padicLevel ℓ ⊤ le_top
-    (hH.preimage continuous_subtype_val)
+    (hH.preimage continuous_subtypeVal)
 
 /-- **An open `ℓ`-adic image has the index of its projection to `GL₂(ℤ/ℓⁿℤ)`** (LMFDB
 `ec.galois_rep_elladic_image`, `gl2.index`), where `ℓⁿ` is its level, reduction modulo `ℓⁿ` being

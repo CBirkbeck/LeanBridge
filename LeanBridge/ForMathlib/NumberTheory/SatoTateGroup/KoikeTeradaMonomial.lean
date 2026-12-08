@@ -134,7 +134,7 @@ lemma eq_of_forall_exp_eq {z : ℂ} {m : ℤ} (h : ∀ s : ℝ, Complex.exp ((s 
     have h₄ : (s : ℂ) * (Complex.I * (z - m)) =
         (s : ℂ) * Complex.I * z + -(m * ((s : ℂ) * Complex.I)) := by
       ring1
-    rw [h₄, Complex.exp_add, h, Complex.exp_neg, Complex.exp_int_mul, mul_inv_cancel₀]
+    rw [h₄, Complex.exp_add, h, Complex.exp_neg, Complex.exp_intCast_mul, mul_inv_cancel₀]
     exact zpow_ne_zero _ (Complex.exp_ne_zero _)
   have h₄ : HasDerivAt (fun s : ℝ ↦ Complex.exp ((s : ℂ) * (Complex.I * (z - m)))) (0 : ℂ) 0 := by
     simp only [h₃]
@@ -218,7 +218,7 @@ lemma hasSymplecticMonomial_of_equiv {v : U}
     congr 1
     rw [spPartitionWeight_spDiag, Complex.exp_sum]
     refine Finset.prod_congr rfl fun j _ ↦ ?_
-    rw [Complex.exp_nat_mul, zpow_natCast]
+    rw [Complex.exp_natCast_mul, zpow_natCast]
     congr 1
     exact (coe_torusCoord (fun j ↦ Complex.arg (t j)) j).symm.trans
       (congrArg (fun r : Circle ↦ (r : ℂ)) (Circle.exp_arg (t j)))

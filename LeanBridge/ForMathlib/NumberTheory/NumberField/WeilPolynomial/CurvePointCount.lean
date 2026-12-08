@@ -126,7 +126,7 @@ lemma IsWeilPolynomial.virtualPointCount_eq (hh : h.IsWeilPolynomial q) :
       (h.frobeniusAngles.map fun θ : ℝ ↦ (√q : ℂ) ^ n * exp (n * (θ * I))).sum := by
   rw [hh.1.virtualPointCount_eq, frobeniusAngles, Multiset.map_map]
   refine congrArg (_ - ·) <| congrArg Multiset.sum <| Multiset.map_congr rfl fun α hα ↦ ?_
-  rw [Function.comp_apply, exp_nat_mul, ← mul_pow, hh.sqrt_mul_exp_arg_mul_I hα]
+  rw [Function.comp_apply, exp_natCast_mul, ← mul_pow, hh.sqrt_mul_exp_arg_mul_I hα]
 
 lemma rootPowerSum_X_sq_sub_C_mul_X_add_C {b : ℤ} {t : ℕ → ℤ} (h₀ : t 0 = 2)
     (h₂ : ∀ n, t (n + 2) = t 1 * t (n + 1) - b * t n) :

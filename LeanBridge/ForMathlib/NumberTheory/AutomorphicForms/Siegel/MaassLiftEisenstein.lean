@@ -58,7 +58,7 @@ lemma maassFourierJacobi_zero (hφ : φ ∈ jacobiFormSpace k 1) (hk : 3 ≤ k) 
       nlinarith [sq_nonneg r]
     simp [hr, h.1]
   have hq (n : ℕ) : jacobiFourierExp ((n : ℤ), 0) x = cexp (2 * π * I * x.1) ^ n := by
-    rw [jacobiFourierExp, ← Complex.exp_nat_mul]
+    rw [jacobiFourierExp, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring1

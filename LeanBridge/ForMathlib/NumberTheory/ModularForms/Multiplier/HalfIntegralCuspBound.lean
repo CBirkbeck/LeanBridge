@@ -236,7 +236,7 @@ private lemma norm_coeff_qExpansion_le (hg : g ∈ halfIntegralWeightCuspSpace �
         simp
       have e2 : (n : ℝ) * (-2 * π * y / 1) = -(2 * π * n * y) := by
         ring1
-      rw [norm_div, norm_one, norm_pow, Periodic.norm_qParam, ← Real.exp_nat_mul, e, e2,
+      rw [norm_div, norm_one, norm_pow, Periodic.norm_qParam, ← Real.exp_natCast_mul, e, e2,
         Real.exp_neg, one_div, inv_inv]
     have hy3 : 0 < y ^ ((k : ℝ) / 4) := by
       positivity

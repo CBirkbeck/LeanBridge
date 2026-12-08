@@ -257,7 +257,7 @@ lemma coe_gramRealLatticeBasis (i : ι) :
 lemma isQuadraticSpace_toBilin' {M : Matrix ι ι ℝ} (hM : M.IsSymm) (hdet : IsUnit M.det) :
     (toBilin' M).IsQuadraticSpace := by
   refine ⟨⟨fun x y ↦ ?_⟩,
-    nondegenerate_toBilin'_iff.mpr (nondegenerate_of_det_ne_zero hdet.ne_zero)⟩
+    nondegenerate_toBilin'_iff.mpr (Nondegenerate.of_det_ne_zero hdet.ne_zero)⟩
   rw [toBilin'_apply', toBilin'_apply', dotProduct_mulVec, ← mulVec_transpose, hM.eq,
     dotProduct_comm]
 

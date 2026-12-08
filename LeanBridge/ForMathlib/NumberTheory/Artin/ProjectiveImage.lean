@@ -118,7 +118,7 @@ lemma exists_eigenvector_of_isCyclic_projectiveImage [Nonempty ι] (b : Basis ι
     ∃ v : V, v ≠ 0 ∧ ∀ g, ∃ c : ℂ, ρ g v = c • v := by
   rcases IsCyclic.exists_generator (α := ρ.projectiveImage b) with ⟨x, hx⟩
   rcases ProjGenLinGroup.mk_surjective (x : PGL(ι, ℂ)) with ⟨A, hA⟩
-  rcases End.exists_eigenvalue (toLin' (A : Matrix ι ι ℂ)) with ⟨μ, hμ⟩
+  rcases End.exists_eigenvalue (A : Matrix ι ι ℂ).mulVecLin with ⟨μ, hμ⟩
   rcases hμ.exists_hasEigenvector with ⟨w, hw⟩
   refine ⟨b.equivFun.symm w, b.equivFun.symm.map_ne_zero_iff.mpr hw.2, fun g ↦ ?_⟩
   rcases mem_powers_iff_mem_zpowers.mpr (hx ⟨ρ.toPGL b g, g, rfl⟩) with ⟨m, hm⟩
@@ -133,7 +133,7 @@ lemma exists_eigenvector_of_isCyclic_projectiveImage [Nonempty ι] (b : Basis ι
   refine ⟨c * μ ^ m, b.equivFun.injective ?_⟩
   rw [map_smul, LinearEquiv.apply_symm_apply, Basis.equivFun_apply,
     ← LinearMap.toMatrix_mulVec_repr b b, hρ, ← Basis.equivFun_apply, LinearEquiv.apply_symm_apply,
-    smul_mulVec, ← toLin'_apply, toLin'_pow, hw.pow_apply, smul_smul]
+    smul_mulVec, ← mulVecLin_apply, mulVecLin_pow, hw.pow_apply, smul_smul]
 
 variable (b : Basis (Fin 2) ℂ V) [Finite (ρ.projectiveImage b)]
 

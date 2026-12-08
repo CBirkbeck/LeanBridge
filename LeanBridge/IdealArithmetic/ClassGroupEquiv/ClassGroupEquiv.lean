@@ -216,9 +216,9 @@ noncomputable def ClassGroup.mapOfInjective {R S : Type*} [CommRing R]
   let F := FractionRing R
   let K := FractionRing S
   letI : Algebra R S := φ.toAlgebra
-  letI :  Algebra R K := ((algebraMap S K).comp (algebraMap R S)).toAlgebra
+  letI : Algebra R K := ((algebraMap S K).comp (algebraMap R S)).toAlgebra
   letI : Module R K := Algebra.toModule
-  haveI :=  IsScalarTower.of_algebraMap_eq (R := R) (S := S) (A := K) (congrFun rfl)
+  haveI : @IsScalarTower R S K _ _ Algebra.toSMul := .of_algebraMap_eq (congrFun rfl)
   let ψ : F →+* K := IsFractionRing.map hinj
   unfold ClassGroup
   let g : (FractionalIdeal (nonZeroDivisors R) F) →*
@@ -266,7 +266,7 @@ lemma ClassGroup.mapOfInjective_apply' {R S : Type*} [CommRing R]
     (φ : R →+* S) (hinj : Function.Injective φ)
     (I : nonZeroDivisors (Ideal R)) (J : nonZeroDivisors (Ideal S))
     (hI : ↑J = Ideal.map φ I) : ClassGroup.mapOfInjective hinj (mk0 I) = mk0 J := by
-  letI : Algebra R S := φ.toAlgebra
+  let : Algebra R S := φ.toAlgebra
   erw [← ClassGroup.mk_mk0 (K := FractionRing R), ClassGroup.mapOfInjective_apply hinj,
     ← ClassGroup.mk_mk0 (K := FractionRing S)]
   congr
@@ -282,8 +282,8 @@ lemma ClassGroup.mapOfInjective_inverse_apply {R S : Type*} [CommRing R]
   [CommRing S] [IsDomain R] [IsDomain S] (φ : R ≃+* S) (I : ClassGroup R) :
   ClassGroup.mapOfInjective (φ := φ.symm.toRingHom) (RingEquiv.injective φ.symm)
     (ClassGroup.mapOfInjective (φ := φ.toRingHom) (RingEquiv.injective φ) I) = I := by
-  letI : Algebra R S := φ.toRingHom.toAlgebra
-  letI : Algebra S R := φ.symm.toRingHom.toAlgebra
+  let : Algebra R S := φ.toRingHom.toAlgebra
+  let : Algebra S R := φ.symm.toRingHom.toAlgebra
   let J := Quot.out I
   have : ClassGroup.mk (FractionRing R) J = I := by
     rw [← ClassGroup.Quot_mk_eq_mk]
@@ -306,7 +306,7 @@ lemma ClassGroup.mapOfInjective_inverse_apply {R S : Type*} [CommRing R]
       map_smul' := by
         intro x m
         simp only [IsFractionRing.map, IsLocalization.map_smul] }
-  haveI : RingHomSurjective φ.symm.toRingHom := by
+  have : RingHomSurjective φ.symm.toRingHom := by
     refine { is_surjective := RingEquiv.surjective φ.symm }
   have := Submodule.map_coe φsymml ↑(Submodule.span S ((IsFractionRing.map (j := φ.toRingHom)
     (RingEquiv.injective φ)) '' (↑J : Set (FractionRing R))))

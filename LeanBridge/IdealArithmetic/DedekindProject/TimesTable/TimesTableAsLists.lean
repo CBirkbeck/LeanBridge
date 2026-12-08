@@ -389,7 +389,7 @@ lemma table_polynomial_eval {S : Type*} [Semiring S] [Module R S] [SMulCommClass
       else
       FnOfList n (List.mulPointwise (L[i]) (nPow_sq_table T (List.ofFn a) i))
       (by rw [List.mulPointwise_length, nPow_sq_table_length T' T _ i.val
-        ((Fin.pos_iff_ne_zero' _).2 h) heq (
+        (Fin.pos_iff_ne_zero.2 h) heq (
         List.length_ofFn)])
     have hpola : (fun (i : Fin (L.length)) => if i = 0 then List.mulPointwise (L[i]) (List.ofFn z)
       else List.mulPointwise (L[i]) (nPow_sq_table T (List.ofFn a) i) ) =
@@ -411,12 +411,12 @@ lemma table_polynomial_eval {S : Type*} [Semiring S] [Module R S] [SMulCommClass
       exact listOfFn_of_FnOfList n _ _
     · simp only [Fin.getElem_fin, hc, ↓reduceDIte, x]
       rw [← table_mulPointwise_eq_smul B (FnOfList n (nPow_sq_table T (List.ofFn a) i)
-         (nPow_sq_table_length T' T _ i.val ((Fin.pos_iff_ne_zero' _).2 hc) heq (
+         (nPow_sq_table_length T' T _ i.val (Fin.pos_iff_ne_zero.2 hc) heq (
         List.length_ofFn)) ) _ L[i]]
       · congr
         symm
         rw [table_nPow_sq_table_eq_pow T' T B _
-          basisMulBasis heq _ ((Fin.pos_iff_ne_zero' _).2 hc) _]
+          basisMulBasis heq _ (Fin.pos_iff_ne_zero.2 hc) _]
         exact listOfFn_of_FnOfList n _ _
       simp_rw [listOfFn_of_FnOfList]
       rfl

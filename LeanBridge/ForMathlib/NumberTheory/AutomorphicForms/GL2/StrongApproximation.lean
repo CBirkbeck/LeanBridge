@@ -146,9 +146,9 @@ lemma isUnit_add_columnShift_mul (hs : s.det = 1) : IsUnit (s 1 0 + columnShift 
   · have h₀ : max (Valued.v (s 0 0 v)) (Valued.v (s 1 0 v)) = 0 := by
       rw [← hval, h, map_zero]
     have ha : s 0 0 v = 0 :=
-      Valued.v.zero_iff.mp <| le_zero_iff.mp <| (le_max_left _ _).trans_eq h₀
+      Valued.v.zero_iff.mp <| nonpos_iff_eq_zero.mp <| (le_max_left _ _).trans_eq h₀
     have hc : s 1 0 v = 0 :=
-      Valued.v.zero_iff.mp <| le_zero_iff.mp <| (le_max_right _ _).trans_eq h₀
+      Valued.v.zero_iff.mp <| nonpos_iff_eq_zero.mp <| (le_max_right _ _).trans_eq h₀
     simpa [ha, hc] using hd v
   · filter_upwards [(s 0 0).cofinite_mem_adicCompletionIntegers,
       (s 0 1).cofinite_mem_adicCompletionIntegers, (s 1 0).cofinite_mem_adicCompletionIntegers,

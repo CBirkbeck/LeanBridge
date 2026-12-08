@@ -187,7 +187,7 @@ lemma IsChief.nontrivial_factor (hs : s.IsChief) (i : Fin s.length) : Nontrivial
   have h : ¬s i.succ ≤ s i.castSucc := fun h ↦ (hs i).ne_bot <| by
     rw [map_eq_bot_iff, QuotientGroup.ker_mk']
     exact h
-  rcases IsConcreteLE.not_le_iff_exists.mp h with ⟨x, hx, hxN⟩
+  rcases not_le_iff_exists_mem_notMem.mp h with ⟨x, hx, hxN⟩
   refine nontrivial_of_ne (QuotientGroup.mk ⟨x, hx⟩ : s.factor i) 1 fun h' ↦ hxN ?_
   rw [QuotientGroup.eq_one_iff, mem_subgroupOf] at h'
   exact h'
@@ -308,7 +308,7 @@ lemma IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi (hN : N.IsMinimalNormal) 
         hJ.eq_of_le ⟨Set.sdiff_subset.trans hJ.prop.1, htop⟩ Set.sdiff_subset
       rw [← hJU] at hU
       exact absurd rfl hU.2
-  have hJne : J.Nonempty := Set.nonempty_iff_ne_empty.mpr fun h ↦
+  have hJne : J.Nonempty := Set.ne_empty_iff_nonempty.mp fun h ↦
     top_ne_bot <| hJ.prop.2.symm.trans <| by rw [h, sSup_empty]
   rcases hJne with ⟨U₀, hU₀⟩
   have he (U : J) : Nonempty (S ≃* (U : Subgroup N)) := by

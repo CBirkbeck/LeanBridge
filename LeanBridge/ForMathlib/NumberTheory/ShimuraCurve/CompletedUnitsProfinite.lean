@@ -66,7 +66,7 @@ lemma continuous_completedUnitsReduction (N : ℕ+) :
     letI _ : TopologicalSpace (O ⧸ Ideal.span {((N : ℕ) : O)})ˣ := ⊥
     Continuous (O.completedUnitsReduction N) := by
   let _ : ∀ N : ℕ+, TopologicalSpace (O ⧸ Ideal.span {((N : ℕ) : O)})ˣ := fun _ ↦ ⊥
-  exact (continuous_apply N).comp continuous_subtype_val
+  exact (continuous_apply N).comp continuous_subtypeVal
 
 /-- **`Ô^×` is a topological group** for the inverse limit topology. -/
 lemma isTopologicalGroup_completedUnits :

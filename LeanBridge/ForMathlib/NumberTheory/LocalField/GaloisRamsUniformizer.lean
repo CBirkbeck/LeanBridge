@@ -112,7 +112,7 @@ lemma mem_ramsOfIsGalois_iff_exists_addVal (hπ : Irreducible π) : n ∈ ramsOf
   · rintro ⟨hn, hne⟩
     have hlt : lowerRamificationGroup K L (n + 1 : ℕ) < lowerRamificationGroup K L n :=
       (lowerRamificationGroup_antitone K L (by omega)).lt_of_ne hne
-    rcases IsConcreteLE.exists_of_lt hlt with ⟨σ, hσ, hσ'⟩
+    rcases exists_mem_notMem_of_lt hlt with ⟨σ, hσ, hσ'⟩
     have hσ₁ : σ ≠ 1 := fun h ↦ hσ' (h ▸ one_mem _)
     rcases ENat.ne_top_iff_exists.mp
       (mt (IsLocalRing.lowerIndex_eq_top_iff (S := 𝒪[L])).mp hσ₁) with ⟨N, hN⟩

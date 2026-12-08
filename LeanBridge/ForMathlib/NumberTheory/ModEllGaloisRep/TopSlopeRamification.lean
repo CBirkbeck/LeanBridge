@@ -58,7 +58,7 @@ variable (ℓ : ℕ) [Fact ℓ.Prime]
 at `ℓ` (Mathlib's `Padic.adicCompletionEquiv`), as a ring isomorphism. -/
 noncomputable def ringEquivAdicCompletion :
     ℚ_[ℓ] ≃+* ((HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨ℓ, Fact.out⟩).adicCompletion ℚ :=
-  RingEquivClass.toRingEquiv (adicCompletionEquiv (𝓞 ℚ) ⟨ℓ, Fact.out⟩)
+  RingEquiv.ofClass (adicCompletionEquiv (𝓞 ℚ) ⟨ℓ, Fact.out⟩)
 
 -- Mathlib's isomorphism `ℚ_ℓ ≃A[ℚ] ℚ_v` is stated for the `ℚ`-algebra structure of `ℚ_v` as a
 -- completion of `ℚ`, which instance search does not find here; only its ring structure is used.

@@ -38,7 +38,7 @@ variable {w d : ℕ}
 /-- A matrix entry, as a continuous function on the ambient group. -/
 def ambientEntry (a b : Fin d) : C(ambientGroup w d, ℂ) :=
   ⟨fun h ↦ (h : Matrix (Fin d) (Fin d) ℂ) a b,
-    (continuous_subtype_val.comp continuous_subtype_val).matrix_elem a b⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).matrix_elem a b⟩
 
 lemma ambientEntry_apply (a b : Fin d) (h : ambientGroup w d) :
     ambientEntry a b h = (h : Matrix (Fin d) (Fin d) ℂ) a b :=

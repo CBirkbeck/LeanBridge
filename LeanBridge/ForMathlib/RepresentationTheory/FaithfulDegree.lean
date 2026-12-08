@@ -28,7 +28,7 @@ lemma representation_toLin_symm_comp_asGroupHom (τ : Representation R G (Fin n 
 
 lemma character_representation {k : Type*} [Field k] (ρ : G →* GL (Fin n) k) (g : G) :
     (representation ρ).character g = (ρ g : Matrix (Fin n) (Fin n) k).trace :=
-  trace_toLin'_eq _
+  trace_mulVecLin_eq _
 
 end Matrix.GeneralLinearGroup
 

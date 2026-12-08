@@ -140,7 +140,7 @@ variable [FiniteDimensional K V] {f f' : V →ₗ[K] V}
 
 lemma finrank_inf_ker_add_one {U : Submodule K V} {φ : V →ₗ[K] K} (h : ¬U ≤ φ.ker) :
     finrank K ↥(U ⊓ φ.ker) + 1 = finrank K U := by
-  rcases IsConcreteLE.not_le_iff_exists.mp h with ⟨u, hu, hφ⟩
+  rcases not_le_iff_exists_mem_notMem.mp h with ⟨u, hu, hφ⟩
   have htop : U ⊔ φ.ker = ⊤ :=
     top_unique <| (LinearMap.span_singleton_sup_ker_eq_top φ hφ).ge.trans <|
       sup_le_sup_right ((Submodule.span_singleton_le_iff_mem u U).mpr hu) _
@@ -176,11 +176,11 @@ lemma not_ker_sub_one_le (hQ : (polarBilin Q).ker = ⊥) (hg : g ∈ orthogonalG
     have h₀ : f (((g : V →ₗ[K] V) - 1) v) = 0 := by
       rw [← Submodule.mem_bot K, ← hf]
       exact Submodule.mem_map_of_mem (LinearMap.mem_range_self _ v)
-    rwa [LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self, ← hx, polar_sub_right,
+    rwa [LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self, ← hx, polar_sub_right,
       sub_eq_zero] at h₀
   intro h
   have hxk : x ∈ ((g : V →ₗ[K] V) - 1).ker := by
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self]
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self]
     refine (Submodule.eq_bot_iff _).mp hQ _ (LinearMap.ext fun w ↦ ?_)
     rw [LinearMap.zero_apply, polarBilin_apply_apply, polar_sub_left, ← g.apply_symm_apply w,
       polar_apply_of_mem_orthogonalGroup hg, hfix, sub_self]
@@ -205,7 +205,7 @@ variable (a) [Invertible (Q a)]
 lemma ker_mul_reflection_sub_one_inf : (((g * reflection Q a : V ≃ₗ[K] V) : V →ₗ[K] V) - 1).ker ⊓
     (polarBilin Q a).ker = ((g : V →ₗ[K] V) - 1).ker ⊓ (polarBilin Q a).ker := by
   ext x
-  simp only [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe,
+  simp only [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap,
     and_congr_left_iff]
   intro hx
   rw [mul_apply_eq_comp, reflection_apply_of_polar_eq_zero Q a hx]
@@ -213,19 +213,19 @@ lemma ker_mul_reflection_sub_one_inf : (((g * reflection Q a : V ≃ₗ[K] V) : 
 lemma ker_mul_reflection_sub_one_le (ha : a ∉ ((g : V →ₗ[K] V) - 1).range) :
     (((g * reflection Q a : V ≃ₗ[K] V) : V →ₗ[K] V) - 1).ker ≤ (polarBilin Q a).ker := by
   intro y hy
-  rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+  rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
     mul_apply_eq_comp, QuadraticMap.reflection_apply, sub_eq_zero] at hy
   rw [LinearMap.mem_ker, polarBilin_apply_apply]
   by_contra hc
   refine ha ⟨(⅟(Q a) * polar Q a y)⁻¹ • (y - (⅟(Q a) * polar Q a y) • a), ?_⟩
-  rw [map_smul, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self, hy,
+  rw [map_smul, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self, hy,
     sub_sub_cancel, smul_smul, inv_mul_cancel₀ (mul_ne_zero (Invertible.ne_zero _) hc), one_smul]
 
 lemma not_ker_mul_reflection_sub_one_le (hg : g ∈ orthogonalGroup Q)
     (ha : a ∈ ((g : V →ₗ[K] V) - 1).range) :
     ¬(((g * reflection Q a : V ≃ₗ[K] V) : V →ₗ[K] V) - 1).ker ≤ (polarBilin Q a).ker := by
   rcases ha with ⟨u, hu⟩
-  rw [LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self] at hu
+  rw [LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self] at hu
   have hpolar : polar Q a (g u) = Q a := by
     have h₁ : g u = a + u := by
       rw [← hu, sub_add_cancel]
@@ -235,7 +235,7 @@ lemma not_ker_mul_reflection_sub_one_le (hg : g ∈ orthogonalGroup Q)
     linear_combination -h₂
   intro h
   have hx : g u ∈ (((g * reflection Q a : V ≃ₗ[K] V) : V →ₗ[K] V) - 1).ker := by
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
       mul_apply_eq_comp, QuadraticMap.reflection_apply, hpolar, invOf_mul_self, one_smul, ← hu,
       sub_sub_cancel, sub_self]
   exact Invertible.ne_zero (Q a) <| hpolar ▸ h hx
@@ -255,10 +255,10 @@ lemma finrank_ker_sub_one_add_one (hg : g ∈ orthogonalGroup Q)
   have hle : ((g : V →ₗ[K] V) - 1).ker ≤ (polarBilin Q a).ker := by
     rcases ha with ⟨u, hu⟩
     intro x hx
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
       sub_eq_zero] at hx
-    rw [LinearMap.mem_ker, polarBilin_apply_apply, ← hu, LinearMap.sub_apply, LinearEquiv.coe_coe,
-      one_apply_eq_self]
+    rw [LinearMap.mem_ker, polarBilin_apply_apply, ← hu, LinearMap.sub_apply,
+      LinearEquiv.coe_toLinearMap, one_apply_eq_self]
     exact polar_sub_apply_eq_zero hg u hx
   rw [← finrank_inf_ker_add_one (not_ker_mul_reflection_sub_one_le a hg ha),
     ker_mul_reflection_sub_one_inf, inf_eq_left.mpr hle]
@@ -381,10 +381,10 @@ lemma finrank_range_mul_transvection_sub_one_lt (hQ : (polarBilin Q).ker = ⊥)
     finrank K ((g * transvection Q (hs x) (polar_sub_sub_eq_zero hs x y)).toLinearMap - 1).range <
       finrank K ((g : V →ₗ[K] V) - 1).range := by
   refine finrank_range_lt_of_finrank_ker_lt <| Submodule.finrank_lt_finrank_of_lt <|
-    IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun z hz ↦ ?_, x, ?_, fun hx ↦ ?_⟩
-  · rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+    lt_iff_le_and_exists_mem_notMem.mpr ⟨fun z hz ↦ ?_, x, ?_, fun hx ↦ ?_⟩
+  · rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
       sub_eq_zero] at hz
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
       mul_apply_eq_comp, transvection_apply_of_charTwo _ _ (hs y),
       polar_sub_apply_eq_zero hg x hz, polar_sub_apply_eq_zero hg y hz, zero_smul, zero_smul,
       add_zero, add_zero, hz, sub_self]
@@ -394,11 +394,12 @@ lemma finrank_range_mul_transvection_sub_one_lt (hQ : (polarBilin Q).ker = ⊥)
       rwa [sub_add_cancel, map_app_of_mem_orthogonalGroup hg, hs, zero_add, left_eq_add] at h
     have h : g (g x - x) - (g x - x) = 0 := sub_sub_eq_zero_of_singular hQ hg hs x
     rw [map_sub] at h
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self,
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self,
       mul_apply_eq_comp, transvection_apply_of_charTwo _ _ (hs y), hx, polar_comm, hxy,
       zero_smul, add_zero, one_smul, add_sub_cancel]
     linear_combination (norm := module) h + (CharTwo.two_eq_zero : (2 : K) = 0) • (g x - x)
-  · rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_coe, one_apply_eq_self] at hx
+  · rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, one_apply_eq_self]
+      at hx
     have h : polar Q (g x - x) y + polar Q x (g y - y) = 0 := polar_sub_add_polar_sub hg hs x y
     rw [hx, polar_zero_left, hxy, zero_add] at h
     exact one_ne_zero h

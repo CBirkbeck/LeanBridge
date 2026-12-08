@@ -223,7 +223,7 @@ noncomputable def cert13 : FrobeniusCycleTypeCertificate f where
   hdisc := f_disc_mod13
   factors := {X + 2, X + 5, X - 5, X - 2, X ^ 2 - 2}
   hirr := by
-    haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+    have : Fact (Nat.Prime 13) := ⟨by norm_num⟩
     intro q hq
     fin_cases hq
     · rw [show (X + 2 : (ZMod 13)[X]) = X - C (-2) by simp only [map_neg, map_ofNat, sub_neg_eq_add]]
@@ -259,7 +259,7 @@ noncomputable def cert13 : FrobeniusCycleTypeCertificate f where
 and one irreducible quadratic (`X²−2`), so the Frobenius at `13` is a single transposition. -/
 private theorem cert13_map_natDegree :
     cert13.factors.map Polynomial.natDegree = ({1, 1, 1, 1, 2} : Multiset ℕ) := by
-  haveI : Fact (1 < 13) := ⟨by norm_num⟩
+  have : Fact (1 < 13) := ⟨by norm_num⟩
   show ({X + 2, X + 5, X - 5, X - 2, X ^ 2 - 2} : Multiset (ZMod 13)[X]).map Polynomial.natDegree
     = {1, 1, 1, 1, 2}
   rw [show (X + 2 : (ZMod 13)[X]) = X + C 2 by rw [map_ofNat],
@@ -390,7 +390,7 @@ which divides the prime `|C| = 3` and is `≠ 1`. -/
 private theorem orderOf_blockPerm_eq_three (C : Subgroup GalP) (hC : K.IsComplement' C)
     (c₀ : C) (hc0ne : c₀ ≠ 1) (hCcard : Nat.card C = 3) :
     orderOf (hRootHom gq (c₀ : GalP)) = 3 := by
-  haveI : Fact ((gq.map (algebraMap ℚ (gq.comp (X ^ 2)).SplittingField)).Splits) :=
+  have : Fact ((gq.map (algebraMap ℚ (gq.comp (X ^ 2)).SplittingField)).Splits) :=
     ⟨Gal.splits_in_splittingField_of_comp gq (X ^ 2) X_sq_natDegree_ne_zero⟩
   have hinjC : Function.Injective (rc.comp C.subtype) := by
     rw [← MonoidHom.ker_eq_bot_iff, eq_bot_iff]; intro x hx
@@ -494,12 +494,12 @@ the resolvent's block permutation (`blockSign_conj`), and `threeBlockIso` sends 
 theorem gal_f_mulEquiv :
     Nonempty ((f.map (Int.castRingHom ℚ)).Gal ≃*
       alternatingGroup (Fin 4) × Multiplicative (ZMod 2)) := by
-  haveI : Fact ((gq.map (algebraMap ℚ (gq.comp (X ^ 2)).SplittingField)).Splits) :=
+  have : Fact ((gq.map (algebraMap ℚ (gq.comp (X ^ 2)).SplittingField)).Splits) :=
     ⟨Gal.splits_in_splittingField_of_comp gq (X ^ 2) X_sq_natDegree_ne_zero⟩
   -- Schur–Zassenhaus: split off a complement `C ≅ C₃` of the normal kernel `K` (|K|=8, [G:K]=3).
   obtain ⟨C, hC, hCcard⟩ := exists_complement_card_three
-  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
-  haveI : IsCyclic C := isCyclic_of_prime_card hCcard
+  have : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have : IsCyclic C := isCyclic_of_prime_card hCcard
   -- Identify `C ≅ Multiplicative (ZMod 3)` and pick the generator `c₀`.
   let fG : C ≃* Multiplicative (ZMod 3) := (hCcard ▸ zmodCyclicMulEquiv (G := C) inferInstance).symm
   set c₀ : C := fG.symm (Multiplicative.ofAdd 1) with hc0

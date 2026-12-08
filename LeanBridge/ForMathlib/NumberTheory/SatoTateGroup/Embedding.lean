@@ -104,7 +104,7 @@ lemma charpolyDistribution_conj (g : unitaryGroup (Fin G.degree) ℂ) (hg : g �
     (G.conj g hg).charpolyDistribution = G.charpolyDistribution := by
   let φ : G.toSubgroup ≃* (G.conj g hg).toSubgroup := (MulAut.conj g).subgroupMap G.toSubgroup
   have hφ : Continuous φ :=
-    ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
+    ((continuous_const.mul continuous_subtypeVal).mul continuous_const).subtype_mk _
   have hHaar : haarProb (G.conj g hg).toSubgroup = (haarProb G.toSubgroup).map φ := by
     have _ : ((haarProb G.toSubgroup).map φ).IsHaarMeasure :=
       Measure.isHaarMeasure_map_of_isFiniteMeasure _ φ.toMonoidHom hφ φ.surjective
@@ -152,7 +152,7 @@ Sato–Tate group `SatoTateGroup.ofTorus`, a continuous bijection from a compact
 noncomputable def ofTorusEquiv : H ≃ₜ* (ofTorus H hH).toSubgroup :=
   haveI : CompactSpace H := isCompact_iff_compactSpace.mp hH.isCompact
   letI e : H ≃* H.map (uspTorusHom g) := H.equivMapOfInjective (uspTorusHom g) uspTorusHom_injective
-  haveI hcont : Continuous e := (continuous_uspTorusHom.comp continuous_subtype_val).subtype_mk _
+  haveI hcont : Continuous e := (continuous_uspTorusHom.comp continuous_subtypeVal).subtype_mk _
   { e with
     continuous_toFun := hcont
     continuous_invFun := (hcont.homeoOfEquivCompactToT2 (f := e.toEquiv)).symm.continuous }
@@ -229,7 +229,7 @@ noncomputable def regularCubeTorusEquiv : regularCubeTorus ≃ₜ* reflectionCub
         fin_cases j <;> rfl }
   haveI hcont : Continuous e := Continuous.subtype_mk
     (f := fun x : regularCubeTorus ↦ fun j ↦ x.1 (![0, 0, 1] j))
-    (continuous_pi fun j ↦ (continuous_apply (![0, 0, 1] j)).comp continuous_subtype_val) _
+    (continuous_pi fun j ↦ (continuous_apply (![0, 0, 1] j)).comp continuous_subtypeVal) _
   { e with
     continuous_toFun := hcont
     continuous_invFun := (hcont.homeoOfEquivCompactToT2 (f := e.toEquiv)).symm.continuous }
@@ -283,8 +283,8 @@ private lemma measure_charpolyCoeff_one_regularCubeRoots_pos :
     0 < haarProb _ {g | regularCubeRoots.charpolyCoeff 1 g = 0} := by
   let e : regularCubeTorus ≃ₜ* regularCubeRoots.toSubgroup := ofTorusEquiv _ _
   have hopen : IsOpen (e '' {x | x.1 1 ≠ x.1 0}) :=
-    e.toHomeomorph.isOpenMap _ <| isOpen_ne_fun ((continuous_apply 1).comp continuous_subtype_val)
-      ((continuous_apply 0).comp continuous_subtype_val)
+    e.toHomeomorph.isOpenMap _ <| isOpen_ne_fun ((continuous_apply 1).comp continuous_subtypeVal)
+      ((continuous_apply 0).comp continuous_subtypeVal)
   have hmem : ![1, Circle.exp (2 * Real.pi / 3), Circle.exp (2 * Real.pi / 3) ^ 2] ∈
       regularCubeTorus :=
     ⟨by simp [exp_two_pi_div_three_pow], by simp⟩

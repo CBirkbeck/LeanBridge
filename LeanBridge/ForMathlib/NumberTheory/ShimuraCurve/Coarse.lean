@@ -59,8 +59,8 @@ instance : (Ideal.span {(N : R)}).IsTwoSided where
 /-- The automorphism of `R/NR` induced by a ring automorphism of a ring `R`, as a homomorphism. -/
 private noncomputable def quotientNatCastAut : RingAut R →* RingAut (R ⧸ Ideal.span {(N : R)}) where
   toFun σ := Ideal.quotientEquiv _ _ σ (by rw [Ideal.map_span, Set.image_singleton, map_natCast])
-  map_one' := RingEquiv.ext fun x ↦ Quotient.inductionOn' x fun _ ↦ rfl
-  map_mul' _ _ := RingEquiv.ext fun x ↦ Quotient.inductionOn' x fun _ ↦ rfl
+  map_one' := RingEquiv.ext fun x ↦ Quotient.inductionOn x fun _ ↦ rfl
+  map_mul' _ _ := RingEquiv.ext fun x ↦ Quotient.inductionOn x fun _ ↦ rfl
 
 open Ideal.Quotient in
 /-- Reduction modulo `NR` on the units of a ring `R`, `R^× → (R/NR)^×`. -/

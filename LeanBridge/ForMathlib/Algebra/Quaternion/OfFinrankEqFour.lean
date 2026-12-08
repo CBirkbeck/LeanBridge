@@ -73,7 +73,7 @@ lemma exists_mul_self_eq_of_finrank_eq_four (h4 : finrank F D = 4) (y : D) :
 
 lemma exists_notMem_bot_mul_self_eq_of_finrank_eq_four (h2 : (2 : F) ≠ 0) (h4 : finrank F D = 4) :
     ∃ (i : D) (a : F), i ∉ (⊥ : Subalgebra F D) ∧ i * i = algebraMap F D a := by
-  rcases IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr fun h : (⊥ : Subalgebra F D) = ⊤ ↦ by
+  rcases exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr fun h : (⊥ : Subalgebra F D) = ⊤ ↦ by
     rw [Subalgebra.bot_eq_top_iff_finrank_eq_one] at h
     omega) with ⟨y, -, hy⟩
   rcases exists_mul_self_eq_of_finrank_eq_four h4 y with ⟨s, t, hst⟩

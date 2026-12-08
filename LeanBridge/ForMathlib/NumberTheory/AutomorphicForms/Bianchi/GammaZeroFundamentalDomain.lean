@@ -226,10 +226,10 @@ lemma hyperbolicVolume_setOf_smul_eq_self_of_ne_one {γ : PSL(2, ℂ)} (hγ : γ
         (SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one.mpr (Or.inr rfl))
 
 noncomputable instance : ContinuousConstSMul PSL(2, ℂ) HyperbolicThreeSpace where
-  continuous_const_smul γ := Quotient.inductionOn' γ fun g ↦ continuous_const_smul g
+  continuous_const_smul γ := Quotient.inductionOn γ fun g ↦ continuous_const_smul g
 
 noncomputable instance : SMulInvariantMeasure PSL(2, ℂ) HyperbolicThreeSpace hyperbolicVolume where
-  measure_preimage_smul γ _ hA := Quotient.inductionOn' γ fun g ↦
+  measure_preimage_smul γ _ hA := Quotient.inductionOn γ fun g ↦
     SMulInvariantMeasure.measure_preimage_smul g hA
 
 variable {g} in

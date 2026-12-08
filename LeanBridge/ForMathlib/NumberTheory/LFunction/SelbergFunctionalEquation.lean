@@ -144,8 +144,8 @@ lemma conductor_cpow_mul_gammaFactor : (D.conductor : ℂ) ^ (s / 2) * D.gammaFa
     rw [← cpow_mul_ofReal_nonneg Real.two_pi_pos.le, ← cpow_nat_mul]
     congr 1 <;> push_cast <;> ring1
   simp only [selbergGammaFactor]
-  rw [ofReal_mul, mul_cpow_ofReal_nonneg (by positivity) (by positivity), ofReal_mul,
-    mul_cpow_ofReal_nonneg (by positivity) (by positivity), hN, hJ, hK]
+  rw [ofReal_mul, ofReal_mul_cpow (by positivity), ofReal_mul, ofReal_mul_cpow (by positivity), hN,
+    hJ, hK]
   simp only [gammaFactor, hℝ, hℂ, Multiset.prod_map_mul, Multiset.map_const',
     Multiset.prod_replicate, Multiset.map_add, Multiset.prod_add, Multiset.map_map,
     Function.comp_def, gammaConst]

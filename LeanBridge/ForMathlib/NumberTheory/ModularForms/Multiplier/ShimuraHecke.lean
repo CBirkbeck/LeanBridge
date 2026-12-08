@@ -161,7 +161,7 @@ private lemma shimuraWeight_mul (hx : x ≠ 0) (hy : y ≠ 0) : shimuraCharacter
     ((x * y : ℕ) : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1) =
       (shimuraCharacter χ k t x * (x : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1)) *
         (shimuraCharacter χ k t y * (y : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1)) := by
-  rw [shimuraCharacter_mul hx hy, Nat.cast_mul, Complex.natCast_mul_natCast_cpow]
+  rw [shimuraCharacter_mul hx hy, Nat.cast_mul, Complex.natCast_mul_cpow]
   ring1
 
 /-- **The coefficients of `T_{p²}` on the square classes**: for a prime `p` with `p² ∤ t` and

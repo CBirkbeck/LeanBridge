@@ -25,7 +25,7 @@ and such that `O ≤ Oₘ`, we give some certificates for `p`-maximality of `O`.
 open BigOperators Pointwise Module
 
 lemma nonempty_sum_of_pos {n m : ℕ } (h : 0 < m + n) : Nonempty ((Fin m) ⊕ (Fin n)) := by
-  haveI : Nonempty (Fin (m + n)) := Fin.pos_iff_nonempty.mp h
+  have : Nonempty (Fin (m + n)) := Fin.pos_iff_nonempty.mp h
   exact Equiv.nonempty (finSumFinEquiv)
 
 section Proofs
@@ -68,7 +68,8 @@ lemma wFrob_linearIndependent [Nontrivial O] [Module.Free ℤ O] (w : Fin n → 
   have : (((Frob R p) ^ t : R →ₗ[ZMod p] R ) ∘ (λ j => ((basis_zmodp_algebra O p B).equivFun.symm).toFun (w j)) ) =
     (λ j => (((basis_zmodp_algebra O p B).equivFun.symm).toFun (wFrob j) )) := by
     ext j
-    simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
+      Function.comp_apply]
     erw [iter_Frob, hwFrobComp j]
     rfl
   simp_rw [this]
@@ -572,9 +573,9 @@ local notation "O*" => Subalgebra.toSubmodule (AlgHom.range (Subalgebra.inclusio
 
 include hpos B hpI B' hle b1 b2 v w wFrob v_ind w_ind hmod1 hmod2 hindv hindw hvFrobKer hwFrobComp g a c d e ab_ind hindab hmul1 hmul2
 lemma pMaximal_of_data [Module.Free ℤ Om] [Module.Finite ℤ Om]: piMaximal (p : ℤ)  O* := by
-  haveI := nonempty_sum_of_pos hpos
-  haveI := Module.Free.of_basis B
-  haveI : Nontrivial O := by
+  have : Nonempty (Fin m ⊕ Fin n) := nonempty_sum_of_pos hpos
+  have : Module.Free ℤ O := Module.Free.of_basis B
+  have : Nontrivial O := by
     rw [nontrivial_iff]
     use (B ( ⟨0, hpos⟩ : Fin (m + n))) , 0
     apply Basis.ne_zero
@@ -602,9 +603,9 @@ variable
 include wit1 wit2 aw cw hmulw ac_indw hacindw in
 omit hindab hmul1 hmul2 a c d e ab_ind in
 lemma pMaximal_of_data_witness [Module.Free ℤ Om] [Module.Finite ℤ Om]: piMaximal (p : ℤ)  O* := by
-  haveI := nonempty_sum_of_pos hpos
-  haveI := Module.Free.of_basis B
-  haveI : Nontrivial O := by
+  have : Nonempty (Fin m ⊕ Fin n) := nonempty_sum_of_pos hpos
+  have : Module.Free ℤ O := Module.Free.of_basis B
+  have : Nontrivial O := by
     rw [nontrivial_iff]
     use (B ( ⟨0, hpos⟩ : Fin (m + n))) , 0
     apply Basis.ne_zero
@@ -717,8 +718,8 @@ structure MaximalOrderCertificateOfUnramifiedLists {K : Type*} [CommRing K]
 theorem pMaximal_of_MaximalOrderCertificateOfUnramifiedLists [Module.Free ℤ Om] [Module.Finite ℤ Om]
   (C : MaximalOrderCertificateOfUnramifiedLists p O Om hm) :
   piMaximal (p : ℤ) O* := by
-  haveI := Module.Free.of_basis C.TT.basis
-  haveI : Nontrivial O := by
+  have : Module.Free ℤ O := Module.Free.of_basis C.TT.basis
+  have : Nontrivial O := by
     rw [nontrivial_iff]
     use (C.TT.basis ( ⟨0, C.hpos⟩ : Fin (0 + C.n))) , 0
     apply Basis.ne_zero

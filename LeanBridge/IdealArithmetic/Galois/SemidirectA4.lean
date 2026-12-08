@@ -88,8 +88,7 @@ theorem klein_compl : (alternatingGroup.kleinFour (Fin 4)).IsComplement' (Subgro
 /-- **`A₄` as an internal semidirect product `V₄ ⋊ C₃`** (`V₄ = kleinFour`, `C₃ = ⟨c3⟩`, acting by
 conjugation). The endpoint used to identify the sum-zero plane of the block group with `A₄`. -/
 noncomputable def A4iso :=
-  letI := klein_normal
-  SemidirectProduct.mulEquivSubgroup klein_compl
+  @SemidirectProduct.mulEquivSubgroup _ _ _ _ klein_normal klein_compl
 
 /-!
 ## The abstract iso `C₂³ ⋊ C₃ ≅ A₄ × C₂`

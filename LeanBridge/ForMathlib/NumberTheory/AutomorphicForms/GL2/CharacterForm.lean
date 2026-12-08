@@ -95,7 +95,8 @@ private lemma det_mem_units {k : GL (Fin 2) (v.adicCompletion F)}
     (mem_adicCompletionIntegers _ _ v).mp (Subring.det_mem_of_mem_gl hk)
   have h₂ : Valued.v (k : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)).det⁻¹ ≤ 1 :=
     (mem_adicCompletionIntegers _ _ v).mp (det_gl2_inv_mem hk)
-  rw [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr k.det_ne_zero))] at h₂
+  rw [map_inv₀, inv_le_one₀ (pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr k.det_ne_zero))]
+    at h₂
   exact h₁.antisymm h₂
 
 /-- **The twist by an unramified character of a spherical function is spherical.** -/

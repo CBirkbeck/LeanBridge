@@ -456,7 +456,7 @@ private lemma nonempty_mulEquiv_modularPCubedGroup (hp2 : p ≠ 2) (hG : Nat.car
       H = ⊤ :=
     hcoatom.2 H (lt_of_le_of_ne hH fun h ↦ hg (h ▸ hgH))
   have : (zpowers a).Normal := normal_zpowers hG ha
-  rcases IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hcoatom.1) with ⟨b, -, hb⟩
+  rcases exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hcoatom.1) with ⟨b, -, hb⟩
   rcases exists_mul_mul_inv_eq_pow b hG ha with ⟨e, he⟩
   rcases exists_pow_eq_one_add_prime (natCast_pow_eq_one hG ha he) (natCast_ne_one hG hnc ha hb he)
     with ⟨j, hj, hej⟩

@@ -3,11 +3,12 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.CoefficientFieldA
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbit
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield
+import TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM
 import TauCeti.NumberTheory.ModularForms.Newforms.PeterssonAdjoint
 import TauCeti.NumberTheory.ModularForms.Newforms.SelfDual
 
 /-!
-# Self-dual forms, and the coefficient field of a newform: totally real or CM
+# Self-dual forms, and complex conjugation on the coefficient field of a newform
 
 The dual of a cusp form `f = ∑ aₙ qⁿ` of level `Γ₁(N)` is the form `f̄ = ∑ conj(aₙ) qⁿ`, Tau Ceti's
 `CuspForm.conj` (LMFDB `cmf.dualform`), and `f` is self dual if its coefficients are real (LMFDB
@@ -18,23 +19,20 @@ For a newform, the Dirichlet coefficients of the L-function of `f̄` are the con
 
 The coefficient field `K = ℚ(f)` of a newform `f` of nebentypus `χ` is totally real if `f` is self
 dual, and a CM field otherwise (Ribet, *Galois representations attached to eigenforms with
-Nebentypus*, Proposition 3.2). At a prime `p ∤ N`, `conj(a_p) = χ(p)⁻¹ a_p` (Tau Ceti's
+Nebentypus*, Proposition 3.2): Tau Ceti's
+`HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff` and
+`HeckeRing.GL2.Newform.isCMField_coefficientField_iff`. The first step of the proof is here. At a
+prime `p ∤ N`, `conj(a_p) = χ(p)⁻¹ a_p` (Tau Ceti's
 `HeckeRing.GL2.EigenformAwayFromLevel.eigenvalue_eq_mul_conj`). The Galois conjugate `σ(f)` of `f`
 by an automorphism `σ` of `ℂ` is a newform of nebentypus `σ ∘ χ`
 (`HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`), so the same relation for `σ(f)` shows that `σ`
 and complex conjugation commute on `a_p` for all `p ∤ N`, hence on every `aₙ`, as two automorphisms
 of `ℂ` agreeing on almost all `a_p` agree on every coefficient
-(`HeckeRing.GL2.Newform.apply_coeff_eq_of_eventually_apply_coeff_eq`). So complex conjugation
-preserves `K`, and every embedding `φ : K → ℂ`, which extends to an automorphism of `ℂ`, satisfies
-`conj ∘ φ = φ ∘ c` for the restriction `c` of complex conjugation to `K`. If `f` is self dual, then
-`c = 1` and every embedding is real; otherwise `c ≠ 1`, every embedding is complex, and `K` is a
-quadratic extension of the fixed field of `c`, which is totally real: `K` is a CM field
-(`NumberField.IsCMField.of_forall_isConj_of_ne_one`).
+(`HeckeRing.GL2.Newform.apply_coeff_eq_of_eventually_apply_coeff_eq`), and so on `K`.
 
 ## Main definitions
 
 * `CuspForm.IsSelfDual` (LMFDB `cmf.selfdual`): self-dual cusp forms of level `Γ₁(N)`.
-* `HeckeRing.GL2.Newform.coefficientFieldConj`: complex conjugation on the coefficient field.
 
 ## Main results
 
@@ -50,14 +48,9 @@ quadratic extension of the fixed field of `c`, which is totally real: `K` is a C
   is self dual exactly when its L-function is self dual.
 * `HeckeRing.GL2.Newform.apply_conj_of_mem_coefficientField`: complex conjugation commutes on the
   coefficient field with every automorphism of `ℂ`.
-* `HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff` (LMFDB `cmf.selfdual`): the
-  coefficient field of a newform is totally real exactly when the newform is self dual.
-* `HeckeRing.GL2.Newform.isCMField_coefficientField_iff` (LMFDB `cmf.selfdual`, `cmf.dualform`):
-  the coefficient field of a newform is a CM field exactly when the newform is not self dual.
 -/
 
-open UpperHalfPlane TauCeti NumberField ComplexEmbedding CongruenceSubgroup Matrix
-  SpecialLinearGroup
+open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup
 
 open scoped ComplexConjugate
 
@@ -168,65 +161,5 @@ lemma apply_conj_of_mem_coefficientField (σ : Gal(ℂ/ℚ)) {x : ℂ} (hx : x �
       rintro _ ⟨n, rfl⟩
       exact f.apply_conj_coeff σ n
   exact DFunLike.congr_fun h ⟨x, hx⟩
-
-lemma conj_mem_coefficientField {x : ℂ} (hx : x ∈ CoefficientField f) :
-    conj x ∈ CoefficientField f := by
-  by_contra h
-  rcases IntermediateField.exists_algEquiv_apply_ne_of_notMem h with ⟨σ, hσ, hne⟩
-  exact hne <| by rw [f.apply_conj_of_mem_coefficientField σ hx, hσ ⟨x, hx⟩]
-
-/-- **Complex conjugation on the coefficient field** `ℚ(f)` of a newform, which it preserves. -/
-noncomputable def coefficientFieldConj : CoefficientField f ≃ₐ[ℚ] CoefficientField f where
-  toFun x := ⟨conj (x : ℂ), f.conj_mem_coefficientField x.2⟩
-  invFun x := ⟨conj (x : ℂ), f.conj_mem_coefficientField x.2⟩
-  left_inv x := Subtype.ext <| Complex.conj_conj _
-  right_inv x := Subtype.ext <| Complex.conj_conj _
-  map_mul' x y := Subtype.ext <| map_mul _ _ _
-  map_add' x y := Subtype.ext <| map_add _ _ _
-  map_smul' r x := Subtype.ext <| map_rat_smul _ r (x : ℂ)
-
-lemma coe_coefficientFieldConj_apply (x : CoefficientField f) :
-    (f.coefficientFieldConj x : ℂ) = conj (x : ℂ) :=
-  rfl
-
-lemma isConj_coefficientFieldConj (φ : CoefficientField f →+* ℂ) :
-    IsConj φ f.coefficientFieldConj := by
-  rcases IntermediateField.exists_algEquiv_apply_eq_of_countable φ.toRatAlgHom with ⟨σ, hσ⟩
-  refine RingHom.ext fun x ↦ ?_
-  rw [conjugate_coe_eq, RingHom.comp_apply, RingHom.coe_coe,
-    ← φ.toRatAlgHom_apply (f.coefficientFieldConj x), ← hσ, coe_coefficientFieldConj_apply,
-    f.apply_conj_of_mem_coefficientField σ x.2, hσ, RingHom.toRatAlgHom_apply]
-
-lemma coefficientFieldConj_eq_one_iff : f.coefficientFieldConj = 1 ↔ f.IsSelfDual := by
-  rw [isSelfDual_iff_forall_conj_coeff_eq]
-  refine ⟨fun h n ↦ ?_, fun h ↦ ?_⟩
-  · have hn : (f.coefficientFieldConj ⟨_, f.qExpansion_coeff_mem_coefficientField n⟩ : ℂ) =
-        (qExpansion 1 f.toCuspForm).coeff n := by
-      rw [h, AlgEquiv.one_apply]
-    rwa [coe_coefficientFieldConj_apply] at hn
-  let c : ℂ →ₐ[ℚ] ℂ := (Complex.conjAe.restrictScalars ℚ : Gal(ℂ/ℚ))
-  have hc : c.comp (CoefficientField f).val = (CoefficientField f).val :=
-    IntermediateField.algHom_ext_of_eq_adjoin ℚ (CoefficientField_def f) <| by
-      rintro _ ⟨n, rfl⟩
-      exact h n
-  exact AlgEquiv.ext fun x ↦ Subtype.ext <| DFunLike.congr_fun hc x
-
-/-- **The coefficient field of a newform is totally real exactly when the newform is self dual**
-(LMFDB `cmf.selfdual`). -/
-lemma isTotallyReal_coefficientField_iff : IsTotallyReal (CoefficientField f) ↔ f.IsSelfDual := by
-  rw [← coefficientFieldConj_eq_one_iff]
-  refine ⟨fun h ↦ ?_, fun h ↦ ⟨fun w ↦ ?_⟩⟩
-  · exact (f.isConj_coefficientFieldConj (CoefficientField f).val.toRingHom).ext <|
-      isConj_one_iff.mpr <| InfinitePlace.isReal_mk_iff.mp (h.isReal _)
-  · rw [← w.mk_embedding, InfinitePlace.isReal_mk_iff]
-    exact isConj_one_iff.mp (h ▸ f.isConj_coefficientFieldConj _)
-
-/-- **The coefficient field of a newform is a CM field exactly when the newform is not self dual**
-(LMFDB `cmf.selfdual`, `cmf.dualform`; Ribet). -/
-lemma isCMField_coefficientField_iff : IsCMField (CoefficientField f) ↔ ¬f.IsSelfDual := by
-  rw [← coefficientFieldConj_eq_one_iff]
-  refine ⟨fun _ h ↦ ?_, IsCMField.of_forall_isConj_of_ne_one f.isConj_coefficientFieldConj⟩
-  exact IsTotallyComplex.complexEmbedding_not_isReal (CoefficientField f).val.toRingHom <|
-    isConj_one_iff.mp (h ▸ f.isConj_coefficientFieldConj _)
 
 end HeckeRing.GL2.Newform

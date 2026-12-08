@@ -136,6 +136,6 @@ lemma connectedComponentOfOne_le_closure_iUnion_range_expOneParameter :
     rw [map_one, Subgroup.coe_one]
     exact hU
   exact Subgroup.connectedComponentOfOne_le_of_mem_nhds_one <| Filter.mem_of_superset
-    ((continuous_subtype_val.comp he).continuousAt.preimage_mem_nhds hU') hV
+    ((continuous_subtypeVal.comp he).continuousAt.preimage_mem_nhds hU') hV
 
 end SatoTateGroup

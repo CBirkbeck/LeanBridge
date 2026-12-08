@@ -56,7 +56,7 @@ lemma sl2Level_dvd (hH : IsOpen (SetLike.coe H)) {N : ℕ} (hN : 0 < N)
 /-- **The `SL₂`-level of an open subgroup of `GL₂(ℤ̂)` divides its level** (LMFDB
 `modcurve.sl2level`). -/
 lemma sl2Level_dvd_adelicLevel (hH : IsOpen (SetLike.coe H)) : sl2Level H ∣ adelicLevel ⊤ H :=
-  sl2Level_dvd hH (adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val))
+  sl2Level_dvd hH (adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal))
     (Gamma_adelicLevel_le_modularGamma hH)
 
 /-- The subgroup of `GL₂(ℤ̂) = ∏_ℓ GL₂(ℤ_ℓ)` of the matrices whose determinant is `1` modulo `3`:

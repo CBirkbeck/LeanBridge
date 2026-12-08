@@ -153,8 +153,8 @@ lemma Submodule.indexPID_dvd_of_le [Module.Free R M]
     have heqc := heq
     let B := Basis.reindex (Module.Free.chooseBasis R M)
        (Fintype.equivFin (Module.Free.ChooseBasisIndex R M))
-    haveI aux : Module.Finite R N₁ := Module.Finite.of_basis (Submodule.basisOfPid B N₁).2
-    haveI : Module.Finite R N₂ := Module.Finite.of_basis  (Submodule.basisOfPid B N₂).2
+    have aux : Module.Finite R N₁ := Module.Finite.of_basis (Submodule.basisOfPid B N₁).2
+    have : Module.Finite R N₂ := Module.Finite.of_basis  (Submodule.basisOfPid B N₂).2
     rw [← Module.finrank_eq_rank, ← Module.finrank_eq_rank] at heq
     norm_cast at heq
     have heq2': Module.rank R M = Module.rank R N₂ := by

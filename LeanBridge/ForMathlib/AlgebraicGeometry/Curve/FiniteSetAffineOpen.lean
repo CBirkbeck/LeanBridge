@@ -165,7 +165,7 @@ lemma valuation_lt_one_of_mem_maximalIdeal {K : Type u} [Field K] [X.Over (Spec 
       refine (P.isUnit_iff_valuation_eq_one (x := ψ a)).mp (of_not_not fun h₁ ↦ ha ?_)
       have h₂ : a ∈ q := h₁
       exact Ideal.mem_bot.mp (hb ▸ h₂)
-    rcases IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr P.integers_ne_top) with ⟨t, -, ht⟩
+    rcases exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr P.integers_ne_top) with ⟨t, -, ht⟩
     rcases IsFractionRing.div_surjective (A := X.presheaf.stalk x) t with ⟨a, b, hb, rfl⟩
     refine ht (P.mem_integers_iff.mpr ?_)
     rw [map_div₀, hunit b (nonZeroDivisors.ne_zero hb), div_one]

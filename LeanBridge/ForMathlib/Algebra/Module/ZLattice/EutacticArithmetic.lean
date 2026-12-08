@@ -118,7 +118,7 @@ lemma IsEutactic.isSimilarLattice_of_image_eq (hL : IsEutactic L) (hM : IsEutact
   · rw [hd w, ← hS, finsum_mem_image ψ.injective.injOn, finsum_mem_eq_finite_toFinset_sum _ hfin]
     rfl
   · have hxS : x ∈ minimalVectors L := hfin.mem_toFinset.mp hx
-    rw [LinearEquiv.coe_coe, (hψS x hxS).2.2, hxS.2.2, div_mul_cancel₀ _ hm.ne']
+    rw [LinearEquiv.coe_toLinearMap, (hψS x hxS).2.2, hxS.2.2, div_mul_cancel₀ _ hm.ne']
 
 /-- **A strongly eutactic lattice is arithmetic** (LMFDB `lattice.eutactic`, `lattice.arithmetic`):
 for some real `r > 0`, the inner products of the vectors of a strongly eutactic lattice `L`,

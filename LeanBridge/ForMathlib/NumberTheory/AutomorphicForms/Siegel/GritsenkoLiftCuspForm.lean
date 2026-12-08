@@ -234,7 +234,7 @@ private lemma term_mul_le (hφ : φ ∈ jacobiFormSpace (K : ℤ) N) (hN : 0 < N
       K.factorial / (π * N) ^ K * rexp (π * N) * rexp (-(π * N * ((n : ℝ) * D))) :=
     sqrt_pow_mul_rexp_le K hε (mul_pos hn' hD).le
   have h₂ : rexp (-(π * N * ((n : ℝ) * D))) ≤ rexp (-(π * N * D₀)) ^ n := by
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     have h₃ : π * N * n * D₀ ≤ π * N * n * D :=
       mul_le_mul_of_nonneg_left hZ (mul_pos hε hn').le
     linarith

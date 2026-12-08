@@ -82,7 +82,7 @@ private lemma exp_trace_torusPoint (x : l × l → ℝ) {n : Matrix l l ℚ} (hn
       mFourier k (fun p ↦ (x p : UnitAddCircle)) * cexp (-2 * π * n.trace) := by
   have hs (i j : l) : n j i = n i j := congrFun (congrFun hn i) j
   have hk' (p : l × l) : (k p : ℂ) = 2 * N * n p.1 p.2 := by exact_mod_cast hk p
-  simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply, ← Complex.exp_sum,
+  simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply, ← Complex.exp_sum,
     ← Complex.exp_add]
   congr 1
   simp [torusPoint, trace, Matrix.mul_apply, hk', Fintype.sum_prod_type, mul_add, Finset.mul_sum,

@@ -183,7 +183,7 @@ lemma matrixHom_apply : G.matrixHom g = G.matrix g :=
   rfl
 
 lemma continuous_matrixHom : Continuous G.matrixHom :=
-  continuous_subtype_val.comp continuous_subtype_val
+  continuous_subtypeVal.comp continuous_subtypeVal
 
 lemma charpolyCoeff_eq_neg_one_pow_mul_trace :
     G.charpolyCoeff i g = (-1) ^ i * (compoundMonoidHom i (G.matrix g)).trace := by

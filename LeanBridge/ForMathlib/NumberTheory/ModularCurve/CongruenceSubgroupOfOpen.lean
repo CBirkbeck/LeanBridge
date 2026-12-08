@@ -96,12 +96,12 @@ congruence subgroup. -/
 lemma Gamma_adelicLevel_le_modularGamma (hH : IsOpen (SetLike.coe H)) :
     CongruenceSubgroup.Gamma (adelicLevel ⊤ H) ≤ modularGamma H := fun g hg ↦ by
   rw [modularGamma, Subgroup.mem_comap, ← inf_comap_map_adelicReduction_adelicLevel ⊤ le_top
-    (hH.preimage continuous_subtype_val)]
+    (hH.preimage continuous_subtypeVal)]
   exact ⟨trivial, 1, one_mem H, by rw [map_one, adelicReduction_sl2zToAdelic_eq_one hg]⟩
 
 lemma sl2Level_mem (hH : IsOpen (SetLike.coe H)) :
     sl2Level H ∈ {N : ℕ | 0 < N ∧ CongruenceSubgroup.Gamma N ≤ modularGamma H} :=
-  Nat.sInf_mem ⟨_, adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val),
+  Nat.sInf_mem ⟨_, adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal),
     Gamma_adelicLevel_le_modularGamma hH⟩
 
 /-- **The `SL₂`-level of an open subgroup of `GL₂(ℤ̂)` is positive.** -/
@@ -115,7 +115,7 @@ lemma Gamma_sl2Level_le (hH : IsOpen (SetLike.coe H)) :
 
 /-- **The `SL₂`-level of an open subgroup of `GL₂(ℤ̂)` is at most its level.** -/
 lemma sl2Level_le_adelicLevel (hH : IsOpen (SetLike.coe H)) : sl2Level H ≤ adelicLevel ⊤ H :=
-  Nat.sInf_le ⟨adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtype_val),
+  Nat.sInf_le ⟨adelicLevel_pos ⊤ le_top (hH.preimage continuous_subtypeVal),
     Gamma_adelicLevel_le_modularGamma hH⟩
 
 end Matrix.GeneralLinearGroup

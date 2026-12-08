@@ -114,7 +114,8 @@ lemma isUnit_det_toMatrix₂_of_isPerfPair (b : Basis ι R K) (hC : C.IsPerfPair
   have hC' : C = b.toDualEquiv.toLinearMap ∘ₗ Matrix.toLin b b (toMatrix₂ b b C).transpose :=
     b.ext fun i ↦ b.ext fun j ↦ by simp [Basis.toDual_apply]
   have hbij : Function.Bijective C := hC.bijective_left
-  rw [hC', LinearMap.coe_comp, LinearEquiv.coe_coe, b.toDualEquiv.bijective.of_comp_iff'] at hbij
+  rw [hC', LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, b.toDualEquiv.bijective.of_comp_iff']
+    at hbij
   rw [← Matrix.det_transpose, ← LinearMap.det_toLin b, ← LinearMap.isUnit_iff_isUnit_det]
   exact (End.isUnit_iff _).mpr hbij
 

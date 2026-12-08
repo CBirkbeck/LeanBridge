@@ -594,7 +594,7 @@ lemma OfBuilderList_discr_eq_prod_discr' :
   algebraMap R Q ((Algebra.discr R (basisOfBuilderLists T l A) )) =
     ((algebraMap R Q (A.d ^ n))⁻¹ * (algebraMap R Q (∏ i, (A.B i i)))) ^ 2 *
        (Algebra.discr Q ((isAMK A).powerBasis).basis) := by
-  haveI : FiniteDimensional Q K := Module.Basis.finiteDimensional_of_finite (isAMK A).powerBasis.3
+  have : FiniteDimensional Q K := Module.Basis.finiteDimensional_of_finite (isAMK A).powerBasis.3
   have hMonic : Monic T := by
     exact Polynomial.monic_of_natDegree_le_of_coeff_eq_one n
      (le_of_eq (SubalgebraBuilderOfList _ _ A).hdeg) (SubalgebraBuilderOfList _ _ A).hm

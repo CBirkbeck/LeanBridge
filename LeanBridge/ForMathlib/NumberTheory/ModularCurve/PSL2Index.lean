@@ -137,7 +137,7 @@ lemma map_adelicDet_adelicPreimage_eq_top_iff (K : Subgroup (GL (Fin 2) (ZMod N)
 
 lemma ker_adelicReduction_adelicLevel_le (hH : IsOpen (SetLike.coe H)) :
     (adelicReduction (n := Fin 2) (adelicLevel ⊤ H)).ker ≤ H := fun g hg ↦ by
-  rw [← inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hH.preimage continuous_subtype_val)]
+  rw [← inf_comap_map_adelicReduction_adelicLevel ⊤ le_top (hH.preimage continuous_subtypeVal)]
   exact ⟨trivial, 1, one_mem H, by rw [map_one, MonoidHom.mem_ker.mp hg]⟩
 
 lemma exists_inv_mul_mem (hH : IsOpen (SetLike.coe H)) (hdet : H.map adelicDet = ⊤)

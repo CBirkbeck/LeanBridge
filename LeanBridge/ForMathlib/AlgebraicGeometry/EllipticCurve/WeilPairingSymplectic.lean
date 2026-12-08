@@ -1,3 +1,4 @@
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Representation
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Bilinear
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic
@@ -14,15 +15,14 @@ correspondence of `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SymplecticPair
 symplectic structure `⋀²E[N] ≃ μ_N`, `S ∧ T ↦ e_N(S, T)`: the example `E[N]` of LMFDB
 `alg.symplectic_isomorphism`.
 
-The automorphisms of `K` over `F` act on `E[N]` and on `μ_N`, and the Weil pairing is Galois
+The automorphisms of `K` over `F` act on `E[N]` (Tau Ceti's
+`WeierstrassCurve.torsionGaloisRepresentation`) and on `μ_N`, and the Weil pairing is Galois
 equivariant, `e_N(σ S, σ T) = σ (e_N(S, T))` (Tau Ceti's
 `WeierstrassCurve.weilPairing_torsionGaloisAction`). So the symplectic structure is an
 isomorphism of Galois modules, and `E[N]` is an example of the Galois-module variant too.
 
 ## Main definitions
 
-* `WeierstrassCurve.torsionGaloisRepresentation`: the action of `Aut(K/F)` on `E[N]`, as a
-  representation over `ℤ/Nℤ`.
 * `WeierstrassCurve.weilPairingExteriorEquiv` (LMFDB `alg.symplectic_isomorphism`): the
   symplectic structure `⋀²E[N] ≃ μ_N` of the Weil pairing.
 
@@ -38,14 +38,6 @@ namespace WeierstrassCurve
 
 variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] (W : WeierstrassCurve F)
   [W.IsElliptic] (N : ℕ)
-
-variable (K) in
-/-- The **Galois representation on `E[N]`**: an automorphism `σ` of `K` over `F` acts on the
-`N`-torsion points of `W` over `K` by applying `σ` to their coordinates, a `ℤ/Nℤ`-linear map. It
-is the mod-`N` representation `WeierstrassCurve.modGaloisRepresentation`, as a representation. -/
-noncomputable def torsionGaloisRepresentation :
-    Representation (ZMod N) (K ≃ₐ[F] K) (AddSubgroup.torsionBy (W⁄K).toAffine.Point (N : ℤ)) :=
-  (Units.coeHom _).comp (W.modGaloisRepresentation N)
 
 variable [IsSepClosed K] [NeZero N] (hN : (N : K) ≠ 0)
 
@@ -74,7 +66,8 @@ lemma isIntertwiningMap_weilPairingExteriorEquiv :
     ((W.torsionGaloisRepresentation K N).exteriorPower 2).IsIntertwiningMap
       (rootsOfUnity.algEquivRepresentation N K F) (W.weilPairingExteriorEquiv N hN).toLinearMap :=
   Representation.isIntertwiningMap_exteriorPower_two _ _ _ fun σ S T ↦ by
-    rw [LinearEquiv.coe_coe, weilPairingExteriorEquiv_ιMulti, weilPairingExteriorEquiv_ιMulti]
+    rw [LinearEquiv.coe_toLinearMap, weilPairingExteriorEquiv_ιMulti,
+      weilPairingExteriorEquiv_ιMulti]
     exact weilPairing_torsionGaloisAction W N hN σ S T
 
 end WeierstrassCurve

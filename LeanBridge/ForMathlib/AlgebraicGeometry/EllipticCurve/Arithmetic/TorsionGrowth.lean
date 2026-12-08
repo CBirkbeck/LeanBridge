@@ -56,7 +56,7 @@ def HasPrimitiveTorsionGrowth : Prop :=
 private lemma map_torsion_lt_torsion_iff {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     {f : A →+ B} (hf : Function.Injective f) : (AddCommGroup.torsion A).map f < AddCommGroup.torsion
     B ↔ ∃ P : B, IsOfFinAddOrder P ∧ P ∉ Set.range f := by
-  rw [IsConcreteLE.lt_iff_le_and_exists]
+  rw [lt_iff_le_and_exists_mem_notMem]
   constructor
   · rintro ⟨-, P, hP, hPf⟩
     refine ⟨P, hP, ?_⟩

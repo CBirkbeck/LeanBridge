@@ -284,7 +284,7 @@ lemma not_isUnit_of_relativeConductor_le {𝔪 : Ideal R} [𝔪.IsMaximal]
 lemma isUnit_of_not_relativeConductor_le {𝔪 : Ideal R} [h𝔪 : 𝔪.IsMaximal]
     (h : ¬R.relativeConductor (integralClosure ℤ K) ≤ 𝔪) : IsUnit (𝔪 : FractionalIdeal R⁰ K) := by
   rcases R.exists_notMem_integralClosure_forall_mul_mem 𝔪 with ⟨z, hzO, hz⟩
-  rcases IsConcreteLE.not_le_iff_exists.mp h with ⟨c, hcf, hc𝔪⟩
+  rcases not_le_iff_exists_mem_notMem.mp h with ⟨c, hcf, hc𝔪⟩
   rcases h𝔪.exists_inv hc𝔪 with ⟨r, a, ha, hra⟩
   have hwR {m : R} (hm : m ∈ 𝔪) : (c : K) * z * m ∈ R := by
     rw [mul_assoc]

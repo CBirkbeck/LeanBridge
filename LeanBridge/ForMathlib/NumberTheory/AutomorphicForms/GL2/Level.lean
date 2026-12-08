@@ -406,7 +406,7 @@ lemma isUniformizer_of_valued_eq {ϖ : v.adicCompletion F} (hϖ : Valued.v ϖ = 
       simp at hx'
     have hx₁ : Valued.v x ≠ 0 := by
       rwa [Ne, Valuation.zero_iff]
-    rw [map_inv₀, not_le, one_lt_inv₀ (zero_lt_iff.mpr hx₁)] at hx'
+    rw [map_inv₀, not_le, one_lt_inv₀ (pos_iff_ne_zero.mpr hx₁)] at hx'
     rw [map_mul, map_inv₀, hϖ, inv_exp, neg_neg, ← exp_log hx₁, ← exp_add]
     have hl : log (Valued.v x) < 0 := by
       rw [← exp_lt_one_iff, exp_log hx₁]

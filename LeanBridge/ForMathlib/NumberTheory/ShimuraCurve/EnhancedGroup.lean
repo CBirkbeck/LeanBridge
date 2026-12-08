@@ -72,7 +72,7 @@ lemma quotientUnitsReduction_autPmMuQuotientUnitsAction (h : M ∣ N) (w : O.aut
       O.autPmMuQuotientUnitsAction M μ w (O.quotientUnitsReduction h x) := by
   rcases x with ⟨x, -, -, -⟩
   refine Units.ext ?_
-  induction x using Quotient.inductionOn'
+  induction x using Quotient.inductionOn
   rfl
 
 /-- The action of `Aut_{±μ}(O)` on `Ô^× = lim_N (O/NO)^×` by conjugation, componentwise. -/

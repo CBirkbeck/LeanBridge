@@ -148,7 +148,7 @@ theorem satisfiesDedekindAlmostAll_of_certificate (T : ℤ[X])(pdbad : List ℕ)
     (C : CertificateDedekindAlmostAll T pdbad) :
     ∀ p , Nat.Prime p → (p ∉ pdbad) → satisfiesDedekindCriterionInt T p := by
   intro p hp hpnein
-  haveI : Fact $ Nat.Prime p := fact_iff.2 hp
+  have : Fact $ Nat.Prime p := fact_iff.2 hp
   by_cases hin : p  ∉ List.ofFn (C.p)
   · refine satisfiesDedekindCriterion_of_coprime_int T C.a C.b p _ C.hab ?_
     apply Prime.not_dvd_finsetProd (Nat.Prime.prime hp)

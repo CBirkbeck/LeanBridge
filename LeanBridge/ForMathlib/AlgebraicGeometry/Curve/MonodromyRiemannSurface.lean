@@ -108,7 +108,7 @@ variable [Finite G]
 lemma finite_preimage_branchPoints (hB : (branchPoints G X).Finite) :
     (Quotient.mk'' ⁻¹' branchPoints G X : Set X).Finite :=
   hB.preimage' fun P _ ↦ by
-    induction P using Quotient.inductionOn' with | h x => ?_
+    induction P using Quotient.inductionOn with | h x => ?_
     exact (finite_range fun g : G ↦ g • x).subset fun y hy ↦ Quotient.eq''.mp hy
 
 variable [TopologicalSpace X]

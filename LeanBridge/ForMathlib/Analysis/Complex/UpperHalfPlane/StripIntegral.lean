@@ -227,7 +227,7 @@ lemma summable_norm_mul_exp_of_hasSum (hw : 0 < w)
       ring1
     have h3 : (m : ℝ) * -(Real.pi / w * y) = -(Real.pi * (m / w) * y) := by
       ring1
-    rw [Real.norm_of_nonneg (by positivity), ← Real.exp_nat_mul, h2, h3, ← mul_assoc]
+    rw [Real.norm_of_nonneg (by positivity), ← Real.exp_natCast_mul, h2, h3, ← mul_assoc]
     exact mul_le_of_le_one_left (Real.exp_pos _).le hm.le
 
 lemma setIntegral_Ico_smul_petersson_exp_eq (hw : 0 < w)

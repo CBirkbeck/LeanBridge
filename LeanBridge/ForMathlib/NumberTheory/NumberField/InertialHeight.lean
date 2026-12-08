@@ -69,7 +69,7 @@ lemma wildInertiaSubgroup_le_ker :
   have hP : IsPGroup p ((φ : Field.absoluteGaloisGroup ℚ_[p] →* G).comp
       (wildInertiaSubgroup ℚ_[p]).subtype).range :=
     (isProP_wildInertiaSubgroup ℚ_[p] p).isPGroup_range _
-      ((isOpen_discrete ({1} : Set G)).preimage (φ.continuous.comp continuous_subtype_val))
+      ((isOpen_discrete ({1} : Set G)).preimage (φ.continuous.comp continuous_subtypeVal))
   rcases hP ⟨φ σ, ⟨σ, hσ⟩, rfl⟩ with ⟨k, hk⟩
   have hk' : φ σ ^ p ^ k = 1 := by simpa using congrArg Subtype.val hk
   rw [MonoidHom.mem_ker, ← orderOf_eq_one_iff]

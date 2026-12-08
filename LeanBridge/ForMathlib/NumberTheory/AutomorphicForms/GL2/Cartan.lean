@@ -110,7 +110,7 @@ lemma exists_eq_mul_diagGL_mul :
     refine y.det_ne_zero ?_
     have h₀ (a b : Fin 2) : y a b = 0 := by
       have hab : O.valuation (y a b) ≤ O.valuation (y i j) := hij (a, b)
-      simpa only [h, map_zero, le_zero_iff, map_eq_zero] using hab
+      simpa only [h, map_zero, nonpos_iff_eq_zero, map_eq_zero] using hab
     rw [det_fin_two, h₀ 0 0, h₀ 0 1]
     ring1
   have hdiv (a b : Fin 2) : (y i j)⁻¹ * y a b ∈ O := by

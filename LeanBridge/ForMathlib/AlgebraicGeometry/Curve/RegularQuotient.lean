@@ -247,7 +247,7 @@ variable (x) in
 lemma toPlace_hom_hom_apply [IsDiscreteValuationRing (X.toScheme.presheaf.stalk x)]
     [IsDiscreteValuationRing (X.toScheme.presheaf.stalk (σ.asIso.hom.hom x))] :
     X.toScheme.toPlace (σ.asIso.hom.hom x) = (X.toScheme.toPlace x).map (autToAlgEquiv σ) := by
-  refine (Place.eq_of_integers_le (IsConcreteLE.le_iff.mpr fun g hg ↦ ?_)).symm
+  refine (Place.eq_of_integers_le (le_iff_mem_imp_mem.mpr fun g hg ↦ ?_)).symm
   rw [Place.mem_integers_map_iff] at hg
   rcases (X.toScheme.mem_toPlace_integers_iff_exists_stalk x _).mp hg with ⟨a, ha⟩
   rcases exists_germ_eq X.toScheme.presheaf a with ⟨U, hU, s, rfl⟩

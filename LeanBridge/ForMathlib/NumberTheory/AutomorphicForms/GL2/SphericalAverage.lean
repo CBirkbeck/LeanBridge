@@ -194,11 +194,11 @@ lemma sphericalAverage_sphericalAverage (hK : IsOpen (K : Set G))
       haarMean fun k : K ↦ K.sphericalAverage (y * k * z) ψ h := by
   let U : Subgroup K := K.comap ((MulAut.conj z⁻¹).toMonoidHom.comp K.subtype)
   have hU : IsOpen (U : Set K) :=
-    hK.preimage ((continuous_const.mul continuous_subtype_val).mul continuous_const)
+    hK.preimage ((continuous_const.mul continuous_subtypeVal).mul continuous_const)
   have hc : Continuous ψ := hK.continuous_of_forall_mul_eq hψ
   simp only [sphericalAverage, mul_assoc]
   refine haarMean_comm (F := fun a b ↦ ψ (h * (a * (y * (b * z))))) hU (fun a b u hu ↦ ?_)
-    fun b ↦ hc.comp (continuous_const.mul (continuous_subtype_val.mul continuous_const))
+    fun b ↦ hc.comp (continuous_const.mul (continuous_subtypeVal.mul continuous_const))
   have hu' : z⁻¹ * u * z ∈ K := by
     simpa [U] using hu
   have he : h * (a * (y * (((b * u : K) : G) * z))) = h * (a * (y * (b * z))) * (z⁻¹ * u * z) := by
@@ -267,8 +267,8 @@ def transposeHomeomorph : O.gl2 ≃ₜ O.gl2 where
   invFun k := ⟨transposeGL k, transposeGL_mem_gl k.2⟩
   left_inv k := Subtype.ext <| transposeGL_transposeGL k.1
   right_inv k := Subtype.ext <| transposeGL_transposeGL k.1
-  continuous_toFun := (continuous_transposeGL.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_transposeGL.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_transposeGL.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_transposeGL.comp continuous_subtypeVal).subtype_mk _
 
 variable [IsTopologicalRing L] [T2Space L] [CompactSpace O]
 
@@ -309,7 +309,7 @@ lemma heckeSum_eq_card_mul_sphericalAverage (hO : IsOpen (O : Set L)) (hϖ : O.I
   have h₂ : (haarMean fun k : O.gl2 ↦ ∑ o, ψ (h * k * heckeRep ϖ r o)) =
       ∑ o, haarMean fun k : O.gl2 ↦ ψ (h * k * heckeRep ϖ r o) :=
     haarMean_sum Finset.univ fun o _ ↦
-      hc.comp ((continuous_const.mul continuous_subtype_val).mul continuous_const)
+      hc.comp ((continuous_const.mul continuous_subtypeVal).mul continuous_const)
   have h₃ (k : O.gl2) : ∑ o, ψ (h * k * heckeRep ϖ r o) = heckeSum ϖ r ψ h :=
     hϖ.heckeSum_mul hr hψ h k.2
   simp only [h₃, haarMean_const, ← h₁] at h₂

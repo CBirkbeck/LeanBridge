@@ -157,7 +157,7 @@ lemma irreducible_of_eval_mul_prime (m : ℤ) (ρ : ℝ) (d p s : ℕ) (hdn : d 
     rw [Int.norm_eq_abs]
     simp
   rw [mabs] at hrho
-  have hfnez : P ≠ 0 := Polynomial.ne_zero_of_natDegree_gt (zero_lt_iff.2 hdeg)
+  have hfnez : P ≠ 0 := Polynomial.ne_zero_of_natDegree_gt (pos_iff_ne_zero.2 hdeg)
   have hfanez' :  Polynomial.map (algebraMap ℤ ℂ) P ≠ 0 := by
     rw [Polynomial.map_ne_zero_iff]
     exact hfnez
@@ -221,7 +221,7 @@ lemma maxCoeffsAux_nonneg (P : Polynomial ℂ) : 0 ≤ maxCoeffsAux P := by
   unfold maxCoeffsAux
   by_cases h : P.natDegree = 0
   · simp only [h, ↓reduceDIte, le_refl]
-  · haveI : NeZero (P.natDegree) := { out := h }
+  · have : NeZero (P.natDegree) := { out := h }
     simp only [h, ↓reduceDIte]
     rw [WithBot.le_unbot_iff, List.coe_le_maximum_iff]
     use (‖(P.coeff ↑0)‖)
@@ -481,10 +481,10 @@ structure CertificateIrreducibleIntOfPrimeDegreeAnalysis (f : Polynomial ℤ) (l
 lemma irreducible_of_CertificateIrreducibleIntOfPrimeDegrees (f : Polynomial ℤ) (l : List ℤ)
  (C : CertificateIrreducibleIntOfPrimeDegreeAnalysis f l) : Irreducible f := by
   rw [C.hpol]
-  haveI : ∀ i , Fact $ Nat.Prime (C.p i) := by
+  have : ∀ i , Fact $ Nat.Prime (C.p i) := by
     intro i
     exact fact_iff.2 (C.hp i)
-  haveI : NeZero (C.n) := neZero_iff.2 C.hnn
+  have : NeZero (C.n) := neZero_iff.2 C.hnn
   have hlnnil : l ≠ 0 := List.ne_nil_of_length_pos (lt_trans (zero_lt_one) (C.hdeg))
   have hldrop : l = l.dropTrailingZeros := by
     rw [eq_dropTrailingZeros_iff_last_entry_ne_zero _ hlnnil]

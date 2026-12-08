@@ -80,7 +80,7 @@ lemma exists_unit_notMem_bot (b : Basis (Fin 2) F A) (h2 : (2 : F) ≠ 0) :
     have h₂ : Module.finrank F A = 1 := Subalgebra.bot_eq_top_iff_finrank_eq_one.mp h₁
     rw [Module.finrank_eq_card_basis b, Fintype.card_fin] at h₂
     exact absurd h₂ (by decide)
-  rcases IsConcreteLE.exists_of_lt hbot with ⟨a, -, ha⟩
+  rcases exists_mem_notMem_of_lt hbot with ⟨a, -, ha⟩
   rcases exists_det_leftMulMatrix_add_algebraMap_ne_zero b a (neg_ne_zero.mpr one_ne_zero)
     (fun h ↦ h2 (by linear_combination -h)) with ⟨t, ht⟩
   refine ⟨((isUnit_iff_det_leftMulMatrix_ne_zero b _).mpr ht).unit, fun h ↦ ha ?_⟩

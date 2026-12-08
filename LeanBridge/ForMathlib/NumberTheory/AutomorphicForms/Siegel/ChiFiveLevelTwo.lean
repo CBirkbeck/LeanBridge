@@ -209,7 +209,7 @@ lemma thetaConstant_smul_of_mem_siegelParabolic_of_eq (hp : p ∈ siegelParaboli
     rw [nsmul_eq_mul, Nat.cast_ofNat]
     omega
   have he (n : ℤ) : (-1 : ℂ) ^ n = cexp (π * I * n) := by
-    rw [mul_comm, Complex.exp_int_mul, exp_pi_mul_I]
+    rw [mul_comm, Complex.exp_intCast_mul, exp_pi_mul_I]
   rw [thetaConstant_smul_of_mem_siegelParabolic μ ν Ω hp, hT, hb,
     IgusaLevelTwo.thetaConstant_eq_neg_one_zpow_mul Ω hc hd, hw, he, ← mul_assoc,
     ← Complex.exp_add]
@@ -250,7 +250,7 @@ lemma cexp_pi_mul_I_eq_det_pow (hp : p ∈ siegelParabolic (Fin 2) ℤ)
     simp
     ring1
   have he : cexp (π * I * (N 0 0 + N 1 1 : ℤ)) = (-1) ^ (N 0 0 + N 1 1) := by
-    rw [mul_comm, Complex.exp_int_mul, exp_pi_mul_I]
+    rw [mul_comm, Complex.exp_intCast_mul, exp_pi_mul_I]
   generalize N 0 0 * N 1 1 - N 0 1 * N 1 0 = P at hdet
   rw [he]
   rcases Int.isUnit_iff.mp (SymplecticGroup.isUnit_det_toBlocks₂₂ ⟨p, hp⟩ :

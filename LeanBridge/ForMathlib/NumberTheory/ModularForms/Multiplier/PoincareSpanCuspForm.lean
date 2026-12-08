@@ -167,7 +167,7 @@ lemma hasSum_qExpansion_slash (hw₀ : 0 < w)
       Complex.exp (2 * Real.pi * Complex.I * (j / w) * z)) ((F ∣[k] γ) z) := by
   have he (j : ℕ) :
       Periodic.qParam w z ^ j = Complex.exp (2 * Real.pi * Complex.I * (j / w) * z) := by
-    rw [Periodic.qParam, ← Complex.exp_nat_mul]
+    rw [Periodic.qParam, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring1

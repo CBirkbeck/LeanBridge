@@ -85,7 +85,7 @@ noncomputable instance :
   smul g z := Quotient.liftOn' g (· • z) fun _ _ hab ↦
     (smul_eq_of_inv_mul_mem_center z (QuotientGroup.leftRel_apply.mp hab)).symm
   one_smul z := one_smul SL(2, ℂ) z
-  mul_smul g h z := Quotient.inductionOn₂' g h fun a b ↦ mul_smul a b z
+  mul_smul g h z := Quotient.inductionOn₂ g h fun a b ↦ mul_smul a b z
 
 lemma mk_smul_eq (g : SL(2, ℂ)) :
     (QuotientGroup.mk g : ProjectiveSpecialLinearGroup (Fin 2) ℂ) • z = g • z :=

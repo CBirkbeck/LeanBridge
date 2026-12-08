@@ -1243,6 +1243,7 @@ import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
 import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
 import TauCeti.NumberTheory.ModularForms.Newforms.AnalyticInvariants
 import TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM
 import TauCeti.NumberTheory.ModularForms.Newforms.DirectSum
 import TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
 import TauCeti.NumberTheory.ModularForms.Newforms.Fields

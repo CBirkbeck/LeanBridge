@@ -60,7 +60,7 @@ lemma identityComponent_toSubgroup_le : G.identityComponent.toSubgroup ≤ G.toS
 
 instance : ConnectedSpace G.identityComponent.toSubgroup := by
   have h : IsConnected (Subtype.val '' connectedComponent (1 : G.toSubgroup)) :=
-    isConnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+    isConnected_connectedComponent.image _ continuous_subtypeVal.continuousOn
   exact isConnected_iff_connectedSpace.mp h
 
 /-- **The identity component of a Sato–Tate group has one component**: being connected, it is its

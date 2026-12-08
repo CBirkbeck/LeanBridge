@@ -55,7 +55,8 @@ variable {l : Type*} [Fintype l] (μ ν : l → ℤ) (Ω : SiegelUpperHalfSpace 
 private lemma cexp_pi_mul_I_add_two_mul_add (z : ℂ) (k m : ℤ) :
     cexp (π * I * (z + 2 * k + m)) = (-1) ^ m * cexp (π * I * z) := by
   rw [show π * I * (z + 2 * k + m) = π * I * z + k * (2 * π * I) + m * (π * I) by ring1,
-    Complex.exp_add, Complex.exp_add, exp_int_mul_two_pi_mul_I, exp_int_mul, exp_pi_mul_I]
+    Complex.exp_add, Complex.exp_add, exp_int_mul_two_pi_mul_I, Complex.exp_intCast_mul,
+    exp_pi_mul_I]
   ring1
 
 lemma thetaConstant_add_two_smul_left (a : l → ℤ) :
@@ -436,7 +437,7 @@ lemma thetaConstant_partialInversion_smul_pow_four : thetaConstant ![ν 0, μ 1]
     norm_num
     rw [mul_pow, I_sq, neg_one_mul]
   have he : cexp (π * I * (μ 0 * ν 0 : ℤ) / 2) ^ 4 = 1 := by
-    rw [← Complex.exp_nat_mul, show (4 : ℕ) * (π * I * (μ 0 * ν 0 : ℤ) / 2) =
+    rw [← Complex.exp_natCast_mul, show (4 : ℕ) * (π * I * (μ 0 * ν 0 : ℤ) / 2) =
       (μ 0 * ν 0 : ℤ) * (2 * π * I) by push_cast; ring1, exp_int_mul_two_pi_mul_I]
   rw [thetaConstant_eq_partialInversion Ω μ ν, hμ, thetaConstant_add_two_smul_left, mul_pow,
     mul_pow, he, div_pow, hs]

@@ -83,6 +83,6 @@ lemma derivedLength_ne_of_subsingleton [Subsingleton G] [Nontrivial H] (h : IsIs
   rw [derivedLength, derivedLength, Nat.sInf_eq_zero.mpr <| .inl <| Subsingleton.elim _ _,
     ne_comm, Ne, Nat.sInf_eq_zero, not_or]
   exact ⟨fun h₀ ↦ bot_ne_top <| hH.symm.trans h₀,
-    Set.nonempty_iff_ne_empty.mp ⟨1, by simp [hH]⟩⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨1, by simp [hH]⟩⟩
 
 end Group.IsIsoclinic

@@ -60,7 +60,7 @@ lemma isClosed_ambientGroup : IsClosed (ambientGroup w d : Set (unitaryGroup (Fi
   have hc : Continuous fun A : unitaryGroup (Fin d) ℂ ↦
       (A : Matrix (Fin d) (Fin d) ℂ)ᵀ * ambientForm w d * (A : Matrix (Fin d) (Fin d) ℂ) := by
     have h₁ : Continuous fun A : unitaryGroup (Fin d) ℂ ↦ (A : Matrix (Fin d) (Fin d) ℂ) :=
-      continuous_subtype_val
+      continuous_subtypeVal
     exact (h₁.matrix_transpose.mul continuous_const).mul h₁
   exact isClosed_eq hc continuous_const
 

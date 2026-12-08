@@ -42,7 +42,7 @@ subgroup strictly containing it meets the big Bruhat cell, so it contains the We
 the two generate `GL₂(F)`. -/
 lemma isCoatom_gl2Borel : IsCoatom (GL2Borel F) := by
   refine ⟨GL2Borel.ne_top F, fun H hBH ↦ ?_⟩
-  rcases IsConcreteLE.exists_of_lt hBH with ⟨g, hgH, hgB⟩
+  rcases exists_mem_notMem_of_lt hBH with ⟨g, hgH, hgB⟩
   rcases DoubleCoset.mem_doubleCoset.mp (GL2Borel.mem_doubleCoset_weyl_of_notMem hgB) with
     ⟨x, hx, y, hy, rfl⟩
   have hw : GL2WeylElement F ∈ H := by

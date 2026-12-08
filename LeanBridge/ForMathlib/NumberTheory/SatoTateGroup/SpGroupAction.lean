@@ -48,7 +48,7 @@ lemma injective_ambientToUsp :
 
 lemma continuous_ambientToUsp_apply (a b : Fin g ⊕ Fin g) :
     Continuous fun h : ambientGroup w (g + g) ↦ ambientToUsp h a b :=
-  (continuous_subtype_val.comp continuous_subtype_val).matrix_elem _ _
+  (continuous_subtypeVal.comp continuous_subtypeVal).matrix_elem _ _
 
 lemma charpoly_ambientToUsp (h : ambientGroup w (g + g)) :
     (ambientToUsp h).charpoly = (h : Matrix (Fin (g + g)) (Fin (g + g)) ℂ).charpoly :=

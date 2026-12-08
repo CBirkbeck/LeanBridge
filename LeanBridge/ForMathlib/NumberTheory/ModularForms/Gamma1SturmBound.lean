@@ -125,7 +125,7 @@ lemma sturmBound_le_sturmBoundGamma1 (hk : 0 ≤ k) :
   have h₁ : sturmBound N k * 12 ≤ (k * (Gamma0 N).index).toNat :=
     Nat.div_mul_le_self _ 12
   have h₂ : k * ((Gamma0 N).index : ℤ) ≤ k * (Gamma1 N).index :=
-    mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (Subgroup.index_antitone (Gamma1_in_Gamma0 N))) hk
+    mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (Subgroup.index_antitone (Gamma1_le_Gamma0 N))) hk
   have h₃ : 0 ≤ k * ((Gamma0 N).index : ℤ) :=
     mul_nonneg hk (Nat.cast_nonneg _)
   have h : (sturmBound N k : ℤ) * 12 ≤ k * (Gamma1 N).index := by

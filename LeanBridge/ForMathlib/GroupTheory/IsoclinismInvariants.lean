@@ -34,7 +34,7 @@ namespace Group
 variable {G H : Type*} [Group G] [Group H]
 
 instance [IsMulCommutative G] : Subsingleton (G ⧸ center G) :=
-  ⟨fun a b ↦ Quotient.inductionOn₂' a b fun x y ↦
+  ⟨fun a b ↦ Quotient.inductionOn₂ a b fun x y ↦
     QuotientGroup.eq.mpr (by rw [center_eq_top]; trivial)⟩
 
 instance [IsMulCommutative G] : Subsingleton (commutator G) := by

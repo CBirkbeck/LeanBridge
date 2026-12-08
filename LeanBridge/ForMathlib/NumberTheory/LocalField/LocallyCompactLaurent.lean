@@ -114,7 +114,7 @@ lemma norm_ratFuncHom_le_one {g : RatFunc (ZMod p)} (hg : Valued.v g ≤ 1) :
       rwa [intValuation_lt_one_iff_mem, idealX_span, Ideal.mem_span_singleton]
     rw [← RatFunc.num_div_denom g, RatFunc.v_def, map_div₀, valuation_of_algebraMap,
       valuation_of_algebraMap, intValuation_eq_one_iff.2 hnum,
-      div_le_one₀ (zero_lt_iff.2 (intValuation_ne_zero _ _ g.denom_ne_zero))] at hg
+      div_le_one₀ (pos_iff_ne_zero.2 (intValuation_ne_zero _ _ g.denom_ne_zero))] at hg
     exact hg.not_gt hlt
   rw [ratFuncHom, RingHom.comp_apply, RatFunc.liftRingHom_apply, RingEquiv.toRingHom_eq_coe,
     RingHom.coe_coe, WithAbs.equiv_symm_apply, WithAbs.norm_toAbs_eq, map_div₀, coe_eval₂RingHom,
@@ -126,7 +126,7 @@ lemma norm_ratFuncHom_le_pow {g : RatFunc (ZMod p)} {n : ℕ}
     ‖ratFuncHom hna ht0 ht1 g‖ ≤ v t ^ n := by
   have hX : (RatFunc.X ^ n : RatFunc (ZMod p)) ≠ 0 := pow_ne_zero n RatFunc.X_ne_zero
   have h : Valued.v (g / RatFunc.X ^ n) ≤ 1 := by
-    rwa [map_div₀, div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hX))]
+    rwa [map_div₀, div_le_one₀ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hX))]
   rw [← div_mul_cancel₀ g hX, map_mul, norm_mul, map_pow, ratFuncHom_X, norm_pow,
     WithAbs.norm_toAbs_eq]
   exact mul_le_of_le_one_left (pow_nonneg (v.nonneg t) n) (norm_ratFuncHom_le_one hna ht0 ht1 h)

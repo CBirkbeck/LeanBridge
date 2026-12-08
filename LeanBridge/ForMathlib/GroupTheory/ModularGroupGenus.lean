@@ -56,7 +56,7 @@ abbrev Cosets : Type :=
 variable [Γ.FiniteIndex]
 
 instance : Finite (Cosets Γ) :=
-  haveI : (Γ ⊔ Subgroup.center SL(2, ℤ)).FiniteIndex := Γ.finiteIndex_of_le le_sup_left
+  have : (Γ ⊔ Subgroup.center SL(2, ℤ)).FiniteIndex := Γ.finiteIndex_of_le le_sup_left
   inferInstance
 
 /-- The permutation triple of the action of `S`, `(S * T)⁻¹` and `T` on the cosets of `±Γ`, numbered

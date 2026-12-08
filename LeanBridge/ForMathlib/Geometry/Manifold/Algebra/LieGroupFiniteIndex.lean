@@ -16,16 +16,13 @@ finite index.
 
 A closed subgroup `K` of `G` is a Lie group, modelled on its Lie algebra, by Cartan's
 closed-subgroup theorem (Tau Ceti's
-`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So `K` is
-locally path-connected, its model being a real normed space, and its identity component lies in
-each of its subgroups of finite index.
+`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So the
+identity component of `K` lies in each of its subgroups of finite index.
 
 ## Main results
 
 * `LieGroup.connectedComponentOfOne_le_of_finiteIndex`: a subgroup of finite index of a
   finite-dimensional real Lie group contains its identity component.
-* `Subgroup.locallyPathConnectedSpace_of_isClosed`: a closed subgroup of a finite-dimensional real
-  Lie group is locally path-connected.
 * `Subgroup.connectedComponentOfOne_le_of_isClosed`: a subgroup of finite index of a closed subgroup
   `K` of a finite-dimensional real Lie group contains the identity component of `K`.
 -/
@@ -59,16 +56,6 @@ lemma LieGroup.connectedComponentOfOne_le_of_finiteIndex (I : ModelWithCorners �
 namespace Subgroup
 
 variable {K : Subgroup G}
-
-/-- **A closed subgroup of a finite-dimensional real Lie group is locally path-connected**: it is a
-manifold modelled on its Lie algebra, a real normed space, by the closed-subgroup theorem. -/
-lemma locallyPathConnectedSpace_of_isClosed (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G]
-    (hK : IsClosed (K : Set G)) : LocallyPathConnectedSpace K := by
-  have _ : T2Space G := I.t2Space_of_lieGroup ∞
-  have _ : BoundarylessManifold I G := ContMDiffMul.boundarylessManifold
-  rcases nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed (I := I) hK with ⟨D⟩
-  let _ : ChartedSpace (lieSubalgebraOfSubgroup (I := I) K).toSubmodule K := D.chartedSpace
-  exact ChartedSpace.locallyPathConnectedSpace (lieSubalgebraOfSubgroup (I := I) K).toSubmodule K
 
 /-- **A subgroup `L` of finite index of a closed subgroup `K` of a finite-dimensional real Lie group
 contains the identity component `K⁰`**, closed or not: `K` is a Lie group by the closed-subgroup

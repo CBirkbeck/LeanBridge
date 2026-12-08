@@ -56,7 +56,7 @@ theorem LinearIndependent.mapₛₗ {v : ι → M} {f : M →ₛₗ[g] N}
     (hf_inj : Submodule.comap (Finsupp.linearCombination R v) (LinearMap.ker f) ≤ RingHom.ker g • ⊤) :
     LinearIndependent S (f ∘ v) := by
   rw [linearIndependent_iff_ker]
-  haveI : Inhabited M := ⟨0⟩
+  let : Inhabited M := ⟨0⟩
   rw [← le_bot_iff, Finsupp.linearCombination_comp]
   intros x hx
   let x' : ι →₀ R := x.mapRange g' (map_zero g')

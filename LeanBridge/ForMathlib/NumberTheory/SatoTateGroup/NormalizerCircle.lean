@@ -62,8 +62,8 @@ lemma not_connectedSpace_satoTateTorusNormalizer : ¬ConnectedSpace satoTateToru
     ext g
     exact ⟨fun hg hg' ↦ not_isSatoTateTorusMatrix_of_isSatoTateAntidiagonalMatrix hg' hg,
       fun hg ↦ Or.resolve_right g.2 hg⟩
-  have hT' : IsClopen T := ⟨isClosed_setOf_isSatoTateTorusMatrix.preimage continuous_subtype_val,
-    hT ▸ (isClosed_setOf_isSatoTateAntidiagonalMatrix.preimage continuous_subtype_val).isOpen_compl⟩
+  have hT' : IsClopen T := ⟨isClosed_setOf_isSatoTateTorusMatrix.preimage continuous_subtypeVal,
+    hT ▸ (isClosed_setOf_isSatoTateAntidiagonalMatrix.preimage continuous_subtypeVal).isOpen_compl⟩
   rcases isClopen_iff.mp hT' with h | h
   · exact Set.eq_empty_iff_forall_notMem.mp h 1 isSatoTateTorusMatrix_one
   · have hJ : (⟨satoTateJ, satoTateJ_mem_satoTateTorusNormalizer⟩ : satoTateTorusNormalizer) ∈ T :=
@@ -76,7 +76,7 @@ lemma not_connectedSpace_satoTateNU1 : ¬ConnectedSpace satoTateNU1.toSubgroup :
   not_connectedSpace_satoTateTorusNormalizer
 
 lemma satoTateTorus_lt_satoTateTorusNormalizer : satoTateTorus < satoTateTorusNormalizer :=
-  IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun _ ↦ Or.inl, satoTateJ,
+  lt_iff_le_and_exists_mem_notMem.mpr ⟨fun _ ↦ Or.inl, satoTateJ,
     satoTateJ_mem_satoTateTorusNormalizer, not_isSatoTateTorusMatrix_satoTateJ⟩
 
 lemma relIndex_satoTateTorus : satoTateTorus.relIndex satoTateTorusNormalizer = 2 := by
@@ -91,8 +91,8 @@ lemma relIndex_satoTateTorus : satoTateTorus.relIndex satoTateTorusNormalizer = 
 lemma not_lt_satoTateTorusNormalizer {K : Subgroup (unitaryGroup (Fin 2) ℂ)}
     (hTK : satoTateTorus < K) : ¬K < satoTateTorusNormalizer := by
   intro hKN
-  rcases IsConcreteLE.exists_of_lt hTK with ⟨x, hxK, hxT⟩
-  rcases IsConcreteLE.exists_of_lt hKN with ⟨y, hyN, hyK⟩
+  rcases exists_mem_notMem_of_lt hTK with ⟨x, hxK, hxT⟩
+  rcases exists_mem_notMem_of_lt hKN with ⟨y, hyN, hyK⟩
   have hx : IsSatoTateAntidiagonalMatrix x := Or.resolve_left (hKN.le hxK) hxT
   have hy : IsSatoTateAntidiagonalMatrix y := Or.resolve_left hyN fun h ↦ hyK (hTK.le h)
   have h : x⁻¹ * y ∈ K := hTK.le (hx.star.mul hy)

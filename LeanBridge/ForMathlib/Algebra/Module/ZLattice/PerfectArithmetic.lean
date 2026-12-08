@@ -209,7 +209,7 @@ lemma IsPerfect.isSimilarLattice_of_mapsTo (h : IsPerfect L) (ψ : EuclideanSpac
     refine BilinForm.isSimilarLattice_of_map_eq ψ
       (pow_pos (div_pos (minimum_pos_of_mem_minimalVectors (hS hx)) h.minimum_pos) 2)
       (h.inner_map_eq ψ.toLinearMap fun y hy ↦ ?_) hLM
-    rw [LinearEquiv.coe_coe, (hS hy).2.2, hy.2.2, div_mul_cancel₀ _ h.minimum_pos.ne']
+    rw [LinearEquiv.coe_toLinearMap, (hS hy).2.2, hy.2.2, div_mul_cancel₀ _ h.minimum_pos.ne']
 
 variable [DiscreteTopology L] [IsZLattice ℝ L] {κ : Type*} [Fintype κ] (b : Basis κ ℤ L) in
 lemma inner_eq_sum_repr_mul (hx : x ∈ L) (hy : y ∈ L) : ⟪x, y⟫_ℝ =

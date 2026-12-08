@@ -255,7 +255,7 @@ private lemma koecher_aux (hΓ : SymplecticGroup.IsArithmetic Γ) (hf : f ∈ mo
   have hKs : K ^ s ≤ Real.exp (-2 * π *
       ((((dualLevi _ hUm : Equiv.Perm (dualLattice Γ)) ^ s) T : Matrix l l ℚ).trace : ℝ)) *
         ‖b.equivFun (a T)‖ := by
-    rw [← Real.exp_log hK₀, ← Real.exp_nat_mul, ← Real.exp_log hv, ← Real.exp_add]
+    rw [← Real.exp_log hK₀, ← Real.exp_natCast_mul, ← Real.exp_log hv, ← Real.exp_add]
     refine Real.exp_le_exp.mpr ?_
     rw [trace_dualLevi_pow]
     linarith

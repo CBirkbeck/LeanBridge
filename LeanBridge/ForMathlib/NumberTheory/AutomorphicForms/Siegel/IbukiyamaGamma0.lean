@@ -120,7 +120,7 @@ private lemma thetaConstant_partialInversion_smul_embedFirst_lowerUnipotent_smul
       map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent (2 * k))) • Ω) ^ 4 = thetaConstant
         ![ν 0, μ 1] ![μ 0, ν 1] (map (Int.castRingHom ℝ) partialInversion • Ω) ^ 4 := by
   have he : cexp (π * I * (-k : ℤ) * ((![ν 0, μ 1] 0 : ℤ) : ℂ) ^ 2 / 2) ^ 4 = 1 := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     exact Complex.exp_eq_one_iff.mpr ⟨-k * ν 0 ^ 2, by simp; ring1⟩
   rw [← mul_smul, map_partialInversion_mul_embedFirst_lowerUnipotent, mul_smul, ← mul_neg 2 k,
     thetaConstant_embedFirst_upperUnipotent_smul, mul_pow, he, one_mul]
@@ -153,7 +153,7 @@ lemma thetaConstant_partialInversion_smul_sq :
   have hs : ((-I * Ω.val 0 0) ^ (1 / 2 : ℂ)) ^ 2 = -I * Ω.val 0 0 := by
     simp
   have he : cexp (π * I * (μ 0 * ν 0 : ℤ) / 2) ^ 2 * cexp (-(π * I * (μ 0 * ν 0 : ℤ))) = 1 := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add, ← Complex.exp_zero]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add, ← Complex.exp_zero]
     congr 1
     push_cast
     ring1
@@ -173,7 +173,7 @@ private lemma thetaConstant_partialInversion_smul_embedFirst_lowerUnipotent_smul
           (map (Int.castRingHom ℝ) partialInversion • Ω) ^ 2 := by
   have he : cexp (π * I * (-k : ℤ) * ((![ν 0, μ 1] 0 : ℤ) : ℂ) ^ 2 / 2) ^ 2 =
       cexp (-(π * I * k * ν 0 ^ 2)) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     simp
     ring1
@@ -545,7 +545,7 @@ private lemma prod_phase {S : Matrix (Fin 2) (Fin 2) ℤ} (hS : Sᵀ = S) :
   have h10 : S 1 0 = S 0 1 := IsSymm.apply hS 0 1
   rw [prod_sixChars]
   simp only [liftChar_cons, ZMod.val_zero, ZMod.val_one, Nat.cast_zero, Nat.cast_one,
-    ← Complex.exp_nat_mul, ← Complex.exp_add]
+    ← Complex.exp_natCast_mul, ← Complex.exp_add]
   refine Complex.exp_eq_one_iff.mpr ⟨-(3 * S 0 0 + S 0 1 + 3 * S 1 1), ?_⟩
   simp [dotProduct, mulVec, h10]
   ring1

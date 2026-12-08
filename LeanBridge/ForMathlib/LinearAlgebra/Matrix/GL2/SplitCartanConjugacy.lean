@@ -103,7 +103,7 @@ lemma exists_isDiag_ne_of_le (h : cartanSubgroup b ≤ diagonalTorus F 2) {c : F
     have h₂ : Module.finrank F A = 1 := Subalgebra.bot_eq_top_iff_finrank_eq_one.mp h₁
     rw [Module.finrank_eq_card_basis b, Fintype.card_fin] at h₂
     exact absurd h₂ (by decide)
-  rcases IsConcreteLE.exists_of_lt hbot with ⟨a, -, ha⟩
+  rcases exists_mem_notMem_of_lt hbot with ⟨a, -, ha⟩
   rcases exists_det_leftMulMatrix_add_algebraMap_ne_zero b a hc hc₁ with ⟨t, ht⟩
   have hu : (Algebra.leftMulMatrix b (a + algebraMap F A t)).IsDiag := by
     have hmem : unitsLeftMulMatrix b ((isUnit_iff_det_leftMulMatrix_ne_zero b _).mpr ht).unit ∈

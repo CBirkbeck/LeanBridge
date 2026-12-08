@@ -165,7 +165,7 @@ lemma primes_below_bound_of_factorization' (B : ℕ)
       rw [← Ideal.span_singleton_prime, ← (Ideal.span_singleton_generator _ ).symm]
       exact hPP
       · exact hpn
-    haveI hpM : Ideal.IsMaximal (Ideal.span {p} ):= by
+    have hpM : Ideal.IsMaximal (Ideal.span {p} ):= by
       rw [← hPeq]
       refine IsPrime.to_maximal_ideal ?_
       rw [hPeq]

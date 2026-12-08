@@ -494,7 +494,7 @@ private lemma norm_dual_le_of_forall_shiftedPoint
     · simp [hn]
     have e :
         ((rexp (-(2 * π / 5)) : ℝ) : ℂ) ^ traceNat n = cexp (-(2 * π / 5) * (traceNat n : ℂ)) := by
-      rw [ofReal_exp, ← Complex.exp_nat_mul]
+      rw [ofReal_exp, ← Complex.exp_natCast_mul]
       congr 1
       push_cast
       ring1
