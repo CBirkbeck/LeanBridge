@@ -2,10 +2,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.ClassicalLiftCent
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.ClassicalLiftCuspidal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.Hecke
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Delta
-import LeanBridge.ForMathlib.NumberTheory.Padics.HeightOneSpectrum
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
 import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
 import TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue
+import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
 # The Hecke eigenvalues of the adelic lift

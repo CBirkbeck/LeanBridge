@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import LeanBridge.ForMathlib.NumberTheory.Padics.HeightOneSpectrum
 import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction

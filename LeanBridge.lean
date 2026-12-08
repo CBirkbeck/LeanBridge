@@ -236,7 +236,6 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.ExpAddInvIntegral
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.Data.Finsupp.Weight
 import LeanBridge.ForMathlib.Data.List.OfFn
-import LeanBridge.ForMathlib.Data.Matrix.Block
 import LeanBridge.ForMathlib.FieldTheory.AlgebraGaloisClosure
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
 import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
@@ -1306,7 +1305,6 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquival
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree
 import LeanBridge.ForMathlib.NumberTheory.Padics.Expansion
-import LeanBridge.ForMathlib.NumberTheory.Padics.HeightOneSpectrum
 import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.HasseMinkowski
 import LeanBridge.ForMathlib.NumberTheory.RamificationInertia.AbsoluteGaloisInertia
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent
