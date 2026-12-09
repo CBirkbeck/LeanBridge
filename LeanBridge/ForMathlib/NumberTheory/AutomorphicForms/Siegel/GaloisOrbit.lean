@@ -212,8 +212,8 @@ lemma galoisOrbit_eq_iff (hG : IsHeckeEigenform ρ G) (ha : HasSiegelFourierExpa
 
 /-- **Galois orbits are disjoint**: the Galois orbits of two eigenforms that are not Galois
 conjugate are disjoint. -/
-lemma disjoint_galoisOrbit (h : ¬IsGaloisConjugate Γ₀ b F G) :
+lemma disjoint_galoisOrbit (hFG : ¬IsGaloisConjugate Γ₀ b F G) :
     Disjoint (galoisOrbit ρ Γ₀ b F) (galoisOrbit ρ Γ₀ b G) :=
-  Set.disjoint_left.mpr fun _ hF hG ↦ h <| hF.2.trans Fact.out hG.2.symm
+  Set.disjoint_left.mpr fun _ hF hG ↦ hFG <| hF.2.trans Fact.out hG.2.symm
 
 end SiegelUpperHalfSpace

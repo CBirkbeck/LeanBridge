@@ -156,10 +156,10 @@ private lemma toLex_le_of_forall_sum_le {a b : Fin n → ℤ} (hab : ∀ m : ℕ
 
 /-- **The highest weight of the rational Weyl module `V_λ` is `λ`**: `λ` is a weight of `V_λ` and
 dominates all of its weights, hence is lexicographically largest. -/
-lemma highestWeight_rationalWeylRep (l : DominantWeight n) :
-    highestWeight (W := (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule)
-      (rationalWeylRep ℂ n l) = l.1 :=
-  highestWeight_eq (weightSpace_rationalWeylRep_self_ne_bot ℂ l) fun _ ha ↦
+lemma highestWeight_rationalWeylRep (μ : DominantWeight n) :
+    highestWeight (W := (weylModuleOfShape ℂ n μ.detShiftShape).toSubmodule)
+      (rationalWeylRep ℂ n μ) = μ.1 :=
+  highestWeight_eq (weightSpace_rationalWeylRep_self_ne_bot ℂ μ) fun _ ha ↦
     toLex_le_of_forall_sum_le (sum_le_sum_of_weightSpace_rationalWeylRep_ne_bot ha)
 
 /-- **The highest weight of `det ^ m` is `(m, …, m)`**; for `m = 1` this is the knowl's

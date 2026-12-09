@@ -161,13 +161,13 @@ lemma negKronecker_natAbs_mul_sq {D : ℤ} (hD : D.IsFundamentalDiscr) (hD₀ : 
       rw [Int.cast_natCast, Ne, ZMod.natCast_eq_zero_iff]
       exact hpf), mul_one]
 
-lemma negKronecker_eq_zero_of_dvd {N : ℤ} (h : (p : ℤ) ∣ N) : negKronecker p N = 0 := by
+lemma negKronecker_eq_zero_of_dvd {N : ℤ} (hpN : (p : ℤ) ∣ N) : negKronecker p N = 0 := by
   rw [negKronecker]
   split_ifs with hp2
   · subst hp2
-    rw [ZMod.χ₈_int_eq_if_mod_eight, ite_eq_left (by push_cast at h; omega)]
+    rw [ZMod.χ₈_int_eq_if_mod_eight, ite_eq_left (by push_cast at hpN; omega)]
   · rw [legendreSym.eq_zero_iff, Int.cast_neg, neg_eq_zero, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    exact h
+    exact hpN
 
 lemma negKronecker_mul_sq (N : ℤ) {d : ℕ} (hd : ¬p ∣ d) :
     negKronecker p (N * d ^ 2) = negKronecker p N := by
@@ -202,7 +202,7 @@ termination_by Δ.natAbs
 
 variable {k : ℤ} {f : Newform 1 (2 * k)} {φ : ℍ × ℂ → ℂ}
 
-lemma jacobiDiscrCoeff_eq_zero_of_emod_four {N : ℕ} (h : N % 4 = 1 ∨ N % 4 = 2) :
+lemma jacobiDiscrCoeff_eq_zero_of_emod_four {N : ℕ} (h4 : N % 4 = 1 ∨ N % 4 = 2) :
     jacobiDiscrCoeff φ N = 0 := by
   rw [jacobiDiscrCoeff, ite_eq_right (by omega), ite_eq_right (by omega)]
 

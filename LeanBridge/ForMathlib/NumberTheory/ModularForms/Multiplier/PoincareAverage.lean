@@ -329,7 +329,7 @@ private lemma norm_mul_norm_I_add_round_le {u v : ℂ} (hu : u ≠ 0) (huv : ‖
   rw [mul_add, mul_div_cancel₀ _ hu'.ne'] at h5
   linarith
 
-private lemma zpow_neg_mul_zpow_neg_le {U V W : ℝ} (hU : 0 < U) (hW : 0 < W) (h : U * W ≤ 3 * V)
+private lemma zpow_neg_mul_zpow_neg_le {U V W : ℝ} (hU : 0 < U) (hW : 0 < W) (hUWV : U * W ≤ 3 * V)
     (p : ℤ) {q : ℤ} (hq : 0 ≤ q) : U ^ (-p) * V ^ (-q) ≤ 3 ^ q * (U ^ (-(p + q)) * W ^ (-q)) := by
   have hUW : 0 < U * W / 3 := by
     positivity
@@ -363,12 +363,12 @@ private lemma zpowBound_nonneg (p q : ℤ) (γ : SL(2, ℤ)) : 0 ≤ zpowBound z
   positivity
 
 private lemma norm_eisSummand_mul_norm_eisSummand_le (p : ℤ) {q : ℤ} (hq : 0 ≤ q) (γ : SL(2, ℤ))
-    (h : ‖(γ 0 0 : ℂ) * z + γ 0 1‖ ≤ ‖(γ 1 0 : ℂ) * z + γ 1 1‖) :
+    (hγ : ‖(γ 0 0 : ℂ) * z + γ 0 1‖ ≤ ‖(γ 1 0 : ℂ) * z + γ 1 1‖) :
     ‖eisSummand p (γ 0) z‖ * ‖eisSummand q (γ 1) z‖ ≤ zpowBound z p q γ := by
   have hu : (γ 0 0 : ℂ) * z + γ 0 1 ≠ 0 := apply_zero_mul_add_ne_zero z γ
   simp only [zpowBound, eisSummand, norm_zpow]
   exact zpow_neg_mul_zpow_neg_le (norm_pos_iff.mpr hu)
-    (norm_pos_iff.mpr (I_add_intCast_ne_zero _)) (norm_mul_norm_I_add_round_le hu h) p hq
+    (norm_pos_iff.mpr (I_add_intCast_ne_zero _)) (norm_mul_norm_I_add_round_le hu hγ) p hq
 
 private lemma injective_apply_zero_round : Function.Injective fun γ : SL(2, ℤ) ↦
     (γ 0, round (((γ 1 0 : ℂ) * z + γ 1 1) / ((γ 0 0 : ℂ) * z + γ 0 1)).re) := by

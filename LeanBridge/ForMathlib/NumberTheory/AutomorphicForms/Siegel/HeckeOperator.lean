@@ -87,10 +87,10 @@ lemma exists_mem_rightCosetRep_mul_eq_mul_rightCosetRep {G : Type*} [Group G] {�
 variable {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ (GL (Fin n) ℂ) V) (f : SiegelUpperHalfSpace (Fin n) → V)
 
-/-- **The slash operator is a right action of `GSp(2g, ℚ)⁺`**: `f ∣ αβ = (f ∣ α) ∣ β`, by the
+/-- **The slash operator is a right action of `GSp(2g, ℚ)⁺`**: `f ∣ xy = (f ∣ x) ∣ y`, by the
 multiplicativity of the multiplier and the cocycle relation of the automorphy factor. -/
-lemma gspSlash_mul (α β : gspPlus (Fin n)) :
-    gspSlash ρ (α * β) f = gspSlash ρ β (gspSlash ρ α f) := by
+lemma gspSlash_mul (x y : gspPlus (Fin n)) :
+    gspSlash ρ (x * y) f = gspSlash ρ y (gspSlash ρ x f) := by
   ext τ
   simp only [gspSlash, gspDenomGL_mul, gspSmul_mul, multiplier_mul, mul_inv_rev, map_mul,
     mul_apply_eq_comp, map_smul, smul_smul, Rat.cast_mul, mul_zpow, mul_comm]

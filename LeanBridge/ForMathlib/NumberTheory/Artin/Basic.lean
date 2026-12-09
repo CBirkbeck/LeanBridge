@@ -57,14 +57,14 @@ lemma isGalois_fixedField_ker (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K
   (InfiniteGalois.normal_iff_isGalois _).mp <|
     (φ.fixingSubgroup_fixedField_ker hφ).symm ▸ φ.normal_ker
 
-lemma finrank_fixedField_ker {G : Type*} [Group G] (φ : Gal(AlgebraicClosure K/K) →* G)
-    (hφ : IsOpen (φ.ker : Set Gal(AlgebraicClosure K/K))) :
-    Module.finrank K (fixedField φ.ker) = Nat.card φ.range := by
-  have : FiniteDimensional K (fixedField φ.ker) := φ.finiteDimensional_fixedField_ker hφ
-  have : IsGalois K (fixedField φ.ker) := φ.isGalois_fixedField_ker hφ
+lemma finrank_fixedField_ker {G : Type*} [Group G] (ψ : Gal(AlgebraicClosure K/K) →* G)
+    (hψ : IsOpen (ψ.ker : Set Gal(AlgebraicClosure K/K))) :
+    Module.finrank K (fixedField ψ.ker) = Nat.card ψ.range := by
+  have : FiniteDimensional K (fixedField ψ.ker) := ψ.finiteDimensional_fixedField_ker hψ
+  have : IsGalois K (fixedField ψ.ker) := ψ.isGalois_fixedField_ker hψ
   rw [← IsGalois.card_aut_eq_finrank, ← Nat.card_congr (InfiniteGalois.normalAutEquivQuotient
-    (⟨φ.ker, φ.ker.isClosed_of_isOpen hφ⟩ : ClosedSubgroup Gal(AlgebraicClosure K/K))).toEquiv,
-    Nat.card_congr (QuotientGroup.quotientKerEquivRange φ).toEquiv]
+    (⟨ψ.ker, ψ.ker.isClosed_of_isOpen hψ⟩ : ClosedSubgroup Gal(AlgebraicClosure K/K))).toEquiv,
+    Nat.card_congr (QuotientGroup.quotientKerEquivRange ψ).toEquiv]
 
 end MonoidHom
 

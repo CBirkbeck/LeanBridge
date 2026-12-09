@@ -227,8 +227,8 @@ lemma mem_hnfSet {K c : ℕ} :
     refine ⟨b, by omega, j, ⟨hj, ?_⟩, by omega, rfl, rfl⟩
     rwa [Nat.sub_eq_of_eq_add hK.symm]
 
-lemma card_filter_range_mul_mod (N k : ℕ) (P : ℕ → Prop) [DecidablePred P] :
-    ((range (k * N)).filter fun j ↦ P (j % N)).card = k * ((range N).filter P).card := by
+lemma card_filter_range_mul_mod (n k : ℕ) (P : ℕ → Prop) [DecidablePred P] :
+    ((range (k * n)).filter fun j ↦ P (j % n)).card = k * ((range n).filter P).card := by
   induction k with
   | zero => simp
   | succ k ih =>

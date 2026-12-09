@@ -135,9 +135,9 @@ variable [IsHeckeTriple (glTotallyPositive F) Γ Γ]
 
 variable {k Γ f} in
 private lemma slash_eq_of_mul_inv_mem (hf : f ∈ slashInvariants k Γ) {x y : GL (Fin 2) F}
-    (hx : IsTotallyPositive x.det.val) (h : y * x⁻¹ ∈ Γ) : slash k x f = slash k y f := by
+    (hx : IsTotallyPositive x.det.val) (hyx : y * x⁻¹ ∈ Γ) : slash k x f = slash k y f := by
   rw [← inv_mul_cancel_right y x,
-    slash_mul k _ _ f (isTotallyPositive_det ⟨_, IsHeckeTriple.left_le (H₂ := Γ) h⟩) hx, hf _ h]
+    slash_mul k _ _ f (isTotallyPositive_det ⟨_, IsHeckeTriple.left_le (H₂ := Γ) hyx⟩) hx, hf _ hyx]
 
 variable (D : HeckeCoset (glTotallyPositive F) Γ Γ)
 

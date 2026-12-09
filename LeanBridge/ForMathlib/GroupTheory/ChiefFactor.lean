@@ -233,8 +233,8 @@ namespace NormalLattice
 instance : BoundedOrder (NormalLattice G) :=
   Subtype.boundedOrder normal_bot normal_top
 
-lemma isMinimalNormal_map_of_covBy {N M : NormalLattice G} (h : N ⋖ M) :
-    (M.1.map (QuotientGroup.mk' N.1)).IsMinimalNormal := by
+lemma isMinimalNormal_map_of_covBy {N' M : NormalLattice G} (h : N' ⋖ M) :
+    (M.1.map (QuotientGroup.mk' N'.1)).IsMinimalNormal := by
   refine isMinimalNormal_iff.mpr ⟨M.2.map _ (QuotientGroup.mk'_surjective _), fun h' ↦
     h.lt.not_ge ?_, fun K hKM hK ↦ ?_⟩
   · rw [map_eq_bot_iff, QuotientGroup.ker_mk'] at h'
@@ -242,24 +242,24 @@ lemma isMinimalNormal_map_of_covBy {N M : NormalLattice G} (h : N ⋖ M) :
   · by_cases hK1 : K = ⊥
     · exact .inl hK1
     · refine .inr ?_
-      have hNL : N.1 ≤ K.comap (QuotientGroup.mk' N.1) := fun x hx ↦ by
+      have hNL : N'.1 ≤ K.comap (QuotientGroup.mk' N'.1) := fun x hx ↦ by
         rw [mem_comap, QuotientGroup.mk'_apply, (QuotientGroup.eq_one_iff x).mpr hx]
         exact one_mem K
-      have hNM : N.1 ≤ M.1 := h.le
-      have hLM : K.comap (QuotientGroup.mk' N.1) ≤ M.1 := by
-        have h' : K.comap (QuotientGroup.mk' N.1) ≤
-            (M.1.map (QuotientGroup.mk' N.1)).comap (QuotientGroup.mk' N.1) :=
+      have hNM : N'.1 ≤ M.1 := h.le
+      have hLM : K.comap (QuotientGroup.mk' N'.1) ≤ M.1 := by
+        have h' : K.comap (QuotientGroup.mk' N'.1) ≤
+            (M.1.map (QuotientGroup.mk' N'.1)).comap (QuotientGroup.mk' N'.1) :=
           comap_mono hKM
         rwa [comap_map_eq, QuotientGroup.ker_mk', sup_eq_left.mpr hNM] at h'
-      have hlt : N < ⟨K.comap (QuotientGroup.mk' N.1), hK.comap _⟩ := by
+      have hlt : N' < ⟨K.comap (QuotientGroup.mk' N'.1), hK.comap _⟩ := by
         refine lt_of_le_of_ne hNL fun hN ↦ hK1 ?_
-        have hN' : N.1 = K.comap (QuotientGroup.mk' N.1) := congrArg Subtype.val hN
-        rw [← map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective N.1) K, ← hN']
+        have hN' : N'.1 = K.comap (QuotientGroup.mk' N'.1) := congrArg Subtype.val hN
+        rw [← map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective N'.1) K, ← hN']
         exact QuotientGroup.map_mk'_self _
-      have hLM'' : (⟨K.comap (QuotientGroup.mk' N.1), hK.comap _⟩ : NormalLattice G) ≤ M := hLM
-      have hLM' : K.comap (QuotientGroup.mk' N.1) = M.1 :=
+      have hLM'' : (⟨K.comap (QuotientGroup.mk' N'.1), hK.comap _⟩ : NormalLattice G) ≤ M := hLM
+      have hLM' : K.comap (QuotientGroup.mk' N'.1) = M.1 :=
         congrArg Subtype.val <| (lt_or_eq_of_le hLM'').resolve_left (h.2 hlt)
-      rw [← map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective N.1) K, hLM']
+      rw [← map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective N'.1) K, hLM']
 
 end NormalLattice
 

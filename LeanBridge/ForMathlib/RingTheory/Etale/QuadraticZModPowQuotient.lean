@@ -160,16 +160,16 @@ lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_int (b : Basis (Fin 2) ℤ 
   exact nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_isPrime hp (by simpa using h 1) (h e)
 
 open TauCeti GlobalNumberFields in
-/-- **`O/p^eO` for a quadratic order `O` in which `p` is inert** (LMFDB `gl2.cartan`): if `O` is an
-order of a quadratic number field and `p O` is a prime ideal, then `O/p^eO` is isomorphic to the
+/-- **`R/p^eR` for a quadratic order `R` in which `p` is inert** (LMFDB `gl2.cartan`): if `R` is an
+order of a quadratic number field and `p R` is a prime ideal, then `R/p^eR` is isomorphic to the
 non-split algebra `NonsplitCartanAlgebraPow p e`. -/
 lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_numberFieldOrder {K : Type*} [Field K]
-    [NumberField K] (hK : finrank ℚ K = 2) (O : NumberFieldOrder K)
-    (hp : (Ideal.span {(p : O.toSubalgebra)}).IsPrime) :
-    Nonempty (O.toSubalgebra ⧸ Ideal.span {(p : O.toSubalgebra) ^ e} ≃+*
+    [NumberField K] (hK : finrank ℚ K = 2) (R : NumberFieldOrder K)
+    (hp : (Ideal.span {(p : R.toSubalgebra)}).IsPrime) :
+    Nonempty (R.toSubalgebra ⧸ Ideal.span {(p : R.toSubalgebra) ^ e} ≃+*
       NonsplitCartanAlgebraPow p e) :=
   nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_int
-    (finBasisOfFinrankEq ℤ O.toSubalgebra (O.finrank_int_toSubalgebra.trans hK)) hp
+    (finBasisOfFinrankEq ℤ R.toSubalgebra (R.finrank_int_toSubalgebra.trans hK)) hp
 
 lemma isPrime_span_natCast_quadraticAlgebra {a b : Λ} (π : Λ →+* ZMod p)
     (hπ : ∀ x, π x = 0 → ∃ y, x = p * y) [Fact (∀ r : ZMod p, r ^ 2 ≠ π a + π b * r)] :

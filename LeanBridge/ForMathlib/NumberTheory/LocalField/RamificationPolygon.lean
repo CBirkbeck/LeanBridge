@@ -770,14 +770,14 @@ lemma mean_pointIndex_le (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K])
 
 /-- **The `Z`-points of an Eisenstein polynomial have zero digits** (Monge, arXiv:1109.4617, p. 8):
 let `f` be a monic Eisenstein polynomial of degree `n` over `𝒪[K]` with a root `y ∈ 𝒪[L]` generating
-`L` over `K`, in a tower `M / L / K` with `M / K` finite Galois. If `σ = j n + i`, `0 ≤ i < n`, and
+`L` over `K`, in a tower `M / L / K` with `M / K` finite Galois. If `k = j n + i`, `0 ≤ i < n`, and
 `v_K(f_i) ≤ j + 1`, that is the digit of `f_i` at `π_K ^ (j + 1)` or a lower one does not vanish,
-then `P_σ` is not a `Z`-point of the Eisenstein diagram (LMFDB `lf.eisenstein_diagram`) of the
+then `P_k` is not a `Z`-point of the Eisenstein diagram (LMFDB `lf.eisenstein_diagram`) of the
 Herbrand invariant of `L / K`. -/
 lemma pointType_ne_Z (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K])
-    (hroot : (f.map (algebraMap 𝒪[K] 𝒪[L])).IsRoot y) (hgen : K⟮(y : L)⟯ = ⊤) {σ : ℕ}
-    (hσ : addVal 𝒪[K] (f.coeff (σ % f.natDegree)) ≤ (σ / f.natDegree + 1 : ℕ)) :
-    (herbrandInvariantOfTower K M L).pointType σ ≠ .Z := by
+    (hroot : (f.map (algebraMap 𝒪[K] 𝒪[L])).IsRoot y) (hgen : K⟮(y : L)⟯ = ⊤) {k : ℕ}
+    (hk : addVal 𝒪[K] (f.coeff (k % f.natDegree)) ≤ (k / f.natDegree + 1 : ℕ)) :
+    (herbrandInvariantOfTower K M L).pointType k ≠ .Z := by
   have he : (herbrandInvariantOfTower K M L).ramificationIndex = f.natDegree :=
     (ε_mul_pow_w_herbrandInvariantOfTower K M L).trans
       (ramificationIndex_eq_natDegree_of_eisenstein_adjoin_eq_top f hf y hroot hgen)
@@ -785,11 +785,11 @@ lemma pointType_ne_Z (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K])
     ramificationIndex_eq_natDegree_of_eisenstein_adjoin_eq_top f hf y hroot hgen ▸
       TauCeti.ramificationIndex_pos
   have hmean : (herbrandInvariantOfTower K M L).mean
-      ((herbrandInvariantOfTower K M L).pointIndex (σ % f.natDegree)) ≤
-      ((σ / f.natDegree * f.natDegree + σ % f.natDegree : ℕ) : ℚ) / f.natDegree :=
-    mean_pointIndex_le hm hf hroot hgen (Nat.mod_lt σ hpos) hσ
-  rw [Nat.div_add_mod' σ f.natDegree] at hmean
-  rcases eq_or_ne σ 0 with rfl | h₀
+      ((herbrandInvariantOfTower K M L).pointIndex (k % f.natDegree)) ≤
+      ((k / f.natDegree * f.natDegree + k % f.natDegree : ℕ) : ℚ) / f.natDegree :=
+    mean_pointIndex_le hm hf hroot hgen (Nat.mod_lt k hpos) hk
+  rw [Nat.div_add_mod' k f.natDegree] at hmean
+  rcases eq_or_ne k 0 with rfl | h₀
   · rw [pointType_zero]
     exact nofun
   rw [pointType, ite_eq_right h₀, point, he, ite_eq_right (not_lt.mpr hmean)]
@@ -857,17 +857,17 @@ lemma natCast_toNat_mongeLevel_visibleHerbrandInvariant (hm : f.Monic)
 variable [Algebra.IsSeparable K E] in
 /-- **The `Z`-points inside `K̄`** (Monge, arXiv:1109.4617, p. 8): let `f` be a monic Eisenstein
 polynomial of degree `n` over `𝒪[K]` with a root `y` in the ring of integers of a finite separable
-extension `E` of `K` inside `K̄`, generating `E` over `K`. If `σ = j n + i`, `0 ≤ i < n`, and
-`v_K(f_i) ≤ j + 1`, then `P_σ` is not a `Z`-point of the Eisenstein diagram (LMFDB
+extension `E` of `K` inside `K̄`, generating `E` over `K`. If `k = j n + i`, `0 ≤ i < n`, and
+`v_K(f_i) ≤ j + 1`, then `P_k` is not a `Z`-point of the Eisenstein diagram (LMFDB
 `lf.eisenstein_diagram`) of the Herbrand invariant of `E / K`. -/
-lemma pointType_visibleHerbrandInvariant_ne_Z (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K]) {σ : ℕ}
-    (hσ : addVal 𝒪[K] (f.coeff (σ % f.natDegree)) ≤ (σ / f.natDegree + 1 : ℕ)) :
+lemma pointType_visibleHerbrandInvariant_ne_Z (hm : f.Monic) (hf : f.IsEisensteinAt 𝓂[K]) {k : ℕ}
+    (hk : addVal 𝒪[K] (f.coeff (k % f.natDegree)) ≤ (k / f.natDegree + 1 : ℕ)) :
     letI : ValuativeRel E := finiteIntermediateFieldValuativeRel K _ E
     letI : TopologicalSpace E := finiteIntermediateFieldTopology K _ E
     haveI : IsNonarchimedeanLocalField E := finiteIntermediateField_isNonarchimedeanLocalField K _ E
     haveI : ValuativeExtension K E := finiteIntermediateField_valuativeExtension K _ E
     ∀ y : 𝒪[E], (f.map (algebraMap 𝒪[K] 𝒪[E])).IsRoot y → K⟮(y : E)⟯ = ⊤ →
-      (visibleHerbrandInvariant E).pointType σ ≠ .Z := by
+      (visibleHerbrandInvariant E).pointType k ≠ .Z := by
   let vE : ValuativeRel E := finiteIntermediateFieldValuativeRel K _ E
   let tE : TopologicalSpace E := finiteIntermediateFieldTopology K _ E
   have hE : IsNonarchimedeanLocalField E := finiteIntermediateField_isNonarchimedeanLocalField K _ E
@@ -885,6 +885,6 @@ lemma pointType_visibleHerbrandInvariant_ne_Z (hm : f.Monic) (hf : f.IsEisenstei
   have hv : ValuativeExtension E (galoisClosure K E) := (inclusion hEM).valuativeExtension
   have hfin : Module.Finite E (galoisClosure K E) := .of_restrictScalars_finite K E _
   rw [visibleHerbrandInvariant_eq_herbrandInvariantOfTower E]
-  exact pointType_ne_Z hm hf hroot hgen hσ
+  exact pointType_ne_Z hm hf hroot hgen hk
 
 end IsNonarchimedeanLocalField.HerbrandInvariant

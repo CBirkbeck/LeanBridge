@@ -186,7 +186,7 @@ variable {J : ℕ} {n : Fin J → ℕ}
 
 /-- **Truncations below a stop of congruent block diagonal Gram matrices have the same `χ₈` of the
 determinant.** Let `G = ⊕_j 2 ^ j C_j` and `G' = ⊕_j 2 ^ j C'_j` be block diagonal matrices over
-`ℤ_2` with symmetric blocks, the `C'_j` invertible, and `G' = Pᵀ G P`. If `C_(k + 1)` and `C'_k`
+`ℤ_2` with symmetric blocks, the `C'_j` invertible, and `G' = Qᵀ G Q`. If `C_(k + 1)` and `C'_k`
 are even, of the form `W + Wᵀ`, then `∏_(j ≤ k) det C_j` and `∏_(j ≤ k) det C'_j` have the same
 `χ₈`. -/
 lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
@@ -194,9 +194,9 @@ lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
     (hC' : ∀ j, (C' j)ᵀ = C' j) (hdet : ∀ j, IsUnit (C' j).det)
     (hW : ∀ j : Fin J, (j : ℕ) = k + 1 → C j = W j + (W j)ᵀ)
     (hW' : ∀ j : Fin J, (j : ℕ) = k → C' j = W' j + (W' j)ᵀ)
-    (P : Matrix (Σ j, Fin (n j)) (Σ j, Fin (n j)) ℤ_[2])
-    (hP : blockDiagonal' (fun j : Fin J ↦ (2 : ℤ_[2]) ^ (j : ℕ) • C' j) =
-      Pᵀ * blockDiagonal' (fun j : Fin J ↦ (2 : ℤ_[2]) ^ (j : ℕ) • C j) * P) :
+    (Q : Matrix (Σ j, Fin (n j)) (Σ j, Fin (n j)) ℤ_[2])
+    (hQ : blockDiagonal' (fun j : Fin J ↦ (2 : ℤ_[2]) ^ (j : ℕ) • C' j) =
+      Qᵀ * blockDiagonal' (fun j : Fin J ↦ (2 : ℤ_[2]) ^ (j : ℕ) • C j) * Q) :
     ZMod.χ₈ (PadicInt.toZModPow 3 (∏ j : Fin J, if (j : ℕ) ≤ k then (C j).det else 1)) =
       ZMod.χ₈ (PadicInt.toZModPow 3 (∏ j : Fin J, if (j : ℕ) ≤ k then (C' j).det else 1)) := by
   classical
@@ -332,17 +332,17 @@ lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
         simp [hjk, hj, hkj]
   have k1 (X : Matrix (Σ j, Fin (n j)) (Σ j, Fin (n j)) ℤ_[2]) : S * (S * X) = S * X := by
     rw [← Matrix.mul_assoc, f1]
-  have hmain : Λ * Ct' = (S * P * S + S')ᵀ * (Λ * Ct) * (S * P * S + S') +
-      S * Pᵀ * ((2 : ℤ_[2]) ^ (k + 1) • (V₀ + V₀ᵀ)) * P * S := by
-    rw [← fX', ← fX, ← fV, hP]
+  have hmain : Λ * Ct' = (S * Q * S + S')ᵀ * (Λ * Ct) * (S * Q * S + S') +
+      S * Qᵀ * ((2 : ℤ_[2]) ^ (k + 1) • (V₀ + V₀ᵀ)) * Q * S := by
+    rw [← fX', ← fX, ← fV, hQ]
     exact proj_conj_add_eq f1 f2 f3 f4 f5 f6 fG
-  have hD : S * Pᵀ * ((2 : ℤ_[2]) ^ (k + 1) • (V₀ + V₀ᵀ)) * P * S =
-      Λ * ((2 : ℤ_[2]) • Lt) * (S * Pᵀ * V₀ * P * S + (S * Pᵀ * V₀ * P * S)ᵀ) := by
+  have hD : S * Qᵀ * ((2 : ℤ_[2]) ^ (k + 1) • (V₀ + V₀ᵀ)) * Q * S =
+      Λ * ((2 : ℤ_[2]) • Lt) * (S * Qᵀ * V₀ * Q * S + (S * Qᵀ * V₀ * Q * S)ᵀ) := by
     rw [fLt]
     simp only [transpose_mul, f5, transpose_transpose, Matrix.mul_add, Matrix.add_mul,
       Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc, k1, smul_add]
-  have hfinal : (S * P * S + S')ᵀ * (Λ * Ct) * (S * P * S + S') = Λ * Ct' * (1 + (2 : ℤ_[2]) •
-      ((U₀ + U₀ᵀ) * (-(S * Pᵀ * V₀ * P * S) + (-(S * Pᵀ * V₀ * P * S))ᵀ))) := by
+  have hfinal : (S * Q * S + S')ᵀ * (Λ * Ct) * (S * Q * S + S') = Λ * Ct' * (1 + (2 : ℤ_[2]) •
+      ((U₀ + U₀ᵀ) * (-(S * Qᵀ * V₀ * Q * S) + (-(S * Qᵀ * V₀ * Q * S))ᵀ))) := by
     rw [eq_sub_of_add_eq hmain.symm, hD, ← fU, ← fE, transpose_neg, ← neg_add]
     simp only [Matrix.mul_add, Matrix.mul_one, Matrix.mul_smul, Matrix.mul_neg, Matrix.smul_mul,
       Matrix.mul_assoc]
@@ -355,17 +355,17 @@ lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
       exact pow_ne_zero _ (pow_ne_zero _ two_ne_zero)
     · rw [det_one]
       exact one_ne_zero
-  have hdet' : det (S * P * S + S') * (det Λ * det Ct) * det (S * P * S + S') =
-      det Λ * det Ct' * det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Pᵀ * V₀ * P * S) +
-        (-(S * Pᵀ * V₀ * P * S))ᵀ))) := by
+  have hdet' : det (S * Q * S + S') * (det Λ * det Ct) * det (S * Q * S + S') =
+      det Λ * det Ct' * det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Qᵀ * V₀ * Q * S) +
+        (-(S * Qᵀ * V₀ * Q * S))ᵀ))) := by
     simpa only [det_mul, det_transpose] using congrArg det hfinal
-  have hcancel : det (S * P * S + S') * det Ct * det (S * P * S + S') = det Ct' *
-      det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Pᵀ * V₀ * P * S) +
-        (-(S * Pᵀ * V₀ * P * S))ᵀ))) := by
+  have hcancel : det (S * Q * S + S') * det Ct * det (S * Q * S + S') = det Ct' *
+      det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Qᵀ * V₀ * Q * S) +
+        (-(S * Qᵀ * V₀ * Q * S))ᵀ))) := by
     refine mul_left_cancel₀ hΛne ?_
     linear_combination hdet'
-  have hw : (8 : ℤ_[2]) ∣ det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Pᵀ * V₀ * P * S) +
-      (-(S * Pᵀ * V₀ * P * S))ᵀ))) - 1 :=
+  have hw : (8 : ℤ_[2]) ∣ det (1 + (2 : ℤ_[2]) • ((U₀ + U₀ᵀ) * (-(S * Qᵀ * V₀ * Q * S) +
+      (-(S * Qᵀ * V₀ * Q * S))ᵀ))) - 1 :=
     eight_dvd_det_one_add_two_smul_mul_sub_one U₀ _
   have hCt'unit : IsUnit (det Ct') := by
     rw [hCt', det_blockDiagonal']
@@ -374,8 +374,8 @@ lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
     · exact hdet j
     · rw [det_one]
       exact isUnit_one
-  have hA : IsUnit (det (S * P * S + S')) := by
-    refine isUnit_of_mul_isUnit_left (y := det Ct * det (S * P * S + S')) ?_
+  have hA : IsUnit (det (S * Q * S + S')) := by
+    refine isUnit_of_mul_isUnit_left (y := det Ct * det (S * Q * S + S')) ?_
     rw [← mul_assoc, hcancel]
     exact hCt'unit.mul (PadicInt.isUnit_of_two_dvd_sub_one (dvd_trans ⟨4, by norm_num⟩ hw))
   have hprod (D : (j : Fin J) → Matrix (Fin (n j)) (Fin (n j)) ℤ_[2]) :

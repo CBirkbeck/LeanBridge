@@ -270,10 +270,10 @@ lemma short_lt_of_lt (hk : (k' : ℕ) = k + 1) (hba : b < a) (hne : ¬(a = k' �
 lemma ne_of_short (hk : (k' : ℕ) = k + 1) : k ≠ k' :=
   fun h ↦ by rw [h] at hk; omega
 
-lemma isShortParabolic_of_mem (hk : (k' : ℕ) = k + 1) {x : GL (Fin n ⊕ Fin n) ℚ}
-    (hx : x ∈ siegelBorel n) :
-    IsShortParabolic k k' (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) :=
-  ⟨hx.2.1, fun _ _ hij ↦ hx.2.2 (lt_of_short_lt hk hij)⟩
+lemma isShortParabolic_of_mem (hk : (k' : ℕ) = k + 1) {g : GL (Fin n ⊕ Fin n) ℚ}
+    (hg : g ∈ siegelBorel n) :
+    IsShortParabolic k k' (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) :=
+  ⟨hg.2.1, fun _ _ hij ↦ hg.2.2 (lt_of_short_lt hk hij)⟩
 
 lemma IsShortParabolic.mul (hx : IsShortParabolic k k' x) (hy : IsShortParabolic k k' y) :
     IsShortParabolic k k' (x * y) := by
@@ -297,12 +297,12 @@ lemma isShortParabolic_shortEmbed (hkk' : k ≠ k') (u : SL(2, ℤ)) :
     · rw [pairBlock_apply_of_ne_left hkk' _ (fun h ↦ ha (.inl h)) (fun h ↦ ha (.inr h)),
         ite_eq_right hab', map_zero]
 
-lemma mem_siegelBorel_of_isShortParabolic (hk : (k' : ℕ) = k + 1) {x : GL (Fin n ⊕ Fin n) ℚ}
-    (hx : x ∈ gspPlusGL (Fin n))
-    (hP : IsShortParabolic k k' (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ))
-    (h₀ : (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) (.inl k') (.inl k) = 0) :
-    x ∈ siegelBorel n := by
-  refine ⟨hx, hP.1, fun i j hij ↦ ?_⟩
+lemma mem_siegelBorel_of_isShortParabolic (hk : (k' : ℕ) = k + 1) {g : GL (Fin n ⊕ Fin n) ℚ}
+    (hg : g ∈ gspPlusGL (Fin n))
+    (hP : IsShortParabolic k k' (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ))
+    (h₀ : (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) (.inl k') (.inl k) = 0) :
+    g ∈ siegelBorel n := by
+  refine ⟨hg, hP.1, fun i j hij ↦ ?_⟩
   by_cases hne : i = k' ∧ j = k
   · rcases hne with ⟨rfl, rfl⟩
     exact h₀

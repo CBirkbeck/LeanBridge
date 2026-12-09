@@ -156,14 +156,14 @@ lemma HasSiegelFourierExpansion.unique (hN : N ≠ 0)
   refine congrFun (eq_zero_of_hasSum_fourierExp hN hΓ (c := fun n ↦ φ (a n - b n)) fun τ ↦ ?_) n
   simpa [mul_sub] using (ha τ φ).sub (hb τ φ)
 
-/-- The **Fourier coefficients** of `F : ℋ_g → ℂ` with a Fourier expansion `a` on `Γ` are the
-values of `a`, if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)` with `N ≠ 0`. -/
+/-- The **Fourier coefficients** of `F : ℋ_g → ℂ` with a Fourier expansion `c` on `Γ` are the
+values of `c`, if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)` with `N ≠ 0`. -/
 lemma fourierCoeffs_eq_range (hN : N ≠ 0)
     (hΓ : ∀ i j : l, (N : ℚ) • (single i j 1 + single j i 1) ∈ translationLattice Γ)
-    {F : SiegelUpperHalfSpace l → ℂ} {a : dualLattice Γ → ℂ}
-    (ha : HasSiegelFourierExpansion Γ F a) : fourierCoeffs Γ F = Set.range a := by
+    {F : SiegelUpperHalfSpace l → ℂ} {c : dualLattice Γ → ℂ}
+    (hc : HasSiegelFourierExpansion Γ F c) : fourierCoeffs Γ F = Set.range c := by
   ext z
-  refine ⟨fun ⟨b, hb, n, hn⟩ ↦ ⟨n, ?_⟩, fun ⟨n, hn⟩ ↦ ⟨a, ha, n, hn⟩⟩
-  rw [ha.unique hN hΓ hb, hn]
+  refine ⟨fun ⟨b, hb, n, hn⟩ ↦ ⟨n, ?_⟩, fun ⟨n, hn⟩ ↦ ⟨c, hc, n, hn⟩⟩
+  rw [hc.unique hN hΓ hb, hn]
 
 end SiegelUpperHalfSpace

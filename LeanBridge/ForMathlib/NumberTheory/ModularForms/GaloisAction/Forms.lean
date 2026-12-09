@@ -45,7 +45,7 @@ lemma HasQExpansion.add (ha : HasQExpansion a) (hb : HasQExpansion b) : HasQExpa
   rw [HasQExpansion, cuspFunction_add ha.continuousAt hb.continuousAt]
   exact AnalyticAt.add ha hb
 
-lemma HasQExpansion.smul (ha : HasQExpansion a) (c : ℂ) : HasQExpansion (c • a) := by
+lemma HasQExpansion.smul (ha : HasQExpansion a) (z : ℂ) : HasQExpansion (z • a) := by
   rw [HasQExpansion, cuspFunction_smul ha.continuousAt]
   exact AnalyticAt.const_smul ha
 
@@ -139,13 +139,13 @@ lemma IsForm.hasQExpansion (h1 : (1 : ℝ) ∈ 𝒢.strictPeriods) (ha : IsForm 
 
 variable [𝒢.HasDetOne]
 
-lemma IsForm.smul (ha : IsForm 𝒢 w a) (c : ℂ) : IsForm 𝒢 w (c • a) := by
+lemma IsForm.smul (ha : IsForm 𝒢 w a) (z : ℂ) : IsForm 𝒢 w (z • a) := by
   rcases ha with ⟨g, rfl⟩
-  exact ⟨c • g, rfl⟩
+  exact ⟨z • g, rfl⟩
 
-lemma IsCuspForm.smul (ha : IsCuspForm 𝒢 w a) (c : ℂ) : IsCuspForm 𝒢 w (c • a) := by
+lemma IsCuspForm.smul (ha : IsCuspForm 𝒢 w a) (z : ℂ) : IsCuspForm 𝒢 w (z • a) := by
   rcases ha with ⟨g, rfl⟩
-  exact ⟨c • g, rfl⟩
+  exact ⟨z • g, rfl⟩
 
 lemma IsForm.mul (ha : IsForm 𝒢 w a) (hb : IsForm 𝒢 w' b) : IsForm 𝒢 (w + w') (a * b) := by
   rcases ha with ⟨g, rfl⟩

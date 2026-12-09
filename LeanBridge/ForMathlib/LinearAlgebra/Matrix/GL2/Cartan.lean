@@ -48,6 +48,14 @@ namespace Matrix.GeneralLinearGroup
 
 universe u v
 
+lemma trace_one_eq_two {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
+    (b : Basis (Fin 2) R A) : Algebra.trace R A 1 = 2 := by
+  rw [Algebra.trace_eq_matrix_trace b, map_one, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat]
+
+lemma trace_algebraMap_eq_two_mul {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
+    (b : Basis (Fin 2) R A) (t : R) : Algebra.trace R A (algebraMap R A t) = 2 * t := by
+  rw [Algebra.algebraMap_eq_smul_one, map_smul, trace_one_eq_two b, smul_eq_mul, mul_comm]
+
 variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] (b : Basis (Fin 2) R A)
   {g : GL (Fin 2) R} (x : A)
 
@@ -72,14 +80,6 @@ lemma canonicalInvolution_apply :
     canonicalInvolution R A x = algebraMap R A (Algebra.trace R A x) - x := by
   rw [canonicalInvolution, LinearMap.sub_apply, LinearMap.smulRight_apply, LinearMap.id_apply,
     Algebra.algebraMap_eq_smul_one]
-
-include b in
-lemma trace_one_eq_two : Algebra.trace R A 1 = 2 := by
-  rw [Algebra.trace_eq_matrix_trace b, map_one, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat]
-
-include b in
-lemma trace_algebraMap_eq_two_mul (t : R) : Algebra.trace R A (algebraMap R A t) = 2 * t := by
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, trace_one_eq_two b, smul_eq_mul, mul_comm]
 
 include b in
 lemma canonicalInvolution_canonicalInvolution :

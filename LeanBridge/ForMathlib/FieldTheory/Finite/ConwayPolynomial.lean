@@ -134,6 +134,10 @@ end Nat
 
 namespace FiniteField
 
+lemma pow_sub_one_dvd_of_mem_properDivisors {p n m : ℕ} (h : m ∈ n.properDivisors) :
+    p ^ m - 1 ∣ p ^ n - 1 :=
+  Nat.pow_sub_one_dvd_pow_sub_one _ (Nat.mem_properDivisors.mp h).1
+
 variable (p : ℕ) [hp : Fact p.Prime] (c : ℕ → (ZMod p)[X]) (n : ℕ) (f : (ZMod p)[X])
 
 local notation "K" => AlgebraicClosure (ZMod p)
@@ -177,10 +181,6 @@ variable {p c n f} {m a b : ℕ} {x : AlgebraicClosure (ZMod p)} {η : ℕ → A
 
 lemma pow_sub_one_pos (hn : 0 < n) : 0 < p ^ n - 1 :=
   Nat.sub_pos_of_lt <| one_lt_pow₀ hp.out.one_lt hn.ne'
-
-omit hp in
-lemma pow_sub_one_dvd_of_mem_properDivisors (h : m ∈ n.properDivisors) : p ^ m - 1 ∣ p ^ n - 1 :=
-  Nat.pow_sub_one_dvd_pow_sub_one _ (Nat.mem_properDivisors.mp h).1
 
 lemma pow_eq_pow_iff_of_isPrimitiveRoot {ζ : K} {k : ℕ} (h : IsPrimitiveRoot ζ k) (hk : 0 < k) :
     ζ ^ a = ζ ^ b ↔ a ≡ b [MOD k] := by

@@ -88,13 +88,13 @@ variable {K L : Set (SiegelUpperHalfSpace l)}
 /-! ### Uniform bounds on compact sets -/
 
 private lemma exists_pos_mul_pow_le {α E : Type*} [TopologicalSpace α] [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [ProperSpace E] {K : Set α} (hK : IsCompact K) {g : α → E → ℝ}
+    [NormedSpace ℝ E] [ProperSpace E] {s : Set α} (hs : IsCompact s) {g : α → E → ℝ}
     (hg : Continuous fun p : α × E ↦ g p.1 p.2) {n : ℕ} (hn : n ≠ 0)
-    (hpos : ∀ x ∈ K, ∀ v, v ≠ 0 → 0 < g x v)
+    (hpos : ∀ x ∈ s, ∀ v, v ≠ 0 → 0 < g x v)
     (hhom : ∀ x (r : ℝ) v, 0 < r → g x (r • v) = r ^ n * g x v) (h₀ : ∀ x, g x 0 = 0) :
-    ∃ c > 0, ∀ x ∈ K, ∀ v, c * ‖v‖ ^ n ≤ g x v := by
-  have hc : IsCompact (K ×ˢ Metric.sphere (0 : E) 1) := hK.prod (isCompact_sphere 0 1)
-  have key (c : ℝ) (hc₀ : ∀ x ∈ K, ∀ u ∈ Metric.sphere (0 : E) 1, c ≤ g x u) (x : α) (hx : x ∈ K)
+    ∃ c > 0, ∀ x ∈ s, ∀ v, c * ‖v‖ ^ n ≤ g x v := by
+  have hc : IsCompact (s ×ˢ Metric.sphere (0 : E) 1) := hs.prod (isCompact_sphere 0 1)
+  have key (c : ℝ) (hc₀ : ∀ x ∈ s, ∀ u ∈ Metric.sphere (0 : E) 1, c ≤ g x u) (x : α) (hx : x ∈ s)
       (v : E) : c * ‖v‖ ^ n ≤ g x v := by
     rcases eq_or_ne v 0 with rfl | hv
     · simp [h₀, hn]
@@ -105,9 +105,9 @@ private lemma exists_pos_mul_pow_le {α E : Type*} [TopologicalSpace α] [Normed
       rw [smul_smul, mul_inv_cancel₀ hv'.ne', one_smul]
     rw [e, hhom x ‖v‖ _ hv', ← e, mul_comm]
     exact mul_le_mul_of_nonneg_left (hc₀ x hx _ hu) (by positivity)
-  rcases (K ×ˢ Metric.sphere (0 : E) 1).eq_empty_or_nonempty with he | hne
+  rcases (s ×ˢ Metric.sphere (0 : E) 1).eq_empty_or_nonempty with he | hne
   · refine ⟨1, one_pos, key 1 fun x hx u hu ↦ ?_⟩
-    have hm : (x, u) ∈ K ×ˢ Metric.sphere (0 : E) 1 := ⟨hx, hu⟩
+    have hm : (x, u) ∈ s ×ˢ Metric.sphere (0 : E) 1 := ⟨hx, hu⟩
     rw [he] at hm
     exact hm.elim
   rcases hc.exists_isMinOn hne hg.continuousOn with ⟨⟨x₀, u₀⟩, ⟨hx₀, hu₀⟩, hmin⟩

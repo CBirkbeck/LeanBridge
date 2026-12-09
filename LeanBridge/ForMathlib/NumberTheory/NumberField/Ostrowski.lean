@@ -206,12 +206,12 @@ lemma one_le_finrank_mul_rpow {t : ℝ} (ht : 0 < t)
 
 open Rat in
 /-- An archimedean absolute value on a number field is equivalent to an infinite place. -/
-lemma exists_infinitePlace_isEquiv (hv : ¬IsNonarchimedean v) :
+lemma exists_infinitePlace_isEquiv (hv' : ¬IsNonarchimedean v) :
     ∃ w : InfinitePlace K, w.1.IsEquiv v := by
   by_contra hne
   push Not at hne
   have hbdd : ¬∀ n : ℕ, v.comp (algebraMap ℚ K).injective n ≤ 1 :=
-    fun h ↦ hv <| isNonarchimedean_of_forall_natCast_le_one fun n ↦ by simpa using h n
+    fun h ↦ hv' <| isNonarchimedean_of_forall_natCast_le_one fun n ↦ by simpa using h n
   rcases isEquiv_iff_exists_rpow_eq.mp (AbsoluteValue.equiv_real_of_unbounded hbdd).symm with
     ⟨t, ht, hrt⟩
   have hvt (q : ℚ) : v (algebraMap ℚ K q) = |(q : ℝ)| ^ t := by

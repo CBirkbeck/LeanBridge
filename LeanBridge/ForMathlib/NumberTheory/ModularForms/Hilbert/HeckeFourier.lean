@@ -259,8 +259,8 @@ noncomputable def heckeChar (hν : ν ∈ fourierDual 𝔟) : AddChar (HeckeTran
       rfl
     exact h
 
-lemma heckeChar_mk (hν : ν ∈ fourierDual 𝔟) (b : translationLattice 𝔟) :
-    heckeChar π ν hν b = cexp (2 * Real.pi * I * (Algebra.trace ℚ F ((π : F)⁻¹ * ν * b) : ℂ)) :=
+lemma heckeChar_mk (hν : ν ∈ fourierDual 𝔟) (x : translationLattice 𝔟) :
+    heckeChar π ν hν x = cexp (2 * Real.pi * I * (Algebra.trace ℚ F ((π : F)⁻¹ * ν * x) : ℂ)) :=
   rfl
 
 lemma heckeChar_eq_zero_iff (hν : ν ∈ fourierDual 𝔟) :

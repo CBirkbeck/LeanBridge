@@ -106,13 +106,13 @@ lemma symPowMatrix_mulVec_monomialVector : symPowMatrix k A *ᵥ monomialVector 
 
 variable {k} in
 lemma eq_of_mulVec_monomialVector {M M' : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ}
-    (h : ∀ x, M *ᵥ monomialVector k x 1 = M' *ᵥ monomialVector k x 1) : M = M' := by
+    (hM : ∀ x, M *ᵥ monomialVector k x 1 = M' *ᵥ monomialVector k x 1) : M = M' := by
   ext i l
   have hp :
       (∑ j : Fin (k + 1), Polynomial.C (M i j - M' i j) * Polynomial.X ^ (k - j : ℕ)) = 0 := by
     refine Polynomial.funext fun x ↦ ?_
     have hx : ∑ j, M i j * x ^ (k - j : ℕ) = ∑ j, M' i j * x ^ (k - j : ℕ) := by
-      simpa [mulVec, dotProduct, monomialVector] using congrFun (h x) i
+      simpa [mulVec, dotProduct, monomialVector] using congrFun (hM x) i
     simp [Polynomial.eval_finsetSum, sub_mul, hx]
   have hc : (∑ j : Fin (k + 1), if k - l = k - j then M i j - M' i j else 0) = 0 := by
     simpa only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero]

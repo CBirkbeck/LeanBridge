@@ -68,6 +68,9 @@ open Algebra (FinitePresentation FormallyUnramified traceForm)
 
 open scoped nonZeroDivisors
 
+lemma NumberField.etale_rat {K : Type*} [Field K] [NumberField K] : Algebra.Etale ℚ K :=
+  ⟨.of_isSeparable ℚ K, FinitePresentation.of_finiteType.mp inferInstance⟩
+
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 variable (K) in
@@ -316,9 +319,6 @@ lemma isGorenstein_iff_forall_isUnit_of_isLattice : R.IsGorenstein ↔
   exact R.traceDual_div_traceDual_div 1
 
 end Subalgebra
-
-lemma NumberField.etale_rat {K : Type*} [Field K] [NumberField K] : Algebra.Etale ℚ K :=
-  ⟨.of_isSeparable ℚ K, FinitePresentation.of_finiteType.mp inferInstance⟩
 
 namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 

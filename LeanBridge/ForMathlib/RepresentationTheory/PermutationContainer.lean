@@ -35,6 +35,11 @@ open MonoidAlgebra Module
 
 namespace Representation
 
+private lemma exists_ne_zero_of_isIrreducible {k G W : Type*} [Field k] [Group G] [AddCommGroup W]
+    [Module k W] (σ : Representation k G W) [σ.IsIrreducible] : ∃ w : W, w ≠ 0 := by
+  have : Nontrivial W := IsSimpleModule.nontrivial k[G] σ.asModule
+  exact exists_ne 0
+
 variable {k G V W : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] (ρ : Representation k G V) (σ : Representation k G W) (H : Subgroup G)
 
@@ -69,12 +74,6 @@ lemma minPermutationDegree_le_index (h : (ofMulAction k G (G ⧸ H)).Contains σ
   Nat.sInf_le ⟨H, ‹_›, rfl, h⟩
 
 variable [σ.IsIrreducible]
-
-variable (σ) in
-include σ in
-private lemma exists_ne_zero_of_isIrreducible : ∃ w : W, w ≠ 0 := by
-  have : Nontrivial W := IsSimpleModule.nontrivial k[G] σ.asModule
-  exact exists_ne 0
 
 lemma contains_iff_exists_ne_zero : ρ.Contains σ ↔ ∃ f : IntertwiningMap σ ρ, f ≠ 0 := by
   refine ⟨fun ⟨f, hf⟩ ↦ ⟨f, fun h ↦ ?_⟩,

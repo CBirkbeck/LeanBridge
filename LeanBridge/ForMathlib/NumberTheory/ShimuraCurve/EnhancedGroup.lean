@@ -100,15 +100,15 @@ order `(O, μ)`, Mathlib's semidirect product `Ô^× ⋊ Aut_{±μ}(O)`, where `
 abbrev EnhancedGroup : Type _ :=
   O.completedUnits ⋊[O.completedUnitsAction μ] O.autPmMu μ
 
-/-- Reduction `Ô^× → (O/NO)^×` modulo a positive integer `N`. -/
-noncomputable def completedUnitsReduction (N : ℕ+) :
-    O.completedUnits →* (O ⧸ Ideal.span {((N : ℕ) : O)})ˣ :=
-  (Pi.evalMonoidHom _ N).comp O.completedUnits.subtype
+/-- Reduction `Ô^× → (O/nO)^×` modulo a positive integer `n`. -/
+noncomputable def completedUnitsReduction (n : ℕ+) :
+    O.completedUnits →* (O ⧸ Ideal.span {((n : ℕ) : O)})ˣ :=
+  (Pi.evalMonoidHom _ n).comp O.completedUnits.subtype
 
-/-- The kernel of reduction `Ô^× → (O/NO)^×` modulo a positive integer `N`, as a subgroup of the
+/-- The kernel of reduction `Ô^× → (O/nO)^×` modulo a positive integer `n`, as a subgroup of the
 enhanced group `Aut_{±μ}(O) ⋉ Ô^×`. -/
-noncomputable def enhancedGroupKernel (N : ℕ+) : Subgroup (O.EnhancedGroup μ) :=
-  (O.completedUnitsReduction N).ker.map SemidirectProduct.inl
+noncomputable def enhancedGroupKernel (n : ℕ+) : Subgroup (O.EnhancedGroup μ) :=
+  (O.completedUnitsReduction n).ker.map SemidirectProduct.inl
 
 /-- The **level** (LMFDB `shimcurve.level`) of a subgroup `H` of the enhanced group
 `Aut_{±μ}(O) ⋉ Ô^×`: the least positive integer `N` such that `H` contains the kernel of

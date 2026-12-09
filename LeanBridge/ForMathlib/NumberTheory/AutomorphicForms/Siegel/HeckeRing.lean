@@ -504,21 +504,21 @@ def heckeTOf (p : ℕ) (hp : p.Prime) :
   HeckeCoset.mk _ _ ⟨_, le_sup_right (a := (heckeGammaOf Γ).toSubmonoid)
     (heckeDiagonal (Sum.elim 1 fun _ ↦ p) p 1 hp.pos fun _ ↦ by simp).2.1⟩
 
-/-- The Hecke operator `T_i(p²) = Γ diag(1_i, p 1_{g - i}, p² 1_i, p 1_{g - i}) Γ`
-(LMFDB `mf.siegel.hecke_operator`) for `0 ≤ i ≤ g`, a double coset of a subgroup `Γ` of
+/-- The Hecke operator `T_i(p²) = Γ₀ diag(1_i, p 1_{g - i}, p² 1_i, p 1_{g - i}) Γ₀`
+(LMFDB `mf.siegel.hecke_operator`) for `0 ≤ i ≤ g`, a double coset of a subgroup `Γ₀` of
 `Sp(2g, ℚ)`. For `i > g` it is `T_g(p²)`. -/
-def heckeTiOf {n : ℕ} (Γ : Subgroup (symplecticGroup (Fin n) ℚ)) (i p : ℕ) (hp : p.Prime) :
-    HeckeCoset (heckeMonoidOf Γ) (heckeGammaOf Γ) (heckeGammaOf Γ) :=
-  HeckeCoset.mk _ _ ⟨_, le_sup_right (a := (heckeGammaOf Γ).toSubmonoid)
+def heckeTiOf {n : ℕ} (Γ₀ : Subgroup (symplecticGroup (Fin n) ℚ)) (i p : ℕ) (hp : p.Prime) :
+    HeckeCoset (heckeMonoidOf Γ₀) (heckeGammaOf Γ₀) (heckeGammaOf Γ₀) :=
+  HeckeCoset.mk _ _ ⟨_, le_sup_right (a := (heckeGammaOf Γ₀).toSubmonoid)
     (heckeDiagonal (Sum.elim (fun j : Fin n ↦ if (j : ℕ) < i then 1 else p)
       fun j ↦ if (j : ℕ) < i then p ^ 2 else p) p 2 hp.pos fun j ↦ by
         by_cases hj : (j : ℕ) < i <;> simp [hj, sq]).2.1⟩
 
 /-- The element `T(p²) = ∑_{i = 0}^g T_i(p²)` (LMFDB `mf.siegel.hecke_operator`) of the Hecke
-algebra of a subgroup `Γ` of `Sp(2g, ℚ)`. -/
-noncomputable def heckeTSqOf {n : ℕ} (Γ : Subgroup (symplecticGroup (Fin n) ℚ)) (p : ℕ)
-    (hp : p.Prime) : siegelHeckeRingOf Γ :=
-  (Finset.range (n + 1)).sum fun i ↦ HeckeCosetModule.single ℂ (heckeTiOf Γ i p hp) 1
+algebra of a subgroup `Γ₀` of `Sp(2g, ℚ)`. -/
+noncomputable def heckeTSqOf {n : ℕ} (Γ₀ : Subgroup (symplecticGroup (Fin n) ℚ)) (p : ℕ)
+    (hp : p.Prime) : siegelHeckeRingOf Γ₀ :=
+  (Finset.range (n + 1)).sum fun i ↦ HeckeCosetModule.single ℂ (heckeTiOf Γ₀ i p hp) 1
 
 end SiegelUpperHalfSpace
 

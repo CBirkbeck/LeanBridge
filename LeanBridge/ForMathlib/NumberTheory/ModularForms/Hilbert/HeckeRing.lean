@@ -102,9 +102,9 @@ lemma IsCommensurableLattice.trans (h₁ : IsCommensurableLattice A B)
   · rw [mul_smul]
     exact (smul_le_smul_left c h₂').trans h₁'
 
-lemma IsCommensurableLattice.smul_gl {A B : Submodule (𝓞 F) (Fin 2 → F)}
-    (h : IsCommensurableLattice A B) (g : GL (Fin 2) F) :
-    IsCommensurableLattice (g • A) (g • B) := by
+lemma IsCommensurableLattice.smul_gl {L N : Submodule (𝓞 F) (Fin 2 → F)}
+    (h : IsCommensurableLattice L N) (g : GL (Fin 2) F) :
+    IsCommensurableLattice (g • L) (g • N) := by
   rcases h with ⟨c, hc, h₁, h₂⟩
   refine ⟨c, hc, ?_, ?_⟩
   · rw [smul_comm_submodule]
@@ -167,9 +167,9 @@ variable (F) in
 noncomputable def integralLattice : Submodule (𝓞 F) (Fin 2 → F) :=
   Submodule.pi Set.univ fun _ ↦ 1
 
-lemma smul_mulVec_mem_integralLattice {A : Matrix (Fin 2) (Fin 2) F} {d : 𝓞 F}
-    (hA : ∀ i j, d • A i j ∈ (⊥ : Subalgebra (𝓞 F) F)) {v : Fin 2 → F}
-    (hv : v ∈ integralLattice F) : d • (A *ᵥ v) ∈ integralLattice F := by
+lemma smul_mulVec_mem_integralLattice {N : Matrix (Fin 2) (Fin 2) F} {d : 𝓞 F}
+    (hN : ∀ i j, d • N i j ∈ (⊥ : Subalgebra (𝓞 F) F)) {v : Fin 2 → F}
+    (hv : v ∈ integralLattice F) : d • (N *ᵥ v) ∈ integralLattice F := by
   rw [integralLattice, Submodule.mem_pi] at hv ⊢
   rintro i -
   have hv' (j : Fin 2) : v j ∈ (⊥ : Subalgebra (𝓞 F) F) := by
@@ -179,7 +179,7 @@ lemma smul_mulVec_mem_integralLattice {A : Matrix (Fin 2) (Fin 2) F} {d : 𝓞 F
     Finset.smul_sum]
   exact Subalgebra.sum_mem _ fun j _ ↦ by
     rw [← smul_mul_assoc]
-    exact mul_mem (hA i j) (hv' j)
+    exact mul_mem (hN i j) (hv' j)
 
 lemma integralLattice_le_range :
     integralLattice F ≤ LinearMap.range ((Algebra.linearMap (𝓞 F) F).compLeft (Fin 2)) := by

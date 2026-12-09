@@ -235,7 +235,7 @@ private def jSp : symplecticGroup (Fin 2) ℤ →* gspPlusGroup (Fin 2) :=
 private lemma toMon_jSp : toMon (jSp a) = ofSp (SymplecticGroup.map (Int.castRingHom ℚ) a) :=
   rfl
 
-private lemma coe_jSp_apply (x y : Fin 2 ⊕ Fin 2) : ((jSp a : GL₄) : M₄) x y = (a.1 x y : ℚ) :=
+private lemma coe_jSp_apply (x x' : Fin 2 ⊕ Fin 2) : ((jSp a : GL₄) : M₄) x x' = (a.1 x x' : ℚ) :=
   rfl
 
 private lemma jSp_mem_gspUpper_iff : jSp a ∈ gspUpper ↔ a ∈ siegelParabolic (Fin 2) ℤ := by

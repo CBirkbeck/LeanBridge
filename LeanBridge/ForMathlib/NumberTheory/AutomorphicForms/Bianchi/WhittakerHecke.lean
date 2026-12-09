@@ -292,8 +292,8 @@ lemma norm_sq_apply_eq_abs_norm (hK : finrank ℚ K = 2) :
   exact h₁
 
 variable (σ) in
-lemma sq_norm_apply_eq_absNorm (hK : finrank ℚ K = 2) (a : 𝓞 K) :
-    ‖σ (a : K)‖ ^ 2 = Ideal.absNorm (Ideal.span {a}) := by
+lemma sq_norm_apply_eq_absNorm (hK : finrank ℚ K = 2) (b : 𝓞 K) :
+    ‖σ (b : K)‖ ^ 2 = Ideal.absNorm (Ideal.span {b}) := by
   rw [norm_sq_apply_eq_abs_norm _ hK, ← Algebra.coe_norm_int, Ideal.absNorm_span_singleton]
   simp
 

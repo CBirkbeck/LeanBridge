@@ -40,13 +40,12 @@ open Matrix Complex
 
 open scoped ComplexOrder
 
-variable {l : Type*} [Fintype l] [DecidableEq l]
+variable {l : Type*} [Fintype l]
 
 namespace Matrix
 
 variable {Y : Matrix l l ℝ}
 
-omit [DecidableEq l] in
 private lemma star_dotProduct_map_ofReal_mulVec (hY : Y.IsHermitian) (v : l → ℂ) :
     star v ⬝ᵥ (Y.map ((↑) : ℝ → ℂ) *ᵥ v) = (((fun i ↦ (v i).re) ⬝ᵥ (Y *ᵥ fun i ↦ (v i).re) +
       (fun i ↦ (v i).im) ⬝ᵥ (Y *ᵥ fun i ↦ (v i).im) : ℝ) : ℂ) := by
@@ -65,7 +64,6 @@ private lemma star_dotProduct_map_ofReal_mulVec (hY : Y.IsHermitian) (v : l → 
     simp only [h, Finset.sum_sub_distrib]
     rw [Finset.sum_comm, sub_self]
 
-omit [DecidableEq l] in
 /-- A real matrix is positive definite exactly when it is positive definite as a complex
 matrix. -/
 lemma posDef_map_ofReal_iff : (Y.map ((↑) : ℝ → ℂ)).PosDef ↔ Y.PosDef := by
@@ -105,7 +103,7 @@ namespace SiegelUpperHalfSpace
 lemma val_one_zero (Z : SiegelUpperHalfSpace (Fin 2)) : Z.val 1 0 = Z.val 0 1 :=
   congrFun (congrFun Z.transpose_val 0) 1
 
-variable (γ γ' : symplecticGroup l ℝ) (M X Y : Matrix l l ℂ)
+variable [DecidableEq l] (γ γ' : symplecticGroup l ℝ) (M X Y : Matrix l l ℂ)
 
 /-- The numerator `aM + b` of the action of `γ = (a, b; c, d) ∈ Sp(2g, ℝ)` on a matrix `M`. -/
 noncomputable def num : Matrix l l ℂ :=

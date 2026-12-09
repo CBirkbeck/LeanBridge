@@ -60,11 +60,11 @@ lemma one_mem_homogeneousSubmodule : (1 : R[σ →₀ ℕ]) ∈ homogeneousSubmo
   rintro rfl
   exact hd (map_zero _)
 
-lemma homogeneousSubmodule_eq {R : Type*} [CommSemiring R] :
+end AddMonoidAlgebra
+
+lemma AddMonoidAlgebra.homogeneousSubmodule_eq (σ : Type*) {R : Type*} [CommSemiring R] :
     homogeneousSubmodule R σ = MvPolynomial.homogeneousSubmodule σ R :=
   funext fun n ↦ (MvPolynomial.homogeneousSubmodule_eq_finsupp_supported σ R n).symm
-
-end AddMonoidAlgebra
 
 namespace TwoSidedIdeal
 

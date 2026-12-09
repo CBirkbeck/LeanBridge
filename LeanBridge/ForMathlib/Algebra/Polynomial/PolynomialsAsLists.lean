@@ -483,6 +483,45 @@ lemma List.sum_ofFn' {m n : ℕ} (hm : m ≠ 0) (f : Fin m → (Fin n → R)) :
       rw [List.ofFn_succ, List.foldr_cons, Fin.sum_univ_succ, ← add_ofFn, this]
       rfl
 
+lemma List.self_eq_dropTrailingZeros_append_zero [DecidableEq R] [Zero R] (l : List R) :
+    ∃ (n : ℕ), l = l.dropTrailingZeros ++ replicate n 0 := by
+  induction l with
+  | nil =>
+    use 0
+    simp only [dropTrailingZeros, replicate, append_nil]
+  | cons a as ha =>
+    by_cases h : (a ≠ 0 ∨ as.any (fun x => x ≠ 0))
+    · simp only [ne_eq, decide_not, any_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
+      simp only [dropTrailingZeros, ne_eq, decide_not, any_eq_true, Bool.not_eq_true',
+        decide_eq_false_iff_not, h, ↓reduceIte, cons_append, cons.injEq, true_and]
+      exact ha
+    · simp only [ne_eq, decide_not, any_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
+      simp only [dropTrailingZeros, ne_eq, decide_not, any_eq_true, Bool.not_eq_true',
+        decide_eq_false_iff_not, h, ↓reduceIte, nil_append]
+      use (a :: as).length
+      push Not at h
+      rw [List.eq_replicate_length]
+      simp only [List.mem_cons, forall_eq_or_imp]
+      exact ⟨h.1, h.2⟩
+
+lemma List.eq_of_eq_dropTrailingZeros_eq_length [DecidableEq R] [Zero R] (l₁ l₂ : List R)
+    (hdt : l₁.dropTrailingZeros = l₂.dropTrailingZeros) (hl : l₁.length = l₂.length) : l₁ = l₂ := by
+  rcases List.self_eq_dropTrailingZeros_append_zero l₁ with ⟨n, h1⟩
+  rcases List.self_eq_dropTrailingZeros_append_zero l₂ with ⟨m, h2⟩
+  rw [h1, h2] at hl
+  simp only [length_append, length_replicate] at hl
+  rw [hdt, add_right_inj] at hl
+  rw [h1, h2, hdt, hl]
+
+lemma List.dvd_foldl_gcd [CommSemiring R] [IsDomain R] [DecidableEq R] [GCDMonoid R] (x : R)
+    (l : List R) (hdvd : ∀ a, a ∈ l → x ∣ a) : x ∣ List.foldr gcd 0 l := by
+  induction l with
+  | nil => simp only [foldr_nil, dvd_zero]
+  | cons b bs hb =>
+    simp only [mem_cons, forall_eq_or_imp] at hdvd
+    rw [foldr_cons]
+    exact (dvd_gcd_iff _ _ _ ).2 ⟨hdvd.1, (hb hdvd.2)⟩
+
 /- Properties of `ofList` -/
 
 lemma List.zero_eq : (0 : List R) = [] := rfl
@@ -677,43 +716,12 @@ lemma ofList_replicate_zero_append (n : ℕ) (l : List R) :
     simp only [List.replicate, ofList_cons, List.cons_append, map_zero, zero_add]
     rw [hn, ← mul_assoc, pow_succ']
 
-lemma List.self_eq_dropTrailingZeros_append_zero {R : Type*} [DecidableEq R] [Zero R] (l : List R) :
-    ∃ (n : ℕ), l = l.dropTrailingZeros ++ replicate n 0 := by
-  induction l with
-  | nil =>
-    use 0
-    simp only [dropTrailingZeros, replicate, append_nil]
-  | cons a as ha =>
-    by_cases h : (a ≠ 0 ∨ as.any (fun x => x ≠ 0))
-    · simp only [ne_eq, decide_not, any_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
-      simp only [dropTrailingZeros, ne_eq, decide_not, any_eq_true, Bool.not_eq_true',
-        decide_eq_false_iff_not, h, ↓reduceIte, cons_append, cons.injEq, true_and]
-      exact ha
-    · simp only [ne_eq, decide_not, any_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
-      simp only [dropTrailingZeros, ne_eq, decide_not, any_eq_true, Bool.not_eq_true',
-        decide_eq_false_iff_not, h, ↓reduceIte, nil_append]
-      use (a :: as).length
-      push Not at h
-      rw [List.eq_replicate_length]
-      simp only [List.mem_cons, forall_eq_or_imp]
-      exact ⟨h.1, h.2⟩
-
 lemma ofList_eq_zero (l : List R) (h : ofList l = 0) : ∃ (n : ℕ), l = List.replicate n 0 := by
   have aux : toList (ofList l) = l.dropTrailingZeros := toList_comp_ofList l
   rw [h, toList_zero] at aux
   rcases List.self_eq_dropTrailingZeros_append_zero l with ⟨n, hn⟩
   rw [← aux] at hn
   exact ⟨n, hn⟩
-
-lemma List.eq_of_eq_dropTrailingZeros_eq_length {R : Type*} [DecidableEq R] [Zero R]
-    (l₁ l₂ : List R) (hdt : l₁.dropTrailingZeros = l₂.dropTrailingZeros)
-    (hl : l₁.length = l₂.length) : l₁ = l₂ := by
-  rcases List.self_eq_dropTrailingZeros_append_zero l₁ with ⟨n, h1⟩
-  rcases List.self_eq_dropTrailingZeros_append_zero l₂ with ⟨m, h2⟩
-  rw [h1, h2] at hl
-  simp only [length_append, length_replicate] at hl
-  rw [hdt, add_right_inj] at hl
-  rw [h1, h2, hdt, hl]
 
 -----------------------
 
@@ -756,15 +764,6 @@ lemma list_sum_eq_ofList_prod {R : Type u} [CommRing R] [DecidableEq R] {n : ℕ
     erw [List.ofFn_succ, List.prod, List.foldr_cons, ofList_convolve_eq_mul, ofList_foldr_mul,
       hn, ofList_one]
     simp only [one_mul, Fin.prod_univ_succ]
-
-lemma List.dvd_foldl_gcd {R : Type u} [CommSemiring R] [IsDomain R] [DecidableEq R] [GCDMonoid R]
-    (x : R) (l : List R) (hdvd : ∀ a, a ∈ l → x ∣ a) : x ∣ List.foldr gcd 0 l := by
-  induction l with
-  | nil => simp only [foldr_nil, dvd_zero]
-  | cons b bs hb =>
-    simp only [mem_cons, forall_eq_or_imp] at hdvd
-    rw [foldr_cons]
-    exact (dvd_gcd_iff _ _ _ ).2 ⟨hdvd.1, (hb hdvd.2)⟩
 
 /-- The coefficients of `ofList l` are given by the entries of `l`. -/
 lemma ofList_coeff (l : List R) (n : ℕ) (hn : n < l.length) : coeff (ofList l) n = l[n] := by
