@@ -30,7 +30,8 @@ on a semistable curve, where `denom(j) = |Δ_min|`.
 
 The definitions here take `A` to be the covolume `ZLattice.covolume` of the lattices themselves;
 `WeierstrassCurve.faltingsHeight` and `WeierstrassCurve.stableFaltingsHeight` take it to be the
-integral `WeierstrassCurve.periodCovolume` instead, which is not yet proved to be that covolume.
+integral `WeierstrassCurve.periodCovolume` instead, which is that covolume
+(`WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`), so the two pairs of heights agree.
 
 ## Main definitions
 

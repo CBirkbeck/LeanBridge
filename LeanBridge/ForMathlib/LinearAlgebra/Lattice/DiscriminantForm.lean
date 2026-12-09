@@ -10,8 +10,11 @@ The discriminant group `L^∨ / L` of an integral lattice `L` (Tau Ceti's
 for even `L`, the torsion quadratic form. Tau Ceti's
 `TauCeti.IntegralLattice.discriminantQuadraticMap` is the half-norm `u + L ↦ B(u, u) / 2 + ℤ` with
 values in `ℚ / ℤ`; the LMFDB's torsion quadratic form is twice it, `u + L ↦ B(u, u) + 2ℤ` with
-values in `ℚ / 2ℤ`. That the discriminant form is an invariant of the genus, and with the signature
-determines it, is not formalised.
+values in `ℚ / 2ℤ`. The discriminant form is an invariant of the genus (Tau Ceti's
+`TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantQuadraticModule`); for even
+lattices, with the signature it determines the genus
+(`TauCeti.IntegralLattice.sameGenus_of_isometry_discriminantQuadraticModule`, in
+`DiscriminantGenus.lean`); the odd case is not formalised.
 
 ## Main definitions
 

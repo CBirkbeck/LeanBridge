@@ -9,18 +9,19 @@ import TauCeti.AlgebraicTopology.Cohomology.Basic
 Let `X` be a scheme over a field `k` with an embedding `k → ℂ`, typically a smooth projective
 variety over a field of characteristic zero, such as a Hilbert modular surface. Its complex points
 `X(ℂ)` are the morphisms `Spec ℂ ⟶ X` over `Spec k`, and carry the analytic topology: the coarsest
-topology for which, for every open subscheme `U` of `X`, the points of `U` form an open set
-on which every regular function on `U` is continuous. For `X` locally of finite type over `k`, this
-is the usual analytic topology of the complex points of `X ×_k ℂ`: on the complex points of an
-affine open subscheme `Spec A` of `X`, the topology induced by the embedding in `ℂⁿ` given by
-generators of the `k`-algebra `A`, as these generators are regular functions, and the regular
-functions on the open subschemes of `Spec A` are locally quotients of polynomials in them with
-nonvanishing denominators; this comparison is not formalised. The **topological Euler number**
-(LMFDB `hmsurface.euler_number`) of `X` is the alternating sum
+topology for which, for every open subscheme `U` of `X`, the points of `U` form an open set on which
+every regular function on `U` is continuous. This is Tau Ceti's chart topology on the `ℂ`-points of
+`X` over `Spec k` (`AlgebraicGeometry.Scheme.ComplexPoint.homeomorphPoints`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComplexPointTopology`), for every
+scheme `X` over `k`: on the complex points of an affine open subscheme `Spec A` of `X`, it is the
+topology of the zero set in `ℂ^ι` of the relations of any presentation of the `k`-algebra `A` with
+generators indexed by `ι`. Its identification with the classical topology of the complex points of
+`X ×_k ℂ` over `ℂ` is not formalised. The **topological Euler number** (LMFDB
+`hmsurface.euler_number`) of `X` is the alternating sum
 `χ = ∑_{i = 0}^{2 dim X} (-1)ⁱ rank Hⁱ(X(ℂ), ℤ)` of the ranks of the singular cohomology groups of
 `X(ℂ)`, Tau Ceti's `TopCat.singularCohomology`. The knowl writes the groups `Hⁱ(X(ℂ), ℤ)` for their
-ranks in this sum. For a smooth projective variety the Euler number does not depend on the
-embedding `k → ℂ`, by comparison with étale cohomology, which is not formalised here.
+ranks in this sum. For a smooth projective variety the Euler number does not depend on the embedding
+`k → ℂ`, by comparison with étale cohomology, which is not formalised here.
 
 The dimension of `X` is the Krull dimension of its topological space, read as a natural number.
 

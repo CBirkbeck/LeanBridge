@@ -13,7 +13,8 @@ Weierstrass equation of `E` with coefficients embedded by `v`, with `ω = dx / (
 
 * at a real place, `Ω_v = |∫_{E_v(ℝ)} ω|`, Tau Ceti's real period `WeierstrassCurve.realPeriod`;
 * at a complex place, `Ω_v = |∫_{E_v(ℂ)} ω ∧ ω̄|`, the complex period
-  `WeierstrassCurve.complexPeriod`, twice the covolume of the period lattice.
+  `WeierstrassCurve.complexPeriod`, twice the covolume of the period lattice
+  (`WeierstrassCurve.complexPeriod_eq_two_mul_covolume_periodLattice`).
 
 For an arbitrary model of `E`, with discriminant `Δ` and minimal discriminant ideal `𝔡`,
 

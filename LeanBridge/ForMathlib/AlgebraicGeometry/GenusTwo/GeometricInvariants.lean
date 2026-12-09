@@ -34,14 +34,15 @@ Two equations whose curves become isomorphic over `L` are related over `L` by a 
 into `e⁻²` times its substitution by `(a, b, c, d)`, so that `λ = e⁻⁴ (ad - bc)⁶`.
 
 This is invariance only: that the invariants determine the geometric isomorphism class (Igusa's
-theorem) is a different statement, and that `I₁₀` is the discriminant, so that the invariants are
-never all zero and define points of weighted projective space, is not proved here. As for the
-discriminant (LMFDB `g2c.discriminant`), genus two curves are given by Weierstrass equations over a
-field of characteristic not two, and two equations define the same curve when their function fields
-are isomorphic, so that two curves over `K` have the same geometric isomorphism class when the
-function fields of their base changes to an algebraic closure are isomorphic. The Igusa invariants
-divide by `2` and `3`, so they are only meaningful away from characteristics `2` and `3`, as for the
-LMFDB's curves over `ℚ`.
+theorem) is a different statement. That `I₁₀` is the discriminant of `4f + h²` as a binary sextic,
+which is `2¹² Δ`, is proved in `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant`;
+so for `Δ ≠ 0` the invariants are never all zero and define points of weighted projective space. As
+for the discriminant (LMFDB `g2c.discriminant`), genus two curves are given by Weierstrass equations
+over a field of characteristic not two, and two equations define the same curve when their function
+fields are isomorphic, so that two curves over `K` have the same geometric isomorphism class when
+the function fields of their base changes to an algebraic closure are isomorphic. The Igusa
+invariants divide by `2` and `3`, so they are only meaningful away from characteristics `2` and `3`,
+as for the LMFDB's curves over `ℚ`.
 
 ## Main definitions
 

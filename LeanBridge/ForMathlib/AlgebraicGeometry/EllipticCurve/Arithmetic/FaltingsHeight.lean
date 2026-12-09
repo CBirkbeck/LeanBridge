@@ -23,7 +23,10 @@ lattice of any model of `E`: under a change of variables with scaling factor `u`
 minimal model it differs from the Faltings height by `(1/12) (log denom(j) - log |Δ_min|)`.
 `WeierstrassCurve.latticeFaltingsHeight` and `WeierstrassCurve.latticeStableFaltingsHeight` take `A`
 to be the covolume `ZLattice.covolume` of the period lattices themselves;
-`WeierstrassCurve.periodCovolume` is not yet proved to be that covolume.
+`WeierstrassCurve.periodCovolume` is that covolume
+(`WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`), so the two pairs of heights agree
+(`WeierstrassCurve.faltingsHeight_eq_latticeFaltingsHeight` and
+`WeierstrassCurve.stableFaltingsHeight_eq_latticeStableFaltingsHeight`).
 
 ## Main definitions
 

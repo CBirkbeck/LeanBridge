@@ -13,13 +13,14 @@ topology on `GL₂(ℂ)` (an Artin representation), unramified at the primes `p 
 Frobenius elements have characteristic polynomial `X² - a_p X + χ(p)`. By the Chebotarev density
 theorem and the Brauer–Nesbitt theorem these properties determine `ρ` up to isomorphism.
 
-The existence of `ρ` (the Deligne–Serre theorem), its uniqueness, the identification of its
-Artin conductor with `N` and the converse construction of newforms from odd irreducible
-two-dimensional Artin representations are out of reach. Following the LMFDB, which defines the
-Artin and projective fields and images of `f` in terms of `ρ`, the representation is taken here
-as given: `HeckeRing.GL2.Newform.GaloisRep f` is the structure of a representation with the
-properties above, and the fields and images are defined relative to it. Nothing here depends on
-the choice of `ρ` beyond its kernel and image, which are determined up to conjugacy.
+The existence of `ρ` (the Deligne–Serre theorem), the identification of its Artin conductor with `N`
+and the converse construction of newforms from odd irreducible two-dimensional Artin representations
+are out of reach. Following the LMFDB, which defines the Artin and projective fields and images of
+`f` in terms of `ρ`, the representation is taken here as given: `HeckeRing.GL2.Newform.GaloisRep f`
+is the structure of a representation with the properties above, and the fields and images are
+defined relative to it. Any two such representations are isomorphic, so the fields do not depend on
+the choice of `ρ` and the images are determined up to conjugacy
+(`LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentationUniqueness`).
 
 The Artin image is finite, of order the degree of the Artin field, and the same holds for the
 projective image and field (`HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`,

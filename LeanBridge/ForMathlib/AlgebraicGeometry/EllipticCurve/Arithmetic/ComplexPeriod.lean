@@ -30,13 +30,14 @@ is Mathlib's `WeierstrassCurve.Ψ₂Sq`. The `x`-coordinate exhibits `E(ℂ)` as
 This file defines these quantities by the explicit integral, as Tau Ceti's
 `WeierstrassCurve.realPeriod` does for a real place. The period lattice itself is Tau Ceti's
 `WeierstrassCurve.periodLattice`, the lattice of periods of `ω` by
-`WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`; the integral is not yet
-proved to be half the covolume of `Λ`. The integral is a Lebesgue integral of a nonnegative
-function, with values in `ℝ≥0∞`. So that a divergent integral cannot silently read as `0`, its
-finiteness is a theorem: the three roots `e₁, e₂, e₃` of `Ψ₂Sq` are distinct on an elliptic curve
-and `|Ψ₂Sq(x)| = 4 |x - e₁| |x - e₂| |x - e₃|`, so near a root the integrand is at most a constant
-times `|x - eᵢ|⁻¹`, which is integrable in dimension two, and far from the roots it is at most a
-constant times `(1 + |x|)⁻³`, which is integrable at infinity.
+`WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, and the integral is
+half the covolume of `Λ` (`WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`). The integral
+is a Lebesgue integral of a nonnegative function, with values in `ℝ≥0∞`. So that a divergent
+integral cannot silently read as `0`, its finiteness is a theorem: the three roots `e₁, e₂, e₃` of
+`Ψ₂Sq` are distinct on an elliptic curve and `|Ψ₂Sq(x)| = 4 |x - e₁| |x - e₂| |x - e₃|`, so near a
+root the integrand is at most a constant times `|x - eᵢ|⁻¹`, which is integrable in dimension two,
+and far from the roots it is at most a constant times `(1 + |x|)⁻³`, which is integrable at
+infinity.
 
 Under a change of variables `C = (u, r, s, t)` the invariant differential becomes `u ω`, its
 period lattice `u Λ`, and correspondingly the covolume and the complex period are multiplied by
@@ -74,9 +75,9 @@ variable (W : WeierstrassCurve ℂ) (C : VariableChange ℂ) {e₁ e₂ e₃ : �
 
 /-- The integral `∫_ℂ dA(x) / |Ψ₂Sq(x)|` of a Weierstrass curve over `ℂ`, where
 `Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆` is the square of `2y + a₁x + a₃` on the curve and `dA` is the
-Lebesgue measure on `ℂ`, as a value in `ℝ≥0∞`. It is finite for an elliptic curve
-(`WeierstrassCurve.complexPeriodLIntegral_lt_top`), and it is half the covolume of the period
-lattice of the invariant differential. -/
+Lebesgue measure on `ℂ`, as a value in `ℝ≥0∞`. For an elliptic curve it is finite
+(`WeierstrassCurve.complexPeriodLIntegral_lt_top`) and half the covolume of the period lattice of
+the invariant differential (`WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`). -/
 noncomputable def complexPeriodLIntegral : ℝ≥0∞ :=
   ∫⁻ x, ‖W.Ψ₂Sq.eval x‖ₑ⁻¹
 
@@ -84,13 +85,17 @@ noncomputable def complexPeriodLIntegral : ℝ≥0∞ :=
 differential `ω = dx / (2y + a₁x + a₃)` of a Weierstrass curve over `ℂ`, the area of a fundamental
 parallelogram of `Λ`, defined as the area `∫_{E(ℂ)} (i/2) ω ∧ ω̄` of `E(ℂ) ≅ ℂ/Λ` computed in the
 `x`-coordinate: `2 ∫_ℂ dA(x) / |Ψ₂Sq(x)|`, the factor `2` counting the two points of `E(ℂ)` over
-each `x`. It is `0` when the integral diverges, which does not happen on an elliptic curve. -/
+each `x`. It is `0` when the integral diverges, which does not happen on an elliptic curve; there it
+is `ZLattice.covolume` of Tau Ceti's `WeierstrassCurve.periodLattice`
+(`WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`). -/
 noncomputable def periodCovolume : ℝ :=
   2 * W.complexPeriodLIntegral.toReal
 
 /-- The **complex period** `Ω(W) = |∫_{E(ℂ)} ω ∧ ω̄|` (LMFDB `ec.period`) of a Weierstrass curve
-over `ℂ`, the local factor of the global period at a complex place: twice the covolume of the
-period lattice, `4 ∫_ℂ dA(x) / |Ψ₂Sq(x)|`. -/
+over `ℂ`, the local factor of the global period at a complex place: twice the covolume of the period
+lattice, `4 ∫_ℂ dA(x) / |Ψ₂Sq(x)|`. On an elliptic curve, `Ω = 2 Im(w̄₁ w₂)` for every basis
+`[w₁, w₂]` of the period lattice with `Im(w₂ / w₁) > 0`
+(`WeierstrassCurve.complexPeriod_eq_of_basis`). -/
 noncomputable def complexPeriod : ℝ :=
   2 * W.periodCovolume
 

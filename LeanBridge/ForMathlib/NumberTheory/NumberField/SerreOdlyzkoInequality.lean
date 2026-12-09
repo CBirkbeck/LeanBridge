@@ -24,7 +24,8 @@ namespace NumberField
 /-- The **least root discriminant** `C_n` (LMFDB `nf.serre_odlyzko_bound`) of the number fields of
 degree `n`: the infimum of the root discriminants (LMFDB `nf.root_discriminant`) of the subfields of
 `ℚ̄` of degree `n` over `ℚ`. Every number field of degree `n` is isomorphic to such a subfield, and
-there are finitely many number fields of bounded discriminant, so the infimum is a minimum. -/
+there are finitely many number fields of bounded discriminant, so for `n ≥ 1` the infimum is a
+minimum (`NumberField.minRootDiscr_le`, `NumberField.exists_rootDiscr_eq_minRootDiscr`). -/
 noncomputable def minRootDiscr (n : ℕ) : ℝ :=
   sInf {r | ∃ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (_ : NumberField K),
     finrank ℚ K = n ∧ rootDiscr K = r}

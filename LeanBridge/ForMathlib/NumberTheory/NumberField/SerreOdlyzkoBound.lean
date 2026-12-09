@@ -19,9 +19,10 @@ open Real
 namespace NumberField
 
 /-- The **Serre–Odlyzko bound** (LMFDB `nf.serre_odlyzko_bound`): the constant
-`Ω = 8 π e ^ γ ≈ 44.7632`, where `γ` is the Euler–Mascheroni constant. Under the generalized
-Riemann hypothesis, the least root discriminant `C_n` of the number fields of degree `n` satisfies
-`limsup C_n ≥ Ω`, so a number field whose root discriminant is below `Ω` has a small
+`Ω = 8 π e ^ γ ≈ 44.7632` (`NumberField.serreOdlyzkoBound_gt_d4`,
+`NumberField.serreOdlyzkoBound_lt_d4`), where `γ` is the Euler–Mascheroni constant. Under the
+generalized Riemann hypothesis, the least root discriminant `C_n` of the number fields of degree `n`
+satisfies `limsup C_n ≥ Ω`, so a number field whose root discriminant is below `Ω` has a small
 discriminant. -/
 noncomputable def serreOdlyzkoBound : ℝ :=
   8 * π * exp eulerMascheroniConstant
