@@ -12,8 +12,8 @@ maximal unramified subextension `K' = unramifiedExtension K L f`, `n = [L : K'] 
 a uniformizer of `L` with minimal polynomial `X ^ n + c_{n - 1} X ^ {n - 1} + ⋯ + c_0` over `K'`.
 Heiermann defines `i_j^π = min {n v_{K'}(c_h) + h - n : 0 ≤ h < n, min(v_p(h), ν) ≤ j}` and the
 indices of inseparability `i_j = min {i_{j'}^π + (j' - j) e_L : j ≤ j' ≤ ν}`, with `e_L = v_L(p)`.
-That `i_j` does not depend on `π` is a theorem of Heiermann which is not formalised; we define `i_j`
-with a chosen uniformizer.
+We define `i_j` with a chosen uniformizer; for `p`-adic fields, Heiermann's theorem that `i_j` does
+not depend on it is `IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf`.
 
 ## Main definitions
 
@@ -59,8 +59,9 @@ noncomputable def inseparabilityIndexOf (π : L) (j : ℕ) : WithTop ℤ :=
 /-- The `j`-th **index of inseparability** `i_j` (LMFDB `lf.indices_of_inseparability`) of a finite
 extension `L / K` of nonarchimedean local fields, after Heiermann: with `ν = v_p([L : K'])` for the
 maximal unramified subextension `K'` and `e_L = v_L(p)`, the minimum of `i_{j'}^π + (j' - j) e_L`
-over `j ≤ j' ≤ ν`, for a uniformizer `π` of `L` (a chosen one: Heiermann shows that `i_j` does not
-depend on it, which is not formalised). It is meant for `0 ≤ j ≤ ν`. -/
+over `j ≤ j' ≤ ν`, for a uniformizer `π` of `L` (a chosen one: for `p`-adic fields `i_j` does not
+depend on it, by Heiermann's theorem `inseparabilityIndex_eq_inf_inseparabilityIndexOf`). It is
+meant for `0 ≤ j ≤ ν`. -/
 noncomputable def inseparabilityIndex (j : ℕ) : WithTop ℤ :=
   (Icc j (padicValNat (ringChar 𝓀[K])
       (Module.finrank (unramifiedExtension K L (inertiaDegree K L)) L))).inf fun j' ↦

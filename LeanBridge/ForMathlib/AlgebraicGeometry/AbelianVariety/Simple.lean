@@ -91,8 +91,8 @@ of abelian varieties of dimension less than that of `A`, there is no isogeny fro
 product `B₁ × ⋯ × Bₙ` (`listProd`), and none from their product to `A`.
 
 Two abelian varieties are isogenous if there is an isogeny between them (LMFDB `av.isogeny`), so
-both directions are excluded. The symmetry of being isogenous, which is not formalised, would make
-either one enough. -/
+both directions are excluded. The symmetry of being isogenous, proved only over a field of
+characteristic zero (`IsIsogenous.symm`), would make either one enough. -/
 def IsSimple : Prop :=
   ¬IsZero A ∧ ∀ l : List (AbelianVariety K), (∀ B ∈ l, B.dim < A.dim) →
     ¬IsIsogenous A (listProd K l) ∧ ¬IsIsogenous (listProd K l) A

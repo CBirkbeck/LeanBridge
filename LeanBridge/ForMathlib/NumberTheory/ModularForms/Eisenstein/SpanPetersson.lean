@@ -9,7 +9,8 @@ weight `k`, level `N` and character `χ` in two ways: as the span of the Eisenst
 `cmf.subspaces`, LeanBridge's `ModularForm.eisensteinSpan`), and as the orthogonal complement of
 the cusp forms under the Petersson scalar product (LMFDB `cmf.eisenstein_form`, LeanBridge's
 `ModularForm.eisensteinFormCharSpace`). This file proves that in weight `k ≥ 3` the two are equal,
-at every level `N` and for every character `χ`.
+at every level `N` and for every character `χ`; `Eisenstein/HeckeOrthogonal.lean` proves it in every
+weight `k ≥ 1` with the Hecke operators.
 
 Each Eisenstein series `E_k^{ψ, φ}(t z)` of level `N` (Tau Ceti's
 `TauCeti.EisensteinSeries.CharIndex.form`) is, as a function, also an Eisenstein series of level

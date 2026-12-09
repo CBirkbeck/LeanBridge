@@ -28,9 +28,10 @@ diagram on `K`, and its count of the specialisations of the generic polynomial.
 
 The knowl's other claims are not proved here: that each extension `L` in `I / K` is represented by
 `(q ^ f - 1) ^ δ q ^ (f γ) / |Aut(L / K)|` specialisations, which is the second statement of
-Monge's Theorem 1, the mass formula `M(I / K) = (q ^ f - 1) ^ α q ^ (f β)` and its rigid case,
-which follow from it, and the two point counts given by the rams. The first point count, that `B_k`
-contains `⌈r_k⌉` drawn points of index at most `k`, can fail when `k` is not final in its segment:
+Monge's Theorem 1, and the mass formula `M(I / K) = (q ^ f - 1) ^ α q ^ (f β)` and its rigid case,
+which follow from it. The two point counts given by the rams are proved in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount`. The first, that `B_k` contains `⌈r_k⌉`
+drawn points of index at most `k`, holds when `k` is final in its segment but can fail otherwise:
 for `I = (1/3, 1/3)_1^1` at `p = 2`, the invariant of `ℚ_2[x] / (x ^ 4 + 2 x + 2)`, the band
 `B_1 = {1/6 ≤ s < 1/3}` contains only `P_1 = (1, 1/4)`, of index `2`, while `⌈r_1⌉ = 1`.
 

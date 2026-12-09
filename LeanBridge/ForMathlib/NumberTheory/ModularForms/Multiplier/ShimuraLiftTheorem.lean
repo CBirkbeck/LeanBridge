@@ -24,8 +24,11 @@ The knowl takes `k` odd, with target `S_{k-1}(N / 2, χ²)`. Following Shimura, 
 `k < 0` the space is zero (`ModularForm.eq_zero_of_mem_halfIntegralWeightCuspSpace_of_neg`), and
 `k = 1`, which would need `S_{1/2}(N, χ) = 0`, the cuspidal case of the theorem of Serre and Stark,
 is not treated. For `k = 3` the target is `M_2(N / 2, χ²)`, since the lift need not be a cusp form.
-The Hecke linearity is stated for `g, g' ∈ S_{k/2}(N, χ)` with `g' = T_{p²} g` on `q`-expansions:
-Shimura's Hecke operator `T_{p²}` on `S_{k/2}(N, χ)` itself is not defined here.
+The Hecke linearity is stated here for `g, g' ∈ S_{k/2}(N, χ)` with `g' = T_{p²} g` on
+`q`-expansions. Shimura's Hecke operators `T(p²)` on `S_{k/2}(N, χ)` are defined in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHecke`, and
+`ModularForm.shimuraLift_comp_halfIntegralHeckeOperator` proves `Sh_t ∘ T(p²) = T_p ∘ Sh_t` for
+every prime `p`.
 
 ## Main definitions
 
@@ -43,7 +46,7 @@ Shimura's Hecke operator `T_{p²}` on `S_{k/2}(N, χ)` itself is not defined her
 * `ModularForm.coeff_qExpansion_shimuraLift`: the `q`-expansion of `Sh_t(g)`.
 * `ModularForm.isShimuraLift_shimuraLift`: `Sh_t(g)` is a Shimura lift of `g`.
 * `ModularForm.shimuraLift_mem_modFormCharSpace`: `Sh_t(g)` has character `χ²`.
-* `ModularForm.shimuraLift_eq_heckeTNat`: **the Hecke linearity of `Sh_t`**.
+* `ModularForm.shimuraLift_eq_heckeTNat`: the Hecke linearity of `Sh_t` on `q`-expansions.
 * `ModularForm.isZeroAtImInfty_shimuraLiftFun_slash`: for `k ≥ 5`, `Sh_t(g)` vanishes at the cusps.
 * `ModularForm.shimuraLiftCusp_mem_cuspFormCharSpace`: for `k ≥ 5`, `Sh_t(g)` lies in
   `S_{k-1}(N / 2, χ²)`.
@@ -239,9 +242,10 @@ lemma coe_shimuraCorrespondence (h4 : 4 ∣ N) (hl : l ≠ 0) (ht : 0 < t) (hsq 
   rfl
 
 variable {g} in
-/-- **The Shimura correspondence is Hecke linear** (LMFDB `cmf.shimura_correspondence`): for a prime
-`p ∤ N` and `g, g' ∈ S_{k/2}(N, χ)` with `g' = T_{p²} g` on `q`-expansions,
-`Sh_t(g') = T_p (Sh_t(g))`, with `T_p` the Hecke operator of weight `k - 1` on `Γ₁(N / 2)`. -/
+/-- **The Shimura correspondence is Hecke linear on `q`-expansions** (LMFDB
+`cmf.shimura_correspondence`): for a prime `p ∤ N` and `g, g' ∈ S_{k/2}(N, χ)` with `g' = T_{p²} g`
+on `q`-expansions, `Sh_t(g') = T_p (Sh_t(g))`, with `T_p` the Hecke operator of weight `k - 1` on
+`Γ₁(N / 2)`. -/
 lemma shimuraLift_eq_heckeTNat (h4 : 4 ∣ N) (hl : l ≠ 0) (ht : 0 < t) (hsq : Squarefree t) {p : ℕ}
     (hp : p.Prime) (hpN : p.Coprime (N / 2)) {g' : halfIntegralWeightCuspSpace χ (2 * l + 1)}
     (hgg' : (fun m ↦ (qExpansion 1 (g' : ℍ → ℂ)).coeff m) =

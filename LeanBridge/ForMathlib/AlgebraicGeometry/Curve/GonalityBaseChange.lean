@@ -33,8 +33,9 @@ most the degree of every dominant `K`-morphism `X ⟶ ℙ¹_K`, hence at most th
 (LMFDB `ag.gonality`) whenever the latter is attained, which is the case for normal curves, smooth
 ones in particular. Where `X_K̄` is normal, for instance when `X` is smooth, it is LeanBridge's
 function-field geometric gonality `AlgebraicGeometry.Scheme.geometricGonality`, and it is attained.
-For a curve `X` that is not normal, that `X` and `X_K̄` have a dominant morphism to the projective
-line, so that both minima exist, is not formalised.
+For every algebraic curve `X`, normal or not, `X` and `X_K̄` have a dominant morphism to the
+projective line, so that both minima exist and the inequality always holds: this is proved in
+`GonalityNonNormal.lean`.
 
 ## Main definitions
 

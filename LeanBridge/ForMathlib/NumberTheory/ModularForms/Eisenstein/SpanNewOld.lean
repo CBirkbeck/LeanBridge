@@ -45,9 +45,10 @@ corrected description. In weight `k ≥ 3` the new subspace is the deprecated
 The LMFDB's knowl `cmf.eisenstein_form` defines `E_k(N, χ)` instead as the Petersson-orthogonal
 complement of the cusp forms, LeanBridge's `ModularForm.eisensteinFormCharSpace`; the two agree
 exactly when the Eisenstein series are Petersson-orthogonal to the cusp forms
-(`Eisenstein/SpanModularNewOld.lean`), as they are in weight at least `3`
-(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`, `Eisenstein/SpanPetersson.lean`);
-in weights `1` and `2` this is not proved.
+(`Eisenstein/SpanModularNewOld.lean`), as they are in every weight `k ≥ 1`
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`,
+`Eisenstein/HeckeOrthogonal.lean`; in weight at least `3` also
+`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`, `Eisenstein/SpanPetersson.lean`).
 
 ## Main definitions
 
@@ -270,7 +271,7 @@ and, up to the factor `-24`, `E_2^{1, 1}(z) - t E_2^{1, 1}(t z)`
 Petersson-orthogonal complement of the cusp forms `E_k(N, χ)`
 (`ModularForm.eisensteinFormCharSpace`); the two agree exactly when the series are orthogonal to
 the cusp forms (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), as they are in
-weight at least `3` (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`). -/
+every weight `k ≥ 1` (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`). -/
 noncomputable def eisensteinSpan : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ (charIndexSeries '' {a | a.nebentypus = χ})
 

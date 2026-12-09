@@ -18,8 +18,10 @@ prime `p ∤ N`; `T_{p²}` is Shimura's Hecke operator, given on `q`-expansions 
 `a(n) ↦ a(p²n) + χ(p) ((-1)^λ n / p) p^{λ-1} a(n) + χ(p²) p^{k-2} a(n/p²)`, `λ = (k - 1)/2`.
 
 The decomposition is stated here, not proved: beyond Shimura's lifting theorem
-(`ModularForm.shimuraCorrespondence`, for `k ≥ 3`), it needs Shimura's Hecke operators `T_{p²}` on
-`S_{k/2}(N, χ)` and his results on their eigenforms. The knowl defines
+(`ModularForm.shimuraCorrespondence`, for `k ≥ 3`) and his Hecke operators `T(p²)` on
+`S_{k/2}(N, χ)` (`ModularForm.halfIntegralHeckeOperator`; the `S_{k/2}(N, χ, F)` are their joint
+eigenspaces in `S₀'(N, χ)` by `ModularForm.mem_shimuraEigenspace_iff`), it needs his results on
+their eigenforms. The knowl defines
 `S₀'(N, χ)` as the orthogonal complement of `S₀(N, χ)` in `S_{3/2}(N, χ)`; it is the complement in
 `S_{k/2}(N, χ)`, of which the `S_{k/2}(N, χ, F)` are subspaces. The knowl does not say which theta
 series span `S₀(N, χ)`; they are Shimura's unary theta series. The orthogonality is that of the

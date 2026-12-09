@@ -30,9 +30,9 @@ smooth curves, which are regular, hence normal, by Tau Ceti's
 The knowl states this equivalence for every integral curve, which is wrong for curves that are not
 normal: the nodal cubic `y² = x²(x + 1)` has function field `k(y / x)`, so the minimum of
 `[k(X) : k(t)]` is `1`, but a morphism of degree one to `ℙ¹_k` would be a finite birational
-morphism onto the normal curve `ℙ¹_k`, hence an isomorphism, so its gonality is `2`. That a curve
-which is not normal has a dominant morphism to `ℙ¹_k` at all, so that the minimal degree exists,
-is not formalised.
+morphism onto the normal curve `ℙ¹_k`, hence an isomorphism, so its gonality is `2`. That every
+curve, normal or not, has a dominant morphism to `ℙ¹_k`, so that the minimal degree exists, is
+proved in `GonalityNonNormal.lean` (`AlgebraicGeometry.Scheme.isLeast_morphismGonality`).
 
 ## Main definitions
 
@@ -156,8 +156,9 @@ lemma finiteDimensional_fieldRange_iff :
 variable (K X) in
 /-- The **gonality**, or **`K`-gonality** (LMFDB `ag.gonality`), of an integral curve `X` over `K`:
 the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K`, among those of finite degree (all of
-them when `X` is an algebraic curve), and `0` when there is none. That there is one is proved here
-for normal curves. -/
+them when `X` is an algebraic curve), and `0` when there is none. That there is one for every curve,
+normal or not, is proved in `GonalityNonNormal.lean`
+(`AlgebraicGeometry.Scheme.exists_isDominant_toProjectiveLine`). -/
 noncomputable def morphismGonality : ℕ :=
   sInf {n | ∃ (f : X ⟶ projectiveLine K) (_ : f.IsOver (Spec (.of K))) (_ : IsDominant f),
     FiniteDimensional f.functionFieldMap.hom.fieldRange X.functionField ∧ f.functionFieldDegree = n}

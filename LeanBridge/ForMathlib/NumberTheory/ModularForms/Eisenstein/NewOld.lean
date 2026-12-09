@@ -35,10 +35,10 @@ weight and the decomposition `E_k(N, χ) = E_k^old ⊕ E_k^new` are in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld`
 (`ModularForm.eisensteinSpanOld`, `ModularForm.eisensteinSpanNew`). For the Petersson-orthogonal
 complement of the cusp forms the decomposition also needs the Petersson orthogonality of
-Eisenstein series and cusp forms, which is proved in weight at least `3`
-(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace`; there
-`ModularForm.eisensteinFormsOld` is `ModularForm.eisensteinSpanOld` by
-`ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld`) and not in weights `1` and `2`.
+Eisenstein series and cusp forms, which is proved in every weight `k ≥ 1`
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`); that
+`ModularForm.eisensteinFormsOld` is then `ModularForm.eisensteinSpanOld` is stated in weight at
+least `3` (`ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld`).
 
 ## Main definitions
 
@@ -121,12 +121,13 @@ lemma map_cuspFormsOld_inf_le_modFormsOld :
 the images of the Eisenstein subspaces `E_k(M, ψ)` (`eisensteinFormSubmodule` and
 `modFormCharSpace`) under the level-raising maps `V_d : M_k(M, ψ) → M_k(N, χ)`, `f(z) ↦ f(dz)`, over
 the proper divisors `M` of `N`, the divisors `d` of `N / M` and the characters `ψ` modulo `M` that
-induce `χ`. The LMFDB regards it as a subspace of `E_k(N, χ)`; that the maps `V_d` preserve
-Eisenstein forms is proved only in weight at least `3`, where this space is
-`ModularForm.eisensteinSpanOld` (`ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld`). With the
-Eisenstein subspace read as the span of the Eisenstein series, the old Eisenstein subspace is
-`ModularForm.eisensteinSpanOld` in every weight, and the maps preserve the span
-(`ModularForm.levelRaise_mem_eisensteinSpan`). -/
+induce `χ`. The LMFDB regards it as a subspace of `E_k(N, χ)`; the maps `V_d` preserve Eisenstein
+forms in every weight `k ≥ 1`, where these are the span of the Eisenstein series
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`), and that this space is
+`ModularForm.eisensteinSpanOld` is stated in weight at least `3`
+(`ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld`). With the Eisenstein subspace read as the
+span of the Eisenstein series, the old Eisenstein subspace is `ModularForm.eisensteinSpanOld` in
+every weight, and the maps preserve the span (`ModularForm.levelRaise_mem_eisensteinSpan`). -/
 noncomputable def eisensteinFormsOld : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   ⨆ (M : ℕ) (d : ℕ) (h : d * M ∣ N ∧ M ≠ N) (ψ : (ZMod M)ˣ →* ℂˣ)
     (_ : χ = ψ.comp (ZMod.unitsMap ((Dvd.intro_left d rfl).trans h.1))),

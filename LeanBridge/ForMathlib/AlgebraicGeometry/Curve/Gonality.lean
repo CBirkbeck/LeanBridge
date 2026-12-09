@@ -15,7 +15,8 @@ For a curve that is not normal the two descriptions differ: the nodal cubic `y²
 function field `k(y / x)`, so the minimum of `[k(X) : k(t)]` is `1`, while its gonality is `2`. The
 gonality by morphisms, its equality with the function-field gonality for normal curves and the
 inequality between the geometric gonality and the `k`-gonality are in
-`LeanBridge/ForMathlib/AlgebraicGeometry/Curve/GonalityMorphism.lean` and `GonalityBaseChange.lean`.
+`LeanBridge/ForMathlib/AlgebraicGeometry/Curve/GonalityMorphism.lean` and `GonalityBaseChange.lean`,
+and the existence of the minimal degree for every curve, normal or not, in `GonalityNonNormal.lean`.
 
 ## Main definitions
 

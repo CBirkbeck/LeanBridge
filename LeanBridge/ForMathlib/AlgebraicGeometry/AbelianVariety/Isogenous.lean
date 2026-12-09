@@ -12,9 +12,11 @@ equivalence is proved here: the kernel of an isogeny in Tau Ceti's sense is fini
 Two abelian varieties are isogenous if there is an isogeny from one to the other. Being isogenous
 is reflexive and transitive, it only depends on the isomorphism classes of the two abelian
 varieties, and it is preserved by extension of the base field. Its symmetry, which makes it the
-equivalence relation whose classes are the isogeny classes of LMFDB `av.isogeny_class`, needs the
-quasi-inverse of an isogeny of degree `n` up to multiplication by `n`, which Tau Ceti does not have
-yet.
+equivalence relation whose classes are the isogeny classes of LMFDB `av.isogeny_class`, is proved
+over a field of characteristic zero, from the factorisation of multiplication by the degree `n` of
+an isogeny through it, in `LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass`.
+Over a field of characteristic `p > 0` it is proved there only for the isogenies of degree prime to
+`p`: for the others it needs the theorem of the cube, which is not formalised.
 
 ## Main definitions
 
