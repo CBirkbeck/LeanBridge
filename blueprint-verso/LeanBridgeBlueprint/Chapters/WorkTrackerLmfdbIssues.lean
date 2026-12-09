@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-641 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+643 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -10605,7 +10605,7 @@ open Verso.Genre.Manual
   around the branch points on the preimages of a base point
   ```
 
-# Varieties › Elliptic curves (1–15 of 45)
+# Varieties › Elliptic curves (1–15 of 47)
 
 * [`dq.ecnf.reliability`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___reliability_FLQQ_--statement) — Reliability of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
 
@@ -10871,7 +10871,7 @@ open Verso.Genre.Manual
   {{DEFINES("local minimal model", mathlib="AlgebraicGeometry/EllipticCurve/Reduction.html#WeierstrassCurve.IsMinimal")}}
   ```
 
-# Varieties › Elliptic curves (16–30 of 45)
+# Varieties › Elliptic curves (16–30 of 47)
 
 * [`ec.maximal_galois_rep`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___maximal_galois_rep_FLQQ_--statement) — Maximal Galois representation. Kind: Errors in the text. Category: Error or typo.
 
@@ -11077,6 +11077,22 @@ open Verso.Genre.Manual
   of an {{ KNOWL('ec', 'elliptic curve') }} \(E\) over a field $K$ is the ring of all
   ```
 
+* [`ec.q.faltings_height`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___faltings_height_FLQQ_--statement) — Faltings height of an elliptic curve. Kind: Errors in the text. Category: Error or typo.
+
+  The semistable criterion denom(j) = \|Δ\| holds for the discriminant of a global minimal model, not for the discriminant of any model (the knowl links ec.discriminant): the model of 11a3 with u = 1/2 has \|Δ\| = 45056 but denom(j) = 11, while its stable height is the same (round BF, BF3\_periods, reviewed).
+
+  Old:
+
+  ```
+  for which $\mathrm{denom}(j)=|\Delta|$
+  ```
+
+  New:
+
+  ```
+  for which $\mathrm{denom}(j)=|\Delta|$ when $\Delta$ is the discriminant of a global minimal model
+  ```
+
 * [`ec.q.frey`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___frey_FLQQ_--statement) — Frey curve. Kind: Errors in the text. Category: Error or typo.
 
   The roots 0, A and −B of x(x − A)(x + B) are distinct exactly when A, B and C = A + B are nonzero (the discriminant is 16A²B²C²). For A = 0 and B = C = 1 the equation is y² = x²(x + 1), a nodal cubic, not an elliptic curve.
@@ -11109,6 +11125,8 @@ open Verso.Genre.Manual
   and they have minimal discriminants $2^6$ and $-2^{12}$ respectively.
   ```
 
+# Varieties › Elliptic curves (31–45 of 47)
+
 * [`ec.q.minimal_weierstrass_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___minimal_weierstrass_equation_FLQQ_--statement) — Minimal Weierstrass equation over \$\\mathbb Q\$. Kind: Errors in the text. Category: Error or typo.
 
   Over all Weierstrass models, rational ones included, \|Δ\| has no minimum: the change of variables x = u²x′, y = u³y′ divides Δ by u¹², so as written no equation is minimal. The minimum is meant over the integral models introduced in the first sentence.
@@ -11124,8 +11142,6 @@ open Verso.Genre.Manual
   ```
   is minimal among all integral Weierstrass models for the same curve.
   ```
-
-# Varieties › Elliptic curves (31–45 of 45)
 
 * [`ec.q.naive_height`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___naive_height_FLQQ_--statement) — Naive height. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -11391,6 +11407,22 @@ open Verso.Genre.Manual
   have nonabelian {{KNOWL('g2c.aut_grp', 'automorphism')}} groups over $\overline{K}$
   ```
 
+* [`ec.weierstrass_coeffs`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___weierstrass_coeffs_FLQQ_--statement) — Weierstrass equation or model. Kind: Errors in the text. Category: Error or typo.
+
+  Typo: the subject is "the plane curve \$E\$", so "define" should read "defines" (round BF, BF2\_ellcurve, reviewed).
+
+  Old:
+
+  ```
+  together with the point at infinity as base point, define an
+  ```
+
+  New:
+
+  ```
+  together with the point at infinity as base point, defines an
+  ```
+
 * [`rcs.rigor.ec`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_rcs___rigor___ec_FLQQ_--statement) — Reliability of elliptic curve data. Kind: Errors in the text. Category: Typo.
 
   'critial' for 'critical' (dq.ecnf.reliability has the same sentence).
@@ -11406,6 +11438,8 @@ open Verso.Genre.Manual
   ```
   at the critical point
   ```
+
+# Varieties › Elliptic curves (46–47 of 47)
 
 * [`rcs.rigor.ec.q`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_rcs___rigor___ec___q_FLQQ_--statement) — Reliability of elliptic curve data over \$\\Q\$. Kind: Errors in the text. Category: Typo.
 

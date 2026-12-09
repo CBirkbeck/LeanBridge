@@ -617,11 +617,6 @@
     "TauCeti.IntegralLattice.latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
     "TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice": "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Roots"
   },
-  "ec": {
-    "WeierstrassCurve.IsElliptic": "Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass",
-    "AlgebraicGeometry.IsWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
-    "TauCeti.AlgebraicGeometry.EllipticCurveGeom": "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic"
-  },
   "ec.analytic_sha_order": {
     "WeierstrassCurve.analyticShaOrder": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
@@ -735,7 +730,10 @@
     "WeierstrassCurve.localPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
     "WeierstrassCurve.complexPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
     "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
-    "WeierstrassCurve.minimalDiscriminantIdeal": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal"
+    "WeierstrassCurve.minimalDiscriminantIdeal": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
   },
   "ec.q.analytic_rank": {
     "WeierstrassCurve.analyticRank": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.LFunction",
@@ -758,14 +756,9 @@
   "ec.q.bsd_invariants": {
     "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.WeakBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture"
-  },
-  "ec.q.bsdconjecture": {
-    "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.tamagawaProduct": "TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product",
-    "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic"
+    "WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
   },
   "ec.q.conductor": {
     "WeierstrassCurve.algorithmicConductor": "TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Conductor",
@@ -778,13 +771,13 @@
     "WeierstrassCurve.isogenyClassLetters": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Label.LMFDB",
     "WeierstrassCurve.lmfdbIsogenyClassIndex": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Label.LMFDB"
   },
-  "ec.q.faltings_height": {
-    "WeierstrassCurve.faltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.FaltingsHeight",
-    "WeierstrassCurve.stableFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.FaltingsHeight",
-    "WeierstrassCurve.periodCovolume": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
-    "WeierstrassCurve.reducedMinimalModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced"
+  "ec.q.faltings_ratio": {
+    "WeierstrassCurve.isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class",
+    "WeierstrassCurve.neronLattice": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice",
+    "WeierstrassCurve.latticeFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.VariableChange.neronLattice_smul": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice"
   },
-  "ec.q.faltings_ratio": {},
   "ec.q.integral_points": {
     "WeierstrassCurve.integralPoints": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Integral"
   },
@@ -817,12 +810,6 @@
     "WeierstrassCurve.IsAssociatedNewform.eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",
     "HeckeRing.GL2.Newform": "TauCeti.NumberTheory.ModularForms.Newforms.Newform",
     "WeierstrassCurve.LFunction": "Mathlib.AlgebraicGeometry.EllipticCurve.LFunction"
-  },
-  "ec.q.period_lattice": {},
-  "ec.q.real_period": {
-    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
-    "WeierstrassCurve.realPeriodLIntegral": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
-    "WeierstrassCurve.reducedMinimalModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced"
   },
   "ec.q.serre_invariants": {
     "WeierstrassCurve.serreInvariants": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.SerreInvariants",
@@ -876,12 +863,6 @@
     "WeierstrassCurve.Affine.Point": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point"
   },
   "ec.torsion_subgroup": {},
-  "ec.weierstrass_coeffs": {
-    "WeierstrassCurve": "Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass",
-    "WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero": "Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic",
-    "WeierstrassCurve.Projective.nonsingular_zero": "Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic",
-    "WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic"
-  },
   "g2c.all_rational_points": {
     "HyperellipticEquation.RationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",
     "HyperellipticEquation.IsWeightedSolution": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",

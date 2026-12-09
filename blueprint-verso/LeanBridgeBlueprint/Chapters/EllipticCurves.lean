@@ -101,16 +101,14 @@ Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org
 Depends on: {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "nf.class_number"}[] {uses "nf.degree"}[]
 :::
 
-:::definition "ec"
+:::definition "ec" (lean := "WeierstrassCurve.IsElliptic, AlgebraicGeometry.Scheme.IsEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.isGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsEllipticCurve.genus_eq_one, AlgebraicGeometry.IsWeierstrassEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.isWeierstrassEllipticCurve, WeierstrassCurve.isEllipticCurve_projModelZero, AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve")
 *Elliptic curve over a field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec))
 
 An *elliptic curve* $`E` over a field $`k` is a {bpref "ag.curve.smooth"}[smooth] {bpref "ag.curve"}[projective curve] of {bpref "ag.curve.genus"}[genus] $`1` together with a distinguished $`k`-rational point $`O`.
 
 The most commonly used model for elliptic curves is a {bpref "ec.weierstrass_coeffs"}[Weierstrass model]: a smooth plane cubic with the point $`O` as the unique point at infinity.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `WeierstrassCurve.IsElliptic`, `AlgebraicGeometry.IsWeierstrassEllipticCurve`, `TauCeti.AlgebraicGeometry.EllipticCurveGeom`.
-
-Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic), [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
+Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[]
 :::
@@ -1137,7 +1135,7 @@ $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\pro
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.minimalDiscriminantIdeal`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.minimalDiscriminantIdeal`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.minimalDiscriminantIdeal).
 
@@ -1245,12 +1243,12 @@ For an elliptic $`E` curve over $`\mathbb{Q}` the Birch/Swinnerton-Dyer invarian
 The {bpref "ec.q.bsdconjecture"}[Birch and Swinnerton-Dyer Conjecture] asserts
 that the above invariants combine to give the order of vanishing and the first non-zero Taylor series coefficient of $`L(E,s)` at the central point $`s=1.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.WeakBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.WeakBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Depends on: {uses "ec.analytic_sha_order"}[] {uses "ec.q.bsdconjecture"}[] {uses "ec.q.real_period"}[] {uses "ec.q.tamagawa_numbers"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.torsion_order"}[]
 :::
 
-:::definition "ec.q.bsdconjecture"
+:::definition "ec.q.bsdconjecture" (lean := "WeierstrassCurve.StrongBirchSwinnertonDyer, WeierstrassCurve.numberFieldTamagawaProduct, WeierstrassCurve.Affine.regulator, WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal, WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal, WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential")
 *Birch and Swinnerton-Dyer conjecture.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.bsdconjecture))
 
 The *Birch and Swinnerton-Dyer* conjecture is one of the Millennium Prize Problems listed by the Clay Mathematics Institute. It relates the order of vanishing and the first non-zero Taylor series coefficient of  the {bpref "lfunction"}[L-function] associated to an {bpref "ec"}[elliptic curve] $`E` defined over $`\Q` at the {bpref "lfunction.central_point"}[central point] $`s=1` to certain arithmetic data, the {bpref "ec.q.bsd_invariants"}[BSD invariants] of $`E`.
@@ -1281,8 +1279,6 @@ The quantities appearing in this formula are the {bpref "ec.q.bsd_invariants"}[B
 - $`E(\Q)_{\rm tor}` is the {bpref "ec.torsion_order"}[torsion order] of $`E(\Q)` (a positive integer).
 
 There is a similar conjecture for {bpref "ag.abelian_variety"}[abelian varieties], in which the real period is replaced by the covolume of the period lattice.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal`, `WeierstrassCurve.tamagawaProduct`, `WeierstrassCurve.Affine.regulator`.
 
 Tau Ceti Review: [`WeierstrassCurve.Affine.regulator`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator).
 
@@ -1393,7 +1389,7 @@ Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/T
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.geom_endomorphism_ring"}[]
 :::
 
-:::definition "ec.q.faltings_height"
+:::definition "ec.q.faltings_height" (lean := "WeierstrassCurve.latticeFaltingsHeight, WeierstrassCurve.latticeStableFaltingsHeight, WeierstrassCurve.neronLattice, WeierstrassCurve.periodLattice, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.latticeStableFaltingsHeight_variableChange, WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq, WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ")
 *Faltings height of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.faltings_height))
 
 The *Faltings height* of an {bpref "ec"}[elliptic curve] $`E` defined over $`\Q` is the quantity
@@ -1409,10 +1405,6 @@ $$`h_{\mathrm{stable}}(E) = \frac{1}{12}(\log\mathrm{denom}(j)-\log(|\Delta|)) -
 where $`j` is the {bpref "ec.j_invariant"}[$`j`-invariant] of $`E`, $`\Delta` the {bpref "ec.discriminant"}[discriminant] of any model of $`E` and $`A` the covolume of the period lattice of that model.
 The stable height is independent of the model of $`E`, and the unstable and stable heights are equal for {bpref "ec.semistable"}[semistable] curves, for which $`\mathrm{denom}(j)=|\Delta|`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.faltingsHeight`, `WeierstrassCurve.stableFaltingsHeight`, `WeierstrassCurve.periodCovolume`, `WeierstrassCurve.reducedMinimalModel`.
-
-Tau Ceti Review: [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
-
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.semistable"}[]
 :::
 
@@ -1423,7 +1415,7 @@ In each {bpref "ec.isogeny"}[isogeny class] of {bpref "ec"}[elliptic curves] def
 
 The *Faltings ratio* of each curve $`E` is the {bpref "group.subgroup.index"}[index] of the Ne;ron lattice of $`E_{\text{min}}` in that of $`E`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.neronLattice`, `WeierstrassCurve.latticeFaltingsHeight`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.VariableChange.neronLattice_smul`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.q.faltings_height"}[] {uses "ec.q.period_lattice"}[] {uses "group.subgroup.index"}[]
 :::
@@ -1656,7 +1648,7 @@ NB It has not yet been proved in all cases that the first curve in each class is
 Depends on: {uses "ec.isogeny_class"}[] {uses "ec.q"}[] {uses "ec.q.conductor"}[]
 :::
 
-:::definition "ec.q.period_lattice"
+:::definition "ec.q.period_lattice" (lean := "WeierstrassCurve.periodLattice, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP, WeierstrassCurve.exists_basis_periodLattice_of_pos, WeierstrassCurve.exists_basis_periodLattice_of_neg, WeierstrassCurve.card_connectedComponents_eq_realComponentCount, WeierstrassCurve.realPeriod_eq_of_basis_of_pos, WeierstrassCurve.realPeriod_eq_of_basis_of_neg")
 *Period lattice of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.period_lattice))
 
 For $`E` an {bpref "ec"}[elliptic curve] defined over $`\C` by a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation] with coefficients $`a_1,a_2,a_3,a_4,a_6`, the *period lattice* of $`E` is the set $`\Lambda` of periods of the invariant differential $`dx/(2y+a_1x+a_3)`, which is a discrete lattice of {bpref "group.rank"}[rank] $`2` in $`\C`.   There is an isomorphism (of complex Lie groups) $`\C/\Lambda \cong E(\C)` defined in terms of the Weierstrass $`\wp`-function.
@@ -1671,21 +1663,17 @@ The *real period*  of $`E` is defined to be $`2x` in each case, so is equal to t
 
 Note that the period lattice depends on the choice of Weierstrass model of $`E`; different models have {bpref "ec.q.real_period"}[homothetic] lattices.  For elliptic curves defined over $`\Q`, the period lattice associated to a {bpref "ec.global_minimal_model"}[global minimal model] of $`E` is called the *N\'e;ron lattice* of $`E`.  The real period of the Ne;ron lattice is denoted $`\Omega_E`, and appears in the Birch Swinnerton-Dyer conjecture for $`E`.
 
-*Partially formalised*: the Work tracker says what is missing.
-
 Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.real_period"}[] {uses "ec.weierstrass_coeffs"}[] {uses "group.rank"}[]
 :::
 
-:::definition "ec.q.real_period"
+:::definition "ec.q.real_period" (lean := "WeierstrassCurve.realPeriod, WeierstrassCurve.periodLattice, Submodule.leastPositiveRealPeriod, WeierstrassCurve.reducedMinimalModel, WeierstrassCurve.card_connectedComponents_eq_realComponentCount, WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.periodLattice_map_variableChange")
 *Real period.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.real_period))
 
 For an elliptic curve $`E` defined over $`\R` with period lattice $`\Lambda`, the *real period* $`\Omega` is the least positive element of $`\Lambda\cap\R` multiplied by the number of components of $`E(\R)`.
 
 When an elliptic curve is defined by means of a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation], the period lattice $`\Lambda` is the lattice of periods of the invariant differential $`dx/(2y+a_1x+a_3)`.  Different Weierstrass models defining {bpref "ec.weierstrass_isomorphism"}[isomorphic]  curves have period lattices which are *homothetic*, meaning that they differ by a nonzero multiplicative constant.  When we speak of *the* period lattice or *the* real period for an elliptic curve defined over $`\Q`, we always mean the lattice and period associated with a {bpref "ec.q.minimal_weierstrass_equation"}[minimal] equation.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriodLIntegral`, `WeierstrassCurve.reducedMinimalModel`.
-
-Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.realPeriodLIntegral`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriodLIntegral), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
 
 Depends on: {uses "ec.q.minimal_weierstrass_equation"}[] {uses "ec.weierstrass_coeffs"}[] {uses "ec.weierstrass_isomorphism"}[]
 :::
@@ -2084,7 +2072,7 @@ Tau Ceti Review: [`WeierstrassCurve.quadraticTwist`](https://taucetiproject.org/
 Depends on: {uses "av.twist"}[] {uses "ec"}[] {uses "ec.j_invariant"}[] {uses "g2c.aut_grp"}[] {uses "ring.characteristic"}[] {uses "ring.field"}[]
 :::
 
-:::definition "ec.weierstrass_coeffs"
+:::definition "ec.weierstrass_coeffs" (lean := "WeierstrassCurve, WeierstrassCurve.coeffVector, WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero, WeierstrassCurve.Projective.nonsingular_zero, WeierstrassCurve.range_projModelZero, WeierstrassCurve.isGeometricallyNonsingular_projModel_iff, WeierstrassCurve.isEllipticCurve_projModelZero, WeierstrassCurve.exists_iso_projModel_iff_exists_variableChange")
 *Weierstrass equation or model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.weierstrass_coeffs))
 
 A *Weierstrass equation* or *Weierstrass model* over a field $`k` is a plane curve $`E` of the form
@@ -2100,8 +2088,6 @@ It is common not to distinguish between the _affine_ curve defined by a Weierstr
 A Weierstrass model is smooth if and only if its {bpref "ec.discriminant"}[discriminant] $`\Delta` is nonzero.  In this case, the plane curve $`E` together with the point at infinity as base point, define an {bpref "ec"}[elliptic curve] defined over $`k`.
 
 Two smooth Weierstrass models define isomorphic elliptic curves if and only if they are {bpref "ec.weierstrass_isomorphism"}[isomorphic] as Weierstrass models.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `WeierstrassCurve`, `WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero`, `WeierstrassCurve.Projective.nonsingular_zero`, `WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero`.
 
 Tau Ceti Review: [`WeierstrassCurve`](https://taucetiproject.org/review/#/d/WeierstrassCurve).
 

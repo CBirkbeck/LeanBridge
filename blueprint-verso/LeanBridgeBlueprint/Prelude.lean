@@ -61,6 +61,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Everywhe
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalData
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellWeilGenerators
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatio
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatioConjecture
@@ -77,6 +78,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalMo
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModule
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModuleCM
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllImageCanonicalLabel
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
@@ -86,11 +88,13 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDi
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.JacobianCriterion
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LFunctionCoefficient
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Label.LMFDB
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminantModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemistableNodal
@@ -98,6 +102,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ShortModelReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.AutJZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.QuarticSextic
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeilPairingSymplectic
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Automorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve
@@ -134,6 +139,7 @@ import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.Completed
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.PortraitMoebius
 import LeanBridge.ForMathlib.Analysis.Convex.PolygonEdges
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselK
+import LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
 import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
@@ -844,6 +850,7 @@ import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicGeometry.Birational.Birational
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
@@ -1092,6 +1099,7 @@ import TauCeti.Algebra.Group.Subgroup.Conjugates
 import TauCeti.Algebra.GroupAction.AlgHom
 import TauCeti.Algebra.GroupAction.PermutationRepresentation
 import TauCeti.Algebra.Module.Torsion.TateModule
+import TauCeti.Algebra.Module.ZLattice.RealPeriod
 import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 import TauCeti.Algebra.Quaternion.SplittingCriterion
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
@@ -1121,6 +1129,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DefectIdeal
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.LocalDiscriminant
+import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.ObstructionExponent
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.PotentialGoodReduction
@@ -1134,8 +1143,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
 import TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular
 import TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro
 import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local
@@ -1159,6 +1170,7 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Riemannian.Basic
 import TauCeti.Analysis.Convex.Body
 import TauCeti.Analysis.Convex.Sequence.Envelope
 import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
+import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
 import TauCeti.Combinatorics.PermutationTriple.Basic
 import TauCeti.Combinatorics.PermutationTriple.IsoClass
 import TauCeti.Combinatorics.PermutationTriple.Passport.Basic

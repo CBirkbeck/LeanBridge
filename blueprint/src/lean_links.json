@@ -1493,6 +1493,16 @@
     "NumberField.isNatEuclidean_ringOfIntegers_quadraticAlgebra": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic",
     "NumberField.isTotallyComplex_quadraticAlgebra": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic"
   },
+  "ec": {
+    "AlgebraicGeometry.Scheme.IsEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "AlgebraicGeometry.Scheme.IsEllipticCurve.isGeometricallyNonsingular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "AlgebraicGeometry.Scheme.IsEllipticCurve.genus_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "AlgebraicGeometry.IsWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme",
+    "WeierstrassCurve.IsElliptic": "Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass",
+    "AlgebraicGeometry.Scheme.IsEllipticCurve.isWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeierstrassModel",
+    "WeierstrassCurve.isEllipticCurve_projModelZero": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeierstrassModel"
+  },
   "ec.additive_reduction": {
     "WeierstrassCurve.HasAdditiveReduction": "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction",
     "WeierstrassCurve.reduction": "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction",
@@ -1729,6 +1739,15 @@
     "LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroRatioConjecture": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatioConjecture",
     "LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroConjecture": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc"
   },
+  "ec.q.bsdconjecture": {
+    "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.numberFieldTamagawaProduct": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
+    "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic",
+    "WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
+  },
   "ec.q.canonical_height": {
     "WeierstrassCurve.Affine.Point.canonicalHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic",
     "WeierstrassCurve.Affine.canonicalHeightQuadratic": "TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic",
@@ -1753,6 +1772,16 @@
     "WeierstrassCurve.not_hasCM_of_rat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
     "WeierstrassCurve.Affine.invariantDifferentialScalarHom": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar"
   },
+  "ec.q.faltings_height": {
+    "WeierstrassCurve.latticeFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
+    "WeierstrassCurve.latticeStableFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
+    "WeierstrassCurve.neronLattice": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice",
+    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.latticeStableFaltingsHeight_variableChange": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
+    "WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
+    "WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice"
+  },
   "ec.q.frey": {
     "TauCeti.freyCurve": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic",
     "TauCeti.isElliptic_freyCurve_iff_ne_zero": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic"
@@ -1773,6 +1802,26 @@
     "WeierstrassCurve.minimalPairModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel",
     "WeierstrassCurve.naiveHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel",
     "WeierstrassCurve.shortEquationHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel"
+  },
+  "ec.q.period_lattice": {
+    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.exists_basis_periodLattice_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.exists_basis_periodLattice_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.card_connectedComponents_eq_realComponentCount": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
+  },
+  "ec.q.real_period": {
+    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
+    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
+    "Submodule.leastPositiveRealPeriod": "TauCeti.Algebra.Module.ZLattice.RealPeriod",
+    "WeierstrassCurve.reducedMinimalModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced",
+    "WeierstrassCurve.card_connectedComponents_eq_realComponentCount": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
+    "WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.periodLattice_map_variableChange": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice"
   },
   "ec.q.reduction_type": {
     "WeierstrassCurve.LFunction_apply_absNorm_eq_frobeniusTrace": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LFunctionCoefficient",
@@ -1913,6 +1962,16 @@
     "WeierstrassCurve.exists_mul_ne_mul_autGroup_of_charTwo": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.AutJZero",
     "WeierstrassCurve.exists_mul_ne_mul_autGroup_of_charThree": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.AutJZero",
     "WeierstrassCurve.VariableChange.twistCohomologyClass": "TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Cocycle"
+  },
+  "ec.weierstrass_coeffs": {
+    "WeierstrassCurve": "Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass",
+    "WeierstrassCurve.coeffVector": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Label.LMFDB",
+    "WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero": "Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic",
+    "WeierstrassCurve.Projective.nonsingular_zero": "Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic",
+    "WeierstrassCurve.range_projModelZero": "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection",
+    "WeierstrassCurve.isGeometricallyNonsingular_projModel_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "WeierstrassCurve.isEllipticCurve_projModelZero": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve",
+    "WeierstrassCurve.exists_iso_projModel_iff_exists_variableChange": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve"
   },
   "ec.weierstrass_isomorphism": {
     "WeierstrassCurve.variableChange_a₁": "Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange",
