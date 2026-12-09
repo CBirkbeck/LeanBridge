@@ -26,7 +26,7 @@ For a curve $`X` of {bpref "ag.curve.genus"}[genus] $`g\ge 2` over $`\Q` (or any
 
 Rational points on {bpref "ag.hyperelliptic_curve"}[hyperelliptic curves] are written in projective coordinates with respect to the weighted homogeneous equation $`y^2+h(x,z)y=f(x,z)` of degree $`2g+2` that is a smooth projective model for the curve $`X`, where $`y` has weight $`g+1`, while $`x` and $`z` both have weight 1.  This homogeneous equation is uniquely determined by the affine equation $`y^2+h(x)y=f(x)` that listed as the {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.IsWeightedSolution`, `HyperellipticEquation.weightedScale`, `AlgebraicGeometry.Scheme.PointOver`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.IsWeightedSolution`, `HyperellipticEquation.weightedScale`, `AlgebraicGeometry.Scheme.PointOver`, `HyperellipticEquation.toWeightedProjectivePlane`, `HyperellipticEquation.smoothOfRelativeDimension_projModel`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel`, `GenusTwoCurve.exists_isMinimalEquation`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ag.jacobian"}[] {uses "g2c.minimal_equation"}[]
 :::
@@ -240,7 +240,7 @@ with nonzero {bpref "g2c.discriminant"}[discriminant] and $`\deg h \le 3` and $`
 
 This equation can be viewed as defining the function field of the curve, or as a smooth model of the curve in the weighted projective plane. Every curve of genus 2 admits a degree 2 cover of the projective line (consider the function $`x`) and is therefore a {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `HyperellipticEquation.IsWeierstrassCoordinates`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`, `AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField`, `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq`, `GenusTwoCurve.isHyperellipticFunctionField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel`, `AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField`, `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq`, `GenusTwoCurve.isHyperellipticFunctionField`, `HyperellipticEquation.hasBadReductionAt_two_of_h_eq_zero`.
 
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.minimal_equation"}[]
 :::
@@ -514,7 +514,7 @@ Let $`A` be an {bpref "ag.abelian_variety"}[abelian variety] over a field $`F`. 
 
 Let $`K` be the {bpref "av.endomorphism_field"}[endomorphism field] of $`A`.  The set of endomorphism rings $`\mathrm{End}(A_{F'})` over subextensions $`K \supseteq F' \supseteq F` forms a lattice under inclusion, called the *endomorphism lattice* of $`A` over $`F`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice`, `TauCeti.AlgebraicGeometry.AbelianVariety.endRange`, `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.range_baseChange_le_endRange`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice`, `TauCeti.AlgebraicGeometry.AbelianVariety.endRange`, `TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`, `TauCeti.AlgebraicGeometry.AbelianVariety.endRangeEquiv`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange_injective`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_injective`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.range_baseChange_le_endRange`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "av.endomorphism_field"}[]
 :::
@@ -548,7 +548,7 @@ For a curve $`X` of genus $`g\ge 2` over $`\Q` (or any {bpref "nf"}[number field
 
 Rational points on hyperelliptic curves are written in projective coordinates with respect to the weighted homogeneous equation $`y^2+h(x,z)y=f(x,z)` of degree $`2g+2` that is a smooth projective model for the curve $`X`, where $`y` has weight $`g+1`, while $`x` and $`z` both have weight 1.  This homogeneous equation is uniquely determined by the affine equation $`y^2+h(x)y=f(x)` listed as the {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.isWeightedHomogeneous_weightedEquation`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`, `HyperellipticEquation.exists_isWeierstrassCoordinates`, `GenusTwoCurve.exists_isMinimalEquation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.isWeightedHomogeneous_weightedEquation`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`, `HyperellipticEquation.exists_isWeierstrassCoordinates`, `GenusTwoCurve.exists_isMinimalEquation`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel`, `HyperellipticEquation.toWeightedProjectivePlane`.
 
 Depends on: {uses "g2c.minimal_equation"}[] {uses "nf"}[]
 :::
@@ -660,7 +660,7 @@ The equation $`y^2+h(x)y=f(x)` uniquely determines a homogeneous equation of wei
 
 One can always transform the minimal equation into a {bpref "g2c.simple_equation"}[simplified equation] $`y^2 = g(x) = 4f(x)+h(x)^2`, but this equation need not have minimal discriminant and may have bad reduction at primes that do not divide the minimal discriminant (it will always have bad reduction at the prime $`2`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.discriminant`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.simplifiedPolynomial`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.discriminant`, `HyperellipticEquation.discriminant_toRat`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_algEquiv_functionField`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.simplified`, `HyperellipticEquation.hasBadReductionAt_two_simplified`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[] {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.good_reduction"}[]
 :::
@@ -779,7 +779,7 @@ This is the equivalent of {bpref "ec.semistable"}[semistable reduction for ellip
 Depends on: {uses "ec.semistable"}[]
 :::
 
-:::definition "g2c.simple_equation" (lean := "HyperellipticEquation.simplifiedPolynomial, HyperellipticEquation.w, HyperellipticEquation.w_sq")
+:::definition "g2c.simple_equation" (lean := "HyperellipticEquation.simplifiedPolynomial, HyperellipticEquation.w, HyperellipticEquation.w_sq, HyperellipticEquation.simplified, HyperellipticEquation.simplifiedAlgEquiv")
 *Simplified equation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.simple_equation))
 
 A {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve] over $`\Q` with a {bpref "g2c.minimal_equation"}[minimal equation] of the form

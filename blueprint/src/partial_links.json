@@ -52,6 +52,8 @@
     "AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic",
     "HyperellipticEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.FunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
+    "AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_algEquiv_functionField": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass",
+    "AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass",
     "HyperellipticEquation.isHyperellipticFunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
     "MvPolynomial.IsHomogeneous": "Mathlib.RingTheory.MvPolynomial.Homogeneous"
   },
@@ -63,14 +65,6 @@
     "TauCeti.Divisor.dim": "TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic"
   },
   "ag.jacobian": {},
-  "ag.kodaira_dimension": {
-    "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
-    "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
-    "AlgebraicGeometry.Scheme.pluricanonicalRationalMap": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
-    "AlgebraicGeometry.Scheme.pluricanonicalImage": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
-    "AlgebraicGeometry.Scheme.plurigenus": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.KodairaDimension",
-    "AlgebraicGeometry.Scheme.isInvertible_canonicalSheaf_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap"
-  },
   "ag.minimal_field": {
     "AlgebraicGeometry.Scheme.fieldsOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
     "AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
@@ -236,10 +230,6 @@
     "Polynomial.Gal": "Mathlib.FieldTheory.PolynomialGaloisGroup",
     "Polynomial.IsWeilPolynomial": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial",
     "Polynomial.SplittingField": "Mathlib.FieldTheory.SplittingField.Construction"
-  },
-  "av.fq.group_structure": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
-    "TauCeti.GroupScheme.baseChangePointMulEquiv": "TauCeti.AlgebraicGeometry.GroupScheme.BaseChange"
   },
   "av.fq.honda_tate": {
     "Polynomial.IsHondaTate": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.HondaTate",
@@ -896,7 +886,11 @@
     "HyperellipticEquation.RationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",
     "HyperellipticEquation.IsWeightedSolution": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",
     "HyperellipticEquation.weightedScale": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",
-    "AlgebraicGeometry.Scheme.PointOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable"
+    "AlgebraicGeometry.Scheme.PointOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
+    "HyperellipticEquation.toWeightedProjectivePlane": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel",
+    "HyperellipticEquation.smoothOfRelativeDimension_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelSmooth",
+    "AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField",
+    "GenusTwoCurve.exists_isMinimalEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant"
   },
   "g2c.analytic_rank": {},
   "g2c.analytic_sha": {},
@@ -924,11 +918,11 @@
     "GenusTwoCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve",
     "HyperellipticEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.FunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
-    "HyperellipticEquation.IsWeierstrassCoordinates": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinates",
-    "AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel",
+    "AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField",
     "AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel",
     "HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel",
-    "GenusTwoCurve.isHyperellipticFunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve"
+    "GenusTwoCurve.isHyperellipticFunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve",
+    "HyperellipticEquation.hasBadReductionAt_two_of_h_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction"
   },
   "g2c.galois_rep": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleRep": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisRepresentation",
@@ -993,6 +987,9 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
     "TauCeti.AlgebraicGeometry.AbelianVariety.endRange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
     "TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.endRangeEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective",
     "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
     "TauCeti.AlgebraicGeometry.AbelianVariety.range_baseChange_le_endRange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField"
   },
@@ -1003,7 +1000,9 @@
     "HyperellipticEquation.isWeightedHomogeneous_weightedEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel",
     "HyperellipticEquation.exists_isWeierstrassCoordinates": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinates",
-    "GenusTwoCurve.exists_isMinimalEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant"
+    "GenusTwoCurve.exists_isMinimalEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant",
+    "AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField",
+    "HyperellipticEquation.toWeightedProjectivePlane": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel"
   },
   "g2c.label": {
     "GenusTwoCurve.absDiscriminant": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Label",
@@ -1035,8 +1034,11 @@
     "HyperellipticEquation.IsMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation",
     "HyperellipticEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.discriminant": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
+    "HyperellipticEquation.discriminant_toRat": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction",
+    "AlgebraicGeometry.Scheme.Hom.exists_isMinimal_algEquiv_functionField": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction",
     "HyperellipticEquation.weightedEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
-    "HyperellipticEquation.simplifiedPolynomial": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation"
+    "HyperellipticEquation.simplified": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation",
+    "HyperellipticEquation.hasBadReductionAt_two_simplified": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction"
   },
   "g2c.mordell_weil_rank": {
     "Module.finrank": "Mathlib.LinearAlgebra.Dimension.Finrank",

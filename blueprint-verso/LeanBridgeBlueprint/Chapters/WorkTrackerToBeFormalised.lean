@@ -33,7 +33,7 @@ open Verso.Genre.Manual
 
 # Modular forms › Bianchi
 
-* [`rcs.cande.mf.bianchi`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_rcs___cande___mf___bianchi_FLQQ_--statement) — Completeness of Bianchi modular form data. Difficulty: very hard, theory. *Blocked by:* That every imaginary quadratic field of class number ≤ 5 other than ℚ(√−2683) has \|D\| \< 2500 (the class number ≤ 5 problem; no tree has lower bounds for class numbers), and the count of 763 imaginary quadratic fields with \|D\| \< 2500 (medium). The notions are Mathlib's 'Int.IsFundamentalDiscr' and 'NumberField.classNumber'.
+* [`rcs.cande.mf.bianchi`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_rcs___cande___mf___bianchi_FLQQ_--statement) — Completeness of Bianchi modular form data. Difficulty: very hard, theory. *Blocked by:* That every imaginary quadratic field of class number ≤ 5 other than ℚ(√−2683) has \|D\| \< 2500 (the class number ≤ 5 problem, which needs an effective lower bound for class numbers; Tau Ceti has only Siegel's ineffective one, TauCeti.NumberField.imaginary\_classNumber\_lower\_bound, TauCeti.NumberTheory.NumberField.Quadratic.Siegel, and the finiteness it gives, TauCeti.NumberField.finite\_setOf\_isFundamentalDiscr\_classNumber\_le), and the count of 763 imaginary quadratic fields with \|D\| \< 2500 (medium). The notions are Mathlib's 'Int.IsFundamentalDiscr' and 'NumberField.classNumber'.
 
 # Modular forms › Maass
 

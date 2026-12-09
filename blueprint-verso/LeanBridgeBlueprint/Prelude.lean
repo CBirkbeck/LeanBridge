@@ -25,7 +25,9 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesignEutactic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesignFaceCentredCubic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Voronoi
 import LeanBridge.ForMathlib.Algebra.Quaternion.OfFinrankEqFour
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.CyclicPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.Ordinary
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.PRank
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
@@ -37,6 +39,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalProjectiveLine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalQuotient
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPointModel
@@ -106,6 +109,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPoin
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CongruenceSubgroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EllipticPoint
@@ -122,6 +126,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Affine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension
+import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Projective
 import LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.Completed
@@ -1140,6 +1146,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Cocycle
+import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
+import TauCeti.AlgebraicGeometry.GroupScheme.Reduction
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic

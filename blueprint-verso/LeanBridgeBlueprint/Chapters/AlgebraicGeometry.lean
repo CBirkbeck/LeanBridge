@@ -405,7 +405,7 @@ $$`h(x,y,z)=0\qquad w^2=f(x,y,z)`
 
 where $`h(x,y,z)` is a homogeneous polynomial of degree $`2` (a *conic*) and $`f(x,y,z)` is a homogeneous polynomial of degree $`g+1`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_algEquiv_functionField`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
 
 Tau Ceti Review: [`MvPolynomial.IsHomogeneous`](https://taucetiproject.org/review/#/d/MvPolynomial.IsHomogeneous).
 
@@ -446,7 +446,7 @@ The Torelli theorem states that if $`X` and $`Y` are curves whose Jacobians are 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "ag.kodaira_dimension"
+:::definition "ag.kodaira_dimension" (lean := "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps, AlgebraicGeometry.Scheme.plurigenus, AlgebraicGeometry.Scheme.rank_cohomology_eq_plurigenus, AlgebraicGeometry.Scheme.pluricanonicalRationalMap, AlgebraicGeometry.Scheme.pluricanonicalProjIso, AlgebraicGeometry.Scheme.pluricanonicalImage, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff_plurigenus_eq_zero, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_iSup")
 *Kodaira dimension.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.kodaira_dimension))
 
 Let $`X` be a nonsingular complex algebraic variety with canonical divisor $`K`. For each $`d \in \mathbb{Z}_{\geq 0}`, the $`d^\text{th}` plurigenus of $`X` is $`P_d \colonequals \dim H^0(X, K^{\otimes d})`. The global sections of $`K^{\otimes d}` define a rational map
@@ -458,8 +458,6 @@ The Kodaira dimension $`\kappa(X)` is defined to be $`-1` if $`P_d = 0` for all 
 $$`\kappa(X) \colonequals \sup_d \, \dim(\varphi_d(X))`
 
 otherwise.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps`, `AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff`, `AlgebraicGeometry.Scheme.pluricanonicalRationalMap`, `AlgebraicGeometry.Scheme.pluricanonicalImage`, `AlgebraicGeometry.Scheme.plurigenus`, `AlgebraicGeometry.Scheme.isInvertible_canonicalSheaf_of_smooth`.
 :::
 
 :::definition "ag.minimal_field"

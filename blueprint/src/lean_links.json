@@ -160,6 +160,16 @@
     "IrreducibleSpace": "Mathlib.Topology.Irreducible",
     "AlgebraicGeometry.GeometricallyIrreducible": "Mathlib.AlgebraicGeometry.Geometrically.Irreducible"
   },
+  "ag.kodaira_dimension": {
+    "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
+    "AlgebraicGeometry.Scheme.plurigenus": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.KodairaDimension",
+    "AlgebraicGeometry.Scheme.rank_cohomology_eq_plurigenus": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension",
+    "AlgebraicGeometry.Scheme.pluricanonicalRationalMap": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
+    "AlgebraicGeometry.Scheme.pluricanonicalProjIso": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension",
+    "AlgebraicGeometry.Scheme.pluricanonicalImage": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap",
+    "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff_plurigenus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension",
+    "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_iSup": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension"
+  },
   "ag.plane_model": {
     "AlgebraicGeometry.Scheme.PlaneModel": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel",
     "AlgebraicGeometry.Scheme.PlaneModel.IsSingular": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel",
@@ -431,6 +441,16 @@
     "integralClosure": "Mathlib.RingTheory.IntegralClosure.Algebra.Basic",
     "conductor": "Mathlib.RingTheory.Conductor",
     "TauCeti.GlobalNumberFields.NumberFieldOrder.conductor": "TauCeti.NumberTheory.NumberField.Global.Orders.Conductor"
+  },
+  "av.fq.group_structure": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.CyclicPoints",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.Point": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective",
+    "TauCeti.GroupScheme.restrictIntegralPointsHom": "TauCeti.AlgebraicGeometry.GroupScheme.Reduction",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.restrictIntegralPointsHom_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective",
+    "TauCeti.GroupScheme.baseChangeSectionMulEquiv": "TauCeti.AlgebraicGeometry.GroupScheme.BaseChange",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointInclusion_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective"
   },
   "av.fq.index_of_order": {
     "Subalgebra.maximalOrderIndex": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.EndomorphismRingNotation",
@@ -1981,7 +2001,9 @@
   "g2c.simple_equation": {
     "HyperellipticEquation.simplifiedPolynomial": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.w": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
-    "HyperellipticEquation.w_sq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField"
+    "HyperellipticEquation.w_sq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
+    "HyperellipticEquation.simplified": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation",
+    "HyperellipticEquation.simplifiedAlgEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass"
   },
   "gg.arithmetically_equiv_input": {
     "NumberField.arithmeticallyEquivalentFieldCount": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
