@@ -11,7 +11,7 @@ open Verso.Genre.Manual
 
 # Fields › Local fields
 
-* [`lf.family_varying`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___family_varying_FLQQ_--statement) — Data that varies within families. Difficulty: hard, theory. *Blocked by:* Example families in which each listed invariant varies (Galois group, hidden Artin slopes, indices of inseparability, associated inertia, jump set), which needs these invariants of explicit p-adic extensions, several of them not formalised.
+* [`lf.family_varying`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___family_varying_FLQQ_--statement) — Data that varies within families. Difficulty: hard, theory. *Blocked by:* Example families in which each listed invariant varies (Galois group, hidden Artin slopes, associated inertia, jump set), which needs these invariants of explicit p-adic extensions, several of them not formalised. The indices of inseparability are done: the extensions E\_1 and E\_0 of LeanBridge's DyadicQuartic.not\_forall\_inseparabilityIndex\_eq lie in the family (1,1)\_1\^1/ℚ₂ and have different i\_1 (round BD).
 
 # Groups › Abstract groups
 

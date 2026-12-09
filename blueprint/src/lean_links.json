@@ -1968,6 +1968,16 @@
     "addOrderOf": "Mathlib.GroupTheory.OrderOfElement",
     "Nat.card_zpowers": "Mathlib.Data.ZMod.QuotientGroup"
   },
+  "g2c.num_rat_wpts": {
+    "LeanBridge.weierstrassPlaces": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint",
+    "LeanBridge.numRationalGeometricWeierstrassPoints": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.GeometricWeierstrassPoint",
+    "LeanBridge.ncard_weierstrassPlaces": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint",
+    "LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint",
+    "LeanBridge.mem_weierstrassPlaces_iff_exists_aeval_eq_zero_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPointModel",
+    "LeanBridge.numRationalGeometricWeierstrassPoints_ne_two_mul_genus_add_one_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
+    "LeanBridge.numRationalGeometricWeierstrassPoints_weierstrassCountEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount",
+    "LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint"
+  },
   "g2c.simple_equation": {
     "HyperellipticEquation.simplifiedPolynomial": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
     "HyperellipticEquation.w": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField",
@@ -2704,6 +2714,18 @@
     "minFaithfulDegree_eq_one": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive",
     "minFaithfulDegree_eq_max_linearDegree_one": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive",
     "linearDegree": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree"
+  },
+  "group.min_faithful_linear": {
+    "linearDegree": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree",
+    "irreducibleDegree": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree",
+    "linearDegree_eq": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex",
+    "irreducibleDegree_eq": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex",
+    "linearDegree_complex_eq": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination",
+    "irreducibleDegree_complex_eq": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulIrreducibleCharacter",
+    "IsKleinFour.irreducibleDegree_complex_eq_neg_one": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination",
+    "FDRep.exists_character_eq_galoisOrbitSum": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex",
+    "FDRep.galoisOrbitSum_faithful_iff_forall": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex",
+    "FDRep.isLeast_schurIndex_galoisOrbitSum": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex"
   },
   "group.min_rational_irrep_deg": {
     "irreducibleDegree": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree",
@@ -3991,6 +4013,16 @@
     "IsNonarchimedeanLocalField.HerbrandInvariant.massOverUnramified": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionFamilyUnramifiedMass",
     "IsNonarchimedeanLocalField.HerbrandInvariant.massOverUnramified_padic_eq": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionFamilyUnramifiedMass"
   },
+  "lf.family_polynomial": {
+    "IsNonarchimedeanLocalField.HerbrandInvariant.family": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionFamily",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily": "LeanBridge.ForMathlib.NumberTheory.LocalField.FamilyGenericPolynomial",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial": "LeanBridge.ForMathlib.NumberTheory.LocalField.FamilyGenericPolynomial",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeReduction",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeRepresentationProof",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeInseparability",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOf_mem_mongeSemicanonicalPolynomials_le": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound"
+  },
   "lf.galois_invariants": {
     "IsNonarchimedeanLocalField.wildArtinSlopes": "LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes",
     "IsNonarchimedeanLocalField.swanSlopes": "LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes",
@@ -4061,6 +4093,19 @@
     "IsNonarchimedeanLocalField.map_add_one_galoisSwanSlopes": "LeanBridge.ForMathlib.NumberTheory.LocalField.HiddenSlopes",
     "IsNonarchimedeanLocalField.map_add_one_hiddenSwanSlopes": "LeanBridge.ForMathlib.NumberTheory.LocalField.HiddenSlopes",
     "IsNonarchimedeanLocalField.hullWildSwanSlopes_le_of_le": "LeanBridge.ForMathlib.NumberTheory.LocalField.SubextensionSlopes"
+  },
+  "lf.indices_of_inseparability": {
+    "IsNonarchimedeanLocalField.inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.IndexOfInseparability",
+    "IsNonarchimedeanLocalField.inseparabilityIndexOf": "LeanBridge.ForMathlib.NumberTheory.LocalField.IndexOfInseparability",
+    "IsNonarchimedeanLocalField.inseparabilityIndex_padicValNat": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance",
+    "IsNonarchimedeanLocalField.inseparabilityIndex_pos": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance",
+    "IsNonarchimedeanLocalField.antitoneOn_inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance",
+    "IsNonarchimedeanLocalField.PadicSqrtTwo.not_forall_inseparabilityIndexOf_eq": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityExample",
+    "IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance",
+    "IsNonarchimedeanLocalField.inseparabilityIndex_le_nsmul_addValuation_coeff_add": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.swanSlope_eq_lowerConvexEnvelope": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.DyadicQuartic.not_forall_inseparabilityIndex_eq": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityExample"
   },
   "lf.inertia_group": {
     "ValuationSubring.inertiaSubgroup": "Mathlib.RingTheory.Valuation.RamificationGroup",

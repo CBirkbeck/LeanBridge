@@ -428,7 +428,7 @@ For some families, not all of the fields within the family are contained within 
 Depends on: {uses "lf.family_base"}[] {uses "lf.family_polynomial"}[] {uses "lf.residue_field_degree"}[] {uses "lf.unramified_degree"}[]
 :::
 
-:::definition "lf.family_polynomial"
+:::definition "lf.family_polynomial" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.family, IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily, IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial, IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials, IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation, IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf, IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity, IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOf_mem_mongeSemicanonicalPolynomials_le")
 *Families of extensions of local fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.family_polynomial))
 
 Let $`K` be a {bpref "lf.padic_field"}[$`p`-adic field] whose {bpref "lf.residue_field"}[residue field] has cardinality $`q` and
@@ -476,8 +476,6 @@ of these semicanonical polynomials.  The
 is an upper bound on the number of semicanonical polynomials
 corresponding to each isomorphism class of extensions in
 $`I/K`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.family`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily`, `IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf`, `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd`.
 
 Depends on: {uses "lf.herbrand_invariant"}[] {uses "lf.indices_of_inseparability"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[] {uses "lf.unramified_degree"}[]
 :::
@@ -763,7 +761,7 @@ The *Galois Artin slopes* and *hidden Artin slopes* are defined analogously.  In
 Depends on: {uses "lf.padic_field"}[] {uses "lf.slopes"}[] {uses "nf.galois_closure"}[]
 :::
 
-:::definition "lf.indices_of_inseparability"
+:::definition "lf.indices_of_inseparability" (lean := "IsNonarchimedeanLocalField.inseparabilityIndex, IsNonarchimedeanLocalField.inseparabilityIndexOf, IsNonarchimedeanLocalField.inseparabilityIndex_padicValNat, IsNonarchimedeanLocalField.inseparabilityIndex_pos, IsNonarchimedeanLocalField.antitoneOn_inseparabilityIndex, IsNonarchimedeanLocalField.PadicSqrtTwo.not_forall_inseparabilityIndexOf_eq, IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf, IsNonarchimedeanLocalField.inseparabilityIndex_le_nsmul_addValuation_coeff_add, IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope, IsNonarchimedeanLocalField.HerbrandInvariant.swanSlope_eq_lowerConvexEnvelope, IsNonarchimedeanLocalField.DyadicQuartic.not_forall_inseparabilityIndex_eq")
 *Indices of inseparability.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.indices_of_inseparability))
 
 Let $`L/K` be a finite extension of {bpref "lf.padic_field"}[$`p`-adic fields] and let
@@ -796,8 +794,6 @@ polynomial over $`K'` of any uniformizer for $`L`.  The
 indices of inseparability determine the usual
 ramification data of $`L/K` (e.g., the {bpref "lf.slopes"}[slopes]), and in
 some cases give new information.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndexOf`, `IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf`, `IsNonarchimedeanLocalField.inseparabilityIndex_padicValNat`, `IsNonarchimedeanLocalField.inseparabilityIndex_pos`, `IsNonarchimedeanLocalField.antitoneOn_inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndex_le_nsmul_addValuation_coeff_add`, `IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope`, `IsNonarchimedeanLocalField.HerbrandInvariant.swanSlope_eq_lowerConvexEnvelope`.
 
 Depends on: {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.slopes"}[] {uses "lf.unramified_subfield"}[]
 :::

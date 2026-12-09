@@ -240,7 +240,7 @@ with nonzero {bpref "g2c.discriminant"}[discriminant] and $`\deg h \le 3` and $`
 
 This equation can be viewed as defining the function field of the curve, or as a smooth model of the curve in the weighted projective plane. Every curve of genus 2 admits a degree 2 cover of the projective line (consider the function $`x`) and is therefore a {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `GenusTwoCurve.genus_functionField`, `GenusTwoCurve.isHyperellipticFunctionField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `HyperellipticEquation.IsWeierstrassCoordinates`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`, `AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField`, `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq`, `GenusTwoCurve.isHyperellipticFunctionField`.
 
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.minimal_equation"}[]
 :::
@@ -548,7 +548,7 @@ For a curve $`X` of genus $`g\ge 2` over $`\Q` (or any {bpref "nf"}[number field
 
 Rational points on hyperelliptic curves are written in projective coordinates with respect to the weighted homogeneous equation $`y^2+h(x,z)y=f(x,z)` of degree $`2g+2` that is a smooth projective model for the curve $`X`, where $`y` has weight $`g+1`, while $`x` and $`z` both have weight 1.  This homogeneous equation is uniquely determined by the affine equation $`y^2+h(x)y=f(x)` listed as the {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.isWeightedHomogeneous_weightedEquation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.RationalPoint`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.isWeightedHomogeneous_weightedEquation`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`, `HyperellipticEquation.exists_isWeierstrassCoordinates`, `GenusTwoCurve.exists_isMinimalEquation`.
 
 Depends on: {uses "g2c.minimal_equation"}[] {uses "nf"}[]
 :::
@@ -719,7 +719,7 @@ For curves of genus $`g\ge 2` in the LMFDB, we store all {bpref "g2c.known_ratio
 Depends on: {uses "ag.curve.genus"}[] {uses "g2c.all_rational_points"}[] {uses "g2c.known_rational_points"}[] {uses "nf"}[]
 :::
 
-:::definition "g2c.num_rat_wpts"
+:::definition "g2c.num_rat_wpts" (lean := "LeanBridge.weierstrassPlaces, LeanBridge.numRationalGeometricWeierstrassPoints, LeanBridge.ncard_weierstrassPlaces, LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff, LeanBridge.mem_weierstrassPlaces_iff_exists_aeval_eq_zero_of_smooth, LeanBridge.numRationalGeometricWeierstrassPoints_ne_two_mul_genus_add_one_of_smooth, LeanBridge.numRationalGeometricWeierstrassPoints_weierstrassCountEquation, LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one_of_smooth")
 *Weierstrass points of a hyperelliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.num_rat_wpts))
 
 Every {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve] is a
@@ -728,8 +728,6 @@ degree-2 cover of the projective line.  The *Weierstrass points* of the curve ar
 Over a {bpref "ring.field"}[field] of characteristic not 2, a hyperelliptic curve of genus $`g`  always has a model of the form $`y^2=f(x)`, where $`\deg f = 2g+2`, in which case the Weierstrass points are simply the points $`(\alpha, 0)` where $`\alpha` is a root of $`f(x)`, of which any number between $`0` and $`2g+2` may be rational (defined over the field of definition of the curve).
 
 For curves with a rational Weierstrass point, by moving this point to infinity one can put the curve in the form $`y^2=f(x)` with $`\deg f =2g+1`, but otherwise not.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.weierstrassPlaces`, `LeanBridge.numRationalWeierstrassPoints`, `LeanBridge.ncard_weierstrassPlaces`, `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff`, `LeanBridge.mem_weierstrassPlaces_and_degree_eq_one_iff`, `LeanBridge.numRationalWeierstrassPoints_ne_two_mul_genus_add_one`, `LeanBridge.numRationalWeierstrassPoints_weierstrassCountEquation`, `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ring.field"}[]
 :::

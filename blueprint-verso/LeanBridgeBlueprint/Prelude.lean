@@ -38,6 +38,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalProjectiveLine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPointModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism
@@ -100,6 +102,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation
@@ -130,6 +133,8 @@ import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
 import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.BranchLocus
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.GeometricWeierstrassPoint
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint
 import LeanBridge.ForMathlib.FieldTheory.Galois.PrimitiveRootAction
 import LeanBridge.ForMathlib.FieldTheory.Galois.StemFieldAutomorphisms
 import LeanBridge.ForMathlib.FieldTheory.Galois.TransitiveGaloisGroup
@@ -468,6 +473,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionHeights
 import LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionPacket
 import LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionRamificationPolygon
 import LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionSubfamily
+import LeanBridge.ForMathlib.NumberTheory.LocalField.FamilyGenericPolynomial
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisMeanSlope
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisRamsUniformizer
 import LeanBridge.ForMathlib.NumberTheory.LocalField.GaloisSplittingModel
@@ -478,6 +484,8 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantRams
 import LeanBridge.ForMathlib.NumberTheory.LocalField.HiddenSlopes
 import LeanBridge.ForMathlib.NumberTheory.LocalField.IndexOfInseparability
 import LeanBridge.ForMathlib.NumberTheory.LocalField.InertiaFixedField
+import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityExample
+import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance
 import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon
 import LeanBridge.ForMathlib.NumberTheory.LocalField.IwasawaFormula
 import LeanBridge.ForMathlib.NumberTheory.LocalField.IwasawaLogarithm
@@ -486,7 +494,10 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompact
 import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactArchimedean
 import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactLaurent
 import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactPadic
+import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeInseparability
+import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeReduction
+import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeRepresentationProof
 import LeanBridge.ForMathlib.NumberTheory.LocalField.PadicDefiningPolynomial
 import LeanBridge.ForMathlib.NumberTheory.LocalField.PadicField
 import LeanBridge.ForMathlib.NumberTheory.LocalField.PadicGaloisMeanSlope
@@ -743,7 +754,10 @@ import LeanBridge.ForMathlib.RepresentationTheory.CharacterCenter
 import LeanBridge.ForMathlib.RepresentationTheory.CharacterConductor
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree
+import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive
+import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex
+import LeanBridge.ForMathlib.RepresentationTheory.FaithfulIrreducibleCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FrobeniusSchurType
 import LeanBridge.ForMathlib.RepresentationTheory.HighestWeight
 import LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem

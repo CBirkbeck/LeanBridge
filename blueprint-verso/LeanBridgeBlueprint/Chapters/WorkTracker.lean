@@ -26,11 +26,11 @@ Every LMFDB knowl, the site ones included, by its status: formalised (in Mathlib
 * Nothing to formalise: 305
 * Formalised in Mathlib: 214
 * Formalised in Tau Ceti: 110
-* Formalised in LeanBridge: 583
+* Formalised in LeanBridge: 587
 * Waiting for bump: 0
 * Partially in Mathlib: 21
 * Partially in Tau Ceti: 56
-* Partially in LeanBridge: 373
+* Partially in LeanBridge: 369
 * Stated in roadmap: 32
 * To be formalised: 31
 * LMFDB issues: 641
