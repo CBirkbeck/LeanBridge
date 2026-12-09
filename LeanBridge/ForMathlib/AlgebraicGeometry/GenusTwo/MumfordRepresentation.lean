@@ -14,7 +14,8 @@ at the roots `(x₀ : z₀)` of `a(x, z)`. At `z = 1` this is the Mumford repres
 
 The divisor `D₀ - nD_∞` and its class in the Jacobian are not formalised: the Jacobian is only
 characterised by its functor of points (`TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`), and
-divisors on the weighted projective model are not available.
+the divisor `D₀` on the weighted projective model (`HyperellipticEquation.projModel`) is not
+constructed.
 
 ## Main definitions
 

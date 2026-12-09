@@ -23,8 +23,13 @@ The function field `K(X)` itself is hyperelliptic over `K`, in Tau Ceti's sense,
 is defined over `K`; away from characteristic two it then has a Weierstrass model `y² = f(x)`,
 `TauCeti.IsHyperellipticFunctionField.exists_squarefree_sq_eq_aeval`. In every characteristic it has
 a Weierstrass model `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2` when `K` is its
-exact constant field (`HyperellipticEquation.exists_isWeierstrassCoordinates`). The conic models in
-`ℙ³` are not formalised here.
+exact constant field (`HyperellipticEquation.exists_isWeierstrassCoordinates`). In particular, a
+smooth proper geometrically integral curve `X` with a 2-to-1 map `X ⟶ ℙ¹_K` defined over `K` has
+such a model, and one with `h = 0` away from characteristic two
+(`AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_algEquiv_functionField` and
+`AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass`). The conic models in `ℙ³`
+are not formalised here.
 
 ## Main definitions
 

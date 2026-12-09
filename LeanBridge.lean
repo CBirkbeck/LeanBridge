@@ -26,6 +26,7 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Voronoi
 import LeanBridge.ForMathlib.Algebra.Quaternion.OfFinrankEqFour
 import LeanBridge.ForMathlib.Algebra.Ring.Subring.Units
 import LeanBridge.ForMathlib.Algebra.Squarefree
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.CyclicPoints
@@ -60,6 +61,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalProjectiveLine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CyclicTrigonalQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DifferentialRepresentation
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FamilyDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector
@@ -173,6 +175,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.MinimalTwist
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.QuarticSextic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeilPairingSymplectic
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Automorphism
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ChangeOfVariables
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant
@@ -187,7 +190,11 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Label
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MaximalGaloisImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MumfordRepresentation
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelSmooth
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinates
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassPointCount
@@ -215,6 +222,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Affine
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.LinearSystemMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap

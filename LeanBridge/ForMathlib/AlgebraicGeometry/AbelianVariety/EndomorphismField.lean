@@ -112,7 +112,8 @@ variable (F : IntermediateField K (AlgebraicClosure K))
 /-- The **ring of endomorphisms of `A_K̄` defined over `F`**, for an abelian variety `A` over `K`,
 an algebraic closure `K̄` of `K` and a field `F` between `K` and `K̄`: the image of the natural
 inclusion `End(A_F) → End(A_K̄)` (`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower`).
-It is isomorphic to `End(A_F)`, the natural inclusion being injective (not formalised here). -/
+It is isomorphic to `End(A_F)`, the natural inclusion being injective
+(`TauCeti.AlgebraicGeometry.AbelianVariety.endRangeEquiv`). -/
 noncomputable def endRange : Subring (End (A.baseChange (AlgebraicClosure K))) :=
   (End.baseChangeTower A F (AlgebraicClosure K)).range
 

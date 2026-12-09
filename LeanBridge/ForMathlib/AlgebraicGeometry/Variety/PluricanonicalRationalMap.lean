@@ -19,7 +19,8 @@ The dimension of `φ_d(X)` is the transcendence degree of the subfield of `k(X)`
 ratios of the global sections of `K^{⊗d}`, when `H⁰(X, K^{⊗d})` is finite-dimensional, so that this
 Kodaira dimension agrees with `AlgebraicGeometry.Scheme.pluricanonicalKodairaDimension`. That
 finiteness is classical for `X` proper, the knowl's implicit assumption, as it writes
-`ℙ(H⁰(X, K^{⊗d})) ≅ ℙ^{P_d - 1}`. It is not proved here: it is a hypothesis of the comparison only.
+`ℙ(H⁰(X, K^{⊗d})) ≅ ℙ^{P_d - 1}`. It is a hypothesis of the comparison here. For `X` proper, it is
+an instance, in `LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension`.
 
 Iitaka's theorem, which identifies the Kodaira dimension with the growth order of the plurigenera
 (`AlgebraicGeometry.Scheme.kodairaDimension`), is not part of the knowl and is not proved.

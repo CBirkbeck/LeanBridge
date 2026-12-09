@@ -20,8 +20,9 @@ minimal equation, which does not depend on the minimal equation
 (`HyperellipticEquation.IsMinimal.abs_discriminant_eq`). Every genus 2 curve over `ℚ` has a minimal
 equation, so `D` is positive (`GenusTwoCurve.exists_isMinimalEquation` and
 `GenusTwoCurve.absDiscriminant_pos` in
-`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant`); that it is an integer is not
-proved here.
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant`); it is an integer, as the
+discriminant of an integral equation is (`HyperellipticEquation.discriminant_toRat`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction`).
 
 ## Main definitions
 
@@ -53,7 +54,8 @@ open scoped Classical in
 discriminant of a minimal equation of `C`, which does not depend on the minimal equation
 (`absDiscriminant_eq`), and `0` if `C` has no minimal equation, which does not happen
 (`GenusTwoCurve.exists_isMinimalEquation`). It is positive (`GenusTwoCurve.absDiscriminant_pos`)
-and an integer, which is not proved here. -/
+and an integer, as the discriminant of an integral equation is
+(`HyperellipticEquation.discriminant_toRat`). -/
 noncomputable def absDiscriminant : ℚ :=
   if h : ∃ E, C.IsMinimalEquation E then |h.choose.toRat.discriminant| else 0
 

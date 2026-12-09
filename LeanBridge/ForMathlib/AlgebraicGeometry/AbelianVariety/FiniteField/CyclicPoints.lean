@@ -12,7 +12,8 @@ if its primary components are, so a non-cyclic isogeny class is non-cyclic at so
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint`: the group `A(K)` of points of `A`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint` (LMFDB `av.fq.group_structure`): the
+  group `A(K)` of points of `A`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsCyclicIsogenyClass` (LMFDB
   `av.fq.cyclic_group_points`).
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsNonCyclicAt` (LMFDB `av.fq.noncyclic_primes`).
@@ -48,8 +49,9 @@ universe u
 
 variable {K : Type u} [Field K] (A : AbelianVariety K)
 
-/-- The **points** `A(K)` of an abelian variety `A` over `K`: the morphisms `Spec K ⟶ A` over
-`Spec K`, the sections of `A`, a commutative group under the group law of `A`. -/
+/-- The **points** `A(K)` (LMFDB `av.fq.group_structure`) of an abelian variety `A` over `K`: the
+morphisms `Spec K ⟶ A` over `Spec K`, the sections of `A`, a commutative group under the group law
+of `A`. -/
 abbrev RationalPoint : Type u :=
   𝟙_ (Over (Spec (.of K))) ⟶ A.toOver
 

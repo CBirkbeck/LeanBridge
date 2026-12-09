@@ -12,7 +12,9 @@ degree five or six, and it vanishes when `f + h²/4` has smaller degree, as then
 has a multiple root at infinity.
 
 The discriminant is only defined when `2` is invertible: in general it is the polynomial with
-integer coefficients `2^(-4(g + 1)) disc(4f + h²)`, whose integrality is not proved here.
+integer coefficients `2^(-4(g + 1)) disc(4f + h²)`, Tau Ceti's discriminant
+`TauCeti.HyperellipticCurve.Model.Δ` (`HyperellipticEquation.Δ_toModel`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation`).
 
 The equation also defines the weighted homogeneous equation `y² + h(x, z)y = f(x, z)` of degree
 `2g + 2`, with `y` of weight `g + 1` and `x`, `z` of weight `1`, whose zero locus in the weighted

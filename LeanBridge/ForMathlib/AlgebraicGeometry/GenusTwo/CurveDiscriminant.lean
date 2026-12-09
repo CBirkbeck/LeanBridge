@@ -15,7 +15,9 @@ which multiplies `h` by `μ` and `f` by `μ²`, for a common denominator `μ` of
 The discriminant of an integral equation of genus `g` is `2^(-(4g + 4))` times the discriminant of
 the integral polynomial `4f + h²` as a binary form of degree `2g + 2`, so the absolute values of the
 discriminants of the integral equations of a curve lie in `2^(-(4g + 4)) ℕ`, and one of them is the
-least. That the discriminant of an integral equation is itself an integer is not proved here.
+least. The discriminant of an integral equation is in fact an integer
+(`HyperellipticEquation.discriminant_toRat`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction`).
 
 ## Main definitions
 
