@@ -18,7 +18,9 @@ group whose order divides `gcd(p ^ ρ, q)`, for the multiplicity `ρ` of `m` amo
 order `q` of the residue field; `0` is the only root when `m` is not a ram. The rest of the count,
 that the reduced uniformisers form a tree with exactly this branching and the branching
 `gcd(e, q - 1)` at `m = 0`, and the passage from `K_f` to `K` (LMFDB `lf.family_ambiguity`,
-`lf.family_polynomial`, `lf.eisenstein_diagram`), is not formalised here.
+`lf.eisenstein_diagram`), is not formalised here. The upper bound that the results of this file
+give, the closing sentence of LMFDB `lf.family_polynomial`, is proved in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`.
 
 The file also proves the two point counts of LMFDB `lf.eisenstein_diagram` for a Herbrand invariant
 compatible with `e₀`: `⌊r_k⌋` red diamonds (`C`-points) lie on or below the top edge of the band
@@ -52,8 +54,8 @@ corrected here to final `k`.
 
 * M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
   identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
-  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Proposition 2 (p. 5) and the proof of
-  Theorem 1 (p. 11).
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Proposition 2 (p. 5), Lemma 3 (p. 6) and §2.3
+  (pp. 9–11).
 -/
 
 open Finset Ideal IntermediateField IsDiscreteValuationRing IsLocalRing Polynomial TauCeti
@@ -678,10 +680,10 @@ lemma ncard_setOf_eval_eq_zero_le {P : S[X]} {a b : ℕ}
     exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans hdeg)
 
 variable [Fact p.Prime] [IsDomain R] [IsDiscreteValuationRing R] [IsDiscreteValuationRing S] in
-/-- **Monge's kernel bound** (Monge, arXiv:1109.4617, proof of Theorem 1, p. 11): for `m ≥ 1`, the
-roots of Monge's additive polynomial `S_m` in a finite residue field form a group whose order
-divides `gcd(p ^ ρ, q)`, for the multiplicity `ρ` of `m` among the rams and the order `q` of the
-residue field. In particular `0` is the only root of `S_m` unless `m` is an integral ram. -/
+/-- **Monge's kernel bound** (cf. Monge, arXiv:1109.4617, Proposition 2, p. 5, and §2.3, p. 10): for
+`m ≥ 1`, the roots of Monge's additive polynomial `S_m` in a finite residue field form a group whose
+order divides `gcd(p ^ ρ, q)`, for the multiplicity `ρ` of `m` among the rams and the order `q` of
+the residue field. In particular `0` is the only root of `S_m` unless `m` is an integral ram. -/
 lemma ncard_setOf_eval_mongePolynomial_eq_zero_dvd [Finite (S ⧸ span {π})]
     (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π p) (hP : I.IsRamificationPolygon g π)
     (hp : π ∣ (p : S)) (hm : 1 ≤ m) : {x | (mongePolynomial g π m).eval x = 0}.ncard ∣
@@ -772,12 +774,12 @@ lemma isMongeStage_of_mem_mongeSemicanonicalPolynomials (hϖ : Irreducible ϖ) (
   exact hq₀
 
 variable [Fact p.Prime] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [CharP 𝓀[L] p] in
-/-- **Two reduced uniformisers differ by a root of `S_m`** (Monge, arXiv:1109.4617, proof of
-Theorem 1, p. 11): let `L / K` be a totally ramified extension, all of whose stages have the
-ramification polygon of `I`, with Monge's subgroups invariant under `π ↦ π + O(π ^ 2)`. If
-semicanonical polynomials `q` and `q'` have roots `y`, generating `L`, and `y' = y + y ^ (m + 1) z`,
-with `m ≥ 1` and `z ∈ 𝒪_L` (so `y'` generates `L` too), then the residue of `z` is a root of
-Monge's additive polynomial `S_m` of `q` at `y`. -/
+/-- **Two reduced uniformisers differ by a root of `S_m`** (Monge, arXiv:1109.4617, §2.3, p. 9): let
+`L / K` be a totally ramified extension, all of whose stages have the ramification polygon of `I`,
+with Monge's subgroups invariant under `π ↦ π + O(π ^ 2)`. If semicanonical polynomials `q` and `q'`
+have roots `y`, generating `L`, and `y' = y + y ^ (m + 1) z`, with `m ≥ 1` and `z ∈ 𝒪_L` (so `y'`
+generates `L` too), then the residue of `z` is a root of Monge's additive polynomial `S_m` of `q` at
+`y`. -/
 lemma eval_mongePolynomial_eq_zero (htr : IsTotallyRamified K L)
     (hub : ∀ {g : 𝒪[K][X]} {π : 𝒪[L]}, IsMongeStage g π → I.IsRamificationPolygon g π)
     (hinv : ∀ {g g' : 𝒪[K][X]} {π π' : 𝒪[L]}, IsMongeStage g π → IsMongeStage g' π' →
@@ -926,10 +928,10 @@ lemma eval_mongePolynomial_eq_zero (htr : IsTotallyRamified K L)
 
 variable [Fact p.Prime] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [CharP 𝓀[L] p] in
 /-- **Two reduced uniformisers congruent modulo `y ^ (m + 1)` have the same digits below the level
-of `m`** (Monge, arXiv:1109.4617, proof of Theorem 1, p. 11): if semicanonical polynomials `q` and
-`q'`, with digits `a_σ` and `a'_σ`, have roots `y` and `y' = y + y ^ (m + 1) z` in `𝒪_L`, with
-`K(y) = L`, `m ≥ 1` and `z ∈ 𝒪_L`, then `a_σ = a'_σ` whenever `σ + e` is below the level `N` of `q`
-at `y` and `m`. -/
+of `m`** (Monge, arXiv:1109.4617, Lemma 3 and the discussion after it, p. 6): if semicanonical
+polynomials `q` and `q'`, with digits `a_σ` and `a'_σ`, have roots `y` and `y' = y + y ^ (m + 1) z`
+in `𝒪_L`, with `K(y) = L`, `m ≥ 1` and `z ∈ 𝒪_L`, then `a_σ = a'_σ` whenever `σ + e` is below the
+level `N` of `q` at `y` and `m`. -/
 lemma eq_of_add_lt_mongeLevel (hϖ : Irreducible ϖ) (hy : K⟮(y : L)⟯ = ⊤)
     (hq : q ∈ I.mongeSemicanonicalPolynomials ϖ y D)
     (hq' : q' ∈ I.mongeSemicanonicalPolynomials ϖ y' D) (hm : 1 ≤ m) (hz : y' = y + y ^ (m + 1) * z)

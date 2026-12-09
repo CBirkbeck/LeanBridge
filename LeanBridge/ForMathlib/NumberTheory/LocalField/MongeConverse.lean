@@ -464,9 +464,9 @@ lemma mem_genericIndices_of_pointType (hT : I.pointType σ = .A ∨ I.pointType 
     ((lt_swanSlope_of_pointType hT).le.trans (swanSlope_mono (Nat.sub_le _ _))),
     .inr (hT.imp id .inl)⟩
 
-/-- **The terms of a semicanonical polynomial at the vertices** (Monge, arXiv:1109.4617, §2.2): if
-`I` is admissible for `e₀ = v_R(p)`, and `f_σ` is a unit at the `A`-points, then for a vertex `k` of
-`I` there is an `i` with `p ^ (w - k) ∣ i` and
+/-- **The terms of a semicanonical polynomial at the vertices** (cf. Monge, arXiv:1109.4617, §2.2,
+p. 8): if `I` is admissible for `e₀ = v_R(p)`, and `f_σ` is a unit at the `A`-points, then for a
+vertex `k` of `I` there is an `i` with `p ^ (w - k) ∣ i` and
 `e v_R(q_i) + e (v_p(i) - (w - k)) e₀ + i = e (m_k + 1)` for the specialisation `q` of the generic
 polynomial at `f`: it comes from an `A`-point, of the index `k` when the band `B_k` is geometric,
 and of a smaller index when it is arithmetic, and from the leading term `x ^ e` when there is no
@@ -535,11 +535,11 @@ lemma exists_vertex_term_specialisation (hadm : I.IsAdmissible e₀) (hϖ : Irre
       push_cast at h₂ ⊢
       linear_combination hσ - h₂
 
-/-- **The ramification polygon of a semicanonical polynomial** (Monge, arXiv:1109.4617, §2.2): let
-`I` be admissible for `e₀ = v_R(p)`, and `q` the specialisation of the generic polynomial of `I` at
-coefficients `f_σ` that are units at the `A`-points, and let `π` be a root of `q` in a discrete
-valuation ring `S` over `R`, satisfying the hypotheses of Monge's reduction. Then the ramification
-polygon of `q` at `π` is the polygon of `I`. -/
+/-- **The ramification polygon of a semicanonical polynomial** (Monge, arXiv:1109.4617, the converse
+of §2.2, p. 8): let `I` be admissible for `e₀ = v_R(p)`, and `q` the specialisation of the generic
+polynomial of `I` at coefficients `f_σ` that are units at the `A`-points, and let `π` be a root of
+`q` in a discrete valuation ring `S` over `R`, satisfying the hypotheses of Monge's reduction. Then
+the ramification polygon of `q` at `π` is the polygon of `I`. -/
 lemma isRamificationPolygon_specialisation (hadm : I.IsAdmissible e₀) (he₀ : addVal R (p : R) = e₀)
     (hϖ : Irreducible ϖ) (hA : ∀ σ ∈ I.genericIndices, I.pointType σ = .A → IsUnit (f σ))
     (h : IsMongeRoot (I.specialisation ϖ f) π p) :

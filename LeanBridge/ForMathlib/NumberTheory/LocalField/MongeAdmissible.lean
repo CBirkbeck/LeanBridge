@@ -40,8 +40,9 @@ variable {p : ℕ} (I : HerbrandInvariant p) (e₀ : ℕ)
 
 /-- The **line** `x ↦ e m_k + p ^ (w - k) x` of the Herbrand function of a Herbrand invariant `I`,
 which is `e φ_I(x)` for `r_k ≤ x ≤ r_{k + 1}`, and at least `e φ_I(x)` for all `x ≥ 0`. It is the
-line of slope `-r_k` of Monge's ramification polygon (arXiv:1109.4617, p. 3) seen from the dual
-side. -/
+point `(p ^ (w - k), e m_k)` of Monge's ramification polygon (arXiv:1109.4617, pp. 3–4) seen from
+the dual side: the line of slope `-x` through that point meets the vertical axis at height
+`e m_k + p ^ (w - k) x`. -/
 def polygonLine (k : ℕ) (x : ℚ) : ℚ :=
   I.ramificationIndex * I.mean k + p ^ (I.w - k) * x
 

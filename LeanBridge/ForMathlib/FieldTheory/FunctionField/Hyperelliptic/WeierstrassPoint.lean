@@ -13,9 +13,15 @@ this cover (LMFDB `g2c.num_rat_wpts`). For the function field `F / k`, with exac
 `k`, a double cover defined over `k` is a rational subfield `k(x)` of index two, unique for
 `g ≥ 2` (Tau Ceti's `TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`), and the Weierstrass
 points are the places of `F` that ramify over `k(x)`. The rational Weierstrass points are those of
-degree one, the `k`-rational points of the curve that are Weierstrass points. That these are the
-Weierstrass points over an algebraic closure of `k` that are defined over `k`, and that there are
-none when no double cover is defined over `k`, is not formalised here.
+degree one, the `k`-rational points of the curve that are Weierstrass points. For a separable
+algebraic extension `k'` of `k`, such as an algebraic closure of a perfect field, the Weierstrass
+points over `k'` that are defined over `k` are the places above them, one above each, so there are
+none when no double cover is defined over `k` (`LeanBridge.restrict_mem_weierstrassPlaces_iff` and
+`LeanBridge.numRationalGeometricWeierstrassPoints_eq`, in `GeometricWeierstrassPoint.lean`). For the
+function field of a smooth curve this holds for every algebraic extension `k'`, an algebraic closure
+of an imperfect field included (`LeanBridge.restrict_mem_weierstrassPlaces_iff_of_smooth` and
+`LeanBridge.numRationalGeometricWeierstrassPoints_eq_of_smooth`, in
+`AlgebraicGeometry/Curve/GeometricWeierstrassPoint.lean`).
 
 For such a double cover:
 
@@ -436,7 +442,6 @@ lemma sq_eq_algebraMap_algebraMap (hx : Transcendental k x) (hy : y ^ 2 = aeval 
     letI : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hx
     y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f) := by
   let _ : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hx
-  have : IsScalarTower k (RatFunc k) F := isScalarTower_ratFuncAlgebraOfTranscendental hx
   rw [algebraMap_algebraMap_eq_aeval, algebraMap_ratFuncAlgebraOfTranscendental_X, hy]
 
 lemma adjoin_ratFunc_eq_top (hx : Transcendental k x) (hgen : k⟮x⟯⟮y⟯ = ⊤) :
@@ -454,7 +459,6 @@ lemma exists_mem_weierstrassPlaces_degree_eq_one_ord_neg_of_odd (hx : Transcende
     (hodd : Odd f.natDegree) (hy : y ^ 2 = aeval x f) (hgen : k⟮x⟯⟮y⟯ = ⊤) :
     ∃ P ∈ weierstrassPlaces k F, P.degree = 1 ∧ P.ord x < 0 := by
   let _ : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hx
-  have : IsScalarTower k (RatFunc k) F := isScalarTower_ratFuncAlgebraOfTranscendental hx
   simpa only [algebraMap_ratFuncAlgebraOfTranscendental_X] using
     exists_mem_weierstrassPlaces_degree_eq_one_ord_algebraMap_X_neg hodd
       (adjoin_ratFunc_eq_top hx hgen) (sq_eq_algebraMap_algebraMap hx hy)
@@ -472,7 +476,6 @@ lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one (h2 : (2 : k) ≠ 0)
     ⟨f, y, hf, hfdeg, hy, hgen⟩
   refine ⟨x, f, y, hx, hf, hfdeg.resolve_right fun h ↦ ?_, hy, hgen, hPx⟩
   let _ : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hx
-  have : IsScalarTower k (RatFunc k) F := isScalarTower_ratFuncAlgebraOfTranscendental hx
   have hodd : Odd f.natDegree := odd_natDegree_of_mem_weierstrassPlaces h2 hf (by omega)
     (adjoin_ratFunc_eq_top hx hgen) (sq_eq_algebraMap_algebraMap hx hy) hP
     (by rwa [algebraMap_ratFuncAlgebraOfTranscendental_X])
@@ -511,7 +514,6 @@ lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff (h2 : (2 : k) �
     exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two h2 hex hx hdeg (Or.inl h)⟩
   rcases h with ⟨z, f, y, hz, hf, hdeg, hy, hgen⟩
   let _ : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hz
-  have : IsScalarTower k (RatFunc k) F := isScalarTower_ratFuncAlgebraOfTranscendental hz
   have hgen' : (RatFunc k)⟮y⟯ = ⊤ := adjoin_ratFunc_eq_top hz hgen
   have hy' : y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f) :=
     sq_eq_algebraMap_algebraMap hz hy
@@ -582,7 +584,6 @@ lemma numRationalWeierstrassPoints_eq_card_add (h2 : (2 : k) ≠ 0) (hex : IsInt
       numRationalWeierstrassPoints k F = f.roots.toFinset.card + f.natDegree % 2 := by
   rcases hhyp.exists_squarefree_sq_eq_aeval h2 hex with ⟨x, f, y, hx, hf, hdeg, hy, hgen⟩
   let _ : Algebra (RatFunc k) F := ratFuncAlgebraOfTranscendental hx
-  have : IsScalarTower k (RatFunc k) F := isScalarTower_ratFuncAlgebraOfTranscendental hx
   have hg : 2 ≤ genus k F := hhyp.two_le_genus
   exact ⟨f, hf, hdeg, numRationalWeierstrassPoints_eq h2 hf (by omega)
     (adjoin_ratFunc_eq_top hx hgen) (sq_eq_algebraMap_algebraMap hx hy)⟩

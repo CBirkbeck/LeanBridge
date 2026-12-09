@@ -23,9 +23,9 @@ with `e₀`, and deduces the description of the possible rams of LMFDB `lf.rams`
 A compatible invariant is admissible, and for an admissible invariant every specialisation of
 Monge's generic polynomial over the ring of integers of the unramified extension `K_f` of degree
 `f`, with unit coefficients at the `D`-point and the `A`-points, is an Eisenstein polynomial whose
-roots in `K̄` generate over `K_f` an extension with Herbrand invariant `I` (Monge, §2.2): its
-ramification polygon is the polygon of `I`, which determines the rams. Taking all coefficients
-equal to `1` gives an extension in `I / K`.
+roots in `K̄` generate over `K_f` an extension with Herbrand invariant `I` (the converse of Monge's
+§2.2, p. 8): its ramification polygon is the polygon of `I`, which determines the rams. Taking all
+coefficients equal to `1` gives an extension in `I / K`.
 
 ## Main results
 
@@ -55,8 +55,9 @@ equal to `1` gives an extension in `I / K`.
 
 ## References
 
-* J. Monge, *Determination of the number of isomorphism classes of extensions of a p-adic field*,
-  J. Number Theory 131 (2011); arXiv:1109.4617, §2.2.
+* M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
+  identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, §2.2 (p. 8).
 -/
 
 open IntermediateField IsDiscreteValuationRing Polynomial TauCeti ValuativeRel
@@ -74,10 +75,10 @@ namespace HerbrandInvariant
 variable {I : HerbrandInvariant p}
 
 /-- **A root of a specialisation of the generic polynomial generates an extension with the
-invariant** (Monge, arXiv:1109.4617, §2.2): let `I` be admissible for `v_F(p)`, for an unramified
-extension `F` of `K` of degree `f` inside `K̄`, and `α ∈ K̄` a root of the specialisation of the
-generic polynomial of `I` at coefficients `f_σ ∈ 𝒪[F]` that are units at `σ = 0` and at the
-`A`-points. Then `E = F(α)` has Herbrand invariant `I`. -/
+invariant** (Monge, arXiv:1109.4617, the converse of §2.2, p. 8): let `I` be admissible for
+`v_F(p)`, for an unramified extension `F` of `K` of degree `f` inside `K̄`, and `α ∈ K̄` a root of
+the specialisation of the generic polynomial of `I` at coefficients `f_σ ∈ 𝒪[F]` that are units at
+`σ = 0` and at the `A`-points. Then `E = F(α)` has Herbrand invariant `I`. -/
 lemma isInvariantOf_of_eval₂_specialisation_eq_zero (F E : IntermediateField K (AlgebraicClosure K))
     [FiniteDimensional K F] [IsGalois K F] [FiniteDimensional K E] [IsUnramified K F]
     (hp : ringChar 𝓀[K] = p) (hfin : Module.finrank K F = I.f) (he₀ : addVal 𝒪[F] (p : 𝒪[F]) = e₀)

@@ -50,13 +50,14 @@ which the converse fails), is stated here
 `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeRepresentationProof`: this is the first
 statement of Monge's Theorem 1, with his Proposition 3, his Remark 1 and the converse of his §2.2.
 The second statement of his Theorem 1, the number of reduced polynomials generating `L`, is not
-proved, and neither is the closing sentence of the knowl, that the ambiguity of the family (LMFDB
-`lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in `I / K`.
-The relation between the Newton polygon of the ramification polynomial of a non-Galois extension and
-the Herbrand function (Monge's Proposition 1) is proved in
-`LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygon`. The first step of Monge's
-reduction, the normalisation of `d_0`, is proved here, as is the existence of the choices of
-representatives, so that the statement is not vacuous.
+proved. The closing sentence of the knowl, that the ambiguity of the family (LMFDB
+`lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in `I / K`, is
+proved as `IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity`, in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`. The relation between the Newton
+polygon of the ramification polynomial of a non-Galois extension and the Herbrand function (Monge's
+Proposition 1) is proved in `LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygon`. The
+first step of Monge's reduction, the normalisation of `d_0`, is proved here, as is the existence of
+the choices of representatives, so that the statement is not vacuous.
 
 ## Main definitions
 
@@ -251,7 +252,7 @@ variable {ϖ g π} in
 /-- **The factor of Monge's image is the residue of `(π ^ n / ϖ) ^ (j + 1)`**: for a monic `g` of
 degree `n` with coefficients `g_i = ϖ a_i`, `i < n`, and a root `π` of `g`, `π ^ n = ϖ v` with
 `v = -∑_{i < n} a_i π ^ i`, which is `-a_0 = -d_0` modulo `π`. So the factor `(-d̄_0) ^ (j + 1)` of
-Monge's image is the residue of `(π ^ n / ϖ) ^ (j + 1)`, as in Monge's Lemma 3. -/
+Monge's image is the residue of `(π ^ n / ϖ) ^ (j + 1)`, as in Monge (p. 7, after Algorithm 1). -/
 lemma pow_natDegree_eq_mul_neg_sum (hg : g.Monic) (ha : ∀ i < g.natDegree, g.coeff i = ϖ * a i)
     (hπ : aeval π g = 0) : π ^ g.natDegree =
       algebraMap R S ϖ * -∑ i ∈ Finset.range g.natDegree, algebraMap R S (a i) * π ^ i := by
@@ -547,18 +548,20 @@ extensions `L / K_f` of the family, with his Proposition 3 and Remark 1, which i
 truncated reduced polynomials of the extensions in `I / K` with the semicanonical polynomials
 (`exists_adjoin_of_isInvariantOf`). Conversely, a root of a semicanonical polynomial generates an
 extension with Herbrand invariant `I`, the `A`-terms and the leading term giving the vertices of its
-ramification polygon and the other terms lying on or above it (Monge, §2.2;
+ramification polygon and the other terms lying on or above it (the converse of Monge's §2.2, p. 8;
 `isInvariantOf_of_mem_mongeSemicanonicalPolynomials`), as the mass formula of LMFDB
 `lf.eisenstein_diagram` presupposes. The converse needs `I / K` not to be empty, which makes `I`
 admissible (`isAdmissible_of_isInvariantOf`) and holds exactly when `I` is compatible with `v_K(p)`
 (`family_nonempty_iff_isCompatible`, in a later file), since the data of a Herbrand invariant need
-not be those of an extension of `K`: for `K = ℚ_2` and `I = (5)_1^1` the family is empty (a
-ramified quadratic extension of `ℚ_2` has Swan slope `1` or `2`), while the semicanonical
-polynomials, Eisenstein of degree `2`, generate ramified quadratic extensions. `K_f` carries Tau
-Ceti's spectral-norm local-field structure. The second statement of Monge's Theorem 1, the number
+not be those of an extension of `K`: for `K = ℚ_2` and `I = (5)_1^1` the family is empty (a ramified
+quadratic extension of `ℚ_2` has Swan slope `1` or `2`), while the semicanonical polynomials,
+Eisenstein of degree `2`, generate ramified quadratic extensions. `K_f` carries Tau Ceti's
+spectral-norm local-field structure. The second statement of Monge's Theorem 1, the number
 `B_{L/K_f} / #Aut(L / K_f)` of reduced polynomials generating `L`, is not claimed here and is not
-proved, and neither is the closing sentence of the knowl, that the ambiguity of the family (LMFDB
-`lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in `I / K`. -/
+proved. The closing sentence of the knowl, that the ambiguity of the family (LMFDB
+`lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in `I / K`, is
+proved as `IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity`, in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`. -/
 def MongeRepresentation : Prop :=
   letI Kf : IntermediateField K (AlgebraicClosure K) :=
     unramifiedExtension K (AlgebraicClosure K) I.f

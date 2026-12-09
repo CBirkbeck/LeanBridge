@@ -21,8 +21,10 @@ perfect field `K̄`.
 
 The function field `K(X)` itself is hyperelliptic over `K`, in Tau Ceti's sense, when the 2-to-1 map
 is defined over `K`; away from characteristic two it then has a Weierstrass model `y² = f(x)`,
-`TauCeti.IsHyperellipticFunctionField.exists_squarefree_sq_eq_aeval`. The general models
-`y² + h(x)y = f(x)` and the conic models in `ℙ³` are not formalised here.
+`TauCeti.IsHyperellipticFunctionField.exists_squarefree_sq_eq_aeval`. In every characteristic it has
+a Weierstrass model `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2` when `K` is its
+exact constant field (`HyperellipticEquation.exists_isWeierstrassCoordinates`). The conic models in
+`ℙ³` are not formalised here.
 
 ## Main definitions
 

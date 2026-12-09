@@ -16,9 +16,9 @@ Sinclair, Theorem 4.8), and that the list itself changes as
 `A_i' (x) = u̲ ^ (-v_L(ρ_{k_i})) A_i(u̲ ^ h_i x)`, for the right end `(-k_i, v_L(ρ_{k_i}))` of the
 segment `S_i` of slope `h_i / m_i`: the knowl's `γ_{δ,i} A_i(δ ^ h_i x)` for `δ = u̲`.
 
-The proof follows Monge's proof of the invariance of his additive polynomials
-(`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeInvariance`): in a finite Galois extension `M`
-of `K` containing `L`, `φ(α + α x) = ∏_σ (α - σ α + α x)` over the cosets `σ` of `Gal(M / L)` in
+The proof follows that of the invariance of Monge's additive polynomials in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeInvariance`: in a finite Galois extension `M` of
+`K` containing `L`, `φ(α + α x) = ∏_σ (α - σ α + α x)` over the cosets `σ` of `Gal(M / L)` in
 `Gal(M / K)`, and the factor of `φ'(α' + α' x)` at `σ` is `u` times the factor of `φ(α + α x)` up to
 `σ(α) (u - σ u)`, which is divisible by `α (σ α - α)` since `σ α - α` divides `σ u - u`. For every
 real `c > 0`, the Gauss norm `max_i |a_i| c ^ i` is multiplicative (Mathlib's
@@ -27,10 +27,10 @@ real `c > 0`, the Gauss norm `max_i |a_i| c ^ i` is multiplicative (Mathlib's
 difference `ρ' - ρ` lies strictly above every supporting line of the points of `ρ`. So the Newton
 polygons of `ρ` and `ρ'` agree, with the same vertices, and at the points of a segment of slope
 `h / m` the coefficients of `ρ` and `ρ'` agree to first order, which gives the change of the
-residual polynomials. Rational slopes need the real Gauss norm: Monge's comparison uses the integer
-slopes `m` of the substitutions `x ↦ α ^ m x`. The Galois extension `M` is the normal closure of `L`
-in an algebraic closure (`IsNonarchimedeanLocalField.NormalClosure`), for a separable `L / K`,
-which covers every extension of `p`-adic fields.
+residual polynomials. Rational slopes need the real Gauss norm: the comparison of Monge's additive
+polynomials uses the integer slopes `m` of the substitutions `x ↦ α ^ m x`. The Galois extension `M`
+is the normal closure of `L` in an algebraic closure (`IsNonarchimedeanLocalField.NormalClosure`),
+for a separable `L / K`, which covers every extension of `p`-adic fields.
 
 ## Main definitions
 
@@ -65,8 +65,9 @@ which covers every extension of `p`-adic fields.
 
 * S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
   Int. J. Number Theory 13 (2017); arXiv:1504.06671, Lemma 4.7 and Theorem 4.8.
-* J. Monge, *Determination of the number of isomorphism classes of extensions of a p-adic field*,
-  J. Number Theory 131 (2011); arXiv:1109.4617, p. 6.
+* M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
+  identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, p. 6 and Theorem 2 (p. 15).
 -/
 
 open Finset IsDiscreteValuationRing LeanBridge Polynomial TauCeti ValuativeRel

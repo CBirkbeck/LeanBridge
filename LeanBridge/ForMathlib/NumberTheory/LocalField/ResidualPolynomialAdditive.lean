@@ -32,8 +32,10 @@ on the residue field, of characteristic `p`.
 
 ## References
 
-* J. Monge, *Determination of the number of isomorphism classes of extensions of a p-adic field*,
-  J. Number Theory 131 (2011); arXiv:1109.4617, Proposition 2.
+* M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
+  identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Proposition 2 (p. 5) and the argument before it
+  (pp. 4–5).
 -/
 
 open Finset IntermediateField IsDiscreteValuationRing Polynomial TauCeti ValuativeRel
@@ -121,11 +123,11 @@ lemma coeff_pow_padicValNat_ne_zero (hKL : IsTotallyRamified K L) (hα : Irreduc
   exact (pow_dvd_iff_le_addVal h.irreducible).mp
     (pow_dvd_coeff_mongeShift_zero h hi (hs ▸ dvd_zero _))
 
-/-- **The valuations of the coefficients at the powers of `p`** (Monge's Proposition 2): for a
-totally ramified extension `L / K` of nonarchimedean local fields of residue characteristic `p`, a
-uniformiser `α` with ramification polynomial `ρ` and `i ≥ 1` with `ρ_i ≠ 0`, the coefficient `ρ_s`
-at the largest power `s = p ^ v_p(i)` of `p` dividing `i`, which is nonzero, has valuation at most
-`v_L(ρ_i)`. -/
+/-- **The valuations of the coefficients at the powers of `p`** (Monge, p. 5, before Proposition 2):
+for a totally ramified extension `L / K` of nonarchimedean local fields of residue characteristic
+`p`, a uniformiser `α` with ramification polynomial `ρ` and `i ≥ 1` with `ρ_i ≠ 0`, the coefficient
+`ρ_s` at the largest power `s = p ^ v_p(i)` of `p` dividing `i`, which is nonzero, has valuation at
+most `v_L(ρ_i)`. -/
 lemma coeffVal_pow_padicValNat_le (hKL : IsTotallyRamified K L) (hα : Irreducible α) (hi : i ≠ 0)
     (hρ : (ramificationPolynomial (minpoly K (α : L)) (α : L)).coeff i ≠ 0) :
     coeffVal (ramificationPolynomial (minpoly K (α : L)) (α : L))

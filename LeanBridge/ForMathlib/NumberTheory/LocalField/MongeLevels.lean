@@ -10,7 +10,8 @@ algorithm of Monge (arXiv:1109.4617, Algorithms 1 and 2, p. 7) needs to know abo
 `r_k ≤ m ≤ r_{k + 1}` is `e m_k + p ^ (w - k) m + e`, which is attained by the term of degree
 `p ^ (w - k)`, and this is the only term when `r_k < m < r_{k + 1}` (the second statement of Monge's
 Proposition 2, p. 5). Then `S_m` is surjective on the residue field. A `C`-point `P_σ` with `σ / e`
-not a Swan slope is the level of such an `m` (Monge, p. 8), which Monge states without proof.
+not a Swan slope is the level of such an `m` (Monge, p. 8, proved there by induction on the number
+of ramification breaks).
 
 ## Main results
 

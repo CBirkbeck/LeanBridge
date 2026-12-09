@@ -16,7 +16,8 @@ and its ramification polygon is that of `I`, so the reduction loop applies. For 
 admissible since the family is not empty, so the ramification polygon of a semicanonical polynomial
 is that of `I`, and the rams of `K_f(α)` are those of `I` since the rams are determined by the
 polygon. The number of semicanonical polynomials of an extension (the second statement of Monge's
-Theorem 1, and the bound by the ambiguity of LMFDB `lf.family_ambiguity`) is not treated here.
+Theorem 1) is not treated here, and its bound by the ambiguity of LMFDB `lf.family_ambiguity` is
+proved in `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`.
 
 ## Main results
 
@@ -129,11 +130,11 @@ lemma isAdmissible_of_hasSameRams (hI : I.HasSameRams (herbrandInvariantOfTower 
     (IsMongeStage.isRamificationPolygon_of_hasSameRams K M hI hst)
 
 variable (K L M) in
-/-- **The rams of a root of a semicanonical polynomial** (Monge, arXiv:1109.4617, §2.2): for an
-unramified extension `F / K` and a tower `M / L / F` with `M / K` finite Galois, let `I` be a
-Herbrand invariant at the residue characteristic of `K`, admissible for `v_F(p)`, and `y ∈ 𝒪[L]`,
-generating `L` over `F`, a root of the specialisation of the generic polynomial of `I` at
-coefficients `f_σ` that are units at `σ = 0` and at the `A`-points. Then `L / K` has the rams of
+/-- **The rams of a root of a semicanonical polynomial** (Monge, arXiv:1109.4617, the converse of
+§2.2, p. 8): for an unramified extension `F / K` and a tower `M / L / F` with `M / K` finite Galois,
+let `I` be a Herbrand invariant at the residue characteristic of `K`, admissible for `v_F(p)`, and
+`y ∈ 𝒪[L]`, generating `L` over `F`, a root of the specialisation of the generic polynomial of `I`
+at coefficients `f_σ` that are units at `σ = 0` and at the `A`-points. Then `L / K` has the rams of
 `I`. -/
 lemma hasSameRams_of_specialisation (hp : ringChar 𝓀[K] = p) (hadm : I.IsAdmissible e₀)
     (he₀ : addVal 𝒪[F] (p : 𝒪[F]) = e₀) (hϖ : Irreducible ϖ) {f : ℕ → 𝒪[F]}
@@ -650,9 +651,10 @@ has residue characteristic `p` and `I / K` is not empty, then for every uniformi
 unramified extension `K_f` of `K` of degree `f` and all choices `C` of representatives, the
 extensions in the family `I / K` are, up to `K`-isomorphism, exactly the fields `K_f(α)` for the
 roots `α ∈ K̄` of the semicanonical polynomials over `𝒪_{K_f}`. The second statement of Monge's
-Theorem 1, the number `B_{L/K} / #Aut(L / K)` of reduced polynomials generating `L`, is not proved,
-nor is the bound on the number of semicanonical polynomials of an extension by the ambiguity (LMFDB
-`lf.family_ambiguity`). -/
+Theorem 1, the number `B_{L/K} / #Aut(L / K)` of reduced polynomials generating `L`, is not proved;
+the bound on the number of semicanonical polynomials of an extension by the ambiguity (LMFDB
+`lf.family_ambiguity`) is `IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity`, in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`. -/
 lemma mongeRepresentation : I.MongeRepresentation K := by
   let vF : ValuativeRel (unramifiedExtension K (AlgebraicClosure K) I.f) :=
     finiteIntermediateFieldValuativeRel K _ _

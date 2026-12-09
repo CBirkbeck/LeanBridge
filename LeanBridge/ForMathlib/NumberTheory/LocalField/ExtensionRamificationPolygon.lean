@@ -43,8 +43,9 @@ the rams" needs "nonzero slopes".
 
 ## References
 
-* J. Monge, *Determination of the number of isomorphism classes of extensions of a p-adic field*,
-  J. Number Theory 131 (2011); arXiv:1109.4617, Proposition 1 and Lemma 1.
+* M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
+  identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Proposition 1 and Lemma 1 (p. 4).
 -/
 
 open IntermediateField TauCeti ValuativeRel

@@ -5,12 +5,12 @@ import TauCeti.NumberTheory.LocalField.Herbrand.Unramified
 /-!
 # The comparison of the invariants of an extension over `K` and over `K_f`
 
-Monge's reduction (arXiv:1109.4617) takes place over the unramified extension `K_f` of `K` of degree
-`f`, and the family of a Herbrand invariant `I` is defined through its invariants over `K`. This
-file compares the two: for an unramified extension `F / K`, and a tower `M / L / F` with `M / K`
-finite Galois, the ramification groups `G_j` of `M / F` and `M / K` are the same for `j ≥ 0`, so
-`L / F` and `L / K` have the same rams, and the same `w` and `ε`. Only the residue degrees of the
-invariants differ.
+Monge's reduction (arXiv:1109.4617, §2) is for totally ramified extensions, so it takes place over
+the unramified extension `K_f` of `K` of degree `f`, and the family of a Herbrand invariant `I` is
+defined through its invariants over `K`. This file compares the two: for an unramified extension
+`F / K`, and a tower `M / L / F` with `M / K` finite Galois, the ramification groups `G_j` of
+`M / F` and `M / K` are the same for `j ≥ 0`, so `L / F` and `L / K` have the same rams, and the
+same `w` and `ε`. Only the residue degrees of the invariants differ.
 
 ## Main definitions
 

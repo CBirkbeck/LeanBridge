@@ -63,6 +63,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DifferentialRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FamilyDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPointModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism
@@ -178,6 +180,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GaloisImageLabel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Label
@@ -185,6 +188,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MaximalGaloisImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MumfordRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinates
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassPointCount
 import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CanonicalSelfIntersection
@@ -246,6 +251,9 @@ import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.AutomorphismSignature
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.BranchLocus
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.GeometricWeierstrassPoint
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.InseparableWeierstrassPoint
+import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint
 import LeanBridge.ForMathlib.FieldTheory.Galois.KleinFour
 import LeanBridge.ForMathlib.FieldTheory.Galois.PrimitiveRootAction
@@ -927,6 +935,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantRams
 import LeanBridge.ForMathlib.NumberTheory.LocalField.HiddenSlopes
 import LeanBridge.ForMathlib.NumberTheory.LocalField.IndexOfInseparability
 import LeanBridge.ForMathlib.NumberTheory.LocalField.InertiaFixedField
+import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityExample
 import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityInvariance
 import LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon
 import LeanBridge.ForMathlib.NumberTheory.LocalField.IwasawaFormula
@@ -941,6 +950,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactPadic
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MikiFactorisation
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdditive
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdmissible
+import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeConverse
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount
 import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeDigits
@@ -1410,10 +1420,12 @@ import LeanBridge.ForMathlib.RepresentationTheory.BrauerInductionLinear
 import LeanBridge.ForMathlib.RepresentationTheory.CharacterCenter
 import LeanBridge.ForMathlib.RepresentationTheory.CharacterConductor
 import LeanBridge.ForMathlib.RepresentationTheory.CharacterLabel
+import LeanBridge.ForMathlib.RepresentationTheory.EndomorphismSubfield
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegree
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive
+import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulIrreducibleCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulRationalCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulRealCharacter
@@ -1434,6 +1446,7 @@ import LeanBridge.ForMathlib.RepresentationTheory.RationalCharacterTable
 import LeanBridge.ForMathlib.RepresentationTheory.RationalGroup
 import LeanBridge.ForMathlib.RepresentationTheory.SchurIndex
 import LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiple
+import LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity
 import LeanBridge.ForMathlib.RepresentationTheory.SolomonInduction
 import LeanBridge.ForMathlib.RepresentationTheory.SpechtDegreesSix
 import LeanBridge.ForMathlib.RingTheory.Artinian.Module

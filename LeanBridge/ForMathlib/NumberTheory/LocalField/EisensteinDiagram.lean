@@ -11,9 +11,10 @@ Eisenstein polynomial, and sorts these points into types `A, B, C, D, Z` using t
 `B_k = {m_k ≤ s < s_k}` and the index `k = w - v_p(gcd(i, p ^ w))` of `i = σ mod e`. The diagram
 depends only on `I` and on whether `gcd(ε, q ^ f - 1) > 1` (proved in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.EisensteinDiagramCounts`). Colours and shapes are
-display conventions. Monge's mass formula, `∑_L 1 / |Aut(L / K_f)| = (q ^ f - 1) ^ α q ^ (f β)` over
-the `K_f`-isomorphism classes `L` of the extensions in `I / K`, is not formalised; the knowl's
-version, with `Aut(L / K)` and the sum over `I / K`, is false for `f > 1`.
+display conventions. The mass formula that the knowl derives from Monge's reduction,
+`∑_L 1 / |Aut(L / K_f)| = (q ^ f - 1) ^ α q ^ (f β)` over the `K_f`-isomorphism classes `L` of the
+extensions in `I / K`, is not formalised; the knowl's version, with `Aut(L / K)` and the sum over
+`I / K`, is false for `f > 1`.
 
 ## Main definitions
 

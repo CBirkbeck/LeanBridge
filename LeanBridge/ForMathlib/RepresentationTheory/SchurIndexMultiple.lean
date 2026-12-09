@@ -20,9 +20,9 @@ which are the restrictions of the automorphisms of `ℂ` and correspond to the G
 `ℚ`-valued character `ψ` produce an actual representation over `ℚ`, which is how the Schur index
 enters LMFDB `group.min_faithful_linear`.
 
-That no fewer copies suffice is the other half of the classical theorem (Isaacs, Corollary 10.2):
-it needs the simple component of `ℚ[G]` attached to `χ` as a central simple algebra over `ℚ(χ)` of
-index `m`, and is not proved here.
+That no fewer copies suffice is the other half of the classical theorem (Isaacs, Corollary 10.2),
+proved in `SchurIndexMultiplicity.lean` (`FDRep.isLeast_schurIndex_rationalCharacter`) without the
+simple components of `ℚ[G]`.
 
 ## Main results
 

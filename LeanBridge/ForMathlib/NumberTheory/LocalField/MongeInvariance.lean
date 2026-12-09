@@ -7,13 +7,14 @@ Let `L / K` be a totally ramified extension of nonarchimedean local fields, cont
 Galois extension `M` of `K`, and `y`, `y'` two uniformisers of `L` generating `𝒪[L]` over `𝒪[K]`
 with `y' ≡ y` modulo `y ^ 2`, roots of the monic polynomials `f`, `f'` of degree `[L : K]` over
 `𝒪[K]`. Monge (arXiv:1109.4617, Int. J. Number Theory 10 (2014), p. 6) states that the additive
-polynomials `S_m` of `f` at `y` and of `f'` at `y'` agree, for all `m`, as a consequence of his
-Theorem 2 (p. 15), a finer congruence between `f` and `f'` which is not formalised. This file proves
-it directly by comparing the factorisations of `f(y + y ^ (m + 1) T)` and `f'(y' + y' ^ (m + 1) T)`
-over `𝒪[M]`: for `σ ∈ Gal(M / K)`, `y' - σ y' ≡ y - σ y` modulo `(y - σ y) 𝔪_M`, so that the two
-polynomials are congruent modulo `y ^ (N + 1)` for their common level `N`. So Monge's subgroups
-`W_σ` of `f` at `y` and of `f'` at `y'` are the same, which is what Monge's reduction needs in order
-to keep the sets of representatives of `λ / W_σ` along the changes of uniformiser.
+polynomials `S_m` of `f` at `y` and of `f'` at `y'` agree when `m` is an integral ram, as a
+consequence of his Theorem 2 (p. 15), a finer congruence between `f` and `f'` which is not
+formalised. This file proves it for all `m` directly by comparing the factorisations of
+`f(y + y ^ (m + 1) T)` and `f'(y' + y' ^ (m + 1) T)` over `𝒪[M]`: for `σ ∈ Gal(M / K)`,
+`y' - σ y' ≡ y - σ y` modulo `(y - σ y) 𝔪_M`, so that the two polynomials are congruent modulo
+`y ^ (N + 1)` for their common level `N`. So Monge's subgroups `W_σ` of `f` at `y` and of `f'` at
+`y'` are the same, which is what Monge's reduction needs in order to keep the sets of
+representatives of `λ / W_σ` along the changes of uniformiser.
 
 ## Main results
 

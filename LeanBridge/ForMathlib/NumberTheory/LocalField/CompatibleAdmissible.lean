@@ -38,8 +38,9 @@ arithmetic vertex `r_k^* = e₀`.
 
 ## References
 
-* J. Monge, *Determination of the number of isomorphism classes of extensions of a p-adic field*,
-  J. Number Theory 131 (2011); arXiv:1109.4617, Lemma 2 and §2.2.
+* M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
+  identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Lemma 2 (p. 4) and §2.2 (p. 8).
 -/
 
 open Finset

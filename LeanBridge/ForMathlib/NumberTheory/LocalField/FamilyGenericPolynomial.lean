@@ -34,9 +34,10 @@ when `I / K` is not empty, a root of such a polynomial generates an extension in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeRepresentationProof`): this is the first
 statement of Monge's Theorem 1, with his Proposition 3, his Remark 1 and the converse of his §2.2.
 The second statement of his Theorem 1, the number of reduced polynomials generating an extension, is
-not proved, and neither is the closing sentence of the knowl, that the ambiguity of the family
-(LMFDB `lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in
-`I / K`.
+not proved. The closing sentence of the knowl, that the ambiguity of the family (LMFDB
+`lf.family_ambiguity`) bounds the number of semicanonical polynomials of an extension in `I / K`, is
+proved as `IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity`, in
+`LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`.
 
 The knowl writes the terms of `f_I` as `a_{σ(i, j)} π_K ^ i x ^ j` with `σ(i, j) = e j + i`, which
 is inconsistent with its term `d_0 π_K` and with LMFDB `lf.eisenstein_diagram`; the monomial of
