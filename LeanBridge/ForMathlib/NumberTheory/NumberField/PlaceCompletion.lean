@@ -21,16 +21,18 @@ complete topological field (indeed a normed field).
   structure on `K`.
 * `AbsoluteValue.IsEquiv.completionRingEquiv`: the isomorphism between the completions at
   equivalent absolute values that extends the identity of `K`.
-* `AbsoluteValue.Place.absoluteValue`: a chosen absolute value in a place.
-* `AbsoluteValue.Place.Completion` (LMFDB `nf.place`): the completion `K_v` of `K` at a place `v`.
-* `AbsoluteValue.Place.completionRingEquiv` (LMFDB `nf.place`): the isomorphism between `K_v` and
-  the completion of `K` at any absolute value in `v`.
+* `AbsoluteValue.QuotientPlace.absoluteValue`: a chosen absolute value in a place.
+* `AbsoluteValue.QuotientPlace.Completion` (LMFDB `nf.place`): the completion `K_v` of `K` at a
+  place `v`.
+* `AbsoluteValue.QuotientPlace.completionRingEquiv` (LMFDB `nf.place`): the isomorphism between
+  `K_v` and the completion of `K` at any absolute value in `v`.
 
 ## Main results
 
 * `AbsoluteValue.IsEquiv.isHomeomorph_completionRingEquiv`,
-  `AbsoluteValue.Place.isHomeomorph_completionRingEquiv`: these isomorphisms are homeomorphisms.
-* `AbsoluteValue.Place.completionRingEquiv_coe`: they restrict to the identity on `K`.
+  `AbsoluteValue.QuotientPlace.isHomeomorph_completionRingEquiv`: these isomorphisms are
+  homeomorphisms.
+* `AbsoluteValue.QuotientPlace.completionRingEquiv_coe`: they restrict to the identity on `K`.
 -/
 
 open UniformSpace
@@ -70,9 +72,9 @@ lemma IsEquiv.isHomeomorph_completionRingEquiv (h : v.IsEquiv w) :
     ((Completion.continuous_ofCompletion v).comp <| Completion.uniformContinuous_map.continuous.comp
       (Completion.continuous_toCompletion w))).isHomeomorph
 
-namespace Place
+namespace QuotientPlace
 
-variable {p : Place K} {hv : v.IsNontrivial}
+variable {p : QuotientPlace K} {hv : v.IsNontrivial}
 
 variable (p) in
 /-- A chosen absolute value in the place `p`. -/
@@ -91,14 +93,14 @@ variable (p) in
 /-- The **completion** `K_v` of a field `K` at a place `v` (LMFDB `nf.place`): the completion of `K`
 for the metric of a chosen absolute value in `v`. It is a complete topological field, indeed a
 normed field, and up to an isomorphism of topological fields extending the identity of `K` it does
-not depend on the chosen absolute value (`Place.completionRingEquiv`). -/
+not depend on the chosen absolute value (`QuotientPlace.completionRingEquiv`). -/
 abbrev Completion : Type _ :=
   p.absoluteValue.Completion
 
 /-- The isomorphism between the completion `K_v` at a place `v` and the completion of `K` at any
 absolute value in `v` (LMFDB `nf.place`): it extends the identity of `K`
-(`Place.completionRingEquiv_coe`) and is a homeomorphism
-(`Place.isHomeomorph_completionRingEquiv`). -/
+(`QuotientPlace.completionRingEquiv_coe`) and is a homeomorphism
+(`QuotientPlace.isHomeomorph_completionRingEquiv`). -/
 noncomputable def completionRingEquiv (hp : mk v hv = p) : p.Completion ≃+* v.Completion :=
   (mk_eq_mk_iff.mp <| p.mk_absoluteValue.trans hp.symm).completionRingEquiv
 
@@ -114,6 +116,6 @@ the isomorphism between `K_v` and the completion at an absolute value in `v` is 
 lemma isHomeomorph_completionRingEquiv (hp : mk v hv = p) : IsHomeomorph (completionRingEquiv hp) :=
   IsEquiv.isHomeomorph_completionRingEquiv _
 
-end Place
+end QuotientPlace
 
 end AbsoluteValue

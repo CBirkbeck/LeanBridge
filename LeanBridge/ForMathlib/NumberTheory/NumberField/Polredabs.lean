@@ -16,14 +16,14 @@ determines `P`.
 ## Main definitions
 
 * `Polynomial.t2Norm`: the `T₂` norm of an integer polynomial.
-* `Polynomial.polredabsKey`: the vector `S(P)`.
+* `Polynomial.polredabsSignVector`: the vector `S(P)`.
 * `NumberField.IsDefiningPolynomial` (LMFDB `nf.polredabs`): defining polynomials.
 * `NumberField.IsPolredabs` (LMFDB `nf.polredabs`): the reduced defining polynomial.
 * `NumberField.polredabs`: the reduced defining polynomial of `K`.
 
 ## Main results
 
-* `Polynomial.eq_of_polredabsKey_eq`: a monic polynomial is determined by its vector `S(P)`.
+* `Polynomial.eq_of_polredabsSignVector_eq`: a monic polynomial is determined by its vector `S(P)`.
 * `NumberField.finite_setOf_isDefiningPolynomial_t2Norm_le`: there are finitely many defining
   polynomials of bounded `T₂` norm.
 * `NumberField.exists_isPolredabs`: every number field has a reduced defining polynomial.
@@ -46,7 +46,7 @@ noncomputable def t2Norm : ℝ :=
 /-- The vector `S(P) = (|a₁|, a₁, …, |aₙ|, aₙ)` of a polynomial `P = a₀ Xⁿ + a₁ Xⁿ⁻¹ + ⋯ + aₙ` with
 `a₀ ≠ 0` (LMFDB `nf.polredabs`, where `P` is monic), made of the coefficients after the leading
 one. -/
-def polredabsKey : List ℤ :=
+def polredabsSignVector : List ℤ :=
   P.coeffList.tail.flatMap fun a ↦ [|a|, a]
 
 private lemma eq_of_flatMap_eq {l m : List ℤ}
@@ -63,11 +63,11 @@ private lemma eq_of_flatMap_eq {l m : List ℤ}
 variable {P}
 
 /-- A monic polynomial is determined by its vector `S(P)`. -/
-lemma eq_of_polredabsKey_eq (hP : P.Monic) (hQ : Q.Monic) (h : P.polredabsKey = Q.polredabsKey) :
-    P = Q := by
+lemma eq_of_polredabsSignVector_eq (hP : P.Monic) (hQ : Q.Monic)
+    (h : P.polredabsSignVector = Q.polredabsSignVector) : P = Q := by
   rcases coeffList_eq_cons_leadingCoeff hP.ne_zero with ⟨l, hl⟩
   rcases coeffList_eq_cons_leadingCoeff hQ.ne_zero with ⟨m, hm⟩
-  rw [polredabsKey, polredabsKey, hl, hm, List.tail_cons, List.tail_cons] at h
+  rw [polredabsSignVector, polredabsSignVector, hl, hm, List.tail_cons, List.tail_cons] at h
   rw [← ofCoeffList_reverse_coeffList P, ← ofCoeffList_reverse_coeffList Q, hl, hm,
     hP.leadingCoeff, hQ.leadingCoeff, eq_of_flatMap_eq h]
 
@@ -100,8 +100,8 @@ the lexicographic order on `S(P)`. It exists (`exists_isPolredabs`) and is uniqu
 (`IsPolredabs.eq`). -/
 def IsPolredabs : Prop :=
   IsDefiningPolynomial K P ∧ ∀ Q : ℤ[X], IsDefiningPolynomial K Q →
-    toLex (P.t2Norm, toLex (|P.discr|, P.polredabsKey)) ≤
-      toLex (Q.t2Norm, toLex (|Q.discr|, Q.polredabsKey))
+    toLex (P.t2Norm, toLex (|P.discr|, P.polredabsSignVector)) ≤
+      toLex (Q.t2Norm, toLex (|Q.discr|, Q.polredabsSignVector))
 
 variable {K} in
 lemma IsDefiningPolynomial.natDegree_eq (h : IsDefiningPolynomial K P) :
@@ -133,7 +133,7 @@ lemma finite_setOf_isDefiningPolynomial_t2Norm_le (B : ℝ) :
 lemma exists_isPolredabs : ∃ P, IsPolredabs K P := by
   rcases exists_isDefiningPolynomial K with ⟨P₀, hP₀⟩
   rcases Set.exists_min_image {P | IsDefiningPolynomial K P ∧ P.t2Norm ≤ P₀.t2Norm}
-    (fun P ↦ toLex (P.t2Norm, toLex (|P.discr|, P.polredabsKey)))
+    (fun P ↦ toLex (P.t2Norm, toLex (|P.discr|, P.polredabsSignVector)))
     (finite_setOf_isDefiningPolynomial_t2Norm_le K _) ⟨P₀, hP₀, le_rfl⟩ with ⟨P, ⟨hP, hPB⟩, hmin⟩
   refine ⟨P, hP, fun Q hQ ↦ ?_⟩
   rcases le_or_gt Q.t2Norm P₀.t2Norm with h | h
@@ -143,7 +143,7 @@ lemma exists_isPolredabs : ∃ P, IsPolredabs K P := by
 variable {K} in
 /-- The reduced defining polynomial of a number field is unique. -/
 lemma IsPolredabs.eq (hP : IsPolredabs K P) (hQ : IsPolredabs K Q) : P = Q :=
-  eq_of_polredabsKey_eq hP.1.1 hQ.1.1 <| congrArg (fun x ↦ (ofLex (ofLex x).2).2) <|
+  eq_of_polredabsSignVector_eq hP.1.1 hQ.1.1 <| congrArg (fun x ↦ (ofLex (ofLex x).2).2) <|
     (hP.2 Q hQ.1).antisymm (hQ.2 P hP.1)
 
 /-- The **reduced defining polynomial** of a number field `K` (LMFDB `nf.polredabs`), the

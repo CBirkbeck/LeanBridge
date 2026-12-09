@@ -29,7 +29,7 @@ isomorphically onto them: `C₁ ≅ C₂`.
 * `GroupExtension.IsStem.H2ToKernel`: the homomorphism `H₂(G, ℤ) → K` of a stem extension.
 * `GroupExtension.IsMaximalStem`: a stem extension of `G` whose middle group has the largest order
   among the stem extensions of `G`.
-* `GroupExtension.pullback`: the fibre product of two extensions of `G`.
+* `GroupExtension.fiberProduct`: the fibre product of two extensions of `G`.
 
 ## Main results
 
@@ -226,58 +226,61 @@ lemma IsMaximalStem.bijective_H2ToKernel (h : S.IsMaximalStem) : Bijective h.1.H
 
 /-- The fibre product of two extensions of `G`: the subgroup of the pairs `(c₁, c₂)` of `C₁ × C₂`
 with the same image in `G`. -/
-def pullback : Subgroup (C₁ × C₂) :=
+def fiberProduct : Subgroup (C₁ × C₂) :=
   (S₁.rightHom.comp (MonoidHom.fst C₁ C₂)).eqLocus (S₂.rightHom.comp (MonoidHom.snd C₁ C₂))
 
-lemma mem_pullback {x : C₁ × C₂} : x ∈ S₁.pullback S₂ ↔ S₁.rightHom x.1 = S₂.rightHom x.2 :=
+lemma mem_fiberProduct {x : C₁ × C₂} : x ∈ S₁.fiberProduct S₂ ↔ S₁.rightHom x.1 = S₂.rightHom x.2 :=
   Iff.rfl
 
-lemma surjective_pullback_fst :
-    Surjective ((MonoidHom.fst C₁ C₂).comp (S₁.pullback S₂).subtype) := by
+lemma surjective_fiberProduct_fst :
+    Surjective ((MonoidHom.fst C₁ C₂).comp (S₁.fiberProduct S₂).subtype) := by
   intro c₁
   rcases S₂.rightHom_surjective (S₁.rightHom c₁) with ⟨c₂, hc₂⟩
   exact ⟨⟨(c₁, c₂), hc₂.symm⟩, rfl⟩
 
-lemma surjective_pullback_snd :
-    Surjective ((MonoidHom.snd C₁ C₂).comp (S₁.pullback S₂).subtype) := by
+lemma surjective_fiberProduct_snd :
+    Surjective ((MonoidHom.snd C₁ C₂).comp (S₁.fiberProduct S₂).subtype) := by
   intro c₂
   rcases S₁.rightHom_surjective (S₂.rightHom c₂) with ⟨c₁, hc₁⟩
   exact ⟨⟨(c₁, c₂), hc₁⟩, rfl⟩
 
-lemma ker_pullback_le_center (h₁ : S₁.rightHom.ker ≤ center C₁) (h₂ : S₂.rightHom.ker ≤ center C₂) :
-    ((S₁.rightHom.comp (MonoidHom.fst C₁ C₂)).comp (S₁.pullback S₂).subtype).ker ≤
-      center (S₁.pullback S₂) := by
+lemma ker_fiberProduct_le_center (h₁ : S₁.rightHom.ker ≤ center C₁)
+    (h₂ : S₂.rightHom.ker ≤ center C₂) :
+    ((S₁.rightHom.comp (MonoidHom.fst C₁ C₂)).comp (S₁.fiberProduct S₂).subtype).ker ≤
+      center (S₁.fiberProduct S₂) := by
   intro x hx
   have hx₁ : x.1.1 ∈ S₁.rightHom.ker := hx
   have hx₂ : x.1.2 ∈ S₂.rightHom.ker := by
-    rw [MonoidHom.mem_ker, ← (mem_pullback S₁ S₂).mp x.2]
+    rw [MonoidHom.mem_ker, ← (mem_fiberProduct S₁ S₂).mp x.2]
     exact hx
   refine mem_center_iff.mpr fun y ↦ Subtype.ext <| Prod.ext ?_ ?_
   · exact mem_center_iff.mp (h₁ hx₁) y.1.1
   · exact mem_center_iff.mp (h₂ hx₂) y.1.2
 
 variable {S₁ S₂} [Finite G] in
-lemma IsMaximalStem.ker_pullback_fst_inf_commutator_eq_bot (h₁ : S₁.IsMaximalStem)
-    (h₂ : S₂.IsMaximalStem) : ((MonoidHom.fst C₁ C₂).comp (S₁.pullback S₂).subtype).ker ⊓
-      commutator (S₁.pullback S₂) = ⊥ := by
+lemma IsMaximalStem.ker_fiberProduct_fst_inf_commutator_eq_bot (h₁ : S₁.IsMaximalStem)
+    (h₂ : S₂.IsMaximalStem) : ((MonoidHom.fst C₁ C₂).comp (S₁.fiberProduct S₂).subtype).ker ⊓
+      commutator (S₁.fiberProduct S₂) = ⊥ := by
   have : Finite C₁ := h₁.1.finite
   have : Finite C₂ := h₂.1.finite
-  exact MonoidHom.ker_inf_commutator_eq_bot S₁.rightHom_surjective (S₁.surjective_pullback_fst S₂)
-    (S₁.ker_pullback_le_center S₂ h₁.1.ker_rightHom_le_center h₂.1.ker_rightHom_le_center)
+  exact MonoidHom.ker_inf_commutator_eq_bot S₁.rightHom_surjective
+    (S₁.surjective_fiberProduct_fst S₂)
+    (S₁.ker_fiberProduct_le_center S₂ h₁.1.ker_rightHom_le_center h₂.1.ker_rightHom_le_center)
     h₁.1.ker_rightHom_le_commutator
     (by rw [S₁.nat_card_ker_rightHom, (S₁.isMaximalStem_iff.mp h₁).2])
 
 variable {S₁ S₂} [Finite G] in
-lemma IsMaximalStem.ker_pullback_snd_inf_commutator_eq_bot (h₁ : S₁.IsMaximalStem)
-    (h₂ : S₂.IsMaximalStem) : ((MonoidHom.snd C₁ C₂).comp (S₁.pullback S₂).subtype).ker ⊓
-      commutator (S₁.pullback S₂) = ⊥ := by
+lemma IsMaximalStem.ker_fiberProduct_snd_inf_commutator_eq_bot (h₁ : S₁.IsMaximalStem)
+    (h₂ : S₂.IsMaximalStem) : ((MonoidHom.snd C₁ C₂).comp (S₁.fiberProduct S₂).subtype).ker ⊓
+      commutator (S₁.fiberProduct S₂) = ⊥ := by
   have : Finite C₁ := h₁.1.finite
   have : Finite C₂ := h₂.1.finite
-  have h : S₂.rightHom.comp ((MonoidHom.snd C₁ C₂).comp (S₁.pullback S₂).subtype) =
-      S₁.rightHom.comp ((MonoidHom.fst C₁ C₂).comp (S₁.pullback S₂).subtype) :=
-    MonoidHom.ext fun x ↦ ((mem_pullback S₁ S₂).mp x.2).symm
-  exact MonoidHom.ker_inf_commutator_eq_bot S₂.rightHom_surjective (S₁.surjective_pullback_snd S₂)
-    (h ▸ S₁.ker_pullback_le_center S₂ h₁.1.ker_rightHom_le_center h₂.1.ker_rightHom_le_center)
+  have h : S₂.rightHom.comp ((MonoidHom.snd C₁ C₂).comp (S₁.fiberProduct S₂).subtype) =
+      S₁.rightHom.comp ((MonoidHom.fst C₁ C₂).comp (S₁.fiberProduct S₂).subtype) :=
+    MonoidHom.ext fun x ↦ ((mem_fiberProduct S₁ S₂).mp x.2).symm
+  exact MonoidHom.ker_inf_commutator_eq_bot S₂.rightHom_surjective
+    (S₁.surjective_fiberProduct_snd S₂)
+    (h ▸ S₁.ker_fiberProduct_le_center S₂ h₁.1.ker_rightHom_le_center h₂.1.ker_rightHom_le_center)
     h₂.1.ker_rightHom_le_commutator
     (by rw [S₂.nat_card_ker_rightHom, (S₂.isMaximalStem_iff.mp h₂).2])
 
@@ -285,13 +288,13 @@ variable {S₁ S₂} [Finite G] in
 /-- **The middle groups of two stem extensions of maximal size are isoclinic** (LMFDB
 `group.stem_extension`, `group.isoclinism`): for stem extensions `1 → Kᵢ → Cᵢ → G → 1` of a finite
 group `G` whose middle groups have maximal size, `C₁` and `C₂` are isoclinic, through the fibre
-product `GroupExtension.pullback`. -/
+product `GroupExtension.fiberProduct`. -/
 lemma IsMaximalStem.isIsoclinic (h₁ : S₁.IsMaximalStem) (h₂ : S₂.IsMaximalStem) :
     IsIsoclinic C₁ C₂ :=
-  (isIsoclinic_of_surjective (S₁.surjective_pullback_fst S₂)
-    (h₁.ker_pullback_fst_inf_commutator_eq_bot h₂)).symm.trans <|
-      isIsoclinic_of_surjective (S₁.surjective_pullback_snd S₂)
-        (h₁.ker_pullback_snd_inf_commutator_eq_bot h₂)
+  (isIsoclinic_of_surjective (S₁.surjective_fiberProduct_fst S₂)
+    (h₁.ker_fiberProduct_fst_inf_commutator_eq_bot h₂)).symm.trans <|
+      isIsoclinic_of_surjective (S₁.surjective_fiberProduct_snd S₂)
+        (h₁.ker_fiberProduct_snd_inf_commutator_eq_bot h₂)
 
 variable [IsPerfect G] in
 /-- **The middle group of a stem extension of a perfect group is perfect**: `C = C' K` since `G` is
@@ -310,15 +313,16 @@ variable {S₁ S₂} [Finite G] [IsPerfect G] in
 /-- **For a perfect group, the middle groups of two stem extensions of maximal size are isomorphic**
 (LMFDB `group.stem_extension`): for stem extensions `1 → Kᵢ → Cᵢ → G → 1` of a finite perfect group
 `G` whose middle groups have maximal size, `C₁ ≅ C₂`; both are isomorphic to the commutator
-subgroup of the fibre product `GroupExtension.pullback`. -/
+subgroup of the fibre product `GroupExtension.fiberProduct`. -/
 lemma IsMaximalStem.nonempty_mulEquiv (h₁ : S₁.IsMaximalStem) (h₂ : S₂.IsMaximalStem) :
     Nonempty (C₁ ≃* C₂) := by
   have : IsPerfect C₁ := h₁.1.isPerfect
   have : IsPerfect C₂ := h₂.1.isPerfect
-  exact ⟨(MulEquiv.ofBijective _ (bijective_comp_subtype_commutator (S₁.surjective_pullback_fst S₂)
-    (h₁.ker_pullback_fst_inf_commutator_eq_bot h₂))).symm.trans (MulEquiv.ofBijective _
-      (bijective_comp_subtype_commutator (S₁.surjective_pullback_snd S₂)
-        (h₁.ker_pullback_snd_inf_commutator_eq_bot h₂)))⟩
+  exact ⟨(MulEquiv.ofBijective _ (bijective_comp_subtype_commutator
+    (S₁.surjective_fiberProduct_fst S₂)
+    (h₁.ker_fiberProduct_fst_inf_commutator_eq_bot h₂))).symm.trans (MulEquiv.ofBijective _
+      (bijective_comp_subtype_commutator (S₁.surjective_fiberProduct_snd S₂)
+        (h₁.ker_fiberProduct_snd_inf_commutator_eq_bot h₂)))⟩
 
 end GroupExtension
 

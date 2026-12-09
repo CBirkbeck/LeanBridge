@@ -30,16 +30,16 @@ injective ring homomorphism such as `ℤ → ℝ` reflects symplectic matrices.
 
 * `LinearMap.pairProd`: the multilinear form `v ↦ ∏ i, β (v (inl i)) (v (inr i))` of a bilinear
   form `β`.
-* `Matrix.pfaffianSum`, `Matrix.pfaffian` (LMFDB `group.sp2gr`): the Pfaffian.
+* `Matrix.pfaffianSum`, `Matrix.pairPfaffian` (LMFDB `group.sp2gr`): the Pfaffian.
 * `Matrix.pfaffianSumMultilinear`: the Pfaffian sum as a multilinear form in one matrix per pair.
 
 ## Main results
 
-* `Matrix.pfaffianSum_transpose_mul_mul`, `Matrix.pfaffian_transpose_mul_mul` (LMFDB
+* `Matrix.pfaffianSum_transpose_mul_mul`, `Matrix.pairPfaffian_transpose_mul_mul` (LMFDB
   `group.sp2gr`): `Pf(Bᵀ A B) = det B · Pf(A)`.
-* `Matrix.pfaffian_J`, `Matrix.pfaffian_neg_J` (LMFDB `group.sp2gr`): `Pf(J) = (-1)ᵍ`, and
+* `Matrix.pairPfaffian_J`, `Matrix.pairPfaffian_neg_J` (LMFDB `group.sp2gr`): `Pf(J) = (-1)ᵍ`, and
   `Pf(-J) = 1` for the LMFDB's `J`, which is Mathlib's `-J`.
-* `Matrix.pfaffian_transpose_mul_J_mul` (LMFDB `group.sp2gr`): `Pf(γᵀ J γ) = Pf(J)` for a
+* `Matrix.pairPfaffian_transpose_mul_J_mul` (LMFDB `group.sp2gr`): `Pf(γᵀ J γ) = Pf(J)` for a
   symplectic matrix `γ`.
 * `Matrix.map_mem_symplecticGroup_iff` (LMFDB `group.sp2gr`): an injective ring homomorphism
   reflects symplectic matrices, so `Sp(2g, ℤ) = Sp(2g, ℝ) ∩ M(2g, ℤ)`.
@@ -224,35 +224,35 @@ where `g` is the cardinality of `l` and `σ` runs over the permutations of `l �
 alternating matrix it is the classical `(2ᵍ g!)⁻¹ ∑_{σ ∈ S_{2g}} sign σ ∏ i, A_{σ(2i-1), σ(2i)}`
 for the ordering `inl i₁, inr i₁, inl i₂, inr i₂, …` of `l ⊕ l`; another ordering changes its sign
 only. -/
-noncomputable def pfaffian : R :=
+noncomputable def pairPfaffian : R :=
   (2 ^ Fintype.card l * (Fintype.card l).factorial : ℚ)⁻¹ • pfaffianSum A
 
 /-- **The Pfaffian transforms by the determinant** (LMFDB `group.sp2gr`):
 `Pf(Bᵀ A B) = det B · Pf(A)`. -/
-lemma pfaffian_transpose_mul_mul : pfaffian (Bᵀ * A * B) = B.det * pfaffian A := by
-  rw [pfaffian, pfaffian, pfaffianSum_transpose_mul_mul, mul_smul_comm]
+lemma pairPfaffian_transpose_mul_mul : pairPfaffian (Bᵀ * A * B) = B.det * pairPfaffian A := by
+  rw [pairPfaffian, pairPfaffian, pfaffianSum_transpose_mul_mul, mul_smul_comm]
 
-lemma pfaffian_neg : pfaffian (-A) = (-1) ^ Fintype.card l * pfaffian A := by
-  rw [pfaffian, pfaffian, pfaffianSum_neg, mul_smul_comm]
+lemma pairPfaffian_neg : pairPfaffian (-A) = (-1) ^ Fintype.card l * pairPfaffian A := by
+  rw [pairPfaffian, pairPfaffian, pfaffianSum_neg, mul_smul_comm]
 
 /-- **The Pfaffian of `J`** (LMFDB `group.sp2gr`): `Pf(J) = (-1)ᵍ` for Mathlib's
 `J = [[0, -1], [1, 0]]`. -/
-lemma pfaffian_J : pfaffian (J l R) = (-1) ^ Fintype.card l := by
+lemma pairPfaffian_J : pairPfaffian (J l R) = (-1) ^ Fintype.card l := by
   have h : (2 ^ Fintype.card l * (Fintype.card l).factorial : ℚ) ≠ 0 := by positivity
   have h' : (2 ^ Fintype.card l * (Fintype.card l).factorial : R) =
       algebraMap ℚ R (2 ^ Fintype.card l * (Fintype.card l).factorial) := by
     rw [map_mul, map_pow, map_natCast, map_ofNat]
-  rw [pfaffian, pfaffianSum_J, ← mul_smul_comm, Algebra.smul_def, h', ← map_mul,
+  rw [pairPfaffian, pfaffianSum_J, ← mul_smul_comm, Algebra.smul_def, h', ← map_mul,
     inv_mul_cancel₀ h, map_one, mul_one]
 
 /-- The Pfaffian of the LMFDB's `J = [[0, 1], [-1, 0]]`, the negative of Mathlib's `J`, is `1`. -/
-lemma pfaffian_neg_J : pfaffian (-J l R) = 1 := by
-  rw [pfaffian_neg, pfaffian_J, ← mul_pow, neg_one_mul, neg_neg, one_pow]
+lemma pairPfaffian_neg_J : pairPfaffian (-J l R) = 1 := by
+  rw [pairPfaffian_neg, pairPfaffian_J, ← mul_pow, neg_one_mul, neg_neg, one_pow]
 
 /-- The first Pfaffian property of the LMFDB (`group.sp2gr`): `Pf(γᵀ J γ) = Pf(J)` for a symplectic
 matrix `γ`. -/
-lemma pfaffian_transpose_mul_J_mul (hγ : γ ∈ symplecticGroup l R) :
-    pfaffian (γᵀ * J l R * γ) = pfaffian (J l R) := by
+lemma pairPfaffian_transpose_mul_J_mul (hγ : γ ∈ symplecticGroup l R) :
+    pairPfaffian (γᵀ * J l R * γ) = pairPfaffian (J l R) := by
   rw [SymplecticGroup.mem_iff'.mp hγ]
 
 end Matrix

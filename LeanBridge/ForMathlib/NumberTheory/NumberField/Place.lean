@@ -2,6 +2,7 @@ import Mathlib.Analysis.AbsoluteValue.Equivalence
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import TauCeti.Analysis.AbsoluteValue.Place
 
 /-!
 # Places of a field
@@ -20,19 +21,28 @@ proved in `LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski`. The comple
 infinite and finite places are `NumberField.InfinitePlace.Completion` and
 `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
 
+Tau Ceti's `AbsoluteValue.Place` represents the places of a field of characteristic zero instead by
+normalised absolute values, those whose restriction to `ℚ` is the real or a `p`-adic absolute value.
+For a field algebraic over `ℚ`, such as a number field, every place has exactly one such
+representative, and the two types of places correspond.
+
 ## Main definitions
 
-* `AbsoluteValue.Place` (LMFDB `nf.place`): the places of a field.
-* `AbsoluteValue.Place.IsArchimedean`: archimedean places.
-* `NumberField.InfinitePlace.toPlace`, `NumberField.FinitePlace.toPlace`: the places of a number
-  field given by its infinite and finite places.
+* `AbsoluteValue.QuotientPlace` (LMFDB `nf.place`): the places of a field.
+* `AbsoluteValue.QuotientPlace.IsArchimedean`: archimedean places.
+* `NumberField.InfinitePlace.toQuotientPlace`, `NumberField.FinitePlace.toQuotientPlace`: the places
+  of a number field given by its infinite and finite places.
+* `AbsoluteValue.QuotientPlace.equivPlace`: for a field algebraic over `ℚ`, the correspondence with
+  Tau Ceti's places.
 
 ## Main results
 
-* `NumberField.InfinitePlace.toPlace_injective`, `NumberField.InfinitePlace.isArchimedean_toPlace`:
-  distinct infinite places give distinct places, which are archimedean.
-* `NumberField.FinitePlace.toPlace_injective`, `NumberField.FinitePlace.not_isArchimedean_toPlace`:
-  distinct finite places give distinct places, which are nonarchimedean.
+* `NumberField.InfinitePlace.toQuotientPlace_injective`,
+  `NumberField.InfinitePlace.isArchimedean_toQuotientPlace`: distinct infinite places give distinct
+  places, which are archimedean.
+* `NumberField.FinitePlace.toQuotientPlace_injective`,
+  `NumberField.FinitePlace.not_isArchimedean_toQuotientPlace`: distinct finite places give distinct
+  places, which are nonarchimedean.
 -/
 
 open AbsoluteValue IsDedekindDomain
@@ -46,17 +56,17 @@ variable (K) in
 values on `K`, real-valued and satisfying the triangle inequality, for the equivalence
 `AbsoluteValue.IsEquiv`; two absolute values are equivalent when one is a positive power of the
 other (`AbsoluteValue.isEquiv_iff_exists_rpow_eq`). -/
-def Place : Type _ :=
+def QuotientPlace : Type _ :=
   Quotient
     (Setoid.comap Subtype.val inferInstance : Setoid {v : AbsoluteValue K ℝ // v.IsNontrivial})
 
-namespace Place
+namespace QuotientPlace
 
-variable (p : Place K)
+variable (p : QuotientPlace K)
 
 variable (v hv) in
 /-- The place of a nontrivial absolute value. -/
-def mk : Place K :=
+def mk : QuotientPlace K :=
   Quotient.mk _ ⟨v, hv⟩
 
 lemma mk_eq_mk_iff : mk v hv = mk w hw ↔ v.IsEquiv w :=
@@ -74,7 +84,22 @@ def IsArchimedean : Prop :=
 lemma isArchimedean_mk : (mk v hv).IsArchimedean ↔ ¬IsNonarchimedean v :=
   Iff.rfl
 
-end Place
+variable [CharZero K] [Algebra.IsAlgebraic ℚ K]
+
+/-- For a field `K` algebraic over `ℚ`, such as a number field, **the places of `K` are Tau Ceti's
+places** `AbsoluteValue.Place K`, the absolute values on `K` whose restriction to `ℚ` is the real or
+a `p`-adic absolute value: a place is sent to its unique such representative. -/
+noncomputable def equivPlace : QuotientPlace K ≃ Place K where
+  toFun p := Quotient.liftOn p (fun v ↦ v.1.toPlace ((isNontrivial_iff_of_liesOver v.1 _).mp v.2))
+    fun _ _ h ↦ h.toPlace_eq _ _
+  invFun v := mk v.val v.isNontrivial
+  left_inv p := Quotient.inductionOn p fun _ ↦ mk_eq_mk_iff.mpr (isEquiv_toPlace _).symm
+  right_inv := Place.toPlace_val
+
+lemma equivPlace_mk : equivPlace (mk v hv) = v.toPlace ((isNontrivial_iff_of_liesOver v _).mp hv) :=
+  rfl
+
+end QuotientPlace
 
 end AbsoluteValue
 
@@ -83,15 +108,16 @@ namespace NumberField
 variable {K : Type*} [Field K] (w : InfinitePlace K)
 
 /-- The place of a field given by an infinite place, real or complex. -/
-def InfinitePlace.toPlace : AbsoluteValue.Place K :=
+def InfinitePlace.toQuotientPlace : AbsoluteValue.QuotientPlace K :=
   .mk w.1 w.isNontrivial
 
 /-- Distinct infinite places give distinct places. -/
-lemma InfinitePlace.toPlace_injective : Function.Injective (InfinitePlace.toPlace (K := K)) :=
-  fun _ _ h ↦ InfinitePlace.eq_iff_isEquiv.mpr (Place.mk_eq_mk_iff.mp h)
+lemma InfinitePlace.toQuotientPlace_injective :
+    Function.Injective (InfinitePlace.toQuotientPlace (K := K)) :=
+  fun _ _ h ↦ InfinitePlace.eq_iff_isEquiv.mpr (QuotientPlace.mk_eq_mk_iff.mp h)
 
 /-- The places given by infinite places are archimedean. -/
-lemma InfinitePlace.isArchimedean_toPlace : w.toPlace.IsArchimedean := by
+lemma InfinitePlace.isArchimedean_toQuotientPlace : w.toQuotientPlace.IsArchimedean := by
   intro h
   have h2 : w (2 : K) = 2 := by exact_mod_cast w.map_natCast 2
   have h11 : w (1 + 1) ≤ max (w 1) (w 1) := h 1 1
@@ -109,13 +135,14 @@ lemma FinitePlace.isNontrivial : v.1.IsNontrivial := by
   exact hlt.ne
 
 /-- The place of a number field given by a finite place, that is by a maximal ideal of `𝓞 K`. -/
-def FinitePlace.toPlace : AbsoluteValue.Place K :=
+def FinitePlace.toQuotientPlace : AbsoluteValue.QuotientPlace K :=
   .mk v.1 v.isNontrivial
 
 /-- Distinct finite places give distinct places. -/
-lemma FinitePlace.toPlace_injective : Function.Injective (FinitePlace.toPlace (K := K)) := by
+lemma FinitePlace.toQuotientPlace_injective :
+    Function.Injective (FinitePlace.toQuotientPlace (K := K)) := by
   intro v₁ v₂ h
-  have hv : v₁.1.IsEquiv v₂.1 := Place.mk_eq_mk_iff.mp h
+  have hv : v₁.1.IsEquiv v₂.1 := QuotientPlace.mk_eq_mk_iff.mp h
   have key (x : 𝓞 K) : x ∈ v₁.maximalIdeal.asIdeal ↔ x ∈ v₂.maximalIdeal.asIdeal := by
     rw [← FinitePlace.norm_lt_one_iff_mem K, ← FinitePlace.norm_lt_one_iff_mem K,
       FinitePlace.norm_embedding_eq, FinitePlace.norm_embedding_eq]
@@ -124,7 +151,7 @@ lemma FinitePlace.toPlace_injective : Function.Injective (FinitePlace.toPlace (K
   exact HeightOneSpectrum.ext (Ideal.ext key)
 
 /-- The places given by finite places are nonarchimedean. -/
-lemma FinitePlace.not_isArchimedean_toPlace : ¬v.toPlace.IsArchimedean :=
+lemma FinitePlace.not_isArchimedean_toQuotientPlace : ¬v.toQuotientPlace.IsArchimedean :=
   not_not.mpr fun x y ↦ v.add_le x y
 
 end NumberField

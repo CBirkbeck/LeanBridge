@@ -29,8 +29,9 @@ the fraction field.
 
 ## Main results
 
-* `Polynomial.IsEisensteinAt.irreducible_map` (LMFDB `lf.eisenstein_polynomial`): over a GCD
-  domain, an Eisenstein polynomial of positive degree is irreducible over the fraction field.
+* `Polynomial.IsEisensteinAt.irreducible_map_of_isGCDMonoid` (LMFDB `lf.eisenstein_polynomial`):
+  over a GCD domain, an Eisenstein polynomial of positive degree is irreducible over the fraction
+  field.
 * `Polynomial.IsEisensteinAt.irreducible_map_of_monic` (LMFDB `lf.eisenstein_polynomial`): over an
   integrally closed domain, a monic Eisenstein polynomial of positive degree is irreducible over
   the fraction field.
@@ -53,8 +54,8 @@ variable [IsDomain R] (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 (LMFDB `lf.eisenstein_polynomial`): over a GCD domain `R` with fraction field `K`, such as a unique
 factorization domain, a polynomial of positive degree that is Eisenstein at a prime ideal is
 irreducible over `K`, whatever its content. -/
-lemma IsEisensteinAt.irreducible_map [IsGCDMonoid R] (hf : f.IsEisensteinAt P) (hP : P.IsPrime)
-    (hd : 0 < f.natDegree) : Irreducible (f.map (algebraMap R K)) := by
+lemma IsEisensteinAt.irreducible_map_of_isGCDMonoid [IsGCDMonoid R] (hf : f.IsEisensteinAt P)
+    (hP : P.IsPrime) (hd : 0 < f.natDegree) : Irreducible (f.map (algebraMap R K)) := by
   let _ : NormalizedGCDMonoid R := Classical.arbitrary _
   have hc : f.content ∉ P := fun h ↦ hf.leading <| P.mem_of_dvd (content_dvd_coeff _) h
   have hg : f.primPart.IsEisensteinAt P := by

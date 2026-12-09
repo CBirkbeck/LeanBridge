@@ -93,7 +93,7 @@ lemma TransvectionStruct.eq_one_of_mul_mul_scalar_eq {t : TransvectionStruct ι 
 
 namespace ProjectiveSpecialLinearGroup
 
-lemma range_toPGL : (toPGL : _ →* PGL(ι, F)).range =
+lemma range_toPGL_eq_map_ker_det : (toPGL : _ →* PGL(ι, F)).range =
     (GeneralLinearGroup.det.ker : Subgroup (GL ι F)).map ProjGenLinGroup.mk := by
   rw [← SpecialLinearGroup.range_toGL_eq_ker_det, ← MonoidHom.range_comp]
   ext x
@@ -104,7 +104,7 @@ lemma range_toPGL : (toPGL : _ →* PGL(ι, F)).range =
     exact ⟨QuotientGroup.mk s, rfl⟩
 
 instance : (toPGL : _ →* PGL(ι, F)).range.Normal := by
-  rw [range_toPGL]
+  rw [range_toPGL_eq_map_ker_det]
   exact Normal.map inferInstance _ ProjGenLinGroup.mk_surjective
 
 /-- **The image of `PSL(n, F)` in `PGL(n, F)` has trivial centraliser** (LMFDB `group.linear`): if

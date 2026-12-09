@@ -37,8 +37,8 @@ is the LMFDB's statement for curves over `ℚ`.
 
 * `WeierstrassCurve.analyticShaOrder` (LMFDB `ec.analytic_sha_order`, `ec.q.analytic_sha_order`):
   the analytic order of Ш.
-* `WeierstrassCurve.WeakBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`): the weak form of the
-  conjecture.
+* `WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`): the weak form of
+  the conjecture.
 * `WeierstrassCurve.StrongBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`, `ec.q.bsdconjecture`):
   the conjecture.
 
@@ -46,8 +46,8 @@ is the LMFDB's statement for curves over `ℚ`.
 
 * `WeierstrassCurve.strongBirchSwinnertonDyer_iff`: the conjecture, for an analytic L-function of
   the curve.
-* `WeierstrassCurve.StrongBirchSwinnertonDyer.weakBirchSwinnertonDyer`: the strong form implies the
-  weak form.
+* `WeierstrassCurve.StrongBirchSwinnertonDyer.numberFieldWeakBirchSwinnertonDyer`: the strong form
+  implies the weak form.
 * `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`: the conjecture predicts that
   the analytic order of Ш is the order of Ш.
 * `WeierstrassCurve.exists_isGlobalMinimal_smul_rat`: every elliptic curve over `ℚ` has a globally
@@ -69,7 +69,7 @@ variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (W : WeierstrassC
 curve `E` over a number field `K`: its L-function `L(E / K, s)` is an analytic L-function, whose
 analytic rank, its order of vanishing at `s = 1`, is the rank of the Mordell-Weil group
 `E(K)`. -/
-def WeakBirchSwinnertonDyer : Prop :=
+def NumberFieldWeakBirchSwinnertonDyer : Prop :=
   (∃ L, W.IsAnalyticLFunction L) ∧ W.analyticRank = Module.finrank ℤ W.toAffine.Point
 
 variable [W.IsElliptic]
@@ -117,8 +117,8 @@ lemma strongBirchSwinnertonDyer_iff (hL : W.IsAnalyticLFunction L) : W.StrongBir
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨⟨L, hL⟩, h⟩⟩
 
 /-- The strong form of the Birch and Swinnerton-Dyer conjecture implies the weak form. -/
-lemma StrongBirchSwinnertonDyer.weakBirchSwinnertonDyer (h : W.StrongBirchSwinnertonDyer) :
-    W.WeakBirchSwinnertonDyer :=
+lemma StrongBirchSwinnertonDyer.numberFieldWeakBirchSwinnertonDyer
+    (h : W.StrongBirchSwinnertonDyer) : W.NumberFieldWeakBirchSwinnertonDyer :=
   ⟨h.1, h.2.1⟩
 
 /-- The Birch and Swinnerton-Dyer conjecture predicts that the analytic order of Ш is the order of

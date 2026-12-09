@@ -1,5 +1,5 @@
+import TauCeti.LinearAlgebra.IntegralLattice.Dual.Rescaled
 import TauCeti.LinearAlgebra.IntegralLattice.Ideals
-import TauCeti.LinearAlgebra.IntegralLattice.Level
 
 /-!
 # The rescaled dual of an integral lattice
@@ -14,25 +14,29 @@ bilinear form, is `ℤ` (LMFDB `lattice.primitive`).
 That rescaling is `n • B`, with `n` the least positive integer for which `n • B` is integral on
 `L^#`: when `L` is nonzero, `B(L^#, L) = ℤ` forces `B(L^#, L^#) = n⁻¹ℤ`. It is the unique positive
 rescaling making `L^#` a primitive integral lattice; `-n • B` is the only other one, and the
-positive one, which keeps the signature of `L`, is the one formalised.
+positive one, which keeps the signature of `L`, is the one formalised. Since `n • B` is integral on
+`L^#`, the integer `n` kills the discriminant group `L^# / L`, so this is Tau Ceti's rescaled dual
+`L^#(n)`, defined for every such `n` (`TauCeti.IntegralLattice.rescaledDual`).
 
 ## Main definitions
 
 * `TauCeti.IntegralLattice.dualScale`: the least positive integer `n` for which `n • B` is integral
   on the dual.
-* `TauCeti.IntegralLattice.rescaledDual` (LMFDB `lattice.dual`).
-* `TauCeti.IntegralLattice.Isometry.rescaledDual`: the isometry of rescaled duals induced by an
-  isometry.
+* `TauCeti.IntegralLattice.primitiveRescaledDual` (LMFDB `lattice.dual`).
+* `TauCeti.IntegralLattice.Isometry.primitiveRescaledDual`: the isometry of rescaled duals induced
+  by an isometry.
 
 ## Main results
 
 * `TauCeti.IntegralLattice.dualScale_dvd_iff`: `N • B` is integral on the dual exactly when the
   dual scale divides `N`.
 * `TauCeti.IntegralLattice.Isometry.dualScale_eq`: isometric lattices have the same dual scale.
-* `TauCeti.IntegralLattice.scaleIdeal_rescaledDual`: the rescaled dual of a nonzero lattice is
-  primitive.
-* `TauCeti.IntegralLattice.eq_rescaledDual`: it is the only primitive integral lattice obtained
-  from the dual by a positive rescaling of the form.
+* `TauCeti.IntegralLattice.primitiveRescaledDual_eq_rescaledDual`: the rescaled dual is Tau Ceti's
+  rescaled dual `L^#(n)` at the dual scale `n`.
+* `TauCeti.IntegralLattice.scaleIdeal_primitiveRescaledDual`: the rescaled dual of a nonzero lattice
+  is primitive.
+* `TauCeti.IntegralLattice.eq_primitiveRescaledDual`: it is the only primitive integral lattice
+  obtained from the dual by a positive rescaling of the form.
 -/
 
 open Module
@@ -103,8 +107,8 @@ lemma dualScale_pos : 0 < L.dualScale := by
 bilinear form `B`: the dual `L^#` with the form `n • B`, where `n` is the dual scale, the least
 positive integer for which `n • B` is integral on `L^#`. When `L` is nonzero this is the unique
 positive rescaling of `B` for which `L^#` is a primitive integral lattice
-(`scaleIdeal_rescaledDual`, `eq_rescaledDual`). -/
-noncomputable def rescaledDual : IntegralLattice V where
+(`scaleIdeal_primitiveRescaledDual`, `eq_primitiveRescaledDual`). -/
+noncomputable def primitiveRescaledDual : IntegralLattice V where
   carrier := L.dualCarrier
   form := (L.dualScale : ℚ) • L.form
   isFullLattice := inferInstance
@@ -113,29 +117,45 @@ noncomputable def rescaledDual : IntegralLattice V where
     rw [LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
     exact_mod_cast (L.dualScale_dvd_iff L.dualScale).mp dvd_rfl x hx y hy
 
-lemma rescaledDual_carrier : L.rescaledDual.carrier = L.dualCarrier :=
+lemma primitiveRescaledDual_carrier : L.primitiveRescaledDual.carrier = L.dualCarrier :=
   rfl
 
-lemma rescaledDual_form : L.rescaledDual.form = (L.dualScale : ℚ) • L.form :=
+lemma primitiveRescaledDual_form : L.primitiveRescaledDual.form = (L.dualScale : ℚ) • L.form :=
   rfl
 
-lemma integralForm_rescaledDual_cast (x y : L.rescaledDual) :
-    (L.rescaledDual.integralForm x y : ℚ) = L.dualScale * L.form x y := by
-  rw [integralForm_cast, rescaledDual_form, LinearMap.smul_apply, LinearMap.smul_apply,
+lemma integralForm_primitiveRescaledDual_cast (x y : L.primitiveRescaledDual) :
+    (L.primitiveRescaledDual.integralForm x y : ℚ) = L.dualScale * L.form x y := by
+  rw [integralForm_cast, primitiveRescaledDual_form, LinearMap.smul_apply, LinearMap.smul_apply,
     smul_eq_mul]
 
 variable {L} in
 /-- **An isometry of nondegenerate lattices induces an isometry of their rescaled duals**
 (LMFDB `lattice.dual`): it maps the dual onto the dual, and the two dual scales agree
 (`Isometry.dualScale_eq`). -/
-noncomputable def Isometry.rescaledDual {M : IntegralLattice W} [M.IsNondegenerate]
-    (e : Isometry L M) : Isometry L.rescaledDual M.rescaledDual where
+noncomputable def Isometry.primitiveRescaledDual {M : IntegralLattice W} [M.IsNondegenerate]
+    (e : Isometry L M) : Isometry L.primitiveRescaledDual M.primitiveRescaledDual where
   toIsometryEquiv :=
     { (e : V ≃ₗ[ℚ] W) with
       map_app' := fun x y ↦ by
-        simp only [rescaledDual_form, e.dualScale_eq]
+        simp only [primitiveRescaledDual_form, e.dualScale_eq]
         exact congrArg _ (e.map_app x y) }
   map_carrier := e.map_dualCarrier_ambientEquiv
+
+lemma dualScale_nsmul_mem_carrier {x : V} (hx : x ∈ L.dualCarrier) :
+    L.dualScale • x ∈ L.carrier :=
+  (L.forall_form_mem_one_dualCarrier_iff _).mp fun y hy ↦ by
+    simpa using (L.dualScale_dvd_iff L.dualScale).mp dvd_rfl x hx y hy
+
+lemma dualScale_nsmul_eq_zero (x : L.DiscriminantGroup) : L.dualScale • x = 0 := by
+  rcases Submodule.mkQ_surjective _ x with ⟨x, rfl⟩
+  rw [← map_nsmul, Submodule.mkQ_apply, discriminantGroup_mk_eq_zero_iff]
+  exact L.dualScale_nsmul_mem_carrier x.property
+
+/-- **The rescaled dual is Tau Ceti's rescaled dual `L^#(n)` at the dual scale `n`**, which kills
+the discriminant group `L^# / L`. -/
+lemma primitiveRescaledDual_eq_rescaledDual :
+    L.primitiveRescaledDual = L.rescaledDual L.dualScale L.dualScale_nsmul_eq_zero :=
+  IntegralLattice.ext (rescaledDual_carrier ..).symm (rescaledDual_form ..).symm
 
 variable [Nontrivial L]
 
@@ -146,10 +166,12 @@ lemma exists_form_eq_one : ∃ x ∈ L.dualCarrier, ∃ y ∈ L.carrier, L.form 
   rw [← dualPairingEquiv_cast, LinearEquiv.apply_symm_apply, Basis.coord_apply, Basis.repr_self,
     Finsupp.single_eq_same, Int.cast_one]
 
-lemma isUnit_of_forall_dvd_integralForm_rescaledDual {d : ℤ}
-    (hd : ∀ x y : L.rescaledDual, d ∣ L.rescaledDual.integralForm x y) : IsUnit d := by
-  have hdk (x y : L.rescaledDual) : ∃ k : ℤ, (d : ℚ) * k = L.dualScale * L.form x y :=
-    (hd x y).elim fun k hk ↦ ⟨k, by exact_mod_cast hk ▸ L.integralForm_rescaledDual_cast x y⟩
+lemma isUnit_of_forall_dvd_integralForm_primitiveRescaledDual {d : ℤ}
+    (hd : ∀ x y : L.primitiveRescaledDual, d ∣ L.primitiveRescaledDual.integralForm x y) :
+    IsUnit d := by
+  have hdk (x y : L.primitiveRescaledDual) : ∃ k : ℤ, (d : ℚ) * k = L.dualScale * L.form x y :=
+    (hd x y).elim fun k hk ↦ ⟨k, by
+      exact_mod_cast hk ▸ L.integralForm_primitiveRescaledDual_cast x y⟩
   rcases L.exists_form_eq_one with ⟨x₀, hx₀, y₀, hy₀, h₀⟩
   rcases hdk ⟨x₀, hx₀⟩ ⟨y₀, L.le_dualCarrier hy₀⟩ with ⟨m, hm⟩
   rw [h₀, mul_one] at hm
@@ -166,15 +188,18 @@ lemma isUnit_of_forall_dvd_integralForm_rescaledDual {d : ℤ}
 
 /-- **The rescaled dual of a nonzero nondegenerate lattice is primitive**: its scale ideal is
 `ℤ`. -/
-lemma scaleIdeal_rescaledDual : L.rescaledDual.scaleIdeal = ⊤ := by
-  rw [← Ideal.span_singleton_generator L.rescaledDual.scaleIdeal, Ideal.span_singleton_eq_top]
-  exact L.isUnit_of_forall_dvd_integralForm_rescaledDual fun x y ↦
-    (IsPrincipal.mem_iff_generator_dvd _).mp (L.rescaledDual.integralForm.apply_mem_scaleIdeal x y)
+lemma scaleIdeal_primitiveRescaledDual : L.primitiveRescaledDual.scaleIdeal = ⊤ := by
+  rw [← Ideal.span_singleton_generator L.primitiveRescaledDual.scaleIdeal,
+    Ideal.span_singleton_eq_top]
+  exact L.isUnit_of_forall_dvd_integralForm_primitiveRescaledDual fun x y ↦
+    (IsPrincipal.mem_iff_generator_dvd _).mp
+      (L.primitiveRescaledDual.integralForm.apply_mem_scaleIdeal x y)
 
 /-- **The rescaled dual is the only primitive integral lattice obtained from the dual by a
 positive rescaling of the form.** -/
-lemma eq_rescaledDual {M : IntegralLattice V} (hcarrier : M.carrier = L.dualCarrier) {c : ℚ}
-    (hc : 0 < c) (hform : M.form = c • L.form) (hM : M.scaleIdeal = ⊤) : M = L.rescaledDual := by
+lemma eq_primitiveRescaledDual {M : IntegralLattice V} (hcarrier : M.carrier = L.dualCarrier)
+    {c : ℚ} (hc : 0 < c) (hform : M.form = c • L.form) (hM : M.scaleIdeal = ⊤) :
+    M = L.primitiveRescaledDual := by
   have hMform (x y : V) : M.form x y = c * L.form x y := by
     rw [hform, LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
   rcases L.exists_form_eq_one with ⟨x₀, hx₀, y₀, hy₀, h₀⟩
@@ -184,15 +209,16 @@ lemma eq_rescaledDual {M : IntegralLattice V} (hcarrier : M.carrier = L.dualCarr
   rcases (L.dualScale_dvd_iff k).mpr fun x hx y hy ↦
     hk ▸ hMform x y ▸ M.form_mem_one ⟨x, hcarrier.ge hx⟩ ⟨y, hcarrier.ge hy⟩ with ⟨t, ht⟩
   have hle : M.scaleIdeal ≤ Ideal.span {t} := (M.integralForm.scaleIdeal_le_iff _).mpr fun x y ↦
-    Ideal.mem_span_singleton.mpr ⟨L.rescaledDual.integralForm ⟨x, hcarrier.le x.2⟩
+    Ideal.mem_span_singleton.mpr ⟨L.primitiveRescaledDual.integralForm ⟨x, hcarrier.le x.2⟩
       ⟨y, hcarrier.le y.2⟩, Int.cast_injective (α := ℚ) <| by
-        rw [integralForm_cast, Int.cast_mul, integralForm_rescaledDual_cast, hMform, ← hk, ht]
+        rw [integralForm_cast, Int.cast_mul, integralForm_primitiveRescaledDual_cast, hMform, ← hk,
+          ht]
         push_cast
         ring1⟩
   rw [hM, top_le_iff, Ideal.span_singleton_eq_top, Int.isUnit_iff] at hle
   rcases hle with rfl | rfl
   · refine IntegralLattice.ext hcarrier (hform.trans ?_)
-    rw [rescaledDual_form, ← hk, ht, mul_one, Int.cast_natCast]
+    rw [primitiveRescaledDual_form, ← hk, ht, mul_one, Int.cast_natCast]
   · rw [ht, mul_neg_one, Int.cast_neg, Int.cast_natCast] at hk
     exact absurd (hk ▸ hc) (neg_nonpos.mpr (Nat.cast_nonneg _)).not_gt
 

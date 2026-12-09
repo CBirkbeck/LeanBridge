@@ -131,7 +131,8 @@ lemma exists_mul_eq_of_isLocallyPrincipalAt [𝔓.IsPrime] (hI : I.FG) (hu : u �
     linear_combination (-(algebraMap R K s * ↑hu'.unit⁻¹)) * hr -
       (algebraMap R K s * algebraMap R K s) * hU
 
-lemma finite_quotient_smul_top (hI : I.FG) : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) :=
+lemma FG.finite_quotient_smul_top (hI : I.FG) :
+    Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) :=
   have : Module.Finite R I := Finite.iff_fg.mpr hI
   .of_restrictScalars_finite R _ _
 
@@ -161,7 +162,7 @@ lemma residueFinrank_le_one_of_isLocallyPrincipalAt (h : I.IsLocallyPrincipalAt 
 lemma isLocallyPrincipalAt_of_residueFinrank_le_one (hI : I.FG) (h : I.residueFinrank 𝔓 ≤ 1) :
     I.IsLocallyPrincipalAt 𝔓 := by
   have : Module.Finite R I := Finite.iff_fg.mpr hI
-  have : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) := finite_quotient_smul_top hI
+  have : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) := hI.finite_quotient_smul_top
   rcases finrank_le_one_iff.mp h with ⟨v, hv⟩
   rcases (𝔓 • ⊤ : Submodule R I).mkQ_surjective v with ⟨x, rfl⟩
   have hle : (⊤ : Submodule R (I ⧸ R ∙ x)) ≤ 𝔓 • ⊤ := by
@@ -190,7 +191,7 @@ lemma isLocallyPrincipalAt_of_residueFinrank_le_one (hI : I.FG) (h : I.residueFi
 variable [IsFractionRing R K]
 
 lemma one_le_residueFinrank (hI : I.FG) (hu : u ∈ I) (hu' : IsUnit u) : 1 ≤ I.residueFinrank 𝔓 := by
-  have : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) := finite_quotient_smul_top hI
+  have : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) := hI.finite_quotient_smul_top
   have : Nontrivial (I ⧸ 𝔓 • (⊤ : Submodule R I)) := by
     refine Quotient.nontrivial_iff.mpr fun h ↦ ?_
     rcases exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul 𝔓 ⊤ (I.fg_top.mpr hI) h.ge with

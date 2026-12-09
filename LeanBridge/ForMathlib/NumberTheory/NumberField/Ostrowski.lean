@@ -32,8 +32,8 @@ and `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
   than `1`.
 * `AbsoluteValue.heightOneSpectrum`: that ideal, as a maximal ideal of `𝓞 K`, for a nontrivial
   absolute value.
-* `AbsoluteValue.Place.IsReal`, `AbsoluteValue.Place.IsComplex` (LMFDB `nf.place`): real and
-  complex places of a number field.
+* `AbsoluteValue.QuotientPlace.IsReal`, `AbsoluteValue.QuotientPlace.IsComplex` (LMFDB `nf.place`):
+  real and complex places of a number field.
 
 ## Main results
 
@@ -41,11 +41,11 @@ and `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
   is equivalent to a finite place.
 * `AbsoluteValue.exists_infinitePlace_isEquiv`: an archimedean absolute value on a number field is
   equivalent to an infinite place.
-* `AbsoluteValue.Place.isArchimedean_iff_exists_infinitePlace`,
-  `AbsoluteValue.Place.not_isArchimedean_iff_exists_finitePlace`: Ostrowski's theorem for number
-  fields.
-* `AbsoluteValue.Place.isArchimedean_iff_isReal_or_isComplex`: the archimedean (infinite) places
-  are the real and the complex places.
+* `AbsoluteValue.QuotientPlace.isArchimedean_iff_exists_infinitePlace`,
+  `AbsoluteValue.QuotientPlace.not_isArchimedean_iff_exists_finitePlace`: Ostrowski's theorem for
+  number fields.
+* `AbsoluteValue.QuotientPlace.isArchimedean_iff_isReal_or_isComplex`: the archimedean (infinite)
+  places are the real and the complex places.
 -/
 
 open Algebra Filter Finset IsDedekindDomain Module NumberField Polynomial Topology
@@ -245,15 +245,15 @@ lemma exists_infinitePlace_isEquiv (hv' : ¬IsNonarchimedean v) :
   exact hn.not_ge <|
     one_le_finrank_mul_rpow ht hvt ha (NNReal.coe_nonneg _) (NNReal.coe_le_one.mpr hB1.le) hB n
 
-namespace Place
+namespace QuotientPlace
 
-variable (p : Place K)
+variable (p : QuotientPlace K)
 
 /-- **Ostrowski's theorem** for number fields, archimedean case: the archimedean places of a
 number field are those given by its infinite places. -/
 lemma isArchimedean_iff_exists_infinitePlace :
-    p.IsArchimedean ↔ ∃ w : InfinitePlace K, w.toPlace = p := by
-  refine ⟨fun hp ↦ ?_, fun ⟨w, hw⟩ ↦ hw ▸ w.isArchimedean_toPlace⟩
+    p.IsArchimedean ↔ ∃ w : InfinitePlace K, w.toQuotientPlace = p := by
+  refine ⟨fun hp ↦ ?_, fun ⟨w, hw⟩ ↦ hw ▸ w.isArchimedean_toQuotientPlace⟩
   rcases p.exists_mk with ⟨u, hu, rfl⟩
   rcases exists_infinitePlace_isEquiv hp with ⟨w, hw⟩
   exact ⟨w, mk_eq_mk_iff.mpr hw⟩
@@ -261,20 +261,20 @@ lemma isArchimedean_iff_exists_infinitePlace :
 /-- **Ostrowski's theorem** for number fields, nonarchimedean case: the nonarchimedean places of a
 number field are those given by its finite places, that is by the maximal ideals of `𝓞 K`. -/
 lemma not_isArchimedean_iff_exists_finitePlace :
-    ¬p.IsArchimedean ↔ ∃ w : FinitePlace K, w.toPlace = p := by
-  refine ⟨fun hp ↦ ?_, fun ⟨w, hw⟩ ↦ hw ▸ w.not_isArchimedean_toPlace⟩
+    ¬p.IsArchimedean ↔ ∃ w : FinitePlace K, w.toQuotientPlace = p := by
+  refine ⟨fun hp ↦ ?_, fun ⟨w, hw⟩ ↦ hw ▸ w.not_isArchimedean_toQuotientPlace⟩
   rcases p.exists_mk with ⟨u, hu, rfl⟩
   exact ⟨_, mk_eq_mk_iff.mpr <| isEquiv_finitePlace (not_not.mp hp) hu⟩
 
 /-- A place of a number field is **real** (LMFDB `nf.place`) when it is given by a real infinite
 place, that is by a real embedding. -/
 def IsReal : Prop :=
-  ∃ w : InfinitePlace K, w.IsReal ∧ w.toPlace = p
+  ∃ w : InfinitePlace K, w.IsReal ∧ w.toQuotientPlace = p
 
 /-- A place of a number field is **complex** (LMFDB `nf.place`) when it is given by a complex
 infinite place, that is by a conjugate pair of non-real complex embeddings. -/
 def IsComplex : Prop :=
-  ∃ w : InfinitePlace K, w.IsComplex ∧ w.toPlace = p
+  ∃ w : InfinitePlace K, w.IsComplex ∧ w.toQuotientPlace = p
 
 /-- The archimedean places of a number field, also called its **infinite places**, are its real
 and its complex places. -/
@@ -283,6 +283,6 @@ lemma isArchimedean_iff_isReal_or_isComplex : p.IsArchimedean ↔ p.IsReal ∨ p
   refine ⟨fun ⟨w, hw⟩ ↦ w.isReal_or_isComplex.imp (⟨w, ·, hw⟩) (⟨w, ·, hw⟩), ?_⟩
   rintro (⟨w, -, hw⟩ | ⟨w, -, hw⟩) <;> exact ⟨w, hw⟩
 
-end Place
+end QuotientPlace
 
 end AbsoluteValue

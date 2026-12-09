@@ -1,9 +1,9 @@
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.NumberTheory.NumberField.Basic
-import LeanBridge.ForMathlib.NumberTheory.RamificationInertia.AbsoluteGaloisInertia
 import TauCeti.FieldTheory.KrullTopology
 import TauCeti.NumberTheory.RamificationInertia.Unramified
+import TauCeti.RingTheory.Invariant.Profinite.Inertia
 
 /-!
 # Inertia groups of the absolute Galois group and ramification in finite Galois subextensions
@@ -11,12 +11,12 @@ import TauCeti.NumberTheory.RamificationInertia.Unramified
 Let `K` be a field of characteristic zero, `K̄` its algebraic closure and `G = Gal(K̄/K)`, acting on
 the ring `𝓞 K̄` of algebraic integers of `K̄`. For a finite Galois extension `L` of `K` inside `K̄`,
 restriction `G → Gal(L/K)` maps the inertia group of a prime `P` of `𝓞 K̄` onto the inertia group
-of the prime `P ∩ 𝓞 L` of `𝓞 L`. Its kernel `Gal(K̄/L)` is a profinite group acting continuously on
-the discrete ring `𝓞 K̄` with invariants `𝓞 L`, so this is
-`Ideal.map_inertia_of_surjective_of_profinite`. Hence the inertia group of `P` lies in `Gal(K̄/L)`
-exactly when the inertia group of `P ∩ 𝓞 L` in `Gal(L/K)` is trivial, and a prime of a base below
-`𝓞 L` is unramified in `L` exactly when the inertia groups of all, equivalently of some, of the
-primes of `K̄` above it lie in `Gal(K̄/L)`.
+of the prime `P ∩ 𝓞 L` of `𝓞 L`. The group `G` acts continuously on the discrete ring `𝓞 K̄`, and
+the kernel `Gal(K̄/L)` of restriction is a profinite group with invariants `𝓞 L`, so Tau Ceti's
+`Ideal.map_inertia_of_surjective_of_profinite` applies. Hence the inertia group of `P` lies in
+`Gal(K̄/L)` exactly when the inertia group of `P ∩ 𝓞 L` in `Gal(L/K)` is trivial, and a prime of a
+base below `𝓞 L` is unramified in `L` exactly when the inertia groups of all, equivalently of some,
+of the primes of `K̄` above it lie in `Gal(K̄/L)`.
 
 ## Main results
 
@@ -38,17 +38,11 @@ namespace Ideal
 
 variable (P : Ideal (𝓞 (AlgebraicClosure K))) [P.IsPrime]
 
-lemma isOpen_stabilizer_fixingSubgroup (b : 𝓞 (AlgebraicClosure K)) :
-    IsOpen (stabilizer L.fixingSubgroup b : Set L.fixingSubgroup) := by
-  have h : IsOpen {σ : Gal(AlgebraicClosure K/K) | σ (b : AlgebraicClosure K) = b} :=
-    (IsIntegral.isIntegral (R := K) (b : AlgebraicClosure K)).isLocallyConstant_apply
-      |>.isOpen_fiber _
-  have heq : (stabilizer L.fixingSubgroup b : Set L.fixingSubgroup) = Subtype.val ⁻¹'
-      {σ : Gal(AlgebraicClosure K/K) | σ (b : AlgebraicClosure K) = b} := by
-    ext σ
-    exact RingOfIntegers.ext_iff
-  rw [heq]
-  exact h.preimage continuous_subtypeVal
+lemma isOpen_stabilizer_ringOfIntegers (b : 𝓞 (AlgebraicClosure K)) :
+    IsOpen (stabilizer Gal(AlgebraicClosure K/K) b : Set Gal(AlgebraicClosure K/K)) := by
+  convert stabilizer_isOpen_of_isIntegral (K := K) (b : AlgebraicClosure K) using 1
+  ext σ
+  exact RingOfIntegers.ext_iff
 
 variable [CharZero K] in
 lemma isInvariant_fixingSubgroup :
@@ -72,8 +66,8 @@ lemma map_inertia_restrictNormalHom :
   have : DiscreteTopology (𝓞 (AlgebraicClosure K)) := ⟨rfl⟩
   have : CompactSpace L.fixingSubgroup :=
     isCompact_iff_compactSpace.mp (L.fixingSubgroup_isClosed).isCompact
-  have : ContinuousSMul L.fixingSubgroup (𝓞 (AlgebraicClosure K)) :=
-    continuousSMul_iff_stabilizer_isOpen.mpr (isOpen_stabilizer_fixingSubgroup L)
+  have : ContinuousSMul Gal(AlgebraicClosure K/K) (𝓞 (AlgebraicClosure K)) :=
+    continuousSMul_iff_stabilizer_isOpen.mpr isOpen_stabilizer_ringOfIntegers
   have : Algebra.IsInvariant (𝓞 L) (𝓞 (AlgebraicClosure K)) L.fixingSubgroup :=
     isInvariant_fixingSubgroup L
   refine map_inertia_of_surjective_of_profinite _ L.fixingSubgroup _ P
