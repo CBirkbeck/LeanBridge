@@ -105,6 +105,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalDat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalRootNumber
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellWeil
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellWeilGenerators
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.PointModTorsionRankZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatio
@@ -140,6 +141,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllIma
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.SerreInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneModuli
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Basic
@@ -164,6 +166,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.Associat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemistableNodal
@@ -173,6 +176,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.AutJZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.MinimalTwist
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.QuarticSextic
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeilPairingSymplectic
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Automorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction
@@ -249,6 +253,7 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKRecurrence
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUnique
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueComplex
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueIntegrable
+import LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.ExpAddInvIntegral
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.Data.Finsupp.Weight

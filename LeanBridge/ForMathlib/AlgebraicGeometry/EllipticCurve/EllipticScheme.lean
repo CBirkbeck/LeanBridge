@@ -10,12 +10,13 @@ fibres are elliptic curves with origin given by `zero`.
 Here the fibre of `π` at a point `s` of `S` is Mathlib's scheme-theoretic fibre `π.fiber s`, a
 scheme over the spectrum of the residue field `κ(s)`, and `zero` gives the `κ(s)`-point
 `π.fiberSection hπ s` of it, a section of `π.fiberToSpecResidueField s`. An elliptic curve over a
-field `k` with origin `o` is taken in Weierstrass form, as in LMFDB `ec`, where a Weierstrass
-equation for an elliptic curve over a field counts as faithful: a scheme over `Spec k` isomorphic
-over `Spec k` to Tau Ceti's projective Weierstrass model `WeierstrassCurve.projModel W` of an
-elliptic Weierstrass curve `W` over `k`, by an isomorphism carrying `o` to the zero section
-`[0 : 1 : 0]`. This is `AlgebraicGeometry.IsWeierstrassEllipticCurve`, stated over any commutative
-ring.
+field `k` with origin `o` is taken in Weierstrass form: a scheme over `Spec k` isomorphic over
+`Spec k` to Tau Ceti's projective Weierstrass model `WeierstrassCurve.projModel W` of an elliptic
+Weierstrass curve `W` over `k`, by an isomorphism carrying `o` to the zero section `[0 : 1 : 0]`.
+This is `AlgebraicGeometry.IsWeierstrassEllipticCurve`, stated over any commutative ring. Over a
+field it is equivalent to LMFDB `ec`'s definition, a smooth projective curve of genus one with a
+rational point (`AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeierstrassModel`).
 
 The definition is literal: it asks nothing of `π` beyond the knowl's text. Tau Ceti's
 `TauCeti.AlgebraicGeometry.EllipticCurveGeom` imposes instead a Zariski-local Weierstrass atlas
@@ -94,9 +95,9 @@ variable (p o) in
 the commutative ring `R` when it is isomorphic over `Spec R` to the projective Weierstrass model
 `W.projModel` of an elliptic Weierstrass curve `W` over `R` (Tau Ceti's
 `WeierstrassCurve.projModel`), by an isomorphism carrying `o` to the zero section `[0 : 1 : 0]`.
-Over a field `k`, this is an elliptic curve over `k` with origin `o` (LMFDB `ec`), a Weierstrass
-equation for an elliptic curve over a field being faithful. Over other rings it asks for a global
-Weierstrass model, which an elliptic curve over `Spec R` (Tau Ceti's
+Over a field `k`, this is an elliptic curve over `k` with origin `o` (LMFDB `ec`), by
+`AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve`. Over other rings it asks
+for a global Weierstrass model, which an elliptic curve over `Spec R` (Tau Ceti's
 `TauCeti.AlgebraicGeometry.EllipticCurveGeom`) need only have Zariski-locally; `IsEllipticScheme`
 uses it only over residue fields. -/
 def IsWeierstrassEllipticCurve : Prop :=

@@ -28,8 +28,10 @@ is Mathlib's `WeierstrassCurve.Ψ₂Sq`. The `x`-coordinate exhibits `E(ℂ)` as
   `covol(Λ) = 2 ∫_ℂ dA(x) / |Ψ₂Sq(x)|` and `Ω_v = |∫_{E(ℂ)} ω ∧ ω̄| = 4 ∫_ℂ dA(x) / |Ψ₂Sq(x)|`.
 
 This file defines these quantities by the explicit integral, as Tau Ceti's
-`WeierstrassCurve.realPeriod` does for a real place; the period lattice itself, which needs the
-uniformisation of `E(ℂ)`, is not formalised. The integral is a Lebesgue integral of a nonnegative
+`WeierstrassCurve.realPeriod` does for a real place. The period lattice itself is Tau Ceti's
+`WeierstrassCurve.periodLattice`, the lattice of periods of `ω` by
+`WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`; the integral is not yet
+proved to be half the covolume of `Λ`. The integral is a Lebesgue integral of a nonnegative
 function, with values in `ℝ≥0∞`. So that a divergent integral cannot silently read as `0`, its
 finiteness is a theorem: the three roots `e₁, e₂, e₃` of `Ψ₂Sq` are distinct on an elliptic curve
 and `|Ψ₂Sq(x)| = 4 |x - e₁| |x - e₂| |x - e₃|`, so near a root the integrand is at most a constant

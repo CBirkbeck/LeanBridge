@@ -21,6 +21,9 @@ where `j` is the `j`-invariant and `Δ` and `A` are the discriminant and the cov
 lattice of any model of `E`: under a change of variables with scaling factor `u`, `Δ` becomes
 `u⁻¹² Δ` and `A` becomes `u² A`, so the stable height does not depend on the model. On the reduced
 minimal model it differs from the Faltings height by `(1/12) (log denom(j) - log |Δ_min|)`.
+`WeierstrassCurve.latticeFaltingsHeight` and `WeierstrassCurve.latticeStableFaltingsHeight` take `A`
+to be the covolume `ZLattice.covolume` of the period lattices themselves;
+`WeierstrassCurve.periodCovolume` is not yet proved to be that covolume.
 
 ## Main definitions
 
@@ -112,17 +115,8 @@ lemma stableFaltingsHeight_eq_faltingsHeight_add : E.stableFaltingsHeight = E.fa
 
 private lemma den_intCast_div_intCast {a b : ℤ} (hb : b ≠ 0) (h : IsCoprime a b) :
     ((a : ℚ) / b).den = b.natAbs := by
-  have hab : Int.gcd a b = 1 := Int.isCoprime_iff_gcd_eq_one.mp h
-  rcases hb.lt_or_gt with hb' | hb'
-  · have hdiv : (a : ℚ) / b = ((-a : ℤ) : ℚ) / ((-b : ℤ) : ℚ) := by
-      push_cast
-      rw [neg_div_neg_eq]
-    have hden : ((((-a : ℤ) : ℚ) / ((-b : ℤ) : ℚ)).den : ℤ) = -b :=
-      Rat.den_div_eq_of_coprime (neg_pos.mpr hb') (by rwa [Int.natAbs_neg, Int.natAbs_neg])
-    rw [hdiv]
-    omega
-  · have hden : (((a : ℚ) / (b : ℚ)).den : ℤ) = b := Rat.den_div_eq_of_coprime hb' hab
-    omega
+  rw [← Rat.divInt_eq_div, Rat.den_divInt, ite_eq_right hb, Int.isCoprime_iff_gcd_eq_one.mp h.symm,
+    Nat.div_one]
 
 variable [E.IsElliptic] in
 /-- **The stable and unstable Faltings heights agree on a semistable curve**, for which
