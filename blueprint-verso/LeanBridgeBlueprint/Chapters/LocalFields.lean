@@ -219,7 +219,7 @@ When drawing Eisenstein diagrams we indicate the slopes, means, and rams in appr
 
 The {bpref "lf.rams"}[ram] $`r_k` is printed to the immediate right of the upper boundary of the band $`B_k`.  It gives two point counts as follows.  First, keeping in mind that the band $`B_k` includes its lower boundary but not its upper boundary, the number of drawn points in $`B_k` of index at most $`k` is $`\lceil r_k \rceil`.  Second, the total number of red diamonds on or below the top edge of $`B_k` is $`\lfloor r_k \rfloor`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram`, `IsNonarchimedeanLocalField.HerbrandInvariant.pointType`, `IsNonarchimedeanLocalField.HerbrandInvariant.band`, `IsNonarchimedeanLocalField.HerbrandInvariant.IsCritical`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.strictMonoOn_mean`, `IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram_eq_of_iff`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_specialisations_unramifiedExtension`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram`, `IsNonarchimedeanLocalField.HerbrandInvariant.pointType`, `IsNonarchimedeanLocalField.HerbrandInvariant.bandPoints`, `IsNonarchimedeanLocalField.HerbrandInvariant.diamondPoints`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_bandPoints_of_isFinal`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_bandPoints_eq_floor_or_eq_ceil`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_diamondPoints`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_specialisations_unramifiedExtension`.
 
 Depends on: {uses "lf.family_ambiguity"}[] {uses "lf.family_mass"}[] {uses "lf.herbrand_invariant"}[] {uses "lf.means"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.rams"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[]
 :::
@@ -288,7 +288,7 @@ For each $`L/K` in the {bpref "lf.family_polynomial"}[family]
 $`I/K`, the number of semicanonical polynomials representing $`L/K` is
 a divisor of $`\frac{\operatorname{Amb}(I/K)}{\lvert\operatorname{Aut}(L/K)\rvert}`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity`, `IsNonarchimedeanLocalField.HerbrandInvariant`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity`, `IsNonarchimedeanLocalField.HerbrandInvariant`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd`, `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`, `IsNonarchimedeanLocalField.HerbrandInvariant.eq_of_add_lt_mongeLevel`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`.
 
 Depends on: {uses "lf.family_polynomial"}[] {uses "lf.herbrand_invariant"}[] {uses "lf.padic_field"}[] {uses "lf.rams"}[] {uses "lf.residue_field_degree"}[]
 :::
@@ -477,7 +477,7 @@ is an upper bound on the number of semicanonical polynomials
 corresponding to each isomorphism class of extensions in
 $`I/K`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.family`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily`, `IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.family`, `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily`, `IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf`, `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd`.
 
 Depends on: {uses "lf.herbrand_invariant"}[] {uses "lf.indices_of_inseparability"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.residue_field"}[] {uses "lf.residue_field_degree"}[] {uses "lf.slopes"}[] {uses "lf.unramified_degree"}[]
 :::
@@ -797,7 +797,7 @@ indices of inseparability determine the usual
 ramification data of $`L/K` (e.g., the {bpref "lf.slopes"}[slopes]), and in
 some cases give new information.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndexOf`, `IsNonarchimedeanLocalField.addValuation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndexOf`, `IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf`, `IsNonarchimedeanLocalField.inseparabilityIndex_padicValNat`, `IsNonarchimedeanLocalField.inseparabilityIndex_pos`, `IsNonarchimedeanLocalField.antitoneOn_inseparabilityIndex`, `IsNonarchimedeanLocalField.inseparabilityIndex_le_nsmul_addValuation_coeff_add`, `IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope`, `IsNonarchimedeanLocalField.HerbrandInvariant.swanSlope_eq_lowerConvexEnvelope`.
 
 Depends on: {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.slopes"}[] {uses "lf.unramified_subfield"}[]
 :::
@@ -1127,7 +1127,7 @@ of any $`L/K\in I/K`.  The slopes of the segments of $`P` are the
 Depends on: {uses "lf.eisenstein_polynomial"}[] {uses "lf.newton_polygon"}[] {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.rams"}[] {uses "lf.unramified_subfield"}[]
 :::
 
-:::definition "lf.ramification_polygon_display"
+:::definition "lf.ramification_polygon_display" (lean := "IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.segmentSlopes_reflectedPolygon, IsNonarchimedeanLocalField.inseparabilityIndex, IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon_pow_le_inseparabilityIndex, IsNonarchimedeanLocalField.HerbrandInvariant.edgeEnd_eq_inseparabilityIndex, IsNonarchimedeanLocalField.HerbrandInvariant.edgeStart_eq_inseparabilityIndex, IsNonarchimedeanLocalField.exists_neg_notMem_edgeStart_edgeEnd, IsNonarchimedeanLocalField.residualPolynomials, IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_coeffEnvelope_iff, IsNonarchimedeanLocalField.coeff_X_pow_mul_comp_residualPolynomial_eq_zero, IsNonarchimedeanLocalField.coeff_zero_residualPolynomials_succ")
 *Ramification polygon diagram.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.ramification_polygon_display))
 
 The blue graph shows the {bpref "lf.ramification_polygon"}[ramification polygon].
@@ -1151,8 +1151,6 @@ the coefficient of $`x^{p^j}` is 0.
 
 the constant term of each residual polynomial is equal to the
 leading coefficient of the next.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.ramificationPolygonOf`, `IsNonarchimedeanLocalField.HerbrandInvariant.segmentSlopes_reflectedPolygon`, `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_pow_mem_reflectedPolygon`, `IsNonarchimedeanLocalField.inseparabilityIndex`, `IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isVertex`, `IsNonarchimedeanLocalField.residualPolynomials`, `IsNonarchimedeanLocalField.coeff_X_pow_mul_comp_residualPolynomial_eq_zero`, `IsNonarchimedeanLocalField.coeff_zero_residualPolynomials_succ`.
 
 Depends on: {uses "lf.indices_of_inseparability"}[] {uses "lf.ramification_polygon"}[] {uses "lf.residual_polynomials"}[]
 :::

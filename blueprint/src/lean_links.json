@@ -54,6 +54,16 @@
     "Polynomial.IsPadicCluster.subset_or_subset_or_disjoint": "LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree",
     "Polynomial.IsPadicCluster.isPadicCluster_padicClusterParent": "LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree"
   },
+  "ag.cohen_macaulay_type": {
+    "Subalgebra.cohenMacaulayType": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType",
+    "Module.IsCanonicalModule": "LeanBridge.ForMathlib.RingTheory.CanonicalModule.Basic",
+    "Subalgebra.traceDual": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType",
+    "Subalgebra.isCanonicalModule_traceDual": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical",
+    "Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical",
+    "Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.GorensteinOrder",
+    "Subalgebra.IsGorenstein": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.BassOrder",
+    "Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.GorensteinOrder"
+  },
   "ag.curve": {
     "AlgebraicGeometry.Scheme.IsAlgebraicCurveOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic",
     "AlgebraicGeometry.Scheme.isAlgebraicCurveOver_iff_isCurveOver_and_geometricallyIntegral": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic",
@@ -122,6 +132,26 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+  },
+  "ag.gonality": {
+    "AlgebraicGeometry.Scheme.morphismGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism",
+    "AlgebraicGeometry.Scheme.Hom.functionFieldDegree": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism",
+    "AlgebraicGeometry.Scheme.isLeast_morphismGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal",
+    "AlgebraicGeometry.Scheme.gonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality",
+    "AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism",
+    "AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism",
+    "AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange",
+    "AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isAlgebraicCurveOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal"
+  },
+  "ag.gonality_geom": {
+    "AlgebraicGeometry.Scheme.geometricMorphismGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange",
+    "AlgebraicGeometry.Scheme.geometricBaseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic",
+    "AlgebraicGeometry.Scheme.morphismGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism",
+    "AlgebraicGeometry.Scheme.isLeast_geometricMorphismGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal",
+    "AlgebraicGeometry.Scheme.geometricMorphismGonality_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal",
+    "AlgebraicGeometry.Scheme.geometricGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality",
+    "AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange",
+    "AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange"
   },
   "ag.holomorphic_euler_char": {
     "AlgebraicGeometry.Scheme.Modules.eulerCharBelow": "TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic"
@@ -940,6 +970,16 @@
   "cmf.eisenstein": {
     "EisensteinSeries.E_qExpansion_coeff": "Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion"
   },
+  "cmf.eisenstein_form": {
+    "ModularForm.eisensteinFormSubmodule": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace",
+    "ModularForm.eisensteinFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace",
+    "ModularForm.eisensteinSpan": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
+    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal",
+    "ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal",
+    "ModularForm.charIndexSeries_apply_eq_charEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
+    "ModularForm.charIndexSeries_apply_eq_charEisensteinSeries_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
+    "ModularForm.coe_ne_charEisensteinSeries_two_one_one_comp_scaleGL_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal"
+  },
   "cmf.eisenstein_label": {
     "ModularForm.EisensteinNewformOrbit.lmfdbLabel": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewformLabel",
     "ModularForm.EisensteinNewform.lmfdbLabel": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewformLabel",
@@ -1285,6 +1325,16 @@
     "HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff": "TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM",
     "HeckeRing.GL2.Newform.isCMField_coefficientField_iff": "TauCeti.NumberTheory.ModularForms.Newforms.CoefficientField.CM",
     "HeckeRing.GL2.Newform.numberField_coefficientField": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisOrbit"
+  },
+  "cmf.shimura_correspondence": {
+    "ModularForm.shimuraCorrespondence": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraLiftTheorem",
+    "ModularForm.halfIntegralHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHecke",
+    "ModularForm.LSeries_shimuraLift": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraLiftTheorem",
+    "ModularForm.isShimuraLift_shimuraLift": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraLiftTheorem",
+    "ModularForm.shimuraLift_comp_halfIntegralHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion",
+    "ModularForm.hasSum_halfIntegralHeckeFun": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion",
+    "ModularForm.shimuraCorrespondenceCusp": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraLiftTheorem",
+    "ModularForm.exists_shimuraLift_thetaSeries_mul_discriminant_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraLiftTheorem"
   },
   "cmf.sort_order": {
     "HeckeRing.GL2.AllNewformOrbits": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder",
@@ -1897,6 +1947,16 @@
     "HyperellipticEquation.g2Invariants_eq_of_algEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
     "Polynomial.igusaClebsch_eq_of_map_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
     "Polynomial.sexticOrbitSum_igusaClebschGraph_eq_of_prod_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants"
+  },
+  "g2c.isogeny_class": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff_isIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
   },
   "g2c.jac_endomorphisms": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic",
@@ -3357,6 +3417,16 @@
     "Hypergeometric.Parameters.eq_gammaVector": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.GammaVectorUnique",
     "Hypergeometric.Parameters.algebraMap_div_eq_prod_gammaExponent": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.GammaVector"
   },
+  "hgm.field.label": {
+    "Hypergeometric.Parameters.lmfdbMotiveLabel": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.Parameters.lmfdbLabel": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.abtLabel": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.normalizeMotive": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.Parameters.lmfdbMotiveLabel_eq_lmfdbMotiveLabel_iff": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.Parameters.lmfdbMotiveLabel_eq": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.lmfdbMotiveLabel_exampleParameters": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB",
+    "Hypergeometric.lmfdbLabel_exampleParameters": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB"
+  },
   "hgm.imprimitivity_index": {
     "Hypergeometric.Parameters.rotationNumber": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.RotationNumber",
     "Hypergeometric.Parameters.rotationGroup": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.RotationNumber"
@@ -4099,6 +4169,19 @@
     "IsNonarchimedeanLocalField.ramificationPolygonOf_minpoly_eq_visibleHerbrandInvariant": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionRamificationPolygon",
     "IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ramificationPolygonOf_minpoly": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionRamificationPolygon",
     "IsNonarchimedeanLocalField.setOf_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero": "LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionRamificationPolygon"
+  },
+  "lf.ramification_polygon_display": {
+    "IsNonarchimedeanLocalField.ramificationPolygonOf": "LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolynomial",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.segmentSlopes_reflectedPolygon": "LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolynomial",
+    "IsNonarchimedeanLocalField.inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.IndexOfInseparability",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon_pow_le_inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.edgeEnd_eq_inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.edgeStart_eq_inseparabilityIndex": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.exists_neg_notMem_edgeStart_edgeEnd": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.residualPolynomials": "LeanBridge.ForMathlib.NumberTheory.LocalField.ResidualPolynomial",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_coeffEnvelope_iff": "LeanBridge.ForMathlib.NumberTheory.LocalField.InseparabilityPolygon",
+    "IsNonarchimedeanLocalField.coeff_X_pow_mul_comp_residualPolynomial_eq_zero": "LeanBridge.ForMathlib.NumberTheory.LocalField.ResidualPolynomialAdditive",
+    "IsNonarchimedeanLocalField.coeff_zero_residualPolynomials_succ": "LeanBridge.ForMathlib.NumberTheory.LocalField.ResidualPolynomial"
   },
   "lf.rams": {
     "IsNonarchimedeanLocalField.visibleRams": "LeanBridge.ForMathlib.NumberTheory.LocalField.DeligneRamificationBreaks",
@@ -5962,6 +6045,16 @@
     "PolarizedQuaternionOrder.reducedNorm_pos": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
     "PolarizedQuaternionOrder.polarizationDegree_eq_degree": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree",
     "QuaternionAlgebra.reducedNorm": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder"
+  },
+  "shimcurve.order": {
+    "Subalgebra.IsQuaternionOrder": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder",
+    "Subalgebra.IsMaximalQuaternionOrder": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder",
+    "QuaternionAlgebra.maximalOrderClasses": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderTypeNumber",
+    "QuaternionAlgebra.typeNumber": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderTypeNumber",
+    "QuaternionAlgebra.not_existsUnique_isMaximalQuaternionOrder": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderConjugate",
+    "QuaternionAlgebra.finite_maximalOrderClasses": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderTypeNumber",
+    "QuaternionAlgebra.typeNumber_negOne_three": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.NormEuclideanOrder",
+    "QuaternionAlgebra.isDivision_negOne_three": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizedOrderExample"
   },
   "shimcurve.polarized_order": {
     "PolarizedQuaternionOrder": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder",

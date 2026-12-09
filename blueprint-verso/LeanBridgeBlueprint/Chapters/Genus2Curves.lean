@@ -493,7 +493,7 @@ Invariants of a {bpref "g2c.g2curve"}[genus 2 curve] include:
 Depends on: {uses "ag.conductor"}[] {uses "ag.jacobian"}[] {uses "g2c.discriminant"}[] {uses "g2c.g2_invariants"}[] {uses "g2c.g2curve"}[] {uses "g2c.igusa_clebsch_invariants"}[] {uses "g2c.igusa_invariants"}[]
 :::
 
-:::definition "g2c.isogeny_class"
+:::definition "g2c.isogeny_class" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass, TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny, TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff_isIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm")
 *Isogeny class of an abelian variety.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.isogeny_class))
 
 The *isogeny class* (over a field $`K`) of an {bpref "ag.abelian_variety"}[abelian variety] $`A` over a field $`K` is the set of isomorphism classes of abelian varieties over $`K` that are {bpref "av.isogeny"}[isogenous] to $`A` (over $`K`).
@@ -502,9 +502,7 @@ LMFDB entries for isogeny classes typically list only those elements of the isog
 
 Isogeny class information listed on LMFDB pages for curves refer to the isogeny class of its {bpref "ag.jacobian"}[Jacobian].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`.
-
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny), [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.isogeny"}[]
 :::
@@ -731,9 +729,7 @@ Over a {bpref "ring.field"}[field] of characteristic not 2, a hyperelliptic curv
 
 For curves with a rational Weierstrass point, by moving this point to infinity one can put the curve in the form $`y^2=f(x)` with $`\deg f =2g+1`, but otherwise not.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Place.weierstrassWeight`, `TauCeti.branchPlaces`, `TauCeti.card_branchPlaces`.
-
-Tau Ceti Review: [`TauCeti.Place.weierstrassWeight`](https://taucetiproject.org/review/#/d/TauCeti.Place.weierstrassWeight), [`TauCeti.branchPlaces`](https://taucetiproject.org/review/#/d/TauCeti.branchPlaces), [`TauCeti.card_branchPlaces`](https://taucetiproject.org/review/#/d/TauCeti.card_branchPlaces).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.weierstrassPlaces`, `LeanBridge.numRationalWeierstrassPoints`, `LeanBridge.ncard_weierstrassPlaces`, `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff`, `LeanBridge.mem_weierstrassPlaces_and_degree_eq_one_iff`, `LeanBridge.numRationalWeierstrassPoints_ne_two_mul_genus_add_one`, `LeanBridge.numRationalWeierstrassPoints_weierstrassCountEquation`, `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.hyperelliptic_curve"}[] {uses "ring.field"}[]
 :::

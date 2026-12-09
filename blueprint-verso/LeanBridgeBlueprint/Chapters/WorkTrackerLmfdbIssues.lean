@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-638 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+641 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -4807,6 +4807,34 @@ open Verso.Genre.Manual
   t^{1-\beta_k} \sum_{n=0}^\infty \frac{\prod_{i=1}^d (\alpha_i - \beta_k + 1)_n}{\prod_{j=1}^d (\beta_j - \beta_k + 1)_n} t^n
   ```
 
+* [`hgm.field.label`](https://cbirkbeck.github.io/LeanBridge/Hypergeometric-motives/#--informal-preview-_FLQQ_hgm___field___label_FLQQ_--statement) — Label of a hypergeometric motive. Kind: Errors in the text. Category: Error or typo.
+
+  The LMFDB writes the entries of A and of B in decreasing order: normalize\_family and normalize\_motive (lmfdb/hypergm/main.py) sort both lists in reverse, and the stored labels have this form (A4\_B2.1\_t-8.1 and A5\_B6.4 in lmfdb/hypergm/test\_hgm.py). So H(\[3,3\],\[2,2,4\],-1/3) has label A3.3\_B4.2.2\_t-1.3 and its family A3.3\_B4.2.2; the site's jump box turns the knowl's A3.3\_B2.2.4\_t-1.3 into A3.3\_B4.2.2\_t-1.3. Also in the code, not in the knowl: the normalisers keep (A, B) if 1 is in B or max B \> max A, so when 1 is in A and max A \< max B both (A, B, t) and (B, A, 1/t) are kept, while the import scripts (orderAB) put 1 in B, and for example A1.1\_B2.2, the swap of the jump example's family A2.2\_B1.1, is then not found (the test '1 in b or (1 not in a and b\[0\] \> a\[0\])' would be canonical); by\_label does not invert t when it swaps; for t = 0 a swap writes t1.0; HGM\_LABEL\_RE has an unescaped '.' in the t part; and the orderAB of import\_hgmfam.py compares the smallest entries. The corrected text is proved in LeanBridge (round BA).
+
+  Old:
+
+  ```
+  A3.3_B2.2.4_t-1.3
+  ```
+
+  New:
+
+  ```
+  A3.3_B4.2.2_t-1.3
+  ```
+
+  Old:
+
+  ```
+  A3.3_B2.2.4 .
+  ```
+
+  New:
+
+  ```
+  A3.3_B4.2.2 .
+  ```
+
 * [`hgm.levelt_matrices`](https://cbirkbeck.github.io/LeanBridge/Hypergeometric-motives/#--informal-preview-_FLQQ_hgm___levelt_matrices_FLQQ_--statement) — Levelt matrices of a hypergeometric family. Kind: Errors in the text. Category: Error or typo.
 
   Fixing the characteristic polynomials does not determine the pair up to simultaneous conjugacy: for A = \[3\], B = \[4\] the commuting pair (diag(ω, ω²), diag(i, −i)) has the characteristic polynomials T² + T + 1 and T² + 1, as does Levelt's pair (C(Φ₃), C(Φ₄)⁻¹) = ((0, −1; 1, −1), (0, 1; −1, 0)), which does not commute, so the two pairs are not simultaneously conjugate. Levelt's theorem also needs h₁ = (h₀h\_∞)⁻¹, the local monodromy around 1, to be a pseudo-reflection, i.e. h\_∞ − h₀⁻¹ to have rank 1 (Beukers–Heckman, Def. 3.1 and Thm. 3.5).
@@ -6003,7 +6031,7 @@ open Verso.Genre.Manual
   the larger spaces of forms of level
   ```
 
-# Modular forms › Classical (1–15 of 46)
+# Modular forms › Classical (1–15 of 47)
 
 * [`cmf.atkin-lehner`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___atkin-lehner_FLQQ_--statement) — Atkin-Lehner involution \$w\_Q\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -6195,9 +6223,9 @@ open Verso.Genre.Manual
   of newforms in $S_k^\mathrm{new}(N,\chi)$ when this space is nonzero, and we obtain the empty sequence
   ```
 
-* [`cmf.eisenstein_form`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_form_FLQQ_--statement) — Holomorphic Eisenstein modular form. Kind: Errors in the text. Category: Error or typo.
+* [`cmf.eisenstein_form`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_form_FLQQ_--statement) — Holomorphic Eisenstein modular form. Kind: Errors in the text. Category: Error or typo; Typo.
 
-  Found in round AQ (AQ5\_cmf, review). E\_2\^\{1,1\}(d tau) is holomorphic (it is -E\_2(d tau)/24, and E\_2 is holomorphic, Mathlib's E2\_mdifferentiable) but not modular; the non-holomorphic weight-2 series is E\_2 - 3/(pi y).
+  Found in round AQ (AQ5\_cmf, review). E\_2\^\{1,1\}(d tau) is holomorphic (it is -E\_2(d tau)/24, and E\_2 is holomorphic, Mathlib's E2\_mdifferentiable) but not modular; the non-holomorphic weight-2 series is E\_2 - 3/(pi y). Also: Found in round BC (BC2\_cmeis, review): the paragraph defining the Eisenstein subspace starts with a lower-case letter.
 
   Old:
 
@@ -6209,6 +6237,18 @@ open Verso.Genre.Manual
 
   ```
   in which case $E_2^{1,1}(d \tau)$ is not a modular form
+  ```
+
+  Old:
+
+  ```
+  the **Eisenstein subspace**
+  ```
+
+  New:
+
+  ```
+  The **Eisenstein subspace**
   ```
 
 * [`cmf.eisenstein_label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___eisenstein_label_FLQQ_--statement) — Label of a classical Eisenstein modular form. Kind: Errors in the text. Category: Error or typo.
@@ -6355,7 +6395,7 @@ open Verso.Genre.Manual
   it is understood
   ```
 
-# Modular forms › Classical (16–30 of 46)
+# Modular forms › Classical (16–30 of 47)
 
 * [`cmf.fricke`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___fricke_FLQQ_--statement) — Fricke involution. Kind: Errors in the text. Category: Typo.
 
@@ -6530,6 +6570,46 @@ open Verso.Genre.Manual
   When $\sigma=1$ is the trivial automorphism
   ```
 
+* [`cmf.inner_twist_proved`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___inner_twist_proved_FLQQ_--statement) — Inner twist proved. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  As stated the criterion is neither proved nor refuted, and its proof needs two conditions that the text omits. (1) The Galois conjugate g must have character χφ²: the Sturm bound compares forms of one character, f ⊗ φ has character χφ², and the equalities a\_p(g) = φ(p)a\_p(f) up to B give χ\_g(p) = χ(p)φ(p)² only at the tested primes with a\_p(f) ≠ 0, which need not suffice (for CM forms half of the a\_p vanish). Every inner twist satisfies the condition (Ribet), so no inner twist is lost. It is condition (ii), σ(χ) = χφ², of the rigorous criteria of Best et al., Computing classical modular forms (arXiv:2002.04717, Theorems 11.2.4 and 11.2.8 in the numbering of the arXiv source), with which the LMFDB computed its inner twists (§11.3). (2) At the level lcm(N, cond(φ)², cond(φ)cond(χ)) the forms f ⊗ φ and g ⊗ 1 must agree in every coefficient up to B, so the primes p \| N with p ∤ cond(φ) must be tested as well; testing only the primes p ∤ N cond(φ) is enough at the larger level lcm(N, m², m cond(χ)) with m = lcm(cond(φ), rad(N)). The same paper's Example 11.2.11 (24.2.f.a: two Galois conjugate newforms with the same character agree at 5 and 7, the primes up to the Sturm bound 8 not dividing 24, and first differ at 11) shows, with φ trivial, that the text's test does not identify g as the twist f ⊗ φ; its Remark 11.3.1 says that Magma's InnerTwists, which uses the text's level, implements a weaker form of Theorem 11.2.4 and does not guarantee a rigorous result. Since 2020-01-02 the newform pages no longer mark inner twists as proved (LMFDB commit 5dc559a8, "remove proved (now always true)"), so the editors may prefer to describe Theorem 11.2.8 or to retire the knowl. The corrected text is proved in LeanBridge (round BA). \$\\phi\$ is made \$\\varphi\$, as in the rest of the knowl.
+
+  Old:
+
+  ```
+  for some Galois conjugate newform $g\ne f$ the equality
+  ```
+
+  New:
+
+  ```
+  for some Galois conjugate newform $g\ne f$ of character $\chi\varphi^2$ the equality
+  ```
+
+  Old:
+
+  ```
+  not dividing the level of $f$ or the conductor of $\varphi$
+  ```
+
+  New:
+
+  ```
+  not dividing the conductor of $\varphi$
+  ```
+
+  Old:
+
+  ```
+  $\phi$ it is sufficient
+  ```
+
+  New:
+
+  ```
+  $\varphi$ it is sufficient
+  ```
+
 * [`cmf.label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___label_FLQQ_--statement) — Label of a classical modular form. Kind: Errors in the text. Category: Error or typo.
 
   Found in round AR (AR1\_cmf\_labels, review). The n of the label N.k.a.x.n.i is the Conrey index of the character of the embedded form, the composite of chi with the embedding of its values into C, which is a Galois conjugate of chi; chi itself takes values in the coefficient field and has no Conrey label until it is embedded. The same wording as round AQ's entry for mf.siegel.label.
@@ -6678,6 +6758,8 @@ open Verso.Genre.Manual
   Each space $S_k(N,\chi)$ of
   ```
 
+# Modular forms › Classical (31–45 of 47)
+
 * [`cmf.projective_image`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___projective_image_FLQQ_--statement) — Projective image. Kind: Errors in the text. Category: Error found while formalising.
 
   ρ is the linear representation in 'cmf.artin\_image'; the projective one is ρ̄, as in 'cmf.projective\_field'.
@@ -6693,8 +6775,6 @@ open Verso.Genre.Manual
   ```
   $\bar\rho\colon \Gal(\overline\Q/\Q)\to \PGL_2(\C)$
   ```
-
-# Modular forms › Classical (31–45 of 46)
 
 * [`cmf.relative_dimension`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___relative_dimension_FLQQ_--statement) — Relative dimension. Kind: Errors in the text. Category: Error or typo (for the editors to decide); Typo.
 
@@ -7007,6 +7087,8 @@ open Verso.Genre.Manual
   href{https://pari.math.u-bordeaux.fr/}
   ```
 
+# Modular forms › Classical (46–47 of 47)
+
 * [`rcs.rigor.cmf_eisenstein`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_rcs___rigor___cmf_eisenstein_FLQQ_--statement) — Reliability of the Classical Modular Form Data. Kind: Errors in the text. Category: Broken link.
 
   The link to Pari/GP lacks the colon after "https", so a browser resolves it as a path on the LMFDB. Found on 2026-12-07 while making the blueprint render citations.
@@ -7022,8 +7104,6 @@ open Verso.Genre.Manual
   ```
   href{https://pari.math.u-bordeaux.fr/}
   ```
-
-# Modular forms › Classical (46–46 of 46)
 
 * [`specialfunction.poincare`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_specialfunction___poincare_FLQQ_--statement) — Poincar&eacute; series. Kind: Errors in the text, Wrong labels. Category: Error or typo; Wrong label: should be cmf.
 
@@ -11649,6 +11729,22 @@ open Verso.Genre.Manual
   These invariants will be integral whenever $f=4f_0+h_0^2$ for integral polynomials $f_0$ and $h_0$, as for the equation $y^2=4f_0(x)+h_0(x)^2$ obtained from an integral equation $y^2+h_0(x)y=f_0(x)$.
   ```
 
+* [`g2c.isogeny_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___isogeny_class_FLQQ_--statement) — Isogeny class of an abelian variety. Kind: Errors in the text, Duplicates, Suggested recategorisations. Category: Typo; Duplicate; Suggested category: av.
+
+  Found in round BC (BC3\_niso0, review): the verb agrees with "information", and "its" has no singular antecedent. — Duplicate: Duplicates 'av.isogeny\_class': nearly identical. — Suggested recategorisation: The isogeny class of an abelian variety; nearly identical to av.isogeny\_class.
+
+  Old:
+
+  ```
+  for curves refer to the isogeny class of its
+  ```
+
+  New:
+
+  ```
+  for curves refers to the isogeny class of the curve's
+  ```
+
 * [`g2c.label`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___label_FLQQ_--statement) — Label of a genus 2 curve over \$\\Q\$. Kind: Errors in the text. Category: Typo.
 
   The last sentence lacks its full stop.
@@ -11777,6 +11873,8 @@ open Verso.Genre.Manual
   with $g\in \Z[x]$ defined by $g:=(4f+h^2)/s^2$, where $s^2$ is the largest square dividing all the coefficients of $4f+h^2$.
   ```
 
+# Varieties › Genus 2 curves (16–30 of 42)
+
 * [`g2c.st_group`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___st_group_FLQQ_--statement) — Sato-Tate group of a genus 2 curve over Q. Kind: Errors in the text. Category: Error or typo.
 
   USp(4) occurs exactly when the geometric endomorphism ring End(J\_ℚ̄) is ℤ. A Jacobian with End(J) = ℤ over ℚ but extra endomorphisms over ℚ̄ has a smaller identity component, so its Sato–Tate group is not USp(4): for example, real multiplication defined only over a quadratic field gives ST⁰ = SU(2) × SU(2). g2c.galois\_rep.non\_maximal\_primes itself says "geometric endomorphism ring ℤ, equivalently, curves with Sato-Tate group USp(4)".
@@ -11792,8 +11890,6 @@ open Verso.Genre.Manual
   ```
   has trivial geometric endomorphism ring.
   ```
-
-# Varieties › Genus 2 curves (16–30 of 42)
 
 * [`g2c.st_group_identity_component`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___st_group_identity_component_FLQQ_--statement) — Sato-Tate group identity component. Kind: Errors in the text, Duplicates. Category: Typo; Duplicate.
 
@@ -11866,10 +11962,6 @@ open Verso.Genre.Manual
 * [`g2c.good_reduction`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___good_reduction_FLQQ_--statement) — Primes of good reduction. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: ag.
 
   Duplicates 'ag.good\_reduction': same notion. — Suggested recategorisation: Good reduction of a variety over Q, which duplicates ag.good\_reduction; only the closing LMFDB remark is about genus 2 curves.
-
-* [`g2c.isogeny_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___isogeny_class_FLQQ_--statement) — Isogeny class of an abelian variety. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
-
-  Duplicates 'av.isogeny\_class': nearly identical. — Suggested recategorisation: The isogeny class of an abelian variety; nearly identical to av.isogeny\_class.
 
 * [`g2c.mordell_weil_rank`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___mordell_weil_rank_FLQQ_--statement) — Mordell-Weil rank. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
@@ -12349,6 +12441,22 @@ open Verso.Genre.Manual
 
   ```
   \GSp_{2g}(\Z_\ell) \subseteq \GL_{2g}(\Z_\ell) \cong \Aut(T_\ell(A))
+  ```
+
+* [`av.isogeny_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Varieties-miscellaneous/#--informal-preview-_FLQQ_av___isogeny_class_FLQQ_--statement) — Isogeny class of an abelian variety. Kind: Errors in the text. Category: Typo.
+
+  Found in round BC (BC3\_niso0, review): "LFMDB" for "LMFDB"; the verb agrees with "information", and "its" has no singular antecedent.
+
+  Old:
+
+  ```
+  LFMDB pages for curves refer to the isogeny class of its
+  ```
+
+  New:
+
+  ```
+  LMFDB pages for curves refers to the isogeny class of the curve's
   ```
 
 * [`av.simple`](https://cbirkbeck.github.io/LeanBridge/Varieties/Varieties-miscellaneous/#--informal-preview-_FLQQ_av___simple_FLQQ_--statement) — Simple abelian variety. Kind: Errors in the text. Category: Error found while formalising.

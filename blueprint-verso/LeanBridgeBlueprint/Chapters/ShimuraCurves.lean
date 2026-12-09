@@ -345,7 +345,7 @@ and $`\operatorname{discrd}(O)` is the {bpref "shimcurve.disco"}[reduced discrim
 Depends on: {uses "shimcurve.disco"}[] {uses "shimcurve.polarized_order"}[]
 :::
 
-:::definition "shimcurve.order"
+:::definition "shimcurve.order" (lean := "Subalgebra.IsQuaternionOrder, Subalgebra.IsMaximalQuaternionOrder, QuaternionAlgebra.maximalOrderClasses, QuaternionAlgebra.typeNumber, QuaternionAlgebra.not_existsUnique_isMaximalQuaternionOrder, QuaternionAlgebra.finite_maximalOrderClasses, QuaternionAlgebra.typeNumber_negOne_three, QuaternionAlgebra.isDivision_negOne_three")
 *Quaternion order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.order))
 
 Let $`B` be a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] over $`\Q`. An *order* $`O\subset B` is a
@@ -356,8 +356,6 @@ not properly contained in another order of $`B`.
 Unlike {bpref "nf.order"}[orders in number fields], there
 is never a unique maximal order in a rational quaternion
 algebra; however, the number of $`B^\times`-conjugacy classes is finite (and in many cases, there is exactly one $`B^\times`-conjugacy class).
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.IsQuaternionOrder`, `Subalgebra.IsMaximalQuaternionOrder`, `Subalgebra.exists_isMaximalQuaternionOrder_le`, `QuaternionAlgebra.not_existsUnique_isMaximalQuaternionOrder`, `QuaternionAlgebra.exists_isMaximalQuaternionOrder_ne`, `Subalgebra.IsMaximalQuaternionOrder.map`, `Subalgebra.isMaximalQuaternionOrder_iff_exists_eq_map_conj`, `Subalgebra.exists_eq_map_conj_of_isMaximalQuaternionOrder`.
 
 Depends on: {uses "nf.order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::

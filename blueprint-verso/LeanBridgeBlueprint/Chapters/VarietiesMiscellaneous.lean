@@ -153,7 +153,7 @@ An *isogeny* of {bpref "ag.abelian_variety"}[abelian varieties] is a surjective 
 
 Two abelian varieties are *isogenous* if there is an isogeny between them. This defines an equivalence relation on the set of isomorphism classes.  Equivalence classes are called {bpref "av.isogeny_class"}[isogeny classes].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_toSchemeHom_of_surjective`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
 
@@ -171,7 +171,7 @@ When $`K` is a finite field, if the LMFDB contains information about an isogeny 
 
 Isogeny class information listed on LFMDB pages for curves refer to the isogeny class of its {bpref "ag.jacobian"}[Jacobian].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr`, `CategoryTheory.isIsomorphicSetoid`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr`, `CategoryTheory.isIsomorphicSetoid`, `TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`.
 
 Tau Ceti Review: [`CategoryTheory.isIsomorphicSetoid`](https://taucetiproject.org/review/#/d/CategoryTheory.isIsomorphicSetoid).
 

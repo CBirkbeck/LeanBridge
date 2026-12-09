@@ -315,7 +315,7 @@ where $`F` runs over all newforms of weight $`k-1`, level dividing $`N/2` and ch
 
 $$`S_{k/2}(N, \chi, F) =\{ g \in S_0'(N, \chi): T_{p^2} g = \lambda_p(F) g \quad \forall\, p\nmid N\}.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.ShimuraDecomposition`, `ModularForm.shimuraEigenspace`, `ModularForm.shimuraComplement`, `ModularForm.shimuraThetaSpace`, `ModularForm.halfIntegralHeckeCoeff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.ShimuraDecomposition`, `ModularForm.shimuraEigenspace`, `ModularForm.shimuraComplement`, `ModularForm.shimuraThetaSpace`, `ModularForm.halfIntegralHeckeCoeff`, `ModularForm.halfIntegralHeckeOperator`, `ModularForm.mem_shimuraEigenspace_iff`, `ModularForm.hasSum_halfIntegralHeckeFun`.
 :::
 
 :::definition "mf.half_integral_weight.theta" (lean := "ModularForm.thetaSeries, jacobiTheta, ModularForm.thetaSeries_eq, ModularForm.thetaSeries_mem_halfIntegralWeightSpace, hasProd_tsum_zpow_mul_zpow_sq, ModularForm.hasProd_thetaSeries, ModularForm.thetaSeries_eq_eta_pow_five_div, ModularForm.thetaSeries_eq_eta_sq_div")

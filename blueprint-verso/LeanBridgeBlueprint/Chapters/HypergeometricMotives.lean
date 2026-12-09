@@ -157,12 +157,10 @@ where $`(x)_n = x(x+1)\cdots(x+n-1)` is the Pochhammer symbol.
 Depends on: {uses "hgm.cusp_index"}[] {uses "hgm.degree"}[]
 :::
 
-:::definition "hgm.field.label"
+:::definition "hgm.field.label" (lean := "Hypergeometric.Parameters.lmfdbMotiveLabel, Hypergeometric.Parameters.lmfdbLabel, Hypergeometric.abtLabel, Hypergeometric.normalizeMotive, Hypergeometric.Parameters.lmfdbMotiveLabel_eq_lmfdbMotiveLabel_iff, Hypergeometric.Parameters.lmfdbMotiveLabel_eq, Hypergeometric.lmfdbMotiveLabel_exampleParameters, Hypergeometric.lmfdbLabel_exampleParameters")
 *Label of a hypergeometric motive.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/hgm.field.label))
 
 {bpref "hgm.motive"}[Hypergeometric motives] $`H(A,B,t) \in M(\Q,\Q)` are labeled following the pattern of $`H([3,3],[2,2,4],-1/3)` having label A3.3\_B2.2.4\_t-1.3  and the corresponding {bpref "hgm.familes"}[family] having label A3.3\_B2.2.4 .
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Hypergeometric.Parameters.motiveLabel`, `Hypergeometric.Parameters.label`, `Hypergeometric.CuspIndex.labelEntries`.
 
 Depends on: {uses "hgm.familes"}[] {uses "hgm.motive"}[]
 :::

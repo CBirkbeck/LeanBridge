@@ -331,7 +331,7 @@ Depends on: {uses "ag.endomorphism_ring"}[] {uses "av.deligne_module"}[] {uses "
 
 The maximum {bpref "ag.cohen_macaulay_type"}[Cohen-Macaulay type] of the overorders of the {bpref "av.fq.bass_zfv"}[Frobenius order] of the isogeny class.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.maxCohenMacaulayType`, `Subalgebra.maxCohenMacaulayType`, `Subalgebra.cohenMacaulayType`, `Subalgebra.overorders`, `Subalgebra.isBass_iff_maxCohenMacaulayType_eq_one`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.maxCohenMacaulayType`, `Subalgebra.maxCohenMacaulayType`, `Subalgebra.cohenMacaulayType`, `Subalgebra.overorders`, `Subalgebra.isBass_iff_maxCohenMacaulayType_eq_one`, `Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank`.
 
 Depends on: {uses "ag.cohen_macaulay_type"}[] {uses "av.fq.bass_zfv"}[]
 :::

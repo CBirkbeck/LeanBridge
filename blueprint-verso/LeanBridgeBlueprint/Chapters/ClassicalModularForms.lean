@@ -389,7 +389,7 @@ Tau Ceti Review: [`ModularForm.E`](https://taucetiproject.org/review/#/d/Modular
 Depends on: {uses "af.bernoulli_numbers"}[] {uses "af.divisor_function"}[] {uses "cmf"}[] {uses "cmf.level"}[] {uses "cmf.q-expansion"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[]
 :::
 
-:::definition "cmf.eisenstein_form"
+:::definition "cmf.eisenstein_form" (lean := "ModularForm.eisensteinFormSubmodule, ModularForm.eisensteinFormCharSpace, ModularForm.eisensteinSpan, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero, ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries_one, ModularForm.coe_ne_charEisensteinSeries_two_one_one_comp_scaleGL_smul")
 *Holomorphic Eisenstein modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_form))
 
 Let $`k` be a positive integer and let $`\Gamma` be a finite index subgroup of the {bpref "group.sl2z"}[modular group] $`\SL(2,\Z)`.
@@ -399,8 +399,6 @@ the *Eisenstein subspace* $`E_k(\Gamma)` is the orthogonal complement in {bpref 
 An *Eisenstein form* of {bpref "cmf.weight"}[weight] $`k` on $`\Gamma` is a {bpref "cmf"}[modular form] $`f\in E_k(\Gamma)`. For each {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of modulus $`N` the Eisenstein forms in {bpref "cmf"}[$`M_k(N,\chi)`] form a subspace $`E_k(N,\chi)`; these are the Eisenstein forms of weight $`k`, level $`N`, and character $`\chi`.
 
 The space $`E_k(N, \chi)` is spanned by the {bpref "cmf.eisenstein_series"}[$`E_k^{\chi_1, \chi_2}(d \\tau)`] where $`\chi_1 \chi_2 = \chi` and $`d N_1 N_2 \mid N`, unless $`k = 2` and $`\chi = 1`, in which case $`E_2^{1,1}(d \tau)` is not holomorphic, and is replaced by $`E_2^{1,1}(\tau) - d E_2^{1,1}(d \tau)`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.eisensteinFormSubmodule`, `ModularForm.eisensteinFormCharSpace`, `ModularForm.isCompl_eisensteinFormSubmodule_cuspFormSubmodule`, `ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "cmf"}[] {uses "cmf.cusp_form"}[] {uses "cmf.eisenstein_series"}[] {uses "cmf.petersson_scalar_product"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[]
 :::
@@ -786,7 +784,7 @@ In cases where it is not feasible to test this equality, it is still checked at 
 
 The set of inner twists listed for a newform in the LMFDB is always guaranteed to contain all possible inner twists, regardless of whether or not all the listed inner twists have been proved (false positives are, in principle, possible, but not false negatives).  In particular, if no inner twists are listed then the newform provably does not admit any inner twists.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasInnerTwist`, `ModularForm.sturmBound`, `ModularForm.eq_of_sturmBound`, `HeckeRing.GL2.Newform.exists_isTwistBy`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasInnerTwist`, `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound`, `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound`, `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`, `ModularForm.twistOfFactorsThrough_mem_modFormCharSpace`, `ModularForm.sturmBound`, `ModularForm.eq_of_sturmBound`, `HeckeRing.GL2.Newform.exists_isTwistBy`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[] {uses "cmf.sturm_bound"}[]
 :::
@@ -1227,7 +1225,7 @@ Tau Ceti Review: [`HeckeRing.GL2.Newform.IsSelfDual`](https://taucetiproject.org
 Depends on: {uses "cmf.coefficient_field"}[] {uses "cmf.cusp_form"}[] {uses "cmf.newform"}[] {uses "cmf.q-expansion"}[] {uses "lfunction.self-dual"}[] {uses "nf.cm_field"}[] {uses "nf.totally_real"}[]
 :::
 
-:::definition "cmf.shimura_correspondence"
+:::definition "cmf.shimura_correspondence" (lean := "ModularForm.shimuraCorrespondence, ModularForm.halfIntegralHeckeOperator, ModularForm.LSeries_shimuraLift, ModularForm.isShimuraLift_shimuraLift, ModularForm.shimuraLift_comp_halfIntegralHeckeOperator, ModularForm.hasSum_halfIntegralHeckeFun, ModularForm.shimuraCorrespondenceCusp, ModularForm.exists_shimuraLift_thetaSeries_mul_discriminant_ne_zero")
 *Shimura correspondence.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.shimura_correspondence))
 
 Let $`k` be an odd integer, and let $`N` a positive integer divisible by $`4`. Let $`\chi` be a {bpref "character.dirichlet"}[character] modulo $`N`. Let $`t` be a square-free integer. The *Shimura correspondence* is the linear map $`Sh_t:S_{k/2}(N, \chi)\to S_{k-1}(N/2, \chi^2)` defined by the equation
@@ -1243,8 +1241,6 @@ where
 - $`g(z) = \sum_{n\geq1} a_n q^n` is the $`q`-expansion of $`g`.
 
 This map is Hecke linear. If $`k\geq5`, it takes cusp forms to cusp forms.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.shimuraCorrespondence`, `ModularForm.shimuraCorrespondenceCusp`, `ModularForm.isShimuraLift_shimuraLift`, `ModularForm.LSeries_shimuraLift`, `ModularForm.shimuraLift_eq_heckeTNat`, `ModularForm.exists_shimuraLift_thetaSeries_mul_discriminant_ne_zero`.
 
 Depends on: {uses "character.dirichlet"}[]
 :::

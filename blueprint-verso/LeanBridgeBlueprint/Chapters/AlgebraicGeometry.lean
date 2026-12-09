@@ -178,14 +178,12 @@ More information about cluster pictures can be found in _A user's guide to the l
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "ec"}[]
 :::
 
-:::definition "ag.cohen_macaulay_type"
+:::definition "ag.cohen_macaulay_type" (lean := "Subalgebra.cohenMacaulayType, Module.IsCanonicalModule, Subalgebra.traceDual, Subalgebra.isCanonicalModule_traceDual, Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank, Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice, Subalgebra.IsGorenstein, Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice")
 *Cohen-Macaulay type.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.cohen_macaulay_type))
 
 The *Cohen-Macaulay* type of an order $`R`, is the minimal number of generators (as an $`R`-module) of a canonical module of $`R`.
 Note that the trace dual ideal $`R^t =\{ a : \mathrm{Tr}(aR) \subseteq \mathbb{Z} \}` is a canonical module for $`R`. In particular, the Cohen-Macaulay type equals
 $`\max \{ \dim_{R/\mathfrak{l}} \frac{R^t}{\mathfrak{l}R^t} \}_{\mathfrak{l}}`, where $`\mathfrak{l}` runs over the maximal ideals of $`R`. The order is called Gorenstein if the Cohen-Macaulay type equals $`1`. This is the case precisely when every fractional $`R`-ideal $`I` with $`(I:I)` is invertible.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subalgebra.cohenMacaulayType`, `Subalgebra.cohenMacaulayTypeAt`, `Subalgebra.traceDual`, `Subalgebra.IsGorenstein`, `Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice`, `Subalgebra.cohenMacaulayType_eq_one_iff_isUnit_traceDualFractionalIdeal`, `Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice`, `Subalgebra.traceDual_div_traceDual_div`.
 :::
 
 :::definition "ag.complex_multiplication"
@@ -343,27 +341,23 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https:/
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.simple"}[]
 :::
 
-:::definition "ag.gonality"
+:::definition "ag.gonality" (lean := "AlgebraicGeometry.Scheme.morphismGonality, AlgebraicGeometry.Scheme.Hom.functionFieldDegree, AlgebraicGeometry.Scheme.isLeast_morphismGonality, AlgebraicGeometry.Scheme.gonality, AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme, AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_smooth, AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine, AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isAlgebraicCurveOver")
 *Gonality of a curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.gonality))
 
 The *gonality* (or *$`k`-gonality*) of an integral {bpref "ag.curve"}[algebraic curve] $`X` over a field $`k` is the minimal degree of a dominant $`k`-morphism $`X \to \mathbb{P}^1_k`.  Equivalently, it is the minimum of $`[k(X):k(t)]` as $`t` ranges over (transcendental) elements of the function field $`k(X)` of $`X`.
 
 The base extension of any dominant morphism $`X \to \mathbb{P}^1_k`  is a dominant morphism $`X_{\overline{k}} \to \mathbb{P}^1_{\overline{k}}`, so the {bpref "ag.gonality_geom"}[geometric gonality] of $`X` is less than or equal to the $`k`-gonality of $`X`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.morphismGonality`, `AlgebraicGeometry.Scheme.Hom.functionFieldDegree`, `AlgebraicGeometry.Scheme.gonality`, `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme`, `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_smooth`, `AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme`.
-
 Depends on: {uses "ag.curve"}[]
 :::
 
-:::definition "ag.gonality_geom"
+:::definition "ag.gonality_geom" (lean := "AlgebraicGeometry.Scheme.geometricMorphismGonality, AlgebraicGeometry.Scheme.geometricBaseChange, AlgebraicGeometry.Scheme.morphismGonality, AlgebraicGeometry.Scheme.isLeast_geometricMorphismGonality, AlgebraicGeometry.Scheme.geometricMorphismGonality_pos, AlgebraicGeometry.Scheme.geometricGonality, AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality, AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth")
 *Geometric gonality.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.gonality_geom))
 
 Let $`X` be a geometrically integral {bpref "ag.curve"}[algebraic curve] over a field $`k`.
 Let $`\overline{k}` be an {bpref "nf.algebraic_closure"}[algebraic closure] of $`k`.
 Let $`X_{\overline{k}}` be the base extension.
 The *geometric gonality* (or *$`\overline{k}`-gonality*) of $`X` is the {bpref "ag.gonality"}[gonality] of $`X_{\overline{k}}`, that is, the minimal degree of a dominant morphism $`X_{\overline{k}} \to \mathbb{P}^1_{\overline{k}}`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.geometricMorphismGonality`, `AlgebraicGeometry.Scheme.morphismGonality`, `AlgebraicGeometry.Scheme.geometricBaseChange`, `AlgebraicGeometry.Scheme.geometricGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth`, `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_geometricMorphismGonality`, `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.gonality"}[]
 :::
