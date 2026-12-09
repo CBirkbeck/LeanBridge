@@ -59,7 +59,7 @@ jobs:
       - name: Fetch Mathlib's cache
         run: lake exe cache get
       - name: Restore Tau Ceti and LeanBridge build outputs
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: |
             .lake/packages/TauCeti/.lake/build
@@ -81,7 +81,7 @@ jobs:
         run: ./scripts/build-modules.sh
       - name: Save Tau Ceti and LeanBridge build outputs
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             .lake/packages/TauCeti/.lake/build

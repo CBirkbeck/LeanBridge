@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       # The Lean caches can outgrow the runner's free disk ("No space left on device" while
       # restoring them), so remove large preinstalled toolchains that the build does not use.
       - name: Free disk space
@@ -49,7 +49,7 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Restore Lake packages and LeanBridge build outputs
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: |
             blueprint-verso/.lake/packages
@@ -77,14 +77,14 @@ jobs:
         run: ./scripts/ci-pages.sh
       - name: Save Lake packages and LeanBridge build outputs
         if: ${{ !cancelled() }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             blueprint-verso/.lake/packages
             !blueprint-verso/.lake/packages/mathlib
             .lake/build
           key: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: blueprint-verso/_out/site/html-multi
 
@@ -97,4 +97,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
