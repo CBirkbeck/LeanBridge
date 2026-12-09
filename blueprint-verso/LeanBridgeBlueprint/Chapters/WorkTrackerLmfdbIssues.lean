@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-643 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+646 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -1523,7 +1523,7 @@ open Verso.Genre.Manual
 
   Defines Aut(K/F) for an arbitrary field extension and characterises Galois extensions by its order: general field theory with nothing about local fields, though it could sit with Galois groups in gg (gg.field\_automorphisms cites it). Another possible category: 'gg'. Confidence: medium.
 
-# Fields › Number fields (1–15 of 31)
+# Fields › Number fields (1–15 of 32)
 
 * [`nf.abs_discriminant`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___abs_discriminant_FLQQ_--statement) — Absolute discriminant of a number field. Kind: Errors in the text. Category: Wrong Mathlib link.
 
@@ -1887,7 +1887,7 @@ open Verso.Genre.Manual
   $K_v$ of $K$ at $v$ is the completion of $K$ for any one of these metrics, which is also a topological field; the completions for two of them are isomorphic as topological fields, by an isomorphism extending the identity of $K$.
   ```
 
-# Fields › Number fields (16–30 of 31)
+# Fields › Number fields (16–30 of 32)
 
 * [`nf.prime`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___prime_FLQQ_--statement) — Prime of a number field. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -1943,6 +1943,34 @@ open Verso.Genre.Manual
 
   ```
   and let $N$ be a normal closure of $K$,
+  ```
+
+* [`nf.serre_odlyzko_bound`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___serre_odlyzko_bound_FLQQ_--statement) — Serre Odlyzko bound. Kind: Errors in the text. Category: Typo.
+
+  Two typos: 'for' for 'be', and a comma for the period that ends a paragraph (a new paragraph begins with 'Consequently'). Found in round BG (BG3\_etaodlyzko, reviewed), 2026-12-09.
+
+  Old:
+
+  ```
+  let $C_n$ for the minimum
+  ```
+
+  New:
+
+  ```
+  let $C_n$ be the minimum
+  ```
+
+  Old:
+
+  ```
+  we refer to as the **Serre Odlyzko bound**,
+  ```
+
+  New:
+
+  ```
+  we refer to as the **Serre Odlyzko bound**.
   ```
 
 * [`nf.sextic_twin`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___sextic_twin_FLQQ_--statement) — Twin sextic algebra. Kind: Errors in the text, Suggested recategorisations. Category: Typo; Suggested category: gg.
@@ -2077,11 +2105,11 @@ open Verso.Genre.Manual
 
   Defines sibling fields and algebras (non-isomorphic, with isomorphic Galois closures) over any ground field; 'gg.other\_representations' gives their group-theoretic side, although the number field pages display sibling fields. Another possible category: 'nf'. Confidence: medium.
 
+# Fields › Number fields (31–32 of 32)
+
 * [`nf.stem_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___stem_field_FLQQ_--statement) — Stem field for a Galois extension. Kind: Suggested recategorisations. Category: Suggested category: gg.
 
   Stem fields of a Galois extension are the fields whose Galois closure it is, that is the fields attached to its transitive permutation representations, used by 'gg.resolvents' and 'artin.stem\_field'; the definition itself is general field theory, so 'ring' would fit as well. Another possible category: 'ring'. Confidence: low.
-
-# Fields › Number fields (31–31 of 31)
 
 * [`nf.weil_polynomial`](https://cbirkbeck.github.io/LeanBridge/Fields/Number-fields/#--informal-preview-_FLQQ_nf___weil_polynomial_FLQQ_--statement) — Weil polynomial. Kind: Suggested recategorisations. Category: Suggested category: av.fq.
 
@@ -3661,7 +3689,7 @@ open Verso.Genre.Manual
 
   Defines the order, cyclicity, commutativity, solvability and character table of an abstract group, duplicating group.order, group.cyclic, group.abelian and group.solvable; the gg prefix only records that Galois-group pages display them under this heading. Another possible category: 'gg'. Confidence: medium.
 
-# Groups › Lattices (1–15 of 31)
+# Groups › Lattices (1–15 of 32)
 
 * [`lattice.algebraic`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___algebraic_FLQQ_--statement) — Algebraic lattice. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -3737,6 +3765,22 @@ open Verso.Genre.Manual
 
   ```
   is the quantity $2^{-v_2(D)} D \pmod{8}$
+  ```
+
+* [`lattice.discriminant_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___discriminant_group_FLQQ_--statement) — Discriminant group. Kind: Errors in the text. Category: Error or typo.
+
+  The discriminant form and the signature determine the genus only together with the parity: E8 and ⟨1⟩⁸ are both unimodular (trivial discriminant group) of signature (8, 0), but one is even and the other odd, so they lie in different genera (Nikulin's Corollary 1.9.4 is stated for even lattices). Found in round BF (BF5\_nikulin, reviewed), 2026-12-09.
+
+  Old:
+
+  ```
+  together with the {{KNOWL("lattice.signature", "signature")}} they uniquely determine the genus of $L$.
+  ```
+
+  New:
+
+  ```
+  together with the {{KNOWL("lattice.signature", "signature")}} and the {{KNOWL("lattice.parity", "parity")}} of $L$ they uniquely determine the genus of $L$.
   ```
 
 * [`lattice.dual`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___dual_FLQQ_--statement) — Dual lattice. Kind: Errors in the text. Category: Error or typo.
@@ -4019,6 +4063,8 @@ open Verso.Genre.Manual
   which asks for the maximum number of unit spheres with non-overlapping interiors in dimension $n$ which are all tangent to a single unit sphere.
   ```
 
+# Groups › Lattices (16–30 of 32)
+
 * [`lattice.level`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___level_FLQQ_--statement) — Level of an integral lattice. Kind: Errors in the text. Category: Error or typo.
 
   No integer is smallest with this property, since N = 0 and every negative multiple of the level also satisfy it; the level is the smallest positive one. The parenthetical is false for odd lattices: ℤ with B(x, y) = xy has discriminant 1 and e = 1, but level 2, since N·B(1, 1) = N must be even. When 2 does not divide the discriminant the only 2-adic block is unimodular, of type I exactly when L is odd, so the level is e for even L and 2e for odd L, as the main rule gives.
@@ -4046,8 +4092,6 @@ open Verso.Genre.Manual
   ```
   (or if $2$ does not divide the {{ KNOWL("lattice.discriminant", "discriminant")}} and $L$ is {{KNOWL("lattice.parity", "even")}})
   ```
-
-# Groups › Lattices (16–30 of 31)
 
 * [`lattice.minimal_vector`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___minimal_vector_FLQQ_--statement) — Minimum. Kind: Errors in the text, Duplicates. Category: Error or typo (for the editors to decide); Duplicate.
 
@@ -4357,6 +4401,8 @@ open Verso.Genre.Manual
   if it can be written as $L = L_1 \otimes L_2$ for some integral lattices $L_1$ and $L_2$ of rank at least $2$.
   ```
 
+# Groups › Lattices (31–32 of 32)
+
 * [`lattice.unimodular`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___unimodular_FLQQ_--statement) — Unimodular lattice. Kind: Errors in the text. Category: Error or typo.
 
   lattice.determinant is the signed determinant of a Gram matrix, and the database has indefinite lattices of signature (n₊, n₋), whose determinant has the sign (−1)\^\{n₋\}. So the hyperbolic plane U (determinant −1) and ⟨1⟩ ⊕ ⟨−1⟩, which are self-dual and so unimodular in the sense of lattice.discriminant\_group, are not unimodular by this definition, and neither are the even unimodular lattices U\^\{⊕r\} ⊕ E₈\^\{⊕s\} with r odd of lattice.hyperbolic\_plane.
@@ -4372,8 +4418,6 @@ open Verso.Genre.Manual
   ```
   is equal to $\pm 1$.
   ```
-
-# Groups › Lattices (31–31 of 31)
 
 * [`lattice.positive_definite`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___positive_definite_FLQQ_--statement) — Positive definite lattice. Kind: Duplicates. Category: Duplicate.
 
@@ -6029,6 +6073,34 @@ open Verso.Genre.Manual
 
   ```
   the larger spaces of forms of level
+  ```
+
+* [`rcs.source.mf.bianchi`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_rcs___source___mf___bianchi_FLQQ_--statement) — Source of Bianchi modular form data. Kind: Errors in the text. Category: Typo.
+
+  Two links begin with a doubled 'http://', as already recorded for dq.mf.bianchi.source. Found in round BG (BG4\_smallsteps, reviewed), 2026-12-09.
+
+  Old:
+
+  ```
+  (http://http://www.warwick.ac.uk/staff/J.E.Cremona/theses/JCthesis-scan.pdf)
+  ```
+
+  New:
+
+  ```
+  (http://www.warwick.ac.uk/staff/J.E.Cremona/theses/JCthesis-scan.pdf)
+  ```
+
+  Old:
+
+  ```
+  (http://http://www.numdam.org/article/CM_1984__51_3_275_0.pdf)
+  ```
+
+  New:
+
+  ```
+  (http://www.numdam.org/article/CM_1984__51_3_275_0.pdf)
   ```
 
 # Modular forms › Classical (1–15 of 47)

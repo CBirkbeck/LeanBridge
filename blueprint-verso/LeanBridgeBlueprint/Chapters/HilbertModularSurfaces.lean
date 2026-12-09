@@ -73,7 +73,7 @@ $$`\chi = \sum_{i=0}^{2\dim X} (-1)^i \cdot H^i(X(\mathbb{C}), \mathbb{Z})`
 
 where the cohomology is singular cohomology on the topological space $`X(\mathbb{C})`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.topologicalEulerNumber`, `AlgebraicGeometry.Scheme.bettiNumber`, `AlgebraicGeometry.Scheme.ComplexPoint`, `AlgebraicGeometry.Scheme.ComplexPoint.continuous_eval`, `TopCat.singularCohomology`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.topologicalEulerNumber`, `AlgebraicGeometry.Scheme.bettiNumber`, `AlgebraicGeometry.Scheme.ComplexPoint`, `TopCat.singularCohomology`, `AlgebraicGeometry.Scheme.ComplexPoint.homeomorphPoints`, `TauCeti.SchemePointTopology.pointsFunctor`, `AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation`, `AlgebraicGeometry.Scheme.topologicalEulerNumber_eq_sum_pointsFunctor`.
 
 Tau Ceti Review: [`TopCat.singularCohomology`](https://taucetiproject.org/review/#/d/TopCat.singularCohomology).
 :::

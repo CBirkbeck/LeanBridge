@@ -2003,7 +2003,7 @@ Tau Ceti Review: [`Group.IsSolvable`](https://taucetiproject.org/review/#/d/Grou
 Depends on: {uses "group"}[] {uses "group.abelian"}[] {uses "group.normal_series"}[]
 :::
 
-:::definition "group.sp2gr" (lean := "Matrix.symplecticGroup, Matrix.map_mem_symplecticGroup_iff, Matrix.pfaffian, Matrix.pfaffian_transpose_mul_mul, SymplecticGroup.det_eq_one, SymplecticGroup.toSL")
+:::definition "group.sp2gr" (lean := "Matrix.symplecticGroup, Matrix.map_mem_symplecticGroup_iff, Matrix.pairPfaffian, Matrix.pairPfaffian_transpose_mul_mul, SymplecticGroup.det_eq_one, SymplecticGroup.toSL")
 *Symplectic group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.sp2gr))
 
 The real symplectic group of degree $`g` denoted by $`\Sp(2g,\R)` is defined as

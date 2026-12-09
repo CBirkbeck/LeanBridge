@@ -694,7 +694,7 @@ Tau Ceti Review: [`IsDedekindDomain.HeightOneSpectrum.adicCompletion`](https://t
 Depends on: {uses "lf.ring_of_integers"}[] {uses "nf"}[] {uses "nf.local_algebra"}[] {uses "nf.prime"}[] {uses "ring.dedekind_domain"}[] {uses "ring.field_of_fractions"}[] {uses "ring.fractional_ideal"}[] {uses "ring.integral_domain"}[] {uses "ring.irreducible"}[]
 :::
 
-:::definition "nf.padic_completion.search" (lean := "AbsoluteValue.Place, AbsoluteValue.Place.IsArchimedean, AbsoluteValue.Place.isArchimedean_iff_isReal_or_isComplex, AbsoluteValue.Place.not_isArchimedean_iff_exists_finitePlace, AbsoluteValue.Completion, AbsoluteValue.Place.Completion, AbsoluteValue.Place.completionRingEquiv")
+:::definition "nf.padic_completion.search" (lean := "AbsoluteValue.QuotientPlace, AbsoluteValue.QuotientPlace.IsArchimedean, AbsoluteValue.QuotientPlace.isArchimedean_iff_isReal_or_isComplex, AbsoluteValue.QuotientPlace.not_isArchimedean_iff_exists_finitePlace, AbsoluteValue.Completion, AbsoluteValue.QuotientPlace.Completion, AbsoluteValue.QuotientPlace.completionRingEquiv")
 *Searching $`p`-adic completions of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.padic_completion.search))
 
 {bpref "nf.place"}[]
@@ -722,7 +722,7 @@ Tau Ceti Review: [`PrimeSpectrum`](https://taucetiproject.org/review/#/d/PrimeSp
 Depends on: {uses "nf"}[] {uses "nf.frobenius_cycle_types"}[] {uses "nf.ramified_primes"}[] {uses "nf.ring_of_integers"}[] {uses "nf.spectrum_ring_of_integers"}[]
 :::
 
-:::definition "nf.place" (lean := "AbsoluteValue.Place, AbsoluteValue.Place.IsArchimedean, AbsoluteValue.Place.isArchimedean_iff_isReal_or_isComplex, AbsoluteValue.Place.not_isArchimedean_iff_exists_finitePlace, AbsoluteValue.Completion, AbsoluteValue.Place.Completion, AbsoluteValue.Place.completionRingEquiv")
+:::definition "nf.place" (lean := "AbsoluteValue.QuotientPlace, AbsoluteValue.QuotientPlace.IsArchimedean, AbsoluteValue.QuotientPlace.isArchimedean_iff_isReal_or_isComplex, AbsoluteValue.QuotientPlace.not_isArchimedean_iff_exists_finitePlace, AbsoluteValue.Completion, AbsoluteValue.QuotientPlace.Completion, AbsoluteValue.QuotientPlace.completionRingEquiv, AbsoluteValue.QuotientPlace.equivPlace")
 *Place of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.place))
 
 A *place* $`v` of a field $`K` is an equivalence class of non-trivial {bpref "nf.absolute_value"}[absolute values] on $`K`.  As with absolute values, places may be classified as archimedean or nonarchimedean, since these properties are preserved under equivalence.
@@ -960,7 +960,7 @@ and $`\gamma` is the Euler–Mascheroni constant.  Lower bounds for the $`C_n` w
 
 Consequently, any number field whose root discriminant lies below $`\Omega` can be considered to have small discriminant.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.serreOdlyzkoBound`, `NumberField.minRootDiscr`, `NumberField.SerreOdlyzkoInequality`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.serreOdlyzkoBound`, `NumberField.minRootDiscr`, `NumberField.SerreOdlyzkoInequality`, `NumberField.minRootDiscr_le`, `NumberField.exists_rootDiscr_eq_minRootDiscr`, `NumberField.serreOdlyzkoBound_gt_d4`, `NumberField.serreOdlyzkoBound_lt_d4`.
 
 Depends on: {uses "lfunction.rh"}[] {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.root_discriminant"}[]
 :::

@@ -77,6 +77,8 @@ Over $`\Q` these correspond to rational points in the fiber of the map $`j\colon
 $$`-3,-4,-7,-8,-11,-12,-16,-19,-27, -27, -43,-67,-163,`
  of {bpref "nf.order"}[imaginary quadratic orders] of {bpref "nf.class_number"}[class number] one.  These $`13` orders lie in $`9` distinct imaginary quadratic fields.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.classNumberOneOrderDiscriminants`, `TauCeti.heegnerDiscriminants`, `LeanBridge.card_classNumberOneOrderDiscriminants`, `LeanBridge.card_heegnerDiscriminants`, `LeanBridge.card_pic_numberFieldOrder_eq_one`, `NumberField.exists_numberFieldOrder_discr_eq_neg_mem_iff`, `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff_of_mem_heegnerDiscriminants`, `TauCeti.Multiquadratic.nonempty_algEquiv_quadraticAlgebra_discr`.
+
 Depends on: {uses "ec.complex_multiplication"}[] {uses "modcurve"}[] {uses "nf.class_number"}[] {uses "nf.order"}[]
 :::
 

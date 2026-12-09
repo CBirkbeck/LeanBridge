@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Stated in roadmap" =>
 
-32 entries. Nothing formalised yet, but a Tau Ceti roadmap aims at it.
+31 entries. Nothing formalised yet, but a Tau Ceti roadmap aims at it.
 
 # Hypergeometric motives
 
@@ -61,7 +61,6 @@ open Verso.Genre.Manual
 
 # Varieties › Modular curves
 
-* [`modcurve.cm_discriminants`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cm_discriminants_FLQQ_--statement) — CM points. Difficulty: very hard, theory. *Blocked by:* X\_H with its j-map (CM points in j-fibres) and the class number one theorem (Heegner–Baker–Stark) Note: Missing: CM points as rational points of X\_H in the j-fibres over the 13 CM j-invariants (needs X\_H with its j-map) and the class number one theorem for imaginary quadratic orders that yields the list. Roadmap: TauCetiRoadmap/ImaginaryQuadraticClassNumber/README.md:146
 * [`modcurve.cusps`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusps_FLQQ_--statement) — Cusps of a modular curve. Difficulty: very hard, theory. *Blocked by:* the curve X\_H over ℚ with its j-map to X(1) ≅ ℙ¹ (cusps are the fibre over ∞) Note: Missing: The curve X\_H over ℚ with its j-map to X(1) ≅ ℙ¹, so that the cusps are its fibre over ∞ (the complement of Y\_H) with their Gal\_ℚ-action. Roadmap: TauCetiRoadmap/ModularCurves/README.md:2206
 * [`modcurve.elliptic_curve_of_point`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___elliptic_curve_of_point_FLQQ_--statement) — Elliptic curve associated to a rational point. Difficulty: very hard, theory. *Blocked by:* X\_H over ℚ and the bijection of its non-cuspidal K-points with K-rational H-level structures (−1 ∈ H), all quadratic twists in one class (no isomorphisms of pairs between different curves); the minimal-twist listing is display Note: Missing: The curve X\_H over ℚ with the moduli bijection between its non-cuspidal K-points and pairs (E, \[ι\]\_H); the display convention (list the minimal quadratic twist once) is then immediate. Roadmap: PR \#1727 (draft): TauCetiRoadmap/AdelicImagesAndModularCurves/README.md §5.2 Points of X\_H and Galois images, lines 1469–1491
 * [`modcurve.embedded_model`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___embedded_model_FLQQ_--statement) — Embedded model. Difficulty: very hard, theory. *Blocked by:* X\_G over ℚ, the canonical map (ag.canonical\_model), spaces of modular forms for G over ℚ, and the Riemann–Roch embedding in the lowest even weight Note: Missing: X\_G over ℚ and spaces of modular forms of even weight for an open G ≤ GL₂(Ẑ) with their ℚ-structure, giving the map of X\_G to the projectivised space whose image is the embedded model. Roadmap: PR \#1726 (draft): TauCetiRoadmap/CanonicalModelsAndGonality/README.md §9.4 The LMFDB model dictionary, line 1933 (also lines 142–146 and the knowl list, line 2104)

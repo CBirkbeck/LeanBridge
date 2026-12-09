@@ -206,14 +206,14 @@ For a set of generators $`\{u_1+L,\ldots, u_r+L\}` of $`L^\vee/L`, one can repre
 
 The isometry class of the pair $`(L^\vee/L, Q_L)` as a finite abelian group equipped with a torsion quadratic form (resp. of the pair $`(L^\vee/L, B_L)` as a finite abelian group equipped with a torsion bilinear form, if $`L` is odd) is uniquely determined by the {bpref "lattice.genus"}[genus] of $`L`. Its isometry class is thus an intrinsic invariant of the genus, and together with the {bpref "lattice.signature"}[signature] they uniquely determine the genus of $`L`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.DiscriminantGroup`, `TauCeti.IntegralLattice.discriminantPairing`, `TauCeti.IntegralLattice.torsionQuadraticForm`, `TauCeti.IntegralLattice.IsDiscriminantGramMatrix`, `TauCeti.IntegralLattice.isDiscriminantGramMatrix_form`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.DiscriminantGroup`, `TauCeti.IntegralLattice.discriminantPairing`, `TauCeti.IntegralLattice.torsionQuadraticForm`, `TauCeti.IntegralLattice.IsDiscriminantGramMatrix`, `TauCeti.IntegralLattice.isDiscriminantGramMatrix_form`, `TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantBilinearModule`, `TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq`, `TauCeti.IntegralLattice.sameGenus_of_isometry_discriminantQuadraticModule`.
 
 Tau Ceti Review: [`TauCeti.IntegralLattice.DiscriminantGroup`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.DiscriminantGroup), [`TauCeti.IntegralLattice.discriminantPairing`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminantPairing).
 
 Depends on: {uses "group.abelian"}[] {uses "lattice.definition"}[] {uses "lattice.dual"}[] {uses "lattice.genus"}[] {uses "lattice.parity"}[] {uses "lattice.signature"}[]
 :::
 
-:::definition "lattice.dual" (lean := "TauCeti.IntegralLattice.dualCarrier, TauCeti.IntegralLattice.rescaledDual, TauCeti.IntegralLattice.dualScale, TauCeti.IntegralLattice.scaleIdeal_rescaledDual, TauCeti.IntegralLattice.eq_rescaledDual")
+:::definition "lattice.dual" (lean := "TauCeti.IntegralLattice.dualCarrier, TauCeti.IntegralLattice.primitiveRescaledDual, TauCeti.IntegralLattice.dualScale, TauCeti.IntegralLattice.scaleIdeal_primitiveRescaledDual, TauCeti.IntegralLattice.eq_primitiveRescaledDual, TauCeti.IntegralLattice.primitiveRescaledDual_eq_rescaledDual")
 *Dual lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.dual))
 
 For an {bpref "lattice.definition"}[integral lattice], $`L`, its *dual* is the set $`L^\#=\{\vec{v}\in \Q L:B(\vec{v},L)\subseteq \mathbb{Z}\}`. There is a unique rescaling of the bilinear map $`B` for which $`L^\#` is a {bpref "lattice.primitive"}[primitive] integral lattice; we will refer to the resulting integral lattice as the *rescaled dual* of $`L`.
@@ -381,9 +381,9 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `QuadraticMap.Represents`, `ZLattice.thetaSeries`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ModularForm.thetaSeries_mem_halfIntegralWeightSpace`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `QuadraticMap.Represents`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ModularForm.thetaSeries_mem_halfIntegralWeightSpace`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`.
 
-Tau Ceti Review: [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents), [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice).
+Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
@@ -490,7 +490,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.minimum`](https://taucetiproject.org/
 Depends on: {uses "lattice.definition"}[]
 :::
 
-:::definition "lattice.name" (lean := "TauCeti.IntegralLattice.typeARootLattice, TauCeti.IntegralLattice.checkerboardLattice, TauCeti.IntegralLattice.typeE₈RootLattice, TauCeti.IntegralLattice.unitLattice, TauCeti.IntegralLattice.rescaledDual, TauCeti.IntegralLattice.typeAThreeIsometryCheckerboardLattice, TauCeti.IntegralLattice.typeAThreeRescaledDualIsometry")
+:::definition "lattice.name" (lean := "TauCeti.IntegralLattice.typeARootLattice, TauCeti.IntegralLattice.checkerboardLattice, TauCeti.IntegralLattice.typeE₈RootLattice, TauCeti.IntegralLattice.unitLattice, TauCeti.IntegralLattice.primitiveRescaledDual, TauCeti.IntegralLattice.typeAThreeIsometryCheckerboardLattice, TauCeti.IntegralLattice.typeAThreeRescaledDualIsometry")
 *Name of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.name))
 
 Certain {bpref "lattice.definition"}[integral lattices] have names in the LMFDB. These include {bpref "lattice.root_lattice"}[root lattices] (A2...A14, D3=A3, E8), duals of root lattices (A3\\*=D3\\*), square lattices (Z2, Z3), and the Leech lattice (Leech).

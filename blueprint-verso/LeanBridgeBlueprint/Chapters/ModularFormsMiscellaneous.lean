@@ -133,9 +133,9 @@ A general framework, also valid in several dimensions, has been given by W. Nahm
 $$`f(z)=\sum_{N\in\Z_{\ge0}^d}\dfrac{q^{(1/2)N^tAN+BN+C}}{\prod_{1\le i\le d}(q)_{n_i}}\;,`
  where $`N=(n_1,\dots,n_d)^t` is considered as a column vector and the $`n_i` range though all nonnegative integers. The question is to determine all triples $`(A,B,C)` such that $`f` is {bpref "mf.transformation_property"}[modular] on some subgroup of {bpref "group.sl2z"}[$`\Gamma`]. For $`d=1`, the above examples give $`(A,B,C)=(1,1/2,1/24)`, $`(1,-1/2,1/24)`, and $`(1,0,-1/48)`, and the Rogers&#8210;Ramanujan identities give the additional examples $`(A,B,C)=(2,1,11/60)` and $`(2,0,-1/60)`. It has been shown by Don Zagier that together with two other identities corresponding to $`(A,B,C)=(1/2,1,1/40)` and $`(1/2,0,-1/40)`, these are the only examples in dimension $`1`. On the other hand, for $`d=2` many examples are known, but the complete list has not been found.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `Nat.Partition.card_odds_eq_card_distincts`, `Nat.Partition.genFun`, `ModularForm.eta`, `TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `ModularForm.eta`, `Nat.Partition.card_odds_eq_card_distincts`, `hasSum_tprod_one_sub_mul_pow_add_one`, `ModularForm.hasSum_eta`, `ModularForm.hasSum_eta_two_mul_div_eta`, `ModularForm.hasSum_two_mul_eta_two_mul_div_eta`, `ModularForm.hasSum_eta_div_two_div_eta`, `ModularForm.hasSum_eta_sq_div_eta_div_two_mul_eta_two_mul`.
 
-Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`](https://taucetiproject.org/review/#/d/TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd).
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta).
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.half_integral_weight.dedekind_eta"}[] {uses "mf.transformation_property"}[]
 :::

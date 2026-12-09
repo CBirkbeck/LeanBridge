@@ -1524,7 +1524,7 @@
   },
   "ec.bsdconjecture": {
     "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.WeakBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
+    "WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.strongBirchSwinnertonDyer_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
     "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic"
@@ -1717,6 +1717,16 @@
     "WeierstrassCurve.tateModuleGaloisRepresentation": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois",
     "WeierstrassCurve.free_tateModule": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic",
     "WeierstrassCurve.finrank_tateModule": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic"
+  },
+  "ec.period": {
+    "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
+    "WeierstrassCurve.localPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
+    "WeierstrassCurve.complexPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
+    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.realPeriod_eq_of_basis_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
+    "WeierstrassCurve.complexPeriod_eq_of_basis": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriodLattice",
+    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
   },
   "ec.potential_good_reduction": {
     "WeierstrassCurve.HasPotentialEverywhereGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction",
@@ -3204,8 +3214,8 @@
   "group.sp2gr": {
     "Matrix.symplecticGroup": "Mathlib.LinearAlgebra.SymplecticGroup",
     "Matrix.map_mem_symplecticGroup_iff": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian",
-    "Matrix.pfaffian": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian",
-    "Matrix.pfaffian_transpose_mul_mul": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian",
+    "Matrix.pairPfaffian": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian",
+    "Matrix.pairPfaffian_transpose_mul_mul": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian",
     "SymplecticGroup.det_eq_one": "Mathlib.LinearAlgebra.SymplecticGroup",
     "SymplecticGroup.toSL": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GammaOne"
   },
@@ -3673,10 +3683,11 @@
   },
   "lattice.dual": {
     "TauCeti.IntegralLattice.dualCarrier": "TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic",
-    "TauCeti.IntegralLattice.rescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
+    "TauCeti.IntegralLattice.primitiveRescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
     "TauCeti.IntegralLattice.dualScale": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
-    "TauCeti.IntegralLattice.scaleIdeal_rescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
-    "TauCeti.IntegralLattice.eq_rescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual"
+    "TauCeti.IntegralLattice.scaleIdeal_primitiveRescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
+    "TauCeti.IntegralLattice.eq_primitiveRescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
+    "TauCeti.IntegralLattice.primitiveRescaledDual_eq_rescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual"
   },
   "lattice.euclidean_basis": {
     "Matrix.gram": "Mathlib.Analysis.InnerProductSpace.GramMatrix",
@@ -3803,7 +3814,7 @@
     "TauCeti.IntegralLattice.checkerboardLattice": "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic",
     "TauCeti.IntegralLattice.typeE₈RootLattice": "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic",
     "TauCeti.IntegralLattice.unitLattice": "TauCeti.LinearAlgebra.IntegralLattice.Unit",
-    "TauCeti.IntegralLattice.rescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
+    "TauCeti.IntegralLattice.primitiveRescaledDual": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual",
     "TauCeti.IntegralLattice.typeAThreeIsometryCheckerboardLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.NamedLattices",
     "TauCeti.IntegralLattice.typeAThreeRescaledDualIsometry": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.NamedLattices"
   },
@@ -4047,7 +4058,7 @@
     "Polynomial.IsEisensteinAt": "Mathlib.RingTheory.Polynomial.Eisenstein.Basic",
     "Polynomial.IsEisensteinAt.irreducible": "Mathlib.RingTheory.Polynomial.Eisenstein.Basic",
     "TauCeti.isTotallyRamified_iff_exists_eisenstein_generator": "TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified",
-    "Polynomial.IsEisensteinAt.irreducible_map": "LeanBridge.ForMathlib.RingTheory.Polynomial.Eisenstein.Irreducible",
+    "Polynomial.IsEisensteinAt.irreducible_map_of_isGCDMonoid": "LeanBridge.ForMathlib.RingTheory.Polynomial.Eisenstein.Irreducible",
     "Polynomial.IsEisensteinAt.irreducible_map_of_monic": "LeanBridge.ForMathlib.RingTheory.Polynomial.Eisenstein.Irreducible"
   },
   "lf.family_base": {
@@ -5719,13 +5730,13 @@
     "IsDedekindDomain.HeightOneSpectrum.valuation": "Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation"
   },
   "nf.padic_completion.search": {
-    "AbsoluteValue.Place": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
-    "AbsoluteValue.Place.IsArchimedean": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
-    "AbsoluteValue.Place.isArchimedean_iff_isReal_or_isComplex": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
-    "AbsoluteValue.Place.not_isArchimedean_iff_exists_finitePlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
+    "AbsoluteValue.QuotientPlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
+    "AbsoluteValue.QuotientPlace.IsArchimedean": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
+    "AbsoluteValue.QuotientPlace.isArchimedean_iff_isReal_or_isComplex": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
+    "AbsoluteValue.QuotientPlace.not_isArchimedean_iff_exists_finitePlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
     "AbsoluteValue.Completion": "Mathlib.Analysis.Normed.Field.WithAbs",
-    "AbsoluteValue.Place.Completion": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion",
-    "AbsoluteValue.Place.completionRingEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion"
+    "AbsoluteValue.QuotientPlace.Completion": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion",
+    "AbsoluteValue.QuotientPlace.completionRingEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion"
   },
   "nf.picture": {
     "PrimeSpectrum": "Mathlib.RingTheory.Spectrum.Prime.Defs",
@@ -5738,13 +5749,14 @@
     "NumberField.range_fiberι_spec_map_algebraMap_int": "LeanBridge.ForMathlib.NumberTheory.NumberField.SpecFiber"
   },
   "nf.place": {
-    "AbsoluteValue.Place": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
-    "AbsoluteValue.Place.IsArchimedean": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
-    "AbsoluteValue.Place.isArchimedean_iff_isReal_or_isComplex": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
-    "AbsoluteValue.Place.not_isArchimedean_iff_exists_finitePlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
+    "AbsoluteValue.QuotientPlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
+    "AbsoluteValue.QuotientPlace.IsArchimedean": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place",
+    "AbsoluteValue.QuotientPlace.isArchimedean_iff_isReal_or_isComplex": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
+    "AbsoluteValue.QuotientPlace.not_isArchimedean_iff_exists_finitePlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski",
     "AbsoluteValue.Completion": "Mathlib.Analysis.Normed.Field.WithAbs",
-    "AbsoluteValue.Place.Completion": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion",
-    "AbsoluteValue.Place.completionRingEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion"
+    "AbsoluteValue.QuotientPlace.Completion": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion",
+    "AbsoluteValue.QuotientPlace.completionRingEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.PlaceCompletion",
+    "AbsoluteValue.QuotientPlace.equivPlace": "LeanBridge.ForMathlib.NumberTheory.NumberField.Place"
   },
   "nf.polredabs": {
     "NumberField.IsPolredabs": "LeanBridge.ForMathlib.NumberTheory.NumberField.Polredabs",

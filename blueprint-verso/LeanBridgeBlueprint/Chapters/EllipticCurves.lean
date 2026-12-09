@@ -183,7 +183,7 @@ Tau Ceti Review: [`WeierstrassCurve.baseChange`](https://taucetiproject.org/revi
 Depends on: {uses "ec.j_invariant"}[]
 :::
 
-:::definition "ec.bsdconjecture" (lean := "WeierstrassCurve.StrongBirchSwinnertonDyer, WeierstrassCurve.WeakBirchSwinnertonDyer, WeierstrassCurve.strongBirchSwinnertonDyer_iff, WeierstrassCurve.globalPeriod, WeierstrassCurve.Affine.regulator")
+:::definition "ec.bsdconjecture" (lean := "WeierstrassCurve.StrongBirchSwinnertonDyer, WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer, WeierstrassCurve.strongBirchSwinnertonDyer_iff, WeierstrassCurve.globalPeriod, WeierstrassCurve.Affine.regulator")
 *Birch Swinnerton-Dyer conjecture.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.bsdconjecture))
 
 The *Birch and Swinnerton-Dyer* conjecture (*BSD*) is one of the Millennium Prize Problems listed by the Clay Mathematics Institute. It relates the order of vanishing (or {bpref "lfunction.analytic_rank"}[analytic rank]) and the {bpref "lfunction.leading_coeff"}[leading coefficient] of  the {bpref "lfunction"}[L-function] associated to an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` at the {bpref "lfunction.central_point"}[central point] $`s=1` to certain arithmetic data, the *BSD invariants* of $`E`.
@@ -1106,7 +1106,7 @@ Tau Ceti Review: [`TauCeti.TateModule`](https://taucetiproject.org/review/#/d/Ta
 Depends on: {uses "av.tate_module"}[] {uses "ec.endomorphism"}[] {uses "group.galois.absolute"}[]
 :::
 
-:::definition "ec.period"
+:::definition "ec.period" (lean := "WeierstrassCurve.globalPeriod, WeierstrassCurve.localPeriod, WeierstrassCurve.complexPeriod, WeierstrassCurve.realPeriod, WeierstrassCurve.realPeriod_eq_of_basis_of_pos, WeierstrassCurve.realPeriod_eq_of_basis_of_neg, WeierstrassCurve.complexPeriod_eq_of_basis, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential")
 *Global period of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.period))
 
 The *global period* $`\Omega(E/K)` of an {bpref "ec"}[elliptic curve] defined over a {bpref "nf"}[number field] $`K` is a product of local factors $`\Omega_v(E_v/K_v)`, one for each infinite {bpref "nf.place"}[place] $`v` of $`K`.  Here, $`K_v` denotes the completion of $`K` at $`v` (so $`K_v=\R` for a real place and $`K_v=\C` for a complex place), and $`E_v` denotes the {bpref "ec.base_change"}[base change] of $`E` to $`K_v`.
@@ -1135,9 +1135,7 @@ $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\pro
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.minimalDiscriminantIdeal`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
-
-Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.minimalDiscriminantIdeal).
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod).
 
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.discriminant"}[] {uses "ec.global_minimal_model"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "nf.embedding"}[] {uses "nf.place"}[]
 :::
@@ -1243,7 +1241,7 @@ For an elliptic $`E` curve over $`\mathbb{Q}` the Birch/Swinnerton-Dyer invarian
 The {bpref "ec.q.bsdconjecture"}[Birch and Swinnerton-Dyer Conjecture] asserts
 that the above invariants combine to give the order of vanishing and the first non-zero Taylor series coefficient of $`L(E,s)` at the central point $`s=1.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.WeakBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Depends on: {uses "ec.analytic_sha_order"}[] {uses "ec.q.bsdconjecture"}[] {uses "ec.q.real_period"}[] {uses "ec.q.tamagawa_numbers"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.torsion_order"}[]
 :::
@@ -2286,9 +2284,9 @@ The images of mod-$`\ell` Galois representations were computed using Andrew Suth
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
 The property of being the base change of an {bpref "ec"}[elliptic curve] over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath of the algorithm described in \[[10.1007/s40993-021-00270-0](https://doi.org/10.1007/s40993-021-00270-0), [arXiv:2004.10054](https://arxiv.org/abs/2004.10054)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `WeierstrassCurve.exists_isGlobalMinimal_smul`, `WeierstrassCurve.IsSemiGlobalMinimal`, `TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`, `GaussianInt.instEuclideanDomain`, `IsCyclotomicExtension.Rat.three_pid`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.IsSharpSemiGlobalMinimalAt`, `NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg`, `TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`, `TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`, `NumberField.classNumber_eq_three_of_discr_eq_neg_twenty_three`, `NumberField.classNumber_eq_three_of_discr_eq_neg_thirty_one`, `WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one`, `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul`.
 
-Tau Ceti Review: [`WeierstrassCurve.exists_isGlobalMinimal_smul`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isGlobalMinimal_smul), [`WeierstrassCurve.IsSemiGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsSemiGlobalMinimal), [`TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two), [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain), [`IsCyclotomicExtension.Rat.three_pid`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension.Rat.three_pid).
+Tau Ceti Review: [`WeierstrassCurve.IsSharpSemiGlobalMinimalAt`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsSharpSemiGlobalMinimalAt), [`TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two).
 
 Depends on: {uses "ag.base_field"}[] {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "mf.bianchi.weight"}[] {uses "mf.bianchi.weight2"}[] {uses "mf.hilbert"}[] {uses "nf.abs_discriminant"}[] {uses "nf.class_number"}[] {uses "nf.discriminant"}[] {uses "nf.prime"}[] {uses "nf.totally_real"}[]
 :::

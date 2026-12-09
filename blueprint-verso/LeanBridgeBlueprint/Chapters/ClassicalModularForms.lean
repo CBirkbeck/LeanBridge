@@ -84,7 +84,7 @@ The *Artin field* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[ne
 
 This number field is typically identified as the Galois closure of a {bpref "nf.sibling"}[sibling subfield] with minimal degree and absolute discriminant.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.artinField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `HeckeRing.GL2.Newform.GaloisRep.artinField`, `TauCeti.ArtinRep.artinField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`, `HeckeRing.GL2.Newform.GaloisRep.artinField_eq`, `HeckeRing.GL2.Newform.GaloisRep.ker_toMonoidHom_eq`, `HeckeRing.GL2.Newform.GaloisRep.artinField_toArtinRep`.
 
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "nf.sibling"}[]
 :::
@@ -96,7 +96,7 @@ The *Artin image* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[ne
 
 The Artin image is a finite subgroup of $`\GL_2(\C)` whose cardinality is equal to the degree of the {bpref "cmf.artin_field"}[Artin field].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.artinImage`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.artinImage`, `HeckeRing.GL2.Newform.GaloisRep.finrank_artinField`, `HeckeRing.GL2.Newform.GaloisRep.exists_map_artinImage_eq`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_eq`, `HeckeRing.GL2.Newform.GaloisRep.artinField_eq`.
 
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -629,7 +629,7 @@ Conversely, every {bpref "artin.parity"}[odd] irreducible two-dimensional Artin 
 
 Composing the representation $`\rho` with the natural map $`\GL_2(\C)\to \PGL_2(\C)` yields the *projective Galois representation* $`\bar\rho\colon \Gal(\overline{\Q}/\Q)\to \PGL_2(\C)`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep`, `HeckeRing.GL2.Newform.GaloisRep.projective`, `HeckeRing.GL2.Newform.GaloisRep.toArtinRep`, `HeckeRing.GL2.Newform.GaloisRep.nonempty_equiv`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_eq`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_projective_eq`, `HeckeRing.GL2.Newform.GaloisRep.character_toArtinRep_eq`, `HeckeRing.GL2.Newform.GaloisRep.charpoly_frob_of_isArithFrobAtIntegralPrime`.
 
 Depends on: {uses "artin"}[] {uses "artin.conductor"}[] {uses "artin.parity"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -1076,7 +1076,7 @@ The *projective field* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform
 
 This number field is typically identified as the Galois closure of a {bpref "nf.sibling"}[sibling subfield] with minimal degree and absolute discriminant.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_le_artinField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.finrank_projectiveField`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_le_artinField`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_eq`, `HeckeRing.GL2.Newform.GaloisRep.ker_projective_eq`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_projective_eq`.
 
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "nf"}[] {uses "nf.sibling"}[]
 :::
@@ -1086,7 +1086,7 @@ Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "c
 
 The *projective image* of a {bpref "cmf.weight"}[weight] one {bpref "cmf.newform"}[newform] is the image of its associated {bpref "cmf.galois_representation"}[projective Galois representation] $`\rho\colon \Gal(\overline{\Q}/\Q)\to \PGL_2(\C)`.  It is a finite subgroup of $`\PGL_2(\C)` that can be classified as one of four *types*: It is either isomorphic to a dihedral group $`D_n` for some integer $`n\ge 2` (where $`D_2:=C_2\times C_2` is the Klein group), or to one of $`A_4, S_4, A_5`, where $`A_n` and $`S_n` respectively denote the alternating and symmetric groups on $`n` letters.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`, `Matrix.ProjGenLinGroup.classification`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep.projectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType`, `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`, `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_map_projectiveImage_eq`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage_eq_typeOfProjectiveImage`.
 
 Depends on: {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -1299,7 +1299,7 @@ $$`e^{m \sum_{\alpha \in \Delta} \alpha(b)L'(0, f^\alpha)} = \varepsilon`
 
 In the case where the coefficients of $`\text{Tr}(bf)` are in $`\mathbb{Z}`, Chinburg further conjectured that there exists a Stark unit for $`m=1` \[[10.1016/0001-8708(83)90006-3](https://doi.org/10.1016/0001-8708%2883%2990006-3)\]. Notice that if we choose $`b = 1`, the preceding condition always holds. Here, we compute the Stark unit of the newform for $`b=1` and $`m=1`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.starkUnit`, `HeckeRing.GL2.Newform.IsStarkUnit`, `HeckeRing.GL2.Newform.starkValue`, `HeckeRing.GL2.Newform.galoisConjLFunction`, `HeckeRing.GL2.Newform.exists_galoisConjLFunction_eq_L`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.starkUnit`, `HeckeRing.GL2.Newform.IsStarkUnit`, `HeckeRing.GL2.Newform.starkValue`, `HeckeRing.GL2.Newform.galoisConjLFunction`, `HeckeRing.GL2.Newform.exists_galoisConjLFunction_eq_L`, `HeckeRing.GL2.Newform.GaloisRep.artinField_eq`.
 
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -1607,7 +1607,7 @@ In addition to using mathematically rigorous algorithms whenever possible, we ha
 
 See \[[arXiv:2002.04717](https://arxiv.org/abs/2002.04717)\] for further details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage_eq_typeOfProjectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_eq`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_field"}[] {uses "cmf.projective_image"}[] {uses "cmf.self_twist"}[] {uses "cmf.selfdual"}[] {uses "cmf.trace_form"}[] {uses "cmf.weight"}[] {uses "lfunction.sign"}[]
 :::
@@ -1635,7 +1635,7 @@ In addition to using mathematically rigorous algorithms whenever possible, we ha
 
 See \[[arXiv:2002.04717](https://arxiv.org/abs/2002.04717)\] for further details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.ProjGenLinGroup.classification`, `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage_iff`, `HeckeRing.GL2.Newform.GaloisRep.typeOfProjectiveImage_eq_typeOfProjectiveImage`, `HeckeRing.GL2.Newform.GaloisRep.projectiveField_eq`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.analytic_rank"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.inner_twist"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[] {uses "cmf.projective_field"}[] {uses "cmf.projective_image"}[] {uses "cmf.self_twist"}[] {uses "cmf.selfdual"}[] {uses "cmf.trace_form"}[] {uses "cmf.weight"}[] {uses "lfunction.sign"}[]
 :::

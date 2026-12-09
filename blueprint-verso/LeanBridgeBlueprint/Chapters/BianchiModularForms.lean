@@ -214,9 +214,9 @@ $$`\mathbb{H} \hookrightarrow M_2(\mathbb{C}), \ \ \ x+yj \mapsto \begin{pmatrix
 In particular,  if $`x \in \C`, we have $`x \mapsto \begin{pmatrix} x & 0 \\ 0 & \bar{x}\end{pmatrix}`. This embedding respects the ring operations of $`\mathbb{H}`. It is now trivial to verify the equivalence between the two descriptions of the action of $`\textrm{PSL}_2(\mathbb{C})` on $`\mathcal{H}_3` that we gave above when we consider this matrix representation of
 $`\mathcal{H}_3 \subset \mathbb{H}`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.HyperbolicMetric`, `TauCeti.UpperHalfSpace`, `TauCeti.UpperHalfSpace.hyperbolicMetric`, `HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`, `HyperbolicThreeSpace.pslToIsom_apply`, `HyperbolicThreeSpace.toQuaternion_smul`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.UpperHalfSpace.hyperbolicMetric`, `HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`, `HyperbolicThreeSpace.quaternionEmbedding`, `HyperbolicThreeSpace.tensorQuaternionEquiv`, `HyperbolicThreeSpace.cosh_dist`, `HyperbolicThreeSpace.pslToIsom_apply`, `HyperbolicThreeSpace.toQuaternion_smul`, `HyperbolicThreeSpace.quaternionEmbedding_add_mul`.
 
-Tau Ceti Review: [`TauCeti.HyperbolicMetric`](https://taucetiproject.org/review/#/d/TauCeti.HyperbolicMetric), [`TauCeti.UpperHalfSpace`](https://taucetiproject.org/review/#/d/TauCeti.UpperHalfSpace), [`TauCeti.UpperHalfSpace.hyperbolicMetric`](https://taucetiproject.org/review/#/d/TauCeti.UpperHalfSpace.hyperbolicMetric).
+Tau Ceti Review: [`TauCeti.UpperHalfSpace.hyperbolicMetric`](https://taucetiproject.org/review/#/d/TauCeti.UpperHalfSpace.hyperbolicMetric).
 :::
 
 :::definition "mf.bianchi.labels"
@@ -391,9 +391,7 @@ Compositio Mathematica, tome 51, no 3 (1984), p. 275-324](http://http://www.numd
 
 Dimension data for full cuspidal and new spaces for a range of weights and $`\mathrm{SL}_2` levels over $`\mathbb{Q}(\sqrt{-d})` for $`d=2,11,19,43,67,163` were computed by Alexander Rahm using [his own code](https://gaati.org/rahm/MathematicalSoftware.htm) written in PARI/GP.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `TauCeti.NumberField.GaussianRationals.classNumber_eq_one`, `IsCyclotomicExtension.Rat.three_pid`.
-
-Tau Ceti Review: [`TauCeti.NumberField.GaussianRationals.classNumber_eq_one`](https://taucetiproject.org/review/#/d/TauCeti.NumberField.GaussianRationals.classNumber_eq_one), [`IsCyclotomicExtension.Rat.three_pid`](https://taucetiproject.org/review/#/d/IsCyclotomicExtension.Rat.three_pid).
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.classNumber_eq_one_of_mem_heegnerNumbers`, `NumberField.classNumber_neg_twenty_three_eq_three`, `TauCeti.BinaryQuadraticForm.classNumber_neg_thirty_one_eq_three`, `NumberField.classNumber_eq_three_of_discr_eq_neg_twenty_three`, `NumberField.classNumber_eq_three_of_discr_eq_neg_thirty_one`, `NumberField.classNumber_le_eight_of_neg_hundred_lt_discr`, `NumberField.classNumber_neg_ninety_five_eq_eight`.
 
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.newform"}[] {uses "mf.bianchi.weight"}[] {uses "nf.abs_discriminant"}[] {uses "nf.class_number"}[]
 :::

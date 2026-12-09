@@ -136,7 +136,7 @@ Under the (weak) BSD conjecture, the {bpref "g2c.mordell_weil_rank"}[Mordell-Wei
 
 In cases were one knows a lower bound on the Mordell-Weil group that is one less than a known upper bound on its analytic rank, it is only necessary to assume the parity conjecture.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.WeakBirchSwinnertonDyer`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_isMordellWeilGenerators`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_isMordellWeilGenerators`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "g2c.analytic_rank"}[] {uses "g2c.mordell_weil_rank"}[] {uses "g2c.torsion"}[]
 :::
@@ -446,7 +446,7 @@ I_{10} = c^{10} \prod (1 2)^2.\qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad \\
 
 Here each sum and product runs over the distinct expressions obtained by applying a permutation to the index set $`\{1, \ldots, 6\}`. More precisely, it is obtained by averaging over the $`S_6`-Galois orbit of the given expression. Note that $`I_{10}` is simply the discriminant of the sextic polynomial $`f`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusaClebsch`, `HyperellipticEquation.igusaClebsch`, `Polynomial.sexticOrbitSum`, `Polynomial.sexticOrbitSum_comp`, `Polynomial.normalizeWeighted`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusaClebsch`, `HyperellipticEquation.igusaClebsch`, `Polynomial.sexticOrbitSum`, `Polynomial.normalizeWeighted`, `HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv`, `Polynomial.sexticOrbitSum_comp`, `Polynomial.igusaClebsch_three`, `Polynomial.igusaClebsch_three_of_natDegree_eq`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[]
 :::
@@ -472,7 +472,7 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `TauCeti.HyperellipticCurve.Model.Δ`, `HyperellipticEquation.exists_igusa_eq_of_algEquiv`, `HyperellipticEquation.igusa_four`, `HyperellipticEquation.igusa_four_toRat`, `HyperellipticEquation.discriminant_toRat`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::
