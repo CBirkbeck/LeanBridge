@@ -381,7 +381,7 @@ where $`I_n` denotes the $`n\times n` identity matrix.
 Tau Ceti Review: [`LinearMap.BilinForm.IsAlt`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm.IsAlt), [`LinearMap.BilinForm.Nondegenerate`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm.Nondegenerate), [`LinearMap.BilinForm`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm).
 :::
 
-:::definition "st_group.trace_moments"
+:::definition "st_group.trace_moments" (lean := "SatoTateGroup.traceMoment, SatoTateGroup.traceDistribution, SatoTateGroup.HodgeCondition, SatoTateGroup.traceMoment_eq_finrank_invariants, SatoTateGroup.charpolyCoeff_one_eq_neg_trace, SatoTateGroup.HodgeCondition.traceDistribution_map_neg, SatoTateGroup.HodgeCondition.moment_charpolyCoeff_one_eq_traceMoment, WeierstrassCurve.hodgeCondition_satoTateGroup")
 *Trace moments of a Sato-Tate group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.trace_moments))
 
 The trace $`t` of a random element of a {bpref "st_group.definition"}[Sato-Tate group] $`G` can be viewed as a random variable whose distribution is given by the pushforward of the Haar measure on $`G` under the trace map.
@@ -390,19 +390,15 @@ The $`n`th *moment* $`\mathrm{M}_n[t]:= \mathrm{E}[t^n]` of $`t` is the expected
 
 For Sato-Tate groups of odd {bpref "st_group.weight"}[weight] we have $`t=-a_1` and the moment sequences of $`t` and $`a_1` coincide because their distributions are symmetric about zero.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.traceMoment`, `SatoTateGroup.traceDistribution`, `SatoTateGroup.traceMoment_eq_integral_traceDistribution`, `SatoTateGroup.traceMoment_eq_finrank_invariants`, `SatoTateGroup.charpolyCoeff_one_eq_neg_trace`, `SatoTateGroup.moment_charpolyCoeff_one_eq_traceMoment`.
-
 Depends on: {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::
 
-:::definition "st_group.trace_zero_density"
+:::definition "st_group.trace_zero_density" (lean := "SatoTateGroup.traceZeroDensity, SatoTateGroup.HodgeCondition, SatoTateGroup.trace_const_or_forall_measure_eq_zero, SatoTateGroup.continuous_matrix_trace, SatoTateGroup.HodgeCondition.eq_zero_of_trace_eq, SatoTateGroup.HodgeCondition.trace_eq_zero_or_forall_measure_eq_zero, SatoTateGroup.traceZeroDensity_eq_card_div_card, WeierstrassCurve.hodgeCondition_satoTateGroup")
 *Trace zero density of a Sato-Tate group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.trace_zero_density))
 
 The *trace zero density* of a {bpref "st_group.definition"}[Sato-Tate group] is the probability that a randomly sampled element (chosen according to the {bpref "group.haar_measure"}[Haar measure]) has trace zero.
 
 On each component of a Sato-Tate group, the trace is either constant and equal to zero, or varies continuously taking each particular value with probability zero; so this probability is simply the ratio of the number of components on which the trace is identically zero to the total number of components.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.traceZeroDensity`, `SatoTateGroup.trace_const_or_forall_measure_eq_zero`, `SatoTateGroup.traceZeroDensity_eq_card_div_card`, `SatoTateGroup.eq_zero_of_trace_eq_of_neg_one_mem`, `SatoTateGroup.matrix_eq_neg_one_of_hasHodgeEigenvalues`, `SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`, `SatoTateGroup.hasHodgeEigenvalues_torusU1HodgeCircle`, `SatoTateGroup.IsEntryPolynomial.forall_eq_or_measure_eq_zero`.
 
 Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::

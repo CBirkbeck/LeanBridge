@@ -639,7 +639,7 @@ Tau Ceti Review: [`IsUnit`](https://taucetiproject.org/review/#/d/IsUnit).
 Depends on: {uses "group"}[] {uses "ring"}[]
 :::
 
-:::definition "ring.zero_divisor" (lean := "nonZeroDivisors, notMem_nonZeroDivisors_iff")
+:::definition "ring.zero_divisor" (lean := "Ring.IsZeroDivisor, nonZeroDivisors, Ring.isZeroDivisor_iff_notMem_nonZeroDivisors")
 *Zero divisor.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ring.zero_divisor))
 
 An element $`a` in a {bpref "ring"}[ring] $`R` is a *zero divisor* if $`a\neq 0_R` and there exists an element $`b\in R-\{0_R\}` such that

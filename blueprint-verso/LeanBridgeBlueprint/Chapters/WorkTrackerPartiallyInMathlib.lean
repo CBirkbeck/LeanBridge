@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Partially in Mathlib" =>
 
-19 entries. Part of the definition is in Mathlib; something the knowl defines is missing.
+18 entries. Part of the definition is in Mathlib; something the knowl defines is missing.
 
 # Background › Algebraic geometry
 
@@ -21,10 +21,6 @@ open Verso.Genre.Manual
 # Groups › Sato–Tate groups
 
 * [`st_group.component_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___component_group_FLQQ_--statement) — Component group of a Sato-Tate group. Difficulty: very hard, theory. *Blocked by:* Sato–Tate groups of motives (st\_group.definition) with G/G⁰ ≅ Gal(L/K), and for abelian varieties of dimension ≤ 3, L the endomorphism field (av.endomorphism\_field's gap) Declarations (Mathlib · Tau Ceti): `Subgroup.connectedComponentOfOne`, `Subgroup.normal_connectedComponentOfOne`, `QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne`. Note: Done: Partial by the sweep of 2026-11-06 (the user's rulings: when in doubt, partial; an unproved fact stated in the knowl makes it partial; a model of the knowl's object is partial): unproved claim. G/G⁰ is formalised (SatoTateGroup.componentGroup, a group by Tau Ceti's normality instance), and G⁰ has finite index (LeanBridge's SatoTateGroup.finiteIndex\_connectedComponentOfOne; Tau Ceti's Subgroup.finite\_quotient\_connectedComponentOfOne, for compact locally connected groups, at the pin). The isomorphism with Gal(L/K) and the description of L by endomorphisms need Sato–Tate groups of motives, which are not formalised; LeanBridge's endomorphismField exists, but that it is a finite Galois extension is not proved either. Not formalised: “… then the component group \$G/G\^0\$ is canonically isomorphic to the \{\{KNOWL('nf.galois\_group', 'Galois group')\}\} of a finite extension \$L/K\$ … \$L\$ is the smallest field over which all endomorphisms of \$A\_\{\\overline\{K\}\}\$”.
-
-# L-functions
-
-* [`lfunction.history.euler`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___euler_FLQQ_--statement) — Euler's work on the zeta function. Difficulty: very hard, theory. *Blocked by:* The Riemann hypothesis, asserted as 'the most remarkable property' (open). The 'small missing lemma' is now a composite: ζ has no real zeros but the trivial ones, by riemannZeta\_eq\_zero\_iff\_of\_re\_nonpos, TauCeti.riemannZeta\_lt\_zero and riemannZeta\_ne\_zero\_of\_one\_le\_re. ζ(−1) = −1/12 and ζ(−2) = 0 are easy composites Declarations (Mathlib): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_two`, `riemannZeta_eulerProduct_tprod`, `Nat.Primes.not_summable_one_div`, `riemannZeta_one_sub`, `riemannZeta_neg_nat_eq_bernoulli`, `riemannZeta_neg_two_mul_nat_add_one`, `RiemannHypothesis`. Note: Done: Mathlib has ζ as a Dirichlet series for Re s \> 1 ('zeta\_eq\_tsum\_one\_div\_nat\_cpow'), ζ(2) = π²/6 ('riemannZeta\_two'), the Euler product ('riemannZeta\_eulerProduct\_tprod'), the divergence of Σ 1/p ('Nat.Primes.not\_summable\_one\_div'), the functional equation ('riemannZeta\_one\_sub'), the Bernoulli values ('riemannZeta\_neg\_nat\_eq\_bernoulli', 'riemannZeta\_neg\_two\_mul\_nat\_add\_one') and RH as a statement ('RiemannHypothesis').
 
 # Varieties › Elliptic curves
 

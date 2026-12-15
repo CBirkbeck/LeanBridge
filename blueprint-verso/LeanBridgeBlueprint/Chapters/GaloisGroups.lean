@@ -328,7 +328,7 @@ An algorithm for generating the classification is given in \[[10.1016/j.jsc.2004
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::
 
-:::definition "gg.transitivity" (lean := "MulAction.IsMultiplyPretransitive")
+:::definition "gg.transitivity" (lean := "MulAction.transitivityNumber, MulAction.IsMultiplyPretransitive, MulAction.isGreatest_transitivityNumber, MulAction.isMultiplyPretransitive_iff_le_transitivityNumber")
 *Transitivity number.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/gg.transitivity))
 
 If a {bpref "group"}[group] $`G` acts on a set $`A` of order $`n` and $`k\leq n`, then $`G` is *$`k`-transitive* if it acts {bpref "group.action"}[transitively] on the set

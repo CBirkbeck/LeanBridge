@@ -31,7 +31,7 @@ Tau Ceti Review: [`IsAbelianGalois`](https://taucetiproject.org/review/#/d/IsAbe
 Depends on: {uses "nf"}[] {uses "nf.galois_group"}[]
 :::
 
-:::definition "nf.abs_discriminant" (lean := "NumberField.discr")
+:::definition "nf.abs_discriminant" (lean := "NumberField.discr, NumberField.absDiscr, NumberField.natCast_absDiscr")
 *Absolute discriminant of a number field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.abs_discriminant))
 
 The *absolute discriminant* of a {bpref "nf"}[number field] is the absolute value of its {bpref "nf.discriminant"}[discriminant].
@@ -478,7 +478,7 @@ Tau Ceti Review: [`NumberField.RingOfIntegers.basis`](https://taucetiproject.org
 Depends on: {uses "nf"}[] {uses "nf.ring_of_integers"}[]
 :::
 
-:::definition "nf.intermediate_fields" (lean := "IntermediateField")
+:::definition "nf.intermediate_fields" (lean := "IntermediateField.IsProper, IntermediateField, IntermediateField.isProper_iff_ne")
 *Intermediate fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/nf.intermediate_fields))
 
 For a number field $`K`, *intermediate fields* $`F` are fields with $`\Q\subsetneqq F \subsetneqq K`.

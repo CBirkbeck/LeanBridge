@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-648 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+653 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -4971,7 +4971,7 @@ open Verso.Genre.Manual
 
   Links to hgm.motivic\_galois\_group, which does not exist in the LMFDB (checked against the 2026-10-28 snapshot).
 
-# L-functions (1–15 of 32)
+# L-functions (1–15 of 33)
 
 * [`intro.features`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_intro___features_FLQQ_--statement) — Introduction/Features. Kind: Errors in the text. Category: Error or typo.
 
@@ -5127,6 +5127,22 @@ open Verso.Genre.Manual
 
   ```
   Artin's conjecture that these L-functions, for nontrivial irreducible representations, are
+  ```
+
+* [`lfunction.history.euler`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___euler_FLQQ_--statement) — Euler's work on the zeta function. Kind: Errors in the text. Category: Out of date (for the editors to decide).
+
+  A formal proof of the Riemann hypothesis, written in Lean, was announced on 2026-11-20 (github.com/leanprover-community/riemann-hypothesis), and Mathlib's documentation of RiemannHypothesis now refers to it. Its README says that Lean's kernel accepts the proof with the three standard axioms; a human audit was still described as pending on 2026-12-04 (arXiv:2612.08225). We have not checked the proof, so the change is meant for when the editors regard it as accepted.
+
+  Old:
+
+  ```
+  hasn't been proven yet: the Riemann Hypothesis
+  ```
+
+  New:
+
+  ```
+  stood without a proof until a formal one, written in Lean, was announced in November 2026: the Riemann Hypothesis
   ```
 
 * [`lfunction.history.hecke_characters`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___hecke_characters_FLQQ_--statement) — Hecke L-functions. Kind: Errors in the text. Category: Error or typo.
@@ -5293,6 +5309,8 @@ open Verso.Genre.Manual
   spin L-function of a Maass cusp form on GSp(4)
   ```
 
+# L-functions (16–30 of 33)
+
 * [`lfunction.label`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___label_FLQQ_--statement) — Label of L-function. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   The rule does not determine the label: every N is the perfect power N¹, some N are perfect powers in several ways (64 = 2⁶ = 4³ = 8²), and conductors are normally written in decimal (1-1-1.1-r0-0-0 for the Riemann zeta function). The knowl should say which conductors are abbreviated and how m and n are chosen (for example n \> 1 maximal). The rule the database follows could not be checked offline, so no replacement is proposed. Also: Suggested text, drafted 2026-11-01; the choice of m and n must be checked against the database.
@@ -5308,8 +5326,6 @@ open Verso.Genre.Manual
   ```
   When $N$ is a perfect power $m^n$ with $n > 1$ maximal we write $N$ as $m$e$n$ (otherwise $N$ is written in decimal)
   ```
-
-# L-functions (16–30 of 32)
 
 * [`lfunction.normalization`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___normalization_FLQQ_--statement) — Normalization of an L-function. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -5691,11 +5707,11 @@ open Verso.Genre.Manual
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
 
+# L-functions (31–33 of 33)
+
 * [`af.divisor_function`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___divisor_function_FLQQ_--statement) — Divisor function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
-
-# L-functions (31–32 of 32)
 
 * [`af.multiplicative`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___multiplicative_FLQQ_--statement) — Multiplicative arithmetic function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
@@ -6183,7 +6199,7 @@ open Verso.Genre.Manual
   (http://www.numdam.org/article/CM_1984__51_3_275_0.pdf)
   ```
 
-# Modular forms › Classical (1–15 of 47)
+# Modular forms › Classical (1–15 of 48)
 
 * [`cmf.atkin-lehner`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___atkin-lehner_FLQQ_--statement) — Atkin-Lehner involution \$w\_Q\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -6547,7 +6563,7 @@ open Verso.Genre.Manual
   it is understood
   ```
 
-# Modular forms › Classical (16–30 of 47)
+# Modular forms › Classical (16–30 of 48)
 
 * [`cmf.fricke`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___fricke_FLQQ_--statement) — Fricke involution. Kind: Errors in the text. Category: Typo.
 
@@ -6910,7 +6926,35 @@ open Verso.Genre.Manual
   Each space $S_k(N,\chi)$ of
   ```
 
-# Modular forms › Classical (31–45 of 47)
+# Modular forms › Classical (31–45 of 48)
+
+* [`cmf.plus_space`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___plus_space_FLQQ_--statement) — Plus space. Kind: Errors in the text. Category: Typo.
+
+  A closing parenthesis is missing in S\_k(Γ\_0(N)), and the Fricke involution is w\_N, as in cmf.minus\_space.
+
+  Old:
+
+  ```
+  \(S_k(\Gamma_0(N)\)
+  ```
+
+  New:
+
+  ```
+  \(S_k(\Gamma_0(N))\)
+  ```
+
+  Old:
+
+  ```
+  \(\omega_N\)
+  ```
+
+  New:
+
+  ```
+  \(w_N\)
+  ```
 
 * [`cmf.projective_image`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___projective_image_FLQQ_--statement) — Projective image. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -7223,6 +7267,8 @@ open Verso.Genre.Manual
   (these values are at least $30\sqrt{N}$ in every case, and exceed the {{KNOWL('cmf.sturm_bound', 'Sturm bound')}} when $Nk^2\le 4000$)
   ```
 
+# Modular forms › Classical (46–48 of 48)
+
 * [`rcs.rigor.cmf`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_rcs___rigor___cmf_FLQQ_--statement) — Reliability of the Classical Modular Form Data. Kind: Errors in the text. Category: Broken link.
 
   The link to Pari/GP lacks the colon after "https", so a browser resolves it as a path on the LMFDB. Found on 2026-12-07 while making the blueprint render citations.
@@ -7238,8 +7284,6 @@ open Verso.Genre.Manual
   ```
   href{https://pari.math.u-bordeaux.fr/}
   ```
-
-# Modular forms › Classical (46–47 of 47)
 
 * [`rcs.rigor.cmf_eisenstein`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_rcs___rigor___cmf_eisenstein_FLQQ_--statement) — Reliability of the Classical Modular Form Data. Kind: Errors in the text. Category: Broken link.
 
@@ -7431,7 +7475,7 @@ open Verso.Genre.Manual
   Given an ideal $\mathfrak{a}$ representing a class of the strict class group, the $q$-expansion of $f$ at the corresponding component is the expansion of $f_{\mathfrak{a}}$ at the cusp at infinity.
   ```
 
-# Modular forms › Maass (1–15 of 18)
+# Modular forms › Maass (1–15 of 20)
 
 * [`mf.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass_FLQQ_--statement) — Maass forms on GL(n). Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -7793,7 +7837,7 @@ open Verso.Genre.Manual
   $R$) of the cuspidal {{ KNOWL("mf.maass.mwf", "Maass newforms") }} of {{ KNOWL("mf.maass.mwf.weight", "weight") }} $0$ with a given {{ KNOWL("mf.maass.mwf.level", "level") }} and {{ KNOWL("mf.maass.mwf.character", "character") }} are discrete, real, and positive. We order them,
   ```
 
-# Modular forms › Maass (16–18 of 18)
+# Modular forms › Maass (16–20 of 20)
 
 * [`portrait.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_portrait___maass_FLQQ_--statement) — Pictures for Maass forms. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -7811,20 +7855,76 @@ open Verso.Genre.Manual
   these Maass forms all tend to $0$ as $\mathrm{Im}\,\mu(z) \to \infty$, that is, on small discs tangent to the boundary at the top of the disk
   ```
 
-* [`rcs.cande.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___cande___maass_rigor_FLQQ_--statement) — Completeness and extent of rigorous Maass form data. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+* [`rcs.cande.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___cande___maass_rigor_FLQQ_--statement) — Completeness and extent of rigorous Maass form data. Kind: Errors in the text. Category: Error or typo.
 
-  Not every piece of data is conjecturally transcendental: a\_1 = 1, and for a newform of squarefree level N and trivial character a\_p = +-p\^(-1/2) at the primes p dividing N, so that a\_(p\^2) = 1/p; the level, the weight, the symmetry and the Fricke sign are integers. The site's own code prints a\_1 = +1 and these rational values exactly, and derives a\_(pm) from a\_m / sqrt(p) (lmfdb/maass\_forms/web\_maassform.py, coefficient\_table). rcs.rigor.maass says '(in general)', and the conjecture in the literature (Farmer, Pitale, Ryan and Schmidt, arXiv:1711.10375, section 4.2) is that the coefficients are in general transcendental, apart from the constraints of the Hecke relations. Several wordings are possible.
+  Not every piece of data is conjecturally transcendental: a\_1 = 1, and for a newform of squarefree level N and trivial character a\_p = ±p\^(-1/2) at the primes p dividing N, so that a\_n = ±n\^(-1/2) whenever every prime factor of n divides N; the level, the weight, the symmetry and the Fricke sign are integers. The site's own code prints a\_1 = +1 and these algebraic values exactly, and derives a\_(pm) from a\_m / sqrt(p) (lmfdb/maass\_forms/web\_maassform.py, coefficient\_table). The conjecture in the literature is that the eigenvalue and the Hecke eigenvalues are transcendental in general (Booker, Strömbergsson and Venkatesh, Effective computation of Maass cusp forms, Section 4; Farmer, Pitale, Ryan and Schmidt, arXiv:1711.10375, Sections 4.1 and 4.2), apart from the constraints of the Hecke relations. The corrected sentence is stated in LeanBridge (UpperHalfPlane.MaassTranscendenceConjecture) for the newforms of squarefree level with R ≠ 0.
 
   Old:
 
   ```
-  As each piece of data associated to each of these Maass forms is conjecturally transcendental
+  As each piece of data associated to each of these Maass forms is conjecturally transcendental, it's not possible to give an *exact* Maass form.
   ```
 
   New:
 
   ```
-  As the spectral parameter and the coefficients of each of these Maass forms are (in general) conjecturally transcendental
+  As the spectral parameter $R$ of each of these Maass forms is conjecturally transcendental, and so are its coefficients $a_n$, except for those where every prime factor of $n$ divides $N$, it's not possible to give an *exact* Maass form.
+  ```
+
+* [`rcs.rigor.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___rigor___maass_FLQQ_--statement) — Reliability of Maass forms data. Kind: Errors in the text. Category: Typo.
+
+  "expressable" should be "expressible", as in rcs.rigor.maass\_rigor. Besides, the text is out of date next to rcs.rigor.maass\_rigor: it says that only the first few forms on SL(2, ℤ) are proved correct and that missing eigenvalues cannot be excluded, but completeness in ranges is proved by Seymour-Howell for some squarefree levels (arXiv:2201.08760) and by Lowry-Duda for the squarefree levels from 2 to 105 (arXiv:2502.01442).
+
+  Old:
+
+  ```
+  expressable
+  ```
+
+  New:
+
+  ```
+  expressible
+  ```
+
+* [`rcs.rigor.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___rigor___maass_rigor_FLQQ_--statement) — Reliability of rigorous Maass forms data. Kind: Errors in the text. Category: Typo.
+
+  Three slips of grammar.
+
+  Old:
+
+  ```
+  a rigorous Maass forms
+  ```
+
+  New:
+
+  ```
+  a rigorous Maass form
+  ```
+
+  Old:
+
+  ```
+  the trace formula forms one major obstruction
+  ```
+
+  New:
+
+  ```
+  the trace formula form one major obstruction
+  ```
+
+  Old:
+
+  ```
+  to be close to spectral parameter
+  ```
+
+  New:
+
+  ```
+  to be close to the spectral parameter
   ```
 
 * [`specialfunction.k_bessel`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_specialfunction___k_bessel_FLQQ_--statement) — \$K\$-Bessel functions. Kind: Wrong labels. Category: Wrong label: should be mf.maass.
@@ -10191,6 +10291,22 @@ open Verso.Genre.Manual
   absolute Galois group
   ```
 
+* [`modlgal.absolutely_irreducible`](https://cbirkbeck.github.io/LeanBridge/Representations/Mod-l-Galois/#--informal-preview-_FLQQ_modlgal___absolutely_irreducible_FLQQ_--statement) — Absolutely irreducible. Kind: Errors in the text. Category: Typo.
+
+  "codoman" should be "codomain".
+
+  Old:
+
+  ```
+  extending the codoman to
+  ```
+
+  New:
+
+  ```
+  extending the codomain to
+  ```
+
 * [`modlgal.det_surjective`](https://cbirkbeck.github.io/LeanBridge/Representations/Mod-l-Galois/#--informal-preview-_FLQQ_modlgal___det_surjective_FLQQ_--statement) — Determinant is surjective. Kind: Errors in the text. Category: Error or typo.
 
   Typo: "is the image" should read "if the image".
@@ -11861,7 +11977,7 @@ open Verso.Genre.Manual
 
 * [`g2c.igusa_clebsch_invariants`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___igusa_clebsch_invariants_FLQQ_--statement) — Igusa-Clebsch invariants of a genus 2 curve. Kind: Errors in the text. Category: Error or typo.
 
-  Multiplying I\_\{2k\} by (−i)\^k makes I\_2 non-real; the sign change is by (−1)\^k = i\^\{2k\}.
+  Multiplying I\_\{2k\} by (−i)\^k makes I\_2 non-real; the sign change is by (−1)\^k = i\^\{2k\}. Also: The displayed invariants are sums over the distinct expressions of the orbit (15, 10 and 60 of them) and, for I\_10, one product. Averaging over the S\_6-orbit would divide the sums by 15, 10 and 60, so it does not describe them.
 
   Old:
 
@@ -11873,6 +11989,18 @@ open Verso.Genre.Manual
 
   ```
   by multiplying each $I_{2k}$ by $(-1)^k$.
+  ```
+
+  Old:
+
+  ```
+  More precisely, it is obtained by averaging over the $S_6$-Galois orbit of the given expression.
+  ```
+
+  New:
+
+  ```
+  More precisely, each is the sum (for $I_{10}$, the product) over the $S_6$-orbit of the given expression.
   ```
 
 * [`g2c.igusa_invariants`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___igusa_invariants_FLQQ_--statement) — Igusa invariants of a genus 2 curve. Kind: Errors in the text. Category: Error or typo.

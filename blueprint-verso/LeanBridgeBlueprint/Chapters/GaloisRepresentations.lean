@@ -36,7 +36,7 @@ Tau Ceti Review: [`MonoidHom.range`](https://taucetiproject.org/review/#/d/Monoi
 Depends on: {uses "group.abelian"}[] {uses "modlgal"}[] {uses "modlgal.codomain"}[] {uses "modlgal.image"}[]
 :::
 
-:::definition "modlgal.absolutely_irreducible" (lean := "Representation.baseChange")
+:::definition "modlgal.absolutely_irreducible" (lean := "Representation.IsAbsolutelyIrreducible, Representation.ofGL, MonoidHom.mapGL, Representation.baseChange, Representation.isAbsolutelyIrreducible_ofGL_iff, Representation.isAbsolutelyIrreducible_iff_isIrreducible_baseChange")
 *Absolutely irreducible.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modlgal.absolutely_irreducible))
 
 A {bpref "modlgal"}[mod-$`\ell` Galois representation] with {bpref "modlgal.codomain"}[codomain] $`G(\F_{\ell})` is *absolutely irreducible*

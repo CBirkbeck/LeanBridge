@@ -225,12 +225,12 @@ except when $`J_4` is also zero, in which case
 
 $$`(g_1,g_2,g_3) = (0,\,0,\,J_6^5 / J_{10}^3).\qquad\qquad\quad`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.g2Invariants`, `HyperellipticEquation.g2Invariants`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.g2Invariants_eq_of_algEquiv`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map`, `HyperellipticEquation.igusa_four`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_invariants"}[]
 :::
 
-:::definition "g2c.g2curve"
+:::definition "g2c.g2curve" (lean := "HyperellipticEquation, HyperellipticEquation.FunctionField, HyperellipticEquation.projModel, AlgebraicGeometry.Scheme.exists_hyperellipticEquation_iso_projModel, HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq, HyperellipticEquation.hasBadReductionAt_two_of_h_eq_zero, AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_two, AlgebraicGeometry.Scheme.isHyperellipticCurveOver_of_genus_eq_two")
 *Genus 2 curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.g2curve))
 
 Every (smooth, projective, geometrically integral) curve of genus 2 can be defined by a *Weierstrass equation* of the form
@@ -239,8 +239,6 @@ $$`y^2+h(x)y=f(x)`
 with nonzero {bpref "g2c.discriminant"}[discriminant] and $`\deg h \le 3` and $`\deg f \le 6`; in order to have genus 2 we must have $`\deg h = 3` or $`\deg f =5,6`.  Over a field whose characteristic is not 2 one can complete the square to make $`h(x)` zero, but this will yield a model with bad reduction at 2 that is typically not a {bpref "g2c.minimal_equation"}[minimal equation] for the curve.
 
 This equation can be viewed as defining the function field of the curve, or as a smooth model of the curve in the weighted projective plane. Every curve of genus 2 admits a degree 2 cover of the projective line (consider the function $`x`) and is therefore a {bpref "ag.hyperelliptic_curve"}[hyperelliptic curve].
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `GenusTwoCurve`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel`, `AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField`, `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq`, `GenusTwoCurve.isHyperellipticFunctionField`, `HyperellipticEquation.hasBadReductionAt_two_of_h_eq_zero`.
 
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.minimal_equation"}[]
 :::
@@ -446,7 +444,7 @@ I_{10} = c^{10} \prod (1 2)^2.\qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad \\
 
 Here each sum and product runs over the distinct expressions obtained by applying a permutation to the index set $`\{1, \ldots, 6\}`. More precisely, it is obtained by averaging over the $`S_6`-Galois orbit of the given expression. Note that $`I_{10}` is simply the discriminant of the sextic polynomial $`f`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusaClebsch`, `HyperellipticEquation.igusaClebsch`, `Polynomial.sexticOrbitSum`, `Polynomial.normalizeWeighted`, `HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv`, `Polynomial.sexticOrbitSum_comp`, `Polynomial.igusaClebsch_three`, `Polynomial.igusaClebsch_three_of_natDegree_eq`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.igusaClebsch`, `Polynomial.normalizeWeighted`, `Polynomial.igusaClebsch_eq_of_aroots_eq`, `Polynomial.igusaClebsch_three_of_natDegree_eq`, `HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv`, `GenusTwoCurve.exists_igusaClebsch_eq_intCast`, `GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq`, `Polynomial.exists_normalizeWeighted_eq`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[]
 :::
@@ -472,7 +470,7 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `TauCeti.HyperellipticCurve.Model.Δ`, `HyperellipticEquation.exists_igusa_eq_of_algEquiv`, `HyperellipticEquation.igusa_four`, `HyperellipticEquation.igusa_four_toRat`, `HyperellipticEquation.discriminant_toRat`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `HyperellipticEquation.exists_igusa_eq_of_algEquiv`, `HyperellipticEquation.igusa_four_toRat`, `Polynomial.isIntegral_igusa`, `Polynomial.exists_normalizeWeighted_eq`, `GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::
@@ -519,7 +517,7 @@ Let $`K` be the {bpref "av.endomorphism_field"}[endomorphism field] of $`A`.  Th
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "av.endomorphism_field"}[]
 :::
 
-:::definition "g2c.jac_endomorphisms" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange")
+:::definition "g2c.jac_endomorphisms" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEnd, TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange")
 *Endomorphism invariants.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/g2c.jac_endomorphisms))
 
 Invariants related to the endomorphisms of an {bpref "ag.abelian_variety"}[abelian variety] $`A` include its {bpref "ag.endomorphism_ring"}[endomorphism ring] $`\textrm{End}(A)`, its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] $`\textrm{End}(A)\otimes\Q`, and its {bpref "ag.real_endomorphism_algebra"}[real endomorphism algebra] $`\textrm{End}(A)\otimes\R`, along with their geometric analogues: the {bpref "ag.geom_endomorphism_ring"}[geometric endomorphism ring], {bpref "ag.geom_endomorphism_algebra"}[geometric endomorphism algebra], and {bpref "ag.real_geom_endomorphism_algebra"}[real geometric endomorphism algebra] of the {bpref "ag.base_change"}[base change] of $`A` to an algebraic closure of its {bpref "ag.base_field"}[base field].
@@ -660,7 +658,7 @@ The equation $`y^2+h(x)y=f(x)` uniquely determines a homogeneous equation of wei
 
 One can always transform the minimal equation into a {bpref "g2c.simple_equation"}[simplified equation] $`y^2 = g(x) = 4f(x)+h(x)^2`, but this equation need not have minimal discriminant and may have bad reduction at primes that do not divide the minimal discriminant (it will always have bad reduction at the prime $`2`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.discriminant`, `HyperellipticEquation.discriminant_toRat`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_algEquiv_functionField`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.simplified`, `HyperellipticEquation.hasBadReductionAt_two_simplified`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.discriminant_toRat`, `HyperellipticEquation.hasBadReductionAt_iff`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_iso_projModel`, `HyperellipticEquation.hasBadReductionAt_two_simplified`, `HyperellipticEquation.exists_isMinimal_hasBadReductionAt_two_simplified`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[] {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.good_reduction"}[]
 :::

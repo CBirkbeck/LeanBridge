@@ -1550,7 +1550,7 @@ Depends on: {uses "group.normal_series"}[]
 Every finite abelian group $`G` is isomorphic to a direct product of cyclic groups of prime power order, and this decomposition is unique up to reordering.  It is referred to as the *primary decomposition* of $`G`.
 :::
 
-:::definition "group.proper_subgroup" (lean := "Subgroup")
+:::definition "group.proper_subgroup" (lean := "Subgroup.IsProper, Subgroup, Subgroup.isProper_iff_coe_ne_univ")
 *Proper subgroup.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.proper_subgroup))
 
 A {bpref "group.subgroup"}[subgroup] of a {bpref "group"}[group] $`G` is *proper* if it is not equal to $`G`.
@@ -2292,7 +2292,7 @@ Tau Ceti Review: [`CovBy`](https://taucetiproject.org/review/#/d/CovBy), [`TauCe
 Depends on: {uses "combin.hasse_diagram"}[] {uses "group.subgroup.diagram"}[] {uses "group.subgroup.normal"}[]
 :::
 
-:::definition "group.subgroup.hall" (lean := "Subgroup.index, Sylow.card_coprime_index")
+:::definition "group.subgroup.hall" (lean := "Subgroup.IsHall, Subgroup.index, Sylow.isHall")
 *Hall subgroup.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.subgroup.hall))
 
 If $`H` is a {bpref "group.subgroup"}[subgroup] of a finite {bpref "group"}[group] $`G`, then $`H` is a *Hall subgroup* if the {bpref "group.order"}[order] of $`H` is relatively prime to its {bpref "group.subgroup.index"}[index].
@@ -2302,7 +2302,7 @@ Tau Ceti Review: [`Subgroup.index`](https://taucetiproject.org/review/#/d/Subgro
 Depends on: {uses "group"}[] {uses "group.order"}[] {uses "group.subgroup"}[] {uses "group.subgroup.index"}[]
 :::
 
-:::definition "group.subgroup.index" (lean := "Subgroup.index")
+:::definition "group.subgroup.index" (lean := "Subgroup.index, Subgroup.FiniteIndex, Subgroup.index_eq_ncard_range_smul, Subgroup.index_eq_zero_iff_infinite")
 *Index of a subgroup.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.subgroup.index))
 
 The *index* of a subgroup $`G'` of a group $`G`, denoted $`[G:G']`, is the order of the set of {bpref "group.coset"}[left cosets] of $`G'` in $`G`.

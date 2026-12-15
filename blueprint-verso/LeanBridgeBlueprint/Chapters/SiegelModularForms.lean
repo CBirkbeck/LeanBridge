@@ -987,7 +987,7 @@ and this is
 
 $$`Q_p(f\otimes g,X)=1-a_p(f)a_p(g)X+(a_p(f)^2p^{\ell-1}+a_p(g)^2p^{k-1}-2p^{k+\ell-2})X^2-a_p(f)a_p(g)p^{k+\ell-2}X^3+p^{2k+2\ell-4}X^4.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.ellipticEulerFactor`, `HeckeRing.GL2.Newform.standardEulerFactor`, `HeckeRing.GL2.Newform.rankinSelbergEulerFactor`, `HeckeRing.GL2.Newform.standardEulerFactor_eq`, `HeckeRing.GL2.Newform.rankinSelbergEulerFactor_eq`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.ellipticEulerFactor`, `HeckeRing.GL2.Newform.standardEulerFactor`, `HeckeRing.GL2.Newform.rankinSelbergEulerFactor`, `HeckeRing.GL2.Newform.standardEulerFactor_eq`, `HeckeRing.GL2.Newform.rankinSelbergEulerFactor_eq`, `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII`, `SiegelUpperHalfSpace.MiyawakiConjectureTypeII`.
 
 Depends on: {uses "cmf"}[] {uses "group.sp2gr"}[] {uses "mf.siegel"}[] {uses "mf.siegel.lift"}[] {uses "mf.siegel.lift.miyawaki1"}[] {uses "mf.siegel.lift.miyawaki2"}[]
 :::
@@ -1034,7 +1034,7 @@ $`L`-function that is a product of $`L`-functions related to those of $`f` and $
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor`, `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor_eq`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor_eq`, `HeckeRing.GL2.Newform.ellipticEulerFactor`.
 :::
 
-:::definition "mf.siegel.lift.miyawaki2"
+:::definition "mf.siegel.lift.miyawaki2" (lean := "SiegelUpperHalfSpace.MiyawakiConjectureTypeII, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII, HeckeRing.GL2.Newform.miyawaki2StandardEulerFactor, HeckeRing.GL2.Newform.miyawaki2SpinorEulerFactor, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq, HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2, HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2")
 *Miyawaki lift of type II.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.lift.miyawaki2))
 
 <b>Miyawaki Lift, Type II (conjectural):</b>  Let $`k` be an even weight.
@@ -1061,8 +1061,6 @@ $$`Q_p^{\rm spin}(F,X)=Q_p(g,p^{k-1}X)Q_p(g,p^{k-2}X)Q_p(f\otimes g,X)`
 
 and
 $$`L^{\rm spin}(F,s)=L(g,s-k+1)L(g,s-k+2)L(f\otimes g,s).`
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII`, `SiegelUpperHalfSpace.isSiegelCuspForm_comp_reindex_iff`, `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq`, `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq`, `HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2`, `HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2`.
 :::
 
 :::definition "mf.siegel.lift.saito_kurokawa"

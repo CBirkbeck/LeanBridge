@@ -840,7 +840,7 @@ Tau Ceti Review: [`ValuationSubring.inertiaSubgroup`](https://taucetiproject.org
 Depends on: {uses "gg.galois_group"}[] {uses "gg.label"}[] {uses "group.small_group_label"}[] {uses "lf.defining_polynomial"}[] {uses "lf.inertia_group"}[] {uses "lf.unramified_degree"}[] {uses "nf.galois_group.name"}[] {uses "ring.irreducible"}[]
 :::
 
-:::definition "lf.intermediate_fields" (lean := "IntermediateField")
+:::definition "lf.intermediate_fields" (lean := "IntermediateField.IsProper, IntermediateField, IntermediateField.isProper_iff_ne")
 *Intermediate fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.intermediate_fields))
 
 For a local field $`K` which is a finite extension of $`\Q_p` for some prime $`p`, *intermediate fields* $`F` are fields with $`\Q_p\subsetneqq F \subsetneqq K`.

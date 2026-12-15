@@ -335,17 +335,17 @@ where $`v_j^*` runs through all vectors with which $`v_1,...v_{j-1}` can be exte
 Tau Ceti Review: [`TauCeti.IntegralLattice.gramMatrix`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.gramMatrix), [`TauCeti.IntegralLattice.IsMinkowskiReduced`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsMinkowskiReduced).
 :::
 
-:::definition "lattice.group_order" (lean := "TauCeti.IntegralLattice.Isometry")
+:::definition "lattice.group_order" (lean := "TauCeti.IntegralLattice.groupOrder, TauCeti.IntegralLattice.Isometry, TauCeti.IntegralLattice.IsPosDef.groupOrder_pos, TauCeti.IntegralLattice.IsPosDef.finite_isometry")
 *Group order of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.group_order))
 
 The *group order* of an {bpref "lattice.definition"}[integral lattice] is the size of its {bpref "lattice.automorphism_group"}[automorphism group].
 
-Tau Ceti Review: [`TauCeti.IntegralLattice.Isometry`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.Isometry).
+Tau Ceti Review: [`TauCeti.IntegralLattice.Isometry`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.Isometry), [`TauCeti.IntegralLattice.IsPosDef.finite_isometry`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsPosDef.finite_isometry).
 
 Depends on: {uses "lattice.automorphism_group"}[] {uses "lattice.definition"}[]
 :::
 
-:::definition "lattice.hermite_number" (lean := "TauCeti.IntegralLattice.discriminant, TauCeti.IntegralLattice.minimum")
+:::definition "lattice.hermite_number" (lean := "TauCeti.IntegralLattice.hermiteNumber, TauCeti.IntegralLattice.minimum, TauCeti.IntegralLattice.discriminant, TauCeti.IntegralLattice.IsPosDef.hermiteNumber_le")
 *Hermite number.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.hermite_number))
 
 The *Hermite number* of a {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definition"}[integral lattice] $`L`, with absolute {bpref "lattice.determinant"}[determinant] $`d`, is given by
@@ -354,7 +354,7 @@ $$`\frac{m(L)}{d^{\frac{1}{n}}},`
 
 where $`n` is the {bpref "lattice.dimension"}[rank] of $`L`, and $`m(L)` denotes the {bpref "lattice.minimal_vector"}[minimum] of $`L`.
 
-Tau Ceti Review: [`TauCeti.IntegralLattice.discriminant`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminant), [`TauCeti.IntegralLattice.minimum`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.minimum).
+Tau Ceti Review: [`TauCeti.IntegralLattice.minimum`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.minimum), [`TauCeti.IntegralLattice.discriminant`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminant).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.determinant"}[] {uses "lattice.dimension"}[] {uses "lattice.minimal_vector"}[] {uses "lattice.positive_definite"}[]
 :::
@@ -632,13 +632,13 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.IsPosDef`](https://taucetiproject.org
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[] {uses "lattice.signature"}[]
 :::
 
-:::definition "lattice.primitive" (lean := "LinearMap.BilinForm.scaleIdeal, TauCeti.IntegralLattice.scaleIdeal")
+:::definition "lattice.primitive" (lean := "TauCeti.IntegralLattice.IsPrimitive, TauCeti.IntegralLattice.scaleIdeal, TauCeti.IntegralLattice.gramMatrix, TauCeti.IntegralLattice.isPrimitive_iff_gcd_eq_one, TauCeti.IntegralLattice.scaleIdeal_eq_span_gcd")
 *Primitive integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.primitive))
 
 An {bpref "lattice.definition"}[integral lattice], $`L`, with an associated {bpref "lattice.gram"}[Gram matrix], $`G=[g_{ij}]`, is called *primitive* if
 $`\gcd(\{g_{ij}:1\leq i\leq n,i\leq j\leq n\})=1`.
 
-Tau Ceti Review: [`LinearMap.BilinForm.scaleIdeal`](https://taucetiproject.org/review/#/d/LinearMap.BilinForm.scaleIdeal), [`TauCeti.IntegralLattice.scaleIdeal`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.scaleIdeal).
+Tau Ceti Review: [`TauCeti.IntegralLattice.scaleIdeal`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.scaleIdeal), [`TauCeti.IntegralLattice.gramMatrix`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.gramMatrix).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.gram"}[]
 :::

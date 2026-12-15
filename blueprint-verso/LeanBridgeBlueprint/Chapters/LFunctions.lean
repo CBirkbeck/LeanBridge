@@ -440,7 +440,7 @@ Tau Ceti Review: [`LSeries`](https://taucetiproject.org/review/#/d/LSeries), [`s
 Depends on: {uses "lfunction"}[]
 :::
 
-:::definition "lfunction.euler_product"
+:::definition "lfunction.euler_product" (lean := "AnalyticLFunction.RamanujanConjecture, AnalyticLFunction.GeneralizedRamanujanConjecture, AnalyticLFunction.satakeParameters, AnalyticLFunction.hasProd_prod_satakeParameters, AnalyticLFunction.tsum_term_prime_pow_eq_prod, AnalyticLFunction.card_satakeParameters, AnalyticLFunction.card_satakeParameters_lt, AnalyticLFunction.ramanujanConjecture_dirichlet")
 *Euler product of an L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.euler_product))
 
 It is expected that the *Euler product* of an {bpref "lfunction"}[L-function] of {bpref "lfunction.degree"}[degree] $`d` and {bpref "lfunction.conductor"}[conductor] $`N` can be written as
@@ -457,8 +457,6 @@ for $`p\mid N`,
 $$`L_p(s)=\prod_{n=1}^{d_p}\left( 1-\frac{\beta_{n}(p)}{p^s}\right)^{-1} \text{ where } d_p < d \text{ and  } |\beta_n(p)|\le 1.`
 
 The functions $`L_p(s)` are called *Euler factors* (or *local factors*).
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.hasProd_prod_satakeParameters`, `AnalyticLFunction.tsum_term_prime_pow_eq_prod`, `AnalyticLFunction.hasProd_tsum_term_prime_pow`, `AnalyticLFunction.satakeParameters`, `AnalyticLFunction.card_satakeParameters`, `AnalyticLFunction.card_satakeParameters_lt`.
 :::
 
 :::definition "lfunction.functional_equation" (lean := "AnalyticLFunction.SelbergData, AnalyticLFunction.SelbergData.gammaFactor, AnalyticLFunction.completed_eq, AnalyticLFunction.completed_eq_sign_mul_conj, AnalyticLFunction.SelbergData.degree, AnalyticLFunction.completed_sub_eq_sign_mul_conj, AnalyticLFunction.selbergFunctionalEquation_coeff, AnalyticLFunction.SelbergData.not_eqOn_gammaDivThree")
@@ -647,9 +645,9 @@ It was left to Riemann to discover perhaps the most remarkable property of all, 
 hasn't been proven yet: the Riemann Hypothesis that each  non-real zero of $`\zeta(s)` has real part
 equal to $`\frac 12`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_two`, `riemannZeta_eulerProduct_tprod`, `Nat.Primes.not_summable_one_div`, `riemannZeta_one_sub`, `riemannZeta_neg_nat_eq_bernoulli`, `riemannZeta_neg_two_mul_nat_add_one`, `RiemannHypothesis`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `riemannHypothesis_iff_im_ne_zero`, `riemannZeta_neg_one`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_two`, `riemannZeta_eulerProduct_tprod`, `Nat.Primes.not_summable_one_div`, `riemannZeta_one_sub`, `riemannZeta_neg_nat_eq_bernoulli`.
 
-Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
+Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two).
 
 Depends on: {uses "af.bernoulli_numbers"}[]
 :::
@@ -1088,12 +1086,12 @@ If $`d` is the {bpref "lfunction.degree"}[degree] of the {bpref "lfunction"}[L-f
 Depends on: {uses "lfunction"}[] {uses "lfunction.analytic_conductor"}[] {uses "lfunction.degree"}[] {uses "nf"}[] {uses "nf.root_discriminant"}[]
 :::
 
-:::definition "lfunction.root_angle" (lean := "AnalyticLFunction.sign, Complex.arg, Complex.neg_pi_lt_arg, Complex.arg_le_pi, AnalyticLFunction.norm_sign")
+:::definition "lfunction.root_angle" (lean := "AnalyticLFunction.rootAngle, AnalyticLFunction.sign, Complex.arg, AnalyticLFunction.rootAngle_mem_Ioc, AnalyticLFunction.exp_rootAngle, AnalyticLFunction.rootAngle_eq_iff, AnalyticLFunction.norm_sign")
 *Root angle of L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.root_angle))
 
 The *root angle* of an L-function is the argument of its {bpref "lfunction.sign"}[root number], as a real number $`\alpha` with $`-0.5 < \alpha \le 0.5`.
 
-Tau Ceti Review: [`Complex.arg`](https://taucetiproject.org/review/#/d/Complex.arg), [`Complex.neg_pi_lt_arg`](https://taucetiproject.org/review/#/d/Complex.neg_pi_lt_arg), [`Complex.arg_le_pi`](https://taucetiproject.org/review/#/d/Complex.arg_le_pi).
+Tau Ceti Review: [`Complex.arg`](https://taucetiproject.org/review/#/d/Complex.arg).
 
 Depends on: {uses "lfunction.sign"}[]
 :::

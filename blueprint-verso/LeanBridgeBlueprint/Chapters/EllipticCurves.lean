@@ -305,9 +305,9 @@ curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.
 
 The *conductor norm* is the norm $`[\mathcal{O}_K:\mathfrak{n}]` of the ideal $`\mathfrak{n}`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.dvd_algorithmicConductor_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`, `WeierstrassCurve.count_algorithmicConductor_eq_two`.
 
-Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent).
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent), [`WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent_eq_zero_iff), [`WeierstrassCurve.algorithmicOggExponent_eq_one_iff`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent_eq_one_iff).
 
 Depends on: {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.bad_reduction"}[] {uses "ec.good_reduction"}[] {uses "ec.multiplicative_reduction"}[] {uses "nf"}[] {uses "nf.ring_of_integers"}[]
 :::
@@ -1344,9 +1344,9 @@ curves</EM>, GTM <B>151</B>, Springer-Verlag, New York, 1994.\[[MR:1312368](http
 
 </UL>
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.dvd_algorithmicConductor_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`, `WeierstrassCurve.count_algorithmicConductor_eq_two`.
 
-Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent).
+Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicConductor), [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent), [`WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent_eq_zero_iff), [`WeierstrassCurve.algorithmicOggExponent_eq_one_iff`](https://taucetiproject.org/review/#/d/WeierstrassCurve.algorithmicOggExponent_eq_one_iff).
 
 Depends on: {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.multiplicative_reduction"}[]
 :::

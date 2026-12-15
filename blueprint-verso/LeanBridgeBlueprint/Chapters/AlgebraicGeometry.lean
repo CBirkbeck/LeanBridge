@@ -405,7 +405,7 @@ $$`h(x,y,z)=0\qquad w^2=f(x,y,z)`
 
 where $`h(x,y,z)` is a homogeneous polynomial of degree $`2` (a *conic*) and $`f(x,y,z)` is a homogeneous polynomial of degree $`g+1`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_algEquiv_functionField`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_iso_projModel`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
 
 Tau Ceti Review: [`MvPolynomial.IsHomogeneous`](https://taucetiproject.org/review/#/d/MvPolynomial.IsHomogeneous).
 
@@ -590,7 +590,7 @@ The natural projection $`X\to X/H` that sends each point on $`X` to its $`H`-orb
 Depends on: {uses "ag.curve"}[] {uses "ag.variety"}[] {uses "g2c.aut_grp"}[]
 :::
 
-:::definition "ag.real_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End")
+:::definition "ag.real_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra.congr")
 *Real endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.real_endomorphism_algebra))
 
 The *real endomorphism algebra* of an abelian variety $`A` is the $`\R`-algebra $`\textrm{End}(A)\otimes\R`, where $`\textrm{End}(A)` is the {bpref "ag.endomorphism_ring"}[endomorphism ring] of $`A`.
@@ -600,7 +600,7 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucet
 Depends on: {uses "ag.endomorphism_ring"}[]
 :::
 
-:::definition "ag.real_geom_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange")
+:::definition "ag.real_geom_endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEnd, TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange")
 *Real geometric endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.real_geom_endomorphism_algebra))
 
 The *real geometric endomorphism algebra* of an abelian variety $`A` over a field $`F` is the $`\R`-algebra $`\textrm{End}(A_{\overline{F}})\otimes\R`, where $`\textrm{End}(A_{\overline{F}})` is the {bpref "ag.geom_endomorphism_ring"}[geometric endomorphism ring] of $`A`.

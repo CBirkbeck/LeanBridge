@@ -316,7 +316,7 @@ Code that makes this type of portrait is available at [github.com/davidlowryduda
 Depends on: {uses "cmf.picture_description"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.level"}[]
 :::
 
-:::definition "rcs.cande.maass_rigor"
+:::definition "rcs.cande.maass_rigor" (lean := "UpperHalfPlane.MaassTranscendenceConjecture, UpperHalfPlane.IsMaassCuspNewform, UpperHalfPlane.maassEigenvalue, UpperHalfPlane.HasMaassCosineExpansion, UpperHalfPlane.HasMaassSineExpansion, UpperHalfPlane.transcendental_maassEigenvalue_iff, UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion")
 *Completeness and extent of rigorous Maass form data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.cande.maass_rigor))
 
 The database currently contains data for cuspidal {bpref "mf.maass.mwf"}[Maass newforms] on $`\Gamma_0(N)` of {bpref "mf.maass.mwf.weight"}[weight] 0 with trivial {bpref "mf.maass.mwf.character"}[character] and {bpref "mf.maass.mwf.eigenvalue"}[Laplace eigenvalue] $`\lambda = \frac14 + R^2` with {bpref "mf.maass.mwf.level"}[level] $`N` in the range $`1 \leq N \leq 105`, and where $`N` is squarefree.
@@ -353,6 +353,8 @@ The database contains data for the Maass forms on a group with a range of eigenv
 
 There are two implicit claims in the above sentence:  that each entry in the database corresponds to an actual Maass form (as discussed in the previous section), and that no eigenvalues are missing.  It is not possible to know for sure if there are any missing values.  The situation is analogous to finding roots of a polynomial using the secant method:  One can try various starting points, such as every point on a finely spaced grid, and hope to find all roots.  But unlike the situation for polynomials, there is no known method for determining the exact number of Maass eigenvalues in a given range.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.MaassTranscendenceConjecture`, `UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassCoefficients`, `UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion`, `UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion`, `UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion`, `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even`, `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd`.
+
 Depends on: {uses "mf.maass.mwf.fourierexpansion"}[] {uses "mf.maass.mwf.spectralparameter"}[]
 :::
 
@@ -382,6 +384,8 @@ The decimal numbers listed for the spectral parameter $`R` and the coefficients 
 \*proven\* to be close to spectral parameter and coefficients of an \*actual\* Maass form. (Note that error intervals may be displayed on the website after truncation; be careful when considering less significant digits).
 
 In practice, it is much easier to \*heuristically\* refine a given Maass form using a \*heuristic\* form of Hejhal's algorithm.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.MaassTranscendenceConjecture`, `UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassCoefficients`, `UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion`, `UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion`, `UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion`, `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even`, `UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd`.
 
 Depends on: {uses "mf.maass.mwf.fourierexpansion"}[] {uses "mf.maass.mwf.spectralparameter"}[]
 :::

@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "To be formalised" =>
 
-31 entries. Nothing formalised yet. Each entry says what blocks it: missing theory, a database numbering, or nothing but work.
+28 entries. Nothing formalised yet. Each entry says what blocks it: missing theory, a database numbering, or nothing but work.
 
 # Fields › Local fields
 
@@ -34,12 +34,6 @@ open Verso.Genre.Manual
 # Modular forms › Bianchi
 
 * [`rcs.cande.mf.bianchi`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_rcs___cande___mf___bianchi_FLQQ_--statement) — Completeness of Bianchi modular form data. Difficulty: very hard, theory. *Blocked by:* That every imaginary quadratic field of class number ≤ 5 other than ℚ(√−2683) has \|D\| \< 2500 (the class number ≤ 5 problem, which needs an effective lower bound for class numbers; Tau Ceti has only Siegel's ineffective one, TauCeti.NumberField.imaginary\_classNumber\_lower\_bound, TauCeti.NumberTheory.NumberField.Quadratic.Siegel, and the finiteness it gives, TauCeti.NumberField.finite\_setOf\_isFundamentalDiscr\_classNumber\_le), and the count of 763 imaginary quadratic fields with \|D\| \< 2500 (medium). The notions are Mathlib's 'Int.IsFundamentalDiscr' and 'NumberField.classNumber'.
-
-# Modular forms › Maass
-
-* [`rcs.cande.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___cande___maass_rigor_FLQQ_--statement) — Completeness and extent of rigorous Maass form data. Difficulty: very hard, information. *Blocked by:* The conjecture must first be stated precisely: as written ('each piece of data … is conjecturally transcendental') it is false (a₁ = 1, and a\_p = ±p\^(−1/2) for p dividing a squarefree N), and dihedral forms have algebraic Hecke eigenvalues; the text needs a correction, recorded in the LMFDB issues, and the precise conjecture is open. The notions exist: LeanBridge's 'UpperHalfPlane.IsMaassCuspNewform' and Mathlib's 'Transcendental'.
-* [`rcs.rigor.maass`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___rigor___maass_FLQQ_--statement) — Reliability of Maass forms data. Difficulty: very hard, information. *Blocked by:* The conjecture must first be stated precisely: 'in general' must exclude, for instance, dihedral forms, whose Hecke eigenvalues are algebraic; the precise conjecture is open. The notions exist: LeanBridge's 'UpperHalfPlane.IsMaassCuspNewform' and Mathlib's 'Transcendental'.
-* [`rcs.rigor.maass_rigor`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_rcs___rigor___maass_rigor_FLQQ_--statement) — Reliability of rigorous Maass forms data. Difficulty: very hard, information. *Blocked by:* The conjecture must first be stated precisely: 'in general' must exclude, for instance, dihedral forms, whose Hecke eigenvalues are algebraic; the precise conjecture is open. The notions exist: LeanBridge's 'UpperHalfPlane.IsMaassCuspNewform' and Mathlib's 'Transcendental'.
 
 # Modular forms › Miscellaneous
 

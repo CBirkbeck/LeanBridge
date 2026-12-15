@@ -284,7 +284,7 @@ $$`S_k(\Gamma_1(N)) \cong \bigoplus_{M,t} \alpha_{M,t}\left(S_k^{\mathrm{new}}(\
 Tau Ceti Review: [`TauCeti.cuspFormsOld`](https://taucetiproject.org/review/#/d/TauCeti.cuspFormsOld), [`TauCeti.cuspFormsNew`](https://taucetiproject.org/review/#/d/TauCeti.cuspFormsNew).
 :::
 
-:::definition "cmf.defining_polynomial" (lean := "TauCeti.CoefficientField, HeckeRing.GL2.Newform.numberField_coefficientField")
+:::definition "cmf.defining_polynomial" (lean := "NumberField.IsDefiningPolynomial, TauCeti.CoefficientField, NumberField.exists_isDefiningPolynomial, HeckeRing.GL2.Newform.numberField_coefficientField, NumberField.IsDefiningPolynomial.nonempty_isAdjoinRoot, IsAdjoinRoot.primitive_element_of_aeval_eq_zero")
 *Defining polynomial.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.defining_polynomial))
 
 The {bpref "cmf.coefficient_field"}[coefficient field of a modular form] is a {bpref "nf"}[number field]. A *defining polynomial* for this number field is explicitly recorded, because some of the data associated to the modular form will be expressed in terms of roots of this polynomial.
@@ -524,7 +524,7 @@ The *label* complex embedded holomorphic {bpref "cmf.cusp_form"}[cusp form] $`f`
 Depends on: {uses "character.dirichlet.galois_orbit_label"}[] {uses "cmf.cusp_form"}[] {uses "cmf.embedding"}[] {uses "cmf.level"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.eta_quotient" (lean := "ModularForm.eta, ModularForm.eta_ne_zero")
+:::definition "cmf.eta_quotient" (lean := "TauCeti.ModularForm.etaQuotient, ModularForm.eta, ModularForm.prod_eta_zpow_eq_etaQuotient, TauCeti.ModularForm.etaQuotient_apply, TauCeti.ModularForm.etaQuotient_ne_zero, ModularForm.eta_ne_zero")
 *Eta quotient.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eta_quotient))
 
 An *eta quotient* is any function $`f` of the form
@@ -896,7 +896,7 @@ A key feature of the minimal twist $`g` (and more generally, of any twist minima
 Depends on: {uses "character.dirichlet.minimal"}[] {uses "cmf.character"}[] {uses "cmf.label"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.twist"}[] {uses "cmf.twist_minimal"}[]
 :::
 
-:::definition "cmf.minus_space" (lean := "TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp")
+:::definition "cmf.minus_space" (lean := "LeanBridge.minusSubspace, LeanBridge.frickeInvolution, TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp, LeanBridge.frickeInvolution_apply, LeanBridge.isCompl_plusSubspace_minusSubspace")
 *Minus space.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.minus_space))
 
 The *minus subspace* of $`S_k(\Gamma_0(N))` is the eigenspace of the {bpref "cmf.fricke"}[Fricke involution] $`w_N` with eigenvalue $`-1`.
@@ -1057,7 +1057,7 @@ Tau Ceti Review: [`Complex.arg_eq_pi_iff`](https://taucetiproject.org/review/#/d
 Depends on: {uses "cmf.newform"}[] {uses "cmf.trace_form"}[]
 :::
 
-:::definition "cmf.plus_space" (lean := "TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp")
+:::definition "cmf.plus_space" (lean := "LeanBridge.plusSubspace, LeanBridge.frickeInvolution, TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp, LeanBridge.frickeInvolution_apply, LeanBridge.isCompl_plusSubspace_minusSubspace")
 *Plus space.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.plus_space))
 
 The *plus subspace* of $`S_k(\Gamma_0(N)` is the eigenspace of the {bpref "cmf.fricke"}[Fricke involution] $`\omega_N` with eigenvalue $`1`.

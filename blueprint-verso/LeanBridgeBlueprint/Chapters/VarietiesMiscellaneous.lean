@@ -277,7 +277,7 @@ A symmetric theta divisor on $`A` descends to a divisor on the Kummer variety $`
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.curve.genus"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[]
 :::
 
-:::definition "av.twist" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange")
+:::definition "av.twist" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsTwist, TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, TauCeti.AlgebraicGeometry.AbelianVariety.isTwist_equivalence, TauCeti.AlgebraicGeometry.AbelianVariety.isTwist_iff_nonempty_baseChange_iso")
 *Twist of an abelian variety.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.twist))
 
 A *twist* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` is an abelian variety $`A'` over the same field that becomes isomorphic to $`A` upon {bpref "ag.base_change"}[base change] to an algebraic closure.
