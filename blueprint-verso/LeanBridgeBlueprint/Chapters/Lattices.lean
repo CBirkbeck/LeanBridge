@@ -187,7 +187,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.determinant`](https://taucetiproject.
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.hyperbolic_plane"}[] {uses "lattice.postive_definite"}[] {uses "lattice.quadratic_form"}[]
 :::
 
-:::definition "lattice.discriminant_group"
+:::definition "lattice.discriminant_group" (lean := "TauCeti.IntegralLattice.DiscriminantGroup, TauCeti.IntegralLattice.discriminantPairing, TauCeti.IntegralLattice.torsionQuadraticForm, TauCeti.IntegralLattice.IsDiscriminantGramMatrix, TauCeti.IntegralLattice.isDiscriminantGramMatrix_form, LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule, TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq, TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule")
 *Discriminant group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.discriminant_group))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L` with associated bilinear form $`B`, the *discriminant group* is the finite {bpref "group.abelian"}[abelian group] $`L^\vee / L`, where $`L^\vee` is the {bpref "lattice.dual"}[dual lattice] of $`L`.
@@ -205,8 +205,6 @@ $$`Q_L\colon L^\vee/L\to\mathbb{Q}/2\mathbb{Z},\, u+L\mapsto B(u,u)+2\mathbb{Z}.
 For a set of generators $`\{u_1+L,\ldots, u_r+L\}` of $`L^\vee/L`, one can represent the form $`Q_L` (resp. $`B_L` if $`L` is  {bpref "lattice.parity"}[odd]) by a *Gram matrix* $`M`: The diagonal entries of $`M` are given by rational representatives of $`Q_L(u_i+L)\in\mathbb{Q}/2\mathbb{Z}` (resp. of $`B_L(u_i+L, u_i+L)\in\mathbb{Q}/\mathbb{Z}`) for all $`1\leq i\leq r`, and the off-diagonal entries are given by rational representatives of $`B_L(u_i+L, u_j+L)\in\mathbb{Q}/\mathbb{Z}` for all $`i\neq j`.
 
 The isometry class of the pair $`(L^\vee/L, Q_L)` as a finite abelian group equipped with a torsion quadratic form (resp. of the pair $`(L^\vee/L, B_L)` as a finite abelian group equipped with a torsion bilinear form, if $`L` is odd) is uniquely determined by the {bpref "lattice.genus"}[genus] of $`L`. Its isometry class is thus an intrinsic invariant of the genus, and together with the {bpref "lattice.signature"}[signature] they uniquely determine the genus of $`L`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.DiscriminantGroup`, `TauCeti.IntegralLattice.discriminantPairing`, `TauCeti.IntegralLattice.torsionQuadraticForm`, `TauCeti.IntegralLattice.IsDiscriminantGramMatrix`, `TauCeti.IntegralLattice.isDiscriminantGramMatrix_form`, `TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantBilinearModule`, `TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq`, `TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule`.
 
 Tau Ceti Review: [`TauCeti.IntegralLattice.DiscriminantGroup`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.DiscriminantGroup), [`TauCeti.IntegralLattice.discriminantPairing`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminantPairing).
 

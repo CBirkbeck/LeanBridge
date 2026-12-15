@@ -1512,6 +1512,16 @@
     "Hurwitz.exists_perm_isConj_of_braidEquivalence": "LeanBridge.ForMathlib.GroupTheory.BraidInvariants",
     "Hurwitz.prod_ofFn_eq_of_braidEquivalence": "LeanBridge.ForMathlib.GroupTheory.BraidInvariants"
   },
+  "curve.highergenus.aut.branchpoints": {
+    "MulAction.branchPoints": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints",
+    "MulAction.quotientChartedSpace": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.quotientFiniteHolomorphicMap": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.isManifold_quotientChartedSpace": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.t2Space_quotient": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.maximalAtlas_eq_atlas_quotientChartedSpace": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.eventually_ncard_preimage_quotientMk": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient",
+    "MulAction.branchValues_quotientFiniteHolomorphicMap": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient"
+  },
   "curve.highergenus.aut.full": {
     "TauCeti.Diff": "TauCeti.Geometry.Diffeomorphism.Group",
     "MonoidHom.range": "Mathlib.Algebra.Group.Subgroup.Ker",
@@ -3021,6 +3031,16 @@
     "IsSimpleGroup.isAlmostSimple": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.AlmostSimple",
     "IsSimpleGroup.isQuasisimple": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple"
   },
+  "group.pseudo_random_elements": {
+    "PseudoRandom.element": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "PseudoRandom.tuple": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "PseudoRandom.fstIndex": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "PseudoRandom.sndIndex": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "PseudoRandom.integer_eq": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "Nat.isGreatest_prime_lt_two_pow_128": "LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128",
+    "PseudoRandom.sndIndex_ne_fstIndex": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement",
+    "PseudoRandom.element_eq_mul": "LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement"
+  },
   "group.psl2r": {
     "Matrix.ProjectiveSpecialLinearGroup": "Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup",
     "Matrix.SpecialLinearGroup.mem_center_iff": "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup"
@@ -3709,6 +3729,16 @@
     "TauCeti.IntegralLattice.nonempty_center_algEquiv_adjoinRoot": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.WittDiscriminantClifford",
     "TauCeti.IntegralLattice.etale_adjoinRoot_wittDiscriminant": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.WittDiscriminantClifford",
     "TauCeti.IntegralLattice.twoAdicUnitDiscriminant_eq_iff": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantInvariance"
+  },
+  "lattice.discriminant_group": {
+    "TauCeti.IntegralLattice.DiscriminantGroup": "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group",
+    "TauCeti.IntegralLattice.discriminantPairing": "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Bilinear",
+    "TauCeti.IntegralLattice.torsionQuadraticForm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
+    "TauCeti.IntegralLattice.IsDiscriminantGramMatrix": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
+    "TauCeti.IntegralLattice.isDiscriminantGramMatrix_form": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
+    "LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenusBilinear",
+    "TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenus",
+    "TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenus"
   },
   "lattice.dual": {
     "TauCeti.IntegralLattice.dualCarrier": "TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic",
@@ -4757,6 +4787,16 @@
     "AnalyticLFunction.SelbergData.degree": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "Multiset.card": "Mathlib.Data.Multiset.Defs"
   },
+  "lfunction.spectral_label": {
+    "AnalyticLFunction.SelbergData.spectralLabel": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.spectralLabel": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.spectralLabelRe": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.spectralLabelIm": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.SelbergData.prod_labelμ_mul_prod_labelν": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.SelbergData.add_one_notMem_labelμ": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.SelbergData.spectralLabelIm_eq_zero_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
+    "AnalyticLFunction.spectralLabelIm_replicate_add_replicate": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel"
+  },
   "lfunction.spectral_parameters": {
     "AnalyticLFunction.SelbergData.μ": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "AnalyticLFunction.SelbergData.ν": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
@@ -5344,6 +5384,16 @@
   },
   "modlgal.dimension": {
     "Module.finrank": "Mathlib.LinearAlgebra.Dimension.Finrank"
+  },
+  "modlgal.dual_pair_of_algebras": {
+    "LinearMap.IsDualPairOfAlgebras": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
+    "LinearMap.tensorPairing": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
+    "LinearMap.leftComul": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
+    "LinearMap.rightComul": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
+    "LeanBridge.HopfDualPairCat": "LeanBridge.ForMathlib.Algebra.Category.DualPairCat",
+    "LeanBridge.HopfDualPairCat.groupSchemeEquivalence": "LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair",
+    "LeanBridge.HopfDualPairCat.cartierDualEquivalence": "LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair",
+    "LeanBridge.HopfDualPairCat.nonempty_iso_iff_groupSchemeEquivalence_inverse_obj": "LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair"
   },
   "modlgal.frobenius_charpoly": {
     "MonoidHom.frobeniusCharpolyIn": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Embedding",

@@ -1586,7 +1586,7 @@ Nonabelian {bpref "group.simple"}[simple groups] are always {bpref "group.perfec
 Depends on: {uses "group.a_group"}[] {uses "group.abelian"}[] {uses "group.almost_simple"}[] {uses "group.center"}[] {uses "group.commutator_subgroup"}[] {uses "group.cyclic"}[] {uses "group.metabelian"}[] {uses "group.metacyclic"}[] {uses "group.monomial"}[] {uses "group.nilpotent"}[] {uses "group.perfect"}[] {uses "group.quasisimple"}[] {uses "group.simple"}[] {uses "group.solvable"}[] {uses "group.subgroup.normal"}[] {uses "group.supersolvable"}[] {uses "group.upper_central_series"}[] {uses "group.z_group"}[]
 :::
 
-:::definition "group.pseudo_random_elements"
+:::definition "group.pseudo_random_elements" (lean := "PseudoRandom.element, PseudoRandom.tuple, PseudoRandom.fstIndex, PseudoRandom.sndIndex, PseudoRandom.integer_eq, Nat.isGreatest_prime_lt_two_pow_128, PseudoRandom.sndIndex_ne_fstIndex, PseudoRandom.element_eq_mul")
 *Generating deterministic sequences of pseudo-random group elements.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.pseudo_random_elements))
 
 In order to generate labels for {bpref "group.division"}[divisions] and {bpref "group.conjugacy_class"}[conjugacy classes], we use a method for picking pseudo-random group elements.
@@ -1604,8 +1604,6 @@ p &= 340282366920938463463374607431768211297.
 (Here $`p` is the largest prime less than $`2^{128}`.)
 
 To produce a pseudo-random sequence of group elements we follow a standard method.  Starting with $`k` generators, $`g_1, \ldots, g_k` we initialize the process by forming the $`(k+5)`-tuple $`v` with $`v_i=g_i` (taking subscripts  modulo $`k`).  We then have $`20` rounds of picking distinct indices $`i` and $`j` and replace $`v_i` with $`v_i\cdot v_j`.  After this initialization step, we generate the sequence by again picking random subscripts $`i` and $`j` according to our pseudo-random sequence of integers, replacing $`v_i` with $`v_i\cdot v_j` and returning the new $`v_i`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Nat.isGreatest_prime_lt_two_pow_128`, `Nat.prime_two_pow_128_sub_159`.
 
 Depends on: {uses "group.conjugacy_class"}[] {uses "group.division"}[]
 :::

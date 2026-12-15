@@ -533,13 +533,6 @@
     "RootPairing.LittelmannPath.crystal": "LeanBridge.ForMathlib.LinearAlgebra.RootSystem.LittelmannPathCrystal",
     "RootPairing.LittelmannPath.isHighestWeight_iff_eq_straightLinePath": "LeanBridge.ForMathlib.LinearAlgebra.RootSystem.LittelmannPathCrystal"
   },
-  "curve.highergenus.aut.branchpoints": {
-    "MulAction.branchPoints": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints",
-    "MulAction.mk_mem_branchPoints_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints",
-    "MulAction.finite_branchPoints": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints",
-    "MulAction.finite_branchPoints_of_subgroup": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints",
-    "TauCeti.Diff": "TauCeti.Geometry.Diffeomorphism.Group"
-  },
   "curve.highergenus.aut.characters": {
     "LeanBridge.regularDifferentialRepresentation": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DifferentialRepresentation",
     "LeanBridge.regularDifferentialCharacter": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DifferentialRepresentation",
@@ -557,7 +550,8 @@
     "MulAction.signature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Signature"
   },
   "curve.highergenus.aut.generatingvector": {
-    "MulAction.IsGeneratingVector": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector"
+    "MulAction.IsGeneratingVector": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector",
+    "MulAction.IsGeneratingVector.closure_range": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector"
   },
   "curve.highergenus.aut.generators": {
     "TauCeti.RiemannSurface.IsStandardGeneratingSystem": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGenerators",
@@ -1228,10 +1222,6 @@
     "IsPGroup": "Mathlib.GroupTheory.PGroup",
     "IsPGroup.iff_card": "Mathlib.GroupTheory.PGroup"
   },
-  "group.pseudo_random_elements": {
-    "Nat.isGreatest_prime_lt_two_pow_128": "LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128",
-    "Nat.prime_two_pow_128_sub_159": "LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128"
-  },
   "group.representation.min_perm_rep": {
     "Representation.IsMinPermutationContainer": "LeanBridge.ForMathlib.RepresentationTheory.MinimalPermutationRepresentation",
     "Representation.HasMinPermRepLabel": "LeanBridge.ForMathlib.RepresentationTheory.MinimalPermutationRepresentation",
@@ -1393,16 +1383,6 @@
   "lattice.additively_indecomposable": {
     "TauCeti.IntegralLattice.IsAdditivelyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition",
     "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition"
-  },
-  "lattice.discriminant_group": {
-    "TauCeti.IntegralLattice.DiscriminantGroup": "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group",
-    "TauCeti.IntegralLattice.discriminantPairing": "TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Bilinear",
-    "TauCeti.IntegralLattice.torsionQuadraticForm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
-    "TauCeti.IntegralLattice.IsDiscriminantGramMatrix": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
-    "TauCeti.IntegralLattice.isDiscriminantGramMatrix_form": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm",
-    "TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantBilinearModule": "TauCeti.NumberTheory.IntegralLattice.Localization.Discriminant.Form",
-    "TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenus",
-    "TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenus"
   },
   "lattice.history": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
@@ -1615,13 +1595,6 @@
     "orderLE_riemannXi_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
     "riemannZetaData_zeroCountingFunction_eq": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt",
     "abs_riemannZetaData_zeroCountingFunction_sub_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt"
-  },
-  "lfunction.spectral_label": {
-    "AnalyticLFunction.SelbergData.spectralLabel": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
-    "AnalyticLFunction.spectralLabel": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
-    "AnalyticLFunction.spectralLabelRe": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
-    "AnalyticLFunction.spectralLabelIm": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel",
-    "AnalyticLFunction.SelbergData.prod_labelμ_mul_prod_labelν": "LeanBridge.ForMathlib.NumberTheory.LFunction.SpectralLabel"
   },
   "lfunction.symm": {
     "AnalyticLFunction.symmetricPowerEulerFactor": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
@@ -2306,13 +2279,6 @@
     "Representation.conductorExponentAt": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor",
     "Representation.conductorExponent_eq": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor",
     "Representation.conductorExponent_eq_zero": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor"
-  },
-  "modlgal.dual_pair_of_algebras": {
-    "LinearMap.IsDualPairOfAlgebras": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
-    "LinearMap.leftComul": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
-    "LinearMap.rightComul": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
-    "LinearMap.tensorPairing": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras",
-    "LinearMap.tensorPairing_leftComul": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras"
   },
   "modlgal.label": {
     "MonoidHom.IsModEllLabelPrefix": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Label",

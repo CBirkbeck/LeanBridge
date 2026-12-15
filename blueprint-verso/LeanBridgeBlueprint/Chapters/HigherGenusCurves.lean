@@ -25,16 +25,12 @@ Two generating vectors from the same refined passport are considered  *braid equ
 Depends on: {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.refinedpassport"}[]
 :::
 
-:::definition "curve.highergenus.aut.branchpoints"
+:::definition "curve.highergenus.aut.branchpoints" (lean := "MulAction.branchPoints, MulAction.quotientChartedSpace, MulAction.quotientFiniteHolomorphicMap, MulAction.isManifold_quotientChartedSpace, MulAction.t2Space_quotient, MulAction.maximalAtlas_eq_atlas_quotientChartedSpace, MulAction.eventually_ncard_preimage_quotientMk, MulAction.branchValues_quotientFiniteHolomorphicMap")
 *Branch Points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.aut.branchpoints))
 
 If $`G` is a finite group of automorphisms acting on a {bpref "ag.riemann_surface"}[Riemann surface] $`X`, and $`\phi\colon X\to X/G` is the natural projection to the quotient $`X/G` (the compact Riemann surface whose points are the $`G`-orbits of $`X`), then all but finitely many fibers of the map $`\phi` have cardinality $`d:=|G|`.
 
 The points $`P` of $`X/G` whose fibers $`\phi^{-1}(P)` have cardinality strictly less than $`d` are called *branch points*.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `MulAction.branchPoints`, `MulAction.mk_mem_branchPoints_iff`, `MulAction.finite_branchPoints`, `MulAction.finite_branchPoints_of_subgroup`, `TauCeti.Diff`.
-
-Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff).
 
 Depends on: {uses "ag.riemann_surface"}[]
 :::
@@ -98,7 +94,7 @@ Depends on: {uses "g2c.aut_grp"}[]
 
 The *generating vector* of a group of automorphisms $`G` acting on a compact {bpref "ag.riemann_surface"}[Riemann surface] $`X` is a list of generators for the {bpref "curve.highergenus.aut.monodromy"}[monodromy group] of $`G` obtained by taking the image of the {bpref "curve.highergenus.aut.generators"}[standard generators] for $`\pi_1(Y-B,y_0)` under the image of the map $`\rho\colon \pi_1(Y-B,y_0)\to S_d` used to define the monodromy group, where $`B` is the set of {bpref "curve.highergenus.aut.branchpoints"}[branch points] of the projection $`\phi\colon X\to Y=X/G`, and $`y_0` is any point on $`Y` that is not in $`B`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.IsGeneratingVector`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.IsGeneratingVector`, `MulAction.IsGeneratingVector.closure_range`.
 
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.generators"}[] {uses "curve.highergenus.aut.monodromy"}[]
 :::
