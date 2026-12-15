@@ -36,14 +36,17 @@ normalised Eisenstein series `E₁^{1,φ}` of weight `1` on `Γ₁(|D|)`, with t
 of `K`. -/
 lemma LSeries_normalizedCharE1MF_eq_dedekindZeta (hK : finrank ℚ K = 2) (s : ℂ) :
     haveI : NeZero (discr K).natAbs := ⟨Int.natAbs_ne_zero.mpr <| discr_ne_zero K⟩
+    haveI : Algebra.IsQuadraticExtension ℚ K := ⟨hK⟩
     letI φ : DirichletCharacter ℂ (discr K).natAbs :=
-      (fundamentalDiscriminantChar _ <| isFundamentalDiscr_discr hK).ringHomComp (Int.castRingHom ℂ)
+      (fundamentalDiscriminantChar _ <| QuadraticField.isFundamentalDiscr_discr K).ringHomComp
+        (Int.castRingHom ℂ)
     letI F : ModularForm ((Gamma1 (discr K).natAbs).map (mapGL ℝ)) 1 :=
       normalizedCharE1MF (1 : DirichletCharacter ℂ 1) φ (one_mul _).dvd
     LSeries (fun n ↦ (UpperHalfPlane.qExpansion 1 F).coeff n) s = dedekindZeta K s := by
   have : NeZero (discr K).natAbs := ⟨Int.natAbs_ne_zero.mpr <| discr_ne_zero K⟩
+  have : Algebra.IsQuadraticExtension ℚ K := ⟨hK⟩
   let χ : DirichletCharacter ℤ (discr K).natAbs :=
-    fundamentalDiscriminantChar _ <| isFundamentalDiscr_discr hK
+    fundamentalDiscriminantChar _ <| QuadraticField.isFundamentalDiscr_discr K
   let φ : DirichletCharacter ℂ (discr K).natAbs := χ.ringHomComp <| Int.castRingHom ℂ
   have hφ : φ.IsPrimitive :=
     (χ.isPrimitive_ringHomComp_iff _ Int.cast_injective).mpr <|

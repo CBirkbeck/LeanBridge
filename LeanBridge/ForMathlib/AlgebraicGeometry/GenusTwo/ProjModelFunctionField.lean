@@ -160,7 +160,7 @@ variable [Fact (Irreducible E.equationPolynomial)] in
 instance : IsIntegral E.projModel :=
   have : Nontrivial (Away E.grading (E.coord 2)) :=
     (algebraMap _ E.FunctionField).domain_nontrivial
-  Proj.isIntegral_of_isDomain _ <| mt (HomogeneousIdeal.eq_bot_iff _).mp <|
+  Proj.isIntegral_of_isDomain _ <| mt HomogeneousIdeal.toIdeal_eq_bot.mpr <|
     (Submodule.ne_bot_iff _).mpr ⟨E.coord 2,
       HomogeneousIdeal.mem_irrelevant_of_mem _ one_pos (E.coord_mem_grading_one rfl),
       fun h ↦ not_subsingleton (Away E.grading (E.coord 2)) ⟨fun a b ↦ val_injective _ <|

@@ -170,8 +170,8 @@ lemma hasDerivAt_localParameter_pointMap
       L.weierstrassCurve.toProjective.hasDerivAt_localParameter_exp
   refine hasDerivAt_iff_tendsto_slope.mpr <| Tendsto.congr' ?_ <| by
     simpa using (ht.mul <| tendsto_eval_num_mul_denom_div hc0 hc).const_mul c
-  filter_upwards [L.eventually_notMem_lattice 0, L.eventually_derivWeierstrassP_ne_zero <|
-    zero_mem _, L.eventually_eval_weierstrassP_ne_zero φ.xRatFunc.denom_ne_zero,
+  filter_upwards [L.eventually_notMem_lattice 0, L.eventually_derivWeierstrassP_ne_zero 0,
+    L.eventually_eval_weierstrassP_ne_zero φ.xRatFunc.denom_ne_zero,
     L.eventually_eval_weierstrassP_ne_zero X_ne_zero,
     L.eventually_eval_weierstrassP_ne_zero <| wronskian_xRatFunc_ne_zero hc hc0]
     with z hz h℘' hD h℘ hw

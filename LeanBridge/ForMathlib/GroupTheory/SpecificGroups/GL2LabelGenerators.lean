@@ -42,9 +42,9 @@ variable (p) in
 /-- The homomorphism `u ↦ !![u, 0; 0, 1/u]`, onto the determinant-one part of the group of diagonal
 matrices of `GL₂(𝔽_p)`. -/
 noncomputable def detOneDiag : (ZMod p)ˣ →* GL (Fin 2) (ZMod p) where
-  toFun u := diagGL ![u, u⁻¹]
+  toFun u := GeneralLinearGroup.diagonal ![u, u⁻¹]
   map_one' := by
-    rw [← map_one diagGL]
+    rw [← map_one GeneralLinearGroup.diagonal]
     congr 1
     funext i
     fin_cases i <;> simp
@@ -289,14 +289,15 @@ lemma exists_upperRightHom_conj_of_le_borel (hK : K ≤ GL2Borel (ZMod p)) (hxK 
   rcases exists_eq_upperRightHom hx (by
     ext i
     fin_cases i <;> simp [h₀₀, h₁₀]) with ⟨s, hs, rfl⟩
-  let t : GL (Fin 2) (ZMod p) := diagGL ![(Units.mk0 s hs)⁻¹, 1]
+  let t : GL (Fin 2) (ZMod p) := GeneralLinearGroup.diagonal ![(Units.mk0 s hs)⁻¹, 1]
   have ht : t ∈ GL2Borel (ZMod p) := GL2Borel.mem_iff.mpr (by simp [t])
   refine ⟨_, map_conj_mem_subgroupConjClass K t, ?_, ?_⟩
   · rintro - ⟨k, hk, rfl⟩
     exact mul_mem (mul_mem ht (hK hk)) (inv_mem ht)
   · have h₁ : MulAut.conj t (upperRightHom s) = upperRightHom 1 := by
       refine Units.ext ?_
-      simp only [MulAut.conj_apply, Units.val_mul, t, ← map_inv, diagGL_coe]
+      simp only [MulAut.conj_apply, Units.val_mul, t, ← map_inv,
+        GeneralLinearGroup.coe_diagonal_apply]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [hs, -ZMod.inv_coe_unit]
     exact h₁ ▸ Subgroup.mem_map_of_mem _ hxK

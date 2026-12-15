@@ -720,13 +720,13 @@ lemma image_labelIndex :
   rw [hinj.ncard_image, Set.ncard_Iio_nat]
 
 /-- The index of the Galois orbit `[χ]` of the character of a Galois orbit of Eisenstein newforms,
-counted from `0` (Tau Ceti's `DirichletCharacter.galoisOrbitIndex`), written `a` by the LMFDB. -/
+counted from `0`: the orbit index of `χ` (`DirichletCharacter.orbitIndex`) minus one, written `a` by
+the LMFDB. -/
 noncomputable def charOrbitIndex : ℕ :=
-  Quotient.lift (fun f : EisensteinNewform N k ↦ f.dirichletLift.galoisOrbitIndex)
-    (fun (_ _ : EisensteinNewform N k) h ↦
-      (DirichletCharacter.galoisOrbitIndex_eq_galoisOrbitIndex_iff.mpr
-        (MulChar.galoisOrbit_eq_galoisOrbit_iff.mp
-          (IsGaloisConjugate.galoisOrbit_dirichletLift_eq h))).symm) O
+  Quotient.lift (fun f : EisensteinNewform N k ↦ f.dirichletLift.orbitIndex - 1)
+    (fun (_ _ : EisensteinNewform N k) h ↦ congrArg (· - 1)
+      (DirichletCharacter.orbitIndex_eq_iff.mpr <| MulChar.galoisOrbit_eq_galoisOrbit_iff.mp <|
+        IsGaloisConjugate.galoisOrbit_dirichletLift_eq h).symm) O
 
 /-- The **label** `N.k.E.a.x` of a Galois orbit of Eisenstein newforms (LMFDB
 `cmf.eisenstein_label`), recorded as LeanBridge's `HeckeRing.GL2.NewformOrbit.Label`: the level
@@ -749,8 +749,8 @@ lemma characterOrbit_eq_of_charOrbitIndex_eq (h : O'.charOrbitIndex = O.charOrbi
     O'.characterOrbit = O.characterOrbit := by
   induction O using Quotient.inductionOn with | h f =>
   induction O' using Quotient.inductionOn with | h g =>
-  exact MulChar.galoisOrbit_eq_galoisOrbit_iff.mpr
-    (DirichletCharacter.galoisOrbitIndex_eq_galoisOrbitIndex_iff.mp h)
+  exact MulChar.galoisOrbit_eq_galoisOrbit_iff.mpr <|
+    DirichletCharacter.orbitIndex_eq_iff.mp <| congrArg (· + 1) h
 
 /-- **The label `N.k.E.a.x` determines the Galois orbit of Eisenstein newforms** of a given level
 and weight (LMFDB `cmf.eisenstein_label`). -/
@@ -778,10 +778,10 @@ def eisensteinEmbeddedLabelString (L : NewformOrbit.EmbeddedLabel) : String :=
   eisensteinLabelString L.toLabel ++ "." ++ toString L.conreyIndex ++ "." ++
     toString L.embeddingIndex
 
-example : eisensteinLabelString ⟨⟨1, 4, 0⟩, 0⟩ = "1.4.E.a.a" := by
+example : eisensteinLabelString ⟨1, 4, 0, 0⟩ = "1.4.E.a.a" := by
   decide
 
-example : eisensteinEmbeddedLabelString ⟨⟨⟨1, 4, 0⟩, 0⟩, 1, 1⟩ = "1.4.E.a.a.1.1" := by
+example : eisensteinEmbeddedLabelString ⟨⟨1, 4, 0, 0⟩, 1, 1⟩ = "1.4.E.a.a.1.1" := by
   decide
 
 /-- **The label `N.k.E.a.x` determines the Galois orbit of Eisenstein newforms** among those of all
@@ -809,7 +809,7 @@ orbit of the character of `g` is written with the letter code of the character i
 of the orbit of `g`. -/
 lemma galoisOrbitLabel_dirichletLift : g.dirichletLift.galoisOrbitLabel = toString N ++ "." ++
     DirichletCharacter.letterCode g.newformOrbit.lmfdbLabel.charOrbit :=
-  DirichletCharacter.galoisOrbitLabel_eq_letterCode_galoisOrbitIndex g.dirichletLift
+  rfl
 
 variable (g) in
 /-- The **sequence `(ι(a₁), ι(a₂), …)`** of the coefficients of an Eisenstein newform `g = ι(f)`,

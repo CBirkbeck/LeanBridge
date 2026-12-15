@@ -75,7 +75,7 @@ lemma star_ambientEntry_mem (hF : IsUnit (ambientForm w d)) (a b : Fin d) :
     have h₃ : ((h : Matrix (Fin d) (Fin d) ℂ)ᴴ)ᵀ a b = ((ambientForm w d)ᵀ *
         (h : Matrix (Fin d) (Fin d) ℂ) * ((ambientForm w d)ᵀ)⁻¹) a b :=
       congrFun (congrFun h₂ a) b
-    simp only [ambientEntry_apply, ContinuousMap.sum_apply, ContinuousMap.smul_apply]
+    simp only [ambientEntry_apply, sum_apply, smul_apply]
     refine h₃.trans ?_
     simp only [Matrix.mul_apply, Finset.sum_mul]
     rw [Finset.sum_comm]
@@ -134,7 +134,7 @@ lemma isEntryMonomial_of_mem_closure {f : C(ambientGroup w d, ℂ)}
     rcases hx with ⟨P, _, _, a, b, hx⟩
     rcases hy with ⟨Q, _, _, a', b', hy⟩
     refine ⟨P ⊕ Q, inferInstance, inferInstance, Sum.elim a a', Sum.elim b b', fun h ↦ ?_⟩
-    rw [ContinuousMap.mul_apply, hx, hy, Fintype.prod_sum_type]
+    rw [mul_apply, hx, hy, Fintype.prod_sum_type]
     rfl
 
 lemma exists_monomial_integral_ne_zero (hF : IsUnit (ambientForm w d))

@@ -2087,7 +2087,7 @@
     "LeanBridge.card_pic_numberFieldOrder_eq_one": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CMDiscriminants",
     "NumberField.exists_numberFieldOrder_discr_eq_neg_mem_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CMDiscriminants",
     "TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff_of_mem_heegnerDiscriminants": "TauCeti.NumberTheory.ClassNumberOne.Orders",
-    "TauCeti.Multiquadratic.nonempty_algEquiv_quadraticAlgebra_discr": "TauCeti.NumberTheory.Multiquadratic.Quadratic.Discriminant"
+    "NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr": "Mathlib.NumberTheory.NumberField.QuadraticField.Basic"
   },
   "modcurve.components": {},
   "modcurve.contains_negative_one": {

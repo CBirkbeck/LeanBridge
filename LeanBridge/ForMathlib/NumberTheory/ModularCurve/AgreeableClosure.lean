@@ -73,8 +73,6 @@ assumes `det(H) = ℤ̂ˣ`, which only the statements about `[H̃, H̃]` and the
 
 open Matrix Ideal Subgroup
 
-open TauCeti (diagGL)
-
 open scoped commutatorElement
 
 namespace Subgroup
@@ -323,10 +321,12 @@ lemma mulSingle_mem_commutator (hdet : K.map adelicDet = ⊤) (hℓ : (ℓ : ℕ
   let u : ℤ_[ℓ]ˣ := (PadicInt.isUnit_one_add_pow (k := 0) fun _ ↦ hℓ).unit
   have hu : (1 : ℤ_[ℓ]) - u = -1 := by simp [u]
   -- Elements of `K` whose component at `ℓ` is `diag(u, 1)` or `diag(1, u)`.
-  have hdiag (v w : ℤ_[ℓ]ˣ) (hvw : v * w = u) : ∃ d ∈ K, d ℓ = diagGL ![v, w] := by
+  have hdiag (v w : ℤ_[ℓ]ˣ) (hvw : v * w = u) :
+      ∃ d ∈ K, d ℓ = GeneralLinearGroup.diagonal ![v, w] := by
     rcases Subgroup.mem_map.mp (hdet ▸ Subgroup.mem_top (Pi.mulSingle ℓ u)) with ⟨d, hd, hdu⟩
     have hdℓ : det (d ℓ) = u := by simpa [adelicDet] using congrFun hdu ℓ
-    refine ⟨d * Pi.mulSingle ℓ ((d ℓ)⁻¹ * diagGL ![v, w]), mul_mem hd (hsingle ?_), ?_⟩
+    refine ⟨d * Pi.mulSingle ℓ ((d ℓ)⁻¹ * GeneralLinearGroup.diagonal ![v, w]),
+      mul_mem hd (hsingle ?_), ?_⟩
     · simp [hdℓ, hvw]
     · simp
   rcases hdiag u 1 (mul_one u) with ⟨dU, hdU, hdUℓ⟩

@@ -82,7 +82,7 @@ def synthematicTotals : Finset (Finset (Finset (Finset (Fin 6)))) :=
   univ.image synthematicTotal
 
 lemma closure_finRotate_swap : Subgroup.closure {finRotate 6, swap 0 1} = ⊤ :=
-  closure_cycle_adjacent_swap isCycle_finRotate support_finRotate 0
+  closure_cycle_adjacent_swap isCycle_finRotate supportFinset_finRotate 0
 
 lemma smul_synthematicTotals : σ • synthematicTotals = synthematicTotals := by
   have h : Subgroup.closure {finRotate 6, swap 0 1} ≤
@@ -245,7 +245,7 @@ lemma isSwap_or_isConj_apply_swap_zero_one :
   rw [nat_card_centralizer, nat_card_centralizer, hn, cycleType_swap_zero_one] at hcard
   interval_cases n
   · left
-    rw [← card_support_eq_two, ← sum_cycleType, hn]
+    rw [← card_supportFinset_eq_two, ← sum_cycleType, hn]
     rfl
   · exact absurd hcard (by decide)
   · right

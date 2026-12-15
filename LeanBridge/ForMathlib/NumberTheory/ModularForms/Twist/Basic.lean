@@ -223,17 +223,18 @@ modulus `M ≠ 0`, there is a newform `g = f ⊗ ψ` of level dividing `M · lcm
 recursion of the coefficients of newforms at the good primes extends the equality to all `n`. -/
 lemma exists_isTwistBy (hprim : ψ.IsPrimitive) :
     ∃ (N' : ℕ+) (g : Newform N' k), (N' : ℕ) ∣ M * N.lcm M ∧ f.IsTwistBy ψ g := by
-  have hNM : N * M ∣ M * N.lcm M := mul_comm N M ▸ mul_dvd_mul_left M (N.dvd_lcm_left M)
+  have hNL : N ∣ M * N.lcm M := (N.dvd_lcm_left M).mul_left M
   have hMM : M * M ∣ M * N.lcm M := mul_dvd_mul_left M (N.dvd_lcm_right M)
   have : NeZero (M * N.lcm M) :=
     ⟨mul_ne_zero (NeZero.ne M) (Nat.lcm_ne_zero (NeZero.ne N) (NeZero.ne M))⟩
-  rcases f.exists_newform_qExpansion_coeff_prime_eq_twist ψ hNM hMM with ⟨R, _, hR, g, hχ, ha⟩
+  rcases f.exists_newform_qExpansion_coeff_prime_eq_twist ψ hNL hMM
+    (mul_dvd_mul_left M (DirichletCharacter.conductor_dvd_level _)) with ⟨R, _, hR, g, hχ, ha⟩
   refine ⟨⟨R, NeZero.pos R⟩, g, hR, NeZero.ne M, hprim, fun n hn ↦ ?_⟩
-  refine (qExpansion_coeff_eq_apply_mul_of_forall_prime (dvd_of_mul_right_dvd hNM) hR
-    (fun p _ hpL ↦ ?_) ha ((hn.coprime_dvd_right (dvd_mul_left M N)).mul_right
+  refine (qExpansion_coeff_eq_apply_mul_of_forall_prime hNL hR (fun p _ hpL ↦ ?_) ha
+    ((hn.coprime_dvd_right (dvd_mul_left M N)).mul_right
       (hn.coprime_dvd_right (N.lcm_dvd_mul M))) :)
   rw [g.dirichletLift_apply_of_coprime (hpL.coprime_dvd_right hR),
-    f.dirichletLift_apply_of_coprime (hpL.coprime_dvd_right (dvd_of_mul_right_dvd hNM))]
+    f.dirichletLift_apply_of_coprime (hpL.coprime_dvd_right hNL)]
   simpa [mul_comm] using
     congrArg (fun χ ↦ (χ (ZMod.unitOfCoprime p hpL) : ℂ) * (p : ℂ) ^ (k - 1)) hχ
 

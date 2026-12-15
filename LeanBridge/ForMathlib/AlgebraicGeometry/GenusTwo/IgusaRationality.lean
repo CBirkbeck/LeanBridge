@@ -218,7 +218,7 @@ lemma sexticOrbitSum_igusaClebschGraph_mem {V : ValuationSubring L} {r : Fin 6 �
   rw [funext_iff.mpr hr, sexticOrbitSum_smul]
   refine mul_mem (pow_mem hμ _) <| sum_mem fun H _ ↦ prod_mem fun e _ ↦ ?_
   induction e using Sym2.ind with
-  | h i j => exact pow_mem (sub_mem (mul_mem (x i).2 (z j).2) (mul_mem (x j).2 (z i).2)) 2
+  | mk i j => exact pow_mem (sub_mem (mul_mem (x i).2 (z j).2) (mul_mem (x j).2 (z i).2)) 2
 
 /-- **The Igusa–Clebsch invariants of a polynomial with integral coefficients are integral** (LMFDB
 `g2c.igusa_clebsch_invariants`): they lie in every valuation subring of the splitting field that

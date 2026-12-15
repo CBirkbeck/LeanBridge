@@ -627,10 +627,10 @@ open scoped Classical in
 /-- Membership in the support of the honest permutation is "`σ` moves the root". -/
 theorem mem_support_fRootEquiv {σ : (h.comp (X ^ 2)).Gal}
     {x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField} :
-    x ∈ (fRootEquiv h σ).support
+    x ∈ (fRootEquiv h σ).supportFinset
       ↔ σ (x : (h.comp (X ^ 2)).SplittingField) ≠ (x : (h.comp (X ^ 2)).SplittingField) := by
-  rw [Equiv.Perm.mem_support, ne_eq, ne_eq, not_iff_not, Subtype.ext_iff, fRootEquiv_apply,
-    fRoot_val]
+  rw [Equiv.Perm.mem_supportFinset_iff, ne_eq, ne_eq, not_iff_not, Subtype.ext_iff,
+    fRootEquiv_apply, fRoot_val]
 
 /-- Squaring identifies a root with its negative: they lie in the same block. -/
 theorem sqRoot_negRoot (x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField) :
@@ -644,20 +644,20 @@ negative (`hnd`), the support of `fRootEquiv σ` is closed under the fixed-point
 private theorem exists_support_eq_negRoot_pair_of_card_two (σ : (h.comp (X ^ 2)).Gal)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
-    (hsupp : (fRootEquiv h σ).support.card = 2) :
-    ∃ x₀, x₀ ∈ (fRootEquiv h σ).support ∧
-      (fRootEquiv h σ).support = {x₀, negRoot h x₀} := by
-  obtain ⟨x₀, hx₀⟩ : (fRootEquiv h σ).support.Nonempty := by
+    (hsupp : (fRootEquiv h σ).supportFinset.card = 2) :
+    ∃ x₀, x₀ ∈ (fRootEquiv h σ).supportFinset ∧
+      (fRootEquiv h σ).supportFinset = {x₀, negRoot h x₀} := by
+  obtain ⟨x₀, hx₀⟩ : (fRootEquiv h σ).supportFinset.Nonempty := by
     rw [← Finset.card_pos, hsupp]; norm_num
   refine ⟨x₀, hx₀, ?_⟩
   have hx₀' : σ (x₀ : (h.comp (X ^ 2)).SplittingField) ≠ (x₀ : (h.comp (X ^ 2)).SplittingField) :=
     (mem_support_fRootEquiv h).mp hx₀
-  have hneg_mem : negRoot h x₀ ∈ (fRootEquiv h σ).support := by
+  have hneg_mem : negRoot h x₀ ∈ (fRootEquiv h σ).supportFinset := by
     rw [mem_support_fRootEquiv, negRoot_val, map_neg]
     intro hc; exact hx₀' (neg_injective hc)
   have hne : x₀ ≠ negRoot h x₀ := fun hc =>
     hnd x₀ (by rw [← negRoot_val h x₀]; exact congrArg Subtype.val hc)
-  have hsub : ({x₀, negRoot h x₀} : Finset _) ⊆ (fRootEquiv h σ).support :=
+  have hsub : ({x₀, negRoot h x₀} : Finset _) ⊆ (fRootEquiv h σ).supportFinset :=
     Finset.insert_subset_iff.mpr ⟨hx₀, Finset.singleton_subset_iff.mpr hneg_mem⟩
   have hcard2 : ({x₀, negRoot h x₀} : Finset _).card = 2 := Finset.card_pair hne
   exact (Finset.eq_of_subset_of_card_le hsub (le_of_eq (hsupp.trans hcard2.symm))).symm
@@ -669,12 +669,12 @@ root `sqSection θ` is fixed by `σ`: moving it would place it in the support, y
 `θ ≠ sqRoot x₀` (and `sqRoot (-x₀) = sqRoot x₀`), a contradiction. -/
 private theorem apply_sqSection_eq_of_ne_sqRoot (hmon : h.Monic) (σ : (h.comp (X ^ 2)).Gal)
     {x₀ : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField}
-    (hsupp_eq : (fRootEquiv h σ).support = {x₀, negRoot h x₀})
+    (hsupp_eq : (fRootEquiv h σ).supportFinset = {x₀, negRoot h x₀})
     {θ : h.rootSet (h.comp (X ^ 2)).SplittingField} (hθ : θ ≠ sqRoot h x₀) :
     σ (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField)
       = (sqSection h hmon θ : (h.comp (X ^ 2)).SplittingField) := by
   by_contra hcc
-  have hmemx1 : sqSection h hmon θ ∈ (fRootEquiv h σ).support :=
+  have hmemx1 : sqSection h hmon θ ∈ (fRootEquiv h σ).supportFinset :=
     (mem_support_fRootEquiv h).mpr hcc
   rw [hsupp_eq, Finset.mem_insert, Finset.mem_singleton] at hmemx1
   have hsq : sqRoot h (sqSection h hmon θ) = θ := sqRoot_sqSection h hmon θ
@@ -691,7 +691,7 @@ combinatorics — the support is closed under the fixed-point-free involution `n
 theorem blockSign_eq_single_of_support_card_two (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))
-    (σ : (h.comp (X ^ 2)).Gal) (hsupp : (fRootEquiv h σ).support.card = 2) :
+    (σ : (h.comp (X ^ 2)).Gal) (hsupp : (fRootEquiv h σ).supportFinset.card = 2) :
     ∃ θ₀, blockSign h hmon σ = Pi.single θ₀ 1 := by
   obtain ⟨x₀, hx₀, hsupp_eq⟩ := exists_support_eq_negRoot_pair_of_card_two h σ hnd hsupp
   refine ⟨sqRoot h x₀, ?_⟩

@@ -70,7 +70,7 @@ lemma closure_orderOf_eq_four : Subgroup.closure {σ : Perm (Fin 4) | orderOf σ
   have hswap : swap 0 1 ∈ Subgroup.closure {σ : Perm (Fin 4) | orderOf σ = 4} := by
     simpa only [mul_inv_cancel_left] using mul_mem hσ (mul_mem hσ hτ)
   rw [eq_top_iff, ← closure_cycle_adjacent_swap (isCycle_finRotate (n := 2))
-    (support_finRotate (n := 2)) 0, Subgroup.closure_le]
+    (supportFinset_finRotate (n := 2)) 0, Subgroup.closure_le]
   rintro σ (rfl | rfl)
   · exact hσ
   · exact hswap

@@ -65,8 +65,7 @@ lemma exists_averageOperator_ne_zero (hρ : Continuous ρ) (hu : ρ.IsUnitary) {
       (continuous_const.inner (hρ.clm_apply continuous_const))
   have h₂ (g : G) : star (ContRepresentation.character χ.model.rep χ.model.continuous_rep g) =
       ∑ i, ⟪χ.model.rep g (χ.model.basis i), χ.model.basis i⟫_ℂ := by
-    rw [← ContinuousMap.star_apply, ContRepresentation.star_character _ _ χ.model.basis,
-      ContinuousMap.sum_apply]
+    rw [← ContinuousMap.star_apply, ContRepresentation.star_character _ _ χ.model.basis, sum_apply]
     rfl
   have hint : Integrable (fun g ↦ ContRepresentation.isotypicKernel χ.model.rep
       χ.model.continuous_rep g • ρ g x) (haarProb G) :=

@@ -180,7 +180,7 @@ lemma residualUnitSlopes_cbrtThree : residualUnitSlopes
 lemma residualSegments_eq :
     residualSegments (ramificationPolynomial (minpoly ℚ_[3] (root 3 3)) (root 3 3)) = [(1, 2)] := by
   rw [residualSegments, residualSlopeList, residualUnitSlopes_cbrtThree, Finset.sort_singleton,
-    List.map_singleton, residualSegmentOf, slopeIndices_cbrtThree, csInf_pair, csSup_pair]
+    List.map_singleton, residualSegmentOf, slopeIndices_cbrtThree, sInf_pair, sSup_pair]
   rfl
 
 lemma coeffVal_one_cbrtThree :

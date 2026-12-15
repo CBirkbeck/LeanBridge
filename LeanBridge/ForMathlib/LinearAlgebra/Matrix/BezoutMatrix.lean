@@ -30,7 +30,7 @@ upper triangular Toeplitz blocks, the upper ones commute, so its determinant is 
   `(x - y) ∑ c_ij xⁱ yʲ = f(x)g(y) − f(y)g(x)`, in every commutative algebra.
 * `Polynomial.det_bezoutMatrix`: the determinant of the degree `n` Bézout matrix is
   `(-1)^(n(n-1)/2)` times the resultant `Polynomial.resultant f g n n`.
-* `Matrix.det_fromBlocks_of_commute`: `det [[A, B], [C, D]] = det (A D - B C)` when `C` and `D`
+* `Matrix.det_fromBlocks₂₂_of_commute`: `det [[A, B], [C, D]] = det (A D - B C)` when `C` and `D`
   commute.
 -/
 
@@ -53,7 +53,7 @@ lemma det_fromBlocks_mul_det_of_commute (hCD : Commute C D) :
 `det [[A, B], [C, D]] = det (A D - B C)` when `C` and `D` commute. It holds when `D` is invertible
 by the Schur complement, hence in general by replacing `D` with `D + X` over `R[X]`, whose
 determinant is monic. -/
-lemma det_fromBlocks_of_commute (hCD : Commute C D) :
+lemma det_fromBlocks₂₂_of_commute (hCD : Commute C D) :
     (fromBlocks A B C D).det = (A * D - B * C).det := by
   let c : Matrix m m R →+* Matrix m m R[X] := Polynomial.C.mapMatrix
   have hD : charmatrix (-D) = scalar m (X : R[X]) + c D := by
@@ -265,7 +265,7 @@ lemma det_bezoutMatrix (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     rfl
   rw [hB, Matrix.det_permute, Matrix.det_transpose, Fin.sign_revPerm, resultant,
     ← Matrix.det_submatrix_equiv_self finSumFinEquiv, sylvester_submatrix,
-    Matrix.det_fromBlocks_of_commute _ _ _ _ (sylvesterHigh_mul_comm g f n)]
+    Matrix.det_fromBlocks₂₂_of_commute _ _ _ _ (sylvesterHigh_mul_comm g f n)]
   simp
 
 variable {A : Type*} [CommRing A] [Algebra R A] (x y : A)

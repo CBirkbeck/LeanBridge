@@ -1,4 +1,4 @@
-import TauCeti.NumberTheory.MulChar.GaloisOrbit
+import TauCeti.NumberTheory.MulChar.Galois.Orbit
 
 /-!
 # The order of a multiplicative character

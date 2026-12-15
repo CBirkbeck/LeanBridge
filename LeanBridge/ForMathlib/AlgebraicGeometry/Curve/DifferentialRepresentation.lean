@@ -74,6 +74,8 @@ lemma regularDifferentialCharacter_one (hF : IsFunctionField k F) (hex : IsInteg
     regularDifferentialCharacter φ 1 = genus k F := by
   have : FiniteDimensional k (weilDifferentialFiltration (0 : Divisor k F)) :=
     finiteDimensional_weilDifferentialFiltration hF 0
+  have : Module.Free k (weilDifferentialFiltration (0 : Divisor k F)) :=
+    Module.Free.of_divisionRing k (weilDifferentialFiltration (0 : Divisor k F))
   rw [regularDifferentialCharacter, Representation.char_one,
     finrank_weilDifferentialFiltration_zero hF hex]
 

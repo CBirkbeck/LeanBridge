@@ -162,7 +162,7 @@ lemma jacobiTheta_two_mul_div_add (hx : 0 < x.im) : jacobiTheta (2 * ((b : ℂ) 
         ∑ r : Fin a, ∑' k : ℤ, cexp (2 * π * I * b * ((r : ℕ) : ℂ) ^ 2 / a) *
           cexp (2 * π * I * k * (((r : ℕ) : ℂ) / a) - π * I * k ^ 2 / (2 * a ^ 2 * x)) :=
     Summable.tsum_finsetSum fun r _ ↦ (hsk r).mul_left _
-  rw [jacobiTheta, TauCeti.tsum_int_eq_sum_fin_tsum hs a, hswap, Finset.mul_sum]
+  rw [jacobiTheta, hs.tsum_int_eq_sum_fin_tsum a, hswap, Finset.mul_sum]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   rw [tsum_mul_left]
   refine (hq r).trans ?_

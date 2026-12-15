@@ -126,7 +126,7 @@ lemma slash_mem_multiplierSpace (hf : f ∈ multiplierSpace k v) (hα : 0 < α.v
 /-- The matrix `diag(m, 1)` of `GL(2, ℝ)` for a nonzero rational number `m`. For `m > 0` it acts on
 the upper half-plane by `z ↦ mz`. -/
 noncomputable def dilationGL : GL (Fin 2) ℝ :=
-  GeneralLinearGroup.map (Rat.castHom ℝ) (diagGL ![m, 1])
+  GeneralLinearGroup.map (Rat.castHom ℝ) (GeneralLinearGroup.diagonal ![m, 1])
 
 lemma val_det_dilationGL : (dilationGL m).val.det = m := by
   simp [dilationGL]

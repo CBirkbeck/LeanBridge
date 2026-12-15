@@ -132,7 +132,7 @@ lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
       ring1
     rw [e, ZMod.stdAddChar_coe, smul_eq_mul, h2]
     ring1
-  rw [TauCeti.tsum_int_eq_sum_fin_tsum (summable_mul_cexp_gauss φ ν hκ) N]
+  rw [(summable_mul_cexp_gauss φ ν hκ).tsum_int_eq_sum_fin_tsum N]
   simp_rw [hq]
   have h1 : ∑ r : Fin N, φ ((r : ℕ) : ZMod N) * (((Real.sqrt κ * N : ℝ) : ℂ)⁻¹ * ∑' k : ℤ,
       cexp (2 * π * I * k * ((((r : ℕ) : ℂ) + ν) / N) -

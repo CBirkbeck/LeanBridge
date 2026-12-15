@@ -65,43 +65,43 @@ lemma exists_forall_apply_eq_self_iff_ramificationIdx_eq_one (j : L →+* Algebr
         w.asIdeal.ramificationIdx ℤ = 1) := by
   let ψ : ℚ_[ℓ] ⊗[ℚ] L →ₐ[ℚ_[ℓ]] AlgebraicClosure ℚ_[ℓ] :=
     Algebra.TensorProduct.lift (ofId _ _) j.toRatAlgHom fun _ _ ↦ .all _ _
+  let 𝔭 : Ideal (ℚ_[ℓ] ⊗[ℚ] L) := RingHom.ker (ψ : ℚ_[ℓ] ⊗[ℚ] L →+* AlgebraicClosure ℚ_[ℓ])
   have : IsArtinianRing (ℚ_[ℓ] ⊗[ℚ] L) := IsArtinianRing.of_finite ℚ_[ℓ] _
-  have : (RingHom.ker ψ).IsPrime := RingHom.ker_isPrime ψ
-  have : (RingHom.ker ψ).IsMaximal := IsArtinianRing.isMaximal_of_isPrime (RingHom.ker ψ)
-  let 𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L) := ⟨RingHom.ker ψ, inferInstance⟩
+  have : 𝔭.IsPrime := RingHom.ker_isPrime _
+  have : 𝔭.IsMaximal := IsArtinianRing.isMaximal_of_isPrime 𝔭
+  let 𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L) := ⟨𝔭, inferInstance⟩
   rcases exists_eq_ker_localAlgebraToCompletion L ℓ (Padic.ringEquivAdicCompletion ℓ) 𝔪 with
     ⟨⟨w, hw⟩, hw𝔪⟩
   refine ⟨w, (liesOver_primesEquiv_symm_iff L ℓ w).mp hw, ?_⟩
-  let _ : Field (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) := Quotient.field _
-  let _ : ValuativeRel (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) := algebraicExtensionValuativeRel ℚ_[ℓ] _
-  let _ : TopologicalSpace (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) :=
+  let _ : Field (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) := Quotient.field _
+  let _ : ValuativeRel (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) := algebraicExtensionValuativeRel ℚ_[ℓ] _
+  let _ : TopologicalSpace (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) :=
     algebraicExtensionNormedFieldTopology ℚ_[ℓ] _
-  have : IsNonarchimedeanLocalField (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) :=
+  have : IsNonarchimedeanLocalField (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) :=
     finiteExtension_isNonarchimedeanLocalField ℚ_[ℓ] _
-  have : ValuativeExtension ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) :=
+  have : ValuativeExtension ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) :=
     algebraicExtension_valuativeExtension ℚ_[ℓ] _
-  have he :
-      ramificationIndex ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) = w.asIdeal.ramificationIdx (𝓞 ℚ) :=
+  have he : ramificationIndex ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) = w.asIdeal.ramificationIdx (𝓞 ℚ) :=
     ramificationIndex_quotient_eq L ℓ _ w (Padic.continuous_ringEquivAdicCompletion ℓ) 𝔪 hw𝔪
   -- The compositum `ℚ_ℓ · j(L)`, the image of `ℚ_ℓ ⊗ L`.
   let E : IntermediateField ℚ_[ℓ] (AlgebraicClosure ℚ_[ℓ]) := (kerLiftAlg ψ).fieldRange
-  let σE : (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) ≃ₐ[ℚ_[ℓ]] E := (kerLiftAlg ψ).equivFieldRange
+  let σE : (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) ≃ₐ[ℚ_[ℓ]] E := (kerLiftAlg ψ).equivFieldRange
   have : FiniteDimensional ℚ_[ℓ] E := σE.toLinearEquiv.finiteDimensional
-  have hE : IsUnramified ℚ_[ℓ] E ↔ IsUnramified ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ RingHom.ker ψ) :=
+  have hE : IsUnramified ℚ_[ℓ] E ↔ IsUnramified ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L ⧸ 𝔭) :=
     ⟨fun _ ↦ IsUnramified.of_algEquiv σE.symm, fun _ ↦ IsUnramified.of_algEquiv σE⟩
   rw [← ramificationIdx_ringOfIntegers_rat, ← he, ← isUnramified_iff_ramificationIndex_eq_one,
     ← hE, ← inertiaSubgroup_le_fixingSubgroup_iff E]
   refine ⟨fun h (σ : Gal(AlgebraicClosure ℚ_[ℓ]/ℚ_[ℓ])) hσ ↦ (mem_fixingSubgroup_iff _ _).mpr
     fun y hy ↦ ?_, fun h σ hσ x ↦ ?_⟩
   · rcases AlgHom.mem_fieldRange.mp hy with ⟨q, rfl⟩
-    rcases Quotient.mkₐ_surjective ℚ_[ℓ] (RingHom.ker ψ) q with ⟨t, rfl⟩
+    rcases Quotient.mkₐ_surjective ℚ_[ℓ] 𝔭 q with ⟨t, rfl⟩
     clear hy
     rw [Quotient.mkₐ_eq_mk, kerLiftAlg_mk]
     induction t using TensorProduct.inductionOn with
     | tmul a x => simp [ψ, h σ hσ x]
     | add t₁ t₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
   · refine (mem_fixingSubgroup_iff _ _).mp (h hσ) (j x) (AlgHom.mem_fieldRange.mpr
-      ⟨Quotient.mkₐ ℚ_[ℓ] (RingHom.ker ψ) (1 ⊗ₜ x), ?_⟩)
+      ⟨Quotient.mkₐ ℚ_[ℓ] 𝔭 (1 ⊗ₜ x), ?_⟩)
     rw [Quotient.mkₐ_eq_mk, kerLiftAlg_mk]
     simp [ψ]
 

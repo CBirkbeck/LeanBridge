@@ -293,12 +293,12 @@ lemma slashLevelTrace_twist_eq_zero (hq : q.Prime) (hP : M' ∣ P) (hqP : ¬q �
 variable (q) in
 /-- The matrix `diag(q, q⁻¹)` of `GL(2, ℝ)`. -/
 private noncomputable def diagInvGL : GL (Fin 2) ℝ :=
-  diagGL ![Units.mk0 (q : ℝ) (Nat.cast_ne_zero.mpr (NeZero.ne q)),
+  GeneralLinearGroup.diagonal ![Units.mk0 (q : ℝ) (Nat.cast_ne_zero.mpr (NeZero.ne q)),
     (Units.mk0 (q : ℝ) (Nat.cast_ne_zero.mpr (NeZero.ne q)))⁻¹]
 
 private lemma coe_diagInvGL :
     ((diagInvGL q : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(q : ℝ), 0; 0, (q : ℝ)⁻¹] := by
-  rw [diagInvGL, diagGL_coe, Matrix.diagonal_fin_two]
+  rw [diagInvGL, GeneralLinearGroup.coe_diagonal_apply, Matrix.diagonal_fin_two]
   simp
 
 private lemma val_det_diagInvGL : ((diagInvGL q).det : ℝ) = 1 := by

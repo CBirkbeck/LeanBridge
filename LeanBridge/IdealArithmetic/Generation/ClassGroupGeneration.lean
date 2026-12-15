@@ -412,29 +412,30 @@ lemma primes_below_bound_of_equiv {m} {R S : Type*} [CommRing R] [CommRing S]
       Set.range (Ideal.map φ ∘ g)) :
     {I : Ideal R | 0 < Nat.card (R ⧸ I) ∧ I.IsPrime ∧ Nat.card (R ⧸ I) < b} ⊆ Set.range g := by
   rintro I hImem
-  have hcard : ∀ (J : Ideal R), Nat.card (R ⧸ I) = Nat.card (S ⧸ (I.map φ)) := by
+  have hcard : ∀ (J : Ideal R), Nat.card (R ⧸ I) = Nat.card (S ⧸ (I.map (φ : R →+* S))) := by
     intro J
     refine Nat.card_congr ?_
-    exact (Ideal.quotientEquiv I (I.map φ) φ rfl).toEquiv
-  have hprime : ∀ (J : Ideal R) , J.IsPrime ↔ (J.map φ).IsPrime := by
+    exact (Ideal.quotientEquiv I (I.map (φ : R →+* S)) φ rfl).toEquiv
+  have hprime : ∀ (J : Ideal R) , J.IsPrime ↔ (J.map (φ : R →+* S)).IsPrime := by
     intro J
     constructor
     · intro hx ; exact Ideal.map_isPrime_of_equiv φ
     · intro hx
-      convert Ideal.map_isPrime_of_equiv φ.symm (I := (Ideal.map φ J))
+      convert Ideal.map_isPrime_of_equiv φ.symm (I := J.map (φ : R →+* S))
       erw [Ideal.map_of_equiv]
-  have : I.map φ ∈ Set.range (Ideal.map φ ∘ g) := by
+  have : I.map (φ : R →+* S) ∈ Set.range (Ideal.map φ ∘ g) := by
     apply h
     dsimp
     rw [← hcard I , ← hprime I]
     exact hImem
-  suffices haux :
-      Ideal.map φ.symm (Ideal.map φ I) ∈ (Ideal.map φ.symm)'' (Set.range (Ideal.map φ ∘ g)) by
+  suffices haux : Ideal.map (φ.symm : S →+* R) (I.map (φ : R →+* S)) ∈
+      (Ideal.map (φ.symm : S →+* R)) '' (Set.range (Ideal.map φ ∘ g)) by
     erw [← Set.range_comp, Ideal.map_of_equiv] at haux
     convert haux
     ext i
-    simp only [Function.comp_apply, Ideal.map_symm, Ideal.mem_comap, Ideal.apply_mem_of_equiv_iff]
-  exact Set.mem_image_of_mem (Ideal.map φ.symm) this
+    simp only [Function.comp_apply, Ideal.map_symm, Ideal.mem_comap, RingHom.coe_coe,
+      Ideal.apply_mem_of_equiv_iff]
+  exact Set.mem_image_of_mem (Ideal.map (φ.symm : S →+* R)) this
 
 /-- Version of `subgroup_closure_eq_classGroup_bound'` over a ring `S` isomorphic to `Oκ`.This
   gives flexibility on the representation of `Oκ`, which is especially useful if we have a
@@ -452,22 +453,22 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
       Ideal.span {α} * (g i) = Ideal.span {β} * ∏ j, (x j) ^ (B i j)) :
       Subgroup.closure (Set.range (fun i => ClassGroup.mk0 (x' i))) = ⊤ := by
   --No need to assume equality of subalgebras.
-  let gg : m → Ideal Oκ := fun i => Ideal.map φ (g i)
-  let xx : n → Ideal Oκ := fun i => Ideal.map φ (x i)
+  let gg : m → Ideal Oκ := fun i => Ideal.map (φ : S →+* Oκ) (g i)
+  let xx : n → Ideal Oκ := fun i => Ideal.map (φ : S →+* Oκ) (x i)
   have hgaux : ∀ i, (g' i).val ≠ ⊥ := fun i => nonZeroDivisors.ne_zero (g' i).2
   have hxaux : ∀ i, (x' i).val ≠ ⊥ := fun i => nonZeroDivisors.ne_zero (x' i).2
-  have hgg: ∀ i, Ideal.map φ (g' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
+  have hgg: ∀ i, Ideal.map (φ : S →+* Oκ) (g' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
     intro i
     rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq,
-      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
+      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_coe_equiv, le_bot_iff]
     exact hgaux i
-  have hxx: ∀ i, Ideal.map φ (x' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
+  have hxx: ∀ i, Ideal.map (φ : S →+* Oκ) (x' i).val ∈ nonZeroDivisors (Ideal Oκ) := by
     intro i
     rw [mem_nonZeroDivisors_iff_ne_zero (M₀ := Ideal Oκ), Submodule.zero_eq_bot, ne_eq,
-      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_equiv, le_bot_iff]
+      Ideal.map_eq_bot_iff_le_ker, RingHom.ker_coe_equiv, le_bot_iff]
     exact hxaux i
-  let gg' : m → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map φ (g' i).val, hgg i⟩
-  let xx' : n → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map φ (x' i).val, hxx i⟩
+  let gg' : m → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map (φ : S →+* Oκ) (g' i).val, hgg i⟩
+  let xx' : n → nonZeroDivisors (Ideal Oκ) := fun i => ⟨Ideal.map (φ : S →+* Oκ) (x' i).val, hxx i⟩
   have : IsDedekindDomain ↥(integralClosure ℤ K) := by
     show IsDedekindDomain Oκ
     exact NumberField.RingOfIntegers.instIsDedekindDomain K
@@ -491,17 +492,17 @@ lemma subgroup_closure_eq_classGroup' {m n : Type} {D : ℝ} {b : ℕ}
       refine primes_below_bound_of_equiv φ.symm (g := gg) b ?_
       convert hg
       ext i
-      simp only [Function.comp_apply, Ideal.map_symm, Ideal.mem_comap, Ideal.apply_mem_of_equiv_iff,
-        gg]
+      simp only [Function.comp_apply, Ideal.map_symm, Ideal.mem_comap, RingHom.coe_coe,
+        Ideal.apply_mem_of_equiv_iff, gg]
     · intro i
       obtain ⟨α, β, hα, hβ, hαβ⟩ := hgmul i
       use (φ α), φ β, (EmbeddingLike.map_ne_zero_iff.mpr hα) ,(EmbeddingLike.map_ne_zero_iff.mpr hβ)
       simp [gg, xx]
-      apply_fun (Ideal.map φ) at hαβ
-      simp only [Ideal.map_mul, Ideal.map_span, Set.image_singleton] at hαβ
+      apply_fun (Ideal.map (φ : S →+* Oκ)) at hαβ
+      simp only [Ideal.map_mul, Ideal.map_span, Set.image_singleton, RingHom.coe_coe] at hαβ
       convert hαβ
-      let φaux : Ideal S →+* Ideal Oκ := Ideal.mapHom φ
-      have hIaux : ∀ I , Ideal.map φ I = φaux I := by
+      let φaux : Ideal S →+* Ideal Oκ := Ideal.mapHom (φ : S →+* Oκ)
+      have hIaux : ∀ I , Ideal.map (φ : S →+* Oκ) I = φaux I := by
         intro I
         rfl
       simp_rw [hIaux, ← map_pow]
@@ -1076,7 +1077,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate'{O : Type*} [CommRing
     g := A.g
     P := A.P
     hP := A.hP
-    I := fun i => (Ideal.map φ) ∘ (A.I i)
+    I := fun i => (Ideal.map (φ : O →+* Oκ)) ∘ (A.I i)
     hC := fun i =>
       { Ip :=  by
           intro j
@@ -1084,7 +1085,7 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate'{O : Type*} [CommRing
           exact Ideal.map_isPrime_of_equiv φ (I := (A.I i) j)
         hPprod := by
           have : ∏ j, A.I i j = Ideal.span {(A.P i : O)} := (A.hC i ).hPprod
-          apply_fun (Ideal.mapHom φ) at this
+          apply_fun (Ideal.mapHom (φ : O →+* Oκ)) at this
           rw [map_prod, Ideal.mapHom_apply, Ideal.map_span] at this
           simp only [Ideal.mapHom_apply, Set.image_singleton, map_natCast] at this
           exact this }
@@ -1093,8 +1094,8 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate'{O : Type*} [CommRing
       intro i j
       rw [← A.hN i j]
       refine Nat.card_congr ?_
-      exact (Ideal.quotientEquiv _ ((A.I i j).map φ) φ rfl).toEquiv.symm
-    Il := fun i => List.map (Ideal.map φ) (A.Il i)
+      exact (Ideal.quotientEquiv _ ((A.I i j).map (φ : O →+* Oκ)) φ rfl).toEquiv.symm
+    Il := fun i => List.map (Ideal.map (φ : O →+* Oκ)) (A.Il i)
     hIl := by
       intro i
       rw [← A.hIl i, ← List.map_ofFn, List.zip_map_left,
@@ -1122,15 +1123,16 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_le' {O : Type*} [Comm
     g := A.g
     P := A.P
     hP := A.hP
-    I := fun i => (Ideal.map φ) ∘ (A.I i)
+    I := fun i => (Ideal.map (φ : O →+* Oκ)) ∘ (A.I i)
     hC := fun i =>
       { Ip :=  by
           intro j
           have : (A.I i j).IsPrime := (A.hC i).Ip j
           exact Ideal.map_isPrime_of_equiv φ (I := (A.I i) j)
         hPprod := by
-          have : Ideal.map φ (∏ j, A.I i j) ≤ Ideal.map φ (Ideal.span {(A.P i : O)}) :=
-            Ideal.map_mono (f := φ) (A.hC i ).hPprod
+          have : Ideal.map (φ : O →+* Oκ) (∏ j, A.I i j) ≤
+              Ideal.map (φ : O →+* Oκ) (Ideal.span {(A.P i : O)}) :=
+            Ideal.map_mono (A.hC i ).hPprod
           rw [← Ideal.mapHom_apply, ← Ideal.mapHom_apply,
             map_prod, Ideal.mapHom_apply, Ideal.map_span] at this
           simp only [Ideal.mapHom_apply, Set.image_singleton, map_natCast] at this
@@ -1140,9 +1142,9 @@ lemma le_primes_below_bound_of_PrimesBelowBoundCertificate_le' {O : Type*} [Comm
       intro i j
       rw [← A.hN i j]
       refine Nat.card_congr ?_
-      exact (Ideal.quotientEquiv _ ((A.I i j).map φ) φ rfl).toEquiv.symm
+      exact (Ideal.quotientEquiv _ ((A.I i j).map (φ : O →+* Oκ)) φ rfl).toEquiv.symm
     hNz := A.hNz
-    Il := fun i => List.map (Ideal.map φ) (A.Il i)
+    Il := fun i => List.map (Ideal.map (φ : O →+* Oκ)) (A.Il i)
     hIl := by
       intro i
       rw [← A.hIl i, ← List.map_ofFn, List.zip_map_left,

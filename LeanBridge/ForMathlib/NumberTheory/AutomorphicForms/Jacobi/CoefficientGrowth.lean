@@ -89,7 +89,7 @@ private lemma norm_toLp_le (hc : Summable c) (h : ∀ x, ‖∑' k, c k * mFouri
     ‖ContinuousMap.toLp 2 volume ℂ (∑' k, c k • mFourier k)‖ ≤ B := by
   have hG : ‖∑' k, c k • mFourier k‖ ≤ B :=
     (ContinuousMap.norm_le _ ((norm_nonneg _).trans (h 0))).mpr fun x ↦ by
-      rw [← ContinuousMap.tsum_apply (summable_smul_mFourier hc)]
+      rw [tsum_apply (summable_smul_mFourier hc)]
       simpa using h x
   refine (((ContinuousMap.toLp 2 volume ℂ).le_opNorm _).trans
     (mul_le_of_le_one_left (norm_nonneg _) ?_)).trans hG

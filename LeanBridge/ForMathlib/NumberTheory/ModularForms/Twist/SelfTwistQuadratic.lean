@@ -47,17 +47,17 @@ variable {N M : ℕ} [NeZero N] {k : ℤ} {f : Newform N k} {ψ : DirichletChara
 primes `p`, for a Dirichlet character `ψ` of positive modulus, then `ψ² = 1`. -/
 lemma IsTwistAtAlmostAllPrimes.isQuadratic_of_self [NeZero M]
     (hf : f.IsTwistAtAlmostAllPrimes ψ f) : ψ.IsQuadratic := by
-  have hNL : N * M ∣ N * M * M := dvd_mul_right (N * M) M
+  have hNL : N ∣ N * M * M := (dvd_mul_right N M).mul_right M
   have hML : M * M ∣ N * M * M := ⟨N, by ring1⟩
-  rcases exists_newform_qExpansion_coeff_prime_eq_twist f ψ hNL hML with ⟨R, _, hR, g, hgχ, hg⟩
+  rcases exists_newform_qExpansion_coeff_prime_eq_twist f ψ hNL hML
+    (DirichletCharacter.mul_conductor_mul_dvd _ ψ) with ⟨R, _, hR, g, hgχ, hg⟩
   have hgf : ∀ᶠ p in Filter.cofinite, p.Prime → (qExpansion 1 g.toCuspForm).coeff p =
       (qExpansion 1 f.toCuspForm).coeff p := by
     filter_upwards [hf, (N * M * M).primeFactors.finite_toSet.compl_mem_cofinite] with p hfp hpL hp
     exact (hg p hp (hp.coprime_iff_not_dvd.mpr fun hd ↦
       hpL (Nat.mem_primeFactors.mpr ⟨hp, hd, NeZero.ne _⟩))).trans (hfp hp).symm
   have h1 : (ψ.toUnitHom.comp (ZMod.unitsMap (dvd_of_mul_left_dvd hML))) ^ 2 = 1 :=
-    left_eq_mul.mp ((comp_unitsMap_eq_of_eventually_coeff_eq f g (dvd_of_mul_right_dvd hNL) hR
-      hgf).trans hgχ)
+    left_eq_mul.mp ((comp_unitsMap_eq_of_eventually_coeff_eq f g hNL hR hgf).trans hgχ)
   refine MulChar.isQuadratic_iff_sq_eq_one.mpr <| MulChar.ext fun u ↦ ?_
   rcases ZMod.unitsMap_surjective (dvd_of_mul_left_dvd hML) u with ⟨w, rfl⟩
   have hw :

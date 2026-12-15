@@ -42,7 +42,8 @@ lemma transposeGL_mul (a b : GL n R) : transposeGL (a * b) = transposeGL b * tra
 lemma transposeGL_transposeGL (y : GL n R) : transposeGL (transposeGL y) = y :=
   Units.ext <| transpose_transpose _
 
-lemma transposeGL_diagGL (t : n → Rˣ) : transposeGL (diagGL t) = diagGL t :=
+lemma transposeGL_diagGL (t : n → Rˣ) :
+    transposeGL (GeneralLinearGroup.diagonal t) = GeneralLinearGroup.diagonal t :=
   Units.ext <| diagonal_transpose _
 
 lemma transposeGL_mem_gl {O : Subring R} {k : GL n R} (hk : k ∈ O.gl n) : transposeGL k ∈ O.gl n :=
@@ -73,7 +74,7 @@ private lemma swapGL_mem_gl2 : swapGL L ∈ O.gl2 := by
 variable {y} in
 private lemma exists_eq_mul_diagGL_mul_of_mem (h₀ : y 0 0 ≠ 0) (h₁ : (y 0 0)⁻¹ * y 0 1 ∈ O)
     (h₂ : (y 0 0)⁻¹ * y 1 0 ∈ O) :
-    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * diagGL ![α, β] * k₂ := by
+    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * GeneralLinearGroup.diagonal ![α, β] * k₂ := by
   have hd : y 1 1 - y 1 0 * ((y 0 0)⁻¹ * y 0 1) ≠ 0 := by
     intro h
     refine y.det_ne_zero ?_
@@ -90,12 +91,14 @@ private lemma exists_eq_mul_diagGL_mul_of_mem (h₀ : y 0 0 ≠ 0) (h₁ : (y 0 
 
 variable {y} in
 private lemma exists_of_mul_mul {a b : GL (Fin 2) L} (ha : a ∈ O.gl2) (hb : b ∈ O.gl2)
-    (h : ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, a * y * b = k₁ * diagGL ![α, β] * k₂) :
-    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * diagGL ![α, β] * k₂ := by
+    (h : ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ,
+      a * y * b = k₁ * GeneralLinearGroup.diagonal ![α, β] * k₂) :
+    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * GeneralLinearGroup.diagonal ![α, β] * k₂ := by
   rcases h with ⟨k₁, hk₁, k₂, hk₂, α, β, h⟩
   refine ⟨a⁻¹ * k₁, O.gl2.mul_mem (O.gl2.inv_mem ha) hk₁, k₂ * b⁻¹,
     O.gl2.mul_mem hk₂ (O.gl2.inv_mem hb), α, β, ?_⟩
-  have he : a⁻¹ * k₁ * diagGL ![α, β] * (k₂ * b⁻¹) = a⁻¹ * (k₁ * diagGL ![α, β] * k₂) * b⁻¹ := by
+  have he : a⁻¹ * k₁ * GeneralLinearGroup.diagonal ![α, β] * (k₂ * b⁻¹) =
+      a⁻¹ * (k₁ * GeneralLinearGroup.diagonal ![α, β] * k₂) * b⁻¹ := by
     group
   rw [he, ← h]
   group
@@ -103,7 +106,7 @@ private lemma exists_of_mul_mul {a b : GL (Fin 2) L} (ha : a ∈ O.gl2) (hb : b 
 /-- **The Cartan decomposition**: every matrix `y` of `GL₂(L)` is `k₁ diag(α, β) k₂` with `k₁` and
 `k₂` in `K = GL₂(O)`, for a valuation subring `O` of the field `L`. -/
 lemma exists_eq_mul_diagGL_mul :
-    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * diagGL ![α, β] * k₂ := by
+    ∃ k₁ ∈ O.gl2, ∃ k₂ ∈ O.gl2, ∃ α β : Lˣ, y = k₁ * GeneralLinearGroup.diagonal ![α, β] * k₂ := by
   rcases Finite.exists_max (fun p : Fin 2 × Fin 2 ↦ O.valuation (y p.1 p.2)) with ⟨⟨i, j⟩, hij⟩
   have hne : y i j ≠ 0 := by
     intro h

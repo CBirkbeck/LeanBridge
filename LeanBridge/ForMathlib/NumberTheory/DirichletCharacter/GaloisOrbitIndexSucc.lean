@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.Data.List.OfFn
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
-import TauCeti.NumberTheory.DirichletCharacter.GaloisOrbitLabel
+import TauCeti.NumberTheory.DirichletCharacter.Galois.OrbitLabel
 
 /-!
 # The orbit index of a Dirichlet character and Tau Ceti's index of its Galois orbit
@@ -9,23 +9,23 @@ The LMFDB numbers the Galois orbits of the Dirichlet characters of modulus `q` f
 lexicographic order of the trace vectors `(ord χ, tr χ(1), …, tr χ(q - 1))` (LMFDB
 `character.dirichlet.galois_orbit_index`): this is LeanBridge's `DirichletCharacter.orbitIndex`.
 Tau Ceti numbers the same orbits from `0` (`DirichletCharacter.galoisOrbitIndex`), in the order of
-the keys `(ord χ, (tr χ(1), …, tr χ(q)))`, compared lexicographically, the traces being the sums
-`MulChar.galoisTrace` over the orbit, read as real numbers. The traces are the same numbers
-(`DirichletCharacter.valueTrace_eq_sum_galoisOrbit`), and the extra entry `tr χ(q) = tr χ(0)` of
-Tau Ceti's key vanishes for `q ≥ 2`, as `0` is not a unit, while for `q = 1` there is a single
-character. So the two orders of the characters agree, and Tau Ceti's index is the orbit index minus
-one. In particular the character component of Tau Ceti's label prefix `N.k.a` of a newform
-(`HeckeRing.GL2.Newform.labelPrefix`) is written `a` exactly as in the LMFDB label `N.a` of the
-Galois orbit of its nebentypus (LMFDB `character.dirichlet.galois_orbit_label`).
+the keys `DirichletCharacter.galoisOrbitKey`: the trivial character first, then the others in the
+lexicographic order of the vectors `(tr χ(1), …, tr χ(q))`, without `ord χ`. The traces are the same
+numbers (`DirichletCharacter.valueTrace_eq_sum_galoisOrbit`), Tau Ceti's being the sums
+`MulChar.galoisTrace` over the orbit, read as real numbers, and the extra entry
+`tr χ(q) = tr χ(0)` vanishes for `q ≥ 2`, as `0` is not a unit. So the two numberings list the
+orbits with the same value of `ord χ` in the same order.
+
+They differ in general. Modulo `31` there is one Galois orbit for each divisor `d` of `30`, that of
+the characters with `ord χ = d`, and `tr χ(1) = φ(d)` is `4` for `d = 5` and `2` for `d = 6`: the
+orbit for `d = 5` comes before the orbit for `d = 6` in the LMFDB and after it in Tau Ceti. The
+labels in LeanBridge are written with `DirichletCharacter.orbitIndex`, as in the LMFDB.
 
 ## Main results
 
 * `DirichletCharacter.galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt`: Tau Ceti's
-  sort key and the trace vector order the characters of modulus `q` in the same way.
-* `DirichletCharacter.orbitIndex_eq_galoisOrbitIndex_add_one`: the orbit index is Tau Ceti's index
-  plus one.
-* `DirichletCharacter.galoisOrbitLabel_eq_letterCode_galoisOrbitIndex`: the label `q.a` of the
-  Galois orbit of `χ` is written with the letter code of Tau Ceti's index.
+  sort key and the trace vector compare two characters `χ` and `ψ` of modulus `q` with
+  `ord χ = ord ψ` in the same way.
 -/
 
 namespace DirichletCharacter
@@ -49,68 +49,25 @@ lemma ofFn_re_galoisTrace (hq : 2 ≤ q) :
       List.getElem_range]
   · simp [MulChar.galoisTrace_def, MulChar.map_zero]
 
-variable [NeZero q]
-
-/-- **Tau Ceti's sort key and the trace vector order the characters in the same way.** -/
-lemma galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt :
+/-- **Tau Ceti's sort key and the trace vector compare two characters `χ` and `ψ` with
+`ord χ = ord ψ` in the same way.** Without this assumption they need not, for example modulo `31`
+with `ord χ = 5` and `ord ψ = 6`. -/
+lemma galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt [NeZero q]
+    (h : orderOf ψ = orderOf χ) :
     ψ.galoisOrbitKey < χ.galoisOrbitKey ↔ ψ.galoisOrbitTraceVector < χ.galoisOrbitTraceVector := by
+  rcases eq_or_ne χ 1 with rfl | hχ
+  · rw [orderOf_eq_one_iff.mp <| h.trans orderOf_one]
+    exact iff_of_false (lt_irrefl _) (lt_irrefl _)
   rcases lt_or_ge q 2 with hq | hq
   · rcases (Nat.lt_succ_iff.mp hq).antisymm NeZero.one_le with rfl
-    rw [level_one ψ, level_one χ]
-    exact iff_of_false (lt_irrefl _) (lt_irrefl _)
-  rw [galoisOrbitKey_lt_galoisOrbitKey_iff, galoisOrbitTraceVector, galoisOrbitTraceVector,
-    List.cons_lt_cons_iff, Nat.cast_lt, Nat.cast_inj, ← List.ofFn_lt_ofFn_iff,
+    exact absurd (level_one χ) hχ
+  have hψ : ψ ≠ 1 := mt (fun hψ ↦ by rwa [hψ, orderOf_one, eq_comm, orderOf_eq_one_iff] at h) hχ
+  rw [galoisOrbitKey_lt_galoisOrbitKey_iff_of_ne_one hψ hχ, galoisOrbitTraceVector,
+    galoisOrbitTraceVector, h, List.cons_lt_cons_iff, ← List.ofFn_lt_ofFn_iff,
     ofFn_re_galoisTrace ψ hq, ofFn_re_galoisTrace χ hq,
     List.append_lt_append_iff_lt_of_prefix (fun h ↦ h.eq_of_length (by simp))
       (fun h ↦ h.eq_of_length (by simp)),
     List.map_lt_map_iff _ fun _ _ h ↦ Rat.cast_lt.mpr h]
   simp
-
-/-- **The orbit index is Tau Ceti's index of the Galois orbit plus one**: LeanBridge's orbit index
-(LMFDB `character.dirichlet.galois_orbit_index`) counts from `1`, Tau Ceti's from `0`, and both
-list the Galois orbits in the same order. -/
-lemma orbitIndex_eq_galoisOrbitIndex_add_one : χ.orbitIndex = χ.galoisOrbitIndex + 1 := by
-  have hfac : (galoisOrbitIndex (N := q)).FactorsThrough galoisOrbitTraceVector := fun _ _ h ↦
-    galoisOrbitIndex_eq_galoisOrbitIndex_iff.mpr (galoisOrbitTraceVector_eq_iff.mp h)
-  let G : List ℚ → ℕ := Function.extend (galoisOrbitTraceVector (q := q)) galoisOrbitIndex 0
-  have hG (ρ : DirichletCharacter ℂ q) : G ρ.galoisOrbitTraceVector = ρ.galoisOrbitIndex :=
-    hfac.extend_apply 0 ρ
-  let A : Set (DirichletCharacter ℂ q) := {ρ | ρ.galoisOrbitTraceVector < χ.galoisOrbitTraceVector}
-  have hset : {t | t ∈ Set.range (galoisOrbitTraceVector (q := q)) ∧
-      t < χ.galoisOrbitTraceVector} = galoisOrbitTraceVector '' A := by
-    ext t
-    constructor
-    · rintro ⟨⟨ρ, rfl⟩, h⟩
-      exact ⟨ρ, h, rfl⟩
-    · rintro ⟨ρ, h, rfl⟩
-      exact ⟨⟨ρ, rfl⟩, h⟩
-  have hχ : χ.galoisOrbitIndex ∈ Set.range galoisOrbitIndex := Set.mem_range_self χ
-  rw [range_galoisOrbitIndex, Set.mem_Iio] at hχ
-  have himage : G '' (galoisOrbitTraceVector '' A) = Set.Iio χ.galoisOrbitIndex := by
-    rw [Set.image_image]
-    ext m
-    refine ⟨?_, fun hm ↦ ?_⟩
-    · rintro ⟨ρ, hρ, rfl⟩
-      exact (hG ρ).trans_lt <| galoisOrbitIndex_lt_galoisOrbitIndex_iff.mpr
-        (galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt.mpr hρ)
-    · have hm' : m ∈ Set.range (galoisOrbitIndex (N := q)) := by
-        rw [range_galoisOrbitIndex]
-        exact (Set.mem_Iio.mp hm).trans hχ
-      rcases hm' with ⟨ρ, rfl⟩
-      exact ⟨ρ, galoisOrbitKey_lt_galoisOrbitKey_iff_galoisOrbitTraceVector_lt.mp
-        (galoisOrbitIndex_lt_galoisOrbitIndex_iff.mp hm), hG ρ⟩
-  have hinj : Set.InjOn G (galoisOrbitTraceVector '' A) := by
-    rintro _ ⟨ρ, -, rfl⟩ _ ⟨ρ', -, rfl⟩ h
-    rw [hG, hG] at h
-    exact galoisOrbitTraceVector_eq_iff.mpr (galoisOrbitIndex_eq_galoisOrbitIndex_iff.mp h)
-  rw [orbitIndex, hset, ← hinj.ncard_image, himage, Set.ncard_Iio_nat]
-
-variable (χ) in
-/-- **The label of the Galois orbit of `χ` is written with Tau Ceti's index** (LMFDB
-`character.dirichlet.galois_orbit_label`): it is `q.a`, where `a` is the letter code of Tau Ceti's
-index of the orbit, counted from `0`. -/
-lemma galoisOrbitLabel_eq_letterCode_galoisOrbitIndex :
-    χ.galoisOrbitLabel = toString q ++ "." ++ letterCode χ.galoisOrbitIndex := by
-  rw [galoisOrbitLabel, orbitIndex_eq_galoisOrbitIndex_add_one, Nat.add_sub_cancel]
 
 end DirichletCharacter

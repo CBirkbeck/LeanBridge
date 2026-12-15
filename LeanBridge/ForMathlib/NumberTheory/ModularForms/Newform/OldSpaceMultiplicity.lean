@@ -89,6 +89,13 @@ lemma inducedChar_comp_unitsMap (hM : M ∣ N) (hc : conductor (MulChar.ofUnitHo
     (inducedChar hc).comp (ZMod.unitsMap hM) = χ :=
   changeLevel_primitiveCharacter_toUnitHom_comp_unitsMap hM hc
 
+/-- **`χ_M` is the unique character modulo `M` that induces `χ`** (LMFDB `cmf.oldspace`): for
+`cond(χ) ∣ M ∣ N`, a character `ψ` modulo `M` induces `χ` exactly when it is `χ_M`. -/
+lemma comp_unitsMap_eq_iff (hM : M ∣ N) (hc : conductor (MulChar.ofUnitHom χ) ∣ M)
+    {ψ : (ZMod M)ˣ →* ℂˣ} : ψ.comp (ZMod.unitsMap hM) = χ ↔ ψ = inducedChar hc :=
+  ⟨fun h ↦ eq_changeLevel_primitiveCharacter_toUnitHom_of_comp_unitsMap_eq hM h hc,
+    fun h ↦ h ▸ inducedChar_comp_unitsMap hM hc⟩
+
 lemma levelRaise_mem_cuspFormCharSpace {f : CuspForm ((Gamma1 p.1.1).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k (inducedChar p.2.2)) : CuspForm.levelRaise p.1.2
     (Gamma1_map_le_conjAct_scaleGL_of_dvd p.2.1) f ∈ cuspFormCharSpace k χ :=
@@ -159,13 +166,6 @@ lemma coe_equivOfIsInternal_symm_lof (i : ι)
   exact congrArg Subtype.val (DirectSum.coeLinearMap_lof _ i _)
 
 variable [NeZero N]
-
-/-- **`χ_M` is the unique character modulo `M` that induces `χ`** (LMFDB `cmf.oldspace`): for
-`cond(χ) ∣ M ∣ N`, a character `ψ` modulo `M` induces `χ` exactly when it is `χ_M`. -/
-lemma comp_unitsMap_eq_iff (hM : M ∣ N) (hc : conductor (MulChar.ofUnitHom χ) ∣ M)
-    {ψ : (ZMod M)ˣ →* ℂˣ} : ψ.comp (ZMod.unitsMap hM) = χ ↔ ψ = inducedChar hc :=
-  ⟨fun h ↦ eq_changeLevel_primitiveCharacter_toUnitHom_of_comp_unitsMap_eq hM h hc,
-    fun h ↦ h ▸ inducedChar_comp_unitsMap hM hc⟩
 
 lemma summand_le_cuspFormsOld_inf (q : OldIndex χ) :
     summand k χ q.1 ≤ cuspFormsOld N k ⊓ cuspFormCharSpace k χ := by

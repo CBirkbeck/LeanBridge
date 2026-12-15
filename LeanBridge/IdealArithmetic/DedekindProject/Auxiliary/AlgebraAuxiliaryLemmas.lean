@@ -92,7 +92,7 @@ noncomputable def Algebra.adjoin_isAdjoinRoot {R Q K : Type*}
     refine AlgEquiv.trans (A₂ := AdjoinRoot (minpoly R x)) e ?_
     refine AlgEquiv.ofBijective (AdjoinRoot.Minpoly.toAdjoin R x)
       ⟨?_ , AdjoinRoot.Minpoly.toAdjoin.surjective R x⟩
-    rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_bot_iff_eq_zero]
+    rw [injective_iff_map_eq_zero]
     rintro a ha
     obtain ⟨P, hP⟩ := AdjoinRoot.mk_surjective a
     simp only [← hP, AdjoinRoot.Minpoly.coe_toAdjoin, AdjoinRoot.liftAlgHom_mk,

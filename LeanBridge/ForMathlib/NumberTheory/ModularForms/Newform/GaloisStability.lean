@@ -133,20 +133,21 @@ Hecke algebra `T_ℚ` of the newspace vanishes on the kernel of the character `�
 vanishes on the kernel of `λ_f`, then `λ_g = σ ∘ λ_f` for an automorphism `σ` of `ℂ` extending the
 induced embedding of the number field `λ_f(T_ℚ)`, and then `g = σ(f)` by the Hecke recurrence. -/
 lemma isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le : f.IsGaloisConjugate g ↔
-    RingHom.ker f.heckeCuspNewRationalCharacter ≤ RingHom.ker g.heckeCuspNewRationalCharacter := by
+    RingHom.ker (f.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ) ≤
+      RingHom.ker (g.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ) := by
   refine ⟨fun ⟨σ, hσ⟩ t ht ↦ ?_, fun h ↦ ?_⟩
-  · rw [RingHom.mem_ker, hσ.heckeCuspNewRationalCharacter_eq, AlgHom.comp_apply,
-      RingHom.mem_ker.mp ht, map_zero]
+  · simpa [hσ.heckeCuspNewRationalCharacter_eq] using ht
   let R : Subalgebra ℚ (ℂ × ℂ) :=
     (f.heckeCuspNewRationalCharacter.prod g.heckeCuspNewRationalCharacter).range
   let pr : R →ₐ[ℚ] ℂ := (AlgHom.fst ℚ ℂ ℂ).comp R.val
   have hpr : Function.Injective pr := by
     rintro ⟨_, t, rfl⟩ ⟨_, t', rfl⟩ htt'
     have h₁ : f.heckeCuspNewRationalCharacter t = f.heckeCuspNewRationalCharacter t' := htt'
-    have hker : t - t' ∈ RingHom.ker g.heckeCuspNewRationalCharacter :=
-      h <| RingHom.mem_ker.mpr ((map_sub _ t t').trans (sub_eq_zero.mpr h₁))
+    have hker : g.heckeCuspNewRationalCharacter (t - t') = 0 :=
+      RingHom.mem_ker.mp <| h <| RingHom.mem_ker.mpr <|
+        (map_sub f.heckeCuspNewRationalCharacter t t').trans (sub_eq_zero.mpr h₁)
     exact Subtype.ext <| Prod.ext h₁ <| sub_eq_zero.mp <|
-      (map_sub g.heckeCuspNewRationalCharacter t t').symm.trans (RingHom.mem_ker.mp hker)
+      (map_sub g.heckeCuspNewRationalCharacter t t').symm.trans hker
   have hsub : (pr.range : Set ℂ) ⊆ CoefficientField f := by
     rintro _ ⟨⟨_, t, rfl⟩, rfl⟩
     exact heckeCuspNewRationalCharacter_mem_coefficientField t
@@ -173,7 +174,8 @@ algebra `T_ℚ` of the newspace have the same kernel. The newforms whose charact
 kernel thus form a Galois orbit, and span its piece of the newspace (LMFDB
 `cmf.decomposition.new.gamma0chi`, `cmf.newspaces`). -/
 lemma isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_eq : f.IsGaloisConjugate g ↔
-    RingHom.ker f.heckeCuspNewRationalCharacter = RingHom.ker g.heckeCuspNewRationalCharacter :=
+    RingHom.ker (f.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ) =
+      RingHom.ker (g.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ) :=
   ⟨fun h ↦ (isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mp h).antisymm
     (isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mp h.symm),
     fun h ↦ isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mpr h.le⟩
@@ -183,8 +185,8 @@ variable (f) in
 orbits**, in every weight: the piece of the newspace cut out by the kernel of the character of the
 rational Hecke algebra `T_ℚ` on a newform `f` is the newform subspace of `f`, the span of its Galois
 orbit (LMFDB `cmf.decomposition.new.gamma0chi`, `cmf.newspaces`). -/
-lemma map_heckeCuspNewPiece_ker :
-    (heckeCuspNewPiece N k (RingHom.ker f.heckeCuspNewRationalCharacter)).map
+lemma map_heckeCuspNewPiece_ker : (heckeCuspNewPiece N k
+    (RingHom.ker (f.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ))).map
       (cuspFormsNew N k).subtype = f.newformSubspace := by
   classical
   let : Fintype (Newform N k) := Fintype.ofFinite _
@@ -208,8 +210,8 @@ lemma map_heckeCuspNewPiece_ker :
   · rintro _ ⟨g, hg, rfl⟩
     refine ⟨basis N k g, (Submodule.mem_iInf _).mpr fun t ↦ (Submodule.mem_iInf _).mpr fun ht ↦ ?_,
       coe_basis_apply g⟩
-    rw [LinearMap.mem_ker, apply_basis_eq_heckeCuspNewRationalCharacter_smul,
-      RingHom.mem_ker.mp (isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mp hg ht),
-      zero_smul]
+    rw [LinearMap.mem_ker, apply_basis_eq_heckeCuspNewRationalCharacter_smul]
+    exact smul_eq_zero_of_left (RingHom.mem_ker.mp <|
+      isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mp hg ht) _
 
 end HeckeRing.GL2.Newform

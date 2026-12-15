@@ -71,8 +71,8 @@ noncomputable def algEquivPiOfIsSeparable [FiniteDimensional F A] [Algebra.IsSep
 
 lemma exists_algHom_eq_comp_evalAlgHom (f : (Π i, K i) →ₐ[F] L) :
     ∃ (i : ι) (g : K i →ₐ[F] L), f = g.comp (Pi.evalAlgHom F K i) := by
-  rcases PrimeSpectrum.exists_comap_evalRingHom_eq ⟨RingHom.ker f, RingHom.ker_isPrime f⟩ with
-    ⟨i, q, hq⟩
+  rcases PrimeSpectrum.exists_comap_evalRingHom_eq
+      ⟨RingHom.ker f.toRingHom, RingHom.ker_isPrime f.toRingHom⟩ with ⟨i, q, hq⟩
   have hle : RingHom.ker (Pi.evalAlgHom F K i).toRingHom ≤ RingHom.ker f.toRingHom := fun x hx ↦ by
     have hx0 : x i = 0 := hx
     have hx' : x ∈ (PrimeSpectrum.comap (Pi.evalRingHom K i) q).asIdeal := by

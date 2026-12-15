@@ -73,7 +73,7 @@ lemma minimalLevel_eq (hN : 0 < N) (h : IsCongruenceOfLevel N Γ)
 variable (M) in
 /-- The unipotent element `(1, 0; M e, 1)` of `Sp(2g, ℤ)`, `e` the diagonal matrix unit at `i`. -/
 def lowerUnipotentSingle (i : l) : symplecticGroup l ℤ :=
-  ⟨fromBlocks 1 0 (single i i (M : ℤ)) 1, fromBlocks_lower_mem (transpose_single i i _)⟩
+  ⟨fromBlocks 1 0 (single i i (M : ℤ)) 1, fromBlocks_lower_mem_iff.mpr (transpose_single i i _)⟩
 
 variable (M) in
 /-- The unipotent element `(1, M e; 0, 1)` of `Sp(2g, ℤ)`, `e` the diagonal matrix unit at `i`. -/

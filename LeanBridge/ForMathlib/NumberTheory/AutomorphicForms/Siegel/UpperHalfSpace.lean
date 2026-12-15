@@ -336,14 +336,14 @@ lemma isHolomorphic_zero : IsHolomorphic (0 : SiegelUpperHalfSpace l → V) := f
   rw [h]
   exact differentiableOn_const 0
 
-omit [DecidableEq l] in
+omit [Fintype l] [DecidableEq l] in
 lemma IsHolomorphic.add (hf : IsHolomorphic f) (hg : IsHolomorphic g) : IsHolomorphic (f + g) :=
   fun φ ↦ by
     have h : φ ∘ (f + g) = φ ∘ f + φ ∘ g := funext fun τ ↦ map_add φ (f τ) (g τ)
     rw [h, extend_add]
     exact (hf φ).add (hg φ)
 
-omit [DecidableEq l] in
+omit [Fintype l] [DecidableEq l] in
 lemma IsHolomorphic.const_smul (hf : IsHolomorphic f) : IsHolomorphic (c • f) := fun φ ↦ by
   have h : φ ∘ (c • f) = c • (φ ∘ f) := funext fun τ ↦ map_smul φ c (f τ)
   rw [h, extend_smul]

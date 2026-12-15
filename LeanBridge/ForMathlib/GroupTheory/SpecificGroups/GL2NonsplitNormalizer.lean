@@ -40,11 +40,11 @@ variable {p : ℕ} [Fact p.Prime] {K C : Subgroup (GL (Fin 2) (ZMod p))}
 variable (p) in
 /-- The matrix `γ = !![1, 0; 0, -1]`, which generates `Nn` modulo `Cn` for odd `p`. -/
 noncomputable abbrev gammaGL : GL (Fin 2) (ZMod p) :=
-  diagGL ![1, -1]
+  GeneralLinearGroup.diagonal ![1, -1]
 
 variable (p) in
 lemma val_gammaGL : (gammaGL p).val = !![1, 0; 0, -1] := by
-  rw [diagGL_coe]
+  rw [GeneralLinearGroup.coe_diagonal_apply]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 

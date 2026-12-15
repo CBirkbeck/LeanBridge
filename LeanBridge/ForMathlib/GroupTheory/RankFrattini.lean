@@ -140,7 +140,7 @@ lemma PolycyclicSequence.rank_lt_length_perm_fin_four (s : PolycyclicSequence (P
     classical
     refine (Group.rank_le (S := {finRotate 4, swap 0 (finRotate 4 0)}) ?_).trans Finset.card_le_two
     rw [Finset.coe_insert, Finset.coe_singleton]
-    exact closure_cycle_adjacent_swap isCycle_finRotate support_finRotate 0
+    exact closure_cycle_adjacent_swap isCycle_finRotate supportFinset_finRotate 0
   refine hrank.trans_lt <| not_le.mp fun hs ↦ ?_
   have h : Subgroup.derivedSeries (Perm (Fin 4)) 2 = ⊥ := le_bot_iff.mp <|
     (Subgroup.derivedSeries_antitone _ hs).trans <| (s.derivedSeries_le_series _).trans <|

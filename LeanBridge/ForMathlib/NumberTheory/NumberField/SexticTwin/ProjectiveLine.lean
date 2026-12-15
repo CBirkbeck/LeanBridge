@@ -153,9 +153,9 @@ lemma range_ofSubtype_eq_stabilizer_five :
       stabilizer (Perm (Fin 6)) (5 : Fin 6) := by
   ext g
   rw [mem_range_ofSubtype_iff, mem_stabilizer_iff, Perm.smul_def]
-  refine ⟨fun h ↦ by_contra fun h5 ↦ h (mem_support.mpr h5) rfl, fun h x hx ↦ ?_⟩
+  refine ⟨fun h ↦ by_contra fun h5 ↦ h (mem_supportFinset_iff.mpr h5) rfl, fun h x hx ↦ ?_⟩
   rintro rfl
-  exact mem_support.mp hx h
+  exact mem_supportFinset_iff.mp hx h
 
 lemma closure_cycleRange_four_swap_zero_one :
     closure {Fin.cycleRange 4, swap 0 1} = stabilizer (Perm (Fin 6)) (5 : Fin 6) := by

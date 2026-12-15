@@ -54,7 +54,7 @@ lemma map_intCast_injective :
 
 /-- The **translation** `(1, s; 0, 1)` of `Sp(2g, R)` by a symmetric matrix `s`. -/
 def symTranslation (s : Matrix l l R) (hs : sᵀ = s) : symplecticGroup l R :=
-  ⟨fromBlocks 1 s 0 1, fromBlocks_upper_mem hs⟩
+  ⟨fromBlocks 1 s 0 1, fromBlocks_upper_mem_iff.mpr hs⟩
 
 lemma coe_symTranslation (s : Matrix l l R) (hs : sᵀ = s) :
     (symTranslation s hs : Matrix (l ⊕ l) (l ⊕ l) R) = fromBlocks 1 s 0 1 :=

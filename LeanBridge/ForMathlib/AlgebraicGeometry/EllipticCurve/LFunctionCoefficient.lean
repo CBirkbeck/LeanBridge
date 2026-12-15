@@ -5,6 +5,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Curve
+import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Localization
 import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
@@ -62,11 +63,6 @@ namespace ArithmeticFunction
 
 variable {R : Type*} [CommSemiring R] {p : ℕ} {ι : Type*} (f : ι → ArithmeticFunction R)
 
-lemma mul_apply_prime (hp : p.Prime) (g h : ArithmeticFunction R) :
-    (g * h) p = g 1 * h p + g p * h 1 := by
-  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal fun a b ↦ g a * h b, hp.divisors,
-    Finset.sum_pair hp.one_lt.ne, Nat.div_one, Nat.div_self hp.pos]
-
 lemma prod_apply_one (hf : ∀ i, f i 1 = 1) (s : Finset ι) : (∏ i ∈ s, f i) 1 = 1 := by
   classical
   induction s using Finset.induction_on with
@@ -79,8 +75,8 @@ lemma prod_apply_prime (hf : ∀ i, f i 1 = 1) (hp : p.Prime) (s : Finset ι) :
   induction s using Finset.induction_on with
   | empty => simp [one_apply_ne hp.ne_one]
   | insert i s hi ih =>
-    rw [Finset.prod_insert hi, mul_apply_prime hp, hf, ih, prod_apply_one f hf, one_mul, mul_one,
-      Finset.sum_insert hi, add_comm]
+    rw [Finset.prod_insert hi, mul_apply_prime _ _ hp, hf, ih, prod_apply_one f hf, one_mul,
+      mul_one, Finset.sum_insert hi, add_comm]
 
 end ArithmeticFunction
 

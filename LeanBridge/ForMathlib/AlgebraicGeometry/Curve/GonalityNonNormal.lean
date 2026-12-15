@@ -224,7 +224,7 @@ lemma exists_transcendental_germToFunctionField (hU : IsAffineOpen U)
   by_contra! h
   refine hτ ?_
   rw [div_eq_mul_inv]
-  exact (not_not.mp (h a)).mul (IsAlgebraic.inv_iff.mpr (not_not.mp (h b)))
+  exact (h a).mul (IsAlgebraic.inv_iff.mpr (h b))
 
 lemma SpecMap_germToFunctionField_eval₂RingHom_polynomialChartι :
     Spec.map (X.germToFunctionField U) ≫ Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom

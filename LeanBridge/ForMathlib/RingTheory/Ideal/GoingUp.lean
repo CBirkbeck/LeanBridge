@@ -24,16 +24,16 @@ lemma exists_algHom_eq_of_isIntegral {K B : Type*} [Field K] [IsAlgClosed K] [Co
     [Algebra K B] (A : Subalgebra K B) (hA : ∀ x : B, IsIntegral A x) (φ : A →ₐ[K] K) :
     ∃ ψ : B →ₐ[K] K, ∀ x : A, ψ x = φ x := by
   have hB : Algebra.IsIntegral A B := ⟨hA⟩
-  have hmax : (RingHom.ker φ).IsMaximal :=
+  have hmax : (RingHom.ker (φ : A →+* K)).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective φ fun c ↦ ⟨algebraMap K A c, φ.commutes c⟩
-  rcases exists_ideal_over_maximal_of_isIntegral (S := B) (RingHom.ker φ) (by
+  rcases exists_ideal_over_maximal_of_isIntegral (S := B) (RingHom.ker (φ : A →+* K)) (by
     rw [(RingHom.injective_iff_ker_eq_bot _).mp Subtype.val_injective]
     exact bot_le) with ⟨Q, hQ, hQP⟩
   have hcomp (a : A) : algebraMap B (B ⧸ Q) a = algebraMap K (B ⧸ Q) (φ a) := by
     rw [Quotient.algebraMap_eq, ← Quotient.mk_algebraMap, Quotient.mk_eq_mk_iff_sub_mem]
-    have h : a - algebraMap K A (φ a) ∈ RingHom.ker φ := by
-      rw [RingHom.mem_ker, map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply,
-        sub_self]
+    have h : a - algebraMap K A (φ a) ∈ RingHom.ker (φ : A →+* K) := by
+      rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, AlgHom.commutes, Algebra.algebraMap_self,
+        RingHom.id_apply, sub_self]
     rw [← hQP, mem_under] at h
     simpa using h
   have hint : (algebraMap K (B ⧸ Q)).IsIntegral := fun x ↦ by

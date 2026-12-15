@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
-import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MulByIsogeny
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.TangentSpace
 import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.FactorisationDual
-import TauCeti.AlgebraicGeometry.Morphisms.Flat.Dimension
 
 /-!
 # Isogeny classes of abelian varieties
@@ -18,8 +18,9 @@ schemes over `Spec K` whose degree, the rank of its kernel `A ×_B Spec K` over 
 integer `n`, constant since `Spec K` is a point. By Tau Ceti's
 `TauCeti.GroupScheme.factorisationDual`, multiplication by `n` on `A` factors through `f`: there is
 a homomorphism `f' : B ⟶ A` with `f ≫ f' = [n]` and `f' ≫ f = [n]`. If `n` is invertible in `K`,
-then `[n]` is surjective (`TauCeti.AlgebraicGeometry.AbelianVariety.surjective_mulBy`), so `f'` is
-surjective too, and it is an isogeny since `A` and `B` have the same dimension.
+then `[n]` is an isogeny (`TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero`),
+hence surjective, so `f'` is surjective too, and it is an isogeny since `A` and `B` have the same
+dimension.
 
 In characteristic `p > 0` this covers the isogenies of degree prime to `p`. For the others, that
 `[p]` is surjective needs the theorem of the cube, which is not formalised, so the symmetry of being
@@ -38,8 +39,6 @@ isogenous over a field of positive characteristic, such as a finite field, is no
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq`: isogenous abelian varieties have
-  the same dimension.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isogenyOfDegree`: an isogeny of abelian
   varieties is an isogeny of group schemes of constant degree, Tau Ceti's
   `TauCeti.GroupScheme.IsogenyOfDegree`.
@@ -92,14 +91,6 @@ variable (A) in
 lemma hom_mulBy_natCast : (A.mulBy n).hom = (n : CategoryTheory.End (CommGrp.mk A.toOver)).asHom :=
   CommGrp.hom_ext _ _ <| (A.toOverHom_mulBy_natCast n).trans
     ((CommGrp.mk A.toOver).natCast_hom_hom_hom n).symm
-
-/-- **Isogenous abelian varieties have the same dimension**: an isogeny is finite, flat and
-surjective. -/
-lemma IsIsogeny.dim_eq (hf : IsIsogeny f) : A.dim = B.dim :=
-  have : IsFinite (Hom.toSchemeHom f) := hf.isFinite
-  have : Surjective (Hom.toSchemeHom f) := hf.surjective
-  have : Flat (Hom.toSchemeHom f) := hf.flat
-  (Hom.toSchemeHom f).topologicalKrullDim_eq_of_flat_of_surjective_of_locallyQuasiFinite
 
 instance : LocallyOfFinitePresentation f.hom.hom.hom.hom.left :=
   have : IsProper (Hom.toSchemeHom f) := isProper_toSchemeHom f
@@ -156,7 +147,7 @@ lemma IsIsogeny.isIsogeny_factorisationDual (hf : IsIsogeny f) (hn : (Hom.degree
     IsIsogeny hf.factorisationDual :=
   have : Surjective (Hom.toSchemeHom f ≫ Hom.toSchemeHom hf.factorisationDual) := by
     rw [← Hom.toSchemeHom_comp, hf.comp_factorisationDual]
-    exact A.surjective_mulBy <| (Int.cast_natCast _).trans_ne hn
+    exact (A.isIsogeny_mulBy_of_ne_zero <| (Int.cast_natCast _).trans_ne hn).surjective
   have : Surjective (Hom.toSchemeHom hf.factorisationDual) := .of_comp (Hom.toSchemeHom f) _
   isIsogeny_of_surjective_of_dim_eq _ hf.dim_eq.symm
 

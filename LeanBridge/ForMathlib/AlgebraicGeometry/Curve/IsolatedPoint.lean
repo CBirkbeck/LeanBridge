@@ -66,7 +66,7 @@ lemma isP1Parametrized_iff (hF : IsFunctionField k F) (hex : IsIntegrallyClosedI
   · by_contra! hc
     have hle : riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F) ≤
         LinearMap.range (Algebra.linearMap k F) :=
-      fun f hf ↦ (hF.isAlgebraic_iff_mem_range_algebraMap hF hex).mp (not_not.mp (hc f hf))
+      fun f hf ↦ (hF.isAlgebraic_iff_mem_range_algebraMap hF hex).mp (hc f hf)
     have h₁ : Divisor.dim (WeilDivisor.ofPoint P : Divisor k F) ≤
         Module.finrank k (LinearMap.range (Algebra.linearMap k F)) :=
       Submodule.finrank_mono hle

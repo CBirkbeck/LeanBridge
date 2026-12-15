@@ -330,17 +330,19 @@ lemma heckeSum_sphericalAverage (hO : IsOpen (O : Set L)) (hϖ : O.IsUniformizer
 
 /-- **Twisted averages vanish**: if `ρ` is a character of `K = GL₂(O)` nontrivial on some matrix
 `diag(u, 1)`, then `∫_K ρ(k)⁻¹ ψ(h k m) dk = 0` for all `ψ` right invariant under `K`. -/
-lemma haarMean_inv_mul_eq_zero (ρ : O.gl2 →* ℂˣ) {u : Lˣ} (hu : diagGL ![u, 1] ∈ O.gl2)
-    (hρ : ρ ⟨_, hu⟩ ≠ 1) (hψ : ∀ x, ∀ k ∈ O.gl2, ψ (x * k) = ψ x) :
+lemma haarMean_inv_mul_eq_zero (ρ : O.gl2 →* ℂˣ) {u : Lˣ}
+    (hu : GeneralLinearGroup.diagonal ![u, 1] ∈ O.gl2) (hρ : ρ ⟨_, hu⟩ ≠ 1)
+    (hψ : ∀ x, ∀ k ∈ O.gl2, ψ (x * k) = ψ x) :
     haarMean (fun k : O.gl2 ↦ ((ρ k)⁻¹ : ℂˣ) * ψ (h * k * m)) = 0 := by
   rcases exists_eq_mul_diagGL_mul (O := O) m with ⟨k₁, hk₁, k₂, hk₂, α, β, rfl⟩
   refine Subgroup.haarMean_inv_mul_eq_zero hψ ρ (t := ⟨k₁, hk₁⟩ * ⟨_, hu⟩ * ⟨k₁, hk₁⟩⁻¹)
     (t' := ⟨k₂, hk₂⟩⁻¹ * ⟨_, hu⟩ * ⟨k₂, hk₂⟩) ?_ ?_
   · rwa [map_mul, map_mul, map_inv, mul_comm (ρ ⟨k₁, hk₁⟩), mul_inv_cancel_right]
-  · have hc : diagGL ![u, 1] * diagGL ![α, β] = diagGL ![α, β] * diagGL ![u, 1] := by
+  · have hc : GeneralLinearGroup.diagonal ![u, 1] * GeneralLinearGroup.diagonal ![α, β] =
+        GeneralLinearGroup.diagonal ![α, β] * GeneralLinearGroup.diagonal ![u, 1] := by
       rw [← map_mul, mul_comm, map_mul]
     simp only [Subgroup.coe_mul, Subgroup.coe_inv, mul_assoc, inv_mul_cancel_left,
       mul_inv_cancel_left]
-    rw [← mul_assoc (diagGL ![u, 1]), hc, mul_assoc]
+    rw [← mul_assoc (GeneralLinearGroup.diagonal ![u, 1]), hc, mul_assoc]
 
 end ValuationSubring

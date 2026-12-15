@@ -206,8 +206,7 @@ lemma completedOrderConj_mul_toCompletedOrder (hnγ : (n : B) * (γ : Bˣ) ∈ O
   rw [MulMemClass.coe_mul, MulMemClass.coe_mul, Pi.mul_apply, Pi.mul_apply,
     completedOrderConj_apply, ← hz, Ideal.quotientMap_mk]
   have h : (O.unitsNormalizerConj γ).toRingHom z * ⟨_, hnγ⟩ = ⟨_, hnγ⟩ * z := Subtype.ext <| by
-    simp only [MulMemClass.coe_mul, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      coe_unitsNormalizerConj_apply]
+    simp only [MulMemClass.coe_mul, RingEquiv.coe_toRingHom, coe_unitsNormalizerConj_apply]
     rw [← nsmul_eq_mul, mul_smul_comm, smul_mul_assoc, mul_assoc, Units.inv_mul, mul_one]
   exact (map_mul (Ideal.Quotient.mk _) _ _).symm.trans <| (congrArg _ h).trans (map_mul _ _ _)
 
@@ -322,7 +321,7 @@ noncomputable def toFiniteAdelicAlgebra : B →+* O.FiniteAdelicAlgebra where
       ← OreLocalization.left_distrib]
     have h : (⟨_, hxy'⟩ : O) = ⟨_, hx'⟩ + ⟨_, hy'⟩ :=
       Subtype.ext (mul_add _ x y)
-    rw [h, map_add O.toCompletedOrder, map_add numeratorRingHom]
+    rw [h, map_add O.toCompletedOrder, numeratorRingHom.map_add]
 
 variable (x) in
 lemma toFiniteAdelicAlgebra_apply :

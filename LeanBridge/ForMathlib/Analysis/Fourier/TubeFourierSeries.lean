@@ -215,13 +215,13 @@ private lemma continuousAt_torusPt (hΩo : IsOpen Ω) (hg : DifferentiableOn ℂ
   refine (hg.continuousOn.continuousAt ((isOpen_tubeOver hΩo).mem_nhds hmem)).comp ?_
   exact continuous_pi (fun i ↦ by fun_prop) |>.continuousAt
 
-variable [Fintype d]
-
 private lemma differentiableOn_torusPt (hg : DifferentiableOn ℂ g (tubeOver Ω)) : DifferentiableOn ℂ
     (fun w ↦ g (torusPt t fun i ↦ I * y i + w * (I * (y' i - y i)))) (segmentParam Ω y y') :=
   hg.comp (Differentiable.differentiableOn <| differentiable_pi.mpr fun i ↦ by
     simp only [torusPt]
     fun_prop) fun _ hw ↦ torusPt_mem_tubeOver t hw
+
+variable [Fintype d]
 
 private lemma integral_torusPt_mul_I (hper : ∀ (m : d → ℤ) z, g (fun i ↦ z i + m i) = g z) (r : ℝ) :
     ∫ t, g (torusPt t fun i ↦ I * y i + (r * I) * (I * (y' i - y i))) =

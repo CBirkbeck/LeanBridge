@@ -74,8 +74,8 @@ lemma hasIntEndomorphismRing_congr (e : A ≅ B) :
   have h :
       (End.congr e : End A →+* End B).comp (Int.castRingHom (End A)) = Int.castRingHom (End B) :=
     RingHom.ext_int _ _
-  rw [HasIntEndomorphismRing, HasIntEndomorphismRing, ← h, RingHom.coe_comp,
-    RingEquiv.coe_toRingHom, (End.congr e).bijective.of_comp_iff']
+  rw [HasIntEndomorphismRing, HasIntEndomorphismRing, ← h, RingHom.coe_comp, RingHom.coe_coe,
+    (End.congr e).bijective.of_comp_iff']
 
 /-- **Having geometric endomorphism ring `ℤ` only depends on the isomorphism class**. -/
 lemma hasIntGeometricEndomorphismRing_congr (e : A ≅ B) :

@@ -91,7 +91,7 @@ lemma factorPow_comp_quotientPowEquiv_symm_comp_mk {m n : ℕ} (hle : m ≤ n) :
     (factorPow v.asIdeal hle).comp ((quotientPowEquiv K v n).symm.toRingHom.comp (π _)) =
     (quotientPowEquiv K v m).symm.toRingHom.comp (π _) :=
   RingHom.ext fun x ↦ (quotientPowEquiv K v m).injective <| by
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
     rw [← factorPow_quotientPowEquiv, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply,
       factor_mk]
 

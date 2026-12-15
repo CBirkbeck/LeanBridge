@@ -4,9 +4,9 @@ open Lake DSL
 -- Verso's releases for the Lean version of VersoBlueprint's line, the same as that line's own pins;
 -- listed here so that they are bumped together. `lean-toolchain` must match LeanBridge's, since
 -- LeanBridge is part of this workspace.
-require verso from git "https://github.com/leanprover/verso"@"v4.37.0-rc1"
-require «verso-slides» from git "https://github.com/leanprover/verso-slides"@"v4.37.0-rc1"
-require subverso from git "https://github.com/leanprover/subverso"@"verso-v4.37.0-rc1"
+require verso from git "https://github.com/leanprover/verso"@"v4.37.0-rc2"
+require «verso-slides» from git "https://github.com/leanprover/verso-slides"@"v4.37.0-rc2"
+require subverso from git "https://github.com/leanprover/subverso"@"verso-v4.37.0-rc2"
 require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint"@"v4.37.0"
 
 -- The declarations that the chapters link with `(lean := ...)`. Kept last so that its (and through

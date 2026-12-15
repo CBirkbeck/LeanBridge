@@ -1,5 +1,7 @@
 import LeanBridge.ForMathlib.Algebra.Squarefree
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.BiquadraticGalois
+import TauCeti.Algebra.Group.Even
+import TauCeti.Data.Rat.SquarefreePart
 import TauCeti.NumberTheory.NumberField.Units.Basic
 
 /-!
@@ -58,7 +60,10 @@ lemma false_of_forall_exists {x : Fin 3 → ℚ} (hpos : ∀ j, 0 < x j) (hnsq :
     (hsq : IsSquare (x 0 * x 1 * x 2))
     (hpair : ∀ i : Fin 3, ∃ (n : ℤ) (j k : Fin 3) (q q' : ℚ), j ≠ i ∧ k ≠ i ∧ j ≠ k ∧
       (n + 2 : ℚ) = x j * q ^ 2 ∧ (n - 2 : ℚ) = x k * q' ^ 2) : False := by
-  choose d c hd hc hx using fun j ↦ Rat.exists_squarefree_int_mul_sq (hpos j).ne'
+  have hx₀ (j : Fin 3) : ∃ d : ℤ, Squarefree d ∧ ∃ c : ℚ, c ≠ 0 ∧ x j = d * c ^ 2 :=
+    ⟨_, Rat.squarefree_squarefreePart (hpos j).ne',
+      Rat.exists_eq_squarefreePart_mul_sq (hpos j).ne'⟩
+  choose d hd c hc hx using hx₀
   have hdpos (j : Fin 3) : 0 < d j := by
     have h : 0 < (d j : ℚ) * c j ^ 2 := hx j ▸ hpos j
     exact_mod_cast pos_of_mul_pos_left h (sq_nonneg (c j))
@@ -67,7 +72,7 @@ lemma false_of_forall_exists {x : Fin 3 → ℚ} (hpos : ∀ j, 0 < x j) (hnsq :
     exact IsSquare.sq (c j)
   have hdsq : IsSquare (d 0 * d 1 * d 2) := by
     rw [← Rat.isSquare_intCast_iff,
-      ← isSquare_mul_sq_iff (mul_ne_zero (mul_ne_zero (hc 0) (hc 1)) (hc 2))]
+      ← (mul_ne_zero (mul_ne_zero (hc 0) (hc 1)) (hc 2)).isUnit.isSquare_mul_sq_iff]
     convert hsq using 1
     rw [hx 0, hx 1, hx 2]
     push_cast

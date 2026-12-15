@@ -18,7 +18,7 @@ Indeed `f ⊗ φ` and `g ⊗ 1`, the twist of `g` by the trivial character modul
 `M_k(Γ₁(L), χφ²)`, by the level of Atkin and Li (`ModularForm.twistOfFactorsThrough`). Their
 coefficients up to `B` agree, by the multiplicativity of the coefficients of newforms and their
 recursion at the powers of every prime, the primes dividing `N` included (where `χ(p) = 0`). So
-they are equal, by Sturm's theorem (`ModularForm.eq_of_sturmBound`).
+they are equal, by Sturm's theorem (`ModularForm.eq_of_sturmBoundGamma0`).
 
 The character condition is necessary: the Galois conjugate `g` through which `f` admits an inner
 twist by `φ` always has character `χφ²` (Ribet). The criterion holds more generally with any
@@ -35,16 +35,16 @@ for `m = lcm(cond(φ), rad(N))`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBound`: for a
+* `HeckeRing.GL2.Newform.qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBoundGamma0`: for a
   Galois conjugate `g` of `f` of character `χψ²`, for a Dirichlet character `ψ` modulo `m`, if
   `a_p(g) = ψ(p) a_p(f)` at the primes `p ∤ m` up to the Sturm bound of `lcm(N, m², m cond(χ))`,
   then `aₙ(g) = ψ(n) aₙ(f)` for every `n` prime to `m`.
-* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound` (LMFDB
+* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBoundGamma0` (LMFDB
   `cmf.inner_twist_proved`): the criterion, with the Sturm bound of
   `lcm(N, cond(φ)², cond(φ) cond(χ))` and the primes not dividing `cond(φ)`.
-* `HeckeRing.GL2.Newform.hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound`: the criterion for a
-  multiple `m` of `cond(φ)`.
-* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound` (LMFDB
+* `HeckeRing.GL2.Newform.hasInnerTwist_of_dvd_of_forall_prime_le_sturmBoundGamma0`: the criterion
+  for a multiple `m` of `cond(φ)`.
+* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0` (LMFDB
   `cmf.inner_twist_proved`): the criterion with the primes not dividing `N cond(φ)`, for a multiple
   `m` of `cond(φ)` divisible by every prime factor of `N`, such as `lcm(cond(φ), rad(N))`.
 * `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`: the Galois conjugate
@@ -70,7 +70,7 @@ variable {N M m n : ℕ} [NeZero N] [NeZero M] [NeZero m] {k : ℤ} {f g : Newfo
 private lemma qExpansion_coeff_eq_apply_mul_of_dvd {L : ℕ} [NeZero L] (hNL : N ∣ L)
     (hmL : m * m ∣ L) (hcL : m * f.dirichletLift.conductor ∣ L) (hfg : f.IsGaloisConjugate g)
     (hχ : ∀ j : ℕ, j.Coprime m → g.dirichletLift j = ψ j ^ 2 * f.dirichletLift j)
-    (h : ∀ p ≤ sturmBound L k, p.Prime → ¬p ∣ m → (qExpansion 1 g.toCuspForm).coeff p =
+    (h : ∀ p ≤ sturmBoundGamma0 L k, p.Prime → ¬p ∣ m → (qExpansion 1 g.toCuspForm).coeff p =
       ψ p * (qExpansion 1 f.toCuspForm).coeff p) (hn : n.Coprime m) :
     (qExpansion 1 g.toCuspForm).coeff n = ψ n * (qExpansion 1 f.toCuspForm).coeff n := by
   rcases hfg with ⟨σ, hσ⟩
@@ -105,7 +105,7 @@ private lemma qExpansion_coeff_eq_apply_mul_of_dvd {L : ℕ} [NeZero L] (hNL : N
       (f.χ.comp (unitsMap hNL) * (ψ.toUnitHom.comp (unitsMap (dvd_of_mul_left_dvd hmL))) ^ 2) := by
     rw [← hχ', hgχ]
     exact twistOfFactorsThrough_mem_modFormCharSpace 1 hNL hmL hcN hcL hg
-  have key : ∀ j ≤ sturmBound L k, j.Coprime m → (qExpansion 1 g.toCuspForm).coeff j =
+  have key : ∀ j ≤ sturmBoundGamma0 L k, j.Coprime m → (qExpansion 1 g.toCuspForm).coeff j =
       ψ j * (qExpansion 1 f.toCuspForm).coeff j := by
     intro j hj hjm
     induction j using Nat.recOnPrimeCoprime with
@@ -144,7 +144,7 @@ private lemma qExpansion_coeff_eq_apply_mul_of_dvd {L : ℕ} [NeZero L] (hNL : N
       ring1
   have hFG :
       twistOfFactorsThrough ψ hNL hmL hcN hcL hf = twistOfFactorsThrough 1 hNL hmL hcN hcL hg :=
-    ModularForm.eq_of_sturmBound hF hG fun j hj ↦ by
+    ModularForm.eq_of_sturmBoundGamma0 hF hG fun j hj ↦ by
       rw [qExpansion_twistOfFactorsThrough_coeff, qExpansion_twistOfFactorsThrough_coeff,
         ModularFormClass.coe_modularForm, ModularFormClass.coe_modularForm]
       by_cases hjm : j.Coprime m
@@ -163,9 +163,10 @@ private lemma qExpansion_coeff_eq_apply_mul_of_dvd {L : ℕ} [NeZero L] (hNL : N
 with `χ_g(n) = χ(n) ψ(n)²` for every `n` prime to `m`. If `a_p(g) = ψ(p) a_p(f)` for every prime
 `p ∤ m` up to the Sturm bound of the level `lcm(N, m², m cond(χ))`, then `aₙ(g) = ψ(n) aₙ(f)` for
 every `n` prime to `m`. -/
-lemma qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBound (hfg : f.IsGaloisConjugate g)
+lemma qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBoundGamma0
+    (hfg : f.IsGaloisConjugate g)
     (hχ : ∀ j : ℕ, j.Coprime m → g.dirichletLift j = ψ j ^ 2 * f.dirichletLift j)
-    (h : ∀ p ≤ sturmBound ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
+    (h : ∀ p ≤ sturmBoundGamma0 ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
       ¬p ∣ m → (qExpansion 1 g.toCuspForm).coeff p = ψ p * (qExpansion 1 f.toCuspForm).coeff p)
     (hn : n.Coprime m) :
     (qExpansion 1 g.toCuspForm).coeff n = ψ n * (qExpansion 1 f.toCuspForm).coeff n :=
@@ -181,10 +182,10 @@ be a primitive Dirichlet character modulo `M`, `m` a multiple of `M`, and `g` a 
 the newform `f ∈ S_k(N, χ)` of character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`.
 If `a_p(g) = φ(p) a_p(f)` for every prime `p ∤ m` up to the Sturm bound of the level
 `lcm(N, m², m cond(χ))`, then `f` admits an inner twist by `φ`. -/
-lemma hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound (hφ : φ.IsPrimitive) (hMm : M ∣ m)
+lemma hasInnerTwist_of_dvd_of_forall_prime_le_sturmBoundGamma0 (hφ : φ.IsPrimitive) (hMm : M ∣ m)
     (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
     (hg : g ∈ f.galoisOrbit)
-    (h : ∀ p ≤ sturmBound ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
+    (h : ∀ p ≤ sturmBoundGamma0 ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
       ¬p ∣ m → (qExpansion 1 g.toCuspForm).coeff p = φ p * (qExpansion 1 f.toCuspForm).coeff p) :
     f.HasInnerTwist φ := by
   have hψ (j : ℕ) (hj : j.Coprime m) : changeLevel hMm φ j = φ j := by
@@ -193,7 +194,7 @@ lemma hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound (hφ : φ.IsPrimitive) 
     rwa [Int.cast_natCast, Int.cast_natCast] at h'
   refine ⟨NeZero.ne M, hφ, g, hg, (eventually_prime_coprime (NeZero.ne m)).mono fun p hp hpp ↦ ?_⟩
   rw [← hψ p (hp hpp)]
-  refine qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBound hg (fun j hj ↦ ?_)
+  refine qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBoundGamma0 hg (fun j hj ↦ ?_)
     (fun q hq hqq hqm ↦ ?_) (hp hpp)
   · rw [hψ j hj, hχ j (hj.coprime_dvd_right hMm)]
   · rw [hψ q (hqq.coprime_iff_not_dvd.mpr hqm), h q hq hqq hqm]
@@ -203,12 +204,13 @@ primitive Dirichlet character modulo `M`, so that `cond(φ) = M`, and `g` a Galo
 newform `f ∈ S_k(N, χ)` of character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`. If
 `a_p(g) = φ(p) a_p(f)` for every prime `p ∤ M` up to the Sturm bound of the level
 `lcm(N, M², M cond(χ))`, then `f` admits an inner twist by `φ`. -/
-lemma hasInnerTwist_of_forall_prime_le_sturmBound (hφ : φ.IsPrimitive) (hg : g ∈ f.galoisOrbit)
+lemma hasInnerTwist_of_forall_prime_le_sturmBoundGamma0 (hφ : φ.IsPrimitive)
+    (hg : g ∈ f.galoisOrbit)
     (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
-    (h : ∀ p ≤ sturmBound ((N.lcm (M ^ 2)).lcm (M * f.dirichletLift.conductor)) k, p.Prime →
+    (h : ∀ p ≤ sturmBoundGamma0 ((N.lcm (M ^ 2)).lcm (M * f.dirichletLift.conductor)) k, p.Prime →
       ¬p ∣ M → (qExpansion 1 g.toCuspForm).coeff p = φ p * (qExpansion 1 f.toCuspForm).coeff p) :
     f.HasInnerTwist φ :=
-  hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound hφ dvd_rfl hχ hg h
+  hasInnerTwist_of_dvd_of_forall_prime_le_sturmBoundGamma0 hφ dvd_rfl hχ hg h
 
 /-- **Proving an inner twist with the Sturm bound, at the primes not dividing the level** (LMFDB
 `cmf.inner_twist_proved`). Let `φ` be a primitive Dirichlet character modulo `M`, `g` a Galois
@@ -216,19 +218,19 @@ conjugate of the newform `f ∈ S_k(N, χ)` of character `χφ²`, and `m` a mul
 every prime factor of `N`, such as `lcm(M, rad(N))`. If `a_p(g) = φ(p) a_p(f)` for every prime
 `p ∤ N M` up to the Sturm bound of the level `lcm(N, m², m cond(χ))`, then `f` admits an inner twist
 by `φ`. -/
-lemma hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound (hφ : φ.IsPrimitive) (hMm : M ∣ m)
-    (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
+lemma hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0 (hφ : φ.IsPrimitive)
+    (hMm : M ∣ m) (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
     (hg : g ∈ f.galoisOrbit) (hNm : ∀ p : ℕ, p.Prime → p ∣ N → p ∣ m)
-    (h : ∀ p ≤ sturmBound ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
+    (h : ∀ p ≤ sturmBoundGamma0 ((N.lcm (m ^ 2)).lcm (m * f.dirichletLift.conductor)) k, p.Prime →
       ¬p ∣ N * M → (qExpansion 1 g.toCuspForm).coeff p =
       φ p * (qExpansion 1 f.toCuspForm).coeff p) : f.HasInnerTwist φ :=
-  hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound hφ hMm hχ hg fun p hp hpp hpm ↦ h p hp hpp
-    fun hpNM ↦ hpm <| (hpp.dvd_mul.mp hpNM).elim (hNm p hpp) fun hpM ↦ hpM.trans hMm
+  hasInnerTwist_of_dvd_of_forall_prime_le_sturmBoundGamma0 hφ hMm hχ hg fun p hp hpp hpm ↦
+    h p hp hpp fun hpNM ↦ hpm <| (hpp.dvd_mul.mp hpNM).elim (hNm p hpp) fun hpM ↦ hpM.trans hMm
 
 /-- **The character of an inner twist** (Ribet): if `a_p(g) = φ(p) a_p(f)` for almost all primes
 `p`, for a Galois conjugate `g` of the newform `f ∈ S_k(N, χ)` and a primitive character `φ`
 modulo `M`, then `g` has character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`. So the
-character condition of `hasInnerTwist_of_forall_prime_le_sturmBound` is necessary. -/
+character condition of `hasInnerTwist_of_forall_prime_le_sturmBoundGamma0` is necessary. -/
 lemma IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq (hfg : f.IsTwistAtAlmostAllPrimes φ g)
     (hg : g ∈ f.galoisOrbit) (hφ : φ.IsPrimitive) (hn : n.Coprime M) :
     g.dirichletLift n = φ n ^ 2 * f.dirichletLift n := by

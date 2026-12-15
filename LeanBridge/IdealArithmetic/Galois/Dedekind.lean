@@ -62,10 +62,10 @@ theorem mem_orbit_zpowers_iff (σ : Equiv.Perm α) (x y : α) :
     exact ⟨⟨σ ^ n, Subgroup.zpow_mem_zpowers σ n⟩, rfl⟩
 
 /-- For a point in the support of `σ`, its `⟨σ⟩`-orbit is the support of `σ.cycleOf x`. -/
-theorem orbit_zpowers_eq_support_cycleOf (σ : Equiv.Perm α) {x : α} (hx : x ∈ σ.support) :
-    MulAction.orbit (Subgroup.zpowers σ) x = ↑(σ.cycleOf x).support := by
+theorem orbit_zpowers_eq_support_cycleOf (σ : Equiv.Perm α) {x : α} (hx : x ∈ σ.supportFinset) :
+    MulAction.orbit (Subgroup.zpowers σ) x = ↑(σ.cycleOf x).supportFinset := by
   ext y
-  rw [mem_orbit_zpowers_iff, Finset.mem_coe, Equiv.Perm.mem_support_cycleOf_iff]
+  rw [mem_orbit_zpowers_iff, Finset.mem_coe, Equiv.Perm.mem_supportFinset_cycleOf_iff]
   exact ⟨fun h => ⟨h, hx⟩, fun h => h.1⟩
 
 omit [Fintype α] [DecidableEq α] in
@@ -92,13 +92,13 @@ theorem quotient_mk_eq_iff_sameCycle (σ : Equiv.Perm α) (x y : α) :
 factor to the `⟨σ⟩`-orbit class of its representative and a fixed point to its own class is a
 bijection `cycleFactorsFinset σ ⊕ fixedPoints σ ≃ ⟨σ⟩-orbits`. Injectivity: two representatives with
 the same class are `SameCycle`, forcing equal cycle factors (resp. equal fixed points), and the
-factor/fixed-point cases cannot collide since representatives lie in `σ.support`. Surjectivity:
-every point is either fixed or lies in the support of `σ.cycleOf`, a cyclic factor. -/
+factor/fixed-point cases cannot collide since representatives lie in `σ.supportFinset`.
+Surjectivity: every point is either fixed or lies in the support of `σ.cycleOf`, a cyclic factor. -/
 private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
     (rep : {c // c ∈ σ.cycleFactorsFinset} → α)
     (hcycleOf_rep : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, σ.cycleOf (rep c) = ↑c)
-    (hrep_supp : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ σ.support)
-    (hrep_mem : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ (c : Equiv.Perm α).support) :
+    (hrep_supp : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ σ.supportFinset)
+    (hrep_mem : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ (c : Equiv.Perm α).supportFinset) :
     Function.Bijective
       (Sum.elim (fun c => Quotient.mk'' (rep c))
           (fun x : {x // σ x = x} => Quotient.mk'' x.1) :
@@ -116,13 +116,13 @@ private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
       obtain ⟨m, hm⟩ := h.symm
       rw [Equiv.Perm.zpow_apply_eq_self_of_apply_eq_self x₂.2] at hm
       have hfix : σ (rep c₁) = rep c₁ := by rw [← hm]; exact x₂.2
-      exact absurd hfix (Equiv.Perm.mem_support.mp (hrep_supp c₁))
+      exact absurd hfix (Equiv.Perm.mem_supportFinset_iff.mp (hrep_supp c₁))
     · simp only [Sum.elim_inl, Sum.elim_inr] at h
       rw [quotient_mk_eq_iff_sameCycle] at h
       obtain ⟨n, hn⟩ := h
       rw [Equiv.Perm.zpow_apply_eq_self_of_apply_eq_self x₁.2] at hn
       have hfix : σ (rep c₂) = rep c₂ := by rw [← hn]; exact x₁.2
-      exact absurd hfix (Equiv.Perm.mem_support.mp (hrep_supp c₂))
+      exact absurd hfix (Equiv.Perm.mem_supportFinset_iff.mp (hrep_supp c₂))
     · simp only [Sum.elim_inr] at h
       rw [quotient_mk_eq_iff_sameCycle] at h
       obtain ⟨n, hn⟩ := h
@@ -133,13 +133,13 @@ private theorem repClass_sumElim_bijective (σ : Equiv.Perm α)
     | h y =>
       by_cases hy : σ y = y
       · exact ⟨Sum.inr ⟨y, hy⟩, rfl⟩
-      · have hys : y ∈ σ.support := Equiv.Perm.mem_support.mpr hy
+      · have hys : y ∈ σ.supportFinset := Equiv.Perm.mem_supportFinset_iff.mpr hy
         refine ⟨Sum.inl ⟨σ.cycleOf y, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hys⟩, ?_⟩
         simp only [Sum.elim_inl]
         rw [quotient_mk_eq_iff_sameCycle]
-        have hmem : rep ⟨σ.cycleOf y, _⟩ ∈ (σ.cycleOf y).support :=
+        have hmem : rep ⟨σ.cycleOf y, _⟩ ∈ (σ.cycleOf y).supportFinset :=
           hrep_mem ⟨σ.cycleOf y, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hys⟩
-        rw [Equiv.Perm.mem_support_cycleOf_iff] at hmem
+        rw [Equiv.Perm.mem_supportFinset_cycleOf_iff] at hmem
         exact hmem.1.symm
 
 /-- The `⟨σ⟩`-orbits on `α` biject with `cycleFactorsFinset σ ⊕ fixedPoints σ` in such a way that
@@ -149,20 +149,21 @@ a fixed point is a singleton. Packages the bijection with its orbit-size data fo
 private theorem exists_orbitQuotient_equiv_orbit_card (σ : Equiv.Perm α) :
     ∃ e : ({c // c ∈ σ.cycleFactorsFinset} ⊕ {x // σ x = x}) ≃
         MulAction.orbitRel.Quotient (Subgroup.zpowers σ) α,
-      (∀ c, Nat.card (e (Sum.inl c)).orbit = (c : Equiv.Perm α).support.card) ∧
+      (∀ c, Nat.card (e (Sum.inl c)).orbit = (c : Equiv.Perm α).supportFinset.card) ∧
       (∀ x, Nat.card (e (Sum.inr x)).orbit = 1) := by
-  have hne : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, (↑c : Equiv.Perm α).support.Nonempty :=
-    fun c => ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.2).1).nonempty_support
+  have hne : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, (↑c : Equiv.Perm α).supportFinset.Nonempty :=
+    fun c => ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.2).1).nonempty_supportFinset
   set rep : {c // c ∈ σ.cycleFactorsFinset} → α := fun c => (hne c).choose with hrep
-  have hrep_mem : ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ (c : Equiv.Perm α).support :=
+  have hrep_mem :
+      ∀ c : {c // c ∈ σ.cycleFactorsFinset}, rep c ∈ (c : Equiv.Perm α).supportFinset :=
     fun c => (hne c).choose_spec
   have hcycleOf_rep : ∀ c, σ.cycleOf (rep c) = ↑c :=
     fun c => (Equiv.Perm.cycle_is_cycleOf (hrep_mem c) c.2).symm
-  have hrep_supp : ∀ c, rep c ∈ σ.support := by
+  have hrep_supp : ∀ c, rep c ∈ σ.supportFinset := by
     intro c
-    have : rep c ∈ (c : Equiv.Perm α).support := hrep_mem c
+    have : rep c ∈ (c : Equiv.Perm α).supportFinset := hrep_mem c
     rw [← hcycleOf_rep c] at this
-    exact (Equiv.Perm.mem_support_cycleOf_iff.mp this).2
+    exact (Equiv.Perm.mem_supportFinset_cycleOf_iff.mp this).2
   refine ⟨Equiv.ofBijective _ (repClass_sumElim_bijective σ rep hcycleOf_rep hrep_supp hrep_mem),
     fun c => ?_, fun x => ?_⟩
   · rw [Equiv.ofBijective_apply, Sum.elim_inl, MulAction.orbitRel.Quotient.orbit_mk,
@@ -181,16 +182,16 @@ theorem partition_parts_eq_orbit_card (σ : Equiv.Perm α) :
         (fun ω => Nat.card ω.orbit) := by
   classical
   obtain ⟨e, hsize_inl, hsize_inr⟩ := exists_orbitQuotient_equiv_orbit_card σ
-  have hfix_card : Fintype.card {x // σ x = x} = Fintype.card α - σ.support.card := by
+  have hfix_card : Fintype.card {x // σ x = x} = Fintype.card α - σ.supportFinset.card := by
     rw [Fintype.card_subtype, ← Finset.card_compl]
     congr 1
     ext x
-    simp [Finset.mem_filter, Finset.mem_compl, Equiv.Perm.mem_support]
+    simp [Finset.mem_filter, Finset.mem_compl]
   rw [Equiv.Perm.parts_partition]
   have key : (Finset.univ :
         Finset (MulAction.orbitRel.Quotient (Subgroup.zpowers σ) α)).val.map
         (fun ω => Nat.card ω.orbit)
-      = σ.cycleType + Multiset.replicate (Fintype.card α - σ.support.card) 1 := by
+      = σ.cycleType + Multiset.replicate (Fintype.card α - σ.supportFinset.card) 1 := by
     rw [← Finset.map_univ_equiv e, Finset.map_val, Multiset.map_map,
       ← Finset.univ_disjSum_univ, Finset.val_disjSum, Multiset.map_disjSum]
     simp only [Function.comp_apply, Equiv.coe_toEmbedding, hsize_inl, hsize_inr]
@@ -230,7 +231,7 @@ the residue Frobenius `x ↦ x ^ p`. -/
 theorem partition_parts_permCongr (e : α ≃ β) (τ : Equiv.Perm α) :
     (e.permCongr τ).partition.parts = τ.partition.parts := by
   rw [Equiv.Perm.parts_partition, Equiv.Perm.parts_partition, cycleType_permCongr,
-    permCongr_eq_extendDomain, Equiv.Perm.card_support_extend_domain, ← Fintype.card_congr e]
+    permCongr_eq_extendDomain, Equiv.Perm.card_supportFinset_extend_domain, ← Fintype.card_congr e]
 
 end PermGlue
 

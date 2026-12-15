@@ -230,7 +230,7 @@ private lemma lift_mul_eq_prod_pow (he : ¬e.IsDiag) :
     Sym2.lift ⟨fun i j ↦ w i * w j, fun _ _ ↦ mul_comm _ _⟩ e =
       ∏ i, w i ^ if i ∈ e then 1 else 0 := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     have hxy : x ≠ y := fun h ↦ he (Sym2.mk_isDiag_iff.mpr h)
     have hite (i : Fin 6) :
         (if i ∈ s(x, y) then 1 else 0) = (if x = i then 1 else 0) + if y = i then 1 else 0 := by
@@ -277,7 +277,7 @@ variable (r) in
 lemma sexticBracketSq_smul : sexticBracketSq (fun i ↦ t i • r i) e =
     Sym2.lift ⟨fun i j ↦ t i ^ 2 * t j ^ 2, fun _ _ ↦ mul_comm _ _⟩ e * sexticBracketSq r e := by
   induction e using Sym2.ind with
-  | h i j =>
+  | mk i j =>
     simp only [sexticBracketSq, Sym2.lift_mk, Prod.smul_fst, Prod.smul_snd]
     ring1
 
@@ -293,7 +293,7 @@ variable (r) in
 lemma sexticBracketSq_binaryRootComp : sexticBracketSq (fun i ↦ binaryRootComp a b c d (r i)) e =
     (a * d - b * c) ^ 2 * sexticBracketSq r e := by
   induction e using Sym2.ind with
-  | h i j =>
+  | mk i j =>
     simp only [sexticBracketSq, Sym2.lift_mk, binaryRootComp]
     ring1
 
@@ -348,7 +348,7 @@ lemma map_sexticOrbitSum :
   rw [map_prod]
   refine prod_congr rfl fun e _ ↦ ?_
   induction e using Sym2.ind with
-  | h i j => simp [sexticBracketSq]
+  | mk i j => simp [sexticBracketSq]
 
 variable {K : Type*} [Field K] {p p' : K[X]}
 

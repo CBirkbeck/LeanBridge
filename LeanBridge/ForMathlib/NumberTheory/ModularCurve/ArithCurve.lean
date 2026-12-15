@@ -49,7 +49,7 @@ variable (R : Type*) [CommRing R] {g : GL (Fin 2) R} (u : Rˣ) (p : ℕ) [Fact p
 
 /-- The homomorphism `Rˣ → GL₂(R)`, `u ↦ !![1, 0; 0, u]`. -/
 noncomputable def arithEmbedding : Rˣ →* GL (Fin 2) R :=
-  diagGL.comp (MonoidHom.mulSingle (fun _ : Fin 2 ↦ Rˣ) 1)
+  GeneralLinearGroup.diagonal.comp (MonoidHom.mulSingle (fun _ : Fin 2 ↦ Rˣ) 1)
 
 lemma coe_arithEmbedding :
     (arithEmbedding R u : Matrix (Fin 2) (Fin 2) R) = !![1, 0; 0, (u : R)] := by

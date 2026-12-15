@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.AbsoluteValue.Place
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 
 /-!
 # Places of a field
@@ -125,14 +126,6 @@ lemma InfinitePlace.isArchimedean_toQuotientPlace : w.toQuotientPlace.IsArchimed
   norm_num at h11
 
 variable [NumberField K] (v : FinitePlace K)
-
-lemma FinitePlace.isNontrivial : v.1.IsNontrivial := by
-  rcases Submodule.exists_mem_ne_zero_of_ne_bot v.maximalIdeal.ne_bot with ⟨x, hx, hx0⟩
-  refine ⟨x, by exact_mod_cast hx0, ?_⟩
-  have hlt : v x < 1 := by
-    rw [← FinitePlace.norm_embedding_eq]
-    exact (FinitePlace.norm_lt_one_iff_mem K v.maximalIdeal x).mpr hx
-  exact hlt.ne
 
 /-- The place of a number field given by a finite place, that is by a maximal ideal of `𝓞 K`. -/
 def FinitePlace.toQuotientPlace : AbsoluteValue.QuotientPlace K :=

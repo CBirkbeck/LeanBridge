@@ -64,7 +64,7 @@ variable {R : Type*} [CommRing R] {g h : symplecticGroup (Fin 2) R}
 
 /-- The element `(1, 0; N, 1)` of `Sp(4, R)` for a symmetric `N`. -/
 private def lowerSym (N : Matrix (Fin 2) (Fin 2) R) (hN : Nᵀ = N) : symplecticGroup (Fin 2) R :=
-  ⟨fromBlocks 1 0 N 1, fromBlocks_lower_mem hN⟩
+  ⟨fromBlocks 1 0 N 1, fromBlocks_lower_mem_iff.mpr hN⟩
 
 /-- The integral lift with entries in `{0, 1}` of a matrix over `ℤ/2ℤ`. -/
 private def liftMat : Matrix (Fin 2) (Fin 2) ℤ :=

@@ -688,7 +688,7 @@
     "MulChar.card_range_toUnitHom": "LeanBridge.ForMathlib.NumberTheory.MulChar.Order"
   },
   "character.dirichlet.galois_orbit": {
-    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.GaloisOrbit",
+    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.Galois.Orbit",
     "MulChar.galoisConj": "LeanBridge.ForMathlib.NumberTheory.MulChar.GaloisAction",
     "MulChar.image_val_orbit": "LeanBridge.ForMathlib.NumberTheory.MulChar.GaloisAction",
     "MulChar.faithfulSMul_galois": "LeanBridge.ForMathlib.NumberTheory.MulChar.GaloisAction",
@@ -1187,15 +1187,15 @@
     "HeckeRing.GL2.Newform.innerTwistMultiplicity": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
     "HeckeRing.GL2.Newform.HasInnerTwist": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
     "HeckeRing.GL2.Newform.IsGaloisConjugateBy.innerTwistMultiplicity_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
-    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.GaloisOrbit"
+    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.Galois.Orbit"
   },
   "cmf.inner_twist_proved": {
     "HeckeRing.GL2.Newform.HasInnerTwist": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
-    "ModularForm.sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
-    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
+    "ModularForm.sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
     "HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
-    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
-    "ModularForm.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
+    "ModularForm.eq_of_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
     "ModularForm.twistOfFactorsThrough_mem_modFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SharpLevel",
     "HeckeRing.GL2.Newform.exists_isTwistBy": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic"
   },
@@ -1421,14 +1421,14 @@
     "HeckeRing.GL2.Newform.newspaceTraceForm": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceForm"
   },
   "cmf.sturm_bound": {
-    "ModularForm.sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
-    "ModularForm.sturmBound_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform",
-    "ModularForm.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
-    "HeckeRing.GL2.Newform.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
-    "HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform",
+    "ModularForm.sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "ModularForm.sturmBoundGamma0_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform",
+    "ModularForm.eq_of_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform",
     "HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundLevelFive",
-    "HeckeRing.GL2.not_forall_eq_of_sturmBound_cuspFormsNewGaloisOrbit_five": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundLevelFive",
-    "CuspForm.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform"
+    "HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundLevelFive",
+    "CuspForm.eq_of_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewform"
   },
   "cmf.sturm_bound_gamma1": {
     "ModularForm.sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
@@ -1436,9 +1436,9 @@
     "ModularForm.sturmBoundGamma1_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
     "ModularForm.eq_of_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
     "HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
-    "HeckeRing.GL2.Newform.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
-    "ModularForm.sturmBound_le_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
-    "ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
+    "HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "ModularForm.sturmBoundGamma0_le_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
+    "ModularForm.sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound",
     "ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound"
   },
   "cmf.subspaces": {
@@ -1474,7 +1474,7 @@
     "HeckeRing.GL2.Newform.twistMultiplicity": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Multiplicity",
     "HeckeRing.GL2.Newform.IsGaloisConjugateBy.twistMultiplicity_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Multiplicity",
     "HeckeRing.GL2.Newform.IsGaloisConjugate.twistMultiplicity_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Multiplicity",
-    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.GaloisOrbit",
+    "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.Galois.Orbit",
     "HeckeRing.GL2.Newform.twistMultiplicity_self_eq_innerTwistMultiplicity": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes"
   },
   "cmf.weight": {

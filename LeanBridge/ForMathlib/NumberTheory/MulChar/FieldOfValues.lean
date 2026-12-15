@@ -1,5 +1,5 @@
 import TauCeti.NumberTheory.Cyclotomic.Adjoin
-import TauCeti.NumberTheory.MulChar.GaloisOrbit
+import TauCeti.NumberTheory.MulChar.Galois.Orbit
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
 
 /-!

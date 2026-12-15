@@ -86,7 +86,7 @@ instance (d : l → ℕ+) : Fact (SymplecticGroup.IsArithmetic (SymplecticGroup.
 element of `GSp(2g, ℚ)⁺`. -/
 def diagSimilitude (a b : l → ℚ) (r : ℚ) (hr : 0 < r) (hab : ∀ i, a i * b i = r) :
     gspPlusGL l where
-  val := TauCeti.diagGL <| Sum.elim
+  val := GeneralLinearGroup.diagonal <| Sum.elim
     (fun i ↦ .mk0 (a i) <| left_ne_zero_of_mul <| (hab i).trans_ne hr.ne')
     fun i ↦ .mk0 (b i) <| right_ne_zero_of_mul <| (hab i).trans_ne hr.ne'
   property := ⟨r, hr, by

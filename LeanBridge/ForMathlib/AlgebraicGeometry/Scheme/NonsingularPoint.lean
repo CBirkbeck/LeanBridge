@@ -146,7 +146,8 @@ over a perfect field is non-singular at a point `x` of `U` exactly when the Jaco
 `(∂fᵢ/∂Xⱼ)(x)` has rank the codimension `n - d`. -/
 lemma isNonsingularAt_iff_rank_jacobianAt_eq
     (hF : algebraMap F Γ(X, U) = ((X.baseRingToStructurePresheaf F).app (op U)).hom)
-    (hπ : Function.Surjective π) (hf : Ideal.span (Set.range f) = RingHom.ker π)
+    (hπ : Function.Surjective π)
+    (hf : Ideal.span (Set.range f) = RingHom.ker (π : MvPolynomial ι F →+* Γ(X, U)))
     (hd : topologicalKrullDim X = d) : X.IsNonsingularAt F x ↔
       (π.jacobianAt f (hU.primeIdealOf x).asIdeal.ResidueField).rank = Fintype.card ι - d := by
   have : IsIntegral X := IsVarietyOver.isIntegral F

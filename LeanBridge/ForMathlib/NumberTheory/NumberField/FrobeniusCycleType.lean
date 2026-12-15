@@ -55,7 +55,12 @@ noncomputable def frobeniusCycleType : Multiset ℕ :=
 variable {K}
 
 private lemma inertiaDeg_comap_mapAlgEquiv (e : K ≃ₐ[F] K') (P : p.primesOver (𝓞 K')) :
-    (P.1.comap (RingOfIntegers.mapAlgEquiv e)).inertiaDeg (𝓞 F) = P.1.inertiaDeg (𝓞 F) := by
+    (P.1.comap (RingOfIntegers.mapAlgEquiv e).toRingHom).inertiaDeg (𝓞 F) =
+      P.1.inertiaDeg (𝓞 F) := by
+  have : (P.1.comap (RingOfIntegers.mapAlgEquiv e).toRingHom).LiesOver p :=
+    comap_liesOver P.1 p (RingOfIntegers.mapAlgEquiv e).toAlgHom
+  have : (P.1.comap (RingOfIntegers.mapAlgEquiv e).toRingHom).IsMaximal :=
+    comap_isMaximal_of_equiv (RingOfIntegers.mapAlgEquiv e).toRingEquiv
   rw [p.inertiaDeg_eq_of_isMaximal, p.inertiaDeg_eq_of_isMaximal]
   exact Quotient.algEquivOfEqComap p (RingOfIntegers.mapAlgEquiv e) rfl |>.toLinearEquiv.finrank_eq
 
@@ -64,11 +69,13 @@ variable [NumberField K] [NumberField K'] in
 lemma frobeniusCycleType_congr (e : K ≃ₐ[F] K') :
     frobeniusCycleType K p = frobeniusCycleType K' p := by
   let eP : p.primesOver (𝓞 K') ≃ p.primesOver (𝓞 K) :=
-    { toFun P := ⟨P.1.comap (RingOfIntegers.mapAlgEquiv e), inferInstance, inferInstance⟩
-      invFun P := ⟨P.1.comap (RingOfIntegers.mapAlgEquiv e).symm, inferInstance, inferInstance⟩
+    { toFun P := ⟨P.1.comap (RingOfIntegers.mapAlgEquiv e).toRingHom, inferInstance,
+        comap_liesOver P.1 p (RingOfIntegers.mapAlgEquiv e).toAlgHom⟩
+      invFun P := ⟨P.1.comap (RingOfIntegers.mapAlgEquiv e).symm.toRingHom, inferInstance,
+        comap_liesOver P.1 p (RingOfIntegers.mapAlgEquiv e).symm.toAlgHom⟩
       left_inv _ := by
         ext x
-        simp
+        simp [map_comap_eq_self_of_equiv]
       right_inv _ := by
         ext x
         simp }

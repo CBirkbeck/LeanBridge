@@ -82,7 +82,7 @@ symplectic matrix since `P_πᵀ P_π = 1`. It acts on `ℋ_g` by `τ ↦ P_π �
 along `π` (`SiegelUpperHalfSpace.ofPerm_smul`). -/
 def ofPerm : symplecticGroup l R :=
   ⟨fromBlocks (π⁻¹.permMatrix R) 0 0 (π⁻¹.permMatrix R),
-    fromBlocks_diagonal_mem (transpose_permMatrix_mul_permMatrix π⁻¹)⟩
+    fromBlocks_diagonal_mem_iff.mpr (transpose_permMatrix_mul_permMatrix π⁻¹)⟩
 
 lemma coe_ofPerm : (ofPerm R π : Matrix (l ⊕ l) (l ⊕ l) R) =
     fromBlocks (π⁻¹.permMatrix R) 0 0 (π⁻¹.permMatrix R) :=

@@ -46,7 +46,8 @@ of the zero locus of `I`: the kernel of the evaluation at `x`. -/
 noncomputable def zeroLocusToMaximalSpectrum (x : zeroLocus K I) :
     MaximalSpectrum (MvPolynomial σ K ⧸ I) :=
   ⟨RingHom.ker (evalZeroLocus I x),
-    RingHom.ker_isMaximal_of_surjective _ fun c ↦ ⟨algebraMap K _ c, AlgHom.commutes _ c⟩⟩
+    RingHom.ker_isMaximal_of_surjective _ fun c ↦
+      ⟨algebraMap K _ c, (evalZeroLocus I x).commutes c⟩⟩
 
 lemma mk_mem_zeroLocusToMaximalSpectrum_iff (x : zeroLocus K I) (p : MvPolynomial σ K) :
     Ideal.Quotient.mk I p ∈ (zeroLocusToMaximalSpectrum I x).asIdeal ↔ aeval x.1 p = 0 :=

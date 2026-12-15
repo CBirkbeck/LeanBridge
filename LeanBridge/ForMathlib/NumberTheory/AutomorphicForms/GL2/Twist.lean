@@ -442,8 +442,7 @@ lemma IsAutomorphicForm.twist (h : IsAutomorphicForm ω φ) :
     simp only [AdelicGL2.twist, charDet_mul, charDet_ofGlobal, one_mul, h.left_invariant]
   central z g := by
     simp only [AdelicGL2.twist, charDet_mul, charDet_scalar, h.central]
-    simp only [ContinuousMonoidHom.mul_apply, ContinuousMonoidHom.pow_apply, Units.val_mul,
-      Units.val_pow_eq_pow_val]
+    simp only [mul_apply, pow_apply, Units.val_mul, Units.val_pow_eq_pow_val]
     ring1
   smooth := h.smooth.twist
   exists_openSubgroup := by

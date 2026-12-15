@@ -1,5 +1,5 @@
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewformSubspace
-import TauCeti.NumberTheory.MulChar.GaloisOrbit
+import TauCeti.NumberTheory.MulChar.Galois.Orbit
 
 /-!
 # The action of the automorphisms of `ℂ` on newforms and cusp forms
@@ -233,13 +233,6 @@ lemma finrank_cuspFormsNew_inf_cuspFormCharSpace_comp : finrank ℂ
     ← span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace, finrank_span_image_toCuspForm,
     finrank_span_image_toCuspForm, ← image_smul_setOf_χ_eq σ χ,
     Set.ncard_image_of_injective _ (MulAction.injective σ)]
-
-variable (f) in
-lemma qExpansion_coeff_mem_algebraicClosure (n : ℕ) :
-    (qExpansion 1 f.toCuspForm).coeff n ∈ algebraicClosure ℚ ℂ :=
-  mem_algebraicClosure_iff.mpr ((isAlgebraic_algHom_iff (CoefficientField f).val
-    Subtype.val_injective).mpr <| IsAlgebraic.isAlgebraic
-      (⟨_, f.qExpansion_coeff_mem_coefficientField n⟩ : CoefficientField f) :)
 
 instance : Countable (algebraicClosure ℚ ℂ) := by
   rw [← Cardinal.mk_le_aleph0_iff]

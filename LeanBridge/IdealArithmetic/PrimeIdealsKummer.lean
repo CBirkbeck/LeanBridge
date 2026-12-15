@@ -35,10 +35,12 @@ lemma algHomDvd_surjective (f g : S[X]) (hgf : g ∣ f) :
   erw [algHomDvd_polynomial_apply, hp]
 
 lemma algHomDvd_ker (f g : S[X]) (hgf : g ∣ f) :
-  RingHom.ker (algHomOfDvd S f g hgf) = Ideal.span {Ideal.Quotient.mk _ g} := by
+    RingHom.ker (algHomOfDvd S f g hgf : AdjoinRoot f →+* AdjoinRoot g) =
+      Ideal.span {Ideal.Quotient.mk _ g} := by
   ext x
   obtain ⟨h, hy⟩ := Ideal.Quotient.mk_surjective x
-  erw [← hy, mem_ker, algHomDvd_polynomial_apply, AdjoinRoot.mk_eq_zero, Ideal.mem_span_singleton]
+  erw [← hy, mem_ker, algHomDvd_polynomial_apply _ _ _ hgf, AdjoinRoot.mk_eq_zero,
+    Ideal.mem_span_singleton]
   constructor
   · rintro ⟨k, hk⟩
     simp only [hk, map_mul]
@@ -113,7 +115,7 @@ lemma quotMapHom_ker (d : R[X])
     have hψ : ψ.symm (AdjoinRoot.mk _ (d.map (Ideal.Quotient.mk I))) =
         Ideal.Quotient.mk (I.map (algebraMap R S)) (d.aeval x) :=
       quotMapEquivQuotQuotMap_symm_apply' hx hx' d
-    have hker : RingHom.ker (AdjoinRoot.algHomOfDvd (R ⧸ I) _ _ hd) =
+    have hker : RingHom.ker (AdjoinRoot.algHomOfDvd (R ⧸ I) _ _ hd).toRingHom =
         span {AdjoinRoot.mk _ (d.map (Ideal.Quotient.mk I))} :=
       AdjoinRoot.algHomDvd_ker _ _ hd
     ext y

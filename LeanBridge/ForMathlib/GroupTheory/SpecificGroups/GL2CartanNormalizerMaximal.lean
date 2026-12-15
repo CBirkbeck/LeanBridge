@@ -352,9 +352,12 @@ lemma exists_mem_labelNs_pow_notMem_center (hp : 7 ≤ p) :
   rcases IsCyclic.exists_generator (α := (ZMod p)ˣ) with ⟨g, hg⟩
   have hg' : orderOf g = p - 1 := by
     rw [orderOf_eq_card_of_forall_mem_zpowers hg, Nat.card_eq_fintype_card, ZMod.card_units]
-  refine ⟨diagGL ![g, 1], diagonalTorus_le_labelNs p ⟨_, rfl⟩, fun k hk hk₅ hc ↦ ?_⟩
-  have h : (diagGL ![g, 1] ^ k) 0 0 = (diagGL ![g, 1] ^ k) 1 1 := (mem_center_iff_entries.mp hc).2.2
-  rw [← map_pow, diagGL_coe] at h
+  refine ⟨GeneralLinearGroup.diagonal ![g, 1], diagonalTorus_le_labelNs p ⟨_, rfl⟩,
+    fun k hk hk₅ hc ↦ ?_⟩
+  have h : (GeneralLinearGroup.diagonal ![g, 1] ^ k) 0 0 =
+      (GeneralLinearGroup.diagonal ![g, 1] ^ k) 1 1 :=
+    (mem_center_iff_entries.mp hc).2.2
+  rw [← map_pow, GeneralLinearGroup.coe_diagonal_apply] at h
   have h' : g ^ k = 1 := Units.ext (by simpa using h)
   have hle : p - 1 ≤ k := Nat.le_of_dvd hk (hg' ▸ orderOf_dvd_of_pow_eq_one h')
   omega
@@ -414,7 +417,7 @@ lemma isCoatom_labelNs (h₃ : p ≠ 3) (h₅ : p ≠ 5) : IsCoatom (labelNs p) 
       at h'
     nlinarith
   rcases exists_mem_labelNs_pow_notMem_center (q + 1) hp with ⟨x, hx, hxk⟩
-  refine eq_top_of_forall_not_le (fun c ↦ ⟨diagGL ![c, 1],
+  refine eq_top_of_forall_not_le (fun c ↦ ⟨GeneralLinearGroup.diagonal ![c, 1],
     hNH.le (diagonalTorus_le_labelNs _ ⟨_, rfl⟩), by simp⟩) (fun X hX P hHX ↦ ?_) (hNH.le hx) hxk
   have hk : 2 ≤ (labelNs (q + 1)).relIndex H := two_le_relIndex hNH
   have hdvd : (labelNs (q + 1)).relIndex H * Nat.card (labelNs (q + 1)) ∣ Nat.card X :=

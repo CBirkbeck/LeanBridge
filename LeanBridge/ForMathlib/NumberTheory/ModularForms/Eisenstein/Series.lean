@@ -229,7 +229,7 @@ private lemma qExpansion_normalizedCharEisensteinSeriesMF_coeff_zero
       rw [← mul_pow, ← mul_pow, ← mul_pow,
         show -I * -I * -I * -I = 1 by linear_combination (I * I - 1) * I_mul_I, one_pow]
     field_simp
-    linear_combination (-((k - 1).factorial * LSeries (fun n ↦ χ₂⁻¹ n) k)) * hI4
+    linear_combination (-LSeries (fun n ↦ χ₂⁻¹ n) k) * hI4
   · have hχ₁0 : χ₁ 0 = 0 := by
       have : Nontrivial (ZMod N₁) := ZMod.nontrivial_iff.mpr hN₁
       exact χ₁.map_nonunit not_isUnit_zero

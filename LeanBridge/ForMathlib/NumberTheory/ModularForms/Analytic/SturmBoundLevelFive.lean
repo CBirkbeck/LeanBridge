@@ -10,9 +10,9 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Nebentypus
 # The Sturm bound at level `5`: Galois orbits and newforms
 
 The Sturm bound `B = ⌊k m / 12⌋`, `m = [SL₂(ℤ) : Γ₀(N)]`, of the spaces `M_k(N, χ)`
-(`ModularForm.sturmBound`) separates the forms of each summand `S_k^{new}(N, χ')` of the newspace
-`S_k^{new}(N, [χ]) = ⊕_{χ' ∈ [χ]} S_k^{new}(N, χ')` of a Galois orbit
-(`CuspForm.eq_of_sturmBound`), but in general not the forms of the newspace itself (LMFDB
+(`ModularForm.sturmBoundGamma0`) separates the forms of each summand `S_k^{new}(N, χ')` of the
+newspace `S_k^{new}(N, [χ]) = ⊕_{χ' ∈ [χ]} S_k^{new}(N, χ')` of a Galois orbit
+(`CuspForm.eq_of_sturmBoundGamma0`), but in general not the forms of the newspace itself (LMFDB
 `cmf.sturm_bound`). This file gives witnesses at level `5`. An odd character `χ` modulo `5` has
 order `4`, so its Galois orbit contains `χ⁻¹ ≠ χ`; it is primitive, so every form of nebentypus `χ`
 or `χ⁻¹` is new, and `S_k^{new}(5, [χ])` contains `S_k(5, χ) ⊕ S_k(5, χ⁻¹)`. In every odd weight
@@ -45,7 +45,7 @@ bounds for newforms that the knowl mentions.
 * `HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five` (LMFDB `cmf.sturm_bound`): for
   an odd character `χ` modulo `5` and an odd weight `k ≥ 7`, the newspace `S_k^{new}(5, [χ])`
   contains a nonzero form whose `q`-expansion vanishes up to the Sturm bound.
-* `HeckeRing.GL2.not_forall_eq_of_sturmBound_cuspFormsNewGaloisOrbit_five` (LMFDB
+* `HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five` (LMFDB
   `cmf.sturm_bound`): so the Sturm bound does not apply to `S_k^{new}(5, [χ])`.
 * `HeckeRing.GL2.Newform.exists_ne_χ_eq_five`: there are two distinct newforms of level `5` with
   the same character in every odd weight `k ≥ 7`.
@@ -230,8 +230,8 @@ lemma sub_three_le_finrank_cuspFormCharSpace_add_finrank_five (hφ : φ.Odd) (hk
   omega
 
 variable (k) in
-lemma sturmBound_five : sturmBound 5 k = k / 2 := by
-  rw [sturmBound, Gamma0_prime_index 5 Nat.prime_five]
+lemma sturmBoundGamma0_five : sturmBoundGamma0 5 k = k / 2 := by
+  rw [sturmBoundGamma0, Gamma0_prime_index 5 Nat.prime_five]
   omega
 
 end ModularForm
@@ -245,7 +245,7 @@ variable {χ : DirichletCharacter ℂ 5} {k : ℕ}
 `S_k^{new}(5, [χ])` of the Galois orbit of `χ` contains a nonzero form whose `q`-expansion vanishes
 up to the Sturm bound `⌊k / 2⌋` of `M_k(5, χ)`. -/
 lemma exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k) (hk₇ : 7 ≤ k) :
-    ∃ f ∈ cuspFormsNewGaloisOrbit k χ, f ≠ 0 ∧ ∀ n ≤ sturmBound 5 k,
+    ∃ f ∈ cuspFormsNewGaloisOrbit k χ, f ≠ 0 ∧ ∀ n ≤ sturmBoundGamma0 5 k,
       (qExpansion 1 f).coeff n = 0 := by
   let W : Submodule ℂ (CuspForm ((Gamma1 5).map (mapGL ℝ)) k) :=
     cuspFormCharSpace k χ.toUnitHom ⊔ cuspFormCharSpace k χ⁻¹.toUnitHom
@@ -273,7 +273,7 @@ lemma exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k
           (by simpa using hχ.inv.isPrimitive_five)) le_rfl)
   · rcases n with _ | n
     · exact CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map 5)
-    · rw [sturmBound_five] at hn
+    · rw [sturmBoundGamma0_five] at hn
       have h : T w ⟨n, by omega⟩ = 0 := congrFun (LinearMap.mem_ker.mp hw) ⟨n, by omega⟩
       simpa [T] using h
 
@@ -281,9 +281,10 @@ lemma exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k
 `cmf.sturm_bound`): for an odd character `χ` modulo `5` and an odd weight `k ≥ 7`, two forms of
 `S_k^{new}(5, [χ])` whose `q`-expansions agree up to the Sturm bound of `M_k(5, χ)` need not be
 equal. -/
-lemma not_forall_eq_of_sturmBound_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k)
+lemma not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k)
     (hk₇ : 7 ≤ k) : ¬∀ f ∈ cuspFormsNewGaloisOrbit k χ, ∀ g ∈ cuspFormsNewGaloisOrbit k χ,
-      (∀ n ≤ sturmBound 5 k, (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) → f = g := by
+      (∀ n ≤ sturmBoundGamma0 5 k, (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) →
+        f = g := by
   rcases exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five hχ hk hk₇ with ⟨f, hf, hf0, hfB⟩
   exact fun h ↦ hf0 <| h f hf 0 (zero_mem _) fun n hn ↦ by
     simp [hfB n hn, UpperHalfPlane.qExpansion_zero]
@@ -319,7 +320,7 @@ Distinct such newforms exist (`HeckeRing.GL2.Newform.exists_ne_χ_eq_five`). -/
 lemma eq_of_coeff_eq_of_le_three {f g : Newform 5 9} (hχ : f.χ = g.χ) (h : ∀ n ≤ 3,
     (qExpansion 1 f.toCuspForm).coeff n = (qExpansion 1 g.toCuspForm).coeff n) : f = g := by
   refine eq_of_coeff_eq_of_forall_prime_le hχ (fun p hp hpp ↦ ?_) h
-  rw [sturmBound, Gamma0_prime_index 5 Nat.prime_five] at hp
+  rw [sturmBoundGamma0, Gamma0_prime_index 5 Nat.prime_five] at hp
   have hp₄ : p ≤ 4 := hp
   rcases hp₄.lt_or_eq with hp₄ | rfl
   · omega

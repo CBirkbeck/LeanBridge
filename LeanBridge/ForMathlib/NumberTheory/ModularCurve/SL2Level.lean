@@ -102,7 +102,7 @@ lemma three_dvd_of_inf_comap_map_eq {N : ℕ} (hN : ⊤ ⊓
   by_contra h3
   have h0 : N.factorization 3 = 0 := Nat.factorization_eq_zero_of_not_dvd h3
   let g : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ] :=
-    Pi.mulSingle ℓ₃ (TauCeti.diagGL ![-1, 1])
+    Pi.mulSingle ℓ₃ (GeneralLinearGroup.diagonal ![-1, 1])
   have hg : adelicReduction N g = 1 := by
     funext ℓ
     by_cases hℓ : ℓ = ℓ₃
@@ -116,8 +116,8 @@ lemma three_dvd_of_inf_comap_map_eq {N : ℕ} (hN : ⊤ ⊓
   have hgH : g ∈ detModThreeKer := by
     rw [← hN]
     exact ⟨trivial, 1, one_mem _, by rw [map_one, hg]⟩
-  have hg₃ : g ℓ₃ = TauCeti.diagGL ![-1, 1] := Pi.mulSingle_eq_same _ _
-  rw [mem_detModThreeKer, hg₃, TauCeti.diagGL_coe, Matrix.det_fin_two] at hgH
+  have hg₃ : g ℓ₃ = GeneralLinearGroup.diagonal ![-1, 1] := Pi.mulSingle_eq_same _ _
+  rw [mem_detModThreeKer, hg₃, GeneralLinearGroup.coe_diagonal_apply, Matrix.det_fin_two] at hgH
   simp +decide at hgH
 
 /-- **The subgroup `detModThreeKer` of `GL₂(ℤ̂)` has level `3`**: it is the inverse image of its
@@ -155,10 +155,12 @@ lemma index_detModThreeKer : detModThreeKer.index = 2 := by
   · rfl
   rcases (by decide : ∀ u : (ZMod (3 ^ 1))ˣ, u = 1 ∨ u = -1) u with rfl | rfl
   · exact ⟨1, map_one _⟩
-  refine ⟨Pi.mulSingle ℓ₃ (TauCeti.diagGL ![-1, 1]), Units.ext ?_⟩
+  refine ⟨Pi.mulSingle ℓ₃ (GeneralLinearGroup.diagonal ![-1, 1]), Units.ext ?_⟩
   have hg₃ : Pi.evalMonoidHom (fun ℓ : Nat.Primes ↦ GL (Fin 2) ℤ_[ℓ]) ℓ₃
-      (Pi.mulSingle ℓ₃ (TauCeti.diagGL ![-1, 1])) = TauCeti.diagGL ![-1, 1] :=
-    Pi.mulSingle_eq_same (M := fun ℓ : Nat.Primes ↦ GL (Fin 2) ℤ_[ℓ]) ℓ₃ (TauCeti.diagGL ![-1, 1])
+      (Pi.mulSingle ℓ₃ (GeneralLinearGroup.diagonal ![-1, 1])) =
+        GeneralLinearGroup.diagonal ![-1, 1] :=
+    Pi.mulSingle_eq_same (M := fun ℓ : Nat.Primes ↦ GL (Fin 2) ℤ_[ℓ]) ℓ₃
+      (GeneralLinearGroup.diagonal ![-1, 1])
   simp [hg₃]
 
 /-- **The `SL₂`-level of an open subgroup of `GL₂(ℤ̂)` need not equal its level** (LMFDB

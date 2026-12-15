@@ -99,14 +99,14 @@ def TypedEmbeddedLabel.toShortString (L : TypedEmbeddedLabel) : String :=
   | .eisenstein => L.toLmfdbString
   | .cuspidal => L.toEmbeddedLabel.toLmfdbString
 
-example : TypedLabel.toLmfdbString ⟨⟨⟨11, 2, 0⟩, 0⟩, .cuspidal⟩ = "11.2.C.a.a" := by
+example : TypedLabel.toLmfdbString ⟨⟨11, 2, 0, 0⟩, .cuspidal⟩ = "11.2.C.a.a" := by
   decide
 
-example : TypedLabel.toShortString ⟨⟨⟨11, 2, 0⟩, 0⟩, .cuspidal⟩ = "11.2.a.a" := by
+example : TypedLabel.toShortString ⟨⟨11, 2, 0, 0⟩, .cuspidal⟩ = "11.2.a.a" := by
   decide
 
 example :
-    TypedEmbeddedLabel.toLmfdbString ⟨⟨⟨⟨1, 4, 0⟩, 0⟩, 1, 1⟩, .eisenstein⟩ = "1.4.E.a.a.1.1" := by
+    TypedEmbeddedLabel.toLmfdbString ⟨⟨⟨1, 4, 0, 0⟩, 1, 1⟩, .eisenstein⟩ = "1.4.E.a.a.1.1" := by
   decide
 
 variable (N : ℕ) [NeZero N] (k : ℕ)

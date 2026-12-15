@@ -113,7 +113,7 @@ lemma finiteDimensional_of_finite_algHom [Finite (K →ₐ[ℚ] ℂ)] : FiniteDi
   have hinf : ℵ₀ ≤ Module.rank ℚ K :=
     not_lt.mp fun h ↦ hfin (IsNoetherian.iff_fg.mp (IsNoetherian.iff_rank_lt_aleph0.mpr h))
   have hcard : #(Emb ℚ K) = 2 ^ Module.rank ℚ K := Emb.cardinal_eq_two_pow_rank hinf
-  have hlt : #(Emb ℚ K) < ℵ₀ := lt_aleph0_iff_finite.mpr inferInstance
+  have hlt : #(Emb ℚ K) < ℵ₀ := mk_lt_aleph0_iff.mpr inferInstance
   exact absurd (hcard ▸ hlt) (not_lt.mpr <| hinf.trans (cantor _).le)
 
 end IntermediateField

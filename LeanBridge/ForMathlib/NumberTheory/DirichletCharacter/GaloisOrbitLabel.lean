@@ -2,7 +2,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.NumberTheory.MulChar.Duality
 import Mathlib.RingTheory.Trace.Basic
-import TauCeti.NumberTheory.MulChar.GaloisOrbit
+import TauCeti.NumberTheory.MulChar.Galois.Orbit
 
 /-!
 # Orbit indices and labels of Galois orbits of Dirichlet characters

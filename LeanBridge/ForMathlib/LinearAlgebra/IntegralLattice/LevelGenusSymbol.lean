@@ -339,7 +339,7 @@ lemma highestDyadicIndex_eq (hm : Odd m) (he : AddMonoid.exponent L.Discriminant
     L.highestDyadicIndex = a := by
   refine le_antisymm ?_ (L.le_of_forall_jordanRank_two_eq_zero hm he fun k hk ↦ ?_)
   · rcases Set.eq_empty_or_nonempty {k | L.jordanRank 2 k ≠ 0} with h | h
-    · rw [highestDyadicIndex, h, csSup_empty]
+    · rw [highestDyadicIndex, h, sSup_empty]
       exact bot_le
     · exact csSup_le h fun k ↦ L.le_of_jordanRank_two_ne_zero hm he
   · by_contra h

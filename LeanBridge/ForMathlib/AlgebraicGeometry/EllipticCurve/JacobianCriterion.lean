@@ -395,18 +395,20 @@ lemma freeLocus_eq_univ_of_Δ_ne_zero (hΔ : W.Δ ≠ 0) :
 
 lemma Δ_ne_zero_of_forall_equation_mem_freeLocus [PerfectField L]
     (h : ∀ (x y : L) (hxy : (W⁄L).toAffine.Equation x y),
-      ⟨RingHom.ker (CoordinateRing.evalAlgHom hxy), RingHom.ker_isPrime _⟩ ∈
+      ⟨RingHom.ker (CoordinateRing.evalAlgHom hxy : _ →+* L), RingHom.ker_isPrime _⟩ ∈
         Module.freeLocus W.CoordinateRing (KaehlerDifferential L W.CoordinateRing)) : W.Δ ≠ 0 := by
   intro hΔ
   rcases exists_isSingular_of_Δ_eq_zero W hΔ with ⟨a, b, hab⟩
   have heq : (W⁄L).toAffine.Equation a b := hab.1
-  have hX : CoordinateRing.mk W W.polynomialX ∈ RingHom.ker (CoordinateRing.evalAlgHom heq) := by
-    rw [RingHom.mem_ker, algHom_mk_polynomialX, CoordinateRing.evalAlgHom_of_X,
-      CoordinateRing.evalAlgHom_root]
+  have hX : CoordinateRing.mk W W.polynomialX ∈
+      RingHom.ker (CoordinateRing.evalAlgHom heq : _ →+* L) := by
+    rw [RingHom.mem_ker, AlgHom.coe_toRingHom, algHom_mk_polynomialX,
+      CoordinateRing.evalAlgHom_of_X, CoordinateRing.evalAlgHom_root]
     exact hab.2.1
-  have hY : CoordinateRing.mk W W.polynomialY ∈ RingHom.ker (CoordinateRing.evalAlgHom heq) := by
-    rw [RingHom.mem_ker, algHom_mk_polynomialY, CoordinateRing.evalAlgHom_of_X,
-      CoordinateRing.evalAlgHom_root]
+  have hY : CoordinateRing.mk W W.polynomialY ∈
+      RingHom.ker (CoordinateRing.evalAlgHom heq : _ →+* L) := by
+    rw [RingHom.mem_ker, AlgHom.coe_toRingHom, algHom_mk_polynomialY,
+      CoordinateRing.evalAlgHom_of_X, CoordinateRing.evalAlgHom_root]
     exact hab.2.2
   exact ((W.mem_freeLocus_iff _).mp (h a b heq)).elim (· hX) (· hY)
 
@@ -424,7 +426,7 @@ equation over `L`, the module of differentials of the coordinate ring is locally
 `(x, y)`, the kernel of evaluation at `(x, y)`. -/
 lemma Δ_ne_zero_iff_forall_equation_mem_freeLocus [PerfectField L] : W.Δ ≠ 0 ↔
     ∀ (x y : L) (h : (W⁄L).toAffine.Equation x y),
-      ⟨RingHom.ker (CoordinateRing.evalAlgHom h), RingHom.ker_isPrime _⟩ ∈
+      ⟨RingHom.ker (CoordinateRing.evalAlgHom h : _ →+* L), RingHom.ker_isPrime _⟩ ∈
         Module.freeLocus W.CoordinateRing (KaehlerDifferential L W.CoordinateRing) :=
   ⟨fun hΔ _ _ _ ↦ W.freeLocus_eq_univ_of_Δ_ne_zero hΔ ▸ Set.mem_univ _,
     W.Δ_ne_zero_of_forall_equation_mem_freeLocus⟩
@@ -456,8 +458,8 @@ for a Weierstrass curve `W` over a field `F` and an algebraically closed extensi
 of evaluation at `(x, y)`, the module of differentials of its coordinate ring is locally free. -/
 lemma Δ_ne_zero_iff_forall_equation_mem_freeLocus_baseChange : W.Δ ≠ 0 ↔
     ∀ (x y : K) (h : (W⁄K).toAffine.Equation x y),
-      ⟨RingHom.ker (CoordinateRing.evalAlgHom (W := (W⁄K).toAffine) h), RingHom.ker_isPrime _⟩ ∈
-        Module.freeLocus (W⁄K).toAffine.CoordinateRing
+      ⟨RingHom.ker (CoordinateRing.evalAlgHom (W := (W⁄K).toAffine) h : _ →+* K),
+        RingHom.ker_isPrime _⟩ ∈ Module.freeLocus (W⁄K).toAffine.CoordinateRing
           (KaehlerDifferential K (W⁄K).toAffine.CoordinateRing) :=
   (W.Δ_ne_zero_iff_freeLocus_baseChange_eq_univ K).trans <|
     (W⁄K).toAffine.Δ_ne_zero_iff_freeLocus_eq_univ.symm.trans

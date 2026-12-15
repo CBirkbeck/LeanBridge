@@ -351,7 +351,7 @@ private lemma continuous_detCharacter : Continuous (detCharacter v χ) :=
 
 private lemma diagGL_mem_gl2 {t : (v.adicCompletion F)ˣ}
     (ht : Valued.v (t : v.adicCompletion F) = 1) :
-    diagGL ![t, 1] ∈ (v.adicCompletionIntegers F).gl2 := by
+    GeneralLinearGroup.diagonal ![t, 1] ∈ (v.adicCompletionIntegers F).gl2 := by
   refine mem_gl2_of_apply_mem_of_det (fun i j ↦ ?_) ?_
   · fin_cases i <;> fin_cases j <;> simp [mem_adicCompletionIntegers, ht]
   · simp [mem_adicCompletionIntegers, ht]
@@ -363,7 +363,7 @@ private lemma haarMean_detCharacter_eq_zero {t : (v.adicCompletion F)ˣ}
       ((detCharacter v χ k)⁻¹ : ℂˣ) * w (g * ofFin F (localGL v k))) = 0 := by
   have hs : ∀ u ∈ sphericalFunctions v, IsSphericalAt v u := fun _ h ↦ h.2
   have hρ : detCharacter v χ ⟨_, diagGL_mem_gl2 ht⟩ ≠ 1 := by
-    have he : GeneralLinearGroup.det (diagGL ![t, 1]) = t :=
+    have he : GeneralLinearGroup.det (GeneralLinearGroup.diagonal ![t, 1]) = t :=
       Units.ext <| by simp
     rw [detCharacter]
     simpa [he] using hχ

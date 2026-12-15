@@ -1,9 +1,7 @@
-import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitIndexSucc
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.LmfdbConreyIndex
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.Dimension
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.GaloisActionOnNewforms
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder
-import TauCeti.NumberTheory.ModularForms.Newforms.Label
 
 /-!
 # The labels of newform orbits and of complex newforms
@@ -13,10 +11,12 @@ The LMFDB labels a newform orbit `[f]` (LMFDB `cmf.galois_orbit`, LeanBridge's
 `cmf.label`): `N.a` is the label of the Galois orbit of `χ` (LMFDB
 `character.dirichlet.galois_orbit_label`) and `x` is the letter label of `[f]` in its space of
 newforms `S_k^new(N, [χ])` (LMFDB `cmf.hecke_galois_orbit`,
-`HeckeRing.GL2.NewformOrbit.letterLabel`). The prefix `N.k.a` is Tau Ceti's
-`HeckeRing.GL2.Newform.labelPrefix`. Its character index, counted from `0`, is the orbit index of
-`χ` minus one (`DirichletCharacter.orbitIndex_eq_galoisOrbitIndex_add_one`), so it is written with
-the letter of the LMFDB label `N.a` of the Galois orbit of `χ`.
+`HeckeRing.GL2.NewformOrbit.letterLabel`). The letter `a` is the letter code of the orbit index of
+`χ` minus one (LMFDB `character.dirichlet.galois_orbit_index`, `DirichletCharacter.orbitIndex`).
+The orbit index lists the Galois orbits by the order of their characters first and then by their
+traces. Tau Ceti's label prefix `N.k.a` (`HeckeRing.GL2.Newform.labelPrefix`) lists the orbits of
+the nontrivial characters by their traces alone, so its letter can be another one, and it is not
+used here.
 
 Each embedding `ι` of the coefficient field of `f` into `ℂ` gives a complex newform `ι(f)` in the
 orbit (LMFDB `cmf.embedding`, `HeckeRing.GL2.Newform.IsEmbedding`), and every newform of the orbit
@@ -80,12 +80,17 @@ variable {N : ℕ} [NeZero N] {k : ℤ}
 
 namespace NewformOrbit
 
-/-- The **label** `N.k.a.x` of a newform orbit (LMFDB `cmf.label`): the prefix `N.k.a` of Tau Ceti's
-`TauCeti.NewformLabelPrefix` (level, weight and index of the Galois orbit of the nebentypus,
-counted from `0`), followed by the position of the orbit in its space of newforms, counted from
-`0`. The LMFDB writes the two positions with their letter codes `a` and `x`. -/
+/-- The **label** `N.k.a.x` of a newform orbit (LMFDB `cmf.label`): the level, the weight, the index
+of the Galois orbit of the nebentypus and the position of the orbit in its space of newforms, both
+counted from `0`. The LMFDB writes these two with their letter codes `a` and `x`. -/
 @[ext]
-structure Label extends NewformLabelPrefix where
+structure Label where
+  /-- The level `N`. -/
+  level : ℕ
+  /-- The weight `k`. -/
+  weight : ℤ
+  /-- The index of the Galois orbit of the nebentypus, written `a` by the LMFDB. -/
+  charOrbit : ℕ
   /-- The position of the newform orbit in its space of newforms, written `x` by the LMFDB. -/
   orbitPosition : ℕ
 
@@ -111,38 +116,36 @@ dots. -/
 def EmbeddedLabel.toLmfdbString (L : EmbeddedLabel) : String :=
   L.toLabel.toLmfdbString ++ "." ++ toString L.conreyIndex ++ "." ++ toString L.embeddingIndex
 
-example : Label.toLmfdbString ⟨⟨11, 2, 0⟩, 0⟩ = "11.2.a.a" := by
+example : Label.toLmfdbString ⟨11, 2, 0, 0⟩ = "11.2.a.a" := by
   decide
 
-example : EmbeddedLabel.toLmfdbString ⟨⟨⟨11, 2, 0⟩, 0⟩, 1, 1⟩ = "11.2.a.a.1.1" := by
+example : EmbeddedLabel.toLmfdbString ⟨⟨11, 2, 0, 0⟩, 1, 1⟩ = "11.2.a.a.1.1" := by
   decide
 
 variable (O : NewformOrbit N k)
 
-/-- The **label** `N.k.a.x` of a newform orbit `O` (LMFDB `cmf.label`): Tau Ceti's label prefix
-`N.k.a` of any newform of `O`, which does not depend on the newform, and the position of `O` in its
+/-- The **label** `N.k.a.x` of a newform orbit `O` (LMFDB `cmf.label`): its level, its weight, the
+orbit index of its nebentypus minus one, whose letter code is `a`, and the position of `O` in its
 space of newforms, whose letter code `x` is `O.letterLabel`. -/
 noncomputable def lmfdbLabel : Label where
-  toNewformLabelPrefix := Quotient.lift Newform.labelPrefix
-    (fun (f g : Newform N k) (h : f.IsGaloisConjugate g) ↦
-      (Newform.labelPrefix_eq_labelPrefix_iff.mpr
-        ⟨rfl, h.elim fun _ hσ ↦ hσ.dirichletLift_mem_galoisOrbit⟩).symm) O
+  level := N
+  weight := k
+  charOrbit := O.characterOrbitIndex - 1
   orbitPosition := O.labelIndex
 
 lemma level_lmfdbLabel : O.lmfdbLabel.level = N :=
-  Quotient.inductionOn O fun _ ↦ rfl
+  rfl
 
 lemma weight_lmfdbLabel : O.lmfdbLabel.weight = k :=
-  Quotient.inductionOn O fun _ ↦ rfl
+  rfl
 
 /-- **The character key of the sort order is one more than the character index of the label** (LMFDB
-`cmf.sort_order`, `cmf.label`): `O.characterOrbitIndex`, the index of the Galois orbit of the
-nebentypus of `O` counted from `1` (LeanBridge's `DirichletCharacter.orbitIndex`), is one more than
-the index `a` of the label `N.k.a.x`, the field `charOrbit` of Tau Ceti's label prefix, counted from
-`0` (Tau Ceti's `DirichletCharacter.galoisOrbitIndex`). -/
+`cmf.sort_order`, `cmf.label`): `O.characterOrbitIndex`, the orbit index of the nebentypus of `O`
+(LeanBridge's `DirichletCharacter.orbitIndex`), counts the Galois orbits of characters from `1`, and
+the field `charOrbit` of the label `N.k.a.x` counts them from `0`. -/
 lemma characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one :
     O.characterOrbitIndex = O.lmfdbLabel.charOrbit + 1 :=
-  Quotient.inductionOn O fun _ ↦ orbitIndex_eq_galoisOrbitIndex_add_one
+  Quotient.inductionOn O fun _ ↦ rfl
 
 lemma letterCode_orbitPosition : letterCode O.lmfdbLabel.orbitPosition = O.letterLabel :=
   rfl
@@ -154,8 +157,8 @@ lemma lmfdbLabel_injective : Function.Injective (lmfdbLabel : NewformOrbit N k �
   induction O using Quotient.inductionOn with | h f =>
   induction O' using Quotient.inductionOn with | h g =>
   have hχ : g.newformOrbit.characterOrbit = f.newformOrbit.characterOrbit :=
-    MulChar.galoisOrbit_eq_galoisOrbit_iff.mpr
-      (Newform.labelPrefix_eq_labelPrefix_iff.mp (congrArg Label.toNewformLabelPrefix h).symm).2
+    MulChar.galoisOrbit_eq_galoisOrbit_iff.mpr <|
+      orbitIndex_eq_iff.mp <| congrArg (·.charOrbit + 1) h.symm
   exact ((labelIndex_eq_iff _ hχ).mp (congrArg Label.orbitPosition h).symm).symm
 
 end NewformOrbit
@@ -185,7 +188,7 @@ nebentypus of `g` is written with the letter code of the character index of the 
 of `g`. -/
 lemma galoisOrbitLabel_dirichletLift : g.dirichletLift.galoisOrbitLabel = toString N ++ "." ++
     letterCode g.newformOrbit.lmfdbLabel.charOrbit :=
-  galoisOrbitLabel_eq_letterCode_galoisOrbitIndex g.dirichletLift
+  rfl
 
 /-- **Galois conjugate newforms have the same relative dimension** (LMFDB
 `cmf.relative_dimension`): an automorphism `σ` of `ℂ` with `g = σ(f)` maps the Galois conjugates of

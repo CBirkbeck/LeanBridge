@@ -68,7 +68,7 @@ lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_unramifiedExtension :
   exact nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_padicInt
     (b.mapCoeffs (Padic.integerRingEquiv p) fun c x ↦ by
       rw [Algebra.smul_def, Algebra.smul_def, RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
-        RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply])
+        RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply])
     isPrime_span_natCast_integerRing_unramifiedExtension
 
 end Matrix.GeneralLinearGroup

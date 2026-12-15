@@ -19,12 +19,12 @@ git = "https://github.com/PatrickMassot/checkdecls.git"
 [[require]]
 name = "«doc-gen4»"
 git = "https://github.com/leanprover/doc-gen4"
-rev = "v4.37.0-rc1"
+rev = "v4.37.0-rc2"
 
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+rev = "e615ac61a44bf1f2784c9f056ba69b98363710c5"
 
 # Tau Ceti builds with `warningAsError`, so mathlib must be pinned to exactly the commit in Tau Ceti's
 # `lake-manifest.json` (and `lean-toolchain` must match Tau Ceti's): bump all three together.
@@ -32,7 +32,7 @@ rev = "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
+rev = "a7bad5ae42e320dcf36ebf887120108d5239c727"
 
 [[lean_lib]]
 name = "LeanBridge"

@@ -500,7 +500,7 @@ lemma satakeValuation_eq_longOutWeight_mul (hj₀ : (j₀ : ℕ) + 1 = n) {b : s
   rcases eq_or_ne j j₀ with rfl | hj
   · simp [upperData, longBlockZ, longBlock, borelDiag,
       padicValRat_borelMultiplier_eq p (j₀ := j) hb, padicValRat_borelDiag_eq_padicValNat p hb j]
-  · simp [Function.update_of_ne hj, Pi.single_eq_of_ne hj]
+  · simp [Function.update_of_ne hj]
 
 lemma weylSign_satakeValuation (hj₀ : (j₀ : ℕ) + 1 = n) {b : siegelBorel n}
     (hb : (b : GL (Fin n ⊕ Fin n) ℚ) ∈ heckeMonoidAt (Fin n) p) :
@@ -515,7 +515,7 @@ lemma weylSign_satakeValuation (hj₀ : (j₀ : ℕ) + 1 = n) {b : siegelBorel n
   refine Prod.ext (add_zero _).symm (funext fun j ↦ ?_)
   rcases eq_or_ne j j₀ with rfl | hj
   · simp [upperData, longBlockZ, longBlock, padicValRat_borelDiag_eq_padicValNat p hb j, borelDiag]
-  · simp [Function.update_of_ne hj, Pi.single_eq_of_ne hj]
+  · simp [Function.update_of_ne hj]
 
 /-- **The universal Satake map is invariant under the sign change of the last coordinate**
 (LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake map): for `j₀ = g - 1`, the

@@ -101,9 +101,9 @@ noncomputable def baseChangeTower : End (A.baseChange L) →+* End (A.baseChange
 lemma baseChangeTower_baseChange (x : End A) :
     baseChangeTower A L M (baseChange A L x) = baseChange A M x := by
   ext1
-  rw [baseChangeTower, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    toHom_congr, toHom_baseChange, toHom_baseChange, toHom_baseChange,
-    baseChangeBaseChangeIso_hom_naturality, Iso.inv_hom_id_assoc]
+  rw [baseChangeTower, RingHom.comp_apply, RingEquiv.coe_toRingHom, toHom_congr, toHom_baseChange,
+    toHom_baseChange, toHom_baseChange, baseChangeBaseChangeIso_hom_naturality,
+    Iso.inv_hom_id_assoc]
 
 end End
 

@@ -72,7 +72,7 @@ variable {n : ℕ} {W : Type*} [AddCommGroup W] [Module ℂ W] {ρ : Representat
 namespace TauCeti.IsRationalRep
 
 lemma apply_apply_eq_of_isLowerTriangular (h : IsRationalRep ρ) (hv : v ∈ weightSpace ρ l)
-    (hψ : ∀ t y, ψ (ρ (diagGL t) y) = (weightChar ℂ l t : ℂ) * ψ y)
+    (hψ : ∀ t y, ψ (ρ (GeneralLinearGroup.diagonal t) y) = (weightChar ℂ l t : ℂ) * ψ y)
     (hg : (g : Matrix (Fin n) (Fin n) ℂ).IsLowerTriangular)
     (hg1 : ∀ i, (g : Matrix (Fin n) (Fin n) ℂ) i i = 1) : ψ (ρ g v) = ψ v := by
   rcases mem_rationalFunctions_iff_inv.1 (h.dual_apply_mem_rationalFunctions ψ v) with ⟨P, m, hP⟩
@@ -80,10 +80,11 @@ lemma apply_apply_eq_of_isLowerTriangular (h : IsRationalRep ρ) (hv : v ∈ wei
     fun s ↦ of fun i j ↦ s ^ ((i : ℕ) - j) * (g : Matrix (Fin n) (Fin n) ℂ) i j
   have hN (s : ℂ) (hs : s ≠ 0) : MvPolynomial.eval (fun p ↦ N s p.1 p.2) P = ψ (ρ g v) := by
     let t : Fin n → ℂˣ := fun i ↦ Units.mk0 s hs ^ (i : ℕ)
-    have hc : ((diagGL t * g * (diagGL t)⁻¹ : GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ) = N s := by
+    have hc : ((GeneralLinearGroup.diagonal t * g * (GeneralLinearGroup.diagonal t)⁻¹ :
+        GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ) = N s := by
       ext i j
-      rw [← map_inv, Units.val_mul, Units.val_mul, diagGL_coe, diagGL_coe, mul_diagonal,
-        diagonal_mul]
+      rw [← map_inv, Units.val_mul, Units.val_mul, GeneralLinearGroup.coe_diagonal_apply,
+        GeneralLinearGroup.coe_diagonal_apply, mul_diagonal, diagonal_mul]
       rcases le_or_gt j i with hji | hij
       · simp [N, t, pow_sub₀ s hs (Fin.le_def.1 hji)]
         ring1
@@ -92,8 +93,8 @@ lemma apply_apply_eq_of_isLowerTriangular (h : IsRationalRep ρ) (hv : v ∈ wei
       rw [det_of_isLowerTriangular (N s) fun i j hij ↦ ?_]
       · simp [N, hg1]
       · simp [N, hg hij]
-    have h1 :
-        ψ (ρ (diagGL t * g * (diagGL t)⁻¹) v) = MvPolynomial.eval (fun p ↦ N s p.1 p.2) P := by
+    have h1 : ψ (ρ (GeneralLinearGroup.diagonal t * g * (GeneralLinearGroup.diagonal t)⁻¹) v) =
+        MvPolynomial.eval (fun p ↦ N s p.1 p.2) P := by
       rw [hP, hc, hdet, one_pow, inv_one, one_mul]
     rw [← h1, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp, hψ, ← map_inv,
       apply_of_mem_weightSpace hv, map_smul, map_smul, smul_eq_mul, ← mul_assoc, ← Units.val_mul,
@@ -114,8 +115,8 @@ lemma apply_apply_eq_of_isLowerTriangular (h : IsRationalRep ρ) (hv : v ∈ wei
   rw [← h0, h1]
 
 lemma exists_apply_eq_one_forall_apply_diagGL (h : IsRationalRep ρ) (hv : v ∈ weightSpace ρ l)
-    (hv0 : v ≠ 0) :
-    ∃ ψ : W →ₗ[ℂ] ℂ, ψ v = 1 ∧ ∀ t y, ψ (ρ (diagGL t) y) = (weightChar ℂ l t : ℂ) * ψ y := by
+    (hv0 : v ≠ 0) : ∃ ψ : W →ₗ[ℂ] ℂ, ψ v = 1 ∧
+      ∀ t y, ψ (ρ (GeneralLinearGroup.diagonal t) y) = (weightChar ℂ l t : ℂ) * ψ y := by
   let K : Submodule ℂ W := ⨆ (μ) (_ : μ ≠ l), weightSpace ρ μ
   have hvK : v ∉ K := fun hK ↦ hv0 <|
     Submodule.disjoint_def.1 (iSupIndep_weightSpace weightChar_injective ρ l) v hv hK
@@ -127,8 +128,8 @@ lemma exists_apply_eq_one_forall_apply_diagGL (h : IsRationalRep ρ) (hv : v ∈
     rw [← iSup_split_single (weightSpace ρ) l, h.iSup_weightSpace_eq_top]
     trivial
   rcases Submodule.mem_sup.1 hy with ⟨a, ha, b, hb, rfl⟩
-  have hKt : K ≤ K.comap (ρ (diagGL t)) := iSup₂_le fun μ hμ y hy ↦ Submodule.mem_comap.2 <|
-    (apply_of_mem_weightSpace hy t).symm ▸
+  have hKt : K ≤ K.comap (ρ (GeneralLinearGroup.diagonal t)) :=
+    iSup₂_le fun μ hμ y hy ↦ Submodule.mem_comap.2 <| (apply_of_mem_weightSpace hy t).symm ▸
       le_iSup₂ (f := fun μ (_ : μ ≠ l) ↦ weightSpace ρ μ) μ hμ (Submodule.smul_mem _ _ hy)
   simp [apply_of_mem_weightSpace ha, hfK' b hb, hfK' _ (hKt hb)]
   ring1
@@ -159,8 +160,8 @@ lemma eq_zero_of_forall_mul_diagGL_mul {f : GL (Fin n) ℂ → ℂ} (hf : f ∈ 
     (h : ∀ gL gU : GL (Fin n) ℂ, (gL : Matrix (Fin n) (Fin n) ℂ).IsLowerTriangular →
       (∀ i, (gL : Matrix (Fin n) (Fin n) ℂ) i i = 1) →
         (gU : Matrix (Fin n) (Fin n) ℂ).IsUpperTriangular →
-          (∀ i, (gU : Matrix (Fin n) (Fin n) ℂ) i i = 1) → ∀ t, f (gL * diagGL t * gU) = 0) :
-    f = 0 := by
+          (∀ i, (gU : Matrix (Fin n) (Fin n) ℂ) i i = 1) →
+            ∀ t, f (gL * GeneralLinearGroup.diagonal t * gU) = 0) : f = 0 := by
   rcases mem_rationalFunctions_iff_inv.1 hf with ⟨P, m, hP⟩
   have hP0 : P = 0 := by
     refine eq_zero_of_forall_eval_mul_diagonal_mul fun L U hL hL1 hU hU1 d hd ↦ ?_
@@ -171,9 +172,9 @@ lemma eq_zero_of_forall_mul_diagGL_mul {f : GL (Fin n) ℂ → ℂ} (hf : f ∈ 
       rw [det_of_isUpperTriangular hU]
       simp [hU1]
     let t : Fin n → ℂˣ := fun i ↦ Units.mk0 (d i) (hd i)
-    have hg : ((mkOfDetNeZero L hLdet * diagGL t * mkOfDetNeZero U hUdet : GL (Fin n) ℂ) :
-        Matrix (Fin n) (Fin n) ℂ) = L * diagonal d * U := by
-      rw [Units.val_mul, Units.val_mul, diagGL_coe]
+    have hg : ((mkOfDetNeZero L hLdet * GeneralLinearGroup.diagonal t * mkOfDetNeZero U hUdet :
+        GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ) = L * diagonal d * U := by
+      rw [Units.val_mul, Units.val_mul, GeneralLinearGroup.coe_diagonal_apply]
       rfl
     have h1 : ((L * diagonal d * U).det ^ m)⁻¹ *
         MvPolynomial.eval (fun p ↦ (L * diagonal d * U) p.1 p.2) P = 0 := by
@@ -265,7 +266,7 @@ variable (φ) in
 lemma IsGLHighestWeightVector.apply_mul_diagGL_mul (hv : ρ.IsGLHighestWeightVector v l)
     (gL : GL (Fin n) ℂ) {gU : GL (Fin n) ℂ} (hU : (gU : Matrix (Fin n) (Fin n) ℂ).IsUpperTriangular)
     (hU1 : ∀ i, (gU : Matrix (Fin n) (Fin n) ℂ) i i = 1) (t : Fin n → ℂˣ) :
-    φ (ρ (gL * diagGL t * gU) v) = weightChar ℂ l t * φ (ρ gL v) := by
+    φ (ρ (gL * GeneralLinearGroup.diagonal t * gU) v) = weightChar ℂ l t * φ (ρ gL v) := by
   rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp,
     apply_eq_self_of_isUpperTriangular hv.2.2 hU hU1, apply_of_mem_weightSpace hv.2.1, map_smul,
     map_smul, smul_eq_mul]

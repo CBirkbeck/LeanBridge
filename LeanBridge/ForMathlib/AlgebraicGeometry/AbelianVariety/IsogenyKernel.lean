@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
+import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 import TauCeti.CategoryTheory.Monoidal.Grp.KernelPair
 
 /-!
@@ -23,11 +23,12 @@ over `x` under the first projection.
 
 That being isogenous is an equivalence relation, as the knowl states, needs its symmetry, from the
 factorisation of multiplication by the degree `n` of an isogeny through it and the fact that
-multiplication by `n` is an isogeny. The factorisation is proved for every isogeny, and that `[n]`
-is an isogeny when `n` is invertible in the base field (`IsogenyClass` and `MulByIsogeny` in
-`LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety`), hence the symmetry in characteristic
-zero; when the characteristic divides `n`, that `[n]` is an isogeny needs the theorem of the cube,
-which is not formalised.
+multiplication by `n` is an isogeny. The factorisation is proved for every isogeny
+(`LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass`), and that `[n]` is an
+isogeny when `n` is invertible in the base field (Tau Ceti's
+`TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero`), hence the symmetry in
+characteristic zero; when the characteristic divides `n`, that `[n]` is an isogeny needs the theorem
+of the cube, which is not formalised.
 
 ## Main results
 

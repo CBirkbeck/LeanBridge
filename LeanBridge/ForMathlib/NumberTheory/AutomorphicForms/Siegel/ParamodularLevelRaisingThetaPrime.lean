@@ -428,14 +428,15 @@ lemma thetaRep_injective (hp : (p : ℕ).Prime) :
     have h : 1 < (p : ℕ) := hp.one_lt
     omega
   rcases i with _ | a <;> rcases j with _ | b <;>
-    simp only [thetaPrimeDiag, diagSimilitude, Units.mk0_one, TauCeti.diagGL_apply, ↓reduceIte,
-      elim_inl, Units.val_mk0, coe_spRatToGL, coe_thetaIotaSp, thetaIota, iotaGL, iotaMatrix,
-      Int.coe_castRingHom, map_apply, fromBlocks_apply₁₁, diagonal_apply_eq, cons_val_zero,
-      Int.cast_zero, mul_zero, inl.injEq, ne_eq, one_ne_zero, not_false_eq_true, diagonal_apply_ne,
-      add_zero, reduceCtorEq, fromBlocks_apply₂₁, Int.cast_one, mul_one, elim_inr, Units.val_one,
-      inr.injEq, zero_add, Rat.intCast_eq_one_iff, fromBlocks_apply₁₂, Int.cast_neg, mul_neg,
-      fromBlocks_apply₂₂, neg_zero, neg_eq_zero, mul_eq_zero, Int.cast_eq_zero, Nat.cast_eq_zero,
-      PNat.ne_zero, zero_mul, one_mul] at h1 h2
+    simp only [thetaPrimeDiag, diagSimilitude, Units.mk0_one,
+      GeneralLinearGroup.coe_diagonal_apply_apply, ↓reduceIte, elim_inl, Units.val_mk0,
+      coe_spRatToGL, coe_thetaIotaSp, thetaIota, iotaGL, iotaMatrix, Int.coe_castRingHom, map_apply,
+      fromBlocks_apply₁₁, diagonal_apply_eq, cons_val_zero, Int.cast_zero, mul_zero, inl.injEq,
+      ne_eq, one_ne_zero, not_false_eq_true, diagonal_apply_ne, add_zero, reduceCtorEq,
+      fromBlocks_apply₂₁, Int.cast_one, mul_one, elim_inr, Units.val_one, inr.injEq, zero_add,
+      Rat.intCast_eq_one_iff, fromBlocks_apply₁₂, Int.cast_neg, mul_neg, fromBlocks_apply₂₂,
+      neg_zero, neg_eq_zero, mul_eq_zero, Int.cast_eq_zero, Nat.cast_eq_zero, PNat.ne_zero,
+      zero_mul, one_mul] at h1 h2
   · rfl
   · rw [h2, Int.cast_zero, zero_mul, add_zero] at h1
     exact absurd (Int.eq_one_of_mul_eq_one_left (by positivity) (by exact_mod_cast h1)) hp1

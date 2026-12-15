@@ -53,7 +53,8 @@ lemma exists_forall_mem_zpowers_outerAutFinSix_apply_eq {π : Perm (Fin 6)}
     exact hy (zpow_apply_eq_self_of_apply_eq_self hx i)
   have hc : π.IsCycle := ⟨0, hπ 0, fun y _ ↦ h 0 y⟩
   have ht : (finRotate 6).cycleType = π.cycleType := by
-    rw [hc.cycleType, Finset.eq_univ_of_forall fun x ↦ mem_support.mpr (hπ x), cycleType_finRotate]
+    rw [hc.cycleType, Finset.eq_univ_of_forall fun x ↦ mem_supportFinset_iff.mpr (hπ x),
+      cycleType_finRotate]
     rfl
   rcases isConj_iff.mp (isConj_iff_cycleType_eq.mpr ht) with ⟨c, rfl⟩
   refine ⟨outerAutFinSix c 2, fun σ hσ ↦ ?_⟩

@@ -332,7 +332,7 @@ theorem blockSign_generates_all :
   -- Cycle type `{2}` ⟹ a single transposition of one `±`-pair ⟹ support of size `2`.
   have hct : (EvenSextic.fRootEquiv (g.map (Int.castRingHom ℚ)) σ').cycleType = {2} := by
     rw [← Equiv.Perm.filter_parts_partition_eq_cycleType, hpartsF]; decide
-  have hsupp : (EvenSextic.fRootEquiv (g.map (Int.castRingHom ℚ)) σ').support.card = 2 := by
+  have hsupp : (EvenSextic.fRootEquiv (g.map (Int.castRingHom ℚ)) σ').supportFinset.card = 2 := by
     rw [← Equiv.Perm.sum_cycleType, hct]; decide
   -- `σ'` is an involution (order 2), hence lies in the sign-change kernel.
   have hord : orderOf σ' = 2 := by

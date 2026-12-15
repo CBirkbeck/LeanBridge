@@ -15,7 +15,12 @@ knowl (blueprint/src/partial_links.json) has no `(lean := ...)`: a line "Partial
 declarations instead. For the knowls' own links the Prelude imports all of Mathlib: `Mathlib` itself, or,
 while some module of Mathlib cannot be imported together with Tau Ceti (MATHLIB_EXCLUDED below), the
 generated module LeanBridgeBlueprint/MathlibImports.lean, which is Mathlib's Mathlib.lean without it.
+VersoBlueprint captures the snippet of a declaration that a node names in the module of the node, a capture
+depends on what that module elaborated before it, and the site's build stops when two modules' captures of
+one declaration differ (v4.37.0, December 2026): so the Prelude captures the declarations that more than one
+chapter or subchapter names, once, and the chapters use its captures.
 """
+import functools
 import json
 import re
 import os
@@ -530,6 +535,52 @@ def emit_mathlib_imports():
     return out
 
 
+@functools.cache
+def leaf_chunks(module):
+    """The definition chunks of the chapter without subchapters or the subchapter `module`."""
+    leaf = next(leaf for leaf in LEAVES if leaf["module"] == module)
+    autofile = f"auto_{leaf['list']}.tex"
+    return tuple(convert_knowl(p) for p in knowl_paths(autofile) if os.path.exists(os.path.join(SRC, p)))
+
+
+LEAN_ATTRIBUTE = re.compile(r'^:::definition "[^"]*" \(lean := "([^"]*)"\)$', re.M)
+
+
+def shared_declarations():
+    """The declarations that the `(lean := ...)` of more than one chapter or subchapter name."""
+    leaves = {}
+    for leaf in LEAVES:
+        for chunk in leaf_chunks(leaf["module"]):
+            for m in LEAN_ATTRIBUTE.finditer(chunk):
+                for decl in m.group(1).split(", "):
+                    leaves.setdefault(decl, set()).add(leaf["module"])
+    return sorted(decl for decl, mods in leaves.items() if len(mods) > 1)
+
+
+def shared_captures():
+    """The Prelude's captures of the snippets of the shared declarations (see the module docstring)."""
+    decls = shared_declarations()
+    if not decls:
+        return []
+    return [
+        "-- Several chapters name each of these declarations. VersoBlueprint captures the snippet of a declaration",
+        "-- that a node names in the module of the node, a capture depends on what that module elaborated before",
+        "-- it, and the site's build stops when two modules' captures of one declaration differ: so each of these",
+        "-- is captured here, once, and the chapters use this capture. Names that are not declarations are left to",
+        "-- the chapters.",
+        "run_meta do",
+        "  let names := #[",
+        *[f'    "{decl}"' + ("," if i < len(decls) - 1 else "]") for i, decl in enumerate(decls)],
+        "  for name in names do",
+        "    if let .ok decl := Informal.LeanNameParsing.parseE name then",
+        "      if let some cinfo := (← Lean.getEnv).find? decl then",
+        "        match ← Informal.DeclSnippet.captureDeclPayload decl cinfo with",
+        "        | .ok payload => Informal.recordExternalDeclSnippet decl payload",
+        "        | .error _ => pure ()",
+        "",
+    ]
+
+
 def emit_prelude():
     out = os.path.join(os.path.dirname(OUT), "Prelude.lean")
     parts = [
@@ -542,6 +593,7 @@ def emit_prelude():
         "",
         'tex_prelude r#"' + tex_prelude_block() + '"#',
         "",
+        *shared_captures(),
     ]
     with open(out, "w") as f:
         f.write("\n".join(parts))
@@ -550,8 +602,7 @@ def emit_prelude():
 
 def emit_leaf(leaf, is_chapter):
     """The module of a chapter without subchapters or of a subchapter, with its definitions."""
-    autofile = f"auto_{leaf['list']}.tex"
-    chunks = [convert_knowl(p) for p in knowl_paths(autofile) if os.path.exists(os.path.join(SRC, p))]
+    chunks = list(leaf_chunks(leaf["module"]))
     parts = [
         "import Verso",
         "import VersoManual",

@@ -414,16 +414,16 @@ lemma exists_newform_χ_sq_ne_one : ∃ (R : ℕ) (_ : NeZero R) (g : Newform R 
   have : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
   rcases MulChar.exists_mulChar_orderOf (ZMod 7) (n := 3) (by simp)
     (Complex.isPrimitiveRoot_exp 3 (by norm_num)) with ⟨ψ, hψ⟩
-  have hNL : 1 * 7 ∣ 7 * 7 := ⟨7, by norm_num⟩
+  have hNL : 1 ∣ 7 * 7 := one_dvd _
   have hML : 7 * 7 ∣ 7 * 7 := dvd_rfl
-  rcases deltaNewform.exists_newform_qExpansion_coeff_prime_eq_twist (M := 7) ψ hNL hML with
-    ⟨R, _, hR, g, hχ, -⟩
+  rcases deltaNewform.exists_newform_qExpansion_coeff_prime_eq_twist (M := 7) ψ hNL hML
+    (DirichletCharacter.mul_conductor_mul_dvd _ ψ) with ⟨R, _, hR, g, hχ, -⟩
   refine ⟨R, inferInstance, g, fun hg ↦ ?_⟩
   have h4 : ψ ^ 4 = 1 := by
     refine MulChar.ext fun u ↦ ?_
     rcases ZMod.unitsMap_surjective (dvd_of_mul_left_dvd hML) u with ⟨w, rfl⟩
-    have h₁ : deltaNewform.χ (ZMod.unitsMap (dvd_of_mul_right_dvd hNL) w) = 1 := by
-      rw [Subsingleton.elim (ZMod.unitsMap (dvd_of_mul_right_dvd hNL) w) 1, map_one]
+    have h₁ : deltaNewform.χ (ZMod.unitsMap hNL w) = 1 := by
+      rw [Subsingleton.elim (ZMod.unitsMap hNL w) 1, map_one]
     have h₂ : g.χ (ZMod.unitsMap hR w) ^ 2 = 1 := DFunLike.congr_fun hg (ZMod.unitsMap hR w)
     have h₃ :
         g.χ (ZMod.unitsMap hR w) = ψ.toUnitHom (ZMod.unitsMap (dvd_of_mul_left_dvd hML) w) ^ 2 := by

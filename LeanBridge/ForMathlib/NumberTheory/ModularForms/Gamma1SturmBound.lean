@@ -16,7 +16,7 @@ Ceti's Sturm bound for the subgroups of finite index of `SL₂(ℤ)` (`ModularFo
 read for `Γ₁(N)`, whose width at `∞` is `1`; in negative weight both forms vanish.
 
 For newforms of the same level, weight and character the bound `⌊k [SL₂(ℤ) : Γ₀(N)] / 12⌋` of
-`M_k(N, χ)` suffices (LeanBridge's `HeckeRing.GL2.Newform.eq_of_sturmBound`, LMFDB
+`M_k(N, χ)` suffices (LeanBridge's `HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0`, LMFDB
 `cmf.sturm_bound`), which is at most the Sturm bound of `M_k(Γ₁(N))` and smaller at level `3` and
 weight `12`: these are the better bounds for newforms in certain cases that the knowl mentions.
 
@@ -35,10 +35,10 @@ weight `12`: these are the better bounds for newforms in certain cases that the 
   the Sturm bound are equal.
 * `HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1`: two newforms of level `N` and weight `k` whose
   `q`-expansions agree up to the Sturm bound are equal.
-* `ModularForm.sturmBound_le_sturmBoundGamma1`: the bound of `M_k(N, χ)` is at most the Sturm
+* `ModularForm.sturmBoundGamma0_le_sturmBoundGamma1`: the bound of `M_k(N, χ)` is at most the Sturm
   bound of `M_k(Γ₁(N))`.
-* `ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1`: at level `3` and weight `12` it is
-  smaller.
+* `ModularForm.sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1`: at level `3` and weight `12` it
+  is smaller.
 
 ## References
 
@@ -118,17 +118,17 @@ lemma eq_of_sturmBoundGamma1 (h : ∀ n : ℕ, (n : ℤ) ≤ sturmBoundGamma1 N 
 /-- **The Sturm bound of `M_k(N, χ)` is at most that of `M_k(Γ₁(N))`** (LMFDB
 `cmf.sturm_bound_gamma1`): `⌊k [SL₂(ℤ) : Γ₀(N)] / 12⌋ ≤ ⌊k [SL₂(ℤ) : Γ₁(N)] / 12⌋` for `k ≥ 0`.
 The smaller bound suffices for two newforms of the same level, weight and character
-(`HeckeRing.GL2.Newform.eq_of_sturmBound`; Stein, Corollary 9.19), one of the better bounds for
-newforms that the LMFDB mentions. -/
-lemma sturmBound_le_sturmBoundGamma1 (hk : 0 ≤ k) :
-    (sturmBound N k : ℤ) ≤ sturmBoundGamma1 N k := by
-  have h₁ : sturmBound N k * 12 ≤ (k * (Gamma0 N).index).toNat :=
+(`HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0`; Stein, Corollary 9.19), one of the better bounds
+for newforms that the LMFDB mentions. -/
+lemma sturmBoundGamma0_le_sturmBoundGamma1 (hk : 0 ≤ k) :
+    (sturmBoundGamma0 N k : ℤ) ≤ sturmBoundGamma1 N k := by
+  have h₁ : sturmBoundGamma0 N k * 12 ≤ (k * (Gamma0 N).index).toNat :=
     Nat.div_mul_le_self _ 12
   have h₂ : k * ((Gamma0 N).index : ℤ) ≤ k * (Gamma1 N).index :=
     mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (Subgroup.index_antitone (Gamma1_le_Gamma0 N))) hk
   have h₃ : 0 ≤ k * ((Gamma0 N).index : ℤ) :=
     mul_nonneg hk (Nat.cast_nonneg _)
-  have h : (sturmBound N k : ℤ) * 12 ≤ k * (Gamma1 N).index := by
+  have h : (sturmBoundGamma0 N k : ℤ) * 12 ≤ k * (Gamma1 N).index := by
     omega
   rw [sturmBoundGamma1, Int.le_floor, le_div_iff₀ (by norm_num)]
   exact_mod_cast h
@@ -136,9 +136,9 @@ lemma sturmBound_le_sturmBoundGamma1 (hk : 0 ≤ k) :
 /-- **The bound for a fixed character can be strictly smaller** (LMFDB `cmf.sturm_bound_gamma1`):
 in level `3` and weight `12` it is `⌊12 · 4 / 12⌋ = 4`, while the Sturm bound of `M₁₂(Γ₁(3))` is
 `⌊12 · 8 / 12⌋ = 8`. -/
-lemma sturmBound_three_twelve_lt_sturmBoundGamma1 :
-    (sturmBound 3 12 : ℤ) < sturmBoundGamma1 3 12 := by
-  rw [sturmBound, sturmBoundGamma1_eq, Gamma0_prime_index 3 Nat.prime_three,
+lemma sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1 :
+    (sturmBoundGamma0 3 12 : ℤ) < sturmBoundGamma1 3 12 := by
+  rw [sturmBoundGamma0, sturmBoundGamma1_eq, Gamma0_prime_index 3 Nat.prime_three,
     Nat.prime_three.primeFactors]
   norm_num
 

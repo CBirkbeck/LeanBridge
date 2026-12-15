@@ -59,11 +59,12 @@ lemma apply_dirichletLift_eq (hx : x ∈ f.innerTwistPairs) (hn : n.Coprime (N *
     x.2 (f.dirichletLift n) = f.dirichletLift n * x.1.2 n ^ 2 := by
   rcases x with ⟨⟨M, χ⟩, σ⟩
   simp only at hn ⊢
-  have hNL : N * M ∣ N * M * M := dvd_mul_right _ _
+  have hNL : N ∣ N * M * M := (dvd_mul_right _ _).mul_right _
   have hML : (M : ℕ) * M ∣ N * M * M := ⟨N, by ring1⟩
   have hL : NeZero (N * M * M) := ⟨mul_ne_zero (mul_ne_zero (NeZero.ne N) M.ne_zero) M.ne_zero⟩
   rcases exists_isGaloisConjugateBy f σ with ⟨g, hg⟩
-  rcases exists_newform_qExpansion_coeff_prime_eq_twist f χ hNL hML with ⟨R, _, hR, h, hχ, ha⟩
+  rcases exists_newform_qExpansion_coeff_prime_eq_twist f χ hNL hML
+    (DirichletCharacter.mul_conductor_mul_dvd _ χ) with ⟨R, _, hR, h, hχ, ha⟩
   have hgh : ∀ᶠ p in Filter.cofinite, p.Prime → (qExpansion 1 h.toCuspForm).coeff p =
       (qExpansion 1 g.toCuspForm).coeff p := by
     filter_upwards [hx.2, (N * M * M : ℕ).primeFactors.finite_toSet.compl_mem_cofinite] with
@@ -74,7 +75,7 @@ lemma apply_dirichletLift_eq (hx : x ∈ f.innerTwistPairs) (hn : n.Coprime (N *
   have hnN : n.Coprime N := hn.coprime_dvd_right (dvd_mul_right _ _)
   have h₂ : (g.χ (ZMod.unitOfCoprime n hnN) : ℂ) = f.χ (ZMod.unitOfCoprime n hnN) * χ n ^ 2 := by
     simpa using congrArg (fun φ ↦ ((φ (ZMod.unitOfCoprime n hnL) : ℂˣ) : ℂ))
-      ((comp_unitsMap_eq_of_eventually_coeff_eq g h (dvd_of_mul_right_dvd hNL) hR hgh).trans hχ)
+      ((comp_unitsMap_eq_of_eventually_coeff_eq g h hNL hR hgh).trans hχ)
   rw [f.dirichletLift_apply_of_coprime hnN, ← hg.χ_apply]
   exact h₂
 

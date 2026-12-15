@@ -769,7 +769,7 @@ Tau Ceti Review: [`MulChar.galoisOrbit`](https://taucetiproject.org/review/#/d/M
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "cmf.embedding"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[]
 :::
 
-:::definition "cmf.inner_twist_proved" (lean := "HeckeRing.GL2.Newform.HasInnerTwist, ModularForm.sturmBound, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound, HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound, ModularForm.eq_of_sturmBound, ModularForm.twistOfFactorsThrough_mem_modFormCharSpace, HeckeRing.GL2.Newform.exists_isTwistBy")
+:::definition "cmf.inner_twist_proved" (lean := "HeckeRing.GL2.Newform.HasInnerTwist, ModularForm.sturmBoundGamma0, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0, HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBoundGamma0, ModularForm.eq_of_sturmBoundGamma0, ModularForm.twistOfFactorsThrough_mem_modFormCharSpace, HeckeRing.GL2.Newform.exists_isTwistBy")
 *Inner twist proved.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.inner_twist_proved))
 
 In order to prove that a {bpref "cmf.newform"}[newform] $`f\in S_k(N,\chi)` admits an {bpref "cmf.inner_twist"}[Inner twist] by a {bpref "character.dirichlet.primitive"}[primitive] {bpref "character.dirichlet"}[Dirichlet character] $`\phi` it is sufficient to verify that for some Galois conjugate newform $`g\ne f` the equality
@@ -1302,7 +1302,7 @@ In the case where the coefficients of $`\text{Tr}(bf)` are in $`\mathbb{Z}`, Chi
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound" (lean := "ModularForm.sturmBound, ModularForm.sturmBound_eq, ModularForm.eq_of_sturmBound, HeckeRing.GL2.Newform.eq_of_sturmBound, HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBound, HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five, HeckeRing.GL2.not_forall_eq_of_sturmBound_cuspFormsNewGaloisOrbit_five, CuspForm.eq_of_sturmBound")
+:::definition "cmf.sturm_bound" (lean := "ModularForm.sturmBoundGamma0, ModularForm.sturmBoundGamma0_eq, ModularForm.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBoundGamma0, HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five, HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five, CuspForm.eq_of_sturmBoundGamma0")
 *Sturm bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space $`M_k(N,\chi)` must differ.
@@ -1328,7 +1328,7 @@ associated to the Galois orbit $`[\chi]`; rather, it applies to each direct summ
 Depends on: {uses "cmf.character"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBound, ModularForm.sturmBound_le_sturmBoundGamma1, ModularForm.sturmBound_three_twelve_lt_sturmBoundGamma1, ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one")
+:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, ModularForm.sturmBoundGamma0_le_sturmBoundGamma1, ModularForm.sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1, ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one")
 *Sturm bound for Gamma1(N).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound_gamma1))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space must differ.

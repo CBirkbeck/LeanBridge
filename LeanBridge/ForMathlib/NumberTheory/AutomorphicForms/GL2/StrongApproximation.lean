@@ -54,8 +54,6 @@ open FiniteAdeleRing (algebraMap_mem_integralAdeles_iff denseRange_algebraMap in
 open GeneralLinearGroup (continuous_upperRightHom det_lowerUnipotent det_upperRightHom
   lowerUnipotent upperRightHom)
 
-open TauCeti (diagGL)
-
 open mixedEmbedding (mixedSpace)
 
 open scoped nonZeroDivisors AdeleRing MatrixGroups
@@ -72,10 +70,10 @@ variable {R : Type*} [CommRing R] (r : R) (u : Rˣ) (p : R × R × R × R) {m : 
 def elemWord : GL (Fin 2) R :=
   lowerUnipotent p.1 * upperRightHom p.2.1 * lowerUnipotent p.2.2.1 * upperRightHom p.2.2.2
 
-/-- The matrix `(x, 0; 0, 1)` of a unit `x`, as a homomorphism `Rˣ → GL₂(R)`: Tau Ceti's
-diagonal matrix `TauCeti.diagGL` of the units `(x, 1)`. -/
+/-- The matrix `(x, 0; 0, 1)` of a unit `x`, as a homomorphism `Rˣ → GL₂(R)`: Mathlib's diagonal
+matrix `Matrix.GeneralLinearGroup.diagonal` of the units `(x, 1)`. -/
 def diagHom : Rˣ →* GL (Fin 2) R :=
-  diagGL.comp (MonoidHom.mulSingle (fun _ : Fin 2 ↦ Rˣ) 0)
+  GeneralLinearGroup.diagonal.comp (MonoidHom.mulSingle (fun _ : Fin 2 ↦ Rˣ) 0)
 
 lemma det_elemWord : (elemWord p).det = 1 := by
   simp only [elemWord, map_mul, det_lowerUnipotent, det_upperRightHom, mul_one]

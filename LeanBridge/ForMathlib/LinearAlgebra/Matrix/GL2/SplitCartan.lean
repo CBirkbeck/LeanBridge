@@ -69,10 +69,11 @@ lemma leftMulMatrix_piBasisFun (x : Fin 2 → R) :
     Matrix.diagonal_apply]
   fin_cases i <;> fin_cases j <;> simp
 
-lemma unitsLeftMulMatrix_piBasisFun :
-    unitsLeftMulMatrix (Pi.basisFun R (Fin 2)) = diagGL.comp MulEquiv.piUnits.toMonoidHom :=
+lemma unitsLeftMulMatrix_piBasisFun : unitsLeftMulMatrix (Pi.basisFun R (Fin 2)) =
+    GeneralLinearGroup.diagonal.comp MulEquiv.piUnits.toMonoidHom :=
   MonoidHom.ext fun u ↦ Units.ext <| by
-    rw [MonoidHom.comp_apply, diagGL_coe, coe_unitsLeftMulMatrix, leftMulMatrix_piBasisFun]
+    rw [MonoidHom.comp_apply, GeneralLinearGroup.coe_diagonal_apply, coe_unitsLeftMulMatrix,
+      leftMulMatrix_piBasisFun]
     rfl
 
 /-- **The Cartan subgroup of the split algebra `Fin 2 → R`**, in its standard basis, is the group of

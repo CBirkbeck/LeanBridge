@@ -181,12 +181,6 @@ lemma connectedSpace_of_one_real_root (hb : b ≠ 0)
   nlinarith [mul_pos (sub_pos.2 hxe) (add_pos_of_nonneg_of_pos (sq_nonneg (x - a))
     (sq_pos_of_ne_zero hb))]
 
-lemma Δ_pos_of_three_real_roots (h₁₂ : e₁ < e₂) (h₂ : e₂ < e)
-    (hW : W.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e)) : 0 < W.Δ := by
-  rw [W.Δ_eq_of_eq_prod_three_roots hW]
-  exact mul_pos (by norm_num) <| sq_pos_of_neg <| mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg
-    (sub_neg.2 h₁₂) (sub_neg.2 (h₁₂.trans h₂))) (sub_neg.2 h₂)
-
 variable [W.IsElliptic] in
 lemma card_connectedComponents_of_three_real_roots (h₁₂ : e₁ < e₂) (h₂ : e₂ < e)
     (hW : W.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e)) :

@@ -159,9 +159,10 @@ lemma isNonsplitAt_iff_isField_quotient_span_natCast (b : Basis (Fin 2) (ZMod N)
         A ⧸ Ideal.span {(p : A)} :=
       g.comp φ.symm.toAlgHom
     have hg' : Function.Surjective g' := hg.comp φ.symm.surjective
-    have hker' : RingHom.ker g' = RingHom.ker bc := by
+    have hker' :
+        RingHom.ker (RingHomClass.toRingHom g') = RingHom.ker (RingHomClass.toRingHom bc) := by
       ext m
-      rw [RingHom.mem_ker, RingHom.mem_ker]
+      rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe]
       refine ⟨fun hm ↦ ?_, fun hm ↦ ?_⟩
       · rcases hker (φ.symm m) hm with ⟨m', hm'⟩
         rw [← φ.apply_symm_apply m, hm', map_smul, map_smul]

@@ -422,8 +422,9 @@ lemma isNsDetDisjoint_map_conj_iff (hw : w ∈ diagonalTorus (ZMod p) 2) :
   forall_neg_det_notMem_map_conj_iff hw fun _ hy ↦ mul_comm_of_mem_diagonalTorus hy hw
 
 lemma val_mulAut_conj_diagGL (h₀₀ : x 0 0 = 0) (h₁₁ : x 1 1 = 0) (h₁₀ : x 1 0 ≠ 0) :
-    (MulAut.conj (diagGL ![Units.mk0 (x 1 0) h₁₀, 1]) x).val = !![0, x 0 1 * x 1 0; 1, 0] := by
-  simp only [MulAut.conj_apply, Units.val_mul, ← map_inv, diagGL_coe]
+    (MulAut.conj (GeneralLinearGroup.diagonal ![Units.mk0 (x 1 0) h₁₀, 1]) x).val =
+      !![0, x 0 1 * x 1 0; 1, 0] := by
+  simp only [MulAut.conj_apply, Units.val_mul, ← map_inv, GeneralLinearGroup.coe_diagonal_apply]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [h₀₀, h₁₁, h₁₀, -ZMod.inv_coe_unit]
   ring1
@@ -435,7 +436,8 @@ lemma exists_map_conj_isNsNormalForm (hK : K ≤ labelNs p) (hne : ¬K ≤ diago
   have hdetv {y : GL (Fin 2) (ZMod p)} (h : y 0 0 = 0) : ((-det y : (ZMod p)ˣ) : ZMod p) =
       y 0 1 * y 1 0 := by
     rw [Units.val_neg, val_det_apply, Matrix.det_fin_two, h, zero_mul, zero_sub, neg_neg]
-  have ht {u : (ZMod p)ˣ} : (diagGL ![u, 1] : GL (Fin 2) (ZMod p)) ∈ diagonalTorus (ZMod p) 2 :=
+  have ht {u : (ZMod p)ˣ} :
+      (GeneralLinearGroup.diagonal ![u, 1] : GL (Fin 2) (ZMod p)) ∈ diagonalTorus (ZMod p) 2 :=
     mem_diagonalTorus_iff_exists_diagGL.mpr ⟨_, rfl⟩
   by_cases hdisj : IsNsDetDisjoint p K
   · rcases Set.not_subset.mp hne with ⟨x, hxK, hxd⟩
@@ -464,7 +466,7 @@ lemma exists_map_conj_isNsNormalForm (hK : K ≤ labelNs p) (hne : ¬K ≤ diago
       rw [Matrix.det_fin_two, hx'₀, hv] at hdet
       simp at hdet
     refine ⟨_, ht (u := Units.mk0 _ hv), ?_⟩
-    have hK' : K.map (MulAut.conj (diagGL ![Units.mk0 _ hv, 1])).toMonoidHom ∈
+    have hK' : K.map (MulAut.conj (GeneralLinearGroup.diagonal ![Units.mk0 _ hv, 1])).toMonoidHom ∈
         subgroupConjClass p K := map_conj_mem_subgroupConjClass K _
     refine ⟨fun _ ↦ ⟨_, Subgroup.mem_map_of_mem _ hx'K, ?_⟩,
       fun h ↦ absurd ((isNsDetDisjoint_map_conj_iff ht).mpr hdisj) h⟩
@@ -501,7 +503,8 @@ lemma exists_map_conj_isNsNormalForm (hK : K ≤ labelNs p) (hne : ¬K ≤ diago
       rw [IsNsDetDisjoint]
       push Not
       exact ⟨x, hxK, hxd, δ, hδ, hδx⟩
-    · have hswap : MulAut.conj (diagGL ![Units.mk0 _ hv, 1]) (x * δ⁻¹) = swapGL (ZMod p) :=
+    · have hswap : MulAut.conj (GeneralLinearGroup.diagonal ![Units.mk0 _ hv, 1]) (x * δ⁻¹) =
+          swapGL (ZMod p) :=
         Units.ext <| by
           rw [val_mulAut_conj_diagGL hx'₀ hx'₁ hv, huv, coe_swapGL]
       exact hswap ▸ Subgroup.mem_map_of_mem _ hx'K

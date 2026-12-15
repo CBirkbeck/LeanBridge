@@ -57,7 +57,7 @@ lemma character_rationalWeylRep_fin_one (l : DominantWeight 1) (g : GL (Fin 1) �
       have h : i < l.detShiftShape.colLen 0 := YoungDiagram.mem_iff_lt_colLen.mp
         (l.detShiftShape.up_left_mem le_rfl (Nat.zero_le j) hc)
       omega
-  have hg : diagGL (fun _ : Fin 1 ↦ GeneralLinearGroup.det g) = g :=
+  have hg : GeneralLinearGroup.diagonal (fun _ : Fin 1 ↦ GeneralLinearGroup.det g) = g :=
     Units.ext <| Matrix.ext fun i j ↦ by
       fin_cases i
       fin_cases j

@@ -114,7 +114,7 @@ ideal `𝔪` of `ℚ_ℓ ⊗ L`, the kernel of the map to the completion `L_w` a
 ramification index of `(ℚ_ℓ ⊗ L) / 𝔪 ≅ L_w` over `ℚ_ℓ` is the ramification index of `w` over
 `𝓞 ℚ ≅ ℤ`. -/
 lemma ramificationIndex_quotient_eq (he : Continuous e) (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L))
-    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w)) :
+    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w : _ →+* w.adicCompletion L)) :
     haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
     letI : Field ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) := Quotient.field _
     letI : ValuativeRel ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) := algebraicExtensionValuativeRel ℚ_[ℓ] _
@@ -158,7 +158,7 @@ lemma ramificationIndex_quotient_eq (he : Continuous e) (𝔪 : MaximalSpectrum 
     one_mul, HeightOneSpectrum.ramificationIndex_adicCompletion v w]
 
 lemma topArtinSlope_quotient_eq_zero_iff (he : Continuous e) (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L))
-    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w)) :
+    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w : _ →+* w.adicCompletion L)) :
     haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
     letI : Field ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) := Quotient.field _
     topArtinSlope ℚ_[ℓ] ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) = 0 ↔ w.asIdeal.ramificationIdx (𝓞 ℚ) = 1 := by
@@ -175,7 +175,7 @@ lemma topArtinSlope_quotient_eq_zero_iff (he : Continuous e) (𝔪 : MaximalSpec
     ramificationIndex_quotient_eq L ℓ e w he 𝔪 h]
 
 lemma topArtinSlope_quotient_le_one_iff (he : Continuous e) (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L))
-    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w)) :
+    (h : 𝔪.asIdeal = RingHom.ker (localAlgebraToCompletion L ℓ e w : _ →+* w.adicCompletion L)) :
     haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
     letI : Field ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) := Quotient.field _
     topArtinSlope ℚ_[ℓ] ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) ≤ 1 ↔
@@ -198,7 +198,7 @@ map `ℚ_ℓ ⊗ L → ∏_{w ∣ ℓ} L_w` is onto (Tau Ceti's semi-local decom
 same dimension `[L : ℚ]` over `ℚ_ℓ`, hence injective, so the intersection of the kernels is `0`. -/
 lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L)) :
     ∃ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}, 𝔪.asIdeal =
-      RingHom.ker (localAlgebraToCompletion L ℓ e w.1) := by
+      RingHom.ker (localAlgebraToCompletion L ℓ e w.1 : _ →+* w.1.adicCompletion L) := by
   classical
   let W : Type _ := {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}
   let _ : Fintype W := Fintype.ofFinite W
@@ -242,8 +242,8 @@ lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] 
     rw [← Module.finrank_mul_finrank ℚ_[ℓ] (v.adicCompletion ℚ), h1, one_mul]
   have hinj : Function.Injective Φ :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim (f := Φ.toLinearMap)).mpr hsurj
-  have hle : Finset.univ.inf (fun w : W ↦ RingHom.ker (localAlgebraToCompletion L ℓ e w.1)) ≤
-      𝔪.asIdeal := by
+  have hle : Finset.univ.inf (fun w : W ↦ RingHom.ker (localAlgebraToCompletion L ℓ e w.1 :
+      _ →+* w.1.adicCompletion L)) ≤ 𝔪.asIdeal := by
     intro x hx
     rw [Submodule.mem_finsetInf] at hx
     have hx0 : x = 0 := hinj <| funext fun w ↦ by simpa [Φ, ψ] using hx w (Finset.mem_univ w)

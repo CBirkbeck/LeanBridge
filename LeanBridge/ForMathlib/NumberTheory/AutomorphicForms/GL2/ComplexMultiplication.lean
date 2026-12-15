@@ -275,8 +275,7 @@ private lemma twist_twist_of_sq_eq_one (h₂ : χ ^ 2 = 1) (ψ : AdelicGL2 F →
     twist χ (twist χ ψ) = ψ :=
   funext fun g ↦ by
     have he : ((χ (QuotientGroup.mk (GeneralLinearGroup.det g)) ^ 2 : ℂˣ) : ℂ) = 1 := by
-      rw [← ContinuousMonoidHom.pow_apply, h₂]
-      rfl
+      simpa using congr(($h₂ (QuotientGroup.mk (GeneralLinearGroup.det g)) : ℂ))
     rw [twist, twist, ← mul_assoc, charDet, ← Units.val_mul, ← sq, he, one_mul]
 
 /-- **`π_φ ⊗ χ = π_φ`** for a nonzero automorphic form `φ` equal to its twist by `χ`: the subspace

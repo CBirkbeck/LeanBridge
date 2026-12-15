@@ -207,7 +207,7 @@ lemma isSatoTateTorusMatrix_or_isSatoTateAntidiagonalMatrix (hA : A * star A = 1
   have h' : star A = adjugate A :=
     (left_inv_eq_right_inv (by rw [adjugate_mul, hdet, one_smul]) hA).symm
   have h₁₁ : A 1 1 = star (A 0 0) := by
-    simpa [adjugate_fin_two] using (congrFun (congrFun h' 0) 0).symm
+    simpa [trace_fin_two] using (congrFun (congrFun h' 0) 0).symm
   have h₁₀ : A 1 0 = -star (A 0 1) := by
     simpa [adjugate_fin_two, neg_eq_iff_eq_neg] using (congrFun (congrFun h' 1) 0).symm
   have h₀₁ : (A * diagonal ![I, starRingEnd ℂ I] * star A) 0 1 =

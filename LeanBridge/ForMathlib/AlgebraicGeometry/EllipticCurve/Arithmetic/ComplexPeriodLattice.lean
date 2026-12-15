@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.FaltingsHeight
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice
 import TauCeti.Analysis.Complex.Conformal.Area
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Parallelogram
+import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Parallelogram.Basic
 
 /-!
 # The complex period is twice the covolume of the period lattice

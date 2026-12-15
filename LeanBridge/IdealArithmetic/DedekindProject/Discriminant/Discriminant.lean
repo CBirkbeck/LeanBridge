@@ -165,8 +165,7 @@ theorem discriminant_map'' {R : Type*} [CommRing R] {S : Type*} [CommRing S]
   · exact Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h2
   · assumption
   · assumption
-  · rw [Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h1]
-    assumption
+  · rwa [Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h1]
   · simp
     rw [Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ h1,
       Polynomial.degree_map_eq_of_leadingCoeff_ne_zero _ h2]

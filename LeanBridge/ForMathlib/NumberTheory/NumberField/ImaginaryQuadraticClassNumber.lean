@@ -76,7 +76,8 @@ lemma classNumber_le_eight_of_neg_hundred_lt_discr (hK : finrank ℚ K = 2) (h�
     decide +kernel
   rcases Int.exists_eq_neg_ofNat h₀.le with ⟨n, hn⟩
   rw [BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms_of_discr_eq hK hn]
-  exact h n (by omega) (hn ▸ Multiquadratic.isFundamentalDiscr_discr hK)
+  have : Algebra.IsQuadraticExtension ℚ K := ⟨hK⟩
+  exact h n (by omega) (hn ▸ QuadraticField.isFundamentalDiscr_discr K)
 
 /-- **The field `ℚ(√-95)` has class number `8`** (LMFDB `rcs.source.mf.bianchi`), the largest
 class number of an imaginary quadratic field of absolute discriminant less than `100`. -/

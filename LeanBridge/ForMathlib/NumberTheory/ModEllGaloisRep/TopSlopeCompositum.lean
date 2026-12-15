@@ -78,10 +78,12 @@ lemma galoisClosure_localAlgebra_eq_iSup :
   have : IsArtinianRing (ℚ_[ℓ] ⊗[ℚ] L) := IsArtinianRing.of_finite ℚ_[ℓ] _
   refine le_antisymm (IntermediateField.adjoin_le_iff.mpr ?_) (iSup_le fun 𝔪 ↦ ?_)
   · rintro _ ⟨_, ⟨f, rfl⟩, r, rfl⟩
-    have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
-    have hmax : (RingHom.ker f).IsMaximal := IsArtinianRing.isMaximal_of_isPrime _
+    have : (RingHom.ker (f : ℚ_[ℓ] ⊗[ℚ] L →+* AlgebraicClosure ℚ_[ℓ])).IsPrime :=
+      RingHom.ker_isPrime _
+    have hmax : (RingHom.ker (f : ℚ_[ℓ] ⊗[ℚ] L →+* AlgebraicClosure ℚ_[ℓ])).IsMaximal :=
+      IsArtinianRing.isMaximal_of_isPrime _
     refine le_iSup (galoisClosureFactor L ℓ) ⟨_, hmax⟩ <| IntermediateField.subset_adjoin _ _
-      ⟨_, ⟨Quotient.liftₐ (RingHom.ker f) f fun _ h ↦ h, rfl⟩, Quotient.mk _ r, rfl⟩
+      ⟨_, ⟨Quotient.liftₐ _ f fun _ h ↦ h, rfl⟩, Quotient.mk _ r, rfl⟩
   have : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
   refine IntermediateField.adjoin_le_iff.mpr ?_
   rintro _ ⟨_, ⟨g, rfl⟩, x, rfl⟩

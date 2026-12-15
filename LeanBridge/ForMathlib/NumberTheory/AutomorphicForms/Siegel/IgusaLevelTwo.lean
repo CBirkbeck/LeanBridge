@@ -113,7 +113,8 @@ structure IgusaLevelTwoStructure : Prop where
     (Algebra.adjoin ℂ (Set.range fun i : Fin 5 ↦ x (Fin.castLE (by norm_num) i))).toSubmodule =
       evenWeightModularForms principal 1
   exists_quartic : ∃ f : MvPolynomial (Fin 5) ℂ, f ≠ 0 ∧ f.IsHomogeneous 4 ∧
-    RingHom.ker (MvPolynomial.aeval fun i : Fin 5 ↦ x (Fin.castLE (by norm_num) i)) = Ideal.span {f}
+    (MvPolynomial.aeval fun i : Fin 5 ↦ x (Fin.castLE (by norm_num) i)).toRingHom.ker =
+      Ideal.span {f}
   chi5_sq : Ibukiyama.chi5 ^ 2 = -((2 : ℂ) ^ 14) • Igusa.chi10
   sup_eq : evenWeightModularForms principal 1 ⊔
     (evenWeightModularForms principal 1).map (LinearMap.mulLeft ℂ Ibukiyama.chi5) =

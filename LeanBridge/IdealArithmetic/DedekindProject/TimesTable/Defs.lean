@@ -27,7 +27,7 @@ noncomputable def TimesTable.coord (t : TimesTable ι R S) (x : S) (i : ι) : R 
 
 @[simp] lemma TimesTable.coord_basis [DecidableEq ι] (t : TimesTable ι R S) (i : ι) :
   t.coord (t.basis i) = Pi.single i 1 :=
-  by ext; rw [← t.basis_repr_eq, t.basis.repr_self i, Finsupp.single_eq_pi_single]
+  by ext; rw [← t.basis_repr_eq, t.basis.repr_self i, Finsupp.coe_single]
 
 lemma TimesTable.ext (t : TimesTable ι R S) {x y : S} (h : ∀ i, t.coord x i = t.coord y i) :
   x = y :=

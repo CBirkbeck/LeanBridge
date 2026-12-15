@@ -13,8 +13,8 @@ class number one, and "these `13` orders lie in `9` distinct imaginary quadratic
 thirteen and nine of them, that each of the thirteen is the discriminant of an order of class number
 one, and that a quadratic field contains an order with one of the thirteen discriminants exactly
 when its discriminant is one of the nine. As a quadratic field of discriminant `D` is isomorphic to
-`ℚ(√D)` (Tau Ceti's `TauCeti.Multiquadratic.nonempty_algEquiv_quadraticAlgebra_discr`), the thirteen
-orders lie in nine fields.
+`ℚ(√D)` (Mathlib's `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr`), the
+thirteen orders lie in nine fields.
 
 That no other imaginary quadratic order has class number one needs the hard half of the class
 number one theorem (Heegner, Baker, Stark), and that their `j`-invariants are the rational

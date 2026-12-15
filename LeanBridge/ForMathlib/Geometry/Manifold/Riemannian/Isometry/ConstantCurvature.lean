@@ -1,6 +1,6 @@
 import TauCeti.Geometry.Manifold.Riemannian.Covering.CartanHadamard
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
-import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Metric
+import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Metric.Basic
 
 /-!
 # Cartan's theorem in constant curvature `κ ≤ 0`

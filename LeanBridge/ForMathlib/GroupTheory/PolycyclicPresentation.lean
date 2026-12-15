@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.GroupTheory.SubnormalSeries
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.GroupTheory.PresentedGroup
-import TauCeti.GroupTheory.Solvable
+import TauCeti.GroupTheory.Solvable.Basic
 
 /-!
 # Polycyclic presentations of finite groups

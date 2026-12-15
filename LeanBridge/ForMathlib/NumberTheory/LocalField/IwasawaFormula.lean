@@ -110,7 +110,7 @@ lemma tendsto_natCast_prime_pow : Tendsto (fun k : ℕ ↦ (p : K) ^ k) atTop (�
   rcases exists_pow_lt₀ (valuation_natCast_prime_lt_one p) γ with ⟨M, hM⟩
   filter_upwards [eventually_ge_atTop M] with k hk
   rw [map_pow]
-  exact (pow_le_pow_right_of_le_one' (valuation_natCast_prime_lt_one p).le hk).trans_lt hM
+  exact (pow_le_pow_right_of_le_one (valuation_natCast_prime_lt_one p).le hk).trans_lt hM
 
 private lemma tendsto_natCast_choose :
     Tendsto (fun k : ℕ ↦ ((p ^ k - 1).choose m : K)) atTop (𝓝 ((-1) ^ m)) := by

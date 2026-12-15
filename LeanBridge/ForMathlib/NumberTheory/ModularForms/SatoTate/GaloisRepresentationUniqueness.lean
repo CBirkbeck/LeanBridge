@@ -120,7 +120,7 @@ lemma charpoly_frob_of_isArithFrobAtIntegralPrime {v : HeightOneSpectrum (𝓞 �
   have hQ : (Q.comap e).under ℤ = Q.under ℤ :=
     (Ideal.comap_comap _ _).trans (congrArg (Ideal.comap · Q) (Subsingleton.elim _ _))
   refine ρ.charpoly_frob _ (HeightOneSpectrum.prime_absNorm_asIdeal v) hv (Q.comap e)
-    (Ideal.comap_isPrime e Q) (hQ.trans (HeightOneSpectrum.liesOver_span_absNorm v Q).over.symm) σ
+    (Q.comap_isPrime e) (hQ.trans (HeightOneSpectrum.liesOver_span_absNorm v Q).over.symm) σ
     fun x ↦ ?_
   rw [Ideal.mem_comap, hQ, map_sub, map_pow]
   convert (Ideal.isArithFrobAt_ringOfIntegers_rat_iff σ Q).mp hσ (e x) using 3

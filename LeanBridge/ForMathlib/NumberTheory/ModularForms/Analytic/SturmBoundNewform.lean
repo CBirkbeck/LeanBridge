@@ -6,12 +6,12 @@ import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 The LMFDB's Sturm bound of the spaces `M_k(N, χ)` is `B = ⌊k m / 12⌋`, where
 `m = [SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)` (LMFDB `cmf.sturm_bound`). LeanBridge defines it as
-`ModularForm.sturmBound` and proves that it separates the forms of each space `M_k(N, χ)`
-(`ModularForm.eq_of_sturmBound`) and the newforms of one level, weight and character
-(`HeckeRing.GL2.Newform.eq_of_sturmBound`). This file adds the knowl's closed form of `B`, from
-Dedekind's formula for the index (`CongruenceSubgroup.index_Gamma0_eq_mul_prod`), the bound for the
-cusp forms of each space `S_k(N, χ)`, which contains the summand `S_k^{new}(N, χ)` of a newspace,
-and one of the better bounds for newforms that the knowl mentions.
+`ModularForm.sturmBoundGamma0` and proves that it separates the forms of each space `M_k(N, χ)`
+(`ModularForm.eq_of_sturmBoundGamma0`) and the newforms of one level, weight and character
+(`HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0`). This file adds the knowl's closed form of `B`,
+from Dedekind's formula for the index (`CongruenceSubgroup.index_Gamma0_eq_mul_prod`), the bound for
+the cusp forms of each space `S_k(N, χ)`, which contains the summand `S_k^{new}(N, χ)` of a
+newspace, and one of the better bounds for newforms that the knowl mentions.
 
 That better bound is the case `I = ∅` of Sturm's theorem for newforms (Stein, Theorem 9.21), over
 `ℂ` and at every level: two newforms of the same level, weight and character are equal as soon as
@@ -22,12 +22,13 @@ prime not exceeding `B` (when `B ≥ 2`), which is smaller whenever `B` is compo
 
 ## Main results
 
-* `ModularForm.sturmBound_eq` (LMFDB `cmf.sturm_bound`): the Sturm bound is
+* `ModularForm.sturmBoundGamma0_eq` (LMFDB `cmf.sturm_bound`): the Sturm bound is
   `⌊k N ∏_{p ∣ N} (1 + 1 / p) / 12⌋`.
-* `CuspForm.eq_of_sturmBound`: two cusp forms of `S_k(N, χ)` whose `q`-expansions agree up to the
-  Sturm bound are equal.
-* `HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBound`: two newforms of the same level, weight
-  and character whose coefficients `a_p` agree at the primes `p` up to the Sturm bound are equal.
+* `CuspForm.eq_of_sturmBoundGamma0`: two cusp forms of `S_k(N, χ)` whose `q`-expansions agree up to
+  the Sturm bound are equal.
+* `HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBoundGamma0`: two newforms of the same level,
+  weight and character whose coefficients `a_p` agree at the primes `p` up to the Sturm bound are
+  equal.
 * `HeckeRing.GL2.Newform.eq_of_coeff_eq_of_forall_prime_le`: so do two such newforms whose
   `q`-expansions agree up to any index `m` that every prime up to the Sturm bound is at most.
 
@@ -43,9 +44,9 @@ namespace ModularForm
 
 /-- **The Sturm bound in closed form** (LMFDB `cmf.sturm_bound`): in weight `k ≥ 0`,
 `B(M_k(N, χ)) = ⌊k N ∏_{p ∣ N} (1 + 1 / p) / 12⌋`. -/
-lemma sturmBound_eq {N : ℕ} {k : ℤ} (hk : 0 ≤ k) :
-    (sturmBound N k : ℤ) = ⌊(k : ℚ) * (N * ∏ p ∈ N.primeFactors, (1 + 1 / (p : ℚ))) / 12⌋ := by
-  rw [← index_Gamma0_eq_mul_prod, sturmBound, Int.natCast_div,
+lemma sturmBoundGamma0_eq {N : ℕ} {k : ℤ} (hk : 0 ≤ k) : (sturmBoundGamma0 N k : ℤ) =
+    ⌊(k : ℚ) * (N * ∏ p ∈ N.primeFactors, (1 + 1 / (p : ℚ))) / 12⌋ := by
+  rw [← index_Gamma0_eq_mul_prod, sturmBoundGamma0, Int.natCast_div,
     Int.toNat_of_nonneg (mul_nonneg hk (Nat.cast_nonneg _))]
   exact_mod_cast (Rat.floor_intCast_div_natCast (k * (Gamma0 N).index) 12).symm
 
@@ -58,11 +59,11 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
 /-- **The Sturm bound applies to each space `S_k(N, χ)`** (LMFDB `cmf.sturm_bound`), and so to the
 summand `S_k^{new}(N, χ)` of a newspace: two cusp forms of level `N`, weight `k` and character `χ`
-whose `q`-expansions agree up to the Sturm bound `ModularForm.sturmBound N k` are equal. -/
-lemma eq_of_sturmBound (hf : f ∈ cuspFormCharSpace k χ) (hg : g ∈ cuspFormCharSpace k χ)
-    (h : ∀ n ≤ ModularForm.sturmBound N k, (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) :
-    f = g :=
-  toModularFormₗ_injective <| ModularForm.eq_of_sturmBound
+whose `q`-expansions agree up to the Sturm bound `ModularForm.sturmBoundGamma0 N k` are equal. -/
+lemma eq_of_sturmBoundGamma0 (hf : f ∈ cuspFormCharSpace k χ) (hg : g ∈ cuspFormCharSpace k χ)
+    (h : ∀ n ≤ ModularForm.sturmBoundGamma0 N k,
+      (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) : f = g :=
+  toModularFormₗ_injective <| ModularForm.eq_of_sturmBoundGamma0
     ((coe_mem_modFormCharSpace_iff k χ f).mpr hf) ((coe_mem_modFormCharSpace_iff k χ g).mpr hg) h
 
 end CuspForm
@@ -75,10 +76,10 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {f g : Newform N k}
 `cmf.sturm_bound`; Stein, Theorem 9.21 with `I = ∅`, over `ℂ` and at every level): two newforms of
 level `N`, weight `k` and the same character whose coefficients `a_p` agree at every prime
 `p ≤ B(M_k(N, χ))` are equal. -/
-lemma eq_of_forall_prime_le_sturmBound (hχ : f.χ = g.χ) (h : ∀ p ≤ ModularForm.sturmBound N k,
-    p.Prime → (qExpansion 1 f.toCuspForm).coeff p = (qExpansion 1 g.toCuspForm).coeff p) :
-    f = g := by
-  refine eq_of_sturmBound hχ fun n hn ↦ ?_
+lemma eq_of_forall_prime_le_sturmBoundGamma0 (hχ : f.χ = g.χ)
+    (h : ∀ p ≤ ModularForm.sturmBoundGamma0 N k, p.Prime →
+      (qExpansion 1 f.toCuspForm).coeff p = (qExpansion 1 g.toCuspForm).coeff p) : f = g := by
+  refine eq_of_sturmBoundGamma0 hχ fun n hn ↦ ?_
   induction n using Nat.recOnPrimeCoprime with
   | zero =>
     simp only [CuspFormClass.qExpansion_coeff_zero _ one_pos (one_mem_strictPeriods_Gamma1_map N)]
@@ -109,8 +110,8 @@ as every prime `p ≤ B(M_k(N, χ))` is at most `m`. When the Sturm bound is at 
 such `m` is the largest prime not exceeding it, which is smaller than the Sturm bound whenever the
 latter is composite. -/
 lemma eq_of_coeff_eq_of_forall_prime_le (hχ : f.χ = g.χ) {m : ℕ}
-    (hm : ∀ p ≤ ModularForm.sturmBound N k, p.Prime → p ≤ m) (h : ∀ n ≤ m,
+    (hm : ∀ p ≤ ModularForm.sturmBoundGamma0 N k, p.Prime → p ≤ m) (h : ∀ n ≤ m,
     (qExpansion 1 f.toCuspForm).coeff n = (qExpansion 1 g.toCuspForm).coeff n) : f = g :=
-  eq_of_forall_prime_le_sturmBound hχ fun p hp hpp ↦ h p (hm p hp hpp)
+  eq_of_forall_prime_le_sturmBoundGamma0 hχ fun p hp hpp ↦ h p (hm p hp hpp)
 
 end HeckeRing.GL2.Newform

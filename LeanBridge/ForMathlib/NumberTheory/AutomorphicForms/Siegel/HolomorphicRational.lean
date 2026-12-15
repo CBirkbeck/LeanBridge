@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DirectSum
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
-import TauCeti.MeasureTheory.Function.AEEqOfIntegralContinuous
+import TauCeti.MeasureTheory.Function.AEEqOfIntegral.Continuous
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Classification
 import TauCeti.RepresentationTheory.Compact.Averaging
 
@@ -98,7 +98,7 @@ private lemma exists_mem_rationalFunctions_eq {a : C(unitaryGroup (Fin n) ℂ, �
     (ha : a ∈ StarAlgebra.adjoin ℂ (range (uncurry (entries n)))) :
     ∃ r ∈ rationalFunctions ℂ n, (fun u ↦ r (Unitary.toUnits u)) = a := by
   refine Algebra.adjoin_le (S := ((rationalFunctions ℂ n).map <| AlgHom.pi fun u ↦
-    Pi.evalAlgHom ℂ _ (Unitary.toUnits u)).comap <| ContinuousMap.coeFnAlgHom ℂ) ?_ ha
+    Pi.evalAlgHom ℂ _ (Unitary.toUnits u)).comap <| FunLike.coeAlgHom ℂ _) ?_ ha
   rintro b (⟨⟨i, j⟩, rfl⟩ | ⟨⟨i, j⟩, hb⟩)
   · exact ⟨_, polynomialFunctions_le_rationalFunctions (entry_mem_polynomialFunctions i j), rfl⟩
   · exact ⟨_, entry_inv_mem_rationalFunctions j i, funext fun u ↦
@@ -155,9 +155,8 @@ lemma Representation.exists_mem_rationalFunctions_of_continuous
     have hP' :
         eval (fun p ↦ (A.val * u.val) p.1 p.2) P = (A.val.det * u.val.det) ^ m * a (A * u) := by
       simpa [← hr] using (hP (Unitary.toUnits (A * u))).symm
-    simp only [ContinuousMap.mul_apply, aeval_sum_smul_entries_apply, hP',
-      ContinuousMap.smul_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mulLeft, hκ', b,
-      ContinuousMap.coe_mk]
+    simp only [mul_apply, aeval_sum_smul_entries_apply, hP', smul_apply, ContinuousMap.comp_apply,
+      ContinuousMap.coe_mulLeft, hκ', b, ContinuousMap.coe_mk]
     linear_combination (A.val.det ^ m * a (A * u) * κ v u) * congr($hu ^ m)
   exact (inv_mul_eq_iff_eq_mul₀ <| pow_ne_zero m (UnitaryGroup.det_isUnit A).ne_zero).mpr <|
     (hQ A).trans <| (congrArg _ hA).trans <| (map_smul _ _ _).trans <| congrArg _ <|

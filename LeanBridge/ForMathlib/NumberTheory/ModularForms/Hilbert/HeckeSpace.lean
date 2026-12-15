@@ -76,6 +76,17 @@ lemma det_mul_mul_inv_heckeDiagonal (hg : IsTotallyPositive g.det.val) {α : GL 
     (hα : α.det = 1) : (g * α * (heckeDiagonal g.det hg : GL (Fin 2) F)⁻¹).det = 1 := by
   rw [map_mul, map_mul, map_inv, hα, det_heckeDiagonal, mul_one, mul_inv_cancel]
 
+open scoped Classical in
+lemma IsHolomorphic.add (hf : IsHolomorphic f) (hf' : IsHolomorphic f') :
+    IsHolomorphic (f + f') := by
+  rw [IsHolomorphic] at *
+  exact hf.add hf'
+
+open scoped Classical in
+lemma IsHolomorphic.smul (a : ℂ) (hf : IsHolomorphic f) : IsHolomorphic (a • f) := by
+  rw [IsHolomorphic] at *
+  exact hf.const_smul a
+
 variable [NumberField F]
 
 open scoped Classical in
@@ -101,7 +112,7 @@ lemma IsHolomorphic.slash (hg : IsTotallyPositive g.det.val) (hf : IsHolomorphic
       fun_prop
     exact hnum.mul <| (differentiableOn_denom w).fun_inv fun z hz ↦ denom_ne_zero_of_im _ (hz w).ne'
   have hfΦ : DifferentiableOn ℂ (fun z : {w : InfinitePlace F // w.IsReal} → ℂ ↦
-      f (smul g fun w ↦ ofComplex (z w))) {z | ∀ w, 0 < (z w).im} := by
+      f (HilbertModularForm.smul g fun w ↦ ofComplex (z w))) {z | ∀ w, 0 < (z w).im} := by
     refine (hf.comp hΦ fun z hz w ↦ ?_).congr fun z hz ↦ ?_
     · rw [← coe_smul_ofComplex hg hz]
       exact UpperHalfPlane.im_pos _
@@ -123,17 +134,6 @@ lemma IsHolomorphic.slash (hg : IsTotallyPositive g.det.val) (hf : IsHolomorphic
     refine h.congr fun z hz ↦ ?_
     rw [ofComplex_apply_of_im_pos (hz w)]
   exact (hA.fun_inv fun z _ ↦ automorphyFactor_ne_zero _ _ _ hg).mul hfΦ
-
-open scoped Classical in
-lemma IsHolomorphic.add (hf : IsHolomorphic f) (hf' : IsHolomorphic f') :
-    IsHolomorphic (f + f') := by
-  rw [IsHolomorphic] at *
-  exact hf.add hf'
-
-open scoped Classical in
-lemma IsHolomorphic.smul (a : ℂ) (hf : IsHolomorphic f) : IsHolomorphic (a • f) := by
-  rw [IsHolomorphic] at *
-  exact hf.const_smul a
 
 lemma slash_heckeDiagonal : slash k (heckeDiagonal π hπ) f = fun z ↦
     (automorphyFactor k (heckeDiagonal π hπ) fun _ ↦ UpperHalfPlane.I)⁻¹ *

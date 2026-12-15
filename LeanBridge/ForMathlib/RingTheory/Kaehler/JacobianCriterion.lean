@@ -287,7 +287,7 @@ variable [Fintype ι] {π}
 
 lemma finrank_tensorProduct_add_finrank_span (hπ : Function.Surjective π) :
     finrank L (L ⊗[A] Ω[A⁄F]) + finrank L (Submodule.span L ((fun g j ↦
-      algebraMap A L (π (pderiv j g))) '' (RingHom.ker π : Set (MvPolynomial ι F)))) =
+      algebraMap A L (π (pderiv j g))) '' RingHom.ker (π : MvPolynomial ι F →+* A))) =
         Fintype.card ι := by
   classical
   let P : Algebra.Generators F A ι := .ofSurjective (π ∘ X) (by rwa [← aeval_unique π])
@@ -313,7 +313,7 @@ lemma finrank_tensorProduct_add_finrank_span (hπ : Function.Surjective π) :
     rw [h, ← Cotangent.mk_surjective.range_comp]
     rfl
   have hrange : (LinearMap.range cc).map bL.equivFun.toLinearMap = Submodule.span L ((fun g j ↦
-      algebraMap A L (π (pderiv j g))) '' (RingHom.ker π : Set (MvPolynomial ι F))) := by
+      algebraMap A L (π (pderiv j g))) '' RingHom.ker (π : MvPolynomial ι F →+* A)) := by
     rw [LinearMap.range_eq_map, ← htop, Submodule.map_span, Submodule.map_span, ← Set.range_comp,
       ← Set.range_comp]
     congr 1
@@ -338,15 +338,16 @@ variable [Fintype σ]
 
 lemma rank_jacobianAt_le_finrank_span (hf : ∀ i, π (f i) = 0) : (π.jacobianAt f L).rank ≤
     finrank L (Submodule.span L ((fun g j ↦ algebraMap A L (π (pderiv j g))) ''
-      (RingHom.ker π : Set (MvPolynomial ι F)))) := by
+      RingHom.ker (π : MvPolynomial ι F →+* A))) := by
   rw [← Matrix.finrank_span_range_row]
   refine Submodule.finrank_mono (Submodule.span_mono ?_)
   rintro _ ⟨i, rfl⟩
   exact ⟨f i, hf i, rfl⟩
 
-lemma rank_jacobianAt_eq_finrank_span (hf : Ideal.span (Set.range f) = RingHom.ker π) :
+lemma rank_jacobianAt_eq_finrank_span
+    (hf : Ideal.span (Set.range f) = RingHom.ker (π : MvPolynomial ι F →+* A)) :
     (π.jacobianAt f L).rank = finrank L (Submodule.span L ((fun g j ↦
-      algebraMap A L (π (pderiv j g))) '' (RingHom.ker π : Set (MvPolynomial ι F)))) := by
+      algebraMap A L (π (pderiv j g))) '' RingHom.ker (π : MvPolynomial ι F →+* A))) := by
   have hf' (i : σ) : π (f i) = 0 := hf.le (Ideal.subset_span ⟨i, rfl⟩)
   refine (rank_jacobianAt_le_finrank_span f L hf').antisymm ?_
   rw [← Matrix.finrank_span_range_row]
@@ -373,7 +374,7 @@ lemma finrank_tensorProduct_add_rank_jacobianAt_le (hπ : Function.Surjective π
 `L ⊗ Ω[A⁄F]` at a point `A → L` and the rank of the Jacobian matrix `(∂fᵢ/∂Xⱼ)` there add up to `n`.
 -/
 lemma finrank_tensorProduct_add_rank_jacobianAt (hπ : Function.Surjective π)
-    (hf : Ideal.span (Set.range f) = RingHom.ker π) :
+    (hf : Ideal.span (Set.range f) = RingHom.ker (π : MvPolynomial ι F →+* A)) :
     finrank L (L ⊗[A] Ω[A⁄F]) + (π.jacobianAt f L).rank = Fintype.card ι := by
   rw [rank_jacobianAt_eq_finrank_span f L hf]
   exact finrank_tensorProduct_add_finrank_span L hπ
@@ -410,7 +411,8 @@ lemma mem_freeLocus_of_rank_jacobianAt_eq (hπ : Function.Surjective π) (hf : �
 `fᵢ` generate the ideal of an affine variety `V` of dimension `d` over a perfect field, `V` is
 non-singular at a point `P` exactly when the Jacobian matrix `(∂fᵢ/∂Xⱼ)(P)` has rank `n - d`. -/
 lemma mem_freeLocus_iff_rank_jacobianAt_eq (hπ : Function.Surjective π)
-    (hf : Ideal.span (Set.range f) = RingHom.ker π) (hd : ringKrullDim A = d) :
+    (hf : Ideal.span (Set.range f) = RingHom.ker (π : MvPolynomial ι F →+* A))
+    (hd : ringKrullDim A = d) :
     ⟨RingHom.ker (algebraMap A L), RingHom.ker_isPrime _⟩ ∈ freeLocus A Ω[A⁄F] ↔
       (π.jacobianAt f L).rank = Fintype.card ι - d := by
   have : Algebra.FiniteType F A := .of_surjective π hπ
@@ -437,8 +439,8 @@ at the kernel of evaluation at `a`. -/
 lemma mem_freeLocus_of_rank_jacobian_eq (hf : ∀ i, f i ∈ I)
     (hd : ringKrullDim (MvPolynomial ι F ⧸ I) = d)
     (h : (Matrix.of fun i j ↦ aeval a (pderiv j (f i))).rank = Fintype.card ι - d) :
-    ⟨RingHom.ker (Quotient.liftₐ I (aeval a) ha), RingHom.ker_isPrime _⟩ ∈
-      freeLocus (MvPolynomial ι F ⧸ I) Ω[MvPolynomial ι F ⧸ I⁄F] := by
+    ⟨RingHom.ker (Quotient.liftₐ I (aeval a) ha : MvPolynomial ι F ⧸ I →+* K),
+      RingHom.ker_isPrime _⟩ ∈ freeLocus (MvPolynomial ι F ⧸ I) Ω[MvPolynomial ι F ⧸ I⁄F] := by
   let _ : Algebra (MvPolynomial ι F ⧸ I) K := (Quotient.liftₐ I (aeval a) ha).toAlgebra
   exact (Quotient.mkₐ F I).mem_freeLocus_of_rank_jacobianAt_eq f K (Quotient.mkₐ_surjective F I)
     (fun i ↦ Quotient.eq_zero_iff_mem.mpr (hf i)) hd h
@@ -449,8 +451,8 @@ lemma mem_freeLocus_of_rank_jacobian_eq (hf : ∀ i, f i ∈ I)
 exactly when the Jacobian matrix `(∂fᵢ/∂Xⱼ)(a)` has rank `n - d`. -/
 lemma mem_freeLocus_iff_rank_jacobian_eq (hf : Ideal.span (Set.range f) = I)
     (hd : ringKrullDim (MvPolynomial ι F ⧸ I) = d) :
-    ⟨RingHom.ker (Quotient.liftₐ I (aeval a) ha), RingHom.ker_isPrime _⟩ ∈
-      freeLocus (MvPolynomial ι F ⧸ I) Ω[MvPolynomial ι F ⧸ I⁄F] ↔
+    ⟨RingHom.ker (Quotient.liftₐ I (aeval a) ha : MvPolynomial ι F ⧸ I →+* K),
+      RingHom.ker_isPrime _⟩ ∈ freeLocus (MvPolynomial ι F ⧸ I) Ω[MvPolynomial ι F ⧸ I⁄F] ↔
         (Matrix.of fun i j ↦ aeval a (pderiv j (f i))).rank = Fintype.card ι - d := by
   let _ : Algebra (MvPolynomial ι F ⧸ I) K := (Quotient.liftₐ I (aeval a) ha).toAlgebra
   exact (Quotient.mkₐ F I).mem_freeLocus_iff_rank_jacobianAt_eq f K (Quotient.mkₐ_surjective F I)

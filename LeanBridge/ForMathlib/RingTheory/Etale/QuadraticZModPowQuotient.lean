@@ -214,7 +214,7 @@ lemma isPrime_span_natCast_quadraticAlgebra_int : (Ideal.span {(p : QuadraticAlg
 
 lemma isPrime_span_natCast_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (f : R ≃+* S)
     {n : ℕ} (h : (Ideal.span {(n : R)}).IsPrime) : (Ideal.span {(n : S)}).IsPrime := by
-  rw [← map_natCast f, ← Set.image_singleton, ← Ideal.map_span]
+  rw [← map_natCast (f : R →+* S), ← Set.image_singleton, ← Ideal.map_span]
   exact Ideal.map_isPrime_of_equiv f
 
 lemma not_isSquare_discr_nonsplitCartan_int : ¬IsSquare

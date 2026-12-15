@@ -1,6 +1,6 @@
 import Mathlib.AlgebraicGeometry.Group.Affine
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
-import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
+import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 
 /-!
