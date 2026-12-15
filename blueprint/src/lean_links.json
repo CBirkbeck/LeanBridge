@@ -508,6 +508,16 @@
   "av.is_product": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product"
   },
+  "av.isogeny_class": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "CategoryTheory.isIsomorphicSetoid": "Mathlib.CategoryTheory.IsomorphismClasses",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
+  },
   "av.semiabelian_variety": {
     "TauCeti.AlgebraicGeometry.SemiabelianVariety": "LeanBridge.ForMathlib.AlgebraicGeometry.SemiabelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.IsTorusGroupScheme": "LeanBridge.ForMathlib.AlgebraicGeometry.SemiabelianVariety.Basic",
@@ -1028,7 +1038,7 @@
     "ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
     "ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.EisensteinNewform",
     "ModularForm.eisensteinSpanNew_two_one_eq_sup": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.EisensteinNewform",
-    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanPetersson"
+    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal"
   },
   "cmf.eisenstein_series": {
     "EisensteinSeries.charEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Series",
@@ -1163,6 +1173,16 @@
     "HeckeRing.GL2.Newform.IsGaloisConjugateBy.innerTwistMultiplicity_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
     "MulChar.galoisOrbit": "TauCeti.NumberTheory.MulChar.GaloisOrbit"
   },
+  "cmf.inner_twist_proved": {
+    "HeckeRing.GL2.Newform.HasInnerTwist": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist",
+    "ModularForm.sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
+    "HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
+    "HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistSturm",
+    "ModularForm.eq_of_sturmBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound",
+    "ModularForm.twistOfFactorsThrough_mem_modFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SharpLevel",
+    "HeckeRing.GL2.Newform.exists_isTwistBy": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic"
+  },
   "cmf.label": {
     "HeckeRing.GL2.NewformOrbit.lmfdbLabel": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LmfdbLabel",
     "HeckeRing.GL2.Newform.lmfdbLabel": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LmfdbLabel",
@@ -1225,7 +1245,7 @@
     "ModularForm.modFormsOld_sup_modFormsNew": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanModularNewOld",
     "ModularForm.disjoint_modFormsOld_modFormsNew": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanModularNewOld",
     "ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace",
-    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanPetersson"
+    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal"
   },
   "cmf.newform": {
     "HeckeRing.GL2.Newform": "TauCeti.NumberTheory.ModularForms.Newforms.Newform",
@@ -1406,7 +1426,7 @@
     "ModularForm.eisensteinSpanNew": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
     "ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
     "ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld",
-    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanPetersson"
+    "ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal"
   },
   "cmf.trace_bound": {
     "HeckeRing.GL2.Newform.traceBound": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceBound",
@@ -1718,16 +1738,6 @@
     "WeierstrassCurve.free_tateModule": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic",
     "WeierstrassCurve.finrank_tateModule": "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Basic"
   },
-  "ec.period": {
-    "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
-    "WeierstrassCurve.localPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
-    "WeierstrassCurve.complexPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
-    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
-    "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.realPeriod_eq_of_basis_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.complexPeriod_eq_of_basis": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriodLattice",
-    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
-  },
   "ec.potential_good_reduction": {
     "WeierstrassCurve.HasPotentialEverywhereGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction",
     "WeierstrassCurve.HasEverywhereGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction",
@@ -1748,15 +1758,6 @@
     "TauCeti.abcConjecture_iff_forall_finite": "TauCeti.NumberTheory.AbcConjecture",
     "LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroRatioConjecture": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatioConjecture",
     "LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroConjecture": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc"
-  },
-  "ec.q.bsdconjecture": {
-    "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.numberFieldTamagawaProduct": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa",
-    "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic",
-    "WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
-    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
   },
   "ec.q.canonical_height": {
     "WeierstrassCurve.Affine.Point.canonicalHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic",
@@ -1782,16 +1783,6 @@
     "WeierstrassCurve.not_hasCM_of_rat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
     "WeierstrassCurve.Affine.invariantDifferentialScalarHom": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar"
   },
-  "ec.q.faltings_height": {
-    "WeierstrassCurve.latticeFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
-    "WeierstrassCurve.latticeStableFaltingsHeight": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
-    "WeierstrassCurve.neronLattice": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice",
-    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
-    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.latticeStableFaltingsHeight_variableChange": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
-    "WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice",
-    "WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice"
-  },
   "ec.q.frey": {
     "TauCeti.freyCurve": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic",
     "TauCeti.isElliptic_freyCurve_iff_ne_zero": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic"
@@ -1812,26 +1803,6 @@
     "WeierstrassCurve.minimalPairModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel",
     "WeierstrassCurve.naiveHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel",
     "WeierstrassCurve.shortEquationHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel"
-  },
-  "ec.q.period_lattice": {
-    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
-    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.exists_basis_periodLattice_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.exists_basis_periodLattice_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.card_connectedComponents_eq_realComponentCount": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
-    "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.realPeriod_eq_of_basis_of_neg": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential"
-  },
-  "ec.q.real_period": {
-    "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
-    "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
-    "Submodule.leastPositiveRealPeriod": "TauCeti.Algebra.Module.ZLattice.RealPeriod",
-    "WeierstrassCurve.reducedMinimalModel": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced",
-    "WeierstrassCurve.card_connectedComponents_eq_realComponentCount": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
-    "WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.RealComponents",
-    "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
-    "WeierstrassCurve.periodLattice_map_variableChange": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice"
   },
   "ec.q.reduction_type": {
     "WeierstrassCurve.LFunction_apply_absNorm_eq_frobeniusTrace": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LFunctionCoefficient",
@@ -3578,6 +3549,16 @@
     "Matrix.GeneralLinearGroup.IsEllipticPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EllipticPoint",
     "Matrix.GeneralLinearGroup.smul_eq_self_iff_eq_ellipticPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EllipticPoint"
   },
+  "hmsurface.euler_number": {
+    "AlgebraicGeometry.Scheme.topologicalEulerNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EulerNumber",
+    "AlgebraicGeometry.Scheme.bettiNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EulerNumber",
+    "AlgebraicGeometry.Scheme.ComplexPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EulerNumber",
+    "TopCat.singularCohomology": "TauCeti.AlgebraicTopology.Cohomology.Basic",
+    "AlgebraicGeometry.Scheme.ComplexPoint.homeomorphPoints": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComplexPointTopology",
+    "TauCeti.SchemePointTopology.pointsFunctor": "TauCeti.Topology.Algebra.PointTopology.Scheme.Functor",
+    "AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComplexPointTopology",
+    "AlgebraicGeometry.Scheme.topologicalEulerNumber_eq_sum_pointsFunctor": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComplexPointTopology"
+  },
   "hmsurface.kodaira_dimension": {
     "AlgebraicGeometry.Scheme.kodairaDimension": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.KodairaDimension",
     "AlgebraicGeometry.Scheme.PlurigenusIsBigO": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.KodairaDimension",
@@ -4725,8 +4706,8 @@
   },
   "lfunction.zfunction": {
     "AnalyticLFunction.zFunction": "LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction",
-    "riemannSiegelTheta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannSiegelTheta",
-    "ofReal_hardyZ_eq_exp_mul_riemannZeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannSiegelTheta",
+    "TauCeti.riemannSiegelTheta": "TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.Basic",
+    "TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul": "TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.HardyZ",
     "AnalyticLFunction.ofReal_zFunction": "LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction",
     "AnalyticLFunction.eventually_zFunction_pos": "LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction",
     "AnalyticLFunction.contDiff_zFunction": "LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunctionZeros",

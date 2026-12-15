@@ -1106,7 +1106,7 @@ Tau Ceti Review: [`TauCeti.TateModule`](https://taucetiproject.org/review/#/d/Ta
 Depends on: {uses "av.tate_module"}[] {uses "ec.endomorphism"}[] {uses "group.galois.absolute"}[]
 :::
 
-:::definition "ec.period" (lean := "WeierstrassCurve.globalPeriod, WeierstrassCurve.localPeriod, WeierstrassCurve.complexPeriod, WeierstrassCurve.realPeriod, WeierstrassCurve.realPeriod_eq_of_basis_of_pos, WeierstrassCurve.realPeriod_eq_of_basis_of_neg, WeierstrassCurve.complexPeriod_eq_of_basis, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential")
+:::definition "ec.period"
 *Global period of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.period))
 
 The *global period* $`\Omega(E/K)` of an {bpref "ec"}[elliptic curve] defined over a {bpref "nf"}[number field] $`K` is a product of local factors $`\Omega_v(E_v/K_v)`, one for each infinite {bpref "nf.place"}[place] $`v` of $`K`.  Here, $`K_v` denotes the completion of $`K` at $`v` (so $`K_v=\R` for a real place and $`K_v=\C` for a complex place), and $`E_v` denotes the {bpref "ec.base_change"}[base change] of $`E` to $`K_v`.
@@ -1134,6 +1134,8 @@ In general, given an arbitrary model for $`E` with discriminant $`\Delta(E)`, we
 $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\prod_{v}\Omega_v(E_v),`
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod).
 
@@ -1246,7 +1248,7 @@ that the above invariants combine to give the order of vanishing and the first n
 Depends on: {uses "ec.analytic_sha_order"}[] {uses "ec.q.bsdconjecture"}[] {uses "ec.q.real_period"}[] {uses "ec.q.tamagawa_numbers"}[] {uses "ec.rank"}[] {uses "ec.regulator"}[] {uses "ec.torsion_order"}[]
 :::
 
-:::definition "ec.q.bsdconjecture" (lean := "WeierstrassCurve.StrongBirchSwinnertonDyer, WeierstrassCurve.numberFieldTamagawaProduct, WeierstrassCurve.Affine.regulator, WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal, WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal, WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential")
+:::definition "ec.q.bsdconjecture"
 *Birch and Swinnerton-Dyer conjecture.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.bsdconjecture))
 
 The *Birch and Swinnerton-Dyer* conjecture is one of the Millennium Prize Problems listed by the Clay Mathematics Institute. It relates the order of vanishing and the first non-zero Taylor series coefficient of  the {bpref "lfunction"}[L-function] associated to an {bpref "ec"}[elliptic curve] $`E` defined over $`\Q` at the {bpref "lfunction.central_point"}[central point] $`s=1` to certain arithmetic data, the {bpref "ec.q.bsd_invariants"}[BSD invariants] of $`E`.
@@ -1277,6 +1279,8 @@ The quantities appearing in this formula are the {bpref "ec.q.bsd_invariants"}[B
 - $`E(\Q)_{\rm tor}` is the {bpref "ec.torsion_order"}[torsion order] of $`E(\Q)` (a positive integer).
 
 There is a similar conjecture for {bpref "ag.abelian_variety"}[abelian varieties], in which the real period is replaced by the covolume of the period lattice.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.StrongBirchSwinnertonDyer`, `WeierstrassCurve.numberFieldTamagawaProduct`, `WeierstrassCurve.Affine.regulator`, `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal`, `WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Tau Ceti Review: [`WeierstrassCurve.Affine.regulator`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator).
 
@@ -1387,7 +1391,7 @@ Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/T
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.geom_endomorphism_ring"}[]
 :::
 
-:::definition "ec.q.faltings_height" (lean := "WeierstrassCurve.latticeFaltingsHeight, WeierstrassCurve.latticeStableFaltingsHeight, WeierstrassCurve.neronLattice, WeierstrassCurve.periodLattice, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.latticeStableFaltingsHeight_variableChange, WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq, WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ")
+:::definition "ec.q.faltings_height"
 *Faltings height of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.faltings_height))
 
 The *Faltings height* of an {bpref "ec"}[elliptic curve] $`E` defined over $`\Q` is the quantity
@@ -1402,6 +1406,8 @@ $$`h_{\mathrm{stable}}(E) = \frac{1}{12}(\log\mathrm{denom}(j)-\log(|\Delta|)) -
 
 where $`j` is the {bpref "ec.j_invariant"}[$`j`-invariant] of $`E`, $`\Delta` the {bpref "ec.discriminant"}[discriminant] of any model of $`E` and $`A` the covolume of the period lattice of that model.
 The stable height is independent of the model of $`E`, and the unstable and stable heights are equal for {bpref "ec.semistable"}[semistable] curves, for which $`\mathrm{denom}(j)=|\Delta|`.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.latticeFaltingsHeight`, `WeierstrassCurve.latticeStableFaltingsHeight`, `WeierstrassCurve.neronLattice`, `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.latticeStableFaltingsHeight_variableChange`, `WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq`, `WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ`.
 
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.semistable"}[]
 :::
@@ -1646,7 +1652,7 @@ NB It has not yet been proved in all cases that the first curve in each class is
 Depends on: {uses "ec.isogeny_class"}[] {uses "ec.q"}[] {uses "ec.q.conductor"}[]
 :::
 
-:::definition "ec.q.period_lattice" (lean := "WeierstrassCurve.periodLattice, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP, WeierstrassCurve.exists_basis_periodLattice_of_pos, WeierstrassCurve.exists_basis_periodLattice_of_neg, WeierstrassCurve.card_connectedComponents_eq_realComponentCount, WeierstrassCurve.realPeriod_eq_of_basis_of_pos, WeierstrassCurve.realPeriod_eq_of_basis_of_neg")
+:::definition "ec.q.period_lattice"
 *Period lattice of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.period_lattice))
 
 For $`E` an {bpref "ec"}[elliptic curve] defined over $`\C` by a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation] with coefficients $`a_1,a_2,a_3,a_4,a_6`, the *period lattice* of $`E` is the set $`\Lambda` of periods of the invariant differential $`dx/(2y+a_1x+a_3)`, which is a discrete lattice of {bpref "group.rank"}[rank] $`2` in $`\C`.   There is an isomorphism (of complex Lie groups) $`\C/\Lambda \cong E(\C)` defined in terms of the Weierstrass $`\wp`-function.
@@ -1661,15 +1667,19 @@ The *real period*  of $`E` is defined to be $`2x` in each case, so is equal to t
 
 Note that the period lattice depends on the choice of Weierstrass model of $`E`; different models have {bpref "ec.q.real_period"}[homothetic] lattices.  For elliptic curves defined over $`\Q`, the period lattice associated to a {bpref "ec.global_minimal_model"}[global minimal model] of $`E` is called the *N\'e;ron lattice* of $`E`.  The real period of the Ne;ron lattice is denoted $`\Omega_E`, and appears in the Birch Swinnerton-Dyer conjecture for $`E`.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP`, `WeierstrassCurve.exists_basis_periodLattice_of_pos`, `WeierstrassCurve.exists_basis_periodLattice_of_neg`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`.
+
 Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.real_period"}[] {uses "ec.weierstrass_coeffs"}[] {uses "group.rank"}[]
 :::
 
-:::definition "ec.q.real_period" (lean := "WeierstrassCurve.realPeriod, WeierstrassCurve.periodLattice, Submodule.leastPositiveRealPeriod, WeierstrassCurve.reducedMinimalModel, WeierstrassCurve.card_connectedComponents_eq_realComponentCount, WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod, WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential, WeierstrassCurve.periodLattice_map_variableChange")
+:::definition "ec.q.real_period"
 *Real period.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.real_period))
 
 For an elliptic curve $`E` defined over $`\R` with period lattice $`\Lambda`, the *real period* $`\Omega` is the least positive element of $`\Lambda\cap\R` multiplied by the number of components of $`E(\R)`.
 
 When an elliptic curve is defined by means of a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation], the period lattice $`\Lambda` is the lattice of periods of the invariant differential $`dx/(2y+a_1x+a_3)`.  Different Weierstrass models defining {bpref "ec.weierstrass_isomorphism"}[isomorphic]  curves have period lattices which are *homothetic*, meaning that they differ by a nonzero multiplicative constant.  When we speak of *the* period lattice or *the* real period for an elliptic curve defined over $`\Q`, we always mean the lattice and period associated with a {bpref "ec.q.minimal_weierstrass_equation"}[minimal] equation.
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.realPeriod`, `WeierstrassCurve.periodLattice`, `Submodule.leastPositiveRealPeriod`, `WeierstrassCurve.reducedMinimalModel`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.periodLattice_map_variableChange`.
 
 Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
 

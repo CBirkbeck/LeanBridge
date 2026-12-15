@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-646 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+648 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -725,7 +725,7 @@ open Verso.Genre.Manual
 
   The definition of a profinite group is entirely general (GL2(Zhat) is only an example) and is also cited by shimcurve.enhanced\_group, so it belongs in general group theory; gl2 is the alternative because gl2.open and gl2.index build on it. Another possible category: 'gl2'. Confidence: medium.
 
-# Fields › Local fields (1–15 of 32)
+# Fields › Local fields (1–15 of 33)
 
 * [`lf.associated_inertia`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___associated_inertia_FLQQ_--statement) — Associated inertia. Kind: Errors in the text. Category: Error or typo.
 
@@ -1069,6 +1069,24 @@ open Verso.Genre.Manual
   the multiset of wild Swan slopes of $L/K$.
   ```
 
+* [`lf.indices_of_inseparability`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___indices_of_inseparability_FLQQ_--statement) — Indices of inseparability. Kind: Errors in the text. Category: Error or typo.
+
+  The indices alone do not determine the slopes; with the degree \$n=\[L:K'\]\$ they do. For ℚ₃\[x\]/(x³ + 3x² + 3) and ℚ₃\[x\]/(x⁶ + 3x² + 3), totally ramified of degrees 3 and 6 over ℚ₃, the indices \[i₀, i₁\] are \[2, 0\] and the rams \[1\], but the Swan slopes are 1 and 1/2. The corrected sentence is proved in LeanBridge (rounds BC and BD).
+
+  Old:
+
+  ```
+  indices of inseparability determine the usual
+  ```
+
+  New:
+
+  ```
+  indices of inseparability, together with $n$, determine the usual
+  ```
+
+# Fields › Local fields (16–30 of 33)
+
 * [`lf.jump_set`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___jump_set_FLQQ_--statement) — Jump set. Kind: Errors in the text. Category: Error or typo.
 
   The u\_i = v\_K(α\_i − 1) are positive ("an increasing sequence of r + 1 positive integers"), so each α\_i ≠ 1 is a 1-unit with v\_K(α\_i) = 0; then the first condition fails (p \| 0) and the second is impossible, which would force every α\_i = 1 and ζ\_p = 1. The conditions must be on v\_K(α\_i − 1), which is positive for a 1-unit. The sequence is \[u\_0, u\_1, …, u\_r\]. Also: The values u\_i are not independent of the choice of the α\_i under the knowl's conditions alone. For K = ℚ₂\[x\]/(x⁴+2x³+2x²+2) (2.1.4.6a2.1), −1 has factorisations meeting all the conditions with sequences \[1,2,7\] and \[1,5,7\], the second failing ρ(5) = 9 ≤ 7 (recomputed by exact arithmetic in round ZR; the LMFDB stores \[1,2,7\]). The missing condition is Pagano's (C.1), ρ(u\_i) ≤ u\_\{i+1\}, arXiv:1810.09975v1, §1.2 p. 3 and §1.4 p. 13. Separately, the jump set alone does not determine the filtered structure of the 1-units: Pagano §1.4 p. 13 says it does so together with p and the residue field degree, and ℚ₂ (2.1.1.0a1.1), its unramified quadratic extension (2.2.1.0a1.1) and ℚ₃(√−3) (3.1.2.1a1.1) all have jump set \[1\].
@@ -1156,8 +1174,6 @@ open Verso.Genre.Manual
   ```
   together with $p$ and the residue field degree of $K$ determines the structure of the 1-units of $K$ as a
   ```
-
-# Fields › Local fields (16–30 of 32)
 
 * [`lf.local_field`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___local_field_FLQQ_--statement) — Local field. Kind: Errors in the text. Category: Error or typo.
 
@@ -1461,6 +1477,8 @@ open Verso.Genre.Manual
   the wild (greater than $1$) {{KNOWL('lf.slopes', 'Artin
   ```
 
+# Fields › Local fields (31–33 of 33)
+
 * [`lf.top_slope`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___top_slope_FLQQ_--statement) — Top Artin slope for an extension of local fields. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   The link goes to lf.slopes, whose Artin slope content of L/K is the visible \[a\_1, …, a\_w\]\_ε\^f, but the notation \[s\_1, …, s\_k\]\_t\^u is the Galois slope content of lf.slope\_content. The three cases hold for both (the top break is visible), so the editors should pick one; the alternative is to keep lf.slopes, write \[a\_1, …, a\_w\]\_ε\^f and say that a\_w is the largest visible wild slope.
@@ -1476,8 +1494,6 @@ open Verso.Genre.Manual
   ```
   with {{ KNOWL('lf.slope_content', 'Artin slope content') }} $[s_1, \ldots, s_k]_t^u$.
   ```
-
-# Fields › Local fields (31–32 of 32)
 
 * [`lf.visible_slopes`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___visible_slopes_FLQQ_--statement) — Visible slopes. Kind: Errors in the text. Category: Error or typo.
 
@@ -4955,7 +4971,7 @@ open Verso.Genre.Manual
 
   Links to hgm.motivic\_galois\_group, which does not exist in the LMFDB (checked against the 2026-10-28 snapshot).
 
-# L-functions (1–15 of 31)
+# L-functions (1–15 of 32)
 
 * [`intro.features`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_intro___features_FLQQ_--statement) — Introduction/Features. Kind: Errors in the text. Category: Error or typo.
 
@@ -5293,7 +5309,7 @@ open Verso.Genre.Manual
   When $N$ is a perfect power $m^n$ with $n > 1$ maximal we write $N$ as $m$e$n$ (otherwise $N$ is written in decimal)
   ```
 
-# L-functions (16–30 of 31)
+# L-functions (16–30 of 32)
 
 * [`lfunction.normalization`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___normalization_FLQQ_--statement) — Normalization of an L-function. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -5337,6 +5353,70 @@ open Verso.Genre.Manual
 
   ```
   if it is not the trivial L-function and cannot be written as a product of two nontrivial L-functions.
+  ```
+
+* [`lfunction.riemann`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___riemann_FLQQ_--statement) — Riemann zeta-function. Kind: Errors in the text. Category: Error or typo.
+
+  (1) 'All of the zeros' means the nontrivial ones: the zeros −2, −4, −6, … lie neither in the critical strip nor on the critical line. (2) N(T) counts the zeros whose ordinates lie between 0 and T; read literally, 'ordinates at most T' also counts the zeros below the real axis, which are infinitely many. (3) The accent in 'de la Vallée Poussin'. The formula for N(T) with its exact main term is proved in LeanBridge (round BI); the bound S(T) = O(log T) is not.
+
+  Old:
+
+  ```
+  location of the {{KNOWL('lfunction.zeros', 'zeros')}}
+  ```
+
+  New:
+
+  ```
+  location of the nontrivial {{KNOWL('lfunction.zeros', 'zeros')}}
+  ```
+
+  Old:
+
+  ```
+  with ordinates at most $T$
+  ```
+
+  New:
+
+  ```
+  with ordinates in $(0, T]$
+  ```
+
+  Old:
+
+  ```
+  that all of the zeros are on the critical line
+  ```
+
+  New:
+
+  ```
+  that all of the nontrivial zeros are on the critical line
+  ```
+
+  Old:
+
+  ```
+  de la Vallee Poussin
+  ```
+
+  New:
+
+  ```
+  de la Vallée Poussin
+  ```
+
+  Old:
+
+  ```
+  i.e. all of the zeros are in the open strip
+  ```
+
+  New:
+
+  ```
+  i.e. all of the nontrivial zeros are in the open strip
   ```
 
 * [`lfunction.selberg_class`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___selberg_class_FLQQ_--statement) — Selberg class of L-functions. Kind: Errors in the text. Category: Error or typo.
@@ -5615,11 +5695,11 @@ open Verso.Genre.Manual
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
 
+# L-functions (31–32 of 32)
+
 * [`af.multiplicative`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___multiplicative_FLQQ_--statement) — Multiplicative arithmetic function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
-
-# L-functions (31–31 of 31)
 
 * [`specialfunction.gamma`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_specialfunction___gamma_FLQQ_--statement) — Euler gamma function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
@@ -6642,9 +6722,9 @@ open Verso.Genre.Manual
   When $\sigma=1$ is the trivial automorphism
   ```
 
-* [`cmf.inner_twist_proved`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___inner_twist_proved_FLQQ_--statement) — Inner twist proved. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+* [`cmf.inner_twist_proved`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Classical-modular-forms/#--informal-preview-_FLQQ_cmf___inner_twist_proved_FLQQ_--statement) — Inner twist proved. Kind: Errors in the text. Category: Error or typo.
 
-  As stated the criterion is neither proved nor refuted, and its proof needs two conditions that the text omits. (1) The Galois conjugate g must have character χφ²: the Sturm bound compares forms of one character, f ⊗ φ has character χφ², and the equalities a\_p(g) = φ(p)a\_p(f) up to B give χ\_g(p) = χ(p)φ(p)² only at the tested primes with a\_p(f) ≠ 0, which need not suffice (for CM forms half of the a\_p vanish). Every inner twist satisfies the condition (Ribet), so no inner twist is lost. It is condition (ii), σ(χ) = χφ², of the rigorous criteria of Best et al., Computing classical modular forms (arXiv:2002.04717, Theorems 11.2.4 and 11.2.8 in the numbering of the arXiv source), with which the LMFDB computed its inner twists (§11.3). (2) At the level lcm(N, cond(φ)², cond(φ)cond(χ)) the forms f ⊗ φ and g ⊗ 1 must agree in every coefficient up to B, so the primes p \| N with p ∤ cond(φ) must be tested as well; testing only the primes p ∤ N cond(φ) is enough at the larger level lcm(N, m², m cond(χ)) with m = lcm(cond(φ), rad(N)). The same paper's Example 11.2.11 (24.2.f.a: two Galois conjugate newforms with the same character agree at 5 and 7, the primes up to the Sturm bound 8 not dividing 24, and first differ at 11) shows, with φ trivial, that the text's test does not identify g as the twist f ⊗ φ; its Remark 11.3.1 says that Magma's InnerTwists, which uses the text's level, implements a weaker form of Theorem 11.2.4 and does not guarantee a rigorous result. Since 2020-01-02 the newform pages no longer mark inner twists as proved (LMFDB commit 5dc559a8, "remove proved (now always true)"), so the editors may prefer to describe Theorem 11.2.8 or to retire the knowl. The corrected text is proved in LeanBridge (round BA). \$\\phi\$ is made \$\\varphi\$, as in the rest of the knowl.
+  As stated the criterion is neither proved nor refuted, and its proof needs two conditions that the text omits. (1) The Galois conjugate g must have character χφ²: the Sturm bound compares forms of one character, f ⊗ φ has character χφ², and the equalities a\_p(g) = φ(p)a\_p(f) up to B give χ\_g(p) = χ(p)φ(p)² only at the tested primes with a\_p(f) ≠ 0, which need not suffice (for CM forms half of the a\_p vanish). Every inner twist satisfies the condition (Ribet), so no inner twist is lost. It is condition (ii), σ(χ) = χφ², of the rigorous criteria of Best et al., Computing classical modular forms (arXiv:2002.04717, Theorems 11.2.4 and 11.2.8 in the numbering of the arXiv source), with which the LMFDB computed its inner twists (§11.3). (2) The level must be larger. At lcm(N, cond(φ)², cond(φ)cond(χ)) the forms f ⊗ φ and g ⊗ 1 must agree in every coefficient up to B, so the primes p \| N with p ∤ cond(φ) would have to be tested as well. Testing only the primes p ∤ N cond(φ), as the text does, is enough at the level lcm(N, m², m cond(χ)), where m is the least common multiple of cond(φ) and the product of the primes dividing N. The same paper's Example 11.2.11 (24.2.f.a: two Galois conjugate newforms with the same character agree at 5 and 7, the primes up to the Sturm bound 8 not dividing 24, and first differ at 11) shows, with φ trivial, that the text's test does not identify g as the twist f ⊗ φ; its Remark 11.3.1 says that Magma's InnerTwists, which uses the text's level, implements a weaker form of Theorem 11.2.4 and does not guarantee a rigorous result. Since 2020-01-02 the newform pages no longer mark inner twists as proved (LMFDB commit 5dc559a8, "remove proved (now always true)"), so the editors may prefer to describe Theorem 11.2.8 or to retire the knowl. The corrected text is proved in LeanBridge (round BA). Of the two corrections that were proved, this one keeps the text's primes and enlarges its level; the other keeps the level and tests the primes p \| N with p ∤ cond(φ) too. \$\\phi\$ is made \$\\varphi\$, as in the rest of the knowl.
 
   Old:
 
@@ -6661,13 +6741,13 @@ open Verso.Genre.Manual
   Old:
 
   ```
-  not dividing the level of $f$ or the conductor of $\varphi$
+  \mathrm{lcm}(N,\mathrm{cond}(\varphi)^2,\mathrm{cond}(\varphi)\mathrm{cond}(\chi)).
   ```
 
   New:
 
   ```
-  not dividing the conductor of $\varphi$
+  \mathrm{lcm}(N,m^2,m\,\mathrm{cond}(\chi)),\quad m=\mathrm{lcm}\Bigl(\mathrm{cond}(\varphi),\prod_{p\mid N}p\Bigr).
   ```
 
   Old:
@@ -11867,9 +11947,9 @@ open Verso.Genre.Manual
   carry no intrinsic meaning.
   ```
 
-* [`g2c.minimal_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___minimal_equation_FLQQ_--statement) — Minimal equation of a hyperelliptic curve. Kind: Errors in the text. Category: Error found while formalising; Error or typo.
+* [`g2c.minimal_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___minimal_equation_FLQQ_--statement) — Minimal equation of a hyperelliptic curve. Kind: Errors in the text. Category: Error found while formalising; Error or typo; Consistency.
 
-  y has weight g + 1, so y² and f(x,z) have weighted degree 2g + 2; 6 is the case g = 2. Also: With 'ag.hyperelliptic\_curve''s definition (a 2-to-1 map to ℙ¹ over the algebraic closure), a hyperelliptic curve over ℚ has a Weierstrass equation over ℚ only if its canonical conic has a rational point. For odd g this can fail: the genus 3 curve w² = q(x, y, z) on the conic x² + y² + z² = 0 (q a general quartic form) has no Weierstrass equation over ℚ. For even g, in particular g = 2, the conic always has a rational point.
+  y has weight g + 1, so y² and f(x,z) have weighted degree 2g + 2; 6 is the case g = 2. Also: With 'ag.hyperelliptic\_curve''s definition (a 2-to-1 map to ℙ¹ over the algebraic closure), a hyperelliptic curve over ℚ has a Weierstrass equation over ℚ only if its canonical conic has a rational point. For odd g this can fail: the genus 3 curve w² = q(x, y, z) on the conic x² + y² + z² = 0 (q a general quartic form) has no Weierstrass equation over ℚ. For even g, in particular g = 2, the conic always has a rational point. Also: Not an error: the third paragraph is true as written, but it repeats the formula g = 4f + h² of g2c.simple\_equation, whose recorded correction (2026-12-07) divides 4f + h² by the largest square dividing its content, as the site does. The change keeps the two knowls consistent and is meant only together with that correction.
 
   Old:
 
@@ -11907,6 +11987,18 @@ open Verso.Genre.Manual
   Over $\Q$, every hyperelliptic curve with a Weierstrass equation has a minimal equation.
   ```
 
+  Old:
+
+  ```
+  {{KNOWL('g2c.simple_equation','simplified equation')}} $y^2 = g(x) = 4f(x)+h(x)^2$, but
+  ```
+
+  New:
+
+  ```
+  {{KNOWL('g2c.simple_equation','simplified equation')}} $y^2 = g(x)$, where $g = (4f+h^2)/s^2$ and $s^2$ is the largest square dividing all the coefficients of $4f+h^2$, but
+  ```
+
 * [`g2c.mw_generator`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___mw_generator_FLQQ_--statement) — Mordell-Weil generator. Kind: Errors in the text. Category: Error or typo.
 
   On y² − yz³ = x⁵z (with weights 1, 3, 1), z = 0 forces y = 0, so (0:1:0) is not on the curve (y² = 1 ≠ 0); the only point at infinity is (1:0:0).
@@ -11925,7 +12017,7 @@ open Verso.Genre.Manual
 
 * [`g2c.num_rat_wpts`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___num_rat_wpts_FLQQ_--statement) — Weierstrass points of a hyperelliptic curve. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo; Suggested category: ag.
 
-  In characteristic 2 a hyperelliptic curve has at most g + 1 Weierstrass points, not 2g + 2. A model y² = f(x) with deg f = 2g + 2 needs a rational point of ℙ¹ that is not a branch point, which a finite field may lack (all four points of ℙ¹(𝔽₃) are branch points of y² = x⁵ − x), and over ℚ a curve of odd genus whose canonical conic has no rational point has no model y² = f(x) at all. Exactly 2g + 1 rational Weierstrass points never occur, since if 2g + 1 roots of f are rational so is the last; over other fields fewer counts occur (over ℝ only even ones). — Suggested recategorisation: Weierstrass points of hyperelliptic curves of any genus; it belongs next to ag.hyperelliptic\_curve.
+  In characteristic 2 a hyperelliptic curve has at most g + 1 Weierstrass points, not 2g + 2. A model y² = f(x) with deg f = 2g + 2 exists exactly when the 2-to-1 map is defined over the field and unramified above some rational point of ℙ¹, which is then moved to infinity: always over an infinite field, but not over every finite one (all four points of ℙ¹(𝔽₃) are branch points of y² = x⁵ − x), and over ℚ a curve of odd genus whose canonical conic has no rational point has no model y² = f(x) at all. Exactly 2g + 1 rational Weierstrass points never occur, since if 2g + 1 roots of f are rational so is the last; over ℚ every other number between 0 and 2g + 2 occurs (for n ≤ 2g + 2 other than 2g + 1, y² = x(x − 1)⋯(x − n + 1)(x\^(2g+2−n) − 2) has genus g and exactly n), while over other fields fewer do (over ℝ only even ones). The corrected claims are proved in LeanBridge (rounds BA and BD). Separately, the Magma code shown with this count on the curve pages, \#Roots(HyperellipticPolynomials(SimplifiedModel(Cmin))) (lmfdb/genus2\_curves/web\_g2c.py, line 1162), counts only the rational roots of the simplified polynomial, so it misses the rational Weierstrass point at infinity when that polynomial has degree 5: for 3125.a.3125.1 (y² + y = x⁵, simplified polynomial 4x⁵ + 1 with no rational root) it gives 0 instead of 1. The stored values were not checked. — Suggested recategorisation: Weierstrass points of hyperelliptic curves of any genus; it belongs next to ag.hyperelliptic\_curve.
 
   Old:
 
@@ -11948,7 +12040,7 @@ open Verso.Genre.Manual
   New:
 
   ```
-  Over an infinite {{KNOWL('ring.field','field')}} $k$ of characteristic not 2, a hyperelliptic curve of genus $g$ that admits a 2-to-1 map to $\mathbb{P}^1$ defined over $k$ (as every one of even genus does) always has a model of the form
+  Over a {{KNOWL('ring.field','field')}} $k$ of characteristic not 2, a hyperelliptic curve of genus $g$ whose 2-to-1 map to $\mathbb{P}^1$ is defined over $k$ and unramified above some $k$-rational point of $\mathbb{P}^1$ (the latter always holds when $k$ is infinite) has a model of the form
   ```
 
   Old:
@@ -11960,7 +12052,7 @@ open Verso.Genre.Manual
   New:
 
   ```
-  of which, for curves over $\Q$, any number between $0$ and $2g+2$ other than $2g+1$ may be rational (defined over the field of definition of the curve).
+  of which at most $2g+2$, and never exactly $2g+1$, may be rational (defined over the field of definition of the curve); over $\Q$ every other number between $0$ and $2g+2$ occurs.
   ```
 
 * [`g2c.simple_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___simple_equation_FLQQ_--statement) — Simplified equation. Kind: Errors in the text. Category: Error or typo.

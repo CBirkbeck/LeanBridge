@@ -851,9 +851,9 @@ notes left to the Gottingen library) and found them to lie on the critical line
 $`\sigma=1/2`. He conjectured that all of the zeros are on this line.
 And the analytic theory of L-functions was born!
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `differentiableAt_riemannZeta`, `riemannZeta_residue_one`, `completedRiemannZeta_one_sub`, `riemannZeta_ne_zero_of_one_le_re`, `RiemannHypothesis`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib · LeanBridge): `TauCeti.LFunctions.riemannXi`, `differentiableAt_riemannZeta`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `TauCeti.LFunctions.riemannXi_one_sub`, `infinite_setOf_riemannXi_eq_zero`, `riemannXi_eq_zero_iff`, `riemannZetaData_zeroCountingFunction_eq`.
 
-Tau Ceti Review: [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`completedRiemannZeta_one_sub`](https://taucetiproject.org/review/#/d/completedRiemannZeta_one_sub), [`riemannZeta_ne_zero_of_one_le_re`](https://taucetiproject.org/review/#/d/riemannZeta_ne_zero_of_one_le_re), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
+Tau Ceti Review: [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 :::
 
 :::definition "lfunction.infinity_factor" (lean := "AnalyticLFunction.SelbergData.gammaFactor, AnalyticLFunction.SelbergData.μ, AnalyticLFunction.SelbergData.ν, AnalyticLFunction.completed_eq, AnalyticLFunction.completed_eq_of_notMem_gammaPoles, AnalyticLFunction.completed_eq_sign_mul_conj")
@@ -1061,9 +1061,9 @@ and in doing so proved the Prime Number Theorem, that the number of primes less 
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `riemannZeta`, `AnalyticLFunction.zeta`, `zeta_eq_tsum_one_div_nat_cpow`, `completedRiemannZeta_one_sub`, `riemannZeta_residue_one`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `riemannZetaData_zeroCountingFunction_eq`, `abs_riemannZetaData_zeroCountingFunction_sub_le`.
 
-Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`completedRiemannZeta_one_sub`](https://taucetiproject.org/review/#/d/completedRiemannZeta_one_sub), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
+Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 
 Depends on: {uses "lfunction.critical_line"}[] {uses "lfunction.critical_strip"}[] {uses "lfunction.dirichlet_series"}[] {uses "lfunction.euler_product"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.rh"}[] {uses "lfunction.zeros"}[]
 :::
@@ -1456,7 +1456,7 @@ The *lowest zero* of an L-function $`L(s)` is the least $`\gamma>0` for which $`
 Depends on: {uses "lfunction"}[] {uses "lfunction.critical_line"}[] {uses "lfunction.normalization"}[] {uses "lfunction.rh"}[]
 :::
 
-:::definition "lfunction.zfunction" (lean := "AnalyticLFunction.zFunction, riemannSiegelTheta, ofReal_hardyZ_eq_exp_mul_riemannZeta, AnalyticLFunction.ofReal_zFunction, AnalyticLFunction.eventually_zFunction_pos, AnalyticLFunction.contDiff_zFunction, AnalyticLFunction.analyticOrderAt_zFunction, AnalyticLFunction.eventually_zFunction_mul_zFunction_neg")
+:::definition "lfunction.zfunction" (lean := "AnalyticLFunction.zFunction, TauCeti.riemannSiegelTheta, TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul, AnalyticLFunction.ofReal_zFunction, AnalyticLFunction.eventually_zFunction_pos, AnalyticLFunction.contDiff_zFunction, AnalyticLFunction.analyticOrderAt_zFunction, AnalyticLFunction.eventually_zFunction_mul_zFunction_neg")
 *Z-function of an L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.zfunction))
 
 The (Hardy or Riemann-Siegel) *Z-function* for the Riemann zeta-function is  a real-valued function defined in terms of the values of $`\zeta(s)` on the {bpref "lfunction.critical_line"}[ critical line] via the formula

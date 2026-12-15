@@ -160,7 +160,7 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "av.isogeny_class"
+:::definition "av.isogeny_class" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass, TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr, CategoryTheory.isIsomorphicSetoid, TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff, TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm")
 *Isogeny class of an abelian variety.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.isogeny_class))
 
 The *isogeny class* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` over a field $`K` is the set of isomorphism classes of abelian varieties over $`K` that are {bpref "av.isogeny"}[isogenous] to $`A` (over $`K`).
@@ -170,8 +170,6 @@ When $`K` is a number field, LMFDB entries for isogeny classes typically list on
 When $`K` is a finite field, if the LMFDB contains information about an isogeny class of abelian varieties of dimension $`g` over a field of cardinality $`q`, then it contains every isogeny class for that dimension over that field. The LMFDB does not contain at present information on individual isomorphism classes of abelian varieties contained in the isogeny classes.
 
 Isogeny class information listed on LFMDB pages for curves refer to the isogeny class of its {bpref "ag.jacobian"}[Jacobian].
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr`, `CategoryTheory.isIsomorphicSetoid`, `TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`.
 
 Tau Ceti Review: [`CategoryTheory.isIsomorphicSetoid`](https://taucetiproject.org/review/#/d/CategoryTheory.isIsomorphicSetoid).
 

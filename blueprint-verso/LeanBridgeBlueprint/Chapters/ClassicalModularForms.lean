@@ -433,7 +433,7 @@ An *Eisenstein newform* is an Eisenstein form $`f\in E_k^{\rm new}(N,\chi)` in t
 Depends on: {uses "cmf.eisenstein_newspace"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.hecke_operator"}[]
 :::
 
-:::definition "cmf.eisenstein_newspace" (lean := "ModularForm.eisensteinSpanOld, ModularForm.eisensteinSpanNew, ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.eisensteinSpanNew_two_one_eq_sup, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
+:::definition "cmf.eisenstein_newspace" (lean := "ModularForm.eisensteinSpanOld, ModularForm.eisensteinSpanNew, ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.eisensteinSpanNew_two_one_eq_sup, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero")
 *New Eisenstein subspace.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_newspace))
 
 The space $`E_k(N,\chi)` of {bpref "cmf.eisenstein_form"}[Eisenstein] {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -769,7 +769,7 @@ Tau Ceti Review: [`MulChar.galoisOrbit`](https://taucetiproject.org/review/#/d/M
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "cmf.embedding"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[]
 :::
 
-:::definition "cmf.inner_twist_proved"
+:::definition "cmf.inner_twist_proved" (lean := "HeckeRing.GL2.Newform.HasInnerTwist, ModularForm.sturmBound, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound, HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq, HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound, ModularForm.eq_of_sturmBound, ModularForm.twistOfFactorsThrough_mem_modFormCharSpace, HeckeRing.GL2.Newform.exists_isTwistBy")
 *Inner twist proved.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.inner_twist_proved))
 
 In order to prove that a {bpref "cmf.newform"}[newform] $`f\in S_k(N,\chi)` admits an {bpref "cmf.inner_twist"}[Inner twist] by a {bpref "character.dirichlet.primitive"}[primitive] {bpref "character.dirichlet"}[Dirichlet character] $`\phi` it is sufficient to verify that for some Galois conjugate newform $`g\ne f` the equality
@@ -783,8 +783,6 @@ $$`\mathrm{lcm}(N,\mathrm{cond}(\varphi)^2,\mathrm{cond}(\varphi)\mathrm{cond}(\
 In cases where it is not feasible to test this equality, it is still checked at least up to the Sturm bound for level $`N`, and for all primes $`p\le 1000`.
 
 The set of inner twists listed for a newform in the LMFDB is always guaranteed to contain all possible inner twists, regardless of whether or not all the listed inner twists have been proved (false positives are, in principle, possible, but not false negatives).  In particular, if no inner twists are listed then the newform provably does not admit any inner twists.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.HasInnerTwist`, `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_le_sturmBound`, `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound`, `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`, `ModularForm.twistOfFactorsThrough_mem_modFormCharSpace`, `ModularForm.sturmBound`, `ModularForm.eq_of_sturmBound`, `HeckeRing.GL2.Newform.exists_isTwistBy`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[] {uses "cmf.sturm_bound"}[]
 :::
@@ -908,7 +906,7 @@ Tau Ceti Review: [`TauCeti.Nat.IsExactDivisor.normalizedAtkinLehnerOperatorCusp`
 Depends on: {uses "cmf.fricke"}[]
 :::
 
-:::definition "cmf.new_subspaces" (lean := "ModularForm.modFormsNew, ModularForm.modFormsOld, ModularForm.eisensteinSpanOld_sup_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanOld_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanNew_cuspFormsNewCharSpace, ModularForm.modFormsOld_sup_modFormsNew, ModularForm.disjoint_modFormsOld_modFormsNew, ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
+:::definition "cmf.new_subspaces" (lean := "ModularForm.modFormsNew, ModularForm.modFormsOld, ModularForm.eisensteinSpanOld_sup_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanOld_cuspFormsOldCharSpace, ModularForm.disjoint_eisensteinSpanNew_cuspFormsNewCharSpace, ModularForm.modFormsOld_sup_modFormsNew, ModularForm.disjoint_modFormsOld_modFormsNew, ModularForm.isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero")
 *New subspaces of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.new_subspaces))
 
 The space $`M_k(N,\chi)` of {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -1350,7 +1348,7 @@ The Sturm bound applies, in particular, to {bpref "cmf.newform"}[newforms] of th
 Depends on: {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.subspaces" (lean := "ModularForm.eisensteinSpan, ModularForm.isCompl_comap_eisensteinSpan, ModularForm.eisensteinFormCharSpace, ModularForm.modFormsOld, TauCeti.cuspFormsNew_inf_cuspFormCharSpace, ModularForm.eisensteinSpanNew, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace")
+:::definition "cmf.subspaces" (lean := "ModularForm.eisensteinSpan, ModularForm.isCompl_comap_eisensteinSpan, ModularForm.eisensteinFormCharSpace, ModularForm.modFormsOld, TauCeti.cuspFormsNew_inf_cuspFormCharSpace, ModularForm.eisensteinSpanNew, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero")
 *Subspaces of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.subspaces))
 
 The {bpref "cmf.space"}[space] $`M_k(N,\chi)` of {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed as
