@@ -45,9 +45,7 @@ of complex functions which have a certain type of {bpref "mf.transformation_prop
 
 Modular forms of the same {bpref "cmf.weight"}[weight] and {bpref "mf.multipliersystem"}[multiplier system] that are defined over the same group form a $`\mathbb{C}`-vector space.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `ModularForm.mem_multiplierSpace_one_iff`, `ModularForm`.
-
-Tau Ceti Review: [`ModularForm`](https://taucetiproject.org/review/#/d/ModularForm).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.multiplierSpace`, `ModularForm.halfIntegralWeightSpace`, `UpperHalfPlane.maassSpaceOfWeight`, `HilbertModularForm.space`, `HyperbolicThreeSpace.bianchiModularForms`, `SiegelUpperHalfSpace.modularForms`, `ModularForm.mem_multiplierSpace_one_iff`, `UpperHalfPlane.submodule_coe_ne_iUnion_maassSpaceOfWeight_eighteen`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.weight"}[] {uses "mf.bianchi"}[] {uses "mf.hilbert"}[] {uses "mf.maass"}[] {uses "mf.multipliersystem"}[] {uses "mf.siegel"}[]
 :::
@@ -263,9 +261,7 @@ Depends on: {uses "ag.abelian_surface"}[] {uses "ag.endomorphism_ring"}[] {uses 
 
 A {bpref "mf"}[modular form] $`f` satisfies a growth condition which restricts the growth of $`f` as $`y\rightarrow \infty` in complex variables $`z=x+iy`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `UpperHalfPlane.IsModerateGrowthAtImInfty`, `UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty`, `ModularForm.exists_coe_eq_iff_forall_isModerateGrowthAtImInfty`, `UpperHalfPlane.IsBoundedAtImInfty`, `UpperHalfPlane.atImInfty`, `OnePoint.IsBoundedAt`, `ModularForm.bdd_at_cusps'`, `HyperbolicThreeSpace.HasPolynomialGrowthAtCusps`.
-
-Tau Ceti Review: [`UpperHalfPlane.IsBoundedAtImInfty`](https://taucetiproject.org/review/#/d/UpperHalfPlane.IsBoundedAtImInfty), [`UpperHalfPlane.atImInfty`](https://taucetiproject.org/review/#/d/UpperHalfPlane.atImInfty), [`OnePoint.IsBoundedAt`](https://taucetiproject.org/review/#/d/OnePoint.IsBoundedAt).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `UpperHalfPlane.IsModerateGrowthAtImInfty`, `HyperbolicThreeSpace.HasPolynomialGrowthAtCusps`, `ModularForm.bdd_at_cusps'`, `UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty`, `ModularForm.exists_coe_eq_iff_forall_isModerateGrowthAtImInfty`, `UpperHalfPlane.isModerateGrowthAtImInfty_smul_of_mem_maassSpaceOfWeight`, `HilbertModularForm.isBoundedAtCusps_of_mem_slashInvariants`, `SiegelUpperHalfSpace.exists_forall_norm_le_of_finiteIndex_ker`.
 
 Depends on: {uses "mf"}[]
 :::
@@ -438,9 +434,7 @@ $$`f(\gamma z) = f\left(\frac{az+b}{cz+d}\right)= v(\gamma)(cz+d)^kf(z),`
 
 for all $`z\in\mathcal{H}`, $`\gamma=\left(\begin{array}{ll}a&b\\c&d\end{array}\right)\in`{bpref "group.sl2z"}[$`\SL_2(\Z)`] and {bpref "mf.multipliersystem"}[multiplier system] $`v`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `SlashInvariantForm`, `ModularForm.slash_action_eq'_iff`, `ModularForm.slash_def`.
-
-Tau Ceti Review: [`SlashInvariantForm`](https://taucetiproject.org/review/#/d/SlashInvariantForm), [`ModularForm.slash_def`](https://taucetiproject.org/review/#/d/ModularForm.slash_def).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `SiegelUpperHalfSpace.modularForms`, `ModularForm.apply_smul_of_mem_multiplierSpace`, `ModularForm.apply_ofComplex_of_mem_multiplierSpace`, `UpperHalfPlane.apply_smul_of_mem_maassSpaceOfWeight`, `HilbertModularForm.smul_eq`, `HyperbolicThreeSpace.IsBianchiSlashInvariant.apply_smul`, `ModularForm.slash_action_eq'_iff`.
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.multipliersystem"}[] {uses "mf.upper_half_plane"}[]
 :::

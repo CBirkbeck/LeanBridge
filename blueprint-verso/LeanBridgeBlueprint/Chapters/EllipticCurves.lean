@@ -1840,15 +1840,13 @@ Tau Ceti Review: [`WeierstrassCurve.Affine.Point.naiveHeight`](https://taucetipr
 Depends on: {uses "ec.q"}[]
 :::
 
-:::definition "ec.q_curve"
+:::definition "ec.q_curve" (lean := "WeierstrassCurve.IsQCurve, WeierstrassCurve.isQCurve_x_cube_add_one_add_sqrt_two_x, WeierstrassCurve.not_isIsogenous_map_star_x_cube_add_one_add_sqrt_two_x, WeierstrassCurve.IsBaseChangeCurve.isQCurve, WeierstrassCurve.isQCurve_x_cube_add_two_sqrt_two_x_sq_add_one_add_sqrt_two_x, WeierstrassCurve.not_isBaseChangeCurve_x_cube_add_two_sqrt_two_x_sq_add_one_add_sqrt_two_x, WeierstrassCurve.HasGeometricCM.isQCurve, WeierstrassCurve.isQCurve_of_j_eq_ratCast")
 An {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` is a $`\mathbb{Q}`*-curve* if it is {bpref "ec.isogeny"}[isogenous] over $`\overline{K}` to each of its Galois conjugates.  Note that the isogenies need not be defined over $`K` itself.
 
 An elliptic curve which is the {bpref "ec.base_change"}[base change] of a curve defined over $`\mathbb{Q}` is a $`\mathbb{Q}`-curve, but not all $`\mathbb{Q}`-curves are
 base-change curves.
 
 Elliptic curves with {bpref "ec.complex_multiplication"}[CM] are all $`\mathbb{Q}`-curves, as are all those whose $`j`-invariant is in $`\mathbb{Q}`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsQCurve`, `WeierstrassCurve.isQCurve_baseChange`, `WeierstrassCurve.isQCurve_of_j_eq_ratCast`, `WeierstrassCurve.IsIsogenous`.
 
 Depends on: {uses "ec"}[] {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.isogeny"}[] {uses "nf"}[]
 :::

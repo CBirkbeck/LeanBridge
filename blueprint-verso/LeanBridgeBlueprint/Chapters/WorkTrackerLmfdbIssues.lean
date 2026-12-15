@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-654 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+656 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -4987,7 +4987,7 @@ open Verso.Genre.Manual
 
   Links to hgm.motivic\_galois\_group, which does not exist in the LMFDB (checked against the 2026-10-28 snapshot).
 
-# L-functions (1–15 of 33)
+# L-functions (1–15 of 35)
 
 * [`intro.features`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_intro___features_FLQQ_--statement) — Introduction/Features. Kind: Errors in the text. Category: Error or typo.
 
@@ -5055,6 +5055,22 @@ open Verso.Genre.Manual
 
   ```
   The completed L-function is the product of the L-function, its {{KNOWL('lfunction.gamma_factor', 'gamma factors')}} and the factor $N^{s/2}$, where $N$ is its {{KNOWL('lfunction.conductor', 'conductor')}}.
+  ```
+
+* [`lfunction.conductor`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___conductor_FLQQ_--statement) — Conductor of an L-function. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  The link leads to holomorphic forms only, and for a form that is not new the level can be a proper multiple of the conductor (Δ(2z) has level 2, and its primitive L-function L(Δ, s) has conductor 1).
+
+  Old:
+
+  ```
+  associated with a {{KNOWL("cmf.cusp_form", "cusp form")}} $\phi$ on $GL(2)/\mathbb Q$
+  ```
+
+  New:
+
+  ```
+  associated with a {{KNOWL("cmf.newform", "holomorphic newform")}} or a {{KNOWL("mf.maass.mwf", "Maass newform")}} $\phi$ on $GL(2)/\mathbb Q$
   ```
 
 * [`lfunction.degree`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___degree_FLQQ_--statement) — Degree of an L-function. Kind: Errors in the text. Category: Typo.
@@ -5281,6 +5297,24 @@ open Verso.Genre.Manual
   \Lambda(s) := N^{s/2} L_{\infty}(s) L(s)
   ```
 
+* [`lfunction.known_degree2`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___known_degree2_FLQQ_--statement) — Degree 2 L-functions, examples. Kind: Errors in the text. Category: Error or typo.
+
+  A primitive L-function needs a newform, as in the first example. The Dirichlet series of another cusp form has in general no Euler product.
+
+  Old:
+
+  ```
+  the L-function of a Maass cusp form on  {{ KNOWL("mf.sl2.subgroup.gamma0n", "$\Gamma_0(N)$")}}
+  ```
+
+  New:
+
+  ```
+  the L-function of a {{ KNOWL("mf.maass.mwf", "Maass newform")}} on {{ KNOWL("mf.sl2.subgroup.gamma0n", "$\Gamma_0(N)$")}}
+  ```
+
+# L-functions (16–30 of 35)
+
 * [`lfunction.known_degree3`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___known_degree3_FLQQ_--statement) — Degree 3 L-functions, examples. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   A symmetric square need not be primitive: for a CM form it factors. For the curve y\^2 = x\^3 - x, with CM by Z\[i\], the symmetric square is L(s - 1, chi\_-4) L(s, g), where g = eta(4z)\^6 is the CM newform of weight 3 and level 16 (checked on the Euler factors at the odd primes below 200). By Gelbart and Jacquet the symmetric square of a cuspidal representation of GL(2) is cuspidal exactly when the representation has no self-twist. The editors may instead restrict the first item, for example to newforms without self-twists.
@@ -5324,8 +5358,6 @@ open Verso.Genre.Manual
   ```
   spin L-function of a Maass cusp form on GSp(4)
   ```
-
-# L-functions (16–30 of 33)
 
 * [`lfunction.label`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___label_FLQQ_--statement) — Label of L-function. Kind: Errors in the text. Category: Error or typo.
 
@@ -5751,6 +5783,8 @@ open Verso.Genre.Manual
   displayed precision of the zeros.
   ```
 
+# L-functions (31–35 of 35)
+
 * [`af`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-af--statement) — Arithmetic function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
@@ -5758,8 +5792,6 @@ open Verso.Genre.Manual
 * [`af.bernoulli_numbers`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___bernoulli_numbers_FLQQ_--statement) — Bernoulli numbers. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
   The category 'af' has four knowls on arithmetic functions, which the L-function and modular form knowls use. LeanBridge's blueprint files it under L-functions.
-
-# L-functions (31–33 of 33)
 
 * [`af.divisor_function`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___divisor_function_FLQQ_--statement) — Divisor function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
@@ -7551,7 +7583,7 @@ open Verso.Genre.Manual
 
 * [`mf.maass.label`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___label_FLQQ_--statement) — Label of a Maass newform. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
-  A nonzero multiple of a newform is a newform under the linked mf.maass.mwf, which does not define 'newform' and has no normalisation, so the count is infinite as written, and the ordering by a(n) that follows needs the normalisation too. The same normalisation is in the logged correction of mf.maass.mwf.coefficients.
+  A nonzero multiple of a newform is a newform under the linked mf.maass.mwf, which does not define 'newform' and has no normalisation, so the count is infinite as written, and the ordering by a(n) that follows needs the normalisation too. The same normalisation is in the logged correction of mf.maass.mwf.coefficients. Also: Level 1 has two newforms y\^\{12\} f of weight 24 with the eigenvalue -132; for a quadratic character a newform and its complex conjugate share level, character and eigenvalue; oldforms such as F(z) and F(2z) on Γ₀(2) share an eigenvalue; and multiples of a newform are newforms. The corrected conjecture is LeanBridge's UpperHalfPlane.MaassSimpleSpectrumConjecture (UpperHalfPlane.maassSimpleSpectrumConjecture\_iff: it holds exactly when d = 1 for squarefree levels).
 
   Old:
 
@@ -7563,6 +7595,18 @@ open Verso.Genre.Manual
 
   ```
   with the same eigenvalue $\lambda$, normalised so that $a(1) = 1$. Then $d$ denotes
+  ```
+
+  Old:
+
+  ```
+  For squarefree level, it is conjectured that there is only one Maass form per eigenvalue $\lambda$, hence
+  ```
+
+  New:
+
+  ```
+  For weight $0$, trivial character and squarefree level, it is conjectured that there is only one Maass newform per eigenvalue $\lambda$, up to scaling, hence
   ```
 
 * [`mf.maass.mwf`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Maass-forms/#--informal-preview-_FLQQ_mf___maass___mwf_FLQQ_--statement) — Maass form on GL2(R) with trivial character. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
@@ -7987,7 +8031,7 @@ open Verso.Genre.Manual
 
 * [`mf`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Modular-forms-miscellaneous/#--informal-preview-mf--statement) — Modular form (general). Kind: Errors in the text. Category: Error or typo.
 
-  Maass waveforms are eigenfunctions of the Laplacian (mf.maass.mwf: (Δ + λ)f = 0 for some λ), so the sum of two Maass forms of the same weight and multiplier system on the same group but with different eigenvalues is not an eigenfunction, hence not a Maass form. Only those with a fixed eigenvalue form a vector space.
+  Maass waveforms are eigenfunctions of the Laplacian (mf.maass.mwf: (Δ + λ)f = 0 for some λ), so the sum of two Maass forms of the same weight and multiplier system on the same group but with different eigenvalues is not an eigenfunction, hence not a Maass form. Only those with a fixed eigenvalue form a vector space. The LMFDB's own page mf.maass.mwf.dimension fixes the eigenvalue. That the printed sentence fails is proved in LeanBridge, already for weight 18 and the trivial multiplier on SL(2, ℤ) (UpperHalfPlane.submodule\_coe\_ne\_iUnion\_maassSpaceOfWeight\_eighteen).
 
   Old:
 
@@ -8337,7 +8381,7 @@ open Verso.Genre.Manual
 
 * [`mf.siegel`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel_FLQQ_--statement) — Siegel modular form. Kind: Errors in the text. Category: Error or typo.
 
-  As in 'mf.siegel.character': elements of similitude −1 do not act on ℋ\_g, so Γ ≤ Sp(2g, ℚ) is meant, and all the groups listed lie there.
+  As in 'mf.siegel.character': elements of similitude −1 do not act on ℋ\_g, so Γ ≤ Sp(2g, ℚ) is meant, and all the groups listed lie there. Also: ρ must be rational (equivalently, holomorphic): g ↦ \|det g\| is irreducible but has no highest weight, and A ↦ (1, log\|det A\|; 0, 1) is not a direct sum of irreducible representations. That holomorphic and rational are the same is proved in LeanBridge (SiegelUpperHalfSpace.isHolomorphicRep\_iff\_isRationalRep).
 
   Old:
 
@@ -8361,6 +8405,18 @@ open Verso.Genre.Manual
 
   ```
   The arithmetic subgroups of $\Sp(2g,\Q)$ that we focus on
+  ```
+
+  Old:
+
+  ```
+  be a finite-dimensional complex representation
+  ```
+
+  New:
+
+  ```
+  be a finite-dimensional rational (equivalently, holomorphic) representation
   ```
 
 * [`mf.siegel.character`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___character_FLQQ_--statement) — Siegel modular form with character. Kind: Errors in the text. Category: Error or typo.
@@ -8445,7 +8501,7 @@ open Verso.Genre.Manual
 
 * [`mf.siegel.coefficient_ring`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___coefficient_ring_FLQQ_--statement) — Coefficient ring. Kind: Errors in the text. Category: Error or typo.
 
-  The Fourier coefficients a(n) of a Siegel eigenform are not determined by its Hecke eigenvalues (they change under scaling, which does not change the eigenvalues), so they do not in general generate the same ring as the eigenvalues; that holds for elliptic newforms, where a\_n is the eigenvalue of T\_n. Also: A Siegel form's expansion is indexed by matrices n in the dual lattice L\_Gamma\^vee, not by integers.
+  The Fourier coefficients a(n) of a Siegel eigenform are not determined by its Hecke eigenvalues (they change under scaling, which does not change the eigenvalues), so they do not in general generate the same ring as the eigenvalues; that holds for elliptic newforms, where a\_n is the eigenvalue of T\_n. Also: A Siegel form's expansion is indexed by matrices n in the dual lattice L\_Gamma\^vee, not by integers. Also: Stray space inside the bold markup of "coefficient ring", so the bold type runs on to the next pair of asterisks.
 
   Old:
 
@@ -8469,6 +8525,18 @@ open Verso.Genre.Manual
 
   ```
   the Fourier coefficients $a(n)$ of its $q$-expansion $f(\tau)=\sum_{n\in L_\Gamma^\vee} a(n)e^{2\pi i\,\mathrm{tr}(n\tau)}$
+  ```
+
+  Old:
+
+  ```
+  The **coefficient ring ** of
+  ```
+
+  New:
+
+  ```
+  The **coefficient ring** of
   ```
 
 * [`mf.siegel.cusp_form`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___cusp_form_FLQQ_--statement) — Siegel cusp form. Kind: Errors in the text. Category: Error or typo; Typo.
@@ -9983,7 +10051,7 @@ open Verso.Genre.Manual
 
 * [`repn.highest.weight`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_repn___highest___weight_FLQQ_--statement) — Highest weight of an irreducible representation of \$\\GL(g,\\C)\$.. Kind: Errors in the text, Wrong labels. Category: Error or typo; Wrong label: should be mf.siegel.
 
-  As stated the line is not unique: in the irreducible representation Sym²(ℂ²) the lines of e₁² and e₁e₂ have the dominant weights (2, 0) and (1, 1), and a representation that is not rational, such as A ↦ \|det A\|, has no such tuple at all. The highest weight line is the one fixed by the upper unitriangular matrices; the replacement also adds the missing full stop. — Wrong label: Only Siegel modular form knowls link to it, for the weights of vector-valued forms. LeanBridge's blueprint files it under Modular forms › Siegel.
+  As stated the line is not unique: in the irreducible representation Sym²(ℂ²) the lines of e₁² and e₁e₂ have the dominant weights (2, 0) and (1, 1), and a representation that is not rational, such as A ↦ \|det A\|, has no such tuple at all. The highest weight line is the one fixed by the upper unitriangular matrices; the replacement also adds the missing full stop. Also: Stray space inside the bold markup of "the highest weight", so the asterisks are printed. — Wrong label: Only Siegel modular form knowls link to it, for the weights of vector-valued forms. LeanBridge's blueprint files it under Modular forms › Siegel.
 
   Old:
 
@@ -9995,6 +10063,18 @@ open Verso.Genre.Manual
 
   ```
   be a finite-dimensional irreducible rational (equivalently, holomorphic) representation.  Then there exists a unique $1$-dimensional subspace $\langle v_0 \rangle$ of $V$ fixed by the upper unitriangular matrices
+  ```
+
+  Old:
+
+  ```
+  is called ** the highest weight** of
+  ```
+
+  New:
+
+  ```
+  is called **the highest weight** of
   ```
 
 * [`repn.irrep.gl`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_repn___irrep___gl_FLQQ_--statement) — Irreducible representations of \$\\GL(g,\\C)\$. Kind: Errors in the text, Wrong labels. Category: Error or typo; Wrong label: should be mf.siegel.

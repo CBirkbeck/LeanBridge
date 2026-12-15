@@ -74,7 +74,7 @@ Depends on: {uses "group.small_group_label"}[]
 
 Given a group of automorphisms $`G` acting on a curve $`X/\C` of genus $`g`, with {bpref "curve.highergenus.aut.signature"}[signature] $`[g_0;m_1, \ldots, m_r]`, the *dimension* of the family of curves with this signature is $`3g_0+r-3`, where $`r` is the number of {bpref "curve.highergenus.aut.branchpoints"}[branch points] of the map $`X \to X/G` and $`g_0` is the {bpref "curve.highergenus.aut.quotientgenus"}[quotient genus].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.signatureDimension`, `MulAction.signatureDimension_signature`, `MulAction.signature`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.signatureDimension`, `MulAction.quotientSignature`, `MulAction.signatureDimension_quotientSignature`.
 
 Depends on: {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.quotientgenus"}[] {uses "curve.highergenus.aut.signature"}[]
 :::
@@ -177,7 +177,7 @@ The tuple $`(g,G,\mathcal{C})` is called a *refined passport* (some authors say 
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.generatingvector"}[]
 :::
 
-:::definition "curve.highergenus.aut.signature"
+:::definition "curve.highergenus.aut.signature" (lean := "MulAction.quotientSignature, TauCeti.Signature, MulAction.signaturePeriods, TauCeti.RiemannSurface.IsStandardGenerator, MulAction.h_quotientSignature, MulAction.exists_forall_isStandardGenerator, TauCeti.RiemannSurface.IsStandardGenerator.orderOf_monodromyPerm, MulAction.periods_quotientSignature")
 *Signature of a group action on a curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.aut.signature))
 
 Let $`G` be a group of automorphisms acting on a curve $`X/\C` of genus at least $`2`, let $`g_0` be the {bpref "curve.highergenus.aut.quotientgenus"}[genus of the quotient] $`Y:=X/G`, and let $`B` be the set of {bpref "curve.highergenus.aut.branchpoints"}[branch points] of the projection $`\phi\colon X\to Y`. For each {bpref "curve.highergenus.aut.generators"}[standard generator] for $`\pi_1(Y-B,y_0)` corresponding to the elements of $`B=\{y_1,\ldots,y_r\}` and a fixed pre-image of $`y_0`, there is a lift of that loop to a path in $`X - \phi^{-1}(B)` starting at the particular pre-image of $`y_0`. The lifted path ends at some (possibly different) pre-image of $`y_0`. Varying the particular pre-images of $`y_0` and then recording the end point corresponding to that starting point induces a permutation on those pre-images.
@@ -185,8 +185,6 @@ Let $`G` be a group of automorphisms acting on a curve $`X/\C` of genus at least
 We define $`m_1 \leq m_2 \leq \ldots \leq m_r` to be the orders of the permutations described above, one for each of the $`r` standard generators.
 
 The sequence of integers $`[g_0; m_1, \ldots, m_r]` is the *signature* of the group action.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.signature`, `Subgroup.signaturePeriods`, `Subgroup.mem_branchPlaces_iff`, `Subgroup.natCard_stabilizer_eq_ramificationIdxIn`, `TauCeti.AlgebraicGeometry.RegularProperCurveCat.signature`, `TauCeti.AlgebraicGeometry.RegularProperCurveCat.genus_quotient`.
 
 Depends on: {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.generators"}[] {uses "curve.highergenus.aut.quotientgenus"}[]
 :::
@@ -212,7 +210,7 @@ Depends on: {uses "curve.highergenus.aut.group_action"}[] {uses "group.fuchsian"
 
 For any integer $`g > 1`, the automorphism group of any curve of genus $`g` over $`\C` has order at most $`84(g-1)`. This is not best possible for every $`g`, but there do exist infinitely many $`g` for which the bound is achieved; examples include  ($`g=3`) and the  ($`g=7`). See also [Wikipedia](https://en.wikipedia.org/wiki/Hurwitz%27s_automorphisms_theorem).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, `TauCeti.finite_algEquiv_of_two_le_genus`, `TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, `TauCeti.finite_algEquiv_of_two_le_genus`, `TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`, `MulAction.natCard_le_eighty_four_mul_genus_sub_one`, `MulAction.natCard_lt_eighty_four_of_genus_eq_two`.
 
 Tau Ceti Review: [`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero), [`TauCeti.finite_algEquiv_of_two_le_genus`](https://taucetiproject.org/review/#/d/TauCeti.finite_algEquiv_of_two_le_genus), [`TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero).
 :::
@@ -240,7 +238,7 @@ The suffixes $`1` and $`2` are ordinals that are assigned by lexicographically o
 
 In order to explicitly identify elements of $`G` listed in {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for a given refined passport (and elsewhere), we choose a particular permutation representation of $`G` as a subgroup of $`S_{|G|}`, the symmetric group on $`|G|` elements (this choice depends only on the isomorphism class of $`G` and is the same for all $`G` with the same {bpref "group.small_group_label"}[group identifier]).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.signature`, `MulAction.signaturePeriods`, `RefinedPassport`, `Group.SmallGroupId.toLabel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.quotientSignature`, `RefinedPassport`, `Group.SmallGroupId.toLabel`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.quotient_curve"}[] {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.conjugacyclasses"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.generators"}[] {uses "group.small_group_label"}[] {uses "curve.highergenus.aut.monodromy"}[] {uses "curve.highergenus.aut.refinedpassport"}[] {uses "curve.highergenus.aut.signature"}[]
 :::

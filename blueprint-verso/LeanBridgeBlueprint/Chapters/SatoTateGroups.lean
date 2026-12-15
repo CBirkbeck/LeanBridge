@@ -144,14 +144,12 @@ When $`G` is the Sato-Tate group of an {bpref "ag.abelian_variety"}[abelian vari
 Depends on: {uses "ag.abelian_variety"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
 
-:::definition "st_group.fourth_trace_moment"
+:::definition "st_group.fourth_trace_moment" (lean := "SatoTateGroup.fourthTraceMoment, SatoTateGroup.traceMoment, SatoTateGroup.HodgeCondition, SatoTateGroup.IsIrreducible, SatoTateGroup.isIrreducible_of_fourthTraceMoment_le_five, SatoTateGroup.fourthTraceMoment_eq_three, SatoTateGroup.HodgeCondition.three_lt_fourthTraceMoment, SatoTateGroup.three_lt_fourthTraceMoment")
 *Fourth trace moment.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.fourth_trace_moment))
 
 The *fourth trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`G` is the expected value of the fourth power of the trace of a random element of $`G` (under the {bpref "group.haar_measure"}[Haar measure]).
 
 By a result known as "Larsen's alternative" \[[MR:2058618](https://www.ams.org/mathscinet-getitem?mr=2058618)\], if the fourth trace moment is less than or equal to 5 then $`G` is irreducible, and for $`G` of odd {bpref "st_group.weight"}[weight], the fourth trace moment is 3 when $`G=\mathrm{USp}(2g)` and greater than 3 otherwise.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.fourthTraceMoment`, `SatoTateGroup.traceMoment`.
 
 Depends on: {uses "group.haar_measure"}[] {uses "st_group.definition"}[] {uses "st_group.weight"}[]
 :::

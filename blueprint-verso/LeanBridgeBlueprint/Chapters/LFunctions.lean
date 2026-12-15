@@ -213,7 +213,7 @@ its Selberg data using the notation $`(1,1,(0:),1)`, where the first value $`1` 
 {bpref "lfunction.degree"}[degree], the second is the {bpref "lfunction.conductor"}[conductor], $`(0:)` indicates the {bpref "lfunction.spectral_parameters"}[spectral
 parameters] and the last $`1` is the {bpref "lfunction.sign"}[sign] of the functional equation.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_one_sub`, `riemannZeta_eulerProduct_tprod`, `RiemannHypothesis`, `AnalyticLFunction.zeta`, `AnalyticLFunction.zFunction`, `GeneralizedRiemannHypothesis`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_one_sub`, `riemannZeta_eulerProduct_tprod`, `RiemannHypothesis`, `AnalyticLFunction.zeta`, `AnalyticLFunction.zFunction`, `GeneralizedRiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`.
 
 Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -282,7 +282,7 @@ $`L(s) = \prod_p L_p(p^{-s})^{-1}`
 where $`L_p(x) = 1 + a_p x + \ldots + (-1)^d \chi(p) x^d`. The character $`\chi` is a {bpref "character.dirichlet"}[Dirichlet character] mod $`N` and is called *central character* of the L-function.
 Here, $`N` is the {bpref "lfunction.conductor"}[conductor] of $`L`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.IsCentralCharacter`, `AnalyticLFunction.eulerFactor`, `AnalyticLFunction.IsCentralCharacter.eq`, `AnalyticLFunction.coeff_degree_eulerFactor_of_dvd`, `HeckeRing.GL2.Newform.isCentralCharacter_analyticLFunction`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.IsCentralCharacter`, `AnalyticLFunction.eulerFactor`, `AnalyticLFunction.IsCentralCharacter.eq`, `AnalyticLFunction.coeff_degree_eulerFactor_of_dvd`, `HeckeRing.GL2.Newform.isCentralCharacter_analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.isCentralCharacter_analyticLFunction`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "lfunction.conductor"}[] {uses "lfunction.euler_product"}[]
 :::
@@ -349,9 +349,7 @@ The conductor of an analytic {bpref "lfunction"}[L-function] is the second compo
 
 In the literature, the word _level_ is sometimes used instead of _conductor_.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AnalyticLFunction.conductor`, `AnalyticLFunction.SelbergData.conductor`, `AnalyticLFunction.dirichlet`, `AnalyticLFunction.conductor_dirichlet`, `DirichletCharacter.IsPrimitive`, `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.conductor_analyticLFunction`.
-
-Tau Ceti Review: [`DirichletCharacter.IsPrimitive`](https://taucetiproject.org/review/#/d/DirichletCharacter.IsPrimitive).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.conductor`, `AnalyticLFunction.SelbergData.conductor`, `AnalyticLFunction.dirichlet`, `AnalyticLFunction.conductor_dirichlet`, `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.conductor_analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.conductor_analyticLFunction`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conductor"}[] {uses "cmf.cusp_form"}[] {uses "lfunction"}[] {uses "lfunction.functional_equation"}[]
 :::
@@ -561,7 +559,7 @@ developed by Hecke in his 1910 dissertation.
 
 {bpref "lfunction.history.langlands_program"}[]
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`.
 
 Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`](https://taucetiproject.org/review/#/d/DirichletCharacter.IsPrimitive.completedLFunction_one_sub), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_mul), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -781,7 +779,7 @@ automorphic functions of Hecke's theory. </i>
 
 Maass' work prompted Andre; Weil to remark "Il a fallu Maass pour nous sortir du ghetto des fonctions holomorphes."
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.IsMaassForm`, `UpperHalfPlane.maassLFunction`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.IsMaassForm`, `UpperHalfPlane.maassLFunction`, `UpperHalfPlane.completedMaassLFunction`, `UpperHalfPlane.entireMaassLFunction`, `UpperHalfPlane.completedMaassLFunction_eq_mul_LSeries_of_summable`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `UpperHalfPlane.HasMaassSineExpansion.completedMaassLFunction_one_sub`, `NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta`.
 :::
 
 :::definition "lfunction.history.ramanujan_tau"
@@ -827,7 +825,7 @@ around the
 same time.
 :::
 
-:::definition "lfunction.history.riemanns_memoir"
+:::definition "lfunction.history.riemanns_memoir" (lean := "TauCeti.LFunctions.riemannXi, differentiableAt_riemannZeta, riemannZeta_residue_one, orderLE_riemannXi_iff, TauCeti.LFunctions.riemannXi_one_sub, infinite_setOf_riemannXi_eq_zero, riemannXi_eq_zero_iff, exists_setOf_riemannXi_eq_zero_eq_insert")
 *Riemann's memoir.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.riemanns_memoir))
 
 In 1859, in an 8 page paper "Uber die Anzahl der Primzahlen unter einer
@@ -848,8 +846,6 @@ Riemann calculated the first few of these zeros (this was discovered later when 
 notes left to the Gottingen library) and found them to lie on the critical line
 $`\sigma=1/2`. He conjectured that all of the zeros are on this line.
 And the analytic theory of L-functions was born!
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib · LeanBridge): `TauCeti.LFunctions.riemannXi`, `differentiableAt_riemannZeta`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `TauCeti.LFunctions.riemannXi_one_sub`, `infinite_setOf_riemannXi_eq_zero`, `riemannXi_eq_zero_iff`, `riemannZetaData_zeroCountingFunction_eq`.
 
 Tau Ceti Review: [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 :::
@@ -897,7 +893,7 @@ Examples of primitive {bpref "lfunction.degree"}[degree] 2 {bpref "lfunction"}[L
 
 - $`L(s, E)`: the L-function of an {bpref "ec.q"}[elliptic curve $`E` over $`\mathbb{Q}`]
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.degree_analyticLFunction`, `AnalyticLFunction.IsPrimitive`, `UpperHalfPlane.maassLFunction`, `WeierstrassCurve.IsModular`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.degree_analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.degree_analyticLFunction`, `WeierstrassCurve.IsModular`, `AnalyticLFunction.IsPrimitive`.
 
 Depends on: {uses "cmf.newform"}[] {uses "ec.q"}[] {uses "lfunction"}[] {uses "lfunction.degree"}[] {uses "mf.sl2.subgroup.gamma0n"}[]
 :::
@@ -1059,7 +1055,7 @@ and in doing so proved the Prime Number Theorem, that the number of primes less 
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `riemannZetaData_zeroCountingFunction_eq`, `abs_riemannZetaData_zeroCountingFunction_sub_le`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `abs_riemannZetaData_zeroCountingFunction_sub_le`, `exists_setOf_riemannXi_eq_zero_eq_insert`.
 
 Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 
@@ -1435,7 +1431,7 @@ L-functions associated with {bpref "cmf"}[holomorphic cusp forms], with {bpref "
 
 Sometimes an L-function may arise from more than one source. For example, the L-functions associated with elliptic curves are also associated with weight 2 cusp forms. A goal of the Langlands program ostensibly is to prove that any degree $`d` L-function is associated with an automorphic form on $`\mathrm{GL}(d)`. Because of this representation theoretic genesis, one can associate an L-function not only to an automorphic representation but also to symmetric powers, or exterior powers of that representation, or to the tensor product of two representations (the Rankin-Selberg product of two L-functions).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsModular`, `HeckeRing.GL2.Newform.analyticLFunction`, `AnalyticLFunction.IsSymmetricPower`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.analyticLFunction`, `WeierstrassCurve.IsModular`, `AnalyticLFunction.IsSymmetricPower`.
 
 Depends on: {uses "character.hecke"}[] {uses "cmf"}[] {uses "ec.q"}[] {uses "lfunction.degree"}[] {uses "mf.maass.mwf"}[] {uses "nf"}[] {uses "nf.galois_group"}[]
 :::

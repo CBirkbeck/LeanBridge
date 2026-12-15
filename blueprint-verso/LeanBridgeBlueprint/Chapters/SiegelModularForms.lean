@@ -15,7 +15,7 @@ file := "Siegel-modular-forms"
 
 This section lists the LMFDB definitions in the subcategory `mf.siegel`. Each definition links back to its LMFDB knowl. `paramodulargroup.sp2gr`, `repn.highest.weight` and `repn.irrep.gl` also belong here, although their ids put them in another LMFDB category.
 
-:::definition "mf.siegel"
+:::definition "mf.siegel" (lean := "SiegelUpperHalfSpace.modularForms, SymplecticGroup.IsArithmetic, SiegelUpperHalfSpace.scalarModularForms, SiegelUpperHalfSpace.modularFormsProdEquiv, SiegelUpperHalfSpace.finiteDimensional_modularForms, SiegelUpperHalfSpace.exists_linearEquiv_pi_modularForms, SiegelUpperHalfSpace.nonempty_linearEquiv_scalarModularForms, SiegelUpperHalfSpace.mem_scalarModularForms_iff")
 *Siegel modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel))
 
 Let $`g\ge 2` be an integer, let
@@ -56,8 +56,6 @@ $$`f((a\tau+b)(c\tau+d)^{-1})=\det(c\tau+d)^kf(\tau)`
 
 and $`f` is called a *scalar-valued Siegel modular form*. The space of such forms is simply denoted by $`M_k(\Gamma)`. When $`\dim(V)>1`, we usually talk about
 *vector-valued Siegel modular forms*.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.modularForms`, `SiegelUpperHalfSpace.scalarModularForms`, `SiegelUpperHalfSpace.mem_scalarModularForms_iff`, `SymplecticGroup.IsArithmetic`, `SiegelUpperHalfSpace.IsHolomorphic`, `SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_of_isArithmetic`.
 
 Depends on: {uses "cmf"}[] {uses "group.sp2gr"}[] {uses "repn.highest.weight"}[]
 :::
@@ -1362,7 +1360,7 @@ In degree $`2`,
 Depends on: {uses "group.paramodular"}[]
 :::
 
-:::definition "repn.highest.weight" (lean := "Representation.highestWeight, Representation.IsGLHighestWeightVector, Representation.existsUnique_isGLHighestWeightVector, Representation.IsGLHighestWeightVector.eq_highestWeight, Representation.IsGLHighestWeightVector.mem_span_singleton, Representation.antitone_highestWeight")
+:::definition "repn.highest.weight" (lean := "Representation.highestWeight, Representation.IsGLHighestWeightVector, Representation.existsUnique_isGLHighestWeightVector, Representation.IsGLHighestWeightVector.mem_span_singleton_iff, Representation.IsGLHighestWeightVector.eq_highestWeight, Representation.antitone_highestWeight, SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep, Representation.highestWeight_stdRep")
 *Highest weight of an irreducible representation of $`\GL(g,\C)`..* ([LMFDB](https://beta.lmfdb.org/knowledge/show/repn.highest.weight))
 
 Let $`\rho\colon \GL(g,\C)\to \GL(V)` be a finite-dimensional irreducible representation  Then there exists a unique $`1`-dimensional subspace $`\langle v_0 \rangle` of $`V`
@@ -1374,7 +1372,7 @@ For example the $`1`-dimensional representation of $`\GL(g,\C)` given by the det
 has highest weight $`(1,0,\ldots,0)`.
 :::
 
-:::definition "repn.irrep.gl" (lean := "TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep, Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight, TauCeti.rationalWeylRep, TauCeti.isIrreducible_rationalWeylRep, TauCeti.isRationalRep_rationalWeylRep, TauCeti.nonempty_equiv_rationalWeylRep_iff")
+:::definition "repn.irrep.gl" (lean := "TauCeti.rationalWeylRep, SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep, TauCeti.IsRationalRep.existsUnique_nonempty_equiv_rationalWeylRep, Representation.nonempty_equiv_rationalWeylRep_iff_eq_highestWeight, TauCeti.isIrreducible_rationalWeylRep, TauCeti.isRationalRep_rationalWeylRep, TauCeti.nonempty_equiv_rationalWeylRep_iff")
 *Irreducible representations of $`\GL(g,\C)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/repn.irrep.gl))
 
 The irreducible finite-dimensional representations of $`\GL(g,\C)` correspond bijectively to the $`g`-tuples of integers $`(\lambda_1,\ldots,\lambda_g)` with
