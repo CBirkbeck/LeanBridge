@@ -8,7 +8,9 @@ Let `G` be a group of automorphisms of a curve `X` over `ℂ`, with signature `[
 of `X → X/G`. The dimension of the family of curves with this signature is `3g₀ + r - 3`, the
 dimension of the moduli space of genus `g₀` curves with `r` marked points. It is defined here as
 this number, an integer since it is `-3` for `g₀ = r = 0`; its meaning as the dimension of a locus
-in the moduli space of curves is not formalised.
+in the moduli space of curves is not formalised. For the signature `MulAction.quotientSignature` of
+a finite group acting on a compact Riemann surface, whose `g₀` is the genus of the quotient Riemann
+surface, the number is computed in `MulAction.signatureDimension_quotientSignature`.
 
 ## Main definitions
 

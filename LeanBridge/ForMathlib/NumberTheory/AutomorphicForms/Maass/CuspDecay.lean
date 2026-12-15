@@ -28,11 +28,11 @@ that symmetry (`UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassNormali
   vanishes near the top of the disc. It is not small on the Euclidean neighbourhoods of `i` in the
   disc: being invariant under `z ↦ z + 1`, a form takes each of its values in every one of them.
 * **Real values.** The normalised newform of a cusp newform is real-valued, at every level, not only
-  at squarefree levels (`UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform`): for an
-  even or odd cusp newform by LeanBridge's real coefficients, while a cusp newform that is neither
-  has no cosine or sine expansion, and its normalised newform is the junk value `0`. That every
-  Maass cusp newform of trivial character is even or odd is not proved here; the LMFDB stores a
-  symmetry for each of its forms, and its normalisation `a(1) = 1` is the one of that symmetry.
+  at squarefree levels (`UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform`): every cusp
+  newform of trivial character is even or odd, as is proved in a later file
+  (`UpperHalfPlane.IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`), and the coefficients of
+  its cosine or sine expansion, normalised by `a(1) = 1`, are real. The LMFDB stores this symmetry
+  for each of its forms.
 
 ## Main results
 

@@ -13,12 +13,15 @@ permutations, the signature (LMFDB `curve.highergenus.aut.signature`) of the act
 Here the list `m₁ ≤ ⋯ ≤ m_r` is the multiset of the orders of the monodromy permutations
 (`MulAction.monodromyGroup`) of a family `(γ_b)_{b ∈ B}` meant to be standard generators
 (`TauCeti.RiemannSurface.IsStandardGeneratingSystem`) for the complex structure
-`MulAction.quotientChartedSpace` of `Y`. The genus `g₀` of `Y` is an argument of the definition; for
-a compact Riemann surface `X` it is `TauCeti.RiemannSurface.genus Y` (the LMFDB quotient genus is
-formalised for function fields, as `TauCeti.genus`). That the periods do not depend on the choice of
-standard generators, as a change of path conjugates a standard generator, and that each `m_i` is the
-order of the stabiliser of a point over `y_i`, which is the local multiplicity of `φ` there
-(`MulAction.localMultiplicity_quotientMk`), are not formalised.
+`MulAction.quotientChartedSpace` of `Y`. The genus `g₀` of `Y` is an argument of the definition.
+
+For a compact Riemann surface `X` the signature that depends on the action alone is
+`MulAction.quotientSignature`, defined in
+`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannSurface`. There `g₀` is the genus
+`TauCeti.RiemannSurface.genus Y`, and `m₁, …, m_r` are the orders of the stabilisers of points over
+`y₁, …, y_r`, that is, the local multiplicities of `φ` there
+(`MulAction.localMultiplicity_quotientMk`). Every family of standard generators gives these periods
+(`MulAction.periods_quotientSignature`), so they do not depend on the choice of the generators.
 
 ## Main definitions
 

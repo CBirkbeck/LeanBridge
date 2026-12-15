@@ -509,13 +509,10 @@ lemma IsMaassNewform.conj_maassNormalisedNewform_of_sine
 /-- **The LMFDB's Maass newforms take only real values** (LMFDB `portrait.maass`: "If the Maass
 form `f` has squarefree level, then `f` takes only real values"): the normalised newform
 `f = F / a(1)` of a Maass cusp newform `F` of weight `0` on `Γ₀(N)` with trivial character is
-real-valued, at every level `N`. For an even or odd `F`, as every form of the LMFDB is, `f` is the
-form with `a(1) = 1` in the cosine or sine expansion of `F`, whose coefficients are real
-(`IsMaassCuspNewform.hasMaassCosineExpansion`, `IsMaassCuspNewform.hasMaassSineExpansion`). A cusp
-newform that is neither even nor odd has no such expansion
-(`HasMaassCosineExpansion.isEvenMaassForm`, `HasMaassSineExpansion.isOddMaassForm`), hence no
-normalisation, and its normalised newform is the junk value `0`; classically there is no such
-newform, which is not proved here. -/
+real-valued, at every level `N`. Every such `F` is even or odd, as is proved in a later file
+(`IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`). So it has a cosine or a sine expansion
+(`IsMaassCuspNewform.hasMaassCosineExpansion`, `IsMaassCuspNewform.hasMaassSineExpansion`), with
+coefficients `a(n)` and `a(1) ≠ 0`, and the coefficients `a(n) / a(1)` of `f` are real. -/
 lemma IsMaassCuspNewform.conj_maassNormalisedNewform (hF : IsMaassCuspNewform N R F) (τ : ℍ) :
     conj (maassNormalisedNewform R F τ) = maassNormalisedNewform R F τ := by
   by_cases hc : ∃ c, HasMaassCosineExpansion (F ∘ ofComplex) R c

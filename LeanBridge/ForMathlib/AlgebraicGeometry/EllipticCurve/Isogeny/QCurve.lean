@@ -9,6 +9,11 @@ closure `K̄` of `K`, to each of its Galois conjugates. The Galois conjugates of
 `W^σ = W.map σ` for the embeddings `σ : K → K̄`, and `W` itself is `W^ι` for the inclusion
 `ι : K → K̄`. The isogenies need not be defined over `K`.
 
+Elliptic curves with complex multiplication are `ℚ`-curves
+(`WeierstrassCurve.HasGeometricCM.isQCurve`, in `QCurveCM.lean`). The file
+`QCurveNotBaseChange.lean` has a `ℚ`-curve that is not a base-change curve from `ℚ`, and one that is
+not isogenous to its conjugate over `K` itself.
+
 ## Main definitions
 
 * `WeierstrassCurve.IsQCurve` (LMFDB `ec.q_curve`): the curve is isogenous over `K̄` to each of its

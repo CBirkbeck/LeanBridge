@@ -35,10 +35,14 @@ labels `N.a` are given by `DirichletCharacter.lmfdbConreyIndex`, built on `TauCe
 at the pin since the v4.36.0 bump; neither is used here), and the Maass newforms of weight `k ≠ 0`,
 for which `UpperHalfPlane.IsMaassFormOfWeight` has no new space. For them the label is
 `UpperHalfPlane.maassLabel`, from its components.
-Classically a newform of trivial character is even or odd, and an even and an odd newform never
-have the same normalised coefficients, which are not proved here either. So the index `d`
-determines the newform among those with the same eigenvalue and parity, and a cusp newform neither
-even nor odd, having no coefficients, would get the junk index `1`.
+
+Every cusp newform of trivial character is even or odd
+(`UpperHalfPlane.IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`), and its coefficients
+determine the normalised newform
+(`UpperHalfPlane.IsMaassCuspNewform.maassNormalisedNewform_eq_iff`), so that an even and an odd one
+never have the same coefficients. Hence the index `d` determines the normalised newform among all
+those with the same eigenvalue (`UpperHalfPlane.IsMaassCuspNewform.maassNormalisedNewform_eq`).
+These are proved in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformDichotomy`.
 
 ## Main definitions
 
@@ -281,23 +285,23 @@ noncomputable def maassNewformCoeffFinset : Finset (ℕ+ → ℂ) :=
 variable (F)
 
 /-- The **index** `d` (LMFDB `mf.maass.label`) of a Maass cusp newform `F` of weight `0` on `Γ₀(N)`
-with trivial character, even or odd, and spectral parameter `R`: the position of the coefficient
-sequence of the newform normalised by `a(1) = 1` in the finite set of those with this eigenvalue
+with trivial character and spectral parameter `R`: the position of the coefficient sequence of the
+newform normalised by `a(1) = 1` in the finite set of those with this eigenvalue
 (`maassNewformCoeffFinset`), in the lexicographic order of `(Re a(n), Im a(n))_{n ≥ 1}`
 (`maassCoeffIndex`), counted from `1`. For a function with neither a cosine nor a sine expansion,
-such as a cusp newform neither even nor odd if there is one, `maassNormalisedNewform R F` is `0`,
-and its coefficient sequence `0`, which precedes the whole set, gets the junk index `1`. -/
+which is then not a cusp newform, `maassNormalisedNewform R F` is `0`, and its coefficient sequence
+`0`, which precedes the whole set, gets the junk index `1`. -/
 noncomputable def maassNewformCoeffIndex : ℕ :=
   maassCoeffIndex (maassNewformCoeffFinset N R)
     (maassCoefficients R (maassNormalisedNewform R F ∘ ofComplex))
 
 /-- The **label** (LMFDB `mf.maass.label`) of a Maass cusp newform `F` of weight `0` on `Γ₀(N)` with
-trivial character, even or odd, and spectral parameter `R`: `N.m` when `d = 1`, and `N.0.1.m.d`
-otherwise (`maassLabel`, with the Conrey index `a = 1` of the trivial character), where `m` is the
-spectral index of the eigenvalue `1/4 + R²` among those of the cusp newforms of level `N`
+trivial character and spectral parameter `R`: `N.m` when `d = 1`, and `N.0.1.m.d` otherwise
+(`maassLabel`, with the Conrey index `a = 1` of the trivial character), where `m` is the spectral
+index of the eigenvalue `1/4 + R²` among those of the cusp newforms of level `N`
 (`maassNewformSpectralIndexLabel`) and `d` is `maassNewformCoeffIndex`. The form determines `R` up
 to sign, and the label does not depend on the sign (`maassNewformLabel_neg`). For a function that is
-not an even or odd cusp newform with spectral parameter `R`, the label is junk. -/
+not a cusp newform with spectral parameter `R`, the label is junk. -/
 noncomputable def maassNewformLabel : String :=
   maassLabel N 0 1 (maassNewformSpectralIndexLabel N 1 (maassEigenvalue R).re)
     (maassNewformCoeffIndex N R F)

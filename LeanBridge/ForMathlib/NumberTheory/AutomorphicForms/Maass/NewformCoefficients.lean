@@ -74,8 +74,9 @@ provided `K_{iR}` does not vanish identically on `(0, ∞)`, and do not depend o
 (`maassCoefficients_neg`). For a Maass newform `f` of weight `0` on `Γ₀(N)`, `N ≠ 0`, with
 eigenvalue `1/4 + R²` (`IsMaassNewform`), the LMFDB's coefficients are those of the newform
 normalised by `a(1) = 1` (`maassNormalisedNewform`), which are real. The expansion exists if `f` is
-an even or odd cusp newform (`IsMaassCuspNewform.hasMaassCosineExpansion`,
-`IsMaassCuspNewform.hasMaassSineExpansion`) or an even or odd newform with real `R`
+a cusp newform (`IsMaassCuspNewform.hasMaassCosineExpansion`,
+`IsMaassCuspNewform.hasMaassSineExpansion`), which is always even or odd
+(`IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`), or an even or odd newform with real `R`
 (`IsMaassNewform.hasMaassCosineExpansion_ofReal`, `IsMaassNewform.hasMaassSineExpansion_ofReal`);
 given an expansion, `a(1) ≠ 0` and `a(n) / a(1)` is real for every `n`
 (`IsMaassNewform.coeff_one_ne_zero_of_cosine`, `IsMaassNewform.conj_coeff_div_of_cosine` and the
@@ -87,8 +88,17 @@ noncomputable def maassCoefficients : ℕ+ → ℂ :=
 
 /-- The **`L`-function** `L(f, s) = ∑_{n ≥ 1} a(n) n^{-s}` (LMFDB `mf.maass.mwf.coefficients`) of a
 function `f` on the upper half-plane with spectral parameter `R`, from its coefficients
-`maassCoefficients`, as Mathlib's `L`-series (the sum where it converges absolutely, `0`
-elsewhere). -/
+`maassCoefficients`, as Mathlib's `L`-series (the sum where it converges absolutely, `0` elsewhere).
+For an even or odd Maass cusp form it converges absolutely for `Re s > 1`
+(`HasMaassCosineExpansion.LSeriesSummable_coeff` and its sine analogue in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CoefficientSecondMoment`). If the form is
+also an eigenfunction of the Fricke involution `z ↦ -1/(Nz)`, the series has an entire continuation,
+`entireMaassLFunction`, and a functional equation
+(`HasMaassCosineExpansion.completedMaassLFunction_one_sub` and its sine analogue in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FunctionalEquation`). Every Maass cusp
+newform of weight `0` on `Γ₀(N)` with trivial character is even or odd, and is such an eigenfunction
+(`IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`,
+`IsMaassCuspNewform.comp_frickeGL_smul_eq_smul`). -/
 noncomputable def maassLFunction (s : ℂ) : ℂ :=
   LSeries (fun n ↦ maassCoefficients r f n.toPNat') s
 

@@ -130,7 +130,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {k : ℕ}
 matrix coefficients `A ↦ φ(ρ(A) v)`, for linear forms `φ` on `V` and `v ∈ V`, are holomorphic
 functions of the entries of `A` on the open set of invertible matrices. Rational representations are
 holomorphic (`SiegelUpperHalfSpace.isHolomorphicRep_of_isRationalRep`), in particular the LMFDB's
-weights `det^k ⊗ Sym^j`. -/
+weights `det^k ⊗ Sym^j`, and finite-dimensional holomorphic representations are rational
+(`SiegelUpperHalfSpace.IsHolomorphicRep.isRationalRep`). -/
 def IsHolomorphicRep (ρ : Representation ℂ (GL n ℂ) V) : Prop :=
   ∀ (φ : Dual ℂ V) (v : V), DifferentiableOn ℂ (fun A : n → n → ℂ ↦
     if h : (of A).det = 0 then 0 else φ (ρ (GeneralLinearGroup.mkOfDetNeZero (of A) h) v))

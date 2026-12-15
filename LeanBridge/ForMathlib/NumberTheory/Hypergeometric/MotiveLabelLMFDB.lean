@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.Data.String.Digits
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabel
 import Mathlib.Data.List.MinMax
 import Std.Data.String.ToInt
@@ -98,25 +99,6 @@ lemma mem_of_mem_intercalate {α : Type*} {c : α} {sep : List α} {ls : List (L
         · exact .inr ⟨l'', mem_cons_of_mem _ hl'', h⟩
 
 end List
-
-variable {c : Char}
-
-lemma Nat.isDigit_of_mem_toList_toString {n : ℕ} (h : c ∈ (toString n).toList) : c.isDigit := by
-  rw [toString_eq_repr, toList_repr] at h
-  exact isDigit_of_mem_toDigits (by decide) (by decide) h
-
-lemma Int.eq_or_isDigit_of_mem_toList_toString {m : ℤ} (h : c ∈ (toString m).toList) :
-    c = '-' ∨ c.isDigit := by
-  rw [Int.toString_eq_repr] at h
-  cases m with
-  | ofNat n =>
-    simp only [Int.repr, Nat.toList_repr] at h
-    exact .inr <| Nat.isDigit_of_mem_toDigits (by decide) (by decide) h
-  | negSucc n =>
-    simp only [Int.repr, String.toList_append, List.mem_append, Nat.toList_repr] at h
-    rcases h with h | h
-    · exact .inl (by simpa using h)
-    · exact .inr <| Nat.isDigit_of_mem_toDigits (by decide) (by decide) h
 
 namespace Hypergeometric
 

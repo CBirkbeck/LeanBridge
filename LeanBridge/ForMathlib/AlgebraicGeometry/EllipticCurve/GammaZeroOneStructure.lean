@@ -33,7 +33,9 @@ the pairs `(E, P)` by `(E, P) ↦ (E, dP)`: its orbits are exactly the fibres of
 acts trivially on isomorphism classes, the automorphism `[-1]` of `E` mapping `P` to `-P`. For
 `N ≤ 2`, `-P = P`, and the structures of `X₁(N)` and `X_{±1}(N)` coincide. The modular curves
 themselves, their cusps, the bijection between their points and isomorphism classes of these
-structures, and the cyclic isogeny with kernel `C` (Vélu's formulas) are not formalised.
+structures, and the cyclic isogeny over `F` with kernel `C` are not formalised. Tau Ceti has Vélu's
+isogeny over `K` (`WeierstrassCurve.Affine.veluIsogeny`) and, if `K / F` is Galois, a curve over `F`
+whose base change to `K` is its target (`WeierstrassCurve.exists_baseChange_eq_veluCurve`).
 
 ## Main definitions
 

@@ -21,11 +21,12 @@ monodromy of a standard generator of `π₁(Y - B, y₀)` around a branch point 
 order of the stabiliser of a point over `P`. So the signature `[g₀; m₁, …, m_r]` of the action
 (LMFDB `curve.highergenus.aut.signature`) is the genus of `F^G` together with the multiset of the
 `e_P` over the branch places. This is how it is defined here, intrinsically, for any finite group
-`G` of `k`-automorphisms of a function field `F / k`: `MulAction.signature` instead takes the genus
-`g₀` as an argument and computes the periods from the monodromy of given loops.
+`G` of `k`-automorphisms of a function field `F / k`.
 
-The comparison of the ramification indices with the orders of the monodromy permutations of a
-compact Riemann surface, through the Riemann existence theorem, is not formalised.
+For a finite group acting on a compact Riemann surface `X` the signature is
+`MulAction.quotientSignature`, whose periods are the orders of the monodromy permutations of
+standard generators (`MulAction.periods_quotientSignature`). That it agrees with the signature
+defined here for the field `F` of meromorphic functions on `X` is not formalised.
 
 ## Main definitions
 

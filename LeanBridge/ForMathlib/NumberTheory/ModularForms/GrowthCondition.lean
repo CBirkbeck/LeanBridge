@@ -51,9 +51,10 @@ variable {f : ℍ → ℂ} {h a : ℝ}
 
 variable (f) in
 /-- A function `f` on the upper half-plane has **moderate growth at `i∞`** (LMFDB
-`mf.growth_condition`) if `f(z) = O(y^a)` as `y = Im z → ∞`, for some real `a`. This is the growth
-condition of Maass forms at a cusp moved to `∞`; for holomorphic periodic functions, such as the
-translates of modular forms, it is equivalent to boundedness
+`mf.growth_condition`) if `f(z) = O(y^a)` as `y = Im z → ∞`, for some real `a`. Maass forms on a
+subgroup of `SL(2, ℤ)`, moved so that a cusp lies at `∞`, satisfy it
+(`isModerateGrowthAtImInfty_smul_of_mem_maassSpaceOfWeight`). For holomorphic periodic functions,
+such as the translates of modular forms, it is equivalent to boundedness
 (`isModerateGrowthAtImInfty_iff_isBoundedAtImInfty`). -/
 def IsModerateGrowthAtImInfty : Prop :=
   ∃ a : ℝ, f =O[atImInfty] fun z ↦ z.im ^ a

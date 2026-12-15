@@ -22,8 +22,10 @@ for all the Hodge circles of `G` together. The results here do not need this, an
 torus `U(1) × U(1)` in `USp(4)`, which satisfies the Hodge condition. So the Hodge condition follows
 from a Hodge circle of the LMFDB whose Hodge numbers vanish unless `p + q = w`, but not conversely.
 
-Two LMFDB knowls state facts about Sato–Tate groups of odd weight that need the Hodge condition, as
-the trivial subgroup of `USp(2)`, of weight `1`, shows. The Hodge circle of a group of odd weight
+Three LMFDB knowls state facts about Sato–Tate groups of odd weight that need the Hodge condition.
+One is Larsen's alternative for the fourth trace moment (LMFDB `st_group.fourth_trace_moment`),
+proved in `FourthTraceMoment.lean`. The other two are proved here; that they need the condition is
+shown by the trivial subgroup of `USp(2)`, of weight `1`. The Hodge circle of a group of odd weight
 passes through `-1`, so `-1 ∈ G⁰`, and multiplication by `-1` preserves the Haar measure and the
 connected components and changes the sign of the trace `t`. So, in odd weight:
 * the distributions of `t` and of `a₁ = -t` are equal and symmetric about zero, so that the moment
@@ -73,11 +75,11 @@ namespace SatoTateGroup
 variable (G : SatoTateGroup)
 
 /-- The **Hodge condition** on a Sato–Tate group `G` of weight `w`, the Sato–Tate axiom that LMFDB
-`st_group.trace_moments` and `st_group.trace_zero_density` use in odd weight: there is a continuous
-homomorphism `h : U(1) → G`, with values in the identity component `G⁰`, such that `h(u)` has the
-eigenvalues `u^{p-q}` with multiplicities `h^{p,q}` (`HasHodgeEigenvalues`), for nonnegative
-integers `h^{p,q}` that vanish unless `p + q = w`, as the Hodge numbers of a motive of weight `w`
-do. -/
+`st_group.trace_moments`, `st_group.trace_zero_density` and `st_group.fourth_trace_moment` use in
+odd weight: there is a continuous homomorphism `h : U(1) → G`, with values in the identity component
+`G⁰`, such that `h(u)` has the eigenvalues `u^{p-q}` with multiplicities `h^{p,q}`
+(`HasHodgeEigenvalues`), for nonnegative integers `h^{p,q}` that vanish unless `p + q = w`, as the
+Hodge numbers of a motive of weight `w` do. -/
 def HodgeCondition : Prop :=
   ∃ (h : Circle →ₜ* G.toSubgroup) (hodge : ℕ → ℕ → ℕ),
     (∀ u, h u ∈ connectedComponentOfOne G.toSubgroup) ∧ G.HasHodgeEigenvalues h hodge ∧

@@ -10,7 +10,8 @@ LMFDB knowl `repn.highest.weight` defines the highest weight of an irreducible f
 representation as the unique dominant weight `λ₁ ≥ ⋯ ≥ λₙ` of a line `⟨v₀⟩`. As stated, that
 uniqueness fails: in `Sym²(ℂ²)` both `(2, 0)` and `(1, 1)` are dominant weights. The intended `v₀`
 is a highest weight vector, also fixed by the upper unitriangular matrices, and the representation
-is implicitly rational (holomorphic).
+is implicitly rational or, equivalently, holomorphic
+(`SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep`).
 
 We define the highest weight of a representation as its lexicographically largest weight. For a
 nonzero rational representation it is dominant and is the weight of a highest weight vector; for

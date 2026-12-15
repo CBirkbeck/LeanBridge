@@ -18,13 +18,12 @@ weight `0` and level `N ≠ 0`: the Maass cusp forms with character `χ` and a g
 finite-dimensional space (`UpperHalfPlane.finite_maassCuspSpace`); the Maass cusp newforms with
 character `χ` have a discrete spectrum (`UpperHalfPlane.finite_maassNewformSpectrum_inter_Iic`), in
 which `UpperHalfPlane.maassNewformSpectralIndexLabel` is the spectral index; and for the trivial
-character, whose Conrey label is `N.1`, the even and odd cusp newforms with a given eigenvalue,
-normalised by `a(1) = 1`, have finitely many coefficient sequences
-(`UpperHalfPlane.finite_maassNewformCoeffSet`), and their label is
-`UpperHalfPlane.maassNewformLabel`. Not available: the coefficients of the newforms with a
-nontrivial character, whose Conrey index `a` is `DirichletCharacter.lmfdbConreyIndex`, and the new
-space in weight `k ≠ 0`. The lexicographic order on the sequences
-`(Re a(n), Im a(n))_{n ≥ 1}` is Mathlib's on `Lex (ℕ+ → Lex (ℝ × ℝ))`.
+character, whose Conrey label is `N.1`, the cusp newforms with a given eigenvalue, normalised by
+`a(1) = 1`, have finitely many coefficient sequences (`UpperHalfPlane.finite_maassNewformCoeffSet`),
+and their label is `UpperHalfPlane.maassNewformLabel`. Not available: the coefficients of the
+newforms with a nontrivial character, whose Conrey index `a` is
+`DirichletCharacter.lmfdbConreyIndex`, and the new space in weight `k ≠ 0`. The lexicographic order
+on the sequences `(Re a(n), Im a(n))_{n ≥ 1}` is Mathlib's on `Lex (ℕ+ → Lex (ℝ × ℝ))`.
 
 ## Main definitions
 
@@ -62,8 +61,8 @@ of them: one more than the number of sequences in `F` before `c` in the lexicogr
 sequences `(Re c(n), Im c(n))_{n ≥ 1}` (`UpperHalfPlane.maassCoeffKey`). For `F` the set of the
 coefficient sequences of the normalised Maass newforms of a given level, character and eigenvalue,
 it is the index `d` in the label of the newform with coefficients `c`; it determines `c` in `F`
-(`maassCoeffIndex_injOn`). That set is finite for the even and odd cusp newforms of weight `0` with
-trivial character and level `N ≠ 0` (`finite_maassNewformCoeffSet`), where the index is
+(`maassCoeffIndex_injOn`). That set is finite for the cusp newforms of weight `0` with trivial
+character and level `N ≠ 0` (`finite_maassNewformCoeffSet`), where the index is
 `maassNewformCoeffIndex`; for the other newforms its finiteness is not proved here. -/
 noncomputable def maassCoeffIndex : ℕ :=
   #{b ∈ F | maassCoeffKey b < maassCoeffKey c} + 1
@@ -77,8 +76,8 @@ and the index `d` is `UpperHalfPlane.maassCoeffIndex F c` for the coefficient se
 normalised newform and the set `F` of those of the normalised newforms of level `N`, character `χ`
 and eigenvalue `λ`. In weight `0`, `S` is read as the spectrum of the Maass cusp newforms, with `m`
 written as `UpperHalfPlane.maassNewformSpectralIndexLabel N χ λ`, and for the trivial character the
-label of an even or odd cusp newform is `UpperHalfPlane.maassNewformLabel`. The Conrey index `a` is
-given; for a character `χ` it is `χ.lmfdbConreyIndex` (`DirichletCharacter.lmfdbConreyIndex`). -/
+label of a cusp newform is `UpperHalfPlane.maassNewformLabel`. The Conrey index `a` is given; for a
+character `χ` it is `χ.lmfdbConreyIndex` (`DirichletCharacter.lmfdbConreyIndex`). -/
 def maassLabel (N : ℕ) (k : ℤ) (a : ℕ) (m : String) (d : ℕ) : String :=
   if k = 0 ∧ a = 1 ∧ d = 1 then s!"{N}.{m}" else s!"{N}.{k}.{a}.{m}.{d}"
 
