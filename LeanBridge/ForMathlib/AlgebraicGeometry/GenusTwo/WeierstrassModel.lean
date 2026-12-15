@@ -11,7 +11,9 @@ by a **Weierstrass equation** `y² + h(x)y = f(x)` (LMFDB `g2c.g2curve`): its fu
 has genus two and exact constant field `K`, so that it is isomorphic over `K` to the function field
 `K(x)[Y] / (Y² + h(x)Y - f(x))` of an equation with `deg h ≤ 3`, `deg f ≤ 6`, and `deg h = 3` or
 `deg f ∈ {5, 6}`. This holds in every characteristic. Over a perfect field in which `2` is
-invertible, such as `ℚ`, the equation has nonzero discriminant, so that it is a `GenusTwoCurve`.
+invertible, such as `ℚ`, the equation has nonzero discriminant, so that it is a `GenusTwoCurve`. For
+the smooth curve `X` itself, the discriminant is nonzero over every field
+(`HyperellipticEquation.IsWeierstrassCoordinates.Δ_toModel_ne_zero`).
 
 Conversely, the coordinates `x` and `y` of the function field of an irreducible equation are
 Weierstrass coordinates for it. So the results on Weierstrass coordinates apply to the function

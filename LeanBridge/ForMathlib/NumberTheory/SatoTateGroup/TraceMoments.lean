@@ -19,7 +19,8 @@ distributions are symmetric about zero. The distribution of `t` is symmetric whe
 coincide (`SatoTateGroup.moment_charpolyCoeff_one_eq_traceMoment`). The Sato–Tate group of a
 motive of odd weight contains `-1`, the image of `-1` under its Hodge circle, but this is not part
 of LeanBridge's `SatoTateGroup`, a closed subgroup of the ambient group: the trivial subgroup of
-`USp(2)`, of weight `1`, has `E[t] = 2` and `E[a₁] = -2`.
+`USp(2)`, of weight `1`, has `E[t] = 2` and `E[a₁] = -2`. The Hodge condition
+(`SatoTateGroup.HodgeCondition`) gives `-1 ∈ G` in odd weight.
 
 ## Main definitions
 

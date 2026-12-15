@@ -27,7 +27,7 @@ for `x, y ∈ ℂ`, an embedding that respects the ring operations. It is the ho
 is injective as `ℂ ⊗_ℝ ℍ` is simple, `ℍ` being central simple over `ℝ`, and surjective as both sides
 have dimension `4` over `ℂ`. That the action of `PSL(2, ℂ)` on `ℋ₃` is `z ↦ (az + b)(cz + d)⁻¹` in
 `ℍ` is `HyperbolicThreeSpace.toQuaternion_smul`. The uniqueness of hyperbolic 3-space (Killing–Hopf)
-is not proved here.
+is proved in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.KillingHopf`.
 
 ## Main definitions
 

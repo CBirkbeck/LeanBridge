@@ -25,9 +25,9 @@ of `f` and `g`, taken in either order.
 The normalised eigenforms of level `1` are Tau Ceti's newforms `HeckeRing.GL2.Newform 1 k`, and
 `γ_±` are their Satake parameters `HeckeRing.GL2.Newform.satakeParameters`. The lifts themselves are
 not formalised: Ikeda constructs the type I lift from the Duke–Imamoglu–Ikeda lift (LMFDB
-`mf.siegel.lift.ikeda`), the type II lift is conjectural, and the standard and spinor Euler factors
-of Siegel eigenforms of degree `3` need the Satake isomorphism for the Hecke rings of `Sp(6, ℤ)`,
-which is not available. So only the Euler factors that the lifts are asserted to have are defined.
+`mf.siegel.lift.ikeda`), and the existence of the type II lift is Miyawaki's conjecture
+(`SiegelUpperHalfSpace.MiyawakiConjectureTypeII`). So only the Euler factors that the lifts are
+asserted to have are defined here.
 
 ## Main definitions
 

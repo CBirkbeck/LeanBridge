@@ -4,11 +4,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Automorphism
 # Genus 2 curves
 
 Every smooth projective geometrically integral curve of genus two over a field `K` is defined by a
-Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ 3`, `deg f ≤ 6` and nonzero discriminant, as
-`AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField` shows over a perfect field of
-characteristic not two.
-We take such an equation as the definition of a genus 2 curve, when `K` has characteristic not two,
-and check that its function field has genus two and is hyperelliptic.
+Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ 3`, `deg f ≤ 6` and nonzero discriminant
+(`AlgebraicGeometry.Scheme.exists_hyperellipticEquation_iso_projModel`). We take such an equation as
+the definition of a genus 2 curve, when `K` has characteristic not two, and check that its function
+field has genus two and is hyperelliptic.
 
 ## Main definitions
 

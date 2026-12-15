@@ -14,8 +14,8 @@ polynomial Euler factor (`AnalyticLFunction.satakeParameters`), where `d_p = d` 
 The degrees `d_p` come from the axiom `AnalyticLFunction.exists_eulerFactor`, which builds this
 shape of the Euler product, without bounds on the `αₙ(p)`, into the definition of an analytic
 L-function, whereas the LMFDB only expects it. The LMFDB moreover expects `|αₙ(p)| = 1` for `p ∤ N`
-and `|αₙ(p)| ≤ 1` for `p ∣ N`. These are the Ramanujan conjectures for `L`, open in general, and
-they are not formalised here.
+and `|αₙ(p)| ≤ 1` for `p ∣ N`. This is the Ramanujan conjecture for `L`, open in general, which is
+stated as `AnalyticLFunction.RamanujanConjecture`.
 
 ## Main results
 
@@ -61,7 +61,7 @@ lemma tsum_term_prime_pow_eq_prod (hs : 1 < s.re) (hp : p.Prime) :
 product over the `d_p` reciprocal roots `αₙ(p)` of the polynomial Euler factor, where `d_p` is the
 degree `d` for `p` not dividing the conductor (`card_satakeParameters`) and `d_p < d` otherwise
 (`card_satakeParameters_lt`). The bounds `|αₙ(p)| = 1` for `p ∤ N` and `|αₙ(p)| ≤ 1` for `p ∣ N`
-that the LMFDB expects are the Ramanujan conjectures, which are not formalised. -/
+that the LMFDB expects are the Ramanujan conjecture, `AnalyticLFunction.RamanujanConjecture`. -/
 lemma hasProd_prod_satakeParameters (hs : 1 < s.re) : HasProd (fun p : Nat.Primes ↦
     ((L.satakeParameters p).map fun α ↦ (1 - α * (p : ℂ) ^ (-s))⁻¹).prod) (L.toFun s) :=
   (L.hasProd_tsum_term_prime_pow hs).congr_fun fun p ↦

@@ -4,7 +4,7 @@ import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Integral
 
 /-!
-# The function field of the weighted projective model, and genus 2 curves as smooth models
+# The function field of the weighted projective model, and curves isomorphic to the model
 
 Let `y² + h(x)y = f(x)` be a Weierstrass equation over a field `K` whose polynomial
 `Y² + h(x)Y - f(x)` is irreducible over `K(x)`. The weighted homogeneous equation
@@ -17,12 +17,10 @@ field of the model is `K(x, y)`.
 
 A smooth proper curve `X` over `K` with function field `K(x, y)` is then isomorphic over `K` to the
 model, when the model is smooth: both are integral, proper over `K`, and have valuation rings as
-local rings, so Tau Ceti's `AlgebraicGeometry.Scheme.isoOfFunctionFieldAlgEquiv` applies. With the
-Weierstrass equations of genus 2 curves
-(`AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField`), every smooth proper
-geometrically integral curve of genus two over a perfect field in which `2` is invertible, such as
-`ℚ`, is isomorphic over `K` to the smooth model `y² + h(x, z)y = f(x, z)` in the weighted projective
-plane `ℙ(1, 3, 1)` of a `GenusTwoCurve`.
+local rings, so Tau Ceti's `AlgebraicGeometry.Scheme.isoOfFunctionFieldAlgEquiv` applies. This is
+how every smooth proper geometrically integral curve of genus two, over any field, is shown to be
+the smooth model `y² + h(x, z)y = f(x, z)` of a Weierstrass equation in the weighted projective
+plane `ℙ(1, 3, 1)` (`AlgebraicGeometry.Scheme.exists_hyperellipticEquation_iso_projModel`).
 
 ## Main definitions
 
@@ -38,10 +36,6 @@ plane `ℙ(1, 3, 1)` of a `GenusTwoCurve`.
 
 * `HyperellipticEquation.irreducible_weightedEquation`: the weighted homogeneous equation is
   irreducible, so that the instances `IsDomain E.CoordinateRing` and `IsIntegral E.projModel` hold.
-* `AlgebraicGeometry.Scheme.exists_genusTwoCurve_iso_projModel` (LMFDB `g2c.g2curve`,
-  `g2c.known_rational_points`, `g2c.all_rational_points`): every smooth proper geometrically
-  integral curve of genus two over a perfect field in which `2` is invertible is isomorphic over `K`
-  to the smooth weighted projective model of a `GenusTwoCurve`.
 
 ## References
 
@@ -231,19 +225,5 @@ instance (e : E.FunctionField ≃ₐ[K] X.functionField) :
     (X.isoProjModel E e).hom.IsOver (Spec (.of K)) := by
   rw [isoProjModel]
   infer_instance
-
-variable [PerfectField K] [Invertible (2 : K)] [GeometricallyIntegral (X ↘ Spec (.of K))] in
-/-- **Every smooth proper geometrically integral curve of genus two over a perfect field in which
-`2` is invertible is a smooth model `y² + h(x, z)y = f(x, z)` in the weighted projective plane
-`ℙ(1, 3, 1)`** (LMFDB `g2c.g2curve`, `g2c.known_rational_points`, `g2c.all_rational_points`): it is
-isomorphic over `K` to the weighted projective model of a `GenusTwoCurve`, which is smooth. This
-covers the LMFDB's curves, over `ℚ`. The genus is `dim_K H¹(X, 𝒪_X)`. -/
-lemma exists_genusTwoCurve_iso_projModel
-    (hg : Module.finrank K (Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 2) :
-    ∃ (C : GenusTwoCurve K) (e : X ≅ C.projModel), e.hom.IsOver (Spec (.of K)) := by
-  rcases X.exists_genusTwoCurve_algEquiv_functionField hg with ⟨C, ⟨e⟩⟩
-  have : SmoothOfRelativeDimension 1 (C.projModel ↘ Spec (.of K)) :=
-    C.smoothOfRelativeDimension_projModel C.discriminant_ne_zero
-  exact ⟨C, X.isoProjModel C.toHyperellipticEquation e, inferInstance⟩
 
 end AlgebraicGeometry.Scheme

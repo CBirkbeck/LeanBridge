@@ -54,7 +54,8 @@ those of a motive of weight `w` do: such a circle passes through `-1`
 (`SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`). The Hodge circle of `U(1)` is an
 example (`SatoTateGroup.hasHodgeEigenvalues_torusU1HodgeCircle`). A `SatoTateGroup` carries no
 Hodge circle, and without one the claim fails: the trivial subgroup of `USp(2)`, of weight `1`, has
-the constant trace `2`.
+the constant trace `2`. That there is a Hodge circle whose Hodge numbers vanish off `p + q = w` is
+the Hodge condition (`SatoTateGroup.HodgeCondition`).
 
 ## Main definitions
 

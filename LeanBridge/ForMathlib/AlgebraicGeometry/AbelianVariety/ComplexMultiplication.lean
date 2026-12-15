@@ -30,8 +30,6 @@ does not have yet.
 
 open CategoryTheory NumberField
 
-open Algebra.TensorProduct renaming congr → tensorCongr
-
 open scoped TensorProduct
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
@@ -51,7 +49,7 @@ abbrev EndAlgebra : Type u :=
 /-- An isomorphism of abelian varieties `A ≅ B` induces an isomorphism of `ℚ`-algebras between
 their endomorphism algebras, by conjugation. -/
 noncomputable def EndAlgebra.congr (e : A ≅ B) : A.EndAlgebra ≃ₐ[ℚ] B.EndAlgebra :=
-  tensorCongr AlgEquiv.refl (End.congr e).toIntAlgEquiv
+  Algebra.TensorProduct.congr .refl (End.congr e).toIntAlgEquiv
 
 variable (A) in
 /-- A simple abelian variety `A` of dimension `g` has **complex multiplication** (LMFDB

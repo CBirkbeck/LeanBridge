@@ -8,7 +8,9 @@ import TauCeti.RingTheory.Smooth.Hypersurface
 
 The weighted projective model of a Weierstrass equation `y² + h(x)y = f(x)` of genus `g` over a
 field in which `2` is invertible is smooth of relative dimension one when the discriminant is
-nonzero (LMFDB `g2c.g2curve`: "a smooth model of the curve in the weighted projective plane").
+nonzero (LMFDB `g2c.g2curve`: "a smooth model of the curve in the weighted projective plane"). The
+same holds over every field, for Tau Ceti's discriminant
+(`HyperellipticEquation.smoothOfRelativeDimension_projModel_of_Δ_toModel_ne_zero`).
 
 Both charts `D₊(z)` and `D₊(x)` are affine equations `G = Y² + H(X)Y - F(X)` with `4F + H²`
 separable: on `D₊(z)` it is the equation itself, and on `D₊(x)` it is the equation of the change
