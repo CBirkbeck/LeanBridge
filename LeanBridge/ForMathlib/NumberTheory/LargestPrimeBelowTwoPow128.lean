@@ -19,8 +19,8 @@ certified in the same way, with the witness `11` and
 `62826870453000 = 2 ^ 3 · 3 · 5 ^ 3 · 73 · 13147 · 21821`, and the other factors by `norm_num`. The
 `158` numbers `n` between `p` and `2 ^ 128` are composite, since `2 ^ (n - 1) ≠ 1` modulo `n`,
 against Fermat's little theorem. The modular powers are evaluated by `reduce_mod_char`. The
-generator, its constants `a_0` and `b` and the sequences of group elements built from it are
-database conventions.
+generator and the sequences of group elements built from it are defined in
+`LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement`.
 
 ## Main results
 

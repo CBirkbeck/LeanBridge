@@ -14,15 +14,20 @@ of `G` is the family `(ρ(γ_b))_{b ∈ B}` of the images of standard generators
 As in `LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy`, `X` is any locally compact
 Hausdorff space with a continuous action of a finite group `G`. The complex structure of `Y = X/G`,
 needed for the standard generators, is given as a `ChartedSpace ℂ` instance on the space of orbits;
-for a compact Riemann surface it is the quotient Riemann surface. A generating vector is a
-`B`-indexed family, the LMFDB's list being the family in the order of `B` in which the standard
-generators multiply to `1`. The LMFDB takes `Y` of genus `0`, as in the knowl of standard
-generators, so no hyperbolic generators `a_i, b_i` occur.
+for a Riemann surface `X` it is `MulAction.quotientChartedSpace`, the only complex structure for
+which `φ` is holomorphic. A generating vector is a `B`-indexed family, the LMFDB's list being the
+family in the order of `B` in which the standard generators multiply to `1`. The LMFDB takes `Y` of
+genus `0`, as in the knowl of standard generators, so no hyperbolic generators `a_i, b_i` occur.
 
 ## Main definitions
 
 * `MulAction.IsGeneratingVector` (LMFDB `curve.highergenus.aut.generatingvector`): generating
   vectors of `G`.
+
+## Main results
+
+* `MulAction.IsGeneratingVector.closure_range`: the entries of a generating vector generate the
+  monodromy group.
 -/
 
 open TauCeti RiemannSurface
@@ -42,5 +47,16 @@ def IsGeneratingVector (y₀ : ↥(branchPoints G X)ᶜ)
     (v : branchPoints G X → Equiv.Perm (unbranchedProjection G X ⁻¹' {y₀})) : Prop :=
   ∃ γ, IsStandardGeneratingSystem y₀ γ ∧
     ∀ b, (isCoveringMap_unbranchedProjection G X).monodromyPerm y₀ (γ b) = v b
+
+variable {G X} in
+/-- **The entries of a generating vector generate the monodromy group** (LMFDB
+`curve.highergenus.aut.generatingvector`), since standard generators generate `π₁(Y - B, y₀)`. -/
+lemma IsGeneratingVector.closure_range {y₀ : ↥(branchPoints G X)ᶜ}
+    {v : branchPoints G X → Equiv.Perm (unbranchedProjection G X ⁻¹' {y₀})}
+    (hv : IsGeneratingVector G X y₀ v) :
+    Subgroup.closure (Set.range v) = monodromyGroup G X y₀ := by
+  rcases hv with ⟨γ, hγ, hv⟩
+  rw [← funext hv, Set.range_comp', ← MonoidHom.map_closure, hγ.closure_range,
+    ← MonoidHom.range_eq_map, monodromyGroup]
 
 end MulAction

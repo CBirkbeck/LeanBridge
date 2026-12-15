@@ -2,6 +2,7 @@ import LeanBridge.Galois
 import LeanBridge.ForMathlib.Algebra.Algebra.NatCast
 import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingField
 import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingFieldExistence
+import LeanBridge.ForMathlib.Algebra.Category.DualPairCat
 import LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.Closure
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.InducedOperation
@@ -216,6 +217,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinates
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassCoordinatesBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassPointCount
+import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair
 import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CanonicalSelfIntersection
 import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.ComplexPointTopology
@@ -249,6 +251,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Projective
 import LeanBridge.ForMathlib.AlgebraicTopology.TopologicalGenus
 import LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean
 import LeanBridge.ForMathlib.Analysis.CStarAlgebra.Matrix
+import LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.Coinduced
+import LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.Completed
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.PortraitMoebius
@@ -356,6 +360,7 @@ import LeanBridge.ForMathlib.GroupTheory.Perm.MinimalDegree
 import LeanBridge.ForMathlib.GroupTheory.Perm.MinimalTransitiveDegreeCoreFree
 import LeanBridge.ForMathlib.GroupTheory.Perm.MulAut
 import LeanBridge.ForMathlib.GroupTheory.PolycyclicPresentation
+import LeanBridge.ForMathlib.GroupTheory.PseudoRandomElement
 import LeanBridge.ForMathlib.GroupTheory.RankFrattini
 import LeanBridge.ForMathlib.GroupTheory.RationalClassWeight
 import LeanBridge.ForMathlib.GroupTheory.RationalConjugacy
@@ -433,7 +438,9 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantForm
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGaussSum
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenus
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantGenusBilinear
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantInvariance
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Dual
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DyadicGaussSum
@@ -1517,6 +1524,7 @@ import LeanBridge.ForMathlib.RingTheory.Etale.QuadraticZModPowQuotient
 import LeanBridge.ForMathlib.RingTheory.Etale.SplitInertRamified
 import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipal
 import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipalInvertible
+import LeanBridge.ForMathlib.RingTheory.HopfAlgebra.DualPair
 import LeanBridge.ForMathlib.RingTheory.Ideal.GoingUp
 import LeanBridge.ForMathlib.RingTheory.IsAdjoinRootPrimitive
 import LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion
@@ -1534,6 +1542,7 @@ import LeanBridge.ForMathlib.Topology.Algebra.Group.ConnectedComponents
 import LeanBridge.ForMathlib.Topology.Algebra.Group.GL2ZHat
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ProfiniteOpenSubgroup
 import LeanBridge.ForMathlib.Topology.Instances.Matrix
+import LeanBridge.ForMathlib.Topology.OpenPartialHomeomorph.OpenQuotient
 /- LMFDB elliptic-curve knowls formalized in Tau Ceti, which LeanBridge uses instead of its own
 copies:
 * `ec.global_minimal_model`, `ec.semi_global_minimal_model`: `WeierstrassCurve.IsGlobalMinimal`,

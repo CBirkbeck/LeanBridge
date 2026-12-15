@@ -12,12 +12,13 @@ permutations, the signature (LMFDB `curve.highergenus.aut.signature`) of the act
 
 Here the list `m₁ ≤ ⋯ ≤ m_r` is the multiset of the orders of the monodromy permutations
 (`MulAction.monodromyGroup`) of a family `(γ_b)_{b ∈ B}` meant to be standard generators
-(`TauCeti.RiemannSurface.IsStandardGeneratingSystem`). The complex structure of `Y`, which is not
-constructed here, is taken as given, and so is its genus `g₀`, since the genus of a compact Riemann
-surface is not available (the LMFDB quotient genus is formalised for function fields, as Tau
-Ceti's `TauCeti.genus`). That the periods do not depend on the choice of standard generators, as
-a change of path conjugates a standard generator, and that each `m_i` is the order of the
-stabiliser of a point over `y_i`, are not formalised.
+(`TauCeti.RiemannSurface.IsStandardGeneratingSystem`) for the complex structure
+`MulAction.quotientChartedSpace` of `Y`. The genus `g₀` of `Y` is an argument of the definition; for
+a compact Riemann surface `X` it is `TauCeti.RiemannSurface.genus Y` (the LMFDB quotient genus is
+formalised for function fields, as `TauCeti.genus`). That the periods do not depend on the choice of
+standard generators, as a change of path conjugates a standard generator, and that each `m_i` is the
+order of the stabiliser of a point over `y_i`, which is the local multiplicity of `φ` there
+(`MulAction.localMultiplicity_quotientMk`), are not formalised.
 
 ## Main definitions
 

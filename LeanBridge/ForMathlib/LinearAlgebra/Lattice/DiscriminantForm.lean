@@ -11,10 +11,13 @@ for even `L`, the torsion quadratic form. Tau Ceti's
 `TauCeti.IntegralLattice.discriminantQuadraticMap` is the half-norm `u + L ↦ B(u, u) / 2 + ℤ` with
 values in `ℚ / ℤ`; the LMFDB's torsion quadratic form is twice it, `u + L ↦ B(u, u) + 2ℤ` with
 values in `ℚ / 2ℤ`. The discriminant form is an invariant of the genus (Tau Ceti's
-`TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantQuadraticModule`); for even
-lattices, with the signature it determines the genus
+`TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantQuadraticModule`). With the
+signature it determines the genus of an even lattice
 (`TauCeti.IntegralLattice.sameGenus_of_isometry_discriminantQuadraticModule`, in
-`DiscriminantGenus.lean`); the odd case is not formalised.
+`DiscriminantGenus.lean`). The signature, the parity and the torsion bilinear form determine the
+genus of every nondegenerate lattice, even or odd
+(`LeanBridge.IntegralLattice.sameGenus_of_isometry_discriminantBilinearModule`, in
+`DiscriminantGenusBilinear.lean`).
 
 ## Main definitions
 

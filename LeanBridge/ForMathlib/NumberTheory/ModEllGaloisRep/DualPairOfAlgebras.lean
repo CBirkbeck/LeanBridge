@@ -25,10 +25,10 @@ writes `μ₂(b) μ₁(b')` in identity 4, a typo for `μ₂(b) μ₂(b')`. Fini
 expressed as finite projective modules, as in Tau Ceti's Cartier duality
 (`TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat`).
 
-The relation with finite commutative group schemes, through Cartier duality, is not formalised
-here. The identities do not provide an antipode: the functions on the multiplicative monoid
-`{0, 1}` and its monoid algebra form a dual pair, whose spectra are monoid schemes but not group
-schemes.
+The identities do not provide an antipode: the functions on the multiplicative monoid `{0, 1}` and
+its monoid algebra form a dual pair, whose spectra are monoid schemes but not group schemes. The
+equivalence of dual pairs of algebras with an antipode (`LinearMap.HasAntipode`) and finite locally
+free commutative group schemes is in `LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair`.
 
 ## Main definitions
 

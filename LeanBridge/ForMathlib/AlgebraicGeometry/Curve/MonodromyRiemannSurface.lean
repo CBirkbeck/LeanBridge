@@ -24,8 +24,10 @@ groups at any two base points are conjugate.
 
 The knowl takes `X` of genus `g ≥ 2`, where every group of automorphisms of `X` is finite. Here the
 genus is not modelled and `G` is assumed finite: Tau Ceti proves the finiteness for the automorphism
-group of a function field of genus at least two (`TauCeti.finite_algEquiv_of_two_le_genus`), but
-nothing relates a compact Riemann surface to its function field.
+group of a function field of genus at least two (`TauCeti.finite_algEquiv_of_two_le_genus`), and
+that the meromorphic functions on `X` form a function field over `ℂ`
+(`TauCeti.RiemannSurface.MeromorphicFunction.isFunctionField`), but not that the genus of this field
+is the genus of `X`.
 
 ## Main definitions
 

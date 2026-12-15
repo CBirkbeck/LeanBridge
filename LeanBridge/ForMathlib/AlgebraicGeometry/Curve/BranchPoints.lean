@@ -13,7 +13,10 @@ automorphism other than the identity of a compact connected Riemann surface has 
 points, by the identity theorem in a chart at an accumulation point of its fixed points, so all
 but finitely many fibres of `φ` have `|G|` points. The others lie over the branch points.
 
-The complex structure of `X/G` is not needed to define the branch points, and is not constructed.
+The complex structure of `X/G` is not needed to define the branch points. It is constructed in
+`LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient`
+(`MulAction.quotientChartedSpace`), where the branch points are proved to be the branch values of
+`φ`.
 
 ## Main definitions
 
@@ -102,8 +105,8 @@ variable (G X : Type*) [Group G] [MulAction G X]
 `φ : X → X/G` of a set `X` with an action of a group `G` onto its set `X/G` of orbits: the points
 `P` of `X/G` whose fibre `φ⁻¹(P)`, the orbit `P` itself, has fewer than `|G|` points. For a finite
 group `G` of automorphisms of a compact Riemann surface `X`, the quotient `X/G` is the compact
-Riemann surface whose points are the `G`-orbits; its complex structure is not needed here. The
-branch points are then the orbits of the points with a nontrivial stabiliser
+Riemann surface whose points are the `G`-orbits (`MulAction.quotientChartedSpace`). The branch
+points are then the orbits of the points with a nontrivial stabiliser
 (`MulAction.mk_mem_branchPoints_iff`), and there are finitely many of them
 (`MulAction.finite_branchPoints`). A group of automorphisms acts faithfully; for an action that is
 not faithful every orbit would be a branch point. -/
