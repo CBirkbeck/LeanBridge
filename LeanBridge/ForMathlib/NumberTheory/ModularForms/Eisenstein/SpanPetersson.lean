@@ -1,5 +1,5 @@
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.PeterssonOrthogonal
-import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanModularNewOld
 
 /-!
 # The span of the Eisenstein series is the Petersson complement of the cusp forms
@@ -24,10 +24,10 @@ Petersson-orthogonal to the cusp forms on `Γ₁(N)`, which identifies the two s
 (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), and also the whole Eisenstein
 subspace of `M_k(Γ₁(N))` spanned by the series with the Petersson complement of the cusp forms.
 
-At every level, the old Eisenstein subspace built from the Petersson complements is then the one
-built from the spans, and the new Eisenstein subspace lies in the Petersson complement: the
-statements of LMFDB `cmf.subspaces`, `cmf.eisenstein_newspace` and `cmf.new_subspaces` proved for
-the span hold for the Petersson complement in weight `k ≥ 3`.
+In every weight `k ≥ 1` and at every level, the old Eisenstein subspace built from the Petersson
+complements is then the one built from the spans, and the new Eisenstein subspace lies in the
+Petersson complement: the statements of LMFDB `cmf.subspaces`, `cmf.eisenstein_newspace` and
+`cmf.new_subspaces` proved for the span hold for the Petersson complement.
 
 ## Main results
 
@@ -40,11 +40,11 @@ the span hold for the Petersson complement in weight `k ≥ 3`.
   `cmf.eisenstein_form`): in weight `k ≥ 3`, the span `E_k(N, χ)` of the Eisenstein series is the
   Petersson complement of the cusp forms in `M_k(N, χ)`.
 * `ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf`: the same, inside `M_k(Γ₁(N))`.
-* `ModularForm.eisensteinSpanNew_le_eisensteinFormSubmodule` (LMFDB `cmf.eisenstein_newspace`):
-  in weight `k ≥ 3`, the new Eisenstein forms are Petersson-orthogonal to the cusp forms.
+* `ModularForm.eisensteinSpanNew_le_eisensteinFormSubmodule` (LMFDB `cmf.eisenstein_newspace`): in
+  every weight `k ≥ 1`, the new Eisenstein forms are Petersson-orthogonal to the cusp forms.
 * `ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld` (LMFDB `cmf.eisenstein_newspace`,
-  `cmf.new_subspaces`): in weight `k ≥ 3`, the old Eisenstein subspace built from the Petersson
-  complements is the one built from the spans.
+  `cmf.new_subspaces`): in every weight `k ≥ 1`, the old Eisenstein subspace built from the
+  Petersson complements is the one built from the spans.
 
 ## References
 
@@ -125,22 +125,22 @@ lemma eisensteinSpan_eq_eisensteinFormSubmodule_inf (hk : 3 ≤ k) :
     Submodule.map_comap_subtype, inf_comm]
 
 /-- **The new Eisenstein forms are Petersson-orthogonal to the cusp forms** (LMFDB
-`cmf.eisenstein_newspace`): in weight `k ≥ 3`, the new Eisenstein subspace `E_k^new(N, χ)`
+`cmf.eisenstein_newspace`): in every weight `k ≥ 1`, the new Eisenstein subspace `E_k^new(N, χ)`
 (`ModularForm.eisensteinSpanNew`) lies in the Petersson complement of the cusp forms. -/
-lemma eisensteinSpanNew_le_eisensteinFormSubmodule (hk : 3 ≤ k) :
+lemma eisensteinSpanNew_le_eisensteinFormSubmodule (hk : k ≠ 0) :
     eisensteinSpanNew k χ ≤ eisensteinFormSubmodule (Gamma1 N) k :=
   (eisensteinSpanNew_le_eisensteinSpan χ).trans
-    ((eisensteinSpan_eq_eisensteinFormSubmodule_inf χ hk).trans_le inf_le_left)
+    ((eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero χ hk).trans_le inf_le_left)
 
 /-- **The two old Eisenstein subspaces agree** (LMFDB `cmf.eisenstein_newspace`,
-`cmf.new_subspaces`): in weight `k ≥ 3`, the span of the images of the Petersson complements
+`cmf.new_subspaces`): in every weight `k ≥ 1`, the span of the images of the Petersson complements
 `E_k(M, ψ)` under the maps `f(z) ↦ f(d z)` (`ModularForm.eisensteinFormsOld`) is the span of the
 images of the spans of the Eisenstein series (`ModularForm.eisensteinSpanOld`). -/
-lemma eisensteinFormsOld_eq_eisensteinSpanOld (hk : 3 ≤ k) :
+lemma eisensteinFormsOld_eq_eisensteinSpanOld (hk : k ≠ 0) :
     eisensteinFormsOld k χ = eisensteinSpanOld k χ := by
   refine iSup_congr fun M ↦ iSup_congr fun d ↦ iSup_congr fun h ↦ iSup_congr fun ψ ↦
     iSup_congr fun _ ↦ ?_
   have : NeZero M := NeZero.of_dvd (dvd_of_mul_left_dvd h.1)
-  rw [eisensteinSpan_eq_eisensteinFormSubmodule_inf ψ hk]
+  rw [eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero ψ hk]
 
 end ModularForm

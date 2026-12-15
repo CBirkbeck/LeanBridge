@@ -29,7 +29,9 @@ primes not dividing `N cond(φ)`.
 The LMFDB's text states the criterion without the character condition, and asks for the equality
 only at the primes `p ≤ B` not dividing `N cond(φ)`. That version is not proved here: the
 coefficients at the primes up to `B` need not determine the character of `g`, and the coefficients
-at the primes `p ∣ N` with `p ∤ cond(φ)` enter the comparison at level `L`.
+at the primes `p ∣ N` with `p ∤ cond(φ)` enter the comparison at level `L`. With the character
+condition, the text's primes are enough up to the Sturm bound of the level `lcm(N, m², m cond(χ))`
+for `m = lcm(cond(φ), rad(N))`.
 
 ## Main results
 
@@ -42,9 +44,9 @@ at the primes `p ∣ N` with `p ∤ cond(φ)` enter the comparison at level `L`.
   `lcm(N, cond(φ)², cond(φ) cond(χ))` and the primes not dividing `cond(φ)`.
 * `HeckeRing.GL2.Newform.hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound`: the criterion for a
   multiple `m` of `cond(φ)`.
-* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound`: the criterion
-  with the primes not dividing `N cond(φ)`, for a multiple `m` of `cond(φ)` divisible by every prime
-  factor of `N`.
+* `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound` (LMFDB
+  `cmf.inner_twist_proved`): the criterion with the primes not dividing `N cond(φ)`, for a multiple
+  `m` of `cond(φ)` divisible by every prime factor of `N`, such as `lcm(cond(φ), rad(N))`.
 * `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`: the Galois conjugate
   `g` through which `f` admits an inner twist by `φ` has character `χφ²`.
 
@@ -208,11 +210,12 @@ lemma hasInnerTwist_of_forall_prime_le_sturmBound (hφ : φ.IsPrimitive) (hg : g
     f.HasInnerTwist φ :=
   hasInnerTwist_of_dvd_of_forall_prime_le_sturmBound hφ dvd_rfl hχ hg h
 
-/-- **Proving an inner twist with the Sturm bound, at the primes not dividing the level.** Let `φ`
-be a primitive Dirichlet character modulo `M`, `g` a Galois conjugate of the newform
-`f ∈ S_k(N, χ)` of character `χφ²`, and `m` a multiple of `M` divisible by every prime factor of
-`N`. If `a_p(g) = φ(p) a_p(f)` for every prime `p ∤ N M` up to the Sturm bound of the level
-`lcm(N, m², m cond(χ))`, then `f` admits an inner twist by `φ`. -/
+/-- **Proving an inner twist with the Sturm bound, at the primes not dividing the level** (LMFDB
+`cmf.inner_twist_proved`). Let `φ` be a primitive Dirichlet character modulo `M`, `g` a Galois
+conjugate of the newform `f ∈ S_k(N, χ)` of character `χφ²`, and `m` a multiple of `M` divisible by
+every prime factor of `N`, such as `lcm(M, rad(N))`. If `a_p(g) = φ(p) a_p(f)` for every prime
+`p ∤ N M` up to the Sturm bound of the level `lcm(N, m², m cond(χ))`, then `f` admits an inner twist
+by `φ`. -/
 lemma hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBound (hφ : φ.IsPrimitive) (hMm : M ∣ m)
     (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
     (hg : g ∈ f.galoisOrbit) (hNm : ∀ p : ℕ, p.Prime → p ∣ N → p ∣ m)

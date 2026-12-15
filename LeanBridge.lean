@@ -902,7 +902,8 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.NontrivialZeroCriticalLine
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Primitive
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Rational
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis
-import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannSiegelTheta
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RootAnalyticConductor
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RootNumber
