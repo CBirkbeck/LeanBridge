@@ -559,7 +559,7 @@ developed by Hecke in his 1910 dissertation.
 
 {bpref "lfunction.history.langlands_program"}[]
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`.
 
 Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`](https://taucetiproject.org/review/#/d/DirichletCharacter.IsPrimitive.completedLFunction_one_sub), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_mul), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -760,7 +760,7 @@ to include all elliptic curves \[[MR:1839918](https://www.ams.org/mathscinet-get
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsModular`, `AnalyticLFunction.IsSymmetricPower`.
 :::
 
-:::definition "lfunction.history.maass"
+:::definition "lfunction.history.maass" (lean := "UpperHalfPlane.IsMaassWaveFunction, UpperHalfPlane.maassLFunction, UpperHalfPlane.completedEisensteinHalfLFunction, UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub, NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta, NumberField.isMaassWaveFunction_eisensteinHalf, NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta, NumberField.completedEisensteinHalfLFunction_one_sub")
 *L-functions of Maass forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.maass))
 
 In 1949 Hans Maass made his profound discovery that there are L-functions associated with
@@ -778,8 +778,6 @@ the author defines a class of functions
 automorphic functions of Hecke's theory. </i>
 
 Maass' work prompted Andre; Weil to remark "Il a fallu Maass pour nous sortir du ghetto des fonctions holomorphes."
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.IsMaassForm`, `UpperHalfPlane.maassLFunction`, `UpperHalfPlane.completedMaassLFunction`, `UpperHalfPlane.entireMaassLFunction`, `UpperHalfPlane.completedMaassLFunction_eq_mul_LSeries_of_summable`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `UpperHalfPlane.HasMaassSineExpansion.completedMaassLFunction_one_sub`, `NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta`.
 :::
 
 :::definition "lfunction.history.ramanujan_tau"

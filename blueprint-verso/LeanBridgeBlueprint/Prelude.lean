@@ -394,6 +394,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpa
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EigenvalueReal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EtaMaassForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FourierExpansion
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FunctionalEquation
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinear
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinearKFinite
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HolomorphicSlashConvention
@@ -404,11 +405,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLeh
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformCoefficients
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformDichotomy
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformSpectrum
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ReflectionAutomorphism
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.SpectralParameterReal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Transcendence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WaveFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Weight
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups
@@ -449,6 +452,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorMod
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarValued
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSeries
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice
@@ -615,6 +621,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBoundNewfor
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.CuspClasses
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.EisensteinNewform
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.HeckeOrthogonal
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.ImaginaryQuadraticZeta
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewOld
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewformLabel
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Normalisations
@@ -1677,6 +1684,7 @@ run_meta do
     "Units",
     "UpperHalfPlane.Completed",
     "UpperHalfPlane.bijOn_portraitMoebius",
+    "UpperHalfPlane.maassLFunction",
     "UpperHalfPlane.portraitMoebius",
     "addOrderOf",
     "alternatingGroup",

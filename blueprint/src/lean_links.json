@@ -4694,6 +4694,16 @@
     "CuspForm.frickeCompletedL_sub_eq_of_level_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.EigenformLFunction",
     "HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign"
   },
+  "lfunction.history.maass": {
+    "UpperHalfPlane.IsMaassWaveFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WaveFunction",
+    "UpperHalfPlane.maassLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformCoefficients",
+    "UpperHalfPlane.completedEisensteinHalfLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta",
+    "UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FunctionalEquation",
+    "NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.ImaginaryQuadraticZeta",
+    "NumberField.isMaassWaveFunction_eisensteinHalf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta",
+    "NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta",
+    "NumberField.completedEisensteinHalfLFunction_one_sub": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta"
+  },
   "lfunction.history.riemanns_memoir": {
     "TauCeti.LFunctions.riemannXi": "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi",
     "differentiableAt_riemannZeta": "Mathlib.NumberTheory.LSeries.RiemannZeta",
@@ -5169,6 +5179,16 @@
   "mf.siegel.degree": {
     "SiegelUpperHalfSpace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace",
     "SiegelUpperHalfSpace.modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularForm"
+  },
+  "mf.siegel.eisenstein_series": {
+    "SiegelUpperHalfSpace.siegelEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSeries",
+    "SymplecticGroup.SiegelBottomRowClasses": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows",
+    "SymplecticGroup.siegelParabolicCosetsEquiv": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows",
+    "SiegelUpperHalfSpace.siegelEisensteinSeriesOf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity",
+    "SiegelUpperHalfSpace.siegelEisensteinSeries_eq_tsum": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows",
+    "SiegelUpperHalfSpace.summable_norm_det_zpow_siegelBottomRowClasses": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows",
+    "SiegelUpperHalfSpace.summable_norm_siegelEisensteinTerm_siegelParabolicCosetsOf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity",
+    "SiegelUpperHalfSpace.siegelEisensteinSeries_mem_scalarModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity"
   },
   "mf.siegel.family": {
     "SymplecticGroup.Gamma": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups",

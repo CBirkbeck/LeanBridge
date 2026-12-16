@@ -19,18 +19,18 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Work tracker" =>
 
-All 1725 LMFDB knowls (snapshot of 28 October 2026) by status against Mathlib 'a7bad5ae' and Tau Ceti 'e615ac61' (LeanBridge's pins since the v4.37.0-rc2 bump of 15 December 2026) and their latest main, as of 15 December 2026. 1420 are in the blueprint.
+All 1725 LMFDB knowls (snapshot of 28 October 2026) by status against Mathlib 'a7bad5ae' and Tau Ceti 'e615ac61' (LeanBridge's pins since the v4.37.0-rc2 bump of 15 December 2026) and their latest main, as of 16 December 2026. 1420 are in the blueprint.
 
 Every LMFDB knowl, the site ones included, by its status: formalised (in Mathlib, Tau Ceti or LeanBridge), partly formalised with what still blocks it and how hard that looks, waiting for the Tau Ceti bump, or not yet formalised. Then the errors found in the knowl texts, and the GitHub issues.
 
 * Nothing to formalise: 305
 * Formalised in Mathlib: 205
 * Formalised in Tau Ceti: 100
-* Formalised in LeanBridge: 631
+* Formalised in LeanBridge: 633
 * Waiting for bump: 0
 * Partially in Mathlib: 18
 * Partially in Tau Ceti: 49
-* Partially in LeanBridge: 358
+* Partially in LeanBridge: 356
 * Stated in roadmap: 31
 * To be formalised: 28
 * LMFDB issues: 656

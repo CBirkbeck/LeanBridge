@@ -185,7 +185,7 @@ Tau Ceti Review: [`Module.finrank`](https://taucetiproject.org/review/#/d/Module
 Depends on: {uses "mf.siegel.newform"}[]
 :::
 
-:::definition "mf.siegel.eisenstein_series"
+:::definition "mf.siegel.eisenstein_series" (lean := "SiegelUpperHalfSpace.siegelEisensteinSeries, SymplecticGroup.SiegelBottomRowClasses, SymplecticGroup.siegelParabolicCosetsEquiv, SiegelUpperHalfSpace.siegelEisensteinSeriesOf, SiegelUpperHalfSpace.siegelEisensteinSeries_eq_tsum, SiegelUpperHalfSpace.summable_norm_det_zpow_siegelBottomRowClasses, SiegelUpperHalfSpace.summable_norm_siegelEisensteinTerm_siegelParabolicCosetsOf, SiegelUpperHalfSpace.siegelEisensteinSeries_mem_scalarModularForms")
 *Siegel Eisenstein series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.eisenstein_series))
 
 The (Siegel) Eisenstein series in degree $`n`
@@ -199,8 +199,6 @@ symplectic group] $`{\rm Sp}(2n,\mathbb{Z})`
  with respect to left multiplication by elements of $`{\rm GL}(n,\mathbb{Z})`.
 
 Siegel Eisenstein series are also defined for some subgroups of the full integral symplectic group as well.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.siegelEisensteinSeries`, `SiegelUpperHalfSpace.siegelEisensteinTerm`, `SiegelUpperHalfSpace.siegelEisensteinTerm_mul`, `SymplecticGroup.SiegelParabolicCosets`, `SiegelUpperHalfSpace.exists_heckeOperator_siegelEisensteinKJ`, `SiegelUpperHalfSpace.isPeterssonOrthogonal_siegelEisensteinKJ`, `SiegelUpperHalfSpace.siegelEisensteinKJ_mem_modularFormsKJ`, `SiegelUpperHalfSpace.siegelEisensteinKJ_ne_zero`.
 :::
 
 :::definition "mf.siegel.extent.kp"
@@ -828,7 +826,7 @@ Klingen-Eisenstein series of $`f` is a modular
 form $`E_{n, n_1}(f)` of degree $`n` and weight $`k` such that the {bpref "mf.siegel.phi"}[Siegel $`\Phi`
 operator] maps $`E_{n, n_1}(f)` to $`f`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.klingenEisensteinSeries`, `SymplecticGroup.klingenParabolic`, `SiegelUpperHalfSpace.klingenTerm`, `SiegelUpperHalfSpace.klingenTerm_mul`, `SiegelUpperHalfSpace.upperLeft_smul`, `SiegelUpperHalfSpace.isPeterssonOrthogonal_vectorKlingenEisenstein`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.klingenEisensteinSeries`, `SiegelUpperHalfSpace.klingenPoint`, `SiegelUpperHalfSpace.summable_norm_klingenTerm`, `SiegelUpperHalfSpace.klingenEisensteinSeries_smul`, `SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms`, `SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint`, `SiegelUpperHalfSpace.siegelPhi_klingenEisensteinSeries`, `SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le`.
 :::
 
 :::definition "mf.siegel.koecher.principle" (lean := "SiegelUpperHalfSpace.KoecherPrinciple, SiegelUpperHalfSpace.koecherPrinciple, SiegelUpperHalfSpace.HasSiegelFourierExpansion, SiegelUpperHalfSpace.dualLattice, SiegelUpperHalfSpace.modularForms, SymplecticGroup.IsArithmetic, SiegelUpperHalfSpace.exists_hasSiegelFourierExpansion")
