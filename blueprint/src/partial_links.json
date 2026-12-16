@@ -1628,16 +1628,6 @@
     "AdelicGL2.IsBaseChangeOf.eventually_heckeEigenvalue_aut_smul_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.BaseChange",
     "AdelicGL2.isBaseChangeOf_adelicLift_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.ClassicalLiftBaseChange"
   },
-  "mf.bianchi": {
-    "HyperbolicThreeSpace.IsBianchiModularForm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ModularForm",
-    "HyperbolicThreeSpace.bianchiSlash": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Slash",
-    "HyperbolicThreeSpace.IsBianchiHarmonic": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Casimir",
-    "HyperbolicThreeSpace.IsBianchiCuspidal": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ModularForm",
-    "ComplexSlTwo.center_eq_adjoin_leftInvariantDerivation": "LeanBridge.ForMathlib.Algebra.Lie.UniversalEnveloping.ComplexSlTwo",
-    "HyperbolicThreeSpace.coe_envelopingAction_casimirOne": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction",
-    "HyperbolicThreeSpace.isBianchiHarmonic_iff_envelopingAction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction",
-    "HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceFiniteDimensional"
-  },
   "mf.bianchi.anr": {
     "HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight",
     "HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight",
@@ -1707,13 +1697,13 @@
     "HyperbolicThreeSpace.BianchiNewformOfWeight.eq_neg_one_pow_of_weight_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction"
   },
   "mf.bianchi.spaces": {
-    "HyperbolicThreeSpace.finiteDimensional_bianchiModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ConstantTerm",
     "HyperbolicThreeSpace.bianchiPetersson": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.PeterssonProduct",
+    "HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_gamma0GL": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensionalWeightZero",
     "HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.HeckeSelfAdjoint",
     "HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.HeckeNewspace",
     "HyperbolicThreeSpace.span_range_toFun": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformBasis",
     "HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformBasis",
-    "HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceFiniteDimensional"
+    "Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensionalWeightZero"
   },
   "mf.bianchi.weight2": {
     "HyperbolicThreeSpace.IsCuspidalBianchiWeightTwoForm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.HarmonicOneForm",
@@ -1954,16 +1944,6 @@
     "SiegelUpperHalfSpace.peterssonProduct_heckeOperator": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonHecke",
     "SiegelUpperHalfSpace.heckeAdjointCoset_heckeT": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonHecke",
     "SiegelUpperHalfSpace.peterssonProduct_heckeT": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonHecke"
-  },
-  "mf.siegel.klingen_eisenstein_series": {
-    "SiegelUpperHalfSpace.klingenEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein",
-    "SiegelUpperHalfSpace.klingenPoint": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.summable_norm_klingenTerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence",
-    "SiegelUpperHalfSpace.klingenEisensteinSeries_smul": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.siegelPhi_klingenEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity"
   },
   "mf.siegel.label": {
     "SiegelUpperHalfSpace.EmbeddedNewformLabel": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EmbeddedLabel",

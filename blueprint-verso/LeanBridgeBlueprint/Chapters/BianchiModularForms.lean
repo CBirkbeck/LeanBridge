@@ -30,7 +30,7 @@ Dimension data for full cuspidal and new spaces for a range of weights and $`SL_
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.newform"}[] {uses "mf.bianchi.weight"}[]
 :::
 
-:::definition "mf.bianchi"
+:::definition "mf.bianchi" (lean := "HyperbolicThreeSpace.IsBianchiModularForm, HyperbolicThreeSpace.bianchiSlash, HyperbolicThreeSpace.IsBianchiHarmonic, HyperbolicThreeSpace.IsBianchiCuspidal, ComplexPslTwo.center_eq_adjoin_leftInvariantDerivation, HyperbolicThreeSpace.isBianchiHarmonic_iff_envelopingAction, Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms, HyperbolicThreeSpace.IsBianchiModularForm.hasSum_ite_smul_bianchiWhittakerFunction")
 *Bianchi modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.bianchi))
 
 Let $`K` be an imaginary quadratic {bpref "nf"}[number field] of {bpref "nf.class_number"}[class number] $`1`, and $`\mathcal{O}_K` be its {bpref "nf.ring_of_integers"}[ring of integers]. Let $`\Gamma` be a {bpref "mf.bianchi.bianchicongruencesubgroup"}[congruence subgroup] of the
@@ -53,8 +53,6 @@ where $`\mathrm{Sym}^k` is the symmetric $`k^{th}` power of the standard represe
 $$`J(\gamma, z):= \begin{pmatrix} cx+d & -cy \\ \bar{c}y & \overline{cx+d}\end{pmatrix}.`
 
 Condition 2, harmonicity, is the analogue of the usual condition of being holomorphic for classical and Hilbert modular forms.  It means that $`\Psi F=0` and $`\Psi' F=0`, where the differential operators $`\Psi`, $`\Psi'` are the Casismir operators which generate the center of the universal enveloping algebra of the Lie algebra associated to the real Lie group $`\textrm{PSL}_2(\mathbb{C})`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.IsBianchiModularForm`, `HyperbolicThreeSpace.bianchiSlash`, `HyperbolicThreeSpace.IsBianchiHarmonic`, `HyperbolicThreeSpace.IsBianchiCuspidal`, `ComplexSlTwo.center_eq_adjoin_leftInvariantDerivation`, `HyperbolicThreeSpace.coe_envelopingAction_casimirOne`, `HyperbolicThreeSpace.isBianchiHarmonic_iff_envelopingAction`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup`.
 
 Depends on: {uses "mf.bianchi.bianchigroup"}[] {uses "mf.bianchi.hyperbolic3space"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.ring_of_integers"}[]
 :::
@@ -289,7 +287,7 @@ The complex vector space $`\mathcal{S}_k(\mathcal{N})` has a rational structure:
 
 The irreducible components of $`\mathcal{S}_k(\mathcal{N})_{\Q}` under the action of $`\mathbb{T}` have *dimension* $`d\ge1`, with a basis consisting of $`d` conjugate newforms whose Fourier coefficients are Galois conjugate elements of the associated *Hecke field*, a Galois extension of $`\Q` of degree $`d`.  The *dimension* of a newform is therefore the dimension of the $`\Q`-irreducible component it lies in, and also the degree of its Hecke field.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms`, `HyperbolicThreeSpace.bianchiPetersson`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.span_range_toFun`, `HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiPetersson`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_gamma0GL`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.span_range_toFun`, `HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace`, `Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.petersson_scalar_product"}[] {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.weight"}[]
 :::

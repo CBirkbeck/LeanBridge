@@ -818,15 +818,13 @@ A *Hecke eigenform* is a form in $`M_{\rho}(\Gamma)` which is a simultaneous eig
 Depends on: {uses "mf.siegel"}[] {uses "repn.highest.weight"}[]
 :::
 
-:::definition "mf.siegel.klingen_eisenstein_series"
+:::definition "mf.siegel.klingen_eisenstein_series" (lean := "SiegelUpperHalfSpace.klingenEisensteinSeries, SiegelUpperHalfSpace.siegelPhiIter, SiegelUpperHalfSpace.summable_norm_klingenTerm, SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms, SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries, SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms, SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le")
 *Siegel Klingen-Eisenstein series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.klingen_eisenstein_series))
 
 Given a modular form $`f` of degree $`n_1 \le n` and  weight $`k > n + n_1 + 1` the
 Klingen-Eisenstein series of $`f` is a modular
 form $`E_{n, n_1}(f)` of degree $`n` and weight $`k` such that the {bpref "mf.siegel.phi"}[Siegel $`\Phi`
 operator] maps $`E_{n, n_1}(f)` to $`f`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.klingenEisensteinSeries`, `SiegelUpperHalfSpace.klingenPoint`, `SiegelUpperHalfSpace.summable_norm_klingenTerm`, `SiegelUpperHalfSpace.klingenEisensteinSeries_smul`, `SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms`, `SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint`, `SiegelUpperHalfSpace.siegelPhi_klingenEisensteinSeries`, `SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le`.
 :::
 
 :::definition "mf.siegel.koecher.principle" (lean := "SiegelUpperHalfSpace.KoecherPrinciple, SiegelUpperHalfSpace.koecherPrinciple, SiegelUpperHalfSpace.HasSiegelFourierExpansion, SiegelUpperHalfSpace.dualLattice, SiegelUpperHalfSpace.modularForms, SymplecticGroup.IsArithmetic, SiegelUpperHalfSpace.exists_hasSiegelFourierExpansion")
