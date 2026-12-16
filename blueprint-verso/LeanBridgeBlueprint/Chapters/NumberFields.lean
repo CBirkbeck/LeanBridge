@@ -960,7 +960,7 @@ and $`\gamma` is the Euler–Mascheroni constant.  Lower bounds for the $`C_n` w
 
 Consequently, any number field whose root discriminant lies below $`\Omega` can be considered to have small discriminant.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.serreOdlyzkoBound`, `NumberField.minRootDiscr`, `NumberField.SerreOdlyzkoInequality`, `NumberField.minRootDiscr_le`, `NumberField.exists_rootDiscr_eq_minRootDiscr`, `NumberField.serreOdlyzkoBound_gt_d4`, `NumberField.serreOdlyzkoBound_lt_d4`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `NumberField.serreOdlyzkoBound`, `NumberField.minRootDiscr`, `NumberField.SerreOdlyzkoInequality`, `NumberField.minRootDiscr_le`, `NumberField.exists_rootDiscr_eq_minRootDiscr`, `NumberField.serreOdlyzkoBound_gt_d4`, `NumberField.serreOdlyzkoBound_lt_d4`, `TauCeti.LFunctions.PrimitiveRayClassCharacter.rieszRemainder_one_eq_dedekindZetaRieszZeroSide`.
 
 Depends on: {uses "lfunction.rh"}[] {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.root_discriminant"}[]
 :::
@@ -1143,7 +1143,7 @@ This definition can be extended to all line bundles by using the following linea
 
 $$`h_{\mathcal{L}_1 \otimes \mathcal{L}_2}(P) = h_{\mathcal{L}_1}(P) + h_{\mathcal{L}_2}(P).`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Projectivization.pullbackHeight`, `Projectivization.pullbackHeight_segre`, `Projectivization.abs_absLogHeight_mk_sub_le`, `Projectivization.absLogHeight`, `NumberField.absLogHeight₁`, `Rat.logHeight₁_eq_log_max`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `Projectivization.pullbackHeight`, `Projectivization.pullbackHeight_segre`, `Projectivization.abs_absLogHeight_mk_sub_le`, `Projectivization.absLogHeight`, `NumberField.absLogHeight₁`, `Rat.logHeight₁_eq_log_max`, `TauCeti.AlgebraicGeometry.ProjectiveBundles.IsRelativelyVeryAmple`, `AlgebraicGeometry.Scheme.Hom.IsHomogeneousCoordinates`.
 
 Tau Ceti Review: [`NumberField.absLogHeight₁`](https://taucetiproject.org/review/#/d/NumberField.absLogHeight%E2%82%81).
 

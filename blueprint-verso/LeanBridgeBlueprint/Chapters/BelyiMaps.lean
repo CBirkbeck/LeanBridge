@@ -105,7 +105,7 @@ Depends on: {uses "belyi.degree"}[] {uses "belyi.galmap"}[] {uses "belyi.group"}
 
 A {bpref "belyi.passport"}[passport] decomposes as a disjoint union of $`k` Galois orbits. We denote the number $`k` by *number of Galois orbits*.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AnalyticBelyiPair.homEquivAlgHom`, `TauCeti.AnalyticBelyiPair.toAlgebraicBelyiPairIsoClass_injective`.
 
 Depends on: {uses "belyi.passport"}[]
 :::

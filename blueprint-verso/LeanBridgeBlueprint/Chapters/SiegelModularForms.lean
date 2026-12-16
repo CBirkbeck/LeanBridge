@@ -732,7 +732,7 @@ operate on Siegel modular forms.
 The Hecke eigenforms break into Galois orbits which are conjugate
 over $`\Bbb Q`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.galoisOrbit`, `SiegelUpperHalfSpace.IsGaloisConjugate`, `SiegelUpperHalfSpace.IsGaloisConjugateBy`, `SiegelUpperHalfSpace.galoisOrbit_eq_iff`, `SiegelUpperHalfSpace.disjoint_galoisOrbit`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.galoisOrbit`, `SiegelUpperHalfSpace.IsGaloisConjugate`, `SiegelUpperHalfSpace.IsGaloisConjugateBy`, `SiegelUpperHalfSpace.heckeAlgebraActionModularForms`, `SiegelUpperHalfSpace.galoisOrbit_eq_iff`, `SiegelUpperHalfSpace.disjoint_galoisOrbit`.
 :::
 
 :::definition "mf.siegel.halfspace" (lean := "SiegelUpperHalfSpace, SiegelUpperHalfSpace.val_smul, SiegelUpperHalfSpace.properlyDiscontinuousSMul_of_discreteTopology, SiegelUpperHalfSpace.not_free_integral, SiegelUpperHalfSpace.negOne_smul, SymplecticGroup.integral")
@@ -813,7 +813,7 @@ for $`\alpha=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in \GSp(2g,\Q)^+`.
 
 A *Hecke eigenform* is a form in $`M_{\rho}(\Gamma)` which is a simultaneous eigenform for all the Hecke operators.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.siegelHeckeRingOf`, `SiegelUpperHalfSpace.localSiegelHeckeRingOf`, `SiegelUpperHalfSpace.heckeTSqOf`, `SiegelUpperHalfSpace.heckeOperator`, `SiegelUpperHalfSpace.IsHeckeEigenform`, `SiegelUpperHalfSpace.peterssonProduct_heckeOperator`, `SiegelUpperHalfSpace.heckeAdjointCoset_heckeT`, `SiegelUpperHalfSpace.peterssonProduct_heckeT`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.siegelHeckeRingOf`, `SiegelUpperHalfSpace.localSiegelHeckeRingOf`, `SiegelUpperHalfSpace.heckeTSqOf`, `SiegelUpperHalfSpace.heckeOperator`, `SiegelUpperHalfSpace.heckeAlgebraActionModularForms`, `SiegelUpperHalfSpace.IsHeckeEigenform`, `SiegelUpperHalfSpace.heckeAlgebraActionModularForms_mul`, `SiegelUpperHalfSpace.heckeAlgebraActionOf_mem_modularFormsDegreeOne`.
 
 Depends on: {uses "mf.siegel"}[] {uses "repn.highest.weight"}[]
 :::

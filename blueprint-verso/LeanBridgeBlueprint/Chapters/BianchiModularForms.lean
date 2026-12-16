@@ -57,12 +57,10 @@ Condition 2, harmonicity, is the analogue of the usual condition of being holomo
 Depends on: {uses "mf.bianchi.bianchigroup"}[] {uses "mf.bianchi.hyperbolic3space"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.ring_of_integers"}[]
 :::
 
-:::definition "mf.bianchi.anr"
+:::definition "mf.bianchi.anr" (lean := "HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank, HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff, HyperbolicThreeSpace.BianchiNewformOfWeight.selbergData, HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction, HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.eq, HyperbolicThreeSpace.BianchiNewformOfWeight.exists_isAnalyticRank, HyperbolicThreeSpace.BianchiNewformOfWeight.gammaFactor_selbergData, HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow")
 *Analytic rank of a Bianchi newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.bianchi.anr))
 
 Let $`F` be a {bpref "mf.bianchi.newform"}[Bianchi newform] over the imaginary quadratic field $`K`.   The *analytic rank* of $`F` is the order of vanishing of the L-function attached to $`F` at the centre of its critical strip.  The parity of the analytic rank is determined by the {bpref "mf.bianchi.sign"}[sign] of $`F`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank`, `HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff`, `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.eq`, `HyperbolicThreeSpace.BianchiNewformOfWeight.exists_isAnalyticRank`, `HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction`, `HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`.
 
 Depends on: {uses "mf.bianchi.newform"}[] {uses "mf.bianchi.sign"}[]
 :::
@@ -260,14 +258,12 @@ For each prime $`\frak{p}` of $`K` not dividing the level $`\mathcal{N}`, the ei
 Depends on: {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.spaces"}[] {uses "mf.bianchi.weight"}[]
 :::
 
-:::definition "mf.bianchi.sign"
+:::definition "mf.bianchi.sign" (lean := "HyperbolicThreeSpace.bianchiFricke, HyperbolicThreeSpace.BianchiNewformOfWeight.HasSign, HyperbolicThreeSpace.BianchiNewformOfWeight.selbergData, HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction, HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul, HyperbolicThreeSpace.BianchiNewformOfWeight.sign_analyticLFunction, HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow, HyperbolicThreeSpace.BianchiNewformOfWeight.eq_neg_one_pow_of_weight_two")
 *Sign of a Bianchi newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.bianchi.sign))
 
 Let $`F` be a {bpref "mf.bianchi.newform"}[Bianchi newform] of {bpref "mf.bianchi.level"}[level] $`\mathcal{N}`.  When $`\mathcal{N}=(N)` is principal, $`F` is an eigenform for the *Fricke involution* $`W_N` defined by the matrix $`\left(\begin{matrix}0&-1\\N&0\end{matrix}\right)`.
 
 The *sign* of $`F` is \*minus\* the eigenvalue of $`W_N` on $`F`.  This is equal to the sign of the {bpref "lfunction.functional_equation"}[functional equation] satisfied by the {bpref "lfunction"}[L-function] attached to $`F`.  It follows that the {bpref "mf.bianchi.anr"}[analytic rank] of $`F` is even when $`F` has sign $`+1` and odd otherwise.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiFricke`, `HyperbolicThreeSpace.BianchiNewformOfWeight.HasSign`, `HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`, `HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction`, `HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`, `HyperbolicThreeSpace.BianchiNewformOfWeight.eq_neg_one_pow_of_weight_two`.
 
 Depends on: {uses "lfunction"}[] {uses "lfunction.functional_equation"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.newform"}[]
 :::
@@ -287,7 +283,7 @@ The complex vector space $`\mathcal{S}_k(\mathcal{N})` has a rational structure:
 
 The irreducible components of $`\mathcal{S}_k(\mathcal{N})_{\Q}` under the action of $`\mathbb{T}` have *dimension* $`d\ge1`, with a basis consisting of $`d` conjugate newforms whose Fourier coefficients are Galois conjugate elements of the associated *Hecke field*, a Galois extension of $`\Q` of degree $`d`.  The *dimension* of a newform is therefore the dimension of the $`\Q`-irreducible component it lies in, and also the degree of its Hecke field.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiPetersson`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_gamma0GL`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.span_range_toFun`, `HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace`, `Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperbolicThreeSpace.bianchiPetersson`, `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_gamma0GL`, `Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms`, `HyperbolicThreeSpace.bianchiPetersson_bianchiHeckeTPrime`, `HyperbolicThreeSpace.mem_bianchiNewSubspace_iff`, `HyperbolicThreeSpace.bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace`, `HyperbolicThreeSpace.sup_bianchiOldforms_bianchiNewSubspace`, `HyperbolicThreeSpace.span_range_toFun`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.petersson_scalar_product"}[] {uses "mf.bianchi"}[] {uses "mf.bianchi.hecke_algebra"}[] {uses "mf.bianchi.level"}[] {uses "mf.bianchi.weight"}[]
 :::

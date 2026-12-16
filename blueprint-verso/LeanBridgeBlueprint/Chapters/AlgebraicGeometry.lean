@@ -501,7 +501,7 @@ The subgroup $`\{\pm 1\}` acts trivially, because $`(E,-P)` is isomorphic to $`(
 The quotient of $`X_1(N)` by $`(\Z/N\Z)^* / \{\pm1\}` is the
 {bpref "ag.modcurve.x0"}[modular curve $`X_0(N)`].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZeroQuotientEquiv`, `WeierstrassCurve.GammaOneModuli`, `WeierstrassCurve.GammaOneModuli.neg_one_smul`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_eq_iff`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_surjective`, `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.adelicGammaZeroQuotientEquiv`, `WeierstrassCurve.GammaOneModuli`, `WeierstrassCurve.GammaOneModuli.neg_one_smul`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_eq_iff`, `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli_surjective`, `Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R`, `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`, `TauCeti.AlgebraicGeometry.UniversalTate.instChartedSpaceYOnePoints`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.modcurve.x0"}[] {uses "ec"}[] {uses "mf.upper_half_plane"}[]
 :::
@@ -674,7 +674,7 @@ One may also define the Selmer group for any {bpref "av.isogeny"}[isogeny] from 
 
 Any Selmer group is finite and effectively computable. In fact, all known techniques for computing the {bpref "ag.mordell_weil"}[Mordell-Weil group] of $`A` involve computing a Selmer group.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerCondition`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerCondition`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`, `TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`, `TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_zpow_eq_of_isSepClosed`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.isogeny"}[] {uses "group.galois.absolute"}[] {uses "nf"}[] {uses "nf.absolute_value"}[] {uses "nf.place"}[]
 :::
@@ -749,7 +749,7 @@ For a principal homogeneous space $`X`, the following are equivalent:
 2. there is an $`A`-equivariant isomorphism $`X \to A`;
 3. the class of $`X` in $`H^1(k,A)` is $`0`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsPrincipalHomogeneousSpace`, `TauCeti.AlgebraicGeometry.AbelianVariety.orbitMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.sepClosureOver`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsPrincipalHomogeneousSpace`, `TauCeti.AlgebraicGeometry.AbelianVariety.orbitMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.sepClosureOver`, `TauCeti.GroupScheme.isTorsor_of_isIso_leftSMul`, `TauCeti.GroupScheme.mk_toTorsor_eq_one_iff`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.variety"}[] {uses "group.galois.absolute"}[]
 :::

@@ -101,7 +101,9 @@ When $`K` has characteristic zero one can take the inverse limit over all positi
 
 $$`\rho_{A}: \Gal(\overline{K}/K) \to \GSp_{2g}(\hat{\Z}).`
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.modGaloisRepresentationGL`, `WeierstrassCurve.tateModuleGaloisRepresentationGL`, `WeierstrassCurve.adelicGaloisRepresentationGL`, `WeierstrassCurve.torsionGaloisAction`, `WeierstrassCurve.tateModuleGaloisRepresentation`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleRep`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRep`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleGaloisRepresentation`.
+
+Tau Ceti Review: [`WeierstrassCurve.torsionGaloisAction`](https://taucetiproject.org/review/#/d/WeierstrassCurve.torsionGaloisAction), [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation).
 
 Depends on: {uses "av.tate_module"}[] {uses "group.galois.absolute"}[]
 :::
@@ -153,7 +155,7 @@ An *isogeny* of {bpref "ag.abelian_variety"}[abelian varieties] is a surjective 
 
 Two abelian varieties are *isogenous* if there is an isogeny between them. This defines an equivalence relation on the set of isomorphism classes.  Equivalence classes are called {bpref "av.isogeny_class"}[isogeny classes].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
 
@@ -257,7 +259,7 @@ Here for $`m\in\mathbb{Z}_{> 0}`, $`A[m]` denotes the $`m`-torsion subgroup of $
 
 If $`K` has characteristic not equal to $`p`, then $`T_p(A)` is a free $`\Z_p`-module of rank $`2g`. It carries an action of the {bpref "group.galois.absolute"}[absolute Galois group] of $`K`, and thus has an associated {bpref "av.galois_rep"}[Galois representation].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.GroupScheme.torsion`, `TauCeti.TateModule`, `WeierstrassCurve.tateModuleGaloisRepresentation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.GroupScheme.torsion`, `TauCeti.TateModule`, `WeierstrassCurve.tateModuleGaloisRepresentation`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModule`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleLevelEquiv`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero`, `TauCeti.AlgebraicGeometry.AbelianVariety.etale_mulBy_of_intCast_ne_zero`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.GroupScheme.torsion`](https://taucetiproject.org/review/#/d/TauCeti.GroupScheme.torsion), [`TauCeti.TateModule`](https://taucetiproject.org/review/#/d/TauCeti.TateModule), [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation).
 

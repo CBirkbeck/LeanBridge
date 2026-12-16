@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-656 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+659 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -2569,7 +2569,7 @@ open Verso.Genre.Manual
 
 * [`group.lie_type`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___lie_type_FLQQ_--statement) — Finite Lie Group Names. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  GU(n, q) preserves the standard hermitian form up to a scalar (the knowl's next sentence), so it is the conformal unitary group; the conformal symplectic group is GSp(n, q), the item before. Also: The knowl writes G for the conformal groups (GO, GSp, GU) and lists GSO among them two paragraphs below ('defined similarly for H = GO, GSO, ...'); CSO is Magma's name for the same group, and the site prints GSO (lmfdb/groups/abstract/main.py, FAMILY\_NAME\_ALIASES). Also: (a) Spin(n, q) is a finite group, not a manifold, and no double cover of SO(n, q): for q odd the two have the same order (the LMFDB has Spin(3, 5) = SL(2, 5) = 120.5 while SO(3, 5) = S\_5 also has order 120, and Spin+(4, 3) = 576.5128 beside SO+(4, 3) = 576.8282). For q odd, Spin(n, q) is a double cover of Omega(n, q), the kernel of the spinor norm, of index 2 in SO(n, q); for q even it is isomorphic to Omega(n, q). (b) GO(n, q), Magma's CO, is the group of similitudes. It is the product of O(n, q) and the scalars when n is odd or q is even, but for n even and q odd the multiplier of a similitude can be a non-square and the index is 2: by enumeration \|O+(4, 3)\| = 1152 and \|GO+(4, 3)\| = 2304, \|O-(4, 3)\| = 1440 and \|GO-(4, 3)\| = 2880 (the LMFDB's 1152.157478, 2304.a, 1440.5842 and 2880.a), while the scalars +-1 lie in O. In the database plain GO(n, q) has n odd, but the knowl defines GO+ and GO- 'similarly'. The suggested sentence is the one the knowl uses for GSp and GU; it also repairs the grammar ('denotes ... consists of'). (c) The four groups are semilinear groups, as group.linear\_automorphism says of the first two, not automorphism groups. Aut(PGL(n, q)) is larger than PGammaL(n, q) for n \>= 3, by the inverse-transpose automorphism (\|Aut(PGL(3, 2))\| = 336, \|PGammaL(3, 2)\| = 168). Aut(PSL(n, q)) is PSigmaL(n, q) only for n = 2 and q even (PSigmaL(2, 5) = A\_5 with Aut(A\_5) = S\_5; \|PSigmaL(2, 9)\| = 720 and \|Aut(A\_6)\| = 1440). Aut(PSp(n, q)) is PSigmaSp(n, q) only for q even and n not 4 (the LMFDB has PSigmaSp(2, 5) = 60.5 = A\_5). Aut(PGU(n, q)) = PGammaU(n, q) does hold for n \>= 3, but not for n = 2 (\|PGammaU(2, 2)\| = 12, \|Aut(PGU(2, 2))\| = \|Aut(S\_3)\| = 6). The orders of these automorphism groups were computed by brute force. The editors may also want another heading than 'Automorphism Groups'.
+  GU(n, q) preserves the standard hermitian form up to a scalar (the knowl's next sentence), so it is the conformal unitary group; the conformal symplectic group is GSp(n, q), the item before. Also: The knowl writes G for the conformal groups (GO, GSp, GU) and lists GSO among them two paragraphs below ('defined similarly for H = GO, GSO, ...'); CSO is Magma's name for the same group, and the site prints GSO (lmfdb/groups/abstract/main.py, FAMILY\_NAME\_ALIASES). Also: (a) Spin(n, q) is a finite group, not a manifold, and no double cover of SO(n, q): for q odd the two have the same order (the LMFDB has Spin(3, 5) = SL(2, 5) = 120.5 while SO(3, 5) = S\_5 also has order 120, and Spin+(4, 3) = 576.5128 beside SO+(4, 3) = 576.8282). For q odd, Spin(n, q) is a double cover of Omega(n, q), the kernel of the spinor norm, of index 2 in SO(n, q); for q even it is isomorphic to Omega(n, q). (b) GO(n, q), Magma's CO, is the group of similitudes. It is the product of O(n, q) and the scalars when n is odd or q is even, but for n even and q odd the multiplier of a similitude can be a non-square and the index is 2: by enumeration \|O+(4, 3)\| = 1152 and \|GO+(4, 3)\| = 2304, \|O-(4, 3)\| = 1440 and \|GO-(4, 3)\| = 2880 (the LMFDB's 1152.157478, 2304.a, 1440.5842 and 2880.a), while the scalars +-1 lie in O. In the database plain GO(n, q) has n odd, but the knowl defines GO+ and GO- 'similarly'. The suggested sentence is the one the knowl uses for GSp and GU; it also repairs the grammar ('denotes ... consists of'). (c) The four groups are semilinear groups, as group.linear\_automorphism says of the first two, not automorphism groups. Aut(PGL(n, q)) is larger than PGammaL(n, q) for n \>= 3, by the inverse-transpose automorphism (\|Aut(PGL(3, 2))\| = 336, \|PGammaL(3, 2)\| = 168). Aut(PSL(n, q)) is PSigmaL(n, q) only for n = 2 and q even (PSigmaL(2, 5) = A\_5 with Aut(A\_5) = S\_5; \|PSigmaL(2, 9)\| = 720 and \|Aut(A\_6)\| = 1440). Aut(PSp(n, q)) is PSigmaSp(n, q) only for q even and n not 4 (the LMFDB has PSigmaSp(2, 5) = 60.5 = A\_5). Aut(PGU(n, q)) = PGammaU(n, q) does hold for n \>= 3, but not for n = 2 (\|PGammaU(2, 2)\| = 12, \|Aut(PGU(2, 2))\| = \|Aut(S\_3)\| = 6). The orders of these automorphism groups were computed by brute force. The editors may also want another heading than 'Automorphism Groups'. Also: PΩ(3, 3) is not simple under any convention: Ω(3, 3), the kernel of the spinor norm on SO(3, 3) ≅ S₄, is A₄ ≅ PSL(2, 3), with trivial centre. With the LMFDB's Ω(n, q) = SO(n, q) for odd n and even q (group.omega, and Magma), PΩ(3, 2) = SO(3, 2) ≅ Sp(2, 2) ≅ S₃ and PΩ(5, 2) = SO(5, 2) ≅ Sp(4, 2) ≅ S₆ are not simple either; the LMFDB's own page of S₃ lists POmega(3,2) among its Magma constructions (lmfdb/tests/snippet\_tests/groups/abstract/code-S3-magma.log). Every other odd n ≥ 3 gives a simple group: PΩ(3, q) ≅ PSL(2, q) for q ≥ 4, PΩ(5, q) ≅ PSp(4, q) for q ≥ 3, and PΩ(n, q) for n ≥ 7. LeanBridge proves the simplicity for odd q and odd n ≥ 5 (QuadraticForm.isSimpleGroup\_projectiveOmegaGroup\_parabolicForm). The definite article also made simplicity look like the definition of Ω, which the next sentence gives. Also: two typos in the next paragraph, 'and \$q\$ is odd' for 'and \$q\$ odd', and 'if q is even' without math mode. Also: (1) For odd n and even q the polar form has a radical, spanned by some z, and the Dickson invariant g ↦ rank(1 − g) mod 2 is no homomorphism on SO(n, q) = O(n, q), so its 'kernel' is no subgroup. For q ≥ 4 the reflections in v and w = v + λz (λ ≠ 0, Q(w) ≠ 0) multiply to g with (g − 1)(x) = B(x, v)(v/Q(v) + w/Q(w)), of rank 1; in O(5, 2) ≅ S₆ the product g of the reflections in a, b and c = a + b + z, with B(a, b) = 0, has rank(g − 1) = 2. group.omega defines Ω(n, q) = SO(n, q) for odd n and even q, as Magma does: the LMFDB's pages of S₃ and A₅ list Omega(3,2), of order 6, and Omega(3,4), of order 60, which are SO(3, 2) and SO(3, 4). (2) 'GSO(n, q) is defined in similar manner' (GSO for CSO, as recorded) leaves the group open. The LMFDB's data takes the similitudes of determinant 1: its GSO(3, 5) is 120.34 ≅ S₅, which is SO(3, 5), while GO(3, 5), the scalars times SO(3, 5), is 480.943 (lmfdb/groups/abstract/test\_browse\_page.py); and Magma's CSOPlus(2,4) on the page of S₃ is generated by diag(ω, ω²) and the swap, a group of order 6 among the 18 similitudes of the hyperbolic plane over F\_4. LeanBridge's QuadraticForm.conformalSpecialOrthogonalGroup takes this reading. (3) The Σ of AΣSp(n, q) marks a semilinear group, as in PΣL, PΣSp and AΣL, but the text calls it the 'affine special symplectic group' and links group.affine\_symplectic, which defines ASp(n, q). The LMFDB's code identifies ASigmaSp(2, q) with ASigmaL(2, q), and ASp(2, q) with ASL(2, q) (lmfdb/groups/abstract/main.py), so AΣSp(n, q) is ASp(n, q) extended by the automorphisms of the field, as in the recorded correction of PΣSp(n, q).
 
   Old:
 
@@ -2665,6 +2665,78 @@ open Verso.Genre.Manual
 
   ```
   the semidirect product of $\mathrm{PSp}(n,q)$ with the group of automorphisms of the finite field of order $q$, which acts entrywise
+  ```
+
+  Old:
+
+  ```
+  For $n\ge 3$ odd, $\Omega(n,q)$ is the {{KNOWL('group.subgroup', 'subgroup')}} of $\mathrm{SO}(n,q)$ such that  $\mathrm{P}\Omega(n,q)$ is {{KNOWL('group.simple', 'simple')}}.
+  ```
+
+  New:
+
+  ```
+  For $n\ge 3$ odd, $\Omega(n,q)$ is a {{KNOWL('group.subgroup', 'subgroup')}} of $\mathrm{SO}(n,q)$, and $\mathrm{P}\Omega(n,q)$ is {{KNOWL('group.simple', 'simple')}} unless $(n,q)$ is $(3,2)$, $(3,3)$ or $(5,2)$.
+  ```
+
+  Old:
+
+  ```
+  For $n\ge 2$ even and $q$ is odd,
+  ```
+
+  New:
+
+  ```
+  For $n\ge 2$ even and $q$ odd,
+  ```
+
+  Old:
+
+  ```
+  if q is even, it is the kernel of the Dickson invariant.
+  ```
+
+  New:
+
+  ```
+  if $q$ is even, it is the kernel of the Dickson invariant.
+  ```
+
+  Old:
+
+  ```
+  map on $\mathrm{SO}(n,q)$; if $q$ is even, it is the kernel of the Dickson invariant.
+  ```
+
+  New:
+
+  ```
+  map on $\mathrm{SO}(n,q)$; if $q$ is even, it is $\mathrm{SO}(n,q)$ itself.
+  ```
+
+  Old:
+
+  ```
+  is defined in similar manner.
+  ```
+
+  New:
+
+  ```
+  is the subgroup of $\mathrm{GO}(n,q)$ of matrices of determinant $1$.
+  ```
+
+  Old:
+
+  ```
+  denotes the {{KNOWL('group.affine_symplectic','affine special symplectic group ')}} of degree $n$ over the finite field of order $q$.
+  ```
+
+  New:
+
+  ```
+  denotes the semidirect product of the {{KNOWL('group.affine_symplectic','affine symplectic group')}} $\mathrm{ASp}(n,q)$ of degree $n$ over the finite field of order $q$ with the group of automorphisms of this field, which acts entrywise.
   ```
 
 * [`group.linear`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___linear_FLQQ_--statement) — Linear and Projective Linear Groups. Kind: Errors in the text. Category: Error or typo.
@@ -3721,7 +3793,23 @@ open Verso.Genre.Manual
 
   Defines the order, cyclicity, commutativity, solvability and character table of an abstract group, duplicating group.order, group.cyclic, group.abelian and group.solvable; the gg prefix only records that Galois-group pages display them under this heading. Another possible category: 'gg'. Confidence: medium.
 
-# Groups › Lattices (1–15 of 32)
+# Groups › Lattices (1–15 of 33)
+
+* [`lattice.additively_indecomposable`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___additively_indecomposable_FLQQ_--statement) — Additively indecomposable lattice. Kind: Errors in the text. Category: Error or typo.
+
+  As written, the zero lattice is positive definite (vacuously) and is not the sum of two nonzero forms, so it is additively indecomposable. Then the second sentence fails for it under the recorded correction of lattice.orthogonal\_decomposition ('A nonzero lattice is (orthogonally) indecomposable'), and so does the 'only' of the fourth (rank 0 is at most 8). LeanBridge's definition (LinearAlgebra/Lattice/AdditiveDecomposition.lean) asks for a nonzero lattice, as for orthogonal indecomposability.
+
+  Old:
+
+  ```
+  A {{KNOWL('lattice.positive_definite', 'positive definite')}}
+  ```
+
+  New:
+
+  ```
+  A nonzero {{KNOWL('lattice.positive_definite', 'positive definite')}}
+  ```
 
 * [`lattice.algebraic`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___algebraic_FLQQ_--statement) — Algebraic lattice. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -4079,6 +4167,8 @@ open Verso.Genre.Manual
   if there exists a bijective $\mathbb Z$-linear map $\sigma:L\rightarrow L'$
   ```
 
+# Groups › Lattices (16–30 of 33)
+
 * [`lattice.kissing`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___kissing_FLQQ_--statement) — Kissing number. Kind: Errors in the text. Category: Error or typo.
 
   Without equal radii the maximum is infinite, since arbitrarily small spheres can be added.
@@ -4094,8 +4184,6 @@ open Verso.Genre.Manual
   ```
   which asks for the maximum number of unit spheres with non-overlapping interiors in dimension $n$ which are all tangent to a single unit sphere.
   ```
-
-# Groups › Lattices (16–30 of 32)
 
 * [`lattice.level`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___level_FLQQ_--statement) — Level of an integral lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4417,6 +4505,8 @@ open Verso.Genre.Manual
   by Minkowski's Successive Minima Theorem, where $\text{covol}(L) = \sqrt{\det(L)}$ is the volume of a fundamental parallelotope of $L$.
   ```
 
+# Groups › Lattices (31–33 of 33)
+
 * [`lattice.tensor_decomposition`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___tensor_decomposition_FLQQ_--statement) — Tensor decomposition of a lattice. Kind: Errors in the text. Category: Error or typo.
 
   As written every lattice is decomposable, since L ≅ L ⊗ ⟨1⟩; a factor of rank 1 only rescales the form, L ⊗ ⟨a⟩ being L with its form multiplied by a.
@@ -4432,8 +4522,6 @@ open Verso.Genre.Manual
   ```
   if it can be written as $L = L_1 \otimes L_2$ for some integral lattices $L_1$ and $L_2$ of rank at least $2$.
   ```
-
-# Groups › Lattices (31–32 of 32)
 
 * [`lattice.unimodular`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___unimodular_FLQQ_--statement) — Unimodular lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4723,6 +4811,22 @@ open Verso.Genre.Manual
 
   ```
   *Lectures on $N_X(p)$*
+  ```
+
+* [`st_group.subsupgroups`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___subsupgroups_FLQQ_--statement) — Sato-Tate subgroups and supergroups. Kind: Errors in the text. Category: Error or typo.
+
+  Typo: the subject is 'the set of (conjugacy classes of) Sato-Tate groups G with the same identity component G\^0', so 'form' should read 'forms'.
+
+  Old:
+
+  ```
+  $G^0$ form a partially ordered set under inclusion
+  ```
+
+  New:
+
+  ```
+  $G^0$ forms a partially ordered set under inclusion
   ```
 
 * [`st_group.supgroups`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___supgroups_FLQQ_--statement) — Minimal supergroups. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
@@ -6119,9 +6223,9 @@ open Verso.Genre.Manual
   For $F$ of weight $k$, which is even, the sign of the {{KNOWL('lfunction.functional_equation', 'functional equation')}} satisfied by the {{KNOWL('lfunction', 'L-function')}} attached to $F$ is $(-1)^{k/2+1}$ times the sign of $F$: the two are equal when $k\equiv 2\pmod 4$, in particular in weight $2$, and opposite when $k\equiv 0\pmod 4$.  It follows that the {{ KNOWL('mf.bianchi.anr', 'analytic rank') }} of $F$ has the parity of the sign of the functional equation; for $k\equiv 2\pmod 4$ it is even when $F$ has sign $+1$ and odd otherwise.
   ```
 
-* [`mf.bianchi.spaces`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___spaces_FLQQ_--statement) — Spaces of Bianchi modular forms. Kind: Errors in the text. Category: Error or typo; Typo.
+* [`mf.bianchi.spaces`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___spaces_FLQQ_--statement) — Spaces of Bianchi modular forms. Kind: Errors in the text. Category: Error or typo; Typo; Error or typo (for the editors to decide).
 
-  Typo: "Peterssen" should be "Petersson". Also: As in mf.bianchi.hecke\_algebra, only the T\_𝔭 with 𝔭 ∤ 𝒩 are self-adjoint: for 𝔭 \| 𝒩, U\_𝔭 has non-real eigenvalues on suitable oldspaces. The Hecke field need not be Galois: conjugate newforms correspond to its embeddings into ℂ, not to its automorphisms (see mf.bianchi.newform for an example). Also: Typo: "an inner product spaces" should be "an inner product space".
+  Typo: "Peterssen" should be "Petersson". Also: As in mf.bianchi.hecke\_algebra, only the T\_𝔭 with 𝔭 ∤ 𝒩 are self-adjoint: for 𝔭 \| 𝒩, U\_𝔭 has non-real eigenvalues on suitable oldspaces. The Hecke field need not be Galois: conjugate newforms correspond to its embeddings into ℂ, not to its automorphisms (see mf.bianchi.newform for an example). Also: Typo: "an inner product spaces" should be "an inner product space". Also: mf.bianchi allows every weight k \>= 0 (with the recorded correction of mf.bianchi.weight to 'non-negative'), and the knowl states the rational and integral structures of S\_k(N), and the algebraicity of the Hecke eigenvalues, for every such k. In weight 0 the cusp forms are Maass forms of Laplace eigenvalue 1 (Fourier-Bessel functions y K\_0(4 pi \|mu\| y), Casimir scalar -1/2), which do not contribute to the cohomology of Gamma\_0(N), where these structures come from for k \> 0 (Eichler-Shimura-Harder); in weight 0 no rational structure is known, and the algebraicity of the eigenvalues is open (it is expected from 2-dimensional Artin representations). All of the LMFDB's data are in weight 2; the editors could instead restrict the weight to k \> 0. mf.bianchi.hecke\_algebra and mf.bianchi.newform state the same integrality.
 
   Old:
 
@@ -6169,6 +6273,30 @@ open Verso.Genre.Manual
 
   ```
   is an inner product space
+  ```
+
+  Old:
+
+  ```
+  The complex vector space $\mathcal{S}_k(\mathcal{N})$ has a rational structure:
+  ```
+
+  New:
+
+  ```
+  For $k>0$, the complex vector space $\mathcal{S}_k(\mathcal{N})$ has a rational structure:
+  ```
+
+  Old:
+
+  ```
+  so that the Hecke eigenvalues are all algebraic integers.
+  ```
+
+  New:
+
+  ```
+  so that the Hecke eigenvalues are all algebraic integers.  In weight $0$, where the forms do not contribute to cohomology, no such structures are known.
   ```
 
 * [`mf.bianchi.weight`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___weight_FLQQ_--statement) — Weight of a Bianchi modular form. Kind: Errors in the text. Category: Error or typo.
@@ -11017,7 +11145,7 @@ open Verso.Genre.Manual
   around the branch points on the preimages of a base point
   ```
 
-# Varieties › Elliptic curves (1–15 of 47)
+# Varieties › Elliptic curves (1–15 of 48)
 
 * [`dq.ecnf.reliability`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___reliability_FLQQ_--statement) — Reliability of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
 
@@ -11163,6 +11291,22 @@ open Verso.Genre.Manual
   {{KNOWL("ec.weierstrass_coeffs", "Weierstrass coefficients")}}
   ```
 
+* [`ec.endomorphism_ring`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___endomorphism_ring_FLQQ_--statement) — Endomorphism ring of an elliptic curve. Kind: Errors in the text. Category: Error or typo.
+
+  Read literally, the clause is vacuous: an elliptic curve over Q never has CM defined over Q (an endomorphism defined over Q scales the invariant differential by a rational number that is an algebraic integer, so by an integer m, and it is then \[m\]; WeierstrassCurve.not\_hasCM\_of\_rat), so End(E) = Z and 'this order' does not exist. The 13 orders of class number one are the geometric endomorphism rings of the curves over Q with potential CM, which is how the LMFDB's own curve pages use them: End(E) = Z for every curve over Q, and the CM order as End(E\_Qbar), 'potential complex multiplication'.
+
+  Old:
+
+  ```
+  for curves defined over \(\Q\), this order is one of the 13 orders of class number one.
+  ```
+
+  New:
+
+  ```
+  for curves defined over \(\Q\) with potential CM, the {{ KNOWL('ec.geom_endomorphism_ring', 'geometric endomorphism ring') }} is one of the 13 imaginary quadratic orders of class number one.
+  ```
+
 * [`ec.galois_rep_elladic_image`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___galois_rep_elladic_image_FLQQ_--statement) — Image of \$\\ell\$-adic Galois representation. Kind: Errors in the text. Category: Error or typo.
 
   For an elliptic curve E over a number field K the ℓ-adic Galois representation is a representation of G\_K = Gal(K̄/K); G\_ℚ does not act on E\[ℓ\^∞\] unless K = ℚ. "by by" is a typo.
@@ -11267,6 +11411,8 @@ open Verso.Genre.Manual
 
   Read literally, every isogeny of prime degree is an edge, so φ and −φ give separate edges, as do φ and its dual. The text should say which isogenies give the same edge (for instance isogenies up to automorphisms of source and target, with or without identifying an isogeny with its dual, or one edge for each pair of vertices and each prime ℓ for which an ℓ-isogeny between them exists) and whether endomorphisms of prime degree give loops. The readings differ under CM over the base field: on y² = x³ − x over ℚ(i), 2 + i and 2 − i are endomorphisms of degree 5 with different kernels, not related by automorphisms and each the dual of the other, giving two 5-loops if edges are isogenies up to automorphisms, and one if duals are identified or edges are counted per pair of vertices and prime.
 
+# Varieties › Elliptic curves (16–30 of 48)
+
 * [`ec.local_minimal_model`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___local_minimal_model_FLQQ_--statement) — Local minimal model. Kind: Errors in the text. Category: Wrong Mathlib link.
 
   'WeierstrassCurve.minimal' is a chosen minimal model ('Classical.choose'); the property of being a local minimal model is 'WeierstrassCurve.IsMinimal'.
@@ -11282,8 +11428,6 @@ open Verso.Genre.Manual
   ```
   {{DEFINES("local minimal model", mathlib="AlgebraicGeometry/EllipticCurve/Reduction.html#WeierstrassCurve.IsMinimal")}}
   ```
-
-# Varieties › Elliptic curves (16–30 of 47)
 
 * [`ec.maximal_galois_rep`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___maximal_galois_rep_FLQQ_--statement) — Maximal Galois representation. Kind: Errors in the text. Category: Error or typo.
 
@@ -11521,6 +11665,8 @@ open Verso.Genre.Manual
   Given a triple of nonzero integers $A, B, C$
   ```
 
+# Varieties › Elliptic curves (31–45 of 48)
+
 * [`ec.q.minimal_twist`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___minimal_twist_FLQQ_--statement) — Minimal twists of elliptic curves over \$\\mathbb\{Q\}\$. Kind: Errors in the text. Category: Error found while formalising.
 
   The two values are swapped: 32.a3 is Y² = X³ − X, the equation the knowl gives, with Δ = 2⁶, and 32.a4 is Y² = X³ + 4X, with Δ = −2¹² (also checked in Lean with 'norm\_num' on Mathlib's 'WeierstrassCurve.Δ'). With the correction, "smaller discriminant" holds in absolute value, as in the 27.a paragraph.
@@ -11536,8 +11682,6 @@ open Verso.Genre.Manual
   ```
   and they have minimal discriminants $2^6$ and $-2^{12}$ respectively.
   ```
-
-# Varieties › Elliptic curves (31–45 of 47)
 
 * [`ec.q.minimal_weierstrass_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___minimal_weierstrass_equation_FLQQ_--statement) — Minimal Weierstrass equation over \$\\mathbb Q\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -11835,6 +11979,8 @@ open Verso.Genre.Manual
   together with the point at infinity as base point, defines an
   ```
 
+# Varieties › Elliptic curves (46–48 of 48)
+
 * [`rcs.rigor.ec`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_rcs___rigor___ec_FLQQ_--statement) — Reliability of elliptic curve data. Kind: Errors in the text. Category: Typo.
 
   'critial' for 'critical' (dq.ecnf.reliability has the same sentence).
@@ -11850,8 +11996,6 @@ open Verso.Genre.Manual
   ```
   at the critical point
   ```
-
-# Varieties › Elliptic curves (46–47 of 47)
 
 * [`rcs.rigor.ec.q`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_rcs___rigor___ec___q_FLQQ_--statement) — Reliability of elliptic curve data over \$\\Q\$. Kind: Errors in the text. Category: Typo.
 

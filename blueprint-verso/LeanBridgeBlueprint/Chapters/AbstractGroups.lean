@@ -1037,9 +1037,7 @@ $`\mathrm{P}\Omega^{+}(n,q)` and $`\mathrm{P}\Omega^{-}(n,q)` are defined in a s
 
 Note that Magma uses slightly different notation.  You can see the  [Magma documentation](https://magma.maths.usyd.edu.au/magma/handbook/text/770) for more details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.symplecticGroup`, `TauCeti.QuadraticMap.orthogonalGroup`, `Matrix.generalUnitaryGroup`, `spinGroup`, `Matrix.generalSymplecticGroup`, `Matrix.ProjGenLinGroup`, `Matrix.ProjectiveGeneralSemilinearGroup`, `QuadraticForm.equivalent_hyperbolicForm_or_equivalent_ellipticForm`, `QuadraticForm.omegaGroup`, `QuadraticForm.dicksonOmegaGroup`, `QuadraticForm.chevalleyB`, `Matrix.AffineGeneralLinearGroup`.
-
-Tau Ceti Review: [`Matrix.GeneralLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.GeneralLinearGroup), [`Matrix.SpecialLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.SpecialLinearGroup), [`Matrix.symplecticGroup`](https://taucetiproject.org/review/#/d/Matrix.symplecticGroup), [`TauCeti.QuadraticMap.orthogonalGroup`](https://taucetiproject.org/review/#/d/TauCeti.QuadraticMap.orthogonalGroup), [`spinGroup`](https://taucetiproject.org/review/#/d/spinGroup), [`Matrix.ProjGenLinGroup`](https://taucetiproject.org/review/#/d/Matrix.ProjGenLinGroup).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `QuadraticForm.conformalSpecialOrthogonalGroup`, `Matrix.generalSymplecticGroup`, `Matrix.conformalUnitaryGroup`, `QuadraticForm.omegaGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isCentralExtension_spinToSpinorNormKernel`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm`.
 
 Depends on: {uses "group"}[] {uses "group.affine_general_linear"}[] {uses "group.affine_special_linear"}[] {uses "group.affine_symplectic"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.chevalley"}[] {uses "group.general_linear"}[] {uses "group.orthogonal"}[] {uses "group.simple"}[] {uses "group.special_linear"}[] {uses "group.subgroup"}[] {uses "group.symplectic"}[] {uses "group.unitary"}[]
 :::
@@ -2191,7 +2189,7 @@ The 26 sporadic groups are:
 
 The smallest sporadic group is the Mathieu group $`M_{11}` of order $`7920 = 2^4 \cdot 3^2 \cdot 5 \cdot 11`, and the largest sporadic group is the Fischer–Griess Monster group $`M` of order $`808 017 424 794 512 875 886 459 904 961 710 757 005 754 368 000 000 000 = 2^{46} \cdot 3^{20} \cdot 5^9 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17 \cdot 19 \cdot 23 \cdot 29 \cdot 31 \cdot 41 \cdot 47 \cdot 59 \cdot 71`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.ClassificationStatement`, `TauCeti.SporadicName`, `TauCeti.SporadicName.Group`, `TauCeti.SporadicName.presentation`, `TauCeti.SporadicName.natCard_group_M11`, `TauCeti.SporadicName.isSimpleGroup_group_M11`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.ClassificationStatement`, `TauCeti.SporadicName`, `TauCeti.SporadicName.Group`, `TauCeti.SporadicName.presentation`, `TauCeti.SporadicName.natCard_group_M11`, `TauCeti.SporadicName.isSimpleGroup_group_M11`, `TauCeti.SporadicName.natCard_group_M12`, `TauCeti.SporadicName.natCard_group_J1`.
 
 Tau Ceti Review: [`TauCeti.ClassificationStatement`](https://taucetiproject.org/review/#/d/TauCeti.ClassificationStatement), [`TauCeti.SporadicName`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName), [`TauCeti.SporadicName.Group`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName.Group), [`TauCeti.SporadicName.presentation`](https://taucetiproject.org/review/#/d/TauCeti.SporadicName.presentation).
 

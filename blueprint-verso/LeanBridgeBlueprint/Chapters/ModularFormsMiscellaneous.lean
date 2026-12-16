@@ -218,7 +218,7 @@ Another occurrence of {bpref "mf"}[modular forms] is in <em>remainder terms</em>
 A typical example of this is to find formulas for $`r_k(n)`, the number of representations of a positive integer $`n` as a sum of $`k` squares. This is in fact the coefficient of $`e^{\pi i z}` in {bpref "mf.half_integral_weight.theta"}[<em>&theta;</em>]$`^k`. The space of modular form to which $`\theta^k` belongs is known to be spanned by Eisenstein series for $`k\le8`, so we have explicit formulas for $`r_k(n)` in these cases and otherwise we have approximate explicit
 formulas with a small error term. In fact, in the special case $`k=10`, the cusp form which occurs is a {bpref "cmf.cm_form"}[<em>CM form</em>], so it has the special property that its coefficients can also easily be computed, so there does also exist an explicit formula for $`r_{10}(n)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `ZLattice.thetaSeries`, `ZLattice.representationNumber`, `jacobiTheta`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `ZLattice.thetaSeries`, `ZLattice.representationNumber`, `jacobiTheta`, `TauCeti.HalfIntegralForm.finrank_four`, `TauCeti.HalfIntegralForm.cohenBasis`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`ZLattice.representationNumber`](https://taucetiproject.org/review/#/d/ZLattice.representationNumber), [`jacobiTheta`](https://taucetiproject.org/review/#/d/jacobiTheta).
 

@@ -891,7 +891,7 @@ The *minimal twist* of a {bpref "cmf.newform"}[newform] $`f` is the {bpref "cmf.
 
 A key feature of the minimal twist $`g` (and more generally, of any twist minimal $`g` of {bpref "cmf.level"}[level] $`N` and minimal character $`\chi`) is that for any character $`\psi`, the level $`M` of the twist $`g\otimes\psi` can be computed as $`M={\rm lcm}(N,{\rm cond}(\psi){\rm cond}(\chi\psi))`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `HeckeRing.GL2.Newform.primitiveTwistLevel_dvd_lcm`, `ModularForm.twistCharSpace`.
 
 Depends on: {uses "character.dirichlet.minimal"}[] {uses "cmf.character"}[] {uses "cmf.label"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.twist"}[] {uses "cmf.twist_minimal"}[]
 :::
@@ -1521,7 +1521,7 @@ Not every invariant of every newform has been computed (this is computationally 
 
 - {bpref "cmf.stark_unit"}[Stark units] for $`b=1` are available for weight 1 newforms of dimension 1.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.exists_int_coeffTrace`.
 
 Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`HeckeRing.GL2.Newform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform).
 
@@ -1575,7 +1575,7 @@ Not every invariant of every newform has been computed (this is computationally 
 
 - {bpref "cmf.stark_unit"}[Stark units] for $`b=1` are available for weight 1 newforms of dimension 1.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `HeckeRing.GL2.Newform.isIntegral_coeff`, `ModularForm.eta`, `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.exists_int_coeffTrace`.
 
 Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`HeckeRing.GL2.Newform`](https://taucetiproject.org/review/#/d/HeckeRing.GL2.Newform).
 

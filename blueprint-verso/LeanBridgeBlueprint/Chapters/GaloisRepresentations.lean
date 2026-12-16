@@ -94,7 +94,7 @@ where $`V^{G_i}` is the subspace of $`V` fixed by $`G_i`.
 
 Note that if $`p` is {bpref "artin.unramified_primes"}[unramified] in $`K`, then $`f(\rho,p)=0` and conversely, if $`\rho` is faithful and $`p` is ramified in $`K`, then $`f(\rho,p)>0`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.modEllConductor`, `Representation.conductorExponent`, `Representation.conductorExponentAt`, `Representation.conductorExponent_eq`, `Representation.conductorExponent_eq_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.modEllConductor`, `Representation.conductorExponent`, `Representation.conductorExponentAt`, `Representation.conductorExponent_pos`, `Representation.conductorExponent_eq_zero`, `Representation.one_le_modEllConductor`, `Representation.conductorExponent_nonneg`, `Representation.conductorExponent_eq`.
 
 Depends on: {uses "artin.unramified_primes"}[] {uses "gg.galois_group"}[] {uses "lf.inertia_group"}[] {uses "lf.padic_field"}[] {uses "lf.wild_inertia_group"}[] {uses "modlgal"}[] {uses "nf.is_galois"}[] {uses "nf.prime"}[]
 :::

@@ -107,7 +107,7 @@ The simplest case is when $`X` is an {bpref "ec"}[elliptic curve] $`E/\Q`, in wh
 The generalized Sato-Tate conjecture states that when ordered by norm, the sequence of images of Frobenius elements under this representation is equidistributed with respect to the pushforward of the {bpref "group.haar_measure"}[Haar measure] of $`G` onto its set of conjugacy classes.
 This is known for all elliptic curves over {bpref "nf.totally_real"}[totally real] number fields (including $`\mathbb{Q}`) or {bpref "nf.cm_field"}[CM fields].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleRep`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleGaloisRepresentation`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "artin"}[] {uses "ec"}[] {uses "group.haar_measure"}[] {uses "nf.cm_field"}[] {uses "nf.totally_real"}[] {uses "st_group.usp"}[]
 :::
@@ -139,7 +139,7 @@ The *first $`a_2` moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 When $`G` is the Sato-Tate group of an {bpref "ag.abelian_variety"}[abelian variety], the first $`a_2` moment is equal to the rank of its Néron–Severi group \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.firstA2Moment`, `SatoTateGroup.charpolyCoeff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.firstA2Moment`, `SatoTateGroup.charpolyCoeff`, `TauCeti.AlgebraicGeometry.AbelianVariety.NeronSeveri`, `TauCeti.AlgebraicGeometry.AbelianVariety.RationalNeronSeveri`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -319,7 +319,7 @@ The *second trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.secondTraceMoment`, `SatoTateGroup.traceMoment`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.secondTraceMoment`, `SatoTateGroup.traceMoment`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`.
 
 Depends on: {uses "ag.endomorphism_algebra"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -342,7 +342,7 @@ The set of {bpref "st_group.subgroups"}[maximal subgroups] of a Sato-Tate group 
 
 For rational Sato-Tate groups the set of minimal supergroups that are also rational is finite, and we restrict to these when listing minimal supergroups of rational Sato-Tate groups; for irrational Sato-Tate groups we list just the first few minimal supergroups.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsMaximalSubgroup`, `SatoTateGroup.IsMinimalSupergroup`, `SatoTateGroup.IsMinimalRationalSupergroup`, `SatoTateGroup.IsRational`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsMaximalSubgroup`, `SatoTateGroup.IsMinimalSupergroup`, `SatoTateGroup.IsMinimalRationalSupergroup`, `SatoTateGroup.IsRational`, `SatoTateGroup.trivialGroup`, `SatoTateGroup.finite_setOfPred_isMaximalSubgroup`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`, `SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup`.
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[] {uses "st_group.subgroups"}[] {uses "st_group.supgroups"}[] {uses "st_group.weight"}[]
 :::

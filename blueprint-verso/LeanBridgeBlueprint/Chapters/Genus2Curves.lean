@@ -162,7 +162,7 @@ An {bpref "ag.abelian_variety"}[abelian variety] $`A` defined over a field $`K` 
 
 When $`A` is the Jacobian of a genus 2 curve, the abelian varieties $`B_1` and $`B_2` are necessarily {bpref "ec"}[elliptic curves].  If $`B_1` and $`B_2` are isogenous elliptic curves, then $`A` is isogenous to the square of $`B_1` (the abelian variety $`B_1\times B_1`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `TauCeti.AlgebraicGeometry.AbelianVariety.prod`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `TauCeti.AlgebraicGeometry.AbelianVariety.prod`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim), [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
 
@@ -371,7 +371,7 @@ Let $`\ell \in \mathbb{Z}_{> 0}` be a prime, and let $`V_{\ell}(A) = T_{\ell}(A)
 
 A curve is said to be of $`\text{GL}_2`-type if its {bpref "ag.jacobian"}[Jacobian] is of $`\text{GL}_2`-type.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimpleGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsCurveGL2Type`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimpleGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsCurveGL2Type`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModule`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleGaloisRepresentation`, `TauCeti.AlgebraicGeometry.AbelianVariety.tateModuleRep`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_algebra"}[] {uses "ag.jacobian"}[] {uses "ag.simple"}[] {uses "av.galois_rep"}[] {uses "av.tate_module"}[]
 :::

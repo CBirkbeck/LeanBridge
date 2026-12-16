@@ -265,7 +265,7 @@ j & -12288000 & 54000 & 0 & 287496 & 1728 & 16581375 & -3375 & 8000 & -32768 & -
 
 CM elliptic curves are examples of {bpref "ag.complex_multiplication"}[CM abelian varieties].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.cmDiscriminant`, `WeierstrassCurve.geometricCMDiscriminant`, `WeierstrassCurve.hasGeometricCM_iff_of_j_eq`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.cmDiscriminant`, `WeierstrassCurve.geometricCMDiscriminant`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.hasGeometricCM_iff_of_j_eq`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`.
 
 Tau Ceti Review: [`WeierstrassCurve.HasGeometricCM`](https://taucetiproject.org/review/#/d/WeierstrassCurve.HasGeometricCM).
 
@@ -509,9 +509,9 @@ $`\End(E)` always contains a subring isomorphic to $`\Z`, since for $`m\in\Z` th
 
 This is a special case of the {bpref "ag.endomorphism_ring"}[endomorphism ring] of an {bpref "ag.abelian_variety"}[abelian variety].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.Isogeny.Hom`, `TauCeti.Isogeny.mulByIntIsogeny`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny.Hom`, `WeierstrassCurve.intRingEquivOfNotHasCM`, `WeierstrassCurve.EndFractionField`, `WeierstrassCurve.endOrder`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`, `TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny`.
 
-Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom), [`TauCeti.Isogeny.mulByIntIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.mulByIntIsogeny).
+Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[]
 :::
@@ -697,7 +697,7 @@ $$`E(k)_{\text{tors}}^\text{is} = \{P \in E(k)_{\text{tors}} : \langle P, Q \ran
 
 For curves $`E/\Q`, the intrinsic subgroup is cyclic with order at most $`5`, by the results of \[[arXiv:2512.00787](https://arxiv.org/abs/2512.00787)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.Affine.intrinsicTorsion`, `WeierstrassCurve.Affine.intrinsicPairingValue`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`, `WeierstrassCurve.Affine.exists_isIntrinsicPairingDatum`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.Affine.intrinsicTorsion`, `WeierstrassCurve.Affine.intrinsicPairingValue`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`, `WeierstrassCurve.Affine.exists_isIntrinsicPairingDatum`, `TauCeti.Divisor.eval_principal_comm`.
 :::
 
 :::definition "ec.invariants"
@@ -1528,7 +1528,7 @@ The complete label is obtained by concatenating \[conductor, ".", isogeny class 
 
 Note that this is not the same as the {bpref "ec.q.cremona_label"}[Cremona label], even though for certain curves they only differ in the insertion of the dot "." (for example, "37a1" and "37.a1" are the same curve). The presence of the punctuation "." distinguishes an LMFDB label from a Cremona label.  Cremona labels are only defined for curves of conductor up to 500000.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.lmfdbLabel`, `WeierstrassCurve.lmfdbIsogenyClassIndex`, `WeierstrassCurve.isogenyClassLetters`, `WeierstrassCurve.lmfdbIsomorphismClassIndex`, `WeierstrassCurve.reducedMinimalModel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.lmfdbLabel`, `WeierstrassCurve.lmfdbIsogenyClassIndex`, `WeierstrassCurve.isogenyClassLetters`, `WeierstrassCurve.lmfdbIsomorphismClassIndex`, `WeierstrassCurve.reducedMinimalModel`, `TauCeti.Isogeny.LFunction_eq`.
 
 Tau Ceti Review: [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
 
@@ -2053,7 +2053,7 @@ The *torsion structure* is the list of invariants of the group:
 
 For $`K=\Q` the possible torsion structures are $`[n]` for $`n\le10` and $`n=12`, and $`[2,2n]` for $`n=1,2,3,4`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `AddCommGroup.torsion`, `TauCeti.AddCommGroup.invariantFactors`, `TauCeti.AddCommGroup.nonempty_addEquiv_invariantFactors`.
 
 Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion).
 

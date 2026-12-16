@@ -4874,6 +4874,16 @@
     "Subgroup.IsPSLCongruenceSubgroup.finiteDimensional_bianchiModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensionalWeightZero",
     "HyperbolicThreeSpace.IsBianchiModularForm.hasSum_ite_smul_bianchiWhittakerFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerExpansionWeightZero"
   },
+  "mf.bianchi.anr": {
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.selbergData": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.exists_isAnalyticRank": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.gammaFactor_selbergData": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction"
+  },
   "mf.bianchi.bianchicongruencesubgroup": {
     "Ideal.gammaPSL": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup",
     "Ideal.mk_mem_gammaPSL_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup",
@@ -4905,6 +4915,16 @@
     "NumberField.lmfdbIdealLabel": "LeanBridge.ForMathlib.NumberTheory.NumberField.IdealLabelOrder",
     "HyperbolicThreeSpace.discreteTopology_bianchiPSLGroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.LevelDiscrete",
     "HyperbolicThreeSpace.bianchiModularForms_gamma0GL_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.LevelDiscrete"
+  },
+  "mf.bianchi.sign": {
+    "HyperbolicThreeSpace.bianchiFricke": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Fricke",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.HasSign": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Fricke",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.selbergData": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FrickeNewform",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.sign_analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction",
+    "HyperbolicThreeSpace.BianchiNewformOfWeight.eq_neg_one_pow_of_weight_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction"
   },
   "mf.bianchi.weight": {
     "HyperbolicThreeSpace.IsBianchiModularForm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ModularForm",

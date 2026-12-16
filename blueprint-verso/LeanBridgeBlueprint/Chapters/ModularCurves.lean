@@ -187,7 +187,7 @@ Depends on: {uses "ec"}[] {uses "ec.q.minimal_twist"}[] {uses "modcurve"}[] {use
 
 An *elliptic point* on the {bpref "modcurve"}[modular curve] $`X_H` is a point whose stabilizer under the action of the {bpref "cmf.congruence_subgroup"}[congruence subgroup] $`\Gamma_H` is finite and nontrivial.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.ellipticPoints`, `Matrix.GeneralLinearGroup.modularGammaPSL`, `Matrix.GeneralLinearGroup.ellipticPoints_eq_ellipticOrbits`, `Subgroup.ellipticOrbits`, `Matrix.GeneralLinearGroup.modularGamma`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.ellipticPoints`, `Matrix.GeneralLinearGroup.modularGammaPSL`, `Matrix.GeneralLinearGroup.ellipticPoints_eq_ellipticOrbits`, `Subgroup.ellipticOrbits`, `Matrix.GeneralLinearGroup.modularGamma`, `Subgroup.discreteTopology_map_sl2zToPSL2R`, `Subgroup.card_stabilizer_pos`.
 
 Tau Ceti Review: [`Subgroup.ellipticOrbits`](https://taucetiproject.org/review/#/d/Subgroup.ellipticOrbits).
 

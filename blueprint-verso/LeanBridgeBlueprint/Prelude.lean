@@ -370,11 +370,14 @@ import LeanBridge.ForMathlib.NumberTheory.Artin.GaloisOrbitCharacter
 import LeanBridge.ForMathlib.NumberTheory.Artin.Parity
 import LeanBridge.ForMathlib.NumberTheory.Artin.ProjectiveImage
 import LeanBridge.ForMathlib.NumberTheory.Artin.Ramification
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Casimir
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensionalWeightZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierBessel
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Fricke
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FrickeNewform
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.KillingHopf
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Level
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.LevelDiscrete
@@ -385,6 +388,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardHe
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardSpectral
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ModularForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MoebiusIsometry
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformLFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.OrientationPreservingIsometry
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.PicardGroupKleinian
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Slash

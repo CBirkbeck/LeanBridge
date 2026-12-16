@@ -93,7 +93,7 @@ Depends on: {uses "hmsurface.congruence_subgroup"}[] {uses "mf.upper_half_plane"
 
 The *Hodge numbers* $`h^{p,q}` of a smooth projective variety $`X` over $`\mathbb{C}` are the dimensions of the complex vector spaces $`H^{p,q}(X) := H^q(X,\Omega^p)` appearing in the Hodge decomposition of the cohomology group $`H^n(X,\mathbb{C}) \cong \bigoplus_{p+q=n} H^{p,q}(X)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `AlgebraicGeometry.Scheme.relativeDifferentials`, `SheafOfModules.exteriorPower`, `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `AlgebraicGeometry.Scheme.relativeDifferentials`, `SheafOfModules.exteriorPower`, `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, `TauCeti.dolbeaultCohomology`, `TauCeti.hodge_theorem_deRham`.
 
 Tau Ceti Review: [`AlgebraicGeometry.Scheme.relativeDifferentials`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.relativeDifferentials), [`SheafOfModules.exteriorPower`](https://taucetiproject.org/review/#/d/SheafOfModules.exteriorPower), [`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology).
 :::
@@ -171,7 +171,7 @@ $$`\mathcal{PM}(A) = \{ \lambda \in \Hom_{\Z_F}(A, A^{\vee}) : \lambda = \lambda
 
 The *polarization cone* is the cone of polarizations $`\mathcal{PM}^+(A) \subseteq \mathcal{PM}(A)`, which equips the polarization module with a notion of positivity as a $`\Z_F`-module. We say that a polarization module is \*isomorphic\* to a fractional ideal $`J` of $`\Z_F` if there is an orientation preserving $`\Z_F`-module isomorphism $`\phi : \mathcal{PM}(A) \to J`, i.e. such that $`\phi(\mathcal{PM}^+(A)) = J^+`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `FractionalIdeal.IsOrientedIsomorphic`, `FractionalIdeal.totallyPositivePart`, `FractionalIdeal.isOrientedIsomorphic_iff_mk_eq_one`, `NumberField.IsTotallyPositive`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `FractionalIdeal.IsOrientedIsomorphic`, `FractionalIdeal.totallyPositivePart`, `FractionalIdeal.isOrientedIsomorphic_iff_mk_eq_one`, `NumberField.IsTotallyPositive`, `TauCeti.AlgebraicGeometry.AbelianVariety.NeronSeveri`, `TauCeti.AlgebraicGeometry.AbelianVariety.NeronSeveri.ampleCone`.
 
 Tau Ceti Review: [`NumberField.IsTotallyPositive`](https://taucetiproject.org/review/#/d/NumberField.IsTotallyPositive).
 :::
