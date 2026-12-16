@@ -30,7 +30,7 @@ prime to `𝔑` vanish, and a form of the newspace with this property is both ne
 * **strong multiplicity one inside the newspace**: two forms of the newspace with the same
   coefficients prime to `𝔑` are equal
   (`HyperbolicThreeSpace.eq_of_mem_bianchiNewSubspace_of_coeff_eq`);
-* a nonzero eigenform of the newspace of weight `k ≥ 1` is a multiple of a unique newform
+* a nonzero eigenform of the newspace is a multiple of a unique newform
   (`HyperbolicThreeSpace.BianchiNewformOfWeight.ofEigenform`).
 
 The eigenvalue of `T_𝔭` at a prime `𝔭 ∤ 𝔑` is the coefficient of index `𝔭`, for every generator of
@@ -423,28 +423,26 @@ lemma coeff_eq_of_eigenvalue_eq (hK : finrank ℚ K = 2)
 
 variable {a : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} → ℂ}
 
-lemma bianchiWhittakerCoeff_one_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hF : F ∈ bianchiNewSubspace σ k 𝔑) (hF₀ : F ≠ 0)
-    (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
+lemma bianchiWhittakerCoeff_one_ne_zero (hK : finrank ℚ K = 2) (hF : F ∈ bianchiNewSubspace σ k 𝔑)
+    (hF₀ : F ≠ 0) (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
       ⟨F, bianchiNewSubspace_le_bianchiModularForms σ k 𝔑 hF⟩ :
         HyperbolicThreeSpace → Fin (k + 1) → ℂ) = a 𝔭 • F) :
     bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F) 1 ≠ 0 :=
   coeff_one_ne_zero_of_mem_bianchiNewSubspace (Φ := ⟨F, _⟩) hK hF
     (fun h₀ ↦ hF₀ (congrArg Subtype.val h₀))
-    (hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiNewSubspace_le σ k 𝔑 hF) hk)
+    (hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiNewSubspace_le σ k 𝔑 hF))
     fun 𝔭 h𝔭 hp _ ↦ ⟨_, bianchiHeckeTPrime_eq_of_bianchiHeckeTPrimeArith_eq h𝔭
       (Subtype.ext (ha ⟨𝔭, hp, h𝔭⟩))⟩
 
 /-- The **newform of a nonzero eigenform of the newspace** (LMFDB `mf.bianchi.spaces`): for `K`
-imaginary quadratic of class number `1` and `F ≠ 0` of the newspace of weight `k ≥ 1`, an eigenform
-of every `T_𝔭`, the form `F / c(1)` is a newform (`toFun_ofEigenform`), with the same eigenvalues,
-as `c(1) ≠ 0`. -/
-noncomputable def ofEigenform (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hF : F ∈ bianchiNewSubspace σ k 𝔑) (hF₀ : F ≠ 0)
-    (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
+imaginary quadratic of class number `1` and `F ≠ 0` of the newspace of weight `k`, an eigenform of
+every `T_𝔭`, the form `F / c(1)` is a newform (`toFun_ofEigenform`), with the same eigenvalues, as
+`c(1) ≠ 0`. -/
+noncomputable def ofEigenform (hK : finrank ℚ K = 2) (hF : F ∈ bianchiNewSubspace σ k 𝔑)
+    (hF₀ : F ≠ 0) (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
       ⟨F, bianchiNewSubspace_le_bianchiModularForms σ k 𝔑 hF⟩ :
         HyperbolicThreeSpace → Fin (k + 1) → ℂ) = a 𝔭 • F) : BianchiNewformOfWeight σ k 𝔑 :=
-  ofBianchiWhittakerCoeff σ 𝔑 hK hk
+  ofBianchiWhittakerCoeff σ 𝔑 hK
     (F := (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F) 1)⁻¹ • F)
     (Submodule.smul_mem _ _ hF) a (fun 𝔭 ↦ by
       have h : (⟨(bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F) 1)⁻¹ • F,
@@ -454,16 +452,16 @@ noncomputable def ofEigenform (hK : finrank ℚ K = 2) (hk : k ≠ 0)
             ⟨F, bianchiNewSubspace_le_bianchiModularForms σ k 𝔑 hF⟩ := rfl
       rw [h, map_smul, Submodule.coe_smul, ha 𝔭, smul_comm]) <| by
     rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
-    rw [((hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiNewSubspace_le σ k 𝔑 hF)
-      hk).smul _).bianchiWhittakerCoeff_eq hK hx (cpow_ofNat_inv_pow _ 2) one_ne_zero,
-      Pi.smul_apply, smul_eq_mul,
-      inv_mul_cancel₀ (bianchiWhittakerCoeff_one_ne_zero hK hk hF hF₀ ha)]
+    rw [((hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK
+      (bianchiNewSubspace_le σ k 𝔑 hF)).smul _).bianchiWhittakerCoeff_eq hK hx
+        (cpow_ofNat_inv_pow _ 2) one_ne_zero, Pi.smul_apply, smul_eq_mul,
+      inv_mul_cancel₀ (bianchiWhittakerCoeff_one_ne_zero hK hF hF₀ ha)]
 
 /-- **The form of the newform of an eigenform `F` is `F / c(1)`.** -/
-lemma toFun_ofEigenform (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hF : F ∈ bianchiNewSubspace σ k 𝔑)
-    (hF₀ : F ≠ 0) (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
+lemma toFun_ofEigenform (hK : finrank ℚ K = 2) (hF : F ∈ bianchiNewSubspace σ k 𝔑) (hF₀ : F ≠ 0)
+    (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
       ⟨F, bianchiNewSubspace_le_bianchiModularForms σ k 𝔑 hF⟩ :
-        HyperbolicThreeSpace → Fin (k + 1) → ℂ) = a 𝔭 • F) : (ofEigenform hK hk hF hF₀ ha).toFun =
+        HyperbolicThreeSpace → Fin (k + 1) → ℂ) = a 𝔭 • F) : (ofEigenform hK hF hF₀ ha).toFun =
     (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F) 1)⁻¹ • F :=
   rfl
 

@@ -11,10 +11,10 @@ modular forms of the same weight and level, and since `W_n² = -n` acts triviall
 involution of `M_k(Γ₀(n))`, whose eigenvalues are `±1`.
 
 A Bianchi newform `F` of level `(n)` is an eigenform of `W_n`, and its **sign** is minus the
-eigenvalue. Every newform is an eigenform of `W_n`, over `K` of class number `1` and for `k ≥ 1`, by
-multiplicity one for the newspace (`BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`): the sign
-is defined for the newforms which are eigenforms of `W_n`, and is then `±1` and unique. The sign of
-the functional equation of the L-function of `F` is `(-1)^{k/2+1}` times the sign of `F`
+eigenvalue. Every newform is an eigenform of `W_n`, over `K` of class number `1` and in every weight
+`k`, by multiplicity one for the newspace (`BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`):
+the sign is defined for the newforms which are eigenforms of `W_n`, and is then `±1` and unique. The
+sign of the functional equation of the L-function of `F` is `(-1)^{k/2+1}` times the sign of `F`
 (`BianchiNewformOfWeight.completedL_add_one_sub`), so the two agree only for `k ≡ 2 mod 4`, contrary
 to the knowl, and this gives the parity of the analytic rank
 (`BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`).

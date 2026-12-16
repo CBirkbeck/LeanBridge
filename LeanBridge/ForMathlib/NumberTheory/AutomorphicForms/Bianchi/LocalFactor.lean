@@ -6,9 +6,9 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
 /-!
 # The local factors over `ℚ` of the L-function of a Bianchi newform
 
-Let `K` be an imaginary quadratic field of class number `1`, and `F` a Bianchi newform of weight
-`k ≥ 1` and level `𝔑`, with coefficients `c(𝔞)` at the nonzero ideals of `𝒪_K`. Its L-function over
-`ℚ`, of degree `4`, has the Dirichlet coefficients `aₙ = n^{-k/4} ∑_{N(𝔞) = n} c(𝔞)`
+Let `K` be an imaginary quadratic field of class number `1`, and `F` a Bianchi newform of weight `k`
+and level `𝔑`, with coefficients `c(𝔞)` at the nonzero ideals of `𝒪_K`. Its L-function over `ℚ`, of
+degree `4`, has the Dirichlet coefficients `aₙ = n^{-k/4} ∑_{N(𝔞) = n} c(𝔞)`
 (`BianchiNewformOfWeight.lCoeff`). They are multiplicative
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.lCoeff_mul`), as an ideal of norm `mn`, for coprime
 `m` and `n`, is uniquely the product of an ideal of norm `m` and of an ideal of norm `n`. A rational
@@ -293,12 +293,12 @@ lemma lCoeff_one (hK : finrank ℚ K = 2) : N.lCoeff 1 = 1 := by
   rw [lCoeff_eq, N.normCoeff_one hK]
   simp
 
-lemma isMultiplicative_restrict_idealCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) :
+lemma isMultiplicative_restrict_idealCoeff (hK : finrank ℚ K = 2) :
     (IdealArithmeticFunction.restrict N.idealCoeff).IsMultiplicative where
   map_one := by
     rw [IdealArithmeticFunction.restrict_apply, Submonoid.coe_one, Ideal.one_eq_top,
       N.idealCoeff_top hK]
-  map_mul_of_isRelPrime {I J} h := N.idealCoeff_mul hK hk (nonZeroDivisors.coe_ne_zero I)
+  map_mul_of_isRelPrime {I J} h := N.idealCoeff_mul hK (nonZeroDivisors.coe_ne_zero I)
     (nonZeroDivisors.coe_ne_zero J) <| Ideal.isCoprime_iff_sup_eq.mpr <| by_contra fun hne ↦ by
       rcases Ideal.exists_le_maximal _ hne with ⟨𝔪, h𝔪, hle⟩
       exact h𝔪.ne_top (Ideal.isUnit_iff.mp (h (Ideal.dvd_iff_le.mpr (le_sup_left.trans hle))
@@ -316,10 +316,10 @@ lemma normCoeff_eq (hn : n ≠ 0) :
   rw [normCoeff, e, finsum_mem_image Subtype.val_injective.injOn, TauCeti.normCoeff_apply]
   rfl
 
-lemma normCoeff_mul (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hm : m ≠ 0) (hn : n ≠ 0)
-    (hc : m.Coprime n) : N.normCoeff (m * n) = N.normCoeff m * N.normCoeff n := by
+lemma normCoeff_mul (hK : finrank ℚ K = 2) (hm : m ≠ 0) (hn : n ≠ 0) (hc : m.Coprime n) :
+    N.normCoeff (m * n) = N.normCoeff m * N.normCoeff n := by
   have hf : (IdealArithmeticFunction.restrict N.idealCoeff).IsMultiplicative :=
-    N.isMultiplicative_restrict_idealCoeff hK hk
+    N.isMultiplicative_restrict_idealCoeff hK
   have hM :
       (TauCeti.normCoeff K (IdealArithmeticFunction.restrict N.idealCoeff)).IsMultiplicative := by
     rw [IdealArithmeticFunction.normCoeff_eq_eulerProduct hf]
@@ -327,10 +327,10 @@ lemma normCoeff_mul (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hm : m ≠ 0) (hn :
   rw [N.normCoeff_eq (mul_ne_zero hm hn), N.normCoeff_eq hm, N.normCoeff_eq hn,
     hM.map_mul_of_coprime hc]
 
-/-- **The Dirichlet coefficients of the L-function of a Bianchi newform are multiplicative**
-(LMFDB `mf.bianchi.anr`): `a_{mn} = a_m a_n` for coprime `m` and `n`, for `K` imaginary quadratic
-of class number `1` and `k ≥ 1`. -/
-lemma lCoeff_mul (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hc : m.Coprime n) :
+/-- **The Dirichlet coefficients of the L-function of a Bianchi newform are multiplicative** (LMFDB
+`mf.bianchi.anr`): `a_{mn} = a_m a_n` for coprime `m` and `n`, for `K` imaginary quadratic of class
+number `1`. -/
+lemma lCoeff_mul (hK : finrank ℚ K = 2) (hc : m.Coprime n) :
     N.lCoeff (m * n) = N.lCoeff m * N.lCoeff n := by
   rcases eq_or_ne m 0 with rfl | hm
   · have hn : n = 1 := by
@@ -340,7 +340,7 @@ lemma lCoeff_mul (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hc : m.Coprime n) :
   · have hm' : m = 1 := by
       simpa using hc
     rw [hm', one_mul, N.lCoeff_one hK, one_mul]
-  rw [lCoeff_eq, lCoeff_eq, lCoeff_eq, N.normCoeff_mul hK hk hm hn hc, Nat.cast_mul,
+  rw [lCoeff_eq, lCoeff_eq, lCoeff_eq, N.normCoeff_mul hK hm hn hc, Nat.cast_mul,
     Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _), Complex.ofReal_mul, mul_div_mul_comm]
 
 variable (p j) in
@@ -351,14 +351,14 @@ lemma lCoeff_pow :
       Real.rpow_mul (Nat.cast_nonneg _), Real.rpow_natCast]
   rw [lCoeff_eq, e, Complex.ofReal_pow, inv_pow, div_eq_mul_inv]
 
-lemma eulerPoly_mul_mk_idealCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0)
+lemma eulerPoly_mul_mk_idealCoeff (hK : finrank ℚ K = 2)
     (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥}) (u : ℂ) :
     (eulerPoly (N.eigenvalue 𝔭 * u) (heckeWeight k 𝔑 𝔭.1 * u ^ 2) : PowerSeries ℂ) *
       PowerSeries.mk (fun j ↦ N.idealCoeff (𝔭.1 ^ j) * u ^ j) = 1 := by
   refine eulerPoly_mul_mk ?_ ?_ fun j ↦ ?_
   · rw [pow_zero, pow_zero, Ideal.one_eq_top, N.idealCoeff_top hK, mul_one]
-  · rw [pow_one, pow_one, N.idealCoeff_self hK hk]
-  · rw [N.idealCoeff_pow_add_two hK hk 𝔭 j]
+  · rw [pow_one, pow_one, N.idealCoeff_self hK]
+  · rw [N.idealCoeff_pow_add_two hK 𝔭 j]
     ring1
 
 variable (j) in
@@ -373,9 +373,9 @@ lemma normCoeff_pow_of_eq_mul_self (hp : p.Prime) (h𝔮 : 𝔮.IsPrime) (hN : I
   rw [normCoeff, e, finsum_mem_singleton]
 
 variable (j) in
-lemma normCoeff_pow_of_ne (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime) (h𝔮 : 𝔮.IsPrime)
-    (h𝔮' : 𝔮'.IsPrime) (hN : Ideal.absNorm 𝔮 = p) (hN' : Ideal.absNorm 𝔮' = p)
-    (hP : Ideal.span {(p : 𝓞 K)} = 𝔮 * 𝔮') (hne : 𝔮 ≠ 𝔮') : N.normCoeff (p ^ j) =
+lemma normCoeff_pow_of_ne (hK : finrank ℚ K = 2) (hp : p.Prime) (h𝔮 : 𝔮.IsPrime) (h𝔮' : 𝔮'.IsPrime)
+    (hN : Ideal.absNorm 𝔮 = p) (hN' : Ideal.absNorm 𝔮' = p) (hP : Ideal.span {(p : 𝓞 K)} = 𝔮 * 𝔮')
+    (hne : 𝔮 ≠ 𝔮') : N.normCoeff (p ^ j) =
     ∑ x ∈ Finset.antidiagonal j, N.idealCoeff (𝔮 ^ x.1) * N.idealCoeff (𝔮' ^ x.2) := by
   classical
   have h₀ {𝔯 : Ideal (𝓞 K)} (h𝔯 : Ideal.absNorm 𝔯 = p) : 𝔯 ≠ ⊥ := ne_bot_of_absNorm_eq hp h𝔯
@@ -408,7 +408,7 @@ lemma normCoeff_pow_of_ne (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime)
   have hcop : IsCoprime 𝔮 𝔮' := Ideal.isCoprime_iff_sup_eq.mpr
     ((h𝔮.isMaximal (h₀ hN)).coprime_of_ne (h𝔮'.isMaximal (h₀ hN')) hne)
   rw [normCoeff, e, finsum_mem_coe_finset, Finset.sum_image hinj]
-  exact Finset.sum_congr rfl fun x _ ↦ N.idealCoeff_mul hK hk (pow_ne_zero _ (h₀ hN))
+  exact Finset.sum_congr rfl fun x _ ↦ N.idealCoeff_mul hK (pow_ne_zero _ (h₀ hN))
     (pow_ne_zero _ (h₀ hN')) (hcop.pow)
 
 lemma normCoeff_pow_two_mul (hK : finrank ℚ K = 2) (hp : p.Prime)
@@ -433,7 +433,7 @@ lemma normCoeff_pow_two_mul_add_one (hK : finrank ℚ K = 2) (hp : p.Prime)
       omega
   rw [normCoeff, e, finsum_mem_empty]
 
-lemma exists_eulerFactor_of_isPrime (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime)
+lemma exists_eulerFactor_of_isPrime (hK : finrank ℚ K = 2) (hp : p.Prime)
     (hdvd : p ∣ Ideal.absNorm 𝔑 * (discr K).natAbs ^ 2 ↔ p ∣ Ideal.absNorm 𝔑 ∨ (p : ℤ) ∣ discr K)
     {u : ℂ} (hu₂ : (p : ℂ) ^ (k / 2) * u ^ 2 = 1)
     (hl : ∀ j : ℕ, N.lCoeff (p ^ j) = N.normCoeff (p ^ j) * u ^ j)
@@ -494,14 +494,14 @@ lemma exists_eulerFactor_of_isPrime (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp 
           N.lCoeff (p ^ (2 * 1)) = N.idealCoeff (Ideal.span {(p : 𝓞 K)} ^ 1) * u ^ (2 * 1) := hx₀ 1
       rw [pow_one, mul_one] at h₁
       rw [h₁]
-      exact congrArg (· * u ^ 2) (N.idealCoeff_self hK hk ⟨_, hP, hP₀⟩)
+      exact congrArg (· * u ^ 2) (N.idealCoeff_self hK ⟨_, hP, hP₀⟩)
     · exact hx₁ 1
     · rcases Nat.even_or_odd' n with ⟨i, rfl | rfl⟩
       · have e₁ : 2 * i + 4 = 2 * (i + 2) := by
           ring1
         have e₂ : 2 * i + 2 = 2 * (i + 1) := by
           ring1
-        rw [e₁, e₂, hx₀, hx₀, hx₀, N.idealCoeff_pow_add_two hK hk ⟨_, hP, hP₀⟩ i]
+        rw [e₁, e₂, hx₀, hx₀, hx₀, N.idealCoeff_pow_add_two hK ⟨_, hP, hP₀⟩ i]
         ring1
       · have e₁ : 2 * i + 1 + 4 = 2 * (i + 2) + 1 := by
           ring1
@@ -513,8 +513,8 @@ lemma exists_eulerFactor_of_isPrime (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp 
 `mf.bianchi.anr`): for `K` imaginary quadratic of class number `1` and a rational prime `p`, there
 is a polynomial `F_p` of degree at most `4`, of degree `4` exactly for `p ∤ N(𝔑) Δ²`, with
 `F_p(T) ∑_j a_{p^j} T^j = 1`. -/
-lemma exists_eulerFactor (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime) : ∃ F : ℂ[X],
-    F.natDegree ≤ 4 ∧ (F.natDegree = 4 ↔ ¬p ∣ Ideal.absNorm 𝔑 * (discr K).natAbs ^ 2) ∧
+lemma exists_eulerFactor (hK : finrank ℚ K = 2) (hp : p.Prime) : ∃ F : ℂ[X], F.natDegree ≤ 4 ∧
+    (F.natDegree = 4 ↔ ¬p ∣ Ideal.absNorm 𝔑 * (discr K).natAbs ^ 2) ∧
     (F : PowerSeries ℂ) * PowerSeries.mk (fun j ↦ N.lCoeff (p ^ j)) = 1 := by
   have hk' : Even k := N.even hK
   have hdvd :
@@ -530,7 +530,7 @@ lemma exists_eulerFactor (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime) 
     rw [heckeWeight_of_not_le h, hN, hu₂]
     exact one_ne_zero
   rcases exists_factorization hK hp with hP | ⟨𝔮, 𝔮', h𝔮, h𝔮', hN, hN', hP⟩
-  · exact N.exists_eulerFactor_of_isPrime hK hk hp hdvd hu₂ hl hP
+  · exact N.exists_eulerFactor_of_isPrime hK hp hdvd hu₂ hl hP
   · have h₀ {𝔯 : Ideal (𝓞 K)} (h𝔯 : Ideal.absNorm 𝔯 = p) : 𝔯 ≠ ⊥ := ne_bot_of_absNorm_eq hp h𝔯
     have hmem : (p : 𝓞 K) ∈ 𝔮 * 𝔮' := by
       rw [← hP]
@@ -552,7 +552,7 @@ lemma exists_eulerFactor (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime) 
           funext j
           rw [hl, N.normCoeff_pow_of_eq_mul_self _ hp h𝔮 hN hP]
         rw [e]
-        exact N.eulerPoly_mul_mk_idealCoeff hK hk ⟨𝔮, h𝔮, h₀ hN⟩ u
+        exact N.eulerPoly_mul_mk_idealCoeff hK ⟨𝔮, h𝔮, h₀ hN⟩ u
     · have hnd : ¬𝔮 ∣ 𝔮' := fun h ↦ hne ((h𝔮'.isMaximal (h₀ hN')).eq_of_le h𝔮.ne_top
         (Ideal.le_of_dvd h)).symm
       have hnd' : ¬𝔮' ∣ 𝔮 := fun h ↦ hne ((h𝔮.isMaximal (h₀ hN)).eq_of_le h𝔮'.ne_top
@@ -603,13 +603,13 @@ lemma exists_eulerFactor (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hp : p.Prime) 
               PowerSeries.mk (fun j ↦ N.idealCoeff (𝔮' ^ j) * u ^ j) := by
           ext j
           rw [PowerSeries.coeff_mk, PowerSeries.coeff_mul, hl,
-            N.normCoeff_pow_of_ne _ hK hk hp h𝔮 h𝔮' hN hN' hP hne, Finset.sum_mul]
+            N.normCoeff_pow_of_ne _ hK hp h𝔮 h𝔮' hN hN' hP hne, Finset.sum_mul]
           refine Finset.sum_congr rfl fun x hx ↦ ?_
           rw [PowerSeries.coeff_mk, PowerSeries.coeff_mk, ← Finset.mem_antidiagonal.mp hx, pow_add]
           ring1
         rw [e, Polynomial.coe_mul, mul_mul_mul_comm,
-          N.eulerPoly_mul_mk_idealCoeff hK hk ⟨𝔮, h𝔮, h₀ hN⟩ u,
-          N.eulerPoly_mul_mk_idealCoeff hK hk ⟨𝔮', h𝔮', h₀ hN'⟩ u, one_mul]
+          N.eulerPoly_mul_mk_idealCoeff hK ⟨𝔮, h𝔮, h₀ hN⟩ u,
+          N.eulerPoly_mul_mk_idealCoeff hK ⟨𝔮', h𝔮', h₀ hN'⟩ u, one_mul]
 
 end BianchiNewformOfWeight
 

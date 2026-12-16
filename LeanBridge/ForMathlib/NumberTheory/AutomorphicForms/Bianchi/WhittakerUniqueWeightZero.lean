@@ -1,5 +1,5 @@
-import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ConstantTerm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicardFourierCoeff
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerRadial
 
 /-!
 # The Fourier–Bessel functions of weight `0`
@@ -15,8 +15,10 @@ Casimir equation of `F` is `y² f'' - y f' + (1 - 16π²|μ|²y²) f = 0`
   `y I₀(4π|μ|y)`. A solution of moderate growth is integrable against a power of `y` at `∞`, hence a
   multiple of `y K₀(4π|μ|y)` (`Complex.eq_div_mul_mul_besselK_of_ode_of_integrableOn`). As the
   Whittaker vector of weight `0` is `W₀(u, t) = K₀(t)`, the harmonic Fourier modes of moderate
-  growth are the multiples of the Fourier–Bessel function `y K₀(4π|μ|y) ψ(μx)`, as in weight `k ≥ 1`
-  (`bianchiFourierMode_eq_smul_bianchiWhittakerFunction`): this uniqueness holds in every weight.
+  growth are the multiples of the Fourier–Bessel function `y K₀(4π|μ|y) ψ(μx)`: this is the weight
+  `0` case of the uniqueness of the Fourier–Bessel functions, which
+  `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerUnique` proves in every
+  weight (`bianchiFourierMode_eq_smul_bianchiWhittakerFunction`).
 * For `μ = 0`, it is the Euler equation `y² f'' - y f' + f = 0`, with the double exponent `1`, whose
   solutions are `c₁ y + c₂ y log y`: `g = y f' - f` solves `y g' = g`, so it is `g(1) y`, and then
   `f - f(1) y - g(1) y log y` solves the same equation and vanishes at `1`. So the constant term of
@@ -27,22 +29,19 @@ Casimir equation of `F` is `y² f'' - y f' + (1 - 16π²|μ|²y²) f = 0`
 * `HyperbolicThreeSpace.bianchiWhittakerVector_zero`: the Whittaker vector of weight `0` is `K₀(t)`.
 * `HyperbolicThreeSpace.IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK`: a harmonic Fourier
   mode of weight `0`, frequency `μ ≠ 0` and moderate growth is a multiple of `y K₀(4π|μ|y)`.
+* `HyperbolicThreeSpace.eq_zero_of_mul_eq_mul`: a solution of `y g' = c g` vanishing at `1`
+  vanishes.
 * `HyperbolicThreeSpace.IsBianchiHarmonic.apply_zero_eq_mul_add_mul_log`: a harmonic Fourier mode of
   weight `0` and frequency `0` is `c₁ y + c₂ y log y`.
-* `HyperbolicThreeSpace.IsBianchiHarmonic.bianchiFourierMode_eq_smul_bianchiWhittakerFunction`:
-  uniqueness of the harmonic Whittaker function of moderate growth, in every weight.
-* `HyperbolicThreeSpace.IsBianchiHarmonic.bianchiFourierMode_eq_bianchiWhittakerTerm`: in every
-  weight, a harmonic Fourier mode of moderate growth is a term of the Fourier–Bessel expansion.
 -/
 
-open Complex MeasureTheory NumberField Set
+open Complex MeasureTheory Set
 
 open scoped Real
 
 namespace HyperbolicThreeSpace
 
-variable {μ : ℂ} {k : ℕ} {φ : ℝ → Fin (k + 1) → ℂ} {f : ℝ → Fin 1 → ℂ} {y : ℝ} {K : Type*} [Field K]
-  [NumberField K] {σ : K →+* ℂ} {δ : ℂ} {a : 𝓞 K}
+variable {μ : ℂ} {f : ℝ → Fin 1 → ℂ} {y : ℝ}
 
 /-- **The Whittaker vector of weight `0` is `K₀`**: `W₀(u, t) = K₀(t)`, so that the Fourier–Bessel
 function of weight `0` and frequency `μ` (`bianchiWhittakerFunction`) is `y K₀(4π|μ|y) ψ(μx)`. -/
@@ -98,6 +97,25 @@ lemma IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK
     (fun t ht ↦ hasDerivAt_of_contDiffOn_Ioi hv ht)
     (fun t ht ↦ hasDerivAt_deriv_of_contDiffOn_Ioi hv ht) hode hint one_pos hK hy
 
+/-- **A solution of `y g' = c g` vanishing at `1` vanishes**: if `g : (0, ∞) → ℂ` has derivative
+`g'` with `y g'(y) = c g(y)` and `g(1) = 0`, then `g = 0` on `(0, ∞)`, as `e^{-ct} g(e^t)` is
+constant. -/
+lemma eq_zero_of_mul_eq_mul {g g' : ℝ → ℂ} {c : ℂ} (hg : ∀ t, 0 < t → HasDerivAt g (g' t) t)
+    (h : ∀ t : ℝ, 0 < t → t * g' t = c * g t) (h₁ : g 1 = 0) (hy : 0 < y) : g y = 0 := by
+  have hd (t : ℝ) : HasDerivAt (fun t : ℝ ↦ cexp (-c * t) * g (Real.exp t)) 0 t := by
+    have h₂ : HasDerivAt (fun t : ℝ ↦ cexp (-c * t)) (cexp (-c * t) * (-c * 1)) t :=
+      ((hasDerivAt_id t).ofReal_comp.const_mul (-c)).cexp
+    have h₃ : HasDerivAt (fun t : ℝ ↦ g (Real.exp t)) (Real.exp t • g' (Real.exp t)) t :=
+      (hg _ (Real.exp_pos t)).scomp t (Real.hasDerivAt_exp t)
+    convert h₂.mul h₃ using 1
+    rw [real_smul, h _ (Real.exp_pos t)]
+    ring1
+  have h₂ : cexp (-c * (Real.log y : ℝ)) * g (Real.exp (Real.log y)) =
+      cexp (-c * (0 : ℝ)) * g (Real.exp 0) :=
+    is_const_of_deriv_eq_zero (fun t ↦ (hd t).differentiableAt) (fun t ↦ (hd t).deriv) _ _
+  rw [Real.exp_log hy, Real.exp_zero, h₁, mul_zero] at h₂
+  exact (mul_eq_zero.mp h₂).resolve_left (exp_ne_zero _)
+
 /-- **The constant term of a harmonic function of weight `0` is `c₁ y + c₂ y log y`** (LMFDB
 `mf.bianchi`): if the Fourier mode `f(y)` of frequency `0` and weight `0`, with `f` of class `C²` on
 `(0, ∞)`, is harmonic, then `f(y) = f(1) y + (f'(1) - f(1)) y log y`. Its first Casimir equation is
@@ -120,10 +138,10 @@ lemma IsBianchiHarmonic.apply_zero_eq_mul_add_mul_log
     linear_combination 2 * h₁ + 2 * f t 0 * harmonicEigenvalue_zero
   have hS (t : ℝ) (ht : 0 < t) :
       (t : ℂ) * deriv (fun t ↦ f t 0) t - f t 0 = (deriv (fun t ↦ f t 0) 1 - f 1 0) * t := by
-    refine sub_eq_zero.mp (eq_zero_of_mul_eq_mul (f := fun t : ℝ ↦ (t : ℂ) *
+    refine sub_eq_zero.mp (eq_zero_of_mul_eq_mul (g := fun t : ℝ ↦ (t : ℂ) *
       deriv (fun t ↦ f t 0) t - f t 0 - (deriv (fun t ↦ f t 0) 1 - f 1 0) * t)
-      (f' := fun s ↦ s * deriv (deriv fun t ↦ f t 0) s - (deriv (fun t ↦ f t 0) 1 - f 1 0))
-      (c := 1) (fun s hs ↦ ?_) (fun s hs ↦ ?_) (by simp) ht)
+      (g' := fun s ↦ s * deriv (deriv fun t ↦ f t 0) s - (deriv (fun t ↦ f t 0) 1 - f 1 0)) (c := 1)
+      (fun s hs ↦ ?_) (fun s hs ↦ ?_) (by simp) ht)
     · have h₂ : HasDerivAt (fun s : ℝ ↦ (s : ℂ)) 1 s := (hasDerivAt_id s).ofReal_comp
       refine (((h₂.fun_mul (hasDerivAt_deriv_of_contDiffOn_Ioi hv hs)).fun_sub
         (hasDerivAt_of_contDiffOn_Ioi hv hs)).fun_sub
@@ -131,8 +149,8 @@ lemma IsBianchiHarmonic.apply_zero_eq_mul_add_mul_log
       ring1
     · linear_combination hode s hs
   have h₂ : f y 0 - f 1 0 * y - (deriv (fun t ↦ f t 0) 1 - f 1 0) * (y * Real.log y) = 0 := by
-    refine eq_zero_of_mul_eq_mul (f := fun t : ℝ ↦ f t 0 - f 1 0 * t -
-      (deriv (fun t ↦ f t 0) 1 - f 1 0) * (t * Real.log t)) (f' := fun s ↦
+    refine eq_zero_of_mul_eq_mul (g := fun t : ℝ ↦ f t 0 - f 1 0 * t -
+      (deriv (fun t ↦ f t 0) 1 - f 1 0) * (t * Real.log t)) (g' := fun s ↦
         deriv (fun t ↦ f t 0) s - f 1 0 - (deriv (fun t ↦ f t 0) 1 - f 1 0) * (Real.log s + 1))
       (c := 1) (fun s hs ↦ ?_) (fun s hs ↦ ?_) (by simp) hy
     · have h₃ : HasDerivAt (fun s : ℝ ↦ (s : ℂ)) 1 s := (hasDerivAt_id s).ofReal_comp
@@ -145,46 +163,5 @@ lemma IsBianchiHarmonic.apply_zero_eq_mul_add_mul_log
     · linear_combination hS s hs
   rw [← hd]
   linear_combination h₂
-
-/-- **Uniqueness of the harmonic Whittaker function of moderate growth, in every weight** (LMFDB
-`mf.bianchi`, `mf.bianchi.spaces`): for every weight `k` and `μ ≠ 0`, a Fourier mode
-`F(x,y) = ψ(μx) φ(y)` of weight `k` (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)` and
-of moderate growth (`‖φ(y)‖ ≤ C yⁿ` for `y ≥ 1`), which is harmonic (`IsBianchiHarmonic k`) is the
-multiple `φ₀(1) / W_k(u, 4π|μ|)₀` of the Fourier–Bessel function `y W_k(u, 4π|μ|y) ψ(μx)`
-(`bianchiWhittakerFunction`). For `k ≥ 1` this is
-`bianchiFourierMode_eq_smul_bianchiWhittakerFunction`, and in weight `0`, where `W₀(u, t) = K₀(t)`,
-it is `IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK`. -/
-lemma IsBianchiHarmonic.bianchiFourierMode_eq_smul_bianchiWhittakerFunction
-    (h : IsBianchiHarmonic k (bianchiFourierMode μ φ)) (hμ : μ ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
-    (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n) : bianchiFourierMode μ φ =
-      (φ 1 0 / bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖) 0) •
-        bianchiWhittakerFunction μ k := by
-  rcases eq_or_ne k 0 with rfl | hk
-  · funext z j
-    rw [Fin.fin_one_eq_zero j]
-    simp [bianchiFourierMode, bianchiWhittakerFunction, bianchiWhittakerVector_zero,
-      h.apply_zero_eq_div_mul_mul_besselK hμ hφ hgrowth (coords_snd_pos z)]
-    ring1
-  · exact HyperbolicThreeSpace.bianchiFourierMode_eq_smul_bianchiWhittakerFunction hk hμ hφ hgrowth
-      h
-
-/-- **A harmonic Fourier mode of moderate growth is a term of the Fourier–Bessel expansion, in every
-weight** (LMFDB `mf.bianchi`, `mf.bianchi.spaces`): for every weight `k`, `δ` with `|δ| = √|Δ|` and
-`0 ≠ α ∈ 𝒪_K`, a harmonic Fourier mode `ψ(μx) φ(y)` of frequency `μ = σ(α) / δ`, with `φ` of class
-`C²` on `(0, ∞)` and of moderate growth, is the term `c(α) y W_k(u, 4π|α|y / √|Δ|) ψ(αx / δ)` of the
-Fourier–Bessel expansion of weight `k` (`bianchiWhittakerTerm`) with
-`c(α) = φ₀(1) / W_k(u, 4π|μ|)₀`. -/
-lemma IsBianchiHarmonic.bianchiFourierMode_eq_bianchiWhittakerTerm
-    (h : IsBianchiHarmonic k (bianchiFourierMode (σ a / δ) φ)) (hδ : ‖δ‖ = √|(discr K : ℝ)|)
-    (ha : a ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
-    (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n) (z : HyperbolicThreeSpace) :
-    bianchiFourierMode (σ a / δ) φ z = bianchiWhittakerTerm σ δ k (fun _ ↦ φ 1 0 /
-      bianchiWhittakerVector k (σ a / δ / ‖σ a / δ‖) (4 * π * ‖σ a / δ‖) 0) z.coords a := by
-  have hδ₀ : δ ≠ 0 := norm_ne_zero_iff.mp <| hδ ▸ (Real.sqrt_pos.mpr <| abs_pos.mpr <|
-    Int.cast_ne_zero.mpr <| discr_ne_zero K).ne'
-  have hμ : (σ a : ℂ) / δ ≠ 0 :=
-    div_ne_zero ((map_ne_zero σ).mpr (RingOfIntegers.coe_ne_zero_iff.mpr ha)) hδ₀
-  rw [bianchiWhittakerTerm_coords k σ δ _ a hδ z,
-    h.bianchiFourierMode_eq_smul_bianchiWhittakerFunction hμ hφ hgrowth, Pi.smul_apply]
 
 end HyperbolicThreeSpace

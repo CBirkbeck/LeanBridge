@@ -5,34 +5,31 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 /-!
 # Fourier inversion for Bianchi modular forms
 
-Let `K` be a quadratic field embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` (an imaginary quadratic
-field), `Γ` a level containing the unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as
-`Γ₀(𝔑)`), and `F` a Bianchi modular form of weight `k` and level `Γ`. For every `y > 0` the
-function `x ↦ F(x, y)` is real analytic and periodic for the lattice `σ(𝒪_K)`, so it is the sum of
-its Fourier series over the dual lattice (`hasSum_fourierSeries_zlattice_of_contDiff`, applied to
-each coordinate): `F(x, y) = ∑_ν ψ(νx) φ_ν(y)`, the Fourier coefficients `φ_ν`
-(`bianchiFourierCoeff`) being taken over the fundamental parallelogram of `σ(𝒪_K)`
-(`IsBianchiModularForm.hasSum_bianchiFourierMode`). For `k ≥ 1` the terms `ν ≠ 0` are
-Fourier–Bessel functions, so `F` is its constant term `φ₀(y)` plus a series of Fourier–Bessel
-functions (`IsBianchiModularForm.hasSum_ite_bianchiWhittakerFunction`).
+Let `K` be a quadratic field embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` (an imaginary quadratic field),
+`Γ` a level containing the unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as `Γ₀(𝔑)`), and `F` a
+Bianchi modular form of weight `k` and level `Γ`. For every `y > 0` the function `x ↦ F(x, y)` is
+real analytic and periodic for the lattice `σ(𝒪_K)`, so it is the sum of its Fourier series over the
+dual lattice (`hasSum_fourierSeries_zlattice_of_contDiff`, applied to each coordinate):
+`F(x, y) = ∑_ν ψ(νx) φ_ν(y)`, the Fourier coefficients `φ_ν` (`bianchiFourierCoeff`) being taken
+over the fundamental parallelogram of `σ(𝒪_K)` (`IsBianchiModularForm.hasSum_bianchiFourierMode`).
+The terms `ν ≠ 0` are Fourier–Bessel functions, so `F` is its constant term `φ₀(y)` plus a series of
+Fourier–Bessel functions (`IsBianchiModularForm.hasSum_ite_smul_bianchiWhittakerFunction`).
 
 Fourier inversion is the hypothesis `hsum` of
 `IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal`, which therefore holds
-unconditionally: every Bianchi cusp form of weight `k ≥ 1` has the Fourier–Bessel expansion of
+unconditionally: every Bianchi cusp form of every weight `k` has the Fourier–Bessel expansion of
 weight `k` (`HasBianchiWhittakerExpansion`) with `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`, `μ = σ(α) / δ`,
-for every square root `δ` of the discriminant (`IsBianchiCuspidal.hasBianchiWhittakerExpansion`),
-in particular every form of `S_k(Γ₀(𝔑))`, such as the forms of the newspace `S_k(𝔑)^new`, of an
-imaginary quadratic field, with the principal square root `Δ^{1/2}` used by
-`BianchiNewformOfWeight` (`exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms`).
+for every square root `δ` of the discriminant (`IsBianchiCuspidal.hasBianchiWhittakerExpansion`), in
+particular every form of `S_k(Γ₀(𝔑))`, such as the forms of the newspace `S_k(𝔑)^new`, of an
+imaginary quadratic field, with the principal square root `Δ^{1/2}` used by `BianchiNewformOfWeight`
+(`exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms`).
 
 ## Main results
 
 * `HyperbolicThreeSpace.IsBianchiModularForm.hasSum_bianchiFourierMode`: a Bianchi modular form is
   the sum of its Fourier series over the dual lattice of `σ(𝒪_K)`.
-* `HyperbolicThreeSpace.IsBianchiModularForm.hasSum_ite_bianchiWhittakerFunction`: a Bianchi
-  modular form of weight `k ≥ 1` is its constant term plus a series of Fourier–Bessel functions.
-* `HyperbolicThreeSpace.IsBianchiCuspidal.hasBianchiWhittakerExpansion`: every Bianchi cusp form of
-  weight `k ≥ 1` has the Fourier–Bessel expansion.
+* `HyperbolicThreeSpace.IsBianchiCuspidal.hasBianchiWhittakerExpansion`: every Bianchi cusp form has
+  the Fourier–Bessel expansion.
 * `HyperbolicThreeSpace.exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms`: so does every
   form of `S_k(Γ₀(𝔑))` over an imaginary quadratic field, with `δ = Δ^{1/2}`.
 -/
@@ -94,35 +91,11 @@ lemma IsBianchiModularForm.hasSum_bianchiFourierMode (hF : IsBianchiModularForm 
           (ZSpan.fundamentalDomain_isBounded _).isCompact_closure).mono_set subset_closure
   · exact (congrFun (extend_coords z F) j).symm
 
-/-- **The Fourier–Bessel expansion of a Bianchi modular form, with its constant term** (LMFDB
-`mf.bianchi.spaces`): under the hypotheses of `IsBianchiModularForm.hasSum_bianchiFourierMode`, a
-Bianchi modular form `F` of weight `k ≥ 1` is
-`F(x, y) = φ₀(y) + ∑_{ν ≠ 0} (φ_ν(1)₀ / W_k(u, 4π|ν|)₀) y W_k(u, 4π|ν|y) ψ(νx)`, `u = ν / |ν|`,
-over the frequencies `ν` dual to `σ(𝒪_K)` (`bianchiWhittakerFunction`), the series converging
-absolutely: the constant term `φ₀(y)` of the Fourier series and its other terms, which are
-Fourier–Bessel functions (`IsBianchiModularForm.fourierMode_eq_smul_bianchiWhittakerFunction`). -/
-lemma IsBianchiModularForm.hasSum_ite_bianchiWhittakerFunction (hF : IsBianchiModularForm σ Γ k F)
-    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) (hk : k ≠ 0) :
-    HasSum (fun ν : {ν : ℂ // ∀ l ∈ Submodule.span ℤ (range (integralLatticeBasis σ hK hx)),
-      cexp (2 * π * I * (ν * l + conj (ν * l))) = 1} ↦ if ν.1 = 0 then
-      bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) 0 F z.coords.2
-    else (bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) ν.1 F 1 0 /
-      bianchiWhittakerVector k (ν.1 / ‖ν.1‖) (4 * π * ‖ν.1‖) 0) •
-        bianchiWhittakerFunction ν.1 k z) (F z) := by
-  have : Countable (Submodule.span ℤ (range (integralLatticeBasis σ hK hx))).toAddSubgroup :=
-    inferInstanceAs (Countable (Submodule.span ℤ (range (integralLatticeBasis σ hK hx))))
-  refine (hF.hasSum_bianchiFourierMode hK hx z hΓ).congr_fun fun ν ↦ ?_
-  split_ifs with hν
-  · simp [bianchiFourierMode, hν]
-  · exact (congrFun (hF.fourierMode_eq_smul_bianchiWhittakerFunction _
-      (span_integralLatticeBasis_le_cuspTranslations hK hx hΓ) hk hν
-      (ZSpan.isAddFundamentalDomain' _ volume) (ZSpan.fundamentalDomain_isBounded _) ν.2) z).symm
-
 /-- **The Fourier–Bessel expansion of a Bianchi cusp form** (LMFDB `mf.bianchi.spaces`,
 `mf.bianchi.newform`): let `K` be a quadratic field embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, `Γ` a
 level containing the unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as `Γ₀(𝔑)`), `δ` a square
-root of the discriminant `Δ` of `K` and `F` a Bianchi cusp form of weight `k ≥ 1` and level `Γ`.
-Then `F` has the Fourier–Bessel expansion of weight `k` (`HasBianchiWhittakerExpansion`)
+root of the discriminant `Δ` of `K` and `F` a Bianchi cusp form of weight `k` and level `Γ`. Then
+`F` has the Fourier–Bessel expansion of weight `k` (`HasBianchiWhittakerExpansion`)
 `F(x, y) = ∑_{0 ≠ α ∈ 𝒪_K} c(α) y W_k(u, 4π|μ|y) ψ(μx)`, `μ = σ(α) / δ`, with
 `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`, the Fourier coefficients `φ_μ` being taken over the fundamental
 parallelogram of `σ(𝒪_K)`: Fourier inversion (`IsBianchiModularForm.hasSum_bianchiFourierMode`)
@@ -130,25 +103,24 @@ discharges the hypothesis of
 `IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal`. -/
 lemma IsBianchiCuspidal.hasBianchiWhittakerExpansion (hc : IsBianchiCuspidal σ Γ k F)
     (hF : IsBianchiModularForm σ Γ k F)
-    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) (hk : k ≠ 0)
-    {δ : ℂ} (hδ : δ ^ 2 = discr K) : HasBianchiWhittakerExpansion σ δ k (extend F) fun α ↦
+    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) {δ : ℂ}
+    (hδ : δ ^ 2 = discr K) : HasBianchiWhittakerExpansion σ δ k (extend F) fun α ↦
       bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) F 1 0 /
         bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 :=
-  hF.hasBianchiWhittakerExpansion_of_isBianchiCuspidal hc hK hx hΓ hk hδ
+  hF.hasBianchiWhittakerExpansion_of_isBianchiCuspidal hc hK hx hΓ hδ
     (hF.hasSum_bianchiFourierMode hK hx · hΓ)
 
 /-- **Every Bianchi cusp form of level `Γ₀(𝔑)` has a Fourier–Bessel expansion** (LMFDB
 `mf.bianchi.spaces`, `mf.bianchi.newform`): for an imaginary quadratic field `K` embedded in `ℂ` by
-`σ`, every form of `S_k(Γ₀(𝔑))` of weight `k ≥ 1`, in particular every form of the newspace
-`S_k(𝔑)^new` (`bianchiNewSubspace_le`), has the Fourier–Bessel expansion of weight `k`
+`σ`, every form of `S_k(Γ₀(𝔑))`, in particular every form of the newspace `S_k(𝔑)^new`
+(`bianchiNewSubspace_le`), has the Fourier–Bessel expansion of weight `k`
 (`HasBianchiWhittakerExpansion`) with the principal square root `Δ^{1/2}` of the discriminant used
 by `BianchiNewformOfWeight`. -/
 lemma exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms [IsTotallyComplex K]
-    (hK₂ : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k)
-    (hk : k ≠ 0) :
+    (hK₂ : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) :
     ∃ c : 𝓞 K → ℂ, HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F) c := by
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨y, hy⟩
-  exact ⟨_, hF.2.hasBianchiWhittakerExpansion hK₂ hy hF.1 (exists_mem_gamma0GL 𝔑) hk
+  exact ⟨_, hF.2.hasBianchiWhittakerExpansion hK₂ hy hF.1 (exists_mem_gamma0GL 𝔑)
     (cpow_ofNat_inv_pow _ 2)⟩
 
 end HyperbolicThreeSpace

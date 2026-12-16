@@ -5,14 +5,14 @@ import Mathlib.NumberTheory.LSeries.Deriv
 # The analytic L-function of a Bianchi newform
 
 Let `K` be an imaginary quadratic field of class number `1`, of discriminant `Δ`, embedded in `ℂ` by
-`σ`, and `F` a Bianchi newform of weight `k ≥ 1` and level `𝔑 = (n)`, with sign `ε`. The Dirichlet
+`σ`, and `F` a Bianchi newform of weight `k` and level `𝔑 = (n)`, with sign `ε`. The Dirichlet
 series `L(F, s) = ∑_𝔞 c(𝔞) N(𝔞)^{-s}` converges absolutely for `Re s > k/4 + 1`
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.summable_idealTerm`), and the completed L-function
 `Λ(F, s)` of `F` is `(w / 16) (|n| |Δ|)^s Γ_ℂ(s)² L(F, s)` there, where `w` is the number of units
 of `𝒪_K`. So `F` has an analytic L-function in the sense of the LMFDB
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.analyticLFunction`), of degree `4`, of conductor
-`N(𝔑) Δ²`, with the gamma factor `Γ_ℂ(s + k/4)²` and with the sign `(-1)^{k/2+1} ε`. Hence the
-analytic rank `r` of `F` exists
+`N(𝔑) Δ²`, with the gamma factor `Γ_ℂ(s + k/4)²`, written `Γ_ℝ(s)² Γ_ℝ(s + 1)²` in weight `0`, and
+with the sign `(-1)^{k/2+1} ε`. Hence the analytic rank `r` of `F` exists
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.exists_isAnalyticRank`) and satisfies
 `(-1)^{k/2+1} ε = (-1)^r`
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow`): for `k = 2`, the
@@ -63,20 +63,22 @@ variable {K : Type*} [Field K] [NumberField K] {n : 𝓞 K} [NeZero n]
 
 variable (n k) in
 /-- The data of the functional equation of the L-function of a Bianchi newform of weight `k` and
-level `(n)`, with sign `ε`: the conductor `N((n)) Δ²`, the gamma factor `Γ_ℂ(s + k/4)²` and the
-sign `(-1)^{k/2+1} ε`. -/
-noncomputable def selbergData (hk' : Even k) (hk : k ≠ 0) (ε : ℂ) :
-    AnalyticLFunction.SelbergData where
+level `(n)`, with sign `ε`: the conductor `N((n)) Δ²`, the gamma factor `Γ_ℂ(s + k/4)²` and the sign
+`(-1)^{k/2+1} ε`. In weight `0` the gamma factor is written `Γ_ℝ(s)² Γ_ℝ(s + 1)²`, since
+`AnalyticLFunction.SelbergData` asks `2 Re ν` to be a positive integer in each `Γ_ℂ(s + ν)`. -/
+noncomputable def selbergData (hk' : Even k) (ε : ℂ) : AnalyticLFunction.SelbergData where
   conductor := Ideal.absNorm (Ideal.span {n}) * (discr K).natAbs ^ 2
-  μ := 0
-  ν := {(k : ℂ) / 4, (k : ℂ) / 4}
+  μ := if k = 0 then {0, 1, 0, 1} else 0
+  ν := if k = 0 then 0 else {(k : ℂ) / 4, (k : ℂ) / 4}
   sign := (-1) ^ (k / 2 + 1) * ε
   conductor_pos := Nat.pos_of_ne_zero (mul_ne_zero
     ((Ideal.absNorm_eq_zero_iff).not.mpr (Ideal.span_singleton_eq_bot.not.mpr (NeZero.ne n)))
     (pow_ne_zero 2 (Int.natAbs_ne_zero.mpr (discr_ne_zero K))))
   re_eq_zero_or_one_of_mem_μ := by
-    simp
+    split_ifs <;> simp
   exists_two_mul_re_eq_of_mem_ν := by
+    split_ifs with hk
+    · simp
     have h₀ : 0 < k / 2 := by
       rcases hk' with ⟨m, rfl⟩
       omega
@@ -87,15 +89,16 @@ noncomputable def selbergData (hk' : Even k) (hk : k ≠ 0) (ε : ℂ) :
       ring1
     simpa using h₁
   im_sum_add_two_mul_sum := by
-    simp
+    split_ifs <;> simp
 
-lemma degree_selbergData (hk' : Even k) (hk : k ≠ 0) (ε : ℂ) :
-    (selbergData k n hk' hk ε).degree = 4 := by
-  simp [SelbergData.degree, selbergData]
+lemma degree_selbergData (hk' : Even k) (ε : ℂ) : (selbergData k n hk' ε).degree = 4 := by
+  by_cases hk : k = 0 <;> simp [SelbergData.degree, selbergData, hk]
 
-lemma gammaFactor_selbergData (hk' : Even k) (hk : k ≠ 0) (ε : ℂ) (w : ℂ) :
-    (selbergData k n hk' hk ε).gammaFactor w = Gammaℂ (w + (k : ℂ) / 4) ^ 2 := by
-  simp [SelbergData.gammaFactor, selbergData, sq]
+lemma gammaFactor_selbergData (hk' : Even k) (ε : ℂ) (w : ℂ) :
+    (selbergData k n hk' ε).gammaFactor w = Gammaℂ (w + (k : ℂ) / 4) ^ 2 := by
+  by_cases hk : k = 0
+  · simp [SelbergData.gammaFactor, selbergData, hk, ← Gammaℝ_mul_Gammaℝ_add_one, sq, mul_assoc]
+  · simp [SelbergData.gammaFactor, selbergData, hk, sq]
 
 lemma ofReal_norm_mul_abs_discr_ne_zero (τ : K →+* ℂ) :
     ((‖τ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 :=
@@ -129,12 +132,12 @@ lemma idealTerm_bot (hz : z ≠ 0) : N.idealTerm z ⊥ = 0 := by
 
 /-- **The Dirichlet series of a Bianchi newform converges absolutely** for `Re z > k/4 + 1` (LMFDB
 `mf.bianchi.anr`), by the second moment of its coefficients. -/
-lemma summable_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k : ℝ) / 4 + 1 < z.re) :
+lemma summable_idealTerm (hK : finrank ℚ K = 2) (hz : (k : ℝ) / 4 + 1 < z.re) :
     Summable (N.idealTerm z) := by
   have hz₀ : 0 < z.re := hz.trans_le' (by positivity)
   have hz' : z ≠ 0 := fun h ↦ hz₀.ne' (by rw [h, zero_re])
   have h₁ : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖N.coeff α‖ * ‖σ α.1‖ ^ (-(2 * z.re)) :=
-    N.summable_norm_coeff_mul_rpow hK hk (by linarith)
+    N.summable_norm_coeff_mul_rpow hK (by linarith)
   have hg : Function.Injective fun 𝔞 : {𝔞 : Ideal (𝓞 K) // 𝔞 ≠ ⊥} ↦
       (⟨IsPrincipal.generator 𝔞.1, generator_ne_zero 𝔞.2⟩ : {α : 𝓞 K // α ≠ 0}) := fun 𝔞 𝔟 h ↦ by
     have h₂ : IsPrincipal.generator 𝔞.1 = IsPrincipal.generator 𝔟.1 := congrArg Subtype.val h
@@ -192,7 +195,7 @@ lemma term_eq (hs : s + (k : ℂ) / 4 ≠ 0) (m : ℕ) :
 
 /-- **The L-series of a Bianchi newform is its Dirichlet series over the ideals**, for `Re s > 1`,
 in the analytic normalisation. -/
-lemma hasSum_term (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
+lemma hasSum_term (hK : finrank ℚ K = 2) (hs : 1 < s.re) :
     HasSum (LSeries.term N.lCoeff s) (∑' 𝔞, N.idealTerm (s + (k : ℂ) / 4) 𝔞) := by
   have hre : (s + (k : ℂ) / 4).re = s.re + (k : ℝ) / 4 := by
     simp
@@ -206,25 +209,23 @@ lemma hasSum_term (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
     linarith
   have h₁ : HasSum (fun m ↦ ∑' 𝔞 : Ideal.absNorm ⁻¹' {m}, N.idealTerm (s + (k : ℂ) / 4) 𝔞.1)
       (∑' 𝔞, N.idealTerm (s + (k : ℂ) / 4) 𝔞) :=
-    (N.summable_idealTerm hK hk hz).hasSum.tsum_fiberwise Ideal.absNorm
+    (N.summable_idealTerm hK hz).hasSum.tsum_fiberwise Ideal.absNorm
   simp only [N.tsum_fiber_idealTerm] at h₁
   exact h₁.congr_fun fun m ↦ N.term_eq hz₀ m
 
-lemma lSeriesSummable_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
-    LSeriesSummable N.lCoeff s :=
-  (N.hasSum_term hK hk hs).summable
+lemma lSeriesSummable_lCoeff (hK : finrank ℚ K = 2) (hs : 1 < s.re) : LSeriesSummable N.lCoeff s :=
+  (N.hasSum_term hK hs).summable
 
-lemma lSeries_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : 1 < s.re) :
+lemma lSeries_lCoeff (hK : finrank ℚ K = 2) (hs : 1 < s.re) :
     LSeries N.lCoeff s = ∑' 𝔞, N.idealTerm (s + (k : ℂ) / 4) 𝔞 :=
-  (N.hasSum_term hK hk hs).tsum_eq
+  (N.hasSum_term hK hs).tsum_eq
 
-lemma conj_lCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (m : ℕ) (hm : m ≠ 0) :
-    conj (N.lCoeff m) = N.lCoeff m := by
+lemma conj_lCoeff (hK : finrank ℚ K = 2) (m : ℕ) (hm : m ≠ 0) : conj (N.lCoeff m) = N.lCoeff m := by
   have hS : {𝔫 : Ideal (𝓞 K) | Ideal.absNorm 𝔫 = m}.Finite :=
     HasFiniteQuotients.finite_absNorm_eq m
   have h₁ : conj (N.normCoeff m) = N.normCoeff m := by
     rw [normCoeff, finsum_mem_eq_finite_toFinset_sum _ hS, map_sum]
-    refine Finset.sum_congr rfl fun 𝔞 h𝔞 ↦ N.conj_idealCoeff hK hk fun h₀ ↦ hm ?_
+    refine Finset.sum_congr rfl fun 𝔞 h𝔞 ↦ N.conj_idealCoeff hK fun h₀ ↦ hm ?_
     have h₂ : Ideal.absNorm 𝔞 = m := hS.mem_toFinset.mp h𝔞
     rw [← h₂, h₀, Ideal.absNorm_bot]
   rw [lCoeff_eq, map_div₀, h₁, conj_ofReal]
@@ -264,9 +265,9 @@ lemma mul_cpow_aux {d : ℝ} (hd : 0 < d) : ((4 * π / √d : ℝ) : ℂ) ^ (-(2
 
 variable (F : BianchiNewformOfWeight σ k (Ideal.span {n})) {ε : ℂ}
 
-lemma completedL_eq_tsum_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hz : (k / 2 : ℕ) + 3 < (2 * z).re) : F.completedL z = (Nat.card (𝓞 K)ˣ : ℂ) / 16 *
-    ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ z * Gammaℂ z ^ 2 * ∑' 𝔞, F.idealTerm z 𝔞 := by
+lemma completedL_eq_tsum_idealTerm (hK : finrank ℚ K = 2) (hz : (k / 2 : ℕ) + 3 < (2 * z).re) :
+    F.completedL z = (Nat.card (𝓞 K)ˣ : ℂ) / 16 * ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ z *
+      Gammaℂ z ^ 2 * ∑' 𝔞, F.idealTerm z 𝔞 := by
   have hd : 0 < |(discr K : ℝ)| := abs_discr_pos K
   have hz₀ : z ≠ 0 := fun h ↦ by
     rw [h, mul_zero, zero_re] at hz
@@ -278,7 +279,7 @@ lemma completedL_eq_tsum_idealTerm (hK : finrank ℚ K = 2) (hk : k ≠ 0)
       fun 𝔞 h𝔞 h₀ ↦ h𝔞 (h₀ ▸ F.idealTerm_bot hz₀)
   have h : ((4 * π / √|(discr K : ℝ)| : ℝ) : ℂ) ^ (-(2 * z)) * (2 ^ (2 * z - 2)) =
       ((|(discr K : ℝ)| : ℝ) : ℂ) ^ z * ((2 * π : ℂ) ^ (-z)) ^ 2 / 4 := mul_cpow_aux z hd
-  rw [completedL_eq_tsum hK hk hz, tsum_coeff_mul_norm_cpow_eq hK hk hz, hsub, ofReal_mul,
+  rw [completedL_eq_tsum hK hz, tsum_coeff_mul_norm_cpow_eq hK hz, hsub, ofReal_mul,
     ofReal_mul_cpow (norm_nonneg _), Gammaℂ_def]
   linear_combination (((‖σ (n : K)‖ : ℝ) : ℂ) ^ z * Gamma z ^ 2 * ((Nat.card (𝓞 K)ˣ : ℂ) *
     ∑' 𝔞, F.idealTerm z 𝔞)) * h
@@ -291,7 +292,7 @@ noncomputable def arithmeticL : ℂ :=
   (16 / (Nat.card (𝓞 K)ˣ : ℂ)) * ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-z) *
     (Gammaℂ z)⁻¹ ^ 2 * F.completedL z
 
-lemma arithmeticL_eq_tsum (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k / 2 : ℕ) + 3 < (2 * z).re) :
+lemma arithmeticL_eq_tsum (hK : finrank ℚ K = 2) (hz : (k / 2 : ℕ) + 3 < (2 * z).re) :
     F.arithmeticL z = ∑' 𝔞, F.idealTerm z 𝔞 := by
   have hR : ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := ofReal_norm_mul_abs_discr_ne_zero σ
   have hre : 0 < z.re := by
@@ -301,26 +302,26 @@ lemma arithmeticL_eq_tsum (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hz : (k / 2 :
     linarith
   have hG : Gammaℂ z ≠ 0 := Gammaℂ_ne_zero_of_re_pos hre
   have hw : (Nat.card (𝓞 K)ˣ : ℂ) ≠ 0 := card_units_ne_zero σ hK
-  rw [arithmeticL, F.completedL_eq_tsum_idealTerm hK hk hz, cpow_neg]
+  rw [arithmeticL, F.completedL_eq_tsum_idealTerm hK hz, cpow_neg]
   have hRz : ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ z ≠ 0 :=
     cpow_ne_zero_iff.mpr (Or.inl hR)
   field_simp
 
-lemma differentiable_arithmeticL (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε) :
+lemma differentiable_arithmeticL (hK : finrank ℚ K = 2) (hs : F.HasSign ε) :
     Differentiable ℂ F.arithmeticL := by
   have h₁ : Differentiable ℂ fun w : ℂ ↦ ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-w) :=
     differentiable_id.neg.const_cpow (Or.inl (ofReal_norm_mul_abs_discr_ne_zero σ))
   have h₂ : Differentiable ℂ fun w : ℂ ↦ (Gammaℂ w)⁻¹ ^ 2 := differentiable_Gammaℂ_inv.pow 2
-  exact ((h₁.const_mul _).mul h₂).mul (differentiable_completedL hK hk hs)
+  exact ((h₁.const_mul _).mul h₂).mul (differentiable_completedL hK hs)
 
-lemma arithmeticL_add_eq_lSeries (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε)
-    (h : 1 < s.re) : F.arithmeticL (s + (k : ℂ) / 4) = LSeries F.lCoeff s := by
+lemma arithmeticL_add_eq_lSeries (hK : finrank ℚ K = 2) (hs : F.HasSign ε) (h : 1 < s.re) :
+    F.arithmeticL (s + (k : ℂ) / 4) = LSeries F.lCoeff s := by
   have hk' : Even k := F.even hK
   have hf : AnalyticOnNhd ℂ (fun w ↦ F.arithmeticL (w + (k : ℂ) / 4)) {w | 1 < w.re} := fun w _ ↦
-    (((F.differentiable_arithmeticL hK hk hs).comp (differentiable_id.add_const _)).analyticAt w)
+    (((F.differentiable_arithmeticL hK hs).comp (differentiable_id.add_const _)).analyticAt w)
   have habs : LSeries.abscissaOfAbsConv F.lCoeff ≤ (1 : ℝ) :=
     LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable' fun y hy ↦
-      F.lSeriesSummable_lCoeff hK hk (by
+      F.lSeriesSummable_lCoeff hK (by
         rw [ofReal_re]
         exact EReal.coe_lt_coe_iff.mp hy)
   have hg : AnalyticOnNhd ℂ (LSeries F.lCoeff) {w | 1 < w.re} :=
@@ -330,7 +331,7 @@ lemma arithmeticL_add_eq_lSeries (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F
     filter_upwards [(continuous_re.isOpen_preimage (Set.Ioi (3 / 2)) isOpen_Ioi).mem_nhds
       (by norm_num : (2 : ℂ) ∈ re ⁻¹' Set.Ioi (3 / 2))] with w hw
     have hw' : (3 / 2 : ℝ) < w.re := hw
-    rw [F.arithmeticL_eq_tsum hK hk, F.lSeries_lCoeff hK hk (by linarith)]
+    rw [F.arithmeticL_eq_tsum hK, F.lSeries_lCoeff hK (by linarith)]
     have e : (2 * (w + (k : ℂ) / 4)).re = 2 * w.re + (k : ℝ) / 2 := by
       simp only [mul_re, add_re, re_ofNat, im_ofNat, div_ofNat_re, natCast_re]
       ring1
@@ -339,9 +340,9 @@ lemma arithmeticL_add_eq_lSeries (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F
   exact hf.eqOn_of_preconnected_of_eventuallyEq hg (convex_halfSpace_re_gt 1).isPreconnected
     (by norm_num : (2 : ℂ) ∈ {w : ℂ | 1 < w.re}) he h
 
-lemma conj_completedL (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε) (w : ℂ) :
+lemma conj_completedL (hK : finrank ℚ K = 2) (hs : F.HasSign ε) (w : ℂ) :
     conj (F.completedL (conj w)) = F.completedL w := by
-  have hd : Differentiable ℂ F.completedL := differentiable_completedL hK hk hs
+  have hd : Differentiable ℂ F.completedL := differentiable_completedL hK hs
   have hg : Differentiable ℂ (conj ∘ F.completedL ∘ conj) := fun v ↦ by
     simpa using (hd (conj v)).conj_conj
   have he : conj ∘ F.completedL ∘ conj =ᶠ[nhds ((((k / 2 : ℕ) : ℝ) + 4 : ℝ) : ℂ)] F.completedL := by
@@ -370,10 +371,10 @@ lemma conj_completedL (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε
       · rw [F.idealTerm_bot (by simpa using hv₀), F.idealTerm_bot hv₀, map_zero]
       · have e : -conj v = conj (-v) := by
           rw [map_neg]
-        rw [idealTerm, idealTerm, map_mul, F.conj_idealCoeff hK hk h𝔞, e,
+        rw [idealTerm, idealTerm, map_mul, F.conj_idealCoeff hK h𝔞, e,
           Complex.conj_natCast_cpow_conj]
     simp only [Function.comp_apply]
-    rw [F.completedL_eq_tsum_idealTerm hK hk h₂, F.completedL_eq_tsum_idealTerm hK hk h₁, map_mul,
+    rw [F.completedL_eq_tsum_idealTerm hK h₂, F.completedL_eq_tsum_idealTerm hK h₁, map_mul,
       map_mul, map_mul, map_div₀, map_natCast, map_ofNat,
       conj_ofReal_cpow_conj (mul_nonneg (norm_nonneg _) (abs_nonneg _)), map_pow, ← Gammaℂ_conj,
       conj_conj, conj_tsum]
@@ -381,10 +382,10 @@ lemma conj_completedL (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε
   exact congrFun (AnalyticOnNhd.eq_of_eventuallyEq (fun v _ ↦ hg.analyticAt v)
     (fun v _ ↦ hd.analyticAt v) he) w
 
-lemma completed_eq_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k) {w : ℂ} (h : 1 < w.re) :
+lemma completed_eq_aux (hK : finrank ℚ K = 2) (hk' : Even k) {w : ℂ} (h : 1 < w.re) :
     16 / (Nat.card (𝓞 K)ˣ : ℂ) * ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) *
-      F.completedL (w + (k : ℂ) / 4) = ((selbergData k n hk' hk ε).conductor : ℂ) ^ (w / 2) *
-        (selbergData k n hk' hk ε).gammaFactor w * F.arithmeticL (w + (k : ℂ) / 4) := by
+      F.completedL (w + (k : ℂ) / 4) = ((selbergData k n hk' ε).conductor : ℂ) ^ (w / 2) *
+        (selbergData k n hk' ε).gammaFactor w * F.arithmeticL (w + (k : ℂ) / 4) := by
   have hR₀ : 0 < ‖σ (n : K)‖ * |(discr K : ℝ)| := mul_pos (norm_apply_pos σ n) (abs_discr_pos K)
   have hR : ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := ofReal_norm_mul_abs_discr_ne_zero σ
   have hre : 0 < (w + (k : ℂ) / 4).re := by
@@ -395,9 +396,9 @@ lemma completed_eq_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k) {w
     rw [h₁]
     linarith
   have hG : Gammaℂ (w + (k : ℂ) / 4) ≠ 0 := Gammaℂ_ne_zero_of_re_pos hre
-  have hQ : ((selbergData k n hk' hk ε).conductor : ℂ) ^ (w / 2) =
+  have hQ : ((selbergData k n hk' ε).conductor : ℂ) ^ (w / 2) =
       ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ w := by
-    have e₀ : ((selbergData k n hk' hk ε).conductor : ℂ) =
+    have e₀ : ((selbergData k n hk' ε).conductor : ℂ) =
         (((‖σ (n : K)‖ * |(discr K : ℝ)|) ^ 2 : ℝ) : ℂ) := by
       rw [← natCast_absNorm_mul_eq σ hK n]
       rfl
@@ -422,13 +423,11 @@ lemma completed_eq_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k) {w
       ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-(w + (k : ℂ) / 4)) *
         F.completedL (w + (k : ℂ) / 4))) * h₁
 
-lemma completed_eq_sign_mul_conj_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε)
-    (w : ℂ) : 16 / (Nat.card (𝓞 K)ˣ : ℂ) *
-      ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) *
-        F.completedL (w + (k : ℂ) / 4) = ((-1) ^ (k / 2 + 1) * ε) *
-          conj (16 / (Nat.card (𝓞 K)ˣ : ℂ) *
-            ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) *
-              F.completedL (1 - conj w + (k : ℂ) / 4)) := by
+lemma completed_eq_sign_mul_conj_aux (hK : finrank ℚ K = 2) (hs : F.HasSign ε) (w : ℂ) :
+    16 / (Nat.card (𝓞 K)ˣ : ℂ) * ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) *
+      F.completedL (w + (k : ℂ) / 4) = ((-1) ^ (k / 2 + 1) * ε) * conj (16 / (Nat.card (𝓞 K)ˣ : ℂ) *
+        ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) *
+          F.completedL (1 - conj w + (k : ℂ) / 4)) := by
   have hk' : Even k := F.even hK
   have hd : 0 ≤ |(discr K : ℝ)| := abs_nonneg _
   have hκ : conj ((k : ℂ) / 4) = (k : ℂ) / 4 := by
@@ -451,7 +450,7 @@ lemma completed_eq_sign_mul_conj_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs
     · rcases neg_one_pow_eq_or ℂ (k / 2 + 1) with h | h <;> simp [h]
     · rcases neg_one_pow_eq_or ℂ (k / 2 + 1) with h | h <;> simp [h]
   have hconj : conj (F.completedL (conj (w + (k : ℂ) / 4))) = F.completedL (w + (k : ℂ) / 4) :=
-    F.conj_completedL hK hk hs _
+    F.conj_completedL hK hs _
   rw [e, completedL_add_one_sub hK hs, map_mul, map_mul, map_mul, map_div₀, map_natCast, map_ofNat,
     hR, hconj]
   linear_combination (-(16 / (Nat.card (𝓞 K)ˣ : ℂ)) *
@@ -459,65 +458,64 @@ lemma completed_eq_sign_mul_conj_aux (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs
       F.completedL (w + (k : ℂ) / 4)) * hρ
 
 /-- **The analytic L-function of a Bianchi newform** (LMFDB `lfunction`, `mf.bianchi.anr`,
-`mf.bianchi.sign`): for `K` imaginary quadratic of class number `1`, a newform `F` of weight `k ≥ 1`
-and level `(n)` with sign `ε` has an analytic L-function, of degree `4` and conductor `N((n)) Δ²`,
-with the Dirichlet coefficients `aₘ = m^{-k/4} ∑_{N(𝔞) = m} c(𝔞)`, the gamma factor `Γ_ℂ(s + k/4)²`
-and the sign `(-1)^{k/2+1} ε`. -/
-noncomputable def analyticLFunction (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε) :
+`mf.bianchi.sign`): for `K` imaginary quadratic of class number `1`, a newform `F` of weight `k` and
+level `(n)` with sign `ε` has an analytic L-function, of degree `4` and conductor `N((n)) Δ²`, with
+the Dirichlet coefficients `aₘ = m^{-k/4} ∑_{N(𝔞) = m} c(𝔞)`, the gamma factor `Γ_ℂ(s + k/4)²` and
+the sign `(-1)^{k/2+1} ε`. -/
+noncomputable def analyticLFunction (hK : finrank ℚ K = 2) (hs : F.HasSign ε) :
     AnalyticLFunction where
   coeff := F.lCoeff
   toFun w := F.arithmeticL (w + (k : ℂ) / 4)
   completed w := 16 / (Nat.card (𝓞 K)ˣ : ℂ) *
     ((‖σ (n : K)‖ * |(discr K : ℝ)| : ℝ) : ℂ) ^ (-((k : ℂ) / 4)) * F.completedL (w + (k : ℂ) / 4)
-  selbergData := selbergData k n (F.even hK) hk ε
+  selbergData := selbergData k n (F.even hK) ε
   coeff_one := F.lCoeff_one hK
-  coeff_mul_of_coprime h := F.lCoeff_mul hK hk h
+  coeff_mul_of_coprime h := F.lCoeff_mul hK h
   exists_eulerFactor p hp := by
     rw [degree_selbergData]
-    exact F.exists_eulerFactor hK hk hp
-  LSeriesSummable_coeff h := F.lSeriesSummable_lCoeff hK hk h
-  toFun_eq_LSeries h := F.arithmeticL_add_eq_lSeries hK hk hs h
+    exact F.exists_eulerFactor hK hp
+  LSeriesSummable_coeff h := F.lSeriesSummable_lCoeff hK h
+  toFun_eq_LSeries h := F.arithmeticL_add_eq_lSeries hK hs h
   differentiableOn_toFun :=
-    ((F.differentiable_arithmeticL hK hk hs).comp (differentiable_id.add_const _)).differentiableOn
+    ((F.differentiable_arithmeticL hK hs).comp (differentiable_id.add_const _)).differentiableOn
   meromorphicAt_toFun :=
-    (((F.differentiable_arithmeticL hK hk hs).comp
+    (((F.differentiable_arithmeticL hK hs).comp
       (differentiable_id.add_const _)).analyticAt 1).meromorphicAt
-  completed_eq h := F.completed_eq_aux hK hk (F.even hK) h
+  completed_eq h := F.completed_eq_aux hK (F.even hK) h
   differentiableOn_completed :=
-    (((differentiable_completedL hK hk hs).comp
+    (((differentiable_completedL hK hs).comp
       (differentiable_id.add_const _)).const_mul _).differentiableOn
-  completed_eq_sign_mul_conj {w} _ _ := F.completed_eq_sign_mul_conj_aux hK hk hs w
+  completed_eq_sign_mul_conj {w} _ _ := F.completed_eq_sign_mul_conj_aux hK hs w
 
-lemma coeff_analyticLFunction (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε) :
-    (F.analyticLFunction hK hk hs).coeff = F.lCoeff :=
+lemma coeff_analyticLFunction (hK : finrank ℚ K = 2) (hs : F.HasSign ε) :
+    (F.analyticLFunction hK hs).coeff = F.lCoeff :=
   rfl
 
-lemma sign_analyticLFunction (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε) :
-    (F.analyticLFunction hK hk hs).sign = (-1) ^ (k / 2 + 1) * ε :=
+lemma sign_analyticLFunction (hK : finrank ℚ K = 2) (hs : F.HasSign ε) :
+    (F.analyticLFunction hK hs).sign = (-1) ^ (k / 2 + 1) * ε :=
   rfl
 
 variable {r : ℕ}
 
 /-- **A Bianchi newform has an analytic rank** (LMFDB `mf.bianchi.anr`), for `K` imaginary quadratic
-of class number `1` and in weight `k ≥ 1`: the level `𝔑` is principal, and `analyticLFunction` is an
+of class number `1`, in every weight `k`: the level `𝔑` is principal, and `analyticLFunction` is an
 analytic L-function with the Dirichlet coefficients of the newform. -/
-lemma exists_isAnalyticRank (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ r, N.IsAnalyticRank r := by
+lemma exists_isAnalyticRank (hK : finrank ℚ K = 2) : ∃ r, N.IsAnalyticRank r := by
   rcases exists_span_eq (NeZero.ne 𝔑) with ⟨n, rfl⟩
-  exact ⟨_, N.analyticLFunction hK hk (N.hasSign_sign_exists (n : 𝓞 K) hK hk), fun _ _ ↦ rfl, rfl⟩
+  exact ⟨_, N.analyticLFunction hK (N.hasSign_sign_exists (n : 𝓞 K) hK), fun _ _ ↦ rfl, rfl⟩
 
 /-- **The sign of a Bianchi newform and the parity of its analytic rank** (LMFDB `mf.bianchi.sign`,
-`mf.bianchi.anr`): for a newform of weight `k ≥ 1` and level `(n)`, with sign `ε` and analytic rank
-`r`, `(-1)^{k/2+1} ε = (-1)^r`. -/
-lemma neg_one_pow_mul_eq_neg_one_pow (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : F.HasSign ε)
+`mf.bianchi.anr`): for a newform of weight `k` and level `(n)`, with sign `ε` and analytic rank `r`,
+`(-1)^{k/2+1} ε = (-1)^r`. -/
+lemma neg_one_pow_mul_eq_neg_one_pow (hK : finrank ℚ K = 2) (hs : F.HasSign ε)
     (hr : F.IsAnalyticRank r) : (-1) ^ (k / 2 + 1) * ε = (-1) ^ r :=
-  hr.sign_eq_neg_one_pow (F.conj_lCoeff hK hk) (L := F.analyticLFunction hK hk hs) fun _ _ ↦ rfl
+  hr.sign_eq_neg_one_pow (F.conj_lCoeff hK) (L := F.analyticLFunction hK hs) fun _ _ ↦ rfl
 
 /-- **In weight `2`, the analytic rank of a Bianchi newform is even when its sign is `+1`, and odd
 otherwise** (LMFDB `mf.bianchi.sign`): `ε = (-1)^r`. -/
 lemma eq_neg_one_pow_of_weight_two {G : BianchiNewformOfWeight σ 2 (Ideal.span {n})}
     (hK : finrank ℚ K = 2) (hs : G.HasSign ε) (hr : G.IsAnalyticRank r) : ε = (-1) ^ r := by
-  have h : (-1) ^ (2 / 2 + 1) * ε = (-1) ^ r :=
-    G.neg_one_pow_mul_eq_neg_one_pow hK two_ne_zero hs hr
+  have h : (-1) ^ (2 / 2 + 1) * ε = (-1) ^ r := G.neg_one_pow_mul_eq_neg_one_pow hK hs hr
   norm_num at h
   exact h
 

@@ -17,18 +17,18 @@ coefficient `φ_μ(y) = vol(P)⁻¹ ∫_P ψ(-μx) F(x, y) dx` (`bianchiFourierC
 Translation averages of harmonic real analytic functions are harmonic
 (`IsBianchiHarmonic.translationAverage`): the lift of the average to `SL(2, ℂ)` is the average
 `g ↦ ∫_P ω(t) Φ_F(n(t) g) dt` of the lift `Φ_F` over the left translations by the unipotent elements
-`n(t) = (1, t; 0, 1)` (`unipotentAverage`), and the Casimir operators, which are made of
-derivatives along one-parameter subgroups acting on the right, commute with it. The derivatives are
-taken under the integral sign: `(t, s, r) ↦ Φ_F(n(t) g e^{sX} e^{rY})` is `C²`, so the integrands
-have derivatives bounded on `closure P × [-1, 1]`. Hence the Fourier modes of a harmonic function
-are harmonic (`isBianchiHarmonic_bianchiFourierMode_bianchiFourierCoeff`). The Fourier coefficients
-of a real analytic function are `Cⁿ` on `(0, ∞)` for every `n` (`contDiffOn_bianchiFourierCoeff`,
-by differentiation under the integral sign), they inherit the polynomial growth of `F`
+`n(t) = (1, t; 0, 1)` (`unipotentAverage`), and the Casimir operators, which are made of derivatives
+along one-parameter subgroups acting on the right, commute with it. The derivatives are taken under
+the integral sign: `(t, s, r) ↦ Φ_F(n(t) g e^{sX} e^{rY})` is `C²`, so the integrands have
+derivatives bounded on `closure P × [-1, 1]`. Hence the Fourier modes of a harmonic function are
+harmonic (`isBianchiHarmonic_bianchiFourierMode_bianchiFourierCoeff`). The Fourier coefficients of a
+real analytic function are `Cⁿ` on `(0, ∞)` for every `n` (`contDiffOn_bianchiFourierCoeff`, by
+differentiation under the integral sign), they inherit the polynomial growth of `F`
 (`norm_bianchiFourierCoeff_le`), and the constant coefficient of a cusp form vanishes
 (`IsBianchiCuspidal.bianchiFourierCoeff_zero`). By the uniqueness of the harmonic Whittaker function
-of moderate growth (`isBianchiHarmonic_bianchiFourierMode_iff`), for `k ≥ 1` and `μ ≠ 0` the Fourier
-mode of a Bianchi modular form of weight `k` is `φ_μ(1)₀ / W_k(u, 4π|μ|)₀` times the Fourier–Bessel
-function `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiFourierMode_bianchiFourierCoeff_eq_smul`,
+of moderate growth (`isBianchiHarmonic_bianchiFourierMode_iff`), for every weight `k` and `μ ≠ 0`
+the Fourier mode of a Bianchi modular form of weight `k` is `φ_μ(1)₀ / W_k(u, 4π|μ|)₀` times the
+Fourier–Bessel function `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiFourierMode_bianchiFourierCoeff_eq_smul`,
 `IsBianchiModularForm.fourierMode_eq_smul_bianchiWhittakerFunction`). So a Bianchi modular form
 whose Fourier series over the frequencies `μ = σ(α) / δ`, `0 ≠ α ∈ 𝒪_K`, converges to it has the
 Fourier–Bessel expansion of weight `k` (`HasBianchiWhittakerExpansion`) with
@@ -564,12 +564,12 @@ lemma HasPolynomialGrowthAtCusps.exists_norm_le (h : HasPolynomialGrowthAtCusps 
   simpa only [map_one, bianchiSlash_one] using h 1
 
 /-- **The Fourier modes of a harmonic function of moderate growth are Fourier–Bessel functions**
-(LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): for `k ≥ 1` and `μ ≠ 0`, if `F : ℋ₃ → ℂ^{k+1}`
-is real analytic, harmonic, of moderate growth (`‖F(x, y)‖ ≤ C yⁿ` for `y ≥ 1`) and invariant under
-the translations by a countable subgroup `Λ` of `ℂ` with a bounded fundamental domain `P`, and
-`ψ(μλ) = 1` on `Λ`, then its Fourier mode `ψ(μx) φ_μ(y)` is `φ_μ(1)₀ / W_k(u, 4π|μ|)₀` times
-`y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiWhittakerFunction`). -/
-lemma bianchiFourierMode_bianchiFourierCoeff_eq_smul (hk : k ≠ 0) (hμ₀ : μ ≠ 0)
+(LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): for every weight `k` and `μ ≠ 0`, if
+`F : ℋ₃ → ℂ^{k+1}` is real analytic, harmonic, of moderate growth (`‖F(x, y)‖ ≤ C yⁿ` for `y ≥ 1`)
+and invariant under the translations by a countable subgroup `Λ` of `ℂ` with a bounded fundamental
+domain `P`, and `ψ(μλ) = 1` on `Λ`, then its Fourier mode `ψ(μx) φ_μ(y)` is
+`φ_μ(1)₀ / W_k(u, 4π|μ|)₀` times `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiWhittakerFunction`). -/
+lemma bianchiFourierMode_bianchiFourierCoeff_eq_smul (hμ₀ : μ ≠ 0)
     (hFa : ∀ z : HyperbolicThreeSpace, AnalyticAt ℝ (extend F) z.coords) (h : IsBianchiHarmonic k F)
     (hP : IsAddFundamentalDomain Λ P) (hPb : IsBounded P)
     (hF : ∀ l ∈ Λ, ∀ p : ℂ × ℝ, extend F (l + p.1, p.2) = extend F p)
@@ -579,7 +579,7 @@ lemma bianchiFourierMode_bianchiFourierCoeff_eq_smul (hk : k ≠ 0) (hμ₀ : μ
       (bianchiFourierCoeff P μ F 1 0 / bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖) 0) •
         bianchiWhittakerFunction μ k := by
   rcases hgrowth with ⟨C, n, hC⟩
-  exact bianchiFourierMode_eq_smul_bianchiWhittakerFunction hk hμ₀
+  exact bianchiFourierMode_eq_smul_bianchiWhittakerFunction hμ₀
     (by exact_mod_cast contDiffOn_bianchiFourierCoeff hFa hPb 2)
     ⟨C, n, fun y hy ↦ norm_bianchiFourierCoeff_le hPb hC hy⟩
     (isBianchiHarmonic_bianchiFourierMode_bianchiFourierCoeff Λ hFa h hP hPb hF hμ)
@@ -631,34 +631,33 @@ lemma IsBianchiCuspidal.bianchiFourierCoeff_zero (hF : IsBianchiCuspidal σ Γ k
   simp [bianchiFourierCoeff, h]
 
 /-- **The Fourier modes of a Bianchi modular form are Fourier–Bessel functions** (LMFDB
-`mf.bianchi.spaces`, `mf.bianchi.newform`): for a Bianchi modular form `F` of weight `k ≥ 1` and
-level `Γ`, a countable subgroup `Λ` of the translations fixing `∞` with a bounded fundamental domain
-`P` and a frequency `μ ≠ 0` with `ψ(μλ) = 1` on `Λ`, the Fourier mode `ψ(μx) φ_μ(y)` of `F` is
+`mf.bianchi.spaces`, `mf.bianchi.newform`): for a Bianchi modular form `F` of weight `k` and level
+`Γ`, a countable subgroup `Λ` of the translations fixing `∞` with a bounded fundamental domain `P`
+and a frequency `μ ≠ 0` with `ψ(μλ) = 1` on `Λ`, the Fourier mode `ψ(μx) φ_μ(y)` of `F` is
 `φ_μ(1)₀ / W_k(u, 4π|μ|)₀` times `y W_k(u, 4π|μ|y) ψ(μx)`. -/
 lemma IsBianchiModularForm.fourierMode_eq_smul_bianchiWhittakerFunction
-    (hF : IsBianchiModularForm σ Γ k F) (hΛ : Λ ≤ cuspTranslations σ Γ 1) (hk : k ≠ 0) (hμ₀ : μ ≠ 0)
+    (hF : IsBianchiModularForm σ Γ k F) (hΛ : Λ ≤ cuspTranslations σ Γ 1) (hμ₀ : μ ≠ 0)
     (hP : IsAddFundamentalDomain Λ P) (hPb : IsBounded P)
     (hμ : ∀ l ∈ Λ, cexp (2 * π * I * (μ * l + conj (μ * l))) = 1) :
     bianchiFourierMode μ (bianchiFourierCoeff P μ F) =
       (bianchiFourierCoeff P μ F 1 0 / bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖) 0) •
         bianchiWhittakerFunction μ k :=
-  bianchiFourierMode_bianchiFourierCoeff_eq_smul Λ hk hμ₀ hF.analyticAt hF.harmonic hP hPb
+  bianchiFourierMode_bianchiFourierCoeff_eq_smul Λ hμ₀ hF.analyticAt hF.harmonic hP hPb
     (fun _ hl ↦ hF.invariant.extend_add_eq (hΛ hl)) hμ hF.growth.exists_norm_le
 
 variable [NumberField K] {δ : ℂ}
 
 /-- **The Fourier–Bessel expansion of a Bianchi modular form** (LMFDB `mf.bianchi.spaces`,
-`mf.bianchi.newform`): let `F` be a Bianchi modular form of weight `k ≥ 1` and level `Γ` over a
-number field `K` embedded in `ℂ` by `σ`, `Λ` a countable subgroup of the translations fixing `∞`
-with a bounded fundamental domain `P`, and `δ` with `|δ| = √|Δ|` such that the frequencies
-`σ(α) / δ`, `α ∈ 𝒪_K`, are dual to `Λ`. If the Fourier series `∑_{α ≠ 0} ψ(μx) φ_μ(y)`,
-`μ = σ(α) / δ`, converges to `F` (Fourier inversion,
-`IsBianchiModularForm.hasSum_bianchiFourierMode`, with vanishing constant term, the hypothesis being
-discharged for cusp forms in `IsBianchiCuspidal.hasBianchiWhittakerExpansion`), then `F` has the
-Fourier–Bessel expansion of weight `k` (`HasBianchiWhittakerExpansion`) with
-`c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`. -/
+`mf.bianchi.newform`): let `F` be a Bianchi modular form of weight `k` and level `Γ` over a number
+field `K` embedded in `ℂ` by `σ`, `Λ` a countable subgroup of the translations fixing `∞` with a
+bounded fundamental domain `P`, and `δ` with `|δ| = √|Δ|` such that the frequencies `σ(α) / δ`,
+`α ∈ 𝒪_K`, are dual to `Λ`. If the Fourier series `∑_{α ≠ 0} ψ(μx) φ_μ(y)`, `μ = σ(α) / δ`,
+converges to `F` (Fourier inversion, `IsBianchiModularForm.hasSum_bianchiFourierMode`, with
+vanishing constant term, the hypothesis being discharged for cusp forms in
+`IsBianchiCuspidal.hasBianchiWhittakerExpansion`), then `F` has the Fourier–Bessel expansion of
+weight `k` (`HasBianchiWhittakerExpansion`) with `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`. -/
 lemma IsBianchiModularForm.hasBianchiWhittakerExpansion (hF : IsBianchiModularForm σ Γ k F)
-    (hΛ : Λ ≤ cuspTranslations σ Γ 1) (hk : k ≠ 0) (hδ : ‖δ‖ = √|(discr K : ℝ)|)
+    (hΛ : Λ ≤ cuspTranslations σ Γ 1) (hδ : ‖δ‖ = √|(discr K : ℝ)|)
     (hP : IsAddFundamentalDomain Λ P) (hPb : IsBounded P)
     (hdual : ∀ α : 𝓞 K, ∀ l ∈ Λ, cexp (2 * π * I * (σ α / δ * l + conj (σ α / δ * l))) = 1)
     (hsum : ∀ z : HyperbolicThreeSpace, HasSum (fun α : {α : 𝓞 K // α ≠ 0} ↦
@@ -670,7 +669,7 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion (hF : IsBianchiModularFo
       (bianchiFourierCoeff P (σ α.1 / δ) F) (.mk (WithLp.toLp 2 p) hp) =
         bianchiWhittakerTerm σ δ k (fun α ↦ bianchiFourierCoeff P (σ α / δ) F 1 0 /
           bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0) p α := by
-    refine (bianchiFourierMode_eq_bianchiWhittakerTerm hk hδ α.2
+    refine (bianchiFourierMode_eq_bianchiWhittakerTerm hδ α.2
       (by exact_mod_cast contDiffOn_bianchiFourierCoeff hF.analyticAt hPb 2)
       (hF.growth.exists_norm_le.imp fun _ ↦ Exists.imp fun _ hC _ hy ↦
         norm_bianchiFourierCoeff_le hPb hC hy)
@@ -688,7 +687,7 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion (hF : IsBianchiModularFo
 `P = {s e₀ + t e₁ | 0 ≤ s, t < 1}`. -/
 lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_basis (hF : IsBianchiModularForm σ Γ k F)
     {ι : Type*} [Finite ι] (e : Basis ι ℝ ℂ)
-    (hΛ : (Submodule.span ℤ (range e)).toAddSubgroup ≤ cuspTranslations σ Γ 1) (hk : k ≠ 0)
+    (hΛ : (Submodule.span ℤ (range e)).toAddSubgroup ≤ cuspTranslations σ Γ 1)
     (hδ : ‖δ‖ = √|(discr K : ℝ)|) (hdual : ∀ α : 𝓞 K, ∀ l ∈ Submodule.span ℤ (range e),
       cexp (2 * π * I * (σ α / δ * l + conj (σ α / δ * l))) = 1)
     (hsum : ∀ z : HyperbolicThreeSpace, HasSum (fun α : {α : 𝓞 K // α ≠ 0} ↦ bianchiFourierMode
@@ -698,7 +697,7 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_basis (hF : IsBianchi
         bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 := by
   have : Countable (Submodule.span ℤ (range e)).toAddSubgroup :=
     inferInstanceAs (Countable (Submodule.span ℤ (range e)))
-  exact hF.hasBianchiWhittakerExpansion _ hΛ hk hδ (ZSpan.isAddFundamentalDomain' e _)
+  exact hF.hasBianchiWhittakerExpansion _ hΛ hδ (ZSpan.isAddFundamentalDomain' e _)
     (ZSpan.fundamentalDomain_isBounded e) hdual hsum
 
 variable (σ) {x : K}
@@ -993,21 +992,21 @@ private noncomputable def dualEquiv (hK : finrank ℚ K = 2) (hx : (σ x).im ≠
       simp⟩
 
 /-- **The Fourier–Bessel expansion of a Bianchi modular form over a quadratic field** (LMFDB
-`mf.bianchi.spaces`, `mf.bianchi.newform`): let `K` be a quadratic field embedded in `ℂ` by `σ`
-with `σ(K) ⊄ ℝ` (an imaginary quadratic field), `Γ` a level containing the unipotent matrices
+`mf.bianchi.spaces`, `mf.bianchi.newform`): let `K` be a quadratic field embedded in `ℂ` by `σ` with
+`σ(K) ⊄ ℝ` (an imaginary quadratic field), `Γ` a level containing the unipotent matrices
 `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as `Γ₀(𝔑)`, `exists_mem_gamma0GL`), `F` a Bianchi modular form of
-weight `k ≥ 1` and level `Γ`, and `δ` a square root of the discriminant `Δ` (such as the `Δ^{1/2}`
-of `BianchiNewformOfWeight`), so that the frequencies `σ(α) / δ`, `α ∈ 𝒪_K`, are exactly the
-points of the dual lattice of `σ(𝒪_K)` (`exists_intCast_eq_of_sq_eq_discr`,
-`exists_div_eq_of_dual`). If the Fourier series `∑_{ν ≠ 0} ψ(νx) φ_ν(y)` of `F` over the nonzero
-points `ν` of that dual lattice converges to `F` (Fourier inversion on `ℂ / σ(𝒪_K)`,
+weight `k` and level `Γ`, and `δ` a square root of the discriminant `Δ` (such as the `Δ^{1/2}` of
+`BianchiNewformOfWeight`), so that the frequencies `σ(α) / δ`, `α ∈ 𝒪_K`, are exactly the points of
+the dual lattice of `σ(𝒪_K)` (`exists_intCast_eq_of_sq_eq_discr`, `exists_div_eq_of_dual`). If the
+Fourier series `∑_{ν ≠ 0} ψ(νx) φ_ν(y)` of `F` over the nonzero points `ν` of that dual lattice
+converges to `F` (Fourier inversion on `ℂ / σ(𝒪_K)`,
 `IsBianchiModularForm.hasSum_bianchiFourierMode`, with vanishing constant term, the hypothesis being
 discharged for cusp forms in `IsBianchiCuspidal.hasBianchiWhittakerExpansion`), then `F` has the
 Fourier–Bessel expansion of weight `k` with `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`, `μ = σ(α) / δ`, the
 Fourier coefficients being taken over the fundamental parallelogram of `σ(𝒪_K)`. -/
 lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two
     (hF : IsBianchiModularForm σ Γ k F) (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
-    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) (hk : k ≠ 0)
+    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1])
     (hδ : δ ^ 2 = discr K)
     (hsum : ∀ z : HyperbolicThreeSpace, HasSum (fun ν : {ν : ℂ // ν ≠ 0 ∧
       ∀ l ∈ Submodule.span ℤ (range (integralLatticeBasis σ hK hx)),
@@ -1017,7 +1016,7 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two
     bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) F 1 0 /
       bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 := by
   exact hF.hasBianchiWhittakerExpansion_of_basis _
-    (span_integralLatticeBasis_le_cuspTranslations hK hx hΓ) hk (norm_eq_sqrt_of_sq_eq_discr hδ)
+    (span_integralLatticeBasis_le_cuspTranslations hK hx hΓ) (norm_eq_sqrt_of_sq_eq_discr hδ)
     (fun α _ ↦ cexp_eq_one_of_mem_span hK hx hδ α) fun z ↦
       (dualEquiv hK hx hδ).hasSum_iff.mpr (hsum z)
 
@@ -1053,7 +1052,7 @@ suffices that the full Fourier series `∑_ν ψ(νx) φ_ν(y)` of `F` over the 
 lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal
     (hF : IsBianchiModularForm σ Γ k F) (hc : IsBianchiCuspidal σ Γ k F) (hK : finrank ℚ K = 2)
     (hx : (σ x).im ≠ 0)
-    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) (hk : k ≠ 0)
+    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1])
     (hδ : δ ^ 2 = discr K)
     (hsum : ∀ z : HyperbolicThreeSpace, HasSum (fun ν : {ν : ℂ //
       ∀ l ∈ Submodule.span ℤ (range (integralLatticeBasis σ hK hx)),
@@ -1069,7 +1068,7 @@ lemma IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal
   have hP : IsAddFundamentalDomain (cuspTranslations σ Γ 1)
       (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) :=
     hT ▸ ZSpan.isAddFundamentalDomain' _ _
-  refine hF.hasBianchiWhittakerExpansion_of_finrank_eq_two hK hx hΓ hk hδ fun z ↦ ?_
+  refine hF.hasBianchiWhittakerExpansion_of_finrank_eq_two hK hx hΓ hδ fun z ↦ ?_
   let m : ℂ → Fin (k + 1) → ℂ := fun ν ↦ bianchiFourierMode ν
     (bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) ν F) z
   have h₀ : m 0 = 0 := by

@@ -1,10 +1,9 @@
-import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUnique
-import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerRadial
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerUniqueWeightZero
 
 /-!
 # Uniqueness of the harmonic Whittaker function of moderate growth
 
-Let `k ≥ 1` (the weights of LMFDB `mf.bianchi.weight`) and `μ ∈ ℂ`, `μ ≠ 0`. A harmonic Fourier mode
+Let `k ∈ ℕ` (the weights of LMFDB `mf.bianchi.weight`) and `μ ∈ ℂ`, `μ ≠ 0`. A harmonic Fourier mode
 `F(x, y) = ψ(μx) φ(y)` of weight `k` (`bianchiFourierMode`, `IsBianchiHarmonic k`), with `φ` of
 class `C²` on `(0, ∞)` and of moderate growth (`‖φ(y)‖ ≤ C yⁿ` for `y ≥ 1`, the bound of
 `HasPolynomialGrowthAtCusps`), is `φ₀(1) / W_k(u, 4π|μ|)₀` times the Fourier–Bessel (Whittaker)
@@ -14,8 +13,11 @@ function `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiWhittakerFunction`), which is har
 normalised (`BianchiNewformOfWeight`, `c(1) = 1`) is, up to a scalar, the only one possible.
 
 The Casimir equations of `F` are radial equations of `R_j(y) = y^k φ_j(y)`
-(`bianchiRadialOperator_eq_zero_of_casimirOne`, `bianchiRadialOperator_eq_zero_of_casimirTwo`).
-The reflected radial equation of index `k` of the second Casimir operator only involves `R₀`:
+(`bianchiRadialOperator_eq_zero_of_casimirOne`, `bianchiRadialOperator_eq_zero_of_casimirTwo`). In
+weight `0` the first one is the equation of `y K₀(4π|μ|y)` and `y I₀(4π|μ|y)`, whose moderately
+growing solutions are the multiples of `y K₀(4π|μ|y)`
+(`IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK`). For `k ≥ 1`, the reflected radial equation
+of index `k` of the second Casimir operator only involves `R₀`:
 `y² R₀'' - (2k + 1) y R₀' + ((k + 1)² - k²/4 - 16π²|μ|²y²) R₀ = 0`, so
 `R₀(y) / y^{k+1} = φ₀(y) / y`, as a function of `4π|μ|y`, solves the modified Bessel equation of
 order `k/2`. Its difference with the radial equation of index `0` of the first Casimir operator is
@@ -249,12 +251,15 @@ private lemma eq_mul_of_bianchiRadialOperator {R S : ℕ → ℝ → ℂ} (hμ :
     refine mul_left_cancel₀ hc ?_
     linear_combination h₁ - a * h₂
 
-private lemma fourierModeRadial_zero_eq (hk : k ≠ 0) (hμ : μ ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
+private lemma fourierModeRadial_zero_eq (hμ : μ ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
     (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n)
     (h : IsBianchiHarmonic k (bianchiFourierMode μ φ)) (ht : 0 < t) :
     fourierModeRadial φ 0 t = fourierModeRadial φ 0 1 /
       besselK (-(k / 2 : ℝ) : ℝ) (4 * π * ‖μ‖) * (t : ℂ) ^ (k + 1) *
         besselK (-(k / 2 : ℝ) : ℝ) (4 * π * ‖μ‖ * t) := by
+  rcases eq_or_ne k 0 with rfl | hk
+  · simp [fourierModeRadial, h.apply_zero_eq_div_mul_mul_besselK hμ hφ hgrowth ht]
+    ring1
   have hμ' : 0 < ‖μ‖ := norm_pos_iff.mpr hμ
   have hα : 0 < 4 * π * ‖μ‖ := by positivity
   have hE2 (y : ℝ) (hy : 0 < y) : (k * (k + 2) / 2 : ℂ) * fourierModeRadial φ 0 y -
@@ -342,15 +347,17 @@ private lemma fourierModeRadial_zero_eq (hk : k ≠ 0) (hμ : μ ≠ 0) (hφ : C
         (Fin.ofNat (k + 1) 1) * ((x / (4 * π * ‖μ‖) : ℝ) : ℂ)⁻¹)]
   exact eq_mul_besselK_of_radial hα (contDiffOn_fourierModeRadial hφ 0) hode hb₀ hb₁ ht
 
-/-- **Uniqueness of the harmonic Whittaker function of moderate growth** (LMFDB
-`mf.bianchi.spaces`, `mf.bianchi.newform`): for `k ≥ 1` and `μ ≠ 0`, a Fourier mode
-`F(x, y) = ψ(μx) φ(y)` of weight `k` (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)`
-and of moderate growth (`‖φ(y)‖ ≤ C yⁿ` for `y ≥ 1`), which is harmonic (`IsBianchiHarmonic k`) is
-the multiple `φ₀(1) / W_k(u, 4π|μ|)₀` of the Fourier–Bessel function `y W_k(u, 4π|μ|y) ψ(μx)`
-(`bianchiWhittakerFunction`). The second Casimir equation gives a modified Bessel equation for
-`φ₀(y) / y` in `4π|μ|y`, whose moderately growing solutions are the multiples of `K_{k/2}`
-(`Complex.eq_div_mul_besselK_of_ode`), and the first one gives `φ_{j+1}` from `φ_j`. -/
-lemma bianchiFourierMode_eq_smul_bianchiWhittakerFunction (hk : k ≠ 0) (hμ : μ ≠ 0)
+/-- **Uniqueness of the harmonic Whittaker function of moderate growth** (LMFDB `mf.bianchi.spaces`,
+`mf.bianchi.newform`): for every weight `k` and `μ ≠ 0`, a Fourier mode `F(x, y) = ψ(μx) φ(y)` of
+weight `k` (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)` and of moderate growth
+(`‖φ(y)‖ ≤ C yⁿ` for `y ≥ 1`), which is harmonic (`IsBianchiHarmonic k`) is the multiple
+`φ₀(1) / W_k(u, 4π|μ|)₀` of the Fourier–Bessel function `y W_k(u, 4π|μ|y) ψ(μx)`
+(`bianchiWhittakerFunction`). In weight `0` this is
+`IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK`. For `k ≥ 1` the second Casimir equation gives
+a modified Bessel equation for `φ₀(y) / y` in `4π|μ|y`, whose moderately growing solutions are the
+multiples of `K_{k/2}` (`Complex.eq_div_mul_besselK_of_ode`), and the first one gives `φ_{j+1}` from
+`φ_j`. -/
+lemma bianchiFourierMode_eq_smul_bianchiWhittakerFunction (hμ : μ ≠ 0)
     (hφ : ContDiffOn ℝ 2 φ (Ioi 0)) (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n)
     (h : IsBianchiHarmonic k (bianchiFourierMode μ φ)) : bianchiFourierMode μ φ =
       (φ 1 0 / bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖) 0) •
@@ -375,8 +382,7 @@ lemma bianchiFourierMode_eq_smul_bianchiWhittakerFunction (hk : k ≠ 0) (hμ : 
   have h₀ (t : ℝ) (ht : 0 < t) : fourierModeRadial φ 0 t = fourierModeRadial φ 0 1 /
       fourierModeRadial (whittakerRadial μ k) 0 1 *
         fourierModeRadial (whittakerRadial μ k) 0 t := by
-    rw [div_mul_eq_mul_div, eq_div_iff hS₁, fourierModeRadial_zero_eq hk hμ hφ hgrowth h ht, hS₀,
-      hS₀]
+    rw [div_mul_eq_mul_div, eq_div_iff hS₁, fourierModeRadial_zero_eq hμ hφ hgrowth h ht, hS₀, hS₀]
     simp only [ofReal_one, one_pow]
     field_simp
   have ha : fourierModeRadial φ 0 1 / fourierModeRadial (whittakerRadial μ k) 0 1 =
@@ -400,30 +406,29 @@ lemma bianchiFourierMode_eq_smul_bianchiWhittakerFunction (hk : k ≠ 0) (hμ : 
   ring1
 
 /-- **The harmonic Fourier modes of moderate growth are the multiples of the Whittaker function**
-(LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): for `k ≥ 1` and `μ ≠ 0`, a Fourier mode
+(LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): for every weight `k` and `μ ≠ 0`, a Fourier mode
 `ψ(μx) φ(y)` of weight `k`, with `φ` of class `C²` on `(0, ∞)` and of moderate growth, is harmonic
 exactly when it is `φ₀(1) / W_k(u, 4π|μ|)₀` times `y W_k(u, 4π|μ|y) ψ(μx)`. -/
-lemma isBianchiHarmonic_bianchiFourierMode_iff (hk : k ≠ 0) (hμ : μ ≠ 0)
-    (hφ : ContDiffOn ℝ 2 φ (Ioi 0)) (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n) :
+lemma isBianchiHarmonic_bianchiFourierMode_iff (hμ : μ ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
+    (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n) :
     IsBianchiHarmonic k (bianchiFourierMode μ φ) ↔ bianchiFourierMode μ φ =
       (φ 1 0 / bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖) 0) • bianchiWhittakerFunction μ k :=
-  ⟨bianchiFourierMode_eq_smul_bianchiWhittakerFunction hk hμ hφ hgrowth, fun h ↦ by
+  ⟨bianchiFourierMode_eq_smul_bianchiWhittakerFunction hμ hφ hgrowth, fun h ↦ by
     rw [h]
     exact isBianchiHarmonic_smul_bianchiWhittakerFunction μ k hμ _⟩
 
 variable {K : Type*} [Field K] [NumberField K] {σ : K →+* ℂ} {δ : ℂ} {a : 𝓞 K}
 
 /-- **A harmonic Fourier mode of moderate growth is a term of the Fourier–Bessel expansion** (LMFDB
-`mf.bianchi.spaces`, `mf.bianchi.newform`): for `k ≥ 1`, `δ` with `|δ| = √|Δ|` and
+`mf.bianchi.spaces`, `mf.bianchi.newform`): for every weight `k`, `δ` with `|δ| = √|Δ|` and
 `0 ≠ α ∈ 𝒪_K`, a harmonic Fourier mode `ψ(μx) φ(y)` of frequency `μ = σ(α) / δ`, with `φ` of class
-`C²` on `(0, ∞)` and of moderate growth, is the term `c(α) y W_k(u, 4π|α|y / √|Δ|) ψ(αx / δ)` of
-the Fourier–Bessel expansion of weight `k` (`bianchiWhittakerTerm`, `HasBianchiWhittakerExpansion`)
-with `c(α) = φ₀(1) / W_k(u, 4π|μ|)₀`. So, once the Fourier coefficients of a Bianchi cusp form of
-weight `k` are known to be such Fourier modes, they are the terms of an expansion of this shape,
-whose coefficients they determine. -/
-lemma bianchiFourierMode_eq_bianchiWhittakerTerm (hk : k ≠ 0) (hδ : ‖δ‖ = √|(discr K : ℝ)|)
-    (ha : a ≠ 0) (hφ : ContDiffOn ℝ 2 φ (Ioi 0))
-    (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n)
+`C²` on `(0, ∞)` and of moderate growth, is the term `c(α) y W_k(u, 4π|α|y / √|Δ|) ψ(αx / δ)` of the
+Fourier–Bessel expansion of weight `k` (`bianchiWhittakerTerm`, `HasBianchiWhittakerExpansion`) with
+`c(α) = φ₀(1) / W_k(u, 4π|μ|)₀`. So, once the Fourier coefficients of a Bianchi cusp form of weight
+`k` are known to be such Fourier modes, they are the terms of an expansion of this shape, whose
+coefficients they determine. -/
+lemma bianchiFourierMode_eq_bianchiWhittakerTerm (hδ : ‖δ‖ = √|(discr K : ℝ)|) (ha : a ≠ 0)
+    (hφ : ContDiffOn ℝ 2 φ (Ioi 0)) (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖φ y‖ ≤ C * y ^ n)
     (h : IsBianchiHarmonic k (bianchiFourierMode (σ a / δ) φ)) (z : HyperbolicThreeSpace) :
     bianchiFourierMode (σ a / δ) φ z = bianchiWhittakerTerm σ δ k (fun _ ↦ φ 1 0 /
       bianchiWhittakerVector k (σ a / δ / ‖σ a / δ‖) (4 * π * ‖σ a / δ‖) 0) z.coords a := by
@@ -432,6 +437,6 @@ lemma bianchiFourierMode_eq_bianchiWhittakerTerm (hk : k ≠ 0) (hδ : ‖δ‖ 
   have hμ : (σ a : ℂ) / δ ≠ 0 :=
     div_ne_zero ((map_ne_zero σ).mpr (RingOfIntegers.coe_ne_zero_iff.mpr ha)) hδ₀
   rw [bianchiWhittakerTerm_coords k σ δ _ a hδ z,
-    bianchiFourierMode_eq_smul_bianchiWhittakerFunction hk hμ hφ hgrowth h, Pi.smul_apply]
+    bianchiFourierMode_eq_smul_bianchiWhittakerFunction hμ hφ hgrowth h, Pi.smul_apply]
 
 end HyperbolicThreeSpace

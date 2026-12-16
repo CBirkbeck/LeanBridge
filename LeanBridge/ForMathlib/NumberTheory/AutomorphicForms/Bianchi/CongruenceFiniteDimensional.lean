@@ -17,8 +17,8 @@ the level only, which `Γ(𝔑)` has as well:
 
 The cusp forms are then the forms whose constant terms at the finitely many cusps `r ∞` vanish, a
 finite number of linear conditions, and the space of invariant cuspidal functions is finite
-dimensional by the Sturm bound. So `M_k(Γ)` is finite dimensional for `k ≥ 1`. As the forms for a
-larger group are forms for a smaller one, this holds for every congruence subgroup.
+dimensional by the Sturm bound. So `M_k(Γ)` is finite dimensional in every weight `k`. As the forms
+for a larger group are forms for a smaller one, this holds for every congruence subgroup.
 
 ## Main definitions
 
@@ -31,9 +31,6 @@ larger group are forms for a smaller one, this holds for every congruence subgro
   dimensional when `Γ` has the two properties above.
 * `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_gammaSL_le`: `M_k(Γ)` is finite
   dimensional for every congruence subgroup `Γ` of `GL₂(𝒪_K)`.
-* `HyperbolicThreeSpace.finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup` (LMFDB
-  `mf.bianchi`): `M(Γ, k)` is finite dimensional for every congruence subgroup `Γ` of `PSL₂(𝒪_K)`
-  and every `k ≥ 1`.
 
 ## References
 
@@ -103,7 +100,7 @@ lemma exists_bianchiNormSq_eq_glSlash (hK : finrank ℚ K = 2)
   rw [← h₁, h₂, bianchiNormSq_bianchiSlash, inv_smul_smul]
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
-lemma exists_bianchiNormSq_le_of_finite (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hR₀ : R.Finite)
+lemma exists_bianchiNormSq_le_of_finite (hK : finrank ℚ K = 2) (hR₀ : R.Finite)
     (hR : ∀ γ : SL(2, 𝓞 K), ∃ r ∈ R, SpecialLinearGroup.toGL γ * r⁻¹ ∈ Γ)
     (hT : ∀ r ∈ R, ∀ a : 𝓞 K, r * glUpper ((N : 𝓞 K) * a) * r⁻¹ ∈ Γ)
     (hc : IsBianchiCuspFunction σ k F) (hinv : IsBianchiSlashInvariant σ Γ k F) :
@@ -114,7 +111,7 @@ lemma exists_bianchiNormSq_le_of_finite (hK : finrank ℚ K = 2) (hk : k ≠ 0) 
     have hy₁ : 0 < y₀ / ‖σ ((N : 𝓞 K) : K)‖ := div_pos hy₀ norm_apply_coe_pos
     choose m hm using fun r : R ↦
       (isBianchiCuspFunction_bianchiLevelRaise_glSlash (N := N) hK hk' hc r
-        ).exists_bianchiNormSq_le hK hk' hk
+        ).exists_bianchiNormSq_le hK hk'
         (glSlash_glUpper_bianchiLevelRaise_glSlash_of_mem hk' hinv (hT r r.2)) hy₁
     rcases (Set.finite_range m).bddAbove with ⟨M, hM⟩
     refine ⟨M, fun z ↦ ?_⟩
@@ -130,8 +127,8 @@ lemma exists_bianchiNormSq_le_of_finite (hK : finrank ℚ K = 2) (hk : k ≠ 0) 
     exact ((bianchiNormSq_eq_zero_iff _ z).mpr rfl).le
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
-lemma finiteDimensional_of_isBianchiCuspFunction (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hR₀ : R.Finite) (hR : ∀ γ : SL(2, 𝓞 K), ∃ r ∈ R, SpecialLinearGroup.toGL γ * r⁻¹ ∈ Γ)
+lemma finiteDimensional_of_isBianchiCuspFunction (hK : finrank ℚ K = 2) (hR₀ : R.Finite)
+    (hR : ∀ γ : SL(2, 𝓞 K), ∃ r ∈ R, SpecialLinearGroup.toGL γ * r⁻¹ ∈ Γ)
     (hT : ∀ r ∈ R, ∀ a : 𝓞 K, r * glUpper ((N : 𝓞 K) * a) * r⁻¹ ∈ Γ)
     {S : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ)}
     (hS : ∀ F ∈ S, IsBianchiCuspFunction σ k F ∧ IsBianchiSlashInvariant σ Γ k F) :
@@ -141,13 +138,13 @@ lemma finiteDimensional_of_isBianchiCuspFunction (hK : finrank ℚ K = 2) (hk : 
     have hδ : ((discr K : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 = discr K := cpow_ofNat_inv_pow _ 2
     rcases exists_bianchiNormSq_eq_glSlash (σ := σ) hK hR with ⟨y₀, hy₀, hred⟩
     have hy₁ : 0 < y₀ / ‖σ ((N : 𝓞 K) : K)‖ := div_pos hy₀ norm_apply_coe_pos
-    rcases exists_bianchiNormSq_le_half σ hK hk' hk hy₁ with ⟨B, hB⟩
+    rcases exists_bianchiNormSq_le_half σ hK hk' hy₁ with ⟨B, hB⟩
     have hexp (Φ : S) (r : R) : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend (bianchiLevelRaise σ k N (glSlash σ k r Φ)))
         (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
           (extend (bianchiLevelRaise σ k N (glSlash σ k r Φ)))) :=
       ((isBianchiCuspFunction_bianchiLevelRaise_glSlash (N := N) hK hk' (hS Φ Φ.2).1 r
-        ).hasBianchiWhittakerExpansion hK hx hk' hk hδ
+        ).hasBianchiWhittakerExpansion hK hx hk' hδ
           (glSlash_glUpper_bianchiLevelRaise_glSlash_of_mem hk' (hS Φ Φ.2).2 (hT r r.2))
             ).hasBianchiWhittakerExpansion_bianchiWhittakerCoeff
     have hfinR : Finite R := hR₀.to_subtype
@@ -178,8 +175,7 @@ lemma finiteDimensional_of_isBianchiCuspFunction (hK : finrank ℚ K = 2) (hk : 
             exact (hexp Φ p.1).smul a
           exact h₁.bianchiWhittakerCoeff_eq hK hx hδ p.2.2.1 }
     refine FiniteDimensional.of_injective Ψ ((injective_iff_map_eq_zero Ψ).mpr fun Φ hΦ ↦ ?_)
-    rcases exists_bianchiNormSq_le_of_finite hK hk hR₀ hR hT (hS Φ Φ.2).1 (hS Φ Φ.2).2 with
-      ⟨M, hM⟩
+    rcases exists_bianchiNormSq_le_of_finite hK hR₀ hR hT (hS Φ Φ.2).1 (hS Φ Φ.2).2 with ⟨M, hM⟩
     have hbdd : BddAbove (Set.range (bianchiNormSq (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ))) :=
       ⟨M, Set.forall_mem_range.mpr hM⟩
     have hne : Nonempty HyperbolicThreeSpace := ⟨.mk (WithLp.toLp 2 (0, 1)) one_pos⟩
@@ -288,13 +284,13 @@ noncomputable def constantTermMap (hPb : IsBounded P) :
       (deriv_const_smul c (differentiableAt_bianchiFourierCoeff_zero hΦ hPb one_pos))
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
-/-- **`M_k(Γ)` is finite dimensional** for `K` imaginary quadratic of class number `1`, `k ≥ 1` and
-a level `Γ` such that finitely many `r ∈ GL₂(𝒪_K)` represent the cosets `Γ γ` of the `γ ∈ SL₂(𝒪_K)`
-and `r (1, Na; 0, 1) r⁻¹ ∈ Γ` for these `r` and all `a ∈ 𝒪_K`: the kernel of the linear map given by
-the constant terms of the functions `F ∣ r ∣ (N, 0; 0, 1)` consists of cuspidal functions, which
-form a finite dimensional space. -/
-lemma finiteDimensional_bianchiModularForms_of_finite (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hR₀ : R.Finite) (hR : ∀ γ : SL(2, 𝓞 K), ∃ r ∈ R, SpecialLinearGroup.toGL γ * r⁻¹ ∈ Γ)
+/-- **`M_k(Γ)` is finite dimensional** for `K` imaginary quadratic of class number `1`, every weight
+`k` and a level `Γ` such that finitely many `r ∈ GL₂(𝒪_K)` represent the cosets `Γ γ` of the
+`γ ∈ SL₂(𝒪_K)` and `r (1, Na; 0, 1) r⁻¹ ∈ Γ` for these `r` and all `a ∈ 𝒪_K`: the kernel of the
+linear map given by the constant terms of the functions `F ∣ r ∣ (N, 0; 0, 1)` consists of cuspidal
+functions, which form a finite dimensional space. -/
+lemma finiteDimensional_bianchiModularForms_of_finite (hK : finrank ℚ K = 2) (hR₀ : R.Finite)
+    (hR : ∀ γ : SL(2, 𝓞 K), ∃ r ∈ R, SpecialLinearGroup.toGL γ * r⁻¹ ∈ Γ)
     (hT : ∀ r ∈ R, ∀ a : 𝓞 K, r * glUpper ((N : 𝓞 K) * a) * r⁻¹ ∈ Γ) :
     FiniteDimensional ℂ (bianchiModularForms σ Γ k) := by
   rcases Nat.even_or_odd k with hk' | hodd
@@ -327,7 +323,7 @@ lemma finiteDimensional_bianchiModularForms_of_finite (hK : finrank ℚ K = 2) (
       rw [bianchiFourierCoeff_zero_eq] at h₂
       exact (smul_eq_zero.mp h₂).resolve_left (inv_ne_zero (ofReal_ne_zero.mpr hvol))
     have hS : FiniteDimensional ℂ ((LinearMap.ker T).map (bianchiModularForms σ Γ k).subtype) := by
-      refine finiteDimensional_of_isBianchiCuspFunction (σ := σ) hK hk hR₀ hR hT ?_
+      refine finiteDimensional_of_isBianchiCuspFunction (σ := σ) hK hR₀ hR hT ?_
       rintro _ ⟨Φ, hΦ, rfl⟩
       exact hker Φ hΦ
     have hT' : FiniteDimensional ℂ (LinearMap.ker T) :=
@@ -341,18 +337,19 @@ lemma finiteDimensional_bianchiModularForms_of_finite (hK : finrank ℚ K = 2) (
     infer_instance
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
-/-- **`M_k(Γ)` is finite dimensional for every congruence subgroup `Γ` of `GL₂(𝒪_K)`**, for `K`
-imaginary quadratic of class number `1` and `k ≥ 1`: for `Γ` containing the image of the principal
-congruence subgroup `Γ(𝔑)` of `SL₂(𝒪_K)`, `𝔑 = (N) ≠ 0`, the forms for `Γ` are forms for `Γ(𝔑)`, of
-finite index in `SL₂(𝒪_K)` and normalised by it, and `(1, Na; 0, 1) ∈ Γ(𝔑)`. -/
-lemma finiteDimensional_bianchiModularForms_of_gammaSL_le (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (h𝔑 : 𝔑 ≠ ⊥) (hΓ : 𝔑.gammaSL.map SpecialLinearGroup.toGL ≤ Γ) :
+/-- **`M_k(Γ)` is finite dimensional for every congruence subgroup `Γ` of `GL₂(𝒪_K)`** (LMFDB
+`mf.bianchi`), for `K` imaginary quadratic of class number `1` and every weight `k`: for `Γ`
+containing the image of the principal congruence subgroup `Γ(𝔑)` of `SL₂(𝒪_K)`, `𝔑 = (N) ≠ 0`, the
+forms for `Γ` are forms for `Γ(𝔑)`, of finite index in `SL₂(𝒪_K)` and normalised by it, and
+`(1, Na; 0, 1) ∈ Γ(𝔑)`. -/
+lemma finiteDimensional_bianchiModularForms_of_gammaSL_le (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
+    (hΓ : 𝔑.gammaSL.map SpecialLinearGroup.toGL ≤ Γ) :
     FiniteDimensional ℂ (bianchiModularForms σ Γ k) := by
   rcases exists_span_eq h𝔑 with ⟨N, rfl⟩
   rcases exists_finite_gammaSL_cosets h𝔑 with ⟨R, hR₀, hR⟩
   have h : FiniteDimensional ℂ (bianchiModularForms σ
       ((Ideal.span {(N : 𝓞 K)}).gammaSL.map SpecialLinearGroup.toGL) k) := by
-    refine finiteDimensional_bianchiModularForms_of_finite (N := N) hK hk
+    refine finiteDimensional_bianchiModularForms_of_finite (N := N) hK
       (hR₀.image SpecialLinearGroup.toGL) (fun γ ↦ ?_) ?_
     · rcases hR γ with ⟨r, hr, hγ⟩
       exact ⟨_, Set.mem_image_of_mem _ hr, γ * r⁻¹, hγ, by rw [map_mul, map_inv]⟩
@@ -370,16 +367,5 @@ lemma finiteDimensional_bianchiModularForms_of_gammaSL_le (hK : finrank ℚ K = 
       ((Ideal.span {(N : 𝓞 K)}).gammaSL.map SpecialLinearGroup.toGL) k := fun F hF ↦
     ⟨hF.analyticAt, hF.invariant.mono hΓ, hF.harmonic, hF.growth⟩
   exact Submodule.finiteDimensional_of_le hle
-
-variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
-/-- **`M(Γ, k)` is finite dimensional for every congruence subgroup `Γ` of `PSL₂(𝒪_K)`** (LMFDB
-`mf.bianchi`), for `K` imaginary quadratic of class number `1` and every weight `k ≥ 1`, the forms
-for `Γ` being those invariant under the matrices of `SL₂(𝒪_K)` whose classes lie in `Γ`. -/
-lemma finiteDimensional_bianchiModularForms_of_isPSLCongruenceSubgroup (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) {Δ : Subgroup PSL(2, 𝓞 K)} (hΔ : Δ.IsPSLCongruenceSubgroup) : FiniteDimensional ℂ
-      (bianchiModularForms σ ((Δ.comap (QuotientGroup.mk' _)).map SpecialLinearGroup.toGL) k) := by
-  rcases hΔ with ⟨𝔞, h𝔞, hle⟩
-  exact finiteDimensional_bianchiModularForms_of_gammaSL_le hK hk h𝔞
-    (Subgroup.map_mono (Subgroup.map_le_iff_le_comap.mp hle))
 
 end HyperbolicThreeSpace

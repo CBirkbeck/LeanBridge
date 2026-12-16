@@ -12,9 +12,12 @@ indecomposable.
 
 An orthogonal decomposition `L = L₁ ⊕ L₂` into nonzero summands writes `B` as the sum of the forms
 `B(π₁ x, π₁ y)` and `B(π₂ x, π₂ y)` of the two projections, which are positive semidefinite and
-nonzero, so an additively indecomposable lattice is orthogonally indecomposable. The converse for
-unimodular lattices and the theorem of Mordell and Ko that `ℤ`, `E₆`, `E₇` and `E₈` are the only
-additively indecomposable lattices of rank at most `8` are not formalised.
+nonzero, so an additively indecomposable lattice is orthogonally indecomposable.
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse` shows that the converse
+fails for the root lattice `A₂` but holds for unimodular lattices, so that `ℤ` and `E₈` are
+additively indecomposable. The rest of the theorem of Mordell and Ko, that `E₆` and `E₇` are
+additively indecomposable and that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable
+lattices of rank at most `8`, is not formalised.
 
 ## Main definitions
 

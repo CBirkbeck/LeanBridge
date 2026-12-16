@@ -6,19 +6,19 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.RootNumber
 # The analytic rank of a Bianchi newform of any weight
 
 Let `F` be a Bianchi newform of weight `k` (`BianchiNewformOfWeight`, in the convention of LMFDB
-`mf.bianchi`, `F : ℋ₃ → ℂ^{k+1}`) over an imaginary quadratic field `K` of class number `1`. Its
-coefficient system is `Sym^n ⊗ conj(Sym^n)`, `k = 2n + 2`, and its L-function is
+`mf.bianchi`, `F : ℋ₃ → ℂ^{k+1}`) over an imaginary quadratic field `K` of class number `1`. For
+`k = 2n + 2 ≥ 2` its coefficient system is `Sym^n ⊗ conj(Sym^n)`. Its L-function is
 `L(F, s) = ∑_𝔫 c(𝔫) N(𝔫)^{-s}`, the sum over the nonzero ideals `𝔫 = (α)` of `𝒪_K` of the
 Fourier–Bessel coefficients `c(α)` of `F` (`HasBianchiWhittakerExpansion`), which are its Hecke
 eigenvalues `a_𝔫` in the arithmetic normalisation; its good Euler factors are
-`1 - a_𝔭 T + N(𝔭)^{k/2} T²`, of motivic weight `k / 2 = n + 1`. As an L-function over `ℚ`, of
-degree `4`, its Dirichlet coefficients in the analytic normalisation, with central point
-`s = 1 / 2`, are `aₙ = n^{-k/4} ∑_{N(𝔫) = n} c(𝔫)`, and in weight `2` these are the coefficients
+`1 - a_𝔭 T + N(𝔭)^{k/2} T²`, of motivic weight `k / 2`. As an L-function over `ℚ`, of degree `4`,
+its Dirichlet coefficients in the analytic normalisation, with central point `s = 1 / 2`, are
+`aₙ = n^{-k/4} ∑_{N(𝔫) = n} c(𝔫)`, and in weight `2` these are the coefficients
 `BianchiNewform.lCoeff` (`BianchiNewform.lCoeff_toBianchiNewformOfWeight`).
 
-The **analytic rank** (LMFDB `mf.bianchi.anr`) is the order of vanishing at the central point of
-any analytic L-function (`AnalyticLFunction`) with these Dirichlet coefficients, which does not
-depend on the choice (`IsAnalyticRank.eq`). Over `K` of class number `1`, for `k ≥ 1`, the analytic
+The **analytic rank** (LMFDB `mf.bianchi.anr`) is the order of vanishing at the central point of any
+analytic L-function (`AnalyticLFunction`) with these Dirichlet coefficients, which does not depend
+on the choice (`IsAnalyticRank.eq`). Over `K` of class number `1`, in every weight `k`, the analytic
 continuation and functional equation of `L(F, s)` give such an L-function
 (`BianchiNewformOfWeight.analyticLFunction`, `BianchiNewformOfWeight.exists_isAnalyticRank`). Its
 parity is given by the sign `ε` of the functional equation, `ε = (-1)ʳ`, when the Dirichlet
@@ -71,7 +71,7 @@ noncomputable def lCoeff (n : ℕ) : ℂ :=
 the order of vanishing at the centre `s = 1 / 2` of its critical strip of the analytic continuation
 of its L-function, that is the analytic rank of an analytic L-function whose Dirichlet coefficients
 are those of `F`. The analytic rank is unique (`IsAnalyticRank.eq`); it exists over `K` of class
-number `1`, for `k ≥ 1` (`exists_isAnalyticRank`). -/
+number `1` (`exists_isAnalyticRank`). -/
 def IsAnalyticRank (r : ℕ) : Prop :=
   ∃ L : AnalyticLFunction, (∀ n ≠ 0, L.coeff n = F.lCoeff n) ∧ L.analyticRank = r
 

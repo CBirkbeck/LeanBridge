@@ -12,7 +12,7 @@ nonzero ideal of `𝒪_K`. For `F` in `S_k(𝔑)` and `r ∈ GL₂(𝒪_K)`, the
 invariant norm `y^k ⟨F, F⟩_k` is bounded on `ℋ₃` (`HyperbolicThreeSpace.exists_bianchiNormSq_le`),
 and the Sturm bound (`HyperbolicThreeSpace.exists_bianchiNormSq_le_half`) shows that `F` vanishes
 when finitely many Fourier–Bessel coefficients of the finitely many `H_r` do, whence **`S_k(𝔑)` is
-finite dimensional** (`HyperbolicThreeSpace.finiteDimensional_bianchiCuspForms`), for `k ≥ 1`.
+finite dimensional** (`HyperbolicThreeSpace.finiteDimensional_bianchiCuspForms`), in every weight.
 
 ## Main results
 
@@ -149,9 +149,9 @@ lemma isBianchiCuspFunction_bianchiLevelRaise_glSlash (hK : finrank ℚ K = 2) (
 variable [IsPrincipalIdealRing (𝓞 K)]
 
 /-- **The invariant norm of a cusp form is bounded**: for `K` imaginary quadratic of class number
-`1` and `F` in `S_k(𝔑)`, `𝔑 ≠ 0`, `k ≥ 1`, the function `y^k ⟨F, F⟩_k` is bounded on `ℋ₃`, by
-reduction theory and the decay of the functions `F ∣ r ∣ (N, 0; 0, 1)`. -/
-lemma exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥)
+`1` and `F` in `S_k(𝔑)`, `𝔑 ≠ 0`, the function `y^k ⟨F, F⟩_k` is bounded on `ℋ₃`, by reduction
+theory and the decay of the functions `F ∣ r ∣ (N, 0; 0, 1)`. -/
+lemma exists_bianchiNormSq_le (hK : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥)
     (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) : ∃ M : ℝ, ∀ z, bianchiNormSq F z ≤ M := by
   rcases Nat.even_or_odd k with hk' | hodd
   · rcases exists_span_eq h𝔑 with ⟨N, rfl⟩
@@ -160,8 +160,7 @@ lemma exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Id
     have hy₁ : 0 < y₀ / ‖σ ((N : 𝓞 K) : K)‖ := div_pos hy₀ norm_apply_coe_pos
     choose m hm using fun r ↦
       (isBianchiCuspFunction_bianchiLevelRaise_glSlash (N := N) hK hk' hc r
-        ).exists_bianchiNormSq_le hK hk' hk
-        (glSlash_glUpper_bianchiLevelRaise_glSlash hk' hinv r) hy₁
+        ).exists_bianchiNormSq_le hK hk' (glSlash_glUpper_bianchiLevelRaise_glSlash hk' hinv r) hy₁
     rcases (hR.image m).bddAbove with ⟨M, hM⟩
     refine ⟨M, fun z ↦ ?_⟩
     rcases hred k F hk' hinv z with ⟨r, hr, w, hw, he⟩
@@ -176,18 +175,18 @@ lemma exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Id
     exact ((bianchiNormSq_eq_zero_iff _ z).mpr rfl).le
 
 /-- **`S_k(𝔑)` is finite dimensional** (LMFDB `mf.bianchi.spaces`), for `K` imaginary quadratic of
-class number `1`, `𝔑 ≠ 0` and `k ≥ 1`: by the Sturm bound (`exists_bianchiNormSq_le_half`), a form
-vanishes when finitely many Fourier–Bessel coefficients of the finitely many functions
+class number `1`, `𝔑 ≠ 0` and every weight `k`: by the Sturm bound (`exists_bianchiNormSq_le_half`),
+a form vanishes when finitely many Fourier–Bessel coefficients of the finitely many functions
 `F ∣ r ∣ (N, 0; 0, 1)` do. -/
-lemma finiteDimensional_bianchiCuspForms (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Ideal (𝓞 K)}
-    (h𝔑 : 𝔑 ≠ ⊥) : FiniteDimensional ℂ (bianchiCuspForms σ 𝔑.gamma0GL k) := by
+lemma finiteDimensional_bianchiCuspForms (hK : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥) :
+    FiniteDimensional ℂ (bianchiCuspForms σ 𝔑.gamma0GL k) := by
   rcases Nat.even_or_odd k with hk' | hodd
   · rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
     have hδ : ((discr K : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 = discr K := cpow_ofNat_inv_pow _ 2
     rcases exists_span_eq h𝔑 with ⟨N, rfl⟩
     rcases exists_finite_bianchiNormSq_eq σ hK h𝔑 with ⟨y₀, R, hy₀, hR, hred⟩
     have hy₁ : 0 < y₀ / ‖σ ((N : 𝓞 K) : K)‖ := div_pos hy₀ norm_apply_coe_pos
-    rcases exists_bianchiNormSq_le_half σ hK hk' hk hy₁ with ⟨B, hB⟩
+    rcases exists_bianchiNormSq_le_half σ hK hk' hy₁ with ⟨B, hB⟩
     have hcf (Φ : bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k) :
         IsBianchiCuspFunction σ k Φ := ((mem_bianchiCuspForms_iff hK h𝔑).mp Φ.2).1
     have hinv (Φ : bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k) :
@@ -196,7 +195,7 @@ lemma finiteDimensional_bianchiCuspForms (hK : finrank ℚ K = 2) (hk : k ≠ 0)
     have hexp (Φ : bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k)
         (r : GL (Fin 2) (𝓞 K)) :=
       ((isBianchiCuspFunction_bianchiLevelRaise_glSlash (N := N) hK hk' (hcf Φ) r
-        ).hasBianchiWhittakerExpansion hK hx hk' hk hδ
+        ).hasBianchiWhittakerExpansion hK hx hk' hδ
           (glSlash_glUpper_bianchiLevelRaise_glSlash hk' (hinv Φ) r)
             ).hasBianchiWhittakerExpansion_bianchiWhittakerCoeff
     have hfinR : Finite R := hR.to_subtype
@@ -230,7 +229,7 @@ lemma finiteDimensional_bianchiCuspForms (hK : finrank ℚ K = 2) (hk : k ≠ 0)
             exact (hexp Φ p.1.1).smul a
           exact h₁.bianchiWhittakerCoeff_eq hK hx hδ p.2.2.1 }
     refine FiniteDimensional.of_injective Ψ ((injective_iff_map_eq_zero Ψ).mpr fun Φ hΦ ↦ ?_)
-    rcases exists_bianchiNormSq_le hK hk h𝔑 Φ.2 with ⟨M, hM⟩
+    rcases exists_bianchiNormSq_le hK h𝔑 Φ.2 with ⟨M, hM⟩
     have hbdd : BddAbove (Set.range (bianchiNormSq (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ))) :=
       ⟨M, by
         rintro _ ⟨z, rfl⟩

@@ -175,7 +175,7 @@ variable (k)
 level `Γ`, such as `Γ₀(𝔑)`, over `K`, embedded in `ℂ` by `σ`, as a complex vector space. It is
 finite dimensional for `K` imaginary quadratic of class number `1`, every weight `k` and every level
 `Γ` that contains a principal congruence subgroup `Γ(𝔑)`, `𝔑 ≠ 0`, such as `Γ₀(𝔑)`
-(`finiteDimensional_bianchiModularForms_of_map_gammaSL_le`). -/
+(`finiteDimensional_bianchiModularForms_of_gammaSL_le`). -/
 def bianchiModularForms : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ) where
   carrier := {F | IsBianchiModularForm σ Γ k F}
   add_mem' := IsBianchiModularForm.add σ Γ

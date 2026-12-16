@@ -264,20 +264,20 @@ lemma integrableOn_bianchiPairing_of_le {A B : HyperbolicThreeSpace → Fin (k +
     (M := (M + M') / 2) (.of_forall fun z ↦ (norm_bianchiPairing_le A B z).trans <| by
       linarith [hM z, hM' z])
 
-/-- **The Petersson integrand of two cusp forms is integrable** on a fundamental domain of
-`Γ̄₀(𝔑)`, for `K` imaginary quadratic of class number `1`, `𝔑 ≠ 0` and `k ≥ 1`. -/
-lemma integrableOn_bianchiPairing (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
+/-- **The Petersson integrand of two cusp forms is integrable** on a fundamental domain of `Γ̄₀(𝔑)`,
+for `K` imaginary quadratic of class number `1` and `𝔑 ≠ 0`. -/
+lemma integrableOn_bianchiPairing (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
     (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) (hG : G ∈ bianchiCuspForms σ 𝔑.gamma0GL k)
     {s : Set HyperbolicThreeSpace}
     (hs : IsFundamentalDomain (bianchiPSLGroup σ (bianchiGammaZero 𝔑)) s hyperbolicVolume) :
     IntegrableOn (bianchiPairing F G) s hyperbolicVolume := by
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hF with ⟨M, hM⟩
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hG with ⟨M', hM'⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hF with ⟨M, hM⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hG with ⟨M', hM'⟩
   exact integrableOn_bianchiPairing_of_le (continuous_of_analyticAt hF.1.analyticAt)
     (continuous_of_analyticAt hG.1.analyticAt) hM hM' (hyperbolicVolume_lt_top hK h𝔑 hs)
 
 /-- **The Petersson product is additive in the first variable** on `S_k(𝔑)`. -/
-lemma bianchiPetersson_add_left (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
+lemma bianchiPetersson_add_left (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
     (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) (hF' : F' ∈ bianchiCuspForms σ 𝔑.gamma0GL k)
     (hG : G ∈ bianchiCuspForms σ 𝔑.gamma0GL k) : bianchiPetersson σ k 𝔑 (F + F') G =
       bianchiPetersson σ k 𝔑 F G + bianchiPetersson σ k 𝔑 F' G := by
@@ -289,18 +289,18 @@ lemma bianchiPetersson_add_left (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 :
   rw [bianchiPetersson_eq (hinv (add_mem hF hF')) (hinv hG) hs, bianchiPetersson_eq (hinv hF)
     (hinv hG) hs, bianchiPetersson_eq (hinv hF') (hinv hG) hs]
   simp only [bianchiPairing_add_left]
-  exact integral_add (integrableOn_bianchiPairing hK hk h𝔑 hF hG hs)
-    (integrableOn_bianchiPairing hK hk h𝔑 hF' hG hs)
+  exact integral_add (integrableOn_bianchiPairing hK h𝔑 hF hG hs)
+    (integrableOn_bianchiPairing hK h𝔑 hF' hG hs)
 
 /-- **The Petersson product is definite** on `S_k(𝔑)`: `⟨F, F⟩ = 0` only for `F = 0`. -/
-lemma bianchiPetersson_self_eq_zero_iff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
+lemma bianchiPetersson_self_eq_zero_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
     (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) : bianchiPetersson σ k 𝔑 F F = 0 ↔ F = 0 := by
   rcases exists_isFundamentalDomain_bianchiPSLGroup (σ := σ) 𝔑 hK with ⟨s, -, hs⟩
   have hinv : F ∈ bianchiSlashInvariants σ k (bianchiGammaZero 𝔑) :=
     (isBianchiSlashInvariant_iff_mem 𝔑).mp hF.1.invariant
   rw [bianchiPetersson_eq hinv hinv hs]
   refine ⟨fun h₀ ↦ eq_zero_of_setIntegral_eq_zero hF.1 hs
-    (integrableOn_bianchiPairing hK hk h𝔑 hF hF hs) h₀, ?_⟩
+    (integrableOn_bianchiPairing hK h𝔑 hF hF hs) h₀, ?_⟩
   rintro rfl
   simp [bianchiPairing, symPowInner]
 
@@ -327,9 +327,8 @@ lemma bianchiOldforms_le_bianchiCuspForms (hK : finrank ℚ K = 2) (h𝔑 : 𝔑
     exact zero_mem _
 
 /-- **The newspace is the orthogonal complement of the oldforms** (LMFDB `mf.bianchi.spaces`) in
-`S_k(𝔑)` for the Petersson product, for `K` imaginary quadratic of class number `1`, `𝔑 ≠ 0` and
-`k ≥ 1`. -/
-lemma mem_bianchiNewSubspace_iff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) : F ∈
+`S_k(𝔑)` for the Petersson product, for `K` imaginary quadratic of class number `1` and `𝔑 ≠ 0`. -/
+lemma mem_bianchiNewSubspace_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) : F ∈
     bianchiNewSubspace σ k 𝔑 ↔ F ∈ bianchiCuspForms σ 𝔑.gamma0GL k ∧
       ∀ G ∈ bianchiOldforms σ k 𝔑, bianchiPetersson σ k 𝔑 F G = 0 := by
   have hinv {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
@@ -341,7 +340,7 @@ lemma mem_bianchiNewSubspace_iff (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 
     rw [bianchiPetersson_eq (hinv h.1) (hinv (bianchiOldforms_le_bianchiCuspForms hK h𝔑 hG)) hs]
     exact (h.2 G hG s hs).2
   · have hG' : G ∈ bianchiCuspForms σ 𝔑.gamma0GL k := bianchiOldforms_le_bianchiCuspForms hK h𝔑 hG
-    refine ⟨integrableOn_bianchiPairing hK hk h𝔑 h.1 hG' hs, ?_⟩
+    refine ⟨integrableOn_bianchiPairing hK h𝔑 h.1 hG' hs, ?_⟩
     have h₁ : bianchiPetersson σ k 𝔑 F G = 0 := h.2 G hG
     rwa [bianchiPetersson_eq (hinv h.1) (hinv hG') hs] at h₁
 

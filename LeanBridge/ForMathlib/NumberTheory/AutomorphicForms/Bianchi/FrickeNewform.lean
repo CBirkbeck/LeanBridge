@@ -24,12 +24,12 @@ It commutes with `T_𝔭` for a prime `𝔭 ∤ n`
 in the double coset `Γ₀(n) diag(1, π) Γ₀(n)`, which `W_n` therefore normalises, so that it permutes
 the right cosets of this double coset.
 
-So `W_n F` is, for a newform `F` of level `(n)`, a form of the newspace with the same eigenvalues
-as `F` at the primes `𝔭 ∤ n`. By multiplicity one
+So `W_n F` is, for a newform `F` of level `(n)`, a form of the newspace with the same eigenvalues as
+`F` at the primes `𝔭 ∤ n`. By multiplicity one
 (`HyperbolicThreeSpace.eq_smul_of_mem_bianchiNewSubspace`), **every Bianchi newform of level `(n)`
 is an eigenform of `W_n`** (LMFDB `mf.bianchi.sign`)
-(`HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`), in every weight
-`k ≥ 1`, and so has a sign, which is `±1`
+(`HyperbolicThreeSpace.BianchiNewformOfWeight.exists_bianchiFricke_eq_smul`), in every weight `k`,
+and so has a sign, which is `±1`
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.sign_eq_one_or_eq_neg_one`).
 
 ## Main results
@@ -402,12 +402,12 @@ lemma bianchiSlash_frickeMatrix_mem_bianchiNewSubspace (hK : finrank ℚ K = 2)
 namespace BianchiNewformOfWeight
 
 /-- **A Bianchi newform of level `(n)` is an eigenform of the Fricke involution `W_n`** (LMFDB
-`mf.bianchi.sign`), for `K` imaginary quadratic of class number `1` and in weight `k ≥ 1`: `W_n F`
+`mf.bianchi.sign`), for `K` imaginary quadratic of class number `1` and in every weight `k`: `W_n F`
 lies in the newspace (`bianchiSlash_frickeMatrix_mem_bianchiNewSubspace`), with the eigenvalues of
 `F` at the primes `𝔭 ∤ n` (`bianchiHeckeTPrime_bianchiFricke`), so is a multiple of `F` by
 multiplicity one (`eq_smul_of_mem_bianchiNewSubspace`). -/
 lemma exists_bianchiFricke_eq_smul (N : BianchiNewformOfWeight σ k (Ideal.span {n}))
-    (hK : finrank ℚ K = 2) (hk : k ≠ 0) :
+    (hK : finrank ℚ K = 2) :
     ∃ c : ℂ, bianchiFricke σ k n N.toBianchiModularForm = c • N.toBianchiModularForm := by
   have hnew : ((bianchiFricke σ k n N.toBianchiModularForm : bianchiModularForms σ _ k) :
       HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈ bianchiNewSubspace σ k (Ideal.span {n}) :=
@@ -415,22 +415,22 @@ lemma exists_bianchiFricke_eq_smul (N : BianchiNewformOfWeight σ k (Ideal.span 
   refine ⟨_, eq_smul_of_mem_bianchiNewSubspace hK N.mem_bianchiNewSubspace hnew
     (toBianchiModularForm_ne_zero (N.toFun_ne_zero hK))
     N.hasWhittakerExpansion (hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK
-      (bianchiNewSubspace_le σ k _ hnew) hk) fun 𝔭 h𝔭 hp hsup ↦ ?_⟩
+      (bianchiNewSubspace_le σ k _ hnew)) fun 𝔭 h𝔭 hp hsup ↦ ?_⟩
   refine ⟨_, N.bianchiHeckeTPrime_toBianchiModularForm ⟨𝔭, hp, h𝔭⟩, ?_⟩
   rw [bianchiHeckeTPrime_bianchiFricke n σ h𝔭 hp hsup, ← map_smul,
     N.bianchiHeckeTPrime_toBianchiModularForm ⟨𝔭, hp, h𝔭⟩]
 
 /-- **A Bianchi newform of level `(n)` has a sign** (LMFDB `mf.bianchi.sign`), for `K` imaginary
-quadratic of class number `1` and in weight `k ≥ 1`. -/
-lemma hasSign_sign_exists (N : BianchiNewformOfWeight σ k (Ideal.span {n})) (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) : N.HasSign (sign (N.exists_bianchiFricke_eq_smul n hK hk)) :=
+quadratic of class number `1` and in every weight `k`. -/
+lemma hasSign_sign_exists (N : BianchiNewformOfWeight σ k (Ideal.span {n})) (hK : finrank ℚ K = 2) :
+    N.HasSign (sign (N.exists_bianchiFricke_eq_smul n hK)) :=
   hasSign_sign _
 
 /-- **The sign of a Bianchi newform of level `(n)` is `±1`** (LMFDB `mf.bianchi.sign`). -/
 lemma sign_eq_one_or_eq_neg_one (N : BianchiNewformOfWeight σ k (Ideal.span {n}))
-    (hK : finrank ℚ K = 2) (hk : k ≠ 0) : sign (N.exists_bianchiFricke_eq_smul n hK hk) = 1 ∨
-    sign (N.exists_bianchiFricke_eq_smul n hK hk) = -1 :=
-  (N.hasSign_sign_exists n hK hk).eq_one_or_eq_neg_one (N.toFun_ne_zero hK)
+    (hK : finrank ℚ K = 2) : sign (N.exists_bianchiFricke_eq_smul n hK) = 1 ∨
+    sign (N.exists_bianchiFricke_eq_smul n hK) = -1 :=
+  (N.hasSign_sign_exists n hK).eq_one_or_eq_neg_one (N.toFun_ne_zero hK)
 
 end BianchiNewformOfWeight
 

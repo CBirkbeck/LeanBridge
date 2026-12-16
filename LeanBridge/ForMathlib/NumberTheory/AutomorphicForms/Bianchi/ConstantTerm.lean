@@ -20,7 +20,7 @@ principal ideal domain, and of an upper triangular matrix, and `Γ₀(𝔑)` has
 of the functions `F ∣ r ∣ (N, 0; 0, 1)`, which are periodic for `σ(𝒪_K)`, for `r` in a finite set
 (`HyperbolicThreeSpace.mem_bianchiCuspForms_of_setIntegral_eq_zero`).
 
-Hence `M_k(𝔑) / S_k(𝔑)` is finite dimensional, and so is `M_k(𝔑)`, for `k ≥ 1`
+Hence `M_k(𝔑) / S_k(𝔑)` is finite dimensional, and so is `M_k(𝔑)`, in every weight `k`
 (`HyperbolicThreeSpace.finiteDimensional_bianchiModularForms`).
 
 ## Main definitions
@@ -43,29 +43,13 @@ open scoped MatrixGroups nonZeroDivisors OnePoint Topology
 
 namespace HyperbolicThreeSpace
 
-lemma eq_zero_of_mul_eq_mul {f f' : ℝ → ℂ} {c : ℂ} (hf : ∀ y, 0 < y → HasDerivAt f (f' y) y)
-    (h : ∀ y : ℝ, 0 < y → y * f' y = c * f y) (h₁ : f 1 = 0) {y : ℝ} (hy : 0 < y) : f y = 0 := by
-  have hg (t : ℝ) : HasDerivAt (fun t : ℝ ↦ cexp (-c * t) * f (Real.exp t)) 0 t := by
-    have h₂ : HasDerivAt (fun t : ℝ ↦ cexp (-c * t)) (cexp (-c * t) * (-c * 1)) t :=
-      ((hasDerivAt_id t).ofReal_comp.const_mul (-c)).cexp
-    have h₃ : HasDerivAt (fun t : ℝ ↦ f (Real.exp t)) (Real.exp t • f' (Real.exp t)) t :=
-      (hf _ (Real.exp_pos t)).scomp t (Real.hasDerivAt_exp t)
-    convert h₂.mul h₃ using 1
-    rw [real_smul, h _ (Real.exp_pos t)]
-    ring1
-  have h₂ : cexp (-c * (Real.log y : ℝ)) * f (Real.exp (Real.log y)) =
-      cexp (-c * (0 : ℝ)) * f (Real.exp 0) :=
-    is_const_of_deriv_eq_zero (fun t ↦ (hg t).differentiableAt) (fun t ↦ (hg t).deriv) _ _
-  rw [Real.exp_log hy, Real.exp_zero, h₁, mul_zero] at h₂
-  exact (mul_eq_zero.mp h₂).resolve_left (exp_ne_zero _)
-
 lemma eq_zero_of_euler {R : ℝ → ℂ} {s₁ s₂ : ℂ} (hR : ContDiffOn ℝ 2 R (Ioi 0))
     (h : ∀ y : ℝ, 0 < y → (y : ℂ) ^ 2 * deriv (deriv R) y - (s₁ + s₂ - 1) * y * deriv R y +
       s₁ * s₂ * R y = 0) (h₀ : R 1 = 0) (h₁ : deriv R 1 = 0) {y : ℝ} (hy : 0 < y) : R y = 0 := by
   have hS (y : ℝ) (hy : 0 < y) : (y : ℂ) * deriv R y - s₁ * R y = 0 := by
-    refine eq_zero_of_mul_eq_mul (f := fun y : ℝ ↦ (y : ℂ) * deriv R y - s₁ * R y)
-      (f' := fun y ↦ deriv R y + y * deriv (deriv R) y - s₁ * deriv R y) (c := s₂)
-      (fun y hy ↦ ?_) (fun y hy ↦ ?_) ?_ hy
+    refine eq_zero_of_mul_eq_mul (g := fun y : ℝ ↦ (y : ℂ) * deriv R y - s₁ * R y)
+      (g' := fun y ↦ deriv R y + y * deriv (deriv R) y - s₁ * deriv R y) (c := s₂) (fun y hy ↦ ?_)
+      (fun y hy ↦ ?_) ?_ hy
     · have h₂ : HasDerivAt (fun y : ℝ ↦ (y : ℂ)) 1 y := (hasDerivAt_id y).ofReal_comp
       simpa only [one_mul] using (h₂.fun_mul (hasDerivAt_deriv_of_contDiffOn_Ioi hR hy)).fun_sub
         ((hasDerivAt_of_contDiffOn_Ioi hR hy).const_mul s₁)
@@ -284,11 +268,11 @@ noncomputable def bianchiConstantTermMap (hPb : IsBounded P) :
       (deriv_const_smul c (differentiableAt_bianchiFourierCoeff_zero hΦ hPb one_pos))
 
 /-- **`M_k(𝔑)` is finite dimensional** (LMFDB `mf.bianchi.spaces`), for `K` imaginary quadratic of
-class number `1`, `𝔑 ≠ 0` and `k ≥ 1`: the kernel of a linear map to a finite dimensional space,
-given by the constant terms at finitely many cusps, consists of cusp forms, and `S_k(𝔑)` is finite
-dimensional. -/
-lemma finiteDimensional_bianchiModularForms (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Ideal (𝓞 K)}
-    (h𝔑 : 𝔑 ≠ ⊥) : FiniteDimensional ℂ (bianchiModularForms σ 𝔑.gamma0GL k) := by
+class number `1`, `𝔑 ≠ 0` and every weight `k`: the kernel of a linear map to a finite dimensional
+space, given by the constant terms at finitely many cusps, consists of cusp forms, and `S_k(𝔑)` is
+finite dimensional. -/
+lemma finiteDimensional_bianchiModularForms (hK : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥) :
+    FiniteDimensional ℂ (bianchiModularForms σ 𝔑.gamma0GL k) := by
   rcases Nat.even_or_odd k with hk' | hodd
   · rcases exists_span_eq h𝔑 with ⟨N, rfl⟩
     rcases exists_finite_gamma0GL_cosets h𝔑 with ⟨R, hR, hcos⟩
@@ -322,7 +306,7 @@ lemma finiteDimensional_bianchiModularForms (hK : finrank ℚ K = 2) (hk : k ≠
       rw [bianchiFourierCoeff_zero_eq] at h₂
       exact (smul_eq_zero.mp h₂).resolve_left (inv_ne_zero (ofReal_ne_zero.mpr hvol))
     have hS : FiniteDimensional ℂ (bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k) :=
-      finiteDimensional_bianchiCuspForms hK hk h𝔑
+      finiteDimensional_bianchiCuspForms hK h𝔑
     have hS' : FiniteDimensional ℂ ((bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k).comap
         (bianchiModularForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k).subtype) :=
       LinearEquiv.finiteDimensional

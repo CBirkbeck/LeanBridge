@@ -338,9 +338,9 @@ variable [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)]
 
 variable (σ) in
 /-- **The Petersson inner product on a subspace `E` of `S_k(𝔑)`**, for `K` imaginary quadratic of
-class number `1` and `k ≥ 1`: `inner x y = bianchiPetersson σ k 𝔑 y x`, conjugate linear in `x` as
-in Mathlib. -/
-noncomputable abbrev bianchiPeterssonCore (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
+class number `1`: `inner x y = bianchiPetersson σ k 𝔑 y x`, which is conjugate linear in `x`, as in
+Mathlib. -/
+noncomputable abbrev bianchiPeterssonCore (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
     {E : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ)}
     (hE : E ≤ bianchiCuspForms σ 𝔑.gamma0GL k) : InnerProductSpace.Core ℂ E where
   inner x y := bianchiPetersson σ k 𝔑 y x
@@ -360,7 +360,7 @@ noncomputable abbrev bianchiPeterssonCore (hK : finrank ℚ K = 2) (hk : k ≠ 0
       rw [conj_bianchiPetersson hK (hinv z.2) (hinv (x + y).2), map_add,
         conj_bianchiPetersson hK (hinv z.2) (hinv x.2),
         conj_bianchiPetersson hK (hinv z.2) (hinv y.2)]
-      exact bianchiPetersson_add_left hK hk h𝔑 (hE x.2) (hE y.2) (hE z.2)
+      exact bianchiPetersson_add_left hK h𝔑 (hE x.2) (hE y.2) (hE z.2)
     exact (starRingEnd ℂ).injective h₁
   smul_left x y r := by
     have hinv {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ} (hH : H ∈ E) :
@@ -372,11 +372,11 @@ noncomputable abbrev bianchiPeterssonCore (hK : finrank ℚ K = 2) (hk : k ≠ 0
         conj_bianchiPetersson hK (hinv y.2) (hinv x.2)]
       exact bianchiPetersson_smul_left hK r (hinv x.2) (hinv y.2)
     exact (starRingEnd ℂ).injective h₁
-  definite x hx := Subtype.ext ((bianchiPetersson_self_eq_zero_iff hK hk h𝔑 (hE x.2)).mp hx)
+  definite x hx := Subtype.ext ((bianchiPetersson_self_eq_zero_iff hK h𝔑 (hE x.2)).mp hx)
 
 /-- **The spectral theorem on a subspace of `S_k(𝔑)`** for a commuting family of operators symmetric
 for the Petersson product. -/
-lemma iSup_iInf_eigenspace_of_le {ι : Type*} (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
+lemma iSup_iInf_eigenspace_of_le {ι : Type*} (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥)
     {E : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ)}
     (hE : E ≤ bianchiCuspForms σ 𝔑.gamma0GL k) {T : ι → Module.End ℂ E}
     (hT : ∀ i (x y : E), bianchiPetersson σ k 𝔑 (T i x : HyperbolicThreeSpace → Fin (k + 1) → ℂ) y =
@@ -384,9 +384,9 @@ lemma iSup_iInf_eigenspace_of_le {ι : Type*} (hK : finrank ℚ K = 2) (hk : k �
     (hC : Pairwise (Function.onFun Commute T)) :
     ⨆ χ : ι → ℂ, ⨅ i, End.eigenspace (T i) (χ i) = ⊤ := by
   have : FiniteDimensional ℂ (bianchiCuspForms σ 𝔑.gamma0GL k) :=
-    finiteDimensional_bianchiCuspForms hK hk h𝔑
+    finiteDimensional_bianchiCuspForms hK h𝔑
   have : FiniteDimensional ℂ E := Submodule.finiteDimensional_of_le hE
-  let core : InnerProductSpace.Core ℂ E := bianchiPeterssonCore σ hK hk h𝔑 hE
+  let core : InnerProductSpace.Core ℂ E := bianchiPeterssonCore σ hK h𝔑 hE
   let _ : NormedAddCommGroup E := core.toNormedAddCommGroup
   let _ : InnerProductSpace ℂ E := InnerProductSpace.ofCore core.toCore
   exact IsSymmetric.iSup_iInf_eq_top_of_commute (fun i x y ↦ (hT i y x).symm) hC
@@ -405,23 +405,23 @@ lemma coe_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (h𝔭 :
       bianchiHeckeTPrime σ k 𝔑 𝔭 h𝔭 ⟨Φ, bianchiCuspForms_le σ _ k Φ.2⟩ :=
   rfl
 
-lemma bianchiPetersson_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤) (Φ Ψ : bianchiCuspForms σ 𝔑.gamma0GL k) :
+lemma bianchiPetersson_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (h𝔭 : 𝔭 ≠ ⊥)
+    (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤) (Φ Ψ : bianchiCuspForms σ 𝔑.gamma0GL k) :
     bianchiPetersson σ k 𝔑
       (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) Ψ =
         bianchiPetersson σ k 𝔑 Φ (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Ψ :
           HyperbolicThreeSpace → Fin (k + 1) → ℂ) :=
-  bianchiPetersson_bianchiHeckeTPrime (Φ := ⟨Φ, bianchiCuspForms_le σ _ k Φ.2⟩)
-    (Ψ := ⟨Ψ, bianchiCuspForms_le σ _ k Ψ.2⟩) hK hk h𝔭 h𝔭p h𝔭𝔑 Φ.2 Ψ.2
+  bianchiPetersson_bianchiHeckeTPrime (Φ := ⟨Φ.1, bianchiCuspForms_le σ _ k Φ.2⟩)
+    (Ψ := ⟨Ψ.1, bianchiCuspForms_le σ _ k Ψ.2⟩) hK h𝔭 h𝔭p h𝔭𝔑 Φ.2 Ψ.2
 
 /-- **The Hecke operator `T_𝔭` on Fourier–Bessel coefficients, for `𝔭 ∤ 𝔑`**: for `K` imaginary
-quadratic of class number `1`, a prime `𝔭 = (ϖ)` with `𝔭 ⊔ 𝔑 = 𝒪_K` and `Φ` in `S_k(𝔑)`, `k ≥ 1`
-even, with Fourier–Bessel coefficients `c`, the form `T_𝔭 Φ` has the coefficients
+quadratic of class number `1`, a prime `𝔭 = (ϖ)` with `𝔭 ⊔ 𝔑 = 𝒪_K` and `Φ` in `S_k(𝔑)`, `k` even,
+with Fourier–Bessel coefficients `c`, the form `T_𝔭 Φ` has the coefficients
 `α ↦ N(𝔭) |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`. Every form being a sum of eigenforms of
 `T_𝔭` (`iSup_iInf_eigenspace_of_le`), this follows from the case of eigenforms
 (`HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime`). -/
 lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤)
+    (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤)
     (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
     (hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ) c) :
     HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
@@ -432,9 +432,9 @@ lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : fi
   have hδ : ((discr K : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 = discr K := cpow_ofNat_inv_pow _ 2
   have htop :
       ⨆ χ : Unit → ℂ, ⨅ i, End.eigenspace (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭) (χ i) = ⊤ :=
-    iSup_iInf_eigenspace_of_le hK hk (NeZero.ne 𝔑) le_rfl
+    iSup_iInf_eigenspace_of_le hK (NeZero.ne 𝔑) le_rfl
     (T := fun _ : Unit ↦ bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭)
-    (fun _ x y ↦ bianchiPetersson_bianchiHeckeTPrimeCusp hK hk h𝔭 h𝔭p h𝔭𝔑 x y)
+    (fun _ x y ↦ bianchiPetersson_bianchiHeckeTPrimeCusp hK h𝔭 h𝔭p h𝔭𝔑 x y)
     fun i j hij ↦ absurd (Subsingleton.elim i j) hij
   have hmem : Φ ∈ ⨆ μ, End.eigenspace (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭) μ := by
     have hle : (⊤ : Submodule ℂ (bianchiCuspForms σ 𝔑.gamma0GL k)) ≤
@@ -446,7 +446,7 @@ lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : fi
   have hexp (Ψ : bianchiCuspForms σ 𝔑.gamma0GL k) :
       HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Ψ)
         (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Ψ)) :=
-    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK Ψ.2 hk
+    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK Ψ.2
   have key : ∀ Ψ ∈ ⨆ μ, End.eigenspace (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭) μ,
       ∀ c : 𝓞 K → ℂ, HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Ψ) c →
         HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
@@ -520,11 +520,11 @@ lemma coe_bianchiHeckeTPrime_eq_bianchiUpOperator (h𝔭 : 𝔭 ≠ ⊥)
     (isRightTransversal_glUpper hqp hqN) Φ
 
 /-- **The Hecke operator `T_𝔭` on Fourier–Bessel coefficients, for `𝔭 ∣ 𝔑`**: for `K` imaginary
-quadratic of class number `1`, a prime `𝔭 = (ϖ)` with `𝔑 ≤ 𝔭` and `Φ` in `S_k(𝔑)`, `k ≥ 1` even,
-with Fourier–Bessel coefficients `c`, the form `T_𝔭 Φ` has the coefficients
+quadratic of class number `1`, a prime `𝔭 = (ϖ)` with `𝔑 ≤ 𝔭` and `Φ` in `S_k(𝔑)`, `k` even, with
+Fourier–Bessel coefficients `c`, the form `T_𝔭 Φ` has the coefficients
 `α ↦ N(𝔭) |ϖ|^{-(k/2+1)} c(ϖα)`. -/
 lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le [NeZero 𝔑] (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (hle : 𝔑 ≤ 𝔭)
+    (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (hle : 𝔑 ≤ 𝔭)
     (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
     (hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ) c) :
     HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
@@ -540,8 +540,7 @@ lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le [NeZero 𝔑] (h
       (extend (bianchiHeckeTPrimeCusp σ k (Ideal.span {(N : 𝓞 K)}) hK 𝔭 h𝔭 Φ))
       (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend (bianchiHeckeTPrimeCusp σ k (Ideal.span {(N : 𝓞 K)}) hK 𝔭 h𝔭 Φ))) :=
-    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK
-      (bianchiHeckeTPrimeCusp σ k _ hK 𝔭 h𝔭 Φ).2 hk
+    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiHeckeTPrimeCusp σ k _ hK 𝔭 h𝔭 Φ).2
   have hT : (bianchiHeckeTPrimeCusp σ k (Ideal.span {(N : 𝓞 K)}) hK 𝔭 h𝔭 Φ :
       HyperbolicThreeSpace → Fin (k + 1) → ℂ) = bianchiUpOperator σ k q Φ :=
     coe_bianchiHeckeTPrime_eq_bianchiUpOperator h𝔭 hq (hq ▸ prime_generator h𝔭 h𝔭p) hqN _
@@ -556,22 +555,22 @@ lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le [NeZero 𝔑] (h
 open scoped Classical in
 /-- **The Hecke operators `T_𝔭` on Fourier–Bessel coefficients.** -/
 lemma hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite [NeZero 𝔑] (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
+    (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
     (hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ) c) :
     HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
       (extend (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Φ))
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭)
           (if 𝔑 ≤ 𝔭 then 0 else 1) c) := by
   split_ifs with hle
-  · exact hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk hk' h𝔭 h𝔭p hle Φ hc
-  · exact hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk hk' h𝔭 h𝔭p
+  · exact hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk' h𝔭 h𝔭p hle Φ hc
+  · exact hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk' h𝔭 h𝔭p
       ((h𝔭p.isMaximal h𝔭).out.2 _ <| lt_of_le_of_ne le_sup_left
         fun e ↦ hle (sup_eq_left.mp e.symm)) Φ hc
 
-/-- **The Hecke operators commute** (LMFDB `mf.bianchi.hecke_algebra`, `mf.bianchi.spaces`): for
-`K` imaginary quadratic of class number `1`, `k ≥ 1` and distinct nonzero primes `𝔭` and `𝔮`, the
-operators `T_𝔭` and `T_𝔮` commute on `S_k(𝔑)`. -/
-lemma commute_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk : k ≠ 0) (h𝔭 : 𝔭 ≠ ⊥)
+/-- **The Hecke operators commute** (LMFDB `mf.bianchi.hecke_algebra`, `mf.bianchi.spaces`): for `K`
+imaginary quadratic of class number `1`, every weight `k` and distinct nonzero primes `𝔭` and `𝔮`,
+the operators `T_𝔭` and `T_𝔮` commute on `S_k(𝔑)`. -/
+lemma commute_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (h𝔭 : 𝔭 ≠ ⊥)
     (h𝔭p : 𝔭.IsPrime) (h𝔮 : 𝔮 ≠ ⊥) (h𝔮p : 𝔮.IsPrime) (hne : 𝔭 ≠ 𝔮) :
     Commute (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭) (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔮 h𝔮) := by
   classical
@@ -579,23 +578,23 @@ lemma commute_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk 
   rcases Nat.even_or_odd k with hk' | hodd
   · have hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)
         (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)) :=
-      hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK Φ.2 hk
+      hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK Φ.2
     have h₁ : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔮 h𝔮 Φ)))
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) (if 𝔑 ≤ 𝔭 then 0 else 1)
           (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔮) (Ideal.absNorm 𝔮)
             (if 𝔑 ≤ 𝔮 then 0 else 1)
             (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)))) :=
-      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔭 h𝔭p _
-        (hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔮 h𝔮p Φ hc)
+      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk' h𝔭 h𝔭p _
+        (hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk' h𝔮 h𝔮p Φ hc)
     have h₂ : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔮 h𝔮 (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Φ)))
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔮) (Ideal.absNorm 𝔮) (if 𝔑 ≤ 𝔮 then 0 else 1)
           (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭)
             (if 𝔑 ≤ 𝔭 then 0 else 1)
             (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)))) :=
-      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔮 h𝔮p _
-        (hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk hk' h𝔭 h𝔭p Φ hc)
+      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk' h𝔮 h𝔮p _
+        (hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_ite hK hk' h𝔭 h𝔭p Φ hc)
     rw [mul_apply_eq_comp, mul_apply_eq_comp]
     refine eq_of_hasBianchiWhittakerExpansion h₁ h₂ fun α _ ↦ ?_
     rw [bianchiCoeffHecke_comm (generator_ne_zero h𝔭) (generator_ne_zero h𝔮)
@@ -607,7 +606,7 @@ lemma commute_bianchiHeckeTPrimeCusp [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk 
 
 /-- A level raising of a form of a lower level, seen at level `𝔑`, stays old under `T_𝔭`. -/
 lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : finrank ℚ K = 2)
-    (hk : k ≠ 0) (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) {𝔐 : Ideal (𝓞 K)} (h𝔐 : 𝔑 < 𝔐)
+    (hk' : Even k) (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) {𝔐 : Ideal (𝓞 K)} (h𝔐 : 𝔑 < 𝔐)
     (hle : 𝔑 ≤ Ideal.span {(d : 𝓞 K)} * 𝔐) (hG : G ∈ bianchiCuspForms σ 𝔐.gamma0GL k)
     (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
     (hΦ : (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) = bianchiLevelRaise σ k d G) :
@@ -618,7 +617,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : f
     norm_eq_sqrt_of_sq_eq_discr (cpow_ofNat_inv_pow _ 2)
   have hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G)
       (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G)) :=
-    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK hG hk
+    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK hG
   have hΦc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend Φ)
       (bianchiCoeffHecke σ k d 0 1 (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend G))) := by
@@ -635,7 +634,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : f
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) 0
           (bianchiCoeffHecke σ k d 0 1
             (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G)))) :=
-      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk hk' h𝔭 h𝔭p h𝔑𝔭 Φ hΦc
+      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk' h𝔭 h𝔭p h𝔑𝔭 Φ hΦc
     by_cases hpd : IsPrincipal.generator 𝔭 ∣ d
     · rcases hpd with ⟨d₁, hd₁⟩
       have hd₁₀ : d₁ ≠ 0 := right_ne_zero_of_mul (hd₁ ▸ hd₀)
@@ -655,7 +654,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : f
             (extend (bianchiHeckeTPrimeCusp σ k 𝔐 hK 𝔭 h𝔭 ⟨G, hG⟩))
             (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) 0
               (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G))) :=
-          hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk hk' h𝔭 h𝔭p h𝔐𝔭 ⟨G, hG⟩ hc
+          hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp_of_le hK hk' h𝔭 h𝔭p h𝔐𝔭 ⟨G, hG⟩ hc
         rw [eq_of_hasBianchiWhittakerExpansion hT (hT'.bianchiLevelRaise (d := d) hk' hδ) fun α _ ↦
           by rw [bianchiCoeffHecke_comm hp hd₀ hcop]]
         exact bianchiLevelRaise_mem_bianchiOldforms h𝔐 hle (Subtype.property _)
@@ -663,7 +662,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : f
             (extend (bianchiHeckeTPrimeCusp σ k 𝔐 hK 𝔭 h𝔭 ⟨G, hG⟩))
             (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) 1
               (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G))) :=
-          hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk hk' h𝔭 h𝔭p (hmax h𝔐𝔭) ⟨G, hG⟩ hc
+          hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk' h𝔭 h𝔭p (hmax h𝔐𝔭) ⟨G, hG⟩ hc
         rcases (⟨⟨(d : 𝓞 K) * IsPrincipal.generator 𝔭,
           mem_nonZeroDivisors_of_ne_zero (mul_ne_zero hd₀ hp)⟩, rfl⟩ :
             ∃ d₂ : (𝓞 K)⁰, (d₂ : 𝓞 K) = (d : 𝓞 K) * IsPrincipal.generator 𝔭) with ⟨d₂, hd₂⟩
@@ -693,21 +692,21 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq [NeZero 𝔑] (hK : f
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) 1
           (bianchiCoeffHecke σ k d 0 1
             (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G)))) :=
-      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk hk' h𝔭 h𝔭p hs𝔑 Φ hΦc
+      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk' h𝔭 h𝔭p hs𝔑 Φ hΦc
     have hT' : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k
         (extend (bianchiHeckeTPrimeCusp σ k 𝔐 hK 𝔭 h𝔭 ⟨G, hG⟩))
         (bianchiCoeffHecke σ k (IsPrincipal.generator 𝔭) (Ideal.absNorm 𝔭) 1
           (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G))) :=
-      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk hk' h𝔭 h𝔭p hs𝔐 ⟨G, hG⟩ hc
+      hasBianchiWhittakerExpansion_bianchiHeckeTPrimeCusp hK hk' h𝔭 h𝔭p hs𝔐 ⟨G, hG⟩ hc
     rw [eq_of_hasBianchiWhittakerExpansion hT (hT'.bianchiLevelRaise (d := d) hk' hδ) fun α _ ↦
       by rw [bianchiCoeffHecke_comm hp hd₀ hcop]]
     exact bianchiLevelRaise_mem_bianchiOldforms h𝔐 hle (Subtype.property _)
 
 /-- **The Hecke operators preserve the oldforms** (LMFDB `mf.bianchi.spaces`): for `K` imaginary
-quadratic of class number `1`, `k ≥ 1` and a nonzero prime `𝔭`, dividing the level or not, `T_𝔭`
-maps the oldforms of level `𝔑` to oldforms. -/
-lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
+quadratic of class number `1`, every weight `k` and a nonzero prime `𝔭`, dividing the level or not,
+`T_𝔭` maps the oldforms of level `𝔑` to oldforms. -/
+lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms [NeZero 𝔑] (hK : finrank ℚ K = 2) (h𝔭 : 𝔭 ≠ ⊥)
+    (h𝔭p : 𝔭.IsPrime) {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
     (hH : H ∈ bianchiOldforms σ k 𝔑) : (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭
       ⟨H, bianchiOldforms_le_bianchiCuspForms hK (NeZero.ne 𝔑) hH⟩ :
         HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈ bianchiOldforms σ k 𝔑 := by
@@ -717,7 +716,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiOldforms [NeZero 𝔑] (hK : finrank ℚ
     · rcases hx with ⟨𝔐, h𝔐, δ₀, hδ₀, hle, G, hG, rfl⟩
       rcases (⟨⟨δ₀, mem_nonZeroDivisors_of_ne_zero hδ₀⟩, rfl⟩ : ∃ d : (𝓞 K)⁰, (d : 𝓞 K) = δ₀) with
         ⟨d, rfl⟩
-      exact bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq hK hk hk' h𝔭 h𝔭p h𝔐 hle hG _
+      exact bianchiHeckeTPrimeCusp_mem_bianchiOldforms_of_coe_eq hK hk' h𝔭 h𝔭p h𝔐 hle hG _
         (bianchiSlash_rowScale_eq_bianchiLevelRaise _)
     · rw [(bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 ⟨x, bianchiOldforms_le_bianchiCuspForms hK
         (NeZero.ne 𝔑) (Submodule.subset_span hx)⟩).2.1.invariant.eq_zero_of_odd hodd]
@@ -777,9 +776,9 @@ lemma bianchiGLSlash_frickeMatrix_bianchiUpOperator (hK : finrank ℚ K = 2) (hk
   rw [Submonoid.coe_mul, Equiv.neg_apply]
   linear_combination -(N : 𝓞 K) * he
 
-/-- **The adjoint of `U_q` on `S_k(N)`**, for a prime `q ∣ N` and even `k ≥ 1`:
+/-- **The adjoint of `U_q` on `S_k(N)`**, for a prime `q ∣ N` and even `k`:
 `⟨U_q F, G⟩ = ⟨F, W_N (U_q (W_N G))⟩`. -/
-lemma bianchiPetersson_bianchiUpOperator (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k)
+lemma bianchiPetersson_bianchiUpOperator (hK : finrank ℚ K = 2) (hk' : Even k)
     (hd : Prime (d : 𝓞 K)) (hdN : (d : 𝓞 K) ∣ N)
     (hF : F ∈ bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k)
     (hG : G ∈ bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k) :
@@ -788,23 +787,23 @@ lemma bianchiPetersson_bianchiUpOperator (hK : finrank ℚ K = 2) (hk : k ≠ 0)
         (bianchiGLSlash σ k (frickeMatrix (N : 𝓞 K)) (bianchiUpOperator σ k d
           (bianchiGLSlash σ k (frickeMatrix (N : 𝓞 K)) G))) := by
   rw [bianchiGLSlash_frickeMatrix_bianchiUpOperator hK hk' hG]
-  exact bianchiPetersson_sum_glSlash_bianchiLevelLower hK hk hk' (isRightTransversal_glUpper hd hdN)
+  exact bianchiPetersson_sum_glSlash_bianchiLevelLower hK hk' (isRightTransversal_glUpper hd hdN)
     (isRightTransversal_glLower hd hdN) hF hG
 
 /-- **The Hecke operators preserve the newspace** (LMFDB `mf.bianchi.spaces`): for `K` imaginary
-quadratic of class number `1`, `k ≥ 1` and a nonzero prime `𝔭`, dividing the level or not, `T_𝔭`
-maps the newspace of level `𝔑` to itself. For `𝔭 ∤ 𝔑` this follows from self-adjointness, for
+quadratic of class number `1`, every weight `k` and a nonzero prime `𝔭`, dividing the level or not,
+`T_𝔭` maps the newspace of level `𝔑` to itself. For `𝔭 ∤ 𝔑` this follows from self-adjointness, for
 `𝔭 ∣ 𝔑` from the adjoint `W_𝔑 T_𝔭 W_𝔑` of `T_𝔭`, as `T_𝔭` and `W_𝔑` preserve the oldforms. -/
-lemma bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace [NeZero 𝔑] (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
+lemma bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace [NeZero 𝔑] (hK : finrank ℚ K = 2) (h𝔭 : 𝔭 ≠ ⊥)
+    (h𝔭p : 𝔭.IsPrime) (Φ : bianchiCuspForms σ 𝔑.gamma0GL k)
     (hΦ : (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈ bianchiNewSubspace σ k 𝔑) :
     (bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈
       bianchiNewSubspace σ k 𝔑 := by
-  rw [mem_bianchiNewSubspace_iff hK hk (NeZero.ne 𝔑)]
+  rw [mem_bianchiNewSubspace_iff hK (NeZero.ne 𝔑)]
   refine ⟨Subtype.property _, fun G hG ↦ ?_⟩
   have hΦ' : ∀ G ∈ bianchiOldforms σ k 𝔑,
       bianchiPetersson σ k 𝔑 (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) G = 0 :=
-    ((mem_bianchiNewSubspace_iff hK hk (NeZero.ne 𝔑)).mp hΦ).2
+    ((mem_bianchiNewSubspace_iff hK (NeZero.ne 𝔑)).mp hΦ).2
   rcases Nat.even_or_odd k with hk' | hodd
   · by_cases hle : 𝔑 ≤ 𝔭
     · rcases exists_span_eq (NeZero.ne 𝔑) with ⟨N, rfl⟩
@@ -816,7 +815,7 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace [NeZero 𝔑] (hK : finrank 
           (bianchiHeckeTPrimeCusp σ k (Ideal.span {(N : 𝓞 K)}) hK 𝔭 h𝔭 Ψ :
             HyperbolicThreeSpace → Fin (k + 1) → ℂ) = bianchiUpOperator σ k q Ψ :=
         coe_bianchiHeckeTPrime_eq_bianchiUpOperator h𝔭 hq hqp hqN _
-      rw [hT, bianchiPetersson_bianchiUpOperator hK hk hk' hqp hqN Φ.2
+      rw [hT, bianchiPetersson_bianchiUpOperator hK hk' hqp hqN Φ.2
         (bianchiOldforms_le_bianchiCuspForms hK (NeZero.ne _) hG)]
       refine hΦ' _ ?_
       have hWG : bianchiGLSlash σ k (frickeMatrix (N : 𝓞 K)) G ∈
@@ -825,14 +824,14 @@ lemma bianchiHeckeTPrimeCusp_mem_bianchiNewSubspace [NeZero 𝔑] (hK : finrank 
       have hU : bianchiUpOperator σ k q (bianchiGLSlash σ k (frickeMatrix (N : 𝓞 K)) G) ∈
           bianchiOldforms σ k (Ideal.span {(N : 𝓞 K)}) :=
         hT (Ψ := ⟨_, bianchiOldforms_le_bianchiCuspForms hK (NeZero.ne _) hWG⟩) ▸
-          bianchiHeckeTPrimeCusp_mem_bianchiOldforms hK hk h𝔭 h𝔭p hWG
+          bianchiHeckeTPrimeCusp_mem_bianchiOldforms hK h𝔭 h𝔭p hWG
       exact bianchiSlash_frickeMatrix_mem_bianchiOldforms (N : 𝓞 K) hK hU
     · have h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤ := (h𝔭p.isMaximal h𝔭).out.2 _ <|
         lt_of_le_of_ne le_sup_left fun e ↦ hle (sup_eq_left.mp e.symm)
       have hG' : G ∈ bianchiCuspForms σ 𝔑.gamma0GL k :=
         bianchiOldforms_le_bianchiCuspForms hK (NeZero.ne 𝔑) hG
-      rw [bianchiPetersson_bianchiHeckeTPrimeCusp hK hk h𝔭 h𝔭p h𝔭𝔑 Φ ⟨G, hG'⟩]
-      exact hΦ' _ (bianchiHeckeTPrimeCusp_mem_bianchiOldforms hK hk h𝔭 h𝔭p hG)
+      rw [bianchiPetersson_bianchiHeckeTPrimeCusp hK h𝔭 h𝔭p h𝔭𝔑 Φ ⟨G, hG'⟩]
+      exact hΦ' _ (bianchiHeckeTPrimeCusp_mem_bianchiOldforms hK h𝔭 h𝔭p hG)
   · rw [(bianchiHeckeTPrimeCusp σ k 𝔑 hK 𝔭 h𝔭 Φ).2.1.invariant.eq_zero_of_odd hodd,
       ← Φ.2.1.invariant.eq_zero_of_odd hodd]
     exact hΦ' G hG

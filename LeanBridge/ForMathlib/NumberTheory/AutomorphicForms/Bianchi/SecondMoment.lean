@@ -4,11 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FunctionalEqu
 # The second moment of the Fourier–Bessel coefficients of a Bianchi cusp form
 
 Let `K` be an imaginary quadratic field of class number `1`, embedded in `ℂ` by `σ`. For a Bianchi
-cusp form `F` of even weight `k ≥ 1`, with Fourier–Bessel coefficients `c(α)`, the invariant norm
+cusp form `F` of even weight `k`, with Fourier–Bessel coefficients `c(α)`, the invariant norm
 `y^k ⟨F, F⟩_k` is bounded. So Bessel's inequality for the characters `x ↦ ψ(σ(α)x / √Δ)` of
 `ℂ / σ(𝒪_K)` (`HyperbolicThreeSpace.sum_sq_norm_setIntegral_le`), at the height `y = 1 / Y`, gives
-`∑_{Y ≤ |α| < 2Y} |c(α)|² ≪ Y^{k+2}`, whence
-`∑_{α ≠ 0} |c(α)|² |α|^{-r} < ∞` for `r > k + 2`
+`∑_{Y ≤ |α| < 2Y} |c(α)|² ≪ Y^{k+2}`, whence `∑_{α ≠ 0} |c(α)|² |α|^{-r} < ∞` for `r > k + 2`
 (`HyperbolicThreeSpace.IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow`). By the inequality of
 Cauchy and Schwarz, `∑_{α ≠ 0} |c(α)| |α|^{-s} < ∞` for `s > k/2 + 2`
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.summable_norm_coeff_mul_rpow`, for a newform). This is
@@ -151,7 +150,7 @@ variable {K : Type*} [Field K] {σ : K →+* ℂ} {δ : ℂ} {x : K} {k : ℕ} {
   {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ} [NumberField K] [IsTotallyComplex K]
 
 lemma IsBianchiCuspFunction.sum_sq_le (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) (hk' : Even k)
-    (hk : k ≠ 0) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
     (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend H) c) {M : ℝ} (hM : ∀ z, bianchiNormSq H z ≤ M)
     {y : ℝ} (hy : 0 < y) (S : Finset {α : 𝓞 K // α ≠ 0}) :
@@ -188,8 +187,7 @@ lemma IsBianchiCuspFunction.sum_sq_le (hK : finrank ℚ K = 2) (hx : (σ x).im �
         conj (bianchiCharacter (σ (α.1 : K) / δ) w) * extend H (w, y) 0‖ =
           volume.real (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) *
             (‖c α‖ * y * ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ α.1 / δ‖ * y)‖) := by
-    rw [← hH.norm_bianchiFourierCoeff_apply_zero hK hx hk' hk hδ hper hc α.2 hy,
-      bianchiFourierCoeff]
+    rw [← hH.norm_bianchiFourierCoeff_apply_zero hK hx hk' hδ hper hc α.2 hy, bianchiFourierCoeff]
     have hi : Integrable (fun w : ℂ ↦ cexp (-(2 * π * I * (σ (α.1 : K) / δ * w +
         conj (σ (α.1 : K) / δ * w)))) • extend H (w, y))
         (volume.restrict (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx))) := by
@@ -242,28 +240,21 @@ lemma sq_mul_rpow_le {a t X κ A : ℝ} (hX : 0 < X) (hlo : X ≤ t) (hr : 0 ≤
     (le_mul_of_one_le_right (mul_nonneg (sq_nonneg a) hXr) h₂)
 
 /-- **The second moment of the coefficients of a periodic cuspidal function**: for `K` imaginary
-quadratic, `δ² = Δ`, a cuspidal function `H` of even weight `k ≥ 1`, periodic for `σ(𝒪_K)`, with
-bounded invariant norm and Fourier–Bessel coefficients `c(α)`, and `r > k + 2`,
+quadratic, `δ² = Δ`, a cuspidal function `H` of even weight `k`, periodic for `σ(𝒪_K)`, with bounded
+invariant norm and Fourier–Bessel coefficients `c(α)`, and `r > k + 2`,
 `∑_{α ≠ 0} |c(α)|² |α|^{-r} < ∞`. -/
 lemma IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow (hK : finrank ℚ K = 2)
-    (hx : (σ x).im ≠ 0) (hk' : Even k) (hk : k ≠ 0) (hδ : δ ^ 2 = discr K)
-    (hH : IsBianchiCuspFunction σ k H) (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
+    (hx : (σ x).im ≠ 0) (hk' : Even k) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend H) c) {M : ℝ} (hM : ∀ z, bianchiNormSq H z ≤ M)
     (hr : (k : ℝ) + 2 < r) : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖c α‖ ^ 2 * ‖σ α.1‖ ^ (-r) := by
   classical
   have hδ₀ : 0 < ‖δ‖ := norm_pos_iff.mpr (ne_zero_of_sq_eq_discr K hδ)
-  have hk₂ : (1 : ℝ) ≤ (k / 2 : ℝ) := by
-    have h₁ : 2 ≤ k := by
-      rcases hk' with ⟨m, rfl⟩
-      omega
-    have h₂ : (2 : ℝ) ≤ k := by
-      exact_mod_cast h₁
-    linarith
   have hj (α : {α : 𝓞 K // α ≠ 0}) :
       ∃ j : ℕ, (2 : ℝ) ^ j ≤ ‖σ (α.1 : K)‖ ∧ ‖σ (α.1 : K)‖ < 2 ^ (j + 1) :=
     exists_nat_pow_near (one_le_norm_apply hK α.2) one_lt_two
   choose g hg₁ hg₂ using hj
-  rcases (⟨_, rfl⟩ : ∃ κ : ℝ, κ = 2⁻¹ * rexp (-(5 / 4 * (8 * π / ‖δ‖)))) with ⟨κ, hκdef⟩
+  rcases (⟨_, rfl⟩ : ∃ κ : ℝ, κ = 4⁻¹ * rexp (-(5 / 4 * (8 * π / ‖δ‖)))) with ⟨κ, hκdef⟩
   have hκ : 0 < κ := by
     rw [hκdef]
     positivity
@@ -282,7 +273,7 @@ lemma IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow (hK : finrank ℚ K 
     have h₁ : ∑ α ∈ T with g α = j, (‖c α‖ * X⁻¹ *
         ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α.1 : K) / δ‖ * X⁻¹)‖) ^ 2 ≤
           ((X⁻¹ ^ (k / 2))⁻¹ * √M) ^ 2 :=
-      hH.sum_sq_le hK hx hk' hk hδ hper hc hM (inv_pos.mpr hX) _
+      hH.sum_sq_le hK hx hk' hδ hper hc hM (inv_pos.mpr hX) _
     have hterm (α : {α : 𝓞 K // α ≠ 0}) (hα : α ∈ T.filter fun α ↦ g α = j) :
         ‖c α‖ ^ 2 * ‖σ (α.1 : K)‖ ^ (-r) ≤ X ^ (-r) * X ^ 2 * κ⁻¹ ^ 2 * (‖c α‖ * X⁻¹ *
           ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α.1 : K) / δ‖ * X⁻¹)‖) ^ 2 := by
@@ -306,7 +297,7 @@ lemma IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow (hK : finrank ℚ K 
         rw [← e] at h₂
         exact sub_nonneg.mp h₂
       have hK₁ : κ ≤ ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α.1 : K) / δ‖ * X⁻¹)‖ := by
-        refine (exp_le_norm_besselK hk₂ ht₀).trans' ?_
+        refine (exp_le_norm_besselK_of_nonneg (by positivity) ht₀).trans' ?_
         rw [hκdef]
         refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by norm_num)
         linarith
@@ -343,12 +334,12 @@ lemma IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow (hK : finrank ℚ K 
 of `IsBianchiCuspFunction.summable_sq_norm_coeff_mul_rpow`: for `s > k/2 + 2`,
 `∑_{α ≠ 0} |c(α)| |α|^{-s} < ∞`. -/
 lemma IsBianchiCuspFunction.summable_norm_coeff_mul_rpow (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
-    (hk' : Even k) (hk : k ≠ 0) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hk' : Even k) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
     (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend H) c) {M : ℝ} (hM : ∀ z, bianchiNormSq H z ≤ M)
     (hs : (k : ℝ) / 2 + 2 < s) : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖c α‖ * ‖σ α.1‖ ^ (-s) := by
   have h₁ : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖c α‖ ^ 2 * ‖σ α.1‖ ^ (-((k : ℝ) / 2 + s)) :=
-    hH.summable_sq_norm_coeff_mul_rpow hK hx hk' hk hδ hper hc hM (by linarith)
+    hH.summable_sq_norm_coeff_mul_rpow hK hx hk' hδ hper hc hM (by linarith)
   have h₂ : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖σ α.1‖ ^ ((k : ℝ) / 2 - s) :=
     summable_norm_rpow_apply hK hx (by linarith)
   refine Summable.of_nonneg_of_le (fun α ↦ by positivity) (fun α ↦ ?_) (h₁.add h₂)
@@ -377,18 +368,18 @@ lemma IsBianchiCuspFunction.summable_norm_coeff_mul_rpow (hK : finrank ℚ K = 2
 variable [IsPrincipalIdealRing (𝓞 K)] {𝔑 : Ideal (𝓞 K)} [NeZero 𝔑]
 
 /-- **The first moment of the coefficients of a Bianchi newform**: for `K` imaginary quadratic of
-class number `1`, a newform of weight `k ≥ 1` with coefficients `c(α)`, and `s > k/2 + 2`,
+class number `1`, a newform of weight `k` with coefficients `c(α)`, and `s > k/2 + 2`,
 `∑_{α ≠ 0} |c(α)| |α|^{-s} < ∞`. -/
 lemma BianchiNewformOfWeight.summable_norm_coeff_mul_rpow (N : BianchiNewformOfWeight σ k 𝔑)
-    (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : (k : ℝ) / 2 + 2 < s) :
+    (hK : finrank ℚ K = 2) (hs : (k : ℝ) / 2 + 2 < s) :
     Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ ‖N.coeff α‖ * ‖σ α.1‖ ^ (-s) := by
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   have hF : N.toFun ∈ bianchiCuspForms σ 𝔑.gamma0GL k :=
     bianchiNewSubspace_le σ k _ N.mem_bianchiNewSubspace
   have h𝔑 : 𝔑 ≠ ⊥ := NeZero.ne 𝔑
   rcases (mem_bianchiCuspForms_iff hK h𝔑).mp hF with ⟨hH, -⟩
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hF with ⟨M, hM⟩
-  exact hH.summable_norm_coeff_mul_rpow hK hx (N.even hK) hk (cpow_ofNat_inv_pow _ 2)
+  rcases exists_bianchiNormSq_le hK h𝔑 hF with ⟨M, hM⟩
+  exact hH.summable_norm_coeff_mul_rpow hK hx (N.even hK) (cpow_ofNat_inv_pow _ 2)
     (hF.1.invariant.glSlash_glUpper h𝔑) N.hasWhittakerExpansion hM hs
 
 end HyperbolicThreeSpace

@@ -20,14 +20,14 @@ which converges absolutely and vanishes everywhere has zero coefficients
 
 So the **Fourier–Bessel coefficients** `c(α)` of a function `F` with such an expansion are well
 defined (`bianchiWhittakerCoeff`, `HasBianchiWhittakerExpansion.bianchiWhittakerCoeff_eq`); every
-form of `S_k(Γ₀(𝔑))` of weight `k ≥ 1` has an expansion with them
+form of `S_k(Γ₀(𝔑))` has an expansion with them
 (`hasBianchiWhittakerExpansion_bianchiWhittakerCoeff`), and for a cusp form they are the Fourier
-coefficients `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀` of `F` over the fundamental parallelogram of
-`σ(𝒪_K)` (`IsBianchiCuspidal.bianchiWhittakerCoeff_eq`). Hence the normalisation `c(1) = 1` of a
-Bianchi newform of weight `k` (`BianchiNewformOfWeight`) is a condition on the form `F` alone: the
+coefficients `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀` of `F` over the fundamental parallelogram of `σ(𝒪_K)`
+(`IsBianchiCuspidal.bianchiWhittakerCoeff_eq`). Hence the normalisation `c(1) = 1` of a Bianchi
+newform of weight `k` (`BianchiNewformOfWeight`) is a condition on the form `F` alone: the
 coefficients of a newform are those of its form (`BianchiNewformOfWeight.coeff_eq`), whose
 coefficient of `(1)` is `1` (`BianchiNewformOfWeight.bianchiWhittakerCoeff_one`), and conversely a
-newspace eigenform of weight `k ≥ 1` whose coefficient of `(1)` is `1` is a newform
+newspace eigenform of weight `k` whose coefficient of `(1)` is `1` is a newform
 (`BianchiNewformOfWeight.ofBianchiWhittakerCoeff`).
 
 ## Main definitions
@@ -233,30 +233,30 @@ variable {Γ : Subgroup (GL (Fin 2) (𝓞 K))} {F : HyperbolicThreeSpace → Fin
 
 /-- **The Fourier–Bessel coefficients of a cusp form are its normalised Fourier coefficients**
 (LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): for a quadratic field `K` embedded in `ℂ` by `σ`
-with `σ(K) ⊄ ℝ`, `δ² = Δ`, a level `Γ` containing the unipotent matrices `(1, a; 0, 1)`,
-`a ∈ 𝒪_K` (such as `Γ₀(𝔑)`), and a Bianchi cusp form `F` of weight `k ≥ 1` and level `Γ`,
+with `σ(K) ⊄ ℝ`, `δ² = Δ`, a level `Γ` containing the unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K`
+(such as `Γ₀(𝔑)`), and a Bianchi cusp form `F` of weight `k` and level `Γ`,
 `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀`, `μ = σ(α) / δ`, for `α ≠ 0`, the Fourier coefficient `φ_μ` being
 taken over the fundamental parallelogram of `σ(𝒪_K)`. -/
 lemma IsBianchiCuspidal.bianchiWhittakerCoeff_eq (hc : IsBianchiCuspidal σ Γ k F)
     (hF : IsBianchiModularForm σ Γ k F) (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
-    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1]) (hk : k ≠ 0)
+    (hΓ : ∀ a : 𝓞 K, ∃ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) = !![1, a; 0, 1])
     (hδ : δ ^ 2 = discr K) (hα : α ≠ 0) : bianchiWhittakerCoeff σ δ k (extend F) α =
       bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) F 1 0 /
         bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 :=
-  (hc.hasBianchiWhittakerExpansion hK hx hF hΓ hk hδ).bianchiWhittakerCoeff_eq hK hx hδ hα
+  (hc.hasBianchiWhittakerExpansion hK hx hF hΓ hδ).bianchiWhittakerCoeff_eq hK hx hδ hα
 
 variable [IsTotallyComplex K] {𝔑 : Ideal (𝓞 K)}
 
 /-- **Every Bianchi cusp form of level `Γ₀(𝔑)` is the sum of its Fourier–Bessel series** (LMFDB
 `mf.bianchi.spaces`, `mf.bianchi.newform`): for an imaginary quadratic field `K` embedded in `ℂ` by
-`σ`, every form of `S_k(Γ₀(𝔑))` of weight `k ≥ 1`, in particular every form of the newspace, has
-the Fourier–Bessel expansion of weight `k` with its Fourier–Bessel coefficients
-(`bianchiWhittakerCoeff`), for the principal square root `Δ^{1/2}` of the discriminant. -/
+`σ`, every form of `S_k(Γ₀(𝔑))`, in particular every form of the newspace, has the Fourier–Bessel
+expansion of weight `k` with its Fourier–Bessel coefficients (`bianchiWhittakerCoeff`), for the
+principal square root `Δ^{1/2}` of the discriminant. -/
 lemma hasBianchiWhittakerExpansion_bianchiWhittakerCoeff (hK : finrank ℚ K = 2)
-    (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) (hk : k ≠ 0) :
+    (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) :
     HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F)
       (bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F)) := by
-  rcases exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms hK hF hk with ⟨c, hc⟩
+  rcases exists_hasBianchiWhittakerExpansion_of_mem_bianchiCuspForms hK hF with ⟨c, hc⟩
   exact hc.hasBianchiWhittakerExpansion_bianchiWhittakerCoeff
 
 namespace BianchiNewformOfWeight
@@ -280,14 +280,14 @@ lemma bianchiWhittakerCoeff_one (hK : finrank ℚ K = 2) :
   (G.coeff_eq hK one_ne_zero).symm.trans G.coeff_one
 
 variable (σ 𝔑) in
-/-- A **Bianchi newform** of weight `k ≥ 1` (LMFDB `mf.bianchi.newform`) given by its function: over
-an imaginary quadratic field `K` of class number `1`, a form `F` of the newspace `S_k(𝔑)^new` which
-is an eigenform of every arithmetic Hecke operator `T_𝔭` (`bianchiHeckeTPrimeArith`), with
-eigenvalues `a_𝔭`, and whose Fourier–Bessel coefficient (`bianchiWhittakerCoeff`) of `(1)` is `1`,
-with its Fourier–Bessel coefficients. With `BianchiNewformOfWeight.bianchiWhittakerCoeff_one`, the
+/-- A **Bianchi newform** of weight `k` (LMFDB `mf.bianchi.newform`) given by its function: over an
+imaginary quadratic field `K` of class number `1`, a form `F` of the newspace `S_k(𝔑)^new` which is
+an eigenform of every arithmetic Hecke operator `T_𝔭` (`bianchiHeckeTPrimeArith`), with eigenvalues
+`a_𝔭`, and whose Fourier–Bessel coefficient (`bianchiWhittakerCoeff`) of `(1)` is `1`, with its
+Fourier–Bessel coefficients. With `BianchiNewformOfWeight.bianchiWhittakerCoeff_one`, the
 normalisation `c(1) = 1` of `BianchiNewformOfWeight` is exactly this condition on `F`. -/
-noncomputable def ofBianchiWhittakerCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hF : F ∈ bianchiNewSubspace σ k 𝔑) (a : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} → ℂ)
+noncomputable def ofBianchiWhittakerCoeff (hK : finrank ℚ K = 2) (hF : F ∈ bianchiNewSubspace σ k 𝔑)
+    (a : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥} → ℂ)
     (ha : ∀ 𝔭, (bianchiHeckeTPrimeArith σ k 𝔑 𝔭.1 𝔭.2.2
       ⟨F, bianchiNewSubspace_le_bianchiModularForms σ k 𝔑 hF⟩ :
         HyperbolicThreeSpace → Fin (k + 1) → ℂ) = a 𝔭 • F)
@@ -299,7 +299,7 @@ noncomputable def ofBianchiWhittakerCoeff (hK : finrank ℚ K = 2) (hk : k ≠ 0
   isEigen := ha
   coeff := bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend F)
   hasWhittakerExpansion :=
-    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiNewSubspace_le σ k 𝔑 hF) hk
+    hasBianchiWhittakerExpansion_bianchiWhittakerCoeff hK (bianchiNewSubspace_le σ k 𝔑 hF)
   coeff_one := h₁
 
 end BianchiNewformOfWeight

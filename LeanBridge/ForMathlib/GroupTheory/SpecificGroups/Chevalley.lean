@@ -11,9 +11,10 @@ The Chevalley groups of types `A`, `B`, `C`, `D` over the finite field `𝔽_q` 
 * `C(n, q) = Sp(2n, q)`, Mathlib's `Matrix.symplecticGroup (Fin n) F`;
 * `D(n, q) = Ω⁺(2n, q)`, the group `Ω` of the hyperbolic form of dimension `2n`.
 
-For a nondegenerate quadratic form `Q` over a field in which `2` is invertible, `Ω(Q)` is the
-kernel of the spinor norm `SO(Q) → F^× / (F^×)²`. This covers odd `q` only: in characteristic `2`,
-`Ω` is the kernel of the Dickson invariant, which is not available, and is not defined here.
+For a nondegenerate quadratic form `Q` over a field in which `2` is invertible, `Ω(Q)` is the kernel
+of the spinor norm `SO(Q) → F^× / (F^×)²`. This covers odd `q` only: in characteristic `2`, `Ω` is
+the kernel of the Dickson invariant in even dimension (`QuadraticForm.dicksonOmegaGroup`) and `SO`
+itself in odd dimension (LMFDB `group.omega`); it is not defined here.
 
 ## Main definitions
 

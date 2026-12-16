@@ -17,8 +17,9 @@ quotient of `Ω(Q)` by its scalar automorphisms.
 For even `q` the LMFDB takes `Ω(2m + 1, q) = SO(2m + 1, q)`, the special orthogonal group of the
 parabolic form, which `QuadraticForm.nondegenerate_parabolicForm'` shows to be nondegenerate in
 characteristic `2` as well. The groups `Ω^±(2m, q)` for even `q`, kernels of the Dickson invariant
-`g ↦ dim ker (g - 1) mod 2` (the knowl's quasideterminant), are not defined here: that the Dickson
-invariant is a homomorphism on `O(Q)` is not proved.
+`g ↦ dim ker (g - 1) mod 2` (the knowl's quasideterminant), are not defined here: they are
+`QuadraticForm.dicksonOmegaPlusGroup` and `QuadraticForm.dicksonOmegaMinusGroup`, and the Dickson
+invariant is a homomorphism on `O(Q)` (`QuadraticForm.dicksonInvariant`).
 
 ## Main definitions
 

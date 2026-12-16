@@ -6,8 +6,8 @@ import Mathlib.Algebra.Module.ZLattice.Summable
 # Bounds for cuspidal functions
 
 Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`, and `H` a cuspidal function
-(`HyperbolicThreeSpace.IsBianchiCuspFunction`) of even weight `k ≥ 1`, periodic for `σ(𝒪_K)`. Then
-`H` has a Fourier–Bessel expansion
+(`HyperbolicThreeSpace.IsBianchiCuspFunction`) of even weight `k`, periodic for `σ(𝒪_K)`. Then `H`
+has a Fourier–Bessel expansion
 (`HyperbolicThreeSpace.IsBianchiCuspFunction.hasBianchiWhittakerExpansion`)
 `H(x, y) = ∑_{α ≠ 0} c(α) y W_k(u, 4π|μ|y) ψ(μx)`, `μ = σ(α) / √Δ`, and for `y` bounded below the
 exponential decay of the `K`-Bessel functions bounds `y^k ⟨H, H⟩_k` in terms of a bound for the
@@ -15,7 +15,7 @@ exponential decay of the `K`-Bessel functions bounds `y^k ⟨H, H⟩_k` in terms
 
 * the invariant norm `y^k ⟨H, H⟩_k` is bounded above any height
   (`HyperbolicThreeSpace.IsBianchiCuspFunction.exists_bianchiNormSq_le`), the coefficients being
-  bounded by the size of `H` at one height, as `K_{k/2}(t) ≥ e^{-5t/4} / 2`;
+  bounded by the size of `H` at one height, as `|K_{k/2}(t)| ≥ e^{-5t/4} / 4`;
 * a **Sturm bound** (`HyperbolicThreeSpace.exists_bianchiNormSq_le_half`): if `y^k ⟨H, H⟩_k ≤ M` on
   `ℋ₃`, then `|c(α)| ≤ |μ|^{k/2+1} √M / K_{k/2}(4π)`, by the Fourier coefficient at height
   `1 / |μ|`, and so if `c(α) = 0` for `|σ(α)| ≤ B`, with `B` only depending on `K`, `k` and `y₁`,
@@ -23,7 +23,7 @@ exponential decay of the `K`-Bessel functions bounds `y^k ⟨H, H⟩_k` in terms
 
 ## Main results
 
-* `Complex.exp_le_norm_besselK`: the lower bound of `K_r`, `r ≥ 1`.
+* `Complex.exp_le_norm_besselK_of_nonneg`: the lower bound of `K_r`, `r ≥ 0`.
 * `HyperbolicThreeSpace.summable_exp_neg_mul_norm`: the series `∑_{α ≠ 0} e^{-b|σ(α)|}` converges.
 * `HyperbolicThreeSpace.IsBianchiCuspFunction.hasBianchiWhittakerExpansion`: the Fourier–Bessel
   expansion of a periodic cuspidal function.
@@ -43,10 +43,11 @@ namespace Complex
 
 variable {x : ℝ}
 
-/-- **The lower bound of `K_r`**: for `r ≥ 1` and `x > 0`, `|K_r(x)| ≥ e^{-5x/4} / 2`, by the
-integrand of `K_r(x)` on `[1, 2]`, where `t^{r-1} ≥ 1` and `t + 1/t ≤ 5/2`. -/
-lemma exp_le_norm_besselK {r : ℝ} (hr : 1 ≤ r) (hx : 0 < x) :
-    2⁻¹ * rexp (-(5 / 4 * x)) ≤ ‖besselK (r : ℂ) x‖ := by
+/-- **The lower bound of `K_r`**: for `r ≥ 0` and `x > 0`, `|K_r(x)| ≥ e^{-5x/4} / 4`, by the
+integrand of `K_r(x)` on `[1, 2]`, where `t^{r-1} ≥ t⁻¹ ≥ 1/2` and `t + 1/t ≤ 5/2`. The order `0`,
+that of the Fourier–Bessel functions of weight `0`, is included. -/
+lemma exp_le_norm_besselK_of_nonneg {r : ℝ} (hr : 0 ≤ r) (hx : 0 < x) :
+    4⁻¹ * rexp (-(5 / 4 * x)) ≤ ‖besselK (r : ℂ) x‖ := by
   have h : ∀ t ∈ Ioi (0 : ℝ), besselKIntegrand (r : ℂ) x t =
       ((t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) : ℝ) : ℂ) := by
     intro t ht
@@ -60,26 +61,33 @@ lemma exp_le_norm_besselK {r : ℝ} (hr : 1 ≤ r) (hx : 0 < x) :
   have hnn (t : ℝ) (ht : t ∈ Ioi (0 : ℝ)) : 0 ≤ t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) :=
     mul_nonneg (rpow_nonneg (mem_Ioi.mp ht).le _) (exp_pos _).le
   have hsub : Ioc (1 : ℝ) 2 ⊆ Ioi 0 := fun t ht ↦ zero_lt_one.trans ht.1
-  have hlow : rexp (-(5 / 4 * x)) ≤ ∫ t in Ioi 0, t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) := by
+  have hlow :
+      2⁻¹ * rexp (-(5 / 4 * x)) ≤ ∫ t in Ioi 0, t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) := by
     have h₁ : ∫ t in Ioc (1 : ℝ) 2, t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) ≤
         ∫ t in Ioi 0, t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) :=
       setIntegral_mono_set hint ((ae_restrict_iff' measurableSet_Ioi).mpr (.of_forall hnn))
         (.of_forall hsub)
     refine h₁.trans' ?_
-    have h₂ : ∫ t in Ioc (1 : ℝ) 2, rexp (-(5 / 4 * x)) = rexp (-(5 / 4 * x)) := by
+    have h₂ : ∫ t in Ioc (1 : ℝ) 2, 2⁻¹ * rexp (-(5 / 4 * x)) = 2⁻¹ * rexp (-(5 / 4 * x)) := by
       norm_num
     rw [← h₂]
-    refine setIntegral_mono_on (by simp) (hint.mono_set hsub) measurableSet_Ioc fun t ht ↦ ?_
+    refine setIntegral_mono_on (integrableOn_const measure_Ioc_lt_top.ne) (hint.mono_set hsub)
+      measurableSet_Ioc fun t ht ↦ ?_
     have ht₀ : 0 < t := zero_lt_one.trans ht.1
-    have h₃ : 1 ≤ t ^ (r - 1) := one_le_rpow ht.1.le (by linarith)
+    have h₃ : 2⁻¹ ≤ t ^ (r - 1) := by
+      have h₅ : t ^ (-1 : ℝ) ≤ t ^ (r - 1) := rpow_le_rpow_of_exponent_le ht.1.le (by linarith)
+      rw [rpow_neg_one] at h₅
+      exact (inv_anti₀ ht₀ ht.2).trans h₅
     have h₄ : t + t⁻¹ ≤ 5 / 2 := by
       have h₅ : t⁻¹ ≤ 1 := inv_le_one_of_one_le₀ ht.1.le
       have h₆ : t * t⁻¹ = 1 := mul_inv_cancel₀ ht₀.ne'
-      nlinarith [ht.1, ht.2]
+      nlinarith [ht.2]
     have h₇ : rexp (-(5 / 4 * x)) ≤ rexp (-(x / 2) * (t + t⁻¹)) := exp_le_exp.mpr (by nlinarith)
-    exact h₇.trans (le_mul_of_one_le_left (exp_pos _).le h₃)
+    exact mul_le_mul h₃ h₇ (exp_pos _).le (rpow_nonneg ht₀.le _)
+  have e : (4 : ℝ)⁻¹ * rexp (-(5 / 4 * x)) = 2⁻¹ * (2⁻¹ * rexp (-(5 / 4 * x))) := by
+    ring1
   rw [besselK, setIntegral_congr_fun measurableSet_Ioi h, integral_complex_ofReal, norm_mul,
-    norm_real, norm_inv, RCLike.norm_ofNat]
+    norm_real, norm_inv, RCLike.norm_ofNat, e]
   exact mul_le_mul_of_nonneg_left (hlow.trans (Real.le_norm_self _)) (by norm_num)
 
 end Complex
@@ -88,12 +96,6 @@ namespace HyperbolicThreeSpace
 
 variable {K : Type*} [Field K] {σ : K →+* ℂ} {δ : ℂ} {x : K} {k : ℕ} {u : ℂ} {μ : ℂ} {t t₀ : ℝ}
   {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ} {c : 𝓞 K → ℂ}
-
-lemma one_le_div_two (hk' : Even k) (hk : k ≠ 0) : (1 : ℝ) ≤ (k : ℝ) / 2 := by
-  have h : 2 ≤ k := Nat.le_of_dvd (Nat.pos_of_ne_zero hk) hk'.two_dvd
-  have h' : (2 : ℝ) ≤ k := by
-    exact_mod_cast h
-  linarith
 
 variable (k t) in
 lemma norm_bianchiWhittakerVector_apply (hu : ‖u‖ = 1) (j : Fin (k + 1)) :
@@ -409,11 +411,11 @@ lemma IsBianchiCuspFunction.setIntegral_extend_eq_zero (hK : finrank ℚ K = 2)
     (fun l hl w ↦ extend_add_eq_of_glSlash_glUpper_eq hper hy hl w) hP hP' h₁
 
 /-- **The Fourier–Bessel expansion of a periodic cuspidal function**: for a quadratic field `K`
-embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, a cuspidal function `H` of even weight
-`k ≥ 1`, periodic for `σ(𝒪_K)`, is the sum of its Fourier–Bessel series, whose coefficients are its
+embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, a cuspidal function `H` of even weight `k`,
+periodic for `σ(𝒪_K)`, is the sum of its Fourier–Bessel series, whose coefficients are its
 normalised Fourier coefficients. -/
 lemma IsBianchiCuspFunction.hasBianchiWhittakerExpansion (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
-    (hk' : Even k) (hk : k ≠ 0) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hk' : Even k) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
     (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H) :
     HasBianchiWhittakerExpansion σ δ k (extend H) fun α ↦
       bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) H 1 0 /
@@ -422,7 +424,7 @@ lemma IsBianchiCuspFunction.hasBianchiWhittakerExpansion (hK : finrank ℚ K = 2
   have hP : IsAddFundamentalDomain (bianchiScaledLattice σ 1)
       (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) volume :=
     isAddFundamentalDomain_bianchiScaledLattice_one hK hx
-  refine hF.hasBianchiWhittakerExpansion_of_finrank_eq_two hK hx exists_mem_glUnipotents hk hδ
+  refine hF.hasBianchiWhittakerExpansion_of_finrank_eq_two hK hx exists_mem_glUnipotents hδ
     fun z ↦ ?_
   let m : ℂ → Fin (k + 1) → ℂ := fun ν ↦ bianchiFourierMode ν
     (bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) ν H) z
@@ -435,8 +437,8 @@ lemma IsBianchiCuspFunction.hasBianchiWhittakerExpansion (hK : finrank ℚ K = 2
     (hF.hasSum_bianchiFourierMode hK hx z exists_mem_glUnipotents)
 
 lemma IsBianchiCuspFunction.norm_bianchiFourierCoeff_apply_zero (hK : finrank ℚ K = 2)
-    (hx : (σ x).im ≠ 0) (hk' : Even k) (hk : k ≠ 0) (hδ : δ ^ 2 = discr K)
-    (hH : IsBianchiCuspFunction σ k H) (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
+    (hx : (σ x).im ≠ 0) (hk' : Even k) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend H) c) {α : 𝓞 K} (hα : α ≠ 0) {y : ℝ}
     (hy : 0 < y) : ‖bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx))
       (σ (α : K) / δ) H y 0‖ = ‖c α‖ * y * ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ α / δ‖ * y)‖ := by
@@ -464,11 +466,11 @@ lemma IsBianchiCuspFunction.norm_bianchiFourierCoeff_apply_zero (hK : finrank �
           1 0 / bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0) •
             bianchiWhittakerFunction (σ α / δ) k :=
     hF.fourierMode_eq_smul_bianchiWhittakerFunction _
-      (span_integralLatticeBasis_le_cuspTranslations hK hx exists_mem_glUnipotents) hk hν
+      (span_integralLatticeBasis_le_cuspTranslations hK hx exists_mem_glUnipotents) hν
       (ZSpan.isAddFundamentalDomain' _ volume) hPb hdual
   have hcα : c α = bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx))
       (σ α / δ) H 1 0 / bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 :=
-    hc.coeff_eq hK hx hδ (hH.hasBianchiWhittakerExpansion hK hx hk' hk hδ hper) hα
+    hc.coeff_eq hK hx hδ (hH.hasBianchiWhittakerExpansion hK hx hk' hδ hper) hα
   have hz : bianchiFourierMode (σ α / δ) (bianchiFourierCoeff
       (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) H)
         (.mk (WithLp.toLp 2 (0, y)) hy) 0 =
@@ -491,12 +493,12 @@ lemma IsBianchiCuspFunction.norm_bianchiFourierCoeff_apply_zero (hK : finrank �
   rw [hz, norm_mul, norm_mul, norm_real, Real.norm_of_nonneg hy.le, hW0, ← mul_assoc]
 
 lemma IsBianchiCuspFunction.norm_coeff_mul_norm_besselK_le (hK : finrank ℚ K = 2)
-    (hx : (σ x).im ≠ 0) (hk' : Even k) (hk : k ≠ 0) (hδ : δ ^ 2 = discr K)
-    (hH : IsBianchiCuspFunction σ k H) (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
+    (hx : (σ x).im ≠ 0) (hk' : Even k) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k H)
+    (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend H) c) {α : 𝓞 K} (hα : α ≠ 0) {y A : ℝ}
     (hy : 0 < y) (hA : ∀ w : ℂ, ‖extend H (w, y)‖ ≤ A) :
     ‖c α‖ * y * ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ α / δ‖ * y)‖ ≤ A := by
-  rw [← hH.norm_bianchiFourierCoeff_apply_zero hK hx hk' hk hδ hper hc hα hy]
+  rw [← hH.norm_bianchiFourierCoeff_apply_zero hK hx hk' hδ hper hc hα hy]
   exact (norm_le_pi_norm _ 0).trans
     (norm_bianchiFourierCoeff_le_of_forall (ZSpan.fundamentalDomain_isBounded _) hA)
 
@@ -512,13 +514,13 @@ lemma le_mul_norm_div_mul (hK : finrank ℚ K = 2) (hδ₀ : δ ≠ 0) {y₁ : �
   rwa [mul_one] at h₁
 
 /-- **The invariant norm of a periodic cuspidal function is bounded above any height**: for `K`
-imaginary quadratic and `H` a cuspidal function of even weight `k ≥ 1`, periodic for `σ(𝒪_K)`, the
+imaginary quadratic and `H` a cuspidal function of even weight `k`, periodic for `σ(𝒪_K)`, the
 function `y^k ⟨H, H⟩_k` is bounded on the points of height at least `y₁ > 0`: at height
-`y₂ = y₁ / 2`, `H` is bounded, say by `C`, so that `|c(α)| y₂ K_{k/2}(4π|μ|y₂) ≤ C`, and
-`K_{k/2}(t) ≥ e^{-5t/4} / 2`. -/
+`y₂ = y₁ / 2`, `H` is bounded, say by `C`, so that `|c(α)| y₂ |K_{k/2}(4π|μ|y₂)| ≤ C`, and
+`|K_{k/2}(t)| ≥ e^{-5t/4} / 4` (`Complex.exp_le_norm_besselK_of_nonneg`). -/
 lemma IsBianchiCuspFunction.exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk' : Even k)
-    (hk : k ≠ 0) (hH : IsBianchiCuspFunction σ k H)
-    (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H) {y₁ : ℝ} (hy₁ : 0 < y₁) :
+    (hH : IsBianchiCuspFunction σ k H) (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H) {y₁ : ℝ}
+    (hy₁ : 0 < y₁) :
     ∃ M : ℝ, ∀ z : HyperbolicThreeSpace, y₁ ≤ z.height → bianchiNormSq H z ≤ M := by
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   have hδ : ((discr K : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 = discr K := cpow_ofNat_inv_pow _ 2
@@ -528,28 +530,27 @@ lemma IsBianchiCuspFunction.exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk
   have hc : HasBianchiWhittakerExpansion σ δ k (extend H) fun α ↦
       bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx)) (σ α / δ) H 1 0 /
         bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0 :=
-    hH.hasBianchiWhittakerExpansion hK hx hk' hk hδ hper
+    hH.hasBianchiWhittakerExpansion hK hx hk' hδ hper
   have hy₂ : 0 < y₁ / 2 := half_pos hy₁
   rcases hH.exists_norm_extend_le hK hx hper hy₂ with ⟨C, hC⟩
   have hC₀ : 0 ≤ C := (norm_nonneg _).trans (hC 0)
-  have hr : 1 ≤ (k / 2 : ℝ) := one_le_div_two hk' hk
-  have hE : 0 ≤ 2 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) := by
+  have hE : 0 ≤ 4 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) := by
     positivity
   have hcE (α : 𝓞 K) (hα : α ≠ 0) : ‖bianchiFourierCoeff (ZSpan.fundamentalDomain
       (integralLatticeBasis σ hK hx)) (σ α / δ) H 1 0 / bianchiWhittakerVector k
-        (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0‖ ≤ 2 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
+        (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0‖ ≤ 4 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
           ‖σ α / δ‖ ^ (k / 2 + 1) * rexp (5 / 2 * π * ‖σ α / δ‖ * y₁) := by
     have hs : 0 < ‖σ (α : K) / δ‖ := norm_pos_iff.mpr (div_ne_zero ((map_ne_zero σ).mpr
       (RingOfIntegers.coe_ne_zero_iff.mpr hα)) hδ₀)
     have h₁ : ‖bianchiFourierCoeff (ZSpan.fundamentalDomain (integralLatticeBasis σ hK hx))
         (σ α / δ) H 1 0 / bianchiWhittakerVector k (σ α / δ / ‖σ α / δ‖) (4 * π * ‖σ α / δ‖) 0‖ *
           (y₁ / 2) * ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ α / δ‖ * (y₁ / 2))‖ ≤ C :=
-      hH.norm_coeff_mul_norm_besselK_le hK hx hk' hk hδ hper hc hα hy₂ hC
+      hH.norm_coeff_mul_norm_besselK_le hK hx hk' hδ hper hc hα hy₂ hC
     have ht : 0 < 4 * π * ‖σ (α : K) / δ‖ * (y₁ / 2) := by
       positivity
-    have h₂ : 2⁻¹ * rexp (-(5 / 4 * (4 * π * ‖σ (α : K) / δ‖ * (y₁ / 2)))) ≤
+    have h₂ : 4⁻¹ * rexp (-(5 / 4 * (4 * π * ‖σ (α : K) / δ‖ * (y₁ / 2)))) ≤
         ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α : K) / δ‖ * (y₁ / 2))‖ :=
-      exp_le_norm_besselK hr ht
+      exp_le_norm_besselK_of_nonneg (by positivity) ht
     have e₁ : 5 / 4 * (4 * π * ‖σ (α : K) / δ‖ * (y₁ / 2)) = 5 / 2 * π * ‖σ (α : K) / δ‖ * y₁ := by
       ring1
     rw [e₁, Real.exp_neg] at h₂
@@ -561,20 +562,20 @@ lemma IsBianchiCuspFunction.exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk
         at h₁ hc₀ ⊢
     have he : 0 < rexp (5 / 2 * π * ‖σ (α : K) / δ‖ * y₁) := exp_pos _
     generalize rexp (5 / 2 * π * ‖σ (α : K) / δ‖ * y₁) = e at h₂ he ⊢
-    have h₃ : c₀ * (y₁ / 2) * (2⁻¹ * e⁻¹) ≤ C :=
+    have h₃ : c₀ * (y₁ / 2) * (4⁻¹ * e⁻¹) ≤ C :=
       (mul_le_mul_of_nonneg_left h₂ (by positivity)).trans h₁
-    have h₄ : c₀ ≤ 2 * C * (y₁ / 2)⁻¹ * e := by
-      have h₅ : c₀ * (y₁ / 2) * (2⁻¹ * e⁻¹) * (2 * (y₁ / 2)⁻¹ * e) ≤ C * (2 * (y₁ / 2)⁻¹ * e) :=
+    have h₄ : c₀ ≤ 4 * C * (y₁ / 2)⁻¹ * e := by
+      have h₅ : c₀ * (y₁ / 2) * (4⁻¹ * e⁻¹) * (4 * (y₁ / 2)⁻¹ * e) ≤ C * (4 * (y₁ / 2)⁻¹ * e) :=
         mul_le_mul_of_nonneg_right h₃ (by positivity)
-      have e₂ : c₀ * (y₁ / 2) * (2⁻¹ * e⁻¹) * (2 * (y₁ / 2)⁻¹ * e) = c₀ := by
+      have e₂ : c₀ * (y₁ / 2) * (4⁻¹ * e⁻¹) * (4 * (y₁ / 2)⁻¹ * e) = c₀ := by
         field_simp
       rw [e₂] at h₅
       linarith
     have h₆ : 1 ≤ ‖δ‖ ^ (k / 2 + 1) * ‖σ (α : K) / δ‖ ^ (k / 2 + 1) := by
       rw [← mul_pow, norm_div, mul_div_cancel₀ _ hδ'.ne']
       exact one_le_pow₀ (one_le_norm_apply hK hα)
-    have e₃ : 2 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) * ‖σ (α : K) / δ‖ ^ (k / 2 + 1) * e =
-        2 * C * (y₁ / 2)⁻¹ * e * (‖δ‖ ^ (k / 2 + 1) * ‖σ (α : K) / δ‖ ^ (k / 2 + 1)) := by
+    have e₃ : 4 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) * ‖σ (α : K) / δ‖ ^ (k / 2 + 1) * e =
+        4 * C * (y₁ / 2)⁻¹ * e * (‖δ‖ ^ (k / 2 + 1) * ‖σ (α : K) / δ‖ ^ (k / 2 + 1)) := by
       ring1
     rw [e₃]
     exact h₄.trans (le_mul_of_one_le_right (by positivity) h₆)
@@ -583,10 +584,10 @@ lemma IsBianchiCuspFunction.exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk
   have hsum : HasSum (fun α : {α : 𝓞 K // α ≠ 0} ↦ rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * y₁)))
       (∑' α : {α : 𝓞 K // α ≠ 0}, rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * y₁))) :=
     (summable_exp_neg_norm_div hK hx hδ₀ hy₁).hasSum
-  refine ⟨2 ^ k * (2 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
+  refine ⟨2 ^ k * (4 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
     bianchiTailConstant k (4 * π * y₁ / ‖δ‖) *
       ∑' b : {α : 𝓞 K // α ≠ 0}, rexp (-(3 / 4 * π * ‖σ b.1 / δ‖ * y₁))) ^ 2, fun z hz ↦ ?_⟩
-  have h₁ : z.height ^ (k / 2) * ‖H z‖ ≤ 2 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
+  have h₁ : z.height ^ (k / 2) * ‖H z‖ ≤ 4 * C * (y₁ / 2)⁻¹ * ‖δ‖ ^ (k / 2 + 1) *
       bianchiTailConstant k (4 * π * y₁ / ‖δ‖) *
         ∑' α : {α : 𝓞 K // α ≠ 0}, rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * y₁)) :=
     height_pow_mul_norm_le_of_hasSum (norm_eq_sqrt_of_sq_eq_discr hδ) hc ht₁
@@ -599,15 +600,15 @@ lemma IsBianchiCuspFunction.exists_bianchiNormSq_le (hK : finrank ℚ K = 2) (hk
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h₂ h₁ 2) (by positivity)
 
 variable (σ) in
-/-- **The Sturm bound**: for `K` imaginary quadratic, an even weight `k ≥ 1` and `y₁ > 0`, there is
-`B` such that if `H` is a cuspidal function, periodic for `σ(𝒪_K)`, with `y^k ⟨H, H⟩_k ≤ M` on `ℋ₃`,
+/-- **The Sturm bound**: for `K` imaginary quadratic, an even weight `k` and `y₁ > 0`, there is `B`
+such that if `H` is a cuspidal function, periodic for `σ(𝒪_K)`, with `y^k ⟨H, H⟩_k ≤ M` on `ℋ₃`,
 whose Fourier–Bessel coefficients `c(α)` vanish for `|σ(α)| ≤ B`, then `y^k ⟨H, H⟩_k ≤ M / 2` at
 height at least `y₁`: the Fourier coefficient at height `1 / |μ|` gives
 `|c(α)| ≤ |μ|^{k/2+1} √M / K_{k/2}(4π)`, and the terms of the Fourier–Bessel series with
 `|σ(α)| > B` have a sum tending to `0` with `B⁻¹`. -/
-lemma exists_bianchiNormSq_le_half (hK : finrank ℚ K = 2) (hk' : Even k) (hk : k ≠ 0) {y₁ : ℝ}
-    (hy₁ : 0 < y₁) : ∃ B : ℝ, ∀ (H : HyperbolicThreeSpace → Fin (k + 1) → ℂ) (c : 𝓞 K → ℂ)
-      (M : ℝ), IsBianchiCuspFunction σ k H → (∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H) →
+lemma exists_bianchiNormSq_le_half (hK : finrank ℚ K = 2) (hk' : Even k) {y₁ : ℝ} (hy₁ : 0 < y₁) :
+    ∃ B : ℝ, ∀ (H : HyperbolicThreeSpace → Fin (k + 1) → ℂ) (c : 𝓞 K → ℂ) (M : ℝ),
+      IsBianchiCuspFunction σ k H → (∀ a : 𝓞 K, glSlash σ k (glUpper a) H = H) →
         HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend H) c →
           (∀ z, bianchiNormSq H z ≤ M) → (∀ α : 𝓞 K, α ≠ 0 → ‖σ α‖ ≤ B → c α = 0) →
             ∀ z : HyperbolicThreeSpace, y₁ ≤ z.height → bianchiNormSq H z ≤ M / 2 := by
@@ -641,7 +642,7 @@ lemma exists_bianchiNormSq_le_half (hK : finrank ℚ K = 2) (hk' : Even k) (hk :
     have h₁ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ *
         ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹)‖ ≤
           (‖σ (α : K) / δ‖⁻¹ ^ (k / 2))⁻¹ * √M :=
-      hH.norm_coeff_mul_norm_besselK_le hK hx hk' hk hδ hper hc hα hy
+      hH.norm_coeff_mul_norm_besselK_le hK hx hk' hδ hper hc hα hy
         (norm_extend_le_of_bianchiNormSq_le hM hk' hy)
     have e : 4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹ = 4 * π := by
       field_simp

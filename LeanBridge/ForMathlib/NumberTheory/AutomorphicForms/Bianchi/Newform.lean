@@ -28,8 +28,8 @@ only formalised in weight `2` (`HasBianchiFourierBesselExpansion`), the weight o
 Bianchi newforms, so newforms are defined in weight `2` only, while the knowl defines them in every
 weight: for `F` in the convention of `bianchiSlash`, the function `y F` is the one of the knowl. The
 orthogonality conditions include the integrability of the integrands, which holds for cusp forms. At
-level `Γ₀(𝔑)`, over `K` of class number `1` and for `k ≥ 1`: the integrals do not depend on the
-fundamental domain (`bianchiPetersson_eq`), the newspace has a basis of newforms
+level `Γ₀(𝔑)`, over `K` of class number `1` and in every weight `k`: the integrals do not depend on
+the fundamental domain (`bianchiPetersson_eq`), the newspace has a basis of newforms
 (`span_range_toFun`, `linearIndependent_range_toFun`), the eigenvalues `a_𝔭` are real in the given
 embedding (`BianchiNewformOfWeight.conj_eigenvalue`) and the coefficients of index `𝔭` for `𝔭 ∤ 𝔑`
 (`BianchiNewformOfWeight.eigenvalue_eq_idealCoeff`). That the `a_𝔭` are totally real algebraic

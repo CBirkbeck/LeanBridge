@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 # The functional equation of the L-function of a Bianchi newform
 
 Let `K` be an imaginary quadratic field of class number `1`, embedded in `ℂ` by `σ`, and `F` a
-Bianchi newform of even weight `k = 2m ≥ 1` and level `(n)`, with `F ∣ W_n = λ F`, `λ = ±1`, for the
+Bianchi newform of even weight `k = 2m` and level `(n)`, with `F ∣ W_n = λ F`, `λ = ±1`, for the
 Fricke involution `W_n`. The **central function** `ψ(y) = y^m F_m(0, y)`
 (`HyperbolicThreeSpace.bianchiCentralFunction`) satisfies `ψ(1 / (|n| y)) = (-1)^m λ ψ(y)`, since
 `W_n (0, y) = (0, 1 / (|n| y))` with an antidiagonal automorphy factor, and it decays rapidly at
@@ -583,10 +583,10 @@ lemma mul_ne_zero_of_two_mul_re_pos {s : ℂ} (hs : 0 < (2 * s).re) :
 variable [IsTotallyComplex K]
 
 lemma norm_coeff_le_of_bianchiNormSq_le (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) (hk' : Even k)
-    (hk : k ≠ 0) (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k F)
+    (hδ : δ ^ 2 = discr K) (hH : IsBianchiCuspFunction σ k F)
     (hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) F = F)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend F) c) {M : ℝ} (hM : ∀ z, bianchiNormSq F z ≤ M)
-    {α : 𝓞 K} (hα : α ≠ 0) : ‖c α‖ ≤ 2 * rexp (5 * π) * √M * ‖σ α / δ‖ ^ (k / 2 + 1) := by
+    {α : 𝓞 K} (hα : α ≠ 0) : ‖c α‖ ≤ 4 * rexp (5 * π) * √M * ‖σ α / δ‖ ^ (k / 2 + 1) := by
   have hδ₀ : δ ≠ 0 := ne_zero_of_sq_eq_discr K hδ
   have hμ : 0 < ‖σ (α : K) / δ‖ := norm_pos_iff.mpr (div_ne_zero ((map_ne_zero σ).mpr
     (RingOfIntegers.coe_ne_zero_iff.mpr hα)) hδ₀)
@@ -594,14 +594,13 @@ lemma norm_coeff_le_of_bianchiNormSq_le (hK : finrank ℚ K = 2) (hx : (σ x).im
   have h₁ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ *
       ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹)‖ ≤
         (‖σ (α : K) / δ‖⁻¹ ^ (k / 2))⁻¹ * √M :=
-    hH.norm_coeff_mul_norm_besselK_le hK hx hk' hk hδ hper hc hα hy
+    hH.norm_coeff_mul_norm_besselK_le hK hx hk' hδ hper hc hα hy
       (norm_extend_le_of_bianchiNormSq_le hM hk' hy)
-  have hr : 1 ≤ (k / 2 : ℝ) := one_le_div_two hk' hk
   have ht : 0 < 4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹ := by
     positivity
-  have h₂ : 2⁻¹ * rexp (-(5 / 4 * (4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹))) ≤
+  have h₂ : 4⁻¹ * rexp (-(5 / 4 * (4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹))) ≤
       ‖besselK ((k / 2 : ℝ) : ℂ) (4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹)‖ :=
-    Complex.exp_le_norm_besselK hr ht
+    exp_le_norm_besselK_of_nonneg (by positivity) ht
   have e₁ : 4 * π * ‖σ (α : K) / δ‖ * ‖σ (α : K) / δ‖⁻¹ = 4 * π := by
     field_simp
   have e₂ : 5 / 4 * (4 * π) = 5 * π := by
@@ -611,16 +610,16 @@ lemma norm_coeff_le_of_bianchiNormSq_le (hK : finrank ℚ K = 2) (hx : (σ x).im
   have hc₀ : 0 ≤ ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ := by
     positivity
   have h₃ :
-      ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (2⁻¹ * (rexp (5 * π))⁻¹) ≤ (‖σ (α : K) / δ‖⁻¹ ^ (k / 2))⁻¹ * √M :=
+      ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (4⁻¹ * (rexp (5 * π))⁻¹) ≤ (‖σ (α : K) / δ‖⁻¹ ^ (k / 2))⁻¹ * √M :=
     (mul_le_mul_of_nonneg_left h₂ hc₀).trans h₁
   have he : 0 < rexp (5 * π) := Real.exp_pos _
   rw [inv_pow, inv_inv] at h₃
-  have h₄ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (2⁻¹ * (rexp (5 * π))⁻¹) *
-      (2 * rexp (5 * π) * ‖σ (α : K) / δ‖) ≤
-        ‖σ (α : K) / δ‖ ^ (k / 2) * √M * (2 * rexp (5 * π) * ‖σ (α : K) / δ‖) :=
+  have h₄ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (4⁻¹ * (rexp (5 * π))⁻¹) *
+      (4 * rexp (5 * π) * ‖σ (α : K) / δ‖) ≤
+        ‖σ (α : K) / δ‖ ^ (k / 2) * √M * (4 * rexp (5 * π) * ‖σ (α : K) / δ‖) :=
     mul_le_mul_of_nonneg_right h₃ (by positivity)
-  have e₃ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (2⁻¹ * (rexp (5 * π))⁻¹) *
-      (2 * rexp (5 * π) * ‖σ (α : K) / δ‖) = ‖c α‖ := by
+  have e₃ : ‖c α‖ * ‖σ (α : K) / δ‖⁻¹ * (4⁻¹ * (rexp (5 * π))⁻¹) *
+      (4 * rexp (5 * π) * ‖σ (α : K) / δ‖) = ‖c α‖ := by
     field_simp
   rw [e₃] at h₄
   refine h₄.trans_eq ?_
@@ -629,32 +628,32 @@ lemma norm_coeff_le_of_bianchiNormSq_le (hK : finrank ℚ K = 2) (hx : (σ x).im
 
 variable [IsPrincipalIdealRing (𝓞 K)]
 
-/-- **Exponential decay of a cusp form**: for `K` imaginary quadratic of class number `1`, `k ≥ 1`
-even and `F` in `S_k(𝔑)`, `𝔑 ≠ 0`, there are `C` and `a > 0` with `y^{k/2} |F(x, y)| ≤ C e^{-ay}`
-for `y ≥ 1`. -/
-lemma exists_height_pow_mul_norm_le_exp (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k)
-    (h𝔑 : 𝔑 ≠ ⊥) (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) : ∃ C a : ℝ, 0 < a ∧
+/-- **Exponential decay of a cusp form**: for `K` imaginary quadratic of class number `1`, `k` even
+and `F` in `S_k(𝔑)`, `𝔑 ≠ 0`, there are `C` and `a > 0` with `y^{k/2} |F(x, y)| ≤ C e^{-ay}` for
+`y ≥ 1`. -/
+lemma exists_height_pow_mul_norm_le_exp (hK : finrank ℚ K = 2) (hk' : Even k) (h𝔑 : 𝔑 ≠ ⊥)
+    (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) : ∃ C a : ℝ, 0 < a ∧
     ∀ z : HyperbolicThreeSpace, 1 ≤ z.height → z.height ^ (k / 2) * ‖F z‖ ≤
     C * rexp (-a * z.height) := by
   rcases exists_span_eq h𝔑 with ⟨N, rfl⟩
   rcases (mem_bianchiCuspForms_iff hK h𝔑).mp hF with ⟨hH, -⟩
   have hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) F = F := fun a ↦
     hF.1.invariant.glSlash_eq (glUpper_mem_gamma0GL a N)
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hF with ⟨M, hM⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hF with ⟨M, hM⟩
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   have hδ : ((discr K : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 = discr K := cpow_ofNat_inv_pow _ 2
   have hδ₀ : (discr K : ℂ) ^ (2⁻¹ : ℂ) ≠ 0 := ne_zero_of_sq_eq_discr K hδ
   generalize (discr K : ℂ) ^ (2⁻¹ : ℂ) = δ at hδ hδ₀
   have hδ' : 0 < ‖δ‖ := norm_pos_iff.mpr hδ₀
-  rcases (⟨_, hH.hasBianchiWhittakerExpansion hK hx hk' hk hδ hper⟩ :
+  rcases (⟨_, hH.hasBianchiWhittakerExpansion hK hx hk' hδ hper⟩ :
     ∃ e : 𝓞 K → ℂ, HasBianchiWhittakerExpansion σ δ k (extend F) e) with ⟨e, hc⟩
-  have hE : 0 ≤ 2 * rexp (5 * π) * √M := by
+  have hE : 0 ≤ 4 * rexp (5 * π) * √M := by
     positivity
   have ht₁ : 0 < 4 * π / ‖δ‖ := by
     positivity
   have ha : 0 < 3 / 4 * π / ‖δ‖ := by
     positivity
-  refine ⟨2 * rexp (5 * π) * √M * bianchiTailConstant k (4 * π / ‖δ‖) *
+  refine ⟨4 * rexp (5 * π) * √M * bianchiTailConstant k (4 * π / ‖δ‖) *
     ((∑' α : {α : 𝓞 K // α ≠ 0}, rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * 1))) * rexp (3 / 4 * π / ‖δ‖)),
     3 / 4 * π / ‖δ‖, ha, fun z hz ↦ ?_⟩
   have hy₁ : 0 < z.height := z.height_pos
@@ -662,8 +661,8 @@ lemma exists_height_pow_mul_norm_le_exp (hK : finrank ℚ K = 2) (hk : k ≠ 0) 
       rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * z.height)) := summable_exp_neg_norm_div hK hx hδ₀ hy₁
   have hs₁ : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * 1)) :=
     summable_exp_neg_norm_div hK hx hδ₀ one_pos
-  have h₁ : z.height ^ (k / 2) * ‖F z‖ ≤
-      2 * rexp (5 * π) * √M * bianchiTailConstant k (4 * π / ‖δ‖) *
+  have h₁ : z.height ^ (k / 2) * ‖F z‖ ≤ 4 * rexp (5 * π) * √M *
+      bianchiTailConstant k (4 * π / ‖δ‖) *
         ∑' α : {α : 𝓞 K // α ≠ 0}, rexp (-(3 / 4 * π * ‖σ α.1 / δ‖ * z.height)) :=
     height_pow_mul_norm_le_of_hasSum (norm_eq_sqrt_of_sq_eq_discr hδ) hc ht₁
     (fun α hα ↦ div_ne_zero ((map_ne_zero σ).mpr (RingOfIntegers.coe_ne_zero_iff.mpr hα)) hδ₀)
@@ -686,21 +685,21 @@ lemma exists_height_pow_mul_norm_le_exp (hK : finrank ℚ K = 2) (hk : k ≠ 0) 
         ring1
       rw [e] at h₄
       nlinarith [h₄]
-    have hT : 0 ≤ 2 * rexp (5 * π) * √M * bianchiTailConstant k (4 * π / ‖δ‖) :=
+    have hT : 0 ≤ 4 * rexp (5 * π) * √M * bianchiTailConstant k (4 * π / ‖δ‖) :=
       mul_nonneg hE (bianchiTailConstant_nonneg _)
     refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ hT).trans_eq ?_)
     ring1
   · refine (le_mul_norm_div_mul (σ := σ) hK hδ₀ hy₁ hα).trans' ?_
     refine div_le_div_of_nonneg_right ?_ hδ'.le
     nlinarith [Real.pi_pos]
-  · refine (norm_coeff_le_of_bianchiNormSq_le hK hx hk' hk hδ hH hper hc hM hα).trans ?_
+  · refine (norm_coeff_le_of_bianchiNormSq_le hK hx hk' hδ hH hper hc hM hα).trans ?_
     refine le_mul_of_one_le_right (by positivity) ?_
     exact Real.one_le_exp (by positivity)
 
-lemma bianchiCentralFunction_isBigO_atTop (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k)
-    (h𝔑 : 𝔑 ≠ ⊥) (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) (r : ℝ) :
+lemma bianchiCentralFunction_isBigO_atTop (hK : finrank ℚ K = 2) (hk' : Even k) (h𝔑 : 𝔑 ≠ ⊥)
+    (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k) (r : ℝ) :
     bianchiCentralFunction k F =O[atTop] (· ^ r) := by
-  rcases exists_height_pow_mul_norm_le_exp hK hk hk' h𝔑 hF with ⟨C, a, ha, h⟩
+  rcases exists_height_pow_mul_norm_le_exp hK hk' h𝔑 hF with ⟨C, a, ha, h⟩
   have h₁ : bianchiCentralFunction k F =O[atTop] fun y : ℝ ↦ rexp (-a * y) := by
     refine IsBigO.of_bound C ((eventually_ge_atTop 1).mono fun y hy ↦ ?_)
     have hy₀ : 0 < y := one_pos.trans_le hy
@@ -714,13 +713,13 @@ lemma bianchiCentralFunction_isBigO_atTop (hK : finrank ℚ K = 2) (hk : k ≠ 0
     exact mul_le_mul_of_nonneg_left (norm_extend_apply_le _ hy₀) (pow_nonneg hy₀.le _)
   exact h₁.trans (isLittleO_exp_neg_mul_rpow_atTop ha r).isBigO
 
-lemma bianchiCentralFunction_isBigO_nhdsGT (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hk' : Even k)
+lemma bianchiCentralFunction_isBigO_nhdsGT (hK : finrank ℚ K = 2) (hk' : Even k)
     (hF : F ∈ bianchiCuspForms σ (Ideal.span {n}).gamma0GL k) {a : ℂ} (ha : ‖a‖ = 1)
     (h : bianchiSlash k (slRepresentative σ (frickeMatrix n)) F = a • F) (r : ℝ) :
     bianchiCentralFunction k F =O[𝓝[>] 0] (· ^ (-r)) := by
   have hσ' : 0 < ‖σ (n : K)‖ := norm_apply_pos σ n
   have h₁ : bianchiCentralFunction k F =O[atTop] (· ^ r) :=
-    bianchiCentralFunction_isBigO_atTop hK hk hk' (NeZero.ne (Ideal.span {n})) hF r
+    bianchiCentralFunction_isBigO_atTop hK hk' (NeZero.ne (Ideal.span {n})) hF r
   have ht : Tendsto (fun y : ℝ ↦ (‖σ (n : K)‖ * y)⁻¹) (𝓝[>] 0) atTop := by
     refine tendsto_inv_nhdsGT_zero.comp ?_
     have h₂ : Tendsto (fun y : ℝ ↦ ‖σ (n : K)‖ * y) (𝓝 0) (𝓝 (‖σ (n : K)‖ * 0)) :=
@@ -745,15 +744,14 @@ lemma bianchiCentralFunction_isBigO_nhdsGT (hK : finrank ℚ K = 2) (hk : k ≠ 
 /-- **The Mellin transform of the central function of a cusp form is entire**, for a form with
 `F ∣ W_n = a F`, `|a| = 1`, as the central function decays rapidly at `∞` and, by the Fricke
 involution, at `0`. -/
-lemma differentiable_mellin_bianchiCentralFunction (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hk' : Even k) (hF : F ∈ bianchiCuspForms σ (Ideal.span {n}).gamma0GL k) {a : ℂ} (ha : ‖a‖ = 1)
+lemma differentiable_mellin_bianchiCentralFunction (hK : finrank ℚ K = 2) (hk' : Even k)
+    (hF : F ∈ bianchiCuspForms σ (Ideal.span {n}).gamma0GL k) {a : ℂ} (ha : ‖a‖ = 1)
     (h : bianchiSlash k (slRepresentative σ (frickeMatrix n)) F = a • F) :
     Differentiable ℂ (mellin (bianchiCentralFunction k F)) :=
   fun s ↦ mellin_differentiableAt_of_isBigO_rpow
     ((continuousOn_bianchiCentralFunction hF.1.analyticAt).locallyIntegrableOn measurableSet_Ioi)
-    (bianchiCentralFunction_isBigO_atTop hK hk hk' (NeZero.ne (Ideal.span {n})) hF (-(s.re + 1)))
-    (lt_add_one _) (bianchiCentralFunction_isBigO_nhdsGT hK hk hk' hF ha h (s.re - 1))
-    (sub_one_lt _)
+    (bianchiCentralFunction_isBigO_atTop hK hk' (NeZero.ne (Ideal.span {n})) hF (-(s.re + 1)))
+    (lt_add_one _) (bianchiCentralFunction_isBigO_nhdsGT hK hk' hF ha h (s.re - 1)) (sub_one_lt _)
 
 namespace BianchiNewformOfWeight
 
@@ -797,17 +795,17 @@ lemma completedL_add_one_sub (hK : finrank ℚ K = 2) (hs : N.HasSign ε) (s : �
   ring1
 
 /-- **The completed L-function of a Bianchi newform is entire** (LMFDB `mf.bianchi.sign`). -/
-lemma differentiable_completedL (hK : finrank ℚ K = 2) (hk : k ≠ 0) (hs : N.HasSign ε) :
+lemma differentiable_completedL (hK : finrank ℚ K = 2) (hs : N.HasSign ε) :
     Differentiable ℂ N.completedL := by
   have ha : ‖-ε‖ = 1 := by
     rcases hs.eq_one_or_eq_neg_one (N.toFun_ne_zero hK) with rfl | rfl <;> simp
   have h₁ : Differentiable ℂ (mellin (bianchiCentralFunction k N.toFun)) :=
-    differentiable_mellin_bianchiCentralFunction hK hk (N.even hK)
+    differentiable_mellin_bianchiCentralFunction hK (N.even hK)
       (bianchiNewSubspace_le σ k _ N.mem_bianchiNewSubspace) ha (bianchiSlash_toFun hs)
   refine Differentiable.mul (fun s ↦ ?_) (h₁.comp (by fun_prop))
   exact differentiableAt_id.const_cpow (Or.inl (ofReal_norm_apply_ne_zero σ n))
 
-lemma hasSum_mul_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : ℂ}
+lemma hasSum_mul_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) {s : ℂ}
     (hs : (k / 2 : ℕ) + 3 < (2 * s).re) : HasSum (fun α : {α : 𝓞 K // α ≠ 0} ↦
       ((4 * π / √|(discr K : ℝ)| : ℝ) : ℂ) ^ (-(2 * s)) * (2 ^ (2 * s - 2) * Gamma s ^ 2) *
         (N.coeff α * ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s))))
@@ -822,9 +820,9 @@ lemma hasSum_mul_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s 
   rcases (mem_bianchiCuspForms_iff hK h𝔑).mp hF with ⟨hH, -⟩
   have hper : ∀ a : 𝓞 K, glSlash σ k (glUpper a) N.toFun = N.toFun :=
     hF.1.invariant.glSlash_glUpper h𝔑
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hF with ⟨M, hM⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hF with ⟨M, hM⟩
   refine (hasSum_mellin_bianchiCentralFunction hK hx (N.even hK) hδ N.hasWhittakerExpansion
-    (fun α hα ↦ norm_coeff_le_of_bianchiNormSq_le hK hx (N.even hK) hk hδ hH hper
+    (fun α hα ↦ norm_coeff_le_of_bianchiNormSq_le hK hx (N.even hK) hδ hH hper
       N.hasWhittakerExpansion hM hα) hs).congr_fun fun α ↦ ?_
   have hd : 0 < √|(discr K : ℝ)| := Real.sqrt_pos.mpr (abs_discr_pos K)
   have e₁ : 4 * π * ‖σ (α.1 : K) / (discr K : ℂ) ^ (2⁻¹ : ℂ)‖ =
@@ -836,20 +834,20 @@ lemma hasSum_mul_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s 
   ring1
 
 /-- **The Dirichlet series of a Bianchi newform converges** for `Re(2s) > k/2 + 3`. -/
-lemma summable_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : ℂ}
+lemma summable_coeff_mul_norm_cpow (hK : finrank ℚ K = 2) {s : ℂ}
     (hs : (k / 2 : ℕ) + 3 < (2 * s).re) :
     Summable fun α : {α : 𝓞 K // α ≠ 0} ↦ N.coeff α * ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s)) :=
-  (summable_mul_left_iff (mul_ne_zero_of_two_mul_re_pos
-    (hs.trans_le' (by positivity)))).mp (hasSum_mul_coeff_mul_norm_cpow hK hk hs).summable
+  (summable_mul_left_iff (mul_ne_zero_of_two_mul_re_pos (hs.trans_le' (by positivity)))).mp
+    (hasSum_mul_coeff_mul_norm_cpow hK hs).summable
 
 /-- **The completed L-function of a Bianchi newform in terms of its Dirichlet series** (LMFDB
 `mf.bianchi.sign`): for `Re(2s) > k/2 + 3`,
 `Λ(F, s) = |n|^s (4π / √|Δ|)^{-2s} 2^{2s-2} Γ(s)² ∑_{α ≠ 0} c(α) |α|^{-2s}`. -/
-lemma completedL_eq_tsum (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : ℂ}
-    (hs : (k / 2 : ℕ) + 3 < (2 * s).re) : N.completedL s = ((‖σ (n : K)‖ : ℝ) : ℂ) ^ s *
-    (((4 * π / √|(discr K : ℝ)| : ℝ) : ℂ) ^ (-(2 * s)) * (2 ^ (2 * s - 2) * Gamma s ^ 2) *
-      ∑' α : {α : 𝓞 K // α ≠ 0}, N.coeff α * ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s))) := by
-  rw [completedL, ← (hasSum_mul_coeff_mul_norm_cpow hK hk hs).tsum_eq, tsum_mul_left]
+lemma completedL_eq_tsum (hK : finrank ℚ K = 2) {s : ℂ} (hs : (k / 2 : ℕ) + 3 < (2 * s).re) :
+    N.completedL s = ((‖σ (n : K)‖ : ℝ) : ℂ) ^ s *
+      (((4 * π / √|(discr K : ℝ)| : ℝ) : ℂ) ^ (-(2 * s)) * (2 ^ (2 * s - 2) * Gamma s ^ 2) *
+        ∑' α : {α : 𝓞 K // α ≠ 0}, N.coeff α * ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s))) := by
+  rw [completedL, ← (hasSum_mul_coeff_mul_norm_cpow hK hs).tsum_eq, tsum_mul_left]
 
 variable (σ) in
 lemma sq_norm_generator (hK : finrank ℚ K = 2) (𝔞 : Ideal (𝓞 K)) :
@@ -866,7 +864,7 @@ lemma cpow_neg_two_mul_eq {r : ℝ} (hr : 0 < r) (s : ℂ) :
 `∑_{α ≠ 0} c(α) |α|^{-2s}` is `w` times `L(F, s) = ∑_𝔞 c(𝔞) N(𝔞)^{-s}`, where `𝔞` runs over the
 nonzero ideals of `𝒪_K` and `w` is the number of units of `𝒪_K`, as `c(uα) = c(α)` for the units
 `u`. -/
-lemma tsum_coeff_mul_norm_cpow_eq (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : ℂ}
+lemma tsum_coeff_mul_norm_cpow_eq (hK : finrank ℚ K = 2) {s : ℂ}
     (hs : (k / 2 : ℕ) + 3 < (2 * s).re) : ∑' α : {α : 𝓞 K // α ≠ 0}, N.coeff α *
       ((‖σ α.1‖ : ℝ) : ℂ) ^ (-(2 * s)) = Nat.card (𝓞 K)ˣ * ∑' 𝔞 : {𝔞 : Ideal (𝓞 K) // 𝔞 ≠ ⊥},
         N.idealCoeff 𝔞 * (Ideal.absNorm 𝔞.1 : ℂ) ^ (-s) := by
@@ -911,7 +909,7 @@ lemma tsum_coeff_mul_norm_cpow_eq (hK : finrank ℚ K = 2) (hk : k ≠ 0) {s : �
   have hsum : Summable fun p : (𝓞 K)ˣ × {𝔞 : Ideal (𝓞 K) // 𝔞 ≠ ⊥} ↦
       N.idealCoeff p.2 * (Ideal.absNorm p.2.1 : ℂ) ^ (-s) := by
     simpa only [Function.comp_def, Equiv.ofBijective_apply, hterm] using
-      (Equiv.ofBijective e he).summable_iff.mpr (summable_coeff_mul_norm_cpow (N := N) hK hk hs)
+      (Equiv.ofBijective e he).summable_iff.mpr (summable_coeff_mul_norm_cpow (N := N) hK hs)
   rw [← (Equiv.ofBijective e he).tsum_eq]
   simp only [Equiv.ofBijective_apply, hterm]
   rw [hsum.tsum_prod, tsum_fintype]
@@ -932,7 +930,7 @@ lemma coeff_eq_one_of_norm_eq_one (hK : finrank ℚ K = 2) {α : 𝓞 K} (hα : 
 
 /-- **The completed L-function of a Bianchi newform is not identically `0`**, as its Dirichlet
 series tends to the number of units of `𝒪_K` at `+∞`, since `c(u) = c(1) = 1` for the units `u`. -/
-lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ s, N.completedL s ≠ 0 := by
+lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) : ∃ s, N.completedL s ≠ 0 := by
   classical
   have hre (t : ℝ) : (2 * (t : ℂ)).re = 2 * t := by
     simp
@@ -942,7 +940,7 @@ lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ s,
     linarith
   have hb : Summable fun α : {α : 𝓞 K // α ≠ 0} ↦
       ‖N.coeff α * ((‖σ (α.1 : K)‖ : ℝ) : ℂ) ^ (-(2 * ((((k / 2 : ℕ) + 4 : ℝ) : ℂ))))‖ :=
-    (summable_coeff_mul_norm_cpow (N := N) hK hk hs₀).norm
+    (summable_coeff_mul_norm_cpow (N := N) hK hs₀).norm
   have hnormx (α : {α : 𝓞 K // α ≠ 0}) (t : ℝ) :
       ‖((‖σ (α.1 : K)‖ : ℝ) : ℂ) ^ (-(2 * (t : ℂ)))‖ = ‖σ (α.1 : K)‖ ^ (-(2 * t)) := by
     have hα : 0 < ‖σ (α.1 : K)‖ := one_pos.trans_le (one_le_norm_apply hK α.2)
@@ -991,7 +989,7 @@ lemma exists_completedL_ne_zero (hK : finrank ℚ K = 2) (hk : k ≠ 0) : ∃ s,
     rw [hre]
     linarith
   refine ⟨t, ?_⟩
-  rw [completedL_eq_tsum hK hk hst]
+  rw [completedL_eq_tsum hK hst]
   exact mul_ne_zero (cpow_ne_zero_iff.mpr (Or.inl (ofReal_norm_apply_ne_zero σ n)))
     (mul_ne_zero (mul_ne_zero_of_two_mul_re_pos (hst.trans_le' (by positivity))) ht₁)
 
@@ -1030,16 +1028,16 @@ lemma eq_neg_one_pow_analyticOrderNatAt {f : ℂ → ℂ} (hf : Differentiable �
   exact (mul_right_cancel₀ hg₀ (tendsto_nhds_unique (hlim₁.congr' hkey) hlim₂)).symm
 
 /-- **The parity of the order of vanishing at the centre** (LMFDB `mf.bianchi.sign`): for `K`
-imaginary quadratic of class number `1` and a newform `F` of weight `k ≥ 1` and level `(n)`, of sign
+imaginary quadratic of class number `1` and a newform `F` of weight `k` and level `(n)`, of sign
 `ε`, the order of vanishing `r` of `Λ(F, s)` at the centre `s = (k/2 + 1) / 2` of the functional
 equation satisfies `(-1)^{k/2+1} ε = (-1)^r`. So for `k = 2`, it is even when `F` has sign `+1` and
 odd otherwise. -/
 lemma BianchiNewformOfWeight.neg_one_pow_mul_eq_neg_one_pow_analyticOrderNatAt
-    {N : BianchiNewformOfWeight σ k (Ideal.span {n})} {ε : ℂ} (hK : finrank ℚ K = 2) (hk : k ≠ 0)
+    {N : BianchiNewformOfWeight σ k (Ideal.span {n})} {ε : ℂ} (hK : finrank ℚ K = 2)
     (hs : N.HasSign ε) : (-1) ^ (k / 2 + 1) * ε =
       (-1) ^ analyticOrderNatAt N.completedL ((((k / 2 : ℕ) : ℂ) + 1) / 2) := by
-  rcases exists_completedL_ne_zero (N := N) hK hk with ⟨s₀, hs₀⟩
-  refine eq_neg_one_pow_analyticOrderNatAt (differentiable_completedL hK hk hs) hs₀ fun s ↦ ?_
+  rcases exists_completedL_ne_zero (N := N) hK with ⟨s₀, hs₀⟩
+  refine eq_neg_one_pow_analyticOrderNatAt (differentiable_completedL hK hs) hs₀ fun s ↦ ?_
   rw [mul_div_cancel₀ _ (two_ne_zero : (2 : ℂ) ≠ 0)]
   exact completedL_add_one_sub hK hs s
 

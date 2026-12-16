@@ -584,13 +584,13 @@ lemma IsBianchiSlashInvariant.mono {Γ₁ Γ₂ : Subgroup (GL (Fin 2) (𝓞 K))
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
 /-- **The adjoint of a trace of `F ∣ (1, 0; 0, q)`**: for `K` imaginary quadratic of class number
-`1`, `k ≥ 1` even, `F, G ∈ S_k(N)`, `r_i` representing the right cosets of `Γ₀(N) ∩ Γ⁰(q)` in
-`Γ₀(N)` and `t_j` those of `Γ₀(Nq)` in `Γ₀(N)`,
+`1`, `k` even, `F, G ∈ S_k(N)`, `r_i` representing the right cosets of `Γ₀(N) ∩ Γ⁰(q)` in `Γ₀(N)`
+and `t_j` those of `Γ₀(Nq)` in `Γ₀(N)`,
 `⟨∑_i (F ∣ (1, 0; 0, q)) ∣ r_i, G⟩ = ⟨F, ∑_j (G ∣ (q, 0; 0, 1)) ∣ t_j⟩`. Both sides are the integral
 of the `Γ₀(Nq)`-invariant function `y^k ⟨F, G ∣ (q, 0; 0, 1)⟩_k` over a fundamental domain of
 `Γ̄₀(Nq)`. -/
-lemma bianchiPetersson_sum_glSlash_bianchiLevelLower (hK : finrank ℚ K = 2) (hk : k ≠ 0)
-    (hk' : Even k) {κ : Type*} [Fintype ι] [Fintype κ] {t : κ → GL (Fin 2) (𝓞 K)}
+lemma bianchiPetersson_sum_glSlash_bianchiLevelLower (hK : finrank ℚ K = 2) (hk' : Even k)
+    {κ : Type*} [Fintype ι] [Fintype κ] {t : κ → GL (Fin 2) (𝓞 K)}
     (hr : IsRightTransversal (gamma0Upper N q) (Ideal.span {(N : 𝓞 K)}).gamma0GL r)
     (ht : IsRightTransversal (Ideal.span {((N * q : (𝓞 K)⁰) : 𝓞 K)}).gamma0GL
       (Ideal.span {(N : 𝓞 K)}).gamma0GL t)
@@ -618,8 +618,8 @@ lemma bianchiPetersson_sum_glSlash_bianchiLevelLower (hK : finrank ℚ K = 2) (h
   have hcont {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
       (hH : H ∈ bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k) : Continuous H :=
     continuous_of_analyticAt hH.1.analyticAt
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hF with ⟨MF, hMF⟩
-  rcases exists_bianchiNormSq_le hK hk h𝔑 hG with ⟨MG, hMG⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hF with ⟨MF, hMF⟩
+  rcases exists_bianchiNormSq_le hK h𝔑 hG with ⟨MG, hMG⟩
   have hAinv : ∀ δ ∈ gamma0Upper N q, glSlash σ k δ (bianchiLevelLower σ k q F) =
       bianchiLevelLower σ k q F := fun δ hδ ↦ glSlash_bianchiLevelLower hk'
     (hF.1.invariant.mono fun γ hγ ↦ mem_gamma0GL_span_iff.mpr
@@ -723,9 +723,9 @@ lemma bianchiPetersson_sum_glSlash_bianchiLevelLower (hK : finrank ℚ K = 2) (h
 
 variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] in
 /-- **`T_𝔭` is self-adjoint on `S_k(𝔑)` for a prime `𝔭 ∤ 𝔑`** (LMFDB `mf.bianchi.spaces`), for `K`
-imaginary quadratic of class number `1` and `k ≥ 1`: `⟨T_𝔭 F, G⟩ = ⟨F, T_𝔭 G⟩`. -/
-lemma bianchiPetersson_bianchiHeckeTPrime (hK : finrank ℚ K = 2) (hk : k ≠ 0) {𝔑 : Ideal (𝓞 K)}
-    [NeZero 𝔑] {𝔭 : Ideal (𝓞 K)} (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤)
+imaginary quadratic of class number `1` and every weight `k`: `⟨T_𝔭 F, G⟩ = ⟨F, T_𝔭 G⟩`. -/
+lemma bianchiPetersson_bianchiHeckeTPrime (hK : finrank ℚ K = 2) {𝔑 : Ideal (𝓞 K)} [NeZero 𝔑]
+    {𝔭 : Ideal (𝓞 K)} (h𝔭 : 𝔭 ≠ ⊥) (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ 𝔑 = ⊤)
     {Φ Ψ : bianchiModularForms σ 𝔑.gamma0GL k}
     (hΦ : (Φ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈ bianchiCuspForms σ 𝔑.gamma0GL k)
     (hΨ : (Ψ : HyperbolicThreeSpace → Fin (k + 1) → ℂ) ∈ bianchiCuspForms σ 𝔑.gamma0GL k) :
@@ -760,7 +760,7 @@ lemma bianchiPetersson_bianchiHeckeTPrime (hK : finrank ℚ K = 2) (hk : k ≠ 0
       isRightTransversal_gamma0_mul hqp rfl rfl
     rw [coe_bianchiHeckeTPrime_eq_sum_glSlash_bianchiLevelLower h𝔭 hq𝔭 htr₁ Φ,
       coe_bianchiHeckeTPrime_eq_sum_glSlash_bianchiLevelRaise h𝔭 h𝔭p h𝔭𝔑 hq𝔭 htr₂ Ψ]
-    exact bianchiPetersson_sum_glSlash_bianchiLevelLower hK hk hk' htr₁ htr₂ hΦ hΨ
+    exact bianchiPetersson_sum_glSlash_bianchiLevelLower hK hk' htr₁ htr₂ hΦ hΨ
   · rw [hTΦ.1.invariant.eq_zero_of_odd hodd, hΨ.1.invariant.eq_zero_of_odd hodd,
       hΦ.1.invariant.eq_zero_of_odd hodd, hTΨ.1.invariant.eq_zero_of_odd hodd]
 

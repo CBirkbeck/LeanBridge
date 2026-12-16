@@ -132,6 +132,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Bas
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImage
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImageGenus
@@ -392,6 +393,7 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.AffineLineGroup
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.AlmostSimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Chevalley
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.ChevalleySimple
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Conformal
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.CyclicIndexTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.CyclicIndexTwoClassification
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.DihedralSymmetries
@@ -418,12 +420,14 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.ModularMaximalCyclic
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroup
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupCharTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupIndex
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupSimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Orthogonal
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalClassification
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OtherDihedralSemidirect
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL2ZModFive
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.QuasisimpleAlmostSimple
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SpinCover
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SupersolvableExamples
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SupersolvableSmallOrder
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Unitary
@@ -446,6 +450,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.CliffordAlgebra.CenterDiscriminant
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelExponent
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
@@ -791,6 +796,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GritsenkoLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GritsenkoLiftCuspForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GritsenkoLiftModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GritsenkoLiftSummable
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeModularForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeOperator
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicOperations
@@ -1101,6 +1107,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes
 import LeanBridge.ForMathlib.NumberTheory.LocalField.WildSegments
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.AlgebraicGroup
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor
+import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorPositivity
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Determinant
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Embedding
@@ -1471,6 +1478,8 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Label
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.LieGroup
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MatrixLieAlgebra
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MaximalSubgroup
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MaximalSubgroupFinite
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MinimalSupergroupInfinite
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MomentMatrix
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.NormalizerCircle
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.OneParameter

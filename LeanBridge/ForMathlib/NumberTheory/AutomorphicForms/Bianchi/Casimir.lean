@@ -17,8 +17,9 @@ complexification is `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)`, through `X ⊗ c ↦
 operators** `Ψ = H₁² / 2 + E₁F₁ + F₁E₁` and `Ψ' = H₂² / 2 + E₂F₂ + F₂E₂`.
 
 A function `F : ℋ₃ → ℂ^{k+1}` lifts to `Φ_F(g) = (F ∣_k g)(j)` on `SL(2, ℂ)`, where `j = (0, 1)`,
-and is **harmonic** when `Ψ` and `Ψ'` act on `Φ_F` by the scalars by which they act on the
-coefficient system of weight `k` forms.
+and is **harmonic** when `Ψ` and `Ψ'` act on `Φ_F` by `(k² - 4) / 8`: for `k = 2n + 2 ≥ 2` the
+scalar by which they act on the coefficient system `Sym^n ⊗ conj(Sym^n)` of weight `k` forms, and in
+weight `0` the scalar `-1/2`, for which the Fourier–Bessel functions are `y K₀(4π|μ|y) ψ(μx)`.
 
 ## Main definitions
 
@@ -228,10 +229,11 @@ noncomputable def bianchiLift : SL(2, ℂ) → Fin (k + 1) → ℂ :=
   fun g ↦ bianchiSlash k g F basePoint
 
 /-- The scalar `(k² - 4) / 8` by which the Casimir operators act on the lifts of Bianchi modular
-forms of weight `k`. For even `k`, these lifts generate automorphic representations with the
+forms of weight `k`. For even `k ≥ 2`, these lifts generate automorphic representations with the
 infinitesimal character of the coefficient system `Sym^n ⊗ conj(Sym^n)`, `n = (k - 2) / 2`, whose
 minimal `SU(2)`-type is `Sym^{2n+2} = Sym^k`, and each Casimir operator acts on `Sym^n` by
-`n (n + 2) / 2 = (k² - 4) / 8`. -/
+`n (n + 2) / 2 = (k² - 4) / 8`. In weight `0` the scalar is `-1/2`, the value of `n (n + 2) / 2` at
+`n = -1`, and no coefficient system has this infinitesimal character. -/
 noncomputable def harmonicEigenvalue : ℂ :=
   ((k : ℂ) ^ 2 - 4) / 8
 
