@@ -6,6 +6,7 @@ import LeanBridge.ForMathlib.Algebra.Category.DualPairCat
 import LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.Closure
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.InducedOperation
+import LeanBridge.ForMathlib.Algebra.Lie.UniversalEnveloping.ComplexPslTwo
 import LeanBridge.ForMathlib.Algebra.Lie.UniversalEnveloping.ComplexSlTwo
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Arithmetic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear
@@ -585,6 +586,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CuspFunctionB
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CuspTranslations
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensional
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensionalWeightZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierBessel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierCoefficient
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierInversion
@@ -635,11 +637,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.UpperHalfSpac
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.UpperHalfSpaceModel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WeightTwo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerCoefficient
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerExpansionWeightZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerHarmonic
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerHecke
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerRadial
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerSlash
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerUnique
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerUniqueWeightZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.AdelicGroup
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.AutomorphicForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.GL2.AutomorphicFormSpace
@@ -746,6 +750,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CoefficientFie
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspCriterion
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspForm
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormReindex
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormsFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DefiningPolynomial
@@ -801,6 +806,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoM
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.InvariantMeasure
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenCuspForm
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenDegreeOne
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KoecherPrinciple
@@ -857,6 +864,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonSiege
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PeterssonUnfolding
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperator
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PluckerQuadricSum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ProperDiscontinuity

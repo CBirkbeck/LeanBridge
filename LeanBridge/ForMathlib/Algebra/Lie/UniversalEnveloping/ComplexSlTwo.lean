@@ -12,7 +12,7 @@ import TauCeti.RingTheory.Algebraic.LinearIndependent
 # The centre of the enveloping algebra of the real Lie algebra `𝔰𝔩₂(ℂ)`
 
 The real Lie group `SL(2, ℂ)` has Lie algebra `𝔰𝔩₂(ℂ)`, viewed as a real Lie algebra of dimension
-`6` (`ComplexSlTwo.slLieEquiv`), and so has its quotient `PSL(2, ℂ)` by `{±1}` (not proved here).
+`6` (`ComplexSlTwo.slLieEquiv`), and so has its quotient `PSL(2, ℂ)` (`ComplexPslTwo.slLieEquiv`).
 Its complexification `ℂ ⊗_ℝ 𝔰𝔩₂(ℂ)` is isomorphic to `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` through `c ⊗ X ↦ (cX, cX̄)`,
 under which `B₁ = (1 ⊗ B - i ⊗ iB) / 2` and `B₂ = (1 ⊗ B + i ⊗ iB) / 2` correspond to `(B, 0)` and
 `(0, B)` for the real matrices `B = H, E, F`. So the enveloping algebra `U(ℂ ⊗_ℝ 𝔰𝔩₂(ℂ))` is

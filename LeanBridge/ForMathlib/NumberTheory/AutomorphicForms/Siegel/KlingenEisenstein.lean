@@ -22,10 +22,16 @@ for even `k` and `Φ(E_{r+1,r}(f)) = f` are
 `SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms` and
 `SiegelUpperHalfSpace.siegelPhi_klingenEisensteinSeries`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity`. The bound is trivial
-for `r = 0` and is proved there for `r = 1` and the cusp forms of `SL(2, ℤ)`
-(`SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le`); it is not proved here for the
-cusp forms of degree `r ≥ 2`, nor is `Φ^{n-r}(E_{n,r}(f)) = f` for `n - r ≥ 2`. In degree `n = 2`,
-see also the separately defined series `SiegelUpperHalfSpace.vectorKlingenEisenstein` of weight
+for `r = 0`, is proved there for `r = 1` and the cusp forms of `SL(2, ℤ)`
+(`SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le`), and is proved for the cusp forms
+of degree `r ≥ 2` (`SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound`). Under the bound,
+`Φ^{n-r}(E_{n,r}(f)) = f` holds in every degree `n ≥ r` for even `k > n + r + 1`
+(`SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate`). For the cusp forms
+of degree `r ≥ 2`, these results are restated without the bound in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenCuspForm`. In degree `n = 2`, see
+also the separately defined series `SiegelUpperHalfSpace.vectorKlingenEisenstein` of weight
 `ρ_{k,j}`, for `r = 1` and even `k > 4`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenEisenstein`, and the Siegel
 Eisenstein series `SiegelUpperHalfSpace.siegelEisensteinSeries`, for `r = 0` and even `k > 3`. In
@@ -240,16 +246,22 @@ absolute convergence, the modularity for even `k` and `Φ(E_{r+1,r}(f)) = f` are
 `siegelPhi_klingenEisensteinSeries`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence` and
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity`; the bound is proved
-there for `r = 1` and the cusp forms of `SL(2, ℤ)` (`exists_norm_cuspForm_toUpperHalfPlane_le`), not
-for the cusp forms of degree `r ≥ 2`, and `Φ^{n-r}(E_{n,r}(f)) = f` is not proved here for
-`n - r ≥ 2` (in degree `n = 2`, see also `vectorKlingenEisenstein` for `r = 1` and
-`siegelEisensteinSeries` for `r = 0`). The `tsum` is the sum of the series wherever it converges
-absolutely, so in particular for those `f` and `k`, and is the junk value `0` elsewhere. The knowl's
-characterisation does not determine `E_{n,r}(f)` (adding a cusp form preserves it) and needs `k`
-even: for odd `k` and `r < n`, no Siegel modular form `F` of degree `n` has `Φ^{n-r} F ≠ 0`. For
-`r = 0` and `f = 1` this is the Siegel Eisenstein series, whose convergence and modularity in every
-degree are also `summable_norm_det_denom_rpow` and `siegelEisensteinSeries_mem_scalarModularForms`,
-in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSummable` and
+there for `r = 1` and the cusp forms of `SL(2, ℤ)` (`exists_norm_cuspForm_toUpperHalfPlane_le`), and
+for the cusp forms of degree `r ≥ 2` (`exists_norm_le_of_mem_siegelCuspForms`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound`). Under the bound,
+`Φ^{n-r}(E_{n,r}(f)) = f` holds for even `k` in every degree `n ≥ r`
+(`siegelPhiIter_klingenEisensteinSeries`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate`). For the cusp forms
+of degree `r ≥ 2`, these results are restated without the bound in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenCuspForm`. In degree `n = 2`, see
+also `vectorKlingenEisenstein` for `r = 1` and `siegelEisensteinSeries` for `r = 0`. The `tsum` is
+the sum of the series wherever it converges absolutely, so in particular for those `f` and `k`, and
+is the junk value `0` elsewhere. The knowl's characterisation does not determine `E_{n,r}(f)`
+(adding a cusp form preserves it) and needs `k` even: for odd `k` and `r < n`, no Siegel modular
+form `F` of degree `n` has `Φ^{n-r} F ≠ 0`. For `r = 0` and `f = 1` this is the Siegel Eisenstein
+series, whose convergence and modularity in every degree are also `summable_norm_det_denom_rpow` and
+`siegelEisensteinSeries_mem_scalarModularForms`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSummable` and
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity`. -/
 noncomputable def klingenEisensteinSeries : ℂ :=
   ∑' x : SymplecticGroup.KlingenCosets l m, klingenTerm Z k f x.out
