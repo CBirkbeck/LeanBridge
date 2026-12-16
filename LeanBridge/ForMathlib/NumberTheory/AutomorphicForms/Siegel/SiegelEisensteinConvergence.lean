@@ -7,7 +7,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenE
 The Siegel Eisenstein series `ψ_k(Z) = ∑_{(C, D)} det(CZ + D)^{-k}` of degree `2`
 (`SiegelUpperHalfSpace.siegelEisensteinSeries`, LMFDB `mf.siegel.eisenstein_series`) converges
 absolutely for `k > 3`, the bound of the knowl, and it is a Siegel modular form of weight `k` on
-`Sp(4, ℤ)`, with constant term `1`, for even `k`.
+`Sp(4, ℤ)`, with constant term `1`, for even `k`. In every degree `g`, the absolute convergence for
+`k > g + 1` and the transformation law for even `k > g + 1` are
+`SiegelUpperHalfSpace.summable_norm_det_denom_rpow` and
+`SiegelUpperHalfSpace.siegelEisensteinSeries_mem_scalarModularForms`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSummable` and
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity`; the proof
+here, through Plücker coordinates, is special to degree `2`.
 
 The bottom row `(C, D)` has the Plücker vector `p = (det C, c₁ ∧ d₂, c₂ ∧ d₂, c₂ ∧ d₁, det D) ∈ ℤ⁵`,
 the remaining minor being `c₁ ∧ d₁ = -c₂ ∧ d₂`, as `C Dᵀ` is symmetric. The determinant is linear

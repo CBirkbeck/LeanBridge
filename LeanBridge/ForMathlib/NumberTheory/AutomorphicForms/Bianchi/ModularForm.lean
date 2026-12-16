@@ -173,8 +173,9 @@ variable (k)
 
 /-- The space **`M_k(Γ)` of Bianchi modular forms** (LMFDB `mf.bianchi.spaces`) of weight `k` and
 level `Γ`, such as `Γ₀(𝔑)`, over `K`, embedded in `ℂ` by `σ`, as a complex vector space. It is
-finite dimensional for `Γ₀(𝔑)`, `𝔑 ≠ 0`, `K` imaginary quadratic of class number `1` and `k ≥ 1`
-(`finiteDimensional_bianchiModularForms`); for other `Γ` and for `k = 0` this is not proved here. -/
+finite dimensional for `K` imaginary quadratic of class number `1`, `k ≥ 1` and every level `Γ` that
+contains a principal congruence subgroup `Γ(𝔑)`, `𝔑 ≠ 0`, such as `Γ₀(𝔑)`
+(`finiteDimensional_bianchiModularForms_of_gammaSL_le`); for `k = 0` this is not proved here. -/
 def bianchiModularForms : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ) where
   carrier := {F | IsBianchiModularForm σ Γ k F}
   add_mem' := IsBianchiModularForm.add σ Γ

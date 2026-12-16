@@ -10,7 +10,8 @@ number of ideals of norm `n ≥ 1` is `∑_{d ∣ n} χ_D(d)`, and as `χ_D(-1) 
 Fourier coefficients of an Eisenstein series of weight `1` on `Γ₁(|D|)`. So the Dedekind zeta
 function of `K` is the Dirichlet series of a holomorphic modular form, and Hecke's theory applies to
 it. For a real quadratic field `χ_D(-1) = 1`, and the Eisenstein series vanishes: this is the case
-for which Maass introduced his non-holomorphic forms (LMFDB `lfunction.history.maass`).
+for which Maass introduced his non-holomorphic forms (LMFDB `lfunction.history.maass`,
+`NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`).
 
 ## Main results
 

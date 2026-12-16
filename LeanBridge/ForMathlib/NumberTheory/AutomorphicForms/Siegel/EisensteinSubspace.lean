@@ -11,25 +11,28 @@ subgroup `P = {(A, B; 0, D)}` in `Sp(2g, ℤ)`. For `γ ∈ P`,
 `v` is fixed by `ρ(GL(g, ℤ))`. The subspace `E_{j,k}(Γ₂)` of the LMFDB knowl
 `mf.siegel.subspace.degree.two` is spanned by these series for `ρ = ρ_{k,j} = det^k ⊗ Sym^j`; for
 scalar weight `ρ = det^k` and `v = 1` they are the Siegel Eisenstein series `ψ_k` of
-`SiegelUpperHalfSpace.siegelEisensteinSeries`, and `1` is invariant for even `k`. That the series
-converge for `k > g + 1` (to Siegel modular forms) is not proved here for general `g`. In degree
-`2`, `ψ_k` converges absolutely for `k > 3` and is a Siegel modular form for even `k > 3`
+`SiegelUpperHalfSpace.siegelEisensteinSeries`, and `1` is invariant for even `k`. In every degree
+`g`, `ψ_k` converges absolutely for `k > g + 1` and lies in `M_k(Sp(2g, ℤ))` for even `k > g + 1`
+(`SiegelUpperHalfSpace.summable_norm_det_denom_rpow`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSummable`, and
+`SiegelUpperHalfSpace.siegelEisensteinSeries_mem_scalarModularForms`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity`); that the
+other series converge for `k > g + 1` (to Siegel modular forms) is not proved here for general `g`.
+In degree `2`, `ψ_k` converges absolutely for `k > 3` and is a Siegel modular form for even `k > 3`
 (`SiegelUpperHalfSpace.summable_siegelEisensteinTerm`,
 `SiegelUpperHalfSpace.siegelEisensteinKJ_mem_modularFormsKJ`, in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinConvergence`). For
-every `j` and every `k > 4`, `M_{j,k}(Γ₂) = S_{j,k}(Γ₂) ⊕ E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)`, with
-`KE_{j,k}(Γ₂)` the space of Klingen–Eisenstein series (`SiegelUpperHalfSpace.modularFormsKJ_eq_sup`,
-in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoDecomposition`), and also
-at `(j, k) = (0, 4)`, where `KE_{0,4}(Γ₂) = 0`
-(`SiegelUpperHalfSpace.modularFormsKJ_four_eq_sup`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinConvergence`). For every
+`j` and every `k > 4`, `M_{j,k}(Γ₂) = S_{j,k}(Γ₂) ⊕ E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)`, with `KE_{j,k}(Γ₂)`
+the space of Klingen–Eisenstein series (`SiegelUpperHalfSpace.modularFormsKJ_eq_sup`, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoDecomposition`), and also at
+`(j, k) = (0, 4)`, where `KE_{0,4}(Γ₂) = 0` (`SiegelUpperHalfSpace.modularFormsKJ_four_eq_sup`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWeightFour`); this is not
 proved here for the other `k ≤ 4`. The other decompositions of the knowl,
 `M_{j,k}(Γ₂) = S_{j,k}(Γ₂) ⊕ N_{j,k}(Γ₂)` and `N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)` for the
 Petersson orthogonal complement `N_{j,k}(Γ₂)` of the cusp forms, are
-`SiegelUpperHalfSpace.modularFormsKJ_eq_cuspFormsKJ_sup_cuspFormsOrthogonalKJ`, in every weight,
-and `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_sup_of_range`, for `k > 4` and for
-`(j, k) = (0, 4)`. For `j > 0`, `E_{j,k}(Γ₂)` vanishes
-(`SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ_eq_bot`, in
+`SiegelUpperHalfSpace.modularFormsKJ_eq_cuspFormsKJ_sup_cuspFormsOrthogonalKJ`, in every weight, and
+`SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_sup_of_range`, for `k > 4` and for `(j, k) = (0, 4)`.
+For `j > 0`, `E_{j,k}(Γ₂)` vanishes (`SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ_eq_bot`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorSiegelEisensteinVanishing`).
 
 ## Main definitions

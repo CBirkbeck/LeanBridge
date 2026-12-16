@@ -6,6 +6,7 @@ import LeanBridge.ForMathlib.Algebra.Category.DualPairCat
 import LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.Closure
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.InducedOperation
+import LeanBridge.ForMathlib.Algebra.Lie.UniversalEnveloping.ComplexSlTwo
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Arithmetic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ArithmeticBilinear
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.CoveringRadius
@@ -576,11 +577,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ClassGroupHec
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CoeffMultiplicative
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ComplexMultiplication
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ComplexMultiplicationOfWeight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.ConstantTerm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CuspFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CuspFunctionBound
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CuspTranslations
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierBessel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierCoefficient
@@ -668,6 +671,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CoefficientSeco
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CoefficientsUnique
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ConstantNewform
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ConstantTerm
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CosineSeries
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspDecay
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspFormBounded
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewform
@@ -676,6 +680,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspSpectrum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspidalKernelBound
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspidalOfStandardEigenvalue
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EigenvalueReal
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EisensteinHalf
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.EtaMaassForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FourierCoefficientODE
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FourierExpansion
@@ -716,6 +721,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformSpectrum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.PointPairKernel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ProductFundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RadialGreenKernel
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ReflectionAutomorphism
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.SpectralIndex
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.SpectralParameterReal
@@ -725,6 +731,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.TrivialCharacte
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorNewSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WaveFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Weight
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightRaising
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightSpace
@@ -793,7 +800,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.InvariantMeasure
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KoecherPrinciple
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Label
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries
@@ -875,9 +884,12 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeWeylInva
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatohBracket
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarSimilitude
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarValued
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinConvergence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinHecke
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSeries
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinSummable
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelFundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelOperatorKJ

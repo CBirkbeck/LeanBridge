@@ -71,8 +71,9 @@ noncomputable def lieDerivTwo : SL(2, ℂ) → V :=
 
 /-- The **Casimir operator** `Ψ = H₁² / 2 + E₁F₁ + F₁E₁` (LMFDB `mf.bianchi`) of the first factor
 of the complexified Lie algebra `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` of `SL(2, ℂ)`, acting on functions on `SL(2, ℂ)`
-as a differential operator. With `Ψ'`, it generates the centre of the universal enveloping
-algebra. -/
+as a differential operator. With `Ψ'`, it generates the centre of the universal enveloping algebra
+(`ComplexSlTwo.center_eq_adjoin`), and it is the action of `ComplexSlTwo.casimirOne`
+(`coe_envelopingAction_casimirOne`). -/
 noncomputable def casimirOne : SL(2, ℂ) → V :=
   (2⁻¹ : ℂ) • lieDerivOne 0 (lieDerivOne 0 Φ) + lieDerivOne 1 (lieDerivOne 2 Φ) +
     lieDerivOne 2 (lieDerivOne 1 Φ)
