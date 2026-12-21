@@ -11,8 +11,11 @@ function field.
 
 The discriminant of an integral equation is computed over `ℚ`; it is an integer
 (`HyperellipticEquation.discriminant_toRat`, in
-`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction`), but that the primes dividing the
-minimal discriminant are the primes of bad reduction is not proved. In
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction`), and every prime of bad reduction
+of the curve divides the minimal discriminant
+(`AlgebraicGeometry.Scheme.badReductionPrimes_subset_of_iso_projModel`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GoodReduction`), but that every prime dividing the
+minimal discriminant is a prime of bad reduction is not proved. In
 `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant`, `2^(4g + 4)` times the
 discriminant is shown to be the discriminant of an integer binary form
 (`HyperellipticEquation.two_pow_mul_discriminant_toRat`) and minimal equations are shown to exist

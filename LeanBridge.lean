@@ -48,11 +48,13 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Kummer
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MordellWeilGenerators
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MulByIsogeny
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealEndomorphismAlgebra
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerSequence
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TateShafarevichGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField
@@ -103,6 +105,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StableAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGeneratorMonodromy
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGenerators
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGeneratorsGenusZero
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGeneratorsLocal
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TwoChartQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.CanonicalHeightBaseChange
@@ -123,11 +127,14 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRa
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.TorsionGenerators
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.TorsionGrowth
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.TorsionStructure
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.LFunction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Sha
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BaseChangeCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.Basic
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.ClassNumber
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.GeometricDescent
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion
@@ -156,10 +163,12 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Basic
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Pairing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ComplexScalar
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDual
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.EndomorphismCharZero
@@ -203,6 +212,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GaloisImageLabel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GoodReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality
@@ -215,9 +225,11 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalityCriterion
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MumfordRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.NonsingularCoordinates
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelNonsingular
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelSmooth
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelSmoothRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SingularPoint
@@ -258,6 +270,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.LinearSystemMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.PluricanonicalRationalMap
 import LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Projective
+import LeanBridge.ForMathlib.AlgebraicTopology.FundamentalGroup.PlaneMinusPointsLoops
 import LeanBridge.ForMathlib.AlgebraicTopology.TopologicalGenus
 import LeanBridge.ForMathlib.Analysis.AbsoluteValue.Archimedean
 import LeanBridge.ForMathlib.Analysis.CStarAlgebra.Matrix
@@ -925,6 +938,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenT
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorSiegelEisensteinVanishing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.TransformationLaw
 import LeanBridge.ForMathlib.NumberTheory.BernoulliRadius
+import LeanBridge.ForMathlib.NumberTheory.ComplexMultiplication.SingularModulus
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.LeastLevel
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.MaximalRealSubfieldAdjoin
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyConductor
@@ -988,6 +1002,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.RamanujanConjecture
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Rational
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RootAnalyticConductor
@@ -1606,6 +1621,7 @@ import LeanBridge.ForMathlib.RingTheory.ZMod.EighthPowerSixteen
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ConnectedComponents
 import LeanBridge.ForMathlib.Topology.Algebra.Group.GL2ZHat
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ProfiniteOpenSubgroup
+import LeanBridge.ForMathlib.Topology.Circle.AngleChangeArg
 import LeanBridge.ForMathlib.Topology.Instances.Matrix
 import LeanBridge.ForMathlib.Topology.OpenPartialHomeomorph.OpenQuotient
 /- LMFDB elliptic-curve knowls formalized in Tau Ceti, which LeanBridge uses instead of its own

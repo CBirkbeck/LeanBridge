@@ -16,10 +16,13 @@ when its discriminant is one of the nine. As a quadratic field of discriminant `
 `ℚ(√D)` (Mathlib's `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr`), the
 thirteen orders lie in nine fields.
 
-That no other imaginary quadratic order has class number one needs the hard half of the class
-number one theorem (Heegner, Baker, Stark), and that their `j`-invariants are the rational
-`j`-invariants of CM elliptic curves needs the theory of complex multiplication; neither is proved
-here, nor is the modular curve `X_H` with its map to the `j`-line.
+That no other imaginary quadratic order has class number one needs the hard half of the class number
+one theorem (Heegner, Baker, Stark), which is not proved, nor is the modular curve `X_H` with its
+map to the `j`-line. That their `j`-invariants are those of CM elliptic curves over `ℚ` follows from
+the theory of complex multiplication (`SingularModulus.lean`, `GeometricDescent.lean`): the
+`j`-invariant of an imaginary quadratic order is rational exactly when the order has class number
+one, and an elliptic curve over `ℚ` with that `j`-invariant has potential complex multiplication by
+the order.
 
 ## Main results
 

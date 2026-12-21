@@ -12,9 +12,11 @@ the boundary of a disc about `b` in a chart of `Y` whose only point of `B` is `b
 counterclockwise around the boundary circle, and returns along the same path. Its class depends on
 the path, so standard generators for `π₁(Y - B, y₀)` are such classes chosen coherently, one at
 each point of `B`: they generate `π₁(Y - B, y₀)`, and their product is `1` when `B` is listed in a
-suitable order, as for the classes of loops around the points of `B` that meet only at `y₀`. The
-LMFDB takes `Y` compact of genus `0`, that is the Riemann sphere, and `B` finite, the branch points
-of a quotient map; the definitions make sense on any Riemann surface.
+suitable order. The LMFDB takes `Y` compact of genus `0`, that is the Riemann sphere, and `B`
+finite, the branch points of a quotient map; then standard generators exist and satisfy no other
+relation (`LeanBridge.RiemannSurface.exists_isStandardGeneratingSystem` and
+`LeanBridge.RiemannSurface.standardPresentation`). The definitions make sense on any Riemann
+surface.
 
 ## Main definitions
 
@@ -127,12 +129,14 @@ def IsStandardGenerator (y₀ : ↥Bᶜ) (γ : FundamentalGroup ↥Bᶜ y₀) : 
 (`TauCeti.RiemannSurface.IsStandardGenerator`), the class of a loop that starts at `y₀` and makes a
 counterclockwise loop about `b` containing no other point of `B`, such that the `γ_b` generate
 `π₁(Y - B, y₀)` and have product `1` when `B` is listed in a suitable order. For `Y` compact of
-genus `0` and `B` finite, as in the LMFDB, the classes of loops around the points of `B` that meet
-only at `y₀`, listed in counterclockwise order around `y₀`, generate `π₁(Y - B, y₀)` subject to
-this single relation, a classical fact not proved here; the knowl leaves the paths joining the loops
-to `y₀` free, but generation and the relation, which the generating vectors of a group action rest
-on, need such a coherent choice. Since any order of `B` is allowed, the relation does not depend on
-the convention of `FundamentalGroup`, whose product `γ * δ` runs through `δ` first. -/
+genus `0` and `B` finite, as in the LMFDB, such families exist
+(`LeanBridge.RiemannSurface.exists_isStandardGeneratingSystem`), and each of them generates
+`π₁(Y - B, y₀)` subject to this single relation (`LeanBridge.RiemannSurface.standardPresentation`).
+The knowl leaves the paths joining the loops to `y₀` free, but generation and the relation, which
+the generating vectors of a group action rest on, need such a coherent choice; that the classes of
+simple loops around the points of `B` that meet only at `y₀` form such a family is not proved. Since
+any order of `B` is allowed, the relation does not depend on the convention of `FundamentalGroup`,
+whose product `γ * δ` runs through `δ` first. -/
 structure IsStandardGeneratingSystem (y₀ : ↥Bᶜ) (γ : B → FundamentalGroup ↥Bᶜ y₀) : Prop where
   /-- Each `γ_b` is a standard generator at `b`. -/
   isStandardGenerator (c : B) : IsStandardGenerator (c : Y) y₀ (γ c)

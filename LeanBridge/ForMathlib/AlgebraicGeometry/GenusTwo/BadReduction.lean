@@ -14,9 +14,12 @@ The equation has **bad reduction** at a prime `p` when its reduction modulo `p`,
 singular point over an algebraic closure of `𝔽_p`, on the affine chart `z = 1` or at infinity. By
 Lockhart's criterion this happens exactly when `p ∣ Δ`
 (`HyperellipticEquation.hasBadReductionAt_iff`, in
-`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SingularPoint`). That the primes dividing the
-minimal discriminant are the primes of bad reduction of the curve (LMFDB `g2c.minimal_equation`) is
-not proved.
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SingularPoint`). Every prime of bad reduction of
+the curve divides the discriminant of each of its integral equations
+(`AlgebraicGeometry.Scheme.badReductionPrimes_subset_of_iso_projModel`, in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GoodReduction`); that every prime dividing the
+minimal discriminant is a prime of bad reduction of the curve (LMFDB `g2c.minimal_equation`) is not
+proved.
 
 The simplified equation `y² = 4f(x) + h(x)²` always has bad reduction at `2` (LMFDB
 `g2c.minimal_equation`, `g2c.g2curve`): modulo `2` it is `(y + h(x))² = 0`, singular at its point

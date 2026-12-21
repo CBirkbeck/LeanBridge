@@ -32,6 +32,8 @@ theorem of Poonen and Stoll nor that for elliptic curves (Cassels) is formalised
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.pointRes_eq_pointRes`: the restriction does not depend
   on the embedding of separable closures.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.pointRes_torsionCoeffIncl`: the restriction commutes
+  with the maps `H¹(G_L, A[m]) → H¹(G_L, A)` induced by the inclusions `A[m] → A`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.mem_tateShafarevichGroup_iff`: a class lies in
   `Ш(A / K)` exactly when its restrictions to all the completions of `K` vanish, for any choice of
   embeddings of separable closures.
@@ -59,6 +61,15 @@ closures**: two embeddings differ by an element of `G_K`, which acts trivially o
 lemma pointRes_eq_pointRes : A.pointRes τ = A.pointRes τ' :=
   explicitMap1_absoluteGaloisGroupMap_eq (N := A.PointCoeff L) A.pointCoeffMap A.pointCoeffMap_smul
     A.pointCoeffMap_comp τ τ'
+
+/-- **Restriction commutes with the maps `H¹(G_K, A[m]) → H¹(G_K, A)` and
+`H¹(G_L, A[m]) → H¹(G_L, A)`** induced by the inclusions `A(Kˢ)[m] → A(Kˢ)` and `A(Lˢ)[m] → A(Lˢ)`,
+for a field extension `L` of `K` and an embedding `τ : Kˢ → Lˢ`. -/
+lemma pointRes_torsionCoeffIncl (m : ℕ) (c : H1 (AbsoluteGaloisGroup K) (A.TorsionCoeff K m)) :
+    A.pointRes τ (explicitCoeff1 _ _ (A.torsionCoeffIncl K m) continuous_of_discreteTopology c) =
+      explicitCoeff1 _ _ (A.torsionCoeffIncl L m) continuous_of_discreteTopology
+        (A.torsionRes m τ c) :=
+  QuotientAddGroup.induction_on c fun _ ↦ rfl
 
 variable [NumberField K]
 

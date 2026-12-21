@@ -11,9 +11,10 @@ theta function, and let `S(T)` be `1 / π` times the argument of `ζ(1 / 2 + i T
 continuous variation along the path `2 → 2 + i T → 1 / 2 + i T` (Tau Ceti's `riemannZetaS`). This
 file proves the Riemann–von Mangoldt formula `N(T) = θ(T) / π + 1 + S(T)` for every height `T > 0`
 that is not the ordinate of a zero, and at the ordinates with the convention `S(T) = S(T + 0)`. With
-Stirling's bound for `θ`, it follows that `N(T) = (T / 2π) log (T / 2πe) + 7 / 8 + S(T) + O(1 / T)`,
-which reduces the formula `N(T) = (T / 2π) log (T / 2πe) + O(log T)` of LMFDB `lfunction.riemann` to
-Backlund's bound `S(T) = O(log T)`.
+Stirling's bound for `θ`, it follows that `N(T) = (T / 2π) log (T / 2πe) + 7 / 8 + S(T) + O(1 / T)`.
+Backlund's bound `S(T) = O(log T)`, proved in Tau Ceti, then gives the formula
+`N(T) = (T / 2π) log (T / 2πe) + O(log T)` of LMFDB `lfunction.riemann`, which is proved in
+`RiemannVonMangoldtAsymptotic.lean`.
 
 Tau Ceti's argument principle writes `π N(T)` as the imaginary part of the integral of `ξ' / ξ`
 along the path, for the entire completion `ξ(s) = s (s - 1) π ^ (-s / 2) Γ(s / 2) ζ(s)`. Off
@@ -147,7 +148,9 @@ lemma riemannZetaData_zeroCountingFunction_eq (hT : 0 < T)
   field_simp
   ring1
 
-private lemma eventually_riemannZeta_ne_zero_nhdsGT (hT : 0 ≤ T) :
+/-- For `T ≥ 0`, `ζ` has no zero `σ + i T'` with `1 / 2 ≤ σ < 1` at the heights `T'` slightly above
+`T`, since a bounded part of the critical strip holds finitely many zeros. -/
+lemma eventually_riemannZeta_ne_zero_nhdsGT (hT : 0 ≤ T) :
     ∀ᶠ T' : ℝ in 𝓝[>] T, ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T' * I) ≠ 0 := by
   have hfin : (Icc 0 1 ×ℂ Icc 0 (T + 1) ∩
       Function.support (MeromorphicOn.divisor completedRiemannZeta univ)).Finite :=
@@ -182,7 +185,8 @@ lemma tendsto_riemannZetaS_nhdsGT (hT : 0 < T) : Tendsto riemannZetaS (𝓝[>] T
 `T > 0` is not the ordinate of a zero of `ζ`, then
 `|N(T) - S(T) - (T / 2π) log (T / 2πe) - 7 / 8| ≤ 1 / (π T)`, by Stirling's bound for the
 Riemann–Siegel theta function. With Backlund's bound `S(T) = O(log T)`, this gives the formula
-`N(T) = (T / 2π) log (T / 2πe) + O(log T)` of the knowl. -/
+`N(T) = (T / 2π) log (T / 2πe) + O(log T)` of the knowl
+(`isBigO_riemannZetaData_zeroCountingFunction_sub` in `RiemannVonMangoldtAsymptotic.lean`). -/
 lemma abs_riemannZetaData_zeroCountingFunction_sub_le (hT : 0 < T)
     (havoid : ∀ σ ∈ Ico (1 / 2 : ℝ) 1, riemannZeta (σ + T * I) ≠ 0) :
     |riemannZetaData.zeroCountingFunction T - riemannZetaS T -

@@ -26,10 +26,10 @@ The fraction field is formed with the commutative ring structure that Mathlib's 
 `IsMulCommutative` give `End(E)`, so its algebra structure over `End(E)` needs
 `open scoped IsMulCommutative`.
 
-That the geometric endomorphism ring of an elliptic curve over `ℚ` with potential complex
-multiplication (`WeierstrassCurve.HasGeometricCM`) is one of the thirteen orders of class number one
-is not proved here: it needs the theory of complex multiplication and the hard half of the class
-number one theorem.
+The geometric endomorphism ring of an elliptic curve over `ℚ` with potential complex multiplication
+(`WeierstrassCurve.HasGeometricCM`) has class number one, by the theory of complex multiplication
+(`GeometricDescent.lean`). That it is one of the thirteen orders of class number one is not proved:
+it needs the hard half of the class number one theorem.
 
 ## Main definitions
 

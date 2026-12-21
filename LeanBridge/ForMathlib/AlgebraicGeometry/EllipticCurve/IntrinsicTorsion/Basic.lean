@@ -14,13 +14,12 @@ Yamazaki et al. (arXiv:2512.00787) is `⟨P, Q⟩ = ∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)
 for a nonzero integer `n` with `nP = O`, a function `f` with divisor `n(P) - n(O)` and a divisor
 `D = ∑ eⱼ Qⱼ` linearly equivalent to `(Q) - (O)` whose support avoids `P` and `O`. Such data always
 exist, by the Abel–Jacobi theorem and the moving lemma of Tau Ceti, and the value does not depend
-on `n` and `f`. Its independence of `D` rests on Weil reciprocity on `E`, which Tau Ceti proves only
-on the rational function field `k(x)`, so the intrinsic subgroup, the torsion points pairing
-trivially with all torsion points, is defined by requiring the value to vanish for all admissible
-data; by Weil reciprocity this is the LMFDB's definition. The LMFDB calls it a subgroup since the
-pairing is biadditive, which is not proved here either, so it is defined as a set of points. The
-divisors of `E` are the divisors of its function field over `k`, and its closed points are the
-places, of any degree.
+on `n` and `f`. The intrinsic subgroup, the torsion points pairing trivially with all torsion
+points, is defined here as a set, by requiring the value to vanish for all admissible data. The
+value does not depend on `D` either, by Weil reciprocity on `E`, and the pairing is symmetric and
+biadditive, so that this set is the LMFDB's subgroup; both facts are proved in
+`IntrinsicTorsion/Pairing.lean`. The divisors of `E` are the divisors of its function field over
+`k`, and its closed points are the places, of any degree.
 
 ## Main definitions
 
@@ -214,10 +213,11 @@ point `Q`, for the intrinsic pairing `⟨·, ·⟩ : E(k)_tors × E(k)_tors → 
 `⟨P, Q⟩ = f(D) ⊗ 1/n`. The value is computed from data `n`, `f`, `D` admissible for `P` and `Q`,
 which always exist (`WeierstrassCurve.Affine.exists_isIntrinsicPairingDatum`), and the condition is
 imposed for all of them. The value does not depend on `n` and `f`
-(`WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`); it does not depend
-on `D` either, by Weil reciprocity on `E`, which is not proved here, so that this set is the
-LMFDB's through that theorem. The LMFDB calls it a subgroup since the pairing is biadditive
-(Yamazaki et al., arXiv:2512.00787), which is not proved here either: hence a set. -/
+(`WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`), nor on `D`, by Weil
+reciprocity on `E` (`WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_congr`),
+so that this set is the LMFDB's. It is a subgroup, as the pairing is biadditive (Yamazaki et al.,
+arXiv:2512.00787): the subgroup `WeierstrassCurve.Affine.intrinsicSubgroup`
+(`WeierstrassCurve.Affine.coe_intrinsicSubgroup`). -/
 def intrinsicTorsion : Set W.Point :=
   {P | IsOfFinAddOrder P ∧ ∀ Q, IsOfFinAddOrder Q → ∀ n f D, IsIntrinsicPairingDatum P Q n f D →
     W.intrinsicPairingValue n f D = 0}

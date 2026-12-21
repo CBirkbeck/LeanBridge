@@ -73,8 +73,8 @@ variable (W) in
 /-- The **isogeny class degree** (LMFDB `ec.isogeny_class_degree`) of an elliptic curve `W` over
 `K`: the least common multiple of the degrees of the cyclic isogenies over `K` between curves in
 the isogeny class of `W` (`isogenyClassCyclicDegrees`), that is, their least positive common
-multiple. It is `0` if these degrees have no common multiple, as happens when the curves have
-complex multiplication over `K`: then there are cyclic isogenies of infinitely many degrees. -/
+multiple. It is `0` if these degrees have no positive common multiple, as happens when the curves
+have complex multiplication over `K`: then there are cyclic isogenies of infinitely many degrees. -/
 noncomputable def isogenyClassDegree : ℕ :=
   sInf {m | 0 < m ∧ ∀ n ∈ W.isogenyClassCyclicDegrees, n ∣ m}
 

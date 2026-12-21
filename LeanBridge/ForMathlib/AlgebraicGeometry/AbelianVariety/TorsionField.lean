@@ -89,9 +89,10 @@ lemma isGalois_torsionField : IsGalois K (A.torsionField m) := by
   exact (A.torsionRep m).normal_ker
 
 /-- **The `m`-torsion field is a finite extension** of `K` when `A[m]` is finite, as it is for every
-`m ≠ 0`, the kernel of multiplication by `m` being a finite group scheme (not formalised here): the
-kernel of the mod-`m` Galois representation is then an open subgroup of `G_K`, the intersection of
-the finitely many open stabilisers of the points of `A[m]`. -/
+`m ≠ 0`, the kernel of multiplication by `m` being a finite group scheme (formalised for `m`
+invertible in `K`, in `TauCeti.AlgebraicGeometry.AbelianVariety.finite_torsionCoeff`): the kernel of
+the mod-`m` Galois representation is then an open subgroup of `G_K`, the intersection of the
+finitely many open stabilisers of the points of `A[m]`. -/
 lemma finiteDimensional_torsionField [Finite (A.TorsionCoeff K m)] :
     FiniteDimensional K (A.torsionField m) := by
   have h : IsOpen ((A.torsionRep m).ker : Set (AbsoluteGaloisGroup K)) := by

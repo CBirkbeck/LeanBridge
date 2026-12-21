@@ -83,9 +83,9 @@ zero, `WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`), and w
 field, the CM field. The image is an order of `K`, as it consists of algebraic integers
 (`WeierstrassCurve.Affine.invariantDifferentialScalar_mem_integralClosure`) and has rank `2` over
 `ℤ` (`WeierstrassCurve.Affine.finrank_hom_eq_two`), although no declaration states it in these
-terms. Isogenous curves share this property (not formalised here either), so that the prefix
-belongs to the isogeny class. The Bianchi modular forms conjecturally attached to these curves are
-not cuspidal, which is why the LMFDB marks them. -/
+terms. Isogenous curves share this property (`WeierstrassCurve.IsIsogenous.hasCM_iff`), so that the
+prefix belongs to the isogeny class. The Bianchi modular forms conjecturally attached to these
+curves are not cuspidal, which is why the LMFDB marks them. -/
 def HasCMLabelPrefix : Prop :=
   IsTotallyComplex K ∧ Module.finrank ℚ K = 2 ∧ W.HasCM
 
