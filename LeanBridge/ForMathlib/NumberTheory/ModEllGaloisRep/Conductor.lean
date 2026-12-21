@@ -12,8 +12,10 @@ in the lower numbering of the completion `K_Q/ℚ_p`, and `g_i = |G_i|`; it does
 The conductor of a mod-`ℓ` representation is the product `∏_{p ≠ ℓ} p^f(ρ, p)` over the primes
 `p ≠ ℓ`.
 
-That the exponents are integers, so that the conductor is a positive integer, is not proved here:
-the exponents are rational numbers and the conductor is a real number.
+The exponents are defined as rational numbers and the conductor as a real number. Over a field `k`
+of characteristic `ℓ`, the exponents `f(ρ, p)`, `p ≠ ℓ`, are natural numbers and the conductor is a
+positive integer, coprime to `ℓ` if `ℓ` is prime (`Representation.natCast_floor_conductorExponent`
+and `Representation.modEllConductor_eq_natCast`, in `ModEllGaloisRep/ConductorIntegrality.lean`).
 
 ## Main definitions
 
@@ -97,10 +99,10 @@ noncomputable def conductorExponent : ℚ :=
 open scoped Classical in
 /-- The **conductor** (LMFDB `modlgal.conductor`) of a mod-`ℓ` Galois representation `ρ` of
 `Gal(K/ℚ)` on a finite-dimensional vector space over `k = 𝔽_ℓ`: the product `∏_{p ≠ ℓ} p^f(ρ, p)`
-over the prime numbers `p ≠ ℓ`. The exponents `f(ρ, p)` are integers, vanishing at the primes
-unramified in `K` (`Representation.conductorExponent_eq_zero`), so that the conductor is a positive
-integer coprime to `ℓ`; their integrality is not proved here, and the conductor is a real number.
--/
+over the prime numbers `p ≠ ℓ`. The exponents `f(ρ, p)` are natural numbers
+(`Representation.natCast_floor_conductorExponent`), vanishing at the primes unramified in `K`
+(`Representation.conductorExponent_eq_zero`), so that the conductor is a positive integer coprime to
+`ℓ` (`Representation.modEllConductor_eq_natCast`); it is defined here as a real number. -/
 noncomputable def modEllConductor : ℝ :=
   ∏ᶠ p : Nat.Primes, if (p : ℕ) = ℓ then 1 else (p : ℝ) ^ (ρ.conductorExponent p : ℝ)
 

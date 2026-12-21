@@ -13,7 +13,9 @@ acts faithfully on `V`, so it fixes a proper subspace: the term `i = 0`, `dim V 
 positive, and so is `f(ρ, p)` (LMFDB `modlgal.conductor`). This is the argument of
 `Representation.artinConductorExponent_pos` for complex representations, over any field.
 
-That the exponents are integers, so that the conductor is a positive integer, is not proved here.
+Over a field `k` of characteristic `ℓ`, the exponents `f(ρ, p)`, `p ≠ ℓ`, are natural numbers, so
+that the conductor is a positive integer, coprime to `ℓ` if `ℓ` is prime
+(`Representation.natCast_floor_conductorExponent` and `Representation.modEllConductor_eq_natCast`).
 
 ## Main results
 

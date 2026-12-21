@@ -19,8 +19,8 @@ image `bianchiSubgroup σ` is
 
 That `PSL(2, ℂ)` acts faithfully by isometries is `HyperbolicThreeSpace.pslToIsom_injective`, and
 that it is the group of orientation-preserving isometries of `ℋ₃` is
-`HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`. The finite volume for class number
-greater than `1` is not proved here.
+`HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`. The finite volume for every class number
+is `HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top_of_finrank` (`BianchiOrbifold.lean`).
 
 ## Main definitions
 
