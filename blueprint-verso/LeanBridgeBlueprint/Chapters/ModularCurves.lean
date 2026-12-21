@@ -77,7 +77,7 @@ Over $`\Q` these correspond to rational points in the fiber of the map $`j\colon
 $$`-3,-4,-7,-8,-11,-12,-16,-19,-27, -27, -43,-67,-163,`
  of {bpref "nf.order"}[imaginary quadratic orders] of {bpref "nf.class_number"}[class number] one.  These $`13` orders lie in $`9` distinct imaginary quadratic fields.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge · Mathlib): `TauCeti.classNumberOneOrderDiscriminants`, `TauCeti.heegnerDiscriminants`, `LeanBridge.card_classNumberOneOrderDiscriminants`, `LeanBridge.card_heegnerDiscriminants`, `LeanBridge.card_pic_numberFieldOrder_eq_one`, `NumberField.exists_numberFieldOrder_discr_eq_neg_mem_iff`, `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff_of_mem_heegnerDiscriminants`, `NumberField.QuadraticField.nonempty_algEquiv_quadraticAlgebra_discr`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.classNumberOneOrderDiscriminants`, `TauCeti.heegnerDiscriminants`, `TauCeti.GlobalNumberFields.IdealClassMonoid.picJInvariant`, `WeierstrassCurve.geometricEndEquivOfJEqPicJInvariant`, `LeanBridge.picJInvariant_one_mem_range_intCast_of_mem_classNumberOneOrderDiscriminants`, `LeanBridge.picJInvariant_one_mem_range_ratCast_iff`, `WeierstrassCurve.HasGeometricCM.natCard_pic_endOrder_eq_one`, `NumberField.exists_numberFieldOrder_discr_eq_neg_mem_iff`.
 
 Depends on: {uses "ec.complex_multiplication"}[] {uses "modcurve"}[] {uses "nf.class_number"}[] {uses "nf.order"}[]
 :::
@@ -187,7 +187,7 @@ Depends on: {uses "ec"}[] {uses "ec.q.minimal_twist"}[] {uses "modcurve"}[] {use
 
 An *elliptic point* on the {bpref "modcurve"}[modular curve] $`X_H` is a point whose stabilizer under the action of the {bpref "cmf.congruence_subgroup"}[congruence subgroup] $`\Gamma_H` is finite and nontrivial.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.ellipticPoints`, `Matrix.GeneralLinearGroup.modularGammaPSL`, `Matrix.GeneralLinearGroup.ellipticPoints_eq_ellipticOrbits`, `Subgroup.ellipticOrbits`, `Matrix.GeneralLinearGroup.modularGamma`, `Subgroup.discreteTopology_map_sl2zToPSL2R`, `Subgroup.card_stabilizer_pos`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.ellipticPoints`, `Matrix.GeneralLinearGroup.modularGammaPSL`, `Matrix.GeneralLinearGroup.modularGamma`, `Subgroup.ellipticOrbits`, `Matrix.GeneralLinearGroup.quotientMk_mem_ellipticPoints_iff`, `Matrix.GeneralLinearGroup.finite_stabilizer_modularGammaPSL`, `Matrix.GeneralLinearGroup.infinite_stabilizer_modularGammaPSL`, `Matrix.GeneralLinearGroup.ellipticPoints_eq_ellipticOrbits`.
 
 Tau Ceti Review: [`Subgroup.ellipticOrbits`](https://taucetiproject.org/review/#/d/Subgroup.ellipticOrbits).
 

@@ -265,7 +265,7 @@ j & -12288000 & 54000 & 0 & 287496 & 1728 & 16581375 & -3375 & 8000 & -32768 & -
 
 CM elliptic curves are examples of {bpref "ag.complex_multiplication"}[CM abelian varieties].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.cmDiscriminant`, `WeierstrassCurve.geometricCMDiscriminant`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.hasGeometricCM_iff_of_j_eq`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.HasCM`, `WeierstrassCurve.HasGeometricCM`, `WeierstrassCurve.cmDiscriminant`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`, `WeierstrassCurve.hasGeometricCM_iff_of_j_eq`, `LeanBridge.isIntegral_j_of_hasGeometricCM_of_charZero`.
 
 Tau Ceti Review: [`WeierstrassCurve.HasGeometricCM`](https://taucetiproject.org/review/#/d/WeierstrassCurve.HasGeometricCM).
 
@@ -509,7 +509,7 @@ $`\End(E)` always contains a subring isomorphic to $`\Z`, since for $`m\in\Z` th
 
 This is a special case of the {bpref "ag.endomorphism_ring"}[endomorphism ring] of an {bpref "ag.abelian_variety"}[abelian variety].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny.Hom`, `WeierstrassCurve.intRingEquivOfNotHasCM`, `WeierstrassCurve.EndFractionField`, `WeierstrassCurve.endOrder`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`, `TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny.Hom`, `WeierstrassCurve.intRingEquivOfNotHasCM`, `WeierstrassCurve.endOrder`, `WeierstrassCurve.endOrderEquiv`, `WeierstrassCurve.finrank_endFractionField_eq_two`, `WeierstrassCurve.isTotallyComplex_endFractionField`, `WeierstrassCurve.HasGeometricCM.natCard_pic_endOrder_eq_one`, `TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny`.
 
 Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom).
 
@@ -697,7 +697,7 @@ $$`E(k)_{\text{tors}}^\text{is} = \{P \in E(k)_{\text{tors}} : \langle P, Q \ran
 
 For curves $`E/\Q`, the intrinsic subgroup is cyclic with order at most $`5`, by the results of \[[arXiv:2512.00787](https://arxiv.org/abs/2512.00787)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.Affine.intrinsicTorsion`, `WeierstrassCurve.Affine.intrinsicPairingValue`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq`, `WeierstrassCurve.Affine.exists_isIntrinsicPairingDatum`, `TauCeti.Divisor.eval_principal_comm`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.Affine.intrinsicPairing`, `WeierstrassCurve.Affine.intrinsicPairingHom`, `WeierstrassCurve.Affine.intrinsicSubgroup`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum`, `WeierstrassCurve.Affine.intrinsicPairingValue`, `WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_congr`, `WeierstrassCurve.Affine.intrinsicPairing_comm`, `WeierstrassCurve.Affine.mem_intrinsicTorsion_iff`.
 :::
 
 :::definition "ec.invariants"
@@ -741,7 +741,7 @@ Isogenies from an elliptic curve $`E` to itself are called {bpref "ec.endomorphi
 
 An isogeny of elliptic curves is a special case of an {bpref "av.isogeny"}[isogeny of abelian varieties].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny`, `WeierstrassCurve.IsIsogenous`, `TauCeti.Isogeny.degree`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenySetoid`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny`, `WeierstrassCurve.IsIsogenous`, `TauCeti.Isogeny.degree`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenySetoid`, `WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree`, `TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq`, `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree`.
 
 Tau Ceti Review: [`TauCeti.Isogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny), [`TauCeti.Isogeny.degree`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.degree).
 
@@ -763,7 +763,7 @@ Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 
 The *isogeny class degree* of an {bpref "ec.isogeny_class"}[isogeny class] of {bpref "ec"}[elliptic curves] is the least common multiple of the degrees of all rational cyclic {bpref "ec.isogeny"}[isogenies] between elliptic curves in the isogeny class.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClassDegree`, `WeierstrassCurve.isogenyClassCyclicDegrees`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees`, `TauCeti.Isogeny.IsCyclic`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClassDegree`, `WeierstrassCurve.isogenyClassCyclicDegrees`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenyClassDegree_eq_lcm`, `WeierstrassCurve.finite_isogenyClassCyclicDegrees`, `WeierstrassCurve.isogenyClassCyclicDegrees_eq_range`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees_eq_singleton`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[]
 :::
@@ -1825,9 +1825,9 @@ If $`E` is an elliptic curve defined over $`\mathbb{Q}`, its *torsion subgroup* 
 
 - $`[n_1,n_2]` with $`n_1\mid n_2` for a product of cyclic groups of orders $`n_1` and $`n_2` (only $`[2,2m]` for $`m=2,4,6` or $`8` occur over $`\mathbb{Q}`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `AddCommGroup.torsion`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `AddCommGroup.torsion`, `WeierstrassCurve.Affine.torsionStructure`, `TauCeti.AddCommGroup.invariantFactors`, `WeierstrassCurve.Affine.finite_torsion`, `WeierstrassCurve.Affine.nonempty_torsion_addEquiv_zmod_prod`, `WeierstrassCurve.Affine.length_torsionStructure_le_two`, `TauCeti.AddCommGroup.nonempty_addEquiv_invariantFactors`.
 
-Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion).
+Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion), [`WeierstrassCurve.Affine.finite_torsion`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.finite_torsion).
 :::
 
 :::definition "ec.q.weil_height" (lean := "WeierstrassCurve.Affine.Point.naiveHeight, WeierstrassCurve.Affine.Point.naiveHeight_eq_logHeight₁, Height.logHeight₁, Rat.mulHeight₁_eq_max")
@@ -2053,9 +2053,9 @@ The *torsion structure* is the list of invariants of the group:
 
 For $`K=\Q` the possible torsion structures are $`[n]` for $`n\le10` and $`n=12`, and $`[2,2n]` for $`n=1,2,3,4`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti): `AddCommGroup.torsion`, `TauCeti.AddCommGroup.invariantFactors`, `TauCeti.AddCommGroup.nonempty_addEquiv_invariantFactors`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `AddCommGroup.torsion`, `WeierstrassCurve.Affine.torsionStructure`, `TauCeti.AddCommGroup.invariantFactors`, `WeierstrassCurve.Affine.nonempty_torsion_addEquiv_zmod_prod`, `WeierstrassCurve.Affine.length_torsionStructure_le_two`, `WeierstrassCurve.Affine.finite_torsion`, `WeierstrassCurve.Affine.natCard_torsionBy_le_sq`, `TauCeti.AddCommGroup.nonempty_addEquiv_invariantFactors`.
 
-Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion).
+Tau Ceti Review: [`AddCommGroup.torsion`](https://taucetiproject.org/review/#/d/AddCommGroup.torsion), [`WeierstrassCurve.Affine.finite_torsion`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.finite_torsion).
 
 Depends on: {uses "ec.mordell_weil_group"}[] {uses "ec.mordell_weil_theorem"}[]
 :::

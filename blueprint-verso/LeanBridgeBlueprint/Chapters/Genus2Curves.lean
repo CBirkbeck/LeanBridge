@@ -658,7 +658,7 @@ The equation $`y^2+h(x)y=f(x)` uniquely determines a homogeneous equation of wei
 
 One can always transform the minimal equation into a {bpref "g2c.simple_equation"}[simplified equation] $`y^2 = g(x) = 4f(x)+h(x)^2`, but this equation need not have minimal discriminant and may have bad reduction at primes that do not divide the minimal discriminant (it will always have bad reduction at the prime $`2`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.weightedEquation`, `HyperellipticEquation.discriminant_toRat`, `HyperellipticEquation.hasBadReductionAt_iff`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_iso_projModel`, `HyperellipticEquation.hasBadReductionAt_two_simplified`, `HyperellipticEquation.exists_isMinimal_hasBadReductionAt_two_simplified`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.IsMinimal`, `HyperellipticEquation`, `HyperellipticEquation.weightedEquation`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_iso_projModel`, `AlgebraicGeometry.Scheme.Hom.exists_isMinimal_badReductionPrimes_subset`, `HyperellipticEquation.hasBadReductionAt_iff`, `HyperellipticEquation.discriminant_toRat`, `HyperellipticEquation.exists_isMinimal_hasBadReductionAt_two_simplified`.
 
 Depends on: {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[] {uses "ag.hyperelliptic_curve"}[] {uses "g2c.discriminant"}[] {uses "g2c.good_reduction"}[]
 :::

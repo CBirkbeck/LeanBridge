@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-659 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+661 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 37)
 
@@ -5525,7 +5525,7 @@ open Verso.Genre.Manual
 
 * [`lfunction.riemann`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___riemann_FLQQ_--statement) — Riemann zeta-function. Kind: Errors in the text. Category: Error or typo.
 
-  (1) 'All of the zeros' means the nontrivial ones: the zeros −2, −4, −6, … lie neither in the critical strip nor on the critical line. (2) N(T) counts the zeros whose ordinates lie between 0 and T; read literally, 'ordinates at most T' also counts the zeros below the real axis, which are infinitely many. (3) The accent in 'de la Vallée Poussin'. The formula for N(T) with its exact main term is proved in LeanBridge (round BI); the bound S(T) = O(log T) is not.
+  (1) 'All of the zeros' means the nontrivial ones: the zeros −2, −4, −6, … lie neither in the critical strip nor on the critical line. (2) N(T) counts the zeros whose ordinates lie between 0 and T; read literally, 'ordinates at most T' also counts the zeros below the real axis, which are infinitely many. (3) The accent in 'de la Vallée Poussin'. The formula for N(T), error term included, is proved in LeanBridge (rounds BI and BR).
 
   Old:
 
@@ -11145,7 +11145,7 @@ open Verso.Genre.Manual
   around the branch points on the preimages of a base point
   ```
 
-# Varieties › Elliptic curves (1–15 of 48)
+# Varieties › Elliptic curves (1–15 of 49)
 
 * [`dq.ecnf.reliability`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___reliability_FLQQ_--statement) — Reliability of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
 
@@ -11391,9 +11391,9 @@ open Verso.Genre.Manual
   \in \operatorname{Div}^0(E)$
   ```
 
-* [`ec.isogeny`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_FLQQ_--statement) — Isogeny between elliptic curves. Kind: Errors in the text. Category: Error found while formalising.
+* [`ec.isogeny`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_FLQQ_--statement) — Isogeny between elliptic curves. Kind: Errors in the text. Category: Error found while formalising; Error or typo (for the editors to decide).
 
-  Typo.
+  Typo. Also: Found in round BR (BR1\_ecsmall, author and review). In characteristic p the sentence is false for every elliptic curve E without additional endomorphisms, for example the curve with j = t over 𝔽\_p(t): E\[p\] has 1 or p points over an algebraic closure, so the identity and \[p\] are both cyclic isogenies E → E, of degrees 1 and p² (checked in Lean). In characteristic 0 the sentence holds (proved in LeanBridge, round BR). For the editors: the knowl is written for every field K and discusses characteristic p, but the LMFDB's elliptic curves are over number fields, where the correction changes nothing.
 
   Old:
 
@@ -11407,11 +11407,39 @@ open Verso.Genre.Manual
   endomorphisms
   ```
 
+  Old:
+
+  ```
+  Between any two curves in an isogeny class there is a unique degree of cyclic isogeny between them,
+  ```
+
+  New:
+
+  ```
+  Over a field of characteristic $0$, between any two curves in an isogeny class there is a unique degree of cyclic isogeny between them,
+  ```
+
+* [`ec.isogeny_class_degree`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_class_degree_FLQQ_--statement) — Isogeny class degree. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  Found in round BR (BR1\_ecsmall, review). When the curves have complex multiplication over their base field, there are cyclic isogenies of infinitely many degrees between any two of them, as ec.isogeny says (proved in LeanBridge, round BR), so the least common multiple does not exist. The LMFDB has such classes over imaginary quadratic fields, for example 2.0.7.1-16.1-CMa over ℚ(√-7), and shows a degree for them, the largest entry of the isogeny matrix. In the public data files the largest entry is also the least common multiple of the entries, for all 975 classes with complex multiplication over the nine imaginary quadratic fields of class number one and for 185541 other classes, so the new text agrees with the degrees shown. For classes without complex multiplication over the base field it says the same as the present text. For the editors: the knowl is attached only to pages of curves over ℚ, where the present text is right; the text could instead be restricted to classes without complex multiplication over the base field.
+
+  Old:
+
+  ```
+  is the least common multiple of the degrees of all rational cyclic {{KNOWL('ec.isogeny','isogenies')}} between elliptic curves in the isogeny class.
+  ```
+
+  New:
+
+  ```
+  is the least common multiple of the entries of its {{KNOWL('ec.isogeny_matrix','isogeny matrix')}}, the smallest degrees of rational cyclic {{KNOWL('ec.isogeny','isogenies')}} between the elliptic curves in the isogeny class.
+  ```
+
+# Varieties › Elliptic curves (16–30 of 49)
+
 * [`ec.isogeny_graph`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_graph_FLQQ_--statement) — Isogeny graph of an isogeny class of elliptic curves. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   Read literally, every isogeny of prime degree is an edge, so φ and −φ give separate edges, as do φ and its dual. The text should say which isogenies give the same edge (for instance isogenies up to automorphisms of source and target, with or without identifying an isogeny with its dual, or one edge for each pair of vertices and each prime ℓ for which an ℓ-isogeny between them exists) and whether endomorphisms of prime degree give loops. The readings differ under CM over the base field: on y² = x³ − x over ℚ(i), 2 + i and 2 − i are endomorphisms of degree 5 with different kernels, not related by automorphisms and each the dual of the other, giving two 5-loops if edges are isogenies up to automorphisms, and one if duals are identified or edges are counted per pair of vertices and prime.
-
-# Varieties › Elliptic curves (16–30 of 48)
 
 * [`ec.local_minimal_model`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___local_minimal_model_FLQQ_--statement) — Local minimal model. Kind: Errors in the text. Category: Wrong Mathlib link.
 
@@ -11649,6 +11677,8 @@ open Verso.Genre.Manual
   for which $\mathrm{denom}(j)=|\Delta|$ when $\Delta$ is the discriminant of a global minimal model
   ```
 
+# Varieties › Elliptic curves (31–45 of 49)
+
 * [`ec.q.frey`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___frey_FLQQ_--statement) — Frey curve. Kind: Errors in the text. Category: Error or typo.
 
   The roots 0, A and −B of x(x − A)(x + B) are distinct exactly when A, B and C = A + B are nonzero (the discriminant is 16A²B²C²). For A = 0 and B = C = 1 the equation is y² = x²(x + 1), a nodal cubic, not an elliptic curve.
@@ -11664,8 +11694,6 @@ open Verso.Genre.Manual
   ```
   Given a triple of nonzero integers $A, B, C$
   ```
-
-# Varieties › Elliptic curves (31–45 of 48)
 
 * [`ec.q.minimal_twist`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___minimal_twist_FLQQ_--statement) — Minimal twists of elliptic curves over \$\\mathbb\{Q\}\$. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -11963,6 +11991,8 @@ open Verso.Genre.Manual
   have nonabelian {{KNOWL('g2c.aut_grp', 'automorphism')}} groups over $\overline{K}$
   ```
 
+# Varieties › Elliptic curves (46–49 of 49)
+
 * [`ec.weierstrass_coeffs`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___weierstrass_coeffs_FLQQ_--statement) — Weierstrass equation or model. Kind: Errors in the text. Category: Error or typo.
 
   Typo: the subject is "the plane curve \$E\$", so "define" should read "defines" (round BF, BF2\_ellcurve, reviewed).
@@ -11978,8 +12008,6 @@ open Verso.Genre.Manual
   ```
   together with the point at infinity as base point, defines an
   ```
-
-# Varieties › Elliptic curves (46–48 of 48)
 
 * [`rcs.rigor.ec`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_rcs___rigor___ec_FLQQ_--statement) — Reliability of elliptic curve data. Kind: Errors in the text. Category: Typo.
 
@@ -13109,7 +13137,7 @@ open Verso.Genre.Manual
 
   Counts of Jacobians in isogeny classes over F\_q.
 
-# Varieties › Modular curves (1–15 of 26)
+# Varieties › Modular curves (1–15 of 27)
 
 * [`modcurve.agreeable`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___agreeable_FLQQ_--statement) — Agreeable. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo (for the editors to decide); Suggested category: gl2.
 
@@ -13213,6 +13241,22 @@ open Verso.Genre.Manual
 
   ```
   low degree points
+  ```
+
+* [`modcurve.elliptic_points`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___elliptic_points_FLQQ_--statement) — Elliptic points. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BR (BR3\_smallsteps, review). When −1 ∈ H, −1 lies in Γ\_H and fixes every point of the upper half-plane, so the stabilizer in Γ\_H itself of every such point is finite and nontrivial: read literally, every noncuspidal point would be elliptic (checked in Lean). The stabilizer has to be taken in the image of Γ\_H in PSL₂(ℤ); when −1 ∉ H this changes nothing.
+
+  Old:
+
+  ```
+  whose stabilizer under the action of the {{ KNOWL('cmf.congruence_subgroup','congruence subgroup') }} $\Gamma_H$ is finite and nontrivial.
+  ```
+
+  New:
+
+  ```
+  whose stabilizer under the action of the image in $\PSL_2(\Z)$ of the {{ KNOWL('cmf.congruence_subgroup','congruence subgroup') }} $\Gamma_H$ is finite and nontrivial.
   ```
 
 * [`modcurve.known_points`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___known_points_FLQQ_--statement) — Known points. Kind: Errors in the text. Category: Typo.
@@ -13371,6 +13415,8 @@ open Verso.Genre.Manual
   $X(N)=X_{\mathrm{arith}}(N)$
   ```
 
+# Varieties › Modular curves (16–27 of 27)
+
 * [`modcurve.xn`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xn_FLQQ_--statement) — Modular curve \$X(N)\$. Kind: Errors in the text. Category: Error found while formalising.
 
   Typo: the level is missing.
@@ -13386,8 +13432,6 @@ open Verso.Genre.Manual
   ```
   Y_{\textup{arith}}(N)(\C)$
   ```
-
-# Varieties › Modular curves (16–26 of 26)
 
 * [`modcurve.xns.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xns___remarks_FLQQ_--statement) — Remarks on \$X\_\{\\mathrm\{ns\}\}(N)\$. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 

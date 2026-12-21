@@ -108,7 +108,7 @@ Let $`Y` be a compact {bpref "ag.riemann_surface"}[Riemann surface] of genus $`0
 make a counterclockwise loop about $`b` containing no other elements of
 $`B`.  This construction associates a generator to each element of $`B` (there will typically be relations among these generators).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.RiemannSurface.IsStandardGeneratingSystem`, `TauCeti.RiemannSurface.IsStandardGenerator`, `TauCeti.RiemannSurface.IsolatingDisc`, `TauCeti.RiemannSurface.IsolatingDisc.loop`, `TauCeti.RiemannSurface.exists_isStandardGenerator`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.RiemannSurface.IsStandardGeneratingSystem`, `TauCeti.RiemannSurface.IsStandardGenerator`, `TauCeti.RiemannSurface.IsolatingDisc`, `TauCeti.RiemannSurface.IsolatingDisc.loop`, `LeanBridge.RiemannSurface.standardPresentation`, `LeanBridge.RiemannSurface.exists_isStandardGeneratingSystem`, `LeanBridge.RiemannSurface.not_injective_lift`, `TauCeti.RiemannSurface.exists_isStandardGenerator`.
 
 Depends on: {uses "ag.riemann_surface"}[]
 :::

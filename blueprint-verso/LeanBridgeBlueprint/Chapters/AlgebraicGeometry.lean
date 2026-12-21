@@ -674,7 +674,7 @@ One may also define the Selmer group for any {bpref "av.isogeny"}[isogeny] from 
 
 Any Selmer group is finite and effectively computable. In fact, all known techniques for computing the {bpref "ag.mordell_weil"}[Mordell-Weil group] of $`A` involve computing a Selmer group.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerCondition`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`, `TauCeti.RestrictedRamification.finite_setOf_explicitRes1_inertiaGroup_eq_zero`, `TauCeti.GaloisRep.finite_selmerGroup_selmerStructure`, `TauCeti.AlgebraicGeometry.AbelianVariety.exists_zpow_eq_of_isSepClosed`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.numberFieldSelmerGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerClassMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`, `TauCeti.AlgebraicGeometry.AbelianVariety.torsionRes`, `TauCeti.AlgebraicGeometry.AbelianVariety.mem_numberFieldSelmerGroup_iff_mem_range`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerClassMap_injective`, `TauCeti.AlgebraicGeometry.AbelianVariety.range_kummerClassMap`, `TauCeti.AlgebraicGeometry.AbelianVariety.kummerMap_mem_numberFieldSelmerGroup`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.isogeny"}[] {uses "group.galois.absolute"}[] {uses "nf"}[] {uses "nf.absolute_value"}[] {uses "nf.place"}[]
 :::
