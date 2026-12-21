@@ -65,7 +65,7 @@ lemma card_eq_of_card_eq_mul {p a m : ℕ} [Fact p.Prime] [Finite G] (P : Sylow 
     (hG : Nat.card G = p ^ a * m) (hm : ¬p ∣ m) : Nat.card P = p ^ a := by
   have hm0 : m ≠ 0 := fun h ↦ hm (h ▸ dvd_zero p)
   rw [P.card_eq_multiplicity, hG, Nat.factorization_mul (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
-    hm0, Finsupp.add_apply, (Fact.out : p.Prime).factorization_pow, Finsupp.single_eq_same,
+    hm0, add_apply, (Fact.out : p.Prime).factorization_pow, Finsupp.single_eq_same,
     Nat.factorization_eq_zero_of_not_dvd hm, add_zero]
 
 end Sylow

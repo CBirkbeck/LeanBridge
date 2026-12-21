@@ -142,15 +142,6 @@ lemma latticeFaltingsHeight_variableChange :
     (C • E).latticeFaltingsHeight = E.latticeFaltingsHeight := by
   simp only [latticeFaltingsHeight, VariableChange.neronLattice_smul]
 
-/-- A change of variables with scaling factor `u` multiplies the covolume of the period lattice by
-`u²`. -/
-lemma covolume_periodLattice_map_variableChange :
-    ZLattice.covolume ((C • E).map (algebraMap ℚ ℂ)).periodLattice =
-      ((C.u : ℚ) : ℝ) ^ 2 * ZLattice.covolume (E.map (algebraMap ℚ ℂ)).periodLattice := by
-  simpa only [map_variableChange, VariableChange.map_u, Units.coe_map, MonoidHom.coe_ofClass,
-    eq_ratCast, norm_ratCast, sq_abs] using
-    covolume_variableChange_periodLattice (E := E.map (algebraMap ℚ ℂ)) (C.map (algebraMap ℚ ℂ))
-
 /-- **The stable Faltings height does not depend on the model** (LMFDB `ec.q.faltings_height`):
 under a change of variables with scaling factor `u`, `log |Δ|` drops by `12 log |u|` and `log A`
 grows by `2 log |u|`. -/
@@ -162,8 +153,9 @@ lemma latticeStableFaltingsHeight_variableChange :
   have hA : ZLattice.covolume (E.map (algebraMap ℚ ℂ)).periodLattice ≠ 0 :=
     (ZLattice.covolume_pos (E.map (algebraMap ℚ ℂ)).periodLattice).ne'
   rw [latticeStableFaltingsHeight, latticeStableFaltingsHeight, variableChange_j, variableChange_Δ,
-    covolume_periodLattice_map_variableChange, Rat.cast_mul, Rat.cast_pow, Units.val_inv_eq_inv_val,
-    Rat.cast_inv, abs_mul, abs_pow, abs_inv, Real.log_mul (pow_ne_zero 2 hu) hA,
+    covolume_periodLattice_map_variableChange, eq_ratCast, norm_ratCast, sq_abs, Rat.cast_mul,
+    Rat.cast_pow, Units.val_inv_eq_inv_val, Rat.cast_inv, abs_mul, abs_pow, abs_inv,
+    Real.log_mul (pow_ne_zero 2 hu) hA,
     Real.log_mul (pow_ne_zero 12 (inv_ne_zero (abs_ne_zero.mpr hu))) hΔ, Real.log_pow,
     Real.log_pow, Real.log_inv, Real.log_abs]
   ring1

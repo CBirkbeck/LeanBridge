@@ -100,7 +100,7 @@ lemma finite_setOf_isNeighbor : {M : IntegralLattice V | L.IsNeighbor M p}.Finit
   · exact Set.finite_empty.subset fun M hM ↦ hM.ne_zero rfl
   let a : ℚˣ := Units.mk0 p (Nat.cast_ne_zero.mpr hp)
   refine ((finite_setOf_le_le (A := a • L.carrier) (B := a⁻¹ • L.carrier)
-    IsFullLattice.relIndex_ne_zero).subset ?_).of_finite_image
+    AddSubgroup.relIndex_ne_zero).subset ?_).of_finite_image
       fun M hM M' hM' hMM' ↦ IntegralLattice.ext hMM' (hM.form_eq.symm.trans hM'.form_eq)
   rintro _ ⟨M, hM, rfl⟩
   refine ⟨fun x hx ↦ ?_, fun y hy ↦ ?_⟩

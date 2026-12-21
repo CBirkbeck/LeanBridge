@@ -104,10 +104,10 @@ lemma repr_conjNew_smul : (basis N k).repr (conjNew σ v) (σ • g) = σ ((basi
   classical
   let : Fintype (Newform N k) := Fintype.ofFinite _
   conv_lhs => rw [← (basis N k).sum_repr v]
-  rw [map_sum, map_sum, Finsupp.finsetSum_apply]
-  simp only [conjNew_smul, conjNew_basis, map_smul, Basis.repr_self, Finsupp.smul_apply,
+  rw [map_sum, map_sum, sum_apply]
+  simp only [conjNew_smul, conjNew_basis, map_smul, Basis.repr_self, smul_apply,
     Finsupp.single_apply, smul_left_cancel_iff, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 variable (F : IntermediateField ℚ ℂ)
 
@@ -504,7 +504,7 @@ lemma iSup_rationalPiece : ⨆ f : Newform N k, f.rationalPiece F = rationalNews
         if (⟦g⟧ : Quotient (galoisOrbitOverRel N k F)) = q then (basis N k).repr v g else 0 := by
     simp [comp]
   have hsum : v = ∑ q, comp q := (basis N k).repr.injective <| Finsupp.ext fun g ↦ by
-    rw [map_sum, Finsupp.finsetSum_apply]
+    rw [map_sum, sum_apply]
     simp [hcomp]
   rw [hsum]
   refine Submodule.sum_mem _ fun q _ ↦ Submodule.mem_iSup_of_mem q.out ?_
@@ -529,7 +529,7 @@ lemma iSupIndep_rationalPiece :
     { carrier := {v | ∀ g, (⟦g⟧ : Quotient (galoisOrbitOverRel N k F)) = q →
         (basis N k).repr v g = 0}
       add_mem' := fun {v w} hv hw g hg ↦ by
-        rw [map_add, Finsupp.add_apply, hv g hg, hw g hg, add_zero]
+        rw [map_add, add_apply, hv g hg, hw g hg, add_zero]
       zero_mem' := fun g _ ↦ by simp
       smul_mem' := fun c v hv g hg ↦
         (((basis N k).coord g |>.restrictScalars F).map_smul c v).trans <| by

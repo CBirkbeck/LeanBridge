@@ -592,7 +592,7 @@ lemma FnToNat_eval_single {n : ℕ}(t : ℕ)(j : Fin n):
   intro x hx
   rw [Finsupp.single_apply]
   simp only [mul_eq_zero]
-  simp only [hx.symm, ↓reduceIte, pow_eq_zero_iff', ne_eq, true_or]
+  simp only [hx, ↓reduceIte, pow_eq_zero_iff', ne_eq, true_or]
 
 /-- The `square-and-multiply`-type algorithm. Gives a way to prove `x ^ n` by
   providing a list `y` with intermediate steps. -/

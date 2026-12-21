@@ -181,7 +181,7 @@ lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQ
       have h1 : ((1 : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) = 1 := rfl
       simp only [Φ, inv_one, h1, one_mul, mul_one, Basis.coord_apply]
     have hone (i j) : ∃ n : ℤ, Φ 1 i j = n := by
-      refine ⟨if j = i then 1 else 0, ?_⟩
+      refine ⟨if i = j then 1 else 0, ?_⟩
       rw [hΦone, Basis.repr_self, Finsupp.single_apply]
       push_cast
       rfl

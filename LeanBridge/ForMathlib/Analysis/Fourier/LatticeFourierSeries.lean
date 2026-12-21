@@ -388,7 +388,7 @@ private lemma dualFrequency_mul_add_conj : dualFrequency B m n * z +
   have hr (i : Fin 2) : B.repr z i = z.re * B.repr 1 i + z.im * B.repr I i := by
     conv_lhs => rw [hz]
     rw [map_add, B.repr.map_smul, B.repr.map_smul]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
   rw [add_conj, hr 0, hr 1]
   congr 1
   simp only [dualFrequency, ofReal_add, ofReal_mul, ofReal_intCast, mul_re, div_ofNat_re, sub_re,

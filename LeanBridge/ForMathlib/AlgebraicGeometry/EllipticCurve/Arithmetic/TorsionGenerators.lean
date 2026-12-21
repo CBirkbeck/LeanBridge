@@ -81,7 +81,7 @@ private lemma exists_basis_le_two {G : Type*} [AddCommGroup G] {N : ℕ} (ι : G
       have h : snf.bM.repr (∑ i, b i • snf.bN i : H) (snf.f j) =
           snf.bN.repr (snf.a j • ∑ i, b i • snf.bN i) j :=
         snf.repr_apply_embedding_eq_repr_smul (∑ i, b i • snf.bN i) (i := j)
-      rw [hu, LinearEquiv.map_smul, LinearEquiv.map_smul, Finsupp.smul_apply, Finsupp.smul_apply,
+      rw [hu, LinearEquiv.map_smul, LinearEquiv.map_smul, smul_apply, smul_apply,
         snf.bN.repr_sum_self, smul_eq_mul, smul_eq_mul] at h
       exact ⟨_, (mul_comm _ _).trans h.symm⟩
     rcases hdvd with ⟨q, hq⟩

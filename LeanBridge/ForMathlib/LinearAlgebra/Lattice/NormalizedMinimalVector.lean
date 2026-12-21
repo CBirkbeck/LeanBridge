@@ -70,8 +70,8 @@ lemma isNormalized_neg_iff (hx : x ≠ 0) : IsNormalized b (-x) ↔ ¬IsNormaliz
   have h : toLex ⇑(b.repr x) ≠ 0 := fun h₀ ↦ hx <| b.repr.injective <| by
     rw [map_zero]
     exact DFunLike.coe_injective h₀
-  rw [isNormalized_iff_pos_toLex, isNormalized_iff_pos_toLex, map_neg, Finsupp.coe_neg,
-    toLex_neg, neg_pos]
+  rw [isNormalized_iff_pos_toLex, isNormalized_iff_pos_toLex, map_neg, FunLike.coe_neg, toLex_neg,
+    neg_pos]
   exact ⟨lt_asymm, fun h₁ ↦ (lt_or_gt_of_ne h).resolve_right h₁⟩
 
 /-- **The kissing number of a positive definite lattice is twice the number of its normalized

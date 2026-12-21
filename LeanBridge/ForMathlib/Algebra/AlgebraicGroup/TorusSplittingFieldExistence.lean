@@ -199,7 +199,7 @@ lemma basis_repr_rTensor_derivation (x : F ⊗[k] A) (i : ι) : (TensorProduct.b
   induction x using TensorProduct.inductionOn with
   | tmul a c => simp [mul_comm]
   | add x y hx hy =>
-    rw [map_add, map_add, Finsupp.add_apply, hx, hy, map_add, Finsupp.add_apply, map_add]
+    rw [map_add, map_add, add_apply, hx, hy, map_add, add_apply, map_add]
 
 lemma surjective_groupLikeScalarTowerHom_iff : Function.Surjective
     (groupLikeScalarTowerHom (k := k) (L := E) (K := AlgebraicClosure k) (A := A)) ↔
@@ -360,7 +360,7 @@ lemma isSeparable_torusCharacterField (hH : torusCommHopfAlgProperty k H) :
       let bH : Basis (Free.ChooseBasisIndex k H.obj) k H.obj := Free.chooseBasis k H.obj
       have h : δ ((TensorProduct.basis (torusCharacterField H) bH).repr ψ.val i) = 0 := by
         rw [← basis_repr_rTensor_derivation, rTensor_val_eq_zero_of_derivation δ hspan, map_zero,
-          Finsupp.zero_apply]
+          zero_apply]
       have hx' : (TensorProduct.basis (AlgebraicClosure k) bH).repr
           (groupLikeScalarTowerHom ψ).val i =
             (TensorProduct.basis (torusCharacterField H) bH).repr ψ.val i := by

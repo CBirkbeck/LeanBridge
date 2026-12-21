@@ -552,7 +552,7 @@ lemma exists_root_of_pow_dvd (hst : IsMongeStage g π) (hP : I.IsRamificationPol
       rw [← h₂, pow_succ]
       ring1
     exact h₁ ▸ isUnit_add_mul hπ hc t
-  rcases exists_isRoot_sub_mem (J := maximalIdeal 𝒪[L]) H
+  rcases HenselianRing.exists_isRoot (I := maximalIdeal 𝒪[L]) (f := H) (a₀ := 0)
     (by rwa [← coeff_zero_eq_eval_zero]) (by
       rw [← coeff_zero_eq_eval_zero, coeff_derivative]
       simpa using hH₁.map (Ideal.Quotient.mk (maximalIdeal 𝒪[L]))) with ⟨Y₀, hY₀, -⟩

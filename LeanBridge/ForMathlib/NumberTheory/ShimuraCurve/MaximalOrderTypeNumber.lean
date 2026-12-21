@@ -116,7 +116,7 @@ lemma finite_setOf_toSubmodule_le {O : Subalgebra ℤ B} (hO : O.IsQuaternionOrd
     ∑ i, (((w i).val : ℚ) / K) • c i
   have hg (x : B) (hx : K • x ∈ O) : ∃ w, x - g w ∈ O := by
     have h₁ (i) : (K : ℚ) * c.repr x i = b.repr ⟨K • x, hx⟩ i := by
-      rw [← nsmul_eq_mul, ← Finsupp.smul_apply, ← map_nsmul, ← eq_intCast (algebraMap ℤ ℚ)]
+      rw [← nsmul_eq_mul, ← smul_apply, ← map_nsmul, ← eq_intCast (algebraMap ℤ ℚ)]
       exact b.extendOfIsFullLattice_repr ℚ ⟨K • x, hx⟩ i
     generalize b.repr ⟨K • x, hx⟩ = z at h₁
     refine ⟨fun i ↦ z i, ?_⟩
@@ -362,7 +362,7 @@ lemma exists_map_conj_eq_leftOrder (h4 : finrank ℚ B = 4) (hB : IsDivision B)
     refine Submodule.smul_mem_pointwise_smul _ _ _ ?_
     rw [← toSubmodule_mul_toSubmodule_mul O' O]
     exact mul_mem_mul hx hp
-  rcases h _ hIO hIr IsFullLattice.relIndex_ne_zero with ⟨u, huI, huK⟩
+  rcases h _ hIO hIr AddSubgroup.relIndex_ne_zero with ⟨u, huI, huK⟩
   have hOJ : toSubmodule O ≤ ((u⁻¹ : Bˣ) : B) • a • (toSubmodule O' * toSubmodule O) :=
     fun y hy ↦ (mem_smul_pointwise_iff_exists _ _ _).mpr ⟨u * y, hIr (mul_mem_mul huI hy), by
       rw [smul_eq_mul, ← mul_assoc, Units.inv_mul, one_mul]⟩

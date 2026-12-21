@@ -230,7 +230,7 @@ lemma halfGlueVector_mem_minimalVectors (hm : 4 ≤ m) :
   rw [mem_minimalVectors_iff, minimum_halfGlueLattice m hm, integralNorm_halfGlueLattice]
   refine ⟨by simp [repr_halfGlueVector_none, repr_halfGlueVector_some], fun h0 ↦ ?_⟩
   have h2 : (halfGlueBasis m).repr (halfGlueVector m) none = 2 := repr_halfGlueVector_none m
-  rw [h0, map_zero, Finsupp.zero_apply] at h2
+  rw [h0, map_zero, zero_apply] at h2
   exact two_ne_zero h2.symm
 
 lemma halfGlueBasis_some_mem_minimalVectors (hm : 4 ≤ m) :
@@ -266,7 +266,7 @@ lemma isWellRounded_halfGlueLattice (hm : 4 ≤ m) : (halfGlueLattice m).IsWellR
     · exact hnone
     · have h1 : ∑ o, g o * (halfGlueBasis m).repr (v o) (some j) = 0 := key (some j)
       simp only [Fintype.sum_option, v, Basis.repr_self, Finsupp.single_apply, Option.some.injEq,
-        mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, hnone, zero_mul,
+        mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, hnone, zero_mul,
         zero_add] at h1
       exact h1
   let w : Option (Fin m) → (halfGlueLattice m).minimalVectorSubmodule :=

@@ -84,13 +84,13 @@ lemma bijective_tracePairing : Function.Bijective R.tracePairing := by
       ((b.extendOfIsFullLattice ℚ).constr_basis ℚ _ i)
 
 lemma moduleInjective_of_isLattice : Module.Injective R K := by
-  have : Module.Injective ℤ ℚ := (Baer.of_divisible ℚ).injective
+  have : Module.Injective ℤ ℚ := (Baer.of_isDivisibleBy ℚ).injective
   exact (LinearEquiv.ofBijective _ R.bijective_tracePairing).moduleInjective_of_dual_regular
     R.tracePairing_smul_apply
 
 lemma moduleInjective_quotient_traceDual : Module.Injective R (K ⧸ R.traceDual) := by
   have : Fact ((0 : ℚ) < 1) := ⟨one_pos⟩
-  have : Module.Injective ℤ (AddCircle (1 : ℚ)) := (Baer.of_divisible _).injective
+  have : Module.Injective ℤ (AddCircle (1 : ℚ)) := (Baer.of_isDivisibleBy _).injective
   have : Free ℤ (toSubmodule R) := IsLattice.free ℚ _
   have : Free ℤ R := .of_equiv R.toSubmoduleEquiv
   let π : ℚ →ₗ[ℤ] AddCircle (1 : ℚ) := (QuotientAddGroup.mk' _).toIntLinearMap

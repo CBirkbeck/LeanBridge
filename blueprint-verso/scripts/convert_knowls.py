@@ -474,14 +474,14 @@ def metadata(part):
 # imports LeanBridgeBlueprint.MathlibImports in place of `Mathlib`: Mathlib's own Mathlib.lean without these modules.
 # Each must be a leaf of Mathlib (imported by Mathlib.lean only) that no link names; once the list is empty again,
 # delete MathlibImports.lean. The environment variable MATHLIB_SRC names the Mathlib package whose Mathlib.lean is
-# read (default: the blueprint's own, blueprint-verso/.lake/packages/mathlib).
+# read (default: the one the blueprint shares with LeanBridge, .lake/packages/mathlib).
 MATHLIB_EXCLUDED = {
     "Mathlib.NumberTheory.NumberField.Ostrowski":
         "it declares IsNonarchimedean.apply_le_one_of_isIntegral (Mathlib PR 41975, 2026-11-29), which Tau Ceti's "
         "TauCeti.Analysis.AbsoluteValue.Nonarchimedean also declares (Mathlib 9a422c5b, Tau Ceti f98bd9c3), and "
         "LeanBridge and the links import that module of Tau Ceti",
 }
-MATHLIB_SRC = os.environ.get("MATHLIB_SRC") or os.path.join(ROOT, "blueprint-verso", ".lake", "packages", "mathlib")
+MATHLIB_SRC = os.environ.get("MATHLIB_SRC") or os.path.join(ROOT, ".lake", "packages", "mathlib")
 IMPORT = re.compile(r"(?:public )?(?:meta )?import ([\w.'«»]+)$")
 
 

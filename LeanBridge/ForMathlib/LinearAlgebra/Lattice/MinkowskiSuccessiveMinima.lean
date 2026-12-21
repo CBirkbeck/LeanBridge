@@ -192,7 +192,7 @@ lemma integralNorm_eq_successiveMinimum (hL : L.IsPosSemidef) (hn : finrank ℤ 
   have hne : (e.repr y).support.Nonempty := by
     rw [Finsupp.support_nonempty_iff]
     intro h
-    exact hyspan (hspan y fun j _ ↦ by rw [e.coord_apply, h, Finsupp.zero_apply])
+    exact hyspan (hspan y fun j _ ↦ by rw [e.coord_apply, h, zero_apply])
   have hm (j : Fin (finrank ℤ L)) (hj : (e.repr y).support.max' hne < j) : e.coord j y = 0 := by
     by_contra h
     exact (Finset.le_max' _ j (Finsupp.mem_support_iff.mpr h)).not_gt hj

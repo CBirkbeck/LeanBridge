@@ -570,16 +570,15 @@ lemma card_swanSlopesOfSubgroup : Multiset.card (swanSlopesOfSubgroup K M H) =
   have e₀ : (H.relIndex (lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) +
       (Nat.card ↥(H ⊓ lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) =
         (Nat.card ↥(lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) := by
-    rw [← Finsupp.add_apply, ← Nat.factorization_mul (hne _ _) Nat.card_pos.ne',
-      H.relIndex_mul_card]
+    rw [← add_apply, ← Nat.factorization_mul (hne _ _) Nat.card_pos.ne', H.relIndex_mul_card]
   have e₁ : (H.relIndex (lowerRamificationGroup K M 1)).factorization (ringChar 𝓀[K]) +
       (Nat.card ↥(H ⊓ lowerRamificationGroup K M 1)).factorization (ringChar 𝓀[K]) =
         (Nat.card ↥(lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) := by
-    rw [← Finsupp.add_apply, ← Nat.factorization_mul (hne _ _) Nat.card_pos.ne',
-      H.relIndex_mul_card, hG, hp.factorization_pow, Finsupp.single_eq_same]
+    rw [← add_apply, ← Nat.factorization_mul (hne _ _) Nat.card_pos.ne', H.relIndex_mul_card, hG,
+      hp.factorization_pow, Finsupp.single_eq_same]
   have e₂ : (Nat.card ↥(H ⊓ lowerRamificationGroup K M 1)).factorization (ringChar 𝓀[K]) =
       (Nat.card ↥(H ⊓ lowerRamificationGroup K M 0)).factorization (ringChar 𝓀[K]) := by
-    rw [← hI, Nat.factorization_mul (hne _ _) Nat.card_pos.ne', Finsupp.add_apply,
+    rw [← hI, Nat.factorization_mul (hne _ _) Nat.card_pos.ne', add_apply,
       Nat.factorization_eq_zero_of_not_dvd hr, zero_add]
   have e₃ : (H.relIndex (lowerRamificationGroup K M (1 : ℕ))).factorization (ringChar 𝓀[K]) =
       ∑ i ∈ range (largestLowerJump K M).toNat, if 1 ≤ i + 1 then padicValNat (ringChar 𝓀[K])

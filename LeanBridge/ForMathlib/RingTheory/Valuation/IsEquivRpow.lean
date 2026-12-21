@@ -140,7 +140,7 @@ lemma isEquiv_iff_exists_eq_mul :
       · rw [(hzero x).2 hx, hx, ← WithTop.coe_zero, WithTop.map_coe, mul_zero]
       · rw [htop x (ha x hx), ha x hx, WithTop.map_top]
   · rw [h, h]
-    exact WithTop.map_le_iff _ fun {_ _} ↦ mul_le_mul_iff_right₀ hc
+    exact WithTop.map_le_map_iff _ fun {_ _} ↦ mul_le_mul_iff_right₀ hc
 
 lemma rpowAbs_eq_rpow_iff (hp : 1 < p) (hc : 0 < c) (x : R) :
     v₁.rpowAbs p x = v₂.rpowAbs p x ^ c ↔ v₁ x = (v₂ x).map (c * ·) := by

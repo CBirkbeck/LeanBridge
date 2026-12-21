@@ -230,8 +230,8 @@ lemma conductorExponent_heckeCharacter_le : hχ.heckeCharacter.conductorExponent
         (ofAdicCompletion_mem_ideleCongruenceSubgroup_iff.mpr hu), idealHeckeInfinitePart_apply]
     simp
 
-lemma support_finiteConductor_heckeCharacter_subset : (⟨hχ.heckeCharacter.finiteConductor,
-    hχ.heckeCharacter.finiteConductor_ne_bot, ∅⟩ : Modulus K).support ⊆ 𝔪.support := fun v hv ↦ by
+lemma support_finiteConductor_heckeCharacter_subset :
+    hχ.heckeCharacter.conductorModulus.support ⊆ 𝔪.support := fun v hv ↦ by
   have h₁ : hχ.heckeCharacter.conductorExponent v ≠ 0 :=
     (hχ.heckeCharacter.dvd_finiteConductor_iff v).mp ((Modulus.mem_support_iff _ v).mp hv)
   have h₂ : hχ.heckeCharacter.conductorExponent v ≤ 𝔪.exponent v :=
@@ -262,8 +262,7 @@ lemma idealCharacter_comp_heckeCharacter : hχ.heckeCharacter.idealCharacter.com
       (ideleCongrOneOfFiniteIdele 𝔪 a)) = toFractionalIdeal a :=
     toFractionalIdeal_ideleCongrOneOfFiniteIdele ha
   have ha' : IdeleGroup.toFiniteIdele (𝓞 K) K (ideleCongrOneOfFiniteIdele 𝔪 a) ∈
-      finiteIdelesAway K (⟨hχ.heckeCharacter.finiteConductor,
-        hχ.heckeCharacter.finiteConductor_ne_bot, ∅⟩ : Modulus K).support := by
+      finiteIdelesAway K hχ.heckeCharacter.conductorModulus.support := by
     refine (mem_finiteIdelesAway_iff _ _).mpr fun v hv ↦ adicOrd_eq_zero_iff.mpr ?_
     rw [IdeleGroup.coe_toFiniteIdele, ← HeightOneSpectrum.coe_ideleFiniteCoord,
       hyf v (hχ.support_finiteConductor_heckeCharacter_subset hv)]

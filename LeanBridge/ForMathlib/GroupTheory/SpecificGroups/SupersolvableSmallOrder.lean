@@ -71,9 +71,8 @@ lemma card_eq_pow_of_card_eq_pow_mul (P : Sylow p G) (hG : Nat.card G = p ^ k * 
     Nat.card P = p ^ k := by
   have hm0 : m ≠ 0 := fun h ↦ hm (h ▸ dvd_zero p)
   rw [P.card_eq_multiplicity, hG, Nat.factorization_mul (pow_ne_zero k (Fact.out : p.Prime).ne_zero)
-    hm0, Finsupp.add_apply, Nat.factorization_pow, Finsupp.smul_apply,
-    (Fact.out : p.Prime).factorization_self, Nat.factorization_eq_zero_of_not_dvd hm, smul_eq_mul,
-    mul_one, add_zero]
+    hm0, add_apply, Nat.factorization_pow, smul_apply, (Fact.out : p.Prime).factorization_self,
+    Nat.factorization_eq_zero_of_not_dvd hm, smul_eq_mul, mul_one, add_zero]
 
 lemma card_eq_one_of_card_eq_pow_mul (hG : Nat.card G = p ^ k * m) (hm : ¬p ∣ m)
     (h : ∀ d, d ∣ m → d ≡ 1 [MOD p] → d = 1) : Nat.card (Sylow p G) = 1 := by

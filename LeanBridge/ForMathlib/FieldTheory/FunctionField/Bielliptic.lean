@@ -310,7 +310,7 @@ lemma two_mul_ncard_fixedBy_add_four_mul_genus_le (hk : ringChar k = 2) (hF : Is
     have h₁ : (P.ramificationIdx (fixedField (Subgroup.zpowers w)) : ℤ) ≤
         Divisor.different k F hFw P + 1 :=
       Divisor.ramificationIdx_le_coeff_different_add_one k F hFw P
-    rw [Finsupp.smul_apply, h₀, nsmul_eq_mul]
+    rw [smul_apply, h₀, nsmul_eq_mul]
     rcases (Nat.dvd_prime Nat.prime_two).mp (ramificationIdx_fixedField_zpowers_dvd_two hF hw P)
       with he | he
     · rw [he] at h₁ ⊢

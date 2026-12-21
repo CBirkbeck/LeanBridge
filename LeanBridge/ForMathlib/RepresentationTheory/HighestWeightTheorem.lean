@@ -327,7 +327,7 @@ lemma IsGLHighestWeightVector.mem_span_singleton_iff (h : IsRationalRep ρ)
         eq_zero_of_forall_apply_apply_eq_zero hv.1 <| congrFun <| eq_zero_of_forall_mul_diagGL_mul
           (h.dual_apply_mem_rationalFunctions _ v) fun L' U hL' hL1' hU hU1 t ↦ by
             have hLL' (i : Fin n) : (L * L').val i i = 1 := by
-              simp [mul_apply_diag_of_isLowerTriangular hL hL', hL1, hL1']
+              simpa [hL1, hL1'] using congrFun (hL.diag_mul hL') i
             rw [LinearMap.sub_apply, LinearMap.comp_apply, ← mul_apply_eq_comp, ← map_mul,
               ← mul_assoc, ← mul_assoc, hv.apply_mul_diagGL_mul ψ _ hU hU1,
               hv.apply_mul_diagGL_mul ψ _ hU hU1,

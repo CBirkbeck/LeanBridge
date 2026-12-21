@@ -105,7 +105,7 @@ lemma mem_zmultiples_iff {j : Fin 2} (hij : i ≠ j) {v : V} :
     v ∈ AddSubgroup.zmultiples (b i) ↔ b.repr v j = 0 := by
   refine ⟨fun hv ↦ ?_, fun hv ↦ ?_⟩
   · rcases AddSubgroup.mem_zmultiples_iff.mp hv with ⟨k, rfl⟩
-    rw [map_zsmul, b.repr_self, Finsupp.smul_apply, Finsupp.single_eq_of_ne hij.symm, smul_zero]
+    rw [map_zsmul, b.repr_self, smul_apply, Finsupp.single_eq_of_ne hij.symm, smul_zero]
   · rw [← b.sum_repr v, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;> simp_all [ZMod.smul_mem]
 
@@ -124,10 +124,9 @@ lemma addOrderOf_eq : addOrderOf (b i) = N := by
   refine Nat.dvd_antisymm (addOrderOf_dvd_iff_nsmul_eq_zero.mpr ?_) ?_
   · rw [← Nat.cast_smul_eq_nsmul (ZMod N), ZMod.natCast_self, zero_smul]
   · have h : b.repr ((addOrderOf (b i) : ZMod N) • b i) i = 0 := by
-      rw [Nat.cast_smul_eq_nsmul, addOrderOf_nsmul_eq_zero, map_zero, Finsupp.coe_zero,
+      rw [Nat.cast_smul_eq_nsmul, addOrderOf_nsmul_eq_zero, map_zero, FunLike.coe_zero,
         Pi.zero_apply]
-    rw [map_smul, b.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul,
-      mul_one] at h
+    rw [map_smul, b.repr_self, smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
     exact (ZMod.natCast_eq_zero_iff _ _).mp h
 
 lemma natCard_zmultiples : Nat.card (AddSubgroup.zmultiples (b i)) = N := by

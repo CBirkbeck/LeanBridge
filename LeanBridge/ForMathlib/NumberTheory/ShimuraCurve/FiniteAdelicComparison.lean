@@ -124,7 +124,7 @@ private lemma repr_mul_natCast (N : ℕ) (y : O) (k : κ) :
   have h : (⟨(y * (N : O) : O), (y * (N : O)).2⟩ : toSubmodule O) = N • ⟨y, y.2⟩ :=
     Subtype.ext <| by
       simp [Nat.cast_comm]
-  rw [h, map_nsmul, Finsupp.smul_apply, nsmul_eq_mul]
+  rw [h, map_nsmul, smul_apply, nsmul_eq_mul]
 
 private lemma dvd_repr_of_mk_eq_zero {N : ℕ+} {x : O}
     (hx : Ideal.Quotient.mk (Ideal.span {((N : ℕ) : O)}) x = 0) (k : κ) :
@@ -141,7 +141,7 @@ private lemma zmodCast_repr_eq_of_mk_eq {M : ℕ+} {x y : O}
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (dvd_repr_of_mk_eq_zero b h₀ k)
   have h₂ : (⟨(x - y : O), (x - y).2⟩ : toSubmodule O) = ⟨x, x.2⟩ - ⟨y, y.2⟩ :=
     rfl
-  rw [h₂, map_sub, Finsupp.sub_apply, Int.cast_sub, sub_eq_zero] at h₁
+  rw [h₂, map_sub, sub_apply, Int.cast_sub, sub_eq_zero] at h₁
   exact h₁
 
 variable [Fintype κ]

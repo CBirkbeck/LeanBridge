@@ -109,7 +109,7 @@ noncomputable def charVec : MonoidAlgebra ℤ (ℤˣ × ℤˣ) →ₗ[ℤ] Fin 3
   toFun x j := ∑ g, x.coeff g * kleinChar j g
   map_add' x y := funext fun j ↦ by simp [add_mul, Finset.sum_add_distrib]
   map_smul' c x := funext fun j ↦ by
-    simp only [coeff_smul, Finsupp.smul_apply, smul_eq_mul, Pi.smul_apply, RingHom.id_apply,
+    simp only [coeff_smul, FunLike.coe_smul, smul_eq_mul, Pi.smul_apply, RingHom.id_apply,
       Finset.mul_sum, mul_assoc]
 
 lemma charVec_apply : charVec x j = ∑ g, x.coeff g * kleinChar j g :=
@@ -152,7 +152,7 @@ lemma ker_charVec : LinearMap.ker charVec = (invariantLine ℤ (ℤˣ × ℤˣ) 
     rw [charVec_eq] at h₀ h₁ h₂
     simp [kleinChar_kleinSigma] at h₀ h₁ h₂
     ext h
-    rw [coeff_smul, Finsupp.smul_apply, coeff_permutationSum, smul_eq_mul, mul_one]
+    rw [coeff_smul, FunLike.coe_smul, Pi.smul_apply, coeff_permutationSum, smul_eq_mul, mul_one]
     rcases eq_one_or_exists_kleinSigma h with rfl | ⟨i, rfl⟩
     · rfl
     · fin_cases i <;> simp <;> omega
@@ -190,10 +190,10 @@ noncomputable def halfCharVec :
     (augmentationSubrepresentation ℤ (ℤˣ × ℤˣ) (ℤˣ × ℤˣ)).toSubmodule →ₗ[ℤ] Fin 3 → ℤ where
   toFun y j := y.1.coeff 1 + y.1.coeff (kleinSigma j)
   map_add' y z := funext fun j ↦ by
-    simp only [Submodule.coe_add, coeff_add, Finsupp.add_apply, Pi.add_apply]
+    simp only [Submodule.coe_add, coeff_add, add_apply, Pi.add_apply]
     ring1
   map_smul' c y := funext fun j ↦ by
-    simp only [Submodule.coe_smul, coeff_smul, Finsupp.smul_apply, RingHom.id_apply, Pi.smul_apply]
+    simp only [Submodule.coe_smul, coeff_smul, FunLike.coe_smul, RingHom.id_apply, Pi.smul_apply]
     ring1
 
 variable (y : (augmentationSubrepresentation ℤ (ℤˣ × ℤˣ) (ℤˣ × ℤˣ)).toSubmodule)
@@ -231,7 +231,8 @@ lemma injective_halfCharVec : Function.Injective halfCharVec := by
   rw [ker_charVec] at hmem
   rcases mem_invariantLine_iff.mp hmem with ⟨n, hn⟩
   have hcoeff (h : ℤˣ × ℤˣ) : y.1.coeff h = n := by
-    rw [← hn, coeff_smul, Finsupp.smul_apply, coeff_permutationSum, smul_eq_mul, mul_one]
+    rw [← hn, coeff_smul, FunLike.coe_smul, Pi.smul_apply, coeff_permutationSum, smul_eq_mul,
+      mul_one]
   have hn0 : n = 0 := by
     linarith [sum_coeff_eq_zero y, hcoeff 1, hcoeff (kleinSigma 0), hcoeff (kleinSigma 1),
       hcoeff (kleinSigma 2)]

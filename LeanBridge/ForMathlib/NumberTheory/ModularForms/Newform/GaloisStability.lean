@@ -205,7 +205,7 @@ lemma map_heckeCuspNewPiece_ker : (heckeCuspNewPiece N k
     have h₁ : (basis N k).repr ((t : Module.End ℂ (cuspFormsNew N k)) v) g =
         g.heckeCuspNewRationalCharacter t * (basis N k).repr v g :=
       basis_repr_apply_heckeCuspNewRationalAlgebra t v
-    rw [h₀, map_zero, Finsupp.zero_apply] at h₁
+    rw [h₀, map_zero, zero_apply] at h₁
     exact RingHom.mem_ker.mpr <| (mul_eq_zero.mp h₁.symm).resolve_right hg
   · rintro _ ⟨g, hg, rfl⟩
     refine ⟨basis N k g, (Submodule.mem_iInf _).mpr fun t ↦ (Submodule.mem_iInf _).mpr fun ht ↦ ?_,

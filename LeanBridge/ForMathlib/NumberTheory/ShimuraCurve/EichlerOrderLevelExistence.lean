@@ -302,7 +302,7 @@ lemma IsEichlerOrder.exists_reducedNorm_eq_mul (h4 : finrank ℚ B = 4)
     rw [← Int.cast_smul_eq_zsmul ℚ, smul_smul, Int.cast_natCast, mul_inv_cancel₀ hp0, one_smul]
   have hrepr : b.repr (∑ i, c i • b i) i = b.repr ((p : ℤ) • ⟨_, hx⟩) i := by
     rw [← hsum, hpx]
-  rw [b.repr_sum_self, map_zsmul, Finsupp.smul_apply, smul_eq_mul] at hrepr
+  rw [b.repr_sum_self, map_zsmul, smul_apply, smul_eq_mul] at hrepr
   exact ⟨_, hrepr⟩
 
 private lemma padicNorm_natCast_mul_le (m : ℤ) : padicNorm p ((p : ℚ) * m) ≤ (p : ℚ)⁻¹ := by

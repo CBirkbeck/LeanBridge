@@ -137,6 +137,6 @@ integer** (LMFDB `av.fq.index_of_order`): an order, a subring whose additive gro
 generated and spans `K` over `ℚ`, has finite index in the maximal order `𝒪_K`. -/
 lemma maximalOrderIndex_pos [(toSubmodule R).IsFullLattice ℚ] : 0 < R.maximalOrderIndex := by
   have hO : (toSubmodule (integralClosure ℤ K)).IsFullLattice ℚ := R.isLattice_integralClosure
-  exact Nat.pos_of_ne_zero IsFullLattice.relIndex_ne_zero
+  exact Nat.pos_of_ne_zero AddSubgroup.relIndex_ne_zero
 
 end Subalgebra

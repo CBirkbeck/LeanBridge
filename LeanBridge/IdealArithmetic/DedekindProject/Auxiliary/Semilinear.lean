@@ -66,17 +66,17 @@ theorem LinearIndependent.mapₛₗ {v : ι → M} {f : M →ₛₗ[g] N}
   suffices h : ∀ i, x' i ∈ RingHom.ker g by
     rw [Submodule.mem_bot, x_eq]
     ext i
-    rw [Finsupp.mapRange_apply, Finsupp.zero_apply, ← RingHom.mem_ker]
+    rw [Finsupp.mapRange_apply, zero_apply, ← RingHom.mem_ker]
     apply h
   rw [x_eq, LinearMap.mem_ker, LinearMap.comp_apply, Finsupp.lmapDomain_apply,
     Finsupp.linearCombination_mapDomain, ← Finsupp.apply_linearCombination' g f,
     ← LinearMap.comp_apply, ← LinearMap.mem_ker, LinearMap.ker_comp] at hx
   refine Submodule.smul_induction_on (hf_inj hx) ?_ ?_
   · intros r hr x _ i
-    rw [Finsupp.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact Ideal.mul_mem_right _ _ hr
   · intros x y hx hy i
-    rw [Finsupp.add_apply]
+    rw [add_apply]
     exact add_mem (hx i) (hy i)
 
 variable [RingHomSurjective g] in
@@ -88,7 +88,7 @@ theorem Submodule.finsupp_mem_smul_top (x : ι →₀ R) (I : Ideal R)
     refine add_mem ?_ (ih ?_)
     · specialize h i
       rw [← Finsupp.smul_single_one]
-      rw [Finsupp.add_apply, Finsupp.notMem_support_iff.mp hix', add_zero,
+      rw [add_apply, Finsupp.notMem_support_iff.mp hix', add_zero,
         Finsupp.single_eq_same] at h
       exact Submodule.smul_mem_smul h mem_top
     · intro j
@@ -97,7 +97,7 @@ theorem Submodule.finsupp_mem_smul_top (x : ι →₀ R) (I : Ideal R)
         rw [Finsupp.notMem_support_iff.mp hix']
         apply zero_mem
       specialize h j
-      rwa [Finsupp.add_apply, Finsupp.single_eq_of_ne (Ne.intro fun a ↦ hij (id (Eq.symm a))),
+      rwa [add_apply, Finsupp.single_eq_of_ne (Ne.intro fun a ↦ hij (id (Eq.symm a))),
         zero_add] at h
 
 include hg
@@ -176,19 +176,19 @@ lemma Basis.comp_semilinear_repr
   intro i
   unfold Finsupp.sum
   simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
-     Finset.sum_apply' i]
+     sum_apply _ _ i]
   rw [Finset.sum_eq_single i, Finset.sum_eq_single i]
   · rfl
   · intros j _ hjne
     simp only [ne_eq, hjne, not_false_eq_true, Finsupp.single_eq_of_ne']
   · intros hin
     simp only [Finsupp.mem_support_iff, ne_eq, not_not] at hin
-    simp only [hin, Finsupp.single_zero, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [hin, Finsupp.single_zero, FunLike.coe_zero, Pi.zero_apply]
   · intros j _ hjne
     simp only [ne_eq, hjne, not_false_eq_true, Finsupp.single_eq_of_ne']
   · intros hin
     simp only [Finsupp.mem_support_iff, ne_eq, not_not] at hin
-    simp only [hin, map_zero, Finsupp.single_zero, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [hin, map_zero, Finsupp.single_zero, FunLike.coe_zero, Pi.zero_apply]
 
 /-- Let `S = R/pR`· Given an `S`-basis for `W = I/pO`,
 which extends to an `S`-basis for `N = O/pO`, this constructs a basis for

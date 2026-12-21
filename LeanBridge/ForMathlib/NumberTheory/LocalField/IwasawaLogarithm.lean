@@ -122,7 +122,8 @@ lemma iwasawaLog_mul (u v : Kˣ) : iwasawaLog p (u * v) = iwasawaLog p u + iwasa
     iwasawaLogUnit_mem p v
   rw [iwasawaLog_eq p (unitFiltration_antitone (Nat.zero_le _) (mul_mem hu hv))
     (k := k + k') (by rw [mul_pow, hk, hk', zpow_add, mul_mul_mul_comm]), Units.val_mul,
-    log_mul_of_mem_unitFiltration (absoluteRamificationIndex_lt p) hu hv, add_div, iwasawaLog,
+    log_mul_of_mem_unitFiltration_one p (unitFiltration_antitone (Nat.le_add_left 1 _) hu)
+      (unitFiltration_antitone (Nat.le_add_left 1 _) hv), add_div, iwasawaLog,
     iwasawaLog]
 
 lemma iwasawaLog_one : iwasawaLog p (1 : Kˣ) = 0 := by
@@ -152,10 +153,12 @@ lemma iwasawaLog_eq_zero_of_pow_eq_one {ζ : Kˣ} {n : ℕ} (hn : n ≠ 0) (hζ 
 
 lemma log_pow_of_mem_unitFiltration {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i)
     {u : Kˣ} (hu : u ∈ unitFiltration K i) (n : ℕ) : log ((u ^ n : Kˣ) : K) = n * log (u : K) := by
+  have hi1 : 1 ≤ i := Nat.one_le_iff_ne_zero.mpr (by rintro rfl; omega)
   induction n with
   | zero => rw [pow_zero, Units.val_one, log_one, Nat.cast_zero, zero_mul]
   | succ n ih =>
-    rw [pow_succ, Units.val_mul, log_mul_of_mem_unitFiltration hi (pow_mem hu n) hu, ih,
+    rw [pow_succ, Units.val_mul, log_mul_of_mem_unitFiltration_one p
+      (unitFiltration_antitone hi1 (pow_mem hu n)) (unitFiltration_antitone hi1 hu), ih,
       Nat.cast_succ, add_one_mul]
 
 /-- **The Iwasawa logarithm is the logarithm series on deep units**: on `U(K, i)` with

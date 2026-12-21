@@ -125,7 +125,7 @@ lemma weightSlot_ne_primeSlot (hP : P.IsPrime ∧ P ≠ ⊥) : weightSlot Q ≠ 
 open scoped Classical in
 lemma idealKey_apply_primeSlot (hα : ℚ⟮(α : K)⟯ = ⊤) (𝔞 : Ideal (𝓞 K)) (hP : P.IsPrime ∧ P ≠ ⊥) :
     ofLex (idealKey α 𝔞) (primeSlot α P) = -(factorization 𝔞 P : ℤ) := by
-  rw [idealKey, ofLex_toLex, Finsupp.sub_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
+  rw [idealKey, ofLex_toLex, sub_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
     Finsupp.mapDomain_of_notMem_range _ _ fun ⟨Q, hQ⟩ ↦ weightSlot_ne_primeSlot α Q hP hQ,
     Finsupp.mapDomain_apply' _ _ (support_factorization_subset 𝔞) (primeSlot_injOn α hα) hP,
     Nat.cast_zero, zero_sub]
@@ -254,12 +254,12 @@ lemma idealLT_of_absNorm_eq (hJ : J ≠ ⊥) (hJp : ¬J.IsPrime)
     weightSlot_lt_primeSlot α ⟨𝔭.isPrime, 𝔭.ne_bot⟩
   refine (idealLT_iff_idealKey_lt α hN.symm).mpr <|
     Finsupp.lex_def.mpr ⟨weightSlot 𝔭.asIdeal, fun j hj ↦ ?_, ?_⟩
-  · rw [idealKey_asIdeal, idealKey, ofLex_toLex, Finsupp.sub_apply, Finsupp.sub_apply,
+  · rw [idealKey_asIdeal, idealKey, ofLex_toLex, sub_apply, sub_apply,
       Finsupp.single_eq_of_ne hj.ne, Finsupp.single_eq_of_ne (hj.trans h𝔭).ne,
       Finsupp.mapRange_apply, Finsupp.mapRange_apply, hwJ j hj.ne, hpJ j hj.le, Nat.cast_zero]
-  · rw [idealKey_asIdeal, idealKey, ofLex_toLex, Finsupp.sub_apply, Finsupp.sub_apply,
-      Finsupp.single_eq_same, Finsupp.single_eq_of_ne h𝔭.ne, Finsupp.mapRange_apply,
-      Finsupp.mapRange_apply, hcard, hpJ _ le_rfl]
+  · rw [idealKey_asIdeal, idealKey, ofLex_toLex, sub_apply, sub_apply, Finsupp.single_eq_same,
+      Finsupp.single_eq_of_ne h𝔭.ne, Finsupp.mapRange_apply, Finsupp.mapRange_apply, hcard,
+      hpJ _ le_rfl]
     have h2 : 2 ≤ Multiset.card (normalizedFactors J) := two_le_card_normalizedFactors hJ hJp hJt
     omega
 
@@ -277,10 +277,10 @@ lemma idealKey_lt_of_primeKey_lt (hN : Ideal.absNorm 𝔭.asIdeal = Ideal.absNor
   have h𝔭 : weightSlot 𝔭.asIdeal < primeSlot α 𝔭.asIdeal :=
     weightSlot_lt_primeSlot α ⟨𝔭.isPrime, 𝔭.ne_bot⟩
   refine Finsupp.lex_def.mpr ⟨primeSlot α 𝔭.asIdeal, fun j hj ↦ ?_, ?_⟩
-  · rw [idealKey_asIdeal, idealKey_asIdeal, hs, Finsupp.sub_apply, Finsupp.sub_apply,
-      Finsupp.single_eq_of_ne hj.ne, Finsupp.single_eq_of_ne (hj.trans htt).ne]
-  · rw [idealKey_asIdeal, idealKey_asIdeal, hs, Finsupp.sub_apply, Finsupp.sub_apply,
-      Finsupp.single_eq_same, Finsupp.single_eq_of_ne h𝔭.ne', Finsupp.single_eq_of_ne htt.ne]
+  · rw [idealKey_asIdeal, idealKey_asIdeal, hs, sub_apply, sub_apply, Finsupp.single_eq_of_ne hj.ne,
+      Finsupp.single_eq_of_ne (hj.trans htt).ne]
+  · rw [idealKey_asIdeal, idealKey_asIdeal, hs, sub_apply, sub_apply, Finsupp.single_eq_same,
+      Finsupp.single_eq_of_ne h𝔭.ne', Finsupp.single_eq_of_ne htt.ne]
     norm_num
 
 variable {𝔭} in

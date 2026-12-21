@@ -404,7 +404,7 @@ def borelDiag : ℚ :=
 
 lemma borelDiag_mul : borelDiag (b * b') j = borelDiag b j * borelDiag b' j :=
   (congrFun (congrFun (toBlocks₁₁_mul _ _) j) j).trans <| by
-    rw [b'.2.2.1, Matrix.mul_zero, add_zero, mul_apply_diag_of_isUpperTriangular b.2.2.2 b'.2.2.2]
+    rw [b'.2.2.1, Matrix.mul_zero, add_zero, ← diag_apply (_ * _), b.2.2.2.diag_mul b'.2.2.2]
     rfl
 
 lemma borelDiag_one : borelDiag (1 : siegelBorel n) j = 1 :=

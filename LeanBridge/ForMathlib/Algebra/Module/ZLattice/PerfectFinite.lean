@@ -157,13 +157,12 @@ lemma abs_repr_le_coordBound (hb : ∀ i, b i ∈ minimalVectors L) (hy : y ∈ 
   have hqr : (q : ℝ) = r i * b.repr y i := by
     have h : b.repr (q • b i) i = b.repr (∑ j, r j • if j = i then y else b j) i := by
       rw [hr]
-    rw [map_nsmul, Finsupp.smul_apply, b.repr_self, Finsupp.single_eq_same, nsmul_eq_mul, mul_one,
-      map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single i (fun j _ hj ↦ ?_)
-      fun hi ↦ absurd (Finset.mem_univ i) hi, ite_eq_left rfl, map_zsmul, Finsupp.smul_apply,
-      zsmul_eq_mul] at h
+    rw [map_nsmul, smul_apply, b.repr_self, Finsupp.single_eq_same, nsmul_eq_mul, mul_one, map_sum,
+      sum_apply, Finset.sum_eq_single i (fun j _ hj ↦ ?_) fun hi ↦ absurd (Finset.mem_univ i) hi,
+      ite_eq_left rfl, map_zsmul, smul_apply, zsmul_eq_mul] at h
     · exact h
-    · rw [ite_eq_right hj, map_zsmul, Finsupp.smul_apply, b.repr_self,
-        Finsupp.single_eq_of_ne' hj, smul_zero]
+    · rw [ite_eq_right hj, map_zsmul, smul_apply, b.repr_self, Finsupp.single_eq_of_ne' hj,
+        smul_zero]
   have hr1 : (1 : ℝ) ≤ |(r i : ℝ)| := by
     have hri : r i ≠ 0 := by
       rintro hri

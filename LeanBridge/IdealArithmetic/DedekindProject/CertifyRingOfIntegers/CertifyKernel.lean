@@ -39,17 +39,17 @@ lemma linearIndependent_of_repr_diag {τ ι: Type*} [CommRing R] [Module R A] (b
   intros s g hg i
   obtain ⟨j, hj⟩ := h i
   replace hg := DFunLike.congr_fun (congr_arg b.repr hg) j
-  simp only [map_sum, map_smul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at hg
+  simp only [map_sum, map_smul, map_zero, FunLike.coe_zero, Pi.zero_apply] at hg
   intro h
-  rw [Finset.sum_apply' , Finset.sum_eq_single i, Finsupp.coe_smul, Pi.smul_apply,
+  rw [sum_apply , Finset.sum_eq_single i, FunLike.coe_smul, Pi.smul_apply,
     smul_eq_mul, mul_eq_zero] at hg
   simp only [hj, or_false] at hg
   exact hg
   · intros k _ hk
-    rw [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, mul_eq_zero]
+    rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_eq_zero]
     right
     exact hj.2 k hk
-  · simp only [h, not_true, Finsupp.coe_smul, IsEmpty.forall_iff]
+  · simp only [h, not_true, FunLike.coe_smul, IsEmpty.forall_iff]
 
 /-- Let `v` and `v'` are families of vectors, where `v` is linearly independent and the sum of the
   cardinalities of `v` and `v'`equals the rank of the module· If `f` is an `R`-linear map such that
@@ -210,13 +210,13 @@ lemma linearIndependent_linearMaps_of_repr_diag {R B : Type*} {τ : Type*}
       LinearMap.zero_apply] at hg
     have : b'.repr (∑ x ∈ s , g x • (v x) (b j)) k = 0 := by
       rw [hg]
-      simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+      simp only [map_zero, FunLike.coe_zero, Pi.zero_apply]
     simp only [map_sum, LinearEquiv.map_smulₛₗ, RingHom.id_apply] at this
-    rw [Finset.sum_apply', Finset.sum_eq_single i] at this
+    rw [sum_apply, Finset.sum_eq_single i] at this
     exact eq_zero_of_ne_zero_of_mul_right_eq_zero hjk1 this
     · intros l _ hlne
-      erw [Finsupp.coe_smul, Pi.smul_apply, hjk2 l hlne, smul_zero]
-    . simp only [hins, not_true, Finsupp.coe_smul, IsEmpty.forall_iff]
+      erw [FunLike.coe_smul, Pi.smul_apply, hjk2 l hlne, smul_zero]
+    . simp only [hins, not_true, FunLike.coe_smul, IsEmpty.forall_iff]
 
 /-- If `f` is a linear map from `A` to `B →ₗ[R] C `, then its kernel is trivial if there exists
 a family of vectors `v` with the same cardinality as the dimension of `A` such that for every `i`

@@ -91,8 +91,8 @@ lemma exists_galActionHom_range_eq {ι : Type u} [Finite ι] [Nonempty ι]
   have hgal (g : G) : eL.permCongr (Gal.galActionHom f L (Gal.restrict f L
       (MulSemiringAction.toAlgAut G K L g))) = (g : Equiv.Perm ι) := by
     refine Equiv.ext fun i ↦ eL.eq_symm_apply.mp <| Subtype.ext ?_
-    rw [Equiv.trans_apply, Gal.galActionHom_restrict, heL, heL, MulSemiringAction.toAlgAut_apply,
-      MulSemiringAction.toAlgEquiv_apply, hgx]
+    rw [Equiv.toFun_as_coe, Equiv.trans_apply, Gal.galActionHom_restrict, heL, heL,
+      MulSemiringAction.toAlgAut_apply, MulSemiringAction.toAlgEquiv_apply, hgx]
     rfl
   have hrange : (Gal.galActionHom f L).range.map eL.permCongrHom.toMonoidHom = G := by
     ext π

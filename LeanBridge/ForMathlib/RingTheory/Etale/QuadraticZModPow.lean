@@ -185,7 +185,7 @@ lemma exists_eq_smul_of_one_tmul_eq_zero {B ι : Type*} [CommRing B] [Algebra (Z
   have h (i : ι) : ∃ d, b.repr x i = p * d := by
     refine exists_eq_natCast_mul_of_algebraMap_eq_zero ?_
     have hi : (TensorProduct.basis (ZMod p) b).repr ((1 : ZMod p) ⊗ₜ x) i = 0 := by
-      rw [hx, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+      rw [hx, map_zero, FunLike.coe_zero, Pi.zero_apply]
     rwa [TensorProduct.basis_repr_tmul, one_smul, Finsupp.mapRange_apply] at hi
   choose d hd using h
   refine ⟨∑ i, d i • b i, ?_⟩

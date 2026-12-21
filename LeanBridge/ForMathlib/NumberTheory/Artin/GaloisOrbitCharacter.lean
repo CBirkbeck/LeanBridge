@@ -112,7 +112,7 @@ lemma coe_repr_coordConj (v : V) :
 
 lemma coordConj_smul (c : ℂ) (v : V) : coordConj σ (c • v) = σ c • coordConj σ v :=
   (finBasis ℂ V).repr.injective <| DFunLike.coe_injective <| by
-    rw [coe_repr_coordConj, map_smul, map_smul, Finsupp.coe_smul, Finsupp.coe_smul,
+    rw [coe_repr_coordConj, map_smul, map_smul, FunLike.coe_smul, FunLike.coe_smul,
       coe_repr_coordConj]
     ext i
     simp

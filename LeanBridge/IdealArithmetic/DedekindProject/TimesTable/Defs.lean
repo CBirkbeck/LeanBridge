@@ -45,8 +45,8 @@ lemma TimesTable.unfold_mul' (t : TimesTable ι R S) :
   intros x y k
   conv_lhs => rw [← t.basis.sum_repr x, ← t.basis.sum_repr y]
   simp_rw [Finset.sum_mul, Finset.mul_sum, map_sum, smul_mul_assoc, map_smul, mul_smul_comm,
-    map_smul, smul_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.coe_smul, ← t.basis_mul_basis]
+    map_smul, smul_smul, FunLike.coe_sum, Finset.sum_apply,
+    FunLike.coe_smul, ← t.basis_mul_basis]
   rfl
 
 lemma TimesTable.unfold_mul (t : TimesTable ι R S) :
@@ -82,7 +82,7 @@ variable [Mul S]
 
 protected lemma coord_zero (t : TimesTable ι R S) (k : ι) :
   t.coord 0 k = 0 :=
-  by rw [← t.basis_repr_eq, _root_.map_zero, Finsupp.zero_apply]
+  by rw [← t.basis_repr_eq, _root_.map_zero, zero_apply]
 
 /-
 protected lemma coord_bit0 (t : TimesTable ι R S) (k : ι) {e₁ : S} {e₁' e' : R}
@@ -100,7 +100,7 @@ by simp only [← t.basis_repr_eq,bit1, bit0, _root_.map_add, finsupp.add_apply,
 
 protected lemma coord_add (t : TimesTable ι R S) (k : ι) (e₁ e₂ : S) :
   t.coord (e₁ + e₂) k =  t.coord e₁ k + t.coord e₂ k :=
-  by rw [← t.basis_repr_eq,_root_.map_add, Finsupp.add_apply, t.basis_repr_eq, t.basis_repr_eq]
+  by rw [← t.basis_repr_eq,_root_.map_add, add_apply, t.basis_repr_eq, t.basis_repr_eq]
 
 end AddCommMonoid
 
@@ -156,12 +156,12 @@ variable {R S ι : Type _} [CommRing R] [AddCommGroup S] [Mul S] [Module R S]
 
 protected lemma coord_sub (t : TimesTable ι R S) (k : ι) (e₁ e₂ : S) :
   t.coord (e₁ - e₂) k =  t.coord e₁ k - t.coord e₂ k :=
-  by rw [← t.basis_repr_eq, map_sub t.basis.repr, Finsupp.sub_apply, t.basis_repr_eq,
+  by rw [← t.basis_repr_eq, map_sub t.basis.repr, sub_apply, t.basis_repr_eq,
        t.basis_repr_eq]
 
 protected lemma coord_neg (t : TimesTable ι R S) (k : ι) (e : S) :
   t.coord (-e) k = - t.coord e k :=
-  by rw [← t.basis_repr_eq, map_neg t.basis.repr, Finsupp.neg_apply, t.basis_repr_eq]
+  by rw [← t.basis_repr_eq, map_neg t.basis.repr, neg_apply, t.basis_repr_eq]
 
 end AddCommGroup
 
@@ -209,17 +209,17 @@ noncomputable def non_unital_non_assoc_semiring_of_table {ι R S : Type _} [Fint
     mul := λ x y => b.equivFun.symm (λ k => ∑ i, ∑ j, b.repr x i * b.repr y j * table i j k),
     zero_mul := λ x => b.ext_elem (λ k => by
       rw [mul_def']
-      simp only [map_zero b.repr, Finsupp.zero_apply, zero_mul, Finset.sum_const_zero]),
+      simp only [map_zero b.repr, zero_apply, zero_mul, Finset.sum_const_zero]),
     mul_zero := λ x => b.ext_elem (λ k => by
       rw [mul_def']
-      simp only [map_zero b.repr, Finsupp.zero_apply, mul_zero, zero_mul, Finset.sum_const_zero]),
+      simp only [map_zero b.repr, zero_apply, mul_zero, zero_mul, Finset.sum_const_zero]),
     left_distrib := λ x y z => b.ext_elem (λ k => by
       rw [mul_def']
-      simp only [map_add b.repr, Finsupp.add_apply, mul_add, add_mul, Finset.sum_add_distrib,
+      simp only [map_add b.repr, add_apply, mul_add, add_mul, Finset.sum_add_distrib,
         mul_def']),
     right_distrib := λ x y z => b.ext_elem (λ k => by
       rw [mul_def']
-      simp only [map_add b.repr, Finsupp.add_apply, add_mul, Finset.sum_add_distrib, mul_def']) }
+      simp only [map_add b.repr, add_apply, add_mul, Finset.sum_add_distrib, mul_def']) }
 
 end TimesTable
 
@@ -233,7 +233,7 @@ theorem PowerBasis.repr_gen_pow {R S : Type _} [CommRing R] [Ring S] [Algebra R 
 theorem PowerBasis.repr_aeval_gen_of_natDegree_lt {R S : Type _} [CommRing R] [Ring S] [Algebra R S]
     (pb : PowerBasis R S) (f : R[X]) (hf : f.natDegree < pb.dim) (k) :
     pb.basis.repr (aeval (R := R) pb.gen f) k = f.coeff (k : ℕ) := by
-  simp only [aeval_eq_sum_range, map_sum, map_smul, Finsupp.coe_finsetSum, Finsupp.smul_apply,
+  simp only [aeval_eq_sum_range, map_sum, map_smul, FunLike.coe_sum, smul_apply,
       Finset.sum_apply, smul_eq_mul]
   rw [Finset.sum_eq_single (k : ℕ), pb.repr_gen_pow, Finsupp.single_eq_same, mul_one]
   · simp
@@ -257,7 +257,7 @@ theorem PowerBasis.repr_aeval_gen {R S : Type _} [CommRing R] [Ring S] [Algebra 
   conv_lhs => rw [← modByMonic_add_div f (minpoly _ (pb.gen))]
   simp only [map_add, map_mul, minpoly.aeval, zero_mul, add_zero]
   by_cases h : f %ₘ minpoly R pb.gen = 0
-  · rw [h, map_zero, map_zero, Finsupp.zero_apply, coeff_zero]
+  · rw [h, map_zero, map_zero, zero_apply, coeff_zero]
   have : Nontrivial R := Polynomial.nontrivial_iff.mp ⟨_, _, h⟩
   apply PowerBasis.repr_aeval_gen_of_natDegree_lt
   rw [natDegree_lt_iff_degree_lt h, ← pb.degree_minpoly]

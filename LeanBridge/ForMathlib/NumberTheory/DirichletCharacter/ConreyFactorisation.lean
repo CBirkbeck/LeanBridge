@@ -104,12 +104,12 @@ lemma conreyPairing_mul_apply (h : q₁.Coprime q₂) (m n : (ZMod (q₁ * q₂)
     have h2 : q₂.factorization p = 0 := by
       rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
       exact Finset.disjoint_left.mp h.disjoint_primeFactors hp
-    rw [Nat.factorization_mul_of_coprime h, Finsupp.add_apply, h2, add_zero]
+    rw [Nat.factorization_mul_of_coprime h, add_apply, h2, add_zero]
   · refine Finset.prod_congr rfl fun p hp ↦ conreyLocal_unitsMap_unitsMap ?_ _ _ _ m n
     have h1 : q₁.factorization p = 0 := by
       rw [← Finsupp.notMem_support_iff, Nat.support_factorization]
       exact Finset.disjoint_right.mp h.disjoint_primeFactors hp
-    rw [Nat.factorization_mul_of_coprime h, Finsupp.add_apply, h1, zero_add]
+    rw [Nat.factorization_mul_of_coprime h, add_apply, h1, zero_add]
 
 variable [NeZero q₁] [NeZero q₂] in
 /-- **The Conrey characters are multiplicative in the modulus** (LMFDB

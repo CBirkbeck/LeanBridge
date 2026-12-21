@@ -89,7 +89,7 @@ if `σ` has a nonzero `H`-invariant linear form. -/
 lemma contains_ofMulAction_quotient_iff :
     (ofMulAction k G (G ⧸ H)).Contains σ ↔ ∃ φ : Dual k W, φ ≠ 0 ∧ ∀ h ∈ H, φ ∘ₗ σ h = φ := by
   refine ⟨fun ⟨f, hf⟩ ↦ ?_, fun ⟨φ, hφ, hH⟩ ↦ ?_⟩
-  · let φ : Dual k W := Finsupp.lapply (QuotientGroup.mk 1 : G ⧸ H) ∘ₗ
+  · let φ : Dual k W := FunLike.evalLinearMap k (G ⧸ H →₀ k) (QuotientGroup.mk 1 : G ⧸ H) ∘ₗ
       (coeffLinearEquiv k).toLinearMap ∘ₗ f.toLinearMap
     have hφ (g : G) (w : W) : φ (σ g⁻¹ w) = (f w).coeff (QuotientGroup.mk g) := by
       simp [φ, f.isIntertwining]

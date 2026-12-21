@@ -318,13 +318,11 @@ lemma coeff_satakeMapUniv_single (D : HeckeCoset (heckeMonoidAt (Fin n) p) (heck
     (satakeMapUniv p (single ℂ D 1)).coeff μ = ((Finset.univ.filter fun v ↦ satakeValuation p
       (borelRep (rightCosetRep_mem_gspPlusGL p D v)) = μ).card : ℂ) *
         (weightCharacter 1 (fun i ↦ (primeUnit p)⁻¹ ^ (n - (i : ℕ))) μ : ℂ) := by
-  rw [satakeMapUniv_single_one, coeff_sum, Finsupp.finsetSum_apply, ← nsmul_eq_mul,
-    ← Finset.sum_const, Finset.sum_filter]
+  rw [satakeMapUniv_single_one, coeff_sum, sum_apply, ← nsmul_eq_mul, ← Finset.sum_const,
+    Finset.sum_filter]
   refine Finset.sum_congr rfl fun v _ ↦ ?_
   rw [coe_satakeCharacterUniv, coeff_single, Finsupp.single_apply]
-  split_ifs with h
-  · rw [h]
-  · rfl
+  split_ifs <;> simp_all
 
 lemma exists_satakeValuation_eq_of_coeff_ne_zero {D : HeckeCoset (heckeMonoidAt (Fin n) p)
     (heckeGamma (Fin n)) (heckeGamma (Fin n))} {μ : SatakeWeight n}
@@ -339,10 +337,10 @@ lemma exists_coeff_satakeMapUniv_single_ne_zero {T : localSiegelHeckeRing (Fin n
     ∃ D, (satakeMapUniv p (single ℂ D 1)).coeff μ ≠ 0 := by
   induction T using HeckeCosetModule.induction_linear with
   | h0 =>
-    rw [map_zero, coeff_zero, Finsupp.zero_apply] at h
+    rw [map_zero, coeff_zero, zero_apply] at h
     exact absurd rfl h
   | hadd x y hx hy =>
-    rw [map_add, coeff_add, Finsupp.add_apply] at h
+    rw [map_add, coeff_add, add_apply] at h
     by_cases hx' : (satakeMapUniv p x).coeff μ = 0
     · rw [hx', zero_add] at h
       exact hy h

@@ -531,8 +531,8 @@ lemma exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus (hW : W.HasGe
         ring1
       rw [h₁, LinearEquiv.symm_apply_apply, hneg, map_neg, repr_mul_basis_zero bA _ hb₀ hb₁]
     refine ⟨?_, ?_⟩
-    · rw [hM, hr, Finsupp.neg_apply, Finsupp.single_eq_of_ne one_ne_zero, neg_zero]
-    · rw [hM, hM, hr, hb₁, Finsupp.neg_apply, Finsupp.single_eq_same, neg_neg]
+    · rw [hM, hr, neg_apply, Finsupp.single_eq_of_ne one_ne_zero, neg_zero]
+    · rw [hM, hM, hr, hb₁, neg_apply, Finsupp.single_eq_same, neg_neg]
   have key : W.modGaloisImageGL ℓ (bA.map e) = upperTriangularPlusMinus := by
     rw [modGaloisImageGL_eq_map]
     refine le_antisymm ?_ fun g ⟨h₁₀, h₁₁⟩ ↦ ?_

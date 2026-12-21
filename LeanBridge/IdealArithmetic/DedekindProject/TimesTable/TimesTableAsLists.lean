@@ -128,7 +128,7 @@ lemma table_add_list_eq_add {S : Type*} [AddCommMonoid S] [Module R S] [Mul S]
   apply_fun B.repr
   simp only [Basis.repr_symm_apply, map_add, Basis.repr_linearCombination]
   ext k
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.coe_equivFunOnFinite_symm,
+  simp only [FunLike.coe_add, Pi.add_apply, Finsupp.coe_equivFunOnFinite_symm,
   FnOfList_add_ofFn _ _ _ hc]
   exact LinearEquiv.injective B.repr
 
@@ -140,7 +140,7 @@ lemma table_mulPointwise_eq_smul
   apply_fun B.repr
   simp only [Basis.repr_symm_apply, LinearMapClass.map_smul, Basis.repr_linearCombination]
   ext k
-  simp only [Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_equivFunOnFinite_symm]
+  simp only [FunLike.coe_smul, Pi.smul_apply, Finsupp.coe_equivFunOnFinite_symm]
   rw [FnOfList_mulPointwise_ofFin _ _ hc]
   rfl
   exact LinearEquiv.injective B.repr
@@ -182,7 +182,7 @@ lemma table_sum_smul {S : Type*} {m : ℕ} [NonUnitalNonAssocSemiring S] [Module
     ext k
     rw [hc]
     simp only [Nat.succ_eq_add_one, Finsupp.coe_equivFunOnFinite_symm, Finset.sum_apply]
-    exact Eq.symm (Finsupp.finsetSum_apply Finset.univ
+    exact Eq.symm (sum_apply Finset.univ
       (fun i ↦ c i • Finsupp.equivFunOnFinite.symm (a i)) k)
     exact LinearEquiv.injective B.repr
 

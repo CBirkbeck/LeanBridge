@@ -269,7 +269,7 @@ lemma adelicSL_inf_ker_le_commutator {M : ℕ} (hM : 0 < M) (hH : (adelicReducti
         (Nat.prime_two.factorization_pos_of_dvd (by positivity) (dvd_mul_right 2 M)).ne'
       exact h (h2 ▸ h0)
     · have h : IsCongrOne ((ℓ : ℤ_[ℓ]) ^ ((2 * M) ^ 4).factorization ℓ) (x ℓ) := hxker ℓ
-      rwa [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, mul_comm, pow_mul] at h
+      rwa [Nat.factorization_pow, smul_apply, smul_eq_mul, mul_comm, pow_mul] at h
   choose y z hy hz hxyz using key
   have hdvd (ℓ : Nat.Primes) :
       (ℓ : ℤ_[ℓ]) ^ M.factorization ℓ ∣ (ℓ : ℤ_[ℓ]) ^ (2 * M).factorization ℓ :=

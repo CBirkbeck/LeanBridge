@@ -156,9 +156,9 @@ lemma IsStronglyEutactic.isArithmetic (h : IsStronglyEutactic L) : IsArithmetic 
     ext i k
     have h1 : e.repr (e i) k = ∑ x ∈ hfin.toFinset, c * ⟪e i, x⟫_ℝ * e.repr x k := by
       conv_lhs => rw [hframe (e i)]
-      rw [map_sum, Finsupp.finsetSum_apply]
-      exact Finset.sum_congr rfl fun x _ ↦ by rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    rw [e.repr_self, Finsupp.single_apply] at h1
+      rw [map_sum, sum_apply]
+      exact Finset.sum_congr rfl fun x _ ↦ by rw [map_smul, smul_apply, smul_eq_mul]
+    rw [e.repr_self_apply] at h1
     rw [Matrix.mul_apply, Matrix.one_apply, h1]
     simp only [Matrix.smul_apply, N, Matrix.of_apply, hinner i, Finset.mul_sum, Finset.sum_mul]
     rw [Finset.sum_comm]

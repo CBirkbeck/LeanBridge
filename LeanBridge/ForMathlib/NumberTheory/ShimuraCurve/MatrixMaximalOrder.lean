@@ -78,7 +78,7 @@ lemma isMaximalQuaternionOrder_range_mapMatrix :
     ((Algebra.ofId ℤ ℚ).mapMatrix (m := Fin 2)).range.IsMaximalQuaternionOrder := by
   refine ⟨isQuaternionOrder_range_mapMatrix, fun O hO hle x hx ↦ ?_⟩
   have hE (i j : Fin 2) : single j i (1 : ℚ) ∈ O :=
-    hle ⟨single j i 1, by simp⟩
+    hle ⟨single j i 1, by ext; simp [single_apply]⟩
   choose z hz using fun i j ↦
     exists_ratReducedTrace_eq_intCast (by simp [finrank_matrix]) hO (mul_mem (hE i j) hx)
   refine ⟨of z, Matrix.ext fun i j ↦ ?_⟩

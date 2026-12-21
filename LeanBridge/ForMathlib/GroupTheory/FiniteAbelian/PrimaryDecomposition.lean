@@ -61,7 +61,7 @@ private lemma sum_min_add_card_eq (hq : ∀ i, IsPrimePow (q i)) {p k : ℕ} (hp
     split_ifs <;> omega
   · have hne : ℓ ^ r ≠ p ^ k := fun h ↦ hℓp <| (Nat.prime_dvd_prime_iff_eq hℓ hp).mp <|
       hℓ.dvd_of_dvd_pow <| h ▸ dvd_pow_self ℓ hr.ne'
-    simp [hℓp, hne]
+    simp [Ne.symm hℓp, hne]
 
 lemma card_fiber_eq_of_prod_gcd_eq (hq : ∀ i, IsPrimePow (q i)) (hq' : ∀ j, IsPrimePow (q' j))
     (hgcd : ∀ n, ∏ i, (q i).gcd n = ∏ j, (q' j).gcd n) (a : ℕ) :

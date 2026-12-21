@@ -66,14 +66,14 @@ def coneAlgebra : Subalgebra ℂ (SatakeLaurent n) where
       ⟨μ₁, h₁, μ₂, h₂, rfl⟩
     exact mul_mem (hf μ₁ (Finsupp.mem_support_iff.mp h₁)) (hg μ₂ (Finsupp.mem_support_iff.mp h₂))
   add_mem' {f g} hf hg μ hμ := by
-    rw [coeff_add, Finsupp.add_apply] at hμ
+    rw [coeff_add, add_apply] at hμ
     by_cases h : f.coeff μ = 0
     · rw [h, zero_add] at hμ
       exact hg μ hμ
     · exact hf μ h
   algebraMap_mem' c μ hμ := by
     rw [coe_algebraMap, Function.comp_apply, coeff_single, Finsupp.single_apply] at hμ
-    rw [← (ite_ne_right_iff.mp hμ).1]
+    rw [(ite_ne_right_iff.mp hμ).1]
     exact one_mem _
 
 variable {μ : SatakeWeight n} {f : SatakeLaurent n}
@@ -81,7 +81,7 @@ variable {μ : SatakeWeight n} {f : SatakeLaurent n}
 lemma single_mem_coneAlgebra (hμ : μ ∈ satakeCone n) (c : ℂ) : single μ c ∈ coneAlgebra n :=
   fun ν hν ↦ by
     rw [coeff_single, Finsupp.single_apply] at hν
-    rwa [← (ite_ne_right_iff.mp hν).1]
+    rwa [(ite_ne_right_iff.mp hν).1]
 
 /-! ### The dominant weight of an orbit -/
 
@@ -239,8 +239,7 @@ lemma satakeMapUniv_injective : Function.Injective (satakeMapUniv p (n := n)) :=
   have hcoeff : (satakeMapUniv p T).coeff (dominantWeight (δ D₀) (a D₀)) =
       T D₀ * (satakeMapUniv p (single ℂ D₀ 1)).coeff (dominantWeight (δ D₀) (a D₀)) := by
     conv_lhs => rw [← HeckeCosetModule.sum_single ℂ T]
-    rw [HeckeCosetModule.sum_def, map_sum, coeff_sum, Finsupp.finsetSum_apply,
-      Finset.sum_eq_single D₀]
+    rw [HeckeCosetModule.sum_def, map_sum, coeff_sum, sum_apply, Finset.sum_eq_single D₀]
     · rw [satakeMapUniv_single, coeff_smul_apply, smul_eq_mul]
     · intro D hDT hne
       rw [satakeMapUniv_single, coeff_smul_apply, smul_eq_mul]
@@ -254,7 +253,7 @@ lemma satakeMapUniv_injective : Function.Injective (satakeMapUniv p (n := n)) :=
       rw [hD D, hD D₀]
       exact elementaryCoset_congr p _ _ hδ.symm ha'
     · exact fun h ↦ absurd hD₀ h
-  rw [hT, coeff_zero, Finsupp.zero_apply] at hcoeff
+  rw [hT, coeff_zero, zero_apply] at hcoeff
   exact mul_ne_zero (Finsupp.mem_support_iff.mp hD₀) hc₀ hcoeff.symm
 
 /-! ### The image -/
@@ -279,7 +278,7 @@ lemma exists_satakeMapUniv_eq_of_lt (N : ℕ) (hf : f ∈ weylInvariants n) (hc 
     refine ⟨0, ?_⟩
     rw [map_zero]
     ext μ
-    rw [coeff_zero, Finsupp.zero_apply, eq_comm]
+    rw [coeff_zero, zero_apply, eq_comm]
     by_contra hμ
     rcases exists_coeff_eq_dominantWeight (hc μ hμ) with ⟨δ, a, hmono, h2, hfa⟩
     have h₁ : (n + 1) * (n * δ) < expHeight n a + 0 := hN δ a hmono h2 (by rwa [← hfa f hf])
@@ -314,7 +313,7 @@ lemma exists_satakeMapUniv_eq_of_lt (N : ℕ) (hf : f ∈ weylInvariants n) (hc 
               (g - c • satakeMapUniv p T₁).coeff (dominantWeight δ a) ≠ 0 →
                 (n + 1) * (n * δ) < expHeight n a + N ∨ (δ, a) ∈ F := by
             intro δ a hm h2 hne
-            rw [coeff_sub, Finsupp.sub_apply, coeff_smul_apply, smul_eq_mul] at hne
+            rw [coeff_sub, sub_apply, coeff_smul_apply, smul_eq_mul] at hne
             by_cases hxe : (δ, a) = x
             · subst hxe
               exact absurd (sub_eq_zero.mpr (div_mul_cancel₀ _ hT₁).symm) hne

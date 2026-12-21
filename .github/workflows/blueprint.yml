@@ -52,8 +52,8 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: |
-            blueprint-verso/.lake/packages
-            !blueprint-verso/.lake/packages/mathlib
+            .lake/packages
+            !.lake/packages/mathlib
             .lake/build
           key: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
           restore-keys: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-
@@ -80,8 +80,8 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            blueprint-verso/.lake/packages
-            !blueprint-verso/.lake/packages/mathlib
+            .lake/packages
+            !.lake/packages/mathlib
             .lake/build
           key: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
       - uses: actions/upload-pages-artifact@v5

@@ -61,7 +61,7 @@ private lemma PosDef.posSemidef_sub_single {Y : Matrix l l ℝ} (hY : Y.PosDef) 
   have h' : (Y⁻¹ j j)⁻¹ * (x j * x j) ≤ x ⬝ᵥ Y *ᵥ x := by
     rw [inv_mul_le_iff₀ hj]
     nlinarith
-  simpa [sub_mulVec, single_mulVec_eq, mul_assoc] using h'
+  simpa [sub_mulVec, single_mulVec_eq, mul_left_comm] using h'
 
 variable {j} in
 /-- A positive semidefinite rational matrix `N` with `N_{jj} = 0` has `N_{ij} = 0`. -/

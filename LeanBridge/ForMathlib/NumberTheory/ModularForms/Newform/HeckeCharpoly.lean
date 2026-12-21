@@ -72,11 +72,11 @@ lemma heckeCharpoly_eq_prod : f.heckeCharpoly hp = ∏ g ∈ f.finite_galoisOrbi
     have hj : (heckeTCuspNat k p).restrict (fun _ ↦ heckeTCuspNat_mem_newformSubspace hp)
         (f.galoisOrbitBasis j) = (qExpansion 1 j.1.toCuspForm).coeff p • f.galoisOrbitBasis j :=
       Subtype.ext <| by simp [j.1.heckeTCuspNat_eq_qExpansion_coeff_smul hp]
-    rw [LinearMap.toMatrix_apply, hj, map_smul, Basis.repr_self, Finsupp.smul_apply,
+    rw [LinearMap.toMatrix_apply, hj, map_smul, Basis.repr_self, FunLike.coe_smul, Pi.smul_apply,
       Finsupp.single_apply, Matrix.diagonal_apply]
     rcases eq_or_ne i j with rfl | hij
     · simp
-    · simp [hij, hij.symm]
+    · simp [hij]
   rw [h, Matrix.charpoly_diagonal]
   exact Finset.prod_set_coe (f := fun g : Newform N k ↦ X - C ((qExpansion 1 g.toCuspForm).coeff p))
     f.galoisOrbit

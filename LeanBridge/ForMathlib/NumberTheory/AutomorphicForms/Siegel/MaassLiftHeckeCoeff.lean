@@ -184,7 +184,7 @@ lemma maassFormCoeff_eq_sum (hp : p.Prime) (hf : 0 < f.a ∧ f.discrim < 0) {J :
     · simp only
       rw [mul_comm, Nat.ordCompl_pow_mul_of_not_dvd _ hp hx₁]
     · simp only
-      rw [Nat.factorization_mul hx₀ (pow_ne_zero _ hp.ne_zero), Finsupp.add_apply,
+      rw [Nat.factorization_mul hx₀ (pow_ne_zero _ hp.ne_zero), add_apply,
         Nat.factorization_eq_zero_of_not_dvd hx₁, zero_add, hp.factorization_pow,
         Finsupp.single_eq_same]
   · have hd' : ordCompl[p] d * p ^ d.factorization p = d :=
@@ -275,7 +275,7 @@ lemma maassFormCoeff_eq_sum_self (hp : p.Prime) (hf : 0 < f.a ∧ f.discrim < 0)
 
 lemma factorization_mul_self (hp : p.Prime) {n : ℕ} (hn : n ≠ 0) :
     (p * n).factorization p = n.factorization p + 1 := by
-  rw [Nat.factorization_mul hp.ne_zero hn, Finsupp.add_apply, hp.factorization_self, add_comm]
+  rw [Nat.factorization_mul hp.ne_zero hn, add_apply, hp.factorization_self, add_comm]
 
 lemma ordCompl_mul_self (hp : p.Prime) (n : ℕ) : ordCompl[p] (p * n) = ordCompl[p] n := by
   simpa using Nat.ordCompl_self_pow_mul n 1 hp
@@ -358,8 +358,8 @@ lemma maassFormCoeff_divForm_lineForm (hp : p.Prime) (hf : 0 < f.a ∧ f.discrim
     have h₁ : (f.lineForm p ℓ).content.factorization p ≤ (p ^ 2 * f.content).factorization p :=
       (Nat.factorization_le_iff_dvd hG (mul_ne_zero (pow_ne_zero 2 hp.ne_zero) he)).mpr
         (content_lineForm_dvd ℓ) p
-    rw [Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) he, Finsupp.add_apply,
-      hp.factorization_pow, Finsupp.single_eq_same, hc, factorization_mul_self hp hcX] at h₁
+    rw [Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) he, add_apply, hp.factorization_pow,
+      Finsupp.single_eq_same, hc, factorization_mul_self hp hcX] at h₁
     omega
   have hd : -(divForm p (f.lineForm p ℓ)).discrim = -f.discrim := by
     have h₁ : (f.lineForm p ℓ).discrim = p ^ 2 * f.discrim := discrim_lineForm ℓ
@@ -805,8 +805,8 @@ lemma maassFormCoeff_lineForm (hf : 0 < f.a ∧ f.discrim < 0) (ℓ : Option (Fi
     have h₁ : (f.lineForm p ℓ).content.factorization p ≤ (p ^ 2 * f.content).factorization p :=
       (Nat.factorization_le_iff_dvd (content_ne_zero hG)
         (mul_ne_zero (pow_ne_zero 2 hp.ne_zero) he)).mpr (content_lineForm_dvd ℓ) p
-    rw [Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) he, Finsupp.add_apply,
-      hp.factorization_pow, Finsupp.single_eq_same] at h₁
+    rw [Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) he, add_apply, hp.factorization_pow,
+      Finsupp.single_eq_same] at h₁
     omega
   have hd : -(f.lineForm p ℓ).discrim = (p : ℤ) ^ 2 * -f.discrim := by
     rw [discrim_lineForm, mul_neg]
@@ -852,7 +852,7 @@ lemma maassFormCoeff_divForm_sq_lineForm (hf : 0 < f.a ∧ f.discrim < 0) (ℓ :
       (Nat.factorization_le_iff_dvd (by rw [hc]; exact mul_ne_zero (pow_ne_zero 2 hp.ne_zero) hcX)
         (mul_ne_zero (pow_ne_zero 2 hp.ne_zero) he)).mpr (content_lineForm_dvd ℓ) p
     rw [Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) he, hc,
-      Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) hcX, Finsupp.add_apply, Finsupp.add_apply,
+      Nat.factorization_mul (pow_ne_zero 2 hp.ne_zero) hcX, add_apply, add_apply,
       hp.factorization_pow, Finsupp.single_eq_same] at h₁
     omega
   have hd : -f.discrim = (p : ℤ) ^ 2 * -(divForm ((p : ℤ) ^ 2) (f.lineForm p ℓ)).discrim := by

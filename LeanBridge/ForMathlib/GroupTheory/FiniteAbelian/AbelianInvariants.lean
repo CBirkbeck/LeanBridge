@@ -69,14 +69,14 @@ private lemma gcd_lcm_mul_gcd_gcd (ha : a ≠ 0) (hm : m ≠ 0) :
     fun p ↦ ?_
   rcases eq_or_ne n 0 with rfl | hn
   · simp only [Nat.gcd_zero_right, Nat.factorization_mul hlcm hgcd, Nat.factorization_mul hm ha,
-      Nat.factorization_lcm hm ha, Nat.factorization_gcd hm ha, Finsupp.add_apply,
-      Finsupp.sup_apply, Finsupp.inf_apply]
+      Nat.factorization_lcm hm ha, Nat.factorization_gcd hm ha, add_apply, Finsupp.sup_apply,
+      Finsupp.inf_apply]
     omega
   · simp only [Nat.factorization_mul (Nat.gcd_ne_zero_left hlcm) (Nat.gcd_ne_zero_left hgcd),
       Nat.factorization_mul (Nat.gcd_ne_zero_left hm) (Nat.gcd_ne_zero_left ha),
       Nat.factorization_gcd hlcm hn, Nat.factorization_gcd hgcd hn, Nat.factorization_gcd hm hn,
       Nat.factorization_gcd ha hn, Nat.factorization_lcm hm ha, Nat.factorization_gcd hm ha,
-      Finsupp.add_apply, Finsupp.sup_apply, Finsupp.inf_apply]
+      add_apply, Finsupp.sup_apply, Finsupp.inf_apply]
     omega
 
 variable (n) in
