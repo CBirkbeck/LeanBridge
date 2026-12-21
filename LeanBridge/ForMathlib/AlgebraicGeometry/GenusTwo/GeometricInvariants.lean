@@ -33,8 +33,10 @@ Two equations whose curves become isomorphic over `L` are related over `L` by a 
 (`HyperellipticEquation.exists_changeOfVariables_of_algEquiv`), which turns the sextic `4f + h²`
 into `e⁻²` times its substitution by `(a, b, c, d)`, so that `λ = e⁻⁴ (ad - bc)⁶`.
 
-This is invariance only: that the invariants determine the geometric isomorphism class (Igusa's
-theorem) is a different statement. That `I₁₀` is the discriminant of `4f + h²` as a binary sextic,
+This is invariance only: the converse, that the invariants determine the geometric isomorphism class
+when `L` is algebraically closed and `6` is invertible in `K` (Igusa's theorem), is proved in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem`, for the function fields and for the
+weighted projective models over `L`. That `I₁₀` is the discriminant of `4f + h²` as a binary sextic,
 which is `2¹² Δ`, is proved in `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant`;
 so for `Δ ≠ 0` the invariants are never all zero and define points of weighted projective space. As
 for the discriminant (LMFDB `g2c.discriminant`), genus two curves are given by Weierstrass equations

@@ -24,9 +24,11 @@ simplified equation, taken in the splitting field of `4f + h²`. That they lie i
 that the Igusa–Clebsch invariants of an integral equation are integers, is proved in
 `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality`; that `I₁₀` is the discriminant
 of `4f + h²` as a binary sextic, and `J₁₀ = I₁₀/4096` the discriminant of the equation, in
-`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant`; and that they are invariants
-of the geometric isomorphism class (weighted projective ones for `I` and `J`, absolute ones for `g`)
-in `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants`.
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant`; that they are invariants of
+the geometric isomorphism class (weighted projective ones for `I` and `J`, absolute ones for `g`),
+in `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants`; and that they determine
+it when `6` is invertible (Igusa's theorem), in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem`.
 
 ## Main definitions
 

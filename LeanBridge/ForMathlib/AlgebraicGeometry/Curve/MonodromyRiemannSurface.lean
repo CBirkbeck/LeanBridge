@@ -26,8 +26,9 @@ The knowl takes `X` of genus `g ≥ 2`, where every group of automorphisms of `X
 genus is not modelled and `G` is assumed finite: Tau Ceti proves the finiteness for the automorphism
 group of a function field of genus at least two (`TauCeti.finite_algEquiv_of_two_le_genus`), and
 that the meromorphic functions on `X` form a function field over `ℂ`
-(`TauCeti.RiemannSurface.MeromorphicFunction.isFunctionField`), but not that the genus of this field
-is the genus of `X`.
+(`TauCeti.RiemannSurface.MeromorphicFunction.isFunctionField`), whose genus is the genus of `X`
+(`RiemannSurface.genus_meromorphicFunction`), but a group acting on `X` is not yet made to act on
+this field.
 
 ## Main definitions
 
