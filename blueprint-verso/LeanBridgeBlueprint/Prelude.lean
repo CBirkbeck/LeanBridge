@@ -44,6 +44,13 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Genus
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.MeromorphicFunctions
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CohenMacaulayType
@@ -100,6 +107,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar
@@ -1282,6 +1290,7 @@ import TauCeti.Analysis.Convex.Body
 import TauCeti.Analysis.Convex.Sequence.Envelope
 import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
 import TauCeti.Combinatorics.PermutationTriple.Basic
+import TauCeti.Combinatorics.PermutationTriple.GeometryType
 import TauCeti.Combinatorics.PermutationTriple.IsoClass
 import TauCeti.Combinatorics.PermutationTriple.Passport.Basic
 import TauCeti.Data.ZMod.ExactDivisor
@@ -1328,6 +1337,8 @@ import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
 import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
+import TauCeti.GroupTheory.TriangleGroup.Basic
+import TauCeti.GroupTheory.TriangleGroup.PermutationRepresentation
 import TauCeti.LinearAlgebra.BilinearForm.Indecomposable
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
@@ -1664,6 +1675,7 @@ run_meta do
     "MonoidHom.ker",
     "MonoidHom.range",
     "MonoidHom.range_eq_top",
+    "MulAction.IsPreprimitive",
     "MulChar.galoisOrbit",
     "MulEquiv",
     "Nat.card",

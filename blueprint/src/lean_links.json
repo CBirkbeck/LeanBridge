@@ -585,6 +585,16 @@
     "LocalizedModule": "Mathlib.Algebra.Module.LocalizedModule.Basic",
     "Localization.AtPrime": "Mathlib.RingTheory.Localization.AtPrime.Basic"
   },
+  "belyi.abc": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.PermutationTriple.orderTriple": "TauCeti.Combinatorics.PermutationTriple.GeometryType",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.exists_isMonodromyTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.orderTriple_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple_eq_lcm_localData": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple_baseChange_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants"
+  },
   "belyi.base_field": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
     "TauCeti.AlgebraicBelyiPair.Model": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
@@ -612,6 +622,26 @@
     "TauCeti.genus": "TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus",
     "TauCeti.IsAlgebraicBelyiPair": "TauCeti.FieldTheory.FunctionField.Belyi.Basic"
   },
+  "belyi.geometry_type": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.geometryType": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.TriangleGroup": "TauCeti.GroupTheory.TriangleGroup.Basic",
+    "TauCeti.TriangleGroup.cosetTriple": "TauCeti.GroupTheory.TriangleGroup.PermutationRepresentation",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.exists_isMonodromyTriple_cosetTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.exists_smul_eq_of_cosetTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.geometryType_eq_hyperbolic_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.geometryType_baseChange_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants"
+  },
+  "belyi.group": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPretransitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isMonodromyGroup_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_iff_exists_analytic": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff_of_isAlgebraic": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup",
+    "IsNormalClosure.injective_permutationRepresentation": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup"
+  },
   "belyi.orbit_size": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
     "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_eq_index": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
@@ -630,6 +660,16 @@
     "TauCeti.PermutationTriple": "TauCeti.Combinatorics.PermutationTriple.Basic",
     "TauCeti.PermutationTriple.IsConnected": "TauCeti.Combinatorics.PermutationTriple.Basic",
     "TauCeti.PermutationTriple.equivOppositeConvention": "TauCeti.Combinatorics.PermutationTriple.Basic"
+  },
+  "belyi.primitive": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsPrimitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "MulAction.IsPreprimitive": "Mathlib.GroupTheory.GroupAction.Primitive",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.connectedIsoClassEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPrimitive_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPretransitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isPrimitive_baseChange_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants"
   },
   "belyi.ramification_type": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.weightedRamificationPartition": "TauCeti.FieldTheory.FunctionField.Belyi.Invariants",
@@ -1723,6 +1763,16 @@
   "ec.good_supersingular_reduction": {
     "WeierstrassCurve.HasGoodSupersingularReduction": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction",
     "WeierstrassCurve.IsSupersingular": "TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular"
+  },
+  "ec.isogeny_class_degree": {
+    "WeierstrassCurve.isogenyMatrixLcm": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
+    "WeierstrassCurve.isogenyMatrix": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix",
+    "WeierstrassCurve.isogenyClassDegree": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree",
+    "WeierstrassCurve.isLeast_isogenyMatrix": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists",
+    "WeierstrassCurve.finite_isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
+    "WeierstrassCurve.isogenyMatrixLcm_eq_lcm": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
+    "WeierstrassCurve.isogenyMatrixLcm_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
+    "WeierstrassCurve.isogenyMatrixLcm_eq_isogenyClassDegree": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite"
   },
   "ec.isogeny_graph": {
     "WeierstrassCurve.IsogenyGraph": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph",

@@ -753,17 +753,15 @@ Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "
 
 The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` defined over $`K` is the set of all isomorphism classes of elliptic curves defined over $`K` that are {bpref "ec.isogeny"}[isogenous] to $`E` over $`K`.  Over a number field $`K` this is always a finite set; over $`\Q`, it has at most 8 elements by a theorem of Kenku \[[MR:0675184](https://www.ams.org/mathscinet-getitem?mr=0675184), [10.1016/0022-314X(82)90025-7](https://doi.org/10.1016/0022-314X%2882%2990025-7)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.IsomorphismClass`, `WeierstrassCurve.IsIsogenous`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.IsomorphismClass`, `WeierstrassCurve.IsIsogenous`, `WeierstrassCurve.mk_mem_isogenyClass_iff`, `WeierstrassCurve.finite_isogenyClass`, `WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction`, `WeierstrassCurve.IsIsogenous.hasGoodReduction_minimal_iff`, `WeierstrassCurve.finite_setOf_not_hasGoodReduction_minimal`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 :::
 
-:::definition "ec.isogeny_class_degree"
+:::definition "ec.isogeny_class_degree" (lean := "WeierstrassCurve.isogenyMatrixLcm, WeierstrassCurve.isogenyMatrix, WeierstrassCurve.isogenyClassDegree, WeierstrassCurve.isLeast_isogenyMatrix, WeierstrassCurve.finite_isogenyClass, WeierstrassCurve.isogenyMatrixLcm_eq_lcm, WeierstrassCurve.isogenyMatrixLcm_pos, WeierstrassCurve.isogenyMatrixLcm_eq_isogenyClassDegree")
 *Isogeny class degree.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny_class_degree))
 
 The *isogeny class degree* of an {bpref "ec.isogeny_class"}[isogeny class] of {bpref "ec"}[elliptic curves] is the least common multiple of the degrees of all rational cyclic {bpref "ec.isogeny"}[isogenies] between elliptic curves in the isogeny class.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClassDegree`, `WeierstrassCurve.isogenyClassCyclicDegrees`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenyClassDegree_eq_lcm`, `WeierstrassCurve.finite_isogenyClassCyclicDegrees`, `WeierstrassCurve.isogenyClassCyclicDegrees_eq_range`, `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees_eq_singleton`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[]
 :::
