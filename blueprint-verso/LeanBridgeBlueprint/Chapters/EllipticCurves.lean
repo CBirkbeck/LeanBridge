@@ -1434,14 +1434,12 @@ $$`y^2 = x(x-A)(x+B).`
 Tau Ceti Review: [`TauCeti.freyCurve`](https://taucetiproject.org/review/#/d/TauCeti.freyCurve), [`TauCeti.isElliptic_freyCurve_iff_ne_zero`](https://taucetiproject.org/review/#/d/TauCeti.isElliptic_freyCurve_iff_ne_zero).
 :::
 
-:::definition "ec.q.integral_points"
+:::definition "ec.q.integral_points" (lean := "WeierstrassCurve.Affine.Point.HasIntegralCoordinates, WeierstrassCurve.integralPoints, WeierstrassCurve.hasIntegralCoordinates_iff_mem_integralPoints, WeierstrassCurve.finite_setOf_hasIntegralCoordinates, WeierstrassCurve.finite_integralPoints, WeierstrassCurve.finite_setOf_equation, WeierstrassCurve.Affine.finite_setOf_xCoord_mem_integer, Polynomial.Separable.finite_setOf_sq_eq_eval")
 *Integral points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.integral_points))
 
 The *integral points* on a given model of an elliptic curve $`E` defined over $`\Q` are the points $`P=(x,y)` on the model that have integral coordinates $`x` and $`y`.
 
 The number of integral points is finite, by a theorem of Siegel.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.integralPoints`.
 
 Tau Ceti Review: [`WeierstrassCurve.integralPoints`](https://taucetiproject.org/review/#/d/WeierstrassCurve.integralPoints).
 :::

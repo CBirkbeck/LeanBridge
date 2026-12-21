@@ -7,11 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Partially in Mathlib" =>
 
-16 entries. Part of the definition is in Mathlib; something the knowl defines is missing.
-
-# Background › Algebraic geometry
-
-* [`ag.riemann_surface`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___riemann_surface_FLQQ_--statement) — Riemann surface. Difficulty: very hard, theory. *Blocked by:* the analytification of smooth projective curves over ℂ and the Riemann existence theorem (every compact Riemann surface is algebraic, GAGA). Declarations (Mathlib): `IsManifold`, `ChartedSpace`, `ConnectedSpace`, `T2Space`. Note: Done: Partial by the sweep of 2026-11-06 (the user's rulings: when in doubt, partial; an unproved fact stated in the knowl makes it partial; a model of the knowl's object is partial): unproved claim. The definition is the Mathlib composite (ChartedSpace ℂ, IsManifold 𝓘(ℂ) ω, ConnectedSpace), but the stated identification of compact Riemann surfaces with smooth projective curves over ℂ (an equivalence through analytification and Riemann existence) is a mathematical fact proved in no tree. Not formalised: “Compact Riemann surfaces can be identified with smooth projective curves over \$\\C\$.”.
+15 entries. Part of the definition is in Mathlib; something the knowl defines is missing.
 
 # Groups › Abstract groups
 

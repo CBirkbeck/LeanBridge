@@ -811,7 +811,7 @@ an Euler product.  Ramanujan's discovery was the ushering in of a new age of ari
 Tau Ceti Review: [`CuspForm.discriminant`](https://taucetiproject.org/review/#/d/CuspForm.discriminant), [`TauCeti.discriminantEigenform`](https://taucetiproject.org/review/#/d/TauCeti.discriminantEigenform), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_mul), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_prime_pow_add_two`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_prime_pow_add_two).
 :::
 
-:::definition "lfunction.history.rankin_selberg"
+:::definition "lfunction.history.rankin_selberg" (lean := "RankinSelberg.LFunction, RankinSelberg.completedLFunction, RankinSelberg.LFunction_discriminant_eq, RankinSelberg.analyticAt_LFunction_discriminant, RankinSelberg.meromorphicOrderAt_LFunction_discriminant, RankinSelberg.completedLFunction_discriminant_eq, RankinSelberg.completedLFunction_discriminant_eq_mul_LFunction, RankinSelberg.completedLFunction_discriminant_twentyThree_sub")
 *Ranking-Selberg convolution, history.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.rankin_selberg))
 
 In 1939 R. A. Rankin \[[MR:0000411](https://www.ams.org/mathscinet-getitem?mr=0000411)\] studied Ramanujan's conjecture about the size of $`\tau(n)`

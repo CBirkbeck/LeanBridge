@@ -71,6 +71,16 @@
     "AlgebraicGeometry.Scheme.IsVarietyOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.Basic",
     "AlgebraicGeometry.Scheme.IsCurveOver": "TauCeti.AlgebraicGeometry.Curves.Basic"
   },
+  "ag.curve.genus": {
+    "AlgebraicGeometry.Scheme.genus": "TauCeti.AlgebraicGeometry.Cohomology.Genus",
+    "TauCeti.genus": "TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus",
+    "TauCeti.RiemannSurface.genus": "TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus",
+    "AlgebraicGeometry.Scheme.Analytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Basic",
+    "TauCeti.AlgebraicGeometry.finrank_cohomology_zero_relativeDifferentials_of_smooth": "TauCeti.AlgebraicGeometry.Curves.Differentials",
+    "AlgebraicGeometry.Scheme.finrank_cohomology_zero_relativeDifferentials_eq_genus_analytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Genus",
+    "AlgebraicGeometry.Scheme.finrank_cohomology_one_eq_genus_analytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Genus",
+    "AlgebraicGeometry.Scheme.genus_functionField_eq_genus_analytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Genus"
+  },
   "ag.curve.smooth": {
     "AlgebraicGeometry.Scheme.IsGeometricallyNonsingular": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
     "AlgebraicGeometry.Scheme.IsNonsingularAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
@@ -225,6 +235,16 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.HasNontrivialRealMultiplication": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication",
     "TauCeti.AlgebraicGeometry.AbelianVariety.hasRealMultiplication_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication",
     "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication"
+  },
+  "ag.riemann_surface": {
+    "IsManifold": "Mathlib.Geometry.Manifold.IsManifold.Basic",
+    "CompactRiemannSurface": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.CompactRiemannSurface",
+    "AlgebraicGeometry.Scheme.Analytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Basic",
+    "AlgebraicGeometry.Scheme.meromorphicFunctionEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.MeromorphicFunctions",
+    "AlgebraicGeometry.Scheme.toRegularProjectiveCurveCat": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence",
+    "CompactRiemannSurface.analytificationEquivalence": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence",
+    "CompactRiemannSurface.diffeomorphAnalytification": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence",
+    "CompactRiemannSurface.nonempty_diffeomorph_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence"
   },
   "ag.simple": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
@@ -1559,6 +1579,16 @@
     "TauCeti.RiemannSurface.IsStandardGenerator.orderOf_monodromyPerm": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGeneratorMonodromy",
     "MulAction.periods_quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannSurface"
   },
+  "curve.highergenus.hurwitz_bound": {
+    "TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero": "TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound",
+    "TauCeti.finite_algEquiv_of_two_le_genus": "TauCeti.FieldTheory.FunctionField.Automorphism.HigherGenus",
+    "MulAction.natCard_le_eighty_four_mul_genus_sub_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannHurwitz",
+    "MulAction.natCard_lt_eighty_four_of_genus_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannHurwitz",
+    "LeanBridge.infinite_setOf_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
+    "LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
+    "LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
+    "RiemannSurface.genus_meromorphicFunction": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FunctionFieldGenus"
+  },
   "dq.mf.bianchi.source": {
     "IsNatEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean",
     "NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic",
@@ -1841,6 +1871,16 @@
     "TauCeti.freyCurve": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic",
     "TauCeti.isElliptic_freyCurve_iff_ne_zero": "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic"
   },
+  "ec.q.integral_points": {
+    "WeierstrassCurve.Affine.Point.HasIntegralCoordinates": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Integral",
+    "WeierstrassCurve.integralPoints": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Integral",
+    "WeierstrassCurve.hasIntegralCoordinates_iff_mem_integralPoints": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Integral",
+    "WeierstrassCurve.finite_setOf_hasIntegralCoordinates": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints",
+    "WeierstrassCurve.finite_integralPoints": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints",
+    "WeierstrassCurve.finite_setOf_equation": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints",
+    "WeierstrassCurve.Affine.finite_setOf_xCoord_mem_integer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints",
+    "Polynomial.Separable.finite_setOf_sq_eq_eval": "LeanBridge.ForMathlib.NumberTheory.UnitEquation.Hyperelliptic"
+  },
   "ec.q.j_invariant": {
     "WeierstrassCurve.variableChange_j": "Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange",
     "WeierstrassCurve.map_j": "Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass"
@@ -2081,6 +2121,16 @@
     "HyperellipticEquation.g2Invariants_eq_of_algEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
     "Polynomial.igusaClebsch_eq_of_map_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
     "Polynomial.sexticOrbitSum_igusaClebschGraph_eq_of_prod_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants"
+  },
+  "g2c.igusa_clebsch_invariants": {
+    "HyperellipticEquation.igusaClebsch": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
+    "HyperellipticEquation.nonempty_algEquiv_iff_exists_igusaClebsch_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.exists_igusaClebsch_eq_intCast": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "Polynomial.exists_normalizeWeighted_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusaClebsch_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "Polynomial.igusaClebsch_eq_of_aroots_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "Polynomial.igusaClebsch_three_of_natDegree_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant"
   },
   "g2c.isogeny_class": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
@@ -4713,6 +4763,16 @@
     "NumberField.isMaassWaveFunction_eisensteinHalf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta",
     "NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta",
     "NumberField.completedEisensteinHalfLFunction_one_sub": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta"
+  },
+  "lfunction.history.rankin_selberg": {
+    "RankinSelberg.LFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction",
+    "RankinSelberg.completedLFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction",
+    "RankinSelberg.LFunction_discriminant_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant",
+    "RankinSelberg.analyticAt_LFunction_discriminant": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant",
+    "RankinSelberg.meromorphicOrderAt_LFunction_discriminant": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant",
+    "RankinSelberg.completedLFunction_discriminant_eq": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant",
+    "RankinSelberg.completedLFunction_discriminant_eq_mul_LFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant",
+    "RankinSelberg.completedLFunction_discriminant_twentyThree_sub": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant"
   },
   "lfunction.history.riemanns_memoir": {
     "TauCeti.LFunctions.riemannXi": "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi",

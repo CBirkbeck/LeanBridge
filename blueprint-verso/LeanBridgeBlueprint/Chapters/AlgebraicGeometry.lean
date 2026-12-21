@@ -223,16 +223,14 @@ Tau Ceti Review: [`AlgebraicGeometry.Scheme.IsCurveOver`](https://taucetiproject
 Depends on: {uses "ag.variety"}[]
 :::
 
-:::definition "ag.curve.genus"
+:::definition "ag.curve.genus" (lean := "AlgebraicGeometry.Scheme.genus, TauCeti.genus, TauCeti.RiemannSurface.genus, AlgebraicGeometry.Scheme.Analytification, TauCeti.AlgebraicGeometry.finrank_cohomology_zero_relativeDifferentials_of_smooth, AlgebraicGeometry.Scheme.finrank_cohomology_zero_relativeDifferentials_eq_genus_analytification, AlgebraicGeometry.Scheme.finrank_cohomology_one_eq_genus_analytification, AlgebraicGeometry.Scheme.genus_functionField_eq_genus_analytification")
 *Genus of a smooth curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.curve.genus))
 
 The *genus* of a smooth projective geometrically integral curve $`C` defined over a field $`k` is the dimension of the $`k`-vector space of regular differentials $`H^0(C, \omega_C)`.  When $`k=\C` this coincides with the topological genus of the corresponding {bpref "ag.riemann_surface"}[Riemann surface].
 
 The quantity defined above is sometimes also called the *algebraic genus* or the *geometric genus* of $`C`. Because of our assumption on the smoothness of $`C`, it coincides with the *arithmetic genus* $`H^1(C,\mathcal{O}_C)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `AlgebraicGeometry.Scheme.IsCurveOver`, `AlgebraicGeometry.Scheme.genus`, `TauCeti.genus`.
-
-Tau Ceti Review: [`AlgebraicGeometry.Scheme.IsCurveOver`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.IsCurveOver), [`AlgebraicGeometry.Scheme.genus`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.genus), [`TauCeti.genus`](https://taucetiproject.org/review/#/d/TauCeti.genus).
+Tau Ceti Review: [`AlgebraicGeometry.Scheme.genus`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.genus), [`TauCeti.genus`](https://taucetiproject.org/review/#/d/TauCeti.genus).
 
 Depends on: {uses "ag.riemann_surface"}[]
 :::
@@ -637,14 +635,12 @@ This is a generalisation of the {bpref "ec.regulator"}[regulator of an elliptic 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.canonical_height"}[] {uses "ag.mordell_weil"}[] {uses "ec.regulator"}[] {uses "nf"}[]
 :::
 
-:::definition "ag.riemann_surface"
+:::definition "ag.riemann_surface" (lean := "IsManifold, CompactRiemannSurface, AlgebraicGeometry.Scheme.Analytification, AlgebraicGeometry.Scheme.meromorphicFunctionEquiv, AlgebraicGeometry.Scheme.toRegularProjectiveCurveCat, CompactRiemannSurface.analytificationEquivalence, CompactRiemannSurface.diffeomorphAnalytification, CompactRiemannSurface.nonempty_diffeomorph_iff")
 *Riemann surface.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.riemann_surface))
 
 A *Riemann surface* is a connected complex manifold of dimension one.  Compact Riemann surfaces can be identified with smooth projective curves over $`\C`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib): `IsManifold`, `ChartedSpace`, `ConnectedSpace`, `T2Space`.
-
-Tau Ceti Review: [`IsManifold`](https://taucetiproject.org/review/#/d/IsManifold), [`ChartedSpace`](https://taucetiproject.org/review/#/d/ChartedSpace), [`ConnectedSpace`](https://taucetiproject.org/review/#/d/ConnectedSpace), [`T2Space`](https://taucetiproject.org/review/#/d/T2Space).
+Tau Ceti Review: [`IsManifold`](https://taucetiproject.org/review/#/d/IsManifold).
 :::
 
 :::definition "ag.sato_tate_group"

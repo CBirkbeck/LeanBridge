@@ -7,9 +7,9 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-664 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+668 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
-# Background › Algebraic geometry (1–15 of 38)
+# Background › Algebraic geometry (1–15 of 39)
 
 * [`ag.base_field`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___base_field_FLQQ_--statement) — Base field. Kind: Errors in the text. Category: Error or typo.
 
@@ -133,6 +133,22 @@ open Verso.Genre.Manual
 
   ```
   A {{KNOWL("ag.simple", "simple")}}
+  ```
+
+* [`ag.curve.genus`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___curve___genus_FLQQ_--statement) — Genus of a smooth curve. Kind: Errors in the text. Category: Typo.
+
+  Found in round BT (BT5\_curvesurface, author; confirmed in review). The arithmetic genus is a number, dim\_k H¹(C, 𝒪\_C), as the first sentence of the knowl takes the dimension of H⁰(C, ω\_C) for the genus; the text names the cohomology group itself.
+
+  Old:
+
+  ```
+  **arithmetic genus** $H^1(C,\mathcal{O}_C)$
+  ```
+
+  New:
+
+  ```
+  **arithmetic genus** $\dim_k H^1(C,\mathcal{O}_C)$
   ```
 
 * [`ag.gonality`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___gonality_FLQQ_--statement) — Gonality of a curve. Kind: Errors in the text. Category: Error or typo.
@@ -331,11 +347,11 @@ open Verso.Genre.Manual
 
   Duplicates 'av.aut\_group': word for word, and g2c.aut\_grp is a near copy.
 
+# Background › Algebraic geometry (16–30 of 39)
+
 * [`ag.geom_simple`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___geom_simple_FLQQ_--statement) — Geometrically simple. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
   Duplicates 'av.geometrically\_simple': same notion. — Suggested recategorisation: Geometrically simple abelian variety; duplicates av.geometrically\_simple.
-
-# Background › Algebraic geometry (16–30 of 38)
 
 * [`ag.jacobian`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___jacobian_FLQQ_--statement) — Jacobian of a curve. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
@@ -393,11 +409,11 @@ open Verso.Genre.Manual
 
   Geometric endomorphism ring of an abelian variety.
 
+# Background › Algebraic geometry (31–39 of 39)
+
 * [`ag.mordell_weil`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___mordell_weil_FLQQ_--statement) — Mordell-Weil group of an abelian variety. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Mordell-Weil group of an abelian variety over a number field.
-
-# Background › Algebraic geometry (31–38 of 38)
 
 * [`ag.real_endomorphism_algebra`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___real_endomorphism_algebra_FLQQ_--statement) — Real endomorphism algebra. Kind: Suggested recategorisations. Category: Suggested category: av.
 
@@ -2147,7 +2163,7 @@ open Verso.Genre.Manual
 
   Weil q-polynomials and their relation to the characteristic polynomials of simple abelian varieties over 𝔽\_q are Honda–Tate theory, like 'av.fq.weil\_polynomial'.
 
-# Groups › Abstract groups (1–15 of 78)
+# Groups › Abstract groups (1–15 of 79)
 
 * [`group.abelian_invariants`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___abelian_invariants_FLQQ_--statement) — Abelian invariants. Kind: Errors in the text. Category: Error or typo.
 
@@ -2437,7 +2453,7 @@ open Verso.Genre.Manual
   and is {{KNOWL('group.solvable', 'solvable')}}; if $q$ is prime, it is moreover a {{KNOWL('group.z_group', 'Z-group')}} (and hence is {{KNOWL('group.metacyclic', 'metacyclic')}}).
   ```
 
-# Groups › Abstract groups (16–30 of 78)
+# Groups › Abstract groups (16–30 of 79)
 
 * [`group.fuchsian`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian_FLQQ_--statement) — Fuchsian group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -2859,7 +2875,7 @@ open Verso.Genre.Manual
   complex representation of degree $d$, or none if $G$ has no such representation (for example the Klein four-group $C_2^2$).
   ```
 
-# Groups › Abstract groups (31–45 of 78)
+# Groups › Abstract groups (31–45 of 79)
 
 * [`group.min_faithful_linear`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___min_faithful_linear_FLQQ_--statement) — Minimal faithful linear representations. Kind: Errors in the text. Category: Error or typo; Typo.
 
@@ -3185,7 +3201,7 @@ open Verso.Genre.Manual
   the values $\chi(g)$ for $g$ ranging over the conjugacy classes of $G$ and $\chi$ ranging over all
   ```
 
-# Groups › Abstract groups (46–60 of 78)
+# Groups › Abstract groups (46–60 of 79)
 
 * [`group.representation.cyclotomic_n`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___cyclotomic_n_FLQQ_--statement) — Conductor of the field generated by the character values. Kind: Errors in the text. Category: Error or typo.
 
@@ -3515,6 +3531,34 @@ open Verso.Genre.Manual
   where $\Omega$ is any fixed invertible alternating matrix over $\F_q$, that is, a {{KNOWL('alg.matrix.skew_symmetric', 'skew-symmetric matrix')}} with zeros on the diagonal (for odd $q$ every skew-symmetric matrix is alternating, but for even $q$ the diagonal condition is needed).
   ```
 
+* [`group.triangle_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___triangle_group_FLQQ_--statement) — Triangle group. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BT (BT6\_belyi, review). Both presentations omit '= 1', so their relations do not give the groups meant: in the quaternion group, i, j, k satisfy a² = b² = c² = (ab)² = (bc)² = (ca)², and i, j satisfy x² = y² = (xy)², all equal to −1 ≠ 1, while a² = 1 in Δ(2,2,2) and x² = 1 in D(2,2,2) (checked in Lean).
+
+  Old:
+
+  ```
+  (ca)^n \rangle$
+  ```
+
+  New:
+
+  ```
+  (ca)^n = 1 \rangle$
+  ```
+
+  Old:
+
+  ```
+  (xy)^n \rangle$
+  ```
+
+  New:
+
+  ```
+  (xy)^n = 1 \rangle$
+  ```
+
 * [`group.type`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___type_FLQQ_--statement) — Type of groups. Kind: Errors in the text. Category: Error or typo.
 
   With \$d\_i\>0\$, factors \$C\_1\$ can be added freely, so \$n\$ is not unique; the invariant factors must satisfy \$d\_i\>1\$. A group of prime order is both cyclic and simple, so both 'Cyclic' and 'Simple' apply to it: unlike the other items, 'If G is simple' does not exclude the earlier cases. If the database writes 'Cyclic' for groups of prime order, as the order of the items suggests, that item should read 'If G is non-abelian simple'; otherwise the first item must exclude them.
@@ -3531,6 +3575,8 @@ open Verso.Genre.Manual
   with $d_i\mid d_{i+1}$ and $d_i>1$.
   ```
 
+# Groups › Abstract groups (61–75 of 79)
+
 * [`group.weight_function`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___weight_function_FLQQ_--statement) — Weight function. Kind: Errors in the text. Category: Error or typo.
 
   As written no non-trivial group has a weight function: n = 2·\#G does not divide \#G and g\^n = 1, so w(g) = w(1) = 0 for every g, against condition 1 (in a group of order 6 already n = 4 gives w(g) = w(g⁴) = 0 for g of order 2). Invariance under invertible powering means n coprime to \#G.
@@ -3546,8 +3592,6 @@ open Verso.Genre.Manual
   ```
   with $\gcd(n, \#G) = 1$
   ```
-
-# Groups › Abstract groups (61–75 of 78)
 
 * [`group.weyl_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___weyl_group_FLQQ_--statement) — Weyl group. Kind: Errors in the text. Category: Error or typo.
 
@@ -3617,11 +3661,11 @@ open Verso.Genre.Manual
 
   This defines Sp(2g,R) and the Siegel modular group Sp(2g,Z) and is cited only by Siegel modular form knowls (mf.siegel, mf.siegel.halfspace, mf.siegel.eisenstein\_series, the lifts and the families).
 
+# Groups › Abstract groups (76–79 of 79)
+
 * [`group.sp2gr.gamma0`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr___gamma0_FLQQ_--statement) — Subgroup \$\\Gamma\_0(N)\$ of \$\\Sp(2g,\\Z)\$. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
   The Siegel congruence subgroup Gamma\_0(N) of Sp(2g,Z) exists for Siegel modular forms of level N and is cited by mf.siegel.level and mf.siegel.family.
-
-# Groups › Abstract groups (76–78 of 78)
 
 * [`group.sp2gr.gamma1`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr___gamma1_FLQQ_--statement) — Subgroup \$\\Gamma\_1(N)\$ of \$\\Sp(2g,\\Z)\$. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
@@ -5107,7 +5151,7 @@ open Verso.Genre.Manual
 
   Links to hgm.motivic\_galois\_group, which does not exist in the LMFDB (checked against the 2026-10-28 snapshot).
 
-# L-functions (1–15 of 35)
+# L-functions (1–15 of 36)
 
 * [`intro.features`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_intro___features_FLQQ_--statement) — Introduction/Features. Kind: Errors in the text. Category: Error or typo.
 
@@ -5389,6 +5433,22 @@ open Verso.Genre.Manual
   The normalized forms which were simultaneous eigenforms
   ```
 
+* [`lfunction.history.rankin_selberg`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___history___rankin_selberg_FLQQ_--statement) — Ranking-Selberg convolution, history. Kind: Errors in the text. Category: Typo.
+
+  Found in round BT (BT3\_rankin, review). The three other knowls that name the convolution (lfunction.history, lfunction.history.langlands\_program, lfunction.underlying\_object) write 'Rankin-Selberg', six times in all. The title, a separate field, is misspelt too: 'Ranking-Selberg convolution, history' should be 'Rankin-Selberg convolution, history'.
+
+  Old:
+
+  ```
+  Rankin - Selberg
+  ```
+
+  New:
+
+  ```
+  Rankin-Selberg
+  ```
+
 * [`lfunction.infinity_factor`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___infinity_factor_FLQQ_--statement) — Infinity factor of an L-function. Kind: Errors in the text. Category: Error or typo.
 
   Without the factor N\^\{s/2\} the equation is false whenever N \> 1: for the even primitive character χ mod 5, Γ\_ℝ(s)L(s, χ) = 5\^\{1/2−s\}Γ\_ℝ(1 − s)L(1 − s, χ), which is not a constant multiple of the reflection. With N the conductor, Λ(s) = N\^\{s/2\}L\_∞(s)L(s), as in lfunction.functional\_equation.
@@ -5417,6 +5477,8 @@ open Verso.Genre.Manual
   \Lambda(s) := N^{s/2} L_{\infty}(s) L(s)
   ```
 
+# L-functions (16–30 of 36)
+
 * [`lfunction.known_degree2`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___known_degree2_FLQQ_--statement) — Degree 2 L-functions, examples. Kind: Errors in the text. Category: Error or typo.
 
   A primitive L-function needs a newform, as in the first example. The Dirichlet series of another cusp form has in general no Euler product.
@@ -5432,8 +5494,6 @@ open Verso.Genre.Manual
   ```
   the L-function of a {{ KNOWL("mf.maass.mwf", "Maass newform")}} on {{ KNOWL("mf.sl2.subgroup.gamma0n", "$\Gamma_0(N)$")}}
   ```
-
-# L-functions (16–30 of 35)
 
 * [`lfunction.known_degree3`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___known_degree3_FLQQ_--statement) — Degree 3 L-functions, examples. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -5863,6 +5923,8 @@ open Verso.Genre.Manual
   interval arithmetic to ensure that
   ```
 
+# L-functions (31–36 of 36)
+
 * [`rcs.rigor.lfunction.modular`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_rcs___rigor___lfunction___modular_FLQQ_--statement) — Reliability of Modular L-function Data. Kind: Errors in the text. Category: Typo.
 
   'the lie' for 'they lie' (noted by the audit); 'to' is missing before 'ensure', and the closing parenthesis after 'precision of the zeros' is unmatched, since the parenthesis around 'in the analytic normalization' is already closed (found while checking).
@@ -5902,8 +5964,6 @@ open Verso.Genre.Manual
   ```
   displayed precision of the zeros.
   ```
-
-# L-functions (31–35 of 35)
 
 * [`af`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-af--statement) — Arithmetic function. Kind: Wrong labels. Category: Wrong label: should be lfunction.
 
@@ -11172,6 +11232,22 @@ open Verso.Genre.Manual
   Picard group of an order in an etale algebra, generalising the ideal class group of a number field. Another possible category: 'av.fq'. Confidence: medium.
 
 # Varieties › Belyi maps
+
+* [`belyi.geometry_type`](https://cbirkbeck.github.io/LeanBridge/Varieties/Belyi-maps/#--informal-preview-_FLQQ_belyi___geometry_type_FLQQ_--statement) — Geometry type of a Belyi map. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BT (BT6\_belyi, review). The link goes to group.triangle\_group, whose Δ(l,m,n) is the Coxeter group generated by three reflections, defined there only for l, m, n ≥ 2. A Belyi map corresponds to a subgroup of the von Dyck group D(a,b,c) = ⟨x, y \| x\^a = y\^b = (xy)\^c = 1⟩ of the same knowl, the orientation-preserving elements, where (a,b,c) is the (a,b,c) triple of the map; its entries can be 1, as z ↦ z³ has the triple (3,1,3) (checked in Lean). The text also leaves (a,b,c) unspecified.
+
+  Old:
+
+  ```
+  corresponds to a finite index subgroup of a {{KNOWL('group.triangle_group', 'triangle group')}} $\Delta(a,b,c)$.
+  ```
+
+  New:
+
+  ```
+  corresponds to a finite index subgroup of the {{KNOWL('group.triangle_group', 'von Dyck group')}} $D(a,b,c) = \langle x, y \mid x^a = y^b = (xy)^c = 1 \rangle$, where $(a,b,c)$ is its {{KNOWL('belyi.abc', '$(a,b,c)$ triple')}} (entries equal to $1$ allowed).
+  ```
 
 * [`belyi.primitivization`](https://cbirkbeck.github.io/LeanBridge/Varieties/Belyi-maps/#--informal-preview-_FLQQ_belyi___primitivization_FLQQ_--statement) — Primitivization of a Belyi map. Kind: Errors in the text. Category: Error or typo.
 

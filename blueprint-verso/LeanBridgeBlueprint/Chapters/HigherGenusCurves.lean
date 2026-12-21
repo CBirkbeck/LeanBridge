@@ -205,14 +205,12 @@ $$`\begin{matrix}\Gamma & \xrightarrow{\mathit{\eta_1}}& G \\ \Big\downarrow h &
 Depends on: {uses "curve.highergenus.aut.group_action"}[] {uses "group.fuchsian"}[]
 :::
 
-:::definition "curve.highergenus.hurwitz_bound"
+:::definition "curve.highergenus.hurwitz_bound" (lean := "TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero, TauCeti.finite_algEquiv_of_two_le_genus, MulAction.natCard_le_eighty_four_mul_genus_sub_one, MulAction.natCard_lt_eighty_four_of_genus_eq_two, LeanBridge.infinite_setOf_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one, LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq, LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq, RiemannSurface.genus_meromorphicFunction")
 *Hurwitz bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.hurwitz_bound))
 
 For any integer $`g > 1`, the automorphism group of any curve of genus $`g` over $`\C` has order at most $`84(g-1)`. This is not best possible for every $`g`, but there do exist infinitely many $`g` for which the bound is achieved; examples include  ($`g=3`) and the  ($`g=7`). See also [Wikipedia](https://en.wikipedia.org/wiki/Hurwitz%27s_automorphisms_theorem).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, `TauCeti.finite_algEquiv_of_two_le_genus`, `TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`, `MulAction.natCard_le_eighty_four_mul_genus_sub_one`, `MulAction.natCard_lt_eighty_four_of_genus_eq_two`.
-
-Tau Ceti Review: [`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero), [`TauCeti.finite_algEquiv_of_two_le_genus`](https://taucetiproject.org/review/#/d/TauCeti.finite_algEquiv_of_two_le_genus), [`TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero).
+Tau Ceti Review: [`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`](https://taucetiproject.org/review/#/d/TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero), [`TauCeti.finite_algEquiv_of_two_le_genus`](https://taucetiproject.org/review/#/d/TauCeti.finite_algEquiv_of_two_le_genus).
 :::
 
 :::definition "dq.curve.highergenus.aut.label"

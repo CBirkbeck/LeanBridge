@@ -35,11 +35,6 @@
     "NumberField.IsCMField": "Mathlib.NumberTheory.NumberField.CMField"
   },
   "ag.conductor": {},
-  "ag.curve.genus": {
-    "AlgebraicGeometry.Scheme.IsCurveOver": "TauCeti.AlgebraicGeometry.Curves.Basic",
-    "AlgebraicGeometry.Scheme.genus": "TauCeti.AlgebraicGeometry.Cohomology.Genus",
-    "TauCeti.genus": "TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus"
-  },
   "ag.good_reduction": {
     "AlgebraicGeometry.Scheme.HasGoodReductionAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction",
     "AlgebraicGeometry.Scheme.badReductionPrimes": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction",
@@ -94,12 +89,6 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
   "ag.regulator": {},
-  "ag.riemann_surface": {
-    "IsManifold": "Mathlib.Geometry.Manifold.IsManifold.Basic",
-    "ChartedSpace": "Mathlib.Geometry.Manifold.ChartedSpace",
-    "ConnectedSpace": "Mathlib.Topology.Connected.Basic",
-    "T2Space": "Mathlib.Topology.Separation.Hausdorff"
-  },
   "ag.sato_tate_group": {
     "WeierstrassCurve.satoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve",
     "WeierstrassCurve.satoTateSU2": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve",
@@ -399,36 +388,63 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.etale_mulBy_of_intCast_ne_zero": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Etale"
   },
   "belyi.abc": {
-    "TauCeti.PermutationTriple": "TauCeti.Combinatorics.PermutationTriple.Basic",
-    "TauCeti.PermutationTriple.orderTriple": "TauCeti.Combinatorics.PermutationTriple.GeometryType"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.PermutationTriple.orderTriple": "TauCeti.Combinatorics.PermutationTriple.GeometryType",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.orderTriple_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.exists_isMonodromyTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.equivalent": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.exists_analytic": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple_eq_lcm_localData": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification"
   },
   "belyi.geometry_type": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.geometryType": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
     "TauCeti.GeometryType": "TauCeti.Combinatorics.PermutationTriple.GeometryType",
-    "TauCeti.GeometryType.ofOrders": "TauCeti.Combinatorics.PermutationTriple.GeometryType",
-    "TauCeti.IsSphericalSignature": "TauCeti.GroupTheory.TriangleGroup.Signatures",
-    "TauCeti.PermutationTriple.geometryType": "TauCeti.Combinatorics.PermutationTriple.GeometryType",
-    "TauCeti.TriangleGroup": "TauCeti.GroupTheory.TriangleGroup.Basic"
+    "TauCeti.TriangleGroup": "TauCeti.GroupTheory.TriangleGroup.Basic",
+    "TauCeti.TriangleGroup.cosetTriple": "TauCeti.GroupTheory.TriangleGroup.PermutationRepresentation",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.exists_isMonodromyTriple_cosetTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyTriple_connectedIsoClassEquiv_symm_mk": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.exists_smul_eq_of_cosetTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.geometryType_eq_hyperbolic_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants"
   },
   "belyi.group": {
-    "TauCeti.PermutationTriple.IsConnected": "TauCeti.Combinatorics.PermutationTriple.Basic",
-    "TauCeti.PermutationTriple.monodromyGroup": "TauCeti.Combinatorics.PermutationTriple.Basic",
-    "TauCeti.TransitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.connectedIsoClassEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPretransitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isMonodromyGroup_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_iff_exists_analytic": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_mk_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.injective_permutationRepresentation_of_isNormalClosure": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup"
   },
   "belyi.label": {},
   "belyi.num_orbits": {
-    "TauCeti.AnalyticBelyiPair.homEquivAlgHom": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Algebraization",
-    "TauCeti.AnalyticBelyiPair.toAlgebraicBelyiPairIsoClass_injective": "TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Algebraization"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_smul_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_smul_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.localData_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.natCard_hasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction"
   },
   "belyi.pass_size": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.PassportSpec": "TauCeti.Combinatorics.PermutationTriple.Passport.Basic",
     "TauCeti.PassportSpec.passportSize": "TauCeti.Combinatorics.PermutationTriple.Passport.Class",
-    "TauCeti.PassportSpec.passportSize_eq_card_hasPassport": "TauCeti.Combinatorics.PermutationTriple.Passport.Class",
-    "TauCeti.ConnectedIsoClass": "TauCeti.Combinatorics.PermutationTriple.IsoClass",
-    "TauCeti.ConnectedIsoClass.HasPassport": "TauCeti.Combinatorics.PermutationTriple.Passport.Basic"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassportEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.connectedIsoClassEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.natCard_hasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.hasPassport_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport"
   },
   "belyi.primitive": {
-    "TauCeti.PermutationTriple.IsPrimitive": "TauCeti.Combinatorics.PermutationTriple.Primitivity.Defs",
-    "TauCeti.PermutationTriple.monodromyGroup": "TauCeti.Combinatorics.PermutationTriple.Basic",
-    "MulAction.IsPreprimitive": "Mathlib.GroupTheory.GroupAction.Primitive"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsPrimitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "MulAction.IsPreprimitive": "Mathlib.GroupTheory.GroupAction.Primitive",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.connectedIsoClassEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPrimitive_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyGroup.isPretransitive": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants"
   },
   "belyi.primitivization": {},
   "character.dirichlet.conrey.primitive_generator": {},
@@ -596,13 +612,6 @@
     "Homeomorph.TopologicallyEquivalent": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence",
     "Homeomorph.IsOrientationPreserving": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence",
     "Homeomorph.topologicallyEquivalent_refl": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence"
-  },
-  "curve.highergenus.hurwitz_bound": {
-    "TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero": "TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound",
-    "TauCeti.finite_algEquiv_of_two_le_genus": "TauCeti.FieldTheory.FunctionField.Automorphism.HigherGenus",
-    "TauCeti.natCard_le_eighty_four_mul_genus_sub_one_of_charZero": "TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound",
-    "MulAction.natCard_le_eighty_four_mul_genus_sub_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannHurwitz",
-    "MulAction.natCard_lt_eighty_four_of_genus_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannHurwitz"
   },
   "dq.curve.highergenus.aut.label": {
     "MulAction.quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannSurface",
@@ -839,9 +848,6 @@
     "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
     "WeierstrassCurve.VariableChange.neronLattice_smul": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.NeronLattice"
   },
-  "ec.q.integral_points": {
-    "WeierstrassCurve.integralPoints": "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Integral"
-  },
   "ec.q.invariants": {
     "WeierstrassCurve.HasCM": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.Basic",
     "WeierstrassCurve.HasGeometricCM": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication",
@@ -988,7 +994,8 @@
   "g2c.g2_invariants": {
     "HyperellipticEquation.g2Invariants": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
     "Polynomial.g2Invariants": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "HyperellipticEquation.g2Invariants_eq_of_algEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
+    "HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
     "HyperellipticEquation.g2Invariants_mem_range_algebraMap": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
     "HyperellipticEquation.isIntegral_g2Invariants_map": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
     "HyperellipticEquation.igusa_four": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant"
@@ -1038,31 +1045,24 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian"
   },
   "g2c.hasse_weil_conjecture": {},
-  "g2c.igusa_clebsch_invariants": {
-    "HyperellipticEquation.igusaClebsch": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "Polynomial.normalizeWeighted": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "Polynomial.igusaClebsch_eq_of_aroots_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "Polynomial.igusaClebsch_three_of_natDegree_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant",
-    "HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
-    "GenusTwoCurve.exists_igusaClebsch_eq_intCast": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "Polynomial.exists_normalizeWeighted_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality"
-  },
   "g2c.igusa_invariants": {
     "Polynomial.igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
     "HyperellipticEquation.igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "Polynomial.normalizeWeighted": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "HyperellipticEquation.exists_igusa_eq_of_algEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants",
-    "HyperellipticEquation.igusa_four_toRat": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant",
-    "Polynomial.isIntegral_igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "HyperellipticEquation.nonempty_algEquiv_iff_exists_igusa_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
     "Polynomial.exists_normalizeWeighted_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality"
+    "GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "HyperellipticEquation.igusa_four_toRat": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant",
+    "Polynomial.isIntegral_igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality"
   },
   "g2c.invariants": {
     "GenusTwoCurve.minimalDiscriminant": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant",
     "HyperellipticEquation.igusaClebsch": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
     "HyperellipticEquation.igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "HyperellipticEquation.g2Invariants": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants"
+    "HyperellipticEquation.g2Invariants": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
+    "GenusTwoCurve.nonempty_algEquiv_iff_exists_igusaClebsch_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.nonempty_algEquiv_iff_exists_igusa_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
+    "GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem"
   },
   "g2c.jac_end_lattice": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismLattice": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
