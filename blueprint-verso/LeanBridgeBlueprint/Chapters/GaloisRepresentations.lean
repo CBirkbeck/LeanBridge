@@ -75,7 +75,7 @@ The *codomain* of a {bpref "modlgal"}[mod-$`\ell` Galois representation] $`\rho:
 Depends on: {uses "modlgal"}[]
 :::
 
-:::definition "modlgal.conductor"
+:::definition "modlgal.conductor" (lean := "Representation.modEllConductor, Representation.conductorExponent, Representation.conductorExponentAt, Representation.natCast_floor_conductorExponent, Representation.modEllConductor_eq_natCast, Representation.coprime_finprod_pow_floor_conductorExponent, Representation.conductorExponent_pos, Representation.conductorExponent_eq_zero")
 *Conductor.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/modlgal.conductor))
 
 The *conductor* of an {bpref "modlgal"}[mod-$`\ell` Galois representation] is a positive integer coprime to $`\ell` that measures ramification.  It can be expressed as a product of local conductors.
@@ -93,8 +93,6 @@ $$`f(\rho, p) = \sum_{i\geq 0} \frac{g_i}{g_0} (\dim(V) - \dim(V^{G_i}))`
 where $`V^{G_i}` is the subspace of $`V` fixed by $`G_i`.
 
 Note that if $`p` is {bpref "artin.unramified_primes"}[unramified] in $`K`, then $`f(\rho,p)=0` and conversely, if $`\rho` is faithful and $`p` is ramified in $`K`, then $`f(\rho,p)>0`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.modEllConductor`, `Representation.conductorExponent`, `Representation.conductorExponentAt`, `Representation.conductorExponent_pos`, `Representation.conductorExponent_eq_zero`, `Representation.one_le_modEllConductor`, `Representation.conductorExponent_nonneg`, `Representation.conductorExponent_eq`.
 
 Depends on: {uses "artin.unramified_primes"}[] {uses "gg.galois_group"}[] {uses "lf.inertia_group"}[] {uses "lf.padic_field"}[] {uses "lf.wild_inertia_group"}[] {uses "modlgal"}[] {uses "nf.is_galois"}[] {uses "nf.prime"}[]
 :::
@@ -273,7 +271,7 @@ The label of a {bpref "modlgal"}[mod-$`\ell` Galois representation] has the form
 
 - $`n` is an identifier that distinguishes representations of the same dimension, characteristic, and conductor.  When $`d\geq 2`, $`n` is simply an integer.  When $`d=1`, $`n` takes the form $`a`-$`b` where the Dirichlet character a.b is a lift of the one-dimensional representation modulo $`\ell`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MonoidHom.IsModEllLabelPrefix`, `MonoidHom.modEllConductor`, `MonoidHom.galoisFactor`, `MonoidHom.IsModEllLabelPrefix.eq`, `Representation.modEllConductor`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MonoidHom.IsModEllLabelPrefix`, `MonoidHom.modEllConductor`, `MonoidHom.galoisFactor`, `MonoidHom.IsModEllLabelPrefix.eq`, `Representation.modEllConductor`, `MonoidHom.isModEllLabelPrefix_floor_modEllConductor`.
 
 Depends on: {uses "modlgal"}[] {uses "modlgal.characteristic"}[] {uses "modlgal.conductor"}[] {uses "modlgal.dimension"}[]
 :::

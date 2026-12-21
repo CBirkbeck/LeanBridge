@@ -170,6 +170,16 @@
     "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff_plurigenus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension",
     "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_iSup": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.KodairaDimension"
   },
+  "ag.minimal_field": {
+    "AlgebraicGeometry.Scheme.fieldsOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
+    "AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
+    "GenusTwoCurve.gaussianQuintic": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.TwoMinimalFieldsOfDefinition",
+    "AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition",
+    "AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition",
+    "WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinitionExample",
+    "HyperellipticEquation.finrank_cohomology_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FieldOfDefinition",
+    "GenusTwoCurve.nontrivial_setOf_isMinimalFieldOfDefinition_gaussianQuintic": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.TwoMinimalFieldsOfDefinition"
+  },
   "ag.plane_model": {
     "AlgebraicGeometry.Scheme.PlaneModel": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel",
     "AlgebraicGeometry.Scheme.PlaneModel.IsSingular": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel",
@@ -4892,6 +4902,16 @@
     "Ideal.gammaPSL_normal": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup",
     "Subgroup.IsPSLCongruenceSubgroup.finiteIndex": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup"
   },
+  "mf.bianchi.bianchigroup": {
+    "Matrix.ProjectiveSpecialLinearGroup": "Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup",
+    "HyperbolicThreeSpace.pslEquivOrientationPreservingIsom": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.OrientationPreservingIsometry",
+    "HyperbolicThreeSpace.bianchiOrbifoldAtlas": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiOrbifold",
+    "HyperbolicThreeSpace.bianchiToPSL_injective": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiGroupKleinian",
+    "HyperbolicThreeSpace.discreteTopology_bianchiSubgroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiGroupKleinian",
+    "HyperbolicThreeSpace.properlyDiscontinuousSMul_bianchiSubgroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiGroupKleinian",
+    "HyperbolicThreeSpace.not_compactSpace_quotient_bianchiSubgroup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiGroupKleinian",
+    "HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top_of_finrank": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiOrbifold"
+  },
   "mf.bianchi.fourierbessell": {
     "HyperbolicThreeSpace.HasBianchiFourierBesselExpansion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierBessel",
     "HyperbolicThreeSpace.bianchiFourierBesselTerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FourierBessel",
@@ -5235,6 +5255,16 @@
     "SiegelUpperHalfSpace.negOne_smul": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DiscreteProperAction",
     "SymplecticGroup.integral": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level"
   },
+  "mf.siegel.hecke_operator": {
+    "SiegelUpperHalfSpace.siegelHeckeRingOf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing",
+    "SiegelUpperHalfSpace.localSiegelHeckeRingOf": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing",
+    "SiegelUpperHalfSpace.siegelHeckeTensorEquiv": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeTensorProduct",
+    "SiegelUpperHalfSpace.heckeAlgebraActionModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeModularForms",
+    "SiegelUpperHalfSpace.heckeAlgebraActionCuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeCuspForms",
+    "SiegelUpperHalfSpace.IsHeckeEigenform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeOperator",
+    "SiegelUpperHalfSpace.adjoin_heckeTAt_eq_top": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeGenerators",
+    "SiegelUpperHalfSpace.adjoin_heckeTSqAt_eq_top": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeGeneratorsSq"
+  },
   "mf.siegel.klingen_eisenstein_series": {
     "SiegelUpperHalfSpace.klingenEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein",
     "SiegelUpperHalfSpace.siegelPhiIter": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate",
@@ -5459,6 +5489,16 @@
     "MonoidHom.IsModEllGaloisRepIn": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.AlgebraicGroup",
     "MonoidHom.IsModEllGaloisRepIn.finite_points": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.AlgebraicGroup",
     "AlgebraicGeometry.finite_points_of_finiteType": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.AlgebraicGroup"
+  },
+  "modlgal.conductor": {
+    "Representation.modEllConductor": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor",
+    "Representation.conductorExponent": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor",
+    "Representation.conductorExponentAt": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor",
+    "Representation.natCast_floor_conductorExponent": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorIntegrality",
+    "Representation.modEllConductor_eq_natCast": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorIntegrality",
+    "Representation.coprime_finprod_pow_floor_conductorExponent": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorIntegrality",
+    "Representation.conductorExponent_pos": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorPositivity",
+    "Representation.conductorExponent_eq_zero": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor"
   },
   "modlgal.det_surjective": {
     "MonoidHom.IsDetSurjective": "LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Embedding",

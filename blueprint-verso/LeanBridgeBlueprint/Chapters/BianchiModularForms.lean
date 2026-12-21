@@ -102,7 +102,7 @@ $$`\Gamma(\mathfrak{N}) = \{\gamma \in \textrm{PSL}_2(\mathcal{O}_K) : \gamma\eq
 Depends on: {uses "nf.ring_of_integers"}[]
 :::
 
-:::definition "mf.bianchi.bianchigroup"
+:::definition "mf.bianchi.bianchigroup" (lean := "Matrix.ProjectiveSpecialLinearGroup, HyperbolicThreeSpace.pslEquivOrientationPreservingIsom, HyperbolicThreeSpace.bianchiOrbifoldAtlas, HyperbolicThreeSpace.bianchiToPSL_injective, HyperbolicThreeSpace.discreteTopology_bianchiSubgroup, HyperbolicThreeSpace.properlyDiscontinuousSMul_bianchiSubgroup, HyperbolicThreeSpace.not_compactSpace_quotient_bianchiSubgroup, HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top_of_finrank")
 *Bianchi Groups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.bianchi.bianchigroup))
 
 Let $`K` be an imaginary quadratic field and $`\mathcal{O}` be its ring of integers. Then the group
@@ -115,9 +115,7 @@ Bianchi groups are discrete subgroups of $`\textrm{PSL}_2(\mathbb{C})`. The latt
 identified with the group of orientation-preserving isometries of the
 {bpref "mf.bianchi.hyperbolic3space"}[hyperbolic 3-space] $`\mathcal{H}_3` and as a result, every Bianchi group $`G` acts properly discontinuously on $`\mathcal{H}_3`. The quotient space $`G \backslash \mathcal{H}_3` is a non-compact hyperbolic 3-fold with finite volume.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `Matrix.ProjectiveSpecialLinearGroup`, `NumberField.RingOfIntegers`, `HyperbolicThreeSpace.bianchiToPSL_injective`, `HyperbolicThreeSpace.discreteTopology_bianchiSubgroup`, `HyperbolicThreeSpace.pslEquivOrientationPreservingIsom`, `HyperbolicThreeSpace.properlyDiscontinuousSMul_bianchiSubgroup`, `HyperbolicThreeSpace.not_compactSpace_quotient_bianchiSubgroup`, `HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top`.
-
-Tau Ceti Review: [`Matrix.ProjectiveSpecialLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.ProjectiveSpecialLinearGroup), [`NumberField.RingOfIntegers`](https://taucetiproject.org/review/#/d/NumberField.RingOfIntegers).
+Tau Ceti Review: [`Matrix.ProjectiveSpecialLinearGroup`](https://taucetiproject.org/review/#/d/Matrix.ProjectiveSpecialLinearGroup).
 
 Depends on: {uses "mf.bianchi.hyperbolic3space"}[]
 :::

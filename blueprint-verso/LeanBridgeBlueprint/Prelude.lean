@@ -82,6 +82,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Bas
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinitionExample
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalTateModule
@@ -120,6 +122,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.BadReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FieldOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FunctionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount
@@ -130,6 +133,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SimplifiedEquation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SmoothModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SmoothModelDiscriminant
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.TwoMinimalFieldsOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.WeierstrassModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.DualPair
 import LeanBridge.ForMathlib.AlgebraicGeometry.GroupScheme.SymplecticIsomorphism
@@ -371,6 +375,8 @@ import LeanBridge.ForMathlib.NumberTheory.Artin.Parity
 import LeanBridge.ForMathlib.NumberTheory.Artin.ProjectiveImage
 import LeanBridge.ForMathlib.NumberTheory.Artin.Ramification
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.AnalyticRankOfWeight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiGroupKleinian
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.BianchiOrbifold
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Casimir
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.CongruenceSubgroup
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.EnvelopingAction
@@ -442,6 +448,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierExpansi
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GammaOne
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GenusOneCongruence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GritsenkoLift
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeCuspForms
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeGenerators
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeGeneratorsSq
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeModularForms
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeOperator
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeTensorProduct
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicRational
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenDegreeOne
@@ -603,6 +616,9 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.VisibleSlopes
 import LeanBridge.ForMathlib.NumberTheory.LocalField.WildArtinSlopes
 import LeanBridge.ForMathlib.NumberTheory.LocalField.WildSegments
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.AlgebraicGroup
+import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Conductor
+import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorIntegrality
+import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.ConductorPositivity
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Determinant
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.DualPairOfAlgebras
 import LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.Embedding
@@ -1618,6 +1634,7 @@ run_meta do
     "Matrix.GeneralLinearGroup.inf_comap_map_adelicReduction_adelicLevel",
     "Matrix.J",
     "Matrix.ProjGenLinGroup",
+    "Matrix.ProjectiveSpecialLinearGroup",
     "Matrix.symplecticGroup",
     "ModularForm.E",
     "ModularForm.eta",

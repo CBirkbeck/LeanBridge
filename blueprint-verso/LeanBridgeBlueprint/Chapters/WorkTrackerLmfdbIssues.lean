@@ -7,9 +7,9 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-661 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+664 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
-# Background › Algebraic geometry (1–15 of 37)
+# Background › Algebraic geometry (1–15 of 38)
 
 * [`ag.base_field`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___base_field_FLQQ_--statement) — Base field. Kind: Errors in the text. Category: Error or typo.
 
@@ -207,6 +207,22 @@ open Verso.Genre.Manual
   if $P_d = 0$ for all $d \geq 1$,
   ```
 
+* [`ag.minimal_field`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___minimal_field_FLQQ_--statement) — Minimal field of definition. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BS (BS2a\_ellfield). The claim is false over fields that are not separably closed, which is where the LMFDB uses minimal fields of definition: through ag.base\_change, for varieties over number fields such as the base-change elliptic curves of ec.base\_change. Over k = ℚ(ζ₈), let E be the quadratic twist by 1 + √2 of an elliptic curve E₀ over ℚ with j ≠ 0, 1728. E is defined over ℚ(√2), and over ℚ(i) since (1 + √2 + i)² = (2 + 2i)(1 + √2). It is not defined over ℚ: the Jacobian of a model over ℚ would be a twist of E₀ by some q ∈ ℚˣ, so that 1 + √2 = qz² with z ∈ k, and then the norm of z to ℚ(√2), ±(1 + √2)/q, would be totally positive, as k is totally imaginary, while 1 + √2 and 1 − √2 have opposite signs. So ℚ(√2) and ℚ(i) are two minimal fields of definition of E. Likewise y² = x³ + 3x + 2√2 over ℚ(√2, ⁴√6) has the minimal fields of definition ℚ(√2) and ℚ(√3), and y² = x³ + 3x + 2t over ℝ((t)) has ℚ(t) and ℚ(√2 t) (checked in Lean: LeanBridge's WeierstrassCurve.not\_existsUnique\_isMinimalFieldOfDefinition). Over a separably closed field the claim holds in every characteristic: the only minimal field of definition is the prime field adjoined j (AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique\_isMinimalFieldOfDefinition). In characteristic zero, separably closed means algebraically closed, the setting of Silverman, The Arithmetic of Elliptic Curves, Proposition III.1.4.
+
+  Old:
+
+  ```
+  this does not occur for elliptic curves but
+  ```
+
+  New:
+
+  ```
+  this does not occur for elliptic curves over a separably closed field, but
+  ```
+
 * [`ag.modcurve.xnsp`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___modcurve___xnsp_FLQQ_--statement) — Modular curve \$X\_\{\\text\{ns\}\}\^\{+\}(N)\$. Kind: Errors in the text, Conflicting definitions, Suggested recategorisations. Category: Error or typo (for the editors to decide); Conflict; Suggested category: modcurve.
 
   For N with r distinct prime factors, a Cartan subgroup C of GL₂(ℤ/Nℤ) = ∏\_ℓ GL₂(ℤ/ℓ\^e) that is nonsplit at every ℓ \| N is ∏\_ℓ C\_ℓ, and its normalizer ∏\_ℓ N(C\_ℓ) contains C with index 2\^r, while the extended Cartan subgroup E (C and the canonical involution, gl2.cartan), which modcurve.xns\_plus uses for the same curve X\_ns⁺(N), contains C with index 2. By brute force \[N(C) : C\] = \[E : C\] = 2 for N = 2, 3, 4, 5, 7, 8, 9, but \[N(C) : C\] = 4 and \[E : C\] = 2 for N = 6, 10, 12, 14, 15, so the two knowls define different curves unless N is a prime power. Also, gl2.nonsplit\_cartan defines non-split Cartan subgroups of GL₂(𝔽\_p) only. The replacement follows modcurve.xns\_plus; if the database's X\_ns⁺(N) is the curve of the full normalizer, keep "normalizer" here, of a Cartan subgroup of GL₂(ℤ/Nℤ) that is nonsplit at every prime dividing N, and change modcurve.xns\_plus instead. — Conflicting definition: Conflicts with 'modcurve.xns\_plus': normaliser vs extended Cartan: different groups when N has two or more prime factors. — Suggested recategorisation: The modular curve X\_ns\^+(N); duplicates modcurve.xns\_plus.
@@ -319,11 +335,11 @@ open Verso.Genre.Manual
 
   Duplicates 'av.geometrically\_simple': same notion. — Suggested recategorisation: Geometrically simple abelian variety; duplicates av.geometrically\_simple.
 
+# Background › Algebraic geometry (16–30 of 38)
+
 * [`ag.jacobian`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___jacobian_FLQQ_--statement) — Jacobian of a curve. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
   Duplicates 'av.fq.jacobian': the second includes the first. — Suggested recategorisation: Defines the Jacobian as a principally polarised abelian variety (Abel–Jacobi map, Torelli), so it belongs with the abelian varieties.
-
-# Background › Algebraic geometry (16–30 of 37)
 
 * [`ag.modcurve.x0`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___modcurve___x0_FLQQ_--statement) — Modular curve \$X\_0(N)\$. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: modcurve.
 
@@ -381,11 +397,11 @@ open Verso.Genre.Manual
 
   Mordell-Weil group of an abelian variety over a number field.
 
+# Background › Algebraic geometry (31–38 of 38)
+
 * [`ag.real_endomorphism_algebra`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___real_endomorphism_algebra_FLQQ_--statement) — Real endomorphism algebra. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Real endomorphism algebra of an abelian variety.
-
-# Background › Algebraic geometry (31–37 of 37)
 
 * [`ag.real_geom_endomorphism_algebra`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___real_geom_endomorphism_algebra_FLQQ_--statement) — Real geometric endomorphism algebra. Kind: Suggested recategorisations. Category: Suggested category: av.
 
@@ -6043,6 +6059,22 @@ open Verso.Genre.Manual
   $\alpha\beta=\chi(p)p^{k-1}$
   ```
 
+* [`mf.bianchi.bianchigroup`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___bianchigroup_FLQQ_--statement) — Bianchi Groups. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BS (BS1\_bianchivol). Every Bianchi group has torsion: the class of the matrix (0, −1; 1, 0) has order 2 and fixes the point j = (0,1) of ℋ₃. So the quotient of ℋ₃ by the Bianchi group is not a hyperbolic 3-manifold. Its underlying space is still a topological 3-manifold, as every stabiliser is a finite group of rotations, but the hyperbolic metric has cone singularities along the fixed axes: the quotient is a hyperbolic 3-orbifold (Thurston, The geometry and topology of three-manifolds, §13.2), whose local group at the orbit of j is not trivial. LeanBridge proves the orbifold structure and the finite volume for every imaginary quadratic field (round BS).
+
+  Old:
+
+  ```
+  hyperbolic 3-fold
+  ```
+
+  New:
+
+  ```
+  hyperbolic 3-orbifold
+  ```
+
 * [`mf.bianchi.cm`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___cm_FLQQ_--statement) — CM Bianchi newforms. Kind: Errors in the text. Category: Typo.
 
   A space is missing after a\_𝔭.
@@ -9406,7 +9438,7 @@ open Verso.Genre.Manual
 
 * [`mf.siegel.hecke_operator`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___hecke_operator_FLQQ_--statement) — Hecke operators. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  The multiplier should be r(gamma), not r(g); T\_1(p) is not defined (the generator is T\_1(p\^2)); det\^\{otimes\} is missing its exponent k. Also: The paramodular groups (group.paramodular, paramodulargroup.sp2gr) are discrete subgroups of Sp(2g, ℚ) with non-integral entries, and for them L(Γ, S) is not a Γ-module. For g = 2 and N ≥ 2, γ = (1₂, diag(0, 1/N); 0, 1₂) lies in K(N) and α = diag(P, P) with P = (0, 1; 1, 0) lies in Sp(4, ℤ) ⊆ S, but no element of K(N)αγ is integral: K(N) preserves the lattice ℤ ⊕ (1/N)ℤ ⊕ ℤ ⊕ ℤ (the symplectic dual of ℤ ⊕ ℤ ⊕ ℤ ⊕ Nℤ), which contains ℤ⁴ but not the fourth column (1/N, 0, 1, 0) of αγ. So K(N)αγ is not K(N)β for any β ∈ S. The semigroup S\_Γ generated by Γ and S is the smallest repair, and is S when Γ ⊆ Sp(2g, ℤ); S\_p must then be taken inside S\_Γ. Also, identifying a double coset with the sum of its single cosets needs finitely many of them, so Γ must be arithmetic, not merely discrete: for Γ generated by (1, 1; 0, 1) in Sp(2, ℚ) = SL(2, ℚ) and α = (1, 0; 1, 1), Γ ∩ α⁻¹Γα is trivial and ΓαΓ is an infinite union of right cosets. Also: The multiplier should be r(gamma), not r(g); T\_1(p) is not defined (the generator is T\_1(p\^2)); det\^\{otimes\} is missing its exponent k. Both generation statements omit the scalar T\_0(p\^2) = Gamma (p 1\_\{2g\}) Gamma, so both are false (round ZW, superseding the earlier pair T\_1(p) -\> T\_1(p\^2)): the local Hecke ring is graded by the power of p in the multiplier, its degree-2 part has the basis T\_0(p\^2), ..., T\_g(p\^2) of g + 1 elements, and the proposed generators span at most g of these dimensions. For g = 2 the corrected statement is proved in LeanBridge (mem\_of\_heckeGenerators). Also: For B(N) ⊆ Γ ⊊ Sp(2g, ℤ), for example Γ = B(N) with N ≥ 2, the generation statement is false even with T₀(p²) added: S\_p contains Sp(2g, ℤ) (multiplier p⁰ = 1), so 𝓗\_p(Γ) contains the double cosets ΓσΓ with σ ∈ Sp(2g, ℤ) ∖ Γ, while T(p) and the T\_i(p²) have multipliers p and p², so that, the multiplier being multiplicative, the algebra they generate has its multiplier-1 part spanned by the identity Γ. The classical theorem (Andrianov) is for Γ = Sp(2g, ℤ), as proposed; to keep a level N the editors would need p ∤ N and a Hecke semigroup restricted modulo N, as in Andrianov's Hecke rings of Γ₀(N). Also, the link mf.borel\_subgroup points to no knowl.
+  The multiplier should be r(gamma), not r(g); T\_1(p) is not defined (the generator is T\_1(p\^2)); det\^\{otimes\} is missing its exponent k. Also: The paramodular groups (group.paramodular, paramodulargroup.sp2gr) are discrete subgroups of Sp(2g, ℚ) with non-integral entries, and for them L(Γ, S) is not a Γ-module. For g = 2 and N ≥ 2, γ = (1₂, diag(0, 1/N); 0, 1₂) lies in K(N) and α = diag(P, P) with P = (0, 1; 1, 0) lies in Sp(4, ℤ) ⊆ S, but no element of K(N)αγ is integral: K(N) preserves the lattice ℤ ⊕ (1/N)ℤ ⊕ ℤ ⊕ ℤ (the symplectic dual of ℤ ⊕ ℤ ⊕ ℤ ⊕ Nℤ), which contains ℤ⁴ but not the fourth column (1/N, 0, 1, 0) of αγ. So K(N)αγ is not K(N)β for any β ∈ S. The semigroup S\_Γ generated by Γ and S is the smallest repair, and is S when Γ ⊆ Sp(2g, ℤ); S\_p must then be taken inside S\_Γ. Also, identifying a double coset with the sum of its single cosets needs finitely many of them, so Γ must be arithmetic, not merely discrete: for Γ generated by (1, 1; 0, 1) in Sp(2, ℚ) = SL(2, ℚ) and α = (1, 0; 1, 1), Γ ∩ α⁻¹Γα is trivial and ΓαΓ is an infinite union of right cosets. Also: The multiplier should be r(gamma), not r(g); T\_1(p) is not defined (the generator is T\_1(p\^2)); det\^\{otimes\} is missing its exponent k. Both generation statements omit the scalar T\_0(p\^2) = Gamma (p 1\_\{2g\}) Gamma, so both are false (round ZW, superseding the earlier pair T\_1(p) -\> T\_1(p\^2)): the local Hecke ring is graded by the power of p in the multiplier, its degree-2 part has the basis T\_0(p\^2), ..., T\_g(p\^2) of g + 1 elements, and the proposed generators span at most g of these dimensions. For g = 2 the corrected statement is proved in LeanBridge (mem\_of\_heckeGenerators). Also: For B(N) ⊆ Γ ⊊ Sp(2g, ℤ), for example Γ = B(N) with N ≥ 2, the generation statement is false even with T₀(p²) added: S\_p contains Sp(2g, ℤ) (multiplier p⁰ = 1), so 𝓗\_p(Γ) contains the double cosets ΓσΓ with σ ∈ Sp(2g, ℤ) ∖ Γ, while T(p) and the T\_i(p²) have multipliers p and p², so that, the multiplier being multiplicative, the algebra they generate has its multiplier-1 part spanned by the identity Γ. The classical theorem (Andrianov) is for Γ = Sp(2g, ℤ), as proposed; to keep a level N the editors would need p ∤ N and a Hecke semigroup restricted modulo N, as in Andrianov's Hecke rings of Γ₀(N). Also, the link mf.borel\_subgroup points to no knowl. Also: Found in round BS (BS3b\_siegeltensor, author and review). (1) 𝓗(Γ, S\_p) is not defined in the knowl, which has just defined the local Hecke algebra 𝓗\_p(Γ) = L(Γ, S\_p)\^Γ. (2) The tensor product runs over the infinitely many primes and has to be the restricted one with respect to the identity elements Γ of the 𝓗\_p(Γ), spanned by the ⊗\_p f\_p with f\_p = Γ for all but finitely many p. This is not only a clarification: for g ≥ 1 the plain tensor product of infinitely many spaces of dimension at least 2 has uncountable dimension, while 𝓗(Γ) has a countable basis of double cosets, so the statement read with it is false. The restricted decomposition is proved in LeanBridge (round BS) in every degree.
 
   Old:
 
@@ -9502,6 +9534,18 @@ open Verso.Genre.Manual
 
   ```
   Suppose that $\Gamma=\Sp(2g,\Z)$.
+  ```
+
+  Old:
+
+  ```
+  $\mathcal{H}(\Gamma)\cong\bigotimes_p\mathcal{H}(\Gamma,S_p)$
+  ```
+
+  New:
+
+  ```
+  $\mathcal{H}(\Gamma)\cong{\bigotimes_p}'\,\mathcal{H}_p(\Gamma)$, the restricted tensor product with respect to the identity elements $\Gamma$ of the $\mathcal{H}_p(\Gamma)$
   ```
 
 * [`mf.siegel.klingen_eisenstein_series`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___klingen_eisenstein_series_FLQQ_--statement) — Siegel Klingen-Eisenstein series. Kind: Errors in the text. Category: Error or typo.
@@ -10577,6 +10621,22 @@ open Verso.Genre.Manual
 
   ```
   extending the codomain to
+  ```
+
+* [`modlgal.conductor`](https://cbirkbeck.github.io/LeanBridge/Representations/Mod-l-Galois/#--informal-preview-_FLQQ_modlgal___conductor_FLQQ_--statement) — Conductor. Kind: Errors in the text. Category: Typo.
+
+  Article: “an mod-ℓ Galois representation” should read “a mod-ℓ Galois representation”, as in modlgal.label.
+
+  Old:
+
+  ```
+  The **conductor** of an {{KNOWL("modlgal", "mod-$\ell$ Galois representation")}}
+  ```
+
+  New:
+
+  ```
+  The **conductor** of a {{KNOWL("modlgal", "mod-$\ell$ Galois representation")}}
   ```
 
 * [`modlgal.det_surjective`](https://cbirkbeck.github.io/LeanBridge/Representations/Mod-l-Galois/#--informal-preview-_FLQQ_modlgal___det_surjective_FLQQ_--statement) — Determinant is surjective. Kind: Errors in the text. Category: Error or typo.

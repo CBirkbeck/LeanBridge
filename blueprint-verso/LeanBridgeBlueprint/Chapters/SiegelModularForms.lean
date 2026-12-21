@@ -765,7 +765,7 @@ does not act freely on $`\mathcal{H}_g`.
 Depends on: {uses "group.sp2gr"}[]
 :::
 
-:::definition "mf.siegel.hecke_operator"
+:::definition "mf.siegel.hecke_operator" (lean := "SiegelUpperHalfSpace.siegelHeckeRingOf, SiegelUpperHalfSpace.localSiegelHeckeRingOf, SiegelUpperHalfSpace.siegelHeckeTensorEquiv, SiegelUpperHalfSpace.heckeAlgebraActionModularForms, SiegelUpperHalfSpace.heckeAlgebraActionCuspForms, SiegelUpperHalfSpace.IsHeckeEigenform, SiegelUpperHalfSpace.adjoin_heckeTAt_eq_top, SiegelUpperHalfSpace.adjoin_heckeTSqAt_eq_top")
 *Hecke operators.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.hecke_operator))
 
 For a positive integer $`g`, let
@@ -812,8 +812,6 @@ for $`\alpha=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in \GSp(2g,\Q)^+`.
   The subspace $`S_{\rho}(\Gamma)` of cusp forms is preserved under this action.
 
 A *Hecke eigenform* is a form in $`M_{\rho}(\Gamma)` which is a simultaneous eigenform for all the Hecke operators.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.siegelHeckeRingOf`, `SiegelUpperHalfSpace.localSiegelHeckeRingOf`, `SiegelUpperHalfSpace.heckeTSqOf`, `SiegelUpperHalfSpace.heckeOperator`, `SiegelUpperHalfSpace.heckeAlgebraActionModularForms`, `SiegelUpperHalfSpace.IsHeckeEigenform`, `SiegelUpperHalfSpace.heckeAlgebraActionModularForms_mul`, `SiegelUpperHalfSpace.heckeAlgebraActionOf_mem_modularFormsDegreeOne`.
 
 Depends on: {uses "mf.siegel"}[] {uses "repn.highest.weight"}[]
 :::
