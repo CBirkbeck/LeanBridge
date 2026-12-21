@@ -100,14 +100,10 @@ instance [Nonempty (X →ₐ[RatFunc k] Y)] : Nonempty (X.conj σ →ₐ[RatFunc
 /-- **Conjugating the coefficients preserves the image of the Galois group in the permutations of
 the embeddings**, numbered compatibly. -/
 lemma range_permutationRepresentation_conj (e : (X.conj σ →ₐ[RatFunc k'] Y.conj σ) ≃ Fin n) :
-    (Equiv.permutationRepresentation (G := Y ≃ₐ[RatFunc k] Y) ((conjAlgHomEquiv σ).trans e)).range =
-      (Equiv.permutationRepresentation (G := Y.conj σ ≃ₐ[RatFunc k'] Y.conj σ) e).range := by
-  have h : Equiv.permutationRepresentation (G := Y ≃ₐ[RatFunc k] Y) ((conjAlgHomEquiv σ).trans e) =
-      (Equiv.permutationRepresentation e).comp (conjAutMulEquiv σ).toMonoidHom :=
-    Equiv.permutationRepresentation_eq_of_map_smul _ fun g φ ↦ by
-      simp [conjAlgHomEquiv, conjAlgHom_smul]
-  rw [h, MonoidHom.range_comp, MonoidHom.range_eq_top.mpr (conjAutMulEquiv σ).surjective,
-    ← MonoidHom.range_eq_map]
+    (((conjAlgHomEquiv σ).trans e).permutationRepresentation (G := Y ≃ₐ[RatFunc k] Y)).range =
+      (e.permutationRepresentation (G := Y.conj σ ≃ₐ[RatFunc k'] Y.conj σ)).range :=
+  (conjAlgHomEquiv σ).range_permutationRepresentation_trans (conjAutMulEquiv σ) (conjAlgHom_smul σ)
+    e
 
 end TauCeti.AlgebraicBelyiPair
 
@@ -130,8 +126,8 @@ lemma IsMonodromyGroup.smul (h : c.IsMonodromyGroup M) : (g • c).IsMonodromyGr
     rcases ht with ⟨t, ht⟩
     rcases exists_equiv_range_permutationRepresentation_eq_monodromyGroup
       (Y := X.galoisClosure.conj σ) ht with ⟨e, he⟩
-    have hX : (mk X).IsMonodromyGroup (Equiv.permutationRepresentation
-        (G := X.galoisClosure ≃ₐ[RatFunc ℂ] X.galoisClosure) ((conjAlgHomEquiv σ).trans e)).range :=
+    have hX : (mk X).IsMonodromyGroup (((conjAlgHomEquiv σ).trans e).permutationRepresentation
+        (G := X.galoisClosure ≃ₐ[RatFunc ℂ] X.galoisClosure)).range :=
       (isMonodromyGroup_mk_iff X X.galoisClosure).mpr ⟨_, rfl⟩
     rw [range_permutationRepresentation_conj, he] at hX
     have hXσ : (mk (X.conj σ)).IsMonodromyGroup t.monodromyGroup :=

@@ -8,8 +8,9 @@ elliptic curves over `K` that are isogenous to `W` over `K`. Isomorphisms of Wei
 `K` are the changes of variables `WeierstrassCurve.VariableChange K`, so the isomorphism classes are
 their orbits.
 
-Over a number field the isogeny class is finite (Shafarevich), and over `ℚ` it has at most `8`
-elements (Kenku). Neither theorem is proved here.
+Over a number field the isogeny class is finite (Shafarevich; `WeierstrassCurve.finite_isogenyClass`
+in `Isogeny/ClassFinite.lean`), and over `ℚ` it has at most `8` elements (Kenku), which is not
+proved here.
 
 ## Main definitions
 

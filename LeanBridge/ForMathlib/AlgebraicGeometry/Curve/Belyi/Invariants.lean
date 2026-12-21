@@ -152,7 +152,7 @@ monodromy groups of the class of `X` are the images of `Gal(L / ℂ(t))` acting 
 lemma isMonodromyGroup_mk_iff (X : AlgebraicBelyiPair ℂ) (L : Type*) [Field L]
     [Algebra (RatFunc ℂ) L] [IsNormalClosure (RatFunc ℂ) X L] : (mk X).IsMonodromyGroup G ↔
       ∃ e : (X →ₐ[RatFunc ℂ] L) ≃ Fin n,
-        (Equiv.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L) e).range = G := by
+        (e.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L)).range = G := by
   constructor
   · intro h
     rcases isMonodromyGroup_iff.mp h with ⟨t, ht, rfl⟩
@@ -167,7 +167,7 @@ lemma isMonodromyGroup_mk_iff (X : AlgebraicBelyiPair ℂ) (L : Type*) [Field L]
     subst hn
     rcases (mk X).exists_isMonodromyTriple with ⟨t, ht⟩
     rcases exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure L ht with ⟨e', he'⟩
-    rw [← Equiv.map_permutationRepresentation_range_conj e' e, he']
+    rw [← e'.map_permutationRepresentation_range_conj e, he']
     exact (isMonodromyGroup_iff.mpr ⟨t, ht, rfl⟩).map_conj _
 
 /-! ### Primitivity -/

@@ -27,11 +27,13 @@ itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`)
   analytic Belyi pairs in the opposite direction.
 * `TauCeti.AlgebraicBelyiPair.isoOfAlgEquiv`: the automorphism of the analytic pair attached to an
   automorphism of the function field.
-* `TauCeti.AlgebraicBelyiPair.galoisClosure`: the Galois closure of an algebraic Belyi pair, an
-  algebraic Belyi pair.
+* `TauCeti.AlgebraicBelyiPair.galoisClosure`: the Galois closure of an algebraic Belyi pair over an
+  algebraically closed field, an algebraic Belyi pair.
 
 ## Main results
 
+* `IsNormalClosure.injective_permutationRepresentation`: the Galois group of a normal closure acts
+  faithfully on the embeddings.
 * `TauCeti.AlgebraicBelyiPair.algHomEquivHom_smul`: the Galois action on embeddings is
   precomposition with automorphisms of the analytic pair.
 * `TauCeti.AlgebraicBelyiPair.isRegular_toAnalyticBelyiPair`: the analytic pair of a Galois Belyi
@@ -40,10 +42,9 @@ itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`)
   `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_monodromyGroup`: the
   Galois group of a Galois Belyi pair containing `X` permutes the embeddings of `X` as the
   monodromy group of a permutation triple of `X`.
-* `TauCeti.AlgebraicBelyiPair.injective_permutationRepresentation_of_isNormalClosure` and
-  `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure`:
-  the Galois group of a Galois closure of `X` acts faithfully on the embeddings of `X`, as the
-  monodromy group of `X`, a permutation group of degree `n` (LMFDB `belyi.group`).
+* `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure`:
+  the Galois group of a Galois closure of `X` permutes the embeddings of `X` as the monodromy group
+  of `X`, a permutation group of degree `n` (LMFDB `belyi.group`).
 
 ## References
 
@@ -55,9 +56,33 @@ itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`)
 
 open Algebra Function TauCeti AnalyticBelyiPair RiemannSurface ThricePuncturedSphere
 
+/-- Numbering through an equivariant bijection does not change the image of a group in the
+permutations: for `ψ : G ≃* H` and `φ : α ≃ β` with `φ (g • a) = ψ g • φ a`, the image of `G`
+acting on `α`, numbered by `φ.trans e`, is the image of `H` acting on `β`, numbered by `e`. -/
+lemma Equiv.range_permutationRepresentation_trans {G H α β γ : Type*} [Group G] [Group H]
+    [MulAction G α] [MulAction H β] (φ : α ≃ β) (ψ : G ≃* H) (h : ∀ g a, φ (g • a) = ψ g • φ a)
+    (e : β ≃ γ) : ((φ.trans e).permutationRepresentation (G := G)).range =
+      (e.permutationRepresentation (G := H)).range := by
+  have hφ : (φ.trans e).permutationRepresentation (G := G) =
+      (e.permutationRepresentation (G := H)).comp ψ.toMonoidHom :=
+    permutationRepresentation_eq_of_map_smul _ fun g a ↦ by simp [h]
+  rw [hφ, MonoidHom.range_comp, MonoidHom.range_eq_top.mpr ψ.surjective, ← MonoidHom.range_eq_map]
+
+/-- **The Galois group of a normal closure acts faithfully on the embeddings**: for a normal closure
+`M` of an algebraic extension `E / F`, only the identity of `Gal(M / F)` fixes every embedding
+`E → M`. For the function field `E` of a Belyi map over `F = k(t)`, the geometric Galois group is
+thus a permutation group on the `d` embeddings (LMFDB `belyi.group`). -/
+lemma IsNormalClosure.injective_permutationRepresentation {F E M α : Type*} [Field F] [Field E]
+    [Field M] [Algebra F E] [Algebra F M] [Algebra.IsAlgebraic F E] [IsNormalClosure F E M]
+    (e : (E →ₐ[F] M) ≃ α) : Injective (e.permutationRepresentation (G := M ≃ₐ[F] M)) := by
+  have : FaithfulSMul (M ≃ₐ[F] M) (E →ₐ[F] M) :=
+    FieldTheory.faithfulSMul_of_normalClosure_eq_top (IsAlgebraic.isNormalClosure_iff.mp ‹_›).2
+  exact e.permutationRepresentation_injective
+
 namespace TauCeti.AlgebraicBelyiPair
 
-variable {X Y : AlgebraicBelyiPair ℂ} (g : Y ≃ₐ[RatFunc ℂ] Y) {n : ℕ} {t : PermutationTriple n}
+variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k] (Z : AlgebraicBelyiPair k)
+  {X Y : AlgebraicBelyiPair ℂ} (g : Y ≃ₐ[RatFunc ℂ] Y) {n : ℕ} {t : PermutationTriple n}
   (L : Type*) [Field L] [Algebra (RatFunc ℂ) L] [IsNormalClosure (RatFunc ℂ) X L]
 
 variable (X Y) in
@@ -66,7 +91,7 @@ direction: a `ℂ(t)`-algebra map `X → Y` is the pullback of meromorphic funct
 morphism from the analytic Belyi pair of `Y` to that of `X`. -/
 noncomputable def algHomEquivHom :
     (X →ₐ[RatFunc ℂ] Y) ≃ Y.toAnalyticBelyiPair.Hom X.toAnalyticBelyiPair :=
-  (AlgEquiv.arrowCongr X.toAnalyticBelyiPairAlgEquiv.symm Y.toAnalyticBelyiPairAlgEquiv.symm).trans
+  (X.toAnalyticBelyiPairAlgEquiv.symm.arrowCongr Y.toAnalyticBelyiPairAlgEquiv.symm).trans
     AnalyticBelyiPair.homEquivAlgHom.symm
 
 /-- The automorphism of the analytic Belyi pair of `Y` whose pullback of meromorphic functions is a
@@ -95,8 +120,8 @@ automorphisms as its degree. -/
 lemma isRegular_toAnalyticBelyiPair : Y.toAnalyticBelyiPair.IsRegular := by
   rw [AnalyticBelyiPair.isRegular_iff, Y.degree_β_toAnalyticBelyiPair,
     ← IsGalois.card_aut_eq_finrank]
-  exact Nat.card_congr (AnalyticBelyiPair.isoEquivAlgEquiv.trans
-    (AlgEquiv.autCongr Y.toAnalyticBelyiPairAlgEquiv).toEquiv)
+  exact Nat.card_congr
+    (AnalyticBelyiPair.isoEquivAlgEquiv.trans Y.toAnalyticBelyiPairAlgEquiv.autCongr.toEquiv)
 
 variable [Nonempty (X →ₐ[RatFunc ℂ] Y)] in
 /-- If `Y` is normal over `ℂ(t)` and `X` embeds into `Y`, there are `deg X` morphisms from the
@@ -114,7 +139,7 @@ pair of `X`, the embeddings `X → Y` can be numbered so that the image of `Gal(
 `Perm (Fin n)` is the monodromy group of the monodromy triple. -/
 lemma exists_equiv_range_permutationRepresentation_eq
     (ν : X.toAnalyticBelyiPair.restrict ⁻¹' {basePt} ≃ Fin n) : ∃ e : (X →ₐ[RatFunc ℂ] Y) ≃ Fin n,
-      (Equiv.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y) e).range =
+      (e.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y)).range =
         (X.toAnalyticBelyiPair.isCoveringMap_restrict.monodromyTriple ν).monodromyGroup := by
   have hcard : Nat.card (Y.toAnalyticBelyiPair.Hom X.toAnalyticBelyiPair) =
       degree X.toAnalyticBelyiPair.β :=
@@ -127,7 +152,7 @@ lemma exists_equiv_range_permutationRepresentation_eq
   let Θ : (X →ₐ[RatFunc ℂ] Y) ≃ X.toAnalyticBelyiPair.restrict ⁻¹' {basePt} :=
     (algHomEquivHom X Y).trans (.ofBijective _ (Hom.bijective_fiberApply q hcard.ge))
   have hΘ (φ : X →ₐ[RatFunc ℂ] Y) : Θ φ = (algHomEquivHom X Y φ).fiberApply q := rfl
-  have key : (Equiv.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y) Θ).range =
+  have key : (Θ.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y)).range =
       (X.toAnalyticBelyiPair.isCoveringMap_restrict.monodromyPerm basePt).range := by
     ext σ
     rw [AnalyticBelyiPair.mem_range_monodromyPerm_iff q isRegular_toAnalyticBelyiPair hcard,
@@ -155,7 +180,7 @@ be numbered so that the image of `Gal(Y / ℂ(t))` in `Perm (Fin n)` is the mono
 `t`. -/
 lemma exists_equiv_range_permutationRepresentation_eq_monodromyGroup
     (ht : (IsoClass.mk X).IsMonodromyTriple t) : ∃ e : (X →ₐ[RatFunc ℂ] Y) ≃ Fin n,
-      (Equiv.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y) e).range = t.monodromyGroup := by
+      (e.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y)).range = t.monodromyGroup := by
   have hP : degree X.toAnalyticBelyiPair.β = n := by
     rw [X.degree_β_toAnalyticBelyiPair, ← IsoClass.degree_mk, ht.1]
   rcases X.toAnalyticBelyiPair.nonempty_restrict_preimage_singleton_equiv basePt with ⟨ν⟩
@@ -169,61 +194,40 @@ lemma exists_equiv_range_permutationRepresentation_eq_monodromyGroup
   rcases PermutationTriple.equivalent_iff_exists_smul_eq.mp (h.equivalent ht) with ⟨τ, rfl⟩
   refine ⟨e.trans τ, ?_⟩
   rw [PermutationTriple.monodromyGroup_smul, ← he,
-    ← Equiv.map_permutationRepresentation_range_conj e (e.trans τ), ← Equiv.trans_assoc,
+    ← e.map_permutationRepresentation_range_conj (e.trans τ), ← Equiv.trans_assoc,
     Equiv.symm_trans_self, Equiv.refl_trans]
   rfl
 
-variable (X) in
-/-- **The Galois closure of an algebraic Belyi pair over `ℂ`**: the normal closure of its function
-field in an algebraic closure of `ℂ(t)`, an algebraic Belyi pair by
+/-- **The Galois closure of an algebraic Belyi pair** over an algebraically closed field `k`: the
+normal closure of its function field in an algebraic closure of `k(t)`, an algebraic Belyi pair by
 `TauCeti.IsAlgebraicBelyiPair.normalClosure`. -/
-noncomputable def galoisClosure : AlgebraicBelyiPair ℂ where
-  carrier := IntermediateField.normalClosure (RatFunc ℂ) X (AlgebraicClosure (RatFunc ℂ))
-  isAlgebraicBelyiPair := X.isAlgebraicBelyiPair.normalClosure
+noncomputable def galoisClosure : AlgebraicBelyiPair k where
+  carrier := IntermediateField.normalClosure (RatFunc k) Z (AlgebraicClosure (RatFunc k))
+  isAlgebraicBelyiPair := Z.isAlgebraicBelyiPair.normalClosure
 
-instance : IsNormalClosure (RatFunc ℂ) X X.galoisClosure := by
-  have : Nonempty (X →ₐ[RatFunc ℂ] AlgebraicClosure (RatFunc ℂ)) := ⟨IsAlgClosed.lift⟩
+instance : IsNormalClosure (RatFunc k) Z Z.galoisClosure := by
+  have : Nonempty (Z →ₐ[RatFunc k] AlgebraicClosure (RatFunc k)) := ⟨IsAlgClosed.lift⟩
   exact isNormalClosure_normalClosure _ _ _
 
-instance : IsGalois (RatFunc ℂ) X.galoisClosure where
-  to_normal := IsNormalClosure.normal (K := X)
+instance : IsGalois (RatFunc k) Z.galoisClosure where
+  to_normal := IsNormalClosure.normal (K := Z)
 
-instance : Nonempty (X →ₐ[RatFunc ℂ] X.galoisClosure) :=
+instance : Nonempty (Z →ₐ[RatFunc k] Z.galoisClosure) :=
   IntermediateField.nonempty_algHom_of_splits fun x ↦ ⟨.of_finite _ x, IsNormalClosure.splits x⟩
-
-/-- **The Galois group of a Galois closure of a Belyi map over `ℂ` acts faithfully on the
-embeddings of its function field** (LMFDB `belyi.group`): for a normal closure `L` of the function
-field `X` of a Belyi map over `ℂ(t)`, only the identity of `Gal(L / ℂ(t))` fixes every embedding
-`X → L`. -/
-lemma injective_permutationRepresentation_of_isNormalClosure (e : (X →ₐ[RatFunc ℂ] L) ≃ Fin n) :
-    Injective (Equiv.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L) e) := by
-  have : FaithfulSMul (L ≃ₐ[RatFunc ℂ] L) (X →ₐ[RatFunc ℂ] L) :=
-    FieldTheory.faithfulSMul_of_normalClosure_eq_top (IsAlgebraic.isNormalClosure_iff.mp ‹_›).2
-  exact Equiv.permutationRepresentation_injective e
 
 /-- **The Galois group of a Galois closure of a Belyi map over `ℂ` is its monodromy group**
 (LMFDB `belyi.group`). Let `L` be a normal closure of the function field `X` of a Belyi map of
 degree `n` over `ℂ(t)` and `t` a permutation triple of the map. The Galois group `Gal(L / ℂ(t))`
 acts faithfully on the `n` embeddings `X → L`
-(`TauCeti.AlgebraicBelyiPair.injective_permutationRepresentation_of_isNormalClosure`), and these
-can be numbered so that its image in `Perm (Fin n)` is the monodromy group of `t`. -/
+(`IsNormalClosure.injective_permutationRepresentation`), and these can be numbered so that its image
+in `Perm (Fin n)` is the monodromy group of `t`. -/
 lemma exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure
     (ht : (IsoClass.mk X).IsMonodromyTriple t) : ∃ e : (X →ₐ[RatFunc ℂ] L) ≃ Fin n,
-      (Equiv.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L) e).range = t.monodromyGroup := by
+      (e.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L)).range = t.monodromyGroup := by
   rcases exists_equiv_range_permutationRepresentation_eq_monodromyGroup (Y := X.galoisClosure) ht
     with ⟨e, he⟩
   let ε : L ≃ₐ[RatFunc ℂ] X.galoisClosure := IsNormalClosure.equiv (K := X)
-  refine ⟨(AlgEquiv.arrowCongr AlgEquiv.refl ε).trans e, ?_⟩
-  have hcomp : Equiv.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L)
-      ((AlgEquiv.arrowCongr AlgEquiv.refl ε).trans e) =
-        (Equiv.permutationRepresentation (G := X.galoisClosure ≃ₐ[RatFunc ℂ] X.galoisClosure)
-          e).comp (AlgEquiv.autCongr ε).toMonoidHom := by
-    refine Equiv.permutationRepresentation_eq_of_map_smul _ fun g φ ↦ ?_
-    have h : AlgEquiv.arrowCongr AlgEquiv.refl ε (g • φ) =
-        AlgEquiv.autCongr ε g • AlgEquiv.arrowCongr AlgEquiv.refl ε φ :=
-      AlgHom.ext fun x ↦ by simp [AlgEquiv.arrowCongr]
-    simp [h]
-  rw [hcomp, MonoidHom.range_comp, MonoidHom.range_eq_top.mpr (AlgEquiv.autCongr ε).surjective,
-    ← MonoidHom.range_eq_map, he]
+  exact ⟨_, ((AlgEquiv.arrowCongr AlgEquiv.refl ε).range_permutationRepresentation_trans ε.autCongr
+    (fun _ _ ↦ AlgHom.ext fun _ ↦ by simp) e).trans he⟩
 
 end TauCeti.AlgebraicBelyiPair

@@ -24,9 +24,9 @@ Complex multiplication is an isogeny invariant: an isogeny `φ : W₁ → W₂` 
 quotient of `ℤ`. So in the isogeny class of a curve without complex multiplication over `K`, the
 degrees of the cyclic isogenies between curves in two isomorphism classes are the single entry of
 the isogeny matrix, and the degrees of the cyclic isogenies within the class are the entries of the
-matrix. Over a number field the class is finite by a theorem of Shafarevich, which is not proved
-here; whenever the class is finite, so are these degrees, and the isogeny class degree (LMFDB
-`ec.isogeny_class_degree`) is their least common multiple
+matrix. Over a number field the class is finite by a theorem of Shafarevich
+(`WeierstrassCurve.finite_isogenyClass`); whenever the class is finite, so are these degrees, and
+the isogeny class degree (LMFDB `ec.isogeny_class_degree`) is their least common multiple
 (`WeierstrassCurve.isogenyClassDegree_eq_lcm`).
 
 If `W₁` and `W₂` are isogenous and have complex multiplication over `K`, the morphisms `W₁ → W₂`
@@ -300,8 +300,8 @@ variable [CharZero K] in
 /-- **A finite isogeny class without complex multiplication has finitely many degrees of cyclic
 isogenies** (LMFDB `ec.isogeny_class_degree`), over a field of characteristic zero: they are the
 entries of the isogeny matrix. Over a number field every isogeny class is finite by a theorem of
-Shafarevich, which is not proved here. The isogeny class degree is then their least common multiple
-(`WeierstrassCurve.isogenyClassDegree_eq_lcm`). -/
+Shafarevich (`WeierstrassCurve.finite_isogenyClass`). The isogeny class degree is then their least
+common multiple (`WeierstrassCurve.isogenyClassDegree_eq_lcm`). -/
 lemma finite_isogenyClassCyclicDegrees (hW : ¬W.HasCM) (h : W.isogenyClass.Finite) :
     W.isogenyClassCyclicDegrees.Finite := by
   have : Finite W.isogenyClass := h.to_subtype

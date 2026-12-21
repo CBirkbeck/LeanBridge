@@ -31,8 +31,9 @@ the centre, and LeanBridge's `QuadraticForm.projectiveOmegaGroup`, the quotient 
 `PΩ(Q)` simple for `n ≥ 5`: `PΩ(2m + 1, q)` for `m ≥ 2`, the knowl's case, but also `PΩ⁺(2m, q)` for
 `m ≥ 3` and `PΩ⁻(2m + 2, q)` for `m ≥ 2`.
 
-The knowl's "`PΩ(n, q)` is simple for odd `n ≥ 3`" fails for `n = 3`: `PΩ(3, 3) ≅ PSL(2, 3) ≅ A₄`.
-Dimension `3`, where `Ω(3, q) ≅ PSL(2, q)`, is not treated here, nor is even `q`.
+The knowl's "`PΩ(n, q)` is simple for odd `n ≥ 3`" fails for `(n, q) = (3, 3)`:
+`PΩ(3, 3) ≅ PSL(2, 3) ≅ A₄` is not simple. Dimension `3`, where `Ω(3, q) ≅ PSL(2, q)`, is treated in
+`OmegaThree.lean`, the case `(3, 3)` included; even `q` is not treated.
 
 ## Main definitions
 

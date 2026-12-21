@@ -70,8 +70,11 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AutomorphismFixedPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.AnalyticPair
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.MonodromyGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport
@@ -138,6 +141,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellW
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.NeronLattice
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.PointModTorsionRankZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Shafarevich
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatio
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.SzpiroRatioConjecture
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa
@@ -185,6 +189,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Pa
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ComplexScalar
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDual
@@ -461,12 +466,15 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroup
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupCharTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupIndex
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupSimple
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaThree
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Orthogonal
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalClassification
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrder
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OtherDihedralSemidirect
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL2ZModFive
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.QuasisimpleAlmostSimple
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SpecialLinearAdjoint
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SpinCover
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SupersolvableExamples
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SupersolvableSmallOrder

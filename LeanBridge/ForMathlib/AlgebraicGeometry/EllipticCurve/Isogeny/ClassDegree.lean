@@ -74,7 +74,10 @@ variable (W) in
 `K`: the least common multiple of the degrees of the cyclic isogenies over `K` between curves in
 the isogeny class of `W` (`isogenyClassCyclicDegrees`), that is, their least positive common
 multiple. It is `0` if these degrees have no positive common multiple, as happens when the curves
-have complex multiplication over `K`: then there are cyclic isogenies of infinitely many degrees. -/
+have complex multiplication over `K`: then there are cyclic isogenies of infinitely many degrees.
+The LMFDB shows the least common multiple of the entries of the isogeny matrix,
+`WeierstrassCurve.isogenyMatrixLcm`, which is this degree over a field of characteristic zero
+without complex multiplication over `K`. -/
 noncomputable def isogenyClassDegree : ℕ :=
   sInf {m | 0 < m ∧ ∀ n ∈ W.isogenyClassCyclicDegrees, n ∣ m}
 
