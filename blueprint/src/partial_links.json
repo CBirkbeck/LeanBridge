@@ -1473,7 +1473,10 @@
     "TauCeti.IntegralLattice.kissingNumber": "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum",
     "TauCeti.IntegralLattice.latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
     "TauCeti.IntegralLattice.IsKissingOptimal": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
+    "EuclideanSpace.latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLatticeProblems",
     "EuclideanSpace.kissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
+    "EuclideanSpace.latticeKissingNumber_eq": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLatticeProblems",
+    "EuclideanSpace.exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLatticeProblems",
     "TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing"
   },
   "lattice.label": {

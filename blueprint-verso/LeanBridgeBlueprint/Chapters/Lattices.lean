@@ -415,7 +415,7 @@ The *kissing number* of a lattice, $`L`, is the number of vectors of {bpref "lat
 
 The *lattice kissing number problem* in {bpref "lattice.dimension"}[dimension] $`n` is to find the lattices of dimension $`n` which maximize the kissing number. In general, these may not be solutions of the *general kissing number problem*, which asks for the maximum number of spheres with non-overlapping interiors in dimension $`n` which are all tangent to a single sphere.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.latticeKissingNumber`, `EuclideanSpace.kissingNumber`, `EuclideanSpace.latticeKissingNumber_eq`, `EuclideanSpace.exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
 
 Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber).
 
