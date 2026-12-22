@@ -172,7 +172,7 @@ Let $`G` be a group of automorphisms acting on a compact {bpref "ag.riemann_surf
 
 The tuple $`(g,G,\mathcal{C})` is called a *refined passport* (some authors say that $`X` is of ramification type $`(g,G,\mathcal{C})`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `RefinedPassport`, `RefinedPassport.ofGeneratingVector`, `RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.refinedPassports`, `MulAction.IsGeneratingTuple`, `RefinedPassport`, `RefinedPassport.ofGeneratingVector`, `RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff`, `MulAction.exists_isGeneratingTuple`, `MulAction.IsGeneratingTuple.ofFn_orderOf`.
 
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.generatingvector"}[]
 :::
@@ -236,7 +236,7 @@ The suffixes $`1` and $`2` are ordinals that are assigned by lexicographically o
 
 In order to explicitly identify elements of $`G` listed in {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for a given refined passport (and elsewhere), we choose a particular permutation representation of $`G` as a subgroup of $`S_{|G|}`, the symmetric group on $`|G|` elements (this choice depends only on the isomorphism class of $`G` and is the same for all $`G` with the same {bpref "group.small_group_label"}[group identifier]).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.quotientSignature`, `RefinedPassport`, `Group.SmallGroupId.toLabel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.HurwitzGenusThree.hurwitzPassports`, `MulAction.quotientSignature`, `MulAction.refinedPassports`, `Group.SmallGroupId.toLabel`, `LeanBridge.HurwitzGenusThree.genus_eq_three`, `LeanBridge.HurwitzGenusThree.nonempty_mulEquiv_diff`, `LeanBridge.HurwitzGenusThree.periods_quotientSignature`, `LeanBridge.HurwitzGenusThree.ncard_hurwitzPassports`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.quotient_curve"}[] {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.conjugacyclasses"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.generators"}[] {uses "group.small_group_label"}[] {uses "curve.highergenus.aut.monodromy"}[] {uses "curve.highergenus.aut.refinedpassport"}[] {uses "curve.highergenus.aut.signature"}[]
 :::

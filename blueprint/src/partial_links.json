@@ -546,9 +546,13 @@
     "TauCeti.Diff": "TauCeti.Geometry.Diffeomorphism.Group"
   },
   "curve.highergenus.aut.refinedpassport": {
+    "MulAction.refinedPassports": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple",
+    "MulAction.IsGeneratingTuple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple",
     "RefinedPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport",
     "RefinedPassport.ofGeneratingVector": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport",
-    "RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport"
+    "RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport",
+    "MulAction.exists_isGeneratingTuple": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple",
+    "MulAction.IsGeneratingTuple.ofFn_orderOf": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple"
   },
   "curve.highergenus.aut.topological_equivalence": {
     "Homeomorph.TopologicallyEquivalent": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence",
@@ -556,9 +560,14 @@
     "Homeomorph.topologicallyEquivalent_refl": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TopologicalEquivalence"
   },
   "dq.curve.highergenus.aut.label": {
+    "LeanBridge.HurwitzGenusThree.hurwitzPassports": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
     "MulAction.quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannSurface",
-    "RefinedPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport",
-    "Group.SmallGroupId.toLabel": "LeanBridge.ForMathlib.GroupTheory.Label.Group"
+    "MulAction.refinedPassports": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple",
+    "Group.SmallGroupId.toLabel": "LeanBridge.ForMathlib.GroupTheory.Label.Group",
+    "LeanBridge.HurwitzGenusThree.genus_eq_three": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
+    "LeanBridge.HurwitzGenusThree.nonempty_mulEquiv_diff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
+    "LeanBridge.HurwitzGenusThree.periods_quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
+    "LeanBridge.HurwitzGenusThree.ncard_hurwitzPassports": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree"
   },
   "dq.curve.highergenus.aut.source": {
     "FDRep.rationalCharacter": "LeanBridge.ForMathlib.RepresentationTheory.RationalCharacter",
