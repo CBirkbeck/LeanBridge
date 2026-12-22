@@ -225,7 +225,7 @@ except when $`J_4` is also zero, in which case
 
 $$`(g_1,g_2,g_3) = (0,\,0,\,J_6^5 / J_{10}^3).\qquad\qquad\quad`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map`, `HyperellipticEquation.igusa_four`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map`, `HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two`, `HyperellipticEquation.igusa_four`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_invariants"}[]
 :::
@@ -468,7 +468,7 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `HyperellipticEquation.nonempty_algEquiv_iff_exists_igusa_eq`, `Polynomial.exists_normalizeWeighted_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq`, `HyperellipticEquation.igusa_four_toRat`, `Polynomial.isIntegral_igusa`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `HyperellipticEquation.igusa_toRat`, `HyperellipticEquation.igusa_toRat_twoMulY`, `HyperellipticEquation.igusa_xPowFive_modEq_igusa_xPowSixAddXPowFive_iff`, `HyperellipticEquation.hasPotentialGoodReductionAt_twoMulXPowFive`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::

@@ -935,6 +935,7 @@
     "GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
     "HyperellipticEquation.g2Invariants_mem_range_algebraMap": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
     "HyperellipticEquation.isIntegral_g2Invariants_map": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality",
     "HyperellipticEquation.igusa_four": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant"
   },
   "g2c.galois_rep": {
@@ -985,12 +986,12 @@
   "g2c.igusa_invariants": {
     "Polynomial.igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
     "HyperellipticEquation.igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
-    "HyperellipticEquation.nonempty_algEquiv_iff_exists_igusa_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
-    "Polynomial.exists_normalizeWeighted_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
+    "Polynomial.normalizeWeighted": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
     "GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
-    "GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "HyperellipticEquation.igusa_four_toRat": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant",
-    "Polynomial.isIntegral_igusa": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality"
+    "HyperellipticEquation.igusa_toRat": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality",
+    "HyperellipticEquation.igusa_toRat_twoMulY": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality",
+    "HyperellipticEquation.igusa_xPowFive_modEq_igusa_xPowSixAddXPowFive_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaExamples",
+    "HyperellipticEquation.hasPotentialGoodReductionAt_twoMulXPowFive": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.PotentialGoodReductionExample"
   },
   "g2c.invariants": {
     "GenusTwoCurve.minimalDiscriminant": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.CurveDiscriminant",
