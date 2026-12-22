@@ -105,7 +105,8 @@ noncomputable def directionalDeriv (E : Matrix l l ℂ) (F : SiegelUpperHalfSpac
 
 /-- The **Jacobian** `det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω)` of four functions `Fᵢ` on `ℋ₂` of weights
 `kᵢ`, where `Ω = (τ, z; z, ω)`. For Siegel modular forms `Fᵢ` of weights `kᵢ` on `Γ`, it is a
-Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`, which is not proved here. -/
+Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`
+(`SiegelUpperHalfSpace.jacobianDet_mem_scalarModularForms`). -/
 noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → ℂ) (k : Fin 4 → ℕ)
     (Ω : SiegelUpperHalfSpace (Fin 2)) : ℂ :=
   (of fun i ↦ ![k i * F i Ω, directionalDeriv !![1, 0; 0, 0] (F i) Ω,

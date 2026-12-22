@@ -39,8 +39,10 @@ divisors `d` being needed (`(D/2) ≠ 0` for odd `D`): for instance
 (`D = -4`) and `c(28) + 2⁸ c(7) = 12544 - 4096 = 8448 = c(7) a_2(f)` (`D = -7`).
 
 The identity of spin `L`-functions holds for every Saito–Kurokawa lift
-(`SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`). The theorems of Kohnen and Eichler–Zagier are not
-proved here, so neither is the existence of a lift of each newform. The modularity of the Maass
+(`SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`). The Saito–Kurokawa lifts are the nonzero Maass
+lifts of Jacobi cusp forms that are eigenforms of `T(p)` for every prime `p`
+(`SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`); Kohnen's theorem, that every newform of
+weight `2k`, `k` odd, has a lift, unique up to a scalar, is not proved. The modularity of the Maass
 lift, `SiegelUpperHalfSpace.MaassLiftTheorem`, is proved (`SiegelUpperHalfSpace.maassLiftTheorem`).
 The Euler factors of a Siegel eigenform of degree `2`, which define its spin `L`-function, exist and
 are unique (`SiegelUpperHalfSpace.SiegelEigenform.exists_isSatakeParameter`,
@@ -48,9 +50,10 @@ are unique (`SiegelUpperHalfSpace.SiegelEigenform.exists_isSatakeParameter`,
 `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem_of_heckeOperator` reduces the identity of spin
 `L`-functions to the nonvanishing of the lift and its eigenvalues under `T(p)` and `T_1(p²)`. The
 knowl's last statement, that the Saito–Kurokawa lifts span the same space as the Maass lifts, is
-stated as `SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem` for the Maass lifts of Jacobi cusp forms,
-the cuspidal part of the Maass space: the lifts of the cusp forms `f` are cusp forms, while the
-Maass lift of the Jacobi Eisenstein series `E_{k+1,1}` is a Siegel Eisenstein series, which is not.
+stated as `SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem` and proved as
+`SiegelUpperHalfSpace.saitoKurokawaSpanTheorem` for the Maass lifts of Jacobi cusp forms, the
+cuspidal part of the Maass space: the lifts of the cusp forms `f` are cusp forms, while the Maass
+lift of the Jacobi Eisenstein series `E_{k+1,1}` is a Siegel Eisenstein series, which is not.
 
 ## Main definitions
 
@@ -147,9 +150,9 @@ def IsSaitoKurokawaLift : Prop :=
 normalised Hecke eigenforms in `S_{2k}(SL(2, ℤ))` span the same space as the Maass lifts of the
 Jacobi cusp forms of weight `k + 1` and index `1`, the cuspidal part of the Maass space. The knowl
 says "all Maass lifts", which also include the Siegel Eisenstein series, the Maass lift of the
-Jacobi Eisenstein series, not a cusp form. It rests on the Hecke theory of Jacobi forms and on the
-theorems of Kohnen and of Eichler and Zagier, and is not proved here; the inclusion of the lifts in
-the Maass space is `SiegelUpperHalfSpace.IsSaitoKurokawaLift.mem_maassLift_image`. -/
+Jacobi Eisenstein series, not a cusp form. It is proved as
+`SiegelUpperHalfSpace.saitoKurokawaSpanTheorem`; the inclusion of the lifts in the Maass space is
+`SiegelUpperHalfSpace.IsSaitoKurokawaLift.mem_maassLift_image`. -/
 def SaitoKurokawaSpanTheorem : Prop :=
   ∀ k : ℤ, Submodule.span ℂ {F | ∃ f : Newform 1 (2 * k), IsSaitoKurokawaLift k f F} =
     Submodule.span ℂ (maassLift (k + 1) '' jacobiCuspFormSpace (k + 1) 1)
