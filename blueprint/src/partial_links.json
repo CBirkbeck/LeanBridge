@@ -1461,13 +1461,13 @@
   },
   "lattice.history": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
-    "QuadraticMap.Represents": "TauCeti.LinearAlgebra.QuadraticForm.Representation",
     "TauCeti.ConstructionA.lattice": "TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic",
     "TauCeti.leechLattice": "TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic",
     "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
     "ZLattice.IsEven.qExpansion_thetaSeries_coeff": "TauCeti.NumberTheory.ModularForms.ThetaSeries.QExpansion",
     "QuadraticForm.represents_iff_locallyRepresentsScalar": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy",
-    "LeanBridge.IntegralLattice.not_forall_represents_integralNorm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple"
+    "LeanBridge.IntegralLattice.not_forall_represents_integralNorm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple",
+    "LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HammingCode"
   },
   "lattice.kissing": {
     "TauCeti.IntegralLattice.kissingNumber": "TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum",
