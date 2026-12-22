@@ -1302,7 +1302,14 @@
     "Subgroup.IsAutGassmannEquivalent": "LeanBridge.ForMathlib.GroupTheory.Label.Subgroup"
   },
   "group.triangle_group": {
-    "TauCeti.TriangleGroup": "TauCeti.GroupTheory.TriangleGroup.Basic"
+    "LeanBridge.ExtendedTriangleGroup": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Coxeter",
+    "LeanBridge.ExtendedTriangleGroup.vonDyckSubgroup": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Coxeter",
+    "LeanBridge.ExtendedTriangleGroup.presentedGroupMulEquiv": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.VonDyck",
+    "LeanBridge.ExtendedTriangleGroup.triangleGroupMulEquiv": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.VonDyck",
+    "LeanBridge.ExtendedTriangleGroup.vonDyckSubgroupMulEquiv": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Fuchsian",
+    "LeanBridge.ExtendedTriangleGroup.isCoxeterGroup": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Coxeter",
+    "LeanBridge.ExtendedTriangleGroup.index_vonDyckSubgroup": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Coxeter",
+    "LeanBridge.ExtendedTriangleGroup.isFundamentalDomain_triangleGroup_doubleTriangle": "LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Fuchsian"
   },
   "hgm.degree": {
     "Hypergeometric.Parameters.degree": "LeanBridge.ForMathlib.NumberTheory.Hypergeometric.BezoutModule",
