@@ -2530,8 +2530,13 @@
   },
   "st_group.second_trace_moment": {
     "SatoTateGroup.secondTraceMoment": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic",
-    "SatoTateGroup.traceMoment": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient"
+    "WeierstrassCurve.satoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
+    "WeierstrassCurve.endAlgebraEquiv": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic",
+    "WeierstrassCurve.secondTraceMoment_satoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic",
+    "SatoTateGroup.secondTraceMoment_eq_one": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic",
+    "WeierstrassCurve.secondTraceMoment_satoTateU1": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic",
+    "WeierstrassCurve.secondTraceMoment_satoTateNU1": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic"
   },
   "st_group.subsupgroups": {
     "Subgroup.ClosedConjClasses": "LeanBridge.ForMathlib.Topology.Algebra.Group.ClosedSubgroupConj",

@@ -319,7 +319,7 @@ The *second trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.secondTraceMoment`, `SatoTateGroup.traceMoment`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.secondTraceMoment`, `WeierstrassCurve.satoTateGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `WeierstrassCurve.endAlgebraEquiv`, `WeierstrassCurve.secondTraceMoment_satoTateGroup`, `SatoTateGroup.secondTraceMoment_eq_one`, `WeierstrassCurve.secondTraceMoment_satoTateU1`, `WeierstrassCurve.secondTraceMoment_satoTateNU1`.
 
 Depends on: {uses "ag.endomorphism_algebra"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
