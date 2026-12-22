@@ -29,8 +29,10 @@ Abel–Jacobi map into `Pic⁰_{X/K}` is bijective at `Spec K`.
 
 Rational points are written as morphisms `𝟙_ (Over (Spec K)) ⟶ X.asOver (Spec K)` over `Spec K`, as
 in `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`; their group structure on an abelian
-variety `J` is the one of `yonedaGrpObj J.toOver`. The existence of the Jacobian is not formalised
-here.
+variety `J` is the one of `yonedaGrpObj J.toOver`. For a Jacobian, the Abel–Jacobi map `X(K) → J(K)`
+is composition with the Abel–Jacobi morphism `X ⟶ J` of `AbelJacobiMorphism.lean`
+(`AlgebraicGeometry.Scheme.abelJacobiRationalPoint_eq_comp`). The existence of the Jacobian is not
+formalised here.
 
 ## Main definitions
 
@@ -109,7 +111,8 @@ degree-zero relative Picard functor `Pic⁰_{X/K}` to the functor of points of `
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`: a rational point `x` goes to the class of
 `𝒪(x - x₀)` in `Pic⁰_{X/K}(K)`, the value at `T = Spec K` of Tau Ceti's
 `TauCeti.AlgebraicGeometry.abelJacobiMapToPicZero`, and that class goes to its image under `φ` at
-`Spec K`. -/
+`Spec K`. For a Jacobian, it is composition with the Abel–Jacobi morphism `X ⟶ J`
+(`AlgebraicGeometry.Scheme.abelJacobiRationalPoint_eq_comp`). -/
 noncomputable def abelJacobiRationalPoint (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K)))
     (x : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K))) :
     𝟙_ (Over (Spec (.of K))) ⟶ J.toOver :=

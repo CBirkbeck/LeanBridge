@@ -6,22 +6,23 @@ import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 /-!
 # The Jacobian of a curve
 
-The Jacobian of a smooth projective geometrically integral curve `X` over a field `K` is the
-abelian variety `J` that represents the degree-zero Picard functor `Pic⁰_{X/K}`. Following Milne
-(*Jacobian varieties*, Section 1), with Tau Ceti's degree-zero relative Picard presheaf
+The Jacobian of a smooth projective geometrically integral curve `X` over a field `K` is the abelian
+variety `J` that represents the degree-zero Picard functor `Pic⁰_{X/K}`. Following Milne (*Jacobian
+varieties*, Section 1), with Tau Ceti's degree-zero relative Picard presheaf
 `T ↦ Pic⁰(X_T) / Pic(T)`, `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor`, this means
 that there is a morphism of presheaves of groups from it to the functor of points of `J` which is
 bijective at every scheme `T` over `K` over which `X` has a point.
 
 When `X` has a `K`-rational point, this morphism is an isomorphism of presheaves of groups, whose
 component at `Spec K` identifies `J(K)` with `Pic⁰_{X/K}(K)`, and the Jacobian is unique up to
-isomorphism. With a rational point `x₀`, the Jacobian with its Abel–Jacobi map `X ⟶ J` is also
-characterized by the Albanese property, Tau Ceti's
+isomorphism. With a rational point `x₀`, the Jacobian has an Abel–Jacobi morphism `X ⟶ J`
+(`AlgebraicGeometry.Scheme.abelJacobiMorphism`, in `Curve/AbelJacobiMorphism.lean`), and with it is
+also characterized by the Albanese property, Tau Ceti's
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese`, which is not proved here.
 
 The LMFDB's Jacobian comes with its canonical principal polarization, which needs the dual abelian
-variety; neither it, nor the existence of the Jacobian, nor the fact that its dimension is the
-genus of `X` is formalised here.
+variety; neither it, nor the existence of the Jacobian, nor the fact that its dimension is the genus
+of `X` is formalised here.
 
 ## Main definitions
 
@@ -49,8 +50,8 @@ variable (X J) in
 /-- An abelian variety `J` over `K` is the **Jacobian** (LMFDB `ag.jacobian`) of a smooth proper
 geometrically connected curve `X` over `K` if there is a morphism of presheaves of groups
 `Pic⁰_{X/K} ⟶ J` on schemes over `K`, from the degree-zero relative Picard functor
-`T ↦ Pic⁰(X_T) / Pic(T)` to the functor of points `T ↦ J(T)` of `J`, that is bijective at every
-`T` over which `X` has a point.
+`T ↦ Pic⁰(X_T) / Pic(T)` to the functor of points `T ↦ J(T)` of `J`, that is bijective at every `T`
+over which `X` has a point.
 
 The canonical principal polarization of the Jacobian is not part of this definition. -/
 def IsJacobian : Prop :=

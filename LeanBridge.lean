@@ -67,6 +67,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TateShafarevichGro
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Torsor
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Twist
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Connected
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence
