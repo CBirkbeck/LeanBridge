@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-674 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+675 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -589,6 +589,34 @@ open Verso.Genre.Manual
 
   ```
   If $R \ne 0$, the Cartan subgroup has index $2$ in the extended Cartan subgroup.
+  ```
+
+* [`gl2.genus`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___genus_FLQQ_--statement) — Genus of a subgroup of \$\\GL\_2\$. Kind: Errors in the text. Category: Typo.
+
+  Found in round BY (BY10\_genus, author and review). (1) The group of the ℓ-adic case is GL₂(ℤ\_ℓ): the hat of GL₂(Ẑ) was carried over to ℤ\_ℓ. (2) The bullet of ν₃ has a double space and a stray 'matrix'; the bullets of ν₂ and ν\_∞ read 'right action of \<small\>'.
+
+  Old:
+
+  ```
+  $\GL_2(\widehat\Z_\ell)$
+  ```
+
+  New:
+
+  ```
+  $\GL_2(\Z_\ell)$
+  ```
+
+  Old:
+
+  ```
+  right action of  matrix <small>
+  ```
+
+  New:
+
+  ```
+  right action of <small>
   ```
 
 * [`gl2.label`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___label_FLQQ_--statement) — Label of a subgroup \$\\GL\_2(\\widehat\{\\Z\})\$. Kind: Errors in the text. Category: Error or typo.

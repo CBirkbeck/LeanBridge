@@ -562,7 +562,7 @@ the following invariants:
 
 - The *genus* of $`H` is the genus of the corresponding {bpref "modcurve"}[modular curve] $`X_H`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.adelicGaloisImageGenus`, `Matrix.GeneralLinearGroup.adelicGenus`, `WeierstrassCurve.adelicGaloisImageLevel`, `WeierstrassCurve.adelicGaloisImageIndex`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.adelicGaloisImageGenus`, `Matrix.GeneralLinearGroup.adelicGenus`, `WeierstrassCurve.adelicGaloisImageLevel`, `WeierstrassCurve.adelicGaloisImageIndex`, `Matrix.GeneralLinearGroup.adelicGenus_eq_riemannSurfaceGenus`.
 
 Depends on: {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 :::

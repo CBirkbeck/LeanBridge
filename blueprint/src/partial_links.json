@@ -688,7 +688,8 @@
     "WeierstrassCurve.adelicGaloisImageGenus": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImageGenus",
     "Matrix.GeneralLinearGroup.adelicGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
     "WeierstrassCurve.adelicGaloisImageLevel": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImage",
-    "WeierstrassCurve.adelicGaloisImageIndex": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImage"
+    "WeierstrassCurve.adelicGaloisImageIndex": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.AdelicImage",
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_riemannSurfaceGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison"
   },
   "ec.galois_rep_elladic_image": {
     "WeierstrassCurve.tateModuleGaloisImage": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.EllAdicImage",
@@ -1199,9 +1200,12 @@
   "gl2.genus": {
     "Matrix.GeneralLinearGroup.adelicGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
     "Matrix.GeneralLinearGroup.padicGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
-    "Matrix.GeneralLinearGroup.reductionGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
-    "Subgroup.modularGenusFormula": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
-    "Subgroup.numFixedRightCosets": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup"
+    "Matrix.GeneralLinearGroup.adelicGamma": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison",
+    "Matrix.GeneralLinearGroup.padicGamma": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison",
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_genus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison",
+    "Matrix.GeneralLinearGroup.padicGenus_eq_genus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison",
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_riemannSurfaceGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison",
+    "Matrix.GeneralLinearGroup.padicGenus_eq_riemannSurfaceGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison"
   },
   "gl2.label": {
     "Matrix.GeneralLinearGroup.RSZBLabel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.RSZBLabel",
