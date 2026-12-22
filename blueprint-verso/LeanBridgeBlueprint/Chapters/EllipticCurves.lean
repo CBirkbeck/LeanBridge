@@ -722,7 +722,7 @@ Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiprojec
 Depends on: {uses "ec"}[] {uses "ec.conductor"}[] {uses "ec.discriminant"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "ring.ideal"}[] {uses "st_group.definition"}[]
 :::
 
-:::definition "ec.isogeny"
+:::definition "ec.isogeny" (lean := "TauCeti.Isogeny, WeierstrassCurve.IsIsogenous, TauCeti.Isogeny.degree, TauCeti.Isogeny.IsCyclic, WeierstrassCurve.isogenySetoid, TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq, WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree, WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree")
 *Isogeny between elliptic curves.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny))
 
 Let $`E_1` and $`E_2` be two {bpref "ec"}[elliptic curves] defined over a field $`K`. An *isogeny* (over $`K`) between $`E_1` and $`E_2` is a non-constant morphism $`f\colon E_1 \to E_2` defined over $`K`, i.e., a morphism of curves given by rational functions with coefficients in $`K`, such that $`f(O_{E_1})= O_{E_2}`.  Elliptic curves $`E_1` and $`E_2` are called *isogenous* if there exists an isogeny $`f\colon E_1 \to E_2`.
@@ -738,8 +738,6 @@ Isogeny is an equivalence relation, and the equivalence classes are called {bpre
 Isogenies from an elliptic curve $`E` to itself are called {bpref "ec.endomorphism"}[*endomorphisms*].  The set of all endomrpshisms of $`E` forms a ring under pointwise addition and composition, the {bpref "ec.endomorphism_ring"}[endomorphism ring] of $`E`.
 
 An isogeny of elliptic curves is a special case of an {bpref "av.isogeny"}[isogeny of abelian varieties].
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.Isogeny`, `WeierstrassCurve.IsIsogenous`, `TauCeti.Isogeny.degree`, `TauCeti.Isogeny.IsCyclic`, `WeierstrassCurve.isogenySetoid`, `WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree`, `TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq`, `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree`.
 
 Tau Ceti Review: [`TauCeti.Isogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny), [`TauCeti.Isogeny.degree`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.degree).
 

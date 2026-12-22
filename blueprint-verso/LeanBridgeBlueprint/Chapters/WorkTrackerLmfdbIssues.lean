@@ -11617,7 +11617,7 @@ open Verso.Genre.Manual
 
 * [`ec.isogeny`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_FLQQ_--statement) — Isogeny between elliptic curves. Kind: Errors in the text. Category: Error found while formalising; Error or typo (for the editors to decide).
 
-  Typo. Also: Found in round BR (BR1\_ecsmall, author and review). In characteristic p the sentence is false for every elliptic curve E without additional endomorphisms, for example the curve with j = t over 𝔽\_p(t): E\[p\] has 1 or p points over an algebraic closure, so the identity and \[p\] are both cyclic isogenies E → E, of degrees 1 and p² (checked in Lean). In characteristic 0 the sentence holds (proved in LeanBridge, round BR). For the editors: the knowl is written for every field K and discusses characteristic p, but the LMFDB's elliptic curves are over number fields, where the correction changes nothing.
+  Typo. Also: Found in round BR (BR1\_ecsmall, author and review). In characteristic p the sentence is false for every elliptic curve E without additional endomorphisms, for example the curve with j = t over 𝔽\_p(t): E\[p\] has 1 or p points over an algebraic closure, so the identity and \[p\] are both cyclic isogenies E → E, of degrees 1 and p² (checked in Lean). In characteristic 0 the sentence holds (proved in LeanBridge, round BR). For the editors: the knowl is written for every field K and discusses characteristic p, but the LMFDB's elliptic curves are over number fields, where the correction changes nothing. Also: Found in round BX (BX1\_isogenychar, author; confirmed in review). For an inseparable isogeny the sentence can fail: over 𝔽\_2(t), the kernel of multiplication by 2 on y² + xy = x³ + t contains the point (0,√t), and √t lies in no Galois extension of 𝔽\_2(t), as it is not separable over 𝔽\_2(t) (proved in LeanBridge, for every field of characteristic 2 and every t in it that is not a square). For a separable isogeny the sentence holds (proved in LeanBridge). For the editors: over a field of characteristic 0 every isogeny is separable, so for the LMFDB's elliptic curves the correction changes nothing. Instead, 'Galois' could become 'normal', which is right for every isogeny (also proved in LeanBridge). Also: Found in round BX (BX1\_isogenychar, author; confirmed in review). The knowl's isogenies are non-constant, so the zero map from E to itself is not one of them, but the endomorphisms form a ring only together with it: \[1\] + \[-1\] = 0. The linked knowl ec.endomorphism includes it, as it defines an endomorphism as a homomorphism from E to E.
 
   Old:
 
@@ -11641,6 +11641,30 @@ open Verso.Genre.Manual
 
   ```
   Over a field of characteristic $0$, between any two curves in an isogeny class there is a unique degree of cyclic isogeny between them,
+  ```
+
+  Old:
+
+  ```
+  in general the points in the kernel are not individually defined over $K$ but
+  ```
+
+  New:
+
+  ```
+  for a separable isogeny, the points in the kernel are in general not individually defined over $K$ but
+  ```
+
+  Old:
+
+  ```
+  Isogenies from an elliptic curve $E$ to itself are called
+  ```
+
+  New:
+
+  ```
+  Isogenies from an elliptic curve $E$ to itself, together with the zero map, are called
   ```
 
 # Varieties › Elliptic curves (16–30 of 50)

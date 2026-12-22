@@ -31,7 +31,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](h
 Depends on: {uses "lattice.gram"}[]
 :::
 
-:::definition "lattice.additively_indecomposable"
+:::definition "lattice.additively_indecomposable" (lean := "TauCeti.IntegralLattice.IsAdditivelyIndecomposable, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two, LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular, LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight")
 *Additively indecomposable lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.additively_indecomposable))
 
 A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definition"}[integral lattice] $`L` is *additively indecomposable* if it cannot be written as a sum of two nonzero {bpref "lattice.nondegenerate"}[positive semi-definite] integral lattices.
@@ -39,8 +39,6 @@ A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definit
 Every additively indecomposable lattice is (orthogonally) {bpref "lattice.orthogonal_decomposition"}[indecomposable], though the converse is not true in general.  However, every {bpref "lattice.unimodular"}[unimodular] (orthogonally) indecomposable lattice is additively indecomposable.
 
 The only additively indecomposable integral lattices of {bpref "lattice.dimension"}[rank] up to $`8` are $`\Z`, $`E_6`, $`E_7`, and $`E_8`, proven by Mordell and Ko.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.IntegralLattice.IsAdditivelyIndecomposable`, `TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable`, `LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two`, `LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two`, `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₆RootLattice`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₇RootLattice`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₈RootLattice`.
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.nondegenerate"}[] {uses "lattice.orthogonal_decomposition"}[] {uses "lattice.positive_definite"}[] {uses "lattice.unimodular"}[]
 :::

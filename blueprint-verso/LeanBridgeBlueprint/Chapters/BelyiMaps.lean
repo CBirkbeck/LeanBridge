@@ -21,7 +21,7 @@ Tau Ceti Review: [`TauCeti.PermutationTriple.orderTriple`](https://taucetiprojec
 Depends on: {uses "belyi.permutation_triple"}[]
 :::
 
-:::definition "belyi.base_field" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver, TauCeti.AlgebraicBelyiPair.Model, TauCeti.AlgebraicBelyiPair.IsoClass.fieldOfModuli, TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le, TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver, TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli")
+:::definition "belyi.base_field" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver, TauCeti.AlgebraicBelyiPair.Model, TauCeti.AlgebraicBelyiPair.IsoClass.fieldOfModuli, TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le, TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver, TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli, TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver_complex")
 *Base field of a Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.base_field))
 
 The *base field* of a {bpref "belyi.galmap"}[Belyi map] $`\phi:X\to\mathbb{P}^1` is the field $`X` and $`\phi` are defined over.
@@ -92,17 +92,15 @@ The *label* of a {bpref "belyi.galmap"}[Belyi map] $`\phi` has the form $`d`T$`G
 Depends on: {uses "belyi.degree"}[] {uses "belyi.galmap"}[] {uses "belyi.group"}[] {uses "belyi.ramification_type"}[]
 :::
 
-:::definition "belyi.num_orbits"
+:::definition "belyi.num_orbits" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits, TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport, TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction, TauCeti.AlgebraicBelyiPair.IsoClass.baseChange, TauCeti.AlgebraicBelyiPair.IsoClass.natCard_orbitRel_quotient_baseChange, TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_baseChange_smul_iff, TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_mem_orbit_iff, TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize")
 *Number of Galois orbits.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.num_orbits))
 
 A {bpref "belyi.passport"}[passport] decomposes as a disjoint union of $`k` Galois orbits. We denote the number $`k` by *number of Galois orbits*.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits`, `TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport`, `TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction`, `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange`, `TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_smul_iff`, `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize`, `TauCeti.AlgebraicBelyiPair.IsoClass.smul_baseChange`, `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_injective`.
-
 Depends on: {uses "belyi.passport"}[]
 :::
 
-:::definition "belyi.orbit_size" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_eq_index, TauCeti.AlgebraicBelyiPair.IsoClass.finite_orbit, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_pos, TauCeti.AlgebraicBelyiPair.IsoClass.finrank_fieldOfModuli_eq_trueOrbitSize, TauCeti.AlgebraicBelyiPair.conj")
+:::definition "belyi.orbit_size" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize, TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction, TauCeti.AlgebraicBelyiPair.conj, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_eq_index, TauCeti.AlgebraicBelyiPair.IsoClass.finite_orbit, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_pos, TauCeti.AlgebraicBelyiPair.IsoClass.finrank_fieldOfModuli_eq_trueOrbitSize, TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_baseChange")
 *Orbit size.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.orbit_size))
 
 The *orbit size* is the number of isomorphism classes of {bpref "belyi.galmap"}[Belyi maps] contained in a given Galois orbit.
@@ -110,12 +108,10 @@ The *orbit size* is the number of isomorphism classes of {bpref "belyi.galmap"}[
 Depends on: {uses "belyi.galmap"}[]
 :::
 
-:::definition "belyi.pass_size"
+:::definition "belyi.pass_size" (lean := "TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport, TauCeti.PassportSpec, TauCeti.PassportSpec.passportSize, TauCeti.AlgebraicBelyiPair.IsoClass.baseChange, TauCeti.AlgebraicBelyiPair.IsoClass.natCard_hasPassport_baseChange, TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_bijective, TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_iff, TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_baseChange_iff")
 *Passport size of a Belyi map.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/belyi.pass_size))
 
 The number of isomorphism classes of Belyi maps belonging to a given {bpref "belyi.passport"}[passport].
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport`, `TauCeti.PassportSpec`, `TauCeti.PassportSpec.passportSize`, `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange`, `TauCeti.AlgebraicBelyiPair.IsoClass.natCard_hasPassport`, `TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_iff`, `TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_baseChange_iff`, `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_injective`.
 
 Tau Ceti Review: [`TauCeti.PassportSpec`](https://taucetiproject.org/review/#/d/TauCeti.PassportSpec), [`TauCeti.PassportSpec.passportSize`](https://taucetiproject.org/review/#/d/TauCeti.PassportSpec.passportSize).
 

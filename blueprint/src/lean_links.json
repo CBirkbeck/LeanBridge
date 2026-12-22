@@ -601,7 +601,8 @@
     "TauCeti.AlgebraicBelyiPair.IsoClass.fieldOfModuli": "TauCeti.FieldTheory.FunctionField.Belyi.FieldOfModuli",
     "TauCeti.AlgebraicBelyiPair.IsoClass.IsDefinedOver.fieldOfModuli_le": "TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic",
     "TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
-    "TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.finiteDimensional_fieldOfModuli": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.exists_finiteDimensional_isDefinedOver_complex": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Descent"
   },
   "belyi.degree": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.degree": "TauCeti.FieldTheory.FunctionField.Belyi.Bundled",
@@ -642,13 +643,35 @@
     "TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff_of_isAlgebraic": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup",
     "IsNormalClosure.injective_permutationRepresentation": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup"
   },
+  "belyi.num_orbits": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.natCard_orbitRel_quotient_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_baseChange_smul_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_mem_orbit_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction"
+  },
   "belyi.orbit_size": {
     "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
+    "TauCeti.AlgebraicBelyiPair.conj": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
     "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_eq_index": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction",
     "TauCeti.AlgebraicBelyiPair.IsoClass.finite_orbit": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
     "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_pos": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
     "TauCeti.AlgebraicBelyiPair.IsoClass.finrank_fieldOfModuli_eq_trueOrbitSize": "TauCeti.FieldTheory.FunctionField.Belyi.FiniteDescent",
-    "TauCeti.AlgebraicBelyiPair.conj": "TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction"
+    "TauCeti.AlgebraicBelyiPair.IsoClass.trueOrbitSize_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits"
+  },
+  "belyi.pass_size": {
+    "TauCeti.AlgebraicBelyiPair.IsoClass.HasPassport": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.PassportSpec": "TauCeti.Combinatorics.PermutationTriple.Passport.Basic",
+    "TauCeti.PassportSpec.passportSize": "TauCeti.Combinatorics.PermutationTriple.Passport.Class",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.natCard_hasPassport_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Descent",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Descent",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport",
+    "TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_baseChange_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants"
   },
   "belyi.passport": {
     "TauCeti.PassportSpec": "TauCeti.Combinatorics.PermutationTriple.Passport.Basic",
@@ -1764,6 +1787,16 @@
   "ec.good_supersingular_reduction": {
     "WeierstrassCurve.HasGoodSupersingularReduction": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction",
     "WeierstrassCurve.IsSupersingular": "TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular"
+  },
+  "ec.isogeny": {
+    "TauCeti.Isogeny": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic",
+    "WeierstrassCurve.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic",
+    "TauCeti.Isogeny.degree": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree",
+    "TauCeti.Isogeny.IsCyclic": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic",
+    "WeierstrassCurve.isogenySetoid": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic",
+    "TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicFactor",
+    "WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree",
+    "WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree"
   },
   "ec.isogeny_class_degree": {
     "WeierstrassCurve.isogenyMatrixLcm": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
@@ -3777,6 +3810,16 @@
     "Ideal.absNorm": "Mathlib.RingTheory.Ideal.Norm.AbsNorm",
     "HilbertModularGroup.gammaZero": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.Level",
     "HilbertModularGroup.level": "LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CongruenceSubgroup"
+  },
+  "lattice.additively_indecomposable": {
+    "TauCeti.IntegralLattice.IsAdditivelyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition",
+    "TauCeti.IntegralLattice.IsOrthogonallyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition",
+    "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition",
+    "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
+    "LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
+    "TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
+    "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification",
+    "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification"
   },
   "lattice.algebraic": {
     "TauCeti.IntegralLattice.IsAlgebraic": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic",
