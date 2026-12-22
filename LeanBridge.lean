@@ -120,6 +120,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.ProjectiveLineCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Quotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.QuotientExistence
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.QuotientSignature
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalWeierstrassPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotient
