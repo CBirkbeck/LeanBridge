@@ -375,9 +375,9 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`, `LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `ZLattice.thetaFormTwoSMul`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`, `LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice`.
 
-Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff).
+Tau Ceti Review: [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
@@ -792,7 +792,7 @@ $$`\Theta_L(q^2) = \sum_{v \in L} q^{\langle v,v \rangle},`
 
 which allows a more direct recovery of the number of vectors of each possible norm.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `ZLattice.thetaFormOfLevel`, `ZLattice.IsEven.nebentypus`, `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_eq_mulThetaGamma1`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `ZLattice.thetaFormOfLevel`, `ZLattice.thetaFormTwoSMul`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `ZLattice.IsIntegral.level_sqrt_two_smul`, `ZLattice.coe_thetaFormTwoSMul`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries).
 

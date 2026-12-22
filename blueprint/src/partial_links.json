@@ -1460,11 +1460,11 @@
     "exists_setOf_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
   },
   "lattice.history": {
-    "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
+    "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
     "TauCeti.ConstructionA.lattice": "TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic",
     "TauCeti.leechLattice": "TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic",
     "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
-    "ZLattice.IsEven.qExpansion_thetaSeries_coeff": "TauCeti.NumberTheory.ModularForms.ThetaSeries.QExpansion",
+    "ZLattice.IsIntegral.hasSum_thetaSeries_two_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
     "QuadraticForm.represents_iff_locallyRepresentsScalar": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy",
     "LeanBridge.IntegralLattice.not_forall_represents_integralNorm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple",
     "LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HammingCode"
@@ -1490,12 +1490,12 @@
   "lattice.theta": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
     "ZLattice.thetaFormOfLevel": "TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel",
-    "ZLattice.IsEven.nebentypus": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus",
-    "ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0": "TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel",
+    "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
     "ZLattice.IsIntegral.hasSum_thetaSeries_two_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
-    "ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
+    "ZLattice.IsIntegral.level_sqrt_two_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
+    "ZLattice.coe_thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
     "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
-    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_eq_mulThetaGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank"
+    "ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank"
   },
   "lf.eisenstein_diagram": {
     "IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram": "LeanBridge.ForMathlib.NumberTheory.LocalField.EisensteinDiagram",
@@ -1825,6 +1825,7 @@
   },
   "mf.gl2.history.theta": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
+    "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
     "jacobiTheta_S_smul": "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
     "Real.tsum_eq_tsum_fourier_of_rpow_decay": "Mathlib.Analysis.Fourier.PoissonSummation",
     "fourier_gaussian_pi": "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
