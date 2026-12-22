@@ -604,7 +604,7 @@ Dimension formulas for paramodular cusp forms $`S_k(K(p))` for $`p` prime for we
 Depends on: {uses "mf.siegel.cusp_form"}[] {uses "mf.siegel.newform.paramodular"}[] {uses "mf.siegel.weight"}[]
 :::
 
-:::definition "mf.siegel.family.sp4z"
+:::definition "mf.siegel.family.sp4z" (lean := "SiegelUpperHalfSpace.Igusa.IgusaStructure, SiegelUpperHalfSpace.Igusa.chi10, SiegelUpperHalfSpace.Igusa.chi12, SiegelUpperHalfSpace.Igusa.chi35, SiegelUpperHalfSpace.Igusa.igusaStructure, SiegelUpperHalfSpace.Igusa.iSup_two_mul_eq, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12")
 *The ring of Siegel modular forms of degree 2 with respect to the full modular group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.family.sp4z))
 
 By a classical result of Jun-Ichi Igusa \[[MR:0141643](https://www.ams.org/mathscinet-getitem?mr=0141643)\], the ring $`M_{2}({\rm Sp}(4,\mathbb{Z}))` of {bpref "mf.siegel"}[Siegel modular forms] of {bpref "mf.siegel.degree"}[degree] 2 with \*even weights\* with respect to
@@ -646,8 +646,6 @@ We write
 - $`D=12\chi_{12}`,
 
 for short in the modular form pages.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Igusa.IgusaStructure`, `SiegelUpperHalfSpace.Igusa.psi`, `SiegelUpperHalfSpace.Igusa.chi10`, `SiegelUpperHalfSpace.Igusa.chi12`, `SiegelUpperHalfSpace.Igusa.chi35`.
 
 Depends on: {uses "group.sp2gr"}[] {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.eisenstein_series"}[]
 :::

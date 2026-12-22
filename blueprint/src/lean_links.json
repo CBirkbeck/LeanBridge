@@ -5401,6 +5401,16 @@
     "SymplecticGroup.paramodularGL": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups",
     "SymplecticGroup.paramodularDelta_mul_mul_mem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups"
   },
+  "mf.siegel.family.sp4z": {
+    "SiegelUpperHalfSpace.Igusa.IgusaStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
+    "SiegelUpperHalfSpace.Igusa.chi10": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
+    "SiegelUpperHalfSpace.Igusa.chi12": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
+    "SiegelUpperHalfSpace.Igusa.chi35": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
+    "SiegelUpperHalfSpace.Igusa.igusaStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaStructureTheorem",
+    "SiegelUpperHalfSpace.Igusa.iSup_two_mul_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaStructureTheorem",
+    "SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa",
+    "SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa"
+  },
   "mf.siegel.halfspace": {
     "SiegelUpperHalfSpace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace",
     "SiegelUpperHalfSpace.val_smul": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace",

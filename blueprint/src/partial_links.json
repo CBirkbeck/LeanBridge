@@ -1900,13 +1900,6 @@
     "SiegelUpperHalfSpace.IsParamodularNonliftNewform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNonliftNewform",
     "SiegelUpperHalfSpace.IsGritsenkoLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNonliftNewform"
   },
-  "mf.siegel.family.sp4z": {
-    "SiegelUpperHalfSpace.Igusa.IgusaStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
-    "SiegelUpperHalfSpace.Igusa.psi": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
-    "SiegelUpperHalfSpace.Igusa.chi10": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
-    "SiegelUpperHalfSpace.Igusa.chi12": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing",
-    "SiegelUpperHalfSpace.Igusa.chi35": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing"
-  },
   "mf.siegel.family.sp4z_2": {
     "SiegelUpperHalfSpace.Satoh.SatohStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatohBracket",
     "SiegelUpperHalfSpace.satohBracket": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatohBracket",
