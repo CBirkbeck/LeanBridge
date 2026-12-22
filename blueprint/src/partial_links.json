@@ -1439,7 +1439,7 @@
     "QuadraticMap.Represents": "TauCeti.LinearAlgebra.QuadraticForm.Representation",
     "TauCeti.ConstructionA.lattice": "TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic",
     "TauCeti.leechLattice": "TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic",
-    "ModularForm.thetaSeries_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaMultiplier",
+    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
     "ZLattice.IsEven.qExpansion_thetaSeries_coeff": "TauCeti.NumberTheory.ModularForms.ThetaSeries.QExpansion",
     "QuadraticForm.represents_iff_locallyRepresentsScalar": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy",
     "LeanBridge.IntegralLattice.not_forall_represents_integralNorm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple"
@@ -1464,11 +1464,13 @@
   "lattice.sublattice": {},
   "lattice.theta": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
-    "ZLattice.thetaSeries_slash_S": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion",
     "ZLattice.thetaFormOfLevel": "TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel",
-    "ZLattice.thetaFormGamma0": "TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel",
+    "ZLattice.IsEven.nebentypus": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus",
     "ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0": "TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel",
-    "ZLattice.IsEven.nebentypus": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus"
+    "ZLattice.IsIntegral.hasSum_thetaSeries_two_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
+    "ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
+    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
+    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_eq_mulThetaGamma1": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank"
   },
   "lf.eisenstein_diagram": {
     "IsNonarchimedeanLocalField.HerbrandInvariant.eisensteinDiagram": "LeanBridge.ForMathlib.NumberTheory.LocalField.EisensteinDiagram",
@@ -1801,7 +1803,8 @@
     "jacobiTheta_S_smul": "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
     "Real.tsum_eq_tsum_fourier_of_rpow_decay": "Mathlib.Analysis.Fourier.PoissonSummation",
     "fourier_gaussian_pi": "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
-    "jacobiTheta₂'_functional_equation": "Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable"
+    "jacobiTheta₂'_functional_equation": "Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable",
+    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank"
   },
   "mf.gl2.history.varieties": {
     "WeierstrassCurve.IsModular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",
@@ -1826,7 +1829,7 @@
     "ModularForm.halfIntegralHeckeCoeff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ShimuraDecomposition",
     "ModularForm.halfIntegralHeckeOperator": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHecke",
     "ModularForm.mem_shimuraEigenspace_iff": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion",
-    "ModularForm.hasSum_halfIntegralHeckeFun": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion"
+    "ModularForm.finiteDimensional_shimuraComplement": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralWeightFinite"
   },
   "mf.hilbert.dimension": {
     "HilbertModularForm.heckeOrbitDimension": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeOrbitDimension",

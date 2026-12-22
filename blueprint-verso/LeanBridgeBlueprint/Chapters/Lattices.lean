@@ -375,7 +375,7 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `QuadraticMap.Represents`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ModularForm.thetaSeries_mem_halfIntegralWeightSpace`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `QuadraticMap.Represents`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff).
 
@@ -792,7 +792,7 @@ $$`\Theta_L(q^2) = \sum_{v \in L} q^{\langle v,v \rangle},`
 
 which allows a more direct recovery of the number of vectors of each possible norm.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `ZLattice.thetaSeries`, `ZLattice.thetaSeries_slash_S`, `ZLattice.thetaFormOfLevel`, `ZLattice.thetaFormGamma0`, `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`, `ZLattice.IsEven.nebentypus`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `ZLattice.thetaFormOfLevel`, `ZLattice.IsEven.nebentypus`, `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_eq_mulThetaGamma1`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries).
 

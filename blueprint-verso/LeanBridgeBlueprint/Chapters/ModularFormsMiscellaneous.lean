@@ -235,7 +235,7 @@ $$`\Theta_{L;Q;h}(z) = \sum_{x \in L} h(x)e^{2\pi izQ(x)}`
 where $`Q` is a quadratic form and $`h` some function on $`L`, whenever the sum converges.  Here, the basic reason for modularity comes from the <em>Poisson summation formula</em>, or
 equivalently from the theory of the Fourier transform and the Fourier invariance of the function $`e^{-\pi x^2}`. Although this is very classical, it is a slightly deeper reason for modularity. In addition, since the Fourier transform exists in any dimension and it is easy to construct functions which are invariant under the Fourier transform, this gives a large collection of {bpref "mf"}[modular forms]. A slightly more subtle explanation of this comes from the theory of the <em>Weil representation</em>.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `ZLattice.thetaSeries`, `jacobiTheta_S_smul`, `Real.tsum_eq_tsum_fourier_of_rpow_decay`, `fourier_gaussian_pi`, `jacobiTheta₂'_functional_equation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib · LeanBridge): `ZLattice.thetaSeries`, `jacobiTheta_S_smul`, `Real.tsum_eq_tsum_fourier_of_rpow_decay`, `fourier_gaussian_pi`, `jacobiTheta₂'_functional_equation`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`Real.tsum_eq_tsum_fourier_of_rpow_decay`](https://taucetiproject.org/review/#/d/Real.tsum_eq_tsum_fourier_of_rpow_decay), [`fourier_gaussian_pi`](https://taucetiproject.org/review/#/d/fourier_gaussian_pi).
 
@@ -311,7 +311,7 @@ where $`F` runs over all newforms of weight $`k-1`, level dividing $`N/2` and ch
 
 $$`S_{k/2}(N, \chi, F) =\{ g \in S_0'(N, \chi): T_{p^2} g = \lambda_p(F) g \quad \forall\, p\nmid N\}.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.ShimuraDecomposition`, `ModularForm.shimuraEigenspace`, `ModularForm.shimuraComplement`, `ModularForm.shimuraThetaSpace`, `ModularForm.halfIntegralHeckeCoeff`, `ModularForm.halfIntegralHeckeOperator`, `ModularForm.mem_shimuraEigenspace_iff`, `ModularForm.hasSum_halfIntegralHeckeFun`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.ShimuraDecomposition`, `ModularForm.shimuraEigenspace`, `ModularForm.shimuraComplement`, `ModularForm.shimuraThetaSpace`, `ModularForm.halfIntegralHeckeCoeff`, `ModularForm.halfIntegralHeckeOperator`, `ModularForm.mem_shimuraEigenspace_iff`, `ModularForm.finiteDimensional_shimuraComplement`.
 :::
 
 :::definition "mf.half_integral_weight.theta" (lean := "ModularForm.thetaSeries, jacobiTheta, ModularForm.thetaSeries_eq, ModularForm.thetaSeries_mem_halfIntegralWeightSpace, hasProd_tsum_zpow_mul_zpow_sq, ModularForm.hasProd_thetaSeries, ModularForm.thetaSeries_eq_eta_pow_five_div, ModularForm.thetaSeries_eq_eta_sq_div")

@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-675 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+676 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -3897,7 +3897,7 @@ open Verso.Genre.Manual
 
   Defines the order, cyclicity, commutativity, solvability and character table of an abstract group, duplicating group.order, group.cyclic, group.abelian and group.solvable; the gg prefix only records that Galois-group pages display them under this heading. Another possible category: 'gg'. Confidence: medium.
 
-# Groups › Lattices (1–15 of 33)
+# Groups › Lattices (1–15 of 34)
 
 * [`lattice.additively_indecomposable`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___additively_indecomposable_FLQQ_--statement) — Additively indecomposable lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4271,7 +4271,7 @@ open Verso.Genre.Manual
   if there exists a bijective $\mathbb Z$-linear map $\sigma:L\rightarrow L'$
   ```
 
-# Groups › Lattices (16–30 of 33)
+# Groups › Lattices (16–30 of 34)
 
 * [`lattice.kissing`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___kissing_FLQQ_--statement) — Kissing number. Kind: Errors in the text. Category: Error or typo.
 
@@ -4609,7 +4609,7 @@ open Verso.Genre.Manual
   by Minkowski's Successive Minima Theorem, where $\text{covol}(L) = \sqrt{\det(L)}$ is the volume of a fundamental parallelotope of $L$.
   ```
 
-# Groups › Lattices (31–33 of 33)
+# Groups › Lattices (31–34 of 34)
 
 * [`lattice.tensor_decomposition`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___tensor_decomposition_FLQQ_--statement) — Tensor decomposition of a lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4625,6 +4625,22 @@ open Verso.Genre.Manual
 
   ```
   if it can be written as $L = L_1 \otimes L_2$ for some integral lattices $L_1$ and $L_2$ of rank at least $2$.
+  ```
+
+* [`lattice.theta`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___theta_FLQQ_--statement) — Theta series for an integral lattice. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BZ (BZ6\_halftheta, author and review). With the knowl's Θ\_L(q) = Σ q\^\{½⟨v,v⟩\} and q = e\^\{2πiz\}, Θ\_L(z + 1) − Θ\_L(z) = −2 Σ\_\{⟨v,v⟩ odd\} e\^\{πi⟨v,v⟩z\}, which is not 0 for an odd lattice L, so Θ\_L(q) is then a modular form of no level: for ℤ (odd, of level 2), Θ(i) ≈ 1.0864 and Θ(1 + i) ≈ 0.9136. The statement holds for even L. For odd L, Θ\_L(q²) is the theta series of the even lattice √2L, whose level is 2N.
+
+  Old:
+
+  ```
+  this will be a modular form of {{KNOWL('cmf.weight', 'weight')}} $k = \frac{n}{2}$ and {{KNOWL("cmf.level", "level")}} $N$.
+  ```
+
+  New:
+
+  ```
+  this will be a modular form of {{KNOWL('cmf.weight', 'weight')}} $k = \frac{n}{2}$ and {{KNOWL("cmf.level", "level")}} $N$ when $L$ is even. When $L$ is odd, $\Theta_L(q)$ is not invariant under $z \mapsto z+1$, and $\Theta_L(q^2)$, the theta series of the even lattice $\sqrt{2}L$, is a modular form of weight $\frac{n}{2}$ and level $2N$.
   ```
 
 * [`lattice.unimodular`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___unimodular_FLQQ_--statement) — Unimodular lattice. Kind: Errors in the text. Category: Error or typo.
