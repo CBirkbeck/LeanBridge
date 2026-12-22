@@ -38,7 +38,10 @@ which `6` is invertible are integral, and so are its G2-invariants if its discri
 invertible. This is the LMFDB's remark that a prime in the denominator of a G2-invariant is a prime
 of bad reduction "over any extension of the base field" (LMFDB `g2c.g2_invariants`), for primes
 `p ≥ 5` and for the reduction of Weierstrass equations. The integrality of `J₂, …, J₈` at the primes
-`2` and `3` is not proved here.
+`2` and `3` is in `IgusaIntegrality.lean`: at `3` for all of them
+(`Polynomial.igusa_eq_algebraMap_binaryIgusaNum`), so that the G2-invariants are integral at `3` too
+(`HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two`), and at `2` for `J₂` and `J₄`
+only (`HyperellipticEquation.igusa_zero`, `HyperellipticEquation.igusa_one`).
 
 The LMFDB defines the invariants of a genus two curve by an equation `y² = f(x)` with `f` a sextic,
 from the leading coefficient and the roots of `f`. Here a polynomial of smaller degree is read as a

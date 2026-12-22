@@ -124,9 +124,12 @@ noncomputable def igusaClebsch (k : Fin 4) : p.SplittingField :=
 /-- The **Igusa invariants** `J₂, J₄, J₆, J₈, J₁₀` (LMFDB `g2c.igusa_invariants`) of a polynomial
 of degree at most `6` read as a binary sextic, computed from its Igusa–Clebsch invariants by the
 LMFDB's formulas `J₂ = I₂/8`, `J₄ = (4J₂² - I₄)/96`, `J₆ = (8J₂³ - 160J₂J₄ - I₆)/576`,
-`J₈ = (J₂J₆ - J₄²)/4` and `J₁₀ = I₁₀/4096`. These divide by `2` and `3`, so they are only
-meaningful in characteristic not `2` or `3`, such as for the LMFDB's curves over `ℚ`; Igusa's
-integral formulas for characteristics `2` and `3` are not formalised. -/
+`J₈ = (J₂J₆ - J₄²)/4` and `J₁₀ = I₁₀/4096`. These divide by `2` and `3`, so they are only meaningful
+in characteristic not `2` or `3`, such as for the LMFDB's curves over `ℚ`. The factors `3` cancel:
+the invariants are the polynomials `Polynomial.binaryIgusaNum` in the coefficients divided by powers
+of `2` (`Polynomial.igusa_eq_algebraMap_binaryIgusaNum`). Igusa's integral formulas in the
+coefficients of a Weierstrass equation are formalised for `J₂` and `J₄` only
+(`HyperellipticEquation.J₂`, `HyperellipticEquation.J₄`). -/
 noncomputable def igusa : Fin 5 → p.SplittingField :=
   letI J₂ : p.SplittingField := p.igusaClebsch 0 / 8
   letI J₄ : p.SplittingField := (4 * J₂ ^ 2 - p.igusaClebsch 1) / 96

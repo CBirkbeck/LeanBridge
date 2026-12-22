@@ -246,7 +246,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GoodReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaClebschJoubert
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaCoefficients
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaExamples
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem
@@ -259,6 +262,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalProjModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MinimalityCriterion
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MumfordRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.NonsingularCoordinates
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.PotentialGoodReductionExample
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelFunctionField

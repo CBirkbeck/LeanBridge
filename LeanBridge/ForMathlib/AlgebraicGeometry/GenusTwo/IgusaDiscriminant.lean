@@ -16,8 +16,12 @@ the invariants are those of `4f + h²`, whose discriminant as a binary sextic is
 the discriminant of the equation (Tau Ceti's `TauCeti.HyperellipticCurve.Model.two_pow_mul_Δ`).
 So the Igusa invariant `J₁₀ = I₁₀/4096` (LMFDB `g2c.igusa_invariants`) is `Δ`, and for an integral
 equation it is the integer `Δ`, Tau Ceti's discriminant `TauCeti.HyperellipticCurve.Model.Δ` of
-the equation. The integrality of `J₂, …, J₈` for integral equations, and the bad reduction at the
-primes dividing the normalised `J₁₀`, are not proved here.
+the equation. For integral equations, `J₂, …, J₈` are integers divided by powers of `2`, and `J₂`
+and `J₄` are integers (`HyperellipticEquation.igusa_toRat`,
+`HyperellipticEquation.igusa_zero_toRat`, `HyperellipticEquation.igusa_one_toRat`), as are all five
+invariants of the equation `y² + 2h(x)y = 4f(x)`, isomorphic to it over `ℚ`
+(`HyperellipticEquation.igusa_toRat_twoMulY`). The integrality at `2` of `J₆` and `J₈` of the
+equation itself, and the bad reduction at the primes dividing the normalised `J₁₀`, are not proved.
 
 ## Main results
 
