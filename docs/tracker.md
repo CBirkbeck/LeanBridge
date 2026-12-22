@@ -1,6 +1,6 @@
 # LeanBridge work tracker
 
-All 1725 LMFDB knowls (snapshot of 28 October 2026) by status against Mathlib b19a33db and Tau Ceti 1d6a8ac6 (LeanBridge's pins since the v4.37.0 bump of 19 December 2026) and their latest main, as of 22 December 2026. 1420 are in the blueprint. Mathlib and Tau Ceti declarations link to their Tau Ceti Review page.
+All 1725 LMFDB knowls (snapshot of 28 October 2026) by status against Mathlib b19a33db and Tau Ceti 0e9d92a3 (LeanBridge's pins since the Tau Ceti bump of 22 December 2026) and their latest main, as of 22 December 2026. 1420 are in the blueprint. Mathlib and Tau Ceti declarations link to their Tau Ceti Review page.
 
 ## Nothing to formalise (305)
 

@@ -7,7 +7,7 @@ import TauCeti.Analysis.Complex.RiemannSurface.Branch.Values
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 import TauCeti.Geometry.Diffeomorphism.Action
-import TauCeti.Geometry.Manifold.Algebra.SMul
+import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Manifold.GroupAction.GermKernel
 import TauCeti.Geometry.Manifold.GroupAction.Linearization
 import TauCeti.GroupTheory.GroupAction.Effective
