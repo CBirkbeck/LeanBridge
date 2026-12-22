@@ -562,6 +562,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.HammingCode
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.HyperbolicPlane
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.IndefiniteUnimodular
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple
