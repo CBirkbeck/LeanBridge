@@ -33,6 +33,7 @@ import LeanBridge.ForMathlib.Algebra.Ring.ZeroDivisor
 import LeanBridge.ForMathlib.Algebra.Squarefree
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.BaseChangeInjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplicationRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.CyclicPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.LPolynomialCoeff
@@ -57,6 +58,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerSequence
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TateShafarevichGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Torsor
