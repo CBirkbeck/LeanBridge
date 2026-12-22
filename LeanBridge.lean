@@ -1590,6 +1590,7 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.CharacterPolynomial
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.ComponentProbability
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Components
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.ConjugacyOrder
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.ConjugationRepresentation
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Embedding
@@ -1737,6 +1738,7 @@ import LeanBridge.ForMathlib.RingTheory.TwoSidedIdeal.Homogeneous
 import LeanBridge.ForMathlib.RingTheory.Valuation.IsEquivRpow
 import LeanBridge.ForMathlib.RingTheory.WittVector.NonsplitCartanAlgebra
 import LeanBridge.ForMathlib.RingTheory.ZMod.EighthPowerSixteen
+import LeanBridge.ForMathlib.Topology.Algebra.Group.ClosedSubgroupConj
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ConnectedComponents
 import LeanBridge.ForMathlib.Topology.Algebra.Group.GL2ZHat
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ProfiniteOpenSubgroup
