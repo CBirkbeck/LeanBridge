@@ -1162,10 +1162,13 @@
   },
   "group.coxeter": {
     "CoxeterMatrix.coxeterGraph": "LeanBridge.ForMathlib.GroupTheory.Coxeter.CoxeterGraph",
-    "CoxeterMatrix.IsIrreducible": "LeanBridge.ForMathlib.GroupTheory.Coxeter.CoxeterGraph",
     "IsIrreducibleCoxeterGroup": "LeanBridge.ForMathlib.GroupTheory.Coxeter.CoxeterGraph",
-    "IsCoxeterGroup": "Mathlib.GroupTheory.Coxeter.Basic",
-    "CoxeterMatrix.coxeterGraph_adj_iff": "LeanBridge.ForMathlib.GroupTheory.Coxeter.CoxeterGraph"
+    "CoxeterSystem.mulEquivPerm": "LeanBridge.ForMathlib.GroupTheory.Coxeter.Families",
+    "CoxeterSystem.mulEquivWreathProduct": "LeanBridge.ForMathlib.GroupTheory.Coxeter.SignedPermutation",
+    "CoxeterSystem.mulEquivTypeDWeylSubgroup": "LeanBridge.ForMathlib.GroupTheory.Coxeter.EvenSignedPermutation",
+    "CoxeterSystem.mulEquivDihedralGroup": "LeanBridge.ForMathlib.GroupTheory.Coxeter.Families",
+    "isCoxeterGroup_iff_of_finite": "LeanBridge.ForMathlib.GroupTheory.Coxeter.Decomposition",
+    "IsCoxeterGroup.exists_mulEquiv_pi": "LeanBridge.ForMathlib.GroupTheory.Coxeter.Decomposition"
   },
   "group.label": {
     "Group.Label": "LeanBridge.ForMathlib.GroupTheory.Label.Group",

@@ -447,9 +447,7 @@ All finite irreducible Coxeter groups have been classified - every such group li
 
 Every finite Coxeter group is a {bpref "group.direct_product"}[direct product] of finite irreducible Coxeter groups.  In the LMFDB, we use the notation $`W( \_ )` to denote irreducible Coxeter groups which are also Weyl groups.  This avoids a clash of notation with the {bpref "group.alternating"}[alternating group] $`A_n`, the dihedral group $`D_n`, and the {bpref "group.frobenius"}[Frobenius group] $`F_n`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `CoxeterMatrix.coxeterGraph`, `CoxeterMatrix.IsIrreducible`, `IsIrreducibleCoxeterGroup`, `IsCoxeterGroup`, `CoxeterMatrix.coxeterGraph_adj_iff`.
-
-Tau Ceti Review: [`IsCoxeterGroup`](https://taucetiproject.org/review/#/d/IsCoxeterGroup).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `CoxeterMatrix.coxeterGraph`, `IsIrreducibleCoxeterGroup`, `CoxeterSystem.mulEquivPerm`, `CoxeterSystem.mulEquivWreathProduct`, `CoxeterSystem.mulEquivTypeDWeylSubgroup`, `CoxeterSystem.mulEquivDihedralGroup`, `isCoxeterGroup_iff_of_finite`, `IsCoxeterGroup.exists_mulEquiv_pi`.
 
 Depends on: {uses "group.alternating"}[] {uses "group.dihedral"}[] {uses "group.direct_product"}[] {uses "group.frobenius"}[] {uses "group.order"}[] {uses "group.symmetric"}[] {uses "group.triangle_group"}[] {uses "group.wreath_product"}[]
 :::
