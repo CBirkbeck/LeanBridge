@@ -13,8 +13,8 @@ The lattice kissing number problem in dimension `n` is to find the lattices of r
 largest kissing number: `TauCeti.IntegralLattice.latticeKissingNumber n` is that largest kissing
 number, and `TauCeti.IntegralLattice.IsKissingOptimal` says that a lattice attains it. As in the
 LMFDB, lattices are integral; every lattice of `ℝⁿ` can be deformed into a perfect one without
-losing minimal vectors, and perfect lattices are similar to integral ones (Voronoi), so this is
-also the classical lattice kissing number problem in `ℝⁿ`, but that is not formalised.
+losing minimal vectors, and perfect lattices are similar to integral ones (Voronoi), so this is also
+the classical lattice kissing number problem in `ℝⁿ` (`EuclideanSpace.latticeKissingNumber_eq`).
 
 The general kissing number problem asks for the largest number of balls of `ℝⁿ` with disjoint
 interiors that touch a fixed ball, all of the same radius: `EuclideanSpace.kissingNumber n`. A

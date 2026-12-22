@@ -20,6 +20,7 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.ExtremeHexagonal
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.MinimalVectors
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Perfect
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.PerfectArithmetic
+import LeanBridge.ForMathlib.Algebra.Module.ZLattice.PerfectDeformation
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.PerfectFinite
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.PerfectHexagonal
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SimilarityInvariant
@@ -27,6 +28,7 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesign
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesignEutactic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.SphericalDesignFaceCentredCubic
 import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Voronoi
+import LeanBridge.ForMathlib.Algebra.Module.ZLattice.VoronoiDeformation
 import LeanBridge.ForMathlib.Algebra.Quaternion.OfFinrankEqFour
 import LeanBridge.ForMathlib.Algebra.Ring.Subring.Units
 import LeanBridge.ForMathlib.Algebra.Ring.ZeroDivisor
@@ -584,6 +586,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExiste
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.PackingDensity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLatticeProblems
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeComplement
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeDynkin
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootSublattice
