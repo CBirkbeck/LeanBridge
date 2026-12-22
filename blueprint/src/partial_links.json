@@ -19,7 +19,11 @@
     "AlgebraicGeometry.Scheme.HasGoodReductionAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.GoodReduction",
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
-  "ag.canonical_height": {},
+  "ag.canonical_height": {
+    "WeierstrassCurve.Affine.Point.canonicalHeight": "TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic",
+    "WeierstrassCurve.Affine.neronTatePairing": "TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic",
+    "TauCeti.tateLimit": "TauCeti.NumberTheory.Height.TateLimit"
+  },
   "ag.canonical_model": {
     "AlgebraicGeometry.Scheme.canonicalMap": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CanonicalModel",
     "AlgebraicGeometry.Scheme.canonicalModel": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.CanonicalModel",
@@ -88,7 +92,11 @@
   "ag.mordell_weil": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
-  "ag.regulator": {},
+  "ag.regulator": {
+    "WeierstrassCurve.Affine.normalizedRegulator": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator",
+    "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic",
+    "TauCeti.tateLimit": "TauCeti.NumberTheory.Height.TateLimit"
+  },
   "ag.sato_tate_group": {
     "WeierstrassCurve.satoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve",
     "WeierstrassCurve.satoTateSU2": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.EllipticCurve",
@@ -387,7 +395,9 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.TangentSpace",
     "TauCeti.AlgebraicGeometry.AbelianVariety.etale_mulBy_of_intCast_ne_zero": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Etale"
   },
-  "belyi.label": {},
+  "belyi.label": {
+    "TauCeti.TransitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic"
+  },
   "belyi.primitivization": {},
   "character.dirichlet.conrey.primitive_generator": {
     "TauCeti.conreyGenerator": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
@@ -1026,7 +1036,11 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_baseChange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField",
     "TauCeti.AlgebraicGeometry.AbelianVariety.range_baseChange_le_endRange": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndomorphismField"
   },
-  "g2c.jacobian": {},
+  "g2c.jacobian": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "HyperellipticEquation.projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModel",
+    "HyperellipticEquation.smoothOfRelativeDimension_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.ProjModelSmooth"
+  },
   "g2c.known_rational_points": {
     "HyperellipticEquation.RationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.RationalPoint",
     "HyperellipticEquation.weightedEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.Equation",
@@ -1149,7 +1163,12 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.finiteDimensional_torsionField": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField",
     "TauCeti.AlgebraicGeometry.AbelianVariety.torsionRep": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisRepresentation"
   },
-  "gg.label": {},
+  "gg.label": {
+    "TauCeti.TransitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.TransitiveGroupIndex": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.referenceSubgroup": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.existsUnique_transitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classification"
+  },
   "gg.resolvents": {
     "Subgroup.IsResolventSubgroup": "LeanBridge.ForMathlib.FieldTheory.Galois.ResolventField",
     "Subgroup.exists_isResolventSubgroup": "LeanBridge.ForMathlib.FieldTheory.Galois.ResolventField",
@@ -1157,7 +1176,12 @@
     "Subgroup.IsResolventSubgroup.nonempty_quotientMulEquivRange": "LeanBridge.ForMathlib.FieldTheory.Galois.ResolventField",
     "IntermediateField.normalClosure_fixedField_of_isResolventSubgroup": "LeanBridge.ForMathlib.FieldTheory.Galois.ResolventField"
   },
-  "gg.tnumber": {},
+  "gg.tnumber": {
+    "TauCeti.numTransitiveGroups": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.referenceSubgroup": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.TransitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic",
+    "TauCeti.existsUnique_transitiveGroupLabel": "TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classification"
+  },
   "gl2.genus": {
     "Matrix.GeneralLinearGroup.adelicGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",
     "Matrix.GeneralLinearGroup.padicGenus": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup",

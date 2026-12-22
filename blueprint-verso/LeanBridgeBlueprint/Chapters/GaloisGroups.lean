@@ -169,7 +169,9 @@ Tau Ceti Review: [`Nat.card`](https://taucetiproject.org/review/#/d/Nat.card), [
 
 Labels for Galois groups are of the form $`\tt{nTt}` where $`n` is the {bpref "gg.degree"}[degree] and $`t` is the {bpref "gg.tnumber"}[$`T`-number].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.TransitiveGroupLabel`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.existsUnique_transitiveGroupLabel`.
+
+Tau Ceti Review: [`TauCeti.TransitiveGroupLabel`](https://taucetiproject.org/review/#/d/TauCeti.TransitiveGroupLabel).
 
 Depends on: {uses "gg.degree"}[] {uses "gg.tnumber"}[]
 :::
@@ -323,7 +325,9 @@ The transitive subgroups of $`S_n` have been classified, up to conjugation, for 
 
 An algorithm for generating the classification is given in \[[10.1016/j.jsc.2004.08.002](https://doi.org/10.1016/j.jsc.2004.08.002), [MR:2168238](https://www.ams.org/mathscinet-getitem?mr=2168238)\], and the results can be accessed from the computer algebra systems SageMath, GAP, and Magma.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.numTransitiveGroups`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, `TauCeti.existsUnique_transitiveGroupLabel`.
+
+Tau Ceti Review: [`TauCeti.TransitiveGroupLabel`](https://taucetiproject.org/review/#/d/TauCeti.TransitiveGroupLabel).
 
 Depends on: {uses "group"}[] {uses "group.order"}[]
 :::

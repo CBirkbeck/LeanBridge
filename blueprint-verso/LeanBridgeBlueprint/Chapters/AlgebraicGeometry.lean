@@ -149,7 +149,9 @@ $$`\langle-,-\rangle : A(L)\times A(L) \to \R`
 
 defined by $`\langle P,Q\rangle = \frac{1}{2}(\hat{h}(P+Q)-\hat{h}(P)-\hat{h}(Q))`, which is a positive definite quadratic form on $`A(L)\otimes\R`, used in defining the {bpref "ag.regulator"}[regulator] of $`A/L`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.Affine.Point.canonicalHeight`, `WeierstrassCurve.Affine.neronTatePairing`, `TauCeti.tateLimit`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.Point.canonicalHeight`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.Point.canonicalHeight), [`WeierstrassCurve.Affine.neronTatePairing`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.neronTatePairing).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.princ_polarizable"}[] {uses "av.theta_divisor"}[] {uses "nf"}[] {uses "nf.weil_height"}[]
 :::
@@ -630,7 +632,9 @@ If $`A(K)` has rank $`1`, then $`\operatorname{Reg}(A/K)` equals the {bpref "ag.
 
 This is a generalisation of the {bpref "ec.regulator"}[regulator of an elliptic curve].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.Affine.normalizedRegulator`, `WeierstrassCurve.Affine.regulator`, `TauCeti.tateLimit`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.regulator`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.canonical_height"}[] {uses "ag.mordell_weil"}[] {uses "ec.regulator"}[] {uses "nf"}[]
 :::

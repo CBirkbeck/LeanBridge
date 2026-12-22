@@ -87,7 +87,9 @@ The *label* of a {bpref "belyi.galmap"}[Belyi map] $`\phi` has the form $`d`T$`G
 
 - m is the Galois orbit label, a non-negative integer written in base 26 using the 26 symbols a, b, ..., z.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.TransitiveGroupLabel`.
+
+Tau Ceti Review: [`TauCeti.TransitiveGroupLabel`](https://taucetiproject.org/review/#/d/TauCeti.TransitiveGroupLabel).
 
 Depends on: {uses "belyi.degree"}[] {uses "belyi.galmap"}[] {uses "belyi.group"}[] {uses "belyi.ramification_type"}[]
 :::

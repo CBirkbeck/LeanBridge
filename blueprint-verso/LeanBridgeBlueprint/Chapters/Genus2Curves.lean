@@ -532,7 +532,7 @@ The {bpref "ag.jacobian"}[Jacobian] of a {bpref "g2c.g2curve"}[genus 2 curve] is
 
 Properties of the Jacobian include its {bpref "ag.mordell_weil"}[Mordell-Weil group] and its {bpref "ag.endomorphism_ring"}[endomorphism ring].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `HyperellipticEquation.projModel`, `HyperellipticEquation.smoothOfRelativeDimension_projModel`.
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "g2c.g2curve"}[]
 :::
