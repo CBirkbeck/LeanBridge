@@ -104,8 +104,9 @@
     "TopologicalSpace.IrreducibleCloseds": "Mathlib.Topology.Sets.Closeds"
   },
   "ag.endomorphism_algebra": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplication",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic"
   },
   "ag.endomorphism_ring": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic"

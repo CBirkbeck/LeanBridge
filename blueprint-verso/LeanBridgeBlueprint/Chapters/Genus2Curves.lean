@@ -199,7 +199,7 @@ When $`A` is an abelian surface over $`\Q`, there are five possibilities for $`\
 
 The first three cases occur when $`A` is {bpref "ag.simple"}[simple], while the last two cases occur when $`A` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last two cases occurs depends on whether $`E_1` and/or $`E_2` are isogenous or not.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `QuadraticAlgebra`, `LeanBridge.end0_trichotomy`, `LeanBridge.finrank_end0_dvd`, `LeanBridge.nonempty_end0_pi_algEquiv_matrix`, `LeanBridge.not_hasComplexMultiplication`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim).
 
@@ -337,9 +337,9 @@ When $`A` is an abelian surface over a number field $`K`, there are nine possibi
 
 The first four cases occur when $`A` is {bpref "ag.geom_simple"}[geometrically simple], while the last five cases occur when $`A_{\overline{K}}` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last five cases occurs depends on whether $`E_1` and/or $`E_2` have {bpref "ec.complex_multiplication"}[complex multiplication], and whether $`E_1` and $`E_2` are isogenous or not.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEndAlgebra`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`.
 
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange).
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.geom_endomorphism_algebra"}[] {uses "ag.geom_simple"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "nf.cm_field"}[] {uses "ring.field"}[]
 :::

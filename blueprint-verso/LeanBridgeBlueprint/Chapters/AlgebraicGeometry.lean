@@ -271,7 +271,7 @@ Tau Ceti Review: [`topologicalKrullDim`](https://taucetiproject.org/review/#/d/t
 Depends on: {uses "ag.irreducible"}[] {uses "ag.variety"}[]
 :::
 
-:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra")
+:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.End0, TauCeti.AlgebraicGeometry.AbelianVariety.End")
 *Endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.endomorphism_algebra))
 
 The *endomorphism algebra* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` is the $`\Q`-algebra $`\textrm{End}(A)\otimes\Q`, where $`\textrm{End}(A)` is the {bpref "ag.endomorphism_ring"}[endomorphism ring] of $`A`.

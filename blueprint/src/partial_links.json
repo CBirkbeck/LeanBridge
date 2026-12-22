@@ -949,8 +949,14 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension"
   },
   "g2c.end_alg": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
     "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "QuadraticAlgebra": "Mathlib.Algebra.QuadraticAlgebra.Defs",
+    "LeanBridge.end0_trichotomy": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
+    "LeanBridge.finrank_end0_dvd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
+    "LeanBridge.nonempty_end0_pi_algEquiv_matrix": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
+    "LeanBridge.not_hasComplexMultiplication": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplicationRat"
   },
   "g2c.g2_invariants": {
     "HyperellipticEquation.g2Invariants": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants",
@@ -982,9 +988,11 @@
     "Matrix.symplecticGroup": "Mathlib.LinearAlgebra.SymplecticGroup"
   },
   "g2c.geom_end_alg": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEndAlgebra": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealEndomorphismAlgebra",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
     "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.End.BaseChange",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.End.BaseChange"
   },
   "g2c.gl2type": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimpleGL2Type": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GL2Type",
