@@ -1269,6 +1269,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CMDiscriminants
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CanonicalField
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CompactRiemannSurface
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CongruenceSubgroupOfOpen
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum
