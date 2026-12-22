@@ -328,7 +328,7 @@ A {bpref "shimcurve"}[Shimura curve] $`X_H/\Q` has a *local obstruction* (to rat
 
 When $`X` has {bpref "shimcurve.genus"}[genus] $`0` the absence of local obstructions guarantees the existence of rational points, but this is not true in general.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasLocalObstruction`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.HasLocalObstruction`, `AlgebraicGeometry.Scheme.HasPointIn`, `AlgebraicGeometry.Scheme.PointOver`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_nonempty_pointOver_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn`, `QuadraticForm.not_anisotropic_of_isLocallyIsotropic`.
 
 Depends on: {uses "shimcurve"}[] {uses "shimcurve.genus"}[]
 :::

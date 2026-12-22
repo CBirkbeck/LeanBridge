@@ -1631,6 +1631,7 @@
   },
   "dq.mf.bianchi.source": {
     "IsNatEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean",
+    "NumberField.isNatEuclidean_ringOfIntegers_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
     "NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic",
     "NumberField.isTotallyComplex_of_sq_eq_neg": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic",
     "NumberField.isNatEuclidean_of_forall_exists_abs_norm_sub_lt_one": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic",

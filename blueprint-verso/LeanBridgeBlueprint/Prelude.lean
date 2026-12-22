@@ -794,6 +794,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.InertialHeightRamification
 import LeanBridge.ForMathlib.NumberTheory.NumberField.InertialHeightSupport
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MonomialOrder
+import LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Place

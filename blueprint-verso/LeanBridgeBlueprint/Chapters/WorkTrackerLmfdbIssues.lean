@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-668 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+671 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -11281,7 +11281,23 @@ open Verso.Genre.Manual
   around the branch points on the preimages of a base point
   ```
 
-# Varieties › Elliptic curves (1–15 of 49)
+# Varieties › Elliptic curves (1–15 of 50)
+
+* [`dq.ecnf.extent`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___extent_FLQQ_--statement) — Extent of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
+
+  Found in round BV (BV1\_motzkin, author; confirmed in review). A doubled word.
+
+  Old:
+
+  ```
+  the five Euclidean imaginary quadratic fields fields, with discriminants
+  ```
+
+  New:
+
+  ```
+  the five Euclidean imaginary quadratic fields, with discriminants
+  ```
 
 * [`dq.ecnf.reliability`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___reliability_FLQQ_--statement) — Reliability of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
 
@@ -11299,9 +11315,9 @@ open Verso.Genre.Manual
   at the critical point
   ```
 
-* [`dq.ecnf.source`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___source_FLQQ_--statement) — Source of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo.
+* [`dq.ecnf.source`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_dq___ecnf___source_FLQQ_--statement) — Source of elliptic curve data over number fields. Kind: Errors in the text. Category: Typo; Error or typo.
 
-  'we computed' for 'were computed', the same sentence as in rcs.source.ec (found while checking the audit's typos).
+  'we computed' for 'were computed', the same sentence as in rcs.source.ec (found while checking the audit's typos). Also: Found in round BV (BV1\_motzkin, author and review). The scaling minimises the archimedean embeddings of c\_4 and c\_6, not of c\_4 twice (recorded for the same sentence of rcs.source.ec). 'Imaginary' has a capital in the middle of a sentence. The arXiv identifier lacks its last digit: rcs.source.ec and eleven other knowls cite arXiv:1504.07618. Two sentences lack their full stop. Also: Found in round BV (BV1\_motzkin, review). The number of sextic fields is 34: dq.ecnf.extent has 'Over 21 of the 34 fields of degree 6 ... over the other 13 fields there are a total of 55 isogeny classes missing', and rcs.cande.mf.hilbert has Hilbert modular forms over 34 fields of degree 6. So 55 is the number of missing isogeny classes, not of fields. (Checked against the other two knowls, not against the database.)
 
   Old:
 
@@ -11313,6 +11329,78 @@ open Verso.Genre.Manual
 
   ```
   These (semi-)minimal models were computed
+  ```
+
+  Old:
+
+  ```
+  \(c_4\) and \(c_4\)
+  ```
+
+  New:
+
+  ```
+  \(c_4\) and \(c_6\)
+  ```
+
+  Old:
+
+  ```
+  the five Euclidean Imaginary quadratic fields
+  ```
+
+  New:
+
+  ```
+  the five Euclidean imaginary quadratic fields
+  ```
+
+  Old:
+
+  ```
+  {doi:10.1017/fms.2015.33,arxiv:1504.0761}
+  ```
+
+  New:
+
+  ```
+  {doi:10.1017/fms.2015.33,arxiv:1504.07618}
+  ```
+
+  Old:
+
+  ```
+  except for the local root numbers which were computed using Magma
+  ```
+
+  New:
+
+  ```
+  except for the local root numbers which were computed using Magma.
+  ```
+
+  Old:
+
+  ```
+  MordellWeilShaInformation function, implemented by Steve Donnelly
+  ```
+
+  New:
+
+  ```
+  MordellWeilShaInformation function, implemented by Steve Donnelly.
+  ```
+
+  Old:
+
+  ```
+  over 13 of the 55 sextic fields
+  ```
+
+  New:
+
+  ```
+  over 13 of the 34 sextic fields
   ```
 
 * [`ec.analytic_sha_order`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___analytic_sha_order_FLQQ_--statement) — Analytic order of &\#1064;. Kind: Errors in the text. Category: Error found while formalising.
@@ -11555,6 +11643,8 @@ open Verso.Genre.Manual
   Over a field of characteristic $0$, between any two curves in an isogeny class there is a unique degree of cyclic isogeny between them,
   ```
 
+# Varieties › Elliptic curves (16–30 of 50)
+
 * [`ec.isogeny_class_degree`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_class_degree_FLQQ_--statement) — Isogeny class degree. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
   Found in round BR (BR1\_ecsmall, review). When the curves have complex multiplication over their base field, there are cyclic isogenies of infinitely many degrees between any two of them, as ec.isogeny says (proved in LeanBridge, round BR), so the least common multiple does not exist. The LMFDB has such classes over imaginary quadratic fields, for example 2.0.7.1-16.1-CMa over ℚ(√-7), and shows a degree for them, the largest entry of the isogeny matrix. In the public data files the largest entry is also the least common multiple of the entries, for all 975 classes with complex multiplication over the nine imaginary quadratic fields of class number one and for 185541 other classes, so the new text agrees with the degrees shown. For classes without complex multiplication over the base field it says the same as the present text. For the editors: the knowl is attached only to pages of curves over ℚ, where the present text is right; the text could instead be restricted to classes without complex multiplication over the base field.
@@ -11570,8 +11660,6 @@ open Verso.Genre.Manual
   ```
   is the least common multiple of the entries of its {{KNOWL('ec.isogeny_matrix','isogeny matrix')}}, the smallest degrees of rational cyclic {{KNOWL('ec.isogeny','isogenies')}} between the elliptic curves in the isogeny class.
   ```
-
-# Varieties › Elliptic curves (16–30 of 49)
 
 * [`ec.isogeny_graph`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_graph_FLQQ_--statement) — Isogeny graph of an isogeny class of elliptic curves. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -11797,6 +11885,8 @@ open Verso.Genre.Manual
   of an {{ KNOWL('ec', 'elliptic curve') }} \(E\) over a field $K$ is the ring of all
   ```
 
+# Varieties › Elliptic curves (31–45 of 50)
+
 * [`ec.q.faltings_height`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___faltings_height_FLQQ_--statement) — Faltings height of an elliptic curve. Kind: Errors in the text. Category: Error or typo.
 
   The semistable criterion denom(j) = \|Δ\| holds for the discriminant of a global minimal model, not for the discriminant of any model (the knowl links ec.discriminant): the model of 11a3 with u = 1/2 has \|Δ\| = 45056 but denom(j) = 11, while its stable height is the same (round BF, BF3\_periods, reviewed).
@@ -11812,8 +11902,6 @@ open Verso.Genre.Manual
   ```
   for which $\mathrm{denom}(j)=|\Delta|$ when $\Delta$ is the discriminant of a global minimal model
   ```
-
-# Varieties › Elliptic curves (31–45 of 49)
 
 * [`ec.q.frey`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___q___frey_FLQQ_--statement) — Frey curve. Kind: Errors in the text. Category: Error or typo.
 
@@ -12099,6 +12187,8 @@ open Verso.Genre.Manual
   the possible torsion structures are $[]$, $[n]$ for $2\le n\le10$ and $n=12$
   ```
 
+# Varieties › Elliptic curves (46–50 of 50)
+
 * [`ec.twists`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___twists_FLQQ_--statement) — Twists of elliptic curves. Kind: Errors in the text. Category: Error found while formalising; Error or typo.
 
   Typo. Also: The automorphism group over K̄ of such a curve is nonabelian (of order 24 in characteristic 2 and 12 in characteristic 3), but over K it need not be: over 𝔽₂, y² + y = x³ has only the automorphisms (x, y) ↦ (x, y) and (x, y) ↦ (x, y + 1). The H¹ that follows also takes Aut(E) over K̄.
@@ -12126,8 +12216,6 @@ open Verso.Genre.Manual
   ```
   have nonabelian {{KNOWL('g2c.aut_grp', 'automorphism')}} groups over $\overline{K}$
   ```
-
-# Varieties › Elliptic curves (46–49 of 49)
 
 * [`ec.weierstrass_coeffs`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___weierstrass_coeffs_FLQQ_--statement) — Weierstrass equation or model. Kind: Errors in the text. Category: Error or typo.
 
@@ -13273,7 +13361,23 @@ open Verso.Genre.Manual
 
   Counts of Jacobians in isogeny classes over F\_q.
 
-# Varieties › Modular curves (1–15 of 27)
+# Varieties › Modular curves (1–15 of 28)
+
+* [`modcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-modcurve--statement) — Modular curve. Kind: Errors in the text. Category: Typo.
+
+  Found in round BV (BV2\_hasse0, author; confirmed in review). H is an open subgroup of GL\_2(Ẑ), so det(H) is a subgroup of the unit group Ẑ\^× and is never Ẑ. The condition for X\_H to be geometrically integral is det(H) = Ẑ\^×.
+
+  Old:
+
+  ```
+  when $\det(H)=\widehat{\Z}$ it is also geometrically integral
+  ```
+
+  New:
+
+  ```
+  when $\det(H)=\widehat{\Z}^\times$ it is also geometrically integral
+  ```
 
 * [`modcurve.agreeable`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___agreeable_FLQQ_--statement) — Agreeable. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo (for the editors to decide); Suggested category: gl2.
 
@@ -13535,6 +13639,8 @@ open Verso.Genre.Manual
   \begin{pmatrix} 1 & M* \\ 0 & 1+M* \end{pmatrix}
   ```
 
+# Varieties › Modular curves (16–28 of 28)
+
 * [`modcurve.xfull.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xfull___remarks_FLQQ_--statement) — Remarks on \$X(N)\$. Kind: Errors in the text. Category: Typo.
 
   \\mathrm without braces sets only the 'a' upright.
@@ -13550,8 +13656,6 @@ open Verso.Genre.Manual
   ```
   $X(N)=X_{\mathrm{arith}}(N)$
   ```
-
-# Varieties › Modular curves (16–27 of 27)
 
 * [`modcurve.xn`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xn_FLQQ_--statement) — Modular curve \$X(N)\$. Kind: Errors in the text. Category: Error found while formalising.
 
@@ -13789,6 +13893,22 @@ open Verso.Genre.Manual
 
   ```
   the Gassmann class of $H$
+  ```
+
+* [`shimcurve.local_obstruction`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___local_obstruction_FLQQ_--statement) — Local obstruction. Kind: Errors in the text. Category: Typo.
+
+  Found in round BV (BV2\_hasse0, review). The first sentence calls the curve X\_H, and X is not defined in this knowl. The sentence is the one of modcurve.local\_obstruction, where the curve is called X.
+
+  Old:
+
+  ```
+  When $X$ has
+  ```
+
+  New:
+
+  ```
+  When $X_H$ has
   ```
 
 * [`shimcurve.nrdmu`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___nrdmu_FLQQ_--statement) — Polarization degree of a polarized order. Kind: Errors in the text. Category: Error or typo (for the editors to decide).

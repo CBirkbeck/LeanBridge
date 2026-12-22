@@ -585,14 +585,24 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian"
   },
   "dq.ecnf.extent": {
-    "GaussianInt.instEuclideanDomain": "Mathlib.NumberTheory.Zsqrtd.GaussianInt",
-    "NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg": "LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic"
+    "IsNatEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean",
+    "IsWellFoundedEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.WellFoundedEuclidean",
+    "NumberField.isWellFoundedEuclidean_ringOfIntegers_iff_discr_mem": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
+    "NumberField.isWellFoundedEuclidean_ringOfIntegers_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
+    "NumberField.isNatEuclidean_ringOfIntegers_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
+    "NumberField.QuadraticField.nonempty_algEquiv_iff_discr_eq": "Mathlib.NumberTheory.NumberField.QuadraticField.Basic",
+    "QuadraticAlgebra.discr_eq_of_mod_four_eq_one": "TauCeti.NumberTheory.NumberField.Quadratic.Model",
+    "QuadraticAlgebra.discr_eq_four_mul_of_mod_four_ne_one": "TauCeti.NumberTheory.NumberField.Quadratic.Model"
   },
   "dq.ecnf.source": {
+    "IsNatEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean",
+    "IsWellFoundedEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.WellFoundedEuclidean",
     "WeierstrassCurve.IsGlobalMinimal": "TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel",
-    "WeierstrassCurve.exists_isGlobalMinimal_smul": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence",
-    "WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence",
-    "GaussianInt.instEuclideanDomain": "Mathlib.NumberTheory.Zsqrtd.GaussianInt"
+    "WeierstrassCurve.IsSharpSemiGlobalMinimalAt": "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.ObstructionExponent",
+    "NumberField.isWellFoundedEuclidean_ringOfIntegers_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
+    "NumberField.isNatEuclidean_ringOfIntegers_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean",
+    "WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel",
+    "WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel"
   },
   "dq.lattice.source": {
     "EuclideanSpace.spherePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
@@ -1058,8 +1068,11 @@
   "g2c.locally_solvable": {
     "AlgebraicGeometry.Scheme.IsLocallySolvable": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
     "AlgebraicGeometry.Scheme.PointOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
+    "AlgebraicGeometry.Scheme.HasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
     "AlgebraicGeometry.Scheme.isLocallySolvable_of_nonempty": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
-    "AlgebraicGeometry.Scheme.HasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction"
+    "AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_isLocallySolvable": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "AlgebraicGeometry.Scheme.nonempty_pointOver_iff_isLocallySolvable_of_genus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse"
   },
   "g2c.maximal_galois_rep": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.MaximalGaloisImage",
@@ -1393,12 +1406,12 @@
   },
   "lattice.additively_indecomposable": {
     "TauCeti.IntegralLattice.IsAdditivelyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition",
-    "TauCeti.IntegralLattice.IsOrthogonallyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition",
     "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition",
     "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
-    "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_rankOne_one": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
+    "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₆RootLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual",
+    "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₇RootLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual",
     "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₈RootLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse"
   },
   "lattice.history": {
@@ -2119,7 +2132,11 @@
   "modcurve.local_obstruction": {
     "AlgebraicGeometry.Scheme.HasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
     "AlgebraicGeometry.Scheme.HasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
-    "AlgebraicGeometry.Scheme.not_hasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction"
+    "AlgebraicGeometry.Scheme.PointOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
+    "AlgebraicGeometry.Scheme.not_hasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
+    "AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_nonempty_pointOver_of_genus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "QuadraticForm.not_anisotropic_of_isLocallyIsotropic": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy"
   },
   "modcurve.minimal_twist": {
     "Matrix.GeneralLinearGroup.IsTwist": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.MinimalTwist",
@@ -2430,7 +2447,13 @@
     "PolarizedQuaternionOrder.polarizationDegree": "LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.PolarizationDegree"
   },
   "shimcurve.local_obstruction": {
-    "AlgebraicGeometry.Scheme.HasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction"
+    "AlgebraicGeometry.Scheme.HasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
+    "AlgebraicGeometry.Scheme.HasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
+    "AlgebraicGeometry.Scheme.PointOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable",
+    "AlgebraicGeometry.Scheme.not_hasLocalObstruction": "LeanBridge.ForMathlib.AlgebraicGeometry.LocalObstruction",
+    "AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_nonempty_pointOver_of_genus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse",
+    "QuadraticForm.not_anisotropic_of_isLocallyIsotropic": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy"
   },
   "shimcurve.rational_points": {
     "TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one": "TauCeti.FieldTheory.FunctionField.Consequences.GenusZero"

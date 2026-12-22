@@ -27,9 +27,7 @@ The only other field for which the database contains elliptic curves is the mixe
 
 For the complete list of fields over which the database contains elliptic curves, the numbers of curves and {bpref "ec.isogeny"}[isogeny classes], and the bounds on the conductor norms in each case, see [this page](http://www.lmfdb.org/EllipticCurve/browse).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `GaussianInt.instEuclideanDomain`, `NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg`.
-
-Tau Ceti Review: [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `IsNatEuclidean`, `IsWellFoundedEuclidean`, `NumberField.isWellFoundedEuclidean_ringOfIntegers_iff_discr_mem`, `NumberField.isWellFoundedEuclidean_ringOfIntegers_iff`, `NumberField.isNatEuclidean_ringOfIntegers_iff`, `NumberField.QuadraticField.nonempty_algEquiv_iff_discr_eq`, `QuadraticAlgebra.discr_eq_of_mod_four_eq_one`, `QuadraticAlgebra.discr_eq_four_mul_of_mod_four_ne_one`.
 
 Depends on: {uses "ec"}[] {uses "ec.good_reduction"}[] {uses "ec.invariants"}[] {uses "ec.isogeny"}[] {uses "mf.hilbert.weight_vector"}[] {uses "nf"}[] {uses "nf.degree"}[] {uses "nf.signature"}[] {uses "nf.totally_real"}[]
 :::
@@ -94,9 +92,9 @@ The images of mod-$`\ell` Galois representations were computed by Andrew Sutherl
 *{bpref "ec.base_change"}[Base change] and $`\mathbb{Q}`-curves*
 The property of being the base change of an elliptic curve over $`\mathbb{Q}` and of being a $`\mathbb{Q}`-curve were computed by John Cremona using his implementation in SageMath.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib): `WeierstrassCurve.IsGlobalMinimal`, `WeierstrassCurve.exists_isGlobalMinimal_smul`, `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`, `GaussianInt.instEuclideanDomain`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `IsNatEuclidean`, `IsWellFoundedEuclidean`, `WeierstrassCurve.IsGlobalMinimal`, `WeierstrassCurve.IsSharpSemiGlobalMinimalAt`, `NumberField.isWellFoundedEuclidean_ringOfIntegers_iff`, `NumberField.isNatEuclidean_ringOfIntegers_iff`, `WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one`, `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul`.
 
-Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.exists_isGlobalMinimal_smul`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isGlobalMinimal_smul), [`WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq), [`GaussianInt.instEuclideanDomain`](https://taucetiproject.org/review/#/d/GaussianInt.instEuclideanDomain).
+Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.IsSharpSemiGlobalMinimalAt`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsSharpSemiGlobalMinimalAt).
 
 Depends on: {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "nf.class_number"}[] {uses "nf.degree"}[]
 :::

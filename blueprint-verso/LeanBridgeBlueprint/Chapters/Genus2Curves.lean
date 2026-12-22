@@ -626,7 +626,7 @@ If the curve is {bpref "ag.singular_point"}[non-singular] (or even merely {bpref
 
 Curves with a rational point are obviously always locally solvable, but the converse need not hold (unless the curve has {bpref "ag.curve.genus"}[genus] zero).  For example, the genus 1 curve $`3x^3+4y^3+5z^3=0` over $`\Q` is locally solvable but has no rational points (this example is due to Selmer).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.IsLocallySolvable`, `AlgebraicGeometry.Scheme.PointOver`, `AlgebraicGeometry.Scheme.isLocallySolvable_of_nonempty`, `AlgebraicGeometry.Scheme.HasPointIn`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.IsLocallySolvable`, `AlgebraicGeometry.Scheme.PointOver`, `AlgebraicGeometry.Scheme.HasPointIn`, `AlgebraicGeometry.Scheme.isLocallySolvable_of_nonempty`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_isLocallySolvable`, `AlgebraicGeometry.Scheme.nonempty_pointOver_iff_isLocallySolvable_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.irreducible"}[] {uses "ag.singular_point"}[] {uses "lf.qp"}[] {uses "nf"}[]
 :::

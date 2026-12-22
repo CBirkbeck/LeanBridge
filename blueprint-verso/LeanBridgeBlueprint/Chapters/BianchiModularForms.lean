@@ -15,7 +15,7 @@ file := "Bianchi-modular-forms"
 
 This section lists the LMFDB definitions in the subcategory `mf.bianchi`. Each definition links back to its LMFDB knowl. It also lists the knowls about the LMFDB's data on this subject that have mathematical content, from the categories `dq` and `rcs`.
 
-:::definition "dq.mf.bianchi.source" (lean := "IsNatEuclidean, NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg, NumberField.isTotallyComplex_of_sq_eq_neg, NumberField.isNatEuclidean_of_forall_exists_abs_norm_sub_lt_one, NumberField.isNatEuclidean_ringOfIntegers_quadraticAlgebra, NumberField.isTotallyComplex_quadraticAlgebra")
+:::definition "dq.mf.bianchi.source" (lean := "IsNatEuclidean, NumberField.isNatEuclidean_ringOfIntegers_iff, NumberField.isNatEuclidean_ringOfIntegers_of_sq_eq_neg, NumberField.isTotallyComplex_of_sq_eq_neg, NumberField.isNatEuclidean_of_forall_exists_abs_norm_sub_lt_one, NumberField.isNatEuclidean_ringOfIntegers_quadraticAlgebra, NumberField.isTotallyComplex_quadraticAlgebra")
 *Source of Bianchi modular form data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/dq.mf.bianchi.source))
 
 The database of Bianchi modular forms was mostly computed by John Cremona using modular symbol algorithms developed in his [1981 DPhil thesis](http://http://www.warwick.ac.uk/staff/J.E.Cremona/theses/JCthesis-scan.pdf) (see also [J. E. Cremona,

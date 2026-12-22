@@ -402,7 +402,7 @@ A {bpref "modcurve"}[modular curve] $`X/\Q` has a *local obstruction* (to ration
 
 When $`X` has {bpref "modcurve.genus"}[genus] $`0` the absence of local obstructions guarantees the existence of rational points, but this is not true in general.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasLocalObstruction`, `AlgebraicGeometry.Scheme.HasPointIn`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.HasLocalObstruction`, `AlgebraicGeometry.Scheme.HasPointIn`, `AlgebraicGeometry.Scheme.PointOver`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction`, `AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_nonempty_pointOver_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.nonempty_pointOver_of_genus_eq_zero_of_hasPointIn`, `QuadraticForm.not_anisotropic_of_isLocallyIsotropic`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.genus"}[]
 :::
