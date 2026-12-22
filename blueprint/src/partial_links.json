@@ -389,7 +389,12 @@
   },
   "belyi.label": {},
   "belyi.primitivization": {},
-  "character.dirichlet.conrey.primitive_generator": {},
+  "character.dirichlet.conrey.primitive_generator": {
+    "TauCeti.conreyGenerator": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
+    "TauCeti.orderOf_conreyGenerator": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
+    "TauCeti.conreyGenerator_le": "TauCeti.NumberTheory.DirichletCharacter.Conrey",
+    "ZMod.orderOf_natCast_prime_pow_eq_totient": "TauCeti.Data.ZMod.OrderOf"
+  },
   "cmf.artin_field": {
     "HeckeRing.GL2.Newform.GaloisRep.artinField": "LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentation",
     "TauCeti.ArtinRep.artinField": "TauCeti.NumberTheory.ArtinRepresentation.ArtinField",
@@ -1753,7 +1758,8 @@
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
     "jacobiTheta_S_smul": "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
     "Real.tsum_eq_tsum_fourier_of_rpow_decay": "Mathlib.Analysis.Fourier.PoissonSummation",
-    "fourier_gaussian_pi": "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform"
+    "fourier_gaussian_pi": "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "jacobiTheta₂'_functional_equation": "Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable"
   },
   "mf.gl2.history.varieties": {
     "WeierstrassCurve.IsModular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",

@@ -160,7 +160,7 @@ for all primes $`p<10^{12}` except two cases:
 
 - for $`p=6692367337`, the Conrey generator is $`7` instead of $`5`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.conreyGenerator`, `TauCeti.orderOf_conreyGenerator`, `TauCeti.conreyGenerator_le`, `ZMod.orderOf_natCast_prime_pow_eq_totient`.
 :::
 
 :::definition "character.dirichlet.degree" (lean := "MulChar.degree, MulChar.degree_eq_totient, Nat.totient, ZMod.card_units_eq_totient")
