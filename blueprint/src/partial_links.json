@@ -1210,12 +1210,12 @@
   },
   "group.lie_type": {
     "QuadraticForm.conformalOrthogonalGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Conformal",
-    "QuadraticForm.conformalSpecialOrthogonalGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Conformal",
-    "Matrix.generalSymplecticGroup": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GaloisImageLabel",
     "Matrix.conformalUnitaryGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Conformal",
-    "QuadraticForm.omegaGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Chevalley",
+    "Matrix.ProjectiveGeneralUnitarySemilinearGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups",
+    "Matrix.ProjectiveSymplecticSemilinearGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups",
+    "AffineEquiv.AffineSymplecticSemilinearGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups",
     "CliffordAlgebra.spinDoubleCoverSpinorNormKernel": "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.DoubleCover",
-    "QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrder",
+    "QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm'": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrderTwo",
     "QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaThree"
   },
   "group.pgroup": {

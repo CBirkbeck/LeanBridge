@@ -1035,7 +1035,7 @@ $`\mathrm{P}\Omega^{+}(n,q)` and $`\mathrm{P}\Omega^{-}(n,q)` are defined in a s
 
 Note that Magma uses slightly different notation.  You can see the  [Magma documentation](https://magma.maths.usyd.edu.au/magma/handbook/text/770) for more details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `QuadraticForm.conformalSpecialOrthogonalGroup`, `Matrix.generalSymplecticGroup`, `Matrix.conformalUnitaryGroup`, `QuadraticForm.omegaGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `Matrix.conformalUnitaryGroup`, `Matrix.ProjectiveGeneralUnitarySemilinearGroup`, `Matrix.ProjectiveSymplecticSemilinearGroup`, `AffineEquiv.AffineSymplecticSemilinearGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm'`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`.
 
 Depends on: {uses "group"}[] {uses "group.affine_general_linear"}[] {uses "group.affine_special_linear"}[] {uses "group.affine_symplectic"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.chevalley"}[] {uses "group.general_linear"}[] {uses "group.orthogonal"}[] {uses "group.simple"}[] {uses "group.special_linear"}[] {uses "group.subgroup"}[] {uses "group.symplectic"}[] {uses "group.unitary"}[]
 :::
