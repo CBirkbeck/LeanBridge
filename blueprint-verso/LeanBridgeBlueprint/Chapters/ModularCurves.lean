@@ -550,6 +550,8 @@ The rational points on a {bpref "modcurve"}[modular curve] $`X_H` may be divided
 
 {bpref "modcurve.genus"}[Genus] zero curves with a rational point are isomorphic to $`\mathbb{P}^1` and therefore have infinitely many rational points.  Genus one curves with a rational point whose {bpref "ag.jacobian"}[Jacobian] has positive Mordell-Weil rank are isomorphic to an {bpref "ec"}[elliptic curve] with infinitely many rational points.  In all other cases, the set of rational points is finite.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero_of_smooth`, `AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos`.
+
 Depends on: {uses "ag.jacobian"}[] {uses "ec"}[] {uses "modcurve"}[] {uses "modcurve.cm_discriminants"}[] {uses "modcurve.cusps"}[] {uses "modcurve.genus"}[]
 :::
 

@@ -63,7 +63,16 @@
     "TauCeti.Place.not_isP1Parametrized_of_genus_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.IsolatedPoint",
     "TauCeti.Divisor.dim": "TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic"
   },
-  "ag.jacobian": {},
+  "ag.jacobian": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor": "TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic",
+    "TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero": "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
+  },
   "ag.modcurve.x0": {
     "Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CompactRiemannSurface",
     "Subgroup.CompactifiedQuotient": "TauCeti.Analysis.Complex.Fuchsian.Compactification.Basic",
@@ -253,7 +262,16 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous"
   },
-  "av.fq.jacobian": {},
+  "av.fq.jacobian": {
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor": "TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic",
+    "TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero": "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
+  },
   "av.fq.l-polynomial": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.HasLPolynomial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.WeilPolynomial",
     "TauCeti.AlgebraicGeometry.AbelianVariety.HasWeilPolynomial.hasLPolynomial_reverse": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.WeilPolynomial",
@@ -2189,6 +2207,16 @@
     "Subgroup.adjoinNegOne": "Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups",
     "Subgroup.relIndex_adjoinNegOne_eq_two": "Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups"
   },
+  "modcurve.rational_points": {
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section": "TauCeti.AlgebraicGeometry.Curves.Genus.Zero",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusZero",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusZero",
+    "AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
+  },
   "modcurve.relative_index": {
     "Subgroup.relIndex": "Mathlib.GroupTheory.Index"
   },
@@ -2492,7 +2520,14 @@
     "QuadraticForm.not_anisotropic_of_isLocallyIsotropic": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy"
   },
   "shimcurve.rational_points": {
-    "TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one": "TauCeti.FieldTheory.FunctionField.Consequences.GenusZero"
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section": "TauCeti.AlgebraicGeometry.Curves.Genus.Zero",
+    "TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one": "TauCeti.FieldTheory.FunctionField.Consequences.GenusZero",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusZero",
+    "AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
   },
   "shimcurve.simple": {
     "AlgebraicGeometry.Scheme.HasSimpleJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian"

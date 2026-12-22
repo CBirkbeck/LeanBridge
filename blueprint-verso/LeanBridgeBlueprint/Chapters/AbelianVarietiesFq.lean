@@ -250,7 +250,7 @@ Depends on: {uses "av.isogeny_class"}[] {uses "av.princ_polarizable"}[]
 
 {bpref "ag.jacobian"}[]
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian`.
 
 Depends on: {uses "ag.jacobian"}[]
 :::
