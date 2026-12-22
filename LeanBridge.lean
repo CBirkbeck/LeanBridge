@@ -92,6 +92,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DifferentialRepresentation
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FamilyDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroConic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse
@@ -102,6 +103,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.IsolatedPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable
@@ -488,6 +490,7 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Orthogonal
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalClassification
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrder
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OtherDihedralSemidirect
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Classes
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL2ZModFive
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.QuasisimpleAlmostSimple
