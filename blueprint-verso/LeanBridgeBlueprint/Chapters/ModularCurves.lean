@@ -134,9 +134,9 @@ For an open subgroup $`H` of $`\GL_2(\widehat{\Z})` with $`\det(H) =\widehat{\Z}
 
 The *width* of a cusp $`c \in \pm H  \backslash \GL_2(\widehat{\Z}) /\langle \delta\rangle` is the number of right cosets it contains, or equivalently the smallest integer $`h` such that $`c\delta^h = c`. The sum of the cusp widths is equal to the {bpref "modcurve.psl2index"}[$`\PSL_2`-index] of $`H`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.adelicCuspWidth`, `Subgroup.adjoinNegOne`, `DoubleCoset.Quotient`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.adelicCuspWidth`, `Subgroup.adjoinNegOne`, `Matrix.GeneralLinearGroup.psl2Index`, `Matrix.GeneralLinearGroup.finiteIndex_of_isOpen`, `Matrix.GeneralLinearGroup.finite_image_mk_rightRel`, `Matrix.GeneralLinearGroup.isLeast_adelicCuspWidth`, `Matrix.GeneralLinearGroup.sum_adelicCuspWidth_eq_psl2Index`.
 
-Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne), [`DoubleCoset.Quotient`](https://taucetiproject.org/review/#/d/DoubleCoset.Quotient).
+Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne).
 
 Depends on: {uses "modcurve.cusps"}[] {uses "modcurve.psl2index"}[]
 :::

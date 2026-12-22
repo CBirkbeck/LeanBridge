@@ -2101,7 +2101,11 @@
     "Matrix.GeneralLinearGroup.adelicCusps": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth",
     "Matrix.GeneralLinearGroup.adelicCuspWidth": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth",
     "Subgroup.adjoinNegOne": "Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups",
-    "DoubleCoset.Quotient": "Mathlib.GroupTheory.DoubleCoset"
+    "Matrix.GeneralLinearGroup.psl2Index": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CongruenceSubgroupOfOpen",
+    "Matrix.GeneralLinearGroup.finiteIndex_of_isOpen": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum",
+    "Matrix.GeneralLinearGroup.finite_image_mk_rightRel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum",
+    "Matrix.GeneralLinearGroup.isLeast_adelicCuspWidth": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum",
+    "Matrix.GeneralLinearGroup.sum_adelicCuspWidth_eq_psl2Index": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum"
   },
   "modcurve.decomposition": {},
   "modcurve.elliptic_points": {

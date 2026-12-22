@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-672 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+674 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -12357,7 +12357,7 @@ open Verso.Genre.Manual
   Magma implementation
   ```
 
-# Varieties › Genus 2 curves (1–15 of 42)
+# Varieties › Genus 2 curves (1–15 of 43)
 
 * [`g2c.aut_grp`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___aut_grp_FLQQ_--statement) — Automorphism group of an algebraic curve. Kind: Errors in the text, Suggested recategorisations. Category: Error found while formalising; Suggested category: ag.
 
@@ -12481,6 +12481,46 @@ open Verso.Genre.Manual
 
   ```
   \text{if }f+h^2/4\text{ has degree }6
+  ```
+
+* [`g2c.end_alg`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___end_alg_FLQQ_--statement) — Endomorphism algebra. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BY (BY6\_endalg, author and review; left out of the merge of v120 by the lead, added at v123). (1) End(A) is the ring of endomorphisms over K (sentence 1), so the last two cases occur when A is isogenous to E₁ × E₂ over K, not over K̄: the sentence was copied from g2c.geom\_end\_alg. A counterexample that needs no data: A = Res\_\{L/ℚ\} E, for an elliptic curve E without CM over a quadratic field L that is not isogenous to its conjugate, has End(A) ⊗ ℚ = ℚ (case 1, A simple over ℚ), yet A\_L is isogenous to E × E\^σ. (2) Being isogenous is a relation between E₁ and E₂: the 'and/or' is left over from g2c.geom\_end\_alg's clause on complex multiplication. (3) The list ends with a semicolon.
+
+  Old:
+
+  ```
+  $E_1\times E_2$ over $\overline K$
+  ```
+
+  New:
+
+  ```
+  $E_1\times E_2$ over $K$
+  ```
+
+  Old:
+
+  ```
+  whether $E_1$ and/or $E_2$ are isogenous or not
+  ```
+
+  New:
+
+  ```
+  whether $E_1$ and $E_2$ are isogenous or not
+  ```
+
+  Old:
+
+  ```
+  5. $\mathrm{M}_2(\Q)$;
+  ```
+
+  New:
+
+  ```
+  5. $\mathrm{M}_2(\Q)$.
   ```
 
 * [`g2c.galois_rep.non_maximal_primes`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___galois_rep___non_maximal_primes_FLQQ_--statement) — Nonmaximal primes associated to genus \$2\$ curve. Kind: Errors in the text. Category: Typo.
@@ -12763,6 +12803,8 @@ open Verso.Genre.Manual
   of which at most $2g+2$, and never exactly $2g+1$, may be rational (defined over the field of definition of the curve); over $\Q$ every other number between $0$ and $2g+2$ occurs.
   ```
 
+# Varieties › Genus 2 curves (16–30 of 43)
+
 * [`g2c.simple_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___simple_equation_FLQQ_--statement) — Simplified equation. Kind: Errors in the text. Category: Error or typo.
 
   Found by the review of 2026-12-04 and checked on 2026-12-07. The site divides 4f + h\^2 by the largest square s\^2 dividing its content (lmfdb/genus2\_curves/web\_g2c.py, simplify\_hyperelliptic), and only then do the two equations coincide when h = 0, as the last paragraph says: with g = 4f + h\^2, h = 0 gives y\^2 = 4f, not y\^2 = f.
@@ -12778,8 +12820,6 @@ open Verso.Genre.Manual
   ```
   with $g\in \Z[x]$ defined by $g:=(4f+h^2)/s^2$, where $s^2$ is the largest square dividing all the coefficients of $4f+h^2$.
   ```
-
-# Varieties › Genus 2 curves (16–30 of 42)
 
 * [`g2c.st_group`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___st_group_FLQQ_--statement) — Sato-Tate group of a genus 2 curve over Q. Kind: Errors in the text. Category: Error or typo.
 
@@ -12909,11 +12949,11 @@ open Verso.Genre.Manual
 
   Its content, the Poonen-Stoll theorem that Sha of a Jacobian has square or twice-square order, holds for all curves, but the knowl serves as the 'has square Sha' flag of the genus 2 database and contrasts genus 1 with genus 2. Another possible category: 'g2c'. Confidence: low.
 
+# Varieties › Genus 2 curves (31–43 of 43)
+
 * [`g2c.hasse_weil_conjecture`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___hasse_weil_conjecture_FLQQ_--statement) — Hasse-Weil conjecture. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Analytic continuation and functional equation of the L-function of an abelian variety over a number field; as a statement about L-functions, it would also fit in 'lfunction'. Another possible category: 'lfunction'. Confidence: medium.
-
-# Varieties › Genus 2 curves (31–42 of 42)
 
 * [`g2c.jac_end_lattice`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___jac_end_lattice_FLQQ_--statement) — Endomorphism lattice. Kind: Suggested recategorisations. Category: Suggested category: av.
 
@@ -13401,7 +13441,7 @@ open Verso.Genre.Manual
 
   Counts of Jacobians in isogeny classes over F\_q.
 
-# Varieties › Modular curves (1–15 of 28)
+# Varieties › Modular curves (1–15 of 29)
 
 * [`modcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-modcurve--statement) — Modular curve. Kind: Errors in the text. Category: Typo.
 
@@ -13465,6 +13505,22 @@ open Verso.Genre.Manual
 
   ```
   $2^2\cdot 4^3$ indicates that there are five **cusp orbits**, 2 of size 2 and 3 of size 4,
+  ```
+
+* [`modcurve.cusp_widths`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusp_widths_FLQQ_--statement) — Cusp widths. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BZ (BZ2\_cusps, author and review). In the knowl a cusp c is a double coset in ±H\\GL₂(Ẑ)/⟨δ⟩, and c⟨δ⟩ = c, so cδʰ = c holds for every integer h: no integer is the smallest such h. The intended condition is on a right coset ±Hg contained in c, and 'smallest integer' needs 'positive', as the solutions form wℤ. All right cosets in c have the same period, so 'for any' reads correctly both as 'for every' and as 'for some'. The companion modcurve.cusp\_orbits also writes cusps as double cosets.
+
+  Old:
+
+  ```
+  the smallest integer $h$ such that $c\delta^h = c$
+  ```
+
+  New:
+
+  ```
+  the smallest positive integer $h$ such that $\pm Hg\delta^h = \pm Hg$ for any right coset $\pm Hg$ contained in $c$
   ```
 
 * [`modcurve.decomposition`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___decomposition_FLQQ_--statement) — Isogeny decomposition of the Jacobian of a modular curve. Kind: Errors in the text. Category: Error or typo.
@@ -13663,6 +13719,8 @@ open Verso.Genre.Manual
   95, 101, 119, 131'
   ```
 
+# Varieties › Modular curves (16–29 of 29)
+
 * [`modcurve.x1mn.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___x1mn___remarks_FLQQ_--statement) — Remarks on \$X\_\{\\mathrm\{arith\},1\}(M,MN)\$. Kind: Errors in the text. Category: Error or typo.
 
   (1 M\*; 0 1) has determinant 1, so as written det(H) = 1, X\_1(M, MN) has canonical field Q(zeta\_MN), and it differs from X\_arith,1(M, MN) also for M \<= 2: for M = 1, N = 3 the groups (1 \*; 0 1) and (1 \*; 0 \*) mod 3 differ and the canonical field is Q(zeta\_3). With (1 M\*; 0 1+M\*), the group that fixes a point of order MN and the Weil pairing on E\[M\], det(H) = \{d : d = 1 mod M\}, so the canonical field is Q(zeta\_M), which is Q exactly when M \<= 2; then every unit is 1 mod M and the two groups coincide, as the sentence says.
@@ -13678,8 +13736,6 @@ open Verso.Genre.Manual
   ```
   \begin{pmatrix} 1 & M* \\ 0 & 1+M* \end{pmatrix}
   ```
-
-# Varieties › Modular curves (16–28 of 28)
 
 * [`modcurve.xfull.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xfull___remarks_FLQQ_--statement) — Remarks on \$X(N)\$. Kind: Errors in the text. Category: Typo.
 
