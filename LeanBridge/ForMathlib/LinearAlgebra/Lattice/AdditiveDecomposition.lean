@@ -15,9 +15,11 @@ An orthogonal decomposition `L = L₁ ⊕ L₂` into nonzero summands writes `B`
 nonzero, so an additively indecomposable lattice is orthogonally indecomposable.
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse` shows that the converse
 fails for the root lattice `A₂` but holds for unimodular lattices, so that `ℤ` and `E₈` are
-additively indecomposable. The rest of the theorem of Mordell and Ko, that `E₆` and `E₇` are
-additively indecomposable and that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable
-lattices of rank at most `8`, is not formalised.
+additively indecomposable, and
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual` shows that `E₆` and `E₇` are
+additively indecomposable too, through their dual lattices. The rest of the theorem of Mordell and
+Ko, that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable lattices of rank at most
+`8`, is not formalised.
 
 ## Main definitions
 

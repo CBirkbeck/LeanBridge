@@ -14,7 +14,8 @@ imaginary quadratic fields". We prove that they are imaginary quadratic and Eucl
 field `K` of degree `2` containing a square root `θ` of `-d`, with `d` one of `1, 2, 3, 7, 11`, `K`
 is totally complex and its ring of integers is Euclidean in the sense of the LMFDB (LMFDB
 `ring.euclidean_domain`, `IsNatEuclidean`), for the absolute value of the norm. That no other
-imaginary quadratic field is Euclidean (Motzkin) is not proved here.
+imaginary quadratic field is Euclidean, for any Euclidean function, is Motzkin's theorem
+(`NumberField.isWellFoundedEuclidean_ringOfIntegers_iff`, in `MotzkinEuclidean.lean`).
 
 Every element of `K` is `u + v θ` with `u, v ∈ ℚ`, of norm `u² + d v²` (by Cayley–Hamilton in the
 quadratic extension `K / ℚ`, Mathlib's `Algebra.IsQuadraticExtension`). The ring of integers of `K`

@@ -11,8 +11,10 @@ has no real points, or no `ℚ_p`-points for some prime `p`. For a field extensi
 `L`-point of a scheme `X` over `K` is a `K`-morphism `Spec L → X`. A rational point gives points
 over every extension of `ℚ`, so a scheme with a local obstruction has no rational point.
 
-That a curve of genus `0` without local obstruction has a rational point (Hasse–Minkowski) is not
-formalised.
+A smooth proper curve of genus `0` over `ℚ` without local obstruction has a rational point, by the
+Hasse–Minkowski theorem
+(`AlgebraicGeometry.Scheme.not_hasLocalObstruction_iff_nonempty_pointOver_of_genus_eq_zero` in
+`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse`).
 
 ## Main definitions
 

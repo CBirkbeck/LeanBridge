@@ -1,7 +1,6 @@
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
-import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness
-import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootSublattice
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.OrthogonalSquare
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeDynkin
+import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic
 
 /-!
 # The converse for additively indecomposable lattices
@@ -11,10 +10,10 @@ indecomposable (`TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonal
 The converse fails in general, but holds for unimodular lattices.
 
 The root lattice `A₂` (`TauCeti.IntegralLattice.typeARootLattice 2`), positive definite of
-determinant `3`, is indecomposable: its two simple roots have norm `2`, so each lies in one summand
-of an orthogonal decomposition, and in the same one, as they are not orthogonal. But its Gram matrix
-`(2,-1;-1,2)` in the basis of simple roots is the sum of the Gram matrices `(1,-1;-1,1)` and
-`(1,0;0,1)` of two nonzero positive semidefinite integral forms.
+determinant `3`, is indecomposable, as its Dynkin diagram is connected
+(`TauCeti.DynkinType.isOrthogonallyIndecomposable_rootLattice`). But its Gram matrix `(2,-1;-1,2)`
+in the basis of simple roots is the sum of the Gram matrices `(1,-1;-1,1)` and `(1,0;0,1)` of two
+nonzero positive semidefinite integral forms.
 
 Let `L` be a unimodular positive definite lattice with form `B`, and `B = B₁ + B₂` with `B₁` and
 `B₂` symmetric, integral and positive semidefinite. By unimodularity `B₁ x y = B (f x) y` for an
@@ -27,11 +26,12 @@ So `L = f(L) ⊕ ker f` is an orthogonal decomposition, and if `L` is indecompos
 `f = 1`, that is `B₁ = 0` or `B₂ = 0`.
 
 In particular the unimodular lattices `ℤ` (`TauCeti.IntegralLattice.rankOne 1`, indecomposable as
-every lattice of rank one) and `E₈` (`TauCeti.IntegralLattice.typeE₈RootLattice`, indecomposable by
-Tau Ceti's `TauCeti.IntegralLattice.isOrthIndecomposable_integralForm_typeE₈RootLattice`) are
-additively indecomposable. The rest of the theorem of Mordell and Ko, that `E₆` and `E₇` are
-additively indecomposable and that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable
-lattices of rank at most `8`, is not formalised.
+every lattice of rank one) and `E₈` (`TauCeti.IntegralLattice.typeE₈RootLattice`, indecomposable as
+its Dynkin diagram is connected) are additively indecomposable. The lattices `E₆` and `E₇`, which
+are not unimodular, are additively indecomposable by
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual`. The rest of the theorem of
+Mordell and Ko, that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable lattices of
+rank at most `8`, is not formalised.
 
 ## Main results
 
@@ -58,7 +58,7 @@ lattices of rank at most `8`, is not formalised.
   `lattice.additively_indecomposable`): the lattices `ℤ` and `E₈` are additively indecomposable.
 -/
 
-open LinearMap Module TauCeti IntegralLattice
+open LinearMap Module TauCeti DynkinType IntegralLattice
 
 open LinearMap (BilinForm)
 
@@ -156,32 +156,10 @@ private lemma integralForm_typeASimpleRootBasis (n : ℕ) (i j : Fin n) :
   rw [← gramMatrix_apply, gramMatrix_typeASimpleRootBasis]
 
 /-- **The root lattice `A₂` is (orthogonally) indecomposable** (LMFDB
-`lattice.additively_indecomposable`): its simple roots have norm `2`, so each lies in one summand of
-an orthogonal decomposition, and in the same one, as they are not orthogonal. -/
+`lattice.additively_indecomposable`), as its Dynkin diagram is connected. -/
 lemma isOrthogonallyIndecomposable_typeARootLattice_two :
-    (typeARootLattice 2).IsOrthogonallyIndecomposable := by
-  let b : Basis (Fin 2) ℤ (typeARootLattice 2) := typeASimpleRootBasis 2
-  have hirr (i : Fin 2) : (typeARootLattice 2).integralForm.IsOrthIrreducible (b i) :=
-    (isPosDef_typeARootLattice 2).isOrthIrreducible_of_mem_vectorsOfNorm_two
-      (isEven_typeARootLattice 2) <| (mem_vectorsOfNorm_natCast _).mpr <|
-        integralNorm_typeASimpleRootBasis 2 i
-  have key (P Q : Submodule ℤ (typeARootLattice 2)) (hPQ : IsCompl P Q) (h0 : b 0 ∈ P)
-      (h1 : b 1 ∈ P) : Q = ⊥ := by
-    have hP : P = ⊤ := eq_top_iff.mpr <| b.span_eq ▸ Submodule.span_le.mpr <|
-      Set.range_subset_iff.mpr fun i ↦ by fin_cases i <;> assumption
-    exact eq_bot_of_isCompl_top (hP ▸ hPQ.symm)
-  refine (typeARootLattice 2).isOrthogonallyIndecomposable_iff.mpr
-    ⟨nontrivial_of_ne (b 0) 0 (b.ne_zero 0), fun S T hST horth ↦ ?_⟩
-  have hmem (i : Fin 2) : b i ∈ T ∨ b i ∈ S :=
-    (hirr i).mem_or_mem_of_mem_sup (fun y hy x hx ↦ horth x hx y hy)
-      (hST.symm.sup_eq_top ▸ Submodule.mem_top)
-  rcases hmem 0 with h0 | h0 <;> rcases hmem 1 with h1 | h1
-  · exact Or.inl (key T S hST.symm h0 h1)
-  · exact absurd ((integralForm_typeASimpleRootBasis 2 1 0).symm.trans (horth _ h1 _ h0))
-      (by decide)
-  · exact absurd ((integralForm_typeASimpleRootBasis 2 0 1).symm.trans (horth _ h0 _ h1))
-      (by decide)
-  · exact Or.inr (key S T hST h0 h1)
+    (typeARootLattice 2).IsOrthogonallyIndecomposable :=
+  rootLattice_A 2 (isSimplyLaced_A 2) ▸ (A 2).isOrthogonallyIndecomposable_rootLattice _ (by simp)
 
 /-- **The root lattice `A₂` is not additively indecomposable** (LMFDB
 `lattice.additively_indecomposable`), so the converse of
@@ -221,16 +199,10 @@ lemma isOrthogonallyIndecomposable_of_finrank_eq_one (h : finrank ℤ L = 1) :
   · exact Or.inl (Submodule.finrank_eq_zero.mp h0)
   · exact Or.inr (Submodule.finrank_eq_zero.mp h0)
 
-/-- **The lattice `E₈` is (orthogonally) indecomposable**: Tau Ceti's
-`TauCeti.IntegralLattice.isOrthIndecomposable_integralForm_typeE₈RootLattice`, through
-`LinearMap.BilinForm.isOrthogonallyIndecomposable_restrict_iff_isOrthIndecomposable`. -/
+/-- **The lattice `E₈` is (orthogonally) indecomposable**, as its Dynkin diagram is connected. -/
 lemma isOrthogonallyIndecomposable_typeE₈RootLattice :
     typeE₈RootLattice.IsOrthogonallyIndecomposable :=
-  typeE₈RootLattice.isOrthogonallyIndecomposable_iff.mpr <|
-    ((BilinForm.isOrthogonallyIndecomposable_restrict_iff_isOrthIndecomposable ⊤
-      typeE₈RootLattice.isSymm_integralForm.isRefl
-      isPosDef_typeE₈RootLattice.posDef_toQuadraticMap_integralForm.anisotropic).mpr
-      isOrthIndecomposable_integralForm_typeE₈RootLattice).congr Submodule.topEquiv fun _ _ ↦ rfl
+  rootLattice_E8 isSimplyLaced_E8 ▸ E8.isOrthogonallyIndecomposable_rootLattice _ valid_E8
 
 /-- **The lattice `ℤ` is additively indecomposable** (LMFDB `lattice.additively_indecomposable`):
 `TauCeti.IntegralLattice.rankOne 1` is positive definite, unimodular and, of rank one,

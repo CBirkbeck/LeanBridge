@@ -4,6 +4,7 @@ import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingField
 import LeanBridge.ForMathlib.Algebra.AlgebraicGroup.TorusSplittingFieldExistence
 import LeanBridge.ForMathlib.Algebra.Category.DualPairCat
 import LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean
+import LeanBridge.ForMathlib.Algebra.EuclideanDomain.WellFoundedEuclidean
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.Closure
 import LeanBridge.ForMathlib.Algebra.Group.Subgroup.InducedOperation
 import LeanBridge.ForMathlib.Algebra.Lie.UniversalEnveloping.ComplexPslTwo
@@ -90,6 +91,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.DoubleCoverWeierstrass
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FamilyDimension
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.FiniteSetAffineOpen
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingVector
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroConic
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GenusZeroHasse
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPointModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Gonality
@@ -501,6 +504,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelExponent
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
@@ -545,6 +549,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExiste
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.PackingDensity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeDynkin
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootSublattice
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.SignatureEigenvalues
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Similarity
@@ -1448,6 +1453,7 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.MaximalCMSubfield
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MinRootDiscr
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MinimalSibling
 import LeanBridge.ForMathlib.NumberTheory.NumberField.MonomialOrder
+import LeanBridge.ForMathlib.NumberTheory.NumberField.MotzkinEuclidean
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Ostrowski
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis
 import LeanBridge.ForMathlib.NumberTheory.NumberField.Place
