@@ -2534,11 +2534,11 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient"
   },
   "st_group.subsupgroups": {
-    "SatoTateGroup.IsMaximalSubgroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MaximalSubgroup",
-    "SatoTateGroup.IsMinimalSupergroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
-    "SatoTateGroup.IsMinimalRationalSupergroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
-    "SatoTateGroup.IsRational": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational",
-    "SatoTateGroup.trivialGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MinimalSupergroupInfinite",
+    "Subgroup.ClosedConjClasses": "LeanBridge.ForMathlib.Topology.Algebra.Group.ClosedSubgroupConj",
+    "SatoTateGroup.conjClass": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.ConjugacyOrder",
+    "SatoTateGroup.conjClassesWithIdentityComponent": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.ConjugacyOrder",
+    "Subgroup.ClosedConjClasses.mk_le_mk": "LeanBridge.ForMathlib.Topology.Algebra.Group.ClosedSubgroupConj",
+    "Subgroup.smul_eq_self_of_le_smul": "LeanBridge.ForMathlib.Topology.Algebra.Group.ClosedSubgroupConj",
     "SatoTateGroup.finite_setOfPred_isMaximalSubgroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MaximalSubgroupFinite",
     "SatoTateGroup.finiteIndex_connectedComponentOfOne": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.LieGroup",
     "SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MinimalSupergroupInfinite"

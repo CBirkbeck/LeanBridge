@@ -342,7 +342,7 @@ The set of {bpref "st_group.subgroups"}[maximal subgroups] of a Sato-Tate group 
 
 For rational Sato-Tate groups the set of minimal supergroups that are also rational is finite, and we restrict to these when listing minimal supergroups of rational Sato-Tate groups; for irrational Sato-Tate groups we list just the first few minimal supergroups.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsMaximalSubgroup`, `SatoTateGroup.IsMinimalSupergroup`, `SatoTateGroup.IsMinimalRationalSupergroup`, `SatoTateGroup.IsRational`, `SatoTateGroup.trivialGroup`, `SatoTateGroup.finite_setOfPred_isMaximalSubgroup`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`, `SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.ClosedConjClasses`, `SatoTateGroup.conjClass`, `SatoTateGroup.conjClassesWithIdentityComponent`, `Subgroup.ClosedConjClasses.mk_le_mk`, `Subgroup.smul_eq_self_of_le_smul`, `SatoTateGroup.finite_setOfPred_isMaximalSubgroup`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`, `SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup`.
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[] {uses "st_group.subgroups"}[] {uses "st_group.supgroups"}[] {uses "st_group.weight"}[]
 :::
