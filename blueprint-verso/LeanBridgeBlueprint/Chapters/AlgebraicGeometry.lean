@@ -441,7 +441,7 @@ If $`X` has a $`k`-rational point, then $`J(k)` is isomorphic to the group of de
 
 The Torelli theorem states that if $`X` and $`Y` are curves whose Jacobians are isomorphic as \*principally polarized\* abelian varieties, then $`X` and $`Y` are isomorphic.  It is possible, however, for non-isomorphic curves to have Jacobians that are isomorphic as unpolarized abelian varieties.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`, `AlgebraicGeometry.Scheme.abelJacobiMorphism`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso`, `AlgebraicGeometry.Scheme.isFinite_abelJacobiMorphism`, `AlgebraicGeometry.Scheme.not_isClosedImmersion_abelJacobiMorphism`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`.
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
