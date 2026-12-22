@@ -1628,6 +1628,7 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.OrthogonalWeyl
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.OrthogonalYoung
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Rational
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.RealLieGroup
+import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SecondTraceMomentElliptic
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SpBridge
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SpCartan
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SpGroupAction
