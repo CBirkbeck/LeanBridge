@@ -1262,6 +1262,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CompactRiemannSurface
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CongruenceSubgroupOfOpen
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.EllipticPoints
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Entanglement
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve

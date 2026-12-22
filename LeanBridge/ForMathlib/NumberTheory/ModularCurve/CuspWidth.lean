@@ -6,11 +6,13 @@ import Mathlib.GroupTheory.DoubleCoset
 
 For an open subgroup `H` of `GL₂(ℤ̂)` with `det(H) = ℤ̂ˣ`, the cusps of `H` are the double cosets
 `±H \ GL₂(ℤ̂) / ⟨δ⟩` for `δ = [[1, 1], [0, 1]]`, and the width of a cusp is the number of right
-cosets `±Hg` it contains, equivalently the least `h > 0` with `cδʰ = c`. As in
+cosets `±Hg` it contains, equivalently the least `h > 0` with `±Hgδʰ = ±Hg` for any of them. As in
 `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product `∏_ℓ GL₂(ℤ_ℓ)`.
 
-That the cusps correspond to the cusps of the modular curve `X_H`, that the widths are finite for
-open `H`, and that they sum to the `PSL₂`-index of `H` are not formalised.
+For a subgroup `H` of finite index, such as an open one, there are finitely many cusps, and their
+widths are finite and are these least periods; for open `H` with `det(H) = ℤ̂ˣ` the widths sum to
+the `PSL₂`-index of `H` (`LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum`). That the
+cusps correspond to the cusps of the modular curve `X_H` is not formalised.
 
 ## Main definitions
 
