@@ -20,9 +20,10 @@ same level of `⟨H, -I⟩`.
 
 As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
 `∏_ℓ GL₂(ℤ_ℓ)`, and a conjugate `g H g⁻¹` is the pointwise action `g • H` of `g ∈ ConjAct GL₂(ℤ̂)`.
-The genus is the rational number `Matrix.GeneralLinearGroup.adelicGenus` given by the genus formula;
-that it is a nonnegative integer, that it is invariant under conjugation, and that `H` and `H'` have
-the same genus, as the label `M.j.g.c.m` of `H'` says, are not formalised.
+The genus is the rational number `Matrix.GeneralLinearGroup.adelicGenus` given by the genus formula,
+a nonnegative integer (`Matrix.GeneralLinearGroup.adelicGenus_eq_genus`); that it is invariant under
+conjugation, and that `H` and `H'` have the same genus, as the label `M.j.g.c.m` of `H'` says, are
+not formalised.
 
 ## Main definitions
 

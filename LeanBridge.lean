@@ -1270,6 +1270,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.MinimalTwist
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Necklace

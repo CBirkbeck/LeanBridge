@@ -17,9 +17,11 @@ applied to `Γ_H` inside `SL₂(ℤ/Nℤ)` and the reductions of the three matri
 values in `∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ) = GL₂(ℤ/Nℤ)`, and that of `GL₂(ℤ_ℓ)` in
 `GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`; `SL₂` is the kernel of the determinant there.
 
-That `g(H)` is a nonnegative integer, independent of the choice of `N` among the multiples of the
-level, and equal to the genus of the geometric components of the modular curve `X_H` and of the
-Riemann surface `Γ \ ℍ*` for the inverse image `Γ` of `Γ_H` in `SL₂(ℤ)` is not formalised.
+That `g(H)` is a nonnegative integer, the genus of the compact Riemann surface `Γ \ ℍ*` for the
+inverse image `Γ` of `Γ_H` in `SL₂(ℤ)`, is proved for every `H` in
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison`. That it is
+independent of the choice of `N` among the multiples of the level, and equal to the genus of the
+geometric components of the modular curve `X_H`, is not formalised.
 
 ## Main definitions
 
@@ -44,8 +46,12 @@ noncomputable def numFixedRightCosets (σ : G) : ℕ :=
 /-- The **genus formula** `1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2` for a subgroup `Γ` of a group `G` and
 elements `σ₂, σ₃, δ ∈ G`: `i` is the index of `Γ`, `ν₂` and `ν₃` are the numbers of right cosets of
 `Γ` fixed by `σ₂` and `σ₃`, and `ν_∞` is the number of double cosets `Γ \ G / ⟨δ⟩`, the orbits of
-the right cosets under the right action of `δ`. For `G = SL₂(ℤ)` or `SL₂(ℤ/Nℤ)` and the matrices
-`[[0, 1], [-1, 0]]`, `[[0, 1], [-1, -1]]` and `[[1, 1], [0, 1]]`, this is the genus of `Γ`. -/
+the right cosets under the right action of `δ`. For `G = SL₂(ℤ)` and the matrices
+`[[0, 1], [-1, 0]]`, `[[0, 1], [-1, -1]]` and `[[1, 1], [0, 1]]`, this is the genus of `Γ` if `Γ`
+has finite index and contains `-1`, and for `G = SL₂(ℤ/Nℤ)` with `N ≥ 1` and the reductions of these
+matrices it is the genus of the inverse image of `Γ` in `SL₂(ℤ)` if `Γ` contains `-1` (see
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison`). Without `-1` it
+need not be: for the principal congruence subgroup `Γ(3)` it is `-1`, while `X(3)` has genus `0`. -/
 noncomputable def modularGenusFormula (σ₂ σ₃ δ : G) : ℚ :=
   1 + Γ.index / 12 - Γ.numFixedRightCosets σ₂ / 4 - Γ.numFixedRightCosets σ₃ / 3 -
     Nat.card (DoubleCoset.Quotient (Γ : Set G) (zpowers δ)) / 2
