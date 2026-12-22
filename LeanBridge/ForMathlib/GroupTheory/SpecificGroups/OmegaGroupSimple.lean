@@ -33,7 +33,9 @@ the centre, and LeanBridge's `QuadraticForm.projectiveOmegaGroup`, the quotient 
 
 The knowl's "`PΩ(n, q)` is simple for odd `n ≥ 3`" fails for `(n, q) = (3, 3)`:
 `PΩ(3, 3) ≅ PSL(2, 3) ≅ A₄` is not simple. Dimension `3`, where `Ω(3, q) ≅ PSL(2, q)`, is treated in
-`OmegaThree.lean`, the case `(3, 3)` included; even `q` is not treated.
+`OmegaThree.lean`, the case `(3, 3)` included. Even `q`, where `Ω(2m + 1, q) = SO(2m + 1, q)` is
+isomorphic to `Sp(2m, q)`, is treated in `OrthogonalSymplecticTwo.lean`, with the two further
+exceptions `(3, 2)` and `(5, 2)`.
 
 ## Main definitions
 

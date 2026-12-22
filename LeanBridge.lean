@@ -488,12 +488,16 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaGroupSimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaThree
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Orthogonal
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalClassification
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalHyperbolicPair
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrder
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrderTwo
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalSymplecticTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OtherDihedralSemidirect
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Classes
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL2ZModFive
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.QuasisimpleAlmostSimple
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SpecialLinearAdjoint
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SpinCover
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SupersolvableExamples
