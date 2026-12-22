@@ -14,9 +14,12 @@ Gassmann equivalence in the finite quotient `GL₂(ℤ/Nℤ)` of `GL₂(ℤ̂)` 
 factor. As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
 `∏_ℓ GL₂(ℤ_ℓ)` and `GL₂(ℤ/Nℤ)` the product `∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`.
 
-That Gassmann equivalence does not depend on the choice of the multiple `N` of the levels, and
-that Gassmann equivalent open subgroups have the same level, index and genus, and modular curves
-with isogenous Jacobians (Prasad–Rajan), are not formalised.
+That Gassmann equivalence does not depend on the choice of the multiple `N` of the levels, and that
+Gassmann equivalent open subgroups have the same level and index, and the same genus when the
+determinant of one of them is surjective, are proved in
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants`. The same genus without that
+condition, and the isogeny of the Jacobians of their modular curves (Prasad–Rajan), are not
+formalised.
 
 ## Main definitions
 
