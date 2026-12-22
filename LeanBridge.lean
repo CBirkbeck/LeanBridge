@@ -903,9 +903,12 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaChi35
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaCuspForms
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaFiltration
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaStructureTheorem
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.InvariantMeasure
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.JacobianDeterminant
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.JacobianDiagonal

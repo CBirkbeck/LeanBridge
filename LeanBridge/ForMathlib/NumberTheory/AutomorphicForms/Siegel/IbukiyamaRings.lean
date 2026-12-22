@@ -114,8 +114,9 @@ noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → �
 
 /-- The **graded ring** `M_*(Γ) = ⊕_{k ≥ 0} M_k(Γ)` of scalar-valued Siegel modular forms of
 degree `n` on `Γ` (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_4`), as the sum of
-the spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. The sum is direct, and a subalgebra,
-which is not proved here. -/
+the spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. The sum is direct, and a subalgebra, which
+is not proved here, except that the sum is direct for `Sp(4, ℤ)`
+(`SiegelUpperHalfSpace.iSupIndep_scalarModularForms`). -/
 noncomputable def gradedModularForms : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, scalarModularForms k Γ
 
