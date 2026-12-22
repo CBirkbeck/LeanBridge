@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-676 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+673 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -1081,21 +1081,9 @@ open Verso.Genre.Manual
   The Galois mean slope can be computed as a weighted average of the {{KNOWL('lf.slopes', 'wild Artin slopes')}} of $K$ and of $(t-1)/t$, where $t$ is the {{KNOWL('lf.tame_degree', 'tame degree')}} of $K$.
   ```
 
-* [`lf.heights`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___heights_FLQQ_--statement) — Heights of an extension. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
+* [`lf.heights`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___heights_FLQQ_--statement) — Heights of an extension. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
-  Residue degree f = 1 means totally ramified, not unramified. Also: The sentence is right for every ramified L/K (then K ⊆ K\_f ⊊ L\_1). For L/K unramified with L ≠ K the ramification polygon, which is that of L over its maximal unramified subextension K\_f, has no segment, so r = 0 and L\_r = L fails; starting the chain at K\_f covers this case too. Proved in LeanBridge in both forms (round AN: ramificationTower, self\_mem\_ramificationTower\_iff).
-
-  Old:
-
-  ```
-  If $L/K$ is unramified (i.e., $f=1$)
-  ```
-
-  New:
-
-  ```
-  If $L/K$ is totally ramified (i.e., $f=1$)
-  ```
+  The sentence is right for every ramified L/K (then K ⊆ K\_f ⊊ L\_1). For L/K unramified with L ≠ K the ramification polygon, which is that of L over its maximal unramified subextension K\_f, has no segment, so r = 0 and L\_r = L fails; starting the chain at K\_f covers this case too. Proved in LeanBridge in both forms (round AN: ramificationTower, self\_mem\_ramificationTower\_iff).
 
   Old:
 
@@ -13521,7 +13509,7 @@ open Verso.Genre.Manual
 
   Counts of Jacobians in isogeny classes over F\_q.
 
-# Varieties › Modular curves (1–15 of 29)
+# Varieties › Modular curves (1–15 of 27)
 
 * [`modcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-modcurve--statement) — Modular curve. Kind: Errors in the text. Category: Typo.
 
@@ -13569,22 +13557,6 @@ open Verso.Genre.Manual
 
   ```
   -3,-4,-7,-8,-11,-12,-16,-19,-27,-28,-43,-67,-163,
-  ```
-
-* [`modcurve.cusp_orbits`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusp_orbits_FLQQ_--statement) — Cusp orbits. Kind: Errors in the text. Category: Error or typo.
-
-  2²·4³ means three orbits of size 4 (2·2 + 3·4 = 16 cusps); also a typo.
-
-  Old:
-
-  ```
-  $2^2\cdot 4^3$ indcates that there are five **cusp orbits**, 2 of size 2 and 3 of size 3,
-  ```
-
-  New:
-
-  ```
-  $2^2\cdot 4^3$ indicates that there are five **cusp orbits**, 2 of size 2 and 3 of size 4,
   ```
 
 * [`modcurve.cusp_widths`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusp_widths_FLQQ_--statement) — Cusp widths. Kind: Errors in the text. Category: Error or typo.
@@ -13783,24 +13755,6 @@ open Verso.Genre.Manual
   When $\det(H)=\widehat\Z^\times$, this is equal to the {{KNOWL('modcurve.index','index')}} of the modular curve when $-1 \in H$, and equals half the index if $-1 \notin H$.
   ```
 
-* [`modcurve.relative_index`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___relative_index_FLQQ_--statement) — Index of a modular map. Kind: Errors in the text. Category: Error or typo.
-
-  An inclusion H ≤ G induces a map X\_H → X\_G (compare 'modcurve.modular\_cover').
-
-  Old:
-
-  ```
-  Given a map $f : X_G \to X_H$
-  ```
-
-  New:
-
-  ```
-  Given a map $f : X_H \to X_G$
-  ```
-
-# Varieties › Modular curves (16–29 of 29)
-
 * [`modcurve.x0.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___x0___remarks_FLQQ_--statement) — Remarks on \$X\_0(N)\$. Kind: Errors in the text. Category: Error or typo.
 
   Of the 41 bielliptic levels listed just before, the 30 non-hyperelliptic ones are 34, 38, 42, 43, 44, 45, 51, 53, 54, 55, 56, 60, 61, 62, 63, 64, 65, 69, 72, 75, 79, 81, 83, 89, 92, 94, 95, 101, 119, 131 (Bars); the list has 102, which is not one of the 41, in place of 101.
@@ -13832,6 +13786,8 @@ open Verso.Genre.Manual
   ```
   \begin{pmatrix} 1 & M* \\ 0 & 1+M* \end{pmatrix}
   ```
+
+# Varieties › Modular curves (16–27 of 27)
 
 * [`modcurve.xfull.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xfull___remarks_FLQQ_--statement) — Remarks on \$X(N)\$. Kind: Errors in the text. Category: Typo.
 
@@ -14017,22 +13973,6 @@ open Verso.Genre.Manual
 
   ```
   when $N = 1$ and $\operatorname{nrd}(\widehat{O}^\times) = \widehat{\Z}^\times$ (for instance when $O$ is maximal or Eichler), the **level $1$ Shimura curve associated to $O$** can
-  ```
-
-* [`shimcurve.decomposition`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___decomposition_FLQQ_--statement) — Isogeny decomposition of the Jacobian of a Shimura curve. Kind: Errors in the text. Category: Error or typo.
-
-  The example newform is 13.2.e.a (as earlier in the same sentence).
-
-  Old:
-
-  ```
-  newform labelled $\texttt{13.2.3.a}$
-  ```
-
-  New:
-
-  ```
-  newform labelled $\texttt{13.2.e.a}$
   ```
 
 * [`shimcurve.disco`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___disco_FLQQ_--statement) — Discriminant of a quaternion order. Kind: Errors in the text. Category: Error or typo.
