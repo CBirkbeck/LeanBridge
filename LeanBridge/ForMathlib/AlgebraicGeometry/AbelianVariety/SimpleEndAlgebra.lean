@@ -18,12 +18,15 @@ dimension `1` or `2` over `ℚ`, and a division algebra of dimension `2` over `�
 quadratic field (`d > 1`) or an imaginary quadratic field (`d < 0`), the first three cases of the
 knowl.
 
-The hypothesis is that every nonzero element of `End0 A` is a unit. Tau Ceti proves it for its
-simple abelian varieties, the nonzero ones without proper nonzero abelian subvarieties
+The hypothesis is that every nonzero element of `End0 A` is a unit. It holds in dimension one
+(`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). Tau Ceti proves it for its simple abelian varieties,
+the nonzero ones without proper nonzero abelian subvarieties
 (`TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_of_ne_zero`), but that module cannot be
-imported together with LeanBridge's simplicity (LMFDB `ag.simple`), a declaration of the same
-name. For LeanBridge's simplicity, not being isogenous to a product of abelian varieties of lower
-dimension, it would follow from Poincaré's complete reducibility, which no tree has.
+imported together with LeanBridge's simplicity (LMFDB `ag.simple`), a declaration of the same name.
+For LeanBridge's simplicity, not being isogenous to a product of abelian varieties of lower
+dimension, it would follow from Poincaré's complete reducibility, which no tree has; conversely, in
+characteristic zero, it makes `A` simple in LeanBridge's sense when `End0 A` is nonzero
+(`LeanBridge.isSimple_of_isUnit_of_ne_zero`).
 
 ## Main results
 
@@ -102,8 +105,8 @@ lemma finiteDimensional_end0 (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h0 : A
     Nat.pos_of_ne_zero fun h' ↦ h0 <| by rw [← h, h', Nat.cast_zero]
   exact .of_finrank_pos <| Nat.pos_of_dvd_of_pos (finrank_end0_dvd hA h.symm) hpos
 
-/-- **The endomorphism algebra of an abelian variety of dimension one over `ℚ` is `ℚ`**, once it
-is a division algebra. -/
+/-- **The endomorphism algebra of an abelian variety of dimension one over `ℚ` is `ℚ`**, once it is
+a division algebra, as it always is (`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). -/
 lemma nonempty_end0_algEquiv_rat (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1 : A.dim = 1) :
     Nonempty (End0 A ≃ₐ[ℚ] ℚ) :=
   ⟨(AlgEquiv.ofBijective (Algebra.ofId ℚ (End0 A)) <|
@@ -111,10 +114,10 @@ lemma nonempty_end0_algEquiv_rat (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1
       finrank_end0_dvd hA <| h1.trans Nat.cast_one.symm).symm⟩
 
 /-- **The endomorphism algebra of a power of an abelian variety of dimension one over `ℚ` is a
-matrix algebra over `ℚ`**, once `End0 A` is a division algebra. For the square of an elliptic curve
-over `ℚ`, simple in Tau Ceti's sense (Tau Ceti's `isSimple_of_dim_eq_one`), so that its `End0` is a
-division algebra (`TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_of_ne_zero`), this is
-the last case `M₂(ℚ)` of LMFDB `g2c.end_alg`. -/
+matrix algebra over `ℚ`**, once `End0 A` is a division algebra, as it always is
+(`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). For the square of an elliptic curve over `ℚ` this is
+the last case `M₂(ℚ)` of LMFDB `g2c.end_alg`
+(`LeanBridge.nonempty_end0_pi_toAbelianVariety_algEquiv_matrix`). -/
 lemma nonempty_end0_pi_algEquiv_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1 : A.dim = 1) :
     Nonempty (End0 (∏ᶜ fun _ : ι ↦ A) ≃ₐ[ℚ] Matrix ι ι ℚ) :=
