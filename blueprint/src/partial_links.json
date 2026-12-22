@@ -2084,7 +2084,13 @@
   },
   "mf.siegel.theta_constant": {
     "SiegelUpperHalfSpace.thetaConstant": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant",
-    "SiegelUpperHalfSpace.thetaConstant_zero_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant"
+    "TauCeti.riemannThetaChar": "TauCeti.Analysis.SpecialFunctions.RiemannTheta.Basic",
+    "SiegelUpperHalfSpace.thetaConstant_eq_riemannThetaChar": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantRiemannTheta",
+    "SiegelUpperHalfSpace.summable_norm_thetaConstant_term": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantRiemannTheta",
+    "SiegelUpperHalfSpace.hasSum_thetaConstant": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantRiemannTheta",
+    "SiegelUpperHalfSpace.thetaConstant_zero_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant",
+    "SiegelUpperHalfSpace.thetaConstant_smul_of_mem_siegelParabolic": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaTransformation",
+    "SiegelUpperHalfSpace.IgusaLevelTwo.thetaConstant_pow_four_mem_scalarModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoModularity"
   },
   "mf.siegel.theta_series": {
     "SiegelUpperHalfSpace.latticeTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries",

@@ -1235,7 +1235,7 @@ to some subgroup of the integral
 {bpref "group.sp2gr"}[symplectic group]
 with some character.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.thetaConstant`, `SiegelUpperHalfSpace.thetaConstant_zero_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SiegelUpperHalfSpace.thetaConstant`, `TauCeti.riemannThetaChar`, `SiegelUpperHalfSpace.thetaConstant_eq_riemannThetaChar`, `SiegelUpperHalfSpace.summable_norm_thetaConstant_term`, `SiegelUpperHalfSpace.hasSum_thetaConstant`, `SiegelUpperHalfSpace.thetaConstant_zero_zero`, `SiegelUpperHalfSpace.thetaConstant_smul_of_mem_siegelParabolic`, `SiegelUpperHalfSpace.IgusaLevelTwo.thetaConstant_pow_four_mem_scalarModularForms`.
 :::
 
 :::definition "mf.siegel.theta_series"
