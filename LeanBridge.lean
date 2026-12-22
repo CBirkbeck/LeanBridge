@@ -1352,6 +1352,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralCu
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHecke
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralWeight
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralWeightFinite
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.JacobiThetaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ModularForm
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.Poincare
@@ -1453,6 +1454,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresenta
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentationUniqueness
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageType
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist
