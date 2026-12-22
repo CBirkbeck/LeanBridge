@@ -560,8 +560,10 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.IndefiniteUnimodular
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Invariants
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Label
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.LabelClassNumber
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.LatticePackingValues
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.MartinetSchurmannForm
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.MinkowskiSuccessiveMinima
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.NamedLattices

@@ -16,7 +16,8 @@ that the minimum is `2ρ`, which is the length of a shortest vector, not the min
 
 The density is the volume of a ball of radius `ρ` divided by the covolume of `L` realized in
 `ℝⁿ` (`density_eq_volume_div_covolume`), the proportion of space that the packing fills. That this
-is the limit of the proportion of large balls covered by the packing is not formalised.
+is the limit of the proportion of large balls covered by the packing, in positive rank, is proved
+downstream (`TauCeti.IntegralLattice.tendsto_volume_iUnion_ball_inter_ball_div`).
 
 The lattice packing problem in dimension `n` asks for the positive definite lattices of rank `n`
 of largest density, `TauCeti.IntegralLattice.IsDensestLattice`, and their density is
