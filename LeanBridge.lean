@@ -517,8 +517,11 @@ import LeanBridge.ForMathlib.GroupTheory.SubnormalSeries
 import LeanBridge.ForMathlib.GroupTheory.Supersolvable
 import LeanBridge.ForMathlib.GroupTheory.SupersolvableClosure
 import LeanBridge.ForMathlib.GroupTheory.SupersolvablePrimeIndex
+import LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Coxeter
 import LeanBridge.ForMathlib.GroupTheory.TriangleGroup.FiniteQuotients
+import LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Fuchsian
 import LeanBridge.ForMathlib.GroupTheory.TriangleGroup.Hurwitz
+import LeanBridge.ForMathlib.GroupTheory.TriangleGroup.VonDyck
 import LeanBridge.ForMathlib.GroupTheory.TypeLength
 import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineGeneralLinear
 import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineGroup
