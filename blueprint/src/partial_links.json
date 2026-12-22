@@ -2161,7 +2161,11 @@
     "Matrix.GeneralLinearGroup.gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass",
     "Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass",
     "Subgroup.IsGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass",
-    "Subgroup.AlmostConjugate.equivalence": "TauCeti.GroupTheory.AlmostConjugate"
+    "Matrix.GeneralLinearGroup.isAdelicGassmannEquivalent_iff_isRepGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
+    "Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
+    "Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
+    "Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants"
   },
   "modcurve.genus": {},
   "modcurve.gonality": {},

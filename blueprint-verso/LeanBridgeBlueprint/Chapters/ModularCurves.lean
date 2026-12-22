@@ -233,7 +233,7 @@ For an {bpref "gl2.open"}[open subgroup] $`H \leq \GL_2(\widehat{\Z})`, the *Gas
 
 Let $`H,H' \leq \GL_2(\widehat{\Z})` be in the same Gassmann class.  Then $`H,H'` have the same {bpref "modcurve.level"}[level], {bpref "modcurve.index"}[index] and {bpref "modcurve.genus"}[genus].  Moreover, the {bpref "ag.jacobian"}[Jacobians] of $`X_H` and $`X_{H'}` are {bpref "av.isogeny"}[isogenous] (see Corollary 4 of Prasad-Rajan \[[10.1016/S0022-314X(02)00053-7](https://doi.org/10.1016/S0022-314X%2802%2900053-7)\], applied to the covering curve $`X_{\mathrm{full}}(N)`), hence $`L(X_H,s)=L(X_{H'},s)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.gassmannClass`, `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`, `Subgroup.IsGassmannEquivalent`, `Subgroup.AlmostConjugate.equivalence`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.gassmannClass`, `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`, `Subgroup.IsGassmannEquivalent`, `Matrix.GeneralLinearGroup.isAdelicGassmannEquivalent_iff_isRepGassmannEquivalent`, `Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem`, `Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass`, `Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass`, `Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass`.
 
 Depends on: {uses "ag.jacobian"}[] {uses "av.isogeny"}[] {uses "gl2.open"}[] {uses "group.gassmann_equivalence"}[] {uses "modcurve.genus"}[] {uses "modcurve.index"}[] {uses "modcurve.level"}[]
 :::

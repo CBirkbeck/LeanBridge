@@ -13675,6 +13675,22 @@ open Verso.Genre.Manual
   whose stabilizer under the action of the image in $\PSL_2(\Z)$ of the {{ KNOWL('cmf.congruence_subgroup','congruence subgroup') }} $\Gamma_H$ is finite and nontrivial.
   ```
 
+* [`modcurve.gassmann_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___gassmann_class_FLQQ_--statement) — Gassmann class. Kind: Errors in the text, Suggested recategorisations. Category: Typo; Suggested category: gl2.
+
+  Found in round CA (CA2\_gassmann, author and review). N is not defined: Prasad–Rajan's Corollary 4 is applied to the covering curve X\_full(N) with N the common level of H and H' (any common multiple of the levels would do). — Suggested recategorisation: Defines a class of open subgroups of GL₂(Ẑ) by Gassmann equivalence; it is used in modular curve labels and gives isogenous Jacobians, so it could also stay in 'modcurve'. Another possible category: 'modcurve'. Confidence: medium.
+
+  Old:
+
+  ```
+  applied to the covering curve $X_{\mathrm{full}}(N)$)
+  ```
+
+  New:
+
+  ```
+  applied to the covering curve $X_{\mathrm{full}}(N)$, where $N$ is the common level of $H$ and $H'$)
+  ```
+
 * [`modcurve.known_points`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___known_points_FLQQ_--statement) — Known points. Kind: Errors in the text. Category: Typo.
 
   'cuves' for 'curves'.
@@ -13783,6 +13799,8 @@ open Verso.Genre.Manual
   Given a map $f : X_H \to X_G$
   ```
 
+# Varieties › Modular curves (16–29 of 29)
+
 * [`modcurve.x0.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___x0___remarks_FLQQ_--statement) — Remarks on \$X\_0(N)\$. Kind: Errors in the text. Category: Error or typo.
 
   Of the 41 bielliptic levels listed just before, the 30 non-hyperelliptic ones are 34, 38, 42, 43, 44, 45, 51, 53, 54, 55, 56, 60, 61, 62, 63, 64, 65, 69, 72, 75, 79, 81, 83, 89, 92, 94, 95, 101, 119, 131 (Bars); the list has 102, which is not one of the 41, in place of 101.
@@ -13798,8 +13816,6 @@ open Verso.Genre.Manual
   ```
   95, 101, 119, 131'
   ```
-
-# Varieties › Modular curves (16–29 of 29)
 
 * [`modcurve.x1mn.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___x1mn___remarks_FLQQ_--statement) — Remarks on \$X\_\{\\mathrm\{arith\},1\}(M,MN)\$. Kind: Errors in the text. Category: Error or typo.
 
@@ -13984,10 +14000,6 @@ open Verso.Genre.Manual
 * [`modcurve.entanglement_index`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___entanglement_index_FLQQ_--statement) — Entanglement index. Kind: Suggested recategorisations. Category: Suggested category: gl2.
 
   Defines the entanglement index and quotient of an open subgroup H of GL₂(Ẑ) and never mentions modular curves; the elliptic-curve remark is only an application.
-
-* [`modcurve.gassmann_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___gassmann_class_FLQQ_--statement) — Gassmann class. Kind: Suggested recategorisations. Category: Suggested category: gl2.
-
-  Defines a class of open subgroups of GL₂(Ẑ) by Gassmann equivalence; it is used in modular curve labels and gives isogenous Jacobians, so it could also stay in 'modcurve'. Another possible category: 'modcurve'. Confidence: medium.
 
 # Varieties › Shimura curves
 
