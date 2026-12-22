@@ -957,12 +957,12 @@
   },
   "g2c.end_alg": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.End": "TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "QuadraticAlgebra": "Mathlib.Algebra.QuadraticAlgebra.Defs",
     "LeanBridge.end0_trichotomy": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
-    "LeanBridge.finrank_end0_dvd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
-    "LeanBridge.nonempty_end0_pi_algEquiv_matrix": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
+    "LeanBridge.nonempty_end0_pi_toAbelianVariety_algEquiv_matrix": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndAlgebraDimensionOne",
+    "LeanBridge.isSimple_of_isUnit_of_ne_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleOfDivision",
+    "LeanBridge.isIsogeny_of_ne_one_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndAlgebraDimensionOne",
     "LeanBridge.not_hasComplexMultiplication": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplicationRat"
   },
   "g2c.g2_invariants": {
