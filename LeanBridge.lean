@@ -1464,6 +1464,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresenta
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentationUniqueness
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageType
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic
