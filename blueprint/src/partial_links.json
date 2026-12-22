@@ -1846,11 +1846,12 @@
     "SiegelUpperHalfSpace.finrank_span_eq_finrank_paramodularNewSubspace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewformDimension"
   },
   "mf.siegel.family.gamma0_2": {
+    "SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
     "SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRelation",
     "SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
-    "SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.chi19_mem_scalarModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19",
     "SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRelation"
   },
   "mf.siegel.family.gamma0_3": {
@@ -1934,9 +1935,11 @@
   },
   "mf.siegel.lift": {
     "SiegelUpperHalfSpace.SiegelEigenform.IsLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
+    "SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
+    "HeckeRing.GL2.Newform.siegelEigenform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaIsLift",
+    "SiegelUpperHalfSpace.IsSaitoKurokawaLift.isLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaIsLift",
     "SiegelUpperHalfSpace.satakeParametersExist": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform",
     "SiegelUpperHalfSpace.eulerFactorsWellDefined": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform",
-    "SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
     "SiegelUpperHalfSpace.satakeInvariantsHom_bijective": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeTheorem",
     "SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeTheorem"
   },
@@ -1967,11 +1970,13 @@
   },
   "mf.siegel.lift.saito_kurokawa": {
     "SiegelUpperHalfSpace.IsSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaLift",
+    "SiegelUpperHalfSpace.cuspidalMaassSpace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MaassSpaceHecke",
     "SiegelUpperHalfSpace.maassLiftTheorem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MaassLiftCuspForm",
-    "SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
+    "SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan",
+    "SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan",
     "SiegelUpperHalfSpace.saitoKurokawaSpinTheorem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaEigenvalues",
     "HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
-    "SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaLift"
+    "SiegelUpperHalfSpace.span_setOf_isSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan"
   },
   "mf.siegel.newform": {
     "SiegelUpperHalfSpace.IsParamodularNewform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewform",

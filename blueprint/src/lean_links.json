@@ -5495,7 +5495,8 @@
     "SiegelUpperHalfSpace.gspPlus": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash",
     "SiegelUpperHalfSpace.multiplier": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash",
     "SiegelUpperHalfSpace.gspSmul_val": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash",
-    "SiegelUpperHalfSpace.gspSlash_ofSp": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash"
+    "SiegelUpperHalfSpace.gspSlash_ofSp": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash",
+    "SiegelUpperHalfSpace.heckeMonoidSlash_toUpperHalfPlane": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeOneHecke"
   },
   "mf.siegel.subspace.degree.two": {
     "SiegelUpperHalfSpace.cuspFormsOrthogonalKJ": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoSubspaces",

@@ -255,7 +255,7 @@ The ring of modular forms is
 
 $$`M(\Gamma_0(2)) = \C[X,Y,Z,K] + \chi_{19}\,\C[X,Y,Z,K].`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_scalarModularForms`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_constant"}[]
 :::
@@ -887,7 +887,7 @@ Depends on: {uses "mf.siegel"}[]
 
 A Siegel eigenform is a lift if its Euler factors are products of Euler factors that arise from Siegel modular forms of lower genus.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.SiegelEigenform.IsLift`, `SiegelUpperHalfSpace.satakeParametersExist`, `SiegelUpperHalfSpace.eulerFactorsWellDefined`, `SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor`, `SiegelUpperHalfSpace.satakeInvariantsHom_bijective`, `SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.SiegelEigenform.IsLift`, `SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor`, `HeckeRing.GL2.Newform.siegelEigenform`, `SiegelUpperHalfSpace.IsSaitoKurokawaLift.isLift`, `SiegelUpperHalfSpace.satakeParametersExist`, `SiegelUpperHalfSpace.eulerFactorsWellDefined`, `SiegelUpperHalfSpace.satakeInvariantsHom_bijective`, `SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero`.
 :::
 
 :::definition "mf.siegel.lift.gritsenko"
@@ -1065,7 +1065,7 @@ $$`L(s,F)=L(s,f)\zeta(s+1/2)\zeta(s-1/2),`
 
 where $`\zeta` is the {bpref "lfunction.riemann"}[Riemann zeta function]. The space spanned by all Saito-Kurokawa lifts is the same as the space spanned by all Maass lifts.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.cuspidalMaassSpace`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`, `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.span_setOf_isSaitoKurokawaLift`.
 :::
 
 :::definition "mf.siegel.newform"
@@ -1175,7 +1175,7 @@ $$`f(\tau)=\sum_{n\in L_{\Gamma}^{\vee}} a(n) e^{2 \pi i \text{tr}(n\tau)}.`
 Depends on: {uses "commensurable.group"}[] {uses "mf.siegel"}[] {uses "mf.siegel.weight"}[]
 :::
 
-:::definition "mf.siegel.slash.op" (lean := "SiegelUpperHalfSpace.gspSlash, SiegelUpperHalfSpace.gspPlus, SiegelUpperHalfSpace.multiplier, SiegelUpperHalfSpace.gspSmul_val, SiegelUpperHalfSpace.gspSlash_ofSp")
+:::definition "mf.siegel.slash.op" (lean := "SiegelUpperHalfSpace.gspSlash, SiegelUpperHalfSpace.gspPlus, SiegelUpperHalfSpace.multiplier, SiegelUpperHalfSpace.gspSmul_val, SiegelUpperHalfSpace.gspSlash_ofSp, SiegelUpperHalfSpace.heckeMonoidSlash_toUpperHalfPlane")
 *Siegel slash operator.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.slash.op))
 
 For a positive integer $`g`, let
