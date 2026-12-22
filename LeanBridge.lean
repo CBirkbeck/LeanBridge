@@ -382,6 +382,11 @@ import LeanBridge.ForMathlib.GroupTheory.CompleteDirectFactor
 import LeanBridge.ForMathlib.GroupTheory.CompositionLength
 import LeanBridge.ForMathlib.GroupTheory.ConjClassElementOrder
 import LeanBridge.ForMathlib.GroupTheory.Coxeter.CoxeterGraph
+import LeanBridge.ForMathlib.GroupTheory.Coxeter.Decomposition
+import LeanBridge.ForMathlib.GroupTheory.Coxeter.EvenSignedPermutation
+import LeanBridge.ForMathlib.GroupTheory.Coxeter.Families
+import LeanBridge.ForMathlib.GroupTheory.Coxeter.ReflectionGroup
+import LeanBridge.ForMathlib.GroupTheory.Coxeter.SignedPermutation
 import LeanBridge.ForMathlib.GroupTheory.DerivedLength
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.AbelianInvariants
 import LeanBridge.ForMathlib.GroupTheory.FiniteAbelian.Basic
