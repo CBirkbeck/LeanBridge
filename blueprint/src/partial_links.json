@@ -2297,14 +2297,14 @@
     "TauCeti.LFunctions.PrimitiveRayClassCharacter.rieszRemainder_one_eq_dedekindZetaRieszZeroSide": "TauCeti.NumberTheory.LFunctions.DedekindZeta.Riesz.ExplicitFormula"
   },
   "nf.weil_height": {
-    "Projectivization.pullbackHeight": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightMachine",
-    "Projectivization.pullbackHeight_segre": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightMachine",
-    "Projectivization.abs_absLogHeight_mk_sub_le": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightMachine",
-    "Projectivization.absLogHeight": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeight",
     "NumberField.absLogHeight₁": "Mathlib.NumberTheory.Height.NumberField",
+    "Projectivization.absLogHeight": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeight",
+    "AlgebraicGeometry.Scheme.Hom.lineBundleHeight": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLinearSystem",
     "Rat.logHeight₁_eq_log_max": "Mathlib.NumberTheory.Height.NumberField",
-    "TauCeti.AlgebraicGeometry.ProjectiveBundles.IsRelativelyVeryAmple": "TauCeti.AlgebraicGeometry.ProjectiveBundle.VeryAmple",
-    "AlgebraicGeometry.Scheme.Hom.IsHomogeneousCoordinates": "TauCeti.AlgebraicGeometry.LineBundle.HomogeneousCoordinates"
+    "AlgebraicGeometry.Scheme.Hom.isHomogeneousCoordinates_comp_projectiveMap_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLineBundle",
+    "AlgebraicGeometry.Scheme.isGloballyGenerated_of_isRelativelyVeryAmple": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLinearSystem",
+    "AlgebraicGeometry.Scheme.exists_abs_sectionsHeight_sub_lineBundleHeight_le": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLinearSystem",
+    "AlgebraicGeometry.Scheme.exists_lineBundleHeight_add_le": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLinearSystem"
   },
   "nf.weil_polynomial": {
     "Polynomial.IsWeilPolynomial": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial",

@@ -1143,7 +1143,7 @@ This definition can be extended to all line bundles by using the following linea
 
 $$`h_{\mathcal{L}_1 \otimes \mathcal{L}_2}(P) = h_{\mathcal{L}_1}(P) + h_{\mathcal{L}_2}(P).`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib · Tau Ceti): `Projectivization.pullbackHeight`, `Projectivization.pullbackHeight_segre`, `Projectivization.abs_absLogHeight_mk_sub_le`, `Projectivization.absLogHeight`, `NumberField.absLogHeight₁`, `Rat.logHeight₁_eq_log_max`, `TauCeti.AlgebraicGeometry.ProjectiveBundles.IsRelativelyVeryAmple`, `AlgebraicGeometry.Scheme.Hom.IsHomogeneousCoordinates`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `NumberField.absLogHeight₁`, `Projectivization.absLogHeight`, `AlgebraicGeometry.Scheme.Hom.lineBundleHeight`, `Rat.logHeight₁_eq_log_max`, `AlgebraicGeometry.Scheme.Hom.isHomogeneousCoordinates_comp_projectiveMap_iff`, `AlgebraicGeometry.Scheme.isGloballyGenerated_of_isRelativelyVeryAmple`, `AlgebraicGeometry.Scheme.exists_abs_sectionsHeight_sub_lineBundleHeight_le`, `AlgebraicGeometry.Scheme.exists_lineBundleHeight_add_le`.
 
 Tau Ceti Review: [`NumberField.absLogHeight₁`](https://taucetiproject.org/review/#/d/NumberField.absLogHeight%E2%82%81).
 
