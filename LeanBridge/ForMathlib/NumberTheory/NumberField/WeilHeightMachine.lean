@@ -6,13 +6,12 @@ import Mathlib.NumberTheory.Height.MvPolynomial
 /-!
 # Heights attached to maps into projective space
 
-Besides the Weil heights of rational numbers, of algebraic numbers and of points of projective
-space `ℙⁿ(K)` over a number field `K` (Mathlib's `Height.logHeight₁` and
-`NumberField.absLogHeight₁`, and `Projectivization.absLogHeight`), the LMFDB knowl
-`nf.weil_height` defines the height `h_L(P) = h(ι(P))` attached to a very ample line bundle `L` on
-a projective variety `V`, through the embedding `ι : V ↪ ℙⁿ` given by a basis of the global
-sections of `L`, and extends it to all line bundles by the linearity
-`h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}`.
+Besides the Weil heights of rational numbers, of algebraic numbers and of points of projective space
+`ℙⁿ(K)` over a number field `K` (Mathlib's `Height.logHeight₁` and `NumberField.absLogHeight₁`, and
+`Projectivization.absLogHeight`), the LMFDB knowl `nf.weil_height` defines the height
+`h_L(P) = h(ι(P))` attached to a very ample line bundle `L` on a projective variety `V`, through the
+embedding `ι : V ↪ ℙⁿ` given by a basis of the global sections of `L`, and extends it to all line
+bundles by the linearity `h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}`, which holds up to a bounded function.
 
 Here the height attached to a map `φ : V → ℙⁿ(K)` is the pullback `h ∘ φ` of the height of
 projective space, and the two facts that make the knowl's `h_L` meaningful are proved for it. The
@@ -22,10 +21,14 @@ The products `s_i t_j` of the sections `s_i` of `L₁` and `t_j` of `L₂` are s
 and the map they give is the Segre map applied to the maps given by `L₁` and `L₂`, under which
 heights add exactly.
 
-Line bundles on projective varieties, the embeddings they give, and hence `h_L` itself, are not
-available with the pinned Mathlib and Tau Ceti (the twisting sheaves `𝒪(1)` of `Proj` are only on
-Tau Ceti's newer `main`); neither is the comparison of the Segre map with the embedding given by
-the complete linear system of `L₁ ⊗ L₂`, which differ by a linear projection.
+The height `h_L` itself, for a globally generated invertible sheaf `L` on a scheme proper over `K`,
+such as a very ample one, is `AlgebraicGeometry.Scheme.Hom.lineBundleHeight` in
+`WeilHeightLinearSystem.lean`, through the heights given by sections in `WeilHeightLineBundle.lean`,
+where the points they give are compared with Tau Ceti's morphisms to projective space. The
+comparison of the Segre map with the morphism given by the complete linear system of `L₁ ⊗ L₂`,
+which differ by a linear projection, gives only `h_{L₁} + h_{L₂} ≤ h_{L₁ ⊗ L₂} + O(1)`
+(`AlgebraicGeometry.Scheme.exists_lineBundleHeight_add_le`); the other direction needs a form of the
+Nullstellensatz for the ring of sections of `L₁ ⊗ L₂`, which is not available.
 
 ## Main definitions
 
@@ -87,7 +90,8 @@ variable [NumberField K] [Finite ι] [Finite ι']
 
 /-- **The height of the Segre product of two points is the sum of their heights**, since
 `max_{i, j} ‖x_i y_j‖_v = max_i ‖x_i‖_v max_j ‖y_j‖_v` at every place `v`: this is the linearity
-`h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}` of the knowl. -/
+`h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}` of the knowl for the products `s_i t_j` of the sections of `L₁` and
+`L₂`, which need not span the sections of `L₁ ⊗ L₂`. -/
 lemma absLogHeight_segre : (segre P Q).absLogHeight = P.absLogHeight + Q.absLogHeight := by
   rw [segre, absLogHeight_mk, logHeight_fun_mul_eq P.rep_ne_zero Q.rep_ne_zero, add_div,
     ← absLogHeight_mk P.rep_ne_zero, ← absLogHeight_mk Q.rep_ne_zero, mk_rep, mk_rep]
@@ -109,8 +113,9 @@ embedding `φ` given by a basis of the sections of a very ample line bundle `L`,
 noncomputable def pullbackHeight (v : V) : ℝ :=
   (φ v).absLogHeight
 
-/-- **The height attached to the Segre product of two maps into projective space is the sum of
-their heights**: the linearity `h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}` of the knowl. -/
+/-- **The height attached to the Segre product of two maps into projective space is the sum of their
+heights**: the linearity `h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}` of the knowl for the products `s_i t_j` of
+the sections of `L₁` and `L₂`, which need not span the sections of `L₁ ⊗ L₂`. -/
 lemma pullbackHeight_segre (ψ : V → Projectivization K (ι' → K)) :
     pullbackHeight (fun v ↦ segre (φ v) (ψ v)) = pullbackHeight φ + pullbackHeight ψ :=
   funext fun v ↦ absLogHeight_segre (φ v) (ψ v)

@@ -1553,6 +1553,8 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.SignatureZMod2
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WangTheorem
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeightFunction
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeight
+import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLineBundle
+import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightLinearSystem
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilHeightMachine
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.AngleRank
