@@ -24,9 +24,7 @@ see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=16624
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
-
-Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.spherePackingDensity`, `EuclideanSpace.kissingNumber_eight`, `EuclideanSpace.kissingNumber_twentyFour`, `LeanBridge.IntegralLattice.latticeKissingNumber_eight`, `LeanBridge.IntegralLattice.latticePackingDensity_two`.
 
 Depends on: {uses "lattice.gram"}[]
 :::
@@ -832,9 +830,7 @@ see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=16624
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
-
-Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.spherePackingDensity`, `EuclideanSpace.kissingNumber_eight`, `EuclideanSpace.kissingNumber_twentyFour`, `LeanBridge.IntegralLattice.latticeKissingNumber_eight`, `LeanBridge.IntegralLattice.latticePackingDensity_two`.
 
 Depends on: {uses "lattice.gram"}[]
 :::

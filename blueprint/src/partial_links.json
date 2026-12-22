@@ -609,11 +609,14 @@
     "WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel"
   },
   "dq.lattice.source": {
-    "EuclideanSpace.spherePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
-    "TauCeti.IntegralLattice.latticePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
     "EuclideanSpace.kissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
     "TauCeti.IntegralLattice.latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
-    "TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice": "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Roots"
+    "TauCeti.IntegralLattice.latticePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
+    "EuclideanSpace.spherePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
+    "EuclideanSpace.kissingNumber_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "EuclideanSpace.kissingNumber_twentyFour": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "LeanBridge.IntegralLattice.latticeKissingNumber_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "LeanBridge.IntegralLattice.latticePackingDensity_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.LatticePackingValues"
   },
   "ec.analytic_sha_order": {
     "WeierstrassCurve.analyticShaOrder": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
@@ -2417,11 +2420,14 @@
     "WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.SemiGlobalMinimalModel"
   },
   "rcs.source.lattice": {
-    "EuclideanSpace.spherePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
-    "TauCeti.IntegralLattice.latticePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
     "EuclideanSpace.kissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
     "TauCeti.IntegralLattice.latticeKissingNumber": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Kissing",
-    "TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice": "TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Roots"
+    "TauCeti.IntegralLattice.latticePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
+    "EuclideanSpace.spherePackingDensity": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density",
+    "EuclideanSpace.kissingNumber_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "EuclideanSpace.kissingNumber_twentyFour": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "LeanBridge.IntegralLattice.latticeKissingNumber_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.KissingNumberValues",
+    "LeanBridge.IntegralLattice.latticePackingDensity_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.LatticePackingValues"
   },
   "rcs.source.mf.bianchi": {
     "TauCeti.classNumber_eq_one_of_mem_heegnerNumbers": "TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers",
