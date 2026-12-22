@@ -1471,6 +1471,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageC
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageType
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.WeightEnumerator
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist
