@@ -6,18 +6,17 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cyclic
 /-!
 # Cyclic isogenies and their degrees
 
-Over a field `K` of characteristic zero, every isogeny `φ` is `[m] ∘ ψ` for an integer `m ≥ 1` and a
-cyclic isogeny `ψ` (LMFDB `ec.isogeny`): if `φ` is not cyclic, it is `[p] ∘ χ` for a prime `p`, as
-in the proof of `TauCeti.Isogeny.exists_isCyclic`, and induction on the degree applies to `χ`.
+Let `W₁` and `W₂` be isogenous elliptic curves over a field `K`. There is a cyclic isogeny `W₁ → W₂`
+(`WeierstrassCurve.IsIsogenous.exists_isCyclic`), and this file is about its degree (LMFDB
+`ec.isogeny`).
 
-Let `W₁` and `W₂` be elliptic curves over a field `K` of characteristic zero, and suppose that `W₂`
-has no complex multiplication over `K`: every endomorphism of `W₂` over `K` is multiplication by an
-integer. Then the morphisms `W₁ → W₂` over `K` are the integer multiples `n • f` of one of them (Tau
-Ceti's `TauCeti.Isogeny.Hom.exists_generator_of_surjective_intCast`). If an isogeny `n • f` is
-cyclic, its kernel over an algebraic closure contains the `n`-torsion of `W₁`, which is `(ℤ/n)²` and
-is cyclic only for `n = ±1`. So all the cyclic isogenies `W₁ → W₂` have the degree of `f`: between
-two isogenous curves without complex multiplication over `K` there is a unique degree of cyclic
-isogeny (LMFDB `ec.isogeny`).
+Suppose that `K` has characteristic zero and that `W₂` has no complex multiplication over `K`: every
+endomorphism of `W₂` over `K` is multiplication by an integer. Then the morphisms `W₁ → W₂` over `K`
+are the integer multiples `n • f` of one of them (Tau Ceti's
+`TauCeti.Isogeny.Hom.exists_generator_of_surjective_intCast`), and `n • f` is cyclic only for
+`n = ±1` (`TauCeti.Isogeny.IsCyclic.natAbs_eq_one`). So all the cyclic isogenies `W₁ → W₂` have the
+degree of `f`: between two isogenous curves without complex multiplication over `K` there is a
+unique degree of cyclic isogeny.
 
 Complex multiplication is an isogeny invariant: an isogeny `φ : W₁ → W₂` embeds the endomorphisms of
 `W₁` into the morphisms `W₁ → W₂`, by `g ↦ φ ∘ g`, and a ring whose additive group is cyclic is a
@@ -29,49 +28,55 @@ matrix. Over a number field the class is finite by a theorem of Shafarevich
 the isogeny class degree (LMFDB `ec.isogeny_class_degree`) is their least common multiple
 (`WeierstrassCurve.isogenyClassDegree_eq_lcm`).
 
-If `W₁` and `W₂` are isogenous and have complex multiplication over `K`, the morphisms `W₁ → W₂`
-form a free abelian group of rank `2`, as the endomorphisms of `W₂` do. For a basis `f`, `g` of it,
-no `f + n • g` is a proper multiple, so it is a cyclic isogeny, and its degree is a quadratic
-polynomial in `n` with leading coefficient `deg g > 0`. So there are cyclic isogenies `W₁ → W₂` of
-infinitely many degrees (LMFDB `ec.isogeny`), and the degrees of the cyclic isogenies within the
-isogeny class have no positive common multiple: the isogeny class degree is then `0` here.
+If `W₁` and `W₂` have complex multiplication over `K`, still in characteristic zero, the morphisms
+`W₁ → W₂` form a free abelian group of rank `2`, as the endomorphisms of `W₂` do. For a basis `f`,
+`g` of it, no `f + n • g` is a proper multiple, so it is a cyclic isogeny, and its degree is a
+quadratic polynomial in `n` with leading coefficient `deg g > 0`. So there are cyclic isogenies
+`W₁ → W₂` of infinitely many degrees.
+
+In characteristic `p` this holds for all isogenous curves, with or without complex multiplication:
+if `ψ : W₁ → W₂` is cyclic, then so is `[pᵏ] ∘ ψ`, of degree `p²ᵏ deg ψ`
+(`TauCeti.Isogeny.isCyclic_mulByIntIsogenyOfNeZero_comp_iff`). In both cases the degrees of the
+cyclic isogenies within the isogeny class have no positive common multiple, and the isogeny class
+degree is then `0` here.
 
 ## Main results
 
 * `Int.cast_surjective_of_isAddCyclic`: a ring whose additive group is cyclic is a quotient of `ℤ`.
-* `TauCeti.Isogeny.IsCyclic.natAbs_eq_one`: over a field of characteristic zero, a cyclic isogeny
-  `n • f` has `n = ±1`.
 * `TauCeti.Isogeny.IsCyclic.degree_eq`: over a field of characteristic zero, two cyclic isogenies
   `W₁ → W₂` have the same degree when `W₂` has no complex multiplication.
-* `TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq`: over a field of characteristic
-  zero, every isogeny is a cyclic isogeny followed by a multiplication map `[m]`.
 * `WeierstrassCurve.IsIsogenous.hasCM_iff`: of two isogenous elliptic curves, either both or neither
   have complex multiplication.
 * `WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree`: over a field of characteristic zero,
   two isogenous elliptic curves without complex multiplication have a unique degree of cyclic
   isogeny between them.
+* `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree_of_charP`: over a field of
+  characteristic `p`, there are cyclic isogenies of infinitely many degrees between any two
+  isogenous elliptic curves.
 * `WeierstrassCurve.IsIsogenous.finrank_hom_eq_two`: over a field of characteristic zero, the
   morphisms between two isogenous elliptic curves with complex multiplication have rank `2`.
-* `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree`: over a field of characteristic
-  zero, between two isogenous elliptic curves with complex multiplication there are cyclic isogenies
-  of infinitely many degrees.
-* `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees_eq_singleton`: in the isogeny class of an
-  elliptic curve without complex multiplication, the degree of the cyclic isogenies between curves
-  in two isomorphism classes is the entry of the isogeny matrix.
+* `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree`: between two isogenous elliptic
+  curves with complex multiplication there are cyclic isogenies of infinitely many degrees.
+* `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees_eq_singleton`: over a field of
+  characteristic zero, in the isogeny class of an elliptic curve without complex multiplication, the
+  degree of the cyclic isogenies between curves in two isomorphism classes is the entry of the
+  isogeny matrix.
 * `WeierstrassCurve.isogenyClassCyclicDegrees_eq_range`: the degrees of the cyclic isogenies within
-  the class are the entries of the isogeny matrix.
+  such a class are the entries of the isogeny matrix.
 * `WeierstrassCurve.finite_isogenyClassCyclicDegrees`: they are finitely many when the isogeny class
   is finite.
-* `WeierstrassCurve.HasCM.isogenyClassDegree_eq_zero`: over a field of characteristic zero, the
-  isogeny class degree of a curve with complex multiplication is `0`.
+* `WeierstrassCurve.HasCM.isogenyClassDegree_eq_zero`: the isogeny class degree of a curve with
+  complex multiplication is `0`.
+* `WeierstrassCurve.isogenyClassDegree_eq_zero_of_charP`: over a field of characteristic `p`, the
+  isogeny class degree of every elliptic curve is `0`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.2(b), III.4.11, III.6.1,
-  III.6.3, III.6.4(b) and III.9.4.
+* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.2(b), III.6.3, III.6.4
+  and III.9.4.
 -/
 
-open AddSubgroup TauCeti Isogeny WeierstrassCurve
+open TauCeti Isogeny WeierstrassCurve
 
 open scoped Classical
 
@@ -89,32 +94,9 @@ lemma Int.cast_surjective_of_isAddCyclic {R : Type*} [Ring R] [IsAddCyclic R] :
   exact ⟨m * c, by rw [Int.cast_mul, hgc, zsmul_eq_mul]⟩
 
 variable {K : Type*} [Field K] {W W₁ W₂ : WeierstrassCurve K} [W.IsElliptic] [W₁.IsElliptic]
-  [W₂.IsElliptic] {φ ψ : Isogeny W₁.toAffine W₂.toAffine} {n : ℤ} {f : Hom W₁.toAffine W₂.toAffine}
+  [W₂.IsElliptic] {φ ψ : Isogeny W₁.toAffine W₂.toAffine}
 
 namespace TauCeti.Isogeny
-
-lemma torsionBy_natAbs_le_geometricKer (h : Hom.ofIsogeny φ = n • f) :
-    torsionBy _ n.natAbs ≤ φ.geometricKer := by
-  intro P hP
-  rw [geometricKer, AddMonoidHom.mem_ker, Hom.pointMapHom_apply, ← Hom.ofIsogeny_map, h,
-    Hom.map_zsmul, Hom.zsmul_pointMap, ← Hom.pointMap_zsmul,
-    natAbs_nsmul_eq_zero.mp (torsionBy.nsmul_iff.mp hP), Hom.pointMap_zero]
-
-variable [CharZero K] in
-/-- **A cyclic isogeny is no proper multiple** (LMFDB `ec.isogeny`), over a field of characteristic
-zero: if `φ = n • f` is cyclic, then `n = ±1`, since the kernel of `φ` over an algebraic closure
-contains the `n`-torsion, which is `(ℤ/n)²`. -/
-lemma IsCyclic.natAbs_eq_one (hφ : φ.IsCyclic) (h : Hom.ofIsogeny φ = n • f) : n.natAbs = 1 := by
-  have hn : n.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr fun hn ↦ Hom.ofIsogeny_ne_zero φ <| by
-    rw [h, hn, zero_smul]
-  have : NeZero n.natAbs := ⟨hn⟩
-  have : IsAddCyclic φ.geometricKer := hφ
-  rcases torsion_addEquiv_prod (W₁.map (algebraMap K (AlgebraicClosure K))) n.natAbs
-    (Nat.cast_ne_zero.mpr hn) with ⟨e⟩
-  have : IsAddCyclic (ZMod n.natAbs × ZMod n.natAbs) :=
-    e.isAddCyclic.mp <| isAddCyclic_of_le <| torsionBy_natAbs_le_geometricKer h
-  rw [← Nat.coprime_self, ← Nat.card_zmod n.natAbs]
-  exact coprime_card_of_isAddCyclic_prod _ _
 
 variable [CharZero K] in
 /-- **Two cyclic isogenies into a curve without complex multiplication have the same degree** (LMFDB
@@ -124,65 +106,12 @@ lemma IsCyclic.degree_eq (hW : ¬W₂.HasCM) (hφ : φ.IsCyclic) (hψ : ψ.IsCyc
     φ.degree = ψ.degree := by
   rcases Hom.exists_generator_of_surjective_intCast (not_exists_not.mp hW)
     (Hom.ofIsogeny_ne_zero φ) with ⟨g, -, hg⟩
-  rcases (hg (Hom.ofIsogeny φ)).exists with ⟨a, ha⟩
-  rcases (hg (Hom.ofIsogeny ψ)).exists with ⟨b, hb⟩
-  rw [← Hom.degree_ofIsogeny, ← Hom.degree_ofIsogeny, ← ha, ← hb, Hom.degree_zsmul,
-    Hom.degree_zsmul, hφ.natAbs_eq_one ha.symm, hψ.natAbs_eq_one hb.symm]
-
-variable [CharZero K] in
-lemma exists_ofIsogeny_eq_zsmul_of_not_isCyclic (hφ : ¬φ.IsCyclic) : ∃ p : ℕ, p.Prime ∧
-    ∃ χ : Isogeny W₁.toAffine W₂.toAffine, Hom.ofIsogeny φ = (p : ℤ) • Hom.ofIsogeny χ := by
-  rcases exists_prime_torsionBy_le_geometricKer hφ with ⟨p, hp, hle⟩
-  have hp0 : (p : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
-  have hker :
-      ((mulByIntIsogenyOfNeZero W₁.toAffine hp0).map (algebraMap K (AlgebraicClosure K))).ker ≤
-        (φ.map (algebraMap K (AlgebraicClosure K))).ker := by
-    rw [mulByIntIsogeny_map, ker_mulByIntIsogeny_eq_torsionBy, ker_eq_map_ker_toPointHom]
-    intro P hP
-    rw [mem_map_equiv, AddMonoidHom.mem_ker, ← Hom.pointMap_ofIsogeny_eq_toPointHom]
-    exact hle <| torsionBy.nsmul_iff.mpr <| by
-      rw [← map_nsmul, torsionBy.nsmul_iff.mp hP, map_zero]
-  rcases (existsUnique_comp_eq_iff_ker_le (by
-    rw [mulByIntIsogeny_map]
-    exact card_ker_mulByIntIsogeny_eq_degree _ (Int.cast_ne_zero.mpr hp0)) _).mpr hker with
-    ⟨ξ, hξ, hξu⟩
-  rcases (existsUnique_map_eq_iff_galoisFixed _ _ ξ).mpr fun σ ↦ hξu _ <|
-    (congrArg (ξ.galoisConj _ _ σ).comp (galoisConj_map_algebraMap _ _
-      (mulByIntIsogenyOfNeZero W₁.toAffine hp0) σ).symm).trans <|
-    (galoisConj_comp _ _ _ ξ _ σ).symm.trans <|
-    (congrArg (galoisConj _ _ · σ) hξ).trans (galoisConj_map_algebraMap _ _ φ σ) with ⟨χ, hχ, -⟩
-  refine ⟨p, hp, χ, (Hom.map_inj (algebraMap K (AlgebraicClosure K))).mp ?_⟩
-  rw [Hom.map_zsmul, Hom.ofIsogeny_map, Hom.ofIsogeny_map, hχ, ← hξ,
-    ← Hom.ofIsogeny_comp_ofIsogeny, mulByIntIsogeny_map, ofIsogeny_mulByIntIsogeny, Hom.comp_zsmul,
-    Hom.comp_id]
-
-variable [CharZero K] (φ) in
-/-- **Every isogeny is a cyclic isogeny followed by a multiplication map** (LMFDB `ec.isogeny`),
-over a field of characteristic zero: `φ = [m] ∘ ψ` for an integer `m ≥ 1` and a cyclic isogeny `ψ`.
-If `φ` is not cyclic, its kernel over an algebraic closure contains the `p`-torsion for a prime `p`,
-so `φ = [p] ∘ χ` for an isogeny `χ` of degree `deg φ / p²`, and the claim follows by induction on
-the degree. -/
-lemma exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq : ∃ (m : ℕ) (hm : (m : ℤ) ≠ 0)
-    (ψ : Isogeny W₁.toAffine W₂.toAffine), ψ.IsCyclic ∧
-    (mulByIntIsogenyOfNeZero W₂.toAffine hm).comp ψ = φ := by
-  generalize hd : φ.degree = d
-  induction d using Nat.strong_induction_on generalizing φ with
-  | _ d ih =>
-    by_cases hφ : φ.IsCyclic
-    · refine ⟨1, Nat.cast_ne_zero.mpr one_ne_zero, φ, hφ, Hom.ofIsogeny_injective ?_⟩
-      rw [← Hom.ofIsogeny_comp_ofIsogeny, ofIsogeny_mulByIntIsogeny, Hom.zsmul_comp, Hom.id_comp,
-        Nat.cast_one, one_smul]
-    · rcases exists_ofIsogeny_eq_zsmul_of_not_isCyclic hφ with ⟨p, hp, χ, hχ⟩
-      have hχd : χ.degree < d := by
-        rw [← hd, ← Hom.degree_ofIsogeny φ, hχ, Hom.degree_zsmul, Hom.degree_ofIsogeny,
-          Int.natAbs_natCast]
-        exact lt_mul_of_one_lt_left χ.degree_pos (Nat.one_lt_pow two_ne_zero hp.one_lt)
-      rcases ih _ hχd χ rfl with ⟨m, hm, ψ, hψ, rfl⟩
-      refine ⟨p * m, Nat.cast_ne_zero.mpr (mul_ne_zero hp.ne_zero (Nat.cast_ne_zero.mp hm)), ψ, hψ,
-        Hom.ofIsogeny_injective ?_⟩
-      rw [hχ, ← Hom.ofIsogeny_comp_ofIsogeny, ← Hom.ofIsogeny_comp_ofIsogeny,
-        ofIsogeny_mulByIntIsogeny, ofIsogeny_mulByIntIsogeny, Hom.zsmul_comp, Hom.zsmul_comp,
-        Hom.id_comp, ← mul_zsmul, Nat.cast_mul]
+  have key {χ : Isogeny W₁.toAffine W₂.toAffine} (hχ : χ.IsCyclic) : χ.degree = g.degree := by
+    rcases (hg (Hom.ofIsogeny χ)).exists with ⟨a, ha⟩
+    have ha0 : a ≠ 0 := fun h ↦ Hom.ofIsogeny_ne_zero χ <| by rw [← ha, h, zero_smul]
+    rw [← Hom.degree_ofIsogeny, ← ha, Hom.degree_zsmul,
+      hχ.natAbs_eq_one (Int.cast_ne_zero.mpr ha0) ha.symm, one_pow, one_mul]
+  exact (key hφ).trans (key hψ).symm
 
 end TauCeti.Isogeny
 
@@ -207,11 +136,29 @@ lemma IsIsogenous.hasCM_iff (h : W₁.IsIsogenous W₂) : W₁.HasCM ↔ W₂.Ha
 
 variable [CharZero K] in
 /-- **Between two isogenous curves without complex multiplication there is a unique degree of cyclic
-isogeny** (LMFDB `ec.isogeny`), over a field of characteristic zero. -/
+isogeny** (LMFDB `ec.isogeny`), over a field of characteristic zero. This fails for all isogenous
+curves in characteristic `p` (`infinite_setOf_isCyclic_degree_of_charP`). -/
 lemma IsIsogenous.existsUnique_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW : ¬W₂.HasCM) :
     ∃! d : ℕ, ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d := by
   rcases h.exists_isCyclic with ⟨α, hα⟩
   exact ⟨α.degree, ⟨α, hα, rfl⟩, fun _ ⟨β, hβ, hβd⟩ ↦ hβd ▸ hβ.degree_eq hW hα⟩
+
+/-- **Between any two isogenous curves in characteristic `p` there are cyclic isogenies of
+infinitely many degrees** (LMFDB `ec.isogeny`), with or without complex multiplication: if `ψ` is a
+cyclic isogeny between them, so is `[pᵏ] ∘ ψ`, of degree `p²ᵏ deg ψ`. -/
+lemma IsIsogenous.infinite_setOf_isCyclic_degree_of_charP (p : ℕ) [Fact p.Prime] [CharP K p]
+    (h : W₁.IsIsogenous W₂) :
+    {d : ℕ | ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d}.Infinite := by
+  rcases h.exists_isCyclic with ⟨ψ, hψ⟩
+  have hp : p.Prime := Fact.out
+  have : ExpChar K p := .prime hp
+  refine Set.infinite_of_injective_forall_mem (f := fun k : ℕ ↦ (p ^ k) ^ 2 * ψ.degree)
+    (fun k l hkl ↦ Nat.pow_right_injective hp.two_le <| Nat.pow_left_injective two_ne_zero <|
+      Nat.eq_of_mul_eq_mul_right ψ.degree_pos hkl) fun k ↦ ?_
+  have hk : ((p ^ k : ℕ) : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr (pow_ne_zero k hp.ne_zero)
+  refine ⟨_, (isCyclic_mulByIntIsogenyOfNeZero_comp_iff p hk).mpr ⟨hψ, k, Int.natAbs_natCast _⟩, ?_⟩
+  rw [← Hom.degree_ofIsogeny, ofIsogeny_mulByIntIsogenyOfNeZero_comp, Hom.degree_zsmul,
+    Hom.degree_ofIsogeny, Int.natAbs_natCast]
 
 variable [CharZero K] in
 lemma IsIsogenous.module_finite_hom (h : W₁.IsIsogenous W₂) :
@@ -234,14 +181,15 @@ lemma IsIsogenous.finrank_hom_eq_two (h : W₁.IsIsogenous W₂) (hW : W₂.HasC
   · exact (Hom.ofIsogeny α).compRightHom.toIntLinearMap.finrank_le_finrank_of_injective <|
       Hom.compRightHom_injective <| Hom.ofIsogeny_ne_zero α
 
-variable [CharZero K] in
 /-- **Between two isogenous curves with complex multiplication there are cyclic isogenies of
-infinitely many degrees** (LMFDB `ec.isogeny`), over a field of characteristic zero: if `f` and `g`
-form a basis of the group of morphisms `W₁ → W₂`, no `f + n • g` is a proper multiple, so it is a
-cyclic isogeny, and its degree is a quadratic polynomial in `n` with leading coefficient
-`deg g > 0`. -/
+infinitely many degrees** (LMFDB `ec.isogeny`). In characteristic zero, if `f` and `g` form a basis
+of the group of morphisms `W₁ → W₂`, no `f + n • g` is a proper multiple, so it is a cyclic isogeny,
+and its degree is a quadratic polynomial in `n` with leading coefficient `deg g > 0`. In
+characteristic `p` this is `infinite_setOf_isCyclic_degree_of_charP`. -/
 lemma IsIsogenous.infinite_setOf_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW : W₂.HasCM) :
     {d : ℕ | ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d}.Infinite := by
+  rcases (CharP.exists' K).symm with ⟨p, _, _⟩ | _
+  · exact h.infinite_setOf_isCyclic_degree_of_charP p
   have : Module.Finite ℤ (Hom W₁.toAffine W₂.toAffine) := h.module_finite_hom
   let b : Module.Basis (Fin 2) ℤ (Hom W₁.toAffine W₂.toAffine) :=
     Module.finBasisOfFinrankEq ℤ _ <| h.finrank_hom_eq_two hW
@@ -252,7 +200,7 @@ lemma IsIsogenous.infinite_setOf_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW
     one_ne_zero <| zero_dvd_iff.mp <| hdvd n 0 0 <| h0.trans (zero_smul ℤ _).symm
   have hcyc (n : ℤ) : (Hom.toIsogeny (hne n)).IsCyclic := by
     refine by_contra fun hn ↦ ?_
-    rcases exists_ofIsogeny_eq_zsmul_of_not_isCyclic hn with ⟨p, hp, χ, hχ⟩
+    rcases exists_ofIsogeny_eq_zsmul_of_not_isCyclic hn with ⟨p, hp, -, χ, hχ⟩
     rw [Hom.ofIsogeny_toIsogeny] at hχ
     exact hp.ne_one <| Nat.dvd_one.mp <| Int.natCast_dvd_natCast.mp <| hdvd n p _ hχ
   have hdeg (n : ℤ) :
@@ -307,15 +255,26 @@ lemma finite_isogenyClassCyclicDegrees (hW : ¬W.HasCM) (h : W.isogenyClass.Fini
   have : Finite W.isogenyClass := h.to_subtype
   exact isogenyClassCyclicDegrees_eq_range hW ▸ Set.finite_range _
 
-variable [CharZero K] in
-/-- **The isogeny class degree of a curve with complex multiplication is `0`** (LMFDB
-`ec.isogeny_class_degree`), over a field of characteristic zero: the cyclic isogenies within the
-isogeny class have infinitely many degrees, which have no positive common multiple. -/
-lemma HasCM.isogenyClassDegree_eq_zero (hW : W.HasCM) : W.isogenyClassDegree = 0 := by
-  refine by_contra fun h ↦ (IsIsogenous.refl W).infinite_setOf_isCyclic_degree hW <|
-    (Set.finite_Iic W.isogenyClassDegree).subset fun d hd ↦ Nat.le_of_dvd (Nat.pos_of_ne_zero h) <|
-      dvd_isogenyClassDegree ?_ h
+lemma isogenyClassDegree_eq_zero_of_infinite (h : {d : ℕ | ∃ α : Isogeny W.toAffine W.toAffine,
+    α.IsCyclic ∧ α.degree = d}.Infinite) : W.isogenyClassDegree = 0 := by
+  refine by_contra fun h0 ↦ h <| (Set.finite_Iic W.isogenyClassDegree).subset fun d hd ↦
+    Nat.le_of_dvd (Nat.pos_of_ne_zero h0) <| dvd_isogenyClassDegree ?_ h0
   exact Set.mem_iUnion₂_of_mem (mk_mem_isogenyClass_self W) <| Set.mem_iUnion₂_of_mem
     (mk_mem_isogenyClass_self W) <| IsomorphismClass.mk_mem_cyclicIsogenyDegrees_iff.mpr hd
+
+/-- **The isogeny class degree of a curve with complex multiplication is `0`** (LMFDB
+`ec.isogeny_class_degree`): the cyclic isogenies within the isogeny class have infinitely many
+degrees, which have no positive common multiple. -/
+lemma HasCM.isogenyClassDegree_eq_zero (hW : W.HasCM) : W.isogenyClassDegree = 0 :=
+  isogenyClassDegree_eq_zero_of_infinite <| (IsIsogenous.refl W).infinite_setOf_isCyclic_degree hW
+
+variable (W) in
+/-- **The isogeny class degree of every curve in characteristic `p` is `0`** (LMFDB
+`ec.isogeny_class_degree`): the cyclic isogenies within the isogeny class have infinitely many
+degrees, which have no positive common multiple. -/
+lemma isogenyClassDegree_eq_zero_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] :
+    W.isogenyClassDegree = 0 :=
+  isogenyClassDegree_eq_zero_of_infinite <|
+    (IsIsogenous.refl W).infinite_setOf_isCyclic_degree_of_charP p
 
 end WeierstrassCurve

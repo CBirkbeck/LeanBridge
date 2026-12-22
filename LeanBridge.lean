@@ -73,8 +73,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.AnalyticPair
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Descent
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.MonodromyGroup
@@ -189,6 +191,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphi
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Pairing
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
@@ -197,9 +200,11 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ComplexScal
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDual
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicFactor
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.EndomorphismCharZero
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.KernelField
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.QCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.QCurveCM
@@ -503,6 +508,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.CliffordAlgebra.CenterDiscriminant
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelExponent
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
@@ -549,12 +555,15 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExiste
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.PackingDensity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RealLattice
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeComplement
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootLatticeDynkin
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.RootSublattice
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.SignatureEigenvalues
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Similarity
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Sublattice
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.TensorProduct
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.UnimodularEmbedding
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.UnimodularRankEleven
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Universal
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.WellRounded
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.WellRoundedHalfGlue
@@ -1524,6 +1533,7 @@ import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree
 import LeanBridge.ForMathlib.NumberTheory.Padics.Expansion
 import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.HasseMinkowski
+import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.Representation
 import LeanBridge.ForMathlib.NumberTheory.RamificationInertia.AbsoluteGaloisInertia
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AmbientDensity

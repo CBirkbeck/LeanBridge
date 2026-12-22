@@ -1,7 +1,10 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Factorisation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Naturality
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Point
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 
 /-!
@@ -29,13 +32,20 @@ Its degree is `TauCeti.Isogeny.degree`, its dual `TauCeti.Isogeny.dual`, and iso
 * `TauCeti.Isogeny.isCyclic_comp_iff_of_comp_eq_id` and
   `TauCeti.Isogeny.comp_isCyclic_iff_of_comp_eq_id`: composing with an isomorphism after or before
   an isogeny does not change whether it is cyclic.
-* `TauCeti.Isogeny.card_geometricKer`: over a field of characteristic zero, where every isogeny is
-  separable, the kernel of an isogeny has as many points as its degree.
-* `TauCeti.Isogeny.isCyclic_of_prime_degree`: over a field of characteristic zero, an isogeny of
-  prime degree is cyclic.
+* `TauCeti.Isogeny.card_geometricKer_eq_separableDegree`: the kernel of an isogeny has as many
+  points as its separable degree.
+* `TauCeti.Isogeny.card_geometricKer`: the kernel of a separable isogeny, such as any isogeny over a
+  field of characteristic zero, has as many points as its degree.
+* `TauCeti.Isogeny.isSeparable_of_coprime_degree`: an isogeny of degree coprime to the
+  characteristic of `K` is separable.
+* `TauCeti.Isogeny.isCyclic_of_prime_degree`: an isogeny of prime degree is cyclic.
+
+## References
+
+* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.12, III.4.10, III.6.1.
 -/
 
-open TauCeti
+open TauCeti WeierstrassCurve Affine
 
 open scoped Classical
 
@@ -73,13 +83,13 @@ lemma smul_isIsogenous_iff : (C • W₁).IsIsogenous W₂ ↔ W₁.IsIsogenous 
 lemma isIsogenous_smul_iff : W₁.IsIsogenous (C • W₂) ↔ W₁.IsIsogenous W₂ :=
   ⟨fun h ↦ h.trans (smul_isIsogenous_self W₂ C), fun h ↦ h.trans (isIsogenous_smul_self W₂ C)⟩
 
-variable [W₁.IsElliptic] [W₂.IsElliptic]
-
+variable [W₁.IsElliptic] [W₂.IsElliptic] in
 /-- **Isogeny is symmetric** on elliptic curves: the dual of an isogeny `W₁ → W₂` is an isogeny
 `W₂ → W₁`. -/
 lemma IsIsogenous.symm (h : W₁.IsIsogenous W₂) : W₂.IsIsogenous W₁ :=
   h.map Isogeny.dual
 
+variable [W₁.IsElliptic] [W₂.IsElliptic] in
 lemma isIsogenous_comm : W₁.IsIsogenous W₂ ↔ W₂.IsIsogenous W₁ :=
   ⟨IsIsogenous.symm, IsIsogenous.symm⟩
 
@@ -107,13 +117,13 @@ variable {K : Type*} [Field K] {W₀ W₁ W₂ W₃ : WeierstrassCurve.Affine K}
 
 /-- The **kernel** (LMFDB `ec.isogeny`) of an isogeny `φ : W₁ → W₂` over `K`: the subgroup of the
 points of `W₁` over an algebraic closure `K̄` of `K` that `φ` sends to the point at infinity of
-`W₂`. It is finite, and over a field of characteristic zero it has `deg φ` points
-(`card_geometricKer`).
+`W₂`. It is finite, and it has `deg φ` points if `φ` is separable (`card_geometricKer`), as every
+isogeny is over a field of characteristic zero.
 
-This is the kernel of the group homomorphism `W₁(K̄) → W₂(K̄)` induced by `φ`, as in the LMFDB.
-Tau Ceti's `TauCeti.Isogeny.ker` is a different subgroup, of the points defined over `K` only. In
+This is the kernel of the group homomorphism `W₁(K̄) → W₂(K̄)` induced by `φ`, as in the LMFDB. Tau
+Ceti's `TauCeti.Isogeny.ker` is a different subgroup, of the points defined over `K` only. In
 characteristic `p`, the group of points does not see the inseparable part of `φ`: it has as many
-points as the separable degree of `φ`, not `deg φ`. -/
+points as the separable degree of `φ` (`card_geometricKer_eq_separableDegree`), not `deg φ`. -/
 noncomputable def geometricKer : AddSubgroup (W₁.map (algebraMap K (AlgebraicClosure K))).Point :=
   (Hom.ofIsogeny (φ.map (algebraMap K (AlgebraicClosure K)))).pointMapHom.ker
 
@@ -175,23 +185,58 @@ lemma comp_isCyclic_iff_of_comp_eq_id {α : Isogeny W₀ W₁} {α' : Isogeny W�
   rw [IsCyclic, IsCyclic, h]
   exact (e.addSubgroupMap _).isAddCyclic
 
-variable [CharZero K]
+lemma separableDegree_map {L : Type*} [Field L] (f : K →+* L) :
+    (φ.map f).separableDegree = φ.separableDegree := by
+  let p : ℕ := ringExpChar K
+  have : ExpChar L p := expChar_of_injective_ringHom f.injective p
+  have hcast {V₁ V₂ V : WeierstrassCurve.Affine L} (e : V₂ = V) (χ : Isogeny V₁ V₂)
+      (χ' : Isogeny V₁ V) (h : e ▸ χ = χ') : χ.separableDegree = χ'.separableDegree := by
+    subst e h
+    rfl
+  rcases exists_isSeparable_comp_iterateRelativeFrobeniusIsogeny_eq p φ with ⟨r, χ, _, hχ⟩
+  have : Algebra.IsSeparable (χ.map f).fieldPullback.fieldRange
+      ((W₁.map (iterateFrobenius K p r)).map f).FunctionField := isSeparable_map χ f
+  rw [← degree_eq_separableDegree_of_comp_iterateRelativeFrobeniusIsogeny_eq hχ, ← hχ, comp_map,
+    separableDegree_comp, separableDegree_eq_degree_of_isSeparable, degree_map,
+    hcast _ _ _ (iterateRelativeFrobeniusIsogeny_map p W₁ r f),
+    separableDegree_eq_one_of_isPurelyInseparable (iterateRelativeFrobeniusIsogeny p _ r), mul_one]
 
-/-- **The kernel of an isogeny over a field of characteristic zero has `deg φ` points**: every
-isogeny is separable in characteristic zero, and a separable isogeny over an algebraically closed
-field has `deg φ` points in its kernel (Silverman III.4.10). -/
-lemma card_geometricKer : Nat.card φ.geometricKer = φ.degree := by
-  have : IsIntegrallyClosed (W₂.map (algebraMap K (AlgebraicClosure K))).CoordinateRing :=
-    (W₂.map (algebraMap K (AlgebraicClosure K))).isIntegrallyClosed_coordinateRing
-  have h : φ.geometricKer = (φ.map (algebraMap K (AlgebraicClosure K))).toPointHom.ker := by
-    ext P
-    simp [geometricKer, Hom.pointMap_ofIsogeny_eq_toPointHom]
-  rw [h, card_ker_toPointHom_eq_degree, degree_map]
+lemma card_ker_pointMapHom_eq_separableDegree [IsAlgClosed K] :
+    Nat.card (Hom.ofIsogeny φ).pointMapHom.ker = φ.separableDegree := by
+  let p : ℕ := ringExpChar K
+  rcases exists_isSeparable_comp_iterateRelativeFrobeniusIsogeny_eq p φ with ⟨r, χ, _, hχ⟩
+  have hF : Function.Injective
+      (Hom.ofIsogeny (iterateRelativeFrobeniusIsogeny p W₁ r)).pointMapHom := fun P Q h ↦
+    Point.mapAlong_injective _ (iterateFrobenius K p r).injective <| by simpa using h
+  rw [← degree_eq_separableDegree_of_comp_iterateRelativeFrobeniusIsogeny_eq hχ, ← hχ,
+    ← Hom.ofIsogeny_comp_ofIsogeny, Hom.comp_pointMapHom, ← AddMonoidHom.comap_ker,
+    ← AddSubgroup.card_map_of_injective hF, AddSubgroup.map_comap_eq_self_of_surjective <|
+      Hom.pointMap_surjective <| Hom.ofIsogeny_ne_zero _, card_ker_pointMapHom_ofIsogeny]
 
-/-- **An isogeny of prime degree is cyclic** over a field of characteristic zero: its kernel has
-prime order. -/
+/-- **The kernel of an isogeny has as many points as its separable degree** (Silverman III.4.10):
+`φ = χ ∘ Fʳ` for a separable isogeny `χ` of degree `deg_s φ` and the `r`-fold relative Frobenius
+`Fʳ`, which is bijective on the points over an algebraic closure. -/
+lemma card_geometricKer_eq_separableDegree : Nat.card φ.geometricKer = φ.separableDegree := by
+  rw [geometricKer, card_ker_pointMapHom_eq_separableDegree, separableDegree_map]
+
+/-- **The kernel of a separable isogeny `φ` has `deg φ` points** (LMFDB `ec.isogeny`, Silverman
+III.4.10). Every isogeny over a field of characteristic zero is separable. -/
+lemma card_geometricKer [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField] :
+    Nat.card φ.geometricKer = φ.degree := by
+  rw [card_geometricKer_eq_separableDegree, separableDegree_eq_degree_of_isSeparable]
+
+/-- **An isogeny of degree coprime to the characteristic is separable** (LMFDB `ec.isogeny`): after
+composition with its dual it is multiplication by its degree, which is not zero in `K`. -/
+lemma isSeparable_of_coprime_degree (p : ℕ) [CharP K p] (h : φ.degree.Coprime p) :
+    Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField :=
+  (φ.isSeparable_dual_and_self_iff.mpr <| (CharP.cast_eq_zero_iff K p _).not.mpr fun hp ↦
+    CharP.char_ne_one K p <| h.symm.eq_one_of_dvd hp).2
+
+/-- **An isogeny of prime degree is cyclic**: the number of points in its kernel is its separable
+degree, which divides its degree. -/
 lemma isCyclic_of_prime_degree (hφ : φ.degree.Prime) : φ.IsCyclic :=
   have : Fact φ.degree.Prime := ⟨hφ⟩
-  isAddCyclic_of_prime_card φ.card_geometricKer
+  isAddCyclic_of_card_dvd_prime <| φ.card_geometricKer_eq_separableDegree ▸
+    Dvd.intro _ φ.separableDegree_mul_inseparableDegree
 
 end TauCeti.Isogeny

@@ -30,8 +30,10 @@ are indecomposable (`TauCeti.DynkinType.isOrthogonallyIndecomposable_rootLattice
 applies to `E₈`, whose dual is `E₈`, and to `E₆` and `E₇`, whose nonzero discriminant classes have
 least norms `4/3` and `3/2`. It does not apply to `A₂`, whose dual has vectors of norm `2/3` and
 which is not additively indecomposable, nor to `ℤ`, whose dual has vectors of norm `1`, although `ℤ`
-is additively indecomposable. The rest of the theorem of Mordell and Ko, that `ℤ`, `E₆`, `E₇` and
-`E₈` are the only additively indecomposable lattices of rank at most `8`, is not formalised.
+is additively indecomposable. By the theorem of Mordell and Ko, proved in
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification`, `ℤ`, `E₆`, `E₇`
+and `E₈` are the only additively indecomposable lattices of rank at most `8`. That file also shows
+that the condition on the dual lattice is necessary in rank at least `2`.
 
 ## Main results
 
