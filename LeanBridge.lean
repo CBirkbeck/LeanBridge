@@ -1045,6 +1045,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlas
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SlashHolomorphy
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SymmetricCongruence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantRiemannTheta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaTransformation
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace
