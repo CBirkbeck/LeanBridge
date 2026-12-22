@@ -1461,12 +1461,12 @@
   },
   "lattice.history": {
     "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
-    "TauCeti.ConstructionA.lattice": "TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic",
     "TauCeti.leechLattice": "TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic",
     "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
     "ZLattice.IsIntegral.hasSum_thetaSeries_two_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
     "QuadraticForm.represents_iff_locallyRepresentsScalar": "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy",
     "LeanBridge.IntegralLattice.not_forall_represents_integralNorm": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.IntegralHassePrinciple",
+    "LeanBridge.ConstructionA.thetaSeries_euclideanLattice": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.WeightEnumerator",
     "LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.HammingCode"
   },
   "lattice.kissing": {
