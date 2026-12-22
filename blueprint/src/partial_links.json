@@ -2130,11 +2130,14 @@
     "Subgroup.adjoinNegOne": "Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups"
   },
   "modcurve.cusp_orbits": {
+    "Matrix.GeneralLinearGroup.adelicCusps": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth",
+    "Matrix.GeneralLinearGroup.cuspGaloisAction": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction",
     "Matrix.GeneralLinearGroup.CuspOrbit": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits",
-    "Matrix.GeneralLinearGroup.cuspOrbitSize": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits",
+    "Matrix.GeneralLinearGroup.cuspOrbitEquiv": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction",
     "Matrix.GeneralLinearGroup.numCuspOrbitsOfSize": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits",
-    "Matrix.GeneralLinearGroup.cuspGaloisRel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits",
-    "Matrix.GeneralLinearGroup.adelicCyclotomicCharacter": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspOrbits"
+    "Matrix.GeneralLinearGroup.cuspGaloisAction_mk": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction",
+    "Matrix.GeneralLinearGroup.adelicCyclotomicCharacter_spec": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction",
+    "Matrix.GeneralLinearGroup.cuspOrbitSize_eq_natCard_orbit": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspGaloisAction"
   },
   "modcurve.cusp_widths": {
     "Matrix.GeneralLinearGroup.adelicCusps": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth",

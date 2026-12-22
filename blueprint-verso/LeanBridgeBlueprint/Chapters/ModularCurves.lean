@@ -122,7 +122,7 @@ The Galois orbit of a cusp of $`H` is its orbit under the action of $`\Gal_{\Q}`
 
 The sizes of the Galois orbits of the cusps of $`H` form a multiset of integers that may be expressed in exponential notation, for example $`2^2\cdot 4^3` indicates that there are five *cusp orbits*, 2 of size 2 and 3 of size 4, and a total of 16 cusps.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.CuspOrbit`, `Matrix.GeneralLinearGroup.cuspOrbitSize`, `Matrix.GeneralLinearGroup.numCuspOrbitsOfSize`, `Matrix.GeneralLinearGroup.cuspGaloisRel`, `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.cuspGaloisAction`, `Matrix.GeneralLinearGroup.CuspOrbit`, `Matrix.GeneralLinearGroup.cuspOrbitEquiv`, `Matrix.GeneralLinearGroup.numCuspOrbitsOfSize`, `Matrix.GeneralLinearGroup.cuspGaloisAction_mk`, `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter_spec`, `Matrix.GeneralLinearGroup.cuspOrbitSize_eq_natCard_orbit`.
 
 Depends on: {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
