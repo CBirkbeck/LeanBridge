@@ -468,7 +468,7 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `HyperellipticEquation.igusa_toRat`, `HyperellipticEquation.igusa_toRat_twoMulY`, `HyperellipticEquation.igusa_xPowFive_modEq_igusa_xPowSixAddXPowFive_iff`, `HyperellipticEquation.hasPotentialGoodReductionAt_twoMulXPowFive`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `HyperellipticEquation.igusa_xPowFive_modEq_igusa_xPowSixAddXPowFive_iff`, `HyperellipticEquation.hasPotentialGoodReductionAt_twoMulXPowFive`, `HyperellipticEquation.igusa_two_toRat`, `HyperellipticEquation.igusa_three_toRat`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::
@@ -770,7 +770,7 @@ Depends on: {uses "ag.regulator"}[] {uses "g2c.g2curve"}[]
 A curve $`C` over a local field $`K` is said to have _semistable reduction_ if there exists a model over $`\mathcal{O}_K`, such that the special fibre is semistable, i.e., the special fibre is a geometrically reduced curve with at most nodal singularities, and each component of geometric genus 0 has at least 2 singular points, counted with multiplicity.
 This is the equivalent of {bpref "ec.semistable"}[semistable reduction for elliptic curves].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`, `AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced`, `AlgebraicGeometry.Scheme.isSemistableOver_of_isIntegral`, `WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction_weierstrassModel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`, `WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction_weierstrassModel`, `WeierstrassCurve.HasGoodReduction.hasSemistableReduction_weierstrassModel`, `WeierstrassCurve.hasSemistableReduction_weierstrassModel`.
 
 Depends on: {uses "ec.semistable"}[]
 :::

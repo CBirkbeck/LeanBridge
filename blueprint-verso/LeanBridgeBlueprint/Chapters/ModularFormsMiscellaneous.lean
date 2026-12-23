@@ -27,7 +27,7 @@ If the ring $`R` is not mentioned, then it is either $`\Q` or $`\C`, depending o
 Depends on: {uses "cmf.hecke_operator"}[] {uses "mf"}[]
 :::
 
-:::definition "mf"
+:::definition "mf" (lean := "ModularForm.multiplierSpace, ModularForm.halfIntegralWeightSpace, UpperHalfPlane.maassSpaceOfWeight, HilbertModularForm.space, HyperbolicThreeSpace.bianchiModularForms, SiegelUpperHalfSpace.modularForms, ModularForm.mem_multiplierSpace_one_iff, UpperHalfPlane.submodule_coe_ne_iUnion_maassSpaceOfWeight_eighteen")
 *Modular form (general).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf))
 
 The term *modular form* is used to describe several types
@@ -44,8 +44,6 @@ of complex functions which have a certain type of {bpref "mf.transformation_prop
 - {bpref "mf.siegel"}[Siegel modular forms]
 
 Modular forms of the same {bpref "cmf.weight"}[weight] and {bpref "mf.multipliersystem"}[multiplier system] that are defined over the same group form a $`\mathbb{C}`-vector space.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `ModularForm.multiplierSpace`, `ModularForm.halfIntegralWeightSpace`, `UpperHalfPlane.maassSpaceOfWeight`, `HilbertModularForm.space`, `HyperbolicThreeSpace.bianchiModularForms`, `SiegelUpperHalfSpace.modularForms`, `ModularForm.mem_multiplierSpace_one_iff`, `UpperHalfPlane.submodule_coe_ne_iUnion_maassSpaceOfWeight_eighteen`.
 
 Depends on: {uses "cmf"}[] {uses "cmf.weight"}[] {uses "mf.bianchi"}[] {uses "mf.hilbert"}[] {uses "mf.maass"}[] {uses "mf.multipliersystem"}[] {uses "mf.siegel"}[]
 :::
@@ -256,12 +254,10 @@ called the {bpref "group.paramodular"}[paramodular group].
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.variety"}[] {uses "ec.q"}[] {uses "g2c.isogeny_class"}[] {uses "group.paramodular"}[] {uses "lfunction.dirichlet_series"}[] {uses "lfunction.euler_product"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.riemann"}[] {uses "mf"}[] {uses "mf.transformation_property"}[] {uses "nf"}[]
 :::
 
-:::definition "mf.growth_condition"
+:::definition "mf.growth_condition" (lean := "UpperHalfPlane.IsModerateGrowthAtImInfty, HyperbolicThreeSpace.HasPolynomialGrowthAtCusps, ModularForm.bdd_at_cusps', UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty, ModularForm.exists_coe_eq_iff_forall_isModerateGrowthAtImInfty, UpperHalfPlane.isModerateGrowthAtImInfty_smul_of_mem_maassSpaceOfWeight, HilbertModularForm.isBoundedAtCusps_of_mem_slashInvariants, SiegelUpperHalfSpace.exists_forall_norm_le_of_finiteIndex_ker")
 *Growth condition for a modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.growth_condition))
 
 A {bpref "mf"}[modular form] $`f` satisfies a growth condition which restricts the growth of $`f` as $`y\rightarrow \infty` in complex variables $`z=x+iy`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `UpperHalfPlane.IsModerateGrowthAtImInfty`, `HyperbolicThreeSpace.HasPolynomialGrowthAtCusps`, `ModularForm.bdd_at_cusps'`, `UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty`, `ModularForm.exists_coe_eq_iff_forall_isModerateGrowthAtImInfty`, `UpperHalfPlane.isModerateGrowthAtImInfty_smul_of_mem_maassSpaceOfWeight`, `HilbertModularForm.isBoundedAtCusps_of_mem_slashInvariants`, `SiegelUpperHalfSpace.exists_forall_norm_le_of_finiteIndex_ker`.
 
 Depends on: {uses "mf"}[]
 :::
@@ -423,7 +419,7 @@ Tau Ceti Review: [`SlashAction`](https://taucetiproject.org/review/#/d/SlashActi
 Depends on: {uses "mf"}[] {uses "mf.multipliersystem"}[] {uses "mf.upper_half_plane"}[]
 :::
 
-:::definition "mf.transformation_property"
+:::definition "mf.transformation_property" (lean := "ModularForm.multiplierSpace, SiegelUpperHalfSpace.modularForms, ModularForm.apply_smul_of_mem_multiplierSpace, ModularForm.apply_ofComplex_of_mem_multiplierSpace, UpperHalfPlane.apply_smul_of_mem_maassSpaceOfWeight, HilbertModularForm.smul_eq, HyperbolicThreeSpace.IsBianchiSlashInvariant.apply_smul, ModularForm.slash_action_eq'_iff")
 *Transformation property for modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.transformation_property))
 
 A {bpref "mf"}[modular form] $`f` satisfies a transformation property for a group $`\Gamma`, which relates the value of $`f` at a point in its domain with the value of $`f` at the point transformed under the action of $`\Gamma` on the domain.
@@ -433,8 +429,6 @@ For example in the classical case of $`\Gamma = \SL(2,\Z)`, a modular form $`f:`
 $$`f(\gamma z) = f\left(\frac{az+b}{cz+d}\right)= v(\gamma)(cz+d)^kf(z),`
 
 for all $`z\in\mathcal{H}`, $`\gamma=\left(\begin{array}{ll}a&b\\c&d\end{array}\right)\in`{bpref "group.sl2z"}[$`\SL_2(\Z)`] and {bpref "mf.multipliersystem"}[multiplier system] $`v`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `ModularForm.multiplierSpace`, `SiegelUpperHalfSpace.modularForms`, `ModularForm.apply_smul_of_mem_multiplierSpace`, `ModularForm.apply_ofComplex_of_mem_multiplierSpace`, `UpperHalfPlane.apply_smul_of_mem_maassSpaceOfWeight`, `HilbertModularForm.smul_eq`, `HyperbolicThreeSpace.IsBianchiSlashInvariant.apply_smul`, `ModularForm.slash_action_eq'_iff`.
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.multipliersystem"}[] {uses "mf.upper_half_plane"}[]
 :::

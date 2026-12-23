@@ -335,7 +335,7 @@ The completed L-function is the product of the L-function and its {bpref "lfunct
 Depends on: {uses "lfunction"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.gamma_factor"}[]
 :::
 
-:::definition "lfunction.conductor"
+:::definition "lfunction.conductor" (lean := "AnalyticLFunction.conductor, AnalyticLFunction.SelbergData.conductor, AnalyticLFunction.dirichlet, AnalyticLFunction.conductor_dirichlet, HeckeRing.GL2.Newform.analyticLFunction, HeckeRing.GL2.Newform.conductor_analyticLFunction, UpperHalfPlane.IsMaassCuspNewform.analyticLFunction, UpperHalfPlane.IsMaassCuspNewform.conductor_analyticLFunction")
 *Conductor of an L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.conductor))
 
 The *conductor* of an {bpref "lfunction"}[L-function] is the integer $`N`  occurring in its {bpref "lfunction.functional_equation"}[functional equation]
@@ -348,8 +348,6 @@ The conductor of an analytic {bpref "lfunction"}[L-function] is the second compo
  associated with a primitive {bpref "character.dirichlet"}[Dirichlet character], the conductor of the L-function is the same as the {bpref "character.dirichlet.conductor"}[conductor] of the character. For a primitive L-function associated with a {bpref "cmf.cusp_form"}[cusp form] $`\phi` on $`GL(2)/\mathbb{Q}`, the conductor of the L-function is the same as the level of $`\phi`.
 
 In the literature, the word _level_ is sometimes used instead of _conductor_.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.conductor`, `AnalyticLFunction.SelbergData.conductor`, `AnalyticLFunction.dirichlet`, `AnalyticLFunction.conductor_dirichlet`, `HeckeRing.GL2.Newform.analyticLFunction`, `HeckeRing.GL2.Newform.conductor_analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.analyticLFunction`, `UpperHalfPlane.IsMaassCuspNewform.conductor_analyticLFunction`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conductor"}[] {uses "cmf.cusp_form"}[] {uses "lfunction"}[] {uses "lfunction.functional_equation"}[]
 :::
@@ -615,7 +613,7 @@ Tau Ceti Review: [`Nat.infinite_setOfPred_prime_and_modEq`](https://taucetiproje
 Depends on: {uses "character.dirichlet"}[]
 :::
 
-:::definition "lfunction.history.euler"
+:::definition "lfunction.history.euler" (lean := "riemannHypothesis_iff_im_ne_zero, riemannZeta_neg_one, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_two, riemannZeta_eulerProduct_tprod, Nat.Primes.not_summable_one_div, riemannZeta_one_sub, riemannZeta_neg_nat_eq_bernoulli")
 *Euler's work on the zeta function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.euler))
 
 The prototype of L-functions is the Riemann zeta-function defined by
@@ -642,8 +640,6 @@ make them such worthy objects of study: the Euler product, special values, and t
 It was left to Riemann to discover perhaps the most remarkable property of all, one that
 hasn't been proven yet: the Riemann Hypothesis that each  non-real zero of $`\zeta(s)` has real part
 equal to $`\frac 12`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `riemannHypothesis_iff_im_ne_zero`, `riemannZeta_neg_one`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_two`, `riemannZeta_eulerProduct_tprod`, `Nat.Primes.not_summable_one_div`, `riemannZeta_one_sub`, `riemannZeta_neg_nat_eq_bernoulli`.
 
 Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two).
 

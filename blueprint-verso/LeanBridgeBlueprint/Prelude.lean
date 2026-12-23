@@ -444,11 +444,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinear
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinearKFinite
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HolomorphicSlashConvention
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.KernelPair
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Label
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LaplaceBeltrami
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ModerateGrowth
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Newform
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAnalyticLFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformCoefficients
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformDichotomy
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformLabel
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformLabelInjective
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformSpectrum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ReflectionAutomorphism
@@ -458,6 +463,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigen
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WaveFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Weight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightRaising
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspForm
@@ -512,7 +519,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDeg
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaIsLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeTheorem
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarValued
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity
@@ -522,6 +531,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlas
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenEisenstein
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.TransformationLaw
 import LeanBridge.ForMathlib.NumberTheory.BernoulliRadius
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.LeastLevel
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.MaximalRealSubfieldAdjoin
@@ -584,6 +594,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunctionZeros
 import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletModThree
+import LeanBridge.ForMathlib.NumberTheory.LSeries.RiemannZetaReal
 import LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AbsoluteGaloisGroupHom
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AssociatedInertia
@@ -700,6 +711,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotient
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.GrowthCondition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.HeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.BoundedAtCusps
@@ -1118,6 +1130,7 @@ import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.JacobiSum.Basic
 import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -1161,6 +1174,7 @@ import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.NumberField.Units.Regulator
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.NumberTheory.RamificationInertia.Unramified
+import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.Order.Atoms
 import Mathlib.Order.Defs.PartialOrder
 import Mathlib.RepresentationTheory.Basic
@@ -1653,7 +1667,9 @@ run_meta do
     "Group.isSolvable_iff_exists_subnormalSeries",
     "GroupExtension",
     "HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul",
+    "HeckeRing.GL2.Newform.analyticLFunction",
     "HeckeRing.GL2.heckeTNat",
+    "HilbertModularForm.space",
     "HilbertModularGroup.gammaZero",
     "HyperbolicThreeSpace.pslEquivOrientationPreservingIsom",
     "HyperbolicThreeSpace.toQuaternion_smul",
@@ -1720,6 +1736,7 @@ run_meta do
     "Representation.frobeniusSchurIndicator_eq_zero_iff_isComplexType",
     "Representation.ofMulAction",
     "SemidirectProduct",
+    "SiegelUpperHalfSpace.modularForms",
     "Subalgebra.relativeConductor",
     "Subgroup.IsGassmannEquivalent",
     "Subgroup.IsSubnormal",

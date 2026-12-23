@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-674 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+675 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -2179,7 +2179,7 @@ open Verso.Genre.Manual
 
   Weil q-polynomials and their relation to the characteristic polynomials of simple abelian varieties over 𝔽\_q are Honda–Tate theory, like 'av.fq.weil\_polynomial'.
 
-# Groups › Abstract groups (1–15 of 80)
+# Groups › Abstract groups (1–15 of 81)
 
 * [`group.abelian_invariants`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___abelian_invariants_FLQQ_--statement) — Abelian invariants. Kind: Errors in the text. Category: Error or typo.
 
@@ -2469,7 +2469,7 @@ open Verso.Genre.Manual
   For a finite group, the product of two normal nilpotent subgroups is nilpotent (Fitting's theorem), so the Fitting subgroup exists and is unique.
   ```
 
-# Groups › Abstract groups (16–30 of 80)
+# Groups › Abstract groups (16–30 of 81)
 
 * [`group.frobenius`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___frobenius_FLQQ_--statement) — Frobenius group. Kind: Errors in the text. Category: Error or typo.
 
@@ -2891,7 +2891,7 @@ open Verso.Genre.Manual
   extraspecial groups
   ```
 
-# Groups › Abstract groups (31–45 of 80)
+# Groups › Abstract groups (31–45 of 81)
 
 * [`group.min_complex_irrep_deg`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___min_complex_irrep_deg_FLQQ_--statement) — Minimal degree of a complex irrep. Kind: Errors in the text. Category: Error or typo.
 
@@ -3079,7 +3079,7 @@ open Verso.Genre.Manual
 
 * [`group.orthogonal`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___orthogonal_FLQQ_--statement) — Orthogonal group. Kind: Errors in the text. Category: Error or typo.
 
-  For q odd there are two isometry classes of nondegenerate quadratic forms in odd dimension, distinguished by the discriminant; scaling by a non-square swaps them, so they form one similarity class, which is what makes GO(n, q) unique. Also: The counts of classes (one for odd n, two for even n) and the uniqueness of GO(n, q) and GO\^±(n, q) hold only for nondegenerate quadratic forms: the zero form, for instance, lies in a class of its own, and its orthogonal group is all of GL(n, q).
+  For q odd there are two isometry classes of nondegenerate quadratic forms in odd dimension, distinguished by the discriminant; scaling by a non-square swaps them, so they form one similarity class, which is what makes GO(n, q) unique. Also: The counts of classes (one for odd n, two for even n) and the uniqueness of GO(n, q) and GO\^±(n, q) hold only for nondegenerate quadratic forms: the zero form, for instance, lies in a class of its own, and its orthogonal group is all of GL(n, q). Notation inconsistency: the knowl writes GO(n, q), GO\^±(n, q) and PGO for the isometry groups, while the LMFDB's group pages and group.lie\_type write O for the isometries and GO for the similitudes: O(3, 5) = 240.189 and GO(3, 5) = 480.943 (lmfdb/groups/abstract/test\_browse\_page.py, lines 251-258; main.py: 'we print GO and GU for the conformal groups Magma calls CO and CU'). Found in round BQ2 (review/BQ2\_lietype.md, 'group.orthogonal and group.unitary'). Added 2026-12-23 at the user's request (decision 29: 'Add GO/GU against O/U to the errors list.').
 
   Old:
 
@@ -3217,7 +3217,7 @@ open Verso.Genre.Manual
   of a finite group $G$ is the subgroup of $G$
   ```
 
-# Groups › Abstract groups (46–60 of 80)
+# Groups › Abstract groups (46–60 of 81)
 
 * [`group.representation.character`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___character_FLQQ_--statement) — Character of a group representation. Kind: Errors in the text. Category: Typo.
 
@@ -3627,7 +3627,7 @@ open Verso.Genre.Manual
   orientation-preserving elements
   ```
 
-# Groups › Abstract groups (61–75 of 80)
+# Groups › Abstract groups (61–75 of 81)
 
 * [`group.type`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___type_FLQQ_--statement) — Type of groups. Kind: Errors in the text. Category: Error or typo.
 
@@ -3644,6 +3644,10 @@ open Verso.Genre.Manual
   ```
   with $d_i\mid d_{i+1}$ and $d_i>1$.
   ```
+
+* [`group.unitary`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___unitary_FLQQ_--statement) — Unitary group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  Notation inconsistency: the knowl writes GU(n, q) for the unitary (isometry) group, while the LMFDB's group pages and group.lie\_type write U for the isometries and GU for the similitudes: U(3, 5) = 2268000.a and GU(3, 5) = 9072000.a (lmfdb/groups/abstract/test\_browse\_page.py, lines 251-258). Found in round BQ2 (review/BQ2\_lietype.md). Added 2026-12-23 at the user's request (decision 29: 'Add GO/GU against O/U to the errors list.').
 
 * [`group.weight_function`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___weight_function_FLQQ_--statement) — Weight function. Kind: Errors in the text. Category: Error or typo.
 
@@ -3721,11 +3725,11 @@ open Verso.Genre.Manual
 
   Gamma\_0(N) is the congruence subgroup of SL(2,Z) on which classical newforms of level N live (cited by cmf and cmf.atkin-lehner); it duplicates mf.sl2.subgroup.gamma0n and should sit with cmf.congruence\_subgroup. Another possible category: 'mf'. Confidence: medium.
 
+# Groups › Abstract groups (76–81 of 81)
+
 * [`group.sl2z.subgroup.gamma1n`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sl2z___subgroup___gamma1n_FLQQ_--statement) — Subgroup \$\\Gamma\_1(N)\$ of \$\\textrm\{SL\}(2,\\mathbb\{Z\})\$. Kind: Suggested recategorisations. Category: Suggested category: cmf.
 
   Gamma\_1(N) is the congruence subgroup defining classical modular forms of level N (cited by cmf); it duplicates mf.sl2.subgroup.gamma1n and should sit with cmf.congruence\_subgroup. Another possible category: 'mf'. Confidence: medium.
-
-# Groups › Abstract groups (76–80 of 80)
 
 * [`group.sp2gr`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr_FLQQ_--statement) — Symplectic group. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
@@ -5785,7 +5789,7 @@ open Verso.Genre.Manual
 
 * [`lfunction.spectral_label`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___spectral_label_FLQQ_--statement) — Spectral label. Kind: Errors in the text. Category: Error or typo.
 
-  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00. Not an error of the knowl's text: in parse\_spectral (lmfdb/lfunctions/main.py, lines 251-252) both lines subtract from GRcount\[x\], and the second should subtract from GRcount\[x+1\], so a search for r0r1 looks for r1c0-0 instead of c0-0; prelabel has the same two lines (read\_lfunctions.py, lines 799-800). Found in round BL1 (review/BL1\_code.md, 'Open points'). Added 2026-12-23 at the user's request (decision 15).
+  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00. Knowl/program mismatch: the LMFDB's program (make\_label) and the knowl give different spectral labels in two situations. (1) Two or more shifts are 0 and another is not real: for the shifts 0, 0 and 14.07i the program writes r0e3-c0p14.07 and the knowl gives r0e3-p0p0p14.07. (2) The shifts are it and 1 + it with t != 0: the program keeps two factors, r0r1, and the knowl combines them into one, c0. No L-function of the LMFDB was found in either situation. LeanBridge follows the knowl for now (round BL1, review/BL1\_code.md, 'Question for the user'). Added 2026-12-23 at the user's request (decision 11: 'Yes for now: Lean follows the knowl. Maybe report an error later: record the program/knowl mismatch in the errors list.'). Not an error of the knowl's text: in parse\_spectral (lmfdb/lfunctions/main.py, lines 251-252) both lines subtract from GRcount\[x\], and the second should subtract from GRcount\[x+1\], so a search for r0r1 looks for r1c0-0 instead of c0-0; prelabel has the same two lines (read\_lfunctions.py, lines 799-800). Found in round BL1 (review/BL1\_code.md, 'Open points'). Added 2026-12-23 at the user's request (decision 15).
 
   Old:
 

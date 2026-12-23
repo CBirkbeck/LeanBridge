@@ -183,7 +183,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.determinant`](https://taucetiproject.
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.hyperbolic_plane"}[] {uses "lattice.postive_definite"}[] {uses "lattice.quadratic_form"}[]
 :::
 
-:::definition "lattice.discriminant_group" (lean := "TauCeti.IntegralLattice.DiscriminantGroup, TauCeti.IntegralLattice.discriminantPairing, TauCeti.IntegralLattice.torsionQuadraticForm, TauCeti.IntegralLattice.IsDiscriminantGramMatrix, TauCeti.IntegralLattice.isDiscriminantGramMatrix_form, LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule, TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq, TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule")
+:::definition "lattice.discriminant_group" (lean := "TauCeti.IntegralLattice.DiscriminantGroup, TauCeti.IntegralLattice.discriminantPairing, TauCeti.IntegralLattice.torsionQuadraticForm, TauCeti.IntegralLattice.IsDiscriminantGramMatrix, TauCeti.IntegralLattice.isDiscriminantGramMatrix_form, LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule, TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq, TauCeti.IntegralLattice.isUnimodular_iff_subsingleton_discriminantGroup")
 *Discriminant group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.discriminant_group))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L` with associated bilinear form $`B`, the *discriminant group* is the finite {bpref "group.abelian"}[abelian group] $`L^\vee / L`, where $`L^\vee` is the {bpref "lattice.dual"}[dual lattice] of $`L`.

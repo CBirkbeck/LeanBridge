@@ -35,7 +35,7 @@ If $`R` is purely real (so $`0 < \lambda < \frac{1}{4}`), then $`\lambda` is cal
 Depends on: {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.spectralparameter"}[]
 :::
 
-:::definition "mf.maass.label"
+:::definition "mf.maass.label" (lean := "UpperHalfPlane.maassLabel, UpperHalfPlane.maassNewformLabel, UpperHalfPlane.maassNewformCoeffIndex, UpperHalfPlane.maassNewformSpectralIndexLabel, UpperHalfPlane.maassNewformSpectralIndexLabel_injOn, UpperHalfPlane.finite_image_maassNormalisedNewform, UpperHalfPlane.IsMaassCuspNewform.maassNewformLabel_eq_iff, UpperHalfPlane.maassSimpleSpectrumConjecture_iff")
 *Label of a Maass newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.label))
 
 The *label* of a {bpref "mf.maass.mwf"}[Maass newform] $`f \in M_k(\Gamma_0(N), \chi)` either has the format $`N.k.a.m.d` or $`N.m`, where
@@ -53,8 +53,6 @@ The *label* of a {bpref "mf.maass.mwf"}[Maass newform] $`f \in M_k(\Gamma_0(N), 
 The shorter form is used when $`k=0` and $`a=1` and $`d=1`.
 
 For squarefree level, it is conjectured that there is only one Maass form per eigenvalue $`\lambda`, hence $`d` is (currently) always $`1`. Generally, there are only finitely many Maass newforms in $`M_k(\Gamma_0(N), \chi)` with the same eigenvalue $`\lambda`. Then $`d` denotes the index among these finitely many forms, where the ordering is lexicographical in the sequence $`\{ \bigl(\mathrm{Re}(a(n)), \mathrm{Im}(a(n))\bigr) \}_{n \geq 1}`.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `UpperHalfPlane.maassLabel`, `UpperHalfPlane.maassNewformLabel`, `UpperHalfPlane.maassNewformCoeffIndex`, `UpperHalfPlane.maassNewformSpectralIndexLabel`, `UpperHalfPlane.maassNewformSpectralIndexLabel_injOn`, `UpperHalfPlane.finite_image_maassNormalisedNewform`, `UpperHalfPlane.IsMaassCuspNewform.maassNewformLabel_eq_iff`, `UpperHalfPlane.maassSimpleSpectrumConjecture_iff`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.level"}[] {uses "mf.maass.mwf.weight"}[] {uses "mf.maass.spectral_index"}[]
 :::
