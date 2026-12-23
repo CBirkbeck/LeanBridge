@@ -59,7 +59,9 @@ over the node), is not proved here.
   multiplicative reduction, the geometric special fibre of the projective model of a minimal
   equation is at worst nodal.
 * `WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction`: at multiplicative reduction,
-  the curve has semistable reduction given the condition on the components of genus zero.
+  the curve has semistable reduction given the condition on the components of genus zero. The
+  condition always holds, so the curve has semistable reduction outright
+  (`WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction_weierstrassModel`).
 
 The flatness of the projective model over any base is the instance `Flat W.projModelOver`.
 

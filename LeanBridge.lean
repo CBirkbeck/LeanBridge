@@ -130,6 +130,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RefinedPassport
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientIsQuotientCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientUniversal
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableIrreducible
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Signature
@@ -232,6 +233,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalCubic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalSemistable
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
@@ -1288,6 +1290,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurveConstants
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus

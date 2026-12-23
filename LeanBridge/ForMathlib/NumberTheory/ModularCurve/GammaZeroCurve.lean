@@ -15,8 +15,8 @@ field of the finite image of `GL(2, ℤ/Nℤ)`, which lies in `ℚ(j)`. Tau Ceti
 between algebraic function fields and regular proper curves then gives a regular proper curve
 over `ℚ` whose function field is `ℚ(j, j_N)`. It is a model of the modular curve `X₀(N)` over
 `ℚ`; that it is `X₀(N)` itself, the coarse moduli space of pairs `(E, C)` with its cusps, is not
-formalised. Nor is it proved that `ℚ` is algebraically closed in `ℚ(j, j_N)` (the geometric
-integrality of the curve), which Tau Ceti's category of regular proper curves does not ask for.
+formalised. That `ℚ` is algebraically closed in `ℚ(j, j_N)`, the hypothesis under which Tau Ceti's
+genus and Serre duality apply, is in `GammaZeroCurveConstants.lean`.
 
 ## Main definitions
 
