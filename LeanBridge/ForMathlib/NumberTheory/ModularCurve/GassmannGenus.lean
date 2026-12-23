@@ -43,7 +43,8 @@ theorem.
   `Matrix.GeneralLinearGroup.exists_sq_sub_mul_add_sq_eq_or_eq_neg`: every unit modulo `N` is
   `±(x² + y²)` and `±(x² - x y + y²)`.
 * `Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent` (LMFDB
-  `modcurve.gassmann_class`): Gassmann equivalent open subgroups of `GL₂(ℤ̂)` have the same genus.
+  `modcurve.gassmann_class`), `Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass`:
+  Gassmann equivalent open subgroups of `GL₂(ℤ̂)` have the same genus.
 * `Matrix.GeneralLinearGroup.adelicGenus_conj` (LMFDB `modcurve.label`): conjugate open subgroups of
   `GL₂(ℤ̂)` have the same genus.
 
@@ -384,6 +385,14 @@ lemma adelicGenus_eq_of_isAdelicGassmannEquivalent
   exact (((isAdelicGassmannEquivalent_iff hH hH' (NeZero.ne _) dvd_rfl (dvd_of_eq hlev)).mp
     h).adjoinNegOne.modularGenusFormula_comap_subtype_eq (exists_conjNormal_S_inv ·)
     (exists_conjNormal_sl2zOrderThree ·) (exists_zpowers_conjNormal_T ·)).symm
+
+/-- **Gassmann equivalent open subgroups have the same genus** (LMFDB `modcurve.gassmann_class`):
+an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the genus of
+`H`. -/
+lemma adelicGenus_eq_of_mem_gassmannClass
+    (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hH' : H' ∈ gassmannClass H) :
+    adelicGenus H' = adelicGenus H :=
+  adelicGenus_eq_of_isAdelicGassmannEquivalent hH hH'.1 hH'.2
 
 /-- **Conjugate open subgroups of `GL₂(ℤ̂)` have the same genus** (LMFDB `modcurve.label`): their
 reductions are conjugate, so they are Gassmann equivalent. -/

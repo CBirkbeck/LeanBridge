@@ -51,11 +51,9 @@ formula into their conjugacy classes in `SL₂(ℤ/Nℤ)` up to inverse: this is
 * `Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem` (LMFDB `modcurve.gassmann_class`): the
   Gassmann classes partition the open subgroups.
 * `Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass`,
-  `Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass`,
-  `Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass` (LMFDB `modcurve.gassmann_class`):
-  the open subgroups in the Gassmann class of `H` have the level and the index of `H`, and its genus
-  when `det(H) = ℤ̂ˣ` (for every determinant, see
-  `LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`).
+  `Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass` (LMFDB `modcurve.gassmann_class`): the
+  open subgroups in the Gassmann class of `H` have the level and the index of `H` (for the genus,
+  see `LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`).
 
 ## References
 
@@ -301,35 +299,5 @@ an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgrou
 lemma index_eq_of_mem_gassmannClass (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ])))
     (hH' : H' ∈ gassmannClass H) : H'.index = H.index :=
   ((isAdelicGassmannEquivalent_iff_isRepGassmannEquivalent hH hH'.1).mp hH'.2).index_eq.symm
-
-lemma map_adelicReduction_sup_adelicReductionSL (hdet : H.map adelicDet = ⊤) :
-    H.map (adelicReduction N) ⊔ adelicReductionSL N = ⊤ := by
-  refine eq_top_iff.mpr fun r _ ↦ ?_
-  rcases adelicReduction_surjective N r with ⟨g, rfl⟩
-  have hg : adelicDet g ∈ H.map adelicDet := hdet ▸ Subgroup.mem_top _
-  rcases Subgroup.mem_map.mp hg with ⟨h, hh, hdh⟩
-  have hdet1 : adelicDet (h⁻¹ * g) = 1 := by rw [map_mul, map_inv, hdh, inv_mul_cancel]
-  rw [← mul_inv_cancel_left h g, map_mul]
-  refine mul_mem (Subgroup.mem_sup_left (Subgroup.mem_map_of_mem _ hh))
-    (Subgroup.mem_sup_right (MonoidHom.mem_ker.mpr (funext fun ℓ ↦ ?_)))
-  have hℓ : det ((h⁻¹ * g) ℓ) = 1 := congr_fun hdet1 ℓ
-  have hdetℓ : det (padicReduction ℓ N ((h⁻¹ * g) ℓ)) = 1 := by
-    rw [padicReduction, GeneralLinearGroup.map_det, hℓ, map_one]
-  exact hdetℓ
-
-/-- **Gassmann equivalent open subgroups have the same genus**, when the determinant is surjective:
-an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` with `det(H) = ℤ̂ˣ`
-has the genus of `H`. For every determinant, see
-`Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent` in
-`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`. -/
-lemma adelicGenus_eq_of_mem_gassmannClass
-    (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hdet : H.map adelicDet = ⊤)
-    (hH' : H' ∈ gassmannClass H) : adelicGenus H' = adelicGenus H := by
-  have hlev : adelicLevel ⊤ H' = adelicLevel ⊤ H := adelicLevel_eq_of_mem_gassmannClass hH hH'
-  have : (adelicReductionSL (adelicLevel ⊤ H)).Normal := MonoidHom.normal_ker _
-  rw [adelicGenus, adelicGenus, hlev]
-  exact (reductionGenus_eq_of_isGassmannEquivalent _ ((isAdelicGassmannEquivalent_iff hH hH'.1
-    (adelicLevel_ne_zero_of_isOpen hH) dvd_rfl (dvd_of_eq hlev)).mp hH'.2)
-    (map_adelicReduction_sup_adelicReductionSL hdet)).symm
 
 end Matrix.GeneralLinearGroup
