@@ -1163,8 +1163,8 @@
     "AlgebraicGeometry.Scheme.componentSingularPointCount": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
     "TauCeti.Model.geometricSpecialFiber": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
     "AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
-    "WeierstrassCurve.HasMultiplicativeReduction.affineAtWorstNodal_geometricSpecialFiber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel",
-    "WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel"
+    "AlgebraicGeometry.Scheme.isSemistableOver_of_isIntegral": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableIrreducible",
+    "WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction_weierstrassModel": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalSemistable"
   },
   "g2c.st_group": {
     "SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent",
@@ -2272,7 +2272,7 @@
     "Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
     "WeierstrassCurve.exists_isGammaZeroLevelStructure_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
     "LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
-    "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
+    "LeanBridge.ModularFunctionField.isIntegrallyClosedIn_functionField_gammaZeroCurve": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurveConstants"
   },
   "modcurve.x1": {
     "Matrix.GeneralLinearGroup.adelicGammaOne": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
