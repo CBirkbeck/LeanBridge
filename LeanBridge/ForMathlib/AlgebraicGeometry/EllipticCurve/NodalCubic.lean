@@ -29,7 +29,8 @@ equation of multiplicative reduction, Mathlib's `v(Δ) < 1` and `v(c₄) = 1`, t
 of `R` (LMFDB `g2c.semistable_reduction`, `ec.reduction_type`). Neither the conductor nor Tate's
 algorithm is used: multiplicative reduction is read off `c₄` and `Δ`. The point at infinity, the
 flatness of the projective model over `R` and the condition on the components of geometric genus
-zero are not treated here.
+zero are not treated here; the first two are in
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel`.
 
 ## Main definitions
 

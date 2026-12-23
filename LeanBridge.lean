@@ -231,6 +231,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalCubic
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
