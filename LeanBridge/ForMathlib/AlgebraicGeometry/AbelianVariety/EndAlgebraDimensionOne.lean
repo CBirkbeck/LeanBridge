@@ -20,18 +20,21 @@ Over `ℚ`, the dimension of `End0 A` divides that of `A` (Ribet's argument,
 the matrix algebra `Mₙ(ℚ)`. For the square of an elliptic curve over `ℚ` this is the last case
 `M₂(ℚ)` of LMFDB `g2c.end_alg`.
 
+## Main definitions
+
+* `LeanBridge.end0AlgEquivRatOfDimEqOne`: the endomorphism algebra of an abelian variety of
+  dimension one over `ℚ` is `ℚ`.
+* `LeanBridge.end0PiAlgEquivRatMatrixOfDimEqOne` (LMFDB `g2c.end_alg`): the endomorphism algebra of
+  a power `Aⁿ` of an abelian variety of dimension one over `ℚ` is `Mₙ(ℚ)`.
+* `LeanBridge.end0PiToAbelianVarietyAlgEquivRatMatrix` (LMFDB `g2c.end_alg`): the endomorphism
+  algebra of a power `Eⁿ` of an elliptic curve `E` over `ℚ` is `Mₙ(ℚ)`.
+
 ## Main results
 
 * `LeanBridge.isIsogeny_of_ne_one_of_dim_eq_one` (LMFDB `g2c.end_alg`): a nonzero homomorphism
   between abelian varieties of dimension one is an isogeny.
 * `LeanBridge.isUnit_of_ne_zero_of_dim_eq_one` (LMFDB `g2c.end_alg`): every nonzero element of the
   endomorphism algebra of an abelian variety of dimension one is a unit.
-* `LeanBridge.nonempty_end0_algEquiv_rat_of_dim_eq_one`: the endomorphism algebra of an abelian
-  variety of dimension one over `ℚ` is `ℚ`.
-* `LeanBridge.nonempty_end0_pi_algEquiv_matrix_of_dim_eq_one` (LMFDB `g2c.end_alg`): the
-  endomorphism algebra of a power `Aⁿ` of an abelian variety of dimension one over `ℚ` is `Mₙ(ℚ)`.
-* `LeanBridge.nonempty_end0_pi_toAbelianVariety_algEquiv_matrix` (LMFDB `g2c.end_alg`): the
-  endomorphism algebra of a power `Eⁿ` of an elliptic curve `E` over `ℚ` is `Mₙ(ℚ)`.
 
 ## References
 
@@ -84,21 +87,21 @@ lemma isUnit_of_ne_zero_of_dim_eq_one (h1 : A.dim = 1) {x : End0 A} (hx : x ≠ 
     (Algebra.smul_def (n : ℚ) x ▸ hu)
 
 /-- **The endomorphism algebra of an abelian variety of dimension one over `ℚ` is `ℚ`.** -/
-lemma nonempty_end0_algEquiv_rat_of_dim_eq_one (h1 : E.dim = 1) : Nonempty (End0 E ≃ₐ[ℚ] ℚ) :=
-  nonempty_end0_algEquiv_rat (fun _ ↦ isUnit_of_ne_zero_of_dim_eq_one h1) h1
+noncomputable def end0AlgEquivRatOfDimEqOne (h1 : E.dim = 1) : End0 E ≃ₐ[ℚ] ℚ :=
+  end0AlgEquivRat (fun _ ↦ isUnit_of_ne_zero_of_dim_eq_one h1) h1
 
 /-- **The endomorphism algebra of a power of an abelian variety of dimension one over `ℚ` is a
 matrix algebra over `ℚ`** (LMFDB `g2c.end_alg`): `End0 (Eⁿ) ≃ₐ[ℚ] Mₙ(ℚ)`, the last case `M₂(ℚ)` of
 the knowl for the square. -/
-lemma nonempty_end0_pi_algEquiv_matrix_of_dim_eq_one (h1 : E.dim = 1) :
-    Nonempty (End0 (∏ᶜ fun _ : ι ↦ E) ≃ₐ[ℚ] Matrix ι ι ℚ) :=
-  nonempty_end0_pi_algEquiv_matrix (fun _ ↦ isUnit_of_ne_zero_of_dim_eq_one h1) h1
+noncomputable def end0PiAlgEquivRatMatrixOfDimEqOne (h1 : E.dim = 1) :
+    End0 (∏ᶜ fun _ : ι ↦ E) ≃ₐ[ℚ] Matrix ι ι ℚ :=
+  end0PiAlgEquivRatMatrix (fun _ ↦ isUnit_of_ne_zero_of_dim_eq_one h1) h1
 
 /-- **The endomorphism algebra of a power of an elliptic curve over `ℚ` is a matrix algebra over
 `ℚ`** (LMFDB `g2c.end_alg`): for an elliptic curve `W` over `ℚ`, `End0 (Eⁿ) ≃ₐ[ℚ] Mₙ(ℚ)` for the
 abelian variety `E` of `W`, so that the square `E × E` is in the last case `M₂(ℚ)` of the knowl. -/
-lemma nonempty_end0_pi_toAbelianVariety_algEquiv_matrix (W : WeierstrassCurve ℚ) [W.IsElliptic] :
-    Nonempty (End0 (∏ᶜ fun _ : ι ↦ W.toAbelianVariety) ≃ₐ[ℚ] Matrix ι ι ℚ) :=
-  nonempty_end0_pi_algEquiv_matrix_of_dim_eq_one W.dim_toAbelianVariety
+noncomputable def end0PiToAbelianVarietyAlgEquivRatMatrix (W : WeierstrassCurve ℚ)
+    [W.IsElliptic] : End0 (∏ᶜ fun _ : ι ↦ W.toAbelianVariety) ≃ₐ[ℚ] Matrix ι ι ℚ :=
+  end0PiAlgEquivRatMatrixOfDimEqOne W.dim_toAbelianVariety
 
 end LeanBridge

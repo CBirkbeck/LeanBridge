@@ -7,7 +7,7 @@ import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
 
 Let `A` be an abelian variety over a field `K` of characteristic zero whose rational endomorphism
 algebra `End0 A = ℚ ⊗ End(A)` is a division algebra. Then `A` is simple in the sense of LMFDB
-`ag.simple` (LeanBridge's `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`): it is not
+`ag.simple` (`LeanBridge.AbelianVariety.IsSimple`): it is not
 isogenous, in either direction, to a product of abelian varieties of lower dimension. An isogeny
 becomes an isomorphism with rational coefficients, so the endomorphism algebra of such a product
 would be a division algebra too. Up to factors of dimension zero, the product is `B × C` with `B`
@@ -25,8 +25,9 @@ be an isogeny, a consequence of the theorem of the cube.
 
 ## Main results
 
-* `LeanBridge.isSimple_of_isUnit_of_ne_zero` (LMFDB `g2c.end_alg`): over a field of characteristic
-  zero, an abelian variety whose endomorphism algebra is a division algebra is simple.
+* `LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero` (LMFDB `g2c.end_alg`): over a field of
+  characteristic zero, an abelian variety whose endomorphism algebra is a division algebra is
+  simple.
 
 ## References
 
@@ -37,7 +38,7 @@ open Algebra CategoryTheory TauCeti AlgebraicGeometry AbelianVariety
 
 open scoped Hom
 
-namespace LeanBridge
+namespace LeanBridge.AbelianVariety
 
 variable {K : Type*} [Field K] {A B C : AbelianVariety K}
 
@@ -107,11 +108,11 @@ variable [CharZero K] [Nontrivial (End0 A)] in
 direction, to a product of abelian varieties of lower dimension. In particular an abelian surface
 over `ℚ` whose endomorphism algebra is `ℚ` or a quadratic field, one of the first three cases of
 LMFDB `g2c.end_alg`, is simple. -/
-lemma isSimple_of_isUnit_of_ne_zero (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) : A.IsSimple := by
+lemma isSimple_of_isUnit_of_ne_zero (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) : IsSimple A := by
   refine ⟨not_isZero_of_nontrivial_end0, fun l hl ↦ ⟨fun ⟨f, hf⟩ ↦ ?_, fun ⟨g, hg⟩ ↦ ?_⟩⟩
   · have : IsIso ((coefficientFunctor ℚ).map f) := hf.isIso_coefficientFunctor_map ℚ
     exact not_nonempty_iso_listProd hA l hl hf.dim_eq.symm ⟨asIso ((coefficientFunctor ℚ).map f)⟩
   · have : IsIso ((coefficientFunctor ℚ).map g) := hg.isIso_coefficientFunctor_map ℚ
     exact not_nonempty_iso_listProd hA l hl hg.dim_eq ⟨(asIso ((coefficientFunctor ℚ).map g)).symm⟩
 
-end LeanBridge
+end LeanBridge.AbelianVariety

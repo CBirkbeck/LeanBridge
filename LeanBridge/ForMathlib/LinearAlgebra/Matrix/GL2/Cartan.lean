@@ -48,16 +48,56 @@ namespace Matrix.GeneralLinearGroup
 
 universe u v
 
-lemma trace_one_eq_two {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
-    (b : Basis (Fin 2) R A) : Algebra.trace R A 1 = 2 := by
+variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
+
+lemma trace_one_eq_two (b : Basis (Fin 2) R A) : Algebra.trace R A 1 = 2 := by
   rw [Algebra.trace_eq_matrix_trace b, map_one, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat]
 
-lemma trace_algebraMap_eq_two_mul {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
-    (b : Basis (Fin 2) R A) (t : R) : Algebra.trace R A (algebraMap R A t) = 2 * t := by
+lemma trace_algebraMap_eq_two_mul (b : Basis (Fin 2) R A) (t : R) :
+    Algebra.trace R A (algebraMap R A t) = 2 * t := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, trace_one_eq_two b, smul_eq_mul, mul_comm]
 
-variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] (b : Basis (Fin 2) R A)
-  {g : GL (Fin 2) R} (x : A)
+variable (R A) in
+/-- The **canonical involution** `x ↦ Tr(x) - x` of an `R`-algebra `A`, where `Tr` is the algebra
+trace. On a free algebra of rank `2` it is an involutive algebra automorphism
+(`canonicalInvolutionAlgEquiv`), the conjugation of `A`. -/
+noncomputable def canonicalInvolution : A →ₗ[R] A :=
+  (Algebra.trace R A).smulRight 1 - LinearMap.id
+
+lemma canonicalInvolution_apply (x : A) :
+    canonicalInvolution R A x = algebraMap R A (Algebra.trace R A x) - x := by
+  rw [canonicalInvolution, LinearMap.sub_apply, LinearMap.smulRight_apply, LinearMap.id_apply,
+    Algebra.algebraMap_eq_smul_one]
+
+lemma canonicalInvolution_canonicalInvolution (b : Basis (Fin 2) R A) (x : A) :
+    canonicalInvolution R A (canonicalInvolution R A x) = x := by
+  rw [canonicalInvolution_apply, canonicalInvolution_apply x, map_sub,
+    trace_algebraMap_eq_two_mul b, two_mul, add_sub_cancel_right, sub_sub_cancel]
+
+lemma canonicalInvolution_one (b : Basis (Fin 2) R A) : canonicalInvolution R A 1 = 1 := by
+  rw [canonicalInvolution_apply, trace_one_eq_two b, map_ofNat]
+  norm_num
+
+lemma algebraMap_trace_sub_eq_adjugate (X : Matrix (Fin 2) (Fin 2) R) :
+    algebraMap R _ X.trace - X = X.adjugate := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [adjugate_fin_two, trace_fin_two, algebraMap_matrix_apply]
+
+/-- **The canonical involution is multiplicative**: for a free rank-2 algebra this is the identity
+`adj(X Y) = adj(Y) adj(X)` for the commuting `2 × 2` matrices of multiplication, the adjugate of
+such a matrix `X` being `Tr(X) - X`. -/
+lemma canonicalInvolution_mul (b : Basis (Fin 2) R A) (x y : A) :
+    canonicalInvolution R A (x * y) = canonicalInvolution R A x * canonicalInvolution R A y := by
+  apply Algebra.leftMulMatrix_injective b
+  simp only [canonicalInvolution_apply, map_sub, map_mul, AlgHom.commutes,
+    Algebra.trace_eq_matrix_trace b, algebraMap_trace_sub_eq_adjugate]
+  rw [← adjugate_mul_distrib, ((Commute.all x y).map (Algebra.leftMulMatrix b)).eq]
+
+lemma canonicalInvolution_mul_self (b : Basis (Fin 2) R A) :
+    canonicalInvolution R A * canonicalInvolution R A = 1 :=
+  LinearMap.ext (canonicalInvolution_canonicalInvolution b)
+
+variable (b : Basis (Fin 2) R A) {g : GL (Fin 2) R} (x : A)
 
 /-- The **Cartan subgroup** of `GL₂(R)` attached to a free rank-2 `R`-algebra `A` with basis `b`
 (LMFDB `gl2.cartan`): the image of the injective homomorphism `Aˣ → GL₂(R)` sending a unit to the
@@ -69,45 +109,6 @@ noncomputable def cartanSubgroup : Subgroup (GL (Fin 2) R) :=
 lemma mem_cartanSubgroup : g ∈ cartanSubgroup b ↔ ∃ u : Aˣ, unitsLeftMulMatrix b u = g :=
   MonoidHom.mem_range
 
-variable (R A) in
-/-- The **canonical involution** `x ↦ Tr(x) - x` of an `R`-algebra `A`, where `Tr` is the algebra
-trace. On a free algebra of rank `2` it is an involutive algebra automorphism
-(`canonicalInvolutionAlgEquiv`), the conjugation of `A`. -/
-noncomputable def canonicalInvolution : A →ₗ[R] A :=
-  (Algebra.trace R A).smulRight 1 - LinearMap.id
-
-lemma canonicalInvolution_apply :
-    canonicalInvolution R A x = algebraMap R A (Algebra.trace R A x) - x := by
-  rw [canonicalInvolution, LinearMap.sub_apply, LinearMap.smulRight_apply, LinearMap.id_apply,
-    Algebra.algebraMap_eq_smul_one]
-
-include b in
-lemma canonicalInvolution_canonicalInvolution :
-    canonicalInvolution R A (canonicalInvolution R A x) = x := by
-  rw [canonicalInvolution_apply, canonicalInvolution_apply x, map_sub,
-    trace_algebraMap_eq_two_mul b, two_mul, add_sub_cancel_right, sub_sub_cancel]
-
-include b in
-lemma canonicalInvolution_one : canonicalInvolution R A 1 = 1 := by
-  rw [canonicalInvolution_apply, trace_one_eq_two b, map_ofNat]
-  norm_num
-
-lemma algebraMap_trace_sub_eq_adjugate (X : Matrix (Fin 2) (Fin 2) R) :
-    algebraMap R _ X.trace - X = X.adjugate := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [adjugate_fin_two, trace_fin_two, algebraMap_matrix_apply]
-
-include b in
-/-- **The canonical involution is multiplicative**: for a free rank-2 algebra this is the identity
-`adj(X Y) = adj(Y) adj(X)` for the commuting `2 × 2` matrices of multiplication, the adjugate of
-such a matrix `X` being `Tr(X) - X`. -/
-lemma canonicalInvolution_mul (y : A) :
-    canonicalInvolution R A (x * y) = canonicalInvolution R A x * canonicalInvolution R A y := by
-  apply Algebra.leftMulMatrix_injective b
-  simp only [canonicalInvolution_apply, map_sub, map_mul, AlgHom.commutes,
-    Algebra.trace_eq_matrix_trace b, algebraMap_trace_sub_eq_adjugate]
-  rw [← adjugate_mul_distrib, ((Commute.all x y).map (Algebra.leftMulMatrix b)).eq]
-
 /-- The canonical involution of a free rank-2 `R`-algebra, as an `R`-algebra automorphism. -/
 noncomputable def canonicalInvolutionAlgEquiv : A ≃ₐ[R] A :=
   AlgEquiv.ofLinearEquiv
@@ -118,10 +119,6 @@ noncomputable def canonicalInvolutionAlgEquiv : A ≃ₐ[R] A :=
 lemma canonicalInvolutionAlgEquiv_apply :
     canonicalInvolutionAlgEquiv b x = canonicalInvolution R A x :=
   rfl
-
-include b in
-lemma canonicalInvolution_mul_self : canonicalInvolution R A * canonicalInvolution R A = 1 :=
-  LinearMap.ext (canonicalInvolution_canonicalInvolution b)
 
 /-- The matrix in the basis `b` of the canonical involution of `A`, an element of `GL₂(R)` that is
 its own inverse. -/

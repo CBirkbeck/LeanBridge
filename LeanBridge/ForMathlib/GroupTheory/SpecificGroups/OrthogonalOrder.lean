@@ -34,12 +34,14 @@ as this polynomial has no root. As `SO(Q)` has index `2` in `O(Q)`, the groups `
   `QuadraticForm.natCard_orthogonalGroup_of_card_eq_two_mul_add_two`: the orders of the orthogonal
   groups of the nondegenerate quadratic forms over `𝔽_q`, `q` odd.
 * `QuadraticForm.natCard_orthogonalGroup_parabolicForm`,
-  `QuadraticForm.natCard_orthogonalGroup_hyperbolicForm`,
-  `QuadraticForm.natCard_orthogonalGroup_ellipticForm` (LMFDB `group.lie_type`): the orders of
-  `O(2m + 1, q)`, `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)`.
-* `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`,
-  `QuadraticForm.isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm` (LMFDB
-  `group.lie_type`): `O⁺(n, q) ≇ O⁻(n, q)` and `SO⁺(n, q) ≇ SO⁻(n, q)` for every even `n ≥ 2`.
+  `QuadraticForm.natCard_orthogonalGroup_hyperbolicForm_of_invertible_two`,
+  `QuadraticForm.natCard_orthogonalGroup_ellipticForm_of_invertible_two` (LMFDB `group.lie_type`):
+  the orders of `O(2m + 1, q)`, `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)`. For every `q`, the orders of
+  `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)` are in `OrthogonalOrderTwo.lean`.
+* `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two`,
+  `isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two`
+  (LMFDB `group.lie_type`): `O⁺(n, q) ≇ O⁻(n, q)` and `SO⁺(n, q) ≇ SO⁻(n, q)` for every even
+  `n ≥ 2`.
 
 ## References
 
@@ -167,7 +169,7 @@ variable (F) [Finite F] in
 /-- **The order of `O⁺(2m + 2, q)`** (LMFDB `group.lie_type`), for odd `q`: the orthogonal group of
 the hyperbolic form `x₁ y₁ + ⋯ + x_{m+1} y_{m+1}` has order
 `2 q^{m(m+1)} (q^{m+1} - 1) ∏_{i=1}^{m} (q^{2i} - 1)`. -/
-lemma natCard_orthogonalGroup_hyperbolicForm :
+lemma natCard_orthogonalGroup_hyperbolicForm_of_invertible_two :
     (Nat.card (orthogonalGroup (hyperbolicForm F (m + 1))) : ℤ) = 2 * Nat.card F ^ (m * (m + 1)) *
         (Nat.card F ^ (m + 1) - 1) *
         ∏ i ∈ Finset.range m, ((Nat.card F : ℤ) ^ (2 * (i + 1)) - 1) := by
@@ -188,8 +190,9 @@ variable (F) [Finite F] in
 /-- **The order of `O⁻(2m + 2, q)`** (LMFDB `group.lie_type`), for odd `q`: the orthogonal group of
 the elliptic form `x₁ y₁ + ⋯ + x_m y_m + (z² + z w + ζ w²)` has order
 `2 q^{m(m+1)} (q^{m+1} + 1) ∏_{i=1}^{m} (q^{2i} - 1)`. -/
-lemma natCard_orthogonalGroup_ellipticForm : (Nat.card (orthogonalGroup (ellipticForm F m)) : ℤ) =
-    2 * Nat.card F ^ (m * (m + 1)) * (Nat.card F ^ (m + 1) + 1) *
+lemma natCard_orthogonalGroup_ellipticForm_of_invertible_two :
+    (Nat.card (orthogonalGroup (ellipticForm F m)) : ℤ) = 2 * Nat.card F ^ (m * (m + 1)) *
+        (Nat.card F ^ (m + 1) + 1) *
         ∏ i ∈ Finset.range m, ((Nat.card F : ℤ) ^ (2 * (i + 1)) - 1) := by
   classical
   let _ : Fintype F := Fintype.ofFinite F
@@ -215,7 +218,7 @@ lemma natCard_orthogonalGroup_ellipticForm : (Nat.card (orthogonalGroup (ellipti
 
 variable (F) [Finite F] in
 /-- `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)` have different orders for odd `q`. -/
-lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm :
+lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm_of_invertible_two :
     Nat.card (orthogonalGroup (hyperbolicForm F (m + 1))) ≠
       Nat.card (orthogonalGroup (ellipticForm F m)) := by
   intro h
@@ -226,24 +229,26 @@ lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm :
     mul_ne_zero two_ne_zero (pow_ne_zero _ (by omega))
   have h' : (Nat.card F : ℤ) ^ (m + 1) - 1 = Nat.card F ^ (m + 1) + 1 := by
     refine mul_left_cancel₀ h2 (mul_right_cancel₀ hP ?_)
-    rw [← natCard_orthogonalGroup_hyperbolicForm, ← natCard_orthogonalGroup_ellipticForm, h]
+    rw [← natCard_orthogonalGroup_hyperbolicForm_of_invertible_two,
+      ← natCard_orthogonalGroup_ellipticForm_of_invertible_two, h]
   linarith
 
 variable (F) [Finite F] in
 /-- **`O⁺(n, q) ≇ O⁻(n, q)`** (LMFDB `group.lie_type`) for every even `n = 2 m + 2` and odd `q`: the
 orthogonal groups of the hyperbolic and the elliptic forms have different orders. -/
-lemma isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm :
+lemma isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two :
     IsEmpty (orthogonalGroup (hyperbolicForm F (m + 1)) ≃* orthogonalGroup (ellipticForm F m)) :=
-  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm F m (Nat.card_congr e.toEquiv)⟩
+  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm_of_invertible_two F m
+    (Nat.card_congr e.toEquiv)⟩
 
 variable (F) [Finite F] in
 /-- **`SO⁺(n, q) ≇ SO⁻(n, q)`** (LMFDB `group.lie_type`) for every even `n = 2 m + 2` and odd `q`:
 the special orthogonal groups of the hyperbolic and the elliptic forms have index `2` in groups of
 different orders. -/
-lemma isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm :
+lemma isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two :
     IsEmpty (specialOrthogonalGroup (hyperbolicForm F (m + 1)) ≃*
       specialOrthogonalGroup (ellipticForm F m)) :=
-  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm F m <| by
+  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm_of_invertible_two F m <| by
     rw [← natCard_specialOrthogonalGroup_mul_two (nondegenerate_hyperbolicForm F _),
       ← natCard_specialOrthogonalGroup_mul_two (nondegenerate_ellipticForm F m),
       Nat.card_congr e.toEquiv]⟩

@@ -21,12 +21,18 @@ knowl.
 The hypothesis is that every nonzero element of `End0 A` is a unit. It holds in dimension one
 (`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). Tau Ceti proves it for its simple abelian varieties,
 the nonzero ones without proper nonzero abelian subvarieties
-(`TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_of_ne_zero`), but that module cannot be
-imported together with LeanBridge's simplicity (LMFDB `ag.simple`), a declaration of the same name.
+(`TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.isUnit_of_ne_zero`), a notion other than
+LeanBridge's simplicity (LMFDB `ag.simple`, `LeanBridge.AbelianVariety.IsSimple`).
 For LeanBridge's simplicity, not being isogenous to a product of abelian varieties of lower
 dimension, it would follow from Poincaré's complete reducibility, which no tree has; conversely, in
 characteristic zero, it makes `A` simple in LeanBridge's sense when `End0 A` is nonzero
-(`LeanBridge.isSimple_of_isUnit_of_ne_zero`).
+(`LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero`).
+
+## Main definitions
+
+* `LeanBridge.end0AlgEquivRat`: if `A` has dimension one, `End0 A` is `ℚ`.
+* `LeanBridge.end0PiAlgEquivRatMatrix` (LMFDB `g2c.end_alg`): if `A` has dimension one,
+  `End0 (Aⁿ)` is `Mₙ(ℚ)`.
 
 ## Main results
 
@@ -35,9 +41,6 @@ characteristic zero, it makes `A` simple in LeanBridge's sense when `End0 A` is 
 * `LeanBridge.finrank_end0_dvd` (LMFDB `g2c.end_alg`): the dimension of a division algebra `End0 A`
   over `ℚ` divides the dimension of `A`.
 * `LeanBridge.finiteDimensional_end0`: such an `End0 A` has finite dimension over `ℚ`.
-* `LeanBridge.nonempty_end0_algEquiv_rat`: if `A` has dimension one, `End0 A` is `ℚ`.
-* `LeanBridge.nonempty_end0_pi_algEquiv_matrix` (LMFDB `g2c.end_alg`): if `A` has dimension one,
-  `End0 (Aⁿ)` is `Mₙ(ℚ)`.
 * `LeanBridge.end0_trichotomy` (LMFDB `g2c.end_alg`): if `A` is an abelian surface, `End0 A` is
   `ℚ`, a real quadratic field or an imaginary quadratic field.
 
@@ -107,22 +110,21 @@ lemma finiteDimensional_end0 (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h0 : A
 
 /-- **The endomorphism algebra of an abelian variety of dimension one over `ℚ` is `ℚ`**, once it is
 a division algebra, as it always is (`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). -/
-lemma nonempty_end0_algEquiv_rat (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1 : A.dim = 1) :
-    Nonempty (End0 A ≃ₐ[ℚ] ℚ) :=
-  ⟨(AlgEquiv.ofBijective (Algebra.ofId ℚ (End0 A)) <|
+noncomputable def end0AlgEquivRat (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1 : A.dim = 1) :
+    End0 A ≃ₐ[ℚ] ℚ :=
+  (AlgEquiv.ofBijective (Algebra.ofId ℚ (End0 A)) <|
     (Algebra.finrank_eq_one_iff_bijective_algebraMap (E := End0 A)).mp <| Nat.dvd_one.mp <|
-      finrank_end0_dvd hA <| h1.trans Nat.cast_one.symm).symm⟩
+      finrank_end0_dvd hA <| h1.trans Nat.cast_one.symm).symm
 
 /-- **The endomorphism algebra of a power of an abelian variety of dimension one over `ℚ` is a
 matrix algebra over `ℚ`**, once `End0 A` is a division algebra, as it always is
 (`LeanBridge.isUnit_of_ne_zero_of_dim_eq_one`). For the square of an elliptic curve over `ℚ` this is
 the last case `M₂(ℚ)` of LMFDB `g2c.end_alg`
-(`LeanBridge.nonempty_end0_pi_toAbelianVariety_algEquiv_matrix`). -/
-lemma nonempty_end0_pi_algEquiv_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
+(`LeanBridge.end0PiToAbelianVarietyAlgEquivRatMatrix`). -/
+noncomputable def end0PiAlgEquivRatMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) (h1 : A.dim = 1) :
-    Nonempty (End0 (∏ᶜ fun _ : ι ↦ A) ≃ₐ[ℚ] Matrix ι ι ℚ) :=
-  (nonempty_end0_algEquiv_rat hA h1).map fun e ↦ (end0PiAlgEquivMatrix A ι).trans
-    (e.mapMatrix (α := End0 A))
+    End0 (∏ᶜ fun _ : ι ↦ A) ≃ₐ[ℚ] Matrix ι ι ℚ :=
+  (end0PiAlgEquivMatrix A ι).trans ((end0AlgEquivRat hA h1).mapMatrix (α := End0 A))
 
 /-- **The endomorphism algebra of an abelian surface over `ℚ` that is a division algebra** (LMFDB
 `g2c.end_alg`, the first three cases) is `ℚ`, a real quadratic field `ℚ(√d)` with `d > 1`, or an

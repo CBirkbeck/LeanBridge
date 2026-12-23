@@ -44,6 +44,8 @@ it needs the hard half of the class number one theorem.
 
 ## Main results
 
+* `WeierstrassCurve.pointMap_intRingEquivOfNotHasCM`: the integer `m` acts on points as
+  `P ↦ m • P`.
 * `WeierstrassCurve.HasCM.isEmpty_ringHom_real`: with complex multiplication, there is no ring
   homomorphism from `End(E)` to `ℝ`.
 * `WeierstrassCurve.finrank_endFractionField_eq_two` (LMFDB `ec.endomorphism_ring`): with complex
@@ -77,6 +79,12 @@ noncomputable def intRingEquivOfNotHasCM {F : Type*} [Field F] (W : WeierstrassC
 lemma intRingEquivOfNotHasCM_apply {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic]
     (hW : ¬W.HasCM) (m : ℤ) : W.intRingEquivOfNotHasCM hW m = m :=
   rfl
+
+/-- **The integer `m` acts on points as the multiplication-by-`m` map** `P ↦ m • P`. -/
+lemma pointMap_intRingEquivOfNotHasCM {F : Type*} [Field F] [DecidableEq F]
+    (W : WeierstrassCurve F) [W.IsElliptic] (hW : ¬W.HasCM) (m : ℤ) (P : W.toAffine.Point) :
+    (W.intRingEquivOfNotHasCM hW m).pointMap P = m • P := by
+  rw [intRingEquivOfNotHasCM_apply, ← zsmul_one, Hom.zsmul_pointMap, Hom.one_def, Hom.id_pointMap]
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic] [CharZero F]
 

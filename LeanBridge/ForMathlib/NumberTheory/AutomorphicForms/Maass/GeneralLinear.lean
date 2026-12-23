@@ -41,8 +41,43 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace Matrix.GeneralLinearGroup
 
-variable {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℝ) {f : (n → n → ℝ) → ℂ}
-    {g : n → n → ℝ}
+variable {n : Type*} [Fintype n]
+
+/-- Right multiplication `g ↦ gA` by a square matrix `A`, as a continuous linear map. -/
+noncomputable def mulRightCLM (A : Matrix n n ℝ) : (n → n → ℝ) →L[ℝ] (n → n → ℝ) :=
+  LinearMap.toContinuousLinearMap
+    { toFun g := of.symm (of g * A)
+      map_add' g h := by
+        ext i j
+        simp [Matrix.mul_apply, add_mul, Finset.sum_add_distrib]
+      map_smul' c g := by
+        ext i j
+        simp [Matrix.mul_apply, Finset.mul_sum, mul_assoc] }
+
+lemma mulRightCLM_apply (A : Matrix n n ℝ) {g : n → n → ℝ} :
+    mulRightCLM A g = of.symm (of g * A) :=
+  rfl
+
+lemma mulRightCLM_mulRightCLM (A B : Matrix n n ℝ) {g : n → n → ℝ} :
+    mulRightCLM B (mulRightCLM A g) = mulRightCLM (A * B) g := by
+  simp only [mulRightCLM_apply, Equiv.apply_symm_apply, Matrix.mul_assoc]
+
+lemma mulRightCLM_add (A B : Matrix n n ℝ) {g : n → n → ℝ} :
+    mulRightCLM (A + B) g = mulRightCLM A g + mulRightCLM B g := by
+  ext i j
+  simp [mulRightCLM_apply, Matrix.mul_add]
+
+lemma mulRightCLM_sub (A B : Matrix n n ℝ) {g : n → n → ℝ} :
+    mulRightCLM (A - B) g = mulRightCLM A g - mulRightCLM B g := by
+  ext i j
+  simp [mulRightCLM_apply, Matrix.mul_sub]
+
+lemma mulRightCLM_smul (A : Matrix n n ℝ) {g : n → n → ℝ} (t : ℝ) :
+    mulRightCLM (t • A) g = t • mulRightCLM A g := by
+  ext i j
+  simp [mulRightCLM_apply]
+
+variable [DecidableEq n] (A B : Matrix n n ℝ) {f : (n → n → ℝ) → ℂ} {g : n → n → ℝ}
 
 variable (n) in
 /-- The invertible matrices among the square real matrices, given by their entries. -/
@@ -55,40 +90,6 @@ lemma isOpen_glSet : IsOpen (glSet n) := by
     simp [glSet]
   rw [h]
   exact isOpen_compl_singleton.preimage continuous_id.matrix_det
-
-/-- Right multiplication `g ↦ gA` by a square matrix `A`, as a continuous linear map. -/
-noncomputable def mulRightCLM : (n → n → ℝ) →L[ℝ] (n → n → ℝ) :=
-  LinearMap.toContinuousLinearMap
-    { toFun g := of.symm (of g * A)
-      map_add' g h := by
-        ext i j
-        simp [Matrix.mul_apply, add_mul, Finset.sum_add_distrib]
-      map_smul' c g := by
-        ext i j
-        simp [Matrix.mul_apply, Finset.mul_sum, mul_assoc] }
-
-omit [DecidableEq n] in
-lemma mulRightCLM_apply : mulRightCLM A g = of.symm (of g * A) :=
-  rfl
-
-omit [DecidableEq n] in
-lemma mulRightCLM_mulRightCLM : mulRightCLM B (mulRightCLM A g) = mulRightCLM (A * B) g := by
-  simp only [mulRightCLM_apply, Equiv.apply_symm_apply, Matrix.mul_assoc]
-
-omit [DecidableEq n] in
-lemma mulRightCLM_add : mulRightCLM (A + B) g = mulRightCLM A g + mulRightCLM B g := by
-  ext i j
-  simp [mulRightCLM_apply, Matrix.mul_add]
-
-omit [DecidableEq n] in
-lemma mulRightCLM_sub : mulRightCLM (A - B) g = mulRightCLM A g - mulRightCLM B g := by
-  ext i j
-  simp [mulRightCLM_apply, Matrix.mul_sub]
-
-omit [DecidableEq n] in
-lemma mulRightCLM_smul (t : ℝ) : mulRightCLM (t • A) g = t • mulRightCLM A g := by
-  ext i j
-  simp [mulRightCLM_apply]
 
 variable (f g) in
 open scoped Classical in

@@ -36,13 +36,14 @@ variable (K) in
 is simple. When `X` has a rational point, its Jacobian is unique up to isomorphism, so this means
 that every Jacobian of `X` is simple (`hasSimpleJacobian_iff`). -/
 def HasSimpleJacobian : Prop :=
-  ∃ J : AbelianVariety K, J.IsJacobian X ∧ J.IsSimple
+  ∃ J : AbelianVariety K, J.IsJacobian X ∧ LeanBridge.AbelianVariety.IsSimple J
 
 /-- **A curve with a rational point is simple if and only if a given Jacobian of it is simple.** -/
 lemma hasSimpleJacobian_iff (x₀ : 𝟙_ (Over (Spec (.of K))) ⟶ X.asOver (Spec (.of K)))
-    {J : AbelianVariety K} (hJ : J.IsJacobian X) : X.HasSimpleJacobian K ↔ J.IsSimple := by
+    {J : AbelianVariety K} (hJ : J.IsJacobian X) :
+    X.HasSimpleJacobian K ↔ LeanBridge.AbelianVariety.IsSimple J := by
   refine ⟨fun ⟨J', hJ', hs⟩ ↦ ?_, fun hs ↦ ⟨J, hJ, hs⟩⟩
   rcases hJ'.nonempty_iso x₀ hJ with ⟨e⟩
-  exact (AbelianVariety.isSimple_congr e).mp hs
+  exact (LeanBridge.AbelianVariety.isSimple_congr e).mp hs
 
 end AlgebraicGeometry.Scheme

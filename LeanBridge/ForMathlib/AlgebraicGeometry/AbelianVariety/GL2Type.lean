@@ -37,7 +37,7 @@ variable {K : Type u} [Field K] (A : AbelianVariety K)
 endomorphism algebra `End(A) ⊗ ℚ` is commutative and has dimension `dim A` as a `ℚ`-vector space.
 The endomorphisms are those defined over `K`. -/
 def IsSimpleGL2Type : Prop :=
-  A.IsSimple ∧ (∀ x y : A.EndAlgebra, x * y = y * x) ∧
+  LeanBridge.AbelianVariety.IsSimple A ∧ (∀ x y : A.EndAlgebra, x * y = y * x) ∧
     (Module.finrank ℚ A.EndAlgebra : WithBot ℕ∞) = A.dim
 
 /-- An abelian variety `A` over `K` is **of `GL₂`-type** (LMFDB `g2c.gl2type`) if it is isogenous

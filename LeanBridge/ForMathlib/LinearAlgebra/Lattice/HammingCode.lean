@@ -26,7 +26,7 @@ code in the LMFDB knowl `lattice.history`.
 
 * `LeanBridge.ExtendedHamming.generator` and `LeanBridge.ExtendedHamming.parityCheck`: a generator
   matrix and a parity-check matrix of the extended binary Hamming code.
-* `LeanBridge.ExtendedHamming.code`: the extended binary Hamming code, of length eight.
+* `LeanBridge.extendedHammingCode`: the extended binary Hamming code, of length eight.
 * `LeanBridge.ExtendedHamming.constructionALattice`: its Construction A lattice.
 
 ## Main results
@@ -102,8 +102,8 @@ def parityCheck : Matrix (Fin 4) (Fin 8) (ZMod 2) :=
 
 /-- **The extended binary Hamming code** `[8, 4, 4]`, the code of length eight over `𝔽₂` spanned by
 the rows of `generator`. -/
-def code : LinearCode (ZMod 2) (Fin 8) :=
-  generator.generatedBy
+def _root_.LeanBridge.extendedHammingCode : LinearCode (ZMod 2) (Fin 8) :=
+  ExtendedHamming.generator.generatedBy
 
 /-- The rows of `generator` are pairwise orthogonal, and each is orthogonal to itself. -/
 lemma generator_mul_transpose_eq_zero : generator * generatorᵀ = 0 := by
@@ -114,46 +114,48 @@ lemma vecMulLinear_generator_injective : Function.Injective generator.vecMulLine
   decide +kernel
 
 /-- **The extended Hamming code has dimension four.** -/
-lemma finrank_code : finrank (ZMod 2) code = 4 :=
+lemma finrank_code : finrank (ZMod 2) extendedHammingCode = 4 :=
   (LinearMap.finrank_range_of_inj vecMulLinear_generator_injective).trans <| finrank_fin_fun _
 
 /-- The extended Hamming code is doubly even: its weights are divisible by four. -/
-lemma isDoublyEven_code : BinaryCode.IsDoublyEven code :=
+lemma isDoublyEven_code : BinaryCode.IsDoublyEven extendedHammingCode :=
   BinaryCode.isDoublyEven_generatedBy_iff.mpr ⟨by decide +kernel, generator_mul_transpose_eq_zero⟩
 
 /-- The extended Hamming code is Euclidean self-dual. -/
-lemma isSelfDual_code : code.IsSelfDual :=
+lemma isSelfDual_code : extendedHammingCode.IsSelfDual :=
   isDoublyEven_code.isSelfOrthogonal.isSelfDual_of_card_le_two_mul_finrank <| by simp [finrank_code]
 
 /-- **The extended Hamming code is a Type II code**: doubly even and Euclidean self-dual. -/
-lemma isTypeII_code : BinaryCode.IsTypeII code :=
+lemma isTypeII_code : BinaryCode.IsTypeII extendedHammingCode :=
   isDoublyEven_code.isTypeII isSelfDual_code
 
 /-- The rows of `parityCheck` also span the extended Hamming code. -/
-lemma generatedBy_parityCheck : parityCheck.generatedBy = code := by
-  refine le_antisymm ?_ ?_ <;> simp only [code, generatedBy_le_iff, mem_generatedBy_iff] <;>
-    decide +kernel
+lemma generatedBy_parityCheck : parityCheck.generatedBy = extendedHammingCode := by
+  refine le_antisymm ?_ ?_ <;>
+    simp only [extendedHammingCode, generatedBy_le_iff, mem_generatedBy_iff] <;> decide +kernel
 
 /-- **The extended Hamming code is the code checked by `parityCheck`**: its words are those of even
 weight whose first seven coordinates lie in the `[7, 4]` Hamming code. -/
-lemma checkedBy_parityCheck : parityCheck.checkedBy = code :=
+lemma checkedBy_parityCheck : parityCheck.checkedBy = extendedHammingCode :=
   (checkedBy_eq_euclideanDual_generatedBy _).trans <|
     generatedBy_parityCheck ▸ isSelfDual_code.euclideanDual_eq
 
 /-- **The extended Hamming code has minimum distance four**, so it corrects one error. -/
-lemma hammingMinDist_code : (code : Set (Fin 8 → ZMod 2)).hammingMinDist = 4 := by
+lemma hammingMinDist_code :
+    (extendedHammingCode : Set (Fin 8 → ZMod 2)).hammingMinDist = 4 := by
   have h0 : generator.row 0 ≠ 0 := by decide
-  have hrow : generator.row 0 ∈ code := generator.row_mem_generatedBy 0
-  refine ((Set.hammingMinDist_le_hammingNorm code.zero_mem hrow h0).trans_eq ?_).antisymm ?_
+  have hrow : generator.row 0 ∈ extendedHammingCode := generator.row_mem_generatedBy 0
+  refine ((Set.hammingMinDist_le_hammingNorm extendedHammingCode.zero_mem hrow h0).trans_eq
+    ?_).antisymm ?_
   · decide
   · rw [← Submodule.coe_toAddSubgroup, Set.le_hammingMinDist_iff_hammingNorm fun h ↦ h0 <|
       AddSubgroup.mem_bot.mp <| h ▸ hrow]
     exact fun x hx hx0 ↦ Nat.le_of_dvd (hammingNorm_pos_iff.mpr hx0) (isDoublyEven_code x hx)
 
 /-- **The Construction A lattice of the extended Hamming code**: the integer vectors of `ℚ⁸` whose
-reduction modulo two lies in `code`, with the dot product halved. -/
+reduction modulo two lies in `extendedHammingCode`, with the dot product halved. -/
 def constructionALattice : IntegralLattice (Fin 8 → ℚ) :=
-  integralLattice 2 code.toAddSubgroup
+  integralLattice 2 extendedHammingCode.toAddSubgroup
     (TwoPowCode.isTypeII_one_iff.mpr isTypeII_code).le_euclideanDual
 
 /-- **The Construction A lattice of the extended Hamming code is positive definite.** -/

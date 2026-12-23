@@ -55,7 +55,6 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Kummer
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MordellWeilGenerators
-import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.MulByIsogeny
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealEndomorphismAlgebra
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerGroup
@@ -149,7 +148,6 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexP
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriodLattice
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.EverywhereGoodReduction
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.FaltingsHeight
-import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalData
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalRootNumber
@@ -361,7 +359,6 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.Invariant
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.ExpAddInvIntegral
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.Data.Finsupp.Weight
-import LeanBridge.ForMathlib.Data.List.OfFn
 import LeanBridge.ForMathlib.Data.String.Digits
 import LeanBridge.ForMathlib.FieldTheory.AlgebraGaloisClosure
 import LeanBridge.ForMathlib.FieldTheory.DiscriminantRootField
@@ -1076,7 +1073,6 @@ import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyFactorisation
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyLabellingFacts
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.ConreyParity
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.FixedField
-import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitIndexSucc
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaussSumPortrait
 import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.Generators
@@ -1625,7 +1621,6 @@ import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree
 import LeanBridge.ForMathlib.NumberTheory.Padics.Expansion
 import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.HasseMinkowski
 import LeanBridge.ForMathlib.NumberTheory.QuadraticForm.Representation
-import LeanBridge.ForMathlib.NumberTheory.RamificationInertia.AbsoluteGaloisInertia
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AmbientDensity
 import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AmbientHighestWeight

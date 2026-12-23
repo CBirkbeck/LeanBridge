@@ -13,16 +13,16 @@ nondegenerate polar form, `O([0, 0] ⊥ Q')` acts transitively on the hyperbolic
 order is `Z |W| |O(Q')|`, where `Z` is the number of nonzero zeros of `[0, 0] ⊥ Q'`; and counting
 the zeros along the decomposition gives `Z` by induction on `m`. The induction starts at
 `|O(H₀)| = 1` and `|O(E₀)| = |O(z² + z w + ζ w²)| = 2 (q + 1)`: for odd `q` this is the case `m = 0`
-of `QuadraticForm.natCard_orthogonalGroup_ellipticForm`, and for even `q` the orthogonal group acts
-transitively on the `q + 1` vectors where the anisotropic form takes the value `1`, with stabiliser
-`{1, (x, y) ↦ (x + y, -y)}`.
+of `QuadraticForm.natCard_orthogonalGroup_ellipticForm_of_invertible_two`, and for even `q` the
+orthogonal group acts transitively on the `q + 1` vectors where the anisotropic form takes the value
+`1`, with stabiliser `{1, (x, y) ↦ (x + y, -y)}`.
 
 This gives the orders of LMFDB `group.lie_type` for every `q`:
 `|O⁺(2m + 2, q)| = 2 q^{m(m+1)} (q^{m+1} - 1) ∏_{i=1}^{m} (q^{2i} - 1)` and
 `|O⁻(2m + 2, q)| = 2 q^{m(m+1)} (q^{m+1} + 1) ∏_{i=1}^{m} (q^{2i} - 1)`, the statements of
-`QuadraticForm.natCard_orthogonalGroup_hyperbolicForm` and
-`QuadraticForm.natCard_orthogonalGroup_ellipticForm` without their hypothesis that `2` is
-invertible. So `O⁺(n, q) ≇ O⁻(n, q)` for every even `n ≥ 2` and every `q`, and so are `SO⁺(n, q)`
+`QuadraticForm.natCard_orthogonalGroup_hyperbolicForm_of_invertible_two` and
+`QuadraticForm.natCard_orthogonalGroup_ellipticForm_of_invertible_two` without their hypothesis
+that `2` is invertible. So `O⁺(n, q) ≇ O⁻(n, q)` for every even `n ≥ 2` and every `q`, and so are `SO⁺(n, q)`
 and `SO⁻(n, q)`: for even `q`, `SO = O` (`QuadraticForm.specialOrthogonalGroup_eq_orthogonalGroup`).
 
 ## Main definitions
@@ -37,11 +37,11 @@ and `SO⁻(n, q)`: for even `q`, `SO = O` (`QuadraticForm.specialOrthogonalGroup
 
 * `QuadraticForm.natCard_orthogonalGroup_anisotropicPlane`: `|O(z² + z w + ζ w²)| = 2 (q + 1)` for
   even `q`.
-* `QuadraticForm.natCard_orthogonalGroup_hyperbolicForm'`,
-  `QuadraticForm.natCard_orthogonalGroup_ellipticForm'` (LMFDB `group.lie_type`): the orders of
+* `QuadraticForm.natCard_orthogonalGroup_hyperbolicForm`,
+  `QuadraticForm.natCard_orthogonalGroup_ellipticForm` (LMFDB `group.lie_type`): the orders of
   `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)` for every `q`.
-* `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm'`,
-  `QuadraticForm.isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm'` (LMFDB
+* `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`,
+  `QuadraticForm.isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm` (LMFDB
   `group.lie_type`): `O⁺(n, q) ≇ O⁻(n, q)` and `SO⁺(n, q) ≇ SO⁻(n, q)` for every even `n ≥ 2` and
   every `q`.
 
@@ -175,7 +175,7 @@ lemma natCard_orthogonalGroup_hyperbolicForm_succ :
 variable (F) [Finite F] in
 /-- **The order of `O⁺(2m + 2, q)`** (LMFDB `group.lie_type`), for every finite field `F` with `q`
 elements: `|O(hyperbolicForm F (m + 1))| = 2 q^(m(m+1)) (q^(m+1) - 1) ∏_{i=1}^{m} (q^(2i) - 1)`. -/
-lemma natCard_orthogonalGroup_hyperbolicForm' :
+lemma natCard_orthogonalGroup_hyperbolicForm :
     (Nat.card (orthogonalGroup (hyperbolicForm F (m + 1))) : ℤ) = 2 * Nat.card F ^ (m * (m + 1)) *
         (Nat.card F ^ (m + 1) - 1) *
         ∏ i ∈ Finset.range m, ((Nat.card F : ℤ) ^ (2 * (i + 1)) - 1) := by
@@ -343,13 +343,13 @@ lemma natCard_orthogonalGroup_ellipticForm_zero :
     exact Nat.card_congr (IsometryEquiv.uniqueProd _ _).orthogonalGroupCongr.toEquiv
   · let : Invertible (2 : F) := invertibleOfNonzero h2
     zify
-    rw [natCard_orthogonalGroup_ellipticForm]
+    rw [natCard_orthogonalGroup_ellipticForm_of_invertible_two]
     simp
 
 variable (F) [Finite F] in
 /-- **The order of `O⁻(2m + 2, q)`** (LMFDB `group.lie_type`), for every finite field `F` with `q`
 elements: `|O(ellipticForm F m)| = 2 q^(m(m+1)) (q^(m+1) + 1) ∏_{i=1}^{m} (q^(2i) - 1)`. -/
-lemma natCard_orthogonalGroup_ellipticForm' : (Nat.card (orthogonalGroup (ellipticForm F m)) : ℤ) =
+lemma natCard_orthogonalGroup_ellipticForm : (Nat.card (orthogonalGroup (ellipticForm F m)) : ℤ) =
     2 * Nat.card F ^ (m * (m + 1)) * (Nat.card F ^ (m + 1) + 1) *
         ∏ i ∈ Finset.range m, ((Nat.card F : ℤ) ^ (2 * (i + 1)) - 1) := by
   induction m with
@@ -362,7 +362,7 @@ lemma natCard_orthogonalGroup_ellipticForm' : (Nat.card (orthogonalGroup (ellipt
     ring1
 
 variable (F) [Finite F] in
-lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm' :
+lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm :
     Nat.card (orthogonalGroup (hyperbolicForm F (m + 1))) ≠
       Nat.card (orthogonalGroup (ellipticForm F m)) := by
   intro h
@@ -373,29 +373,29 @@ lemma natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm' :
     mul_ne_zero two_ne_zero (pow_ne_zero _ (by omega))
   have h' : (Nat.card F : ℤ) ^ (m + 1) - 1 = Nat.card F ^ (m + 1) + 1 := by
     refine mul_left_cancel₀ h2 (mul_right_cancel₀ hP ?_)
-    rw [← natCard_orthogonalGroup_hyperbolicForm', ← natCard_orthogonalGroup_ellipticForm', h]
+    rw [← natCard_orthogonalGroup_hyperbolicForm, ← natCard_orthogonalGroup_ellipticForm, h]
   linarith
 
 variable (F) [Finite F] in
 /-- **`O⁺(n, q) ≇ O⁻(n, q)`** (LMFDB `group.lie_type`) for every even `n = 2 m + 2` and every `q`:
 the orthogonal groups of the hyperbolic and the elliptic forms have different orders. -/
-lemma isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm' :
+lemma isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm :
     IsEmpty (orthogonalGroup (hyperbolicForm F (m + 1)) ≃* orthogonalGroup (ellipticForm F m)) :=
-  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm' F m (Nat.card_congr e.toEquiv)⟩
+  ⟨fun e ↦ natCard_orthogonalGroup_hyperbolicForm_ne_ellipticForm F m (Nat.card_congr e.toEquiv)⟩
 
 variable (F) [Finite F] in
 /-- **`SO⁺(n, q) ≇ SO⁻(n, q)`** (LMFDB `group.lie_type`) for every even `n = 2 m + 2` and every `q`:
 for odd `q` the special orthogonal groups have index `2` in groups of different orders, and for even
 `q` they are the whole orthogonal groups. -/
-lemma isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm' :
+lemma isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm :
     IsEmpty (specialOrthogonalGroup (hyperbolicForm F (m + 1)) ≃*
       specialOrthogonalGroup (ellipticForm F m)) := by
   by_cases h2 : (2 : F) = 0
   · have : CharP F 2 := CharTwo.of_one_ne_zero_of_two_eq_zero one_ne_zero h2
     rw [specialOrthogonalGroup_eq_orthogonalGroup (ker_polarBilin_hyperbolicForm F (m + 1)),
       specialOrthogonalGroup_eq_orthogonalGroup (ker_polarBilin_ellipticForm F m)]
-    exact isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm' F m
+    exact isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm F m
   · let : Invertible (2 : F) := invertibleOfNonzero h2
-    exact isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm F m
+    exact isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two F m
 
 end QuadraticForm
