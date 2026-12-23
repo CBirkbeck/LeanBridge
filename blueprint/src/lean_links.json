@@ -137,7 +137,7 @@
   },
   "ag.geom_simple": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "AlgebraicClosure": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
@@ -248,14 +248,14 @@
     "CompactRiemannSurface.nonempty_diffeomorph_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence"
   },
   "ag.simple": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+    "LeanBridge.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "ag.singular_point": {
     "AlgebraicGeometry.Scheme.IsNonsingularAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
@@ -534,7 +534,7 @@
   },
   "av.geometrically_simple": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "AlgebraicClosure": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
@@ -562,14 +562,14 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
   },
   "av.simple": {
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+    "LeanBridge.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "av.twist": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsTwist": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Twist",
@@ -1695,7 +1695,7 @@
     "WeierstrassCurve.StrongBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
     "WeierstrassCurve.strongBirchSwinnertonDyer_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Conjecture",
-    "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
+    "WeierstrassCurve.globalPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Global",
     "WeierstrassCurve.Affine.regulator": "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic"
   },
   "ec.canonical_height": {
@@ -1945,9 +1945,9 @@
   "ec.q.endomorphism_ring": {
     "TauCeti.Isogeny.Hom": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic",
     "WeierstrassCurve.GeometricEnd": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Geometric",
-    "WeierstrassCurve.intRingEquivOfRat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
+    "WeierstrassCurve.intRingEquivOfNotHasCM": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing",
     "WeierstrassCurve.bijective_intCast_of_rat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
-    "WeierstrassCurve.pointMap_intRingEquivOfRat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
+    "WeierstrassCurve.pointMap_intRingEquivOfNotHasCM": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing",
     "TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom",
     "WeierstrassCurve.not_hasCM_of_rat": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat",
     "WeierstrassCurve.Affine.invariantDifferentialScalarHom": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar"

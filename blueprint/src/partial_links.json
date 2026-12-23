@@ -164,7 +164,7 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous"
   },
   "av.deligne_module": {
@@ -758,8 +758,8 @@
   "ec.mordell_weil_group": {},
   "ec.mu_invariant": {},
   "ec.period": {
-    "WeierstrassCurve.globalPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
-    "WeierstrassCurve.localPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod",
+    "WeierstrassCurve.globalPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Global",
+    "WeierstrassCurve.localPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Local",
     "WeierstrassCurve.complexPeriod": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.ComplexPeriod",
     "WeierstrassCurve.realPeriod": "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic",
     "WeierstrassCurve.realPeriod_eq_of_basis_of_pos": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
@@ -988,8 +988,8 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "QuadraticAlgebra": "Mathlib.Algebra.QuadraticAlgebra.Defs",
     "LeanBridge.end0_trichotomy": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra",
-    "LeanBridge.nonempty_end0_pi_toAbelianVariety_algEquiv_matrix": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndAlgebraDimensionOne",
-    "LeanBridge.isSimple_of_isUnit_of_ne_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleOfDivision",
+    "LeanBridge.end0PiToAbelianVarietyAlgEquivRatMatrix": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndAlgebraDimensionOne",
+    "LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleOfDivision",
     "LeanBridge.isIsogeny_of_ne_one_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.EndAlgebraDimensionOne",
     "LeanBridge.not_hasComplexMultiplication": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.ComplexMultiplicationRat"
   },
@@ -1290,7 +1290,7 @@
     "Matrix.ProjectiveSymplecticSemilinearGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups",
     "AffineEquiv.AffineSymplecticSemilinearGroup": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.SemilinearGroups",
     "CliffordAlgebra.spinDoubleCoverSpinorNormKernel": "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.DoubleCover",
-    "QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm'": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrderTwo",
+    "QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrderTwo",
     "QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OmegaThree"
   },
   "group.pgroup": {
@@ -2192,7 +2192,7 @@
     "AlgebraicGeometry.Scheme.HasSimpleJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian",
     "AlgebraicGeometry.Scheme.hasSimpleJacobian_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "modcurve.x0": {
     "Matrix.GeneralLinearGroup.adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",

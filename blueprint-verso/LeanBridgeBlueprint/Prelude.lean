@@ -85,7 +85,6 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGenerators
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TwoChartQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.CanonicalHeightBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.EverywhereGoodReduction
-import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalData
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellWeilGenerators
@@ -99,6 +98,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BaseChangeCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinitionExample
@@ -1292,6 +1292,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Global
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass
@@ -1691,6 +1692,11 @@ run_meta do
     "IsNatEuclidean",
     "IsNormalClosure",
     "IsRationallyConj",
+    "LeanBridge.AbelianVariety.IsSimple",
+    "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod",
+    "LeanBridge.AbelianVariety.isSimple_congr",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one",
+    "LeanBridge.AbelianVariety.not_isSimple_trivial",
     "LinearMap.BilinForm",
     "LocalizedModule",
     "Matrix.GeneralLinearGroup.adelicLevel",
@@ -1758,8 +1764,6 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra",
@@ -1767,12 +1771,9 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod",
     "TauCeti.CharacterField",
     "TauCeti.GlobalNumberFields.NumberFieldOrder.conductor",

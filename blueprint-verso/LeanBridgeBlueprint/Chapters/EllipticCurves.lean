@@ -1129,7 +1129,7 @@ $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\pro
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
 
 Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod).
 
@@ -1371,7 +1371,7 @@ Tau Ceti Review: [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetipr
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.q.minimal_weierstrass_equation"}[]
 :::
 
-:::definition "ec.q.endomorphism_ring" (lean := "TauCeti.Isogeny.Hom, WeierstrassCurve.GeometricEnd, WeierstrassCurve.intRingEquivOfRat, WeierstrassCurve.bijective_intCast_of_rat, WeierstrassCurve.pointMap_intRingEquivOfRat, TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny, WeierstrassCurve.not_hasCM_of_rat, WeierstrassCurve.Affine.invariantDifferentialScalarHom")
+:::definition "ec.q.endomorphism_ring" (lean := "TauCeti.Isogeny.Hom, WeierstrassCurve.GeometricEnd, WeierstrassCurve.intRingEquivOfNotHasCM, WeierstrassCurve.bijective_intCast_of_rat, WeierstrassCurve.pointMap_intRingEquivOfNotHasCM, TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny, WeierstrassCurve.not_hasCM_of_rat, WeierstrassCurve.Affine.invariantDifferentialScalarHom")
 *Endomorphism ring of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.endomorphism_ring))
 
 The *endomorphism ring* $`\End(E)` of an {bpref "ec"}[elliptic curve] $`E` is the ring of all {bpref "ec.endomorphism"}[endomorphisms] of $`E` defined over $`K`.  For endomorphisms defined over extensions, we speak of the {bpref "ec.geom_endomorphism_ring"}[geometric endomorphism ring] of $`E`.

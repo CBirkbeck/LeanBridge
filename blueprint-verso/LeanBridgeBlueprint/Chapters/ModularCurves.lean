@@ -572,7 +572,7 @@ Depends on: {uses "gl2.index"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 
 A {bpref "modcurve"}[modular curve] $`X_H` is *simple* if its {bpref "ag.jacobian"}[Jacobian] is a {bpref "av.simple"}[simple] {bpref "ag.abelian_variety"}[abelian variety].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`, `AlgebraicGeometry.Scheme.hasSimpleJacobian_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`, `AlgebraicGeometry.Scheme.hasSimpleJacobian_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `LeanBridge.AbelianVariety.IsSimple`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.simple"}[] {uses "modcurve"}[]
 :::
