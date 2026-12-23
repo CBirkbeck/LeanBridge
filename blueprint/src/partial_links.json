@@ -2172,7 +2172,7 @@
     "Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
     "Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
     "Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants"
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus"
   },
   "modcurve.genus": {},
   "modcurve.gonality": {},
@@ -2188,7 +2188,8 @@
     "Matrix.GeneralLinearGroup.modularCurveLabel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label",
     "Matrix.GeneralLinearGroup.index_eq_two_mul_index_adjoinNegOne": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label",
     "Matrix.GeneralLinearGroup.adelicLevel_conj": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label",
-    "Matrix.GeneralLinearGroup.index_conj": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label"
+    "Matrix.GeneralLinearGroup.index_conj": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label",
+    "Matrix.GeneralLinearGroup.adelicGenus_conj": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus"
   },
   "modcurve.level_structure": {
     "WeierstrassCurve.levelStructure": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LevelStructure",
