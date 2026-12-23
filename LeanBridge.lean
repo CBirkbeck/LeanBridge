@@ -202,6 +202,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructu
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GoodSemistable
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.IntrinsicTorsion.Pairing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety
@@ -266,6 +267,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaCoefficients
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaExamples
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityTwo
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem
@@ -1291,6 +1293,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurveConstants
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurveGeometricallyIntegral
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus

@@ -13,12 +13,12 @@ sextic, divided by `2²`, `2⁷`, `2¹⁰`, `2¹⁶` and `2¹²`. For a Weierstr
 `y² + h(x)y = f(x)`, whose sextic is `4f + h²`, the powers of `2` cancel too for `J₂` and `J₄`: they
 are polynomials with integer coefficients in the coefficients of `f` and `h`, with `19` and `235`
 terms, and so integers for an integral equation, as `J₁₀ = Δ` is
-(`HyperellipticEquation.igusa_four_toRat`). The same for `J₆` and `J₈`, polynomials with `1600` and
-`8920` terms, is not proved here. Replacing an integral equation `y² + h(x)y = f(x)` by
-`y² + 2h(x)y = 4f(x)` multiplies `J₂ₖ` by `2⁴ᵏ`, which clears the denominators, so that every genus
-two curve over `ℚ` has an integral equation whose Igusa invariants are integers. Over a ring in
-which `2` and the discriminant are invertible, the G2-invariants are integral, in residue
-characteristic `3` too.
+(`HyperellipticEquation.igusa_four_toRat`). `J₆` and `J₈` are integers too, by a computation modulo
+`2¹⁰` and `2¹⁶` (`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityTwo`). Replacing
+an integral equation `y² + h(x)y = f(x)` by `y² + 2h(x)y = 4f(x)` multiplies `J₂ₖ` by `2⁴ᵏ`, which
+clears the denominators, so that every genus two curve over `ℚ` has an integral equation whose Igusa
+invariants are integers. Over a ring in which `2` and the discriminant are invertible, the
+G2-invariants are integral, in residue characteristic `3` too.
 
 ## Main definitions
 
