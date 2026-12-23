@@ -29,9 +29,10 @@ gives the same value.
 
 Without the condition on the determinant, the cosets of `±H_N` fall into several orbits of
 `SL₂(ℤ/Nℤ)`, permuted by the matrices `diag(1, a)`, and Gassmann equivalence only controls sums over
-these orbits. The genus should still agree, as every unit modulo `N` is `±(x² + y²)` and
+these orbits. The genus still agrees, as every unit modulo `N` is `±(x² + y²)` and
 `±(x² - x y + y²)` modulo `N`, so that `diag(1, a)` conjugates the elliptic elements of the genus
-formula into their conjugacy classes in `SL₂(ℤ/Nℤ)` up to inverse, but this is not formalised.
+formula into their conjugacy classes in `SL₂(ℤ/Nℤ)` up to inverse: this is proved in
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`.
 
 ## Main results
 
@@ -53,7 +54,8 @@ formula into their conjugacy classes in `SL₂(ℤ/Nℤ)` up to inverse, but thi
   `Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass`,
   `Matrix.GeneralLinearGroup.adelicGenus_eq_of_mem_gassmannClass` (LMFDB `modcurve.gassmann_class`):
   the open subgroups in the Gassmann class of `H` have the level and the index of `H`, and its genus
-  when `det(H) = ℤ̂ˣ`.
+  when `det(H) = ℤ̂ˣ` (for every determinant, see
+  `LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`).
 
 ## References
 
@@ -315,9 +317,11 @@ lemma map_adelicReduction_sup_adelicReductionSL (hdet : H.map adelicDet = ⊤) :
     rw [padicReduction, GeneralLinearGroup.map_det, hℓ, map_one]
   exact hdetℓ
 
-/-- **Gassmann equivalent open subgroups have the same genus** (LMFDB `modcurve.gassmann_class`),
-when the determinant is surjective: an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an
-open subgroup `H` with `det(H) = ℤ̂ˣ` has the genus of `H`. -/
+/-- **Gassmann equivalent open subgroups have the same genus**, when the determinant is surjective:
+an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` with `det(H) = ℤ̂ˣ`
+has the genus of `H`. For every determinant, see
+`Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent` in
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`. -/
 lemma adelicGenus_eq_of_mem_gassmannClass
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hdet : H.map adelicDet = ⊤)
     (hH' : H' ∈ gassmannClass H) : adelicGenus H' = adelicGenus H := by

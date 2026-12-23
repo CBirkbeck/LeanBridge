@@ -1283,6 +1283,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroupComparison

@@ -15,11 +15,10 @@ factor. As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ
 `∏_ℓ GL₂(ℤ_ℓ)` and `GL₂(ℤ/Nℤ)` the product `∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`.
 
 That Gassmann equivalence does not depend on the choice of the multiple `N` of the levels, and that
-Gassmann equivalent open subgroups have the same level and index, and the same genus when the
-determinant of one of them is surjective, are proved in
-`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants`. The same genus without that
-condition, and the isogeny of the Jacobians of their modular curves (Prasad–Rajan), are not
-formalised.
+Gassmann equivalent open subgroups have the same level and index, are proved in
+`LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants`; that they have the same genus,
+whatever their determinants, in `LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus`. The
+isogeny of the Jacobians of their modular curves (Prasad–Rajan) is not formalised.
 
 ## Main definitions
 
