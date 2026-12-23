@@ -770,7 +770,7 @@ Depends on: {uses "ag.regulator"}[] {uses "g2c.g2curve"}[]
 A curve $`C` over a local field $`K` is said to have _semistable reduction_ if there exists a model over $`\mathcal{O}_K`, such that the special fibre is semistable, i.e., the special fibre is a geometrically reduced curve with at most nodal singularities, and each component of geometric genus 0 has at least 2 singular points, counted with multiplicity.
 This is the equivalent of {bpref "ec.semistable"}[semistable reduction for elliptic curves].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.IsSemistableOver.isReduced`, `AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced`, `AlgebraicGeometry.Scheme.HasSemistableReduction.exists_isReduced`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`, `AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced`, `WeierstrassCurve.Affine.affineAtWorstNodal_planeCoordinateRing`, `WeierstrassCurve.HasMultiplicativeReduction.affineAtWorstNodal`.
 
 Depends on: {uses "ec.semistable"}[]
 :::

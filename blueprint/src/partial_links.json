@@ -865,6 +865,15 @@
     "HeckeRing.GL2.Newform": "TauCeti.NumberTheory.ModularForms.Newforms.Newform",
     "WeierstrassCurve.LFunction": "Mathlib.AlgebraicGeometry.EllipticCurve.LFunction"
   },
+  "ec.q.modular_parametrization": {
+    "LeanBridge.ModularFunctionField.modularJ": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.modularJN": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.glAut": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "Matrix.GeneralLinearGroup.adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
+    "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.fixedPoints_subfield_map_GL2Borel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.index_GL2Borel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
+  },
   "ec.q.period_lattice": {
     "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
     "WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential",
@@ -1149,12 +1158,12 @@
   "g2c.semistable_reduction": {
     "AlgebraicGeometry.Scheme.HasSemistableReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
     "AlgebraicGeometry.Scheme.IsSemistableOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
-    "AlgebraicGeometry.Scheme.IsSemistableOver.isReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
-    "AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
-    "AlgebraicGeometry.Scheme.HasSemistableReduction.exists_isReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
     "AlgebraicGeometry.Scheme.componentGenus": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
     "AlgebraicGeometry.Scheme.componentSingularPointCount": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
-    "TauCeti.Model.geometricSpecialFiber": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction"
+    "TauCeti.Model.geometricSpecialFiber": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduction",
+    "AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
+    "WeierstrassCurve.Affine.affineAtWorstNodal_planeCoordinateRing": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalCubic",
+    "WeierstrassCurve.HasMultiplicativeReduction.affineAtWorstNodal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalCubic"
   },
   "g2c.st_group": {
     "SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent",
@@ -2256,11 +2265,13 @@
   },
   "modcurve.x0": {
     "Matrix.GeneralLinearGroup.adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
+    "WeierstrassCurve.IsGammaZeroLevelStructure": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
+    "WeierstrassCurve.GammaZeroModuli": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneModuli",
+    "LeanBridge.ModularFunctionField.modularJN": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
     "Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
     "Matrix.GeneralLinearGroup.index_adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
-    "WeierstrassCurve.IsGammaZeroLevelStructure": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
     "WeierstrassCurve.exists_isGammaZeroLevelStructure_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
-    "WeierstrassCurve.GammaZeroModuli": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneModuli"
+    "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
   },
   "modcurve.x1": {
     "Matrix.GeneralLinearGroup.adelicGammaOne": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",

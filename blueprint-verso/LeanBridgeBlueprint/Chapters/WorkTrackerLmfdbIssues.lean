@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-673 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+674 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -5029,6 +5029,10 @@ open Verso.Genre.Manual
   $u^\intercal\Omega v=\omega(u,v)$
   ```
 
+* [`st_group.trace_moments`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___trace_moments_FLQQ_--statement) — Trace moments of a Sato-Tate group. Kind: Errors in the text. Category: Website code bug (for the editors; to be reported with the rest).
+
+  Not an error of the knowl's text: the website's moments are wrong for SU(2)\[C\_n\] and U(1)\[D\_n\] (round BM1, review/BM1\_larsen.author-report.md, 'Side finding'). In lmfdb/sato\_tate\_groups/main.py (clone at f753c9a4e) lines 771 and 825 test m % n == 0 where m % (2\*n) == 0 is right; lines 772 and 826 should read 1 if n == 1 else 0; lines 773 and 827 should test 2 % n == 0. For example the code gives E\[a\_1\^2\] = 1 for SU(2)\[C\_2\], E\[a\_1\^4\] = 2 for SU(2)\[C\_4\] and E\[a\_1\^4\] = 3 for U(1)\[D\_4\], and all three are 0 (checked by quadrature). Lines 783 and 837 also use the angles 2πm/n where πm/n is right. Added 2026-12-23 at the user's request (decision 15).
+
 * [`st_group.trace_zero_density`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___trace_zero_density_FLQQ_--statement) — Trace zero density of a Sato-Tate group. Kind: Errors in the text. Category: Error or typo.
 
   The trace can be constant and nonzero on a component: for a finite Sato-Tate group such as μ(n) (0.1.n) every component is a point, where the trace is a root of unity. The ratio formula is unaffected, since such components contribute nothing to the probability. In odd weight the trace is zero on every component where it is constant (the Hodge circle passes through −1), so the corrected text keeps that true clause (round AO).
@@ -5781,7 +5785,7 @@ open Verso.Genre.Manual
 
 * [`lfunction.spectral_label`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___spectral_label_FLQQ_--statement) — Spectral label. Kind: Errors in the text. Category: Error or typo.
 
-  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00.
+  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00. Not an error of the knowl's text: in parse\_spectral (lmfdb/lfunctions/main.py, lines 251-252) both lines subtract from GRcount\[x\], and the second should subtract from GRcount\[x+1\], so a search for r0r1 looks for r1c0-0 instead of c0-0; prelabel has the same two lines (read\_lfunctions.py, lines 799-800). Found in round BL1 (review/BL1\_code.md, 'Open points'). Added 2026-12-23 at the user's request (decision 15).
 
   Old:
 
