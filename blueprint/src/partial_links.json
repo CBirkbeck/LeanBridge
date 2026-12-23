@@ -1567,6 +1567,7 @@
     "UpperHalfPlane.IsMaassCuspNewform.isCentralCharacter_analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAnalyticLFunction"
   },
   "lfunction.coefficient_field": {
+    "AnalyticLFunction.IsArithmetic": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
     "AnalyticLFunction.arithmeticCoeff": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "AnalyticLFunction.motivicWeight": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "IntermediateField.adjoin": "Mathlib.FieldTheory.IntermediateField.Adjoin.Defs"
@@ -1615,7 +1616,13 @@
   },
   "lfunction.history.langlands_program": {
     "WeierstrassCurve.IsModular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",
-    "AnalyticLFunction.IsSymmetricPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower"
+    "AnalyticLFunction.IsSymmetricPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
+    "RankinSelberg.LFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction",
+    "AnalyticLFunction.IsRankinSelbergProduct": "LeanBridge.ForMathlib.NumberTheory.LFunction.RankinSelberg",
+    "RankinSelberg.analyticAt_LFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction",
+    "RankinSelberg.completedLFunction_two_mul_sub_one_sub": "LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction",
+    "AnalyticLFunction.IsRankinSelbergProduct.degree_eq": "LeanBridge.ForMathlib.NumberTheory.LFunction.RankinSelberg",
+    "HeckeRing.GL2.Newform.rankinSelbergEulerFactor_analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RankinSelberg"
   },
   "lfunction.history.ramanujan_tau": {
     "ModularForm.discriminant_eq_q_prod": "Mathlib.NumberTheory.ModularForms.Discriminant",
@@ -1685,12 +1692,12 @@
   },
   "lfunction.taxonomy": {
     "AnalyticLFunction.SelbergData.degree": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
-    "AnalyticLFunction.SelbergData.μ": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
-    "AnalyticLFunction.SelbergData.ν": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
-    "AnalyticLFunction.motivicWeight": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
+    "AnalyticLFunction.IsArithmetic": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
+    "AnalyticLFunction.SpectralParametersConjecture": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
+    "AnalyticLFunction.CoefficientFieldConjecture": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
+    "AnalyticLFunction.MotivicWeightConjecture": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
+    "AnalyticLFunction.FinitenessConjecture": "LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic",
     "AnalyticLFunction.IsCentralCharacter": "LeanBridge.ForMathlib.NumberTheory.LFunction.CentralCharacter",
-    "AnalyticLFunction.satakeParameters": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
-    "AnalyticLFunction.sign": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "SatoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic"
   },
   "lfunction.trivial_zero": {
@@ -1707,7 +1714,10 @@
     "HeckeRing.GL2.Newform.analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.AnalyticLFunction",
     "UpperHalfPlane.IsMaassCuspNewform.analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAnalyticLFunction",
     "WeierstrassCurve.IsModular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",
-    "AnalyticLFunction.IsSymmetricPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower"
+    "AnalyticLFunction.IsSymmetricPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
+    "AnalyticLFunction.IsExteriorPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.ExteriorPower",
+    "AnalyticLFunction.IsRankinSelbergProduct": "LeanBridge.ForMathlib.NumberTheory.LFunction.RankinSelberg",
+    "HeckeRing.GL2.Newform.rankinSelbergEulerFactor_analyticLFunction": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RankinSelberg"
   },
   "mf": {
     "ModularForm.multiplierSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ModularForm",

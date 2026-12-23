@@ -24,9 +24,9 @@ All 1725 LMFDB knowls (snapshot of 28 October 2026) by status against Mathlib 'b
 Every LMFDB knowl, the site ones included, by its status: formalised (in Mathlib, Tau Ceti or LeanBridge), partly formalised with what still blocks it and how hard that looks, waiting for the Tau Ceti bump, or not yet formalised. Then the errors found in the knowl texts, and the GitHub issues.
 
 * Nothing to formalise: 305
-* Formalised in Mathlib: 205
+* Formalised in Mathlib: 204
 * Formalised in Tau Ceti: 98
-* Formalised in LeanBridge: 659
+* Formalised in LeanBridge: 660
 * Waiting for bump: 0
 * Partially in Mathlib: 15
 * Partially in Tau Ceti: 33

@@ -553,6 +553,7 @@ import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.LeveltMatrices
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.RotationNumber
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.Weight
+import LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticConductor
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticRank
 import LeanBridge.ForMathlib.NumberTheory.LFunction.BadPrime
