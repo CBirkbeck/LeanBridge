@@ -1104,6 +1104,7 @@ import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.RotationNumber
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.Weight
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.WildTamePrimes
+import LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticConductor
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticRank
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticRankParity
@@ -1115,6 +1116,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.Completed
 import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalStrip
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Dirichlet
 import LeanBridge.ForMathlib.NumberTheory.LFunction.EulerProduct
+import LeanBridge.ForMathlib.NumberTheory.LFunction.ExteriorPower
 import LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Label
 import LeanBridge.ForMathlib.NumberTheory.LFunction.LabelConreyIndex
@@ -1123,6 +1125,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.NontrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.NontrivialZeroCriticalLine
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Primitive
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RamanujanConjecture
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RankinSelberg
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Rational
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt
@@ -1446,6 +1449,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewspaceDecomposi
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.OldSpaceDecomposition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.OldSpaceMultiplicity
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.PrimeLevelDescent
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RankinSelberg
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RationalHeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.RationalStructure
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.SortOrder
