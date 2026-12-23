@@ -230,6 +230,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LevelStructure
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminantModel
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ModifiedSzpiroAbc
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalCubic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodeCusp
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction
@@ -1282,6 +1283,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidth
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.CuspWidthSum
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.EllipticPoints
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Entanglement
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
