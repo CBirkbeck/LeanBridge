@@ -1,23 +1,33 @@
 """Write LeanBridge/LMFDB/EllipticCurves/CongruentNumberRank.lean: lower bounds for the rank of the
 congruent number curves E_n : y^2 = x^3 - n^2 x, n <= 3000, from the generators listed in the LMFDB.
 
-For each n with at least two listed generators the script writes `2 <= finrank`, and for each n with
-at least three, `3 <= finrank`. Every point is checked on the curve, every x-coordinate in the
-certificate is recomputed here, and for each one a witness that x, x - n or x + n is not a square is
-searched again (a negative value, or a prime p with a*b not a square mod p for x = a/b). Lean checks
-all of it again, so nothing computed here is trusted.
+For each n with at least two listed generators (by default; see --min-rank and --max-rank) the
+script writes `k <= finrank`, where k is the number of generators, proved with
+`le_finrank_congruentNumberCurve_of_certificate`. Every point is checked on the curve, the
+x-coordinates of the 2^k - 1 nonempty sums are recomputed here, and for each one a witness that x,
+x - n or x + n is not a square is searched (a negative value, or a prime p with a*b not a square mod
+p for x = a/b), and the same for the three translates by the points of order 2. Lean checks all of
+it again, so nothing computed here is trusted.
 
 Input: a text file with one line per n, `n<TAB>[[x1,y1],[x2,y2],...]`, as in the LMFDB congruent
 number data (file CN.MWgroup, https://www.lmfdb.org/EllipticCurve/Q/CongruentNumbers).
 
-Usage: python scripts/congruent_number_rank.py CN.MWgroup.txt OUTPUT.lean
+Usage: python scripts/congruent_number_rank.py CN.MWgroup OUTPUT.lean [--min-rank K] [--max-rank K]
+           [--min-n N] [--max-n N]
+
+The whole file for n <= 3000 is about 0.4 MB with the default --min-rank 2. The 1492 curves with
+exactly one generator (--min-rank 1 --max-rank 1) take 1.6 MB, so they are written in three parts
+by n (CongruentNumberRankOne_part_{0,1,2}.lean). For the file of a single curve, or one file for
+each curve, see scripts/congruent_number_rank_curve.py.
 """
+import argparse
+import textwrap
 import itertools
 import math
-import sys
 from fractions import Fraction as F
 
 PRIMES = [p for p in range(3, 2000) if all(p % k for k in range(2, math.isqrt(p) + 1))]
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
 def is_square(q):
@@ -40,116 +50,121 @@ def non_square_witness(q):
     return None
 
 
-def add_torsion_x(n, x, e):
-    """x(P + (e, 0)) for P = (x, y), as `addTorsionX` in Rank.lean."""
+def add_two_torsion_x(n, x, e):
+    """x(P + (e, 0)) for P = (x, y), as `addTwoTorsionX` in CongruentNumberRankCertificate.lean."""
     return (x ** 3 - n * n * x) / (x - e) ** 2 - x - e
 
 
 def lit(q):
     q = F(q)
     s = str(abs(q.numerator)) if q.denominator == 1 else "%d / %d" % (abs(q.numerator), q.denominator)
-    return "(%s%s : ℚ)" % ("-" if q < 0 else "", s)
+    return ("-" if q < 0 else "") + s
 
 
-def not_half(n, X):
+def not_double_x(n, X):
     for k, e in enumerate((0, n, -n)):
         q = X - e
         w = non_square_witness(q)
         if not w:
             continue
         if w[0] == "neg":
-            pf = "not_isSquare_of_neg' (by norm_num [addTorsionX])"
+            pf = "not_isSquare_of_neg (by norm_num [addTwoTorsionX])"
         else:
-            pf = ("not_isSquare_of_not_isSquare_zmod (%d) %d (by norm_num [addTorsionX]) (by norm_num) %d "
+            pf = ("not_isSquare_of_not_isSquare_zmod (%d) %d (by norm_num [addTwoTorsionX]) (by norm_num) %d "
                   "(by decide)" % (q.numerator, q.denominator, w[1]))
         return ["Or.inl (%s)", "Or.inr (Or.inl (%s))", "Or.inr (Or.inr (%s))"][k] % pf
     raise ValueError("no witness for x = %s (n = %d)" % (X, n))
 
 
 def cert(n, x):
+    """The proof of `NotDoubleModTorsion n x`."""
     if x in (0, n, -n):
         raise ValueError("2-torsion")
-    parts = (["by norm_num", "by norm_num", "by norm_num", not_half(n, x)]
-             + [not_half(n, add_torsion_x(n, x, e)) for e in (0, n, -n)])
+    parts = (["by norm_num", "by norm_num", "by norm_num", not_double_x(n, x)]
+             + [not_double_x(n, add_two_torsion_x(n, x, e)) for e in (0, n, -n)])
     return "⟨" + ",\n      ".join(parts) + "⟩"
 
 
-def slope(a, b, u, v):
-    return (b - v) / (a - u)
+def chord(p, q):
+    """p + q on E_n for x(p) != x(q), as `addX` and `addY` in Mathlib (a1 = a2 = a3 = 0)."""
+    l = (p[1] - q[1]) / (p[0] - q[0])
+    x = l * l - p[0] - q[0]
+    return (x, -(l * (x - p[0]) + p[1]))
 
 
-def thm2(n, P1, P2):
-    (x1, y1), (x2, y2) = P1, P2
-    x3 = slope(x1, y1, x2, y2) ** 2 - x1 - x2
+def sum_coords(pts):
+    """The nonempty sums of `pts`, in the order of `sumCoords` in Lean."""
+    if not pts:
+        return []
+    p, rest = pts[0], pts[1:]
+    s = sum_coords(rest)
+    if any(p[0] == q[0] for q in s):
+        raise ValueError("chord not defined")
+    return s + [p] + [chord(p, q) for q in s]
+
+
+def theorem(n, pts):
+    """The Lean theorem `k ≤ finrank` for the points `pts` of E_n, k = len(pts)."""
+    k = len(pts)
+    for x, y in pts:
+        assert y * y == x ** 3 - n * n * x, (n, x, y)
+    xs = [q[0] for q in sum_coords(pts)]
+    certs = [cert(n, x) for x in xs]
+    pairs = ["(%s, %s)" % (lit(x), lit(y)) for x, y in pts]
+    if k == 1:
+        shown = "`%s` has infinite order" % pairs[0]
+    else:
+        shown = "%s and `%s` are independent" % (", ".join("`%s`" % q for q in pairs[:-1]), pairs[-1])
     return """
-/-- `E_{n}` has rank at least `2`: `({x1}, {y1})` and `({x2}, {y2})` are independent. -/
-theorem two_le_finrank_congruentNumberCurve_{n} :
-    2 ≤ Module.finrank ℤ (congruentNumberCurve ({n} : ℚ)).toAffine.Point := by
-  simpa using two_le_finrank_congruentNumberCurve_of_certificate (n := {n})
-    (x₁ := {X1}) (y₁ := {Y1}) (x₂ := {X2}) (y₂ := {Y2})
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    {c1}
-    {c2}
-    {c3}
-""".format(n=n, x1=x1, y1=y1, x2=x2, y2=y2, X1=lit(x1), Y1=lit(y1), X2=lit(x2), Y2=lit(y2),
-           c1=cert(n, x1), c2=cert(n, x2), c3=cert(n, x3))
+/-- `E_{n}` has rank at least `{k}`: {shown}. -/
+theorem {word}_le_finrank_congruentNumberCurve_{n} :
+    {k} ≤ Module.finrank ℤ (congruentNumberCurve ({n} : ℚ)).toAffine.Point := by
+  simpa using le_finrank_congruentNumberCurve_of_certificate (n := {n}) (by norm_num)
+    [{pairs}]
+    (by norm_num) (by sum_coords_norm_num)
+    [{xs}]
+    (by sum_coords_norm_num)
+    {certs}
+""".format(n=n, k=k, word=WORDS[k], shown=shown, pairs=", ".join(pairs),
+           xs=", ".join(lit(x) for x in xs),
+           # `List.Forall p [x]` is `p x`, and `List.Forall p (x :: l)` is `p x ∧ List.Forall p l`
+           certs=certs[0] if k == 1 else "⟨" + ",\n    ".join(certs) + "⟩")
 
 
-def thm3(n, P):
-    (x1, y1), (x2, y2), (x3, y3) = P
-    X12 = slope(x1, y1, x2, y2) ** 2 - x1 - x2
-    Y12 = slope(x1, y1, x2, y2) * (x1 - X12) - y1
-    if Y12 ** 2 != X12 ** 3 - n * n * X12 or X12 == x3:
-        raise ValueError("bad sum")
-    x13 = slope(x1, y1, x3, y3) ** 2 - x1 - x3
-    x23 = slope(x2, y2, x3, y3) ** 2 - x2 - x3
-    x123 = slope(X12, Y12, x3, y3) ** 2 - X12 - x3
-    return """
-/-- `E_{n}` has rank at least `3`. -/
-theorem three_le_finrank_congruentNumberCurve_{n} :
-    3 ≤ Module.finrank ℤ (congruentNumberCurve ({n} : ℚ)).toAffine.Point := by
-  simpa using three_le_finrank_congruentNumberCurve_of_certificate (n := {n})
-    (x₁ := {X1}) (y₁ := {Y1}) (x₂ := {X2}) (y₂ := {Y2}) (x₃ := {X3}) (y₃ := {Y3})
-    (X₁₂ := {XA}) (Y₁₂ := {YA})
-    {nn}
-    {c1}
-    {c2}
-    {c3}
-    {c12}
-    {c13}
-    {c23}
-    {c123}
-""".format(n=n, X1=lit(x1), Y1=lit(y1), X2=lit(x2), Y2=lit(y2), X3=lit(x3), Y3=lit(y3), XA=lit(X12),
-           YA=lit(Y12), nn=" ".join(["(by norm_num)"] * 10), c1=cert(n, x1), c2=cert(n, x2),
-           c3=cert(n, x3), c12=cert(n, X12), c13=cert(n, x13), c23=cert(n, x23), c123=cert(n, x123))
+def theorem_any_order(n, pts):
+    """`theorem` for the first ordering of `pts` for which every chord is defined."""
+    for perm in itertools.permutations(pts):
+        try:
+            return theorem(n, list(perm))
+        except (ValueError, ZeroDivisionError):
+            continue
+    raise ValueError("no certificate for n = %d" % n)
 
 
-def generators(path):
+def generators(path, max_n=None):
     out = {}
     for line in open(path, encoding="utf-8"):
         a, b = line.rstrip("\n").split("\t")
+        n = int(a)
+        if max_n is not None and n > max_n:
+            break
         s = b.strip()[1:-1]
         pts = []
         for part in s.split("],[") if s else []:
             x, y = part.strip("[]").split(",")
             pts.append((F(x), F(y)))
-        n = int(a)
         for x, y in pts:
             assert y * y == x ** 3 - n * n * x, (n, x, y)
         out[n] = pts
     return out
 
 
-HEADER = """import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Rank
+HEADER = """import LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate
 
 /-!
-# Lower bounds for the rank of the congruent number curves up to 3000
+# Lower bounds for the rank of the congruent number curves, {range}
 
-For each `n ≤ 3000` for which the LMFDB congruent number data (file `CN.MWgroup`) lists at least two
-generators of `E_n(ℚ)`, `two_le_finrank_congruentNumberCurve_n` proves that the rank is at least `2`,
-and for `n = 1254, 2605, 2774`, where it lists three, `three_le_finrank_congruentNumberCurve_n` proves
-that it is at least `3`. The points are the generators listed there; each certificate is checked by
-`two_le_finrank_congruentNumberCurve_of_certificate` and `three_le_finrank_congruentNumberCurve_of_certificate`.
+{text}
 
 This file is generated by `scripts/congruent_number_rank.py`.
 -/
@@ -159,33 +174,47 @@ open WeierstrassCurve Affine
 namespace WeierstrassCurve
 """
 
+FOOTER = "\nend WeierstrassCurve\n"
+
 
 def main():
-    gens = generators(sys.argv[1])
-    two, three, failed = [], [], []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("data")
+    ap.add_argument("output")
+    ap.add_argument("--min-rank", type=int, default=2)
+    ap.add_argument("--max-rank", type=int, default=None)
+    ap.add_argument("--min-n", type=int, default=1)
+    ap.add_argument("--max-n", type=int, default=3000)
+    args = ap.parse_args()
+    gens = generators(args.data, args.max_n)
+    thms, count, failed = [], {}, []
     for n in sorted(gens):
-        pts = gens[n]
-        if len(pts) >= 2:
-            for i, j in itertools.combinations(range(len(pts)), 2):
-                try:
-                    two.append(thm2(n, pts[i], pts[j]))
-                    break
-                except (ValueError, ZeroDivisionError):
-                    continue
-            else:
-                failed.append((n, 2))
-        if len(pts) >= 3:
-            for perm in itertools.permutations(range(len(pts)), 3):
-                try:
-                    three.append(thm3(n, [pts[k] for k in perm]))
-                    break
-                except (ValueError, ZeroDivisionError):
-                    continue
-            else:
-                failed.append((n, 3))
-    with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as f:
-        f.write(HEADER + "".join(two) + "".join(three) + "\nend WeierstrassCurve\n")
-    print("rank >= 2:", len(two), "rank >= 3:", len(three), "failed:", failed)
+        k = len(gens[n])
+        if n < args.min_n or k < args.min_rank or (args.max_rank is not None and k > args.max_rank):
+            continue
+        try:
+            thms.append(theorem_any_order(n, gens[n]))
+            count[k] = count.get(k, 0) + 1
+        except ValueError:
+            failed.append(n)
+    if args.max_rank is None:
+        which = "at least %s generators" % WORDS[args.min_rank]
+    elif args.max_rank == args.min_rank:
+        which = "exactly %s generator%s" % (WORDS[args.min_rank], "" if args.min_rank == 1 else "s")
+    else:
+        which = "between %s and %s generators" % (WORDS[args.min_rank], WORDS[args.max_rank])
+    if args.min_n <= 1:
+        rng, rng_lean = "n ≤ %d" % args.max_n, "`n ≤ %d`" % args.max_n
+    else:
+        rng = "%d ≤ n ≤ %d" % (args.min_n, args.max_n)
+        rng_lean = "`%d ≤ n ≤ %d`" % (args.min_n, args.max_n)
+    text = ("For each %s for which the LMFDB congruent number data (file `CN.MWgroup`) lists %s of "
+            "`E_n(ℚ)`, this file proves that the rank of `E_n` is at least the number of generators "
+            "listed. The points are those generators, and each certificate is checked by "
+            "`le_finrank_congruentNumberCurve_of_certificate`." % (rng_lean, which))
+    with open(args.output, "w", encoding="utf-8", newline="\n") as f:
+        f.write(HEADER.format(range=rng, text=textwrap.fill(text, 100)) + "".join(thms) + FOOTER)
+    print("theorems by rank bound:", dict(sorted(count.items())), "failed:", failed)
 
 
 if __name__ == "__main__":
