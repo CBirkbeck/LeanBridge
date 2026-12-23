@@ -19,10 +19,13 @@ some prime `p`, which `decide` checks in `ZMod p`. Since `x(P + (e, 0))` only de
 the certificate of a point `P` covers the four points `P + t`.
 
 The certificates for the generators listed in the LMFDB, for `n ≤ 3000`, are in
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` (rank at least `2` and `3`) and
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne_part_0` to `_part_2` (rank at least `1`),
-written by `scripts/congruent_number_rank.py`; `scripts/congruent_number_rank_curve.py` writes the
-file of a single curve.
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` (rank at least `2` and `3`),
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankFour` (the 31 curves of rank `4` with
+`n ≤ 10⁶`, the largest rank in the LMFDB data) and
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne_part_0` to `_part_2` (rank at least `1`,
+by `one_le_finrank_congruentNumberCurve_of_y_ne_zero`: one point with `y ≠ 0` is enough, which is
+cheaper to check than the certificate), written by `scripts/congruent_number_rank.py`;
+`scripts/congruent_number_rank_curve.py` writes the file of a single curve.
 
 ## Main results
 
@@ -30,6 +33,8 @@ file of a single curve.
   of whose nonempty sums is twice an element up to torsion are linearly independent.
 * `WeierstrassCurve.le_finrank_congruentNumberCurve_of_certificate`: `k` points of `E_n` and a
   certificate for each of their `2 ^ k - 1` nonempty sums give rank at least `k`.
+* `WeierstrassCurve.one_le_finrank_congruentNumberCurve_of_y_ne_zero`: a point `(x, y)` with
+  `y ≠ 0` gives rank at least `1`.
 -/
 
 open WeierstrassCurve Affine
@@ -214,6 +219,20 @@ theorem le_finrank_congruentNumberCurve_of_certificate (hn : n ≠ 0) (L : List 
       exact two_nsmul_ne_some_add_of_notDoubleModTorsion hn
         (List.forall_iff_forall_mem.mp hc _ (hxs ▸ List.mem_map_of_mem hq)) t S ht
   simpa using hli.fintype_card_le_finrank
+
+/-- **Rank at least `1`**: a point `(x, y)` of `E_n` with `y ≠ 0` has infinite order, since the
+points of finite order are `0` and the points `(e, 0)`
+(`WeierstrassCurve.y_eq_zero_of_isOfFinAddOrder_congruentNumberCurve`). This is cheaper to check
+than `le_finrank_congruentNumberCurve_of_certificate` for one point. -/
+theorem one_le_finrank_congruentNumberCurve_of_y_ne_zero (hn : n ≠ 0) {x y : ℚ}
+    (h : y ^ 2 = x ^ 3 - (n : ℚ) ^ 2 * x) (hy : y ≠ 0) :
+    1 ≤ Module.finrank ℤ (congruentNumberCurve (n : ℚ)).toAffine.Point := by
+  have : (congruentNumberCurve (n : ℚ)).IsElliptic := isElliptic_congruentNumberCurve _
+    (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr hn))
+  rw [Nat.one_le_iff_ne_zero, Ne, Module.finrank_eq_zero_iff_isTorsion,
+    ← isAddTorsion_iff_isTorsion_int]
+  exact fun htors => hy (y_eq_zero_of_isOfFinAddOrder_congruentNumberCurve hn
+    (h := nonsingular_congruentNumberCurve_of_sq_eq hn h) (htors _))
 
 /-- Evaluates `sumCoords` and `ChordsDefined` on explicit points, for the certificates. -/
 macro "sum_coords_norm_num" : tactic =>

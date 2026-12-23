@@ -3,7 +3,9 @@ congruent number curves E_n : y^2 = x^3 - n^2 x, n <= 3000, from the generators 
 
 For each n with at least two listed generators (by default; see --min-rank and --max-rank) the
 script writes `k <= finrank`, where k is the number of generators, proved with
-`le_finrank_congruentNumberCurve_of_certificate`. Every point is checked on the curve, the
+`le_finrank_congruentNumberCurve_of_certificate`. For k = 1 it uses
+`one_le_finrank_congruentNumberCurve_of_y_ne_zero` instead: a point with y != 0 has infinite order,
+so no certificate is needed (--rank-one-certificate keeps the general certificate for k = 1). Every point is checked on the curve, the
 x-coordinates of the 2^k - 1 nonempty sums are recomputed here, and for each one a witness that x,
 x - n or x + n is not a square is searched (a negative value, or a prime p with a*b not a square mod
 p for x = a/b), and the same for the three translates by the points of order 2. Lean checks all of
@@ -13,10 +15,10 @@ Input: a text file with one line per n, `n<TAB>[[x1,y1],[x2,y2],...]`, as in the
 number data (file CN.MWgroup, https://www.lmfdb.org/EllipticCurve/Q/CongruentNumbers).
 
 Usage: python scripts/congruent_number_rank.py CN.MWgroup OUTPUT.lean [--min-rank K] [--max-rank K]
-           [--min-n N] [--max-n N]
+           [--min-n N] [--max-n N] [--rank-one-certificate]
 
 The whole file for n <= 3000 is about 0.4 MB with the default --min-rank 2. The 1492 curves with
-exactly one generator (--min-rank 1 --max-rank 1) take 1.6 MB, so they are written in three parts
+exactly one generator (--min-rank 1 --max-rank 1) take 0.8 MB, and are written in three parts
 by n (CongruentNumberRankOne_part_{0,1,2}.lean). For the file of a single curve, or one file for
 each curve, see scripts/congruent_number_rank_curve.py.
 """
@@ -103,11 +105,26 @@ def sum_coords(pts):
     return s + [p] + [chord(p, q) for q in s]
 
 
-def theorem(n, pts):
+def theorem_rank_one(n, p):
+    """The Lean theorem `1 ≤ finrank` for the point `p` of E_n with y != 0."""
+    x, y = p
+    assert y * y == x ** 3 - n * n * x and y != 0, (n, x, y)
+    return """
+/-- `E_{n}` has rank at least `1`: `({x}, {y})` has infinite order, since `y ≠ 0`. -/
+theorem one_le_finrank_congruentNumberCurve_{n} :
+    1 ≤ Module.finrank ℤ (congruentNumberCurve ({n} : ℚ)).toAffine.Point := by
+  simpa using one_le_finrank_congruentNumberCurve_of_y_ne_zero (n := {n})
+    (x := {x}) (y := {y}) (by norm_num) (by norm_num) (by norm_num)
+""".format(n=n, x=lit(x), y=lit(y))
+
+
+def theorem(n, pts, rank_one_certificate=False):
     """The Lean theorem `k ≤ finrank` for the points `pts` of E_n, k = len(pts)."""
     k = len(pts)
     for x, y in pts:
         assert y * y == x ** 3 - n * n * x, (n, x, y)
+    if k == 1 and not rank_one_certificate:
+        return theorem_rank_one(n, pts[0])
     xs = [q[0] for q in sum_coords(pts)]
     certs = [cert(n, x) for x in xs]
     pairs = ["(%s, %s)" % (lit(x), lit(y)) for x, y in pts]
@@ -131,11 +148,11 @@ theorem {word}_le_finrank_congruentNumberCurve_{n} :
            certs=certs[0] if k == 1 else "⟨" + ",\n    ".join(certs) + "⟩")
 
 
-def theorem_any_order(n, pts):
+def theorem_any_order(n, pts, rank_one_certificate=False):
     """`theorem` for the first ordering of `pts` for which every chord is defined."""
     for perm in itertools.permutations(pts):
         try:
-            return theorem(n, list(perm))
+            return theorem(n, list(perm), rank_one_certificate)
         except (ValueError, ZeroDivisionError):
             continue
     raise ValueError("no certificate for n = %d" % n)
@@ -185,6 +202,8 @@ def main():
     ap.add_argument("--max-rank", type=int, default=None)
     ap.add_argument("--min-n", type=int, default=1)
     ap.add_argument("--max-n", type=int, default=3000)
+    ap.add_argument("--rank-one-certificate", action="store_true",
+                    help="for k = 1, use the general certificate instead of y != 0")
     args = ap.parse_args()
     gens = generators(args.data, args.max_n)
     thms, count, failed = [], {}, []
@@ -193,7 +212,7 @@ def main():
         if n < args.min_n or k < args.min_rank or (args.max_rank is not None and k > args.max_rank):
             continue
         try:
-            thms.append(theorem_any_order(n, gens[n]))
+            thms.append(theorem_any_order(n, gens[n], args.rank_one_certificate))
             count[k] = count.get(k, 0) + 1
         except ValueError:
             failed.append(n)
@@ -210,8 +229,12 @@ def main():
         rng_lean = "`%d ≤ n ≤ %d`" % (args.min_n, args.max_n)
     text = ("For each %s for which the LMFDB congruent number data (file `CN.MWgroup`) lists %s of "
             "`E_n(ℚ)`, this file proves that the rank of `E_n` is at least the number of generators "
-            "listed. The points are those generators, and each certificate is checked by "
-            "`le_finrank_congruentNumberCurve_of_certificate`." % (rng_lean, which))
+            "listed. The points are those generators" % (rng_lean, which))
+    if args.max_rank == 1 and not args.rank_one_certificate:
+        text += (", and `one_le_finrank_congruentNumberCurve_of_y_ne_zero` checks that the generator "
+                 "is a point with `y ≠ 0`, so of infinite order.")
+    else:
+        text += ", and each certificate is checked by `le_finrank_congruentNumberCurve_of_certificate`."
     with open(args.output, "w", encoding="utf-8", newline="\n") as f:
         f.write(HEADER.format(range=rng, text=textwrap.fill(text, 100)) + "".join(thms) + FOOTER)
     print("theorems by rank bound:", dict(sorted(count.items())), "failed:", failed)

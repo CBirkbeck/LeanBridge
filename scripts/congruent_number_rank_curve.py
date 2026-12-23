@@ -47,12 +47,13 @@ def parse_points(s):
     return pts
 
 
-def curve_file(n, pts):
-    return HEADER.format(n=n) + theorem_any_order(n, pts) + "\nend WeierstrassCurve\n"
+def curve_file(n, pts, rank_one_certificate=False):
+    return (HEADER.format(n=n) + theorem_any_order(n, pts, rank_one_certificate)
+            + "\nend WeierstrassCurve\n")
 
 
-def write(n, pts, out):
-    text = curve_file(n, pts)
+def write(n, pts, out, rank_one_certificate=False):
+    text = curve_file(n, pts, rank_one_certificate)
     if out is None:
         sys.stdout.write(text)
     else:
@@ -70,9 +71,12 @@ def main():
     ap.add_argument("--out", help="directory for the files (default: print the file of --n)")
     ap.add_argument("--max-n", type=int, default=3000)
     ap.add_argument("--min-rank", type=int, default=1)
+    ap.add_argument("--rank-one-certificate", action="store_true",
+                    help="for one generator, use the general certificate instead of y != 0")
     args = ap.parse_args()
+    c = args.rank_one_certificate
     if args.points is not None:
-        write(args.n, parse_points(args.points), args.out)
+        write(args.n, parse_points(args.points), args.out, c)
     elif args.all:
         if args.out is None:
             ap.error("--all needs --out")
@@ -80,7 +84,7 @@ def main():
         written = 0
         for n in sorted(gens):
             if len(gens[n]) >= args.min_rank:
-                write(n, gens[n], args.out)
+                write(n, gens[n], args.out, c)
                 written += 1
         print("files written:", written)
     else:
@@ -89,7 +93,7 @@ def main():
         gens = generators(args.data, args.n)
         if not gens.get(args.n):
             sys.exit("no generator listed for n = %d" % args.n)
-        write(args.n, gens[args.n], args.out)
+        write(args.n, gens[args.n], args.out, c)
 
 
 if __name__ == "__main__":
