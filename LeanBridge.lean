@@ -1286,6 +1286,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.Entanglement
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FullModularCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.FundamentalDomain
+import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannClass
 import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus
