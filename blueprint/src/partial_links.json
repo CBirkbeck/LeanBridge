@@ -866,13 +866,14 @@
     "WeierstrassCurve.LFunction": "Mathlib.AlgebraicGeometry.EllipticCurve.LFunction"
   },
   "ec.q.modular_parametrization": {
-    "LeanBridge.ModularFunctionField.modularJ": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
-    "LeanBridge.ModularFunctionField.modularJN": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
-    "LeanBridge.ModularFunctionField.glAut": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
     "Matrix.GeneralLinearGroup.adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
-    "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
-    "LeanBridge.ModularFunctionField.fixedPoints_subfield_map_GL2Borel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
-    "LeanBridge.ModularFunctionField.index_GL2Borel": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
+    "LeanBridge.ModularFunctionField.modularJN": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.gammaZeroFunctionField": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
+    "LeanBridge.ModularFunctionField.gammaZeroCurve": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
+    "LeanBridge.ModularFunctionField.gammaZeroCurveFunctionFieldEquiv": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
+    "LeanBridge.ModularFunctionField.isFunctionField_gammaZeroFunctionField": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
+    "LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
+    "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
   },
   "ec.q.period_lattice": {
     "WeierstrassCurve.periodLattice": "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice",
@@ -2267,10 +2268,10 @@
     "Matrix.GeneralLinearGroup.adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
     "WeierstrassCurve.IsGammaZeroLevelStructure": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
     "WeierstrassCurve.GammaZeroModuli": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneModuli",
-    "LeanBridge.ModularFunctionField.modularJN": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero",
+    "LeanBridge.ModularFunctionField.gammaZeroCurve": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
     "Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
-    "Matrix.GeneralLinearGroup.index_adelicGammaZero": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups",
     "WeierstrassCurve.exists_isGammaZeroLevelStructure_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure",
+    "LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroCurve",
     "LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.FixedFieldGammaZero"
   },
   "modcurve.x1": {

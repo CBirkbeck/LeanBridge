@@ -594,7 +594,7 @@ $`X_0(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\wide
 
 - $`C` is a $`\Gal_k`-stable cyclic subgroup of $`E[N](\overline{k})` of order $`N` (equivalently, the kernel of a $`k`-rational isogeny $`E\to E'` of degree $`N`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `WeierstrassCurve.IsGammaZeroLevelStructure`, `WeierstrassCurve.GammaZeroModuli`, `LeanBridge.ModularFunctionField.modularJN`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `Matrix.GeneralLinearGroup.index_adelicGammaZero`, `WeierstrassCurve.exists_isGammaZeroLevelStructure_iff`, `LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `WeierstrassCurve.IsGammaZeroLevelStructure`, `WeierstrassCurve.GammaZeroModuli`, `LeanBridge.ModularFunctionField.gammaZeroCurve`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `WeierstrassCurve.exists_isGammaZeroLevelStructure_iff`, `LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff`, `LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::

@@ -1615,7 +1615,7 @@ Depends on: {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "ec"}[]
 
 A *modular parametrization* of an {bpref "ec"}[elliptic curve] $`E` over $`\mathbb{Q}` is a non-constant map $`X_0(N) \to E,` where $`N` is the conductor of $`E.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.ModularFunctionField.modularJ`, `LeanBridge.ModularFunctionField.modularJN`, `LeanBridge.ModularFunctionField.glAut`, `Matrix.GeneralLinearGroup.adelicGammaZero`, `LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff`, `LeanBridge.ModularFunctionField.fixedPoints_subfield_map_GL2Borel`, `LeanBridge.ModularFunctionField.index_GL2Borel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `LeanBridge.ModularFunctionField.modularJN`, `LeanBridge.ModularFunctionField.gammaZeroFunctionField`, `LeanBridge.ModularFunctionField.gammaZeroCurve`, `LeanBridge.ModularFunctionField.gammaZeroCurveFunctionFieldEquiv`, `LeanBridge.ModularFunctionField.isFunctionField_gammaZeroFunctionField`, `LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff`, `LeanBridge.ModularFunctionField.forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff`.
 
 Depends on: {uses "ec"}[]
 :::
