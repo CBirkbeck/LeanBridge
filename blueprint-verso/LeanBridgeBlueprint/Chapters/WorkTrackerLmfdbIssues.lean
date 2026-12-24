@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-675 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+676 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -12469,7 +12469,7 @@ open Verso.Genre.Manual
   Magma implementation
   ```
 
-# Varieties › Genus 2 curves (1–15 of 43)
+# Varieties › Genus 2 curves (1–15 of 44)
 
 * [`g2c.aut_grp`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___aut_grp_FLQQ_--statement) — Automorphism group of an algebraic curve. Kind: Errors in the text, Suggested recategorisations. Category: Error found while formalising; Suggested category: ag.
 
@@ -12553,6 +12553,22 @@ open Verso.Genre.Manual
 
   ```
   <td>$4$</td></tr>
+  ```
+
+* [`g2c.decomposition`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___decomposition_FLQQ_--statement) — Decomposition of the Jacobian of a genus 2 curve. Kind: Errors in the text. Category: Error or typo.
+
+  Sentence 2 calls every abelian variety that does not decompose simple, but the zero abelian variety does not decompose (no product of abelian varieties of lower positive dimension exists for it), while ag.simple, which the sentence links, asks a simple abelian variety to be nonzero, as does av.simple. With 'nonzero' the sentence agrees with ag.simple: a nonzero abelian variety isogenous to a product of abelian varieties of lower dimension is isogenous to a product of two of lower positive dimension, after the zero factors are dropped and the others grouped into two. Found in round CM (CM6\_decomposition, author and review), 2026-12-24; the old text occurs once in the live text (2018-05-23).
+
+  Old:
+
+  ```
+  An abelian variety that does not decompose is said to be {{KNOWL('ag.simple', 'simple')}}.
+  ```
+
+  New:
+
+  ```
+  A nonzero abelian variety that does not decompose is said to be {{KNOWL('ag.simple', 'simple')}}.
   ```
 
 * [`g2c.discriminant`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___discriminant_FLQQ_--statement) — Discriminant of a genus 2 curve. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
@@ -12875,6 +12891,8 @@ open Verso.Genre.Manual
   $(0:1:1)-(1:0:0)$
   ```
 
+# Varieties › Genus 2 curves (16–30 of 44)
+
 * [`g2c.num_rat_wpts`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___num_rat_wpts_FLQQ_--statement) — Weierstrass points of a hyperelliptic curve. Kind: Errors in the text, Suggested recategorisations. Category: Error or typo; Suggested category: ag.
 
   In characteristic 2 a hyperelliptic curve has at most g + 1 Weierstrass points, not 2g + 2. A model y² = f(x) with deg f = 2g + 2 exists exactly when the 2-to-1 map is defined over the field and unramified above some rational point of ℙ¹, which is then moved to infinity: always over an infinite field, but not over every finite one (all four points of ℙ¹(𝔽₃) are branch points of y² = x⁵ − x), and over ℚ a curve of odd genus whose canonical conic has no rational point has no model y² = f(x) at all. Exactly 2g + 1 rational Weierstrass points never occur, since if 2g + 1 roots of f are rational so is the last; over ℚ every other number between 0 and 2g + 2 occurs (for n ≤ 2g + 2 other than 2g + 1, y² = x(x − 1)⋯(x − n + 1)(x\^(2g+2−n) − 2) has genus g and exactly n), while over other fields fewer do (over ℝ only even ones). The corrected claims are proved in LeanBridge (rounds BA and BD). Separately, the Magma code shown with this count on the curve pages, \#Roots(HyperellipticPolynomials(SimplifiedModel(Cmin))) (lmfdb/genus2\_curves/web\_g2c.py, line 1162), counts only the rational roots of the simplified polynomial, so it misses the rational Weierstrass point at infinity when that polynomial has degree 5: for 3125.a.3125.1 (y² + y = x⁵, simplified polynomial 4x⁵ + 1 with no rational root) it gives 0 instead of 1. The stored values were not checked. — Suggested recategorisation: Weierstrass points of hyperelliptic curves of any genus; it belongs next to ag.hyperelliptic\_curve.
@@ -12914,8 +12932,6 @@ open Verso.Genre.Manual
   ```
   of which at most $2g+2$, and never exactly $2g+1$, may be rational (defined over the field of definition of the curve); over $\Q$ every other number between $0$ and $2g+2$ occurs.
   ```
-
-# Varieties › Genus 2 curves (16–30 of 43)
 
 * [`g2c.simple_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___simple_equation_FLQQ_--statement) — Simplified equation. Kind: Errors in the text. Category: Error or typo.
 
@@ -13057,11 +13073,11 @@ open Verso.Genre.Manual
 
   The local factor at good primes of the L-function of any abelian variety over ℚ. It is the L-polynomial of the reduction mod p, so 'av.fq' would also fit. Another possible category: 'av.fq'. Confidence: medium.
 
+# Varieties › Genus 2 curves (31–44 of 44)
+
 * [`g2c.has_square_sha`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___has_square_sha_FLQQ_--statement) — Has square &\#1064;. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Its content, the Poonen-Stoll theorem that Sha of a Jacobian has square or twice-square order, holds for all curves, but the knowl serves as the 'has square Sha' flag of the genus 2 database and contrasts genus 1 with genus 2. Another possible category: 'g2c'. Confidence: low.
-
-# Varieties › Genus 2 curves (31–43 of 43)
 
 * [`g2c.hasse_weil_conjecture`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___hasse_weil_conjecture_FLQQ_--statement) — Hasse-Weil conjecture. Kind: Suggested recategorisations. Category: Suggested category: av.
 

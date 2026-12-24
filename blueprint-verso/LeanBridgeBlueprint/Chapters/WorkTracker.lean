@@ -29,11 +29,11 @@ Every LMFDB knowl, the site ones included, by its status: formalised (in Mathlib
 * Formalised in LeanBridge: 667
 * Waiting for bump: 0
 * Partially in Mathlib: 15
-* Partially in Tau Ceti: 32
-* Partially in LeanBridge: 348
+* Partially in Tau Ceti: 31
+* Partially in LeanBridge: 349
 * Stated in roadmap: 29
 * To be formalised: 27
-* LMFDB issues: 675
+* LMFDB issues: 676
 * GitHub issues: 44
 
 {include 1 LeanBridgeBlueprint.Chapters.WorkTrackerNothingToFormalise}

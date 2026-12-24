@@ -36,7 +36,7 @@ $$`A \sim B_1 \times \cdots \times B_n.`
 We say that $`A` decomposes up to isogeny into the product of the $`B_i`.
 Note that two elements of this product might be isogenous; in other words, elements of the decomposition may appear with multiplicity.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`, `TauCeti.AlgebraicGeometry.AbelianVariety.listProd`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil`, `LeanBridge.AbelianVariety.IsSimple`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`, `TauCeti.AlgebraicGeometry.AbelianVariety.listProd`, `LeanBridge.AbelianVariety.IsSimple`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition`, `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition_of_symmetric`, `LeanBridge.AbelianVariety.isIsogenyDecomposition_prod_append`, `LeanBridge.AbelianVariety.isIsogenyDecomposition_prod`, `LeanBridge.AbelianVariety.isIsogenous_prod`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`, `LeanBridge.AbelianVariety.isSimple_of_dim_eq_one`, `WeierstrassCurve.dim_toAbelianVariety`.
 
 Depends on: {uses "av.simple"}[]
 :::
@@ -123,7 +123,7 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.base_change"}[] {uses "av.si
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *geometrically squarefree* if its {bpref "ag.base_change"}[base change] to an algebraic closure of the ground field is {bpref "av.squarefree"}[squarefree].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr`, `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
 
@@ -243,7 +243,7 @@ Depends on: {uses "ag.abelian_variety"}[]
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *squarefree* if, in its {bpref "av.decomposition"}[isogeny decomposition], no simple factor occurs up to isogeny with exponent larger than 1.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.isSquarefree_congr`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition`, `LeanBridge.AbelianVariety.IsSimple`, `TauCeti.AlgebraicGeometry.AbelianVariety.isSquarefree_congr`, `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "av.decomposition"}[]
 :::

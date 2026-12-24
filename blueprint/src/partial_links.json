@@ -163,9 +163,17 @@
   "av.decomposition": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
     "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "LeanBridge.AbelianVariety.exists_isIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.exists_isIsogenyDecomposition_of_symmetric": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.isIsogenyDecomposition_prod_append": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.isIsogenyDecomposition_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "WeierstrassCurve.dim_toAbelianVariety": "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.AbelianVariety"
   },
   "av.deligne_module": {
     "Module.End.IsDeligneModule": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.DeligneModule",
@@ -384,9 +392,10 @@
   },
   "av.geometrically_squarefree": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySquarefree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
+    "LeanBridge.AbelianVariety.exists_isIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence"
   },
   "av.isogeny": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
@@ -400,8 +409,11 @@
   },
   "av.squarefree": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isSquarefree_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition"
+    "LeanBridge.AbelianVariety.exists_isIsogenyDecomposition": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
   },
   "av.tate_module": {
     "TauCeti.AlgebraicGeometry.AbelianVariety": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
@@ -991,10 +1003,19 @@
   },
   "g2c.decomposition": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension"
+    "LeanBridge.AbelianVariety.prodMap": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.IsSimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension",
+    "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "LeanBridge.AbelianVariety.isIsogeny_prodMap": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "LeanBridge.AbelianVariety.isIsogenous_prod_self": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
   },
   "g2c.end_alg": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.End0": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient",
