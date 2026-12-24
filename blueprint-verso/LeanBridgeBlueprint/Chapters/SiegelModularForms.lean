@@ -255,7 +255,7 @@ The ring of modular forms is
 
 $$`M(\Gamma_0(2)) = \C[X,Y,Z,K] + \chi_{19}\,\C[X,Y,Z,K].`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.gradedModularForms`, `SiegelUpperHalfSpace.IsFreeOverAdjoin`, `SiegelUpperHalfSpace.Ibukiyama.X`, `SiegelUpperHalfSpace.Ibukiyama.Y`, `SiegelUpperHalfSpace.Ibukiyama.Z`, `SiegelUpperHalfSpace.Ibukiyama.K`, `SiegelUpperHalfSpace.Ibukiyama.chi19`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms`, `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.gradedModularForms`, `SiegelUpperHalfSpace.IsFreeOverAdjoin`, `SiegelUpperHalfSpace.Ibukiyama.X`, `SiegelUpperHalfSpace.Ibukiyama.Y`, `SiegelUpperHalfSpace.Ibukiyama.Z`, `SiegelUpperHalfSpace.Ibukiyama.K`, `SiegelUpperHalfSpace.Ibukiyama.chi19`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms`, `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`, `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_constant"}[]
 :::
@@ -329,7 +329,7 @@ We then have the ring
 $$`M_*(\Gamma_0(3)) = B^{\rm{even}} \oplus C\alpha_1\chi_{14}\oplus C\beta_3\chi_{14}
 \oplus C\delta_3\chi_{14}\oplus C\alpha_1\beta_3\delta3\chi_{14}.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeStructure`, `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`, `SiegelUpperHalfSpace.IbukiyamaThree.chi14`, `SiegelUpperHalfSpace.IbukiyamaThree.gamma4`, `SymplecticGroup.psi3`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeStructure`, `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`, `SiegelUpperHalfSpace.IbukiyamaThree.chi14`, `SiegelUpperHalfSpace.IbukiyamaThree.gamma4`, `SymplecticGroup.psi3`, `SiegelUpperHalfSpace.IbukiyamaThree.alpha1`, `SiegelUpperHalfSpace.IbukiyamaThree.beta3`, `SiegelUpperHalfSpace.IbukiyamaThree.delta3`, `SiegelUpperHalfSpace.IbukiyamaThree.A2`, `SiegelUpperHalfSpace.IbukiyamaThree.E6`, `SiegelUpperHalfSpace.IbukiyamaThree.E6dual`, `SiegelUpperHalfSpace.IbukiyamaThree.S`, `SiegelUpperHalfSpace.IbukiyamaThree.P`, `SiegelUpperHalfSpace.IbukiyamaThree.isPluriharmonic_P`, `SiegelUpperHalfSpace.IbukiyamaThree.alpha1_mem_modularForms`, `SiegelUpperHalfSpace.IbukiyamaThree.beta3_mem_modularForms`, `SiegelUpperHalfSpace.IbukiyamaThree.delta3_mem_modularForms`, `SiegelUpperHalfSpace.latticeTheta_mem_modularForms`, `SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_series"}[]
 :::
@@ -404,7 +404,7 @@ We then have
 
 $$`\oplus_k M_k(\Gamma_0(3),\psi_3) = B^{\rm{odd}} \oplus B^{\rm{even}}\chi_{14}.`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreePsi3Structure`, `SymplecticGroup.psi3`, `SymplecticGroup.psi3Rat`, `SiegelUpperHalfSpace.gradedModularFormsChar`, `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreePsi3Structure`, `SymplecticGroup.psi3`, `SymplecticGroup.psi3Rat`, `SiegelUpperHalfSpace.gradedModularFormsChar`, `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`, `SiegelUpperHalfSpace.IbukiyamaThree.alpha1`, `SiegelUpperHalfSpace.IbukiyamaThree.beta3`, `SiegelUpperHalfSpace.IbukiyamaThree.delta3`, `SiegelUpperHalfSpace.IbukiyamaThree.gamma4`, `SiegelUpperHalfSpace.IbukiyamaThree.chi14`, `SiegelUpperHalfSpace.IbukiyamaThree.A2`, `SiegelUpperHalfSpace.IbukiyamaThree.E6`, `SiegelUpperHalfSpace.IbukiyamaThree.E6dual`, `SiegelUpperHalfSpace.IbukiyamaThree.S`, `SiegelUpperHalfSpace.IbukiyamaThree.P`, `SiegelUpperHalfSpace.IbukiyamaThree.isPluriharmonic_P`, `SiegelUpperHalfSpace.IbukiyamaThree.alpha1_mem_modularForms`, `SiegelUpperHalfSpace.IbukiyamaThree.beta3_mem_modularForms`, `SiegelUpperHalfSpace.IbukiyamaThree.delta3_mem_modularForms`, `SiegelUpperHalfSpace.latticeTheta_mem_modularForms`, `SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_series"}[]
 :::
@@ -1274,7 +1274,7 @@ with respect to the subgroup $`\Gamma_0(\ell)`.
 
 When $`m` is not a multiple of $`4`, one gets a Siegel modular form with a character.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.latticeTheta`, `SiegelUpperHalfSpace.IsPluriharmonic`, `SiegelUpperHalfSpace.IbukiyamaThree.isPluriharmonic_P`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.latticeTheta`, `SiegelUpperHalfSpace.IsPluriharmonic`, `SiegelUpperHalfSpace.IbukiyamaThree.isPluriharmonic_P`, `SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta`, `SiegelUpperHalfSpace.summable_latticePairTheta`, `SiegelUpperHalfSpace.isHolomorphic_latticeTheta`, `SiegelUpperHalfSpace.latticeTheta_mem_modularForms`.
 :::
 
 :::definition "mf.siegel.vector_valued" (lean := "SiegelUpperHalfSpace.modularForms, SiegelUpperHalfSpace.HasModerateGrowth, SiegelUpperHalfSpace.modularFormsDegreeOne, SiegelUpperHalfSpace.rhoKJ, SiegelUpperHalfSpace.tprodEquivRhoKJ, SiegelUpperHalfSpace.isIrreducible_rhoKJ, SiegelUpperHalfSpace.isRationalRep_rhoKJ, SiegelUpperHalfSpace.existsUnique_nonempty_equiv_rhoKJ, SiegelUpperHalfSpace.modularFormsKJ")
