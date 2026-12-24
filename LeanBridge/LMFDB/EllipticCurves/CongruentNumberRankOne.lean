@@ -24,7 +24,7 @@ theorem one_le_finrank_congruentNumberCurve_5 :
 
 /-- `5` is a congruent number, since `E_5` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_5 : (5 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_5)
 
 /-- `E_6` has rank at least `1`: `(-2, 8)` has infinite order, since `y ≠ 0`. -/
@@ -35,7 +35,7 @@ theorem one_le_finrank_congruentNumberCurve_6 :
 
 /-- `6` is a congruent number, since `E_6` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_6 : (6 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_6)
 
 /-- `E_7` has rank at least `1`: `(25, 120)` has infinite order, since `y ≠ 0`. -/
@@ -46,7 +46,7 @@ theorem one_le_finrank_congruentNumberCurve_7 :
 
 /-- `7` is a congruent number, since `E_7` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_7 : (7 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_7)
 
 /-- `E_13` has rank at least `1`: `(-36 / 25, 1938 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -57,7 +57,7 @@ theorem one_le_finrank_congruentNumberCurve_13 :
 
 /-- `13` is a congruent number, since `E_13` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_13 : (13 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_13)
 
 /-- `E_14` has rank at least `1`: `(18, 48)` has infinite order, since `y ≠ 0`. -/
@@ -68,7 +68,7 @@ theorem one_le_finrank_congruentNumberCurve_14 :
 
 /-- `14` is a congruent number, since `E_14` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_14 : (14 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_14)
 
 /-- `E_15` has rank at least `1`: `(-9, 36)` has infinite order, since `y ≠ 0`. -/
@@ -79,7 +79,7 @@ theorem one_le_finrank_congruentNumberCurve_15 :
 
 /-- `15` is a congruent number, since `E_15` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_15 : (15 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_15)
 
 /-- `E_20` has rank at least `1`: `(-16, 48)` has infinite order, since `y ≠ 0`. -/
@@ -90,7 +90,7 @@ theorem one_le_finrank_congruentNumberCurve_20 :
 
 /-- `20` is a congruent number, since `E_20` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_20 : (20 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_20)
 
 /-- `E_21` has rank at least `1`: `(-3, 36)` has infinite order, since `y ≠ 0`. -/
@@ -101,7 +101,7 @@ theorem one_le_finrank_congruentNumberCurve_21 :
 
 /-- `21` is a congruent number, since `E_21` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_21 : (21 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_21)
 
 /-- `E_22` has rank at least `1`: `(-2 / 9, 280 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -112,7 +112,7 @@ theorem one_le_finrank_congruentNumberCurve_22 :
 
 /-- `22` is a congruent number, since `E_22` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_22 : (22 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_22)
 
 /-- `E_23` has rank at least `1`: `(42025 / 289, 8506680 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -123,7 +123,7 @@ theorem one_le_finrank_congruentNumberCurve_23 :
 
 /-- `23` is a congruent number, since `E_23` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_23 : (23 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_23)
 
 /-- `E_24` has rank at least `1`: `(-8, 64)` has infinite order, since `y ≠ 0`. -/
@@ -134,7 +134,7 @@ theorem one_le_finrank_congruentNumberCurve_24 :
 
 /-- `24` is a congruent number, since `E_24` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_24 : (24 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_24)
 
 /-- `E_28` has rank at least `1`: `(100, 960)` has infinite order, since `y ≠ 0`. -/
@@ -145,7 +145,7 @@ theorem one_le_finrank_congruentNumberCurve_28 :
 
 /-- `28` is a congruent number, since `E_28` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_28 : (28 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_28)
 
 /-- `E_29` has rank at least `1`: `(-4900 / 169, 6930 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -156,7 +156,7 @@ theorem one_le_finrank_congruentNumberCurve_29 :
 
 /-- `29` is a congruent number, since `E_29` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_29 : (29 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_29)
 
 /-- `E_30` has rank at least `1`: `(-6, 72)` has infinite order, since `y ≠ 0`. -/
@@ -167,7 +167,7 @@ theorem one_le_finrank_congruentNumberCurve_30 :
 
 /-- `30` is a congruent number, since `E_30` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_30 : (30 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_30)
 
 /-- `E_31` has rank at least `1`: `(1681 / 49, 29520 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -178,7 +178,7 @@ theorem one_le_finrank_congruentNumberCurve_31 :
 
 /-- `31` is a congruent number, since `E_31` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_31 : (31 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_31)
 
 /-- `E_37` has rank at least `1`: `(-1764 / 21025, 32672766 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -189,7 +189,7 @@ theorem one_le_finrank_congruentNumberCurve_37 :
 
 /-- `37` is a congruent number, since `E_37` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_37 : (37 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_37)
 
 /-- `E_38` has rank at least `1`: `(-1922 / 81, 105400 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -200,7 +200,7 @@ theorem one_le_finrank_congruentNumberCurve_38 :
 
 /-- `38` is a congruent number, since `E_38` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_38 : (38 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_38)
 
 /-- `E_39` has rank at least `1`: `(-36, 90)` has infinite order, since `y ≠ 0`. -/
@@ -211,7 +211,7 @@ theorem one_le_finrank_congruentNumberCurve_39 :
 
 /-- `39` is a congruent number, since `E_39` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_39 : (39 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_39)
 
 /-- `E_45` has rank at least `1`: `(-5, 100)` has infinite order, since `y ≠ 0`. -/
@@ -222,7 +222,7 @@ theorem one_le_finrank_congruentNumberCurve_45 :
 
 /-- `45` is a congruent number, since `E_45` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_45 : (45 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_45)
 
 /-- `E_46` has rank at least `1`: `(242, 3696)` has infinite order, since `y ≠ 0`. -/
@@ -233,7 +233,7 @@ theorem one_le_finrank_congruentNumberCurve_46 :
 
 /-- `46` is a congruent number, since `E_46` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_46 : (46 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_46)
 
 /-- `E_47` has rank at least `1`: `(16851025 / 261121, 47401321680 / 133432831)` has infinite order, since `y ≠ 0`. -/
@@ -244,7 +244,7 @@ theorem one_le_finrank_congruentNumberCurve_47 :
 
 /-- `47` is a congruent number, since `E_47` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_47 : (47 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_47)
 
 /-- `E_52` has rank at least `1`: `(-144 / 25, 15504 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -255,7 +255,7 @@ theorem one_le_finrank_congruentNumberCurve_52 :
 
 /-- `52` is a congruent number, since `E_52` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_52 : (52 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_52)
 
 /-- `E_53` has rank at least `1`: `(-1158313156 / 35343025, 50101876246422 / 210114283625)` has infinite order, since `y ≠ 0`. -/
@@ -266,7 +266,7 @@ theorem one_le_finrank_congruentNumberCurve_53 :
 
 /-- `53` is a congruent number, since `E_53` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_53 : (53 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_53)
 
 /-- `E_54` has rank at least `1`: `(-18, 216)` has infinite order, since `y ≠ 0`. -/
@@ -277,7 +277,7 @@ theorem one_le_finrank_congruentNumberCurve_54 :
 
 /-- `54` is a congruent number, since `E_54` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_54 : (54 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_54)
 
 /-- `E_55` has rank at least `1`: `(625 / 4, 14625 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -288,7 +288,7 @@ theorem one_le_finrank_congruentNumberCurve_55 :
 
 /-- `55` is a congruent number, since `E_55` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_55 : (55 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_55)
 
 /-- `E_56` has rank at least `1`: `(-7, 147)` has infinite order, since `y ≠ 0`. -/
@@ -299,7 +299,7 @@ theorem one_le_finrank_congruentNumberCurve_56 :
 
 /-- `56` is a congruent number, since `E_56` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_56 : (56 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_56)
 
 /-- `E_60` has rank at least `1`: `(-15, 225)` has infinite order, since `y ≠ 0`. -/
@@ -310,7 +310,7 @@ theorem one_le_finrank_congruentNumberCurve_60 :
 
 /-- `60` is a congruent number, since `E_60` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_60 : (60 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_60)
 
 /-- `E_61` has rank at least `1`: `(-10227204 / 198025, 20556753594 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -321,7 +321,7 @@ theorem one_le_finrank_congruentNumberCurve_61 :
 
 /-- `61` is a congruent number, since `E_61` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_61 : (61 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_61)
 
 /-- `E_62` has rank at least `1`: `(124002 / 529, 42110880 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -332,7 +332,7 @@ theorem one_le_finrank_congruentNumberCurve_62 :
 
 /-- `62` is a congruent number, since `E_62` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_62 : (62 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_62)
 
 /-- `E_63` has rank at least `1`: `(112, 980)` has infinite order, since `y ≠ 0`. -/
@@ -343,7 +343,7 @@ theorem one_le_finrank_congruentNumberCurve_63 :
 
 /-- `63` is a congruent number, since `E_63` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_63 : (63 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_63)
 
 /-- `E_69` has rank at least `1`: `(1083, 35568)` has infinite order, since `y ≠ 0`. -/
@@ -354,7 +354,7 @@ theorem one_le_finrank_congruentNumberCurve_69 :
 
 /-- `69` is a congruent number, since `E_69` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_69 : (69 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_69)
 
 /-- `E_70` has rank at least `1`: `(-20, 300)` has infinite order, since `y ≠ 0`. -/
@@ -365,7 +365,7 @@ theorem one_le_finrank_congruentNumberCurve_70 :
 
 /-- `70` is a congruent number, since `E_70` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_70 : (70 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_70)
 
 /-- `E_71` has rank at least `1`: `(3721 / 49, 80520 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -376,7 +376,7 @@ theorem one_le_finrank_congruentNumberCurve_71 :
 
 /-- `71` is a congruent number, since `E_71` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_71 : (71 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_71)
 
 /-- `E_77` has rank at least `1`: `(61875, 15391200)` has infinite order, since `y ≠ 0`. -/
@@ -387,7 +387,7 @@ theorem one_le_finrank_congruentNumberCurve_77 :
 
 /-- `77` is a congruent number, since `E_77` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_77 : (77 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_77)
 
 /-- `E_78` has rank at least `1`: `(-3, 135)` has infinite order, since `y ≠ 0`. -/
@@ -398,7 +398,7 @@ theorem one_le_finrank_congruentNumberCurve_78 :
 
 /-- `78` is a congruent number, since `E_78` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_78 : (78 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_78)
 
 /-- `E_79` has rank at least `1`: `(335952241 / 25921, 6157554234000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -409,7 +409,7 @@ theorem one_le_finrank_congruentNumberCurve_79 :
 
 /-- `79` is a congruent number, since `E_79` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_79 : (79 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_79)
 
 /-- `E_80` has rank at least `1`: `(-64, 384)` has infinite order, since `y ≠ 0`. -/
@@ -420,7 +420,7 @@ theorem one_le_finrank_congruentNumberCurve_80 :
 
 /-- `80` is a congruent number, since `E_80` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_80 : (80 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_80)
 
 /-- `E_84` has rank at least `1`: `(-12, 288)` has infinite order, since `y ≠ 0`. -/
@@ -431,7 +431,7 @@ theorem one_le_finrank_congruentNumberCurve_84 :
 
 /-- `84` is a congruent number, since `E_84` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_84 : (84 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_84)
 
 /-- `E_85` has rank at least `1`: `(-36, 462)` has infinite order, since `y ≠ 0`. -/
@@ -442,7 +442,7 @@ theorem one_le_finrank_congruentNumberCurve_85 :
 
 /-- `85` is a congruent number, since `E_85` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_85 : (85 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_85)
 
 /-- `E_86` has rank at least `1`: `(-578 / 9, 12376 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -453,7 +453,7 @@ theorem one_le_finrank_congruentNumberCurve_86 :
 
 /-- `86` is a congruent number, since `E_86` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_86 : (86 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_86)
 
 /-- `E_87` has rank at least `1`: `(-53361 / 625, 2414412 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -464,7 +464,7 @@ theorem one_le_finrank_congruentNumberCurve_87 :
 
 /-- `87` is a congruent number, since `E_87` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_87 : (87 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_87)
 
 /-- `E_88` has rank at least `1`: `(-8 / 9, 2240 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -475,7 +475,7 @@ theorem one_le_finrank_congruentNumberCurve_88 :
 
 /-- `88` is a congruent number, since `E_88` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_88 : (88 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_88)
 
 /-- `E_92` has rank at least `1`: `(168100 / 289, 68053440 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -486,7 +486,7 @@ theorem one_le_finrank_congruentNumberCurve_92 :
 
 /-- `92` is a congruent number, since `E_92` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_92 : (92 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_92)
 
 /-- `E_93` has rank at least `1`: `(-4107 / 49, 126540 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -497,7 +497,7 @@ theorem one_le_finrank_congruentNumberCurve_93 :
 
 /-- `93` is a congruent number, since `E_93` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_93 : (93 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_93)
 
 /-- `E_94` has rank at least `1`: `(29282 / 289, 1870176 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -508,7 +508,7 @@ theorem one_le_finrank_congruentNumberCurve_94 :
 
 /-- `94` is a congruent number, since `E_94` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_94 : (94 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_94)
 
 /-- `E_95` has rank at least `1`: `(7225 / 4, 613275 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -519,7 +519,7 @@ theorem one_le_finrank_congruentNumberCurve_95 :
 
 /-- `95` is a congruent number, since `E_95` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_95 : (95 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_95)
 
 /-- `E_96` has rank at least `1`: `(-32, 512)` has infinite order, since `y ≠ 0`. -/
@@ -530,7 +530,7 @@ theorem one_le_finrank_congruentNumberCurve_96 :
 
 /-- `96` is a congruent number, since `E_96` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_96 : (96 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_96)
 
 /-- `E_101` has rank at least `1`: `(-3975302500 / 442723681, 2808122994457950 / 9315348971921)` has infinite order, since `y ≠ 0`. -/
@@ -541,7 +541,7 @@ theorem one_le_finrank_congruentNumberCurve_101 :
 
 /-- `101` is a congruent number, since `E_101` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_101 : (101 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_101)
 
 /-- `E_102` has rank at least `1`: `(-98, 280)` has infinite order, since `y ≠ 0`. -/
@@ -552,7 +552,7 @@ theorem one_le_finrank_congruentNumberCurve_102 :
 
 /-- `102` is a congruent number, since `E_102` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_102 : (102 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_102)
 
 /-- `E_103` has rank at least `1`: `(16332534559428025 / 11928893315329, 2081363685506152106939880 / 41200286097029552767)` has infinite order, since `y ≠ 0`. -/
@@ -563,7 +563,7 @@ theorem one_le_finrank_congruentNumberCurve_103 :
 
 /-- `103` is a congruent number, since `E_103` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_103 : (103 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_103)
 
 /-- `E_109` has rank at least `1`: `(-1764 / 25, 87234 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -574,7 +574,7 @@ theorem one_le_finrank_congruentNumberCurve_109 :
 
 /-- `109` is a congruent number, since `E_109` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_109 : (109 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_109)
 
 /-- `E_110` has rank at least `1`: `(-11, 363)` has infinite order, since `y ≠ 0`. -/
@@ -585,7 +585,7 @@ theorem one_le_finrank_congruentNumberCurve_110 :
 
 /-- `110` is a congruent number, since `E_110` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_110 : (110 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_110)
 
 /-- `E_111` has rank at least `1`: `(-36, 630)` has infinite order, since `y ≠ 0`. -/
@@ -596,7 +596,7 @@ theorem one_le_finrank_congruentNumberCurve_111 :
 
 /-- `111` is a congruent number, since `E_111` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_111 : (111 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_111)
 
 /-- `E_112` has rank at least `1`: `(-63, 735)` has infinite order, since `y ≠ 0`. -/
@@ -607,7 +607,7 @@ theorem one_le_finrank_congruentNumberCurve_112 :
 
 /-- `112` is a congruent number, since `E_112` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_112 : (112 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_112)
 
 /-- `E_116` has rank at least `1`: `(-19600 / 169, 55440 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -618,7 +618,7 @@ theorem one_le_finrank_congruentNumberCurve_116 :
 
 /-- `116` is a congruent number, since `E_116` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_116 : (116 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_116)
 
 /-- `E_117` has rank at least `1`: `(4225 / 4, 272935 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -629,7 +629,7 @@ theorem one_le_finrank_congruentNumberCurve_117 :
 
 /-- `117` is a congruent number, since `E_117` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_117 : (117 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_117)
 
 /-- `E_118` has rank at least `1`: `(-1394025602 / 12467961, 17559310380200 / 44024370291)` has infinite order, since `y ≠ 0`. -/
@@ -640,7 +640,7 @@ theorem one_le_finrank_congruentNumberCurve_118 :
 
 /-- `118` is a congruent number, since `E_118` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_118 : (118 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_118)
 
 /-- `E_119` has rank at least `1`: `(169, 1560)` has infinite order, since `y ≠ 0`. -/
@@ -651,7 +651,7 @@ theorem one_le_finrank_congruentNumberCurve_119 :
 
 /-- `119` is a congruent number, since `E_119` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_119 : (119 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_119)
 
 /-- `E_120` has rank at least `1`: `(-24, 576)` has infinite order, since `y ≠ 0`. -/
@@ -662,7 +662,7 @@ theorem one_le_finrank_congruentNumberCurve_120 :
 
 /-- `120` is a congruent number, since `E_120` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_120 : (120 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_120)
 
 /-- `E_124` has rank at least `1`: `(6724 / 49, 236160 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -673,7 +673,7 @@ theorem one_le_finrank_congruentNumberCurve_124 :
 
 /-- `124` is a congruent number, since `E_124` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_124 : (124 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_124)
 
 /-- `E_125` has rank at least `1`: `(-100, 750)` has infinite order, since `y ≠ 0`. -/
@@ -684,7 +684,7 @@ theorem one_le_finrank_congruentNumberCurve_125 :
 
 /-- `125` is a congruent number, since `E_125` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_125 : (125 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_125)
 
 /-- `E_126` has rank at least `1`: `(-98, 784)` has infinite order, since `y ≠ 0`. -/
@@ -695,7 +695,7 @@ theorem one_le_finrank_congruentNumberCurve_126 :
 
 /-- `126` is a congruent number, since `E_126` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_126 : (126 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_126)
 
 /-- `E_127` has rank at least `1`: `(611429153205013185025 / 9492121848205441, 15118836457596902442737698070880 / 924793900700594415341761)` has infinite order, since `y ≠ 0`. -/
@@ -706,7 +706,7 @@ theorem one_le_finrank_congruentNumberCurve_127 :
 
 /-- `127` is a congruent number, since `E_127` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_127 : (127 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_127)
 
 /-- `E_133` has rank at least `1`: `(1792252 / 7569, 1985131610 / 658503)` has infinite order, since `y ≠ 0`. -/
@@ -717,7 +717,7 @@ theorem one_le_finrank_congruentNumberCurve_133 :
 
 /-- `133` is a congruent number, since `E_133` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_133 : (133 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_133)
 
 /-- `E_134` has rank at least `1`: `(-4141442 / 31329, 1398696488 / 5545233)` has infinite order, since `y ≠ 0`. -/
@@ -728,7 +728,7 @@ theorem one_le_finrank_congruentNumberCurve_134 :
 
 /-- `134` is a congruent number, since `E_134` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_134 : (134 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_134)
 
 /-- `E_135` has rank at least `1`: `(-81, 972)` has infinite order, since `y ≠ 0`. -/
@@ -739,7 +739,7 @@ theorem one_le_finrank_congruentNumberCurve_135 :
 
 /-- `135` is a congruent number, since `E_135` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_135 : (135 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_135)
 
 /-- `E_141` has rank at least `1`: `(147, 504)` has infinite order, since `y ≠ 0`. -/
@@ -750,7 +750,7 @@ theorem one_le_finrank_congruentNumberCurve_141 :
 
 /-- `141` is a congruent number, since `E_141` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_141 : (141 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_141)
 
 /-- `E_142` has rank at least `1`: `(10164813362 / 66961489, 362271381745680 / 547945864487)` has infinite order, since `y ≠ 0`. -/
@@ -761,7 +761,7 @@ theorem one_le_finrank_congruentNumberCurve_142 :
 
 /-- `142` is a congruent number, since `E_142` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_142 : (142 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_142)
 
 /-- `E_143` has rank at least `1`: `(-1092025 / 7921, 314365260 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -772,7 +772,7 @@ theorem one_le_finrank_congruentNumberCurve_143 :
 
 /-- `143` is a congruent number, since `E_143` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_143 : (143 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_143)
 
 /-- `E_148` has rank at least `1`: `(-7056 / 21025, 261382128 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -783,7 +783,7 @@ theorem one_le_finrank_congruentNumberCurve_148 :
 
 /-- `148` is a congruent number, since `E_148` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_148 : (148 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_148)
 
 /-- `E_149` has rank at least `1`: `(-56644 / 625, 17592246 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -794,7 +794,7 @@ theorem one_le_finrank_congruentNumberCurve_149 :
 
 /-- `149` is a congruent number, since `E_149` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_149 : (149 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_149)
 
 /-- `E_150` has rank at least `1`: `(-50, 1000)` has infinite order, since `y ≠ 0`. -/
@@ -805,7 +805,7 @@ theorem one_le_finrank_congruentNumberCurve_150 :
 
 /-- `150` is a congruent number, since `E_150` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_150 : (150 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_150)
 
 /-- `E_151` has rank at least `1`: `(151321 / 529, 49994280 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -816,7 +816,7 @@ theorem one_le_finrank_congruentNumberCurve_151 :
 
 /-- `151` is a congruent number, since `E_151` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_151 : (151 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_151)
 
 /-- `E_152` has rank at least `1`: `(-7688 / 81, 843200 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -827,7 +827,7 @@ theorem one_le_finrank_congruentNumberCurve_152 :
 
 /-- `152` is a congruent number, since `E_152` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_152 : (152 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_152)
 
 /-- `E_156` has rank at least `1`: `(-144, 720)` has infinite order, since `y ≠ 0`. -/
@@ -838,7 +838,7 @@ theorem one_le_finrank_congruentNumberCurve_156 :
 
 /-- `156` is a congruent number, since `E_156` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_156 : (156 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_156)
 
 /-- `E_157` has rank at least `1`: `(-166136231668185267540804 / 2825630694251145858025, 167661624456834335404812111469782006 / 150201095200135518108761470235125)` has infinite order, since `y ≠ 0`. -/
@@ -849,7 +849,7 @@ theorem one_le_finrank_congruentNumberCurve_157 :
 
 /-- `157` is a congruent number, since `E_157` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_157 : (157 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_157)
 
 /-- `E_158` has rank at least `1`: `(2695842 / 2401, 4382264160 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -860,7 +860,7 @@ theorem one_le_finrank_congruentNumberCurve_158 :
 
 /-- `158` is a congruent number, since `E_158` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_158 : (158 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_158)
 
 /-- `E_159` has rank at least `1`: `(-65025 / 841, 29795220 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -871,7 +871,7 @@ theorem one_le_finrank_congruentNumberCurve_159 :
 
 /-- `159` is a congruent number, since `E_159` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_159 : (159 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_159)
 
 /-- `E_165` has rank at least `1`: `(240, 2700)` has infinite order, since `y ≠ 0`. -/
@@ -882,7 +882,7 @@ theorem one_le_finrank_congruentNumberCurve_165 :
 
 /-- `165` is a congruent number, since `E_165` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_165 : (165 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_165)
 
 /-- `E_166` has rank at least `1`: `(-203253122 / 3538161, 7856071604632 / 6655280841)` has infinite order, since `y ≠ 0`. -/
@@ -893,7 +893,7 @@ theorem one_le_finrank_congruentNumberCurve_166 :
 
 /-- `166` is a congruent number, since `E_166` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_166 : (166 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_166)
 
 /-- `E_167` has rank at least `1`: `(118669915225 / 669308641, 13731952942771560 / 17315683851311)` has infinite order, since `y ≠ 0`. -/
@@ -904,7 +904,7 @@ theorem one_le_finrank_congruentNumberCurve_167 :
 
 /-- `167` is a congruent number, since `E_167` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_167 : (167 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_167)
 
 /-- `E_173` has rank at least `1`: `(-2367961190733987384484 / 13899676302553111225, 20360870451358918327824797419314 / 51821147995950007613689182125)` has infinite order, since `y ≠ 0`. -/
@@ -915,7 +915,7 @@ theorem one_le_finrank_congruentNumberCurve_173 :
 
 /-- `173` is a congruent number, since `E_173` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_173 : (173 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_173)
 
 /-- `E_174` has rank at least `1`: `(-150, 1080)` has infinite order, since `y ≠ 0`. -/
@@ -926,7 +926,7 @@ theorem one_le_finrank_congruentNumberCurve_174 :
 
 /-- `174` is a congruent number, since `E_174` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_174 : (174 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_174)
 
 /-- `E_175` has rank at least `1`: `(-49, 1176)` has infinite order, since `y ≠ 0`. -/
@@ -937,7 +937,7 @@ theorem one_le_finrank_congruentNumberCurve_175 :
 
 /-- `175` is a congruent number, since `E_175` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_175 : (175 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_175)
 
 /-- `E_180` has rank at least `1`: `(-20, 800)` has infinite order, since `y ≠ 0`. -/
@@ -948,7 +948,7 @@ theorem one_le_finrank_congruentNumberCurve_180 :
 
 /-- `180` is a congruent number, since `E_180` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_180 : (180 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_180)
 
 /-- `E_181` has rank at least `1`: `(-1221502500 / 16982641, 98584619083950 / 69985463561)` has infinite order, since `y ≠ 0`. -/
@@ -959,7 +959,7 @@ theorem one_le_finrank_congruentNumberCurve_181 :
 
 /-- `181` is a congruent number, since `E_181` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_181 : (181 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_181)
 
 /-- `E_182` has rank at least `1`: `(-468 / 49, 192660 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -970,7 +970,7 @@ theorem one_le_finrank_congruentNumberCurve_182 :
 
 /-- `182` is a congruent number, since `E_182` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_182 : (182 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_182)
 
 /-- `E_183` has rank at least `1`: `(-1368900 / 292681, 62645458590 / 158340421)` has infinite order, since `y ≠ 0`. -/
@@ -981,7 +981,7 @@ theorem one_le_finrank_congruentNumberCurve_183 :
 
 /-- `183` is a congruent number, since `E_183` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_183 : (183 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_183)
 
 /-- `E_184` has rank at least `1`: `(968, 29568)` has infinite order, since `y ≠ 0`. -/
@@ -992,7 +992,7 @@ theorem one_le_finrank_congruentNumberCurve_184 :
 
 /-- `184` is a congruent number, since `E_184` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_184 : (184 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_184)
 
 /-- `E_188` has rank at least `1`: `(67404100 / 261121, 379210573440 / 133432831)` has infinite order, since `y ≠ 0`. -/
@@ -1003,7 +1003,7 @@ theorem one_le_finrank_congruentNumberCurve_188 :
 
 /-- `188` is a congruent number, since `E_188` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_188 : (188 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_188)
 
 /-- `E_189` has rank at least `1`: `(-27, 972)` has infinite order, since `y ≠ 0`. -/
@@ -1014,7 +1014,7 @@ theorem one_le_finrank_congruentNumberCurve_189 :
 
 /-- `189` is a congruent number, since `E_189` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_189 : (189 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_189)
 
 /-- `E_190` has rank at least `1`: `(-10, 600)` has infinite order, since `y ≠ 0`. -/
@@ -1025,7 +1025,7 @@ theorem one_le_finrank_congruentNumberCurve_190 :
 
 /-- `190` is a congruent number, since `E_190` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_190 : (190 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_190)
 
 /-- `E_191` has rank at least `1`: `(789685245763654321 / 103507488342769, 701527812575741617269925680 / 1053071005873428846647)` has infinite order, since `y ≠ 0`. -/
@@ -1036,7 +1036,7 @@ theorem one_le_finrank_congruentNumberCurve_191 :
 
 /-- `191` is a congruent number, since `E_191` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_191 : (191 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_191)
 
 /-- `E_197` has rank at least `1`: `(-103880003159716 / 10108234629025, 20268228090030783965298 / 32137565226617488625)` has infinite order, since `y ≠ 0`. -/
@@ -1047,7 +1047,7 @@ theorem one_le_finrank_congruentNumberCurve_197 :
 
 /-- `197` is a congruent number, since `E_197` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_197 : (197 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_197)
 
 /-- `E_198` has rank at least `1`: `(-2, 280)` has infinite order, since `y ≠ 0`. -/
@@ -1058,7 +1058,7 @@ theorem one_le_finrank_congruentNumberCurve_198 :
 
 /-- `198` is a congruent number, since `E_198` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_198 : (198 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_198)
 
 /-- `E_199` has rank at least `1`: `(14207630028601 / 68644524001, 14721540674529048360 / 17984933932786001)` has infinite order, since `y ≠ 0`. -/
@@ -1069,7 +1069,7 @@ theorem one_le_finrank_congruentNumberCurve_199 :
 
 /-- `199` is a congruent number, since `E_199` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_199 : (199 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_199)
 
 /-- `E_205` has rank at least `1`: `(245, 2100)` has infinite order, since `y ≠ 0`. -/
@@ -1080,7 +1080,7 @@ theorem one_le_finrank_congruentNumberCurve_205 :
 
 /-- `205` is a congruent number, since `E_205` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_205 : (205 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_205)
 
 /-- `E_206` has rank at least `1`: `(10206162 / 25921, 27787181904 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -1091,7 +1091,7 @@ theorem one_le_finrank_congruentNumberCurve_206 :
 
 /-- `206` is a congruent number, since `E_206` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_206 : (206 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_206)
 
 /-- `E_207` has rank at least `1`: `(378225 / 289, 229680360 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -1102,7 +1102,7 @@ theorem one_le_finrank_congruentNumberCurve_207 :
 
 /-- `207` is a congruent number, since `E_207` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_207 : (207 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_207)
 
 /-- `E_208` has rank at least `1`: `(-576 / 25, 124032 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -1113,7 +1113,7 @@ theorem one_le_finrank_congruentNumberCurve_208 :
 
 /-- `208` is a congruent number, since `E_208` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_208 : (208 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_208)
 
 /-- `E_212` has rank at least `1`: `(-4633252624 / 35343025, 400815009971376 / 210114283625)` has infinite order, since `y ≠ 0`. -/
@@ -1124,7 +1124,7 @@ theorem one_le_finrank_congruentNumberCurve_212 :
 
 /-- `212` is a congruent number, since `E_212` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_212 : (212 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_212)
 
 /-- `E_213` has rank at least `1`: `(25212603 / 97969, 71051011200 / 30664297)` has infinite order, since `y ≠ 0`. -/
@@ -1135,7 +1135,7 @@ theorem one_le_finrank_congruentNumberCurve_213 :
 
 /-- `213` is a congruent number, since `E_213` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_213 : (213 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_213)
 
 /-- `E_214` has rank at least `1`: `(-227138 / 2601, 242184376 / 132651)` has infinite order, since `y ≠ 0`. -/
@@ -1146,7 +1146,7 @@ theorem one_le_finrank_congruentNumberCurve_214 :
 
 /-- `214` is a congruent number, since `E_214` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_214 : (214 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_214)
 
 /-- `E_215` has rank at least `1`: `(21025 / 81, 1708100 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -1157,7 +1157,7 @@ theorem one_le_finrank_congruentNumberCurve_215 :
 
 /-- `215` is a congruent number, since `E_215` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_215 : (215 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_215)
 
 /-- `E_216` has rank at least `1`: `(-72, 1728)` has infinite order, since `y ≠ 0`. -/
@@ -1168,7 +1168,7 @@ theorem one_le_finrank_congruentNumberCurve_216 :
 
 /-- `216` is a congruent number, since `E_216` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_216 : (216 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_216)
 
 /-- `E_220` has rank at least `1`: `(625, 14625)` has infinite order, since `y ≠ 0`. -/
@@ -1179,7 +1179,7 @@ theorem one_le_finrank_congruentNumberCurve_220 :
 
 /-- `220` is a congruent number, since `E_220` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_220 : (220 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_220)
 
 /-- `E_221` has rank at least `1`: `(-68, 1734)` has infinite order, since `y ≠ 0`. -/
@@ -1190,7 +1190,7 @@ theorem one_le_finrank_congruentNumberCurve_221 :
 
 /-- `221` is a congruent number, since `E_221` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_221 : (221 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_221)
 
 /-- `E_222` has rank at least `1`: `(-10443 / 169, 3682485 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -1201,7 +1201,7 @@ theorem one_le_finrank_congruentNumberCurve_222 :
 
 /-- `222` is a congruent number, since `E_222` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_222 : (222 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_222)
 
 /-- `E_223` has rank at least `1`: `(65327147412770421025 / 163934967088101889, 437591122821989436578479057920 / 66375437512194982022305537)` has infinite order, since `y ≠ 0`. -/
@@ -1212,7 +1212,7 @@ theorem one_le_finrank_congruentNumberCurve_223 :
 
 /-- `223` is a congruent number, since `E_223` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_223 : (223 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_223)
 
 /-- `E_224` has rank at least `1`: `(-28, 1176)` has infinite order, since `y ≠ 0`. -/
@@ -1223,7 +1223,7 @@ theorem one_le_finrank_congruentNumberCurve_224 :
 
 /-- `224` is a congruent number, since `E_224` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_224 : (224 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_224)
 
 /-- `E_229` has rank at least `1`: `(-7574220900 / 3818374849, 76096859332689630 / 235948837044257)` has infinite order, since `y ≠ 0`. -/
@@ -1234,7 +1234,7 @@ theorem one_le_finrank_congruentNumberCurve_229 :
 
 /-- `229` is a congruent number, since `E_229` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_229 : (229 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_229)
 
 /-- `E_230` has rank at least `1`: `(-7220 / 49, 735300 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -1245,7 +1245,7 @@ theorem one_le_finrank_congruentNumberCurve_230 :
 
 /-- `230` is a congruent number, since `E_230` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_230 : (230 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_230)
 
 /-- `E_231` has rank at least `1`: `(-63, 1764)` has infinite order, since `y ≠ 0`. -/
@@ -1256,7 +1256,7 @@ theorem one_le_finrank_congruentNumberCurve_231 :
 
 /-- `231` is a congruent number, since `E_231` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_231 : (231 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_231)
 
 /-- `E_237` has rank at least `1`: `(-5349865323 / 25230529, 195374469310020 / 126732947167)` has infinite order, since `y ≠ 0`. -/
@@ -1267,7 +1267,7 @@ theorem one_le_finrank_congruentNumberCurve_237 :
 
 /-- `237` is a congruent number, since `E_237` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_237 : (237 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_237)
 
 /-- `E_238` has rank at least `1`: `(6962, 580560)` has infinite order, since `y ≠ 0`. -/
@@ -1278,7 +1278,7 @@ theorem one_le_finrank_congruentNumberCurve_238 :
 
 /-- `238` is a congruent number, since `E_238` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_238 : (238 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_238)
 
 /-- `E_239` has rank at least `1`: `(28561, 4826640)` has infinite order, since `y ≠ 0`. -/
@@ -1289,7 +1289,7 @@ theorem one_le_finrank_congruentNumberCurve_239 :
 
 /-- `239` is a congruent number, since `E_239` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_239 : (239 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_239)
 
 /-- `E_240` has rank at least `1`: `(-60, 1800)` has infinite order, since `y ≠ 0`. -/
@@ -1300,7 +1300,7 @@ theorem one_le_finrank_congruentNumberCurve_240 :
 
 /-- `240` is a congruent number, since `E_240` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_240 : (240 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_240)
 
 /-- `E_244` has rank at least `1`: `(-40908816 / 198025, 164454028752 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -1311,7 +1311,7 @@ theorem one_le_finrank_congruentNumberCurve_244 :
 
 /-- `244` is a congruent number, since `E_244` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_244 : (244 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_244)
 
 /-- `E_245` has rank at least `1`: `(-196, 2058)` has infinite order, since `y ≠ 0`. -/
@@ -1322,7 +1322,7 @@ theorem one_le_finrank_congruentNumberCurve_245 :
 
 /-- `245` is a congruent number, since `E_245` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_245 : (245 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_245)
 
 /-- `E_246` has rank at least `1`: `(-98 / 9, 21896 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -1333,7 +1333,7 @@ theorem one_le_finrank_congruentNumberCurve_246 :
 
 /-- `246` is a congruent number, since `E_246` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_246 : (246 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_246)
 
 /-- `E_247` has rank at least `1`: `(916696729 / 75625, 27749064151692 / 20796875)` has infinite order, since `y ≠ 0`. -/
@@ -1344,7 +1344,7 @@ theorem one_le_finrank_congruentNumberCurve_247 :
 
 /-- `247` is a congruent number, since `E_247` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_247 : (247 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_247)
 
 /-- `E_248` has rank at least `1`: `(496008 / 529, 336887040 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -1355,7 +1355,7 @@ theorem one_le_finrank_congruentNumberCurve_248 :
 
 /-- `248` is a congruent number, since `E_248` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_248 : (248 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_248)
 
 /-- `E_252` has rank at least `1`: `(448, 7840)` has infinite order, since `y ≠ 0`. -/
@@ -1366,7 +1366,7 @@ theorem one_le_finrank_congruentNumberCurve_252 :
 
 /-- `252` is a congruent number, since `E_252` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_252 : (252 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_252)
 
 /-- `E_253` has rank at least `1`: `(-376475 / 9409, 1442220780 / 912673)` has infinite order, since `y ≠ 0`. -/
@@ -1377,7 +1377,7 @@ theorem one_le_finrank_congruentNumberCurve_253 :
 
 /-- `253` is a congruent number, since `E_253` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_253 : (253 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_253)
 
 /-- `E_254` has rank at least `1`: `(347778 / 961, 146090112 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -1388,7 +1388,7 @@ theorem one_le_finrank_congruentNumberCurve_254 :
 
 /-- `254` is a congruent number, since `E_254` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_254 : (254 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_254)
 
 /-- `E_255` has rank at least `1`: `(-225, 1800)` has infinite order, since `y ≠ 0`. -/
@@ -1399,7 +1399,7 @@ theorem one_le_finrank_congruentNumberCurve_255 :
 
 /-- `255` is a congruent number, since `E_255` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_255 : (255 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_255)
 
 /-- `E_261` has rank at least `1`: `(-29 / 1089, 1530620 / 35937)` has infinite order, since `y ≠ 0`. -/
@@ -1410,7 +1410,7 @@ theorem one_le_finrank_congruentNumberCurve_261 :
 
 /-- `261` is a congruent number, since `E_261` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_261 : (261 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_261)
 
 /-- `E_262` has rank at least `1`: `(-33276482 / 1520289, 2289682528120 / 1874516337)` has infinite order, since `y ≠ 0`. -/
@@ -1421,7 +1421,7 @@ theorem one_le_finrank_congruentNumberCurve_262 :
 
 /-- `262` is a congruent number, since `E_262` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_262 : (262 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_262)
 
 /-- `E_263` has rank at least `1`: `(4611636937938620737812965751486025 / 830634953900300513809593302449, 312820235772199661363720950487429247918647501038680 / 757033858797753772769171625725656038219444457)` has infinite order, since `y ≠ 0`. -/
@@ -1432,7 +1432,7 @@ theorem one_le_finrank_congruentNumberCurve_263 :
 
 /-- `263` is a congruent number, since `E_263` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_263 : (263 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_263)
 
 /-- `E_269` has rank at least `1`: `(-6841040196454710370084 / 7337019259262265405625, 163241434041607239531794865751725714 / 628462673537642088275144318078125)` has infinite order, since `y ≠ 0`. -/
@@ -1443,7 +1443,7 @@ theorem one_le_finrank_congruentNumberCurve_269 :
 
 /-- `269` is a congruent number, since `E_269` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_269 : (269 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_269)
 
 /-- `E_270` has rank at least `1`: `(-54, 1944)` has infinite order, since `y ≠ 0`. -/
@@ -1454,7 +1454,7 @@ theorem one_le_finrank_congruentNumberCurve_270 :
 
 /-- `270` is a congruent number, since `E_270` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_270 : (270 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_270)
 
 /-- `E_271` has rank at least `1`: `(100949664286641361 / 295869137517409, 19487539350324469321096080 / 5089199766458912045423)` has infinite order, since `y ≠ 0`. -/
@@ -1465,7 +1465,7 @@ theorem one_le_finrank_congruentNumberCurve_271 :
 
 /-- `271` is a congruent number, since `E_271` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_271 : (271 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_271)
 
 /-- `E_276` has rank at least `1`: `(4332, 284544)` has infinite order, since `y ≠ 0`. -/
@@ -1476,7 +1476,7 @@ theorem one_le_finrank_congruentNumberCurve_276 :
 
 /-- `276` is a congruent number, since `E_276` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_276 : (276 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_276)
 
 /-- `E_277` has rank at least `1`: `(-1065773764946955463053657843204 / 54093350472004859972353971025, 15429604057850031464772293762108572961717457594 / 12581019134430427247334914746955899469857625)` has infinite order, since `y ≠ 0`. -/
@@ -1487,7 +1487,7 @@ theorem one_le_finrank_congruentNumberCurve_277 :
 
 /-- `277` is a congruent number, since `E_277` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_277 : (277 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_277)
 
 /-- `E_278` has rank at least `1`: `(-3204961922 / 14136972201, 222491022818899960 / 1680871857726699)` has infinite order, since `y ≠ 0`. -/
@@ -1498,7 +1498,7 @@ theorem one_le_finrank_congruentNumberCurve_278 :
 
 /-- `278` is a congruent number, since `E_278` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_278 : (278 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_278)
 
 /-- `E_279` has rank at least `1`: `(49600 / 9, 11032280 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -1509,7 +1509,7 @@ theorem one_le_finrank_congruentNumberCurve_279 :
 
 /-- `279` is a congruent number, since `E_279` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_279 : (279 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_279)
 
 /-- `E_280` has rank at least `1`: `(-80, 2400)` has infinite order, since `y ≠ 0`. -/
@@ -1520,7 +1520,7 @@ theorem one_le_finrank_congruentNumberCurve_280 :
 
 /-- `280` is a congruent number, since `E_280` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_280 : (280 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_280)
 
 /-- `E_284` has rank at least `1`: `(14884 / 49, 644160 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -1531,7 +1531,7 @@ theorem one_le_finrank_congruentNumberCurve_284 :
 
 /-- `284` is a congruent number, since `E_284` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_284 : (284 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_284)
 
 /-- `E_285` has rank at least `1`: `(-735 / 4, 23625 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -1542,7 +1542,7 @@ theorem one_le_finrank_congruentNumberCurve_285 :
 
 /-- `285` is a congruent number, since `E_285` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_285 : (285 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_285)
 
 /-- `E_286` has rank at least `1`: `(-52, 2028)` has infinite order, since `y ≠ 0`. -/
@@ -1553,7 +1553,7 @@ theorem one_le_finrank_congruentNumberCurve_286 :
 
 /-- `286` is a congruent number, since `E_286` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_286 : (286 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_286)
 
 /-- `E_287` has rank at least `1`: `(38034750625 / 961, 7417727240445600 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -1564,7 +1564,7 @@ theorem one_le_finrank_congruentNumberCurve_287 :
 
 /-- `287` is a congruent number, since `E_287` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_287 : (287 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_287)
 
 /-- `E_293` has rank at least `1`: `(-14764613336211576651809284 / 53601717835175090560225, 20571688207604489566887122375304155514 / 12409893725965301357416236622396625)` has infinite order, since `y ≠ 0`. -/
@@ -1575,7 +1575,7 @@ theorem one_le_finrank_congruentNumberCurve_293 :
 
 /-- `293` is a congruent number, since `E_293` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_293 : (293 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_293)
 
 /-- `E_294` has rank at least `1`: `(-98, 2744)` has infinite order, since `y ≠ 0`. -/
@@ -1586,7 +1586,7 @@ theorem one_le_finrank_congruentNumberCurve_294 :
 
 /-- `294` is a congruent number, since `E_294` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_294 : (294 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_294)
 
 /-- `E_295` has rank at least `1`: `(4687225 / 3844, 9846387525 / 238328)` has infinite order, since `y ≠ 0`. -/
@@ -1597,7 +1597,7 @@ theorem one_le_finrank_congruentNumberCurve_295 :
 
 /-- `295` is a congruent number, since `E_295` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_295 : (295 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_295)
 
 /-- `E_301` has rank at least `1`: `(-5103 / 64, 1326969 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -1608,7 +1608,7 @@ theorem one_le_finrank_congruentNumberCurve_301 :
 
 /-- `301` is a congruent number, since `E_301` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_301 : (301 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_301)
 
 /-- `E_302` has rank at least `1`: `(36848139591631152402 / 2471635215784849, 223632142589436918461192727120 / 122878686850665939208007)` has infinite order, since `y ≠ 0`. -/
@@ -1619,7 +1619,7 @@ theorem one_le_finrank_congruentNumberCurve_302 :
 
 /-- `302` is a congruent number, since `E_302` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_302 : (302 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_302)
 
 /-- `E_303` has rank at least `1`: `(-39397883121 / 678342025, 40040464110762492 / 17667418041125)` has infinite order, since `y ≠ 0`. -/
@@ -1630,7 +1630,7 @@ theorem one_le_finrank_congruentNumberCurve_303 :
 
 /-- `303` is a congruent number, since `E_303` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_303 : (303 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_303)
 
 /-- `E_308` has rank at least `1`: `(247500, 123129600)` has infinite order, since `y ≠ 0`. -/
@@ -1641,7 +1641,7 @@ theorem one_le_finrank_congruentNumberCurve_308 :
 
 /-- `308` is a congruent number, since `E_308` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_308 : (308 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_308)
 
 /-- `E_309` has rank at least `1`: `(-30127683 / 134689, 157603737564 / 49430863)` has infinite order, since `y ≠ 0`. -/
@@ -1652,7 +1652,7 @@ theorem one_le_finrank_congruentNumberCurve_309 :
 
 /-- `309` is a congruent number, since `E_309` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_309 : (309 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_309)
 
 /-- `E_310` has rank at least `1`: `(490, 8400)` has infinite order, since `y ≠ 0`. -/
@@ -1663,7 +1663,7 @@ theorem one_le_finrank_congruentNumberCurve_310 :
 
 /-- `310` is a congruent number, since `E_310` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_310 : (310 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_310)
 
 /-- `E_311` has rank at least `1`: `(315398067346643611871641 / 212401606787096133169, 173200102831036538883843262294615080 / 3095541970361148698505355529303)` has infinite order, since `y ≠ 0`. -/
@@ -1674,7 +1674,7 @@ theorem one_le_finrank_congruentNumberCurve_311 :
 
 /-- `311` is a congruent number, since `E_311` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_311 : (311 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_311)
 
 /-- `E_312` has rank at least `1`: `(-12, 1080)` has infinite order, since `y ≠ 0`. -/
@@ -1685,7 +1685,7 @@ theorem one_le_finrank_congruentNumberCurve_312 :
 
 /-- `312` is a congruent number, since `E_312` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_312 : (312 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_312)
 
 /-- `E_316` has rank at least `1`: `(1343808964 / 25921, 49260433872000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -1696,7 +1696,7 @@ theorem one_le_finrank_congruentNumberCurve_316 :
 
 /-- `316` is a congruent number, since `E_316` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_316 : (316 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_316)
 
 /-- `E_317` has rank at least `1`: `(-283607850589557281956 / 8710577587017625225, 46255397525091345186771750200178 / 25708126615432888593541097125)` has infinite order, since `y ≠ 0`. -/
@@ -1707,7 +1707,7 @@ theorem one_le_finrank_congruentNumberCurve_317 :
 
 /-- `317` is a congruent number, since `E_317` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_317 : (317 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_317)
 
 /-- `E_318` has rank at least `1`: `(-5046 / 25, 436392 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -1718,7 +1718,7 @@ theorem one_le_finrank_congruentNumberCurve_318 :
 
 /-- `318` is a congruent number, since `E_318` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_318 : (318 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_318)
 
 /-- `E_319` has rank at least `1`: `(-1089 / 169, 1778700 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -1729,7 +1729,7 @@ theorem one_le_finrank_congruentNumberCurve_319 :
 
 /-- `319` is a congruent number, since `E_319` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_319 : (319 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_319)
 
 /-- `E_320` has rank at least `1`: `(-256, 3072)` has infinite order, since `y ≠ 0`. -/
@@ -1740,7 +1740,7 @@ theorem one_le_finrank_congruentNumberCurve_320 :
 
 /-- `320` is a congruent number, since `E_320` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_320 : (320 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_320)
 
 /-- `E_325` has rank at least `1`: `(-36, 1938)` has infinite order, since `y ≠ 0`. -/
@@ -1751,7 +1751,7 @@ theorem one_le_finrank_congruentNumberCurve_325 :
 
 /-- `325` is a congruent number, since `E_325` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_325 : (325 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_325)
 
 /-- `E_326` has rank at least `1`: `(-4531329602 / 13905441, 8703313028648 / 51853389489)` has infinite order, since `y ≠ 0`. -/
@@ -1762,7 +1762,7 @@ theorem one_le_finrank_congruentNumberCurve_326 :
 
 /-- `326` is a congruent number, since `E_326` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_326 : (326 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_326)
 
 /-- `E_327` has rank at least `1`: `(-20692822500 / 63504961, 250766908519050 / 506071034209)` has infinite order, since `y ≠ 0`. -/
@@ -1773,7 +1773,7 @@ theorem one_le_finrank_congruentNumberCurve_327 :
 
 /-- `327` is a congruent number, since `E_327` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_327 : (327 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_327)
 
 /-- `E_333` has rank at least `1`: `(-15876 / 21025, 882164682 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -1784,7 +1784,7 @@ theorem one_le_finrank_congruentNumberCurve_333 :
 
 /-- `333` is a congruent number, since `E_333` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_333 : (333 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_333)
 
 /-- `E_334` has rank at least `1`: `(8804978801042 / 12857972449, 22808698593319082256 / 1458004069909457)` has infinite order, since `y ≠ 0`. -/
@@ -1795,7 +1795,7 @@ theorem one_le_finrank_congruentNumberCurve_334 :
 
 /-- `334` is a congruent number, since `E_334` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_334 : (334 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_334)
 
 /-- `E_335` has rank at least `1`: `(73702225 / 13689, 631507620700 / 1601613)` has infinite order, since `y ≠ 0`. -/
@@ -1806,7 +1806,7 @@ theorem one_le_finrank_congruentNumberCurve_335 :
 
 /-- `335` is a congruent number, since `E_335` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_335 : (335 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_335)
 
 /-- `E_336` has rank at least `1`: `(-48, 2304)` has infinite order, since `y ≠ 0`. -/
@@ -1817,7 +1817,7 @@ theorem one_le_finrank_congruentNumberCurve_336 :
 
 /-- `336` is a congruent number, since `E_336` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_336 : (336 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_336)
 
 /-- `E_340` has rank at least `1`: `(-144, 3696)` has infinite order, since `y ≠ 0`. -/
@@ -1828,7 +1828,7 @@ theorem one_le_finrank_congruentNumberCurve_340 :
 
 /-- `340` is a congruent number, since `E_340` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_340 : (340 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_340)
 
 /-- `E_341` has rank at least `1`: `(-125939 / 529, 45832380 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -1839,7 +1839,7 @@ theorem one_le_finrank_congruentNumberCurve_341 :
 
 /-- `341` is a congruent number, since `E_341` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_341 : (341 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_341)
 
 /-- `E_342` has rank at least `1`: `(-1922 / 9, 105400 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -1850,7 +1850,7 @@ theorem one_le_finrank_congruentNumberCurve_342 :
 
 /-- `342` is a congruent number, since `E_342` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_342 : (342 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_342)
 
 /-- `E_343` has rank at least `1`: `(1225, 41160)` has infinite order, since `y ≠ 0`. -/
@@ -1861,7 +1861,7 @@ theorem one_le_finrank_congruentNumberCurve_343 :
 
 /-- `343` is a congruent number, since `E_343` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_343 : (343 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_343)
 
 /-- `E_344` has rank at least `1`: `(-2312 / 9, 99008 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -1872,7 +1872,7 @@ theorem one_le_finrank_congruentNumberCurve_344 :
 
 /-- `344` is a congruent number, since `E_344` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_344 : (344 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_344)
 
 /-- `E_348` has rank at least `1`: `(-213444 / 625, 19315296 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -1883,7 +1883,7 @@ theorem one_le_finrank_congruentNumberCurve_348 :
 
 /-- `348` is a congruent number, since `E_348` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_348 : (348 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_348)
 
 /-- `E_349` has rank at least `1`: `(-12934512900 / 55547209, 1642264504880070 / 413993348677)` has infinite order, since `y ≠ 0`. -/
@@ -1894,7 +1894,7 @@ theorem one_le_finrank_congruentNumberCurve_349 :
 
 /-- `349` is a congruent number, since `E_349` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_349 : (349 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_349)
 
 /-- `E_350` has rank at least `1`: `(450, 6000)` has infinite order, since `y ≠ 0`. -/
@@ -1905,7 +1905,7 @@ theorem one_le_finrank_congruentNumberCurve_350 :
 
 /-- `350` is a congruent number, since `E_350` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_350 : (350 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_350)
 
 /-- `E_351` has rank at least `1`: `(-324, 2430)` has infinite order, since `y ≠ 0`. -/
@@ -1916,7 +1916,7 @@ theorem one_le_finrank_congruentNumberCurve_351 :
 
 /-- `351` is a congruent number, since `E_351` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_351 : (351 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_351)
 
 /-- `E_352` has rank at least `1`: `(-32 / 9, 17920 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -1927,7 +1927,7 @@ theorem one_le_finrank_congruentNumberCurve_352 :
 
 /-- `352` is a congruent number, since `E_352` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_352 : (352 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_352)
 
 /-- `E_357` has rank at least `1`: `(-68, 2890)` has infinite order, since `y ≠ 0`. -/
@@ -1938,7 +1938,7 @@ theorem one_le_finrank_congruentNumberCurve_357 :
 
 /-- `357` is a congruent number, since `E_357` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_357 : (357 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_357)
 
 /-- `E_358` has rank at least `1`: `(-1073011243666562 / 7687759927761, 83020045410541539175400 / 21315705884264297241)` has infinite order, since `y ≠ 0`. -/
@@ -1949,7 +1949,7 @@ theorem one_le_finrank_congruentNumberCurve_358 :
 
 /-- `358` is a congruent number, since `E_358` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_358 : (358 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_358)
 
 /-- `E_359` has rank at least `1`: `(6605583524617081 / 114939841, 536867090106645612556200 / 1232270035361)` has infinite order, since `y ≠ 0`. -/
@@ -1960,7 +1960,7 @@ theorem one_le_finrank_congruentNumberCurve_359 :
 
 /-- `359` is a congruent number, since `E_359` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_359 : (359 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_359)
 
 /-- `E_365` has rank at least `1`: `(-9001075876 / 221801449, 7633143736454418 / 3303288979957)` has infinite order, since `y ≠ 0`. -/
@@ -1971,7 +1971,7 @@ theorem one_le_finrank_congruentNumberCurve_365 :
 
 /-- `365` is a congruent number, since `E_365` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_365 : (365 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_365)
 
 /-- `E_366` has rank at least `1`: `(-363, 891)` has infinite order, since `y ≠ 0`. -/
@@ -1982,7 +1982,7 @@ theorem one_le_finrank_congruentNumberCurve_366 :
 
 /-- `366` is a congruent number, since `E_366` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_366 : (366 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_366)
 
 /-- `E_367` has rank at least `1`: `(268622418210973489458641110575070979540619025 / 730595347114472310602697731182575923481601, 266863014112539207106546173126496283924621289609557639536485274320 / 624475426147858544128535551241614207922035157980951829980401151)` has infinite order, since `y ≠ 0`. -/
@@ -1993,7 +1993,7 @@ theorem one_le_finrank_congruentNumberCurve_367 :
 
 /-- `367` is a congruent number, since `E_367` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_367 : (367 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_367)
 
 /-- `E_368` has rank at least `1`: `(672400 / 289, 544427520 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -2004,7 +2004,7 @@ theorem one_le_finrank_congruentNumberCurve_368 :
 
 /-- `368` is a congruent number, since `E_368` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_368 : (368 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_368)
 
 /-- `E_372` has rank at least `1`: `(-16428 / 49, 1012320 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -2015,7 +2015,7 @@ theorem one_le_finrank_congruentNumberCurve_372 :
 
 /-- `372` is a congruent number, since `E_372` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_372 : (372 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_372)
 
 /-- `E_373` has rank at least `1`: `(-268218643743370556175474368869395176964 / 6778546174429814941499165353424170225, 41174881115960557363822796228215014576995245560839387280966 / 17648379667315310098307681890164392953422127043848359625)` has infinite order, since `y ≠ 0`. -/
@@ -2026,7 +2026,7 @@ theorem one_le_finrank_congruentNumberCurve_373 :
 
 /-- `373` is a congruent number, since `E_373` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_373 : (373 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_373)
 
 /-- `E_374` has rank at least `1`: `(-3362 / 9, 9512 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -2037,7 +2037,7 @@ theorem one_le_finrank_congruentNumberCurve_374 :
 
 /-- `374` is a congruent number, since `E_374` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_374 : (374 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_374)
 
 /-- `E_375` has rank at least `1`: `(-225, 4500)` has infinite order, since `y ≠ 0`. -/
@@ -2048,7 +2048,7 @@ theorem one_le_finrank_congruentNumberCurve_375 :
 
 /-- `375` is a congruent number, since `E_375` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_375 : (375 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_375)
 
 /-- `E_376` has rank at least `1`: `(117128 / 289, 14961408 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -2059,7 +2059,7 @@ theorem one_le_finrank_congruentNumberCurve_376 :
 
 /-- `376` is a congruent number, since `E_376` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_376 : (376 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_376)
 
 /-- `E_380` has rank at least `1`: `(7225, 613275)` has infinite order, since `y ≠ 0`. -/
@@ -2070,7 +2070,7 @@ theorem one_le_finrank_congruentNumberCurve_380 :
 
 /-- `380` is a congruent number, since `E_380` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_380 : (380 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_380)
 
 /-- `E_381` has rank at least `1`: `(-35643 / 2401, 172573596 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -2081,7 +2081,7 @@ theorem one_le_finrank_congruentNumberCurve_381 :
 
 /-- `381` is a congruent number, since `E_381` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_381 : (381 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_381)
 
 /-- `E_382` has rank at least `1`: `(82353864482 / 133240849, 18579303481540320 / 1537999120007)` has infinite order, since `y ≠ 0`. -/
@@ -2092,7 +2092,7 @@ theorem one_le_finrank_congruentNumberCurve_382 :
 
 /-- `382` is a congruent number, since `E_382` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_382 : (382 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_382)
 
 /-- `E_383` has rank at least `1`: `(707493235575025 / 260613313009, 18630207299116484874480 / 133043878131033527)` has infinite order, since `y ≠ 0`. -/
@@ -2103,7 +2103,7 @@ theorem one_le_finrank_congruentNumberCurve_383 :
 
 /-- `383` is a congruent number, since `E_383` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_383 : (383 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_383)
 
 /-- `E_384` has rank at least `1`: `(-128, 4096)` has infinite order, since `y ≠ 0`. -/
@@ -2114,7 +2114,7 @@ theorem one_le_finrank_congruentNumberCurve_384 :
 
 /-- `384` is a congruent number, since `E_384` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_384 : (384 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_384)
 
 /-- `E_389` has rank at least `1`: `(-5237316101673450088070309764 / 216066282066347944283430625, 6070804040420966103722170428141241879745766 / 3176000033913754514308837684746586140625)` has infinite order, since `y ≠ 0`. -/
@@ -2125,7 +2125,7 @@ theorem one_le_finrank_congruentNumberCurve_389 :
 
 /-- `389` is a congruent number, since `E_389` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_389 : (389 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_389)
 
 /-- `E_390` has rank at least `1`: `(-90, 3600)` has infinite order, since `y ≠ 0`. -/
@@ -2136,7 +2136,7 @@ theorem one_le_finrank_congruentNumberCurve_390 :
 
 /-- `390` is a congruent number, since `E_390` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_390 : (390 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_390)
 
 /-- `E_391` has rank at least `1`: `(635209 / 49, 506031240 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -2147,7 +2147,7 @@ theorem one_le_finrank_congruentNumberCurve_391 :
 
 /-- `391` is a congruent number, since `E_391` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_391 : (391 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_391)
 
 /-- `E_397` has rank at least `1`: `(-4280901693156 / 11890812025, 4116514360700911422 / 1296633597266125)` has infinite order, since `y ≠ 0`. -/
@@ -2158,7 +2158,7 @@ theorem one_le_finrank_congruentNumberCurve_397 :
 
 /-- `397` is a congruent number, since `E_397` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_397 : (397 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_397)
 
 /-- `E_398` has rank at least `1`: `(3022509415122 / 1051769761, 5204103430768054800 / 34109945118991)` has infinite order, since `y ≠ 0`. -/
@@ -2169,7 +2169,7 @@ theorem one_le_finrank_congruentNumberCurve_398 :
 
 /-- `398` is a congruent number, since `E_398` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_398 : (398 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_398)
 
 /-- `E_399` has rank at least `1`: `(448, 4312)` has infinite order, since `y ≠ 0`. -/
@@ -2180,7 +2180,7 @@ theorem one_le_finrank_congruentNumberCurve_399 :
 
 /-- `399` is a congruent number, since `E_399` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_399 : (399 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_399)
 
 /-- `E_404` has rank at least `1`: `(-15901210000 / 442723681, 22464983955663600 / 9315348971921)` has infinite order, since `y ≠ 0`. -/
@@ -2191,7 +2191,7 @@ theorem one_le_finrank_congruentNumberCurve_404 :
 
 /-- `404` is a congruent number, since `E_404` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_404 : (404 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_404)
 
 /-- `E_405` has rank at least `1`: `(-45, 2700)` has infinite order, since `y ≠ 0`. -/
@@ -2202,7 +2202,7 @@ theorem one_le_finrank_congruentNumberCurve_405 :
 
 /-- `405` is a congruent number, since `E_405` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_405 : (405 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_405)
 
 /-- `E_406` has rank at least `1`: `(-63 / 64, 206241 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -2213,7 +2213,7 @@ theorem one_le_finrank_congruentNumberCurve_406 :
 
 /-- `406` is a congruent number, since `E_406` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_406 : (406 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_406)
 
 /-- `E_407` has rank at least `1`: `(-51277790916 / 126000625, 153210852993198 / 1414357015625)` has infinite order, since `y ≠ 0`. -/
@@ -2224,7 +2224,7 @@ theorem one_le_finrank_congruentNumberCurve_407 :
 
 /-- `407` is a congruent number, since `E_407` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_407 : (407 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_407)
 
 /-- `E_408` has rank at least `1`: `(-392, 2240)` has infinite order, since `y ≠ 0`. -/
@@ -2235,7 +2235,7 @@ theorem one_le_finrank_congruentNumberCurve_408 :
 
 /-- `408` is a congruent number, since `E_408` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_408 : (408 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_408)
 
 /-- `E_412` has rank at least `1`: `(65330138237712100 / 11928893315329, 16650909484049216855519040 / 41200286097029552767)` has infinite order, since `y ≠ 0`. -/
@@ -2246,7 +2246,7 @@ theorem one_le_finrank_congruentNumberCurve_412 :
 
 /-- `412` is a congruent number, since `E_412` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_412 : (412 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_412)
 
 /-- `E_413` has rank at least `1`: `(28774234972 / 38601369, 4063322101659310 / 239830305597)` has infinite order, since `y ≠ 0`. -/
@@ -2257,7 +2257,7 @@ theorem one_le_finrank_congruentNumberCurve_413 :
 
 /-- `413` is a congruent number, since `E_413` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_413 : (413 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_413)
 
 /-- `E_414` has rank at least `1`: `(2178, 99792)` has infinite order, since `y ≠ 0`. -/
@@ -2268,7 +2268,7 @@ theorem one_le_finrank_congruentNumberCurve_414 :
 
 /-- `414` is a congruent number, since `E_414` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_414 : (414 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_414)
 
 /-- `E_415` has rank at least `1`: `(5637757225 / 7667361, 349443606254300 / 21230922609)` has infinite order, since `y ≠ 0`. -/
@@ -2279,7 +2279,7 @@ theorem one_le_finrank_congruentNumberCurve_415 :
 
 /-- `415` is a congruent number, since `E_415` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_415 : (415 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_415)
 
 /-- `E_421` has rank at least `1`: `(-36031587602493924 / 1074983762433025, 85633735976280444969676926 / 35245433494784656858625)` has infinite order, since `y ≠ 0`. -/
@@ -2290,7 +2290,7 @@ theorem one_le_finrank_congruentNumberCurve_421 :
 
 /-- `421` is a congruent number, since `E_421` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_421 : (421 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_421)
 
 /-- `E_422` has rank at least `1`: `(-1182722 / 3249, 754265960 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -2301,7 +2301,7 @@ theorem one_le_finrank_congruentNumberCurve_422 :
 
 /-- `422` is a congruent number, since `E_422` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_422 : (422 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_422)
 
 /-- `E_423` has rank at least `1`: `(151659225 / 261121, 1279835685360 / 133432831)` has infinite order, since `y ≠ 0`. -/
@@ -2312,7 +2312,7 @@ theorem one_le_finrank_congruentNumberCurve_423 :
 
 /-- `423` is a congruent number, since `E_423` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_423 : (423 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_423)
 
 /-- `E_429` has rank at least `1`: `(-363, 4356)` has infinite order, since `y ≠ 0`. -/
@@ -2323,7 +2323,7 @@ theorem one_le_finrank_congruentNumberCurve_429 :
 
 /-- `429` is a congruent number, since `E_429` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_429 : (429 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_429)
 
 /-- `E_430` has rank at least `1`: `(-33620 / 81, 1668700 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -2334,7 +2334,7 @@ theorem one_le_finrank_congruentNumberCurve_430 :
 
 /-- `430` is a congruent number, since `E_430` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_430 : (430 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_430)
 
 /-- `E_431` has rank at least `1`: `(196453266379179121 / 441065228411809, 21966589508828885024417040 / 9263054770947712539377)` has infinite order, since `y ≠ 0`. -/
@@ -2345,7 +2345,7 @@ theorem one_le_finrank_congruentNumberCurve_431 :
 
 /-- `431` is a congruent number, since `E_431` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_431 : (431 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_431)
 
 /-- `E_436` has rank at least `1`: `(-7056 / 25, 697872 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -2356,7 +2356,7 @@ theorem one_le_finrank_congruentNumberCurve_436 :
 
 /-- `436` is a congruent number, since `E_436` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_436 : (436 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_436)
 
 /-- `E_437` has rank at least `1`: `(1827566108 / 1555009, 72526863610530 / 1939096223)` has infinite order, since `y ≠ 0`. -/
@@ -2367,7 +2367,7 @@ theorem one_le_finrank_congruentNumberCurve_437 :
 
 /-- `437` is a congruent number, since `E_437` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_437 : (437 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_437)
 
 /-- `E_438` has rank at least `1`: `(-150, 5040)` has infinite order, since `y ≠ 0`. -/
@@ -2378,7 +2378,7 @@ theorem one_le_finrank_congruentNumberCurve_438 :
 
 /-- `438` is a congruent number, since `E_438` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_438 : (438 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_438)
 
 /-- `E_439` has rank at least `1`: `(114033766843477321 / 63656159067361, 37333750875628495063712040 / 507879455651917458641)` has infinite order, since `y ≠ 0`. -/
@@ -2389,7 +2389,7 @@ theorem one_le_finrank_congruentNumberCurve_439 :
 
 /-- `439` is a congruent number, since `E_439` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_439 : (439 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_439)
 
 /-- `E_440` has rank at least `1`: `(-44, 2904)` has infinite order, since `y ≠ 0`. -/
@@ -2400,7 +2400,7 @@ theorem one_le_finrank_congruentNumberCurve_440 :
 
 /-- `440` is a congruent number, since `E_440` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_440 : (440 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_440)
 
 /-- `E_444` has rank at least `1`: `(-144, 5040)` has infinite order, since `y ≠ 0`. -/
@@ -2411,7 +2411,7 @@ theorem one_le_finrank_congruentNumberCurve_444 :
 
 /-- `444` is a congruent number, since `E_444` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_444 : (444 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_444)
 
 /-- `E_445` has rank at least `1`: `(-400, 3900)` has infinite order, since `y ≠ 0`. -/
@@ -2422,7 +2422,7 @@ theorem one_le_finrank_congruentNumberCurve_445 :
 
 /-- `445` is a congruent number, since `E_445` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_445 : (445 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_445)
 
 /-- `E_446` has rank at least `1`: `(6426598162937922 / 11024531543041, 331744718631987695192256 / 36604983597521436161)` has infinite order, since `y ≠ 0`. -/
@@ -2433,7 +2433,7 @@ theorem one_le_finrank_congruentNumberCurve_446 :
 
 /-- `446` is a congruent number, since `E_446` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_446 : (446 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_446)
 
 /-- `E_447` has rank at least `1`: `(-126630009 / 6477025, 32548848013836 / 16484028625)` has infinite order, since `y ≠ 0`. -/
@@ -2444,7 +2444,7 @@ theorem one_le_finrank_congruentNumberCurve_447 :
 
 /-- `447` is a congruent number, since `E_447` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_447 : (447 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_447)
 
 /-- `E_448` has rank at least `1`: `(-252, 5880)` has infinite order, since `y ≠ 0`. -/
@@ -2455,7 +2455,7 @@ theorem one_le_finrank_congruentNumberCurve_448 :
 
 /-- `448` is a congruent number, since `E_448` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_448 : (448 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_448)
 
 /-- `E_453` has rank at least `1`: `(-423877620963 / 21694049521, 6392264237112124980 / 3195294859898569)` has infinite order, since `y ≠ 0`. -/
@@ -2466,7 +2466,7 @@ theorem one_le_finrank_congruentNumberCurve_453 :
 
 /-- `453` is a congruent number, since `E_453` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_453 : (453 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_453)
 
 /-- `E_454` has rank at least `1`: `(-291678416642 / 8192603169, 2002582460939288248 / 741537090635697)` has infinite order, since `y ≠ 0`. -/
@@ -2477,7 +2477,7 @@ theorem one_le_finrank_congruentNumberCurve_454 :
 
 /-- `454` is a congruent number, since `E_454` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_454 : (454 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_454)
 
 /-- `E_455` has rank at least `1`: `(-441, 2352)` has infinite order, since `y ≠ 0`. -/
@@ -2488,7 +2488,7 @@ theorem one_le_finrank_congruentNumberCurve_455 :
 
 /-- `455` is a congruent number, since `E_455` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_455 : (455 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_455)
 
 /-- `E_461` has rank at least `1`: `(-36304957961648911912322500 / 110030953838838696057241, 213445891503318637368918619069379136150 / 36498273117583914034019893922838461)` has infinite order, since `y ≠ 0`. -/
@@ -2499,7 +2499,7 @@ theorem one_le_finrank_congruentNumberCurve_461 :
 
 /-- `461` is a congruent number, since `E_461` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_461 : (461 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_461)
 
 /-- `E_462` has rank at least `1`: `(-363, 5445)` has infinite order, since `y ≠ 0`. -/
@@ -2510,7 +2510,7 @@ theorem one_le_finrank_congruentNumberCurve_462 :
 
 /-- `462` is a congruent number, since `E_462` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_462 : (462 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_462)
 
 /-- `E_463` has rank at least `1`: `(1304479999119339025 / 2204681214965089, 927668063333341411768356720 / 103518674521950882753937)` has infinite order, since `y ≠ 0`. -/
@@ -2521,7 +2521,7 @@ theorem one_le_finrank_congruentNumberCurve_463 :
 
 /-- `463` is a congruent number, since `E_463` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_463 : (463 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_463)
 
 /-- `E_464` has rank at least `1`: `(-78400 / 169, 443520 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -2532,7 +2532,7 @@ theorem one_le_finrank_congruentNumberCurve_464 :
 
 /-- `464` is a congruent number, since `E_464` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_464 : (464 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_464)
 
 /-- `E_468` has rank at least `1`: `(4225, 272935)` has infinite order, since `y ≠ 0`. -/
@@ -2543,7 +2543,7 @@ theorem one_le_finrank_congruentNumberCurve_468 :
 
 /-- `468` is a congruent number, since `E_468` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_468 : (468 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_468)
 
 /-- `E_469` has rank at least `1`: `(-8485407 / 21904, 16868071983 / 3241792)` has infinite order, since `y ≠ 0`. -/
@@ -2554,7 +2554,7 @@ theorem one_le_finrank_congruentNumberCurve_469 :
 
 /-- `469` is a congruent number, since `E_469` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_469 : (469 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_469)
 
 /-- `E_470` has rank at least `1`: `(-20, 2100)` has infinite order, since `y ≠ 0`. -/
@@ -2565,7 +2565,7 @@ theorem one_le_finrank_congruentNumberCurve_470 :
 
 /-- `470` is a congruent number, since `E_470` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_470 : (470 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_470)
 
 /-- `E_471` has rank at least `1`: `(-34644996 / 900601, 2488400057970 / 854670349)` has infinite order, since `y ≠ 0`. -/
@@ -2576,7 +2576,7 @@ theorem one_le_finrank_congruentNumberCurve_471 :
 
 /-- `471` is a congruent number, since `E_471` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_471 : (471 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_471)
 
 /-- `E_472` has rank at least `1`: `(-5576102408 / 12467961, 140474483041600 / 44024370291)` has infinite order, since `y ≠ 0`. -/
@@ -2587,7 +2587,7 @@ theorem one_le_finrank_congruentNumberCurve_472 :
 
 /-- `472` is a congruent number, since `E_472` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_472 : (472 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_472)
 
 /-- `E_476` has rank at least `1`: `(676, 12480)` has infinite order, since `y ≠ 0`. -/
@@ -2598,7 +2598,7 @@ theorem one_le_finrank_congruentNumberCurve_476 :
 
 /-- `476` is a congruent number, since `E_476` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_476 : (476 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_476)
 
 /-- `E_477` has rank at least `1`: `(-10424818404 / 35343025, 1352750658653394 / 210114283625)` has infinite order, since `y ≠ 0`. -/
@@ -2609,7 +2609,7 @@ theorem one_le_finrank_congruentNumberCurve_477 :
 
 /-- `477` is a congruent number, since `E_477` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_477 : (477 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_477)
 
 /-- `E_478` has rank at least `1`: `(235118571737426712638375522 / 478204373824872096108001, 844204046274167836458584239631984748000 / 330689431871962773845252143970119249)` has infinite order, since `y ≠ 0`. -/
@@ -2620,7 +2620,7 @@ theorem one_le_finrank_congruentNumberCurve_478 :
 
 /-- `478` is a congruent number, since `E_478` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_478 : (478 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_478)
 
 /-- `E_479` has rank at least `1`: `(2667619201 / 3389281, 109327058012640 / 6239666321)` has infinite order, since `y ≠ 0`. -/
@@ -2631,7 +2631,7 @@ theorem one_le_finrank_congruentNumberCurve_479 :
 
 /-- `479` is a congruent number, since `E_479` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_479 : (479 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_479)
 
 /-- `E_480` has rank at least `1`: `(-96, 4608)` has infinite order, since `y ≠ 0`. -/
@@ -2642,7 +2642,7 @@ theorem one_le_finrank_congruentNumberCurve_480 :
 
 /-- `480` is a congruent number, since `E_480` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_480 : (480 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_480)
 
 /-- `E_485` has rank at least `1`: `(-6611966596 / 41075281, 1528072691000058 / 263251475929)` has infinite order, since `y ≠ 0`. -/
@@ -2653,7 +2653,7 @@ theorem one_le_finrank_congruentNumberCurve_485 :
 
 /-- `485` is a congruent number, since `E_485` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_485 : (485 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_485)
 
 /-- `E_486` has rank at least `1`: `(-162, 5832)` has infinite order, since `y ≠ 0`. -/
@@ -2664,7 +2664,7 @@ theorem one_le_finrank_congruentNumberCurve_486 :
 
 /-- `486` is a congruent number, since `E_486` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_486 : (486 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_486)
 
 /-- `E_487` has rank at least `1`: `(1428170884623838924560277225 / 1252356892905683549632561, 48803236877539019826558741388999252419960 / 1401496978101784339477524080646409559)` has infinite order, since `y ≠ 0`. -/
@@ -2675,7 +2675,7 @@ theorem one_le_finrank_congruentNumberCurve_487 :
 
 /-- `487` is a congruent number, since `E_487` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_487 : (487 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_487)
 
 /-- `E_493` has rank at least `1`: `(-9162402086916 / 121191015625, 178712255473612500198 / 42189622314453125)` has infinite order, since `y ≠ 0`. -/
@@ -2686,7 +2686,7 @@ theorem one_le_finrank_congruentNumberCurve_493 :
 
 /-- `493` is a congruent number, since `E_493` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_493 : (493 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_493)
 
 /-- `E_494` has rank at least `1`: `(-37908 / 121, 8998236 / 1331)` has infinite order, since `y ≠ 0`. -/
@@ -2697,7 +2697,7 @@ theorem one_le_finrank_congruentNumberCurve_494 :
 
 /-- `494` is a congruent number, since `E_494` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_494 : (494 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_494)
 
 /-- `E_495` has rank at least `1`: `(5625 / 4, 394875 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -2708,7 +2708,7 @@ theorem one_le_finrank_congruentNumberCurve_495 :
 
 /-- `495` is a congruent number, since `E_495` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_495 : (495 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_495)
 
 /-- `E_496` has rank at least `1`: `(-2511 / 100, 2482263 / 1000)` has infinite order, since `y ≠ 0`. -/
@@ -2719,7 +2719,7 @@ theorem one_le_finrank_congruentNumberCurve_496 :
 
 /-- `496` is a congruent number, since `E_496` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_496 : (496 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_496)
 
 /-- `E_500` has rank at least `1`: `(-400, 6000)` has infinite order, since `y ≠ 0`. -/
@@ -2730,7 +2730,7 @@ theorem one_le_finrank_congruentNumberCurve_500 :
 
 /-- `500` is a congruent number, since `E_500` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_500 : (500 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_500)
 
 /-- `E_501` has rank at least `1`: `(770017323 / 1329409, 10723023328248 / 1532808577)` has infinite order, since `y ≠ 0`. -/
@@ -2741,7 +2741,7 @@ theorem one_le_finrank_congruentNumberCurve_501 :
 
 /-- `501` is a congruent number, since `E_501` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_501 : (501 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_501)
 
 /-- `E_502` has rank at least `1`: `(-627991200492482 / 1514383743609, 10736648335321889254280 / 1863605178036466227)` has infinite order, since `y ≠ 0`. -/
@@ -2752,7 +2752,7 @@ theorem one_le_finrank_congruentNumberCurve_502 :
 
 /-- `502` is a congruent number, since `E_502` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_502 : (502 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_502)
 
 /-- `E_503` has rank at least `1`: `(31373978582458119805417660738142461156288375225 / 773677272013120784589082667952691930391569, 5556751577682682536624842177466316484275719302879801601138849105816360 / 680518221678208041667316804876514823505364708692216707243301753)` has infinite order, since `y ≠ 0`. -/
@@ -2763,7 +2763,7 @@ theorem one_le_finrank_congruentNumberCurve_503 :
 
 /-- `503` is a congruent number, since `E_503` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_503 : (503 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_503)
 
 /-- `E_504` has rank at least `1`: `(-63, 3969)` has infinite order, since `y ≠ 0`. -/
@@ -2774,7 +2774,7 @@ theorem one_le_finrank_congruentNumberCurve_504 :
 
 /-- `504` is a congruent number, since `E_504` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_504 : (504 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_504)
 
 /-- `E_508` has rank at least `1`: `(2445716612820052740100 / 9492121848205441, 120950691660775219541901584567040 / 924793900700594415341761)` has infinite order, since `y ≠ 0`. -/
@@ -2785,7 +2785,7 @@ theorem one_le_finrank_congruentNumberCurve_508 :
 
 /-- `508` is a congruent number, since `E_508` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_508 : (508 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_508)
 
 /-- `E_509` has rank at least `1`: `(-28900 / 169, 13773570 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -2796,7 +2796,7 @@ theorem one_le_finrank_congruentNumberCurve_509 :
 
 /-- `509` is a congruent number, since `E_509` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_509 : (509 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_509)
 
 /-- `E_510` has rank at least `1`: `(960, 25200)` has infinite order, since `y ≠ 0`. -/
@@ -2807,7 +2807,7 @@ theorem one_le_finrank_congruentNumberCurve_510 :
 
 /-- `510` is a congruent number, since `E_510` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_510 : (510 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_510)
 
 /-- `E_511` has rank at least `1`: `(363779329 / 693889, 1550712717840 / 578009537)` has infinite order, since `y ≠ 0`. -/
@@ -2818,7 +2818,7 @@ theorem one_le_finrank_congruentNumberCurve_511 :
 
 /-- `511` is a congruent number, since `E_511` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_511 : (511 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_511)
 
 /-- `E_517` has rank at least `1`: `(-275, 7260)` has infinite order, since `y ≠ 0`. -/
@@ -2829,7 +2829,7 @@ theorem one_le_finrank_congruentNumberCurve_517 :
 
 /-- `517` is a congruent number, since `E_517` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_517 : (517 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_517)
 
 /-- `E_518` has rank at least `1`: `(-5887 / 16, 447615 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -2840,7 +2840,7 @@ theorem one_le_finrank_congruentNumberCurve_518 :
 
 /-- `518` is a congruent number, since `E_518` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_518 : (518 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_518)
 
 /-- `E_519` has rank at least `1`: `(-965701255401 / 1908379225, 216216432254066868 / 83367546444125)` has infinite order, since `y ≠ 0`. -/
@@ -2851,7 +2851,7 @@ theorem one_le_finrank_congruentNumberCurve_519 :
 
 /-- `519` is a congruent number, since `E_519` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_519 : (519 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_519)
 
 /-- `E_525` has rank at least `1`: `(-75, 4500)` has infinite order, since `y ≠ 0`. -/
@@ -2862,7 +2862,7 @@ theorem one_le_finrank_congruentNumberCurve_525 :
 
 /-- `525` is a congruent number, since `E_525` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_525 : (525 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_525)
 
 /-- `E_526` has rank at least `1`: `(57009842 / 108241, 22083727056 / 35611289)` has infinite order, since `y ≠ 0`. -/
@@ -2873,7 +2873,7 @@ theorem one_le_finrank_congruentNumberCurve_526 :
 
 /-- `526` is a congruent number, since `E_526` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_526 : (526 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_526)
 
 /-- `E_527` has rank at least `1`: `(625, 8400)` has infinite order, since `y ≠ 0`. -/
@@ -2884,7 +2884,7 @@ theorem one_le_finrank_congruentNumberCurve_527 :
 
 /-- `527` is a congruent number, since `E_527` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_527 : (527 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_527)
 
 /-- `E_532` has rank at least `1`: `(7169008 / 7569, 15881052880 / 658503)` has infinite order, since `y ≠ 0`. -/
@@ -2895,7 +2895,7 @@ theorem one_le_finrank_congruentNumberCurve_532 :
 
 /-- `532` is a congruent number, since `E_532` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_532 : (532 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_532)
 
 /-- `E_533` has rank at least `1`: `(-18912300484 / 36300625, 561639165478314 / 218711265625)` has infinite order, since `y ≠ 0`. -/
@@ -2906,7 +2906,7 @@ theorem one_le_finrank_congruentNumberCurve_533 :
 
 /-- `533` is a congruent number, since `E_533` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_533 : (533 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_533)
 
 /-- `E_534` has rank at least `1`: `(-4418 / 361, 12809944 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -2917,7 +2917,7 @@ theorem one_le_finrank_congruentNumberCurve_534 :
 
 /-- `534` is a congruent number, since `E_534` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_534 : (534 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_534)
 
 /-- `E_535` has rank at least `1`: `(1357225 / 729, 1514476700 / 19683)` has infinite order, since `y ≠ 0`. -/
@@ -2928,7 +2928,7 @@ theorem one_le_finrank_congruentNumberCurve_535 :
 
 /-- `535` is a congruent number, since `E_535` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_535 : (535 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_535)
 
 /-- `E_536` has rank at least `1`: `(-16565768 / 31329, 11189571904 / 5545233)` has infinite order, since `y ≠ 0`. -/
@@ -2939,7 +2939,7 @@ theorem one_le_finrank_congruentNumberCurve_536 :
 
 /-- `536` is a congruent number, since `E_536` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_536 : (536 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_536)
 
 /-- `E_540` has rank at least `1`: `(-135, 6075)` has infinite order, since `y ≠ 0`. -/
@@ -2950,7 +2950,7 @@ theorem one_le_finrank_congruentNumberCurve_540 :
 
 /-- `540` is a congruent number, since `E_540` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_540 : (540 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_540)
 
 /-- `E_541` has rank at least `1`: `(-2655840753566898560252100 / 6831478653130145769001, 4188508651632863492113019372898915990 / 564640562153381339098312354028501)` has infinite order, since `y ≠ 0`. -/
@@ -2961,7 +2961,7 @@ theorem one_le_finrank_congruentNumberCurve_541 :
 
 /-- `541` is a congruent number, since `E_541` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_541 : (541 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_541)
 
 /-- `E_542` has rank at least `1`: `(351816088232273523179774562 / 376932567605992068185089, 5372334273782276505012568337715180973920 / 231417125222639939962878130061362687)` has infinite order, since `y ≠ 0`. -/
@@ -2972,7 +2972,7 @@ theorem one_le_finrank_congruentNumberCurve_542 :
 
 /-- `542` is a congruent number, since `E_542` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_542 : (542 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_542)
 
 /-- `E_543` has rank at least `1`: `(-81268545514176922500 / 722379639913064809, 3459389525425913264297644428450 / 613971547280460322922328373)` has infinite order, since `y ≠ 0`. -/
@@ -2983,7 +2983,7 @@ theorem one_le_finrank_congruentNumberCurve_543 :
 
 /-- `543` is a congruent number, since `E_543` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_543 : (543 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_543)
 
 /-- `E_549` has rank at least `1`: `(-92044836 / 198025, 555032347038 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -2994,7 +2994,7 @@ theorem one_le_finrank_congruentNumberCurve_549 :
 
 /-- `549` is a congruent number, since `E_549` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_549 : (549 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_549)
 
 /-- `E_550` has rank at least `1`: `(-539, 2541)` has infinite order, since `y ≠ 0`. -/
@@ -3005,7 +3005,7 @@ theorem one_le_finrank_congruentNumberCurve_550 :
 
 /-- `550` is a congruent number, since `E_550` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_550 : (550 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_550)
 
 /-- `E_551` has rank at least `1`: `(-1718721 / 5329, 3121097700 / 389017)` has infinite order, since `y ≠ 0`. -/
@@ -3016,7 +3016,7 @@ theorem one_le_finrank_congruentNumberCurve_551 :
 
 /-- `551` is a congruent number, since `E_551` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_551 : (551 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_551)
 
 /-- `E_557` has rank at least `1`: `(-1616556585387687403684 / 3050191569554455225, 21015259694543353317905214264114 / 5327097855600446116061022125)` has infinite order, since `y ≠ 0`. -/
@@ -3027,7 +3027,7 @@ theorem one_le_finrank_congruentNumberCurve_557 :
 
 /-- `557` is a congruent number, since `E_557` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_557 : (557 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_557)
 
 /-- `E_558` has rank at least `1`: `(1116018 / 529, 1136993760 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -3038,7 +3038,7 @@ theorem one_le_finrank_congruentNumberCurve_558 :
 
 /-- `558` is a congruent number, since `E_558` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_558 : (558 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_558)
 
 /-- `E_559` has rank at least `1`: `(16982641 / 30276, 5796866465 / 5268024)` has infinite order, since `y ≠ 0`. -/
@@ -3049,7 +3049,7 @@ theorem one_le_finrank_congruentNumberCurve_559 :
 
 /-- `559` is a congruent number, since `E_559` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_559 : (559 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_559)
 
 /-- `E_564` has rank at least `1`: `(588, 4032)` has infinite order, since `y ≠ 0`. -/
@@ -3060,7 +3060,7 @@ theorem one_le_finrank_congruentNumberCurve_564 :
 
 /-- `564` is a congruent number, since `E_564` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_564 : (564 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_564)
 
 /-- `E_565` has rank at least `1`: `(-311364 / 1681, 500680566 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -3071,7 +3071,7 @@ theorem one_le_finrank_congruentNumberCurve_565 :
 
 /-- `565` is a congruent number, since `E_565` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_565 : (565 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_565)
 
 /-- `E_566` has rank at least `1`: `(-38406635002562 / 69684912441, 55629248746235772952 / 18395353501262739)` has infinite order, since `y ≠ 0`. -/
@@ -3082,7 +3082,7 @@ theorem one_le_finrank_congruentNumberCurve_566 :
 
 /-- `566` is a congruent number, since `E_566` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_566 : (566 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_566)
 
 /-- `E_567` has rank at least `1`: `(1008, 26460)` has infinite order, since `y ≠ 0`. -/
@@ -3093,7 +3093,7 @@ theorem one_le_finrank_congruentNumberCurve_567 :
 
 /-- `567` is a congruent number, since `E_567` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_567 : (567 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_567)
 
 /-- `E_568` has rank at least `1`: `(40659253448 / 66961489, 2898171053965440 / 547945864487)` has infinite order, since `y ≠ 0`. -/
@@ -3104,7 +3104,7 @@ theorem one_le_finrank_congruentNumberCurve_568 :
 
 /-- `568` is a congruent number, since `E_568` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_568 : (568 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_568)
 
 /-- `E_572` has rank at least `1`: `(-4368100 / 7921, 2514922080 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -3115,7 +3115,7 @@ theorem one_le_finrank_congruentNumberCurve_572 :
 
 /-- `572` is a congruent number, since `E_572` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_572 : (572 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_572)
 
 /-- `E_573` has rank at least `1`: `(366423223197954387 / 119937739688881, 217870474586073693355661040 / 1313511229416406359529)` has infinite order, since `y ≠ 0`. -/
@@ -3126,7 +3126,7 @@ theorem one_le_finrank_congruentNumberCurve_573 :
 
 /-- `573` is a congruent number, since `E_573` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_573 : (573 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_573)
 
 /-- `E_574` has rank at least `1`: `(578, 1632)` has infinite order, since `y ≠ 0`. -/
@@ -3137,7 +3137,7 @@ theorem one_le_finrank_congruentNumberCurve_574 :
 
 /-- `574` is a congruent number, since `E_574` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_574 : (574 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_574)
 
 /-- `E_575` has rank at least `1`: `(1050625 / 289, 1063335000 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -3148,7 +3148,7 @@ theorem one_le_finrank_congruentNumberCurve_575 :
 
 /-- `575` is a congruent number, since `E_575` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_575 : (575 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_575)
 
 /-- `E_581` has rank at least `1`: `(2148412 / 3249, 1503644086 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -3159,7 +3159,7 @@ theorem one_le_finrank_congruentNumberCurve_581 :
 
 /-- `581` is a congruent number, since `E_581` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_581 : (581 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_581)
 
 /-- `E_582` has rank at least `1`: `(-507, 6435)` has infinite order, since `y ≠ 0`. -/
@@ -3170,7 +3170,7 @@ theorem one_le_finrank_congruentNumberCurve_582 :
 
 /-- `582` is a congruent number, since `E_582` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_582 : (582 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_582)
 
 /-- `E_583` has rank at least `1`: `(-44503277764 / 77880625, 1898835347521266 / 687296515625)` has infinite order, since `y ≠ 0`. -/
@@ -3181,7 +3181,7 @@ theorem one_le_finrank_congruentNumberCurve_583 :
 
 /-- `583` is a congruent number, since `E_583` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_583 : (583 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_583)
 
 /-- `E_589` has rank at least `1`: `(419174371 / 380689, 7251000889440 / 234885113)` has infinite order, since `y ≠ 0`. -/
@@ -3192,7 +3192,7 @@ theorem one_le_finrank_congruentNumberCurve_589 :
 
 /-- `589` is a congruent number, since `E_589` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_589 : (589 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_589)
 
 /-- `E_590` has rank at least `1`: `(-123210 / 361, 60983400 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -3203,7 +3203,7 @@ theorem one_le_finrank_congruentNumberCurve_590 :
 
 /-- `590` is a congruent number, since `E_590` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_590 : (590 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_590)
 
 /-- `E_591` has rank at least `1`: `(-5832225 / 10201, 3687502140 / 1030301)` has infinite order, since `y ≠ 0`. -/
@@ -3214,7 +3214,7 @@ theorem one_le_finrank_congruentNumberCurve_591 :
 
 /-- `591` is a congruent number, since `E_591` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_591 : (591 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_591)
 
 /-- `E_592` has rank at least `1`: `(-28224 / 21025, 2091057024 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -3225,7 +3225,7 @@ theorem one_le_finrank_congruentNumberCurve_592 :
 
 /-- `592` is a congruent number, since `E_592` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_592 : (592 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_592)
 
 /-- `E_596` has rank at least `1`: `(-226576 / 625, 140737968 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -3236,7 +3236,7 @@ theorem one_le_finrank_congruentNumberCurve_596 :
 
 /-- `596` is a congruent number, since `E_596` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_596 : (596 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_596)
 
 /-- `E_597` has rank at least `1`: `(-22758011301685168227 / 166223268360404641, 460788216950496145141104268140 / 67770037513863302549943439)` has infinite order, since `y ≠ 0`. -/
@@ -3247,7 +3247,7 @@ theorem one_le_finrank_congruentNumberCurve_597 :
 
 /-- `597` is a congruent number, since `E_597` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_597 : (597 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_597)
 
 /-- `E_598` has rank at least `1`: `(-12156167 / 34596, 58366238995 / 6434856)` has infinite order, since `y ≠ 0`. -/
@@ -3258,7 +3258,7 @@ theorem one_le_finrank_congruentNumberCurve_598 :
 
 /-- `598` is a congruent number, since `E_598` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_598 : (598 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_598)
 
 /-- `E_599` has rank at least `1`: `(4723859227952300860357183481493157123591260348361 / 2260238056076332074043354353866420135975304961, 9836328904421710645045271096506619994323226682646345738579482297873162200 / 107456149521035915688457632671722189023457983747424397264137227665791)` has infinite order, since `y ≠ 0`. -/
@@ -3269,7 +3269,7 @@ theorem one_le_finrank_congruentNumberCurve_599 :
 
 /-- `599` is a congruent number, since `E_599` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_599 : (599 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_599)
 
 /-- `E_600` has rank at least `1`: `(-200, 8000)` has infinite order, since `y ≠ 0`. -/
@@ -3280,7 +3280,7 @@ theorem one_le_finrank_congruentNumberCurve_600 :
 
 /-- `600` is a congruent number, since `E_600` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_600 : (600 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_600)
 
 /-- `E_604` has rank at least `1`: `(605284 / 529, 399954240 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -3291,7 +3291,7 @@ theorem one_le_finrank_congruentNumberCurve_604 :
 
 /-- `604` is a congruent number, since `E_604` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_604 : (604 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_604)
 
 /-- `E_605` has rank at least `1`: `(-484, 7986)` has infinite order, since `y ≠ 0`. -/
@@ -3302,7 +3302,7 @@ theorem one_le_finrank_congruentNumberCurve_605 :
 
 /-- `605` is a congruent number, since `E_605` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_605 : (605 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_605)
 
 /-- `E_606` has rank at least `1`: `(-11094 / 25, 1086696 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -3313,7 +3313,7 @@ theorem one_le_finrank_congruentNumberCurve_606 :
 
 /-- `606` is a congruent number, since `E_606` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_606 : (606 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_606)
 
 /-- `E_607` has rank at least `1`: `(153400588182560195396534029161058813870150126850423461597361976867025 / 160110863485118554213184856160810691877118506064142074653060081841, 1469985541231647884141483989362525025491544039951497404915451475403432468964362870420935580997576288720 / 64066529612283634530711244942618550317255197935215761742552834669168053329240696747951795254422889)` has infinite order, since `y ≠ 0`. -/
@@ -3324,7 +3324,7 @@ theorem one_le_finrank_congruentNumberCurve_607 :
 
 /-- `607` is a congruent number, since `E_607` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_607 : (607 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_607)
 
 /-- `E_608` has rank at least `1`: `(-30752 / 81, 6745600 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -3335,7 +3335,7 @@ theorem one_le_finrank_congruentNumberCurve_608 :
 
 /-- `608` is a congruent number, since `E_608` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_608 : (608 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_608)
 
 /-- `E_613` has rank at least `1`: `(-2167741978776656970024461796 / 219018901222731363779553025, 6250132840628418028622884523048299947705858 / 3241323618424168768775976677642801322625)` has infinite order, since `y ≠ 0`. -/
@@ -3346,7 +3346,7 @@ theorem one_le_finrank_congruentNumberCurve_613 :
 
 /-- `613` is a congruent number, since `E_613` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_613 : (613 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_613)
 
 /-- `E_614` has rank at least `1`: `(-7834183274417858 / 34073382492081, 1717011944754735038636456 / 198894545291457388521)` has infinite order, since `y ≠ 0`. -/
@@ -3357,7 +3357,7 @@ theorem one_le_finrank_congruentNumberCurve_614 :
 
 /-- `614` is a congruent number, since `E_614` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_614 : (614 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_614)
 
 /-- `E_615` has rank at least `1`: `(4225, 271700)` has infinite order, since `y ≠ 0`. -/
@@ -3368,7 +3368,7 @@ theorem one_le_finrank_congruentNumberCurve_615 :
 
 /-- `615` is a congruent number, since `E_615` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_615 : (615 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_615)
 
 /-- `E_621` has rank at least `1`: `(9747, 960336)` has infinite order, since `y ≠ 0`. -/
@@ -3379,7 +3379,7 @@ theorem one_le_finrank_congruentNumberCurve_621 :
 
 /-- `621` is a congruent number, since `E_621` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_621 : (621 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_621)
 
 /-- `E_622` has rank at least `1`: `(34322 / 49, 2923920 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -3390,7 +3390,7 @@ theorem one_le_finrank_congruentNumberCurve_622 :
 
 /-- `622` is a congruent number, since `E_622` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_622 : (622 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_622)
 
 /-- `E_623` has rank at least `1`: `(10163966466530640625 / 13367995268282209, 18574952859768935701316232000 / 1545608241214566613843823)` has infinite order, since `y ≠ 0`. -/
@@ -3401,7 +3401,7 @@ theorem one_le_finrank_congruentNumberCurve_623 :
 
 /-- `623` is a congruent number, since `E_623` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_623 : (623 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_623)
 
 /-- `E_624` has rank at least `1`: `(-576, 5760)` has infinite order, since `y ≠ 0`. -/
@@ -3412,7 +3412,7 @@ theorem one_le_finrank_congruentNumberCurve_624 :
 
 /-- `624` is a congruent number, since `E_624` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_624 : (624 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_624)
 
 /-- `E_628` has rank at least `1`: `(-664544926672741070163216 / 2825630694251145858025, 1341292995654674683238496891758256048 / 150201095200135518108761470235125)` has infinite order, since `y ≠ 0`. -/
@@ -3423,7 +3423,7 @@ theorem one_le_finrank_congruentNumberCurve_628 :
 
 /-- `628` is a congruent number, since `E_628` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_628 : (628 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_628)
 
 /-- `E_629` has rank at least `1`: `(-100, 6210)` has infinite order, since `y ≠ 0`. -/
@@ -3434,7 +3434,7 @@ theorem one_le_finrank_congruentNumberCurve_629 :
 
 /-- `629` is a congruent number, since `E_629` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_629 : (629 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_629)
 
 /-- `E_630` has rank at least `1`: `(-180, 8100)` has infinite order, since `y ≠ 0`. -/
@@ -3445,7 +3445,7 @@ theorem one_le_finrank_congruentNumberCurve_630 :
 
 /-- `630` is a congruent number, since `E_630` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_630 : (630 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_630)
 
 /-- `E_631` has rank at least `1`: `(14184464043532935713530554841 / 92424099355785493914289, 1689334787360739905208252991015096211525880 / 28098157387157518257556641640311913)` has infinite order, since `y ≠ 0`. -/
@@ -3456,7 +3456,7 @@ theorem one_le_finrank_congruentNumberCurve_631 :
 
 /-- `631` is a congruent number, since `E_631` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_631 : (631 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_631)
 
 /-- `E_632` has rank at least `1`: `(10783368 / 2401, 35058113280 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -3467,7 +3467,7 @@ theorem one_le_finrank_congruentNumberCurve_632 :
 
 /-- `632` is a congruent number, since `E_632` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_632 : (632 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_632)
 
 /-- `E_636` has rank at least `1`: `(-260100 / 841, 238361760 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -3478,7 +3478,7 @@ theorem one_le_finrank_congruentNumberCurve_636 :
 
 /-- `636` is a congruent number, since `E_636` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_636 : (636 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_636)
 
 /-- `E_637` has rank at least `1`: `(-1764 / 25, 664734 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -3489,7 +3489,7 @@ theorem one_le_finrank_congruentNumberCurve_637 :
 
 /-- `637` is a congruent number, since `E_637` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_637 : (637 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_637)
 
 /-- `E_638` has rank at least `1`: `(-144291862 / 2866249, 21897740865000 / 4852559557)` has infinite order, since `y ≠ 0`. -/
@@ -3500,7 +3500,7 @@ theorem one_le_finrank_congruentNumberCurve_638 :
 
 /-- `638` is a congruent number, since `E_638` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_638 : (638 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_638)
 
 /-- `E_639` has rank at least `1`: `(33489 / 49, 2174040 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -3511,7 +3511,7 @@ theorem one_le_finrank_congruentNumberCurve_639 :
 
 /-- `639` is a congruent number, since `E_639` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_639 : (639 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_639)
 
 /-- `E_645` has rank at least `1`: `(-605, 5500)` has infinite order, since `y ≠ 0`. -/
@@ -3522,7 +3522,7 @@ theorem one_le_finrank_congruentNumberCurve_645 :
 
 /-- `645` is a congruent number, since `E_645` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_645 : (645 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_645)
 
 /-- `E_646` has rank at least `1`: `(-578, 6936)` has infinite order, since `y ≠ 0`. -/
@@ -3533,7 +3533,7 @@ theorem one_le_finrank_congruentNumberCurve_646 :
 
 /-- `646` is a congruent number, since `E_646` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_646 : (646 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_646)
 
 /-- `E_647` has rank at least `1`: `(1904835987392434942828736119668348851649916923308345821155004876495183225 / 1142944726030447756117534281607978757508939837391892075469433043977441, 2422781390362907286593531410827536357991827811495318693193563559700110297519208746517937848374628736710076360 / 38640064435885836158609931660621454319874535043080005930935394496264772738141023386723258136598091159761)` has infinite order, since `y ≠ 0`. -/
@@ -3544,7 +3544,7 @@ theorem one_le_finrank_congruentNumberCurve_647 :
 
 /-- `647` is a congruent number, since `E_647` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_647 : (647 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_647)
 
 /-- `E_653` has rank at least `1`: `(-14182059891839277799515376046557567884269244616864333585635276676 / 24563409419605037743838592656376655564714617989693264542723225, 892351432508139896565126260461751613518824248192351103115678740499932038850970171869226283180582 / 121739908381610166243956057087955405865780414159779099506656030685929464239539856699344152125)` has infinite order, since `y ≠ 0`. -/
@@ -3555,7 +3555,7 @@ theorem one_le_finrank_congruentNumberCurve_653 :
 
 /-- `653` is a congruent number, since `E_653` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_653 : (653 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_653)
 
 /-- `E_654` has rank at least `1`: `(-43923 / 169, 21256191 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -3566,7 +3566,7 @@ theorem one_le_finrank_congruentNumberCurve_654 :
 
 /-- `654` is a congruent number, since `E_654` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_654 : (654 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_654)
 
 /-- `E_655` has rank at least `1`: `(1254930625 / 31684, 44449838106375 / 5639752)` has infinite order, since `y ≠ 0`. -/
@@ -3577,7 +3577,7 @@ theorem one_le_finrank_congruentNumberCurve_655 :
 
 /-- `655` is a congruent number, since `E_655` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_655 : (655 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_655)
 
 /-- `E_660` has rank at least `1`: `(960, 21600)` has infinite order, since `y ≠ 0`. -/
@@ -3588,7 +3588,7 @@ theorem one_le_finrank_congruentNumberCurve_660 :
 
 /-- `660` is a congruent number, since `E_660` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_660 : (660 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_660)
 
 /-- `E_661` has rank at least `1`: `(-1788754861111702406537568159684 / 2764012008040718536497951025, 497429465986969865053454096689938602948763114 / 145314813279780895695213086758127296707625)` has infinite order, since `y ≠ 0`. -/
@@ -3599,7 +3599,7 @@ theorem one_le_finrank_congruentNumberCurve_661 :
 
 /-- `661` is a congruent number, since `E_661` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_661 : (661 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_661)
 
 /-- `E_662` has rank at least `1`: `(-1984144702078247284802 / 20954871493302669129, 611563023369213134071547426709880 / 95924049113894663711926023867)` has infinite order, since `y ≠ 0`. -/
@@ -3610,7 +3610,7 @@ theorem one_le_finrank_congruentNumberCurve_662 :
 
 /-- `662` is a congruent number, since `E_662` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_662 : (662 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_662)
 
 /-- `E_663` has rank at least `1`: `(4225 / 4, 213785 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -3621,7 +3621,7 @@ theorem one_le_finrank_congruentNumberCurve_663 :
 
 /-- `663` is a congruent number, since `E_663` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_663 : (663 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_663)
 
 /-- `E_664` has rank at least `1`: `(-813012488 / 3538161, 62848572837056 / 6655280841)` has infinite order, since `y ≠ 0`. -/
@@ -3632,7 +3632,7 @@ theorem one_le_finrank_congruentNumberCurve_664 :
 
 /-- `664` is a congruent number, since `E_664` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_664 : (664 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_664)
 
 /-- `E_668` has rank at least `1`: `(474679660900 / 669308641, 109855623542172480 / 17315683851311)` has infinite order, since `y ≠ 0`. -/
@@ -3643,7 +3643,7 @@ theorem one_le_finrank_congruentNumberCurve_668 :
 
 /-- `668` is a congruent number, since `E_668` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_668 : (668 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_668)
 
 /-- `E_669` has rank at least `1`: `(-507, 9828)` has infinite order, since `y ≠ 0`. -/
@@ -3654,7 +3654,7 @@ theorem one_le_finrank_congruentNumberCurve_669 :
 
 /-- `669` is a congruent number, since `E_669` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_669 : (669 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_669)
 
 /-- `E_670` has rank at least `1`: `(-2420 / 9, 271700 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -3665,7 +3665,7 @@ theorem one_le_finrank_congruentNumberCurve_670 :
 
 /-- `670` is a congruent number, since `E_670` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_670 : (670 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_670)
 
 /-- `E_671` has rank at least `1`: `(-121, 7260)` has infinite order, since `y ≠ 0`. -/
@@ -3676,7 +3676,7 @@ theorem one_le_finrank_congruentNumberCurve_671 :
 
 /-- `671` is a congruent number, since `E_671` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_671 : (671 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_671)
 
 /-- `E_677` has rank at least `1`: `(-37092798385418402372420837363147418226160953779371767824311918038756 / 70794262120961190128315650680075462230890417298491941932109664225, 184850001311552808119231929810506689597115837986087105217759515143299613877734201746718599899076827778 / 18836364649973076376263439510595120998845369144873698527417098746376093247117860194738971206156625)` has infinite order, since `y ≠ 0`. -/
@@ -3687,7 +3687,7 @@ theorem one_le_finrank_congruentNumberCurve_677 :
 
 /-- `677` is a congruent number, since `E_677` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_677 : (677 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_677)
 
 /-- `E_678` has rank at least `1`: `(-1033922 / 40401, 27832748840 / 8120601)` has infinite order, since `y ≠ 0`. -/
@@ -3698,7 +3698,7 @@ theorem one_le_finrank_congruentNumberCurve_678 :
 
 /-- `678` is a congruent number, since `E_678` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_678 : (678 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_678)
 
 /-- `E_679` has rank at least `1`: `(45757824389209 / 1313265121, 309467873363677674360 / 47591414719919)` has infinite order, since `y ≠ 0`. -/
@@ -3709,7 +3709,7 @@ theorem one_le_finrank_congruentNumberCurve_679 :
 
 /-- `679` is a congruent number, since `E_679` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_679 : (679 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_679)
 
 /-- `E_685` has rank at least `1`: `(-14140593118404 / 148001014681, 377505172604923465194 / 56937322356912829)` has infinite order, since `y ≠ 0`. -/
@@ -3720,7 +3720,7 @@ theorem one_le_finrank_congruentNumberCurve_685 :
 
 /-- `685` is a congruent number, since `E_685` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_685 : (685 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_685)
 
 /-- `E_686` has rank at least `1`: `(882, 16464)` has infinite order, since `y ≠ 0`. -/
@@ -3731,7 +3731,7 @@ theorem one_le_finrank_congruentNumberCurve_686 :
 
 /-- `686` is a congruent number, since `E_686` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_686 : (686 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_686)
 
 /-- `E_687` has rank at least `1`: `(-1232100 / 32761, 24945093270 / 5929741)` has infinite order, since `y ≠ 0`. -/
@@ -3742,7 +3742,7 @@ theorem one_le_finrank_congruentNumberCurve_687 :
 
 /-- `687` is a congruent number, since `E_687` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_687 : (687 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_687)
 
 /-- `E_692` has rank at least `1`: `(-9471844762935949537936 / 13899676302553111225, 162886963610871346622598379354512 / 51821147995950007613689182125)` has infinite order, since `y ≠ 0`. -/
@@ -3753,7 +3753,7 @@ theorem one_le_finrank_congruentNumberCurve_692 :
 
 /-- `692` is a congruent number, since `E_692` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_692 : (692 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_692)
 
 /-- `E_693` has rank at least `1`: `(556875, 415562400)` has infinite order, since `y ≠ 0`. -/
@@ -3764,7 +3764,7 @@ theorem one_le_finrank_congruentNumberCurve_693 :
 
 /-- `693` is a congruent number, since `E_693` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_693 : (693 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_693)
 
 /-- `E_694` has rank at least `1`: `(-72962 / 729, 135229528 / 19683)` has infinite order, since `y ≠ 0`. -/
@@ -3775,7 +3775,7 @@ theorem one_le_finrank_congruentNumberCurve_694 :
 
 /-- `694` is a congruent number, since `E_694` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_694 : (694 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_694)
 
 /-- `E_695` has rank at least `1`: `(289621567225 / 192155044, 138304896602804475 / 2663653219928)` has infinite order, since `y ≠ 0`. -/
@@ -3786,7 +3786,7 @@ theorem one_le_finrank_congruentNumberCurve_695 :
 
 /-- `695` is a congruent number, since `E_695` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_695 : (695 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_695)
 
 /-- `E_696` has rank at least `1`: `(-600, 8640)` has infinite order, since `y ≠ 0`. -/
@@ -3797,7 +3797,7 @@ theorem one_le_finrank_congruentNumberCurve_696 :
 
 /-- `696` is a congruent number, since `E_696` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_696 : (696 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_696)
 
 /-- `E_700` has rank at least `1`: `(-196, 9408)` has infinite order, since `y ≠ 0`. -/
@@ -3808,7 +3808,7 @@ theorem one_le_finrank_congruentNumberCurve_700 :
 
 /-- `700` is a congruent number, since `E_700` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_700 : (700 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_700)
 
 /-- `E_701` has rank at least `1`: `(-415387564510365861372968392912738762084 / 605480130492811994455591288267482025, 1777225869638154248267659215331083026810242685534277896286 / 471139854825484206864664396182745821240703946974991125)` has infinite order, since `y ≠ 0`. -/
@@ -3819,7 +3819,7 @@ theorem one_le_finrank_congruentNumberCurve_701 :
 
 /-- `701` is a congruent number, since `E_701` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_701 : (701 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_701)
 
 /-- `E_702` has rank at least `1`: `(-27, 3645)` has infinite order, since `y ≠ 0`. -/
@@ -3830,7 +3830,7 @@ theorem one_le_finrank_congruentNumberCurve_702 :
 
 /-- `702` is a congruent number, since `E_702` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_702 : (702 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_702)
 
 /-- `E_703` has rank at least `1`: `(-11606252172025 / 58347851809, 134031105481350494340 / 14094098648019377)` has infinite order, since `y ≠ 0`. -/
@@ -3841,7 +3841,7 @@ theorem one_le_finrank_congruentNumberCurve_703 :
 
 /-- `703` is a congruent number, since `E_703` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_703 : (703 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_703)
 
 /-- `E_709` has rank at least `1`: `(-44100 / 289, 42020790 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -3852,7 +3852,7 @@ theorem one_le_finrank_congruentNumberCurve_709 :
 
 /-- `709` is a congruent number, since `E_709` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_709 : (709 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_709)
 
 /-- `E_710` has rank at least `1`: `(28090, 4706400)` has infinite order, since `y ≠ 0`. -/
@@ -3863,7 +3863,7 @@ theorem one_le_finrank_congruentNumberCurve_710 :
 
 /-- `710` is a congruent number, since `E_710` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_710 : (710 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_710)
 
 /-- `E_711` has rank at least `1`: `(3023570169 / 25921, 166253964318000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -3874,7 +3874,7 @@ theorem one_le_finrank_congruentNumberCurve_711 :
 
 /-- `711` is a congruent number, since `E_711` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_711 : (711 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_711)
 
 /-- `E_717` has rank at least `1`: `(16210275104664147 / 22604766275809, 37371396497887752945840 / 107473163205721272623)` has infinite order, since `y ≠ 0`. -/
@@ -3885,7 +3885,7 @@ theorem one_le_finrank_congruentNumberCurve_717 :
 
 /-- `717` is a congruent number, since `E_717` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_717 : (717 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_717)
 
 /-- `E_718` has rank at least `1`: `(94898769279671153451865939621202 / 95959909962994233927604642561, 635722401748305681113086542258931227546460357200 / 29725881878746991349065294226832068830194559)` has infinite order, since `y ≠ 0`. -/
@@ -3896,7 +3896,7 @@ theorem one_le_finrank_congruentNumberCurve_718 :
 
 /-- `718` is a congruent number, since `E_718` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_718 : (718 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_718)
 
 /-- `E_719` has rank at least `1`: `(623051521 / 108241, 15430187298240 / 35611289)` has infinite order, since `y ≠ 0`. -/
@@ -3907,7 +3907,7 @@ theorem one_le_finrank_congruentNumberCurve_719 :
 
 /-- `719` is a congruent number, since `E_719` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_719 : (719 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_719)
 
 /-- `E_720` has rank at least `1`: `(-80, 6400)` has infinite order, since `y ≠ 0`. -/
@@ -3918,7 +3918,7 @@ theorem one_le_finrank_congruentNumberCurve_720 :
 
 /-- `720` is a congruent number, since `E_720` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_720 : (720 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_720)
 
 /-- `E_724` has rank at least `1`: `(-4886010000 / 16982641, 788676952671600 / 69985463561)` has infinite order, since `y ≠ 0`. -/
@@ -3929,7 +3929,7 @@ theorem one_le_finrank_congruentNumberCurve_724 :
 
 /-- `724` is a congruent number, since `E_724` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_724 : (724 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_724)
 
 /-- `E_725` has rank at least `1`: `(-122500 / 169, 866250 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -3940,7 +3940,7 @@ theorem one_le_finrank_congruentNumberCurve_725 :
 
 /-- `725` is a congruent number, since `E_725` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_725 : (725 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_725)
 
 /-- `E_726` has rank at least `1`: `(-242, 10648)` has infinite order, since `y ≠ 0`. -/
@@ -3951,7 +3951,7 @@ theorem one_le_finrank_congruentNumberCurve_726 :
 
 /-- `726` is a congruent number, since `E_726` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_726 : (726 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_726)
 
 /-- `E_727` has rank at least `1`: `(397610090830772451526366471617822542941455720512923402704158923747961977225 / 176234492518435597565377274041524840249785015826603925529596815585422401, 7505515814333187298916862759118774214049842054820542635133503285570600852328939976515830298556366428470818229560 / 73983754748231840694761389419064854026145290611151648350903190360762286748804902173185773225596163577706399)` has infinite order, since `y ≠ 0`. -/
@@ -3962,7 +3962,7 @@ theorem one_le_finrank_congruentNumberCurve_727 :
 
 /-- `727` is a congruent number, since `E_727` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_727 : (727 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_727)
 
 /-- `E_728` has rank at least `1`: `(-1872 / 49, 1541280 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -3973,7 +3973,7 @@ theorem one_le_finrank_congruentNumberCurve_728 :
 
 /-- `728` is a congruent number, since `E_728` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_728 : (728 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_728)
 
 /-- `E_732` has rank at least `1`: `(-5475600 / 292681, 501163668720 / 158340421)` has infinite order, since `y ≠ 0`. -/
@@ -3984,7 +3984,7 @@ theorem one_le_finrank_congruentNumberCurve_732 :
 
 /-- `732` is a congruent number, since `E_732` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_732 : (732 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_732)
 
 /-- `E_733` has rank at least `1`: `(-30875705726293957067602327680955336278845752827135827134404 / 57574416277738057829438205519866740487690239240179697225, 5055287539093619183281840425731259096739280308223722488124636746711382537181685744092394 / 436862045884485369708764721286911370875595566005270493564764511579936004950220317125)` has infinite order, since `y ≠ 0`. -/
@@ -3995,7 +3995,7 @@ theorem one_le_finrank_congruentNumberCurve_733 :
 
 /-- `733` is a congruent number, since `E_733` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_733 : (733 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_733)
 
 /-- `E_734` has rank at least `1`: `(1696482 / 2209, 650063904 / 103823)` has infinite order, since `y ≠ 0`. -/
@@ -4006,7 +4006,7 @@ theorem one_le_finrank_congruentNumberCurve_734 :
 
 /-- `734` is a congruent number, since `E_734` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_734 : (734 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_734)
 
 /-- `E_735` has rank at least `1`: `(-441, 12348)` has infinite order, since `y ≠ 0`. -/
@@ -4017,7 +4017,7 @@ theorem one_le_finrank_congruentNumberCurve_735 :
 
 /-- `735` is a congruent number, since `E_735` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_735 : (735 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_735)
 
 /-- `E_736` has rank at least `1`: `(3872, 236544)` has infinite order, since `y ≠ 0`. -/
@@ -4028,7 +4028,7 @@ theorem one_le_finrank_congruentNumberCurve_736 :
 
 /-- `736` is a congruent number, since `E_736` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_736 : (736 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_736)
 
 /-- `E_741` has rank at least `1`: `(-507, 12168)` has infinite order, since `y ≠ 0`. -/
@@ -4039,7 +4039,7 @@ theorem one_le_finrank_congruentNumberCurve_741 :
 
 /-- `741` is a congruent number, since `E_741` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_741 : (741 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_741)
 
 /-- `E_742` has rank at least `1`: `(-4725814023 / 18783556, 901360838974995 / 81407931704)` has infinite order, since `y ≠ 0`. -/
@@ -4050,7 +4050,7 @@ theorem one_le_finrank_congruentNumberCurve_742 :
 
 /-- `742` is a congruent number, since `E_742` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_742 : (742 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_742)
 
 /-- `E_743` has rank at least `1`: `(447005458084536082574377857506655313081388628884156604888025 / 588369267948515582183087471407274987197414183314956623009, 62384511910538381928027400171777383484716985753475974019628964699783971493687758211902120 / 14271675764257057141532685227995798326360037995551402761758921005318204884625570928527)` has infinite order, since `y ≠ 0`. -/
@@ -4061,7 +4061,7 @@ theorem one_le_finrank_congruentNumberCurve_743 :
 
 /-- `743` is a congruent number, since `E_743` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_743 : (743 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_743)
 
 /-- `E_749` has rank at least `1`: `(-659743 / 1936, 1048843089 / 85184)` has infinite order, since `y ≠ 0`. -/
@@ -4072,7 +4072,7 @@ theorem one_le_finrank_congruentNumberCurve_749 :
 
 /-- `749` is a congruent number, since `E_749` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_749 : (749 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_749)
 
 /-- `E_750` has rank at least `1`: `(-150, 9000)` has infinite order, since `y ≠ 0`. -/
@@ -4083,7 +4083,7 @@ theorem one_le_finrank_congruentNumberCurve_750 :
 
 /-- `750` is a congruent number, since `E_750` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_750 : (750 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_750)
 
 /-- `E_751` has rank at least `1`: `(323761 / 289, 136696560 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -4094,7 +4094,7 @@ theorem one_le_finrank_congruentNumberCurve_751 :
 
 /-- `751` is a congruent number, since `E_751` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_751 : (751 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_751)
 
 /-- `E_752` has rank at least `1`: `(269616400 / 261121, 3033684587520 / 133432831)` has infinite order, since `y ≠ 0`. -/
@@ -4105,7 +4105,7 @@ theorem one_le_finrank_congruentNumberCurve_752 :
 
 /-- `752` is a congruent number, since `E_752` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_752 : (752 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_752)
 
 /-- `E_756` has rank at least `1`: `(-108, 7776)` has infinite order, since `y ≠ 0`. -/
@@ -4116,7 +4116,7 @@ theorem one_le_finrank_congruentNumberCurve_756 :
 
 /-- `756` is a congruent number, since `E_756` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_756 : (756 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_756)
 
 /-- `E_757` has rank at least `1`: `(-6244756715574614879455468252566469219452570766747039517820858029581943762708004 / 17968656681234816418491997386862131069736457717843185372682183978981291703025, 30197510585562432122600406262629732116029273121671841997266590940490988139721868388974370487377386610833392052186108206 / 2408648441172878397983028893643985790758546506404234455640405565645888669150404469204881052042444710713377397447625)` has infinite order, since `y ≠ 0`. -/
@@ -4127,7 +4127,7 @@ theorem one_le_finrank_congruentNumberCurve_757 :
 
 /-- `757` is a congruent number, since `E_757` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_757 : (757 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_757)
 
 /-- `E_758` has rank at least `1`: `(-58524849650269321375094748505635842 / 78191423337358862646377926239801, 2265118061466215144787631294954080050517875794744600 / 691414810518978591637393601603328387320958625299)` has infinite order, since `y ≠ 0`. -/
@@ -4138,7 +4138,7 @@ theorem one_le_finrank_congruentNumberCurve_758 :
 
 /-- `758` is a congruent number, since `E_758` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_758 : (758 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_758)
 
 /-- `E_759` has rank at least `1`: `(-33, 4356)` has infinite order, since `y ≠ 0`. -/
@@ -4149,7 +4149,7 @@ theorem one_le_finrank_congruentNumberCurve_759 :
 
 /-- `759` is a congruent number, since `E_759` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_759 : (759 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_759)
 
 /-- `E_760` has rank at least `1`: `(-40, 4800)` has infinite order, since `y ≠ 0`. -/
@@ -4160,7 +4160,7 @@ theorem one_le_finrank_congruentNumberCurve_760 :
 
 /-- `760` is a congruent number, since `E_760` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_760 : (760 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_760)
 
 /-- `E_764` has rank at least `1`: `(3158740983054617284 / 103507488342769, 5612222500605932938159405440 / 1053071005873428846647)` has infinite order, since `y ≠ 0`. -/
@@ -4171,7 +4171,7 @@ theorem one_le_finrank_congruentNumberCurve_764 :
 
 /-- `764` is a congruent number, since `E_764` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_764 : (764 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_764)
 
 /-- `E_765` has rank at least `1`: `(-324, 12474)` has infinite order, since `y ≠ 0`. -/
@@ -4182,7 +4182,7 @@ theorem one_le_finrank_congruentNumberCurve_765 :
 
 /-- `765` is a congruent number, since `E_765` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_765 : (765 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_765)
 
 /-- `E_766` has rank at least `1`: `(1430867364227861282 / 1745250969992401, 610150927475923654776502176 / 72909955317847512648601)` has infinite order, since `y ≠ 0`. -/
@@ -4193,7 +4193,7 @@ theorem one_le_finrank_congruentNumberCurve_766 :
 
 /-- `766` is a congruent number, since `E_766` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_766 : (766 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_766)
 
 /-- `E_767` has rank at least `1`: `(2937767154575929 / 3322690980625, 79207987299579603349092 / 6056684186757765625)` has infinite order, since `y ≠ 0`. -/
@@ -4204,7 +4204,7 @@ theorem one_le_finrank_congruentNumberCurve_767 :
 
 /-- `767` is a congruent number, since `E_767` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_767 : (767 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_767)
 
 /-- `E_773` has rank at least `1`: `(-395556919548784859614258538116 / 1279539754492074996550984225, 570155691355348466202547386195926307662836902 / 45769975033787345748347605721465332456625)` has infinite order, since `y ≠ 0`. -/
@@ -4215,7 +4215,7 @@ theorem one_le_finrank_congruentNumberCurve_773 :
 
 /-- `773` is a congruent number, since `E_773` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_773 : (773 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_773)
 
 /-- `E_774` has rank at least `1`: `(-578, 12376)` has infinite order, since `y ≠ 0`. -/
@@ -4226,7 +4226,7 @@ theorem one_le_finrank_congruentNumberCurve_774 :
 
 /-- `774` is a congruent number, since `E_774` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_774 : (774 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_774)
 
 /-- `E_775` has rank at least `1`: `(-2511 / 64, 2482263 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -4237,7 +4237,7 @@ theorem one_le_finrank_congruentNumberCurve_775 :
 
 /-- `775` is a congruent number, since `E_775` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_775 : (775 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_775)
 
 /-- `E_781` has rank at least `1`: `(-7046319817691 / 112783803889, 233069209143019256700 / 37876523211454537)` has infinite order, since `y ≠ 0`. -/
@@ -4248,7 +4248,7 @@ theorem one_le_finrank_congruentNumberCurve_781 :
 
 /-- `781` is a congruent number, since `E_781` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_781 : (781 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_781)
 
 /-- `E_782` has rank at least `1`: `(58482 / 49, 10684080 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -4259,7 +4259,7 @@ theorem one_le_finrank_congruentNumberCurve_782 :
 
 /-- `782` is a congruent number, since `E_782` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_782 : (782 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_782)
 
 /-- `E_783` has rank at least `1`: `(-480249 / 625, 65189124 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -4270,7 +4270,7 @@ theorem one_le_finrank_congruentNumberCurve_783 :
 
 /-- `783` is a congruent number, since `E_783` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_783 : (783 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_783)
 
 /-- `E_788` has rank at least `1`: `(-415520012638864 / 10108234629025, 162145824720246271722384 / 32137565226617488625)` has infinite order, since `y ≠ 0`. -/
@@ -4281,7 +4281,7 @@ theorem one_le_finrank_congruentNumberCurve_788 :
 
 /-- `788` is a congruent number, since `E_788` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_788 : (788 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_788)
 
 /-- `E_789` has rank at least `1`: `(46304496507 / 5870929, 9914041286968104 / 14225260967)` has infinite order, since `y ≠ 0`. -/
@@ -4292,7 +4292,7 @@ theorem one_le_finrank_congruentNumberCurve_789 :
 
 /-- `789` is a congruent number, since `E_789` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_789 : (789 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_789)
 
 /-- `E_790` has rank at least `1`: `(789610 / 961, 192878400 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -4303,7 +4303,7 @@ theorem one_le_finrank_congruentNumberCurve_790 :
 
 /-- `790` is a congruent number, since `E_790` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_790 : (790 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_790)
 
 /-- `E_791` has rank at least `1`: `(-784, 2940)` has infinite order, since `y ≠ 0`. -/
@@ -4314,7 +4314,7 @@ theorem one_le_finrank_congruentNumberCurve_791 :
 
 /-- `791` is a congruent number, since `E_791` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_791 : (791 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_791)
 
 /-- `E_792` has rank at least `1`: `(-8, 2240)` has infinite order, since `y ≠ 0`. -/
@@ -4325,7 +4325,7 @@ theorem one_le_finrank_congruentNumberCurve_792 :
 
 /-- `792` is a congruent number, since `E_792` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_792 : (792 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_792)
 
 /-- `E_796` has rank at least `1`: `(56830520114404 / 68644524001, 117772325396232386880 / 17984933932786001)` has infinite order, since `y ≠ 0`. -/
@@ -4336,7 +4336,7 @@ theorem one_le_finrank_congruentNumberCurve_796 :
 
 /-- `796` is a congruent number, since `E_796` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_796 : (796 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_796)
 
 /-- `E_797` has rank at least `1`: `(-5996643567874741587549707954567755873065370996868154128163410594841412962150844516 / 42376941785343965603174920313637719191450952336004473826503674512284785325329225, 2573869325306756490821532793787300688435506383383440416758657845692696370696876601189792868456146919824118769743387215596898 / 275863611608448553380578678340326514902649510510520317291411626263188209272565920657777456942352000627742792585453837125)` has infinite order, since `y ≠ 0`. -/
@@ -4347,7 +4347,7 @@ theorem one_le_finrank_congruentNumberCurve_797 :
 
 /-- `797` is a congruent number, since `E_797` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_797 : (797 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_797)
 
 /-- `E_798` has rank at least `1`: `(-98, 7840)` has infinite order, since `y ≠ 0`. -/
@@ -4358,7 +4358,7 @@ theorem one_le_finrank_congruentNumberCurve_798 :
 
 /-- `798` is a congruent number, since `E_798` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_798 : (798 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_798)
 
 /-- `E_799` has rank at least `1`: `(1377, 41616)` has infinite order, since `y ≠ 0`. -/
@@ -4369,7 +4369,7 @@ theorem one_le_finrank_congruentNumberCurve_799 :
 
 /-- `799` is a congruent number, since `E_799` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_799 : (799 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_799)
 
 /-- `E_805` has rank at least `1`: `(-5, 1800)` has infinite order, since `y ≠ 0`. -/
@@ -4380,7 +4380,7 @@ theorem one_le_finrank_congruentNumberCurve_805 :
 
 /-- `805` is a congruent number, since `E_805` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_805 : (805 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_805)
 
 /-- `E_806` has rank at least `1`: `(-468, 14196)` has infinite order, since `y ≠ 0`. -/
@@ -4391,7 +4391,7 @@ theorem one_le_finrank_congruentNumberCurve_806 :
 
 /-- `806` is a congruent number, since `E_806` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_806 : (806 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_806)
 
 /-- `E_807` has rank at least `1`: `(-1125000223886529 / 1696519275025, 26170270363680606805356 / 2209724838316437625)` has infinite order, since `y ≠ 0`. -/
@@ -4402,7 +4402,7 @@ theorem one_le_finrank_congruentNumberCurve_807 :
 
 /-- `807` is a congruent number, since `E_807` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_807 : (807 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_807)
 
 /-- `E_813` has rank at least `1`: `(-363, 13860)` has infinite order, since `y ≠ 0`. -/
@@ -4413,7 +4413,7 @@ theorem one_le_finrank_congruentNumberCurve_813 :
 
 /-- `813` is a congruent number, since `E_813` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_813 : (813 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_813)
 
 /-- `E_814` has rank at least `1`: `(-275, 12705)` has infinite order, since `y ≠ 0`. -/
@@ -4424,7 +4424,7 @@ theorem one_le_finrank_congruentNumberCurve_814 :
 
 /-- `814` is a congruent number, since `E_814` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_814 : (814 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_814)
 
 /-- `E_815` has rank at least `1`: `(38250380530932025 / 2241754568001, 7472357701524664067188900 / 3356464785184929249)` has infinite order, since `y ≠ 0`. -/
@@ -4435,7 +4435,7 @@ theorem one_le_finrank_congruentNumberCurve_815 :
 
 /-- `815` is a congruent number, since `E_815` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_815 : (815 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_815)
 
 /-- `E_820` has rank at least `1`: `(980, 16800)` has infinite order, since `y ≠ 0`. -/
@@ -4446,7 +4446,7 @@ theorem one_le_finrank_congruentNumberCurve_820 :
 
 /-- `820` is a congruent number, since `E_820` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_820 : (820 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_820)
 
 /-- `E_821` has rank at least `1`: `(-37429924 / 819025, 4107484222926 / 741217625)` has infinite order, since `y ≠ 0`. -/
@@ -4457,7 +4457,7 @@ theorem one_le_finrank_congruentNumberCurve_821 :
 
 /-- `821` is a congruent number, since `E_821` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_821 : (821 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_821)
 
 /-- `E_822` has rank at least `1`: `(-28803360098 / 274863241, 38032245511047080 / 4556957672539)` has infinite order, since `y ≠ 0`. -/
@@ -4468,7 +4468,7 @@ theorem one_le_finrank_congruentNumberCurve_822 :
 
 /-- `822` is a congruent number, since `E_822` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_822 : (822 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_822)
 
 /-- `E_823` has rank at least `1`: `(4438010326070441706563277737995852226835968809757592136313448097136086247046025 / 2487558425830777893851469623700552663745876722889256576539292174506601666209, 8295169684148529084706640071969590240708406164164917106734480288842585749903083980196645140135951039135860331697556520 / 124068043847801299468899784687885259918998908687416162278853878188650381916878426415255913786637658129597218697073)` has infinite order, since `y ≠ 0`. -/
@@ -4479,7 +4479,7 @@ theorem one_le_finrank_congruentNumberCurve_823 :
 
 /-- `823` is a congruent number, since `E_823` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_823 : (823 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_823)
 
 /-- `E_824` has rank at least `1`: `(40824648 / 25921, 222297455232 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -4490,7 +4490,7 @@ theorem one_le_finrank_congruentNumberCurve_824 :
 
 /-- `824` is a congruent number, since `E_824` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_824 : (824 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_824)
 
 /-- `E_828` has rank at least `1`: `(-406847 / 676, 245194145 / 17576)` has infinite order, since `y ≠ 0`. -/
@@ -4501,7 +4501,7 @@ theorem one_le_finrank_congruentNumberCurve_828 :
 
 /-- `828` is a congruent number, since `E_828` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_828 : (828 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_828)
 
 /-- `E_829` has rank at least `1`: `(-177750573637318822104546934614413436162693927477444 / 1242527431657164659968215120538835659033897614025, 13527000211104420978752366315166041382500845310249659484078768167600763393046 / 1385029355617159751283901086032859885296199504559738229697925577954805125)` has infinite order, since `y ≠ 0`. -/
@@ -4512,7 +4512,7 @@ theorem one_le_finrank_congruentNumberCurve_829 :
 
 /-- `829` is a congruent number, since `E_829` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_829 : (829 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_829)
 
 /-- `E_830` has rank at least `1`: `(-16820 / 81, 8441900 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -4523,7 +4523,7 @@ theorem one_le_finrank_congruentNumberCurve_830 :
 
 /-- `830` is a congruent number, since `E_830` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_830 : (830 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_830)
 
 /-- `E_831` has rank at least `1`: `(-1589474806495524 / 24008794615129, 792894839397702924772890 / 117640140532394439133)` has infinite order, since `y ≠ 0`. -/
@@ -4534,7 +4534,7 @@ theorem one_le_finrank_congruentNumberCurve_831 :
 
 /-- `831` is a congruent number, since `E_831` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_831 : (831 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_831)
 
 /-- `E_832` has rank at least `1`: `(-2304 / 25, 992256 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -4545,7 +4545,7 @@ theorem one_le_finrank_congruentNumberCurve_832 :
 
 /-- `832` is a congruent number, since `E_832` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_832 : (832 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_832)
 
 /-- `E_837` has rank at least `1`: `(-36963 / 49, 3416580 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -4556,7 +4556,7 @@ theorem one_le_finrank_congruentNumberCurve_837 :
 
 /-- `837` is a congruent number, since `E_837` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_837 : (837 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_837)
 
 /-- `E_838` has rank at least `1`: `(-250574200168484339240438402 / 313397849615334891701121, 1244982705218190674468039299729591606760 / 175446221044628677944541743977807169)` has infinite order, since `y ≠ 0`. -/
@@ -4567,7 +4567,7 @@ theorem one_le_finrank_congruentNumberCurve_838 :
 
 /-- `838` is a congruent number, since `E_838` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_838 : (838 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_838)
 
 /-- `E_839` has rank at least `1`: `(1719636199801 / 145902241, 2249322489774960600 / 1762353169039)` has infinite order, since `y ≠ 0`. -/
@@ -4578,7 +4578,7 @@ theorem one_le_finrank_congruentNumberCurve_839 :
 
 /-- `839` is a congruent number, since `E_839` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_839 : (839 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_839)
 
 /-- `E_845` has rank at least `1`: `(-676, 13182)` has infinite order, since `y ≠ 0`. -/
@@ -4589,7 +4589,7 @@ theorem one_le_finrank_congruentNumberCurve_845 :
 
 /-- `845` is a congruent number, since `E_845` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_845 : (845 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_845)
 
 /-- `E_846` has rank at least `1`: `(263538 / 289, 50494752 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -4600,7 +4600,7 @@ theorem one_le_finrank_congruentNumberCurve_846 :
 
 /-- `846` is a congruent number, since `E_846` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_846 : (846 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_846)
 
 /-- `E_847` has rank at least `1`: `(3025, 159720)` has infinite order, since `y ≠ 0`. -/
@@ -4611,7 +4611,7 @@ theorem one_le_finrank_congruentNumberCurve_847 :
 
 /-- `847` is a congruent number, since `E_847` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_847 : (847 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_847)
 
 /-- `E_848` has rank at least `1`: `(-18533010496 / 35343025, 3206520079771008 / 210114283625)` has infinite order, since `y ≠ 0`. -/
@@ -4622,7 +4622,7 @@ theorem one_le_finrank_congruentNumberCurve_848 :
 
 /-- `848` is a congruent number, since `E_848` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_848 : (848 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_848)
 
 /-- `E_852` has rank at least `1`: `(100850412 / 97969, 568408089600 / 30664297)` has infinite order, since `y ≠ 0`. -/
@@ -4633,7 +4633,7 @@ theorem one_le_finrank_congruentNumberCurve_852 :
 
 /-- `852` is a congruent number, since `E_852` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_852 : (852 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_852)
 
 /-- `E_853` has rank at least `1`: `(-1714573714638475303870575201815556 / 2419278664964494209118172787025, 47553062087146474779270389280001991123225248439622 / 3762953427518443044719362561450400710304577625)` has infinite order, since `y ≠ 0`. -/
@@ -4644,7 +4644,7 @@ theorem one_le_finrank_congruentNumberCurve_853 :
 
 /-- `853` is a congruent number, since `E_853` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_853 : (853 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_853)
 
 /-- `E_854` has rank at least `1`: `(185150 / 169, 49903560 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -4655,7 +4655,7 @@ theorem one_le_finrank_congruentNumberCurve_854 :
 
 /-- `854` is a congruent number, since `E_854` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_854 : (854 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_854)
 
 /-- `E_855` has rank at least `1`: `(65025 / 4, 16558425 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -4666,7 +4666,7 @@ theorem one_le_finrank_congruentNumberCurve_855 :
 
 /-- `855` is a congruent number, since `E_855` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_855 : (855 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_855)
 
 /-- `E_856` has rank at least `1`: `(-908552 / 2601, 1937475008 / 132651)` has infinite order, since `y ≠ 0`. -/
@@ -4677,7 +4677,7 @@ theorem one_le_finrank_congruentNumberCurve_856 :
 
 /-- `856` is a congruent number, since `E_856` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_856 : (856 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_856)
 
 /-- `E_860` has rank at least `1`: `(84100 / 81, 13664800 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -4688,7 +4688,7 @@ theorem one_le_finrank_congruentNumberCurve_860 :
 
 /-- `860` is a congruent number, since `E_860` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_860 : (860 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_860)
 
 /-- `E_861` has rank at least `1`: `(105861, 34442100)` has infinite order, since `y ≠ 0`. -/
@@ -4699,7 +4699,7 @@ theorem one_le_finrank_congruentNumberCurve_861 :
 
 /-- `861` is a congruent number, since `E_861` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_861 : (861 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_861)
 
 /-- `E_862` has rank at least `1`: `(7981948771739492546626565077531289365922 / 98173902432326832614902430234760769, 713081212444994758627593554945894529570060535388640633029280 / 30760548975982576477705875288182848868892295568447647)` has infinite order, since `y ≠ 0`. -/
@@ -4710,7 +4710,7 @@ theorem one_le_finrank_congruentNumberCurve_862 :
 
 /-- `862` is a congruent number, since `E_862` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_862 : (862 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_862)
 
 /-- `E_863` has rank at least `1`: `(3724737616469834230890886769873964310443025 / 8311084851714846507476675677314367729, 7188573576969189328658627063735127113152859424941883700081866480 / 23959986795217384975863744957795010749905054845797008183)` has infinite order, since `y ≠ 0`. -/
@@ -4721,7 +4721,7 @@ theorem one_le_finrank_congruentNumberCurve_863 :
 
 /-- `863` is a congruent number, since `E_863` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_863 : (863 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_863)
 
 /-- `E_864` has rank at least `1`: `(-288, 13824)` has infinite order, since `y ≠ 0`. -/
@@ -4732,7 +4732,7 @@ theorem one_le_finrank_congruentNumberCurve_864 :
 
 /-- `864` is a congruent number, since `E_864` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_864 : (864 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_864)
 
 /-- `E_869` has rank at least `1`: `(8383419 / 2401, 23509680480 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -4743,7 +4743,7 @@ theorem one_le_finrank_congruentNumberCurve_869 :
 
 /-- `869` is a congruent number, since `E_869` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_869 : (869 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_869)
 
 /-- `E_870` has rank at least `1`: `(-144, 10296)` has infinite order, since `y ≠ 0`. -/
@@ -4754,7 +4754,7 @@ theorem one_le_finrank_congruentNumberCurve_870 :
 
 /-- `870` is a congruent number, since `E_870` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_870 : (870 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_870)
 
 /-- `E_871` has rank at least `1`: `(339333241 / 7225, 6249782638164 / 614125)` has infinite order, since `y ≠ 0`. -/
@@ -4765,7 +4765,7 @@ theorem one_le_finrank_congruentNumberCurve_871 :
 
 /-- `871` is a congruent number, since `E_871` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_871 : (871 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_871)
 
 /-- `E_877` has rank at least `1`: `(-81307125890381364089453146670538087002747953764 / 9607781047414950403455467149677994698328200025, 2402518691941424980058541052564630370577531742156987355405960319838604766 / 941747868671713120618090979428606444271559448733303456694880461500125)` has infinite order, since `y ≠ 0`. -/
@@ -4776,7 +4776,7 @@ theorem one_le_finrank_congruentNumberCurve_877 :
 
 /-- `877` is a congruent number, since `E_877` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_877 : (877 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_877)
 
 /-- `E_878` has rank at least `1`: `(19078146309042 / 560789761, 83302796321982660240 / 13280062330241)` has infinite order, since `y ≠ 0`. -/
@@ -4787,7 +4787,7 @@ theorem one_le_finrank_congruentNumberCurve_878 :
 
 /-- `878` is a congruent number, since `E_878` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_878 : (878 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_878)
 
 /-- `E_879` has rank at least `1`: `(-1089 / 25, 724284 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -4798,7 +4798,7 @@ theorem one_le_finrank_congruentNumberCurve_879 :
 
 /-- `879` is a congruent number, since `E_879` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_879 : (879 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_879)
 
 /-- `E_880` has rank at least `1`: `(2500, 117000)` has infinite order, since `y ≠ 0`. -/
@@ -4809,7 +4809,7 @@ theorem one_le_finrank_congruentNumberCurve_880 :
 
 /-- `880` is a congruent number, since `E_880` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_880 : (880 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_880)
 
 /-- `E_884` has rank at least `1`: `(-272, 13872)` has infinite order, since `y ≠ 0`. -/
@@ -4820,7 +4820,7 @@ theorem one_le_finrank_congruentNumberCurve_884 :
 
 /-- `884` is a congruent number, since `E_884` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_884 : (884 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_884)
 
 /-- `E_885` has rank at least `1`: `(5991360 / 3481, 12578016600 / 205379)` has infinite order, since `y ≠ 0`. -/
@@ -4831,7 +4831,7 @@ theorem one_le_finrank_congruentNumberCurve_885 :
 
 /-- `885` is a congruent number, since `E_885` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_885 : (885 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_885)
 
 /-- `E_886` has rank at least `1`: `(-3194820697538 / 26050928409, 40858217528016038696 / 4204697997997827)` has infinite order, since `y ≠ 0`. -/
@@ -4842,7 +4842,7 @@ theorem one_le_finrank_congruentNumberCurve_886 :
 
 /-- `886` is a congruent number, since `E_886` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_886 : (886 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_886)
 
 /-- `E_887` has rank at least `1`: `(4913076187293426246514761345252444914922925633976271764455192075225 / 4690664725480229293179261420873744411931167063809983627193089201, 5791746940781684510005070512625850699791507239616092650095240695318030170739794987278479106081654760 / 321256251801689338973718221164582451897523338135657798274815872603726660885671705743666805373801)` has infinite order, since `y ≠ 0`. -/
@@ -4853,7 +4853,7 @@ theorem one_le_finrank_congruentNumberCurve_887 :
 
 /-- `887` is a congruent number, since `E_887` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_887 : (887 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_887)
 
 /-- `E_888` has rank at least `1`: `(-41772 / 169, 29459880 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -4864,7 +4864,7 @@ theorem one_le_finrank_congruentNumberCurve_888 :
 
 /-- `888` is a congruent number, since `E_888` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_888 : (888 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_888)
 
 /-- `E_892` has rank at least `1`: `(261308589651081684100 / 163934967088101889, 3500728982575915492627832463360 / 66375437512194982022305537)` has infinite order, since `y ≠ 0`. -/
@@ -4875,7 +4875,7 @@ theorem one_le_finrank_congruentNumberCurve_892 :
 
 /-- `892` is a congruent number, since `E_892` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_892 : (892 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_892)
 
 /-- `E_893` has rank at least `1`: `(4651877333881180892 / 169691343592969, 10027942591844925009014396910 / 2210494977868457035547)` has infinite order, since `y ≠ 0`. -/
@@ -4886,7 +4886,7 @@ theorem one_le_finrank_congruentNumberCurve_893 :
 
 /-- `893` is a congruent number, since `E_893` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_893 : (893 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_893)
 
 /-- `E_894` has rank at least `1`: `(-8283750 / 9409, 4205719800 / 912673)` has infinite order, since `y ≠ 0`. -/
@@ -4897,7 +4897,7 @@ theorem one_le_finrank_congruentNumberCurve_894 :
 
 /-- `894` is a congruent number, since `E_894` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_894 : (894 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_894)
 
 /-- `E_895` has rank at least `1`: `(714025 / 484, 479634675 / 10648)` has infinite order, since `y ≠ 0`. -/
@@ -4908,7 +4908,7 @@ theorem one_le_finrank_congruentNumberCurve_895 :
 
 /-- `895` is a congruent number, since `E_895` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_895 : (895 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_895)
 
 /-- `E_896` has rank at least `1`: `(-112, 9408)` has infinite order, since `y ≠ 0`. -/
@@ -4919,7 +4919,7 @@ theorem one_le_finrank_congruentNumberCurve_896 :
 
 /-- `896` is a congruent number, since `E_896` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_896 : (896 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_896)
 
 /-- `E_901` has rank at least `1`: `(48841 / 16, 10312965 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -4930,7 +4930,7 @@ theorem one_le_finrank_congruentNumberCurve_901 :
 
 /-- `901` is a congruent number, since `E_901` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_901 : (901 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_901)
 
 /-- `E_902` has rank at least `1`: `(-10082 / 23409, 2120131000 / 3581577)` has infinite order, since `y ≠ 0`. -/
@@ -4941,7 +4941,7 @@ theorem one_le_finrank_congruentNumberCurve_902 :
 
 /-- `902` is a congruent number, since `E_902` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_902 : (902 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_902)
 
 /-- `E_903` has rank at least `1`: `(-63 / 4, 28665 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -4952,7 +4952,7 @@ theorem one_le_finrank_congruentNumberCurve_903 :
 
 /-- `903` is a congruent number, since `E_903` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_903 : (903 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_903)
 
 /-- `E_909` has rank at least `1`: `(-35777722500 / 442723681, 75819320850364650 / 9315348971921)` has infinite order, since `y ≠ 0`. -/
@@ -4963,7 +4963,7 @@ theorem one_le_finrank_congruentNumberCurve_909 :
 
 /-- `909` is a congruent number, since `E_909` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_909 : (909 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_909)
 
 /-- `E_910` has rank at least `1`: `(-784, 12936)` has infinite order, since `y ≠ 0`. -/
@@ -4974,7 +4974,7 @@ theorem one_le_finrank_congruentNumberCurve_910 :
 
 /-- `910` is a congruent number, since `E_910` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_910 : (910 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_910)
 
 /-- `E_911` has rank at least `1`: `(20588642475011350271352522940464776235362935787445446392801 / 95021435044316890109354220322686510322274150486468209, 2954185277385514405881755042540037269138697297813994602830151331136325222596611020415680 / 29290877159640490295089840223088164817878927392179905381515984937840354173543177)` has infinite order, since `y ≠ 0`. -/
@@ -4985,7 +4985,7 @@ theorem one_le_finrank_congruentNumberCurve_911 :
 
 /-- `911` is a congruent number, since `E_911` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_911 : (911 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_911)
 
 /-- `E_916` has rank at least `1`: `(-30296883600 / 3818374849, 608774874661517040 / 235948837044257)` has infinite order, since `y ≠ 0`. -/
@@ -4996,7 +4996,7 @@ theorem one_le_finrank_congruentNumberCurve_916 :
 
 /-- `916` is a congruent number, since `E_916` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_916 : (916 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_916)
 
 /-- `E_917` has rank at least `1`: `(43704903549906172 / 10157421559041, 8926916209687457615669210 / 32372423685594358911)` has infinite order, since `y ≠ 0`. -/
@@ -5007,7 +5007,7 @@ theorem one_le_finrank_congruentNumberCurve_917 :
 
 /-- `917` is a congruent number, since `E_917` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_917 : (917 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_917)
 
 /-- `E_918` has rank at least `1`: `(-882, 7560)` has infinite order, since `y ≠ 0`. -/
@@ -5018,7 +5018,7 @@ theorem one_le_finrank_congruentNumberCurve_918 :
 
 /-- `918` is a congruent number, since `E_918` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_918 : (918 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_918)
 
 /-- `E_919` has rank at least `1`: `(267169339269516121 / 84557753589841, 132125195232229649849513400 / 777553275310237020889)` has infinite order, since `y ≠ 0`. -/
@@ -5029,7 +5029,7 @@ theorem one_le_finrank_congruentNumberCurve_919 :
 
 /-- `919` is a congruent number, since `E_919` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_919 : (919 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_919)
 
 /-- `E_920` has rank at least `1`: `(-28880 / 49, 5882400 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -5040,7 +5040,7 @@ theorem one_le_finrank_congruentNumberCurve_920 :
 
 /-- `920` is a congruent number, since `E_920` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_920 : (920 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_920)
 
 /-- `E_924` has rank at least `1`: `(-252, 14112)` has infinite order, since `y ≠ 0`. -/
@@ -5051,7 +5051,7 @@ theorem one_le_finrank_congruentNumberCurve_924 :
 
 /-- `924` is a congruent number, since `E_924` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_924 : (924 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_924)
 
 /-- `E_925` has rank at least `1`: `(-1764 / 841, 32672766 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -5062,7 +5062,7 @@ theorem one_le_finrank_congruentNumberCurve_925 :
 
 /-- `925` is a congruent number, since `E_925` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_925 : (925 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_925)
 
 /-- `E_926` has rank at least `1`: `(181645616401052912075121336162 / 177427426023268443411566401, 33016987557084393265220602171700623639819104 / 2363366788656074406767080774797636709601)` has infinite order, since `y ≠ 0`. -/
@@ -5073,7 +5073,7 @@ theorem one_le_finrank_congruentNumberCurve_926 :
 
 /-- `926` is a congruent number, since `E_926` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_926 : (926 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_926)
 
 /-- `E_927` has rank at least `1`: `(146992811034852225 / 11928893315329, 56196819508666106887376760 / 41200286097029552767)` has infinite order, since `y ≠ 0`. -/
@@ -5084,7 +5084,7 @@ theorem one_le_finrank_congruentNumberCurve_927 :
 
 /-- `927` is a congruent number, since `E_927` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_927 : (927 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_927)
 
 /-- `E_933` has rank at least `1`: `(6004798801423017192399243 / 1155353296707923258929, 14475542181263442012919263170622730200 / 39271022745311633061037973021783)` has infinite order, since `y ≠ 0`. -/
@@ -5095,7 +5095,7 @@ theorem one_le_finrank_congruentNumberCurve_933 :
 
 /-- `933` is a congruent number, since `E_933` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_933 : (933 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_933)
 
 /-- `E_934` has rank at least `1`: `(-74498 / 81, 3595976 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -5106,7 +5106,7 @@ theorem one_le_finrank_congruentNumberCurve_934 :
 
 /-- `934` is a congruent number, since `E_934` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_934 : (934 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_934)
 
 /-- `E_935` has rank at least `1`: `(83521 / 9, 24014744 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -5117,7 +5117,7 @@ theorem one_le_finrank_congruentNumberCurve_935 :
 
 /-- `935` is a congruent number, since `E_935` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_935 : (935 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_935)
 
 /-- `E_941` has rank at least `1`: `(-45093936839814465880092660100 / 48294588960206260065053881, 1197563770702822418524075285553775837813210 / 335619905787106686619916149357100994221)` has infinite order, since `y ≠ 0`. -/
@@ -5128,7 +5128,7 @@ theorem one_le_finrank_congruentNumberCurve_941 :
 
 /-- `941` is a congruent number, since `E_941` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_941 : (941 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_941)
 
 /-- `E_942` has rank at least `1`: `(-3570843 / 5329, 6667248285 / 389017)` has infinite order, since `y ≠ 0`. -/
@@ -5139,7 +5139,7 @@ theorem one_le_finrank_congruentNumberCurve_942 :
 
 /-- `942` is a congruent number, since `E_942` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_942 : (942 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_942)
 
 /-- `E_943` has rank at least `1`: `(-211600 / 841, 351583980 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -5150,7 +5150,7 @@ theorem one_le_finrank_congruentNumberCurve_943 :
 
 /-- `943` is a congruent number, since `E_943` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_943 : (943 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_943)
 
 /-- `E_948` has rank at least `1`: `(-21399461292 / 25230529, 1562995754480160 / 126732947167)` has infinite order, since `y ≠ 0`. -/
@@ -5161,7 +5161,7 @@ theorem one_le_finrank_congruentNumberCurve_948 :
 
 /-- `948` is a congruent number, since `E_948` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_948 : (948 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_948)
 
 /-- `E_949` has rank at least `1`: `(-900, 9030)` has infinite order, since `y ≠ 0`. -/
@@ -5172,7 +5172,7 @@ theorem one_le_finrank_congruentNumberCurve_949 :
 
 /-- `949` is a congruent number, since `E_949` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_949 : (949 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_949)
 
 /-- `E_950` has rank at least `1`: `(-5491 / 25, 1712223 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -5183,7 +5183,7 @@ theorem one_le_finrank_congruentNumberCurve_950 :
 
 /-- `950` is a congruent number, since `E_950` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_950 : (950 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_950)
 
 /-- `E_951` has rank at least `1`: `(-225, 13860)` has infinite order, since `y ≠ 0`. -/
@@ -5194,7 +5194,7 @@ theorem one_le_finrank_congruentNumberCurve_951 :
 
 /-- `951` is a congruent number, since `E_951` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_951 : (951 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_951)
 
 /-- `E_952` has rank at least `1`: `(27848, 4644480)` has infinite order, since `y ≠ 0`. -/
@@ -5205,7 +5205,7 @@ theorem one_le_finrank_congruentNumberCurve_952 :
 
 /-- `952` is a congruent number, since `E_952` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_952 : (952 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_952)
 
 /-- `E_956` has rank at least `1`: `(114244, 38613120)` has infinite order, since `y ≠ 0`. -/
@@ -5216,7 +5216,7 @@ theorem one_le_finrank_congruentNumberCurve_956 :
 
 /-- `956` is a congruent number, since `E_956` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_956 : (956 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_956)
 
 /-- `E_957` has rank at least `1`: `(-132, 10890)` has infinite order, since `y ≠ 0`. -/
@@ -5227,7 +5227,7 @@ theorem one_le_finrank_congruentNumberCurve_957 :
 
 /-- `957` is a congruent number, since `E_957` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_957 : (957 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_957)
 
 /-- `E_958` has rank at least `1`: `(31527366719106570668322848053253762 / 1442098564873299086079786550561, 5592605449554854924463891980224470192490500580268160 / 1731778792679886053829876772737594694638372559)` has infinite order, since `y ≠ 0`. -/
@@ -5238,7 +5238,7 @@ theorem one_le_finrank_congruentNumberCurve_958 :
 
 /-- `958` is a congruent number, since `E_958` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_958 : (958 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_958)
 
 /-- `E_959` has rank at least `1`: `(9409, 907920)` has infinite order, since `y ≠ 0`. -/
@@ -5249,7 +5249,7 @@ theorem one_le_finrank_congruentNumberCurve_959 :
 
 /-- `959` is a congruent number, since `E_959` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_959 : (959 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_959)
 
 /-- `E_960` has rank at least `1`: `(-240, 14400)` has infinite order, since `y ≠ 0`. -/
@@ -5260,7 +5260,7 @@ theorem one_le_finrank_congruentNumberCurve_960 :
 
 /-- `960` is a congruent number, since `E_960` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_960 : (960 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_960)
 
 /-- `E_965` has rank at least `1`: `(-72225290780597956 / 1418183485135729, 367281235247367296186223222 / 53407055611809233143433)` has infinite order, since `y ≠ 0`. -/
@@ -5271,7 +5271,7 @@ theorem one_le_finrank_congruentNumberCurve_965 :
 
 /-- `965` is a congruent number, since `E_965` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_965 : (965 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_965)
 
 /-- `E_966` has rank at least `1`: `(-84, 8820)` has infinite order, since `y ≠ 0`. -/
@@ -5282,7 +5282,7 @@ theorem one_le_finrank_congruentNumberCurve_966 :
 
 /-- `966` is a congruent number, since `E_966` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_966 : (966 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_966)
 
 /-- `E_967` has rank at least `1`: `(2661095291346658881968475061930207343019295320445225 / 700333551648824841200314111283266665913214487121, 132755022407403872628021829096545024545128711246584222430498818911899043886360 / 586080672433375407262740487277392903658814309219622235544986063943838169)` has infinite order, since `y ≠ 0`. -/
@@ -5293,7 +5293,7 @@ theorem one_le_finrank_congruentNumberCurve_967 :
 
 /-- `967` is a congruent number, since `E_967` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_967 : (967 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_967)
 
 /-- `E_973` has rank at least `1`: `(38332 / 9, 7306390 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -5304,7 +5304,7 @@ theorem one_le_finrank_congruentNumberCurve_973 :
 
 /-- `973` is a congruent number, since `E_973` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_973 : (973 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_973)
 
 /-- `E_974` has rank at least `1`: `(6113740231949836666752882 / 5745285056367133870609, 6088637206192867372006632411136323024 / 435479155532226167034172848006023)` has infinite order, since `y ≠ 0`. -/
@@ -5315,7 +5315,7 @@ theorem one_le_finrank_congruentNumberCurve_974 :
 
 /-- `974` is a congruent number, since `E_974` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_974 : (974 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_974)
 
 /-- `E_975` has rank at least `1`: `(-39, 6084)` has infinite order, since `y ≠ 0`. -/
@@ -5326,7 +5326,7 @@ theorem one_le_finrank_congruentNumberCurve_975 :
 
 /-- `975` is a congruent number, since `E_975` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_975 : (975 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_975)
 
 /-- `E_976` has rank at least `1`: `(-163635264 / 198025, 1315632230016 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -5337,7 +5337,7 @@ theorem one_le_finrank_congruentNumberCurve_976 :
 
 /-- `976` is a congruent number, since `E_976` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_976 : (976 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_976)
 
 /-- `E_980` has rank at least `1`: `(-784, 16464)` has infinite order, since `y ≠ 0`. -/
@@ -5348,7 +5348,7 @@ theorem one_le_finrank_congruentNumberCurve_980 :
 
 /-- `980` is a congruent number, since `E_980` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_980 : (980 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_980)
 
 /-- `E_981` has rank at least `1`: `(-15876 / 25, 2355318 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -5359,7 +5359,7 @@ theorem one_le_finrank_congruentNumberCurve_981 :
 
 /-- `981` is a congruent number, since `E_981` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_981 : (981 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_981)
 
 /-- `E_982` has rank at least `1`: `(-41488248239782431265945120578242 / 49804890931483793415780240969, 166818878994044399195201238109611162943666525160 / 11114962199265325818101206017029992714822203)` has infinite order, since `y ≠ 0`. -/
@@ -5370,7 +5370,7 @@ theorem one_le_finrank_congruentNumberCurve_982 :
 
 /-- `982` is a congruent number, since `E_982` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_982 : (982 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_982)
 
 /-- `E_983` has rank at least `1`: `(62094625292529553187005787978164719898246808394301150053371886025 / 7024011231817532799236859338156244726491713133939336167417729, 15377275908179517148454408287704591906883056102466190892703098069216471456126879741251040528561480 / 18615632469645405200085435293113485874693085642142450486621092294345475558473590984003685567)` has infinite order, since `y ≠ 0`. -/
@@ -5381,7 +5381,7 @@ theorem one_le_finrank_congruentNumberCurve_983 :
 
 /-- `983` is a congruent number, since `E_983` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_983 : (983 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_983)
 
 /-- `E_984` has rank at least `1`: `(-392 / 9, 175168 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -5392,7 +5392,7 @@ theorem one_le_finrank_congruentNumberCurve_984 :
 
 /-- `984` is a congruent number, since `E_984` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_984 : (984 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_984)
 
 /-- `E_988` has rank at least `1`: `(3666786916 / 75625, 221992513213536 / 20796875)` has infinite order, since `y ≠ 0`. -/
@@ -5403,7 +5403,7 @@ theorem one_le_finrank_congruentNumberCurve_988 :
 
 /-- `988` is a congruent number, since `E_988` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_988 : (988 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_988)
 
 /-- `E_989` has rank at least `1`: `(1024623696188 / 546951769, 880845522887313738 / 12791561021603)` has infinite order, since `y ≠ 0`. -/
@@ -5414,7 +5414,7 @@ theorem one_le_finrank_congruentNumberCurve_989 :
 
 /-- `989` is a congruent number, since `E_989` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_989 : (989 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_989)
 
 /-- `E_990` has rank at least `1`: `(-99, 9801)` has infinite order, since `y ≠ 0`. -/
@@ -5425,7 +5425,7 @@ theorem one_le_finrank_congruentNumberCurve_990 :
 
 /-- `990` is a congruent number, since `E_990` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_990 : (990 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_990)
 
 /-- `E_991` has rank at least `1`: `(265213673376760467991921 / 13132476632821583569, 136417584210306618804055239041154960 / 47590465747717481922215673497)` has infinite order, since `y ≠ 0`. -/
@@ -5436,7 +5436,7 @@ theorem one_le_finrank_congruentNumberCurve_991 :
 
 /-- `991` is a congruent number, since `E_991` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_991 : (991 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_991)
 
 /-- `E_992` has rank at least `1`: `(-706831 / 1225, 831050697 / 42875)` has infinite order, since `y ≠ 0`. -/
@@ -5447,7 +5447,7 @@ theorem one_le_finrank_congruentNumberCurve_992 :
 
 /-- `992` is a congruent number, since `E_992` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_992 : (992 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_992)
 
 /-- `E_997` has rank at least `1`: `(-3761555284456864241854415331157386556136120253716483379037244121900171126528942748431935644922916 / 42340731964200114515232126269171001531913055594131238218964157803064208486612033828230227992225, 81546661273581771292033488244849232390826203981009905455475029354806844652286153096279322001384785746050562759271266647144997175727509281847160302 / 8712394704967111164075389243466287095322030677926841454846487306713307936127410461796787208651004391986316190477741473328294432648339212704625)` has infinite order, since `y ≠ 0`. -/
@@ -5458,7 +5458,7 @@ theorem one_le_finrank_congruentNumberCurve_997 :
 
 /-- `997` is a congruent number, since `E_997` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_997 : (997 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_997)
 
 /-- `E_998` has rank at least `1`: `(-106666829919681681187385808246268993922 / 289983166337159701892715341794308561, 2778517788837982471901629830134713800388779453615334119640 / 156156181796925479947591595584083594346893217454806809)` has infinite order, since `y ≠ 0`. -/
@@ -5469,7 +5469,7 @@ theorem one_le_finrank_congruentNumberCurve_998 :
 
 /-- `998` is a congruent number, since `E_998` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_998 : (998 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_998)
 
 /-- `E_999` has rank at least `1`: `(-324, 17010)` has infinite order, since `y ≠ 0`. -/
@@ -5480,7 +5480,7 @@ theorem one_le_finrank_congruentNumberCurve_999 :
 
 /-- `999` is a congruent number, since `E_999` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_999 : (999 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_999)
 
 /-- `E_1005` has rank at least `1`: `(-756605 / 15129, 13209078500 / 1860867)` has infinite order, since `y ≠ 0`. -/
@@ -5491,7 +5491,7 @@ theorem one_le_finrank_congruentNumberCurve_1005 :
 
 /-- `1005` is a congruent number, since `E_1005` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1005 : (1005 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1005)
 
 /-- `E_1006` has rank at least `1`: `(10558660562 / 14161, 1084957802552784 / 1685159)` has infinite order, since `y ≠ 0`. -/
@@ -5502,7 +5502,7 @@ theorem one_le_finrank_congruentNumberCurve_1006 :
 
 /-- `1006` is a congruent number, since `E_1006` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1006 : (1006 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1006)
 
 /-- `E_1007` has rank at least `1`: `(-1244193956475080625 / 14263092327819721, 15960687762152407146012821100 / 1703415286251303597515269)` has infinite order, since `y ≠ 0`. -/
@@ -5513,7 +5513,7 @@ theorem one_le_finrank_congruentNumberCurve_1007 :
 
 /-- `1007` is a congruent number, since `E_1007` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1007 : (1007 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1007)
 
 /-- `E_1008` has rank at least `1`: `(-567, 19845)` has infinite order, since `y ≠ 0`. -/
@@ -5524,7 +5524,7 @@ theorem one_le_finrank_congruentNumberCurve_1008 :
 
 /-- `1008` is a congruent number, since `E_1008` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1008 : (1008 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1008)
 
 /-- `E_1012` has rank at least `1`: `(-1505900 / 9409, 11537766240 / 912673)` has infinite order, since `y ≠ 0`. -/
@@ -5535,7 +5535,7 @@ theorem one_le_finrank_congruentNumberCurve_1012 :
 
 /-- `1012` is a congruent number, since `E_1012` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1012 : (1012 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1012)
 
 /-- `E_1013` has rank at least `1`: `(-2368666561994754035340371555538308817314585422081876925102289212132283088885049765330523181751040064036 / 2439121699582081908299481661241868121560356005330762326948092490549329553177748889681995805857426225, 1082182280271258894867860105458487489792591779502096862214252401472165533520080050712217721420344086521336523707823842050198179299672197016005914725830062 / 120462037580107393426676161529970676898085585449255955561329211828072313286191029222039886918331457010734215924804311188859946657815123967658175011625)` has infinite order, since `y ≠ 0`. -/
@@ -5546,7 +5546,7 @@ theorem one_le_finrank_congruentNumberCurve_1013 :
 
 /-- `1013` is a congruent number, since `E_1013` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1013 : (1013 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1013)
 
 /-- `E_1014` has rank at least `1`: `(-338, 17576)` has infinite order, since `y ≠ 0`. -/
@@ -5557,7 +5557,7 @@ theorem one_le_finrank_congruentNumberCurve_1014 :
 
 /-- `1014` is a congruent number, since `E_1014` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1014 : (1014 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1014)
 
 /-- `E_1015` has rank at least `1`: `(142129 / 4, 53560767 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -5568,7 +5568,7 @@ theorem one_le_finrank_congruentNumberCurve_1015 :
 
 /-- `1015` is a congruent number, since `E_1015` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1015 : (1015 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1015)
 
 /-- `E_1016` has rank at least `1`: `(1391112 / 961, 1168720896 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -5579,7 +5579,7 @@ theorem one_le_finrank_congruentNumberCurve_1016 :
 
 /-- `1016` is a congruent number, since `E_1016` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1016 : (1016 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1016)
 
 /-- `E_1020` has rank at least `1`: `(-900, 14400)` has infinite order, since `y ≠ 0`. -/
@@ -5590,7 +5590,7 @@ theorem one_le_finrank_congruentNumberCurve_1020 :
 
 /-- `1020` is a congruent number, since `E_1020` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1020 : (1020 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1020)
 
 /-- `E_1021` has rank at least `1`: `(-61152556400100 / 66125608201, 223731327284563902210 / 17004134023278949)` has infinite order, since `y ≠ 0`. -/
@@ -5601,7 +5601,7 @@ theorem one_le_finrank_congruentNumberCurve_1021 :
 
 /-- `1021` is a congruent number, since `E_1021` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1021 : (1021 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1021)
 
 /-- `E_1022` has rank at least `1`: `(2178, 89760)` has infinite order, since `y ≠ 0`. -/
@@ -5612,7 +5612,7 @@ theorem one_le_finrank_congruentNumberCurve_1022 :
 
 /-- `1022` is a congruent number, since `E_1022` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1022 : (1022 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1022)
 
 /-- `E_1023` has rank at least `1`: `(1820843776 / 140625, 77454976279024 / 52734375)` has infinite order, since `y ≠ 0`. -/
@@ -5623,7 +5623,7 @@ theorem one_le_finrank_congruentNumberCurve_1023 :
 
 /-- `1023` is a congruent number, since `E_1023` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1023 : (1023 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1023)
 
 /-- `E_1029` has rank at least `1`: `(-147, 12348)` has infinite order, since `y ≠ 0`. -/
@@ -5634,7 +5634,7 @@ theorem one_le_finrank_congruentNumberCurve_1029 :
 
 /-- `1029` is a congruent number, since `E_1029` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1029 : (1029 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1029)
 
 /-- `E_1030` has rank at least `1`: `(-32308820 / 1760929, 10307912061300 / 2336752783)` has infinite order, since `y ≠ 0`. -/
@@ -5645,7 +5645,7 @@ theorem one_le_finrank_congruentNumberCurve_1030 :
 
 /-- `1030` is a congruent number, since `E_1030` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1030 : (1030 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1030)
 
 /-- `E_1031` has rank at least `1`: `(405215475503466348211193895481 / 201856389803784997424866849, 221327263276264863917571464897138283727488360 / 2867898339163285844443937147313704721743)` has infinite order, since `y ≠ 0`. -/
@@ -5656,7 +5656,7 @@ theorem one_le_finrank_congruentNumberCurve_1031 :
 
 /-- `1031` is a congruent number, since `E_1031` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1031 : (1031 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1031)
 
 /-- `E_1037` has rank at least `1`: `(-540633737284 / 562875625, 161799947799017514 / 13354224203125)` has infinite order, since `y ≠ 0`. -/
@@ -5667,7 +5667,7 @@ theorem one_le_finrank_congruentNumberCurve_1037 :
 
 /-- `1037` is a congruent number, since `E_1037` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1037 : (1037 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1037)
 
 /-- `E_1038` has rank at least `1`: `(-13254 / 25, 2568456 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -5678,7 +5678,7 @@ theorem one_le_finrank_congruentNumberCurve_1038 :
 
 /-- `1038` is a congruent number, since `E_1038` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1038 : (1038 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1038)
 
 /-- `E_1039` has rank at least `1`: `(369725753465232829681 / 355432308208110721, 343400730378276601373659408560 / 211902144974602961117107519)` has infinite order, since `y ≠ 0`. -/
@@ -5689,7 +5689,7 @@ theorem one_le_finrank_congruentNumberCurve_1039 :
 
 /-- `1039` is a congruent number, since `E_1039` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1039 : (1039 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1039)
 
 /-- `E_1044` has rank at least `1`: `(-116 / 1089, 12244960 / 35937)` has infinite order, since `y ≠ 0`. -/
@@ -5700,7 +5700,7 @@ theorem one_le_finrank_congruentNumberCurve_1044 :
 
 /-- `1044` is a congruent number, since `E_1044` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1044 : (1044 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1044)
 
 /-- `E_1045` has rank at least `1`: `(4225 / 4, 39975 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -5711,7 +5711,7 @@ theorem one_le_finrank_congruentNumberCurve_1045 :
 
 /-- `1045` is a congruent number, since `E_1045` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1045 : (1045 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1045)
 
 /-- `E_1046` has rank at least `1`: `(-4155619778 / 18688329, 1231339883675896 / 80789646267)` has infinite order, since `y ≠ 0`. -/
@@ -5722,7 +5722,7 @@ theorem one_le_finrank_congruentNumberCurve_1046 :
 
 /-- `1046` is a congruent number, since `E_1046` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1046 : (1046 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1046)
 
 /-- `E_1047` has rank at least `1`: `(-353747258748900 / 664898360569, 11276838678330442929690 / 542166766886649997)` has infinite order, since `y ≠ 0`. -/
@@ -5733,7 +5733,7 @@ theorem one_le_finrank_congruentNumberCurve_1047 :
 
 /-- `1047` is a congruent number, since `E_1047` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1047 : (1047 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1047)
 
 /-- `E_1048` has rank at least `1`: `(-133105928 / 1520289, 18317460224960 / 1874516337)` has infinite order, since `y ≠ 0`. -/
@@ -5744,7 +5744,7 @@ theorem one_le_finrank_congruentNumberCurve_1048 :
 
 /-- `1048` is a congruent number, since `E_1048` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1048 : (1048 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1048)
 
 /-- `E_1052` has rank at least `1`: `(18446547751754482951251863005944100 / 830634953900300513809593302449, 2502561886177597290909767603899433983349180008309440 / 757033858797753772769171625725656038219444457)` has infinite order, since `y ≠ 0`. -/
@@ -5755,7 +5755,7 @@ theorem one_le_finrank_congruentNumberCurve_1052 :
 
 /-- `1052` is a congruent number, since `E_1052` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1052 : (1052 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1052)
 
 /-- `E_1053` has rank at least `1`: `(38025 / 4, 7369245 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -5766,7 +5766,7 @@ theorem one_le_finrank_congruentNumberCurve_1053 :
 
 /-- `1053` is a congruent number, since `E_1053` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1053 : (1053 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1053)
 
 /-- `E_1054` has rank at least `1`: `(16324898 / 6241, 60367541472 / 493039)` has infinite order, since `y ≠ 0`. -/
@@ -5777,7 +5777,7 @@ theorem one_le_finrank_congruentNumberCurve_1054 :
 
 /-- `1054` is a congruent number, since `E_1054` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1054 : (1054 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1054)
 
 /-- `E_1055` has rank at least `1`: `(123094254196225 / 55346326564, 1202275439563150203225 / 13020666094793512)` has infinite order, since `y ≠ 0`. -/
@@ -5788,7 +5788,7 @@ theorem one_le_finrank_congruentNumberCurve_1055 :
 
 /-- `1055` is a congruent number, since `E_1055` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1055 : (1055 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1055)
 
 /-- `E_1061` has rank at least `1`: `(-2745067435373562377335061377562500 / 121377320965699968392446077603841, 6745757965770930231771485208483756393706040797467750 / 1337230646975081394779246809172373271870667151361)` has infinite order, since `y ≠ 0`. -/
@@ -5799,7 +5799,7 @@ theorem one_le_finrank_congruentNumberCurve_1061 :
 
 /-- `1061` is a congruent number, since `E_1061` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1061 : (1061 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1061)
 
 /-- `E_1062` has rank at least `1`: `(-1394025602 / 1385329, 17559310380200 / 1630532233)` has infinite order, since `y ≠ 0`. -/
@@ -5810,7 +5810,7 @@ theorem one_le_finrank_congruentNumberCurve_1062 :
 
 /-- `1062` is a congruent number, since `E_1062` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1062 : (1062 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1062)
 
 /-- `E_1063` has rank at least `1`: `(123029441267317899425759341216026777567775247587412272430660956809502325964064416216529464938315346276025 / 100706362297578551885166954844214408868167576200009144886414750720486689853964498027239090427572184769, 672532556647584406716590740978037023311516428389732981869543386893692527510635738477817517667184137585766635008338055191254090996069438269534971190782686920 / 31958424643180226924213037698736005294855428801445203241605655076515682684311073621173751976282577244130121101791888191891523658109622973524370877403103)` has infinite order, since `y ≠ 0`. -/
@@ -5821,7 +5821,7 @@ theorem one_le_finrank_congruentNumberCurve_1063 :
 
 /-- `1063` is a congruent number, since `E_1063` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1063 : (1063 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1063)
 
 /-- `E_1069` has rank at least `1`: `(-2673751817072878206272507859691280964487628042136173145444 / 3659070225939772448932603523896017454111766929203252025, 147629276105237824726349562540271509376886244719603093645283837035650246015032940113954 / 6999324313602057565764214616829664235598720207862918384370080672907669788406966125)` has infinite order, since `y ≠ 0`. -/
@@ -5832,7 +5832,7 @@ theorem one_le_finrank_congruentNumberCurve_1069 :
 
 /-- `1069` is a congruent number, since `E_1069` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1069 : (1069 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1069)
 
 /-- `E_1070` has rank at least `1`: `(-1314111631220 / 1696368969, 1435340236051630900 / 69868348726203)` has infinite order, since `y ≠ 0`. -/
@@ -5843,7 +5843,7 @@ theorem one_le_finrank_congruentNumberCurve_1070 :
 
 /-- `1070` is a congruent number, since `E_1070` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1070 : (1070 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1070)
 
 /-- `E_1071` has rank at least `1`: `(1521, 42120)` has infinite order, since `y ≠ 0`. -/
@@ -5854,7 +5854,7 @@ theorem one_le_finrank_congruentNumberCurve_1071 :
 
 /-- `1071` is a congruent number, since `E_1071` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1071 : (1071 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1071)
 
 /-- `E_1076` has rank at least `1`: `(-27364160785818841480336 / 7337019259262265405625, 1305931472332857916254358926013805712 / 628462673537642088275144318078125)` has infinite order, since `y ≠ 0`. -/
@@ -5865,7 +5865,7 @@ theorem one_le_finrank_congruentNumberCurve_1076 :
 
 /-- `1076` is a congruent number, since `E_1076` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1076 : (1076 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1076)
 
 /-- `E_1077` has rank at least `1`: `(11560107 / 2209, 38463179040 / 103823)` has infinite order, since `y ≠ 0`. -/
@@ -5876,7 +5876,7 @@ theorem one_le_finrank_congruentNumberCurve_1077 :
 
 /-- `1077` is a congruent number, since `E_1077` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1077 : (1077 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1077)
 
 /-- `E_1078` has rank at least `1`: `(1100, 7260)` has infinite order, since `y ≠ 0`. -/
@@ -5887,7 +5887,7 @@ theorem one_le_finrank_congruentNumberCurve_1078 :
 
 /-- `1078` is a congruent number, since `E_1078` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1078 : (1078 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1078)
 
 /-- `E_1079` has rank at least `1`: `(48841 / 25, 8998236 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -5898,7 +5898,7 @@ theorem one_le_finrank_congruentNumberCurve_1079 :
 
 /-- `1079` is a congruent number, since `E_1079` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1079 : (1079 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1079)
 
 /-- `E_1080` has rank at least `1`: `(-216, 15552)` has infinite order, since `y ≠ 0`. -/
@@ -5909,7 +5909,7 @@ theorem one_le_finrank_congruentNumberCurve_1080 :
 
 /-- `1080` is a congruent number, since `E_1080` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1080 : (1080 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1080)
 
 /-- `E_1084` has rank at least `1`: `(403798657146565444 / 295869137517409, 155900314802595754568768640 / 5089199766458912045423)` has infinite order, since `y ≠ 0`. -/
@@ -5920,7 +5920,7 @@ theorem one_le_finrank_congruentNumberCurve_1084 :
 
 /-- `1084` is a congruent number, since `E_1084` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1084 : (1084 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1084)
 
 /-- `E_1085` has rank at least `1`: `(38115, 7438200)` has infinite order, since `y ≠ 0`. -/
@@ -5931,7 +5931,7 @@ theorem one_le_finrank_congruentNumberCurve_1085 :
 
 /-- `1085` is a congruent number, since `E_1085` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1085 : (1085 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1085)
 
 /-- `E_1086` has rank at least `1`: `(-3, 1881)` has infinite order, since `y ≠ 0`. -/
@@ -5942,7 +5942,7 @@ theorem one_le_finrank_congruentNumberCurve_1086 :
 
 /-- `1086` is a congruent number, since `E_1086` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1086 : (1086 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1086)
 
 /-- `E_1087` has rank at least `1`: `(540579833922455191419978421211010409605356811833049025 / 28316261340313759594587035384145667033304127667201, 396811846020803112055719816657409563827661635999330359486902431490688951373100480 / 150679395038072791658368398262427681168317172717293149214109884330428840449)` has infinite order, since `y ≠ 0`. -/
@@ -5953,7 +5953,7 @@ theorem one_le_finrank_congruentNumberCurve_1087 :
 
 /-- `1087` is a congruent number, since `E_1087` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1087 : (1087 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1087)
 
 /-- `E_1093` has rank at least `1`: `(-7568110374444958071632231842968046870823341898916 / 9525264777734352013134056183905106561452768225, 19668350865376684948165190569530829702242280356157314437319773349018268302 / 929641676402601209732915410619674279303913914705323903988541753164625)` has infinite order, since `y ≠ 0`. -/
@@ -5964,7 +5964,7 @@ theorem one_le_finrank_congruentNumberCurve_1093 :
 
 /-- `1093` is a congruent number, since `E_1093` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1093 : (1093 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1093)
 
 /-- `E_1094` has rank at least `1`: `(-146882 / 1089, 453109832 / 35937)` has infinite order, since `y ≠ 0`. -/
@@ -5975,7 +5975,7 @@ theorem one_le_finrank_congruentNumberCurve_1094 :
 
 /-- `1094` is a congruent number, since `E_1094` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1094 : (1094 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1094)
 
 /-- `E_1095` has rank at least `1`: `(-81, 9828)` has infinite order, since `y ≠ 0`. -/
@@ -5986,7 +5986,7 @@ theorem one_le_finrank_congruentNumberCurve_1095 :
 
 /-- `1095` is a congruent number, since `E_1095` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1095 : (1095 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1095)
 
 /-- `E_1101` has rank at least `1`: `(-36060267 / 214369, 1400666599332 / 99252847)` has infinite order, since `y ≠ 0`. -/
@@ -5997,7 +5997,7 @@ theorem one_le_finrank_congruentNumberCurve_1101 :
 
 /-- `1101` is a congruent number, since `E_1101` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1101 : (1101 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1101)
 
 /-- `E_1102` has rank at least `1`: `(-39048409261238 / 107805185569, 701127243294151725480 / 35396431214168753)` has infinite order, since `y ≠ 0`. -/
@@ -6008,7 +6008,7 @@ theorem one_le_finrank_congruentNumberCurve_1102 :
 
 /-- `1102` is a congruent number, since `E_1102` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1102 : (1102 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1102)
 
 /-- `E_1103` has rank at least `1`: `(748225 / 529, 405152160 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -6019,7 +6019,7 @@ theorem one_le_finrank_congruentNumberCurve_1103 :
 
 /-- `1103` is a congruent number, since `E_1103` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1103 : (1103 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1103)
 
 /-- `E_1104` has rank at least `1`: `(-3887 / 4, 130663 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -6030,7 +6030,7 @@ theorem one_le_finrank_congruentNumberCurve_1104 :
 
 /-- `1104` is a congruent number, since `E_1104` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1104 : (1104 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1104)
 
 /-- `E_1108` has rank at least `1`: `(-4263095059787821852214631372816 / 54093350472004859972353971025, 123436832462800251718178350096868583693739660752 / 12581019134430427247334914746955899469857625)` has infinite order, since `y ≠ 0`. -/
@@ -6041,7 +6041,7 @@ theorem one_le_finrank_congruentNumberCurve_1108 :
 
 /-- `1108` is a congruent number, since `E_1108` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1108 : (1108 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1108)
 
 /-- `E_1109` has rank at least `1`: `(-41849716606996211887341541003953687511500785585379121563815848900 / 47145360907644817748040412925965438448336546319940522377241009, 6411430257212013189276181413168500282810698503284007853295682826065826883291212712557945921489770 / 323711737673022325354850555834896596744530959642122530581113902837378346803338552371417290473)` has infinite order, since `y ≠ 0`. -/
@@ -6052,7 +6052,7 @@ theorem one_le_finrank_congruentNumberCurve_1109 :
 
 /-- `1109` is a congruent number, since `E_1109` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1109 : (1109 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1109)
 
 /-- `E_1110` has rank at least `1`: `(-810, 21600)` has infinite order, since `y ≠ 0`. -/
@@ -6063,7 +6063,7 @@ theorem one_le_finrank_congruentNumberCurve_1110 :
 
 /-- `1110` is a congruent number, since `E_1110` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1110 : (1110 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1110)
 
 /-- `E_1111` has rank at least `1`: `(-1089, 7260)` has infinite order, since `y ≠ 0`. -/
@@ -6074,7 +6074,7 @@ theorem one_le_finrank_congruentNumberCurve_1111 :
 
 /-- `1111` is a congruent number, since `E_1111` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1111 : (1111 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1111)
 
 /-- `E_1112` has rank at least `1`: `(-12819847688 / 14136972201, 1779928182551199680 / 1680871857726699)` has infinite order, since `y ≠ 0`. -/
@@ -6085,7 +6085,7 @@ theorem one_le_finrank_congruentNumberCurve_1112 :
 
 /-- `1112` is a congruent number, since `E_1112` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1112 : (1112 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1112)
 
 /-- `E_1116` has rank at least `1`: `(198400 / 9, 88258240 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -6096,7 +6096,7 @@ theorem one_le_finrank_congruentNumberCurve_1116 :
 
 /-- `1116` is a congruent number, since `E_1116` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1116 : (1116 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1116)
 
 /-- `E_1117` has rank at least `1`: `(-333280741113375622290957477930663006796846039726144091377208304119217775051244172158770434423072962139345444 / 24340643518999927543708432729899387042017481312729230494459904096505601310475830065939629332683678446918025, 15694869419270620002132642245019822413377740147727969649061752651023118499977301802390085872858376962319970740721015478058946431747947657843483485115254216692103954 / 3797502635276711508120030373372751113598423779004101797800420669766357777394635628872317877548348914281781028802406729926554363545962259842087257896693193721125)` has infinite order, since `y ≠ 0`. -/
@@ -6107,7 +6107,7 @@ theorem one_le_finrank_congruentNumberCurve_1117 :
 
 /-- `1117` is a congruent number, since `E_1117` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1117 : (1117 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1117)
 
 /-- `E_1118` has rank at least `1`: `(-889850 / 2601, 2611502920 / 132651)` has infinite order, since `y ≠ 0`. -/
@@ -6118,7 +6118,7 @@ theorem one_le_finrank_congruentNumberCurve_1118 :
 
 /-- `1118` is a congruent number, since `E_1118` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1118 : (1118 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1118)
 
 /-- `E_1119` has rank at least `1`: `(-28282976601088356 / 25476176096449, 600982767359059472094330 / 128588272895984007457)` has infinite order, since `y ≠ 0`. -/
@@ -6129,7 +6129,7 @@ theorem one_le_finrank_congruentNumberCurve_1119 :
 
 /-- `1119` is a congruent number, since `E_1119` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1119 : (1119 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1119)
 
 /-- `E_1120` has rank at least `1`: `(-320, 19200)` has infinite order, since `y ≠ 0`. -/
@@ -6140,7 +6140,7 @@ theorem one_le_finrank_congruentNumberCurve_1120 :
 
 /-- `1120` is a congruent number, since `E_1120` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1120 : (1120 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1120)
 
 /-- `E_1125` has rank at least `1`: `(-125, 12500)` has infinite order, since `y ≠ 0`. -/
@@ -6151,7 +6151,7 @@ theorem one_le_finrank_congruentNumberCurve_1125 :
 
 /-- `1125` is a congruent number, since `E_1125` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1125 : (1125 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1125)
 
 /-- `E_1126` has rank at least `1`: `(-3607298 / 3249, 1157010616 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -6162,7 +6162,7 @@ theorem one_le_finrank_congruentNumberCurve_1126 :
 
 /-- `1126` is a congruent number, since `E_1126` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1126 : (1126 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1126)
 
 /-- `E_1127` has rank at least `1`: `(559728 / 361, 287596140 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -6173,7 +6173,7 @@ theorem one_le_finrank_congruentNumberCurve_1127 :
 
 /-- `1127` is a congruent number, since `E_1127` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1127 : (1127 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1127)
 
 /-- `E_1133` has rank at least `1`: `(-934078475 / 210627169, 7293444048981420 / 3056832103697)` has infinite order, since `y ≠ 0`. -/
@@ -6184,7 +6184,7 @@ theorem one_le_finrank_congruentNumberCurve_1133 :
 
 /-- `1133` is a congruent number, since `E_1133` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1133 : (1133 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1133)
 
 /-- `E_1134` has rank at least `1`: `(-882, 21168)` has infinite order, since `y ≠ 0`. -/
@@ -6195,7 +6195,7 @@ theorem one_le_finrank_congruentNumberCurve_1134 :
 
 /-- `1134` is a congruent number, since `E_1134` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1134 : (1134 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1134)
 
 /-- `E_1135` has rank at least `1`: `(100514760747025 / 75661854489, 523692637763500610900 / 20812079328725763)` has infinite order, since `y ≠ 0`. -/
@@ -6206,7 +6206,7 @@ theorem one_le_finrank_congruentNumberCurve_1135 :
 
 /-- `1135` is a congruent number, since `E_1135` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1135 : (1135 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1135)
 
 /-- `E_1136` has rank at least `1`: `(59536 / 49, 5153280 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -6217,7 +6217,7 @@ theorem one_le_finrank_congruentNumberCurve_1136 :
 
 /-- `1136` is a congruent number, since `E_1136` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1136 : (1136 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1136)
 
 /-- `E_1140` has rank at least `1`: `(-735, 23625)` has infinite order, since `y ≠ 0`. -/
@@ -6228,7 +6228,7 @@ theorem one_le_finrank_congruentNumberCurve_1140 :
 
 /-- `1140` is a congruent number, since `E_1140` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1140 : (1140 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1140)
 
 /-- `E_1141` has rank at least `1`: `(-8683196490455823 / 401331025429504, 42662873165738860984926921 / 8039963962523560148992)` has infinite order, since `y ≠ 0`. -/
@@ -6239,7 +6239,7 @@ theorem one_le_finrank_congruentNumberCurve_1141 :
 
 /-- `1141` is a congruent number, since `E_1141` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1141 : (1141 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1141)
 
 /-- `E_1142` has rank at least `1`: `(-29706818545555507681148272255682 / 59709529053744809433291216729, 334529438448271622645109050633028254377926787480 / 14590341890413070408254966803218761960076067)` has infinite order, since `y ≠ 0`. -/
@@ -6250,7 +6250,7 @@ theorem one_le_finrank_congruentNumberCurve_1142 :
 
 /-- `1142` is a congruent number, since `E_1142` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1142 : (1142 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1142)
 
 /-- `E_1143` has rank at least `1`: `(5502862378845118665225 / 9492121848205441, 408208584355116365953917847913760 / 924793900700594415341761)` has infinite order, since `y ≠ 0`. -/
@@ -6261,7 +6261,7 @@ theorem one_le_finrank_congruentNumberCurve_1143 :
 
 /-- `1143` is a congruent number, since `E_1143` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1143 : (1143 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1143)
 
 /-- `E_1144` has rank at least `1`: `(-208, 16224)` has infinite order, since `y ≠ 0`. -/
@@ -6272,7 +6272,7 @@ theorem one_le_finrank_congruentNumberCurve_1144 :
 
 /-- `1144` is a congruent number, since `E_1144` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1144 : (1144 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1144)
 
 /-- `E_1148` has rank at least `1`: `(152139002500 / 961, 59341817923564800 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -6283,7 +6283,7 @@ theorem one_le_finrank_congruentNumberCurve_1148 :
 
 /-- `1148` is a congruent number, since `E_1148` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1148 : (1148 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1148)
 
 /-- `E_1149` has rank at least `1`: `(1811681141742003 / 46812082321, 77078128104010986504048 / 10128308943053881)` has infinite order, since `y ≠ 0`. -/
@@ -6294,7 +6294,7 @@ theorem one_le_finrank_congruentNumberCurve_1149 :
 
 /-- `1149` is a congruent number, since `E_1149` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1149 : (1149 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1149)
 
 /-- `E_1150` has rank at least `1`: `(6050, 462000)` has infinite order, since `y ≠ 0`. -/
@@ -6305,7 +6305,7 @@ theorem one_le_finrank_congruentNumberCurve_1150 :
 
 /-- `1150` is a congruent number, since `E_1150` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1150 : (1150 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1150)
 
 /-- `E_1151` has rank at least `1`: `(31487991800970721 / 554320453729, 5586351698782279311476640 / 412706544453491183)` has infinite order, since `y ≠ 0`. -/
@@ -6316,7 +6316,7 @@ theorem one_le_finrank_congruentNumberCurve_1151 :
 
 /-- `1151` is a congruent number, since `E_1151` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1151 : (1151 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1151)
 
 /-- `E_1157` has rank at least `1`: `(-3990709862351271591168484 / 10341979444006514400625, 22534946420649729802922412108617854686 / 1051733010740437072280056642015625)` has infinite order, since `y ≠ 0`. -/
@@ -6327,7 +6327,7 @@ theorem one_le_finrank_congruentNumberCurve_1157 :
 
 /-- `1157` is a congruent number, since `E_1157` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1157 : (1157 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1157)
 
 /-- `E_1158` has rank at least `1`: `(-20736 / 25, 2909088 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -6338,7 +6338,7 @@ theorem one_le_finrank_congruentNumberCurve_1158 :
 
 /-- `1158` is a congruent number, since `E_1158` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1158 : (1158 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1158)
 
 /-- `E_1159` has rank at least `1`: `(-12996 / 25, 2952258 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -6349,7 +6349,7 @@ theorem one_le_finrank_congruentNumberCurve_1159 :
 
 /-- `1159` is a congruent number, since `E_1159` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1159 : (1159 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1159)
 
 /-- `E_1165` has rank at least `1`: `(-593701956 / 1075369, 26880436772778 / 1115157653)` has infinite order, since `y ≠ 0`. -/
@@ -6360,7 +6360,7 @@ theorem one_le_finrank_congruentNumberCurve_1165 :
 
 /-- `1165` is a congruent number, since `E_1165` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1165 : (1165 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1165)
 
 /-- `E_1166` has rank at least `1`: `(-3511475 / 52441, 114392351535 / 12008989)` has infinite order, since `y ≠ 0`. -/
@@ -6371,7 +6371,7 @@ theorem one_le_finrank_congruentNumberCurve_1166 :
 
 /-- `1166` is a congruent number, since `E_1166` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1166 : (1166 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1166)
 
 /-- `E_1167` has rank at least `1`: `(-5013044378159955648767259129 / 28802284364817513189759025, 2353227258756319703207968262727155093965044 / 154575407751484548031386687656397267625)` has infinite order, since `y ≠ 0`. -/
@@ -6382,7 +6382,7 @@ theorem one_le_finrank_congruentNumberCurve_1167 :
 
 /-- `1167` is a congruent number, since `E_1167` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1167 : (1167 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1167)
 
 /-- `E_1172` has rank at least `1`: `(-59058453344846306607237136 / 53601717835175090560225, 164573505660835916535096979002433244112 / 12409893725965301357416236622396625)` has infinite order, since `y ≠ 0`. -/
@@ -6393,7 +6393,7 @@ theorem one_le_finrank_congruentNumberCurve_1172 :
 
 /-- `1172` is a congruent number, since `E_1172` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1172 : (1172 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1172)
 
 /-- `E_1173` has rank at least `1`: `(-50175908 / 74529, 507104800210 / 20346417)` has infinite order, since `y ≠ 0`. -/
@@ -6404,7 +6404,7 @@ theorem one_le_finrank_congruentNumberCurve_1173 :
 
 /-- `1173` is a congruent number, since `E_1173` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1173 : (1173 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1173)
 
 /-- `E_1174` has rank at least `1`: `(-420377937825296873858 / 462077533599648201, 7030085544433192948641876954536 / 314103141622745153708781051)` has infinite order, since `y ≠ 0`. -/
@@ -6415,7 +6415,7 @@ theorem one_le_finrank_congruentNumberCurve_1174 :
 
 /-- `1174` is a congruent number, since `E_1174` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1174 : (1174 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1174)
 
 /-- `E_1175` has rank at least `1`: `(421275625 / 261121, 5925165210000 / 133432831)` has infinite order, since `y ≠ 0`. -/
@@ -6426,7 +6426,7 @@ theorem one_le_finrank_congruentNumberCurve_1175 :
 
 /-- `1175` is a congruent number, since `E_1175` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1175 : (1175 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1175)
 
 /-- `E_1176` has rank at least `1`: `(-392, 21952)` has infinite order, since `y ≠ 0`. -/
@@ -6437,7 +6437,7 @@ theorem one_le_finrank_congruentNumberCurve_1176 :
 
 /-- `1176` is a congruent number, since `E_1176` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1176 : (1176 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1176)
 
 /-- `E_1180` has rank at least `1`: `(4687225 / 961, 9846387525 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -6448,7 +6448,7 @@ theorem one_le_finrank_congruentNumberCurve_1180 :
 
 /-- `1180` is a congruent number, since `E_1180` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1180 : (1180 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1180)
 
 /-- `E_1181` has rank at least `1`: `(-2059254723630441588769063492209342151008959044 / 17935189196673874861549025539739556324630025, 956640429562282243759389910422259668131091416170276527895752062534646 / 75955450434484297607115020137236741111842547754405596369801681125)` has infinite order, since `y ≠ 0`. -/
@@ -6459,7 +6459,7 @@ theorem one_le_finrank_congruentNumberCurve_1181 :
 
 /-- `1181` is a congruent number, since `E_1181` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1181 : (1181 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1181)
 
 /-- `E_1182` has rank at least `1`: `(-111635260699254 / 95039641225, 132446652428575974456 / 29299295795049125)` has infinite order, since `y ≠ 0`. -/
@@ -6470,7 +6470,7 @@ theorem one_le_finrank_congruentNumberCurve_1182 :
 
 /-- `1182` is a congruent number, since `E_1182` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1182 : (1182 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1182)
 
 /-- `E_1183` has rank at least `1`: `(4225, 263640)` has infinite order, since `y ≠ 0`. -/
@@ -6481,7 +6481,7 @@ theorem one_le_finrank_congruentNumberCurve_1183 :
 
 /-- `1183` is a congruent number, since `E_1183` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1183 : (1183 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1183)
 
 /-- `E_1189` has rank at least `1`: `(-2304324 / 4225, 6776113674 / 274625)` has infinite order, since `y ≠ 0`. -/
@@ -6492,7 +6492,7 @@ theorem one_le_finrank_congruentNumberCurve_1189 :
 
 /-- `1189` is a congruent number, since `E_1189` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1189 : (1189 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1189)
 
 /-- `E_1190` has rank at least `1`: `(-34, 6936)` has infinite order, since `y ≠ 0`. -/
@@ -6503,7 +6503,7 @@ theorem one_le_finrank_congruentNumberCurve_1190 :
 
 /-- `1190` is a congruent number, since `E_1190` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1190 : (1190 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1190)
 
 /-- `E_1191` has rank at least `1`: `(-17011483530774084 / 18659816729401, 1865206196358310193540130 / 80604828985810229101)` has infinite order, since `y ≠ 0`. -/
@@ -6514,7 +6514,7 @@ theorem one_le_finrank_congruentNumberCurve_1191 :
 
 /-- `1191` is a congruent number, since `E_1191` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1191 : (1191 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1191)
 
 /-- `E_1197` has rank at least `1`: `(1792252 / 841, 1985131610 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -6525,7 +6525,7 @@ theorem one_le_finrank_congruentNumberCurve_1197 :
 
 /-- `1197` is a congruent number, since `E_1197` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1197 : (1197 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1197)
 
 /-- `E_1198` has rank at least `1`: `(25421914743981646038962 / 20818408697279352481, 785123206921986520609849619037840 / 94988558093759985372950283121)` has infinite order, since `y ≠ 0`. -/
@@ -6536,7 +6536,7 @@ theorem one_le_finrank_congruentNumberCurve_1198 :
 
 /-- `1198` is a congruent number, since `E_1198` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1198 : (1198 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1198)
 
 /-- `E_1199` has rank at least `1`: `(-2092297363406060041 / 429235612271527009, 744428591317726816863039654900 / 281218326950229675676277777)` has infinite order, since `y ≠ 0`. -/
@@ -6547,7 +6547,7 @@ theorem one_le_finrank_congruentNumberCurve_1199 :
 
 /-- `1199` is a congruent number, since `E_1199` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1199 : (1199 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1199)
 
 /-- `E_1204` has rank at least `1`: `(-5103 / 16, 1326969 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -6558,7 +6558,7 @@ theorem one_le_finrank_congruentNumberCurve_1204 :
 
 /-- `1204` is a congruent number, since `E_1204` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1204 : (1204 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1204)
 
 /-- `E_1205` has rank at least `1`: `(8405, 762600)` has infinite order, since `y ≠ 0`. -/
@@ -6569,7 +6569,7 @@ theorem one_le_finrank_congruentNumberCurve_1205 :
 
 /-- `1205` is a congruent number, since `E_1205` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1205 : (1205 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1205)
 
 /-- `E_1206` has rank at least `1`: `(-4141442 / 3481, 1398696488 / 205379)` has infinite order, since `y ≠ 0`. -/
@@ -6580,7 +6580,7 @@ theorem one_le_finrank_congruentNumberCurve_1206 :
 
 /-- `1206` is a congruent number, since `E_1206` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1206 : (1206 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1206)
 
 /-- `E_1207` has rank at least `1`: `(236080920255625 / 29063089441, 3587098109184948586200 / 4954646424812239)` has infinite order, since `y ≠ 0`. -/
@@ -6591,7 +6591,7 @@ theorem one_le_finrank_congruentNumberCurve_1207 :
 
 /-- `1207` is a congruent number, since `E_1207` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1207 : (1207 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1207)
 
 /-- `E_1208` has rank at least `1`: `(147392558366524609608 / 2471635215784849, 1789057140715495347689541816960 / 122878686850665939208007)` has infinite order, since `y ≠ 0`. -/
@@ -6602,7 +6602,7 @@ theorem one_le_finrank_congruentNumberCurve_1208 :
 
 /-- `1208` is a congruent number, since `E_1208` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1208 : (1208 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1208)
 
 /-- `E_1212` has rank at least `1`: `(-157591532484 / 678342025, 320323712886099936 / 17667418041125)` has infinite order, since `y ≠ 0`. -/
@@ -6613,7 +6613,7 @@ theorem one_le_finrank_congruentNumberCurve_1212 :
 
 /-- `1212` is a congruent number, since `E_1212` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1212 : (1212 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1212)
 
 /-- `E_1213` has rank at least `1`: `(-680046350808270152025272979945030007611558978638561401221713529761538786815556 / 8829976300173426614418532883851838056259493045235626369054172988617846393225, 8814799916569230654923705859985750832833100143170507864322451508105934055720911938754025062543124377382629417095389622 / 829734803094732542568729037165840975090322333729664922764867499941005809821017586929757649941885385925179465977125)` has infinite order, since `y ≠ 0`. -/
@@ -6624,7 +6624,7 @@ theorem one_le_finrank_congruentNumberCurve_1213 :
 
 /-- `1213` is a congruent number, since `E_1213` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1213 : (1213 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1213)
 
 /-- `E_1214` has rank at least `1`: `(1617367911284322 / 825203277649, 51065188259815181708256 / 749620433839295143)` has infinite order, since `y ≠ 0`. -/
@@ -6635,7 +6635,7 @@ theorem one_le_finrank_congruentNumberCurve_1214 :
 
 /-- `1214` is a congruent number, since `E_1214` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1214 : (1214 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1214)
 
 /-- `E_1215` has rank at least `1`: `(-729, 26244)` has infinite order, since `y ≠ 0`. -/
@@ -6646,7 +6646,7 @@ theorem one_le_finrank_congruentNumberCurve_1215 :
 
 /-- `1215` is a congruent number, since `E_1215` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1215 : (1215 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1215)
 
 /-- `E_1221` has rank at least `1`: `(-213444 / 289, 129819690 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -6657,7 +6657,7 @@ theorem one_le_finrank_congruentNumberCurve_1221 :
 
 /-- `1221` is a congruent number, since `E_1221` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1221 : (1221 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1221)
 
 /-- `E_1222` has rank at least `1`: `(201194686 / 225, 2853805385816 / 3375)` has infinite order, since `y ≠ 0`. -/
@@ -6668,7 +6668,7 @@ theorem one_le_finrank_congruentNumberCurve_1222 :
 
 /-- `1222` is a congruent number, since `E_1222` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1222 : (1222 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1222)
 
 /-- `E_1223` has rank at least `1`: `(11888767272062512729453254254886322558244024732680214708174718159048790589972371225 / 2418692650391694263068795092614821615292514351299295445359928162684622314619329, 1255533072864773226436312326345106061380891034256174829393768210468686779232610057022491340334143695947962918119572651021960 / 3761586277031360236312023931011527804939506165087763547323418250325609862466337985106632299077967700683146373430659233)` has infinite order, since `y ≠ 0`. -/
@@ -6679,7 +6679,7 @@ theorem one_le_finrank_congruentNumberCurve_1223 :
 
 /-- `1223` is a congruent number, since `E_1223` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1223 : (1223 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1223)
 
 /-- `E_1229` has rank at least `1`: `(-513564295131665833067320195932100 / 10060859379762196206754430369209, 279968678628711272476324674379587097249991426410710 / 31911896766984600451603309634770246867451397677)` has infinite order, since `y ≠ 0`. -/
@@ -6690,7 +6690,7 @@ theorem one_le_finrank_congruentNumberCurve_1229 :
 
 /-- `1229` is a congruent number, since `E_1229` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1229 : (1229 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1229)
 
 /-- `E_1230` has rank at least `1`: `(-20, 5500)` has infinite order, since `y ≠ 0`. -/
@@ -6701,7 +6701,7 @@ theorem one_le_finrank_congruentNumberCurve_1230 :
 
 /-- `1230` is a congruent number, since `E_1230` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1230 : (1230 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1230)
 
 /-- `E_1231` has rank at least `1`: `(1455467150690909310592761351336361752560161 / 761768629493576683160000046725027805169, 1342897131984242255698842477951307656224538672425958195925977120 / 21024933262045868416386862965453593810160211791003985925303)` has infinite order, since `y ≠ 0`. -/
@@ -6712,7 +6712,7 @@ theorem one_le_finrank_congruentNumberCurve_1231 :
 
 /-- `1231` is a congruent number, since `E_1231` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1231 : (1231 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1231)
 
 /-- `E_1232` has rank at least `1`: `(-19663 / 16, 194775 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -6723,7 +6723,7 @@ theorem one_le_finrank_congruentNumberCurve_1232 :
 
 /-- `1232` is a congruent number, since `E_1232` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1232 : (1232 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1232)
 
 /-- `E_1236` has rank at least `1`: `(-120510732 / 134689, 1260829900512 / 49430863)` has infinite order, since `y ≠ 0`. -/
@@ -6734,7 +6734,7 @@ theorem one_le_finrank_congruentNumberCurve_1236 :
 
 /-- `1236` is a congruent number, since `E_1236` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1236 : (1236 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1236)
 
 /-- `E_1237` has rank at least `1`: `(-1433077105002687591347425477646167783373479331613398452852052664036 / 1320699325203812321346237351493927465260653228465449031704066225, 939013795232915701162290417825881531652872803573651641043752636338692705156923437085415344506119938 / 47996098275881862486563418510434475347646352606990946975970815510423905099330221562623473419625)` has infinite order, since `y ≠ 0`. -/
@@ -6745,7 +6745,7 @@ theorem one_le_finrank_congruentNumberCurve_1237 :
 
 /-- `1237` is a congruent number, since `E_1237` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1237 : (1237 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1237)
 
 /-- `E_1238` has rank at least `1`: `(-2952934136235359332297213311724239666242 / 9364300516726003981362476631435376041, 609195065614777645521684069263836390682254086189959241187400 / 28655831431909314751303159583838379174066702612939599339)` has infinite order, since `y ≠ 0`. -/
@@ -6756,7 +6756,7 @@ theorem one_le_finrank_congruentNumberCurve_1238 :
 
 /-- `1238` is a congruent number, since `E_1238` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1238 : (1238 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1238)
 
 /-- `E_1239` has rank at least `1`: `(2486512 / 1369, 2866985884 / 50653)` has infinite order, since `y ≠ 0`. -/
@@ -6767,7 +6767,7 @@ theorem one_le_finrank_congruentNumberCurve_1239 :
 
 /-- `1239` is a congruent number, since `E_1239` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1239 : (1239 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1239)
 
 /-- `E_1240` has rank at least `1`: `(-279, 20181)` has infinite order, since `y ≠ 0`. -/
@@ -6778,7 +6778,7 @@ theorem one_le_finrank_congruentNumberCurve_1240 :
 
 /-- `1240` is a congruent number, since `E_1240` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1240 : (1240 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1240)
 
 /-- `E_1244` has rank at least `1`: `(1261592269386574447486564 / 212401606787096133169, 1385600822648292311070746098356920640 / 3095541970361148698505355529303)` has infinite order, since `y ≠ 0`. -/
@@ -6789,7 +6789,7 @@ theorem one_le_finrank_congruentNumberCurve_1244 :
 
 /-- `1244` is a congruent number, since `E_1244` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1244 : (1244 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1244)
 
 /-- `E_1245` has rank at least `1`: `(-218405 / 7921, 4607593100 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -6800,7 +6800,7 @@ theorem one_le_finrank_congruentNumberCurve_1245 :
 
 /-- `1245` is a congruent number, since `E_1245` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1245 : (1245 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1245)
 
 /-- `E_1246` has rank at least `1`: `(3362, 181056)` has infinite order, since `y ≠ 0`. -/
@@ -6811,7 +6811,7 @@ theorem one_le_finrank_congruentNumberCurve_1246 :
 
 /-- `1246` is a congruent number, since `E_1246` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1246 : (1246 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1246)
 
 /-- `E_1247` has rank at least `1`: `(14339795961207213025 / 151917136768089, 54297090249956927980883934580 / 1872449655969567622563)` has infinite order, since `y ≠ 0`. -/
@@ -6822,7 +6822,7 @@ theorem one_le_finrank_congruentNumberCurve_1247 :
 
 /-- `1247` is a congruent number, since `E_1247` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1247 : (1247 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1247)
 
 /-- `E_1248` has rank at least `1`: `(-48, 8640)` has infinite order, since `y ≠ 0`. -/
@@ -6833,7 +6833,7 @@ theorem one_le_finrank_congruentNumberCurve_1248 :
 
 /-- `1248` is a congruent number, since `E_1248` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1248 : (1248 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1248)
 
 /-- `E_1253` has rank at least `1`: `(-17407686123583 / 19518325264, 71671829068783425825 / 2726866185982912)` has infinite order, since `y ≠ 0`. -/
@@ -6844,7 +6844,7 @@ theorem one_le_finrank_congruentNumberCurve_1253 :
 
 /-- `1253` is a congruent number, since `E_1253` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1253 : (1253 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1253)
 
 /-- `E_1255` has rank at least `1`: `(423430512275698225 / 23035027468324, 274889837864920433464067775 / 110556199703726608168)` has infinite order, since `y ≠ 0`. -/
@@ -6855,7 +6855,7 @@ theorem one_le_finrank_congruentNumberCurve_1255 :
 
 /-- `1255` is a congruent number, since `E_1255` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1255 : (1255 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1255)
 
 /-- `E_1261` has rank at least `1`: `(-44729712036 / 38502025, 3993024976796562 / 238905065125)` has infinite order, since `y ≠ 0`. -/
@@ -6866,7 +6866,7 @@ theorem one_le_finrank_congruentNumberCurve_1261 :
 
 /-- `1261` is a congruent number, since `E_1261` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1261 : (1261 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1261)
 
 /-- `E_1262` has rank at least `1`: `(159775866232156752578196898240019786030131133594225587859351442 / 41300241152606299877054444421252007677485163976273228393009, 1909126847774452038977138461043057253318141469560977025317518967370163385583501175356560008080 / 8393225303896737725126837340209075030098223584115532683396127324979183687070058208893527)` has infinite order, since `y ≠ 0`. -/
@@ -6877,7 +6877,7 @@ theorem one_le_finrank_congruentNumberCurve_1262 :
 
 /-- `1262` is a congruent number, since `E_1262` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1262 : (1262 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1262)
 
 /-- `E_1263` has rank at least `1`: `(-5840919194832396900 / 5252433857900329, 7600933274011974181013732010 / 380663194881332342139733)` has infinite order, since `y ≠ 0`. -/
@@ -6888,7 +6888,7 @@ theorem one_le_finrank_congruentNumberCurve_1263 :
 
 /-- `1263` is a congruent number, since `E_1263` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1263 : (1263 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1263)
 
 /-- `E_1264` has rank at least `1`: `(5375235856 / 25921, 394083470976000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -6899,7 +6899,7 @@ theorem one_le_finrank_congruentNumberCurve_1264 :
 
 /-- `1264` is a congruent number, since `E_1264` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1264 : (1264 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1264)
 
 /-- `E_1268` has rank at least `1`: `(-1134431402358229127824 / 8710577587017625225, 370043180200730761494174001601424 / 25708126615432888593541097125)` has infinite order, since `y ≠ 0`. -/
@@ -6910,7 +6910,7 @@ theorem one_le_finrank_congruentNumberCurve_1268 :
 
 /-- `1268` is a congruent number, since `E_1268` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1268 : (1268 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1268)
 
 /-- `E_1269` has rank at least `1`: `(1323, 13608)` has infinite order, since `y ≠ 0`. -/
@@ -6921,7 +6921,7 @@ theorem one_le_finrank_congruentNumberCurve_1269 :
 
 /-- `1269` is a congruent number, since `E_1269` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1269 : (1269 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1269)
 
 /-- `E_1270` has rank at least `1`: `(-579103220 / 2436721, 73155518831100 / 3803721481)` has infinite order, since `y ≠ 0`. -/
@@ -6932,7 +6932,7 @@ theorem one_le_finrank_congruentNumberCurve_1270 :
 
 /-- `1270` is a congruent number, since `E_1270` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1270 : (1270 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1270)
 
 /-- `E_1271` has rank at least `1`: `(-15376 / 25, 3448068 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -6943,7 +6943,7 @@ theorem one_le_finrank_congruentNumberCurve_1271 :
 
 /-- `1271` is a congruent number, since `E_1271` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1271 : (1271 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1271)
 
 /-- `E_1272` has rank at least `1`: `(-20184 / 25, 3491136 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -6954,7 +6954,7 @@ theorem one_le_finrank_congruentNumberCurve_1272 :
 
 /-- `1272` is a congruent number, since `E_1272` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1272 : (1272 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1272)
 
 /-- `E_1276` has rank at least `1`: `(-4356 / 169, 14229600 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -6965,7 +6965,7 @@ theorem one_le_finrank_congruentNumberCurve_1276 :
 
 /-- `1276` is a congruent number, since `E_1276` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1276 : (1276 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1276)
 
 /-- `E_1277` has rank at least `1`: `(-2514437188485841484520952004441141500471866554630640591010522952139734404 / 5041430618075078914513828780110565409017770058640224293050494701349225, 9397750933211144481307977314075512286114350892834236740471891603023854968699040015229209185875053649502242394 / 357956861804375939463523368742035678447786216840963693399483897067893502952045132966171224965433315619125)` has infinite order, since `y ≠ 0`. -/
@@ -6976,7 +6976,7 @@ theorem one_le_finrank_congruentNumberCurve_1277 :
 
 /-- `1277` is a congruent number, since `E_1277` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1277 : (1277 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1277)
 
 /-- `E_1278` has rank at least `1`: `(91483320258 / 66961489, 9781327307133360 / 547945864487)` has infinite order, since `y ≠ 0`. -/
@@ -6987,7 +6987,7 @@ theorem one_le_finrank_congruentNumberCurve_1278 :
 
 /-- `1278` is a congruent number, since `E_1278` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1278 : (1278 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1278)
 
 /-- `E_1279` has rank at least `1`: `(6942692630289968340546251795590791137612652481 / 3129792376823385333128450572476386261050561, 472646356951592176553112042761092994984482093916041530028360792204800 / 5536984306847225657840455896278025342326376056110681951763377441)` has infinite order, since `y ≠ 0`. -/
@@ -6998,7 +6998,7 @@ theorem one_le_finrank_congruentNumberCurve_1279 :
 
 /-- `1279` is a congruent number, since `E_1279` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1279 : (1279 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1279)
 
 /-- `E_1280` has rank at least `1`: `(-1024, 24576)` has infinite order, since `y ≠ 0`. -/
@@ -7009,7 +7009,7 @@ theorem one_le_finrank_congruentNumberCurve_1280 :
 
 /-- `1280` is a congruent number, since `E_1280` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1280 : (1280 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1280)
 
 /-- `E_1285` has rank at least `1`: `(-69856164 / 1221025, 13100841353166 / 1349232625)` has infinite order, since `y ≠ 0`. -/
@@ -7020,7 +7020,7 @@ theorem one_le_finrank_congruentNumberCurve_1285 :
 
 /-- `1285` is a congruent number, since `E_1285` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1285 : (1285 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1285)
 
 /-- `E_1286` has rank at least `1`: `(-214994828776319477733032642 / 512014075617398816080161, 9125500276008651623292298900140349129928 / 366372485075314997178299301979247409)` has infinite order, since `y ≠ 0`. -/
@@ -7031,7 +7031,7 @@ theorem one_le_finrank_congruentNumberCurve_1286 :
 
 /-- `1286` is a congruent number, since `E_1286` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1286 : (1286 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1286)
 
 /-- `E_1287` has rank at least `1`: `(-264407 / 11236, 7434540685 / 1191016)` has infinite order, since `y ≠ 0`. -/
@@ -7042,7 +7042,7 @@ theorem one_le_finrank_congruentNumberCurve_1287 :
 
 /-- `1287` is a congruent number, since `E_1287` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1287 : (1287 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1287)
 
 /-- `E_1293` has rank at least `1`: `(51824339218868124243 / 51256908128449, 373078571264409069110356141320 / 366968349256460871457)` has infinite order, since `y ≠ 0`. -/
@@ -7053,7 +7053,7 @@ theorem one_le_finrank_congruentNumberCurve_1293 :
 
 /-- `1293` is a congruent number, since `E_1293` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1293 : (1293 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1293)
 
 /-- `E_1294` has rank at least `1`: `(98724939721298 / 70484409121, 375462617447288304912 / 18712835293125169)` has infinite order, since `y ≠ 0`. -/
@@ -7064,7 +7064,7 @@ theorem one_le_finrank_congruentNumberCurve_1294 :
 
 /-- `1294` is a congruent number, since `E_1294` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1294 : (1294 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1294)
 
 /-- `E_1295` has rank at least `1`: `(-1225, 14700)` has infinite order, since `y ≠ 0`. -/
@@ -7075,7 +7075,7 @@ theorem one_le_finrank_congruentNumberCurve_1295 :
 
 /-- `1295` is a congruent number, since `E_1295` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1295 : (1295 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1295)
 
 /-- `E_1300` has rank at least `1`: `(-144, 15504)` has infinite order, since `y ≠ 0`. -/
@@ -7086,7 +7086,7 @@ theorem one_le_finrank_congruentNumberCurve_1300 :
 
 /-- `1300` is a congruent number, since `E_1300` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1300 : (1300 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1300)
 
 /-- `E_1301` has rank at least `1`: `(-5965610512938144440303509208182084 / 9716888983729680891570101439025, 860853228443510071470793416711944702422180939008714 / 30289413310163362577910493148031889101194163625)` has infinite order, since `y ≠ 0`. -/
@@ -7097,7 +7097,7 @@ theorem one_le_finrank_congruentNumberCurve_1301 :
 
 /-- `1301` is a congruent number, since `E_1301` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1301 : (1301 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1301)
 
 /-- `E_1302` has rank at least `1`: `(-150, 15840)` has infinite order, since `y ≠ 0`. -/
@@ -7108,7 +7108,7 @@ theorem one_le_finrank_congruentNumberCurve_1302 :
 
 /-- `1302` is a congruent number, since `E_1302` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1302 : (1302 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1302)
 
 /-- `E_1303` has rank at least `1`: `(29291971795290431846121963348869523948436906187102624812846553383291319709756202449026657694686211967225 / 13072670634324364943247659777714574760859099811031629042262937893090489872416706466735944462971288689, 128973332708189174138439070058509570142439365595821679020895970201120432843982038927337959121254798336891248235818402441774700463241246793857227141539551240 / 1494673996294923456885435783871665386280747257497505442779445175805574073307593647365185361015645981928323313122074228871703411932811717396267367760887)` has infinite order, since `y ≠ 0`. -/
@@ -7119,7 +7119,7 @@ theorem one_le_finrank_congruentNumberCurve_1303 :
 
 /-- `1303` is a congruent number, since `E_1303` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1303 : (1303 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1303)
 
 /-- `E_1304` has rank at least `1`: `(-18125318408 / 13905441, 69626504229184 / 51853389489)` has infinite order, since `y ≠ 0`. -/
@@ -7130,7 +7130,7 @@ theorem one_le_finrank_congruentNumberCurve_1304 :
 
 /-- `1304` is a congruent number, since `E_1304` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1304 : (1304 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1304)
 
 /-- `E_1308` has rank at least `1`: `(-82771290000 / 63504961, 2006135268152400 / 506071034209)` has infinite order, since `y ≠ 0`. -/
@@ -7141,7 +7141,7 @@ theorem one_le_finrank_congruentNumberCurve_1308 :
 
 /-- `1308` is a congruent number, since `E_1308` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1308 : (1308 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1308)
 
 /-- `E_1309` has rank at least `1`: `(-11492 / 9, 278018 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -7152,7 +7152,7 @@ theorem one_le_finrank_congruentNumberCurve_1309 :
 
 /-- `1309` is a congruent number, since `E_1309` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1309 : (1309 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1309)
 
 /-- `E_1310` has rank at least `1`: `(-498704824890 / 3232036201, 2969173455226734600 / 183744490063051)` has infinite order, since `y ≠ 0`. -/
@@ -7163,7 +7163,7 @@ theorem one_le_finrank_congruentNumberCurve_1310 :
 
 /-- `1310` is a congruent number, since `E_1310` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1310 : (1310 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1310)
 
 /-- `E_1311` has rank at least `1`: `(-228, 19494)` has infinite order, since `y ≠ 0`. -/
@@ -7174,7 +7174,7 @@ theorem one_le_finrank_congruentNumberCurve_1311 :
 
 /-- `1311` is a congruent number, since `E_1311` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1311 : (1311 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1311)
 
 /-- `E_1317` has rank at least `1`: `(-471042835306272209115619324464650547 / 20286280439639686358914680300647041, 18333732540080395975387990019906067797808130574442509460 / 2889373181074896064249540053632583512287886198987839)` has infinite order, since `y ≠ 0`. -/
@@ -7185,7 +7185,7 @@ theorem one_le_finrank_congruentNumberCurve_1317 :
 
 /-- `1317` is a congruent number, since `E_1317` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1317 : (1317 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1317)
 
 /-- `E_1318` has rank at least `1`: `(-7454601914427225609864962 / 6722470808109219166641, 13074842985951691265696278993159398440 / 551179920091869087441922345171689)` has infinite order, since `y ≠ 0`. -/
@@ -7196,7 +7196,7 @@ theorem one_le_finrank_congruentNumberCurve_1318 :
 
 /-- `1318` is a congruent number, since `E_1318` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1318 : (1318 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1318)
 
 /-- `E_1319` has rank at least `1`: `(8343860417847975923482931362368379637659801 / 3027648214386450874175751900062238498721, 21162077222950650255677089172412767201956651831784107856743962840 / 166593525496085742131938145780214399017906579963153855605519)` has infinite order, since `y ≠ 0`. -/
@@ -7207,7 +7207,7 @@ theorem one_le_finrank_congruentNumberCurve_1319 :
 
 /-- `1319` is a congruent number, since `E_1319` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1319 : (1319 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1319)
 
 /-- `E_1325` has rank at least `1`: `(-1158313156 / 1413721, 50101876246422 / 1680914269)` has infinite order, since `y ≠ 0`. -/
@@ -7218,7 +7218,7 @@ theorem one_le_finrank_congruentNumberCurve_1325 :
 
 /-- `1325` is a congruent number, since `E_1325` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1325 : (1325 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1325)
 
 /-- `E_1326` has rank at least `1`: `(-26, 6760)` has infinite order, since `y ≠ 0`. -/
@@ -7229,7 +7229,7 @@ theorem one_le_finrank_congruentNumberCurve_1326 :
 
 /-- `1326` is a congruent number, since `E_1326` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1326 : (1326 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1326)
 
 /-- `E_1327` has rank at least `1`: `(131170145276187479943285223939094567643426727991035688939696765626137094527633025 / 40605036909185894709123838099790121813514658846974055104534508588339563009201, 1369681400210752733389542326565680963308630450027492470906581234478837790326523094796611977167566845321316411530265964480 / 8182195732755730647420862173988774228510019623296799087506471239830990945919456045080492768952269851573755008253801)` has infinite order, since `y ≠ 0`. -/
@@ -7240,7 +7240,7 @@ theorem one_le_finrank_congruentNumberCurve_1327 :
 
 /-- `1327` is a congruent number, since `E_1327` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1327 : (1327 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1327)
 
 /-- `E_1332` has rank at least `1`: `(28783225 / 49, 154421605115 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -7251,7 +7251,7 @@ theorem one_le_finrank_congruentNumberCurve_1332 :
 
 /-- `1332` is a congruent number, since `E_1332` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1332 : (1332 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1332)
 
 /-- `E_1333` has rank at least `1`: `(1315516 / 225, 1469105686 / 3375)` has infinite order, since `y ≠ 0`. -/
@@ -7262,7 +7262,7 @@ theorem one_le_finrank_congruentNumberCurve_1333 :
 
 /-- `1333` is a congruent number, since `E_1333` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1333 : (1333 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1333)
 
 /-- `E_1334` has rank at least `1`: `(-406847 / 2304, 1943189983 / 110592)` has infinite order, since `y ≠ 0`. -/
@@ -7273,7 +7273,7 @@ theorem one_le_finrank_congruentNumberCurve_1334 :
 
 /-- `1334` is a congruent number, since `E_1334` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1334 : (1334 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1334)
 
 /-- `E_1335` has rank at least `1`: `(177555625 / 2809, 2365400966500 / 148877)` has infinite order, since `y ≠ 0`. -/
@@ -7284,7 +7284,7 @@ theorem one_le_finrank_congruentNumberCurve_1335 :
 
 /-- `1335` is a congruent number, since `E_1335` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1335 : (1335 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1335)
 
 /-- `E_1336` has rank at least `1`: `(35219915204168 / 12857972449, 182469588746552658048 / 1458004069909457)` has infinite order, since `y ≠ 0`. -/
@@ -7295,7 +7295,7 @@ theorem one_le_finrank_congruentNumberCurve_1336 :
 
 /-- `1336` is a congruent number, since `E_1336` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1336 : (1336 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1336)
 
 /-- `E_1340` has rank at least `1`: `(294808900 / 13689, 5052060965600 / 1601613)` has infinite order, since `y ≠ 0`. -/
@@ -7306,7 +7306,7 @@ theorem one_le_finrank_congruentNumberCurve_1340 :
 
 /-- `1340` is a congruent number, since `E_1340` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1340 : (1340 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1340)
 
 /-- `E_1341` has rank at least `1`: `(-509796 / 625, 474990642 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -7317,7 +7317,7 @@ theorem one_le_finrank_congruentNumberCurve_1341 :
 
 /-- `1341` is a congruent number, since `E_1341` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1341 : (1341 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1341)
 
 /-- `E_1342` has rank at least `1`: `(-4152890114620038 / 11189138730289, 929919347904616146634920 / 37427859268175119913)` has infinite order, since `y ≠ 0`. -/
@@ -7328,7 +7328,7 @@ theorem one_le_finrank_congruentNumberCurve_1342 :
 
 /-- `1342` is a congruent number, since `E_1342` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1342 : (1342 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1342)
 
 /-- `E_1343` has rank at least `1`: `(2297948883820677025 / 1699751859434209, 399763643958254345803194720 / 70077449549090962059823)` has infinite order, since `y ≠ 0`. -/
@@ -7339,7 +7339,7 @@ theorem one_le_finrank_congruentNumberCurve_1343 :
 
 /-- `1343` is a congruent number, since `E_1343` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1343 : (1343 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1343)
 
 /-- `E_1344` has rank at least `1`: `(-192, 18432)` has infinite order, since `y ≠ 0`. -/
@@ -7350,7 +7350,7 @@ theorem one_le_finrank_congruentNumberCurve_1344 :
 
 /-- `1344` is a congruent number, since `E_1344` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1344 : (1344 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1344)
 
 /-- `E_1349` has rank at least `1`: `(174291647144177199691 / 46017866352169009, 2150091172527251875757390248560 / 9871649287721602486916777)` has infinite order, since `y ≠ 0`. -/
@@ -7361,7 +7361,7 @@ theorem one_le_finrank_congruentNumberCurve_1349 :
 
 /-- `1349` is a congruent number, since `E_1349` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1349 : (1349 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1349)
 
 /-- `E_1350` has rank at least `1`: `(-450, 27000)` has infinite order, since `y ≠ 0`. -/
@@ -7372,7 +7372,7 @@ theorem one_le_finrank_congruentNumberCurve_1350 :
 
 /-- `1350` is a congruent number, since `E_1350` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1350 : (1350 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1350)
 
 /-- `E_1351` has rank at least `1`: `(59248 / 9, 14114548 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -7383,7 +7383,7 @@ theorem one_le_finrank_congruentNumberCurve_1351 :
 
 /-- `1351` is a congruent number, since `E_1351` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1351 : (1351 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1351)
 
 /-- `E_1357` has rank at least `1`: `(4433210725632275 / 11076931009, 295171937847479739619320 / 1165813757904223)` has infinite order, since `y ≠ 0`. -/
@@ -7394,7 +7394,7 @@ theorem one_le_finrank_congruentNumberCurve_1357 :
 
 /-- `1357` is a congruent number, since `E_1357` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1357 : (1357 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1357)
 
 /-- `E_1358` has rank at least `1`: `(229842, 110188560)` has infinite order, since `y ≠ 0`. -/
@@ -7405,7 +7405,7 @@ theorem one_le_finrank_congruentNumberCurve_1358 :
 
 /-- `1358` is a congruent number, since `E_1358` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1358 : (1358 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1358)
 
 /-- `E_1359` has rank at least `1`: `(1361889 / 529, 1349845560 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -7416,7 +7416,7 @@ theorem one_le_finrank_congruentNumberCurve_1359 :
 
 /-- `1359` is a congruent number, since `E_1359` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1359 : (1359 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1359)
 
 /-- `E_1360` has rank at least `1`: `(-576, 29568)` has infinite order, since `y ≠ 0`. -/
@@ -7427,7 +7427,7 @@ theorem one_le_finrank_congruentNumberCurve_1360 :
 
 /-- `1360` is a congruent number, since `E_1360` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1360 : (1360 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1360)
 
 /-- `E_1364` has rank at least `1`: `(-503756 / 529, 366659040 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -7438,7 +7438,7 @@ theorem one_le_finrank_congruentNumberCurve_1364 :
 
 /-- `1364` is a congruent number, since `E_1364` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1364 : (1364 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1364)
 
 /-- `E_1365` has rank at least `1`: `(2835, 132300)` has infinite order, since `y ≠ 0`. -/
@@ -7449,7 +7449,7 @@ theorem one_le_finrank_congruentNumberCurve_1365 :
 
 /-- `1365` is a congruent number, since `E_1365` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1365 : (1365 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1365)
 
 /-- `E_1366` has rank at least `1`: `(-22540399235662954635144796418 / 16501248360143696423257929, 17634210788458678070087900018157638804536 / 67030923276427129907193760185531937467)` has infinite order, since `y ≠ 0`. -/
@@ -7460,7 +7460,7 @@ theorem one_le_finrank_congruentNumberCurve_1366 :
 
 /-- `1366` is a congruent number, since `E_1366` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1366 : (1366 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1366)
 
 /-- `E_1367` has rank at least `1`: `(6077768958095767422139155081735076446929285197225 / 2699847339770127308648621830451632422437560801, 11904699117274964219418362669601694549261253626727987849571492986741858760 / 140284216893921489103517620761495633604510340779244774488380672299951)` has infinite order, since `y ≠ 0`. -/
@@ -7471,7 +7471,7 @@ theorem one_le_finrank_congruentNumberCurve_1367 :
 
 /-- `1367` is a congruent number, since `E_1367` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1367 : (1367 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1367)
 
 /-- `E_1368` has rank at least `1`: `(-7688 / 9, 843200 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -7482,7 +7482,7 @@ theorem one_le_finrank_congruentNumberCurve_1368 :
 
 /-- `1368` is a congruent number, since `E_1368` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1368 : (1368 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1368)
 
 /-- `E_1372` has rank at least `1`: `(4900, 329280)` has infinite order, since `y ≠ 0`. -/
@@ -7493,7 +7493,7 @@ theorem one_le_finrank_congruentNumberCurve_1372 :
 
 /-- `1372` is a congruent number, since `E_1372` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1372 : (1372 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1372)
 
 /-- `E_1373` has rank at least `1`: `(-1618385695844546482620978712751613587591423835044221251186580021015029975307660605316 / 897357134192504111293327305023761918170901709542832708590128003558234322685924790025, 1567387930099992121281154247581022538072681558124843117299266408345841641754517584675265278309117415000239337501881397542891585498 / 850056866583160828455932531899524475860077351991645839503382937917599547439787049743572380586080221399818568543027340743425125)` has infinite order, since `y ≠ 0`. -/
@@ -7504,7 +7504,7 @@ theorem one_le_finrank_congruentNumberCurve_1373 :
 
 /-- `1373` is a congruent number, since `E_1373` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1373 : (1373 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1373)
 
 /-- `E_1374` has rank at least `1`: `(-805024836867 / 1558749361, 1780707044202413913 / 61540983521641)` has infinite order, since `y ≠ 0`. -/
@@ -7515,7 +7515,7 @@ theorem one_le_finrank_congruentNumberCurve_1374 :
 
 /-- `1374` is a congruent number, since `E_1374` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1374 : (1374 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1374)
 
 /-- `E_1375` has rank at least `1`: `(-484, 28314)` has infinite order, since `y ≠ 0`. -/
@@ -7526,7 +7526,7 @@ theorem one_le_finrank_congruentNumberCurve_1375 :
 
 /-- `1375` is a congruent number, since `E_1375` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1375 : (1375 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1375)
 
 /-- `E_1376` has rank at least `1`: `(-9248 / 9, 792064 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -7537,7 +7537,7 @@ theorem one_le_finrank_congruentNumberCurve_1376 :
 
 /-- `1376` is a congruent number, since `E_1376` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1376 : (1376 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1376)
 
 /-- `E_1381` has rank at least `1`: `(-7286097924919991055098325924 / 34548985449774543887265025, 4024876736806547917525664955921562973521074 / 203073356864620853482416712198796362625)` has infinite order, since `y ≠ 0`. -/
@@ -7548,7 +7548,7 @@ theorem one_le_finrank_congruentNumberCurve_1381 :
 
 /-- `1381` is a congruent number, since `E_1381` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1381 : (1381 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1381)
 
 /-- `E_1382` has rank at least `1`: `(-22277650935139859032356969828127436789436885648253082244482 / 586393767949730876774632104454938521097117815597999520849, 120911588920666686544134022360453230775485060007325222155734562082674293661661117847394840 / 14199858578914609388804503690204570828021654334851015932507224948983666560120495819993)` has infinite order, since `y ≠ 0`. -/
@@ -7559,7 +7559,7 @@ theorem one_le_finrank_congruentNumberCurve_1382 :
 
 /-- `1382` is a congruent number, since `E_1382` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1382 : (1382 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1382)
 
 /-- `E_1383` has rank at least `1`: `(-69705801 / 235225, 2652982147332 / 114084125)` has infinite order, since `y ≠ 0`. -/
@@ -7570,7 +7570,7 @@ theorem one_le_finrank_congruentNumberCurve_1383 :
 
 /-- `1383` is a congruent number, since `E_1383` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1383 : (1383 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1383)
 
 /-- `E_1389` has rank at least `1`: `(-412872521870667 / 3326104185121, 93498550597491857473068 / 6066019094760460081)` has infinite order, since `y ≠ 0`. -/
@@ -7581,7 +7581,7 @@ theorem one_le_finrank_congruentNumberCurve_1389 :
 
 /-- `1389` is a congruent number, since `E_1389` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1389 : (1389 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1389)
 
 /-- `E_1390` has rank at least `1`: `(-6898315747210 / 35318060761, 127659359093104137000 / 6637358476875491)` has infinite order, since `y ≠ 0`. -/
@@ -7592,7 +7592,7 @@ theorem one_le_finrank_congruentNumberCurve_1390 :
 
 /-- `1390` is a congruent number, since `E_1390` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1390 : (1390 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1390)
 
 /-- `E_1391` has rank at least `1`: `(515715005689 / 202037796, 310530487194798715 / 2871765232344)` has infinite order, since `y ≠ 0`. -/
@@ -7603,7 +7603,7 @@ theorem one_le_finrank_congruentNumberCurve_1391 :
 
 /-- `1391` is a congruent number, since `E_1391` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1391 : (1391 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1391)
 
 /-- `E_1392` has rank at least `1`: `(-853776 / 625, 154522368 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -7614,7 +7614,7 @@ theorem one_le_finrank_congruentNumberCurve_1392 :
 
 /-- `1392` is a congruent number, since `E_1392` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1392 : (1392 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1392)
 
 /-- `E_1396` has rank at least `1`: `(-51738051600 / 55547209, 13138116039040560 / 413993348677)` has infinite order, since `y ≠ 0`. -/
@@ -7625,7 +7625,7 @@ theorem one_le_finrank_congruentNumberCurve_1396 :
 
 /-- `1396` is a congruent number, since `E_1396` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1396 : (1396 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1396)
 
 /-- `E_1397` has rank at least `1`: `(2475, 101640)` has infinite order, since `y ≠ 0`. -/
@@ -7636,7 +7636,7 @@ theorem one_le_finrank_congruentNumberCurve_1397 :
 
 /-- `1397` is a congruent number, since `E_1397` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1397 : (1397 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1397)
 
 /-- `E_1398` has rank at least `1`: `(-167042 / 121, 10901080 / 1331)` has infinite order, since `y ≠ 0`. -/
@@ -7647,7 +7647,7 @@ theorem one_le_finrank_congruentNumberCurve_1398 :
 
 /-- `1398` is a congruent number, since `E_1398` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1398 : (1398 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1398)
 
 /-- `E_1399` has rank at least `1`: `(20229893180685241 / 13603401981841, 975751305496570386863640 / 50173141858182541639)` has infinite order, since `y ≠ 0`. -/
@@ -7658,7 +7658,7 @@ theorem one_le_finrank_congruentNumberCurve_1399 :
 
 /-- `1399` is a congruent number, since `E_1399` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1399 : (1399 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1399)
 
 /-- `E_1400` has rank at least `1`: `(-175, 18375)` has infinite order, since `y ≠ 0`. -/
@@ -7669,7 +7669,7 @@ theorem one_le_finrank_congruentNumberCurve_1400 :
 
 /-- `1400` is a congruent number, since `E_1400` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1400 : (1400 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1400)
 
 /-- `E_1404` has rank at least `1`: `(-1296, 19440)` has infinite order, since `y ≠ 0`. -/
@@ -7680,7 +7680,7 @@ theorem one_le_finrank_congruentNumberCurve_1404 :
 
 /-- `1404` is a congruent number, since `E_1404` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1404 : (1404 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1404)
 
 /-- `E_1405` has rank at least `1`: `(2205, 79800)` has infinite order, since `y ≠ 0`. -/
@@ -7691,7 +7691,7 @@ theorem one_le_finrank_congruentNumberCurve_1405 :
 
 /-- `1405` is a congruent number, since `E_1405` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1405 : (1405 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1405)
 
 /-- `E_1406` has rank at least `1`: `(-38, 8664)` has infinite order, since `y ≠ 0`. -/
@@ -7702,7 +7702,7 @@ theorem one_le_finrank_congruentNumberCurve_1406 :
 
 /-- `1406` is a congruent number, since `E_1406` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1406 : (1406 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1406)
 
 /-- `E_1407` has rank at least `1`: `(-5579716023 / 22033636, 2277905000003325 / 103425887384)` has infinite order, since `y ≠ 0`. -/
@@ -7713,7 +7713,7 @@ theorem one_le_finrank_congruentNumberCurve_1407 :
 
 /-- `1407` is a congruent number, since `E_1407` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1407 : (1407 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1407)
 
 /-- `E_1408` has rank at least `1`: `(-128 / 9, 143360 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -7724,7 +7724,7 @@ theorem one_le_finrank_congruentNumberCurve_1408 :
 
 /-- `1408` is a congruent number, since `E_1408` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1408 : (1408 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1408)
 
 /-- `E_1413` has rank at least `1`: `(-1495226085013667407867236 / 2825630694251145858025, 4526863860334527055929927009684114162 / 150201095200135518108761470235125)` has infinite order, since `y ≠ 0`. -/
@@ -7735,7 +7735,7 @@ theorem one_le_finrank_congruentNumberCurve_1413 :
 
 /-- `1413` is a congruent number, since `E_1413` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1413 : (1413 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1413)
 
 /-- `E_1414` has rank at least `1`: `(1034236350 / 20449, 33247569350520 / 2924207)` has infinite order, since `y ≠ 0`. -/
@@ -7746,7 +7746,7 @@ theorem one_le_finrank_congruentNumberCurve_1414 :
 
 /-- `1414` is a congruent number, since `E_1414` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1414 : (1414 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1414)
 
 /-- `E_1415` has rank at least `1`: `(343917025 / 103041, 5776414774100 / 33076161)` has infinite order, since `y ≠ 0`. -/
@@ -7757,7 +7757,7 @@ theorem one_le_finrank_congruentNumberCurve_1415 :
 
 /-- `1415` is a congruent number, since `E_1415` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1415 : (1415 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1415)
 
 /-- `E_1421` has rank at least `1`: `(142129 / 100, 1082367 / 1000)` has infinite order, since `y ≠ 0`. -/
@@ -7768,7 +7768,7 @@ theorem one_le_finrank_congruentNumberCurve_1421 :
 
 /-- `1421` is a congruent number, since `E_1421` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1421 : (1421 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1421)
 
 /-- `E_1422` has rank at least `1`: `(24262578 / 2401, 118321132320 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -7779,7 +7779,7 @@ theorem one_le_finrank_congruentNumberCurve_1422 :
 
 /-- `1422` is a congruent number, since `E_1422` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1422 : (1422 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1422)
 
 /-- `E_1423` has rank at least `1`: `(106362486817831656733463875526580477327556210291598931844527025 / 11795443948976176097991919362376113430062314479948487003329, 1083194658962284670099131915895295860825035625244095527078298537010541518343774051290359706480 / 1281065798892011858860894180637581559739433293358778801128252836157599970348324518611233)` has infinite order, since `y ≠ 0`. -/
@@ -7790,7 +7790,7 @@ theorem one_le_finrank_congruentNumberCurve_1423 :
 
 /-- `1423` is a congruent number, since `E_1423` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1423 : (1423 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1423)
 
 /-- `E_1428` has rank at least `1`: `(-272, 23120)` has infinite order, since `y ≠ 0`. -/
@@ -7801,7 +7801,7 @@ theorem one_le_finrank_congruentNumberCurve_1428 :
 
 /-- `1428` is a congruent number, since `E_1428` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1428 : (1428 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1428)
 
 /-- `E_1429` has rank at least `1`: `(-69706735726598817458821992823254028666802301272490460711124126439157560053124 / 294748989002660671354968256890759896345200115163344203080881574527657580625, 109670912016123710946187442368931005760375143122715644802555904505652776034263510051782547956584752359446857833553126 / 5060325883658600907750007250898918250931906092951304926634905363178667483323887729144875578911605002390525265625)` has infinite order, since `y ≠ 0`. -/
@@ -7812,7 +7812,7 @@ theorem one_le_finrank_congruentNumberCurve_1429 :
 
 /-- `1429` is a congruent number, since `E_1429` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1429 : (1429 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1429)
 
 /-- `E_1430` has rank at least `1`: `(31850, 5678400)` has infinite order, since `y ≠ 0`. -/
@@ -7823,7 +7823,7 @@ theorem one_le_finrank_congruentNumberCurve_1430 :
 
 /-- `1430` is a congruent number, since `E_1430` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1430 : (1430 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1430)
 
 /-- `E_1431` has rank at least `1`: `(-585225 / 841, 804470940 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -7834,7 +7834,7 @@ theorem one_le_finrank_congruentNumberCurve_1431 :
 
 /-- `1431` is a congruent number, since `E_1431` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1431 : (1431 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1431)
 
 /-- `E_1432` has rank at least `1`: `(-4292044974666248 / 7687759927761, 664160363284332313403200 / 21315705884264297241)` has infinite order, since `y ≠ 0`. -/
@@ -7845,7 +7845,7 @@ theorem one_le_finrank_congruentNumberCurve_1432 :
 
 /-- `1432` is a congruent number, since `E_1432` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1432 : (1432 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1432)
 
 /-- `E_1436` has rank at least `1`: `(26422334098468324 / 114939841, 4294936720853164900449600 / 1232270035361)` has infinite order, since `y ≠ 0`. -/
@@ -7856,7 +7856,7 @@ theorem one_le_finrank_congruentNumberCurve_1436 :
 
 /-- `1436` is a congruent number, since `E_1436` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1436 : (1436 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1436)
 
 /-- `E_1437` has rank at least `1`: `(2173528545733425027 / 109230236060929, 3196042892247695081443147800 / 1141600915359960902783)` has infinite order, since `y ≠ 0`. -/
@@ -7867,7 +7867,7 @@ theorem one_le_finrank_congruentNumberCurve_1437 :
 
 /-- `1437` is a congruent number, since `E_1437` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1437 : (1437 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1437)
 
 /-- `E_1438` has rank at least `1`: `(10750512608140363531568634242 / 3566984215994259778020241, 979606588395441019873871452260981344863680 / 6736770946291387233018913082841652039)` has infinite order, since `y ≠ 0`. -/
@@ -7878,7 +7878,7 @@ theorem one_le_finrank_congruentNumberCurve_1438 :
 
 /-- `1438` is a congruent number, since `E_1438` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1438 : (1438 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1438)
 
 /-- `E_1439` has rank at least `1`: `(1938009783830711472038189090804413341316455274081 / 65445901477794568657730908027329130415147521, 2694762927374303452098053466566537250752547761415782967245443561330676640 / 529448450157088092630476094014169894670220940262186626846047399681)` has infinite order, since `y ≠ 0`. -/
@@ -7889,7 +7889,7 @@ theorem one_le_finrank_congruentNumberCurve_1439 :
 
 /-- `1439` is a congruent number, since `E_1439` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1439 : (1439 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1439)
 
 /-- `E_1445` has rank at least `1`: `(-1156, 29478)` has infinite order, since `y ≠ 0`. -/
@@ -7900,7 +7900,7 @@ theorem one_le_finrank_congruentNumberCurve_1445 :
 
 /-- `1445` is a congruent number, since `E_1445` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1445 : (1445 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1445)
 
 /-- `E_1446` has rank at least `1`: `(1458, 7128)` has infinite order, since `y ≠ 0`. -/
@@ -7911,7 +7911,7 @@ theorem one_le_finrank_congruentNumberCurve_1446 :
 
 /-- `1446` is a congruent number, since `E_1446` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1446 : (1446 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1446)
 
 /-- `E_1447` has rank at least `1`: `(424645022281813917905682501651870245985342086893428840980413814246538655680575032969888569736074252520474934478402897331398025 / 15995533321208214988297735533633293755575862080209394561493545881571611888832334568840516293413639206544687752621512081, 276719048564502347850920451882079489313147756419884203031080260022397713102096743099041227263939854960463920347987175346703361115484310170194270453443783688496923607072041246441636790818680 / 2023010268945100044485373843787140688172544546499590644828441944588628245213737290674759367588655351223955826538549206764067428344876080411961234121378274341896709072523646412729)` has infinite order, since `y ≠ 0`. -/
@@ -7922,7 +7922,7 @@ theorem one_le_finrank_congruentNumberCurve_1447 :
 
 /-- `1447` is a congruent number, since `E_1447` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1447 : (1447 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1447)
 
 /-- `E_1453` has rank at least `1`: `(-590009180581768578387290355809166825990233345152502295292904584234537169489581743458377446690497071390516949799019576786604191498720483443209851716 / 17264717232446857216185835616972744280585135635676529440377116477234397466680988723014312011315503872225582540832942631100028498441201833664948025, 609164117735457433607502355219588863495858111014280464358945090590020175135977073272982756189287209483471040226507117601995798989504127310122359334211848847490126080317895805212417145365148147525704418459387519318650795702 / 71736338256972560905486551987697898970541525688653544960159807525046795860546310212456811915542568049691817386769679616498483060159088561267385888837479864129837916359133986499843356966335489250244821838211656913910125)` has infinite order, since `y ≠ 0`. -/
@@ -7933,7 +7933,7 @@ theorem one_le_finrank_congruentNumberCurve_1453 :
 
 /-- `1453` is a congruent number, since `E_1453` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1453 : (1453 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1453)
 
 /-- `E_1454` has rank at least `1`: `(16961504562 / 7491169, 1693340367850704 / 20503329553)` has infinite order, since `y ≠ 0`. -/
@@ -7944,7 +7944,7 @@ theorem one_le_finrank_congruentNumberCurve_1454 :
 
 /-- `1454` is a congruent number, since `E_1454` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1454 : (1454 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1454)
 
 /-- `E_1455` has rank at least `1`: `(-7338681 / 5329, 6779835972 / 389017)` has infinite order, since `y ≠ 0`. -/
@@ -7955,7 +7955,7 @@ theorem one_le_finrank_congruentNumberCurve_1455 :
 
 /-- `1455` is a congruent number, since `E_1455` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1455 : (1455 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1455)
 
 /-- `E_1460` has rank at least `1`: `(-36004303504 / 221801449, 61065149891635344 / 3303288979957)` has infinite order, since `y ≠ 0`. -/
@@ -7966,7 +7966,7 @@ theorem one_le_finrank_congruentNumberCurve_1460 :
 
 /-- `1460` is a congruent number, since `E_1460` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1460 : (1460 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1460)
 
 /-- `E_1461` has rank at least `1`: `(-215375187 / 208849, 3172010879268 / 95443993)` has infinite order, since `y ≠ 0`. -/
@@ -7977,7 +7977,7 @@ theorem one_le_finrank_congruentNumberCurve_1461 :
 
 /-- `1461` is a congruent number, since `E_1461` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1461 : (1461 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1461)
 
 /-- `E_1462` has rank at least `1`: `(-387, 27735)` has infinite order, since `y ≠ 0`. -/
@@ -7988,7 +7988,7 @@ theorem one_le_finrank_congruentNumberCurve_1462 :
 
 /-- `1462` is a congruent number, since `E_1462` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1462 : (1462 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1462)
 
 /-- `E_1463` has rank at least `1`: `(3388, 177870)` has infinite order, since `y ≠ 0`. -/
@@ -7999,7 +7999,7 @@ theorem one_le_finrank_congruentNumberCurve_1463 :
 
 /-- `1463` is a congruent number, since `E_1463` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1463 : (1463 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1463)
 
 /-- `E_1464` has rank at least `1`: `(-1452, 7128)` has infinite order, since `y ≠ 0`. -/
@@ -8010,7 +8010,7 @@ theorem one_le_finrank_congruentNumberCurve_1464 :
 
 /-- `1464` is a congruent number, since `E_1464` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1464 : (1464 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1464)
 
 /-- `E_1468` has rank at least `1`: `(1074489672843893957834564442300283918162476100 / 730595347114472310602697731182575923481601, 2134904112900313656852369385011970271396970316876461116291882194560 / 624475426147858544128535551241614207922035157980951829980401151)` has infinite order, since `y ≠ 0`. -/
@@ -8021,7 +8021,7 @@ theorem one_le_finrank_congruentNumberCurve_1468 :
 
 /-- `1468` is a congruent number, since `E_1468` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1468 : (1468 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1468)
 
 /-- `E_1469` has rank at least `1`: `(1573, 22308)` has infinite order, since `y ≠ 0`. -/
@@ -8032,7 +8032,7 @@ theorem one_le_finrank_congruentNumberCurve_1469 :
 
 /-- `1469` is a congruent number, since `E_1469` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1469 : (1469 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1469)
 
 /-- `E_1470` has rank at least `1`: `(-294, 24696)` has infinite order, since `y ≠ 0`. -/
@@ -8043,7 +8043,7 @@ theorem one_le_finrank_congruentNumberCurve_1470 :
 
 /-- `1470` is a congruent number, since `E_1470` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1470 : (1470 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1470)
 
 /-- `E_1471` has rank at least `1`: `(6887478670201431045948385174325809069691661339172965361 / 374905960166367346043746059998171491986306755170609, 18017466000383388008558744578534799240772438497403404222719009229417735052861906480 / 7259112335077973024930161442185706952950514819325709606039897417575330343977)` has infinite order, since `y ≠ 0`. -/
@@ -8054,7 +8054,7 @@ theorem one_le_finrank_congruentNumberCurve_1471 :
 
 /-- `1471` is a congruent number, since `E_1471` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1471 : (1471 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1471)
 
 /-- `E_1472` has rank at least `1`: `(2689600 / 289, 4355420160 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -8065,7 +8065,7 @@ theorem one_le_finrank_congruentNumberCurve_1472 :
 
 /-- `1472` is a congruent number, since `E_1472` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1472 : (1472 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1472)
 
 /-- `E_1477` has rank at least `1`: `(-10910540888384931816593823 / 48805539773462077272976, 235364204050909498739537267058047521425 / 10782108068805161820183522096339776)` has infinite order, since `y ≠ 0`. -/
@@ -8076,7 +8076,7 @@ theorem one_le_finrank_congruentNumberCurve_1477 :
 
 /-- `1477` is a congruent number, since `E_1477` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1477 : (1477 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1477)
 
 /-- `E_1478` has rank at least `1`: `(-13885079396759235918568847077840561139428893765122 / 37946668992336952918504341917242907560326034401, 202482568957948734213575672680183780523989946666424608039872870759298717560 / 7391974983825835011245817467337507515883290487629908054924428379469649)` has infinite order, since `y ≠ 0`. -/
@@ -8087,7 +8087,7 @@ theorem one_le_finrank_congruentNumberCurve_1478 :
 
 /-- `1478` is a congruent number, since `E_1478` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1478 : (1478 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1478)
 
 /-- `E_1479` has rank at least `1`: `(7225, 601120)` has infinite order, since `y ≠ 0`. -/
@@ -8098,7 +8098,7 @@ theorem one_le_finrank_congruentNumberCurve_1479 :
 
 /-- `1479` is a congruent number, since `E_1479` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1479 : (1479 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1479)
 
 /-- `E_1485` has rank at least `1`: `(-275, 24200)` has infinite order, since `y ≠ 0`. -/
@@ -8109,7 +8109,7 @@ theorem one_le_finrank_congruentNumberCurve_1485 :
 
 /-- `1485` is a congruent number, since `E_1485` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1485 : (1485 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1485)
 
 /-- `E_1486` has rank at least `1`: `(229974875049303196233362 / 154587332059676837281, 5223567084602641106299901723065584 / 1922033057733779728526242962929)` has infinite order, since `y ≠ 0`. -/
@@ -8120,7 +8120,7 @@ theorem one_le_finrank_congruentNumberCurve_1486 :
 
 /-- `1486` is a congruent number, since `E_1486` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1486 : (1486 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1486)
 
 /-- `E_1487` has rank at least `1`: `(23443132036018480480149528455372816845329025 / 13420674795753035148298352459110843152721, 59559550516001838282840538072965110597181238583049900912000334080 / 1554753450290508658550854475595881450374698423154122468295769)` has infinite order, since `y ≠ 0`. -/
@@ -8131,7 +8131,7 @@ theorem one_le_finrank_congruentNumberCurve_1487 :
 
 /-- `1487` is a congruent number, since `E_1487` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1487 : (1487 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1487)
 
 /-- `E_1488` has rank at least `1`: `(-65712 / 49, 8098560 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -8142,7 +8142,7 @@ theorem one_le_finrank_congruentNumberCurve_1488 :
 
 /-- `1488` is a congruent number, since `E_1488` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1488 : (1488 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1488)
 
 /-- `E_1492` has rank at least `1`: `(-1072874574973482224701897475477580707856 / 6778546174429814941499165353424170225, 329399048927684458910582369825720116615961964486715098247728 / 17648379667315310098307681890164392953422127043848359625)` has infinite order, since `y ≠ 0`. -/
@@ -8153,7 +8153,7 @@ theorem one_le_finrank_congruentNumberCurve_1492 :
 
 /-- `1492` is a congruent number, since `E_1492` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1492 : (1492 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1492)
 
 /-- `E_1493` has rank at least `1`: `(-188356 / 625, 396639978 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -8164,7 +8164,7 @@ theorem one_le_finrank_congruentNumberCurve_1493 :
 
 /-- `1493` is a congruent number, since `E_1493` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1493 : (1493 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1493)
 
 /-- `E_1494` has rank at least `1`: `(-203253122 / 393129, 7856071604632 / 246491883)` has infinite order, since `y ≠ 0`. -/
@@ -8175,7 +8175,7 @@ theorem one_le_finrank_congruentNumberCurve_1494 :
 
 /-- `1494` is a congruent number, since `E_1494` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1494 : (1494 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1494)
 
 /-- `E_1495` has rank at least `1`: `(628849 / 289, 362340732 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -8186,7 +8186,7 @@ theorem one_le_finrank_congruentNumberCurve_1495 :
 
 /-- `1495` is a congruent number, since `E_1495` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1495 : (1495 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1495)
 
 /-- `E_1496` has rank at least `1`: `(-13448 / 9, 76096 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -8197,7 +8197,7 @@ theorem one_le_finrank_congruentNumberCurve_1496 :
 
 /-- `1496` is a congruent number, since `E_1496` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1496 : (1496 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1496)
 
 /-- `E_1500` has rank at least `1`: `(-375, 28125)` has infinite order, since `y ≠ 0`. -/
@@ -8208,7 +8208,7 @@ theorem one_le_finrank_congruentNumberCurve_1500 :
 
 /-- `1500` is a congruent number, since `E_1500` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1500 : (1500 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1500)
 
 /-- `E_1501` has rank at least `1`: `(10051, 996360)` has infinite order, since `y ≠ 0`. -/
@@ -8219,7 +8219,7 @@ theorem one_le_finrank_congruentNumberCurve_1501 :
 
 /-- `1501` is a congruent number, since `E_1501` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1501 : (1501 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1501)
 
 /-- `E_1502` has rank at least `1`: `(16657000258177399842 / 10831693672628929, 14583813261990971223037246560 / 1127313100785279307711967)` has infinite order, since `y ≠ 0`. -/
@@ -8230,7 +8230,7 @@ theorem one_le_finrank_congruentNumberCurve_1502 :
 
 /-- `1502` is a congruent number, since `E_1502` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1502 : (1502 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1502)
 
 /-- `E_1503` has rank at least `1`: `(1068029237025 / 669308641, 370762729454832120 / 17315683851311)` has infinite order, since `y ≠ 0`. -/
@@ -8241,7 +8241,7 @@ theorem one_le_finrank_congruentNumberCurve_1503 :
 
 /-- `1503` is a congruent number, since `E_1503` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1503 : (1503 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1503)
 
 /-- `E_1504` has rank at least `1`: `(-24863 / 441, 104509999 / 9261)` has infinite order, since `y ≠ 0`. -/
@@ -8252,7 +8252,7 @@ theorem one_le_finrank_congruentNumberCurve_1504 :
 
 /-- `1504` is a congruent number, since `E_1504` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1504 : (1504 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1504)
 
 /-- `E_1509` has rank at least `1`: `(30714633132349096297227 / 20201973486694265809, 657314781368835257284187130015456 / 90801013323396586903008932377)` has infinite order, since `y ≠ 0`. -/
@@ -8263,7 +8263,7 @@ theorem one_le_finrank_congruentNumberCurve_1509 :
 
 /-- `1509` is a congruent number, since `E_1509` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1509 : (1509 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1509)
 
 /-- `E_1510` has rank at least `1`: `(1690, 31200)` has infinite order, since `y ≠ 0`. -/
@@ -8274,7 +8274,7 @@ theorem one_le_finrank_congruentNumberCurve_1510 :
 
 /-- `1510` is a congruent number, since `E_1510` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1510 : (1510 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1510)
 
 /-- `E_1511` has rank at least `1`: `(1142761 / 49, 1219044840 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -8285,7 +8285,7 @@ theorem one_le_finrank_congruentNumberCurve_1511 :
 
 /-- `1511` is a congruent number, since `E_1511` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1511 : (1511 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1511)
 
 /-- `E_1517` has rank at least `1`: `(57185201 / 25600, 317425366551 / 4096000)` has infinite order, since `y ≠ 0`. -/
@@ -8296,7 +8296,7 @@ theorem one_le_finrank_congruentNumberCurve_1517 :
 
 /-- `1517` is a congruent number, since `E_1517` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1517 : (1517 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1517)
 
 /-- `E_1518` has rank at least `1`: `(1078125 / 169, 1087293375 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -8307,7 +8307,7 @@ theorem one_le_finrank_congruentNumberCurve_1518 :
 
 /-- `1518` is a congruent number, since `E_1518` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1518 : (1518 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1518)
 
 /-- `E_1519` has rank at least `1`: `(1681, 29520)` has infinite order, since `y ≠ 0`. -/
@@ -8318,7 +8318,7 @@ theorem one_le_finrank_congruentNumberCurve_1519 :
 
 /-- `1519` is a congruent number, since `E_1519` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1519 : (1519 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1519)
 
 /-- `E_1520` has rank at least `1`: `(28900, 4906200)` has infinite order, since `y ≠ 0`. -/
@@ -8329,7 +8329,7 @@ theorem one_le_finrank_congruentNumberCurve_1520 :
 
 /-- `1520` is a congruent number, since `E_1520` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1520 : (1520 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1520)
 
 /-- `E_1524` has rank at least `1`: `(-142572 / 2401, 1380588768 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -8340,7 +8340,7 @@ theorem one_le_finrank_congruentNumberCurve_1524 :
 
 /-- `1524` is a congruent number, since `E_1524` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1524 : (1524 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1524)
 
 /-- `E_1525` has rank at least `1`: `(-10227204 / 7921, 20556753594 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -8351,7 +8351,7 @@ theorem one_le_finrank_congruentNumberCurve_1525 :
 
 /-- `1525` is a congruent number, since `E_1525` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1525 : (1525 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1525)
 
 /-- `E_1526` has rank at least `1`: `(-2527 / 256, 19637583 / 4096)` has infinite order, since `y ≠ 0`. -/
@@ -8362,7 +8362,7 @@ theorem one_le_finrank_congruentNumberCurve_1526 :
 
 /-- `1526` is a congruent number, since `E_1526` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1526 : (1526 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1526)
 
 /-- `E_1527` has rank at least `1`: `(-65604714232013954210730516561 / 1330168068549431491375719025, 519979745402267568941002712589162334559963988 / 48513183796589710040846415567694914063625)` has infinite order, since `y ≠ 0`. -/
@@ -8373,7 +8373,7 @@ theorem one_le_finrank_congruentNumberCurve_1527 :
 
 /-- `1527` is a congruent number, since `E_1527` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1527 : (1527 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1527)
 
 /-- `E_1528` has rank at least `1`: `(329415457928 / 133240849, 148634427852322560 / 1537999120007)` has infinite order, since `y ≠ 0`. -/
@@ -8384,7 +8384,7 @@ theorem one_le_finrank_congruentNumberCurve_1528 :
 
 /-- `1528` is a congruent number, since `E_1528` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1528 : (1528 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1528)
 
 /-- `E_1532` has rank at least `1`: `(2829972942300100 / 260613313009, 149041658392931878995840 / 133043878131033527)` has infinite order, since `y ≠ 0`. -/
@@ -8395,7 +8395,7 @@ theorem one_le_finrank_congruentNumberCurve_1532 :
 
 /-- `1532` is a congruent number, since `E_1532` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1532 : (1532 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1532)
 
 /-- `E_1533` has rank at least `1`: `(-2092939707 / 1760929, 78000134684940 / 2336752783)` has infinite order, since `y ≠ 0`. -/
@@ -8406,7 +8406,7 @@ theorem one_le_finrank_congruentNumberCurve_1533 :
 
 /-- `1533` is a congruent number, since `E_1533` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1533 : (1533 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1533)
 
 /-- `E_1534` has rank at least `1`: `(-43732 / 12769, 4096196988 / 1442897)` has infinite order, since `y ≠ 0`. -/
@@ -8417,7 +8417,7 @@ theorem one_le_finrank_congruentNumberCurve_1534 :
 
 /-- `1534` is a congruent number, since `E_1534` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1534 : (1534 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1534)
 
 /-- `E_1535` has rank at least `1`: `(3567730436690644995351025 / 889109971226382919689, 6226330627518228003689120563013446100 / 26511434117451437074100786801637)` has infinite order, since `y ≠ 0`. -/
@@ -8428,7 +8428,7 @@ theorem one_le_finrank_congruentNumberCurve_1535 :
 
 /-- `1535` is a congruent number, since `E_1535` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1535 : (1535 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1535)
 
 /-- `E_1536` has rank at least `1`: `(-512, 32768)` has infinite order, since `y ≠ 0`. -/
@@ -8439,7 +8439,7 @@ theorem one_le_finrank_congruentNumberCurve_1536 :
 
 /-- `1536` is a congruent number, since `E_1536` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1536 : (1536 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1536)
 
 /-- `E_1541` has rank at least `1`: `(77372 / 49, 4694346 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -8450,7 +8450,7 @@ theorem one_le_finrank_congruentNumberCurve_1541 :
 
 /-- `1541` is a congruent number, since `E_1541` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1541 : (1541 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1541)
 
 /-- `E_1542` has rank at least `1`: `(-116162 / 289, 146634040 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -8461,7 +8461,7 @@ theorem one_le_finrank_congruentNumberCurve_1542 :
 
 /-- `1542` is a congruent number, since `E_1542` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1542 : (1542 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1542)
 
 /-- `E_1543` has rank at least `1`: `(219049324869355690642321584418777647148204915812286149320289611486785890934316690468379731527128442578577225 / 56338216175552603888788854851046475603988954274291733808173319121166490912773557918573393769244098631089, 94102312724569297674705186658261294345344679907815153422633654911478236755001940688310912646732889802364654007380161755314325036697695746407934472539420057553560 / 422867820978003344335875644943700394322033262609712842079148921071413696954062248849922889063218871508914183050586200182039122324475788238622630117380279063)` has infinite order, since `y ≠ 0`. -/
@@ -8472,7 +8472,7 @@ theorem one_le_finrank_congruentNumberCurve_1543 :
 
 /-- `1543` is a congruent number, since `E_1543` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1543 : (1543 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1543)
 
 /-- `E_1549` has rank at least `1`: `(-32719318169059885148149671997168223673324900 / 300113597942137237588319674164275157518809, 2652533312424689107448708880023045675735376709953911864844659067870 / 164410106319186443040675759425457088439731282095622798604670877)` has infinite order, since `y ≠ 0`. -/
@@ -8483,7 +8483,7 @@ theorem one_le_finrank_congruentNumberCurve_1549 :
 
 /-- `1549` is a congruent number, since `E_1549` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1549 : (1549 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1549)
 
 /-- `E_1550` has rank at least `1`: `(-706831 / 784, 831050697 / 21952)` has infinite order, since `y ≠ 0`. -/
@@ -8494,7 +8494,7 @@ theorem one_le_finrank_congruentNumberCurve_1550 :
 
 /-- `1550` is a congruent number, since `E_1550` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1550 : (1550 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1550)
 
 /-- `E_1551` has rank at least `1`: `(-920337 / 841, 886763988 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -8505,7 +8505,7 @@ theorem one_le_finrank_congruentNumberCurve_1551 :
 
 /-- `1551` is a congruent number, since `E_1551` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1551 : (1551 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1551)
 
 /-- `E_1556` has rank at least `1`: `(-20949264406693800352281239056 / 216066282066347944283430625, 48566432323367728829777363425129935037966128 / 3176000033913754514308837684746586140625)` has infinite order, since `y ≠ 0`. -/
@@ -8516,7 +8516,7 @@ theorem one_le_finrank_congruentNumberCurve_1556 :
 
 /-- `1556` is a congruent number, since `E_1556` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1556 : (1556 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1556)
 
 /-- `E_1557` has rank at least `1`: `(-21311650716605886460356 / 13899676302553111225, 549743502186690794851269530321478 / 51821147995950007613689182125)` has infinite order, since `y ≠ 0`. -/
@@ -8527,7 +8527,7 @@ theorem one_le_finrank_congruentNumberCurve_1557 :
 
 /-- `1557` is a congruent number, since `E_1557` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1557 : (1557 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1557)
 
 /-- `E_1558` has rank at least `1`: `(-1518996962 / 2013561, 106978774231000 / 2857243059)` has infinite order, since `y ≠ 0`. -/
@@ -8538,7 +8538,7 @@ theorem one_le_finrank_congruentNumberCurve_1558 :
 
 /-- `1558` is a congruent number, since `E_1558` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1558 : (1558 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1558)
 
 /-- `E_1559` has rank at least `1`: `(3848057381665474013284941024228544476045009697589161 / 312646145946499292439024450276186247974734025121, 236782786347671284300373017662108190031217610507367459399774164838650157217240 / 174815372170492392855074275046489458020006811785899443009064523189538831)` has infinite order, since `y ≠ 0`. -/
@@ -8549,7 +8549,7 @@ theorem one_le_finrank_congruentNumberCurve_1559 :
 
 /-- `1559` is a congruent number, since `E_1559` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1559 : (1559 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1559)
 
 /-- `E_1560` has rank at least `1`: `(-360, 28800)` has infinite order, since `y ≠ 0`. -/
@@ -8560,7 +8560,7 @@ theorem one_le_finrank_congruentNumberCurve_1560 :
 
 /-- `1560` is a congruent number, since `E_1560` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1560 : (1560 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1560)
 
 /-- `E_1564` has rank at least `1`: `(2540836 / 49, 4048249920 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -8571,7 +8571,7 @@ theorem one_le_finrank_congruentNumberCurve_1564 :
 
 /-- `1564` is a congruent number, since `E_1564` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1564 : (1564 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1564)
 
 /-- `E_1565` has rank at least `1`: `(-1162084 / 3721, 6151323486 / 226981)` has infinite order, since `y ≠ 0`. -/
@@ -8582,7 +8582,7 @@ theorem one_le_finrank_congruentNumberCurve_1565 :
 
 /-- `1565` is a congruent number, since `E_1565` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1565 : (1565 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1565)
 
 /-- `E_1566` has rank at least `1`: `(-116, 16820)` has infinite order, since `y ≠ 0`. -/
@@ -8593,7 +8593,7 @@ theorem one_le_finrank_congruentNumberCurve_1566 :
 
 /-- `1566` is a congruent number, since `E_1566` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1566 : (1566 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1566)
 
 /-- `E_1567` has rank at least `1`: `(2640625 / 1681, 300846000 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -8604,7 +8604,7 @@ theorem one_le_finrank_congruentNumberCurve_1567 :
 
 /-- `1567` is a congruent number, since `E_1567` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1567 : (1567 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1567)
 
 /-- `E_1573` has rank at least `1`: `(-4356 / 25, 2579478 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -8615,7 +8615,7 @@ theorem one_le_finrank_congruentNumberCurve_1573 :
 
 /-- `1573` is a congruent number, since `E_1573` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1573 : (1573 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1573)
 
 /-- `E_1574` has rank at least `1`: `(-3075105722577537744404615293751699162882 / 7770725949252676701275319463249844529, 656473823263718527335044115635142036659645749541365486813912 / 21661692645537129692167868255251484215625073223538661417)` has infinite order, since `y ≠ 0`. -/
@@ -8626,7 +8626,7 @@ theorem one_le_finrank_congruentNumberCurve_1574 :
 
 /-- `1574` is a congruent number, since `E_1574` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1574 : (1574 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1574)
 
 /-- `E_1575` has rank at least `1`: `(-441, 31752)` has infinite order, since `y ≠ 0`. -/
@@ -8637,7 +8637,7 @@ theorem one_le_finrank_congruentNumberCurve_1575 :
 
 /-- `1575` is a congruent number, since `E_1575` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1575 : (1575 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1575)
 
 /-- `E_1581` has rank at least `1`: `(-68 / 9, 117334 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -8648,7 +8648,7 @@ theorem one_le_finrank_congruentNumberCurve_1581 :
 
 /-- `1581` is a congruent number, since `E_1581` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1581 : (1581 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1581)
 
 /-- `E_1582` has rank at least `1`: `(3150, 152880)` has infinite order, since `y ≠ 0`. -/
@@ -8659,7 +8659,7 @@ theorem one_le_finrank_congruentNumberCurve_1582 :
 
 /-- `1582` is a congruent number, since `E_1582` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1582 : (1582 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1582)
 
 /-- `E_1583` has rank at least `1`: `(340415053907210059910911494900271554848520076849316008611119675421627737282886303668580663957184561048655320423614058195888002496383238160920666485025 / 214754639837591249346557591568337671423584002941354905853681674889280858717434698041893158377948481952746046521155899640551237846673439608830850129, 10304519729794566134746021169665146759768814215340971580210363448809791513547451049471397272596107497243227465539767965777975301674293311392933779794756032765946064811272997539710863639319830813006003587955579295810310761120 / 3147123844837518718451825284240559040409454547694351187540491829427304514588516276042292203935064995348058157038825872754484126459388745248296347527602692864561135728127700468287235490992263656004426039251761404713574617)` has infinite order, since `y ≠ 0`. -/
@@ -8670,7 +8670,7 @@ theorem one_le_finrank_congruentNumberCurve_1583 :
 
 /-- `1583` is a congruent number, since `E_1583` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1583 : (1583 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1583)
 
 /-- `E_1588` has rank at least `1`: `(-17123606772624 / 11890812025, 32932114885607291376 / 1296633597266125)` has infinite order, since `y ≠ 0`. -/
@@ -8681,7 +8681,7 @@ theorem one_le_finrank_congruentNumberCurve_1588 :
 
 /-- `1588` is a congruent number, since `E_1588` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1588 : (1588 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1588)
 
 /-- `E_1589` has rank at least `1`: `(26764323499189699612 / 9158606562970881, 116205121816855263512790934366 / 876484225667710160966529)` has infinite order, since `y ≠ 0`. -/
@@ -8692,7 +8692,7 @@ theorem one_le_finrank_congruentNumberCurve_1589 :
 
 /-- `1589` is a congruent number, since `E_1589` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1589 : (1589 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1589)
 
 /-- `E_1590` has rank at least `1`: `(-576, 35568)` has infinite order, since `y ≠ 0`. -/
@@ -8703,7 +8703,7 @@ theorem one_le_finrank_congruentNumberCurve_1590 :
 
 /-- `1590` is a congruent number, since `E_1590` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1590 : (1590 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1590)
 
 /-- `E_1591` has rank at least `1`: `(34225, 6324780)` has infinite order, since `y ≠ 0`. -/
@@ -8714,7 +8714,7 @@ theorem one_le_finrank_congruentNumberCurve_1591 :
 
 /-- `1591` is a congruent number, since `E_1591` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1591 : (1591 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1591)
 
 /-- `E_1592` has rank at least `1`: `(12090037660488 / 1051769761, 41632827446144438400 / 34109945118991)` has infinite order, since `y ≠ 0`. -/
@@ -8725,7 +8725,7 @@ theorem one_le_finrank_congruentNumberCurve_1592 :
 
 /-- `1592` is a congruent number, since `E_1592` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1592 : (1592 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1592)
 
 /-- `E_1596` has rank at least `1`: `(1792, 34496)` has infinite order, since `y ≠ 0`. -/
@@ -8736,7 +8736,7 @@ theorem one_le_finrank_congruentNumberCurve_1596 :
 
 /-- `1596` is a congruent number, since `E_1596` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1596 : (1596 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1596)
 
 /-- `E_1597` has rank at least `1`: `(-706491908009870545902687232907397071395002725703016914152729697714456319812214446382486901829636 / 443495127397231472103741000763446765453305097880123593303502545211823657343791478596163037225, 42058848729002245485861667280060724429110004617405070954817748727543184615762705533694934389923047154555202807314395953253722902458500482377862 / 9339707580914044028997116702790135012747551631340533699976148963700441067771699293531196874832556867195947492923580311947132704705614439125)` has infinite order, since `y ≠ 0`. -/
@@ -8747,7 +8747,7 @@ theorem one_le_finrank_congruentNumberCurve_1597 :
 
 /-- `1597` is a congruent number, since `E_1597` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1597 : (1597 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1597)
 
 /-- `E_1598` has rank at least `1`: `(25857 / 16, 619905 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -8758,7 +8758,7 @@ theorem one_le_finrank_congruentNumberCurve_1598 :
 
 /-- `1598` is a congruent number, since `E_1598` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1598 : (1598 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1598)
 
 /-- `E_1599` has rank at least `1`: `(2825761 / 1089, 3741031880 / 35937)` has infinite order, since `y ≠ 0`. -/
@@ -8769,7 +8769,7 @@ theorem one_le_finrank_congruentNumberCurve_1599 :
 
 /-- `1599` is a congruent number, since `E_1599` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1599 : (1599 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1599)
 
 /-- `E_1605` has rank at least `1`: `(-5 / 9, 32300 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -8780,7 +8780,7 @@ theorem one_le_finrank_congruentNumberCurve_1605 :
 
 /-- `1605` is a congruent number, since `E_1605` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1605 : (1605 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1605)
 
 /-- `E_1606` has rank at least `1`: `(-14461442 / 16641, 85467584728 / 2146689)` has infinite order, since `y ≠ 0`. -/
@@ -8791,7 +8791,7 @@ theorem one_le_finrank_congruentNumberCurve_1606 :
 
 /-- `1606` is a congruent number, since `E_1606` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1606 : (1606 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1606)
 
 /-- `E_1607` has rank at least `1`: `(114289587027248330627632549055000732763070569945743219014599996648164528897352909081321059411652025 / 33634256542609406520814107773089016432978863620048339747867046010649980781494114354951891858401, 1076556615526761020969024259157884893452562967406945681091146793508117452371277807336078879096384051690978901337596103102817763389340696434430967080 / 6168403126345836575145521831947507207960799816156506475953627621779119802012111012436913995816524145446219535131599617310702575359586012747601)` has infinite order, since `y ≠ 0`. -/
@@ -8802,7 +8802,7 @@ theorem one_le_finrank_congruentNumberCurve_1607 :
 
 /-- `1607` is a congruent number, since `E_1607` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1607 : (1607 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1607)
 
 /-- `E_1613` has rank at least `1`: `(-3420761709257162351908058090997815142179485716344373335134269692347723231556561384178820227173544336377261263273444 / 43261697250657583677225407981992002926526439675265072343591526681553532301787720601508872148444934938457693671225, 128907112438505557772320079146144608938938204899509055070807129846773922854490718015543927193119652079477645442880842801811036432053610587093949569841147513864604098756525954 / 8998193551765325195703529365637223563589461584826641013445131669613770633747667029634395756955783042912853127054325867762618900608909802001228053207191297793730129782125)` has infinite order, since `y ≠ 0`. -/
@@ -8813,7 +8813,7 @@ theorem one_le_finrank_congruentNumberCurve_1613 :
 
 /-- `1613` is a congruent number, since `E_1613` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1613 : (1613 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1613)
 
 /-- `E_1614` has rank at least `1`: `(-8915766 / 21025, 97765740648 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -8824,7 +8824,7 @@ theorem one_le_finrank_congruentNumberCurve_1614 :
 
 /-- `1614` is a congruent number, since `E_1614` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1614 : (1614 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1614)
 
 /-- `E_1615` has rank at least `1`: `(-636804 / 10201, 13136917794 / 1030301)` has infinite order, since `y ≠ 0`. -/
@@ -8835,7 +8835,7 @@ theorem one_le_finrank_congruentNumberCurve_1615 :
 
 /-- `1615` is a congruent number, since `E_1615` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1615 : (1615 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1615)
 
 /-- `E_1616` has rank at least `1`: `(-63604840000 / 442723681, 179719871645308800 / 9315348971921)` has infinite order, since `y ≠ 0`. -/
@@ -8846,7 +8846,7 @@ theorem one_le_finrank_congruentNumberCurve_1616 :
 
 /-- `1616` is a congruent number, since `E_1616` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1616 : (1616 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1616)
 
 /-- `E_1620` has rank at least `1`: `(-180, 21600)` has infinite order, since `y ≠ 0`. -/
@@ -8857,7 +8857,7 @@ theorem one_le_finrank_congruentNumberCurve_1620 :
 
 /-- `1620` is a congruent number, since `E_1620` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1620 : (1620 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1620)
 
 /-- `E_1621` has rank at least `1`: `(-342609015332770678714051759443400711852246557533002500 / 213351763470448322761114179419218798043980742519281, 27619720559260271706613993342436677725342770354730258500455106202904157652805050 / 3116336564379105651066119023958439620773958847873938915723162490442684661321)` has infinite order, since `y ≠ 0`. -/
@@ -8868,7 +8868,7 @@ theorem one_le_finrank_congruentNumberCurve_1621 :
 
 /-- `1621` is a congruent number, since `E_1621` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1621 : (1621 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1621)
 
 /-- `E_1622` has rank at least `1`: `(-278709706260928053472500349855592425149575367752094455938609708802 / 296029112861517717932586519899263859078721521015327955012722409, 206415613605521980445417577641977372405387513028781103811165721337479709955411581751955378666162520 / 5093327891475377485076662730132808598398338699503362506745985959115974990262238990673825622923)` has infinite order, since `y ≠ 0`. -/
@@ -8879,7 +8879,7 @@ theorem one_le_finrank_congruentNumberCurve_1622 :
 
 /-- `1622` is a congruent number, since `E_1622` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1622 : (1622 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1622)
 
 /-- `E_1623` has rank at least `1`: `(-635144332284900 / 670723326529, 22280778122663284631190 / 549306977790740833)` has infinite order, since `y ≠ 0`. -/
@@ -8890,7 +8890,7 @@ theorem one_le_finrank_congruentNumberCurve_1623 :
 
 /-- `1623` is a congruent number, since `E_1623` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1623 : (1623 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1623)
 
 /-- `E_1624` has rank at least `1`: `(-63 / 16, 206241 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -8901,7 +8901,7 @@ theorem one_le_finrank_congruentNumberCurve_1624 :
 
 /-- `1624` is a congruent number, since `E_1624` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1624 : (1624 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1624)
 
 /-- `E_1628` has rank at least `1`: `(172494855625 / 105945849, 945196249163075 / 1090500623757)` has infinite order, since `y ≠ 0`. -/
@@ -8912,7 +8912,7 @@ theorem one_le_finrank_congruentNumberCurve_1628 :
 
 /-- `1628` is a congruent number, since `E_1628` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1628 : (1628 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1628)
 
 /-- `E_1629` has rank at least `1`: `(-10993522500 / 16982641, 2661784715266650 / 69985463561)` has infinite order, since `y ≠ 0`. -/
@@ -8923,7 +8923,7 @@ theorem one_le_finrank_congruentNumberCurve_1629 :
 
 /-- `1629` is a congruent number, since `E_1629` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1629 : (1629 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1629)
 
 /-- `E_1630` has rank at least `1`: `(-873620 / 6561, 9962423900 / 531441)` has infinite order, since `y ≠ 0`. -/
@@ -8934,7 +8934,7 @@ theorem one_le_finrank_congruentNumberCurve_1630 :
 
 /-- `1630` is a congruent number, since `E_1630` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1630 : (1630 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1630)
 
 /-- `E_1631` has rank at least `1`: `(-63, 12936)` has infinite order, since `y ≠ 0`. -/
@@ -8945,7 +8945,7 @@ theorem one_le_finrank_congruentNumberCurve_1631 :
 
 /-- `1631` is a congruent number, since `E_1631` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1631 : (1631 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1631)
 
 /-- `E_1632` has rank at least `1`: `(-1568, 17920)` has infinite order, since `y ≠ 0`. -/
@@ -8956,7 +8956,7 @@ theorem one_le_finrank_congruentNumberCurve_1632 :
 
 /-- `1632` is a congruent number, since `E_1632` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1632 : (1632 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1632)
 
 /-- `E_1637` has rank at least `1`: `(-16810270209692208158582635080714375193785200215549362074865766834626396972455647230744964 / 283262520620908597320331177163188615455220281164960811106407104857775082711651641068225, 60081334618047888502489422439705959155751527241007198276043031194691517280128585241957639034495467595202045680441436186280029626731034 / 4767422843708523526396534621281489570429338577036225032410169743676325383198965455212404217741109945485762047916651553399928366625)` has infinite order, since `y ≠ 0`. -/
@@ -8967,7 +8967,7 @@ theorem one_le_finrank_congruentNumberCurve_1637 :
 
 /-- `1637` is a congruent number, since `E_1637` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1637 : (1637 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1637)
 
 /-- `E_1638` has rank at least `1`: `(31213, 5506865)` has infinite order, since `y ≠ 0`. -/
@@ -8978,7 +8978,7 @@ theorem one_le_finrank_congruentNumberCurve_1638 :
 
 /-- `1638` is a congruent number, since `E_1638` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1638 : (1638 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1638)
 
 /-- `E_1639` has rank at least `1`: `(-92102152570120564555761 / 60199465578132742849, 10739861642976163902992473840331100 / 467077507222205016538513000993)` has infinite order, since `y ≠ 0`. -/
@@ -8989,7 +8989,7 @@ theorem one_le_finrank_congruentNumberCurve_1639 :
 
 /-- `1639` is a congruent number, since `E_1639` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1639 : (1639 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1639)
 
 /-- `E_1645` has rank at least `1`: `(-581405 / 529, 493699800 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -9000,7 +9000,7 @@ theorem one_le_finrank_congruentNumberCurve_1645 :
 
 /-- `1645` is a congruent number, since `E_1645` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1645 : (1645 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1645)
 
 /-- `E_1646` has rank at least `1`: `(746756658 / 82369, 20067356277648 / 23639903)` has infinite order, since `y ≠ 0`. -/
@@ -9011,7 +9011,7 @@ theorem one_le_finrank_congruentNumberCurve_1646 :
 
 /-- `1646` is a congruent number, since `E_1646` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1646 : (1646 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1646)
 
 /-- `E_1647` has rank at least `1`: `(-12320100 / 292681, 1691427381930 / 158340421)` has infinite order, since `y ≠ 0`. -/
@@ -9022,7 +9022,7 @@ theorem one_le_finrank_congruentNumberCurve_1647 :
 
 /-- `1647` is a congruent number, since `E_1647` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1647 : (1647 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1647)
 
 /-- `E_1648` has rank at least `1`: `(261320552950848400 / 11928893315329, 133207275872393734844152320 / 41200286097029552767)` has infinite order, since `y ≠ 0`. -/
@@ -9033,7 +9033,7 @@ theorem one_le_finrank_congruentNumberCurve_1648 :
 
 /-- `1648` is a congruent number, since `E_1648` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1648 : (1648 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1648)
 
 /-- `E_1652` has rank at least `1`: `(115096939888 / 38601369, 32506576813274480 / 239830305597)` has infinite order, since `y ≠ 0`. -/
@@ -9044,7 +9044,7 @@ theorem one_le_finrank_congruentNumberCurve_1652 :
 
 /-- `1652` is a congruent number, since `E_1652` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1652 : (1652 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1652)
 
 /-- `E_1653` has rank at least `1`: `(-888125 / 3249, 4991587300 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -9055,7 +9055,7 @@ theorem one_le_finrank_congruentNumberCurve_1653 :
 
 /-- `1653` is a congruent number, since `E_1653` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1653 : (1653 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1653)
 
 /-- `E_1654` has rank at least `1`: `(-576190855944754178 / 125432203353856281, 157480237967277144968971108424 / 44423582282945661105005571)` has infinite order, since `y ≠ 0`. -/
@@ -9066,7 +9066,7 @@ theorem one_le_finrank_congruentNumberCurve_1654 :
 
 /-- `1654` is a congruent number, since `E_1654` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1654 : (1654 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1654)
 
 /-- `E_1655` has rank at least `1`: `(6355754398696923598225 / 2538659005129588324, 380197356730946620141037466089775 / 4044888504380198187298118168)` has infinite order, since `y ≠ 0`. -/
@@ -9077,7 +9077,7 @@ theorem one_le_finrank_congruentNumberCurve_1655 :
 
 /-- `1655` is a congruent number, since `E_1655` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1655 : (1655 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1655)
 
 /-- `E_1656` has rank at least `1`: `(-1127, 40733)` has infinite order, since `y ≠ 0`. -/
@@ -9088,7 +9088,7 @@ theorem one_le_finrank_congruentNumberCurve_1656 :
 
 /-- `1656` is a congruent number, since `E_1656` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1656 : (1656 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1656)
 
 /-- `E_1660` has rank at least `1`: `(22551028900 / 7667361, 2795548850034400 / 21230922609)` has infinite order, since `y ≠ 0`. -/
@@ -9099,7 +9099,7 @@ theorem one_le_finrank_congruentNumberCurve_1660 :
 
 /-- `1660` is a congruent number, since `E_1660` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1660 : (1660 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1660)
 
 /-- `E_1661` has rank at least `1`: `(38483658937203564051 / 6291701584141009, 229763060894685631838369136600 / 499059323704356116709223)` has infinite order, since `y ≠ 0`. -/
@@ -9110,7 +9110,7 @@ theorem one_le_finrank_congruentNumberCurve_1661 :
 
 /-- `1661` is a congruent number, since `E_1661` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1661 : (1661 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1661)
 
 /-- `E_1662` has rank at least `1`: `(-1587, 19665)` has infinite order, since `y ≠ 0`. -/
@@ -9121,7 +9121,7 @@ theorem one_le_finrank_congruentNumberCurve_1662 :
 
 /-- `1662` is a congruent number, since `E_1662` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1662 : (1662 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1662)
 
 /-- `E_1663` has rank at least `1`: `(8995884176608496979944557068044327147795734259300199823411518206491367449487680508273875476040516120225 / 1233154922656931351526349575412136930299566982572235003751367711638454311364106526376647635392238369, 26271047459909574484131759085298057023390312359259437728698427696325903225192019765893094934434476034557140436114668377412446076450330284440272515476001440 / 43303845180504206924179053941041298875263998579766525114690871864495126285004794239627718418675115856583272609918051773893529462132896562020555202097)` has infinite order, since `y ≠ 0`. -/
@@ -9132,7 +9132,7 @@ theorem one_le_finrank_congruentNumberCurve_1663 :
 
 /-- `1663` is a congruent number, since `E_1663` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1663 : (1663 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1663)
 
 /-- `E_1669` has rank at least `1`: `(-476100 / 289, 53365290 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -9143,7 +9143,7 @@ theorem one_le_finrank_congruentNumberCurve_1669 :
 
 /-- `1669` is a congruent number, since `E_1669` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1669 : (1669 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1669)
 
 /-- `E_1670` has rank at least `1`: `(-2191220 / 1681, 2597588700 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -9154,7 +9154,7 @@ theorem one_le_finrank_congruentNumberCurve_1670 :
 
 /-- `1670` is a congruent number, since `E_1670` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1670 : (1670 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1670)
 
 /-- `E_1671` has rank at least `1`: `(-5863219268298921 / 79630431366936025, 10188812865678942219868755108 / 22470803528201174696436125)` has infinite order, since `y ≠ 0`. -/
@@ -9165,7 +9165,7 @@ theorem one_le_finrank_congruentNumberCurve_1671 :
 
 /-- `1671` is a congruent number, since `E_1671` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1671 : (1671 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1671)
 
 /-- `E_1677` has rank at least `1`: `(105625 / 36, 28168075 / 216)` has infinite order, since `y ≠ 0`. -/
@@ -9176,7 +9176,7 @@ theorem one_le_finrank_congruentNumberCurve_1677 :
 
 /-- `1677` is a congruent number, since `E_1677` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1677 : (1677 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1677)
 
 /-- `E_1678` has rank at least `1`: `(37154522563297930871434610229842 / 877018868066807696573000161, 226295850674689397983328377171059406795528074000 / 25972479085923243979675066334312013813841)` has infinite order, since `y ≠ 0`. -/
@@ -9187,7 +9187,7 @@ theorem one_le_finrank_congruentNumberCurve_1678 :
 
 /-- `1678` is a congruent number, since `E_1678` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1678 : (1678 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1678)
 
 /-- `E_1679` has rank at least `1`: `(234623 / 49, 106430568 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -9198,7 +9198,7 @@ theorem one_le_finrank_congruentNumberCurve_1679 :
 
 /-- `1679` is a congruent number, since `E_1679` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1679 : (1679 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1679)
 
 /-- `E_1684` has rank at least `1`: `(-144126350409975696 / 1074983762433025, 685069887810243559757415408 / 35245433494784656858625)` has infinite order, since `y ≠ 0`. -/
@@ -9209,7 +9209,7 @@ theorem one_le_finrank_congruentNumberCurve_1684 :
 
 /-- `1684` is a congruent number, since `E_1684` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1684 : (1684 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1684)
 
 /-- `E_1685` has rank at least `1`: `(-104500412985871167293284 / 116210106027501398641, 53532174105285317476578327015841314 / 1252754138565944927508153063689)` has infinite order, since `y ≠ 0`. -/
@@ -9220,7 +9220,7 @@ theorem one_le_finrank_congruentNumberCurve_1685 :
 
 /-- `1685` is a congruent number, since `E_1685` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1685 : (1685 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1685)
 
 /-- `E_1686` has rank at least `1`: `(-3463949378 / 2271049, 96029971998344 / 3422470843)` has infinite order, since `y ≠ 0`. -/
@@ -9231,7 +9231,7 @@ theorem one_le_finrank_congruentNumberCurve_1686 :
 
 /-- `1686` is a congruent number, since `E_1686` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1686 : (1686 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1686)
 
 /-- `E_1687` has rank at least `1`: `(605720895198277805775675625 / 116149158049303796703841, 14106086434544772142689631095508092377400 / 39584402961265189310315274314479889)` has infinite order, since `y ≠ 0`. -/
@@ -9242,7 +9242,7 @@ theorem one_le_finrank_congruentNumberCurve_1687 :
 
 /-- `1687` is a congruent number, since `E_1687` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1687 : (1687 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1687)
 
 /-- `E_1688` has rank at least `1`: `(-4730888 / 3249, 6034127680 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -9253,7 +9253,7 @@ theorem one_le_finrank_congruentNumberCurve_1688 :
 
 /-- `1688` is a congruent number, since `E_1688` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1688 : (1688 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1688)
 
 /-- `E_1692` has rank at least `1`: `(-107590943 / 404496, 7010818201135 / 257259456)` has infinite order, since `y ≠ 0`. -/
@@ -9264,7 +9264,7 @@ theorem one_le_finrank_congruentNumberCurve_1692 :
 
 /-- `1692` is a congruent number, since `E_1692` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1692 : (1692 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1692)
 
 /-- `E_1693` has rank at least `1`: `(-2389669252333912403219245017501867738855560147445086478944423836423255467432823986485604 / 162892043410470477748510732718104252811494456856044309795220973271449898058791095085225, 13480606190873280588865310954517345084654508707486218468190944125998697753124837432494728449813643249925807046186415253952627594212194 / 2078977585731003197573298137026465734166249008805531416840355558635927940813944179641389275637980296485998984870842035527304959125)` has infinite order, since `y ≠ 0`. -/
@@ -9275,7 +9275,7 @@ theorem one_le_finrank_congruentNumberCurve_1693 :
 
 /-- `1693` is a congruent number, since `E_1693` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1693 : (1693 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1693)
 
 /-- `E_1694` has rank at least `1`: `(2178, 63888)` has infinite order, since `y ≠ 0`. -/
@@ -9286,7 +9286,7 @@ theorem one_le_finrank_congruentNumberCurve_1694 :
 
 /-- `1694` is a congruent number, since `E_1694` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1694 : (1694 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1694)
 
 /-- `E_1695` has rank at least `1`: `(-225, 25200)` has infinite order, since `y ≠ 0`. -/
@@ -9297,7 +9297,7 @@ theorem one_le_finrank_congruentNumberCurve_1695 :
 
 /-- `1695` is a congruent number, since `E_1695` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1695 : (1695 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1695)
 
 /-- `E_1701` has rank at least `1`: `(-243, 26244)` has infinite order, since `y ≠ 0`. -/
@@ -9308,7 +9308,7 @@ theorem one_le_finrank_congruentNumberCurve_1701 :
 
 /-- `1701` is a congruent number, since `E_1701` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1701 : (1701 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1701)
 
 /-- `E_1702` has rank at least `1`: `(13561474387318831486 / 674867654586225, 49761905385945971667055352984 / 17531857027386689088375)` has infinite order, since `y ≠ 0`. -/
@@ -9319,7 +9319,7 @@ theorem one_le_finrank_congruentNumberCurve_1702 :
 
 /-- `1702` is a congruent number, since `E_1702` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1702 : (1702 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1702)
 
 /-- `E_1703` has rank at least `1`: `(3133845268991670025 / 1777968688713156, 1430442316926023975664656995 / 74969767277343519648696)` has infinite order, since `y ≠ 0`. -/
@@ -9330,7 +9330,7 @@ theorem one_le_finrank_congruentNumberCurve_1703 :
 
 /-- `1703` is a congruent number, since `E_1703` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1703 : (1703 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1703)
 
 /-- `E_1709` has rank at least `1`: `(-3663822566456644900 / 3237541378963609, 7936070996928727768479886830 / 184214152225577837043773)` has infinite order, since `y ≠ 0`. -/
@@ -9341,7 +9341,7 @@ theorem one_le_finrank_congruentNumberCurve_1709 :
 
 /-- `1709` is a congruent number, since `E_1709` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1709 : (1709 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1709)
 
 /-- `E_1710` has rank at least `1`: `(-90, 16200)` has infinite order, since `y ≠ 0`. -/
@@ -9352,7 +9352,7 @@ theorem one_le_finrank_congruentNumberCurve_1710 :
 
 /-- `1710` is a congruent number, since `E_1710` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1710 : (1710 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1710)
 
 /-- `E_1711` has rank at least `1`: `(66406201 / 16900, 487147619301 / 2197000)` has infinite order, since `y ≠ 0`. -/
@@ -9363,7 +9363,7 @@ theorem one_le_finrank_congruentNumberCurve_1711 :
 
 /-- `1711` is a congruent number, since `E_1711` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1711 : (1711 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1711)
 
 /-- `E_1716` has rank at least `1`: `(-143, 20449)` has infinite order, since `y ≠ 0`. -/
@@ -9374,7 +9374,7 @@ theorem one_le_finrank_congruentNumberCurve_1716 :
 
 /-- `1716` is a congruent number, since `E_1716` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1716 : (1716 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1716)
 
 /-- `E_1717` has rank at least `1`: `(-24548 / 169, 45300750 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -9385,7 +9385,7 @@ theorem one_le_finrank_congruentNumberCurve_1717 :
 
 /-- `1717` is a congruent number, since `E_1717` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1717 : (1717 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1717)
 
 /-- `E_1718` has rank at least `1`: `(-10160197035575203611531842 / 6349677942588663198681, 12658514937389862262598975968396642760 / 505973238912835495754223269940579)` has infinite order, since `y ≠ 0`. -/
@@ -9396,7 +9396,7 @@ theorem one_le_finrank_congruentNumberCurve_1718 :
 
 /-- `1718` is a congruent number, since `E_1718` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1718 : (1718 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1718)
 
 /-- `E_1719` has rank at least `1`: `(7107167211872888889 / 103507488342769, 18941250939545023666287993360 / 1053071005873428846647)` has infinite order, since `y ≠ 0`. -/
@@ -9407,7 +9407,7 @@ theorem one_le_finrank_congruentNumberCurve_1719 :
 
 /-- `1719` is a congruent number, since `E_1719` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1719 : (1719 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1719)
 
 /-- `E_1720` has rank at least `1`: `(-134480 / 81, 13349600 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -9418,7 +9418,7 @@ theorem one_le_finrank_congruentNumberCurve_1720 :
 
 /-- `1720` is a congruent number, since `E_1720` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1720 : (1720 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1720)
 
 /-- `E_1724` has rank at least `1`: `(785813065516716484 / 441065228411809, 175732716070631080195336320 / 9263054770947712539377)` has infinite order, since `y ≠ 0`. -/
@@ -9429,7 +9429,7 @@ theorem one_le_finrank_congruentNumberCurve_1724 :
 
 /-- `1724` is a congruent number, since `E_1724` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1724 : (1724 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1724)
 
 /-- `E_1725` has rank at least `1`: `(27075, 4446000)` has infinite order, since `y ≠ 0`. -/
@@ -9440,7 +9440,7 @@ theorem one_le_finrank_congruentNumberCurve_1725 :
 
 /-- `1725` is a congruent number, since `E_1725` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1725 : (1725 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1725)
 
 /-- `E_1726` has rank at least `1`: `(300920821145856496996856616818580454466402 / 75584264100325714652045846803718485201, 148754470270914374132164182361942814077809037428844091722451616 / 657123628521529253205834225195207476159268420768271867801)` has infinite order, since `y ≠ 0`. -/
@@ -9451,7 +9451,7 @@ theorem one_le_finrank_congruentNumberCurve_1726 :
 
 /-- `1726` is a congruent number, since `E_1726` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1726 : (1726 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1726)
 
 /-- `E_1727` has rank at least `1`: `(-89075844 / 70225, 776787351054 / 18609625)` has infinite order, since `y ≠ 0`. -/
@@ -9462,7 +9462,7 @@ theorem one_le_finrank_congruentNumberCurve_1727 :
 
 /-- `1727` is a congruent number, since `E_1727` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1727 : (1727 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1727)
 
 /-- `E_1733` has rank at least `1`: `(-93582883619651555535777547224077937852700441040557233417719760914895073220765742766529357545570160164 / 68280349816706614151177692178925562155756877110247257059698627400915694360768710668580156856604225, 22153262099341131070345099176920477312879512728819863419148729327818635157640725818092480511177359529594095323259549619217223088429245661034690932402834 / 564213672538833706096933158634078608782655679549338505708184492548231465644451302423176738812883298832383309482066291955363348434406284155782006625)` has infinite order, since `y ≠ 0`. -/
@@ -9473,7 +9473,7 @@ theorem one_le_finrank_congruentNumberCurve_1733 :
 
 /-- `1733` is a congruent number, since `E_1733` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1733 : (1733 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1733)
 
 /-- `E_1734` has rank at least `1`: `(-578, 39304)` has infinite order, since `y ≠ 0`. -/
@@ -9484,7 +9484,7 @@ theorem one_le_finrank_congruentNumberCurve_1734 :
 
 /-- `1734` is a congruent number, since `E_1734` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1734 : (1734 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1734)
 
 /-- `E_1735` has rank at least `1`: `(13076938602025 / 1430881929, 46428906365921916100 / 54125970728283)` has infinite order, since `y ≠ 0`. -/
@@ -9495,7 +9495,7 @@ theorem one_le_finrank_congruentNumberCurve_1735 :
 
 /-- `1735` is a congruent number, since `E_1735` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1735 : (1735 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1735)
 
 /-- `E_1741` has rank at least `1`: `(-12465143285745600643158114416811245862983076232073989292100 / 8234905537641427881160938202104211051263957114502524601, 790798878062732763153973544595088009707902585570599213300926003986633108216681296371510 / 23631317359325177167156214193072600727172420643298889959879760270614641063700434349)` has infinite order, since `y ≠ 0`. -/
@@ -9506,7 +9506,7 @@ theorem one_le_finrank_congruentNumberCurve_1741 :
 
 /-- `1741` is a congruent number, since `E_1741` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1741 : (1741 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1741)
 
 /-- `E_1742` has rank at least `1`: `(-13223169614809908 / 102460937045401, 20468176373790466516259220 / 1037140240593725496899)` has infinite order, since `y ≠ 0`. -/
@@ -9517,7 +9517,7 @@ theorem one_le_finrank_congruentNumberCurve_1742 :
 
 /-- `1742` is a congruent number, since `E_1742` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1742 : (1742 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1742)
 
 /-- `E_1743` has rank at least `1`: `(64735129375168 / 7326161649, 510613071252498688600 / 627068154022857)` has infinite order, since `y ≠ 0`. -/
@@ -9528,7 +9528,7 @@ theorem one_le_finrank_congruentNumberCurve_1743 :
 
 /-- `1743` is a congruent number, since `E_1743` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1743 : (1743 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1743)
 
 /-- `E_1744` has rank at least `1`: `(-28224 / 25, 5582976 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -9539,7 +9539,7 @@ theorem one_le_finrank_congruentNumberCurve_1744 :
 
 /-- `1744` is a congruent number, since `E_1744` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1744 : (1744 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1744)
 
 /-- `E_1748` has rank at least `1`: `(7310264432 / 1555009, 580214908884240 / 1939096223)` has infinite order, since `y ≠ 0`. -/
@@ -9550,7 +9550,7 @@ theorem one_le_finrank_congruentNumberCurve_1748 :
 
 /-- `1748` is a congruent number, since `E_1748` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1748 : (1748 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1748)
 
 /-- `E_1749` has rank at least `1`: `(2475, 87120)` has infinite order, since `y ≠ 0`. -/
@@ -9561,7 +9561,7 @@ theorem one_le_finrank_congruentNumberCurve_1749 :
 
 /-- `1749` is a congruent number, since `E_1749` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1749 : (1749 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1749)
 
 /-- `E_1750` has rank at least `1`: `(-500, 37500)` has infinite order, since `y ≠ 0`. -/
@@ -9572,7 +9572,7 @@ theorem one_le_finrank_congruentNumberCurve_1750 :
 
 /-- `1750` is a congruent number, since `E_1750` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1750 : (1750 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1750)
 
 /-- `E_1751` has rank at least `1`: `(7497, 631176)` has infinite order, since `y ≠ 0`. -/
@@ -9583,7 +9583,7 @@ theorem one_le_finrank_congruentNumberCurve_1751 :
 
 /-- `1751` is a congruent number, since `E_1751` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1751 : (1751 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1751)
 
 /-- `E_1752` has rank at least `1`: `(-600, 40320)` has infinite order, since `y ≠ 0`. -/
@@ -9594,7 +9594,7 @@ theorem one_le_finrank_congruentNumberCurve_1752 :
 
 /-- `1752` is a congruent number, since `E_1752` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1752 : (1752 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1752)
 
 /-- `E_1756` has rank at least `1`: `(456135067373909284 / 63656159067361, 298670007005027960509696320 / 507879455651917458641)` has infinite order, since `y ≠ 0`. -/
@@ -9605,7 +9605,7 @@ theorem one_le_finrank_congruentNumberCurve_1756 :
 
 /-- `1756` is a congruent number, since `E_1756` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1756 : (1756 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1756)
 
 /-- `E_1757` has rank at least `1`: `(455310910274638979932 / 169838155877291001, 7337985009150804076595079998830 / 69992724400591028786155251)` has infinite order, since `y ≠ 0`. -/
@@ -9616,7 +9616,7 @@ theorem one_le_finrank_congruentNumberCurve_1757 :
 
 /-- `1757` is a congruent number, since `E_1757` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1757 : (1757 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1757)
 
 /-- `E_1758` has rank at least `1`: `(-13593356331743707328886 / 209454549659321749225, 42901836854072044236137712501456888 / 3031340329421085542451176619125)` has infinite order, since `y ≠ 0`. -/
@@ -9627,7 +9627,7 @@ theorem one_le_finrank_congruentNumberCurve_1758 :
 
 /-- `1758` is a congruent number, since `E_1758` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1758 : (1758 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1758)
 
 /-- `E_1759` has rank at least `1`: `(52937654609067374574531512943302213470794436205855505208041058400980221579851520952744294556098693662241 / 3752592951421046748573017426960971650936039839551730289595107406864907702428812136439852810632723201, 382159262865785745255510443679106685242382423432679907669235471093479326813454233101918810058522966567689618367001484291558962390496538941832169172638177440 / 229877882350011895758964627978183196150941553261080353822352878355895915975391678103772990712259950248597110656722079746162555710749459817517967075199)` has infinite order, since `y ≠ 0`. -/
@@ -9638,7 +9638,7 @@ theorem one_le_finrank_congruentNumberCurve_1759 :
 
 /-- `1759` is a congruent number, since `E_1759` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1759 : (1759 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1759)
 
 /-- `E_1760` has rank at least `1`: `(-176, 23232)` has infinite order, since `y ≠ 0`. -/
@@ -9649,7 +9649,7 @@ theorem one_le_finrank_congruentNumberCurve_1760 :
 
 /-- `1760` is a congruent number, since `E_1760` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1760 : (1760 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1760)
 
 /-- `E_1765` has rank at least `1`: `(-843010436068164 / 3864342118849, 196514179949639481290634 / 7596496686838532257)` has infinite order, since `y ≠ 0`. -/
@@ -9660,7 +9660,7 @@ theorem one_le_finrank_congruentNumberCurve_1765 :
 
 /-- `1765` is a congruent number, since `E_1765` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1765 : (1765 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1765)
 
 /-- `E_1766` has rank at least `1`: `(-5043030977601892802 / 4122966350288241, 11794171097303030455651380392 / 264737025807937199441289)` has infinite order, since `y ≠ 0`. -/
@@ -9671,7 +9671,7 @@ theorem one_le_finrank_congruentNumberCurve_1766 :
 
 /-- `1766` is a congruent number, since `E_1766` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1766 : (1766 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1766)
 
 /-- `E_1767` has rank at least `1`: `(-52812365097 / 393189241, 159201669437930700 / 7796549459789)` has infinite order, since `y ≠ 0`. -/
@@ -9682,7 +9682,7 @@ theorem one_le_finrank_congruentNumberCurve_1767 :
 
 /-- `1767` is a congruent number, since `E_1767` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1767 : (1767 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1767)
 
 /-- `E_1773` has rank at least `1`: `(-934920028437444 / 10108234629025, 547242158430831167063046 / 32137565226617488625)` has infinite order, since `y ≠ 0`. -/
@@ -9693,7 +9693,7 @@ theorem one_le_finrank_congruentNumberCurve_1773 :
 
 /-- `1773` is a congruent number, since `E_1773` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1773 : (1773 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1773)
 
 /-- `E_1774` has rank at least `1`: `(351122 / 49, 201582576 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -9704,7 +9704,7 @@ theorem one_le_finrank_congruentNumberCurve_1774 :
 
 /-- `1774` is a congruent number, since `E_1774` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1774 : (1774 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1774)
 
 /-- `E_1775` has rank at least `1`: `(93025 / 49, 10065000 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -9715,7 +9715,7 @@ theorem one_le_finrank_congruentNumberCurve_1775 :
 
 /-- `1775` is a congruent number, since `E_1775` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1775 : (1775 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1775)
 
 /-- `E_1776` has rank at least `1`: `(-576, 40320)` has infinite order, since `y ≠ 0`. -/
@@ -9726,7 +9726,7 @@ theorem one_le_finrank_congruentNumberCurve_1776 :
 
 /-- `1776` is a congruent number, since `E_1776` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1776 : (1776 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1776)
 
 /-- `E_1780` has rank at least `1`: `(-1600, 31200)` has infinite order, since `y ≠ 0`. -/
@@ -9737,7 +9737,7 @@ theorem one_le_finrank_congruentNumberCurve_1780 :
 
 /-- `1780` is a congruent number, since `E_1780` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1780 : (1780 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1780)
 
 /-- `E_1781` has rank at least `1`: `(-3242364774536324644 / 4132055317534225, 11895890834850527861165355246 / 265612916450013156949625)` has infinite order, since `y ≠ 0`. -/
@@ -9748,7 +9748,7 @@ theorem one_le_finrank_congruentNumberCurve_1781 :
 
 /-- `1781` is a congruent number, since `E_1781` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1781 : (1781 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1781)
 
 /-- `E_1782` has rank at least `1`: `(-18, 7560)` has infinite order, since `y ≠ 0`. -/
@@ -9759,7 +9759,7 @@ theorem one_le_finrank_congruentNumberCurve_1782 :
 
 /-- `1782` is a congruent number, since `E_1782` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1782 : (1782 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1782)
 
 /-- `E_1783` has rank at least `1`: `(40696655158222025421383880393404152148119996895975654670308168244025 / 2941184837560648103700873508619732407536121733592754956773900689, 257455484615125013693246869338031360707377740574439936950259218025763876464607339108982460504907017480 / 159508370217208896924188315889075516137848216367999840738361050883714254352353229432050441886137)` has infinite order, since `y ≠ 0`. -/
@@ -9770,7 +9770,7 @@ theorem one_le_finrank_congruentNumberCurve_1783 :
 
 /-- `1783` is a congruent number, since `E_1783` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1783 : (1783 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1783)
 
 /-- `E_1784` has rank at least `1`: `(25706392651751688 / 11024531543041, 2653957749055901561538048 / 36604983597521436161)` has infinite order, since `y ≠ 0`. -/
@@ -9781,7 +9781,7 @@ theorem one_le_finrank_congruentNumberCurve_1784 :
 
 /-- `1784` is a congruent number, since `E_1784` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1784 : (1784 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1784)
 
 /-- `E_1788` has rank at least `1`: `(-506520036 / 6477025, 260390784110688 / 16484028625)` has infinite order, since `y ≠ 0`. -/
@@ -9792,7 +9792,7 @@ theorem one_le_finrank_congruentNumberCurve_1788 :
 
 /-- `1788` is a congruent number, since `E_1788` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1788 : (1788 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1788)
 
 /-- `E_1789` has rank at least `1`: `(-46373373063305775853300337442504757532100 / 45547253908650523030418779519315533769, 14428354941448024247120484673075195636466196479060943651579990 / 307392521239323567844590488845969045541487337539753627397)` has infinite order, since `y ≠ 0`. -/
@@ -9803,7 +9803,7 @@ theorem one_le_finrank_congruentNumberCurve_1789 :
 
 /-- `1789` is a congruent number, since `E_1789` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1789 : (1789 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1789)
 
 /-- `E_1790` has rank at least `1`: `(-765523757610 / 3145975921, 4881320823357240600 / 176454643432969)` has infinite order, since `y ≠ 0`. -/
@@ -9814,7 +9814,7 @@ theorem one_le_finrank_congruentNumberCurve_1790 :
 
 /-- `1790` is a congruent number, since `E_1790` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1790 : (1790 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1790)
 
 /-- `E_1791` has rank at least `1`: `(127868670257409 / 68644524001, 397481598212284305720 / 17984933932786001)` has infinite order, since `y ≠ 0`. -/
@@ -9825,7 +9825,7 @@ theorem one_le_finrank_congruentNumberCurve_1791 :
 
 /-- `1791` is a congruent number, since `E_1791` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1791 : (1791 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1791)
 
 /-- `E_1792` has rank at least `1`: `(-1008, 47040)` has infinite order, since `y ≠ 0`. -/
@@ -9836,7 +9836,7 @@ theorem one_le_finrank_congruentNumberCurve_1792 :
 
 /-- `1792` is a congruent number, since `E_1792` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1792 : (1792 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1792)
 
 /-- `E_1797` has rank at least `1`: `(303114736574373790587 / 108971735989820929, 4028200646575809849479993646000 / 35972515162106128379817217)` has infinite order, since `y ≠ 0`. -/
@@ -9847,7 +9847,7 @@ theorem one_le_finrank_congruentNumberCurve_1797 :
 
 /-- `1797` is a congruent number, since `E_1797` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1797 : (1797 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1797)
 
 /-- `E_1798` has rank at least `1`: `(-7090821259752500 / 119059719279601, 18016251132242767404815100 / 1299114054873683051849)` has infinite order, since `y ≠ 0`. -/
@@ -9858,7 +9858,7 @@ theorem one_le_finrank_congruentNumberCurve_1798 :
 
 /-- `1798` is a congruent number, since `E_1798` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1798 : (1798 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1798)
 
 /-- `E_1799` has rank at least `1`: `(3031081 / 1681, 357462120 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -9869,7 +9869,7 @@ theorem one_le_finrank_congruentNumberCurve_1799 :
 
 /-- `1799` is a congruent number, since `E_1799` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1799 : (1799 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1799)
 
 /-- `E_1805` has rank at least `1`: `(-1444, 41154)` has infinite order, since `y ≠ 0`. -/
@@ -9880,7 +9880,7 @@ theorem one_le_finrank_congruentNumberCurve_1805 :
 
 /-- `1805` is a congruent number, since `E_1805` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1805 : (1805 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1805)
 
 /-- `E_1806` has rank at least `1`: `(183750, 78762600)` has infinite order, since `y ≠ 0`. -/
@@ -9891,7 +9891,7 @@ theorem one_le_finrank_congruentNumberCurve_1806 :
 
 /-- `1806` is a congruent number, since `E_1806` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1806 : (1806 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1806)
 
 /-- `E_1807` has rank at least `1`: `(28157934024025 / 14839625124, 45590066824235463595 / 1807733453355432)` has infinite order, since `y ≠ 0`. -/
@@ -9902,7 +9902,7 @@ theorem one_le_finrank_congruentNumberCurve_1807 :
 
 /-- `1807` is a congruent number, since `E_1807` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1807 : (1807 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1807)
 
 /-- `E_1812` has rank at least `1`: `(-1695510483852 / 21694049521, 51138113896896999840 / 3195294859898569)` has infinite order, since `y ≠ 0`. -/
@@ -9913,7 +9913,7 @@ theorem one_le_finrank_congruentNumberCurve_1812 :
 
 /-- `1812` is a congruent number, since `E_1812` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1812 : (1812 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1812)
 
 /-- `E_1813` has rank at least `1`: `(28783225 / 36, 154421605115 / 216)` has infinite order, since `y ≠ 0`. -/
@@ -9924,7 +9924,7 @@ theorem one_le_finrank_congruentNumberCurve_1813 :
 
 /-- `1813` is a congruent number, since `E_1813` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1813 : (1813 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1813)
 
 /-- `E_1814` has rank at least `1`: `(-2460440754818 / 3268523241, 8461677547545507656 / 186864742211211)` has infinite order, since `y ≠ 0`. -/
@@ -9935,7 +9935,7 @@ theorem one_le_finrank_congruentNumberCurve_1814 :
 
 /-- `1814` is a congruent number, since `E_1814` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1814 : (1814 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1814)
 
 /-- `E_1815` has rank at least `1`: `(-1089, 47916)` has infinite order, since `y ≠ 0`. -/
@@ -9946,7 +9946,7 @@ theorem one_le_finrank_congruentNumberCurve_1815 :
 
 /-- `1815` is a congruent number, since `E_1815` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1815 : (1815 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1815)
 
 /-- `E_1816` has rank at least `1`: `(-1166713666568 / 8192603169, 16020659687514305984 / 741537090635697)` has infinite order, since `y ≠ 0`. -/
@@ -9957,7 +9957,7 @@ theorem one_le_finrank_congruentNumberCurve_1816 :
 
 /-- `1816` is a congruent number, since `E_1816` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1816 : (1816 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1816)
 
 /-- `E_1820` has rank at least `1`: `(-1764, 18816)` has infinite order, since `y ≠ 0`. -/
@@ -9968,7 +9968,7 @@ theorem one_le_finrank_congruentNumberCurve_1820 :
 
 /-- `1820` is a congruent number, since `E_1820` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1820 : (1820 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1820)
 
 /-- `E_1821` has rank at least `1`: `(-875230973067 / 963047089, 1421729722747666332 / 29886240312937)` has infinite order, since `y ≠ 0`. -/
@@ -9979,7 +9979,7 @@ theorem one_le_finrank_congruentNumberCurve_1821 :
 
 /-- `1821` is a congruent number, since `E_1821` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1821 : (1821 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1821)
 
 /-- `E_1822` has rank at least `1`: `(2329577282 / 69169, 112274012941440 / 18191447)` has infinite order, since `y ≠ 0`. -/
@@ -9990,7 +9990,7 @@ theorem one_le_finrank_congruentNumberCurve_1822 :
 
 /-- `1822` is a congruent number, since `E_1822` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1822 : (1822 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1822)
 
 /-- `E_1823` has rank at least `1`: `(110272163343231346047250237204689139809069236707891388110303365909025 / 5597039275451648773260546819917844914107023200191161307342747969, 1153006340874285344749358139623076166591275108395613099117717131416003612128662245290763007966064203520 / 418733330743430587536360660746486480892716165882735475794578490708615389516455695916540842339297)` has infinite order, since `y ≠ 0`. -/
@@ -10001,7 +10001,7 @@ theorem one_le_finrank_congruentNumberCurve_1823 :
 
 /-- `1823` is a congruent number, since `E_1823` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1823 : (1823 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1823)
 
 /-- `E_1829` has rank at least `1`: `(-1017904395793961791 / 890706118090000, 1283280481684884615513641823 / 26582856882560623000000)` has infinite order, since `y ≠ 0`. -/
@@ -10012,7 +10012,7 @@ theorem one_le_finrank_congruentNumberCurve_1829 :
 
 /-- `1829` is a congruent number, since `E_1829` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1829 : (1829 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1829)
 
 /-- `E_1830` has rank at least `1`: `(37845, 7353675)` has infinite order, since `y ≠ 0`. -/
@@ -10023,7 +10023,7 @@ theorem one_le_finrank_congruentNumberCurve_1830 :
 
 /-- `1830` is a congruent number, since `E_1830` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1830 : (1830 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1830)
 
 /-- `E_1831` has rank at least `1`: `(21117879654903975241 / 2354327907687889, 95002121131903115640056121000 / 114235326163661568018713)` has infinite order, since `y ≠ 0`. -/
@@ -10034,7 +10034,7 @@ theorem one_le_finrank_congruentNumberCurve_1831 :
 
 /-- `1831` is a congruent number, since `E_1831` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1831 : (1831 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1831)
 
 /-- `E_1837` has rank at least `1`: `(6184900737747881206785564799496021796624861875 / 71683473136626687731637517325505310622881, 486295940991992345955482828286146602471020311099150933664491230135200 / 19192367842123043375269973015900564225764739259705290726212721)` has infinite order, since `y ≠ 0`. -/
@@ -10045,7 +10045,7 @@ theorem one_le_finrank_congruentNumberCurve_1837 :
 
 /-- `1837` is a congruent number, since `E_1837` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1837 : (1837 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1837)
 
 /-- `E_1838` has rank at least `1`: `(2821465017349923126986997489522394015503762 / 250420514846809509060163895658958405201, 4675789427342557988139421853356273528987825940388195477248850960 / 3962824653285818098135939817151752744200070309933980252199)` has infinite order, since `y ≠ 0`. -/
@@ -10056,7 +10056,7 @@ theorem one_le_finrank_congruentNumberCurve_1838 :
 
 /-- `1838` is a congruent number, since `E_1838` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1838 : (1838 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1838)
 
 /-- `E_1839` has rank at least `1`: `(-777924 / 9409, 15245947710 / 912673)` has infinite order, since `y ≠ 0`. -/
@@ -10067,7 +10067,7 @@ theorem one_le_finrank_congruentNumberCurve_1839 :
 
 /-- `1839` is a congruent number, since `E_1839` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1839 : (1839 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1839)
 
 /-- `E_1844` has rank at least `1`: `(-145219831846595647649290000 / 110030953838838696057241, 1707567132026549098951348952555033089200 / 36498273117583914034019893922838461)` has infinite order, since `y ≠ 0`. -/
@@ -10078,7 +10078,7 @@ theorem one_le_finrank_congruentNumberCurve_1844 :
 
 /-- `1844` is a congruent number, since `E_1844` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1844 : (1844 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1844)
 
 /-- `E_1845` has rank at least `1`: `(-164, 23534)` has infinite order, since `y ≠ 0`. -/
@@ -10089,7 +10089,7 @@ theorem one_le_finrank_congruentNumberCurve_1845 :
 
 /-- `1845` is a congruent number, since `E_1845` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1845 : (1845 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1845)
 
 /-- `E_1846` has rank at least `1`: `(-10021492 / 47089, 273345462468 / 10218313)` has infinite order, since `y ≠ 0`. -/
@@ -10100,7 +10100,7 @@ theorem one_le_finrank_congruentNumberCurve_1846 :
 
 /-- `1846` is a congruent number, since `E_1846` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1846 : (1846 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1846)
 
 /-- `E_1847` has rank at least `1`: `(1203392915512938418627018072608869243947970947632991983762712366875914904489464910265591965167356811753869225 / 427675758865396802909631848084361756235695545279343077050645661433441846741557303549432006329504479180481, 995901060436690734268726628346966048348422949455207567183608405789544372000497398150643397702866278971014158746200428603685400496792619614420303148436578027525560 / 8844472827240676686757384771000565382854939006442964041744679793028738412555482665271606037804306927429696990181604132244560134258107838750318720613782276129)` has infinite order, since `y ≠ 0`. -/
@@ -10111,7 +10111,7 @@ theorem one_le_finrank_congruentNumberCurve_1847 :
 
 /-- `1847` is a congruent number, since `E_1847` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1847 : (1847 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1847)
 
 /-- `E_1848` has rank at least `1`: `(-1452, 43560)` has infinite order, since `y ≠ 0`. -/
@@ -10122,7 +10122,7 @@ theorem one_le_finrank_congruentNumberCurve_1848 :
 
 /-- `1848` is a congruent number, since `E_1848` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1848 : (1848 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1848)
 
 /-- `E_1852` has rank at least `1`: `(5217919996477356100 / 2204681214965089, 7421344506666731294146853760 / 103518674521950882753937)` has infinite order, since `y ≠ 0`. -/
@@ -10133,7 +10133,7 @@ theorem one_le_finrank_congruentNumberCurve_1852 :
 
 /-- `1852` is a congruent number, since `E_1852` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1852 : (1852 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1852)
 
 /-- `E_1853` has rank at least `1`: `(-3178196864272295454436 / 1760968292689188025, 41684267553848130071158105224738 / 2336830995534125772603710125)` has infinite order, since `y ≠ 0`. -/
@@ -10144,7 +10144,7 @@ theorem one_le_finrank_congruentNumberCurve_1853 :
 
 /-- `1853` is a congruent number, since `E_1853` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1853 : (1853 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1853)
 
 /-- `E_1854` has rank at least `1`: `(91855458 / 25921, 750253911408 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -10155,7 +10155,7 @@ theorem one_le_finrank_congruentNumberCurve_1854 :
 
 /-- `1854` is a congruent number, since `E_1854` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1854 : (1854 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1854)
 
 /-- `E_1855` has rank at least `1`: `(-43758225 / 32761, 278962620300 / 5929741)` has infinite order, since `y ≠ 0`. -/
@@ -10166,7 +10166,7 @@ theorem one_le_finrank_congruentNumberCurve_1855 :
 
 /-- `1855` is a congruent number, since `E_1855` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1855 : (1855 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1855)
 
 /-- `E_1856` has rank at least `1`: `(-313600 / 169, 3548160 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -10177,7 +10177,7 @@ theorem one_le_finrank_congruentNumberCurve_1856 :
 
 /-- `1856` is a congruent number, since `E_1856` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1856 : (1856 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1856)
 
 /-- `E_1861` has rank at least `1`: `(-13253573926357265391988337602939745453384100 / 9565326647401515192004895683223358854881, 43262947450183507799087329987890387341113359979681620580807250610 / 935512744081868556297605527822955158599073959805351695000529)` has infinite order, since `y ≠ 0`. -/
@@ -10188,7 +10188,7 @@ theorem one_le_finrank_congruentNumberCurve_1861 :
 
 /-- `1861` is a congruent number, since `E_1861` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1861 : (1861 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1861)
 
 /-- `E_1862` has rank at least `1`: `(-94178 / 81, 36152200 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -10199,7 +10199,7 @@ theorem one_le_finrank_congruentNumberCurve_1862 :
 
 /-- `1862` is a congruent number, since `E_1862` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1862 : (1862 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1862)
 
 /-- `E_1863` has rank at least `1`: `(3404025 / 289, 6201369720 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -10210,7 +10210,7 @@ theorem one_le_finrank_congruentNumberCurve_1863 :
 
 /-- `1863` is a congruent number, since `E_1863` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1863 : (1863 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1863)
 
 /-- `E_1869` has rank at least `1`: `(6069, 449820)` has infinite order, since `y ≠ 0`. -/
@@ -10221,7 +10221,7 @@ theorem one_le_finrank_congruentNumberCurve_1869 :
 
 /-- `1869` is a congruent number, since `E_1869` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1869 : (1869 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1869)
 
 /-- `E_1870` has rank at least `1`: `(56320, 13358400)` has infinite order, since `y ≠ 0`. -/
@@ -10232,7 +10232,7 @@ theorem one_le_finrank_congruentNumberCurve_1870 :
 
 /-- `1870` is a congruent number, since `E_1870` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1870 : (1870 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1870)
 
 /-- `E_1871` has rank at least `1`: `(2094551685666882356430690473388519335616770188033398492532097314465411943541658801 / 363876029497285421580571699317218425840368205289796157547158594594910925802369, 90654676480950273665726727363084982174883297683825448335186038069081329125056159803480947191918255158235368814734973982320 / 219497799518620088761728495281906228835071567576640966660603603514213804303863338996404647322443040467621322421881153)` has infinite order, since `y ≠ 0`. -/
@@ -10243,7 +10243,7 @@ theorem one_le_finrank_congruentNumberCurve_1871 :
 
 /-- `1871` is a congruent number, since `E_1871` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1871 : (1871 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1871)
 
 /-- `E_1872` has rank at least `1`: `(16900, 2183480)` has infinite order, since `y ≠ 0`. -/
@@ -10254,7 +10254,7 @@ theorem one_le_finrank_congruentNumberCurve_1872 :
 
 /-- `1872` is a congruent number, since `E_1872` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1872 : (1872 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1872)
 
 /-- `E_1876` has rank at least `1`: `(-8485407 / 5476, 16868071983 / 405224)` has infinite order, since `y ≠ 0`. -/
@@ -10265,7 +10265,7 @@ theorem one_le_finrank_congruentNumberCurve_1876 :
 
 /-- `1876` is a congruent number, since `E_1876` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1876 : (1876 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1876)
 
 /-- `E_1877` has rank at least `1`: `(-2004711621209559792105847926227245119675825028090599517464014938059107236 / 1068146671884721910322733764934015490565847728890924786465513169034225, 40063334212448559647206095711369965216734004220422187645103175553429600421057200757663765626738218395771662 / 34909717749434421010350727010386085429297181062895494193838437917331247598201479394961150968879403831625)` has infinite order, since `y ≠ 0`. -/
@@ -10276,7 +10276,7 @@ theorem one_le_finrank_congruentNumberCurve_1877 :
 
 /-- `1877` is a congruent number, since `E_1877` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1877 : (1877 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1877)
 
 /-- `E_1878` has rank at least `1`: `(2178, 51480)` has infinite order, since `y ≠ 0`. -/
@@ -10287,7 +10287,7 @@ theorem one_le_finrank_congruentNumberCurve_1878 :
 
 /-- `1878` is a congruent number, since `E_1878` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1878 : (1878 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1878)
 
 /-- `E_1879` has rank at least `1`: `(18502213577655162601 / 8315295296674081, 42627220628897317011945890040 / 758257151499282596681521)` has infinite order, since `y ≠ 0`. -/
@@ -10298,7 +10298,7 @@ theorem one_le_finrank_congruentNumberCurve_1879 :
 
 /-- `1879` is a congruent number, since `E_1879` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1879 : (1879 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1879)
 
 /-- `E_1880` has rank at least `1`: `(-80, 16800)` has infinite order, since `y ≠ 0`. -/
@@ -10309,7 +10309,7 @@ theorem one_le_finrank_congruentNumberCurve_1880 :
 
 /-- `1880` is a congruent number, since `E_1880` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1880 : (1880 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1880)
 
 /-- `E_1884` has rank at least `1`: `(-138579984 / 900601, 19907200463760 / 854670349)` has infinite order, since `y ≠ 0`. -/
@@ -10320,7 +10320,7 @@ theorem one_le_finrank_congruentNumberCurve_1884 :
 
 /-- `1884` is a congruent number, since `E_1884` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1884 : (1884 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1884)
 
 /-- `E_1885` has rank at least `1`: `(-1040, 50700)` has infinite order, since `y ≠ 0`. -/
@@ -10331,7 +10331,7 @@ theorem one_le_finrank_congruentNumberCurve_1885 :
 
 /-- `1885` is a congruent number, since `E_1885` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1885 : (1885 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1885)
 
 /-- `E_1886` has rank at least `1`: `(-1058, 50784)` has infinite order, since `y ≠ 0`. -/
@@ -10342,7 +10342,7 @@ theorem one_le_finrank_congruentNumberCurve_1886 :
 
 /-- `1886` is a congruent number, since `E_1886` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1886 : (1886 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1886)
 
 /-- `E_1887` has rank at least `1`: `(1066479649 / 93025, 34353009421768 / 28372625)` has infinite order, since `y ≠ 0`. -/
@@ -10353,7 +10353,7 @@ theorem one_le_finrank_congruentNumberCurve_1887 :
 
 /-- `1887` is a congruent number, since `E_1887` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1887 : (1887 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1887)
 
 /-- `E_1888` has rank at least `1`: `(-22304409632 / 12467961, 1123795864332800 / 44024370291)` has infinite order, since `y ≠ 0`. -/
@@ -10364,7 +10364,7 @@ theorem one_le_finrank_congruentNumberCurve_1888 :
 
 /-- `1888` is a congruent number, since `E_1888` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1888 : (1888 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1888)
 
 /-- `E_1893` has rank at least `1`: `(-90808939258685246588238666147 / 87247336037015870213626129, 41571771529557094427898803297640714632942580 / 814944931408496384553621257691576784633)` has infinite order, since `y ≠ 0`. -/
@@ -10375,7 +10375,7 @@ theorem one_le_finrank_congruentNumberCurve_1893 :
 
 /-- `1893` is a congruent number, since `E_1893` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1893 : (1893 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1893)
 
 /-- `E_1894` has rank at least `1`: `(-328714352680648454445122 / 270088808941308750129, 224721768064517041229404449030208232 / 4438741815498778020090073624617)` has infinite order, since `y ≠ 0`. -/
@@ -10386,7 +10386,7 @@ theorem one_le_finrank_congruentNumberCurve_1894 :
 
 /-- `1894` is a congruent number, since `E_1894` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1894 : (1894 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1894)
 
 /-- `E_1895` has rank at least `1`: `(6656398851857378193330055961863033225 / 2448548806768119415406183231508964, 12313397490901470199815336426536381354310377691809981475 / 121161083329755496823105997146488931350108902652312)` has infinite order, since `y ≠ 0`. -/
@@ -10397,7 +10397,7 @@ theorem one_le_finrank_congruentNumberCurve_1895 :
 
 /-- `1895` is a congruent number, since `E_1895` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1895 : (1895 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1895)
 
 /-- `E_1901` has rank at least `1`: `(-1501171869417640091635182372966702306373074415233528785247508071541924 / 1094757023027115232989713154874791628569633265097436596746836630115225, 80633396263495805461719374007326424333838352361140695811502232560952075612584606961481703111851412466345074 / 36222348937225473928925103578339880591472950297114107919280762386938739486488905242208291290883991784125)` has infinite order, since `y ≠ 0`. -/
@@ -10408,7 +10408,7 @@ theorem one_le_finrank_congruentNumberCurve_1901 :
 
 /-- `1901` is a congruent number, since `E_1901` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1901 : (1901 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1901)
 
 /-- `E_1902` has rank at least `1`: `(-3834695390341804730724534 / 13321452271448195098225, 49045123402493134429957778961214979736 / 1537543316053165508325705253839625)` has infinite order, since `y ≠ 0`. -/
@@ -10419,7 +10419,7 @@ theorem one_le_finrank_congruentNumberCurve_1902 :
 
 /-- `1902` is a congruent number, since `E_1902` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1902 : (1902 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1902)
 
 /-- `E_1903` has rank at least `1`: `(-139423826025 / 77457601, 17861757636563940 / 681704346401)` has infinite order, since `y ≠ 0`. -/
@@ -10430,7 +10430,7 @@ theorem one_le_finrank_congruentNumberCurve_1903 :
 
 /-- `1903` is a congruent number, since `E_1903` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1903 : (1903 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1903)
 
 /-- `E_1904` has rank at least `1`: `(2704, 99840)` has infinite order, since `y ≠ 0`. -/
@@ -10441,7 +10441,7 @@ theorem one_le_finrank_congruentNumberCurve_1904 :
 
 /-- `1904` is a congruent number, since `E_1904` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1904 : (1904 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1904)
 
 /-- `E_1908` has rank at least `1`: `(-41699273616 / 35343025, 10822005269227152 / 210114283625)` has infinite order, since `y ≠ 0`. -/
@@ -10452,7 +10452,7 @@ theorem one_le_finrank_congruentNumberCurve_1908 :
 
 /-- `1908` is a congruent number, since `E_1908` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1908 : (1908 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1908)
 
 /-- `E_1909` has rank at least `1`: `(496064408550012 / 454926241, 11048579303993174231814 / 9703121794289)` has infinite order, since `y ≠ 0`. -/
@@ -10463,7 +10463,7 @@ theorem one_le_finrank_congruentNumberCurve_1909 :
 
 /-- `1909` is a congruent number, since `E_1909` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1909 : (1909 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1909)
 
 /-- `E_1910` has rank at least `1`: `(5290, 358800)` has infinite order, since `y ≠ 0`. -/
@@ -10474,7 +10474,7 @@ theorem one_le_finrank_congruentNumberCurve_1910 :
 
 /-- `1910` is a congruent number, since `E_1910` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1910 : (1910 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1910)
 
 /-- `E_1911` has rank at least `1`: `(-1764, 30870)` has infinite order, since `y ≠ 0`. -/
@@ -10485,7 +10485,7 @@ theorem one_le_finrank_congruentNumberCurve_1911 :
 
 /-- `1911` is a congruent number, since `E_1911` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1911 : (1911 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1911)
 
 /-- `E_1912` has rank at least `1`: `(940474286949706850553502088 / 478204373824872096108001, 6753632370193342691668673917055877984000 / 330689431871962773845252143970119249)` has infinite order, since `y ≠ 0`. -/
@@ -10496,7 +10496,7 @@ theorem one_le_finrank_congruentNumberCurve_1912 :
 
 /-- `1912` is a congruent number, since `E_1912` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1912 : (1912 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1912)
 
 /-- `E_1916` has rank at least `1`: `(10670476804 / 3389281, 874616464101120 / 6239666321)` has infinite order, since `y ≠ 0`. -/
@@ -10507,7 +10507,7 @@ theorem one_le_finrank_congruentNumberCurve_1916 :
 
 /-- `1916` is a congruent number, since `E_1916` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1916 : (1916 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1916)
 
 /-- `E_1917` has rank at least `1`: `(226913427 / 97969, 1918377302400 / 30664297)` has infinite order, since `y ≠ 0`. -/
@@ -10518,7 +10518,7 @@ theorem one_le_finrank_congruentNumberCurve_1917 :
 
 /-- `1917` is a congruent number, since `E_1917` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1917 : (1917 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1917)
 
 /-- `E_1918` has rank at least `1`: `(-350, 35280)` has infinite order, since `y ≠ 0`. -/
@@ -10529,7 +10529,7 @@ theorem one_le_finrank_congruentNumberCurve_1918 :
 
 /-- `1918` is a congruent number, since `E_1918` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1918 : (1918 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1918)
 
 /-- `E_1919` has rank at least `1`: `(-34692100 / 38809, 388155246690 / 7645373)` has infinite order, since `y ≠ 0`. -/
@@ -10540,7 +10540,7 @@ theorem one_le_finrank_congruentNumberCurve_1919 :
 
 /-- `1919` is a congruent number, since `E_1919` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1919 : (1919 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1919)
 
 /-- `E_1920` has rank at least `1`: `(-384, 36864)` has infinite order, since `y ≠ 0`. -/
@@ -10551,7 +10551,7 @@ theorem one_le_finrank_congruentNumberCurve_1920 :
 
 /-- `1920` is a congruent number, since `E_1920` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1920 : (1920 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1920)
 
 /-- `E_1925` has rank at least `1`: `(1546875, 1923900000)` has infinite order, since `y ≠ 0`. -/
@@ -10562,7 +10562,7 @@ theorem one_le_finrank_congruentNumberCurve_1925 :
 
 /-- `1925` is a congruent number, since `E_1925` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1925 : (1925 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1925)
 
 /-- `E_1926` has rank at least `1`: `(-227138 / 289, 242184376 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -10573,7 +10573,7 @@ theorem one_le_finrank_congruentNumberCurve_1926 :
 
 /-- `1926` is a congruent number, since `E_1926` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1926 : (1926 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1926)
 
 /-- `E_1927` has rank at least `1`: `(3139718205625 / 1210970401, 3722064023508721800 / 42140558984399)` has infinite order, since `y ≠ 0`. -/
@@ -10584,7 +10584,7 @@ theorem one_le_finrank_congruentNumberCurve_1927 :
 
 /-- `1927` is a congruent number, since `E_1927` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1927 : (1927 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1927)
 
 /-- `E_1933` has rank at least `1`: `(-31772013656941996325158621771439336580047263654908846085055640749409942499963900853295519488921181151075698322622717034254250942084 / 193305990530118681456230547467933219358763310798586604830076550657165475757831904676696143523284556246174885250619881522506504025, 66362673111110118701639746483211097898461764495140193044770782497874183031544327115102940090140233137596472154887069338203362292039021018778648445224620516911610161711307489940868092805752063538714 / 2687620651116438090104337042253228309636859301084508841031795513190874531951884470989152595596817402945402871762770945424210718576643455588904829413301569695596566779828244672077965139737980125)` has infinite order, since `y ≠ 0`. -/
@@ -10595,7 +10595,7 @@ theorem one_le_finrank_congruentNumberCurve_1933 :
 
 /-- `1933` is a congruent number, since `E_1933` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1933 : (1933 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1933)
 
 /-- `E_1934` has rank at least `1`: `(130690326258 / 152881, 47245891881727728 / 59776471)` has infinite order, since `y ≠ 0`. -/
@@ -10606,7 +10606,7 @@ theorem one_le_finrank_congruentNumberCurve_1934 :
 
 /-- `1934` is a congruent number, since `E_1934` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1934 : (1934 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1934)
 
 /-- `E_1935` has rank at least `1`: `(21025 / 9, 1708100 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -10617,7 +10617,7 @@ theorem one_le_finrank_congruentNumberCurve_1935 :
 
 /-- `1935` is a congruent number, since `E_1935` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1935 : (1935 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1935)
 
 /-- `E_1940` has rank at least `1`: `(-26447866384 / 41075281, 12224581528000464 / 263251475929)` has infinite order, since `y ≠ 0`. -/
@@ -10628,7 +10628,7 @@ theorem one_le_finrank_congruentNumberCurve_1940 :
 
 /-- `1940` is a congruent number, since `E_1940` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1940 : (1940 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1940)
 
 /-- `E_1941` has rank at least `1`: `(8204600482902662736933814827 / 297211852762227628555201, 741327214590727333632678361224236103609264 / 162031401153966268601534825547472801)` has infinite order, since `y ≠ 0`. -/
@@ -10639,7 +10639,7 @@ theorem one_le_finrank_congruentNumberCurve_1941 :
 
 /-- `1941` is a congruent number, since `E_1941` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1941 : (1941 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1941)
 
 /-- `E_1942` has rank at least `1`: `(-49022667952325691328372038990120002 / 41845481248562215940012207700969, 14350079752412895668149037832491892335280098377042840 / 270690397797386667115498827578595321141777352203)` has infinite order, since `y ≠ 0`. -/
@@ -10650,7 +10650,7 @@ theorem one_le_finrank_congruentNumberCurve_1942 :
 
 /-- `1942` is a congruent number, since `E_1942` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1942 : (1942 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1942)
 
 /-- `E_1943` has rank at least `1`: `(232109077729 / 8940100, 111511224082859433 / 26730899000)` has infinite order, since `y ≠ 0`. -/
@@ -10661,7 +10661,7 @@ theorem one_le_finrank_congruentNumberCurve_1943 :
 
 /-- `1943` is a congruent number, since `E_1943` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1943 : (1943 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1943)
 
 /-- `E_1944` has rank at least `1`: `(-648, 46656)` has infinite order, since `y ≠ 0`. -/
@@ -10672,7 +10672,7 @@ theorem one_le_finrank_congruentNumberCurve_1944 :
 
 /-- `1944` is a congruent number, since `E_1944` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1944 : (1944 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1944)
 
 /-- `E_1948` has rank at least `1`: `(5712683538495355698241108900 / 1252356892905683549632561, 390425895020312158612469931111994019359680 / 1401496978101784339477524080646409559)` has infinite order, since `y ≠ 0`. -/
@@ -10683,7 +10683,7 @@ theorem one_le_finrank_congruentNumberCurve_1948 :
 
 /-- `1948` is a congruent number, since `E_1948` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1948 : (1948 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1948)
 
 /-- `E_1949` has rank at least `1`: `(-6916108571699825460659895347191445764 / 4465624878156718879448200654194025, 13895564699367452101774140895933672342482553753749258234 / 298416861102411163365133116002013224886968557155125)` has infinite order, since `y ≠ 0`. -/
@@ -10694,7 +10694,7 @@ theorem one_le_finrank_congruentNumberCurve_1949 :
 
 /-- `1949` is a congruent number, since `E_1949` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1949 : (1949 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1949)
 
 /-- `E_1950` has rank at least `1`: `(-75, 16875)` has infinite order, since `y ≠ 0`. -/
@@ -10705,7 +10705,7 @@ theorem one_le_finrank_congruentNumberCurve_1950 :
 
 /-- `1950` is a congruent number, since `E_1950` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1950 : (1950 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1950)
 
 /-- `E_1951` has rank at least `1`: `(519622220741323858821831683607346062936837307598057404714274807767573927413871702563264481 / 2101664858659647666955670180976781813754403294281402180861125213144582678819298103169, 374557114092427745954888969163758735113155269258427257993438894591762287474213894537568111613434398809667076305047523954340458596798720 / 3046808747974536796383076373642843204467627492640009784102441404732905170249161648489818517581222367229816037146432526347104447)` has infinite order, since `y ≠ 0`. -/
@@ -10716,7 +10716,7 @@ theorem one_le_finrank_congruentNumberCurve_1951 :
 
 /-- `1951` is a congruent number, since `E_1951` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1951 : (1951 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1951)
 
 /-- `E_1957` has rank at least `1`: `(4958183890097275 / 1449536537089, 286340517546058477880280 / 1745194155949432063)` has infinite order, since `y ≠ 0`. -/
@@ -10727,7 +10727,7 @@ theorem one_le_finrank_congruentNumberCurve_1957 :
 
 /-- `1957` is a congruent number, since `E_1957` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1957 : (1957 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1957)
 
 /-- `E_1958` has rank at least `1`: `(9900, 965580)` has infinite order, since `y ≠ 0`. -/
@@ -10738,7 +10738,7 @@ theorem one_le_finrank_congruentNumberCurve_1958 :
 
 /-- `1958` is a congruent number, since `E_1958` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1958 : (1958 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1958)
 
 /-- `E_1959` has rank at least `1`: `(-2734155006752815908488541225 / 4987423833954338923737529, 490472195683588016963767051625656187977260 / 11138184679597286898329738713792719917)` has infinite order, since `y ≠ 0`. -/
@@ -10749,7 +10749,7 @@ theorem one_le_finrank_congruentNumberCurve_1959 :
 
 /-- `1959` is a congruent number, since `E_1959` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1959 : (1959 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1959)
 
 /-- `E_1965` has rank at least `1`: `(277440 / 121, 75306600 / 1331)` has infinite order, since `y ≠ 0`. -/
@@ -10760,7 +10760,7 @@ theorem one_le_finrank_congruentNumberCurve_1965 :
 
 /-- `1965` is a congruent number, since `E_1965` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1965 : (1965 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1965)
 
 /-- `E_1966` has rank at least `1`: `(1042147901929753410434954577279441842 / 52199165461051558050180226999201, 1058712631739304384094959537520782410339955919385709744 / 377133697982213589218530109622839201290159457551)` has infinite order, since `y ≠ 0`. -/
@@ -10771,7 +10771,7 @@ theorem one_le_finrank_congruentNumberCurve_1966 :
 
 /-- `1966` is a congruent number, since `E_1966` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1966 : (1966 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1966)
 
 /-- `E_1967` has rank at least `1`: `(-156676527 / 1018081, 24989374197480 / 1027243729)` has infinite order, since `y ≠ 0`. -/
@@ -10782,7 +10782,7 @@ theorem one_le_finrank_congruentNumberCurve_1967 :
 
 /-- `1967` is a congruent number, since `E_1967` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1967 : (1967 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1967)
 
 /-- `E_1972` has rank at least `1`: `(-36649608347664 / 121191015625, 1429698043788900001584 / 42189622314453125)` has infinite order, since `y ≠ 0`. -/
@@ -10793,7 +10793,7 @@ theorem one_le_finrank_congruentNumberCurve_1972 :
 
 /-- `1972` is a congruent number, since `E_1972` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1972 : (1972 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1972)
 
 /-- `E_1973` has rank at least `1`: `(-1780745563330554821261356592443121876812540957698042715115523158105592711916164967312269668824128186941955488445325230002052004 / 4715678479119234897945900717498412906195098578595973706111445561221850251197718449511464573736529130814025770479076681770225, 12186200093333018673366982674982032981320892929405898143989244109023502148982722649005824345127378934265952625650726841208327760103381350313920168565854306440624419748797258150293734129232206 / 323829403625748748220094073095430248727580514965237955743116608885943287597534944915367463498917422521891945715215616447081416637450951232128005030924120318644583004524143962180837671625)` has infinite order, since `y ≠ 0`. -/
@@ -10804,7 +10804,7 @@ theorem one_le_finrank_congruentNumberCurve_1973 :
 
 /-- `1973` is a congruent number, since `E_1973` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1973 : (1973 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1973)
 
 /-- `E_1974` has rank at least `1`: `(12138, 1319472)` has infinite order, since `y ≠ 0`. -/
@@ -10815,7 +10815,7 @@ theorem one_le_finrank_congruentNumberCurve_1974 :
 
 /-- `1974` is a congruent number, since `E_1974` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1974 : (1974 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1974)
 
 /-- `E_1975` has rank at least `1`: `(8398806025 / 25921, 769694279250000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -10826,7 +10826,7 @@ theorem one_le_finrank_congruentNumberCurve_1975 :
 
 /-- `1975` is a congruent number, since `E_1975` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1975 : (1975 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1975)
 
 /-- `E_1976` has rank at least `1`: `(-151632 / 121, 71985888 / 1331)` has infinite order, since `y ≠ 0`. -/
@@ -10837,7 +10837,7 @@ theorem one_le_finrank_congruentNumberCurve_1976 :
 
 /-- `1976` is a congruent number, since `E_1976` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1976 : (1976 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1976)
 
 /-- `E_1980` has rank at least `1`: `(5625, 394875)` has infinite order, since `y ≠ 0`. -/
@@ -10848,7 +10848,7 @@ theorem one_le_finrank_congruentNumberCurve_1980 :
 
 /-- `1980` is a congruent number, since `E_1980` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1980 : (1980 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1980)
 
 /-- `E_1981` has rank at least `1`: `(1792252 / 729, 1420968934 / 19683)` has infinite order, since `y ≠ 0`. -/
@@ -10859,7 +10859,7 @@ theorem one_le_finrank_congruentNumberCurve_1981 :
 
 /-- `1981` is a congruent number, since `E_1981` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1981 : (1981 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1981)
 
 /-- `E_1982` has rank at least `1`: `(898994285986642722 / 448843502849329, 122853159220404922505976480 / 9509165685790176192983)` has infinite order, since `y ≠ 0`. -/
@@ -10870,7 +10870,7 @@ theorem one_le_finrank_congruentNumberCurve_1982 :
 
 /-- `1982` is a congruent number, since `E_1982` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1982 : (1982 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1982)
 
 /-- `E_1983` has rank at least `1`: `(-900, 53010)` has infinite order, since `y ≠ 0`. -/
@@ -10881,7 +10881,7 @@ theorem one_le_finrank_congruentNumberCurve_1983 :
 
 /-- `1983` is a congruent number, since `E_1983` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1983 : (1983 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1983)
 
 /-- `E_1984` has rank at least `1`: `(-2511 / 25, 2482263 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -10892,7 +10892,7 @@ theorem one_le_finrank_congruentNumberCurve_1984 :
 
 /-- `1984` is a congruent number, since `E_1984` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1984 : (1984 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1984)
 
 /-- `E_1989` has rank at least `1`: `(-612, 46818)` has infinite order, since `y ≠ 0`. -/
@@ -10903,7 +10903,7 @@ theorem one_le_finrank_congruentNumberCurve_1989 :
 
 /-- `1989` is a congruent number, since `E_1989` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1989 : (1989 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1989)
 
 /-- `E_1990` has rank at least `1`: `(492261065357240410 / 174574674954241, 244692759939815731197654000 / 2306597745102326387711)` has infinite order, since `y ≠ 0`. -/
@@ -10914,7 +10914,7 @@ theorem one_le_finrank_congruentNumberCurve_1990 :
 
 /-- `1990` is a congruent number, since `E_1990` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1990 : (1990 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1990)
 
 /-- `E_1991` has rank at least `1`: `(-220522500 / 1423249, 41952660883650 / 1697936057)` has infinite order, since `y ≠ 0`. -/
@@ -10925,7 +10925,7 @@ theorem one_le_finrank_congruentNumberCurve_1991 :
 
 /-- `1991` is a congruent number, since `E_1991` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1991 : (1991 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1991)
 
 /-- `E_1997` has rank at least `1`: `(-16497454975480628385311611170772461758611854832733947648962031315966219089083991364 / 14719926573334446091797557219253530188814541178745080255052544092794606701732025, 3124982586487544828590579151655773194172682379834343669691990477685655844297980563919305257988533822022704357486836039738634 / 56475289448756776440546693506138591862360291045528762738858412786591644744356916231128405289160338776731481319185790125)` has infinite order, since `y ≠ 0`. -/
@@ -10936,7 +10936,7 @@ theorem one_le_finrank_congruentNumberCurve_1997 :
 
 /-- `1997` is a congruent number, since `E_1997` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1997 : (1997 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1997)
 
 /-- `E_1998` has rank at least `1`: `(-93987 / 169, 99427095 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -10947,7 +10947,7 @@ theorem one_le_finrank_congruentNumberCurve_1998 :
 
 /-- `1998` is a congruent number, since `E_1998` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1998 : (1998 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1998)
 
 /-- `E_1999` has rank at least `1`: `(47923517573099308068280204655661019088113536701109984957629146434448546076616389291490481 / 5126008263612941676954312181154249582284836477518081788986089059928218528657123783681, 10248526000375627136385375652544235130866411835151810887356374946147772235049485147502014662015076684441849650788466066788148849363440 / 11605636207380318585559075340906421944077297614794505585831069784984068169866338302112838448339811031108810591220981354451619329)` has infinite order, since `y ≠ 0`. -/
@@ -10958,7 +10958,7 @@ theorem one_le_finrank_congruentNumberCurve_1999 :
 
 /-- `1999` is a congruent number, since `E_1999` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1999 : (1999 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_1999)
 
 /-- `E_2000` has rank at least `1`: `(-1600, 48000)` has infinite order, since `y ≠ 0`. -/
@@ -10969,7 +10969,7 @@ theorem one_le_finrank_congruentNumberCurve_2000 :
 
 /-- `2000` is a congruent number, since `E_2000` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2000 : (2000 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2000)
 
 /-- `E_2004` has rank at least `1`: `(3080069292 / 1329409, 85784186625984 / 1532808577)` has infinite order, since `y ≠ 0`. -/
@@ -10980,7 +10980,7 @@ theorem one_le_finrank_congruentNumberCurve_2004 :
 
 /-- `2004` is a congruent number, since `E_2004` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2004 : (2004 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2004)
 
 /-- `E_2005` has rank at least `1`: `(779805625 / 24964, 21731168398875 / 3944312)` has infinite order, since `y ≠ 0`. -/
@@ -10991,7 +10991,7 @@ theorem one_le_finrank_congruentNumberCurve_2005 :
 
 /-- `2005` is a congruent number, since `E_2005` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2005 : (2005 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2005)
 
 /-- `E_2006` has rank at least `1`: `(-306, 34680)` has infinite order, since `y ≠ 0`. -/
@@ -11002,7 +11002,7 @@ theorem one_le_finrank_congruentNumberCurve_2006 :
 
 /-- `2006` is a congruent number, since `E_2006` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2006 : (2006 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2006)
 
 /-- `E_2007` has rank at least `1`: `(587944326714933789225 / 163934967088101889, 11814960316193714787618934563840 / 66375437512194982022305537)` has infinite order, since `y ≠ 0`. -/
@@ -11013,7 +11013,7 @@ theorem one_le_finrank_congruentNumberCurve_2007 :
 
 /-- `2007` is a congruent number, since `E_2007` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2007 : (2007 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2007)
 
 /-- `E_2008` has rank at least `1`: `(-2511964801969928 / 1514383743609, 85893186682575114034240 / 1863605178036466227)` has infinite order, since `y ≠ 0`. -/
@@ -11024,7 +11024,7 @@ theorem one_le_finrank_congruentNumberCurve_2008 :
 
 /-- `2008` is a congruent number, since `E_2008` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2008 : (2008 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2008)
 
 /-- `E_2012` has rank at least `1`: `(125495914329832479221670642952569844625153500900 / 773677272013120784589082667952691930391569, 44454012621461460292998737419730531874205754423038412809110792846530880 / 680518221678208041667316804876514823505364708692216707243301753)` has infinite order, since `y ≠ 0`. -/
@@ -11035,7 +11035,7 @@ theorem one_le_finrank_congruentNumberCurve_2012 :
 
 /-- `2012` is a congruent number, since `E_2012` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2012 : (2012 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2012)
 
 /-- `E_2013` has rank at least `1`: `(-33880576323 / 39400729, 13199993244418860 / 247318375933)` has infinite order, since `y ≠ 0`. -/
@@ -11046,7 +11046,7 @@ theorem one_le_finrank_congruentNumberCurve_2013 :
 
 /-- `2013` is a congruent number, since `E_2013` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2013 : (2013 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2013)
 
 /-- `E_2014` has rank at least `1`: `(-131323478 / 85849, 1288816101144 / 25153757)` has infinite order, since `y ≠ 0`. -/
@@ -11057,7 +11057,7 @@ theorem one_le_finrank_congruentNumberCurve_2014 :
 
 /-- `2014` is a congruent number, since `E_2014` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2014 : (2014 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2014)
 
 /-- `E_2015` has rank at least `1`: `(83265625 / 40401, 159596067500 / 8120601)` has infinite order, since `y ≠ 0`. -/
@@ -11068,7 +11068,7 @@ theorem one_le_finrank_congruentNumberCurve_2015 :
 
 /-- `2015` is a congruent number, since `E_2015` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2015 : (2015 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2015)
 
 /-- `E_2016` has rank at least `1`: `(-252, 31752)` has infinite order, since `y ≠ 0`. -/
@@ -11079,7 +11079,7 @@ theorem one_le_finrank_congruentNumberCurve_2016 :
 
 /-- `2016` is a congruent number, since `E_2016` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2016 : (2016 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2016)
 
 /-- `E_2021` has rank at least `1`: `(11844188 / 961, 40210475598 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -11090,7 +11090,7 @@ theorem one_le_finrank_congruentNumberCurve_2021 :
 
 /-- `2021` is a congruent number, since `E_2021` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2021 : (2021 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2021)
 
 /-- `E_2022` has rank at least `1`: `(2028, 7020)` has infinite order, since `y ≠ 0`. -/
@@ -11101,7 +11101,7 @@ theorem one_le_finrank_congruentNumberCurve_2022 :
 
 /-- `2022` is a congruent number, since `E_2022` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2022 : (2022 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2022)
 
 /-- `E_2023` has rank at least `1`: `(7225, 589560)` has infinite order, since `y ≠ 0`. -/
@@ -11112,7 +11112,7 @@ theorem one_le_finrank_congruentNumberCurve_2023 :
 
 /-- `2023` is a congruent number, since `E_2023` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2023 : (2023 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2023)
 
 /-- `E_2029` has rank at least `1`: `(-4617680073261332559684126636664784952154227002556646447314469075808456264100 / 2290526682255862902164491854545431414547058759591412525882717048765925689, 35705574664770823256500668301174361152133707788321871473523246184909876773856873043761505088098161258051894165490 / 3466594413700304110118522853234274537610506290572439676446166058841889265111867221553868805339693516478998637)` has infinite order, since `y ≠ 0`. -/
@@ -11123,7 +11123,7 @@ theorem one_le_finrank_congruentNumberCurve_2029 :
 
 /-- `2029` is a congruent number, since `E_2029` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2029 : (2029 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2029)
 
 /-- `E_2030` has rank at least `1`: `(2205, 40425)` has infinite order, since `y ≠ 0`. -/
@@ -11134,7 +11134,7 @@ theorem one_le_finrank_congruentNumberCurve_2030 :
 
 /-- `2030` is a congruent number, since `E_2030` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2030 : (2030 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2030)
 
 /-- `E_2031` has rank at least `1`: `(-2025, 7020)` has infinite order, since `y ≠ 0`. -/
@@ -11145,7 +11145,7 @@ theorem one_le_finrank_congruentNumberCurve_2031 :
 
 /-- `2031` is a congruent number, since `E_2031` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2031 : (2031 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2031)
 
 /-- `E_2032` has rank at least `1`: `(9782866451280210960400 / 9492121848205441, 967605533286201756335212676536320 / 924793900700594415341761)` has infinite order, since `y ≠ 0`. -/
@@ -11156,7 +11156,7 @@ theorem one_le_finrank_congruentNumberCurve_2032 :
 
 /-- `2032` is a congruent number, since `E_2032` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2032 : (2032 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2032)
 
 /-- `E_2036` has rank at least `1`: `(-115600 / 169, 110188560 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -11167,7 +11167,7 @@ theorem one_le_finrank_congruentNumberCurve_2036 :
 
 /-- `2036` is a congruent number, since `E_2036` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2036 : (2036 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2036)
 
 /-- `E_2037` has rank at least `1`: `(-179212323 / 332929, 8756034002820 / 192100033)` has infinite order, since `y ≠ 0`. -/
@@ -11178,7 +11178,7 @@ theorem one_le_finrank_congruentNumberCurve_2037 :
 
 /-- `2037` is a congruent number, since `E_2037` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2037 : (2037 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2037)
 
 /-- `E_2038` has rank at least `1`: `(-7380482 / 47961, 264784877000 / 10503459)` has infinite order, since `y ≠ 0`. -/
@@ -11189,7 +11189,7 @@ theorem one_le_finrank_congruentNumberCurve_2038 :
 
 /-- `2038` is a congruent number, since `E_2038` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2038 : (2038 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2038)
 
 /-- `E_2039` has rank at least `1`: `(7374149701418406740165641 / 2246283845683638586081, 15693863354598222341673752455248429240 / 106462571221864154674774262411729)` has infinite order, since `y ≠ 0`. -/
@@ -11200,7 +11200,7 @@ theorem one_le_finrank_congruentNumberCurve_2039 :
 
 /-- `2039` is a congruent number, since `E_2039` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2039 : (2039 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2039)
 
 /-- `E_2040` has rank at least `1`: `(3840, 201600)` has infinite order, since `y ≠ 0`. -/
@@ -11211,7 +11211,7 @@ theorem one_le_finrank_congruentNumberCurve_2040 :
 
 /-- `2040` is a congruent number, since `E_2040` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2040 : (2040 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2040)
 
 /-- `E_2044` has rank at least `1`: `(1455117316 / 693889, 12405701742720 / 578009537)` has infinite order, since `y ≠ 0`. -/
@@ -11222,7 +11222,7 @@ theorem one_le_finrank_congruentNumberCurve_2044 :
 
 /-- `2044` is a congruent number, since `E_2044` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2044 : (2044 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2044)
 
 /-- `E_2045` has rank at least `1`: `(-485211005 / 388129, 13836495907800 / 241804367)` has infinite order, since `y ≠ 0`. -/
@@ -11233,7 +11233,7 @@ theorem one_le_finrank_congruentNumberCurve_2045 :
 
 /-- `2045` is a congruent number, since `E_2045` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2045 : (2045 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2045)
 
 /-- `E_2046` has rank at least `1`: `(-1922, 30752)` has infinite order, since `y ≠ 0`. -/
@@ -11244,7 +11244,7 @@ theorem one_le_finrank_congruentNumberCurve_2046 :
 
 /-- `2046` is a congruent number, since `E_2046` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2046 : (2046 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2046)
 
 /-- `E_2047` has rank at least `1`: `(4225, 240240)` has infinite order, since `y ≠ 0`. -/
@@ -11255,7 +11255,7 @@ theorem one_le_finrank_congruentNumberCurve_2047 :
 
 /-- `2047` is a congruent number, since `E_2047` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2047 : (2047 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2047)
 
 /-- `E_2053` has rank at least `1`: `(-799175380311563015666331947934014833619609501167262176415205373751208289270794084 / 6277896923435781504899296478203874484441404371240104828299130470149891865201073025, 364354533384025995501140007358506608392388356210252660187616710612502177180759394736261558618727539554726332691675072700151714 / 497417741334593042725467299029428773054624197399491681686393966297976465945834250094361446259997653713286904237100969058625)` has infinite order, since `y ≠ 0`. -/
@@ -11266,7 +11266,7 @@ theorem one_le_finrank_congruentNumberCurve_2053 :
 
 /-- `2053` is a congruent number, since `E_2053` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2053 : (2053 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2053)
 
 /-- `E_2054` has rank at least `1`: `(49729914 / 10609, 315232279440 / 1092727)` has infinite order, since `y ≠ 0`. -/
@@ -11277,7 +11277,7 @@ theorem one_le_finrank_congruentNumberCurve_2054 :
 
 /-- `2054` is a congruent number, since `E_2054` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2054 : (2054 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2054)
 
 /-- `E_2055` has rank at least `1`: `(-291897225 / 142129, 174125536200 / 53582633)` has infinite order, since `y ≠ 0`. -/
@@ -11288,7 +11288,7 @@ theorem one_le_finrank_congruentNumberCurve_2055 :
 
 /-- `2055` is a congruent number, since `E_2055` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2055 : (2055 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2055)
 
 /-- `E_2061` has rank at least `1`: `(-68167988100 / 3818374849, 2054615201982620010 / 235948837044257)` has infinite order, since `y ≠ 0`. -/
@@ -11299,7 +11299,7 @@ theorem one_le_finrank_congruentNumberCurve_2061 :
 
 /-- `2061` is a congruent number, since `E_2061` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2061 : (2061 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2061)
 
 /-- `E_2062` has rank at least `1`: `(99003021408722 / 7484499169, 973040305541476975440 / 647506476607697)` has infinite order, since `y ≠ 0`. -/
@@ -11310,7 +11310,7 @@ theorem one_le_finrank_congruentNumberCurve_2062 :
 
 /-- `2062` is a congruent number, since `E_2062` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2062 : (2062 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2062)
 
 /-- `E_2063` has rank at least `1`: `(28600544389108904679502834615736938862025548002520592468836094804295696826409025 / 39016533974716542318560277207048191181532770393190257867493290216429169489, 152953609284749764469223483033230670873466793575882950126509637412981298382646903806209818982282238265325679259081349280 / 243709820310370228451680747589066656525146191787760787545883560195030541256325949712239695456852828124490491737)` has infinite order, since `y ≠ 0`. -/
@@ -11321,7 +11321,7 @@ theorem one_le_finrank_congruentNumberCurve_2063 :
 
 /-- `2063` is a congruent number, since `E_2063` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2063 : (2063 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2063)
 
 /-- `E_2068` has rank at least `1`: `(-1100, 58080)` has infinite order, since `y ≠ 0`. -/
@@ -11332,7 +11332,7 @@ theorem one_le_finrank_congruentNumberCurve_2068 :
 
 /-- `2068` is a congruent number, since `E_2068` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2068 : (2068 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2068)
 
 /-- `E_2069` has rank at least `1`: `(-989981025317826957722356942792036900 / 683687572878513808859119871591569, 1005315798707095617410598744373784483785006628039310930 / 17876666119738961060766236318229090720026119901753)` has infinite order, since `y ≠ 0`. -/
@@ -11343,7 +11343,7 @@ theorem one_le_finrank_congruentNumberCurve_2069 :
 
 /-- `2069` is a congruent number, since `E_2069` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2069 : (2069 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2069)
 
 /-- `E_2070` has rank at least `1`: `(85054 / 9, 24202808 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -11354,7 +11354,7 @@ theorem one_le_finrank_congruentNumberCurve_2070 :
 
 /-- `2070` is a congruent number, since `E_2070` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2070 : (2070 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2070)
 
 /-- `E_2071` has rank at least `1`: `(-4353132515056225940809 / 9586462347696430729, 1278028649587578926074425931338180 / 29681616962850106831471840933)` has infinite order, since `y ≠ 0`. -/
@@ -11365,7 +11365,7 @@ theorem one_le_finrank_congruentNumberCurve_2071 :
 
 /-- `2071` is a congruent number, since `E_2071` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2071 : (2071 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2071)
 
 /-- `E_2072` has rank at least `1`: `(-5887 / 4, 447615 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -11376,7 +11376,7 @@ theorem one_le_finrank_congruentNumberCurve_2072 :
 
 /-- `2072` is a congruent number, since `E_2072` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2072 : (2072 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2072)
 
 /-- `E_2076` has rank at least `1`: `(-3862805021604 / 1908379225, 1729731458032534944 / 83367546444125)` has infinite order, since `y ≠ 0`. -/
@@ -11387,7 +11387,7 @@ theorem one_le_finrank_congruentNumberCurve_2076 :
 
 /-- `2076` is a congruent number, since `E_2076` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2076 : (2076 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2076)
 
 /-- `E_2077` has rank at least `1`: `(-3890482051341600351542606341420886319 / 4361549405494565882346626462401600, 16136423510220576474803503076275907283465219734798605671 / 288045566083539475728511054944350415039841744064000)` has infinite order, since `y ≠ 0`. -/
@@ -11398,7 +11398,7 @@ theorem one_le_finrank_congruentNumberCurve_2077 :
 
 /-- `2077` is a congruent number, since `E_2077` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2077 : (2077 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2077)
 
 /-- `E_2078` has rank at least `1`: `(636939970568465384853957880349767543920797900322 / 58250200522352675653883503092570287973601, 508332348278872408797104154055377425031254183343495886135075208300502240 / 14058731514139260878673993220380538544445409849729575122679599)` has infinite order, since `y ≠ 0`. -/
@@ -11409,7 +11409,7 @@ theorem one_le_finrank_congruentNumberCurve_2078 :
 
 /-- `2078` is a congruent number, since `E_2078` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2078 : (2078 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2078)
 
 /-- `E_2079` has rank at least `1`: `(-567, 47628)` has infinite order, since `y ≠ 0`. -/
@@ -11420,7 +11420,7 @@ theorem one_le_finrank_congruentNumberCurve_2079 :
 
 /-- `2079` is a congruent number, since `E_2079` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2079 : (2079 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2079)
 
 /-- `E_2085` has rank at least `1`: `(-735 / 4, 225225 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -11431,7 +11431,7 @@ theorem one_le_finrank_congruentNumberCurve_2085 :
 
 /-- `2085` is a congruent number, since `E_2085` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2085 : (2085 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2085)
 
 /-- `E_2086` has rank at least `1`: `(-219303 / 484, 461516349 / 10648)` has infinite order, since `y ≠ 0`. -/
@@ -11442,7 +11442,7 @@ theorem one_le_finrank_congruentNumberCurve_2086 :
 
 /-- `2086` is a congruent number, since `E_2086` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2086 : (2086 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2086)
 
 /-- `E_2087` has rank at least `1`: `(5131842431281841557521870514865558867148112860196924425625 / 549694372951032564372007706565019376345876218217511841, 358325570631503541123663980570776843164218478045672999682107496330204236374111311757400 / 407550975397603021560169489114530009022227476032705663573119186320459460604346639)` has infinite order, since `y ≠ 0`. -/
@@ -11453,7 +11453,7 @@ theorem one_le_finrank_congruentNumberCurve_2087 :
 
 /-- `2087` is a congruent number, since `E_2087` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2087 : (2087 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2087)
 
 /-- `E_2093` has rank at least `1`: `(4994588 / 841, 10446030750 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -11464,7 +11464,7 @@ theorem one_le_finrank_congruentNumberCurve_2093 :
 
 /-- `2093` is a congruent number, since `E_2093` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2093 : (2093 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2093)
 
 /-- `E_2094` has rank at least `1`: `(-507, 45747)` has infinite order, since `y ≠ 0`. -/
@@ -11475,7 +11475,7 @@ theorem one_le_finrank_congruentNumberCurve_2094 :
 
 /-- `2094` is a congruent number, since `E_2094` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2094 : (2094 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2094)
 
 /-- `E_2095` has rank at least `1`: `(185080613985301225 / 6343255290724, 79418009803228578631115475 / 15976008596622233368)` has infinite order, since `y ≠ 0`. -/
@@ -11486,7 +11486,7 @@ theorem one_le_finrank_congruentNumberCurve_2095 :
 
 /-- `2095` is a congruent number, since `E_2095` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2095 : (2095 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2095)
 
 /-- `E_2100` has rank at least `1`: `(-300, 36000)` has infinite order, since `y ≠ 0`. -/
@@ -11497,7 +11497,7 @@ theorem one_le_finrank_congruentNumberCurve_2100 :
 
 /-- `2100` is a congruent number, since `E_2100` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2100 : (2100 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2100)
 
 /-- `E_2101` has rank at least `1`: `(-5696691539 / 3179089, 263198548993380 / 5668315687)` has infinite order, since `y ≠ 0`. -/
@@ -11508,7 +11508,7 @@ theorem one_le_finrank_congruentNumberCurve_2101 :
 
 /-- `2101` is a congruent number, since `E_2101` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2101 : (2101 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2101)
 
 /-- `E_2102` has rank at least `1`: `(-30248642 / 15129, 53981031160 / 1860867)` has infinite order, since `y ≠ 0`. -/
@@ -11519,7 +11519,7 @@ theorem one_le_finrank_congruentNumberCurve_2102 :
 
 /-- `2102` is a congruent number, since `E_2102` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2102 : (2102 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2102)
 
 /-- `E_2103` has rank at least `1`: `(-22997329236836082999328327051237431017272160680833489 / 13609061074511795000709241491034159571229744495025, 2583459169636267644385363593730361667991226643587262261600069647531422177495884 / 50204453583067271895971661243826911361543548977651080534832207961496443625)` has infinite order, since `y ≠ 0`. -/
@@ -11530,7 +11530,7 @@ theorem one_le_finrank_congruentNumberCurve_2103 :
 
 /-- `2103` is a congruent number, since `E_2103` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2103 : (2103 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2103)
 
 /-- `E_2104` has rank at least `1`: `(228039368 / 108241, 176669816448 / 35611289)` has infinite order, since `y ≠ 0`. -/
@@ -11541,7 +11541,7 @@ theorem one_le_finrank_congruentNumberCurve_2104 :
 
 /-- `2104` is a congruent number, since `E_2104` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2104 : (2104 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2104)
 
 /-- `E_2108` has rank at least `1`: `(2500, 67200)` has infinite order, since `y ≠ 0`. -/
@@ -11552,7 +11552,7 @@ theorem one_le_finrank_congruentNumberCurve_2108 :
 
 /-- `2108` is a congruent number, since `E_2108` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2108 : (2108 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2108)
 
 /-- `E_2109` has rank at least `1`: `(145552653867 / 4713241, 55400675933247624 / 10232446211)` has infinite order, since `y ≠ 0`. -/
@@ -11563,7 +11563,7 @@ theorem one_le_finrank_congruentNumberCurve_2109 :
 
 /-- `2109` is a congruent number, since `E_2109` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2109 : (2109 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2109)
 
 /-- `E_2110` has rank at least `1`: `(-6539783290 / 1215149881, 207344523920453400 / 42358909701779)` has infinite order, since `y ≠ 0`. -/
@@ -11574,7 +11574,7 @@ theorem one_le_finrank_congruentNumberCurve_2110 :
 
 /-- `2110` is a congruent number, since `E_2110` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2110 : (2110 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2110)
 
 /-- `E_2111` has rank at least `1`: `(8837692081 / 4092529, 175038613571760 / 8279186167)` has infinite order, since `y ≠ 0`. -/
@@ -11585,7 +11585,7 @@ theorem one_le_finrank_congruentNumberCurve_2111 :
 
 /-- `2111` is a congruent number, since `E_2111` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2111 : (2111 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2111)
 
 /-- `E_2117` has rank at least `1`: `(-221503034148484 / 267521700625, 7757462978378346672186 / 138368911605765625)` has infinite order, since `y ≠ 0`. -/
@@ -11596,7 +11596,7 @@ theorem one_le_finrank_congruentNumberCurve_2117 :
 
 /-- `2117` is a congruent number, since `E_2117` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2117 : (2117 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2117)
 
 /-- `E_2118` has rank at least `1`: `(-14417150489282 / 13549192801, 94213969261179606440 / 1577139591229201)` has infinite order, since `y ≠ 0`. -/
@@ -11607,7 +11607,7 @@ theorem one_le_finrank_congruentNumberCurve_2118 :
 
 /-- `2118` is a congruent number, since `E_2118` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2118 : (2118 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2118)
 
 /-- `E_2119` has rank at least `1`: `(238918849 / 112225, 356217755868 / 37595375)` has infinite order, since `y ≠ 0`. -/
@@ -11618,7 +11618,7 @@ theorem one_le_finrank_congruentNumberCurve_2119 :
 
 /-- `2119` is a congruent number, since `E_2119` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2119 : (2119 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2119)
 
 /-- `E_2125` has rank at least `1`: `(-900, 57750)` has infinite order, since `y ≠ 0`. -/
@@ -11629,7 +11629,7 @@ theorem one_le_finrank_congruentNumberCurve_2125 :
 
 /-- `2125` is a congruent number, since `E_2125` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2125 : (2125 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2125)
 
 /-- `E_2126` has rank at least `1`: `(9064243920803707602 / 378976898394241, 27181589847322719040845986736 / 7377667964440261252289)` has infinite order, since `y ≠ 0`. -/
@@ -11640,7 +11640,7 @@ theorem one_le_finrank_congruentNumberCurve_2126 :
 
 /-- `2126` is a congruent number, since `E_2126` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2126 : (2126 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2126)
 
 /-- `E_2127` has rank at least `1`: `(-1206735255200668384022715435179420100 / 136360104772194159942923339988360121, 318608279687515875636737231510309135007211017423010693170 / 50353653768903556019294650712997182635759907592058669)` has infinite order, since `y ≠ 0`. -/
@@ -11651,7 +11651,7 @@ theorem one_le_finrank_congruentNumberCurve_2127 :
 
 /-- `2127` is a congruent number, since `E_2127` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2127 : (2127 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2127)
 
 /-- `E_2128` has rank at least `1`: `(28676032 / 7569, 127048423040 / 658503)` has infinite order, since `y ≠ 0`. -/
@@ -11662,7 +11662,7 @@ theorem one_le_finrank_congruentNumberCurve_2128 :
 
 /-- `2128` is a congruent number, since `E_2128` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2128 : (2128 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2128)
 
 /-- `E_2132` has rank at least `1`: `(-75649201936 / 36300625, 4493113323826512 / 218711265625)` has infinite order, since `y ≠ 0`. -/
@@ -11673,7 +11673,7 @@ theorem one_le_finrank_congruentNumberCurve_2132 :
 
 /-- `2132` is a congruent number, since `E_2132` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2132 : (2132 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2132)
 
 /-- `E_2133` has rank at least `1`: `(-48148787907 / 25230529, 5275110671370540 / 126732947167)` has infinite order, since `y ≠ 0`. -/
@@ -11684,7 +11684,7 @@ theorem one_le_finrank_congruentNumberCurve_2133 :
 
 /-- `2133` is a congruent number, since `E_2133` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2133 : (2133 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2133)
 
 /-- `E_2134` has rank at least `1`: `(2178, 20328)` has infinite order, since `y ≠ 0`. -/
@@ -11695,7 +11695,7 @@ theorem one_le_finrank_congruentNumberCurve_2134 :
 
 /-- `2134` is a congruent number, since `E_2134` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2134 : (2134 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2134)
 
 /-- `E_2135` has rank at least `1`: `(-1300107249 / 714025, 28702113620376 / 603351125)` has infinite order, since `y ≠ 0`. -/
@@ -11706,7 +11706,7 @@ theorem one_le_finrank_congruentNumberCurve_2135 :
 
 /-- `2135` is a congruent number, since `E_2135` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2135 : (2135 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2135)
 
 /-- `E_2136` has rank at least `1`: `(-17672 / 361, 102479552 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -11717,7 +11717,7 @@ theorem one_le_finrank_congruentNumberCurve_2136 :
 
 /-- `2136` is a congruent number, since `E_2136` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2136 : (2136 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2136)
 
 /-- `E_2140` has rank at least `1`: `(5428900 / 729, 12115813600 / 19683)` has infinite order, since `y ≠ 0`. -/
@@ -11728,7 +11728,7 @@ theorem one_le_finrank_congruentNumberCurve_2140 :
 
 /-- `2140` is a congruent number, since `E_2140` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2140 : (2140 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2140)
 
 /-- `E_2141` has rank at least `1`: `(-613802613748858464931149606659800910298231418115771749968349446899990404 / 9219748685866925699913601216910689242663117385190973955529819938566025, 15457528423625882821104208016664589869458041171587054490552537168101028445396175587060368917834099639143373606 / 885275865654263871531598524583766715098809550538246068377744919209903071882096972117628290754120615961125)` has infinite order, since `y ≠ 0`. -/
@@ -11739,7 +11739,7 @@ theorem one_le_finrank_congruentNumberCurve_2141 :
 
 /-- `2141` is a congruent number, since `E_2141` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2141 : (2141 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2141)
 
 /-- `E_2142` has rank at least `1`: `(62658, 15675120)` has infinite order, since `y ≠ 0`. -/
@@ -11750,7 +11750,7 @@ theorem one_le_finrank_congruentNumberCurve_2142 :
 
 /-- `2142` is a congruent number, since `E_2142` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2142 : (2142 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2142)
 
 /-- `E_2143` has rank at least `1`: `(2369549803313502963791174491389767456724737266824822142431940149025 / 6592945423362610445632106016250568673147168713808667687671169, 3647464229148829317533170126275175779331284482755480988626873605212908823830156971544388243586907680 / 16928528966261681754262214950750721606214749856055205934565421191671496024332971358432319553)` has infinite order, since `y ≠ 0`. -/
@@ -11761,7 +11761,7 @@ theorem one_le_finrank_congruentNumberCurve_2143 :
 
 /-- `2143` is a congruent number, since `E_2143` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2143 : (2143 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2143)
 
 /-- `E_2144` has rank at least `1`: `(-66263072 / 31329, 89516575232 / 5545233)` has infinite order, since `y ≠ 0`. -/
@@ -11772,7 +11772,7 @@ theorem one_le_finrank_congruentNumberCurve_2144 :
 
 /-- `2144` is a congruent number, since `E_2144` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2144 : (2144 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2144)
 
 /-- `E_2149` has rank at least `1`: `(111028833224153043388 / 51510634158768849, 90470801367675220004327590678 / 11690829988314367411676007)` has infinite order, since `y ≠ 0`. -/
@@ -11783,7 +11783,7 @@ theorem one_le_finrank_congruentNumberCurve_2149 :
 
 /-- `2149` is a congruent number, since `E_2149` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2149 : (2149 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2149)
 
 /-- `E_2150` has rank at least `1`: `(-14450 / 9, 1547000 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -11794,7 +11794,7 @@ theorem one_le_finrank_congruentNumberCurve_2150 :
 
 /-- `2150` is a congruent number, since `E_2150` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2150 : (2150 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2150)
 
 /-- `E_2151` has rank at least `1`: `(257049, 130319280)` has infinite order, since `y ≠ 0`. -/
@@ -11805,7 +11805,7 @@ theorem one_le_finrank_congruentNumberCurve_2151 :
 
 /-- `2151` is a congruent number, since `E_2151` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2151 : (2151 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2151)
 
 /-- `E_2157` has rank at least `1`: `(1393579924616154377827282348261088847841759230218675043 / 348890030923050646984658973209797839181941943040401, 1384623571232726241447735462953389146539217970108296996204925231525724498711399400 / 6516776705521202944773671416876247059842946409824296031421540713507053089351)` has infinite order, since `y ≠ 0`. -/
@@ -11816,7 +11816,7 @@ theorem one_le_finrank_congruentNumberCurve_2157 :
 
 /-- `2157` is a congruent number, since `E_2157` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2157 : (2157 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2157)
 
 /-- `E_2158` has rank at least `1`: `(-180348920192197588 / 95783078855689, 42888207160044243575681220 / 937417786140402127387)` has infinite order, since `y ≠ 0`. -/
@@ -11827,7 +11827,7 @@ theorem one_le_finrank_congruentNumberCurve_2158 :
 
 /-- `2158` is a congruent number, since `E_2158` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2158 : (2158 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2158)
 
 /-- `E_2159` has rank at least `1`: `(347633 / 64, 188079177 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -11838,7 +11838,7 @@ theorem one_le_finrank_congruentNumberCurve_2159 :
 
 /-- `2159` is a congruent number, since `E_2159` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2159 : (2159 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2159)
 
 /-- `E_2160` has rank at least `1`: `(-540, 48600)` has infinite order, since `y ≠ 0`. -/
@@ -11849,7 +11849,7 @@ theorem one_le_finrank_congruentNumberCurve_2160 :
 
 /-- `2160` is a congruent number, since `E_2160` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2160 : (2160 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2160)
 
 /-- `E_2164` has rank at least `1`: `(-10623363014267594241008400 / 6831478653130145769001, 33508069213062907936904154983191327920 / 564640562153381339098312354028501)` has infinite order, since `y ≠ 0`. -/
@@ -11860,7 +11860,7 @@ theorem one_le_finrank_congruentNumberCurve_2164 :
 
 /-- `2164` is a congruent number, since `E_2164` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2164 : (2164 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2164)
 
 /-- `E_2165` has rank at least `1`: `(-9091966907461636 / 6581651713729, 1046170550614744853252262 / 16885049766975478817)` has infinite order, since `y ≠ 0`. -/
@@ -11871,7 +11871,7 @@ theorem one_le_finrank_congruentNumberCurve_2165 :
 
 /-- `2165` is a congruent number, since `E_2165` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2165 : (2165 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2165)
 
 /-- `E_2166` has rank at least `1`: `(-722, 54872)` has infinite order, since `y ≠ 0`. -/
@@ -11882,7 +11882,7 @@ theorem one_le_finrank_congruentNumberCurve_2166 :
 
 /-- `2166` is a congruent number, since `E_2166` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2166 : (2166 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2166)
 
 /-- `E_2167` has rank at least `1`: `(-15263380531872065314488835903233177394157025 / 313086740817191061435902097404593944301249, 2649958192738918506085788118281056652478558128140572763114529127140 / 175185038741948634854716612441404085017740502652130865427164193)` has infinite order, since `y ≠ 0`. -/
@@ -11893,7 +11893,7 @@ theorem one_le_finrank_congruentNumberCurve_2167 :
 
 /-- `2167` is a congruent number, since `E_2167` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2167 : (2167 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2167)
 
 /-- `E_2168` has rank at least `1`: `(1407264352929094092719098248 / 376932567605992068185089, 42978674190258212040100546701721447791360 / 231417125222639939962878130061362687)` has infinite order, since `y ≠ 0`. -/
@@ -11904,7 +11904,7 @@ theorem one_le_finrank_congruentNumberCurve_2168 :
 
 /-- `2168` is a congruent number, since `E_2168` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2168 : (2168 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2168)
 
 /-- `E_2172` has rank at least `1`: `(-325074182056707690000 / 722379639913064809, 27675116203407306114381155427600 / 613971547280460322922328373)` has infinite order, since `y ≠ 0`. -/
@@ -11915,7 +11915,7 @@ theorem one_le_finrank_congruentNumberCurve_2172 :
 
 /-- `2172` is a congruent number, since `E_2172` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2172 : (2172 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2172)
 
 /-- `E_2173` has rank at least `1`: `(-581482194429840804 / 644703134910025, 971917834192235215047357006 / 16369660522016119325125)` has infinite order, since `y ≠ 0`. -/
@@ -11926,7 +11926,7 @@ theorem one_le_finrank_congruentNumberCurve_2173 :
 
 /-- `2173` is a congruent number, since `E_2173` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2173 : (2173 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2173)
 
 /-- `E_2174` has rank at least `1`: `(257386886458449929520470658 / 110979491602972616933761, 1438276293391630399350036592098145145088 / 36971246775974017976181198798355009)` has infinite order, since `y ≠ 0`. -/
@@ -11937,7 +11937,7 @@ theorem one_le_finrank_congruentNumberCurve_2174 :
 
 /-- `2174` is a congruent number, since `E_2174` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2174 : (2174 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2174)
 
 /-- `E_2175` has rank at least `1`: `(-53361 / 25, 2414412 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -11948,7 +11948,7 @@ theorem one_le_finrank_congruentNumberCurve_2175 :
 
 /-- `2175` is a congruent number, since `E_2175` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2175 : (2175 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2175)
 
 /-- `E_2181` has rank at least `1`: `(-685729303412487123 / 318751068667201, 94680935926122527301184956 / 5690854398307808440801)` has infinite order, since `y ≠ 0`. -/
@@ -11959,7 +11959,7 @@ theorem one_le_finrank_congruentNumberCurve_2181 :
 
 /-- `2181` is a congruent number, since `E_2181` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2181 : (2181 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2181)
 
 /-- `E_2182` has rank at least `1`: `(-804264984117377327477344395979489220162 / 2451527997382613829846309124142590209, 149977502768666097596985138090709596516727971614239604006120 / 3838444682034451246137141757690336649074543879460339073)` has infinite order, since `y ≠ 0`. -/
@@ -11970,7 +11970,7 @@ theorem one_le_finrank_congruentNumberCurve_2182 :
 
 /-- `2182` is a congruent number, since `E_2182` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2182 : (2182 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2182)
 
 /-- `E_2183` has rank at least `1`: `(49014911706918769383383654662714051130453489521 / 9694545461571791945528270051445064565700625, 9787931723449235592012958581079268346045550042843403390422166414189556 / 30184999802194462963708769360584516180173474818105737563436234375)` has infinite order, since `y ≠ 0`. -/
@@ -11981,7 +11981,7 @@ theorem one_le_finrank_congruentNumberCurve_2183 :
 
 /-- `2183` is a congruent number, since `E_2183` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2183 : (2183 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2183)
 
 /-- `E_2189` has rank at least `1`: `(-11, 7260)` has infinite order, since `y ≠ 0`. -/
@@ -11992,7 +11992,7 @@ theorem one_le_finrank_congruentNumberCurve_2189 :
 
 /-- `2189` is a congruent number, since `E_2189` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2189 : (2189 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2189)
 
 /-- `E_2190` has rank at least `1`: `(-2166, 15048)` has infinite order, since `y ≠ 0`. -/
@@ -12003,7 +12003,7 @@ theorem one_le_finrank_congruentNumberCurve_2190 :
 
 /-- `2190` is a congruent number, since `E_2190` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2190 : (2190 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2190)
 
 /-- `E_2191` has rank at least `1`: `(83923921 / 12769, 724849833840 / 1442897)` has infinite order, since `y ≠ 0`. -/
@@ -12014,7 +12014,7 @@ theorem one_le_finrank_congruentNumberCurve_2191 :
 
 /-- `2191` is a congruent number, since `E_2191` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2191 : (2191 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2191)
 
 /-- `E_2196` has rank at least `1`: `(-368179344 / 198025, 4440258776304 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -12025,7 +12025,7 @@ theorem one_le_finrank_congruentNumberCurve_2196 :
 
 /-- `2196` is a congruent number, since `E_2196` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2196 : (2196 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2196)
 
 /-- `E_2197` has rank at least `1`: `(-6084 / 25, 4257786 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -12036,7 +12036,7 @@ theorem one_le_finrank_congruentNumberCurve_2197 :
 
 /-- `2197` is a congruent number, since `E_2197` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2197 : (2197 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2197)
 
 /-- `E_2198` has rank at least `1`: `(4126159051871897726 / 4584587557225, 8381420926005464378474278776 / 9816358416965667125)` has infinite order, since `y ≠ 0`. -/
@@ -12047,7 +12047,7 @@ theorem one_le_finrank_congruentNumberCurve_2198 :
 
 /-- `2198` is a congruent number, since `E_2198` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2198 : (2198 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2198)
 
 /-- `E_2199` has rank at least `1`: `(-324, 39150)` has infinite order, since `y ≠ 0`. -/
@@ -12058,7 +12058,7 @@ theorem one_le_finrank_congruentNumberCurve_2199 :
 
 /-- `2199` is a congruent number, since `E_2199` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2199 : (2199 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2199)
 
 /-- `E_2200` has rank at least `1`: `(-2156, 20328)` has infinite order, since `y ≠ 0`. -/
@@ -12069,7 +12069,7 @@ theorem one_le_finrank_congruentNumberCurve_2200 :
 
 /-- `2200` is a congruent number, since `E_2200` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2200 : (2200 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2200)
 
 /-- `E_2204` has rank at least `1`: `(-6874884 / 5329, 24968781600 / 389017)` has infinite order, since `y ≠ 0`. -/
@@ -12080,7 +12080,7 @@ theorem one_le_finrank_congruentNumberCurve_2204 :
 
 /-- `2204` is a congruent number, since `E_2204` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2204 : (2204 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2204)
 
 /-- `E_2205` has rank at least `1`: `(-245, 34300)` has infinite order, since `y ≠ 0`. -/
@@ -12091,7 +12091,7 @@ theorem one_le_finrank_congruentNumberCurve_2205 :
 
 /-- `2205` is a congruent number, since `E_2205` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2205 : (2205 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2205)
 
 /-- `E_2206` has rank at least `1`: `(54679878326698812985982839349074318930297530242 / 2921611156506959931761489703852637849754641, 12697063652729496017466319436891788245678124373985978436838550780602304 / 4993828475041433577833824937702705506304352916518847756920418439)` has infinite order, since `y ≠ 0`. -/
@@ -12102,7 +12102,7 @@ theorem one_le_finrank_congruentNumberCurve_2206 :
 
 /-- `2206` is a congruent number, since `E_2206` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2206 : (2206 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2206)
 
 /-- `E_2207` has rank at least `1`: `(764000247760630739796919086174614610365987363366023684394885244940948275646916533644828590001090128164223827877182623294631339326508197487090896669025 / 113482478438484609187134671766943263189486295672170387099526203151550511865558560953841446907215910349379963530031913000082131646585425730674700801, 630888164841904759238956379982728265328023869906568326612766954797038301733462042370451564794435104706859498073015453117657548968130723997242721389720704607097248343321528978551768922499688659663397675820570151830685154574720 / 1208907907213104681827143958953837785750724746763926800169636802135415478553149926399585947821628890011540658628889390672876785330269580995851233371550462029572391716977608991536577221046041352139251764278723659849708799)` has infinite order, since `y ≠ 0`. -/
@@ -12113,7 +12113,7 @@ theorem one_le_finrank_congruentNumberCurve_2207 :
 
 /-- `2207` is a congruent number, since `E_2207` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2207 : (2207 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2207)
 
 /-- `E_2213` has rank at least `1`: `(-32314898359685975055427993302928206518789500279349155773339115879139538569571843739636743841868931916626966288365126197604202567526871886532075520935396 / 16188322811374166723957968958331167554573062183101112343655978591418328919641044473934327428435183990232514373435583204224740338586527388429470993025, 87911616558097891710277114771607609032153502749111277874250208499241129316320998059376706352040483779427728576912528745239712293047266898676995600200069044079672631434628981125823182292068162805834491928062483267743462375645058 / 2059694380532249721200022121547323759608528439305406368881682652663231555732388068346002080929556127999589873827210307440213823950265652897443278267365966478617801917418302868355784728353772766154248198994982701256460658625)` has infinite order, since `y ≠ 0`. -/
@@ -12124,7 +12124,7 @@ theorem one_le_finrank_congruentNumberCurve_2213 :
 
 /-- `2213` is a congruent number, since `E_2213` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2213 : (2213 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2213)
 
 /-- `E_2214` has rank at least `1`: `(-98, 21896)` has infinite order, since `y ≠ 0`. -/
@@ -12135,7 +12135,7 @@ theorem one_le_finrank_congruentNumberCurve_2214 :
 
 /-- `2214` is a congruent number, since `E_2214` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2214 : (2214 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2214)
 
 /-- `E_2215` has rank at least `1`: `(1160914981575421469294061025 / 8455536659264794742241, 39549782436253076691717233196090446584100 / 777520350989729057691589760709039)` has infinite order, since `y ≠ 0`. -/
@@ -12146,7 +12146,7 @@ theorem one_le_finrank_congruentNumberCurve_2215 :
 
 /-- `2215` is a congruent number, since `E_2215` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2215 : (2215 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2215)
 
 /-- `E_2221` has rank at least `1`: `(-1006768123760114122036644 / 2253239816756741791225, 4918692723043541159134621688851232754 / 106957470995646844414302451674125)` has infinite order, since `y ≠ 0`. -/
@@ -12157,7 +12157,7 @@ theorem one_le_finrank_congruentNumberCurve_2221 :
 
 /-- `2221` is a congruent number, since `E_2221` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2221 : (2221 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2221)
 
 /-- `E_2222` has rank at least `1`: `(-17533609828418138642902 / 45109619542617769441, 13067739772348129051891414094473800 / 302972873799943947226537607761)` has infinite order, since `y ≠ 0`. -/
@@ -12168,7 +12168,7 @@ theorem one_le_finrank_congruentNumberCurve_2222 :
 
 /-- `2222` is a congruent number, since `E_2222` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2222 : (2222 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2222)
 
 /-- `E_2223` has rank at least `1`: `(8250270561 / 75625, 749224732095684 / 20796875)` has infinite order, since `y ≠ 0`. -/
@@ -12179,7 +12179,7 @@ theorem one_le_finrank_congruentNumberCurve_2223 :
 
 /-- `2223` is a congruent number, since `E_2223` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2223 : (2223 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2223)
 
 /-- `E_2228` has rank at least `1`: `(-6466226341550749614736 / 3050191569554455225, 168122077556346826543241714112912 / 5327097855600446116061022125)` has infinite order, since `y ≠ 0`. -/
@@ -12190,7 +12190,7 @@ theorem one_le_finrank_congruentNumberCurve_2228 :
 
 /-- `2228` is a congruent number, since `E_2228` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2228 : (2228 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2228)
 
 /-- `E_2229` has rank at least `1`: `(2467138000807947 / 218980010209, 120121234230991560568056 / 102472352717332177)` has infinite order, since `y ≠ 0`. -/
@@ -12201,7 +12201,7 @@ theorem one_le_finrank_congruentNumberCurve_2229 :
 
 /-- `2229` is a congruent number, since `E_2229` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2229 : (2229 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2229)
 
 /-- `E_2230` has rank at least `1`: `(-110406828020 / 274995889, 200435141645931900 / 4560256827287)` has infinite order, since `y ≠ 0`. -/
@@ -12212,7 +12212,7 @@ theorem one_le_finrank_congruentNumberCurve_2230 :
 
 /-- `2230` is a congruent number, since `E_2230` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2230 : (2230 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2230)
 
 /-- `E_2231` has rank at least `1`: `(2261573845609 / 785849089, 2148407163912140040 / 22029707511937)` has infinite order, since `y ≠ 0`. -/
@@ -12223,7 +12223,7 @@ theorem one_le_finrank_congruentNumberCurve_2231 :
 
 /-- `2231` is a congruent number, since `E_2231` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2231 : (2231 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2231)
 
 /-- `E_2232` has rank at least `1`: `(4464072 / 529, 9095950080 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -12234,7 +12234,7 @@ theorem one_le_finrank_congruentNumberCurve_2232 :
 
 /-- `2232` is a congruent number, since `E_2232` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2232 : (2232 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2232)
 
 /-- `E_2236` has rank at least `1`: `(16982641 / 7569, 5796866465 / 658503)` has infinite order, since `y ≠ 0`. -/
@@ -12245,7 +12245,7 @@ theorem one_le_finrank_congruentNumberCurve_2236 :
 
 /-- `2236` is a congruent number, since `E_2236` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2236 : (2236 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2236)
 
 /-- `E_2237` has rank at least `1`: `(-27546762807837890518965500544069934447742477084777418767445092404429238731120931938225022671358565025837971333460665414580563523412530622955418204804 / 122322951527038160532507301516049389792874390554334014925113051340425648522576510161372468563018791760891800327443619366767920244565819293969474025, 45185319848782817889720760166230288405071820499014919025726993732955221572772288178937079886213897121673380348540883300403025716957423103179289721745680407674762353612848699577016526756996807380261650974247313048845860723994 / 1352888257847821137725194435275076917370729557723145536614579430774445663521368458109770664292408338149594352308832137924144305924475543534035785157484039124820672438383816783510683673235115656685671794414872508029755125)` has infinite order, since `y ≠ 0`. -/
@@ -12256,7 +12256,7 @@ theorem one_le_finrank_congruentNumberCurve_2237 :
 
 /-- `2237` is a congruent number, since `E_2237` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2237 : (2237 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2237)
 
 /-- `E_2238` has rank at least `1`: `(-363, 42075)` has infinite order, since `y ≠ 0`. -/
@@ -12267,7 +12267,7 @@ theorem one_le_finrank_congruentNumberCurve_2238 :
 
 /-- `2238` is a congruent number, since `E_2238` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2238 : (2238 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2238)
 
 /-- `E_2239` has rank at least `1`: `(1642834837307535451794469759587017741286051010006393899598032883158854504633343470881 / 333069256576246169656477163219703973333899061335518029028708484965801870883249121, 1876226409798802395788513688377479311052105524066572744398710899463436004500685669854518630888128306674618695608869370393387040 / 6078575587212776597553234217476365010948629203310298580222494250655949436037735681757935543409547062316500480222653983919)` has infinite order, since `y ≠ 0`. -/
@@ -12278,7 +12278,7 @@ theorem one_le_finrank_congruentNumberCurve_2239 :
 
 /-- `2239` is a congruent number, since `E_2239` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2239 : (2239 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2239)
 
 /-- `E_2245` has rank at least `1`: `(-3034205 / 103041, 402913211500 / 33076161)` has infinite order, since `y ≠ 0`. -/
@@ -12289,7 +12289,7 @@ theorem one_le_finrank_congruentNumberCurve_2245 :
 
 /-- `2245` is a congruent number, since `E_2245` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2245 : (2245 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2245)
 
 /-- `E_2246` has rank at least `1`: `(-70443370934807868330489731558587022702978 / 138322537636359934623141183309518709729, 80308459862461989443847375494207483834831037880296106530885304 / 1626819695735332451012357050698937350882543439214547140433)` has infinite order, since `y ≠ 0`. -/
@@ -12300,7 +12300,7 @@ theorem one_le_finrank_congruentNumberCurve_2246 :
 
 /-- `2246` is a congruent number, since `E_2246` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2246 : (2246 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2246)
 
 /-- `E_2247` has rank at least `1`: `(-2582899767 / 5669161, 633956592080700 / 13498272341)` has infinite order, since `y ≠ 0`. -/
@@ -12311,7 +12311,7 @@ theorem one_le_finrank_congruentNumberCurve_2247 :
 
 /-- `2247` is a congruent number, since `E_2247` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2247 : (2247 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2247)
 
 /-- `E_2253` has rank at least `1`: `(-25272942598334937778574648435787 / 14576151433789347721955795329, 105421719808451909943408650850132797645779549860 / 1759804027937677307493186744049924621112767)` has infinite order, since `y ≠ 0`. -/
@@ -12322,7 +12322,7 @@ theorem one_le_finrank_congruentNumberCurve_2253 :
 
 /-- `2253` is a congruent number, since `E_2253` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2253 : (2253 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2253)
 
 /-- `E_2254` has rank at least `1`: `(3312, 139656)` has infinite order, since `y ≠ 0`. -/
@@ -12333,7 +12333,7 @@ theorem one_le_finrank_congruentNumberCurve_2254 :
 
 /-- `2254` is a congruent number, since `E_2254` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2254 : (2254 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2254)
 
 /-- `E_2255` has rank at least `1`: `(34225 / 4, 6107775 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -12344,7 +12344,7 @@ theorem one_le_finrank_congruentNumberCurve_2255 :
 
 /-- `2255` is a congruent number, since `E_2255` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2255 : (2255 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2255)
 
 /-- `E_2256` has rank at least `1`: `(-47, 15463)` has infinite order, since `y ≠ 0`. -/
@@ -12355,7 +12355,7 @@ theorem one_le_finrank_congruentNumberCurve_2256 :
 
 /-- `2256` is a congruent number, since `E_2256` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2256 : (2256 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2256)
 
 /-- `E_2260` has rank at least `1`: `(-1245456 / 1681, 4005444528 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -12366,7 +12366,7 @@ theorem one_le_finrank_congruentNumberCurve_2260 :
 
 /-- `2260` is a congruent number, since `E_2260` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2260 : (2260 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2260)
 
 /-- `E_2261` has rank at least `1`: `(-1539, 64980)` has infinite order, since `y ≠ 0`. -/
@@ -12377,7 +12377,7 @@ theorem one_le_finrank_congruentNumberCurve_2261 :
 
 /-- `2261` is a congruent number, since `E_2261` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2261 : (2261 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2261)
 
 /-- `E_2262` has rank at least `1`: `(528525 / 169, 265331295 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -12388,7 +12388,7 @@ theorem one_le_finrank_congruentNumberCurve_2262 :
 
 /-- `2262` is a congruent number, since `E_2262` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2262 : (2262 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2262)
 
 /-- `E_2263` has rank at least `1`: `(209070308264121695061793483829455873574925625 / 69205974875259238462995645515484081817969, 2002632776497583621440792038410852565184330377545655758636868863400 / 18206035537462234415226123965222135607921990630872020198204297)` has infinite order, since `y ≠ 0`. -/
@@ -12399,7 +12399,7 @@ theorem one_le_finrank_congruentNumberCurve_2263 :
 
 /-- `2263` is a congruent number, since `E_2263` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2263 : (2263 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2263)
 
 /-- `E_2264` has rank at least `1`: `(-153626540010248 / 69684912441, 445033989969886183616 / 18395353501262739)` has infinite order, since `y ≠ 0`. -/
@@ -12410,7 +12410,7 @@ theorem one_le_finrank_congruentNumberCurve_2264 :
 
 /-- `2264` is a congruent number, since `E_2264` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2264 : (2264 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2264)
 
 /-- `E_2268` has rank at least `1`: `(4032, 211680)` has infinite order, since `y ≠ 0`. -/
@@ -12421,7 +12421,7 @@ theorem one_le_finrank_congruentNumberCurve_2268 :
 
 /-- `2268` is a congruent number, since `E_2268` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2268 : (2268 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2268)
 
 /-- `E_2269` has rank at least `1`: `(-17827056324 / 8094025, 589325465941674 / 23027501125)` has infinite order, since `y ≠ 0`. -/
@@ -12432,7 +12432,7 @@ theorem one_le_finrank_congruentNumberCurve_2269 :
 
 /-- `2269` is a congruent number, since `E_2269` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2269 : (2269 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2269)
 
 /-- `E_2270` has rank at least `1`: `(-2870887220 / 5322249, 628793140411700 / 12278428443)` has infinite order, since `y ≠ 0`. -/
@@ -12443,7 +12443,7 @@ theorem one_le_finrank_congruentNumberCurve_2270 :
 
 /-- `2270` is a congruent number, since `E_2270` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2270 : (2270 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2270)
 
 /-- `E_2271` has rank at least `1`: `(-15361619364 / 14845609, 3719664280831590 / 57200131477)` has infinite order, since `y ≠ 0`. -/
@@ -12454,7 +12454,7 @@ theorem one_le_finrank_congruentNumberCurve_2271 :
 
 /-- `2271` is a congruent number, since `E_2271` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2271 : (2271 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2271)
 
 /-- `E_2272` has rank at least `1`: `(162637013792 / 66961489, 23185368431723520 / 547945864487)` has infinite order, since `y ≠ 0`. -/
@@ -12465,7 +12465,7 @@ theorem one_le_finrank_congruentNumberCurve_2272 :
 
 /-- `2272` is a congruent number, since `E_2272` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2272 : (2272 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2272)
 
 /-- `E_2277` has rank at least `1`: `(-3388275 / 9409, 38939961060 / 912673)` has infinite order, since `y ≠ 0`. -/
@@ -12476,7 +12476,7 @@ theorem one_le_finrank_congruentNumberCurve_2277 :
 
 /-- `2277` is a congruent number, since `E_2277` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2277 : (2277 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2277)
 
 /-- `E_2278` has rank at least `1`: `(1221025 / 4, 1349195055 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -12487,7 +12487,7 @@ theorem one_le_finrank_congruentNumberCurve_2278 :
 
 /-- `2278` is a congruent number, since `E_2278` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2278 : (2278 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2278)
 
 /-- `E_2279` has rank at least `1`: `(-6249662055158392148773924 / 2752525159688250875569, 1351615005720843120327517837427967930 / 144409892950892292823491727963753)` has infinite order, since `y ≠ 0`. -/
@@ -12498,7 +12498,7 @@ theorem one_le_finrank_congruentNumberCurve_2279 :
 
 /-- `2279` is a congruent number, since `E_2279` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2279 : (2279 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2279)
 
 /-- `E_2285` has rank at least `1`: `(-5712819819907204 / 4482286013881, 642513805366595280933606 / 9489631493714034221)` has infinite order, since `y ≠ 0`. -/
@@ -12509,7 +12509,7 @@ theorem one_le_finrank_congruentNumberCurve_2285 :
 
 /-- `2285` is a congruent number, since `E_2285` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2285 : (2285 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2285)
 
 /-- `E_2286` has rank at least `1`: `(3130002 / 961, 3944433024 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -12520,7 +12520,7 @@ theorem one_le_finrank_congruentNumberCurve_2286 :
 
 /-- `2286` is a congruent number, since `E_2286` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2286 : (2286 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2286)
 
 /-- `E_2287` has rank at least `1`: `(215826009258960984882638308931954140068590968714415089946023688480949115101206987150585094052509684935127874089857015169025 / 65408763074476030438477336080543143480088672562270199110681002906968329831132469130017271374246776955605202079499073521, 2285562915978419612395810303601632254634781213567564612877281401414381982389248485460584802118744472856105838101711416902714272376020159004129856439018417534108189490289102796996994080 / 16728380742978020725809762251327979631793920494865191630300874978466103226031746827148178148239998956686848756174733929093110169490833904635504589263279438225950191470034326197431)` has infinite order, since `y ≠ 0`. -/
@@ -12531,7 +12531,7 @@ theorem one_le_finrank_congruentNumberCurve_2287 :
 
 /-- `2287` is a congruent number, since `E_2287` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2287 : (2287 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2287)
 
 /-- `E_2288` has rank at least `1`: `(-17472400 / 7921, 20119376640 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -12542,7 +12542,7 @@ theorem one_le_finrank_congruentNumberCurve_2288 :
 
 /-- `2288` is a congruent number, since `E_2288` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2288 : (2288 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2288)
 
 /-- `E_2292` has rank at least `1`: `(1465692892791817548 / 119937739688881, 1742963796688589546845288320 / 1313511229416406359529)` has infinite order, since `y ≠ 0`. -/
@@ -12553,7 +12553,7 @@ theorem one_le_finrank_congruentNumberCurve_2292 :
 
 /-- `2292` is a congruent number, since `E_2292` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2292 : (2292 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2292)
 
 /-- `E_2293` has rank at least `1`: `(-555167844 / 255025, 4328445028446 / 128787625)` has infinite order, since `y ≠ 0`. -/
@@ -12564,7 +12564,7 @@ theorem one_le_finrank_congruentNumberCurve_2293 :
 
 /-- `2293` is a congruent number, since `E_2293` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2293 : (2293 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2293)
 
 /-- `E_2294` has rank at least `1`: `(-9992825172 / 37466641, 8533495886993748 / 229333309561)` has infinite order, since `y ≠ 0`. -/
@@ -12575,7 +12575,7 @@ theorem one_le_finrank_congruentNumberCurve_2294 :
 
 /-- `2294` is a congruent number, since `E_2294` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2294 : (2294 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2294)
 
 /-- `E_2295` has rank at least `1`: `(-2025, 48600)` has infinite order, since `y ≠ 0`. -/
@@ -12586,7 +12586,7 @@ theorem one_le_finrank_congruentNumberCurve_2295 :
 
 /-- `2295` is a congruent number, since `E_2295` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2295 : (2295 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2295)
 
 /-- `E_2296` has rank at least `1`: `(2312, 13056)` has infinite order, since `y ≠ 0`. -/
@@ -12597,7 +12597,7 @@ theorem one_le_finrank_congruentNumberCurve_2296 :
 
 /-- `2296` is a congruent number, since `E_2296` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2296 : (2296 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2296)
 
 /-- `E_2300` has rank at least `1`: `(4202500 / 289, 8506680000 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -12608,7 +12608,7 @@ theorem one_le_finrank_congruentNumberCurve_2300 :
 
 /-- `2300` is a congruent number, since `E_2300` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2300 : (2300 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2300)
 
 /-- `E_2301` has rank at least `1`: `(71818812, 608635563354)` has infinite order, since `y ≠ 0`. -/
@@ -12619,7 +12619,7 @@ theorem one_le_finrank_congruentNumberCurve_2301 :
 
 /-- `2301` is a congruent number, since `E_2301` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2301 : (2301 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2301)
 
 /-- `E_2302` has rank at least `1`: `(471281553420679514517964512257735334281867631666352488513602 / 7214000794023768014732396069627002800734359132036076449, 323333625241511785855160055227728174474844840130915375145786864689838996545074970819178560 / 19376006820583092147028286513487951517933060209725055507115024899259481757417782543)` has infinite order, since `y ≠ 0`. -/
@@ -12630,7 +12630,7 @@ theorem one_le_finrank_congruentNumberCurve_2302 :
 
 /-- `2302` is a congruent number, since `E_2302` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2302 : (2302 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2302)
 
 /-- `E_2303` has rank at least `1`: `(16851025 / 5329, 47401321680 / 389017)` has infinite order, since `y ≠ 0`. -/
@@ -12641,7 +12641,7 @@ theorem one_le_finrank_congruentNumberCurve_2303 :
 
 /-- `2303` is a congruent number, since `E_2303` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2303 : (2303 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2303)
 
 /-- `E_2309` has rank at least `1`: `(-23415471592434337854024887386023169444 / 93374636678447917954227687682281025, 1037117166917457587218065766542941405338760759379868460046 / 28532733988591581172924985815756180201537277576182625)` has infinite order, since `y ≠ 0`. -/
@@ -12652,7 +12652,7 @@ theorem one_le_finrank_congruentNumberCurve_2309 :
 
 /-- `2309` is a congruent number, since `E_2309` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2309 : (2309 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2309)
 
 /-- `E_2310` has rank at least `1`: `(-110, 24200)` has infinite order, since `y ≠ 0`. -/
@@ -12663,7 +12663,7 @@ theorem one_le_finrank_congruentNumberCurve_2310 :
 
 /-- `2310` is a congruent number, since `E_2310` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2310 : (2310 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2310)
 
 /-- `E_2311` has rank at least `1`: `(12943350521436562690193881364788732207173454201 / 65261536764001545858140332568493748787809, 1472450092223182380631830238919818275757247042211020119635695268687960 / 16671932541298603233643531091808808089342755684370317599568623)` has infinite order, since `y ≠ 0`. -/
@@ -12674,7 +12674,7 @@ theorem one_le_finrank_congruentNumberCurve_2311 :
 
 /-- `2311` is a congruent number, since `E_2311` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2311 : (2311 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2311)
 
 /-- `E_2317` has rank at least `1`: `(-1783923330186900940745061409615214414749275560463 / 954185444494867563545759931299765889714051136, 1744253075360125338140928029458260241812822673398191556711737163274313655 / 29474685586707432973313330169487860504857435635932397798403075792384)` has infinite order, since `y ≠ 0`. -/
@@ -12685,7 +12685,7 @@ theorem one_le_finrank_congruentNumberCurve_2317 :
 
 /-- `2317` is a congruent number, since `E_2317` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2317 : (2317 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2317)
 
 /-- `E_2318` has rank at least `1`: `(-528931652775979 / 2040397980625, 108092403987282333518181 / 2914555485474265625)` has infinite order, since `y ≠ 0`. -/
@@ -12696,7 +12696,7 @@ theorem one_le_finrank_congruentNumberCurve_2318 :
 
 /-- `2318` is a congruent number, since `E_2318` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2318 : (2318 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2318)
 
 /-- `E_2319` has rank at least `1`: `(-62326209143025 / 74165262889, 1265511086474503816620 / 20197648538350037)` has infinite order, since `y ≠ 0`. -/
@@ -12707,7 +12707,7 @@ theorem one_le_finrank_congruentNumberCurve_2319 :
 
 /-- `2319` is a congruent number, since `E_2319` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2319 : (2319 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2319)
 
 /-- `E_2324` has rank at least `1`: `(8593648 / 3249, 12029152688 / 185193)` has infinite order, since `y ≠ 0`. -/
@@ -12718,7 +12718,7 @@ theorem one_le_finrank_congruentNumberCurve_2324 :
 
 /-- `2324` is a congruent number, since `E_2324` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2324 : (2324 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2324)
 
 /-- `E_2325` has rank at least `1`: `(44764, 9458162)` has infinite order, since `y ≠ 0`. -/
@@ -12729,7 +12729,7 @@ theorem one_le_finrank_congruentNumberCurve_2325 :
 
 /-- `2325` is a congruent number, since `E_2325` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2325 : (2325 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2325)
 
 /-- `E_2326` has rank at least `1`: `(-508785411925220339254238938086809674562 / 2703291371343885105274695002936982441, 141365516648811845988264968041615020142343091935556532228888 / 4444667600086841660047832651985831507382322858193557739)` has infinite order, since `y ≠ 0`. -/
@@ -12740,7 +12740,7 @@ theorem one_le_finrank_congruentNumberCurve_2326 :
 
 /-- `2326` is a congruent number, since `E_2326` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2326 : (2326 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2326)
 
 /-- `E_2327` has rank at least `1`: `(2018849121425031025 / 299843648208036, 2691742918584241776317475295 / 5192090813308462127784)` has infinite order, since `y ≠ 0`. -/
@@ -12751,7 +12751,7 @@ theorem one_le_finrank_congruentNumberCurve_2327 :
 
 /-- `2327` is a congruent number, since `E_2327` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2327 : (2327 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2327)
 
 /-- `E_2328` has rank at least `1`: `(-2028, 51480)` has infinite order, since `y ≠ 0`. -/
@@ -12762,7 +12762,7 @@ theorem one_le_finrank_congruentNumberCurve_2328 :
 
 /-- `2328` is a congruent number, since `E_2328` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2328 : (2328 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2328)
 
 /-- `E_2332` has rank at least `1`: `(-178013111056 / 77880625, 15190682780170128 / 687296515625)` has infinite order, since `y ≠ 0`. -/
@@ -12773,7 +12773,7 @@ theorem one_le_finrank_congruentNumberCurve_2332 :
 
 /-- `2332` is a congruent number, since `E_2332` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2332 : (2332 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2332)
 
 /-- `E_2333` has rank at least `1`: `(-42375423632206081343937449292866906404 / 26819238428771212380425366835030025, 299672549290550017469751553397969508368266001901772205394 / 4392074133229146946376769032766676422910221173681125)` has infinite order, since `y ≠ 0`. -/
@@ -12784,7 +12784,7 @@ theorem one_le_finrank_congruentNumberCurve_2333 :
 
 /-- `2333` is a congruent number, since `E_2333` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2333 : (2333 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2333)
 
 /-- `E_2334` has rank at least `1`: `(-773286 / 625, 1087709688 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -12795,7 +12795,7 @@ theorem one_le_finrank_congruentNumberCurve_2334 :
 
 /-- `2334` is a congruent number, since `E_2334` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2334 : (2334 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2334)
 
 /-- `E_2335` has rank at least `1`: `(65015573963174800779025 / 3463717378286759049, 16449001076913026363971317291860900 / 6446346902646424482020405157)` has infinite order, since `y ≠ 0`. -/
@@ -12806,7 +12806,7 @@ theorem one_le_finrank_congruentNumberCurve_2335 :
 
 /-- `2335` is a congruent number, since `E_2335` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2335 : (2335 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2335)
 
 /-- `E_2341` has rank at least `1`: `(-716051055204 / 352876225, 348572375573309406 / 6628779886625)` has infinite order, since `y ≠ 0`. -/
@@ -12817,7 +12817,7 @@ theorem one_le_finrank_congruentNumberCurve_2341 :
 
 /-- `2341` is a congruent number, since `E_2341` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2341 : (2341 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2341)
 
 /-- `E_2342` has rank at least `1`: `(-56731229823466882798811819765858169602 / 10123477724035224422038764566231335569, 178577392859919645876447739593190673860271249154576898538680 / 32210287212229852832932081247824972182104654347370493753)` has infinite order, since `y ≠ 0`. -/
@@ -12828,7 +12828,7 @@ theorem one_le_finrank_congruentNumberCurve_2342 :
 
 /-- `2342` is a congruent number, since `E_2342` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2342 : (2342 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2342)
 
 /-- `E_2343` has rank at least `1`: `(-42811593 / 85849, 1285942230540 / 25153757)` has infinite order, since `y ≠ 0`. -/
@@ -12839,7 +12839,7 @@ theorem one_le_finrank_congruentNumberCurve_2343 :
 
 /-- `2343` is a congruent number, since `E_2343` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2343 : (2343 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2343)
 
 /-- `E_2349` has rank at least `1`: `(-29 / 121, 1530620 / 1331)` has infinite order, since `y ≠ 0`. -/
@@ -12850,7 +12850,7 @@ theorem one_le_finrank_congruentNumberCurve_2349 :
 
 /-- `2349` is a congruent number, since `E_2349` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2349 : (2349 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2349)
 
 /-- `E_2350` has rank at least `1`: `(732050 / 289, 233772000 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -12861,7 +12861,7 @@ theorem one_le_finrank_congruentNumberCurve_2350 :
 
 /-- `2350` is a congruent number, since `E_2350` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2350 : (2350 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2350)
 
 /-- `E_2351` has rank at least `1`: `(5480175174955081289764321 / 289050999767781005329, 12729950027043039427535873003545652640 / 4914300551451205779052980110983)` has infinite order, since `y ≠ 0`. -/
@@ -12872,7 +12872,7 @@ theorem one_le_finrank_congruentNumberCurve_2351 :
 
 /-- `2351` is a congruent number, since `E_2351` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2351 : (2351 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2351)
 
 /-- `E_2356` has rank at least `1`: `(-159036975 / 222784, 6308081826585 / 105154048)` has infinite order, since `y ≠ 0`. -/
@@ -12883,7 +12883,7 @@ theorem one_le_finrank_congruentNumberCurve_2356 :
 
 /-- `2356` is a congruent number, since `E_2356` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2356 : (2356 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2356)
 
 /-- `E_2357` has rank at least `1`: `(-143801872799315474095785019661740677497539903757862073818471463932516669414681301990637892042032245831865702698921221704750389638849226306915594276 / 61165236769983794335004039785042851175525188867506690557564255094599385296193549778319851018135136055927109879480910967528202518071404047626225, 122873201765672607973467576658681714089089226455830984018424830959632702814034987304347382641905481795580974074427737543996491717577827376746673906963320158406105960934152295529197266970761168051229825086261861670350382 / 15127145767084362750264319296984375761918002705143972129065869542527339370788444453125466910288450814849751110621041685871481172607641250443212207175153961492322404519312859308723785272334111881056372710861035511625)` has infinite order, since `y ≠ 0`. -/
@@ -12894,7 +12894,7 @@ theorem one_le_finrank_congruentNumberCurve_2357 :
 
 /-- `2357` is a congruent number, since `E_2357` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2357 : (2357 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2357)
 
 /-- `E_2358` has rank at least `1`: `(-33276482 / 168921, 2289682528120 / 69426531)` has infinite order, since `y ≠ 0`. -/
@@ -12905,7 +12905,7 @@ theorem one_le_finrank_congruentNumberCurve_2358 :
 
 /-- `2358` is a congruent number, since `E_2358` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2358 : (2358 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2358)
 
 /-- `E_2359` has rank at least `1`: `(-1225, 70560)` has infinite order, since `y ≠ 0`. -/
@@ -12916,7 +12916,7 @@ theorem one_le_finrank_congruentNumberCurve_2359 :
 
 /-- `2359` is a congruent number, since `E_2359` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2359 : (2359 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2359)
 
 /-- `E_2360` has rank at least `1`: `(-492840 / 361, 487867200 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -12927,7 +12927,7 @@ theorem one_le_finrank_congruentNumberCurve_2360 :
 
 /-- `2360` is a congruent number, since `E_2360` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2360 : (2360 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2360)
 
 /-- `E_2364` has rank at least `1`: `(-23328900 / 10201, 29500017120 / 1030301)` has infinite order, since `y ≠ 0`. -/
@@ -12938,7 +12938,7 @@ theorem one_le_finrank_congruentNumberCurve_2364 :
 
 /-- `2364` is a congruent number, since `E_2364` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2364 : (2364 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2364)
 
 /-- `E_2365` has rank at least `1`: `(2475, 36300)` has infinite order, since `y ≠ 0`. -/
@@ -12949,7 +12949,7 @@ theorem one_le_finrank_congruentNumberCurve_2365 :
 
 /-- `2365` is a congruent number, since `E_2365` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2365 : (2365 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2365)
 
 /-- `E_2366` has rank at least `1`: `(3042, 105456)` has infinite order, since `y ≠ 0`. -/
@@ -12960,7 +12960,7 @@ theorem one_le_finrank_congruentNumberCurve_2366 :
 
 /-- `2366` is a congruent number, since `E_2366` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2366 : (2366 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2366)
 
 /-- `E_2367` has rank at least `1`: `(41504732441447586640316691763374225 / 830634953900300513809593302449, 8446146365849390856820465663160589693803482528044360 / 757033858797753772769171625725656038219444457)` has infinite order, since `y ≠ 0`. -/
@@ -12971,7 +12971,7 @@ theorem one_le_finrank_congruentNumberCurve_2367 :
 
 /-- `2367` is a congruent number, since `E_2367` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2367 : (2367 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2367)
 
 /-- `E_2368` has rank at least `1`: `(-112896 / 21025, 16728456192 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -12982,7 +12982,7 @@ theorem one_le_finrank_congruentNumberCurve_2368 :
 
 /-- `2368` is a congruent number, since `E_2368` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2368 : (2368 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2368)
 
 /-- `E_2373` has rank at least `1`: `(23548, 3595130)` has infinite order, since `y ≠ 0`. -/
@@ -12993,7 +12993,7 @@ theorem one_le_finrank_congruentNumberCurve_2373 :
 
 /-- `2373` is a congruent number, since `E_2373` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2373 : (2373 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2373)
 
 /-- `E_2374` has rank at least `1`: `(-294904898 / 314721, 11788854650776 / 176558481)` has infinite order, since `y ≠ 0`. -/
@@ -13004,7 +13004,7 @@ theorem one_le_finrank_congruentNumberCurve_2374 :
 
 /-- `2374` is a congruent number, since `E_2374` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2374 : (2374 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2374)
 
 /-- `E_2375` has rank at least `1`: `(180625 / 4, 76659375 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -13015,7 +13015,7 @@ theorem one_le_finrank_congruentNumberCurve_2375 :
 
 /-- `2375` is a congruent number, since `E_2375` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2375 : (2375 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2375)
 
 /-- `E_2381` has rank at least `1`: `(-17177261407521129865955326477339602515853416455009194466564 / 7226380347756857291973367186235330497619824067438623225, 130307978970997843296838701101417503738877481282677253768947953736509400120392470274566 / 19425903375986982270674549936521632131418683426659076154832147776387020841385754125)` has infinite order, since `y ≠ 0`. -/
@@ -13026,7 +13026,7 @@ theorem one_le_finrank_congruentNumberCurve_2381 :
 
 /-- `2381` is a congruent number, since `E_2381` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2381 : (2381 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2381)
 
 /-- `E_2382` has rank at least `1`: `(-96877583972685387147 / 41723684057865121, 218381132018392355774360194965 / 8522636628435271246180081)` has infinite order, since `y ≠ 0`. -/
@@ -13037,7 +13037,7 @@ theorem one_le_finrank_congruentNumberCurve_2382 :
 
 /-- `2382` is a congruent number, since `E_2382` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2382 : (2382 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2382)
 
 /-- `E_2383` has rank at least `1`: `(963093371984102161516730623364987714692670585484533191207221595312241821771764308298928552593467446010692225 / 3658746199721134597942022052336210839677650773114706790874341572608699152112551390999000680288724014289, 945115300503016244837636475250723313145688976192277559785252651166126035760296930100071548868034396720832221729026841708825869596734131481872067684749049557608640 / 6998394604315230249294749883973590668249051350618552366916886935129994581648816617590022286104133135855113270190097145583255847066504359049331192763330663)` has infinite order, since `y ≠ 0`. -/
@@ -13048,7 +13048,7 @@ theorem one_le_finrank_congruentNumberCurve_2383 :
 
 /-- `2383` is a congruent number, since `E_2383` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2383 : (2383 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2383)
 
 /-- `E_2384` has rank at least `1`: `(-906304 / 625, 1125903744 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -13059,7 +13059,7 @@ theorem one_le_finrank_congruentNumberCurve_2384 :
 
 /-- `2384` is a congruent number, since `E_2384` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2384 : (2384 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2384)
 
 /-- `E_2388` has rank at least `1`: `(-91032045206740672908 / 166223268360404641, 3686305735603969161128834145120 / 67770037513863302549943439)` has infinite order, since `y ≠ 0`. -/
@@ -13070,7 +13070,7 @@ theorem one_le_finrank_congruentNumberCurve_2388 :
 
 /-- `2388` is a congruent number, since `E_2388` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2388 : (2388 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2388)
 
 /-- `E_2389` has rank at least `1`: `(-140270020459535510591989999208303557403441082823066565657118020973919821894690040013031114469547736900 / 71446313614947476908661075593735360664275756776527521079367945407693978282879170621487751182323249, 36423098420358132975998072280266252078247692392618427339591048414384666821467841518018500843538179096822810710243948002640018511112710870253183405221430 / 603906547751556051258846440305840026607025273131544699247242571423035354782517883665148425694954154527354127366278113637763027543598810677288545193)` has infinite order, since `y ≠ 0`. -/
@@ -13081,7 +13081,7 @@ theorem one_le_finrank_congruentNumberCurve_2389 :
 
 /-- `2389` is a congruent number, since `E_2389` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2389 : (2389 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2389)
 
 /-- `E_2390` has rank at least `1`: `(1648912810 / 201601, 64034718067200 / 90518849)` has infinite order, since `y ≠ 0`. -/
@@ -13092,7 +13092,7 @@ theorem one_le_finrank_congruentNumberCurve_2390 :
 
 /-- `2390` is a congruent number, since `E_2390` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2390 : (2390 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2390)
 
 /-- `E_2391` has rank at least `1`: `(-81678782025 / 12600736009, 8610502946002651980 / 1414470419218277)` has infinite order, since `y ≠ 0`. -/
@@ -13103,7 +13103,7 @@ theorem one_le_finrank_congruentNumberCurve_2391 :
 
 /-- `2391` is a congruent number, since `E_2391` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2391 : (2391 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2391)
 
 /-- `E_2392` has rank at least `1`: `(-12156167 / 8649, 58366238995 / 804357)` has infinite order, since `y ≠ 0`. -/
@@ -13114,7 +13114,7 @@ theorem one_le_finrank_congruentNumberCurve_2392 :
 
 /-- `2392` is a congruent number, since `E_2392` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2392 : (2392 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2392)
 
 /-- `E_2396` has rank at least `1`: `(18895436911809203441428733925972628494365041393444 / 2260238056076332074043354353866420135975304961, 78690631235373685160362168772052959954585813461170765908635858382985297600 / 107456149521035915688457632671722189023457983747424397264137227665791)` has infinite order, since `y ≠ 0`. -/
@@ -13125,7 +13125,7 @@ theorem one_le_finrank_congruentNumberCurve_2396 :
 
 /-- `2396` is a congruent number, since `E_2396` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2396 : (2396 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2396)
 
 /-- `E_2397` has rank at least `1`: `(-45167 / 64, 31157945 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -13136,7 +13136,7 @@ theorem one_le_finrank_congruentNumberCurve_2397 :
 
 /-- `2397` is a congruent number, since `E_2397` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2397 : (2397 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2397)
 
 /-- `E_2398` has rank at least `1`: `(-123884838 / 2588881, 69085015257720 / 4165509529)` has infinite order, since `y ≠ 0`. -/
@@ -13147,7 +13147,7 @@ theorem one_le_finrank_congruentNumberCurve_2398 :
 
 /-- `2398` is a congruent number, since `E_2398` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2398 : (2398 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2398)
 
 /-- `E_2399` has rank at least `1`: `(109477992691709893572259102762170162915361 / 27909794303936270307901385212534488961, 28659124040206736854767589631250944753020209162485114640822240 / 147446664874207505770542010583117638178471197553313503041)` has infinite order, since `y ≠ 0`. -/
@@ -13158,7 +13158,7 @@ theorem one_le_finrank_congruentNumberCurve_2399 :
 
 /-- `2399` is a congruent number, since `E_2399` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2399 : (2399 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2399)
 
 /-- `E_2400` has rank at least `1`: `(-800, 64000)` has infinite order, since `y ≠ 0`. -/
@@ -13169,7 +13169,7 @@ theorem one_le_finrank_congruentNumberCurve_2400 :
 
 /-- `2400` is a congruent number, since `E_2400` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2400 : (2400 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2400)
 
 /-- `E_2405` has rank at least `1`: `(-196, 33558)` has infinite order, since `y ≠ 0`. -/
@@ -13180,7 +13180,7 @@ theorem one_le_finrank_congruentNumberCurve_2405 :
 
 /-- `2405` is a congruent number, since `E_2405` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2405 : (2405 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2405)
 
 /-- `E_2406` has rank at least `1`: `(-108578 / 289, 226310104 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -13191,7 +13191,7 @@ theorem one_le_finrank_congruentNumberCurve_2406 :
 
 /-- `2406` is a congruent number, since `E_2406` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2406 : (2406 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2406)
 
 /-- `E_2407` has rank at least `1`: `(4990251050440681 / 32137732900, 352477506287288639802579 / 5761331376983000)` has infinite order, since `y ≠ 0`. -/
@@ -13202,7 +13202,7 @@ theorem one_le_finrank_congruentNumberCurve_2407 :
 
 /-- `2407` is a congruent number, since `E_2407` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2407 : (2407 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2407)
 
 /-- `E_2413` has rank at least `1`: `(45110596791795240128275 / 17767874207601488161, 2979530047599697107295415516206920 / 74895065732039379885345424591)` has infinite order, since `y ≠ 0`. -/
@@ -13213,7 +13213,7 @@ theorem one_le_finrank_congruentNumberCurve_2413 :
 
 /-- `2413` is a congruent number, since `E_2413` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2413 : (2413 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2413)
 
 /-- `E_2414` has rank at least `1`: `(140588894322 / 57259489, 9627217805920464 / 433282553263)` has infinite order, since `y ≠ 0`. -/
@@ -13224,7 +13224,7 @@ theorem one_le_finrank_congruentNumberCurve_2414 :
 
 /-- `2414` is a congruent number, since `E_2414` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2414 : (2414 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2414)
 
 /-- `E_2415` has rank at least `1`: `(-735 / 16, 1047375 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -13235,7 +13235,7 @@ theorem one_le_finrank_congruentNumberCurve_2415 :
 
 /-- `2415` is a congruent number, since `E_2415` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2415 : (2415 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2415)
 
 /-- `E_2416` has rank at least `1`: `(2421136 / 529, 3199633920 / 12167)` has infinite order, since `y ≠ 0`. -/
@@ -13246,7 +13246,7 @@ theorem one_le_finrank_congruentNumberCurve_2416 :
 
 /-- `2416` is a congruent number, since `E_2416` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2416 : (2416 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2416)
 
 /-- `E_2420` has rank at least `1`: `(-1936, 63888)` has infinite order, since `y ≠ 0`. -/
@@ -13257,7 +13257,7 @@ theorem one_le_finrank_congruentNumberCurve_2420 :
 
 /-- `2420` is a congruent number, since `E_2420` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2420 : (2420 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2420)
 
 /-- `E_2421` has rank at least `1`: `(-61569361768092393330756 / 7337019259262265405625, 4407518719123395467358461375296594278 / 628462673537642088275144318078125)` has infinite order, since `y ≠ 0`. -/
@@ -13268,7 +13268,7 @@ theorem one_le_finrank_congruentNumberCurve_2421 :
 
 /-- `2421` is a congruent number, since `E_2421` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2421 : (2421 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2421)
 
 /-- `E_2422` has rank at least `1`: `(55703853109816188857230014 / 5628288037106861532025, 403104783838987186359995958975615099912 / 422244958225196847655881160866125)` has infinite order, since `y ≠ 0`. -/
@@ -13279,7 +13279,7 @@ theorem one_le_finrank_congruentNumberCurve_2422 :
 
 /-- `2422` is a congruent number, since `E_2422` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2422 : (2422 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2422)
 
 /-- `E_2423` has rank at least `1`: `(2619782616142579724114272179743764462956552600751062005048811997192483451542480939033757900394349975850818470986262025 / 14679945791836791033849971858851587363527051504393605149881387137583472374345646334507771955200115312686504250209, 134078101193076812248827010531337220176305592967538108540649951659451870810750089737331805566547693047801856410655322543056382166745944962408723473409149875424825108324786896920 / 1778634359884458970011676808779220562372141656319523037464170493532806357910528185530914027662602568233560453903646409646031547526942531547545834189641405110255799869073)` has infinite order, since `y ≠ 0`. -/
@@ -13290,7 +13290,7 @@ theorem one_le_finrank_congruentNumberCurve_2423 :
 
 /-- `2423` is a congruent number, since `E_2423` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2423 : (2423 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2423)
 
 /-- `E_2424` has rank at least `1`: `(-44376 / 25, 8693568 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -13301,7 +13301,7 @@ theorem one_le_finrank_congruentNumberCurve_2424 :
 
 /-- `2424` is a congruent number, since `E_2424` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2424 : (2424 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2424)
 
 /-- `E_2428` has rank at least `1`: `(613602352730240781586136116644235255480600507401693846389447907468100 / 160110863485118554213184856160810691877118506064142074653060081841, 11759884329853183073131871914900200203932352319611979239323611803227459751714902963367484647980610309760 / 64066529612283634530711244942618550317255197935215761742552834669168053329240696747951795254422889)` has infinite order, since `y ≠ 0`. -/
@@ -13312,7 +13312,7 @@ theorem one_le_finrank_congruentNumberCurve_2428 :
 
 /-- `2428` is a congruent number, since `E_2428` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2428 : (2428 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2428)
 
 /-- `E_2429` has rank at least `1`: `(-790675182705583 / 2100458895616, 141730054930173286836441 / 3044186675580686336)` has infinite order, since `y ≠ 0`. -/
@@ -13323,7 +13323,7 @@ theorem one_le_finrank_congruentNumberCurve_2429 :
 
 /-- `2429` is a congruent number, since `E_2429` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2429 : (2429 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2429)
 
 /-- `E_2430` has rank at least `1`: `(-486, 52488)` has infinite order, since `y ≠ 0`. -/
@@ -13334,7 +13334,7 @@ theorem one_le_finrank_congruentNumberCurve_2430 :
 
 /-- `2430` is a congruent number, since `E_2430` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2430 : (2430 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2430)
 
 /-- `E_2431` has rank at least `1`: `(231361 / 25, 107376516 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -13345,7 +13345,7 @@ theorem one_le_finrank_congruentNumberCurve_2431 :
 
 /-- `2431` is a congruent number, since `E_2431` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2431 : (2431 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2431)
 
 /-- `E_2432` has rank at least `1`: `(-123008 / 81, 53964800 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -13356,7 +13356,7 @@ theorem one_le_finrank_congruentNumberCurve_2432 :
 
 /-- `2432` is a congruent number, since `E_2432` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2432 : (2432 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2432)
 
 /-- `E_2437` has rank at least `1`: `(-244383957145298247497207995033782499507894569668926596717307440891196636574466809527233062970276 / 2692803414050741262442443457086418783259428733358079143607452381533152075658742167152014225025, 3241866810552434570864245533894439430190058271468848406543303841706377356322411210769896616987413186225890469889563986895552242072143871911898382 / 139735570984813834229543640636379165534830934839653376267237770110205109812847684952454159028135132206090619463992106856740832855660647218625)` has infinite order, since `y ≠ 0`. -/
@@ -13367,7 +13367,7 @@ theorem one_le_finrank_congruentNumberCurve_2437 :
 
 /-- `2437` is a congruent number, since `E_2437` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2437 : (2437 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2437)
 
 /-- `E_2438` has rank at least `1`: `(3795040894 / 1404225, 100887171587272 / 1664006625)` has infinite order, since `y ≠ 0`. -/
@@ -13378,7 +13378,7 @@ theorem one_le_finrank_congruentNumberCurve_2438 :
 
 /-- `2438` is a congruent number, since `E_2438` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2438 : (2438 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2438)
 
 /-- `E_2439` has rank at least `1`: `(908546978579772249 / 295869137517409, 526163562458760671669594160 / 5089199766458912045423)` has infinite order, since `y ≠ 0`. -/
@@ -13389,7 +13389,7 @@ theorem one_le_finrank_congruentNumberCurve_2439 :
 
 /-- `2439` is a congruent number, since `E_2439` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2439 : (2439 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2439)
 
 /-- `E_2445` has rank at least `1`: `(-198005 / 81, 1771100 / 729)` has infinite order, since `y ≠ 0`. -/
@@ -13400,7 +13400,7 @@ theorem one_le_finrank_congruentNumberCurve_2445 :
 
 /-- `2445` is a congruent number, since `E_2445` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2445 : (2445 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2445)
 
 /-- `E_2446` has rank at least `1`: `(18286091840018 / 593068609, 77948981665536357648 / 14442999834977)` has infinite order, since `y ≠ 0`. -/
@@ -13411,7 +13411,7 @@ theorem one_le_finrank_congruentNumberCurve_2446 :
 
 /-- `2446` is a congruent number, since `E_2446` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2446 : (2446 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2446)
 
 /-- `E_2447` has rank at least `1`: `(350693469184854653527716377000788632990404242854816553018105661841884058727984929396455974685592073489343868555189744963005175051102638455739433459257915752223080911837805510307349822541241977684843165100350225 / 13645475420582990148631664111827720499227532142435909077554992512097654583435030379465480728488901789409792713028407118789887024034023995938068486034816860214010823697257653552909169614409953935335430768161, 206734996123753673735672617642452069202076664628392473750081839039797220895444465556972557067566654786817388952631317818409801259896822422610823804268527843638773667824276518192754449761901587370755704041285554841362190248391610390478312649570659065675645321475538119349599228098340541037210648463396111275831353840 / 50406089616068018934121493559572408132635815306768223473789544002849020205384496375301476276108892851159291960192922491758536645982983912345373836342998239471151754552635339976974714390490249512663055889546344508337701929873303246517876878085001989673933742249476468476150379579299967333786580369880077774159)` has infinite order, since `y ≠ 0`. -/
@@ -13422,7 +13422,7 @@ theorem one_le_finrank_congruentNumberCurve_2447 :
 
 /-- `2447` is a congruent number, since `E_2447` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2447 : (2447 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2447)
 
 /-- `E_2452` has rank at least `1`: `(-8670967915106627880097847184 / 219018901222731363779553025, 50001062725027344228983076184386399581646864 / 3241323618424168768775976677642801322625)` has infinite order, since `y ≠ 0`. -/
@@ -13433,7 +13433,7 @@ theorem one_le_finrank_congruentNumberCurve_2452 :
 
 /-- `2452` is a congruent number, since `E_2452` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2452 : (2452 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2452)
 
 /-- `E_2453` has rank at least `1`: `(-14235524616615082028629477438308265475 / 170058504281355710578637826387059329, 1573003239799243429333878786285084634478090263023277376220 / 70128981648080157578073178602119548834096540983479233)` has infinite order, since `y ≠ 0`. -/
@@ -13444,7 +13444,7 @@ theorem one_le_finrank_congruentNumberCurve_2453 :
 
 /-- `2453` is a congruent number, since `E_2453` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2453 : (2453 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2453)
 
 /-- `E_2454` has rank at least `1`: `(5046, 313200)` has infinite order, since `y ≠ 0`. -/
@@ -13455,7 +13455,7 @@ theorem one_le_finrank_congruentNumberCurve_2454 :
 
 /-- `2454` is a congruent number, since `E_2454` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2454 : (2454 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2454)
 
 /-- `E_2455` has rank at least `1`: `(3407204577700225 / 1270494174244, 80045028886313913536025 / 1432052754429215528)` has infinite order, since `y ≠ 0`. -/
@@ -13466,7 +13466,7 @@ theorem one_le_finrank_congruentNumberCurve_2455 :
 
 /-- `2455` is a congruent number, since `E_2455` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2455 : (2455 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2455)
 
 /-- `E_2456` has rank at least `1`: `(-31336733097671432 / 34073382492081, 13736095558037880309091648 / 198894545291457388521)` has infinite order, since `y ≠ 0`. -/
@@ -13477,7 +13477,7 @@ theorem one_le_finrank_congruentNumberCurve_2456 :
 
 /-- `2456` is a congruent number, since `E_2456` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2456 : (2456 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2456)
 
 /-- `E_2460` has rank at least `1`: `(16900, 2173600)` has infinite order, since `y ≠ 0`. -/
@@ -13488,7 +13488,7 @@ theorem one_le_finrank_congruentNumberCurve_2460 :
 
 /-- `2460` is a congruent number, since `E_2460` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2460 : (2460 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2460)
 
 /-- `E_2461` has rank at least `1`: `(293644202379601843203585372 / 6508908374035344685849, 5024409249416235138318082456166402229294 / 525124446792315915624536745802493)` has infinite order, since `y ≠ 0`. -/
@@ -13499,7 +13499,7 @@ theorem one_le_finrank_congruentNumberCurve_2461 :
 
 /-- `2461` is a congruent number, since `E_2461` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2461 : (2461 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2461)
 
 /-- `E_2462` has rank at least `1`: `(2924347950662189924719308468353426232610973997267522 / 638985331022349044453752626346990119383221321969, 133307908272638630012722290592244675278036447516831727235932151041570377837440 / 510782879957447827530352583901227979693111263896311103304078859027332297)` has infinite order, since `y ≠ 0`. -/
@@ -13510,7 +13510,7 @@ theorem one_le_finrank_congruentNumberCurve_2462 :
 
 /-- `2462` is a congruent number, since `E_2462` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2462 : (2462 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2462)
 
 /-- `E_2463` has rank at least `1`: `(-3654121589713198611321273663236289 / 2139370253181944868657537015625, 229489342055936801894427973308543521063485478153916 / 3129168352808255448583536414997576875189453125)` has infinite order, since `y ≠ 0`. -/
@@ -13521,7 +13521,7 @@ theorem one_le_finrank_congruentNumberCurve_2463 :
 
 /-- `2463` is a congruent number, since `E_2463` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2463 : (2463 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2463)
 
 /-- `E_2469` has rank at least `1`: `(-1587, 75348)` has infinite order, since `y ≠ 0`. -/
@@ -13532,7 +13532,7 @@ theorem one_le_finrank_congruentNumberCurve_2469 :
 
 /-- `2469` is a congruent number, since `E_2469` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2469 : (2469 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2469)
 
 /-- `E_2470` has rank at least `1`: `(5850, 405600)` has infinite order, since `y ≠ 0`. -/
@@ -13543,7 +13543,7 @@ theorem one_le_finrank_congruentNumberCurve_2470 :
 
 /-- `2470` is a congruent number, since `E_2470` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2470 : (2470 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2470)
 
 /-- `E_2471` has rank at least `1`: `(199980919214521 / 32885283649, 2584030588425677643720 / 5963515992760607)` has infinite order, since `y ≠ 0`. -/
@@ -13554,7 +13554,7 @@ theorem one_le_finrank_congruentNumberCurve_2471 :
 
 /-- `2471` is a congruent number, since `E_2471` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2471 : (2471 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2471)
 
 /-- `E_2477` has rank at least `1`: `(-36342646938081331323617731396 / 87046308393187619603491225, 40515949953536958448451089826542997346717942 / 812129967732614884143707730751228424125)` has infinite order, since `y ≠ 0`. -/
@@ -13565,7 +13565,7 @@ theorem one_le_finrank_congruentNumberCurve_2477 :
 
 /-- `2477` is a congruent number, since `E_2477` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2477 : (2477 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2477)
 
 /-- `E_2478` has rank at least `1`: `(-4802 / 9, 1509200 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -13576,7 +13576,7 @@ theorem one_le_finrank_congruentNumberCurve_2478 :
 
 /-- `2478` is a congruent number, since `E_2478` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2478 : (2478 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2478)
 
 /-- `E_2479` has rank at least `1`: `(358383253206169 / 61259220036, 6145340659648066272565 / 15162024514230216)` has infinite order, since `y ≠ 0`. -/
@@ -13587,7 +13587,7 @@ theorem one_le_finrank_congruentNumberCurve_2479 :
 
 /-- `2479` is a congruent number, since `E_2479` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2479 : (2479 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2479)
 
 /-- `E_2484` has rank at least `1`: `(38988, 7682688)` has infinite order, since `y ≠ 0`. -/
@@ -13598,7 +13598,7 @@ theorem one_le_finrank_congruentNumberCurve_2484 :
 
 /-- `2484` is a congruent number, since `E_2484` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2484 : (2484 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2484)
 
 /-- `E_2485` has rank at least `1`: `(-35, 14700)` has infinite order, since `y ≠ 0`. -/
@@ -13609,7 +13609,7 @@ theorem one_le_finrank_congruentNumberCurve_2485 :
 
 /-- `2485` is a congruent number, since `E_2485` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2485 : (2485 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2485)
 
 /-- `E_2486` has rank at least `1`: `(3564, 152460)` has infinite order, since `y ≠ 0`. -/
@@ -13620,7 +13620,7 @@ theorem one_le_finrank_congruentNumberCurve_2486 :
 
 /-- `2486` is a congruent number, since `E_2486` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2486 : (2486 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2486)
 
 /-- `E_2487` has rank at least `1`: `(-4365815359090011529557749081450099750936100 / 1871017081894862555993422198357218346561, 3364024979729171100899895340419828766049924915865049901478058170 / 80931320917073689310880953247089992756695894436400921939809)` has infinite order, since `y ≠ 0`. -/
@@ -13631,7 +13631,7 @@ theorem one_le_finrank_congruentNumberCurve_2487 :
 
 /-- `2487` is a congruent number, since `E_2487` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2487 : (2487 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2487)
 
 /-- `E_2488` has rank at least `1`: `(137288 / 49, 23391360 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -13642,7 +13642,7 @@ theorem one_le_finrank_congruentNumberCurve_2488 :
 
 /-- `2488` is a congruent number, since `E_2488` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2488 : (2488 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2488)
 
 /-- `E_2492` has rank at least `1`: `(40655865866122562500 / 13367995268282209, 148599622878151485610529856000 / 1545608241214566613843823)` has infinite order, since `y ≠ 0`. -/
@@ -13653,7 +13653,7 @@ theorem one_le_finrank_congruentNumberCurve_2492 :
 
 /-- `2492` is a congruent number, since `E_2492` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2492 : (2492 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2492)
 
 /-- `E_2493` has rank at least `1`: `(-9591963884522599167482920588836 / 54093350472004859972353971025, 416599309561950849548851931576931469966371355038 / 12581019134430427247334914746955899469857625)` has infinite order, since `y ≠ 0`. -/
@@ -13664,7 +13664,7 @@ theorem one_le_finrank_congruentNumberCurve_2493 :
 
 /-- `2493` is a congruent number, since `E_2493` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2493 : (2493 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2493)
 
 /-- `E_2494` has rank at least `1`: `(-19604 / 9, 1530620 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -13675,7 +13675,7 @@ theorem one_le_finrank_congruentNumberCurve_2494 :
 
 /-- `2494` is a congruent number, since `E_2494` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2494 : (2494 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2494)
 
 /-- `E_2495` has rank at least `1`: `(13797139769337583996097779225 / 1416856719339197647158244, 1566531346128672824744567906953613946859275 / 1686509924453189377891775477035672472)` has infinite order, since `y ≠ 0`. -/
@@ -13686,7 +13686,7 @@ theorem one_le_finrank_congruentNumberCurve_2495 :
 
 /-- `2495` is a congruent number, since `E_2495` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2495 : (2495 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2495)
 
 /-- `E_2496` has rank at least `1`: `(-2304, 46080)` has infinite order, since `y ≠ 0`. -/
@@ -13697,7 +13697,7 @@ theorem one_le_finrank_congruentNumberCurve_2496 :
 
 /-- `2496` is a congruent number, since `E_2496` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2496 : (2496 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2496)
 
 /-- `E_2501` has rank at least `1`: `(-100, 24990)` has infinite order, since `y ≠ 0`. -/
@@ -13708,7 +13708,7 @@ theorem one_le_finrank_congruentNumberCurve_2501 :
 
 /-- `2501` is a congruent number, since `E_2501` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2501 : (2501 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2501)
 
 /-- `E_2502` has rank at least `1`: `(-3204961922 / 1570774689, 222491022818899960 / 62254513249137)` has infinite order, since `y ≠ 0`. -/
@@ -13719,7 +13719,7 @@ theorem one_le_finrank_congruentNumberCurve_2502 :
 
 /-- `2502` is a congruent number, since `E_2502` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2502 : (2502 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2502)
 
 /-- `E_2503` has rank at least `1`: `(71022673301034945021518682496579145765979769173405573292118835171646764098867902039320050336772025 / 14884814187057418999257285851017900093498530673603981725594167088636080119687766289858259491169, 509578452213888461286028297962478868753842191639177796487519264753056984246145868102118669310811507874234234818510587790626795787112731087469813080 / 1815996998269093294414256140983134371137503318082045614516759676581408515688325306513521344644478299236324898626842481062411931835074089329553)` has infinite order, since `y ≠ 0`. -/
@@ -13730,7 +13730,7 @@ theorem one_le_finrank_congruentNumberCurve_2503 :
 
 /-- `2503` is a congruent number, since `E_2503` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2503 : (2503 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2503)
 
 /-- `E_2509` has rank at least `1`: `(-10187078690469071556 / 18394293881569225, 143668702243600151933813290122 / 2494736500463869227237125)` has infinite order, since `y ≠ 0`. -/
@@ -13741,7 +13741,7 @@ theorem one_le_finrank_congruentNumberCurve_2509 :
 
 /-- `2509` is a congruent number, since `E_2509` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2509 : (2509 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2509)
 
 /-- `E_2510` has rank at least `1`: `(-581788872090 / 613107121, 1086680805019984200 / 15181145423081)` has infinite order, since `y ≠ 0`. -/
@@ -13752,7 +13752,7 @@ theorem one_le_finrank_congruentNumberCurve_2510 :
 
 /-- `2510` is a congruent number, since `E_2510` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2510 : (2510 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2510)
 
 /-- `E_2511` has rank at least `1`: `(49600, 11032280)` has infinite order, since `y ≠ 0`. -/
@@ -13763,7 +13763,7 @@ theorem one_le_finrank_congruentNumberCurve_2511 :
 
 /-- `2511` is a congruent number, since `E_2511` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2511 : (2511 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2511)
 
 /-- `E_2512` has rank at least `1`: `(-2658179706690964280652864 / 2825630694251145858025, 10730343965237397465907975134066048384 / 150201095200135518108761470235125)` has infinite order, since `y ≠ 0`. -/
@@ -13774,7 +13774,7 @@ theorem one_le_finrank_congruentNumberCurve_2512 :
 
 /-- `2512` is a congruent number, since `E_2512` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2512 : (2512 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2512)
 
 /-- `E_2516` has rank at least `1`: `(-400, 49680)` has infinite order, since `y ≠ 0`. -/
@@ -13785,7 +13785,7 @@ theorem one_le_finrank_congruentNumberCurve_2516 :
 
 /-- `2516` is a congruent number, since `E_2516` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2516 : (2516 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2516)
 
 /-- `E_2517` has rank at least `1`: `(24923772685227 / 1275418369, 123392283396208772400 / 45549016212097)` has infinite order, since `y ≠ 0`. -/
@@ -13796,7 +13796,7 @@ theorem one_le_finrank_congruentNumberCurve_2517 :
 
 /-- `2517` is a congruent number, since `E_2517` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2517 : (2517 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2517)
 
 /-- `E_2518` has rank at least `1`: `(-8145130851851380509592895287286303617922 / 603952311444162976892272806403434244521, 137246468066588021453615463479560251900597989863699717141307240 / 14842394533099443683910549336795879301710357735783124899819)` has infinite order, since `y ≠ 0`. -/
@@ -13807,7 +13807,7 @@ theorem one_le_finrank_congruentNumberCurve_2518 :
 
 /-- `2518` is a congruent number, since `E_2518` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2518 : (2518 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2518)
 
 /-- `E_2519` has rank at least `1`: `(-104495981630235438622500 / 59518421602600165969, 34753908971498998756581423091138650 / 459173808940594568834480590297)` has infinite order, since `y ≠ 0`. -/
@@ -13818,7 +13818,7 @@ theorem one_le_finrank_congruentNumberCurve_2519 :
 
 /-- `2519` is a congruent number, since `E_2519` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2519 : (2519 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2519)
 
 /-- `E_2520` has rank at least `1`: `(-720, 64800)` has infinite order, since `y ≠ 0`. -/
@@ -13829,7 +13829,7 @@ theorem one_le_finrank_congruentNumberCurve_2520 :
 
 /-- `2520` is a congruent number, since `E_2520` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2520 : (2520 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2520)
 
 /-- `E_2524` has rank at least `1`: `(56737856174131742854122219364 / 92424099355785493914289, 13514678298885919241666023928120769692207040 / 28098157387157518257556641640311913)` has infinite order, since `y ≠ 0`. -/
@@ -13840,7 +13840,7 @@ theorem one_le_finrank_congruentNumberCurve_2524 :
 
 /-- `2524` is a congruent number, since `E_2524` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2524 : (2524 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2524)
 
 /-- `E_2525` has rank at least `1`: `(-99382562500 / 442723681, 351015374307243750 / 9315348971921)` has infinite order, since `y ≠ 0`. -/
@@ -13851,7 +13851,7 @@ theorem one_le_finrank_congruentNumberCurve_2525 :
 
 /-- `2525` is a congruent number, since `E_2525` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2525 : (2525 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2525)
 
 /-- `E_2526` has rank at least `1`: `(-403398934540563 / 3032783937121, 153652364147951721392769 / 5281559865872913169)` has infinite order, since `y ≠ 0`. -/
@@ -13862,7 +13862,7 @@ theorem one_le_finrank_congruentNumberCurve_2526 :
 
 /-- `2526` is a congruent number, since `E_2526` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2526 : (2526 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2526)
 
 /-- `E_2527` has rank at least `1`: `(9025, 823080)` has infinite order, since `y ≠ 0`. -/
@@ -13873,7 +13873,7 @@ theorem one_le_finrank_congruentNumberCurve_2527 :
 
 /-- `2527` is a congruent number, since `E_2527` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2527 : (2527 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2527)
 
 /-- `E_2528` has rank at least `1`: `(43133472 / 2401, 280464906240 / 117649)` has infinite order, since `y ≠ 0`. -/
@@ -13884,7 +13884,7 @@ theorem one_le_finrank_congruentNumberCurve_2528 :
 
 /-- `2528` is a congruent number, since `E_2528` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2528 : (2528 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2528)
 
 /-- `E_2533` has rank at least `1`: `(-6520562500 / 6806881, 1288874605730250 / 17759152529)` has infinite order, since `y ≠ 0`. -/
@@ -13895,7 +13895,7 @@ theorem one_le_finrank_congruentNumberCurve_2533 :
 
 /-- `2533` is a congruent number, since `E_2533` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2533 : (2533 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2533)
 
 /-- `E_2534` has rank at least `1`: `(98351716622798455166 / 5884236162000625, 964103609234512981746478633464 / 451372547797769492984375)` has infinite order, since `y ≠ 0`. -/
@@ -13906,7 +13906,7 @@ theorem one_le_finrank_congruentNumberCurve_2534 :
 
 /-- `2534` is a congruent number, since `E_2534` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2534 : (2534 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2534)
 
 /-- `E_2535` has rank at least `1`: `(-1521, 79092)` has infinite order, since `y ≠ 0`. -/
@@ -13917,7 +13917,7 @@ theorem one_le_finrank_congruentNumberCurve_2535 :
 
 /-- `2535` is a congruent number, since `E_2535` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2535 : (2535 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2535)
 
 /-- `E_2541` has rank at least `1`: `(-363, 47916)` has infinite order, since `y ≠ 0`. -/
@@ -13928,7 +13928,7 @@ theorem one_le_finrank_congruentNumberCurve_2541 :
 
 /-- `2541` is a congruent number, since `E_2541` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2541 : (2541 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2541)
 
 /-- `E_2542` has rank at least `1`: `(30258, 5244720)` has infinite order, since `y ≠ 0`. -/
@@ -13939,7 +13939,7 @@ theorem one_le_finrank_congruentNumberCurve_2542 :
 
 /-- `2542` is a congruent number, since `E_2542` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2542 : (2542 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2542)
 
 /-- `E_2543` has rank at least `1`: `(121275512108736674456850625 / 17491157435252597738929, 1242477258710446272507492910957162005600 / 2313277976805178401616150572493033)` has infinite order, since `y ≠ 0`. -/
@@ -13950,7 +13950,7 @@ theorem one_le_finrank_congruentNumberCurve_2543 :
 
 /-- `2543` is a congruent number, since `E_2543` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2543 : (2543 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2543)
 
 /-- `E_2544` has rank at least `1`: `(-1040400 / 841, 1906894080 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -13961,7 +13961,7 @@ theorem one_le_finrank_congruentNumberCurve_2544 :
 
 /-- `2544` is a congruent number, since `E_2544` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2544 : (2544 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2544)
 
 /-- `E_2548` has rank at least `1`: `(-7056 / 25, 5317872 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -13972,7 +13972,7 @@ theorem one_le_finrank_congruentNumberCurve_2548 :
 
 /-- `2548` is a congruent number, since `E_2548` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2548 : (2548 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2548)
 
 /-- `E_2549` has rank at least `1`: `(-24676910612465811858080251488909337709434271539425900295606213820076512446855335425127168029387137924 / 30208965009849355713602169468075009862201520842825963462483438445833397463684241234674579854607025, 11458292981171291425773453508770459007817298741706426985717236256356609004623502894146950463022619612810920363563619649919404172296369730746607293085926 / 166036576166574015618610209625310479812682111022132362313099616512696959640266978736136804657413661929971588849895561629673313195759733777277803625)` has infinite order, since `y ≠ 0`. -/
@@ -13983,7 +13983,7 @@ theorem one_le_finrank_congruentNumberCurve_2549 :
 
 /-- `2549` is a congruent number, since `E_2549` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2549 : (2549 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2549)
 
 /-- `E_2550` has rank at least `1`: `(-51, 18207)` has infinite order, since `y ≠ 0`. -/
@@ -13994,7 +13994,7 @@ theorem one_le_finrank_congruentNumberCurve_2550 :
 
 /-- `2550` is a congruent number, since `E_2550` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2550 : (2550 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2550)
 
 /-- `E_2551` has rank at least `1`: `(11575777617824374992283007391244493923135954501341712666548502141392167286858135128926209572860290430201 / 778272542845249998168840366377988112075686772025899731558319044008952711236612840163899165700564049, 38800901912637370615540603494076987054359966503470046482081107495358625024926458156214336669044307086975798645446227166075515568390672283773855138083238280 / 21711886672039109135012670574870002119953493839979850061372206578701123285920650665029012946720727941868397228253842526293129297539585094711753922343)` has infinite order, since `y ≠ 0`. -/
@@ -14005,7 +14005,7 @@ theorem one_le_finrank_congruentNumberCurve_2551 :
 
 /-- `2551` is a congruent number, since `E_2551` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2551 : (2551 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2551)
 
 /-- `E_2552` has rank at least `1`: `(-577167448 / 2866249, 175181926920000 / 4852559557)` has infinite order, since `y ≠ 0`. -/
@@ -14016,7 +14016,7 @@ theorem one_le_finrank_congruentNumberCurve_2552 :
 
 /-- `2552` is a congruent number, since `E_2552` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2552 : (2552 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2552)
 
 /-- `E_2556` has rank at least `1`: `(-8591 / 100, 23677577 / 1000)` has infinite order, since `y ≠ 0`. -/
@@ -14027,7 +14027,7 @@ theorem one_le_finrank_congruentNumberCurve_2556 :
 
 /-- `2556` is a congruent number, since `E_2556` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2556 : (2556 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2556)
 
 /-- `E_2557` has rank at least `1`: `(-218969756964263720903917397860896638345112417985076935981123313334370944561004525762469316 / 99788752042912434674059176195262359650557258358256984424922755960475425097936996955625, 61296458693763826818003442341663005320589307722863487802464528400232779314717011463103532678264994880199888143718230606001465329716502 / 996832954697073262285375033535750969782712819608879779477975420223565101224149558998914594691996240617829180432120688839486203125)` has infinite order, since `y ≠ 0`. -/
@@ -14038,7 +14038,7 @@ theorem one_le_finrank_congruentNumberCurve_2557 :
 
 /-- `2557` is a congruent number, since `E_2557` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2557 : (2557 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2557)
 
 /-- `E_2558` has rank at least `1`: `(36225442253678782544068942613290886951286251430685254902600322 / 3494834778615270116790522462290794003148474232172376255041, 211288641255482588259154886345629363419320124627277236260019362005237831808024175200009362560 / 206604593635236243411353275269713974494185610425375142065651985632624996247665366517089)` has infinite order, since `y ≠ 0`. -/
@@ -14049,7 +14049,7 @@ theorem one_le_finrank_congruentNumberCurve_2558 :
 
 /-- `2558` is a congruent number, since `E_2558` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2558 : (2558 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2558)
 
 /-- `E_2559` has rank at least `1`: `(-3015986724 / 2007889, 228453596064630 / 2845178713)` has infinite order, since `y ≠ 0`. -/
@@ -14060,7 +14060,7 @@ theorem one_le_finrank_congruentNumberCurve_2559 :
 
 /-- `2559` is a congruent number, since `E_2559` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2559 : (2559 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2559)
 
 /-- `E_2565` has rank at least `1`: `(11875, 1263500)` has infinite order, since `y ≠ 0`. -/
@@ -14071,7 +14071,7 @@ theorem one_le_finrank_congruentNumberCurve_2565 :
 
 /-- `2565` is a congruent number, since `E_2565` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2565 : (2565 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2565)
 
 /-- `E_2566` has rank at least `1`: `(-18818 / 1089, 383319944 / 35937)` has infinite order, since `y ≠ 0`. -/
@@ -14082,7 +14082,7 @@ theorem one_le_finrank_congruentNumberCurve_2566 :
 
 /-- `2566` is a congruent number, since `E_2566` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2566 : (2566 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2566)
 
 /-- `E_2567` has rank at least `1`: `(474113 / 64, 306228735 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -14093,7 +14093,7 @@ theorem one_le_finrank_congruentNumberCurve_2567 :
 
 /-- `2567` is a congruent number, since `E_2567` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2567 : (2567 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2567)
 
 /-- `E_2573` has rank at least `1`: `(737113797908494662435159763375024523423297116 / 278697948660032125264967358560262551697225, 4632922540756514503710086944397824721205910128715595206632009048914 / 147129804598130451693969656361690885550728811888914090911410875)` has infinite order, since `y ≠ 0`. -/
@@ -14104,7 +14104,7 @@ theorem one_le_finrank_congruentNumberCurve_2573 :
 
 /-- `2573` is a congruent number, since `E_2573` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2573 : (2573 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2573)
 
 /-- `E_2574` has rank at least `1`: `(-468, 54756)` has infinite order, since `y ≠ 0`. -/
@@ -14115,7 +14115,7 @@ theorem one_le_finrank_congruentNumberCurve_2574 :
 
 /-- `2574` is a congruent number, since `E_2574` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2574 : (2574 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2574)
 
 /-- `E_2575` has rank at least `1`: `(408313363985700625 / 11928893315329, 260170460688269013367485000 / 41200286097029552767)` has infinite order, since `y ≠ 0`. -/
@@ -14126,7 +14126,7 @@ theorem one_le_finrank_congruentNumberCurve_2575 :
 
 /-- `2575` is a congruent number, since `E_2575` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2575 : (2575 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2575)
 
 /-- `E_2580` has rank at least `1`: `(-2420, 44000)` has infinite order, since `y ≠ 0`. -/
@@ -14137,7 +14137,7 @@ theorem one_le_finrank_congruentNumberCurve_2580 :
 
 /-- `2580` is a congruent number, since `E_2580` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2580 : (2580 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2580)
 
 /-- `E_2581` has rank at least `1`: `(-900, 72570)` has infinite order, since `y ≠ 0`. -/
@@ -14148,7 +14148,7 @@ theorem one_le_finrank_congruentNumberCurve_2581 :
 
 /-- `2581` is a congruent number, since `E_2581` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2581 : (2581 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2581)
 
 /-- `E_2582` has rank at least `1`: `(-678390549081498460109936239815897070627202 / 279783434161953793074667928823174660489, 204504881842877023270116270843351749192366599565710302114305960 / 4679861440403410547263382958527669496697497372647664864987)` has infinite order, since `y ≠ 0`. -/
@@ -14159,7 +14159,7 @@ theorem one_le_finrank_congruentNumberCurve_2582 :
 
 /-- `2582` is a congruent number, since `E_2582` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2582 : (2582 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2582)
 
 /-- `E_2583` has rank at least `1`: `(342312755625 / 961, 200278635492031200 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -14170,7 +14170,7 @@ theorem one_le_finrank_congruentNumberCurve_2583 :
 
 /-- `2583` is a congruent number, since `E_2583` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2583 : (2583 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2583)
 
 /-- `E_2584` has rank at least `1`: `(-2312, 55488)` has infinite order, since `y ≠ 0`. -/
@@ -14181,7 +14181,7 @@ theorem one_le_finrank_congruentNumberCurve_2584 :
 
 /-- `2584` is a congruent number, since `E_2584` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2584 : (2584 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2584)
 
 /-- `E_2588` has rank at least `1`: `(7619343949569739771314944478673395406599667693233383284620019505980732900 / 1142944726030447756117534281607978757508939837391892075469433043977441, 19382251122903258292748251286620290863934622491962549545548508477600882380153669972143502786997029893680610880 / 38640064435885836158609931660621454319874535043080005930935394496264772738141023386723258136598091159761)` has infinite order, since `y ≠ 0`. -/
@@ -14192,7 +14192,7 @@ theorem one_le_finrank_congruentNumberCurve_2588 :
 
 /-- `2588` is a congruent number, since `E_2588` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2588 : (2588 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2588)
 
 /-- `E_2589` has rank at least `1`: `(3278690111667 / 30724849, 5935027001975731584 / 170307838007)` has infinite order, since `y ≠ 0`. -/
@@ -14203,7 +14203,7 @@ theorem one_le_finrank_congruentNumberCurve_2589 :
 
 /-- `2589` is a congruent number, since `E_2589` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2589 : (2589 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2589)
 
 /-- `E_2590` has rank at least `1`: `(24010 / 9, 891800 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -14214,7 +14214,7 @@ theorem one_le_finrank_congruentNumberCurve_2590 :
 
 /-- `2590` is a congruent number, since `E_2590` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2590 : (2590 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2590)
 
 /-- `E_2591` has rank at least `1`: `(25617478045924759305304229227219700111145827636213541011880134525743951498571556408122114225520780617392081 / 7490122367639019665907724533049738356845225178477144766081210051129242131059201812657619927962207869809, 2676442063679927449700523346261204322054109225299271908671519904885823458035512370558369176645759682006930624643179238284675936796363423148113618317605198863280 / 20499032753933081559341424403952296782777321421011830047940004856161785923321834949173390299541190466493768185150240865798395751548176554566708823926580873)` has infinite order, since `y ≠ 0`. -/
@@ -14225,7 +14225,7 @@ theorem one_le_finrank_congruentNumberCurve_2591 :
 
 /-- `2591` is a congruent number, since `E_2591` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2591 : (2591 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2591)
 
 /-- `E_2597` has rank at least `1`: `(99278557225 / 23639044, 24583549770420915 / 114933031928)` has infinite order, since `y ≠ 0`. -/
@@ -14236,7 +14236,7 @@ theorem one_le_finrank_congruentNumberCurve_2597 :
 
 /-- `2597` is a congruent number, since `E_2597` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2597 : (2597 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2597)
 
 /-- `E_2598` has rank at least `1`: `(3750, 165600)` has infinite order, since `y ≠ 0`. -/
@@ -14247,7 +14247,7 @@ theorem one_le_finrank_congruentNumberCurve_2598 :
 
 /-- `2598` is a congruent number, since `E_2598` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2598 : (2598 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2598)
 
 /-- `E_2599` has rank at least `1`: `(432105003984481308109715641 / 29429915615491683061441, 8840382043414974960279986137092910877640 / 5048746036894429424927547279305761)` has infinite order, since `y ≠ 0`. -/
@@ -14258,7 +14258,7 @@ theorem one_le_finrank_congruentNumberCurve_2599 :
 
 /-- `2599` is a congruent number, since `E_2599` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2599 : (2599 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2599)
 
 /-- `E_2606` has rank at least `1`: `(104808662292651858 / 126172012849, 33930763319030090655966768 / 44817182168054743)` has infinite order, since `y ≠ 0`. -/
@@ -14269,7 +14269,7 @@ theorem one_le_finrank_congruentNumberCurve_2606 :
 
 /-- `2606` is a congruent number, since `E_2606` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2606 : (2606 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2606)
 
 /-- `E_2607` has rank at least `1`: `(-7166148 / 32761, 227827914930 / 5929741)` has infinite order, since `y ≠ 0`. -/
@@ -14280,7 +14280,7 @@ theorem one_le_finrank_congruentNumberCurve_2607 :
 
 /-- `2607` is a congruent number, since `E_2607` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2607 : (2607 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2607)
 
 /-- `E_2612` has rank at least `1`: `(-56728239567357111198061504186230271537076978467457334342541106704 / 24563409419605037743838592656376655564714617989693264542723225, 7138811460065119172521010083694012908150593985538808824925429923999456310807761374953810265444656 / 121739908381610166243956057087955405865780414159779099506656030685929464239539856699344152125)` has infinite order, since `y ≠ 0`. -/
@@ -14291,7 +14291,7 @@ theorem one_le_finrank_congruentNumberCurve_2612 :
 
 /-- `2612` is a congruent number, since `E_2612` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2612 : (2612 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2612)
 
 /-- `E_2613` has rank at least `1`: `(-42855697606683 / 127415444209, 2161412863520670807840 / 45481325056735177)` has infinite order, since `y ≠ 0`. -/
@@ -14302,7 +14302,7 @@ theorem one_le_finrank_congruentNumberCurve_2613 :
 
 /-- `2613` is a congruent number, since `E_2613` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2613 : (2613 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2613)
 
 /-- `E_2614` has rank at least `1`: `(-121489442347749394672493034303185515498178 / 48635178733758091937358985907954665401, 13055413181278568417841560094415863509186548774447454226075544 / 339176515642388515625547611043892768753015872099401776851)` has infinite order, since `y ≠ 0`. -/
@@ -14313,7 +14313,7 @@ theorem one_le_finrank_congruentNumberCurve_2614 :
 
 /-- `2614` is a congruent number, since `E_2614` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2614 : (2614 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2614)
 
 /-- `E_2615` has rank at least `1`: `(296857662845018730625 / 8451264818039121, 5100532892628118449302003171500 / 776931206134862921301081)` has infinite order, since `y ≠ 0`. -/
@@ -14324,7 +14324,7 @@ theorem one_le_finrank_congruentNumberCurve_2615 :
 
 /-- `2615` is a congruent number, since `E_2615` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2615 : (2615 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2615)
 
 /-- `E_2616` has rank at least `1`: `(-175692 / 169, 170049528 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -14335,7 +14335,7 @@ theorem one_le_finrank_congruentNumberCurve_2616 :
 
 /-- `2616` is a congruent number, since `E_2616` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2616 : (2616 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2616)
 
 /-- `E_2620` has rank at least `1`: `(1254930625 / 7921, 44449838106375 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -14346,7 +14346,7 @@ theorem one_le_finrank_congruentNumberCurve_2620 :
 
 /-- `2620` is a congruent number, since `E_2620` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2620 : (2620 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2620)
 
 /-- `E_2621` has rank at least `1`: `(-9648671056064493745735556173750720923938363865988980100 / 183790120094106685123836787901901086565561076460132521, 1496014478627985263405000793451879663213723155444860644903881443568083498045051815590 / 78792202811182089318410962378537907325822907821394795747876749340059110532652181)` has infinite order, since `y ≠ 0`. -/
@@ -14357,7 +14357,7 @@ theorem one_le_finrank_congruentNumberCurve_2621 :
 
 /-- `2621` is a congruent number, since `E_2621` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2621 : (2621 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2621)
 
 /-- `E_2622` has rank at least `1`: `(-1423271475 / 833569, 62575862990895 / 761048497)` has infinite order, since `y ≠ 0`. -/
@@ -14368,7 +14368,7 @@ theorem one_le_finrank_congruentNumberCurve_2622 :
 
 /-- `2622` is a congruent number, since `E_2622` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2622 : (2622 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2622)
 
 /-- `E_2623` has rank at least `1`: `(1229263951003262303161939181731794784696560025 / 6742227422377820274165397312099700444401, 43094591719618111398118671608799121072018995939881291476262736023820 / 553611491652045139009475584170705669274923025241544103895351)` has infinite order, since `y ≠ 0`. -/
@@ -14379,7 +14379,7 @@ theorem one_le_finrank_congruentNumberCurve_2623 :
 
 /-- `2623` is a congruent number, since `E_2623` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2623 : (2623 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2623)
 
 /-- `E_2629` has rank at least `1`: `(897810236453910669426779 / 245855927307241372801, 590431250050537765453951396023335880 / 3854970195268292583593092500799)` has infinite order, since `y ≠ 0`. -/
@@ -14390,7 +14390,7 @@ theorem one_le_finrank_congruentNumberCurve_2629 :
 
 /-- `2629` is a congruent number, since `E_2629` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2629 : (2629 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2629)
 
 /-- `E_2630` has rank at least `1`: `(-67956813620 / 44930209, 25200570321807300 / 301167190927)` has infinite order, since `y ≠ 0`. -/
@@ -14401,7 +14401,7 @@ theorem one_le_finrank_congruentNumberCurve_2630 :
 
 /-- `2630` is a congruent number, since `E_2630` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2630 : (2630 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2630)
 
 /-- `E_2631` has rank at least `1`: `(-4113169956 / 76545001, 12913245560264490 / 669692213749)` has infinite order, since `y ≠ 0`. -/
@@ -14412,7 +14412,7 @@ theorem one_le_finrank_congruentNumberCurve_2631 :
 
 /-- `2631` is a congruent number, since `E_2631` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2631 : (2631 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2631)
 
 /-- `E_2637` has rank at least `1`: `(-132881520025904189866283556 / 53601717835175090560225, 555435581605321218305952304133212198878 / 12409893725965301357416236622396625)` has infinite order, since `y ≠ 0`. -/
@@ -14423,7 +14423,7 @@ theorem one_le_finrank_congruentNumberCurve_2637 :
 
 /-- `2637` is a congruent number, since `E_2637` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2637 : (2637 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2637)
 
 /-- `E_2638` has rank at least `1`: `(194015630619697445326972070723838482 / 14953781235705818458648454393761, 83673361481573921355933253069493972148512607629302800 / 57826450377036601587125807094558189207229534991)` has infinite order, since `y ≠ 0`. -/
@@ -14434,7 +14434,7 @@ theorem one_le_finrank_congruentNumberCurve_2638 :
 
 /-- `2638` is a congruent number, since `E_2638` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2638 : (2638 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2638)
 
 /-- `E_2639` has rank at least `1`: `(21025 / 4, 2636535 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -14445,7 +14445,7 @@ theorem one_le_finrank_congruentNumberCurve_2639 :
 
 /-- `2639` is a congruent number, since `E_2639` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2639 : (2639 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2639)
 
 /-- `E_2640` has rank at least `1`: `(-1815, 81675)` has infinite order, since `y ≠ 0`. -/
@@ -14456,7 +14456,7 @@ theorem one_le_finrank_congruentNumberCurve_2640 :
 
 /-- `2640` is a congruent number, since `E_2640` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2640 : (2640 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2640)
 
 /-- `E_2644` has rank at least `1`: `(-7155019444446809626150272638736 / 2764012008040718536497951025, 3979435727895758920427632773519508823590104912 / 145314813279780895695213086758127296707625)` has infinite order, since `y ≠ 0`. -/
@@ -14467,7 +14467,7 @@ theorem one_le_finrank_congruentNumberCurve_2644 :
 
 /-- `2644` is a congruent number, since `E_2644` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2644 : (2644 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2644)
 
 /-- `E_2645` has rank at least `1`: `(-2116, 73002)` has infinite order, since `y ≠ 0`. -/
@@ -14478,7 +14478,7 @@ theorem one_le_finrank_congruentNumberCurve_2645 :
 
 /-- `2645` is a congruent number, since `E_2645` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2645 : (2645 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2645)
 
 /-- `E_2646` has rank at least `1`: `(-882, 74088)` has infinite order, since `y ≠ 0`. -/
@@ -14489,7 +14489,7 @@ theorem one_le_finrank_congruentNumberCurve_2646 :
 
 /-- `2646` is a congruent number, since `E_2646` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2646 : (2646 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2646)
 
 /-- `E_2647` has rank at least `1`: `(59112384550204191353347462842955693269962998520923501225 / 365741260434274245826903812775414875779699630588641, 454422122823305148817859166422088024908230974390436845291548477919214811875746627240 / 6994568631285716029564851904895629131930193612387767748942284808902996171311)` has infinite order, since `y ≠ 0`. -/
@@ -14500,7 +14500,7 @@ theorem one_le_finrank_congruentNumberCurve_2647 :
 
 /-- `2647` is a congruent number, since `E_2647` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2647 : (2647 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2647)
 
 /-- `E_2648` has rank at least `1`: `(-7936578808312989139208 / 20954871493302669129, 4892504186953705072572379413679040 / 95924049113894663711926023867)` has infinite order, since `y ≠ 0`. -/
@@ -14511,7 +14511,7 @@ theorem one_le_finrank_congruentNumberCurve_2648 :
 
 /-- `2648` is a congruent number, since `E_2648` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2648 : (2648 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2648)
 
 /-- `E_2652` has rank at least `1`: `(4225, 213785)` has infinite order, since `y ≠ 0`. -/
@@ -14522,7 +14522,7 @@ theorem one_le_finrank_congruentNumberCurve_2652 :
 
 /-- `2652` is a congruent number, since `E_2652` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2652 : (2652 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2652)
 
 /-- `E_2653` has rank at least `1`: `(-7449412901112256253278756404237458729103 / 8689531757036455231608634196340572224, 1882986647210014966702989488696085591631813135265645446310025 / 25615011908418180677465407570737517123642325634946170368)` has infinite order, since `y ≠ 0`. -/
@@ -14533,7 +14533,7 @@ theorem one_le_finrank_congruentNumberCurve_2653 :
 
 /-- `2653` is a congruent number, since `E_2653` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2653 : (2653 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2653)
 
 /-- `E_2654` has rank at least `1`: `(31649393033065799485635329569117709442 / 1423012151757967110138696717169, 178052499761312467040289358602373588398629590661854047936 / 1697512234704572128695943659536749385426172553)` has infinite order, since `y ≠ 0`. -/
@@ -14544,7 +14544,7 @@ theorem one_le_finrank_congruentNumberCurve_2654 :
 
 /-- `2654` is a congruent number, since `E_2654` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2654 : (2654 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2654)
 
 /-- `E_2655` has rank at least `1`: `(42185025 / 3844, 265852463175 / 238328)` has infinite order, since `y ≠ 0`. -/
@@ -14555,7 +14555,7 @@ theorem one_le_finrank_congruentNumberCurve_2655 :
 
 /-- `2655` is a congruent number, since `E_2655` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2655 : (2655 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2655)
 
 /-- `E_2656` has rank at least `1`: `(-3252049952 / 3538161, 502788582696448 / 6655280841)` has infinite order, since `y ≠ 0`. -/
@@ -14566,7 +14566,7 @@ theorem one_le_finrank_congruentNumberCurve_2656 :
 
 /-- `2656` is a congruent number, since `E_2656` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2656 : (2656 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2656)
 
 /-- `E_2661` has rank at least `1`: `(8546600335550223473415964805547 / 3033255984763238817546386641, 8214528500614547591459249451355636096120036824 / 167056583267816448087261574256496882289561)` has infinite order, since `y ≠ 0`. -/
@@ -14577,7 +14577,7 @@ theorem one_le_finrank_congruentNumberCurve_2661 :
 
 /-- `2661` is a congruent number, since `E_2661` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2661 : (2661 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2661)
 
 /-- `E_2662` has rank at least `1`: `(-242 / 9, 372680 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -14588,7 +14588,7 @@ theorem one_le_finrank_congruentNumberCurve_2662 :
 
 /-- `2662` is a congruent number, since `E_2662` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2662 : (2662 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2662)
 
 /-- `E_2663` has rank at least `1`: `(717806445799700332886629336374144727230804619223371070291799333479300875397178375625 / 156248216485405268342750745527943634960348372802925005452394209933942499178157969, 495553323852308021337669483206884585050384703787234285448164971027975930995141840586502387441192179994361447577208248658927400 / 1953091559196776692259176185208858862510917886913544465465134269148425617613519798421674361599514834135483803445689696953)` has infinite order, since `y ≠ 0`. -/
@@ -14599,7 +14599,7 @@ theorem one_le_finrank_congruentNumberCurve_2663 :
 
 /-- `2663` is a congruent number, since `E_2663` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2663 : (2663 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2663)
 
 /-- `E_2669` has rank at least `1`: `(-93636 / 169, 135017910 / 2197)` has infinite order, since `y ≠ 0`. -/
@@ -14610,7 +14610,7 @@ theorem one_le_finrank_congruentNumberCurve_2669 :
 
 /-- `2669` is a congruent number, since `E_2669` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2669 : (2669 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2669)
 
 /-- `E_2670` has rank at least `1`: `(-7220 / 9, 1947500 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -14621,7 +14621,7 @@ theorem one_le_finrank_congruentNumberCurve_2670 :
 
 /-- `2670` is a congruent number, since `E_2670` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2670 : (2670 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2670)
 
 /-- `E_2671` has rank at least `1`: `(3568321 / 49, 6736022880 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -14632,7 +14632,7 @@ theorem one_le_finrank_congruentNumberCurve_2671 :
 
 /-- `2671` is a congruent number, since `E_2671` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2671 : (2671 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2671)
 
 /-- `E_2672` has rank at least `1`: `(1898718643600 / 669308641, 878844988337379840 / 17315683851311)` has infinite order, since `y ≠ 0`. -/
@@ -14643,7 +14643,7 @@ theorem one_le_finrank_congruentNumberCurve_2672 :
 
 /-- `2672` is a congruent number, since `E_2672` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2672 : (2672 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2672)
 
 /-- `E_2676` has rank at least `1`: `(-2028, 78624)` has infinite order, since `y ≠ 0`. -/
@@ -14654,7 +14654,7 @@ theorem one_le_finrank_congruentNumberCurve_2676 :
 
 /-- `2676` is a congruent number, since `E_2676` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2676 : (2676 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2676)
 
 /-- `E_2677` has rank at least `1`: `(-777364312485021247619638542207253797932211269695016042591052270126167047999238922395844 / 346346613016519852152054660081270815285156643956848041321513531630664228744988242225, 14088966618577874783217199131326825805595247638162831920849146890736331424997498954656223115692087904438440850800083919909836231446 / 203829208209286691538725982050557883273532846658821752575860461497915427606890114430010228905641942717461880918006036624579625)` has infinite order, since `y ≠ 0`. -/
@@ -14665,7 +14665,7 @@ theorem one_le_finrank_congruentNumberCurve_2677 :
 
 /-- `2677` is a congruent number, since `E_2677` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2677 : (2677 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2677)
 
 /-- `E_2678` has rank at least `1`: `(290600966847128423850 / 12959938806342529, 4918423851468057275798027505840 / 1475381815528352054907583)` has infinite order, since `y ≠ 0`. -/
@@ -14676,7 +14676,7 @@ theorem one_le_finrank_congruentNumberCurve_2678 :
 
 /-- `2678` is a congruent number, since `E_2678` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2678 : (2678 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2678)
 
 /-- `E_2679` has rank at least `1`: `(-142655268 / 76729, 1767653779626 / 21253933)` has infinite order, since `y ≠ 0`. -/
@@ -14687,7 +14687,7 @@ theorem one_le_finrank_congruentNumberCurve_2679 :
 
 /-- `2679` is a congruent number, since `E_2679` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2679 : (2679 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2679)
 
 /-- `E_2680` has rank at least `1`: `(-9680 / 9, 2173600 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -14698,7 +14698,7 @@ theorem one_le_finrank_congruentNumberCurve_2680 :
 
 /-- `2680` is a congruent number, since `E_2680` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2680 : (2680 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2680)
 
 /-- `E_2684` has rank at least `1`: `(-484, 58080)` has infinite order, since `y ≠ 0`. -/
@@ -14709,7 +14709,7 @@ theorem one_le_finrank_congruentNumberCurve_2684 :
 
 /-- `2684` is a congruent number, since `E_2684` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2684 : (2684 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2684)
 
 /-- `E_2685` has rank at least `1`: `(20603760 / 5041, 70512588900 / 357911)` has infinite order, since `y ≠ 0`. -/
@@ -14720,7 +14720,7 @@ theorem one_le_finrank_congruentNumberCurve_2685 :
 
 /-- `2685` is a congruent number, since `E_2685` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2685 : (2685 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2685)
 
 /-- `E_2686` has rank at least `1`: `(17325166658 / 187489, 2279463197137728 / 81182737)` has infinite order, since `y ≠ 0`. -/
@@ -14731,7 +14731,7 @@ theorem one_le_finrank_congruentNumberCurve_2686 :
 
 /-- `2686` is a congruent number, since `E_2686` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2686 : (2686 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2686)
 
 /-- `E_2687` has rank at least `1`: `(7869377479840592062493445978427042071578242733263812186397113659550029764544190131424225349931843979145466687922376903633920973424429649309974004042448624504609063949958612298151392530843970851025 / 2585677485614191909025892649668029416171121042576011236846720670596495555129235022897332646867818356074255613312744962335474513444946518841357040103398415174886232391169308592889269669430544081, 327821587922439385477684969621842880405896768589744675605410338832433558946628559179746127000145314745206815193368271829257266301220143523425005986179062464201932671835209259545964779107287880388413044213761418962311646711021296711959724948437906021508491129236542980295878353320201532279423920 / 4157780239343842645775906952902322154805092279100552945666386001152308784919471005182349068687043950345238963893398735517687448190949746333481161208144322922149356028326676669752729734236890151081002013682426750047682727828398731566387858066558597338814858045170786436375070479263831813479)` has infinite order, since `y ≠ 0`. -/
@@ -14742,7 +14742,7 @@ theorem one_le_finrank_congruentNumberCurve_2687 :
 
 /-- `2687` is a congruent number, since `E_2687` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2687 : (2687 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2687)
 
 /-- `E_2693` has rank at least `1`: `(-2356666096599148524062454491310393099844 / 5644525811926034426793702894958350625, 729003587665428962797162578994207934901518774817146561044554 / 13410383419788651974160689386444351872604149465275640625)` has infinite order, since `y ≠ 0`. -/
@@ -14753,7 +14753,7 @@ theorem one_le_finrank_congruentNumberCurve_2693 :
 
 /-- `2693` is a congruent number, since `E_2693` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2693 : (2693 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2693)
 
 /-- `E_2694` has rank at least `1`: `(-8654062631017946018 / 3221720417560401, 1946260638860224389487840504 / 182865498466532290400601)` has infinite order, since `y ≠ 0`. -/
@@ -14764,7 +14764,7 @@ theorem one_le_finrank_congruentNumberCurve_2694 :
 
 /-- `2694` is a congruent number, since `E_2694` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2694 : (2694 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2694)
 
 /-- `E_2695` has rank at least `1`: `(30625 / 4, 5016375 / 8)` has infinite order, since `y ≠ 0`. -/
@@ -14775,7 +14775,7 @@ theorem one_le_finrank_congruentNumberCurve_2695 :
 
 /-- `2695` is a congruent number, since `E_2695` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2695 : (2695 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2695)
 
 /-- `E_2701` has rank at least `1`: `(-37, 16428)` has infinite order, since `y ≠ 0`. -/
@@ -14786,7 +14786,7 @@ theorem one_le_finrank_congruentNumberCurve_2701 :
 
 /-- `2701` is a congruent number, since `E_2701` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2701 : (2701 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2701)
 
 /-- `E_2702` has rank at least `1`: `(59150, 14370720)` has infinite order, since `y ≠ 0`. -/
@@ -14797,7 +14797,7 @@ theorem one_le_finrank_congruentNumberCurve_2702 :
 
 /-- `2702` is a congruent number, since `E_2702` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2702 : (2702 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2702)
 
 /-- `E_2703` has rank at least `1`: `(35868121 / 9025, 157480731044 / 857375)` has infinite order, since `y ≠ 0`. -/
@@ -14808,7 +14808,7 @@ theorem one_le_finrank_congruentNumberCurve_2703 :
 
 /-- `2703` is a congruent number, since `E_2703` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2703 : (2703 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2703)
 
 /-- `E_2708` has rank at least `1`: `(-148371193541673609489683349452589672904643815117487071297247672155024 / 70794262120961190128315650680075462230890417298491941932109664225, 1478800010492422464953855438484053516776926703888696841742076121146396911021873613973748799192614622224 / 18836364649973076376263439510595120998845369144873698527417098746376093247117860194738971206156625)` has infinite order, since `y ≠ 0`. -/
@@ -14819,7 +14819,7 @@ theorem one_le_finrank_congruentNumberCurve_2708 :
 
 /-- `2708` is a congruent number, since `E_2708` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2708 : (2708 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2708)
 
 /-- `E_2709` has rank at least `1`: `(-45927 / 64, 35828163 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -14830,7 +14830,7 @@ theorem one_le_finrank_congruentNumberCurve_2709 :
 
 /-- `2709` is a congruent number, since `E_2709` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2709 : (2709 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2709)
 
 /-- `E_2710` has rank at least `1`: `(6773290 / 1681, 13045208400 / 68921)` has infinite order, since `y ≠ 0`. -/
@@ -14841,7 +14841,7 @@ theorem one_le_finrank_congruentNumberCurve_2710 :
 
 /-- `2710` is a congruent number, since `E_2710` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2710 : (2710 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2710)
 
 /-- `E_2711` has rank at least `1`: `(35211344034087648800094274812675980041 / 62889323863497904825789678263169, 208938663747992473115308443278875236288764169672966413880 / 498729879781764960966893632770336203164680224447)` has infinite order, since `y ≠ 0`. -/
@@ -14852,7 +14852,7 @@ theorem one_le_finrank_congruentNumberCurve_2711 :
 
 /-- `2711` is a congruent number, since `E_2711` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2711 : (2711 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2711)
 
 /-- `E_2712` has rank at least `1`: `(-4135688 / 40401, 222661990720 / 8120601)` has infinite order, since `y ≠ 0`. -/
@@ -14863,7 +14863,7 @@ theorem one_le_finrank_congruentNumberCurve_2712 :
 
 /-- `2712` is a congruent number, since `E_2712` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2712 : (2712 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2712)
 
 /-- `E_2716` has rank at least `1`: `(183031297556836 / 1313265121, 2475742986909421394880 / 47591414719919)` has infinite order, since `y ≠ 0`. -/
@@ -14874,7 +14874,7 @@ theorem one_le_finrank_congruentNumberCurve_2716 :
 
 /-- `2716` is a congruent number, since `E_2716` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2716 : (2716 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2716)
 
 /-- `E_2717` has rank at least `1`: `(-2007837 / 4489, 17046587220 / 300763)` has infinite order, since `y ≠ 0`. -/
@@ -14885,7 +14885,7 @@ theorem one_le_finrank_congruentNumberCurve_2717 :
 
 /-- `2717` is a congruent number, since `E_2717` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2717 : (2717 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2717)
 
 /-- `E_2718` has rank at least `1`: `(331633256324680371618 / 2471635215784849, 6038067849914796798452203632240 / 122878686850665939208007)` has infinite order, since `y ≠ 0`. -/
@@ -14896,7 +14896,7 @@ theorem one_le_finrank_congruentNumberCurve_2718 :
 
 /-- `2718` is a congruent number, since `E_2718` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2718 : (2718 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2718)
 
 /-- `E_2719` has rank at least `1`: `(354346025494561 / 128014399681, 1249723127291142172320 / 45802400076264671)` has infinite order, since `y ≠ 0`. -/
@@ -14907,7 +14907,7 @@ theorem one_le_finrank_congruentNumberCurve_2719 :
 
 /-- `2719` is a congruent number, since `E_2719` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2719 : (2719 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2719)
 
 /-- `E_2725` has rank at least `1`: `(-1764, 87234)` has infinite order, since `y ≠ 0`. -/
@@ -14918,7 +14918,7 @@ theorem one_le_finrank_congruentNumberCurve_2725 :
 
 /-- `2725` is a congruent number, since `E_2725` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2725 : (2725 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2725)
 
 /-- `E_2726` has rank at least `1`: `(-61364 / 961, 648764220 / 29791)` has infinite order, since `y ≠ 0`. -/
@@ -14929,7 +14929,7 @@ theorem one_le_finrank_congruentNumberCurve_2726 :
 
 /-- `2726` is a congruent number, since `E_2726` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2726 : (2726 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2726)
 
 /-- `E_2727` has rank at least `1`: `(-354580948089 / 678342025, 1081092530990587284 / 17667418041125)` has infinite order, since `y ≠ 0`. -/
@@ -14940,7 +14940,7 @@ theorem one_le_finrank_congruentNumberCurve_2727 :
 
 /-- `2727` is a congruent number, since `E_2727` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2727 : (2727 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2727)
 
 /-- `E_2733` has rank at least `1`: `(108985586259728320652163 / 611775803327526289, 35975139287075830726173780686910000 / 478507163706272633162582087)` has infinite order, since `y ≠ 0`. -/
@@ -14951,7 +14951,7 @@ theorem one_le_finrank_congruentNumberCurve_2733 :
 
 /-- `2733` is a congruent number, since `E_2733` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2733 : (2733 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2733)
 
 /-- `E_2734` has rank at least `1`: `(1777276759415621445061789363892649458 / 500262046820812390021493563997761, 1513025768611227824701327910993043123757922373559929648 / 11189130356574102893567032762754302522246019302241)` has infinite order, since `y ≠ 0`. -/
@@ -14962,7 +14962,7 @@ theorem one_le_finrank_congruentNumberCurve_2734 :
 
 /-- `2734` is a congruent number, since `E_2734` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2734 : (2734 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2734)
 
 /-- `E_2735` has rank at least `1`: `(748225 / 9, 646864300 / 27)` has infinite order, since `y ≠ 0`. -/
@@ -14973,7 +14973,7 @@ theorem one_le_finrank_congruentNumberCurve_2735 :
 
 /-- `2735` is a congruent number, since `E_2735` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2735 : (2735 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2735)
 
 /-- `E_2740` has rank at least `1`: `(-56562372473616 / 148001014681, 3020041380839387721552 / 56937322356912829)` has infinite order, since `y ≠ 0`. -/
@@ -14984,7 +14984,7 @@ theorem one_le_finrank_congruentNumberCurve_2740 :
 
 /-- `2740` is a congruent number, since `E_2740` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2740 : (2740 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2740)
 
 /-- `E_2741` has rank at least `1`: `(-303797056336361337675609678463921279095795506024327044 / 228324460855126011024476532199841725151808183139623025, 344947662146245242329562187241590853013672576229474893069748827428716404060843452646 / 109100982403602537949567519363382663345736415996026640622697841583505318380847625)` has infinite order, since `y ≠ 0`. -/
@@ -14995,7 +14995,7 @@ theorem one_le_finrank_congruentNumberCurve_2741 :
 
 /-- `2741` is a congruent number, since `E_2741` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2741 : (2741 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2741)
 
 /-- `E_2742` has rank at least `1`: `(7350, 584640)` has infinite order, since `y ≠ 0`. -/
@@ -15006,7 +15006,7 @@ theorem one_le_finrank_congruentNumberCurve_2742 :
 
 /-- `2742` is a congruent number, since `E_2742` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2742 : (2742 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2742)
 
 /-- `E_2743` has rank at least `1`: `(4950982900159905976809722947863771141300842655625 / 1804784828524539626618210717274077813153069316, 149859361797510879035780387150616715706296011060433963230549909662464675 / 76672239262713813966973866781665790599607312912096000466273201625864)` has infinite order, since `y ≠ 0`. -/
@@ -15017,7 +15017,7 @@ theorem one_le_finrank_congruentNumberCurve_2743 :
 
 /-- `2743` is a congruent number, since `E_2743` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2743 : (2743 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2743)
 
 /-- `E_2744` has rank at least `1`: `(-343, 50421)` has infinite order, since `y ≠ 0`. -/
@@ -15028,7 +15028,7 @@ theorem one_le_finrank_congruentNumberCurve_2744 :
 
 /-- `2744` is a congruent number, since `E_2744` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2744 : (2744 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2744)
 
 /-- `E_2748` has rank at least `1`: `(-4928400 / 32761, 199560746160 / 5929741)` has infinite order, since `y ≠ 0`. -/
@@ -15039,7 +15039,7 @@ theorem one_le_finrank_congruentNumberCurve_2748 :
 
 /-- `2748` is a congruent number, since `E_2748` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2748 : (2748 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2748)
 
 /-- `E_2749` has rank at least `1`: `(-411633962480707004047622643933671734678486540122084 / 2466154098449635321532764080487648275363809910025, 137293040663330721069369966552562716707980154231135070182417559511509765356286 / 3872846777476975829956855010629287433036064254287366371792671870322081125)` has infinite order, since `y ≠ 0`. -/
@@ -15050,7 +15050,7 @@ theorem one_le_finrank_congruentNumberCurve_2749 :
 
 /-- `2749` is a congruent number, since `E_2749` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2749 : (2749 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2749)
 
 /-- `E_2750` has rank at least `1`: `(-275, 45375)` has infinite order, since `y ≠ 0`. -/
@@ -15061,7 +15061,7 @@ theorem one_le_finrank_congruentNumberCurve_2750 :
 
 /-- `2750` is a congruent number, since `E_2750` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2750 : (2750 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2750)
 
 /-- `E_2751` has rank at least `1`: `(28672, 4832576)` has infinite order, since `y ≠ 0`. -/
@@ -15072,7 +15072,7 @@ theorem one_le_finrank_congruentNumberCurve_2751 :
 
 /-- `2751` is a congruent number, since `E_2751` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2751 : (2751 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2751)
 
 /-- `E_2757` has rank at least `1`: `(-4021793356878495808410145931873686778912899899126322037763 / 1879458024214008609371515369186068875474159451591805009, 207200371773048791663809669932423131148798260592952444654683867340653787634735682820980 / 2576611530453844337741495511506714069306739952085811322023597459698094009435778777)` has infinite order, since `y ≠ 0`. -/
@@ -15083,7 +15083,7 @@ theorem one_le_finrank_congruentNumberCurve_2757 :
 
 /-- `2757` is a congruent number, since `E_2757` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2757 : (2757 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2757)
 
 /-- `E_2758` has rank at least `1`: `(-1398663 / 3364, 10847132205 / 195112)` has infinite order, since `y ≠ 0`. -/
@@ -15094,7 +15094,7 @@ theorem one_le_finrank_congruentNumberCurve_2758 :
 
 /-- `2758` is a congruent number, since `E_2758` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2758 : (2758 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2758)
 
 /-- `E_2759` has rank at least `1`: `(15984671583111001 / 1996905308161, 1897112972947484772359880 / 2821864832163164159)` has infinite order, since `y ≠ 0`. -/
@@ -15105,7 +15105,7 @@ theorem one_le_finrank_congruentNumberCurve_2759 :
 
 /-- `2759` is a congruent number, since `E_2759` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2759 : (2759 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2759)
 
 /-- `E_2765` has rank at least `1`: `(1346338391164 / 78907689, 1541531853537190138 / 700937001387)` has infinite order, since `y ≠ 0`. -/
@@ -15116,7 +15116,7 @@ theorem one_le_finrank_congruentNumberCurve_2765 :
 
 /-- `2765` is a congruent number, since `E_2765` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2765 : (2765 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2765)
 
 /-- `E_2766` has rank at least `1`: `(-25870906567268934 / 71170229700025, 31388691495119306162463864 / 600409494455687406125)` has infinite order, since `y ≠ 0`. -/
@@ -15127,7 +15127,7 @@ theorem one_le_finrank_congruentNumberCurve_2766 :
 
 /-- `2766` is a congruent number, since `E_2766` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2766 : (2766 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2766)
 
 /-- `E_2767` has rank at least `1`: `(860767700110172359169523843818920236468875655344938598645523498033172481989241514194250956444486234626648820850986441558467770508242165531025 / 287804283236925422010622378408766999406154924614749567946897676571677154772010288533705024559731339780922224940451026219979289769921213921, 9585347080868125016636070255186899631599524766726850175635087868552039832453685156124005211283114031570268890107729668145525019966074221887927472729178883719116696067875105161750323189981641189345711336541849520 / 154399496419120651741504708363296119463297067328350810247010231481599498792448731244373214098330656236122657214009958095921737502291946079113360894912916006593798196374843037509760591359182957334969503205969)` has infinite order, since `y ≠ 0`. -/
@@ -15138,7 +15138,7 @@ theorem one_le_finrank_congruentNumberCurve_2767 :
 
 /-- `2767` is a congruent number, since `E_2767` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2767 : (2767 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2767)
 
 /-- `E_2768` has rank at least `1`: `(-37887379051743798151744 / 13899676302553111225, 1303095708886970772980787034836096 / 51821147995950007613689182125)` has infinite order, since `y ≠ 0`. -/
@@ -15149,7 +15149,7 @@ theorem one_le_finrank_congruentNumberCurve_2768 :
 
 /-- `2768` is a congruent number, since `E_2768` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2768 : (2768 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2768)
 
 /-- `E_2772` has rank at least `1`: `(2227500, 3324499200)` has infinite order, since `y ≠ 0`. -/
@@ -15160,7 +15160,7 @@ theorem one_le_finrank_congruentNumberCurve_2772 :
 
 /-- `2772` is a congruent number, since `E_2772` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2772 : (2772 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2772)
 
 /-- `E_2773` has rank at least `1`: `(1039084912099470255204551647285171523658595827291275 / 18506233157847355179608360630187572517193320481, 33453862093105015462777226280397635077503871298660200603748518941186990642080 / 2517543852917401279569270626413385885050928031856510537557754011166129)` has infinite order, since `y ≠ 0`. -/
@@ -15171,7 +15171,7 @@ theorem one_le_finrank_congruentNumberCurve_2773 :
 
 /-- `2773` is a congruent number, since `E_2773` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2773 : (2773 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2773)
 
 /-- `E_2775` has rank at least `1`: `(-900, 78750)` has infinite order, since `y ≠ 0`. -/
@@ -15182,7 +15182,7 @@ theorem one_le_finrank_congruentNumberCurve_2775 :
 
 /-- `2775` is a congruent number, since `E_2775` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2775 : (2775 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2775)
 
 /-- `E_2776` has rank at least `1`: `(-291848 / 729, 1081836224 / 19683)` has infinite order, since `y ≠ 0`. -/
@@ -15193,7 +15193,7 @@ theorem one_le_finrank_congruentNumberCurve_2776 :
 
 /-- `2776` is a congruent number, since `E_2776` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2776 : (2776 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2776)
 
 /-- `E_2780` has rank at least `1`: `(289621567225 / 48038761, 138304896602804475 / 332956652491)` has infinite order, since `y ≠ 0`. -/
@@ -15204,7 +15204,7 @@ theorem one_le_finrank_congruentNumberCurve_2780 :
 
 /-- `2780` is a congruent number, since `E_2780` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2780 : (2780 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2780)
 
 /-- `E_2781` has rank at least `1`: `(-271149147 / 134689, 4255300914228 / 49430863)` has infinite order, since `y ≠ 0`. -/
@@ -15215,7 +15215,7 @@ theorem one_le_finrank_congruentNumberCurve_2781 :
 
 /-- `2781` is a congruent number, since `E_2781` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2781 : (2781 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2781)
 
 /-- `E_2782` has rank at least `1`: `(-266671983084650 / 317646087201, 13758010714446350964040 / 179025652392570801)` has infinite order, since `y ≠ 0`. -/
@@ -15226,7 +15226,7 @@ theorem one_le_finrank_congruentNumberCurve_2782 :
 
 /-- `2782` is a congruent number, since `E_2782` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2782 : (2782 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2782)
 
 /-- `E_2783` has rank at least `1`: `(5085025 / 289, 11322391080 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -15237,7 +15237,7 @@ theorem one_le_finrank_congruentNumberCurve_2783 :
 
 /-- `2783` is a congruent number, since `E_2783` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2783 : (2783 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2783)
 
 /-- `E_2784` has rank at least `1`: `(-2400, 69120)` has infinite order, since `y ≠ 0`. -/
@@ -15248,7 +15248,7 @@ theorem one_le_finrank_congruentNumberCurve_2784 :
 
 /-- `2784` is a congruent number, since `E_2784` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2784 : (2784 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2784)
 
 /-- `E_2789` has rank at least `1`: `(-4857893671643960492784438930606494983403524 / 18606301147583181532604509107774598161189025, 114375382805510619646075612648712041688468178064121934780738590292474 / 80258320757493626902529237588490943475008270229815483755052288625)` has infinite order, since `y ≠ 0`. -/
@@ -15259,7 +15259,7 @@ theorem one_le_finrank_congruentNumberCurve_2789 :
 
 /-- `2789` is a congruent number, since `E_2789` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2789 : (2789 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2789)
 
 /-- `E_2790` has rank at least `1`: `(4410, 226800)` has infinite order, since `y ≠ 0`. -/
@@ -15270,7 +15270,7 @@ theorem one_le_finrank_congruentNumberCurve_2790 :
 
 /-- `2790` is a congruent number, since `E_2790` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2790 : (2790 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2790)
 
 /-- `E_2791` has rank at least `1`: `(2998593675303943297895513396779147807238760566547962951781852961029173401 / 405270543467323622606981068597269768868225917717601255241059564469089, 4808910085517029997113649104434020583612601098029622533867722689726700472034661475738564081860300228510688040 / 8158636015101613586352057769832990171018579140704906073119553520514779994787109040171176058177899079313)` has infinite order, since `y ≠ 0`. -/
@@ -15281,7 +15281,7 @@ theorem one_le_finrank_congruentNumberCurve_2791 :
 
 /-- `2791` is a congruent number, since `E_2791` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2791 : (2791 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2791)
 
 /-- `E_2797` has rank at least `1`: `(-46481361840673956 / 85045376220025, 50295461065828264868655822 / 784288884727951650125)` has infinite order, since `y ≠ 0`. -/
@@ -15292,7 +15292,7 @@ theorem one_le_finrank_congruentNumberCurve_2797 :
 
 /-- `2797` is a congruent number, since `E_2797` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2797 : (2797 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2797)
 
 /-- `E_2798` has rank at least `1`: `(143006681429969307825539343168336981726393828987526155300328799365738919201490498114533164765610593718161362 / 2056538197203161849762241723883303588982237439356665226007870340615511938189458004750652602582130070481, 54035931071508458410538937525000408119076392631126546398568920114340963321580993424646550903372448624511391078099881289167217295112014985677333681927614544116560 / 2949206418864788443686451644588109113642857531828006089971892908398826683262099478804231687962983289904259156993431242649647169512029929226359955324740121)` has infinite order, since `y ≠ 0`. -/
@@ -15303,7 +15303,7 @@ theorem one_le_finrank_congruentNumberCurve_2798 :
 
 /-- `2798` is a congruent number, since `E_2798` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2798 : (2798 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2798)
 
 /-- `E_2799` has rank at least `1`: `(2838582606119792506844769 / 212401606787096133169, 4676402776437986549863768081954607160 / 3095541970361148698505355529303)` has infinite order, since `y ≠ 0`. -/
@@ -15314,7 +15314,7 @@ theorem one_le_finrank_congruentNumberCurve_2799 :
 
 /-- `2799` is a congruent number, since `E_2799` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2799 : (2799 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2799)
 
 /-- `E_2800` has rank at least `1`: `(-784, 75264)` has infinite order, since `y ≠ 0`. -/
@@ -15325,7 +15325,7 @@ theorem one_le_finrank_congruentNumberCurve_2800 :
 
 /-- `2800` is a congruent number, since `E_2800` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2800 : (2800 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2800)
 
 /-- `E_2804` has rank at least `1`: `(-1661550258041463445491873571650955048336 / 605480130492811994455591288267482025, 14217806957105233986141273722648664214481941484274223170288 / 471139854825484206864664396182745821240703946974991125)` has infinite order, since `y ≠ 0`. -/
@@ -15336,7 +15336,7 @@ theorem one_le_finrank_congruentNumberCurve_2804 :
 
 /-- `2804` is a congruent number, since `E_2804` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2804 : (2804 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2804)
 
 /-- `E_2805` has rank at least `1`: `(-40095 / 64, 35038575 / 512)` has infinite order, since `y ≠ 0`. -/
@@ -15347,7 +15347,7 @@ theorem one_le_finrank_congruentNumberCurve_2805 :
 
 /-- `2805` is a congruent number, since `E_2805` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2805 : (2805 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2805)
 
 /-- `E_2806` has rank at least `1`: `(57188350 / 15129, 289778857480 / 1860867)` has infinite order, since `y ≠ 0`. -/
@@ -15358,7 +15358,7 @@ theorem one_le_finrank_congruentNumberCurve_2806 :
 
 /-- `2806` is a congruent number, since `E_2806` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2806 : (2806 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2806)
 
 /-- `E_2807` has rank at least `1`: `(1290344503 / 452929, 7919250126480 / 304821217)` has infinite order, since `y ≠ 0`. -/
@@ -15369,7 +15369,7 @@ theorem one_le_finrank_congruentNumberCurve_2807 :
 
 /-- `2807` is a congruent number, since `E_2807` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2807 : (2807 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2807)
 
 /-- `E_2808` has rank at least `1`: `(-108, 29160)` has infinite order, since `y ≠ 0`. -/
@@ -15380,7 +15380,7 @@ theorem one_le_finrank_congruentNumberCurve_2808 :
 
 /-- `2808` is a congruent number, since `E_2808` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2808 : (2808 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2808)
 
 /-- `E_2812` has rank at least `1`: `(-46425008688100 / 58347851809, 1072248843850803954720 / 14094098648019377)` has infinite order, since `y ≠ 0`. -/
@@ -15391,7 +15391,7 @@ theorem one_le_finrank_congruentNumberCurve_2812 :
 
 /-- `2812` is a congruent number, since `E_2812` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2812 : (2812 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2812)
 
 /-- `E_2813` has rank at least `1`: `(-36520175737283709567263730044929924 / 13938761170969521899749925916025, 2727349064457471500397413426789861682335234522370426 / 52039877469380936346682692676455248682845570125)` has infinite order, since `y ≠ 0`. -/
@@ -15402,7 +15402,7 @@ theorem one_le_finrank_congruentNumberCurve_2813 :
 
 /-- `2813` is a congruent number, since `E_2813` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2813 : (2813 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2813)
 
 /-- `E_2814` has rank at least `1`: `(7350, 582120)` has infinite order, since `y ≠ 0`. -/
@@ -15413,7 +15413,7 @@ theorem one_le_finrank_congruentNumberCurve_2814 :
 
 /-- `2814` is a congruent number, since `E_2814` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2814 : (2814 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2814)
 
 /-- `E_2815` has rank at least `1`: `(3571936745522780820025 / 355206131500541841, 204944197517477916033415936643900 / 211699913622760244250098361)` has infinite order, since `y ≠ 0`. -/
@@ -15424,7 +15424,7 @@ theorem one_le_finrank_congruentNumberCurve_2815 :
 
 /-- `2815` is a congruent number, since `E_2815` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2815 : (2815 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2815)
 
 /-- `E_2821` has rank at least `1`: `(-36517 / 289, 155636832 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -15435,7 +15435,7 @@ theorem one_le_finrank_congruentNumberCurve_2821 :
 
 /-- `2821` is a congruent number, since `E_2821` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2821 : (2821 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2821)
 
 /-- `E_2822` has rank at least `1`: `(-925650 / 361, 409328040 / 6859)` has infinite order, since `y ≠ 0`. -/
@@ -15446,7 +15446,7 @@ theorem one_le_finrank_congruentNumberCurve_2822 :
 
 /-- `2822` is a congruent number, since `E_2822` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2822 : (2822 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2822)
 
 /-- `E_2823` has rank at least `1`: `(-218189424964185081 / 839380011314154025, 1106843828880235658018095993572 / 769020530521865938468551125)` has infinite order, since `y ≠ 0`. -/
@@ -15457,7 +15457,7 @@ theorem one_le_finrank_congruentNumberCurve_2823 :
 
 /-- `2823` is a congruent number, since `E_2823` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2823 : (2823 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2823)
 
 /-- `E_2829` has rank at least `1`: `(-19343 / 16, 5691511 / 64)` has infinite order, since `y ≠ 0`. -/
@@ -15468,7 +15468,7 @@ theorem one_le_finrank_congruentNumberCurve_2829 :
 
 /-- `2829` is a congruent number, since `E_2829` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2829 : (2829 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2829)
 
 /-- `E_2830` has rank at least `1`: `(-2252910532243341246376820 / 796149879820274304081, 44335535610339172459856120524990100 / 22464266923358825677442887104729)` has infinite order, since `y ≠ 0`. -/
@@ -15479,7 +15479,7 @@ theorem one_le_finrank_congruentNumberCurve_2830 :
 
 /-- `2830` is a congruent number, since `E_2830` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2830 : (2830 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2830)
 
 /-- `E_2831` has rank at least `1`: `(-2393008264698020955894870570436 / 2776115264505780355659765625, 11580362721336548727113358073962086009755373262 / 146270329979633423653075386452639892578125)` has infinite order, since `y ≠ 0`. -/
@@ -15490,7 +15490,7 @@ theorem one_le_finrank_congruentNumberCurve_2831 :
 
 /-- `2831` is a congruent number, since `E_2831` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2831 : (2831 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2831)
 
 /-- `E_2836` has rank at least `1`: `(-176400 / 289, 336166320 / 4913)` has infinite order, since `y ≠ 0`. -/
@@ -15501,7 +15501,7 @@ theorem one_le_finrank_congruentNumberCurve_2836 :
 
 /-- `2836` is a congruent number, since `E_2836` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2836 : (2836 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2836)
 
 /-- `E_2837` has rank at least `1`: `(-215013047950263769124704512887540400166144710345852522589414417515905448816064466603488203084759955830166465296736489860106249816698579911295741406185263977005572760813590356024697810945656346072706489228642576214564 / 153043645649670305840610783771066709520279699617501587037864103180892582988045524854027774006931108696103704557191638399870473640746858838853290343637014100446737343083334203567566906913332903324576386201037031025, 174909445648736744165813550184216966534734082735959265273418887153969028657789185680272667855754488001289811275212571531927824960450645926449105281893676405467776145090016271960713900103066709326199040333110947123487638621743879174882496697363968394338522661944226598607778953454966764714847679544270208125290790856397372434 / 1893315340214422511928469878301519055176330071231220328617028294369955477028816562993107530524249206193863264195620445134919264573096387552608585527034367242551581260043176788143392474752078522130850033448303118133457304665965650361460715894631902903480069433338991118653152396179460980824754265690737051429566070223625)` has infinite order, since `y ≠ 0`. -/
@@ -15512,7 +15512,7 @@ theorem one_le_finrank_congruentNumberCurve_2837 :
 
 /-- `2837` is a congruent number, since `E_2837` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2837 : (2837 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2837)
 
 /-- `E_2838` has rank at least `1`: `(-2112, 87120)` has infinite order, since `y ≠ 0`. -/
@@ -15523,7 +15523,7 @@ theorem one_le_finrank_congruentNumberCurve_2838 :
 
 /-- `2838` is a congruent number, since `E_2838` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2838 : (2838 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2838)
 
 /-- `E_2839` has rank at least `1`: `(412262873929 / 56535361, 243819539349977640 / 425089379359)` has infinite order, since `y ≠ 0`. -/
@@ -15534,7 +15534,7 @@ theorem one_le_finrank_congruentNumberCurve_2839 :
 
 /-- `2839` is a congruent number, since `E_2839` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2839 : (2839 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2839)
 
 /-- `E_2840` has rank at least `1`: `(112360, 37651200)` has infinite order, since `y ≠ 0`. -/
@@ -15545,7 +15545,7 @@ theorem one_le_finrank_congruentNumberCurve_2840 :
 
 /-- `2840` is a congruent number, since `E_2840` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2840 : (2840 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2840)
 
 /-- `E_2844` has rank at least `1`: `(12094280676 / 25921, 1330031714544000 / 4173281)` has infinite order, since `y ≠ 0`. -/
@@ -15556,7 +15556,7 @@ theorem one_le_finrank_congruentNumberCurve_2844 :
 
 /-- `2844` is a congruent number, since `E_2844` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2844 : (2844 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2844)
 
 /-- `E_2845` has rank at least `1`: `(-59405 / 49, 30738000 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15567,7 +15567,7 @@ theorem one_le_finrank_congruentNumberCurve_2845 :
 
 /-- `2845` is a congruent number, since `E_2845` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2845 : (2845 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2845)
 
 /-- `E_2846` has rank at least `1`: `(49588781889909502441827333125404485160510155042 / 8769946456649723193065053266895630625971681, 9541964273578862796964318827392577491546608063773529350923542403962464 / 25971403091715919397090115221777906352083969624137952087834723921)` has infinite order, since `y ≠ 0`. -/
@@ -15578,7 +15578,7 @@ theorem one_le_finrank_congruentNumberCurve_2846 :
 
 /-- `2846` is a congruent number, since `E_2846` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2846 : (2846 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2846)
 
 /-- `E_2847` has rank at least `1`: `(-275228100 / 97969, 750154293630 / 30664297)` has infinite order, since `y ≠ 0`. -/
@@ -15589,7 +15589,7 @@ theorem one_le_finrank_congruentNumberCurve_2847 :
 
 /-- `2847` is a congruent number, since `E_2847` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2847 : (2847 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2847)
 
 /-- `E_2853` has rank at least `1`: `(-2552470655306015537604 / 8710577587017625225, 1248895733177466320042837255404806 / 25708126615432888593541097125)` has infinite order, since `y ≠ 0`. -/
@@ -15600,7 +15600,7 @@ theorem one_le_finrank_congruentNumberCurve_2853 :
 
 /-- `2853` is a congruent number, since `E_2853` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2853 : (2853 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2853)
 
 /-- `E_2854` has rank at least `1`: `(-13128977098401271410038244117428661122 / 19618726040331061691336632066410129, 197224334130081677760871177787487571516557378042844532728 / 2747933407600152566591277849233939901036821870136633)` has infinite order, since `y ≠ 0`. -/
@@ -15611,7 +15611,7 @@ theorem one_le_finrank_congruentNumberCurve_2854 :
 
 /-- `2854` is a congruent number, since `E_2854` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2854 : (2854 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2854)
 
 /-- `E_2855` has rank at least `1`: `(239067213025 / 52678564, 90861959030742825 / 382341017512)` has infinite order, since `y ≠ 0`. -/
@@ -15622,7 +15622,7 @@ theorem one_le_finrank_congruentNumberCurve_2855 :
 
 /-- `2855` is a congruent number, since `E_2855` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2855 : (2855 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2855)
 
 /-- `E_2861` has rank at least `1`: `(-13536872167175540596357320560246447003443767005307392562312955472115448753972458670087141755159978948867888684155569672594295742785736100 / 5017015107272213351509523593276578380394189748566232718881019319617827120599930627711839378946758484180249372126024158212728077362681, 555325642404722193060780684132249837906595239380722591018663449678765717382944691652633760293018955492070592676575959785301251588393579128829426574486112353127921342631566275555006194645470083586924820210 / 11237458817706871732207777688050713417612400178448308449998286928545003776291370621445506542942676712053687354151949414664210258176325123583046084834526214093899715117455553132140027690042964288145421)` has infinite order, since `y ≠ 0`. -/
@@ -15633,7 +15633,7 @@ theorem one_le_finrank_congruentNumberCurve_2861 :
 
 /-- `2861` is a congruent number, since `E_2861` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2861 : (2861 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2861)
 
 /-- `E_2862` has rank at least `1`: `(-45414 / 25, 11782584 / 125)` has infinite order, since `y ≠ 0`. -/
@@ -15644,7 +15644,7 @@ theorem one_le_finrank_congruentNumberCurve_2862 :
 
 /-- `2862` is a congruent number, since `E_2862` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2862 : (2862 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2862)
 
 /-- `E_2863` has rank at least `1`: `(10937002656360256917912746441290329039025 / 3726619235875837053424241140298510689, 251511018995635547997977577557356637421098756178879965580720 / 7194034762124407515993326635450817206360521486708299887)` has infinite order, since `y ≠ 0`. -/
@@ -15655,7 +15655,7 @@ theorem one_le_finrank_congruentNumberCurve_2863 :
 
 /-- `2863` is a congruent number, since `E_2863` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2863 : (2863 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2863)
 
 /-- `E_2868` has rank at least `1`: `(64841100418656588 / 22604766275809, 298971171983102023566720 / 107473163205721272623)` has infinite order, since `y ≠ 0`. -/
@@ -15666,7 +15666,7 @@ theorem one_le_finrank_congruentNumberCurve_2868 :
 
 /-- `2868` is a congruent number, since `E_2868` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2868 : (2868 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2868)
 
 /-- `E_2869` has rank at least `1`: `(60269275836422052341439396660001974843259 / 4494437786005210416690729809587100689, 14453384557490315650737733818026232875880468947170999469719200 / 9528248159749124583058226681130661522505732826575286137)` has infinite order, since `y ≠ 0`. -/
@@ -15677,7 +15677,7 @@ theorem one_le_finrank_congruentNumberCurve_2869 :
 
 /-- `2869` is a congruent number, since `E_2869` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2869 : (2869 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2869)
 
 /-- `E_2870` has rank at least `1`: `(-2420, 75900)` has infinite order, since `y ≠ 0`. -/
@@ -15688,7 +15688,7 @@ theorem one_le_finrank_congruentNumberCurve_2870 :
 
 /-- `2870` is a congruent number, since `E_2870` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2870 : (2870 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2870)
 
 /-- `E_2871` has rank at least `1`: `(142129, 53571700)` has infinite order, since `y ≠ 0`. -/
@@ -15699,7 +15699,7 @@ theorem one_le_finrank_congruentNumberCurve_2871 :
 
 /-- `2871` is a congruent number, since `E_2871` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2871 : (2871 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2871)
 
 /-- `E_2872` has rank at least `1`: `(379595077118684613807463758484808 / 95959909962994233927604642561, 5085779213986445448904692338071449820371682857600 / 29725881878746991349065294226832068830194559)` has infinite order, since `y ≠ 0`. -/
@@ -15710,7 +15710,7 @@ theorem one_le_finrank_congruentNumberCurve_2872 :
 
 /-- `2872` is a congruent number, since `E_2872` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2872 : (2872 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2872)
 
 /-- `E_2876` has rank at least `1`: `(2492206084 / 108241, 123441498385920 / 35611289)` has infinite order, since `y ≠ 0`. -/
@@ -15721,7 +15721,7 @@ theorem one_le_finrank_congruentNumberCurve_2876 :
 
 /-- `2876` is a congruent number, since `E_2876` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2876 : (2876 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2876)
 
 /-- `E_2877` has rank at least `1`: `(42450584461852 / 14424250201, 58246825740785817310 / 1732366873390301)` has infinite order, since `y ≠ 0`. -/
@@ -15732,7 +15732,7 @@ theorem one_le_finrank_congruentNumberCurve_2877 :
 
 /-- `2877` is a congruent number, since `E_2877` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2877 : (2877 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2877)
 
 /-- `E_2878` has rank at least `1`: `(20702953528602610459020718315728745847116814329410454082 / 6404570328608383294974098554233515169710575868153281, 42891462437242109440200145907321220412268692426789858396313150694268420274538601920 / 512548537333403795049467691150961675099778911011775043898223996293143519328929)` has infinite order, since `y ≠ 0`. -/
@@ -15743,7 +15743,7 @@ theorem one_le_finrank_congruentNumberCurve_2878 :
 
 /-- `2878` is a congruent number, since `E_2878` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2878 : (2878 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2878)
 
 /-- `E_2879` has rank at least `1`: `(1868928667373506463916482192905364770374069242419281841 / 334070831987942721896508206863716143588359480606321, 2190693245282562898150867135505411600645047159222101757789834385441767661498451600 / 6106014594422539370588676871513508435284172649344317730122300851582469200119)` has infinite order, since `y ≠ 0`. -/
@@ -15754,7 +15754,7 @@ theorem one_le_finrank_congruentNumberCurve_2879 :
 
 /-- `2879` is a congruent number, since `E_2879` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2879 : (2879 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2879)
 
 /-- `E_2880` has rank at least `1`: `(-320, 51200)` has infinite order, since `y ≠ 0`. -/
@@ -15765,7 +15765,7 @@ theorem one_le_finrank_congruentNumberCurve_2880 :
 
 /-- `2880` is a congruent number, since `E_2880` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2880 : (2880 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2880)
 
 /-- `E_2885` has rank at least `1`: `(-194562294445018308447202564 / 104108581085795556773281, 3191678755117407029928965961913655957766 / 33591530462096145043183666165582321)` has infinite order, since `y ≠ 0`. -/
@@ -15776,7 +15776,7 @@ theorem one_le_finrank_congruentNumberCurve_2885 :
 
 /-- `2885` is a congruent number, since `E_2885` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2885 : (2885 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2885)
 
 /-- `E_2886` has rank at least `1`: `(-363, 54549)` has infinite order, since `y ≠ 0`. -/
@@ -15787,7 +15787,7 @@ theorem one_le_finrank_congruentNumberCurve_2886 :
 
 /-- `2886` is a congruent number, since `E_2886` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2886 : (2886 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2886)
 
 /-- `E_2887` has rank at least `1`: `(59786915112376083188979957795617350470715902130971596800050697225 / 8821992108936069124483769981837737267203355595644172804084401, 13225906123024521849032663743517401978973070739634610626027746007989281647673007721153199549090360 / 26202938495900758420682076321276962350648641749529986558021415986765678035789198879246355351)` has infinite order, since `y ≠ 0`. -/
@@ -15798,7 +15798,7 @@ theorem one_le_finrank_congruentNumberCurve_2887 :
 
 /-- `2887` is a congruent number, since `E_2887` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2887 : (2887 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2887)
 
 /-- `E_2893` has rank at least `1`: `(171875 / 49, 40293000 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15809,7 +15809,7 @@ theorem one_le_finrank_congruentNumberCurve_2893 :
 
 /-- `2893` is a congruent number, since `E_2893` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2893 : (2893 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2893)
 
 /-- `E_2894` has rank at least `1`: `(977202 / 49, 955773456 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15820,7 +15820,7 @@ theorem one_le_finrank_congruentNumberCurve_2894 :
 
 /-- `2894` is a congruent number, since `E_2894` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2894 : (2894 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2894)
 
 /-- `E_2895` has rank at least `1`: `(-73977201 / 29929, 387964722132 / 5177717)` has infinite order, since `y ≠ 0`. -/
@@ -15831,7 +15831,7 @@ theorem one_le_finrank_congruentNumberCurve_2895 :
 
 /-- `2895` is a congruent number, since `E_2895` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2895 : (2895 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2895)
 
 /-- `E_2896` has rank at least `1`: `(-19544040000 / 16982641, 6309415621372800 / 69985463561)` has infinite order, since `y ≠ 0`. -/
@@ -15842,7 +15842,7 @@ theorem one_le_finrank_congruentNumberCurve_2896 :
 
 /-- `2896` is a congruent number, since `E_2896` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2896 : (2896 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2896)
 
 /-- `E_2900` has rank at least `1`: `(142129 / 49, 1082367 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15853,7 +15853,7 @@ theorem one_le_finrank_congruentNumberCurve_2900 :
 
 /-- `2900` is a congruent number, since `E_2900` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2900 : (2900 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2900)
 
 /-- `E_2901` has rank at least `1`: `(-83667 / 49, 33240348 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15864,7 +15864,7 @@ theorem one_le_finrank_congruentNumberCurve_2901 :
 
 /-- `2901` is a congruent number, since `E_2901` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2901 : (2901 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2901)
 
 /-- `E_2902` has rank at least `1`: `(-12239540431471485056859234980713373634218452438178424196845298986386084803890341609162572062469595522 / 13416933342426800101204227579114337025768106364432218715035122004446533014286586793589376784425289, 4089214327064986348809621997110109874268190443541683284649757110698015084516546478094756035372370061199987278136666949464419609928214747068425740384120 / 49145062667830119988482827983425039687542491581300488047103146222581051968420598202573967155845249097471203413085495928057755103792589672387782587)` has infinite order, since `y ≠ 0`. -/
@@ -15875,7 +15875,7 @@ theorem one_le_finrank_congruentNumberCurve_2902 :
 
 /-- `2902` is a congruent number, since `E_2902` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2902 : (2902 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2902)
 
 /-- `E_2903` has rank at least `1`: `(36328854245456938642241328342133599348115673647469346732495578412492924243299253246921514233245077516429274352966779951113740543052262993830710833468310286275299990259170919279464976563874025 / 1101988068561998678768897563441987477538308715946778246673995434468676111404258909945402781321066415113063362562532025821301116154395702379360097548001079491638369372140983014857134506529, 6897427705770921929023166786484811393387555233709544500317182825057183808441147261044578407841095168297489250710048877012793002031257327069306538348524467182510082297272144199669196001203018641999039551190542351737149463735664110453286037483761523321020281002099726594594456451723706520 / 1156818801590177384238919954841870838657546488598130053413480137252669848721193537723865214589352763067406479411651573810516559928289168372739638096045248317891602283222013733644612786397921175619944063226205222616193195559456833062338594342749455955558565209094638956754185030833)` has infinite order, since `y ≠ 0`. -/
@@ -15886,7 +15886,7 @@ theorem one_le_finrank_congruentNumberCurve_2903 :
 
 /-- `2903` is a congruent number, since `E_2903` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2903 : (2903 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2903)
 
 /-- `E_2904` has rank at least `1`: `(-968, 85184)` has infinite order, since `y ≠ 0`. -/
@@ -15897,7 +15897,7 @@ theorem one_le_finrank_congruentNumberCurve_2904 :
 
 /-- `2904` is a congruent number, since `E_2904` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2904 : (2904 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2904)
 
 /-- `E_2908` has rank at least `1`: `(1590440363323089806105465886471290171765822882051693610816635694991847908900 / 176234492518435597565377274041524840249785015826603925529596815585422401, 60044126514665498391334902072950193712398736438564341081068026284564806818631519812126642388450931427766545836480 / 73983754748231840694761389419064854026145290611151648350903190360762286748804902173185773225596163577706399)` has infinite order, since `y ≠ 0`. -/
@@ -15908,7 +15908,7 @@ theorem one_le_finrank_congruentNumberCurve_2908 :
 
 /-- `2908` is a congruent number, since `E_2908` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2908 : (2908 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2908)
 
 /-- `E_2909` has rank at least `1`: `(-5933450538987982943721799687561997953354611753293304799236936280733959264151604391070605692820521783364 / 60685752663759344124835326616263642123192665044764372552594345230327342400408951655156776710632098025, 429772559276491179885546817162781168262699607610686402248511829873585435719931897431090880742864782896430689468131560678712451165848013305314525485410573366 / 14949618639191101786615229952000781377444421615827631949940171548893032898752398994207506426161782976732709718212609878197458040551016762735333631371125)` has infinite order, since `y ≠ 0`. -/
@@ -15919,7 +15919,7 @@ theorem one_le_finrank_congruentNumberCurve_2909 :
 
 /-- `2909` is a congruent number, since `E_2909` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2909 : (2909 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2909)
 
 /-- `E_2910` has rank at least `1`: `(-6, 7128)` has infinite order, since `y ≠ 0`. -/
@@ -15930,7 +15930,7 @@ theorem one_le_finrank_congruentNumberCurve_2910 :
 
 /-- `2910` is a congruent number, since `E_2910` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2910 : (2910 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2910)
 
 /-- `E_2911` has rank at least `1`: `(294148179820840995871220249804401 / 99639230745530403724160835409, 839207146415942744331385772151214214054846355600 / 31451803155728251355668200644801839466595673)` has infinite order, since `y ≠ 0`. -/
@@ -15941,7 +15941,7 @@ theorem one_le_finrank_congruentNumberCurve_2911 :
 
 /-- `2911` is a congruent number, since `E_2911` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2911 : (2911 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2911)
 
 /-- `E_2912` has rank at least `1`: `(-7488 / 49, 12330240 / 343)` has infinite order, since `y ≠ 0`. -/
@@ -15952,7 +15952,7 @@ theorem one_le_finrank_congruentNumberCurve_2912 :
 
 /-- `2912` is a congruent number, since `E_2912` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2912 : (2912 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2912)
 
 /-- `E_2917` has rank at least `1`: `(-253884146299135243925782033749473249834820150093102762695389963576921083769611892061483882573593884036 / 89345435060940160761652746774480704001706407623004143646383383421452752386351314607956980205650625, 29663969180290102227832632813681718512941215521511747356311453643943887866175070789057258601929931516463143030829217404757341267315521709881203381894938 / 844517302634531963492521928004768841940583002486341032074105388337651914306776027235165960371070237447357508856583193669630368743753303549001390625)` has infinite order, since `y ≠ 0`. -/
@@ -15963,7 +15963,7 @@ theorem one_le_finrank_congruentNumberCurve_2917 :
 
 /-- `2917` is a congruent number, since `E_2917` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2917 : (2917 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2917)
 
 /-- `E_2918` has rank at least `1`: `(-174910922965344718666019594572370882 / 277989905813605973900207587502001, 331271666017631352521299676291617516807368579881257640 / 4634933842858339145147075478256649373785882753001)` has infinite order, since `y ≠ 0`. -/
@@ -15974,7 +15974,7 @@ theorem one_le_finrank_congruentNumberCurve_2918 :
 
 /-- `2918` is a congruent number, since `E_2918` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2918 : (2918 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2918)
 
 /-- `E_2919` has rank at least `1`: `(9946048 / 841, 30396749768 / 24389)` has infinite order, since `y ≠ 0`. -/
@@ -15985,7 +15985,7 @@ theorem one_le_finrank_congruentNumberCurve_2919 :
 
 /-- `2919` is a congruent number, since `E_2919` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2919 : (2919 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2919)
 
 /-- `E_2925` has rank at least `1`: `(-324, 52326)` has infinite order, since `y ≠ 0`. -/
@@ -15996,7 +15996,7 @@ theorem one_le_finrank_congruentNumberCurve_2925 :
 
 /-- `2925` is a congruent number, since `E_2925` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2925 : (2925 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2925)
 
 /-- `E_2926` has rank at least `1`: `(816893, 738320583)` has infinite order, since `y ≠ 0`. -/
@@ -16007,7 +16007,7 @@ theorem one_le_finrank_congruentNumberCurve_2926 :
 
 /-- `2926` is a congruent number, since `E_2926` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2926 : (2926 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2926)
 
 /-- `E_2927` has rank at least `1`: `(104550625 / 14161, 981429201600 / 1685159)` has infinite order, since `y ≠ 0`. -/
@@ -16018,7 +16018,7 @@ theorem one_le_finrank_congruentNumberCurve_2927 :
 
 /-- `2927` is a congruent number, since `E_2927` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2927 : (2927 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2927)
 
 /-- `E_2928` has rank at least `1`: `(-21902400 / 292681, 4009309349760 / 158340421)` has infinite order, since `y ≠ 0`. -/
@@ -16029,7 +16029,7 @@ theorem one_le_finrank_congruentNumberCurve_2928 :
 
 /-- `2928` is a congruent number, since `E_2928` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2928 : (2928 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2928)
 
 /-- `E_2932` has rank at least `1`: `(-123502822905175828270409310723821345115383011308543308537616 / 57574416277738057829438205519866740487690239240179697225, 40442300312748953466254723405850072773914242465789779904997093973691060297453485952739152 / 436862045884485369708764721286911370875595566005270493564764511579936004950220317125)` has infinite order, since `y ≠ 0`. -/
@@ -16040,7 +16040,7 @@ theorem one_le_finrank_congruentNumberCurve_2932 :
 
 /-- `2932` is a congruent number, since `E_2932` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2932 : (2932 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2932)
 
 /-- `E_2933` has rank at least `1`: `(616407319612 / 27217089, 479875867369115210 / 141991553313)` has infinite order, since `y ≠ 0`. -/
@@ -16051,7 +16051,7 @@ theorem one_le_finrank_congruentNumberCurve_2933 :
 
 /-- `2933` is a congruent number, since `E_2933` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2933 : (2933 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2933)
 
 /-- `E_2934` has rank at least `1`: `(-4531329602 / 1545049, 8703313028648 / 1920495907)` has infinite order, since `y ≠ 0`. -/
@@ -16062,7 +16062,7 @@ theorem one_le_finrank_congruentNumberCurve_2934 :
 
 /-- `2934` is a congruent number, since `E_2934` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2934 : (2934 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2934)
 
 /-- `E_2935` has rank at least `1`: `(813689923589604208588520508025 / 258555955980388616409847689, 264870684852663315751918314216032168459135900 / 4157495804790776598619836973051249062363)` has infinite order, since `y ≠ 0`. -/
@@ -16073,7 +16073,7 @@ theorem one_le_finrank_congruentNumberCurve_2935 :
 
 /-- `2935` is a congruent number, since `E_2935` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2935 : (2935 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2935)
 
 /-- `E_2936` has rank at least `1`: `(6785928 / 2209, 5200511232 / 103823)` has infinite order, since `y ≠ 0`. -/
@@ -16084,7 +16084,7 @@ theorem one_le_finrank_congruentNumberCurve_2936 :
 
 /-- `2936` is a congruent number, since `E_2936` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2936 : (2936 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2936)
 
 /-- `E_2940` has rank at least `1`: `(-735, 77175)` has infinite order, since `y ≠ 0`. -/
@@ -16095,7 +16095,7 @@ theorem one_le_finrank_congruentNumberCurve_2940 :
 
 /-- `2940` is a congruent number, since `E_2940` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2940 : (2940 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2940)
 
 /-- `E_2941` has rank at least `1`: `(-4080761143590572100 / 1537227507345049, 3930983810451934478459283990 / 60270836733638457252157)` has infinite order, since `y ≠ 0`. -/
@@ -16106,7 +16106,7 @@ theorem one_le_finrank_congruentNumberCurve_2941 :
 
 /-- `2941` is a congruent number, since `E_2941` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2941 : (2941 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2941)
 
 /-- `E_2942` has rank at least `1`: `(1040499900057705145349661612562986139954674419018176025098304802 / 150832526183672576184210511960953757340470877445740464919569, 30357839958351366577479321510326180425066737676404667242476430014867265949721116350731924678880 / 58579074671358493508993583141022035069422094265780275484453512561378846075070767536325497)` has infinite order, since `y ≠ 0`. -/
@@ -16117,7 +16117,7 @@ theorem one_le_finrank_congruentNumberCurve_2942 :
 
 /-- `2942` is a congruent number, since `E_2942` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2942 : (2942 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2942)
 
 /-- `E_2943` has rank at least `1`: `(-186235402500 / 63504961, 6770706530014350 / 506071034209)` has infinite order, since `y ≠ 0`. -/
@@ -16128,7 +16128,7 @@ theorem one_le_finrank_congruentNumberCurve_2943 :
 
 /-- `2943` is a congruent number, since `E_2943` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2943 : (2943 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2943)
 
 /-- `E_2944` has rank at least `1`: `(15488, 1892352)` has infinite order, since `y ≠ 0`. -/
@@ -16139,7 +16139,7 @@ theorem one_le_finrank_congruentNumberCurve_2944 :
 
 /-- `2944` is a congruent number, since `E_2944` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2944 : (2944 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2944)
 
 /-- `E_2949` has rank at least `1`: `(11163, 1137528)` has infinite order, since `y ≠ 0`. -/
@@ -16150,7 +16150,7 @@ theorem one_le_finrank_congruentNumberCurve_2949 :
 
 /-- `2949` is a congruent number, since `E_2949` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2949 : (2949 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2949)
 
 /-- `E_2950` has rank at least `1`: `(-1138608491 / 14326225, 1425552845175723 / 54224761625)` has infinite order, since `y ≠ 0`. -/
@@ -16161,7 +16161,7 @@ theorem one_le_finrank_congruentNumberCurve_2950 :
 
 /-- `2950` is a congruent number, since `E_2950` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2950 : (2950 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2950)
 
 /-- `E_2951` has rank at least `1`: `(28565394169 / 1651225, 4757161763809572 / 2121824125)` has infinite order, since `y ≠ 0`. -/
@@ -16172,7 +16172,7 @@ theorem one_le_finrank_congruentNumberCurve_2951 :
 
 /-- `2951` is a congruent number, since `E_2951` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2951 : (2951 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2951)
 
 /-- `E_2957` has rank at least `1`: `(-45835363840119464090598340379371419670011084277079697927213591742520845127056345754822112800183539006836276361033504783632020222232964 / 18967329784939951851980625475367942317537002173383315558059849749556443891395182211660845841314719379718038317475489618246779988025, 218835388278646288032540884660252756887521011704614947630826348449509613428055226532485362081627306785285631161739185943361414509823123369495415911468845526212902720337273477469179876506357662814523034 / 2612217249917761347598450258003237938578358396141677156572258769598873262677031008077875763118398041397563719660811190535510850516503182088600297590890295606509626640758402161037045519712044710125)` has infinite order, since `y ≠ 0`. -/
@@ -16183,7 +16183,7 @@ theorem one_le_finrank_congruentNumberCurve_2957 :
 
 /-- `2957` is a congruent number, since `E_2957` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2957 : (2957 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2957)
 
 /-- `E_2958` has rank at least `1`: `(2460274 / 625, 2546173232 / 15625)` has infinite order, since `y ≠ 0`. -/
@@ -16194,7 +16194,7 @@ theorem one_le_finrank_congruentNumberCurve_2958 :
 
 /-- `2958` is a congruent number, since `E_2958` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2958 : (2958 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2958)
 
 /-- `E_2959` has rank at least `1`: `(-2002960436766916 / 872215905625, 72842951383068324314802 / 814584239660828125)` has infinite order, since `y ≠ 0`. -/
@@ -16205,7 +16205,7 @@ theorem one_le_finrank_congruentNumberCurve_2959 :
 
 /-- `2959` is a congruent number, since `E_2959` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2959 : (2959 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2959)
 
 /-- `E_2964` has rank at least `1`: `(-2028, 97344)` has infinite order, since `y ≠ 0`. -/
@@ -16216,7 +16216,7 @@ theorem one_le_finrank_congruentNumberCurve_2964 :
 
 /-- `2964` is a congruent number, since `E_2964` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2964 : (2964 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2964)
 
 /-- `E_2965` has rank at least `1`: `(-5535658428804 / 4099200625, 25458030880544100006 / 262451320015625)` has infinite order, since `y ≠ 0`. -/
@@ -16227,7 +16227,7 @@ theorem one_le_finrank_congruentNumberCurve_2965 :
 
 /-- `2965` is a congruent number, since `E_2965` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2965 : (2965 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2965)
 
 /-- `E_2966` has rank at least `1`: `(-132303992941569186242 / 44982970227955881, 198032102841629975545462891672 / 9540523218443863865860971)` has infinite order, since `y ≠ 0`. -/
@@ -16238,7 +16238,7 @@ theorem one_le_finrank_congruentNumberCurve_2966 :
 
 /-- `2966` is a congruent number, since `E_2966` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2966 : (2966 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2966)
 
 /-- `E_2967` has rank at least `1`: `(-382740536100 / 4182079561, 7672826232388852470 / 270450903130309)` has infinite order, since `y ≠ 0`. -/
@@ -16249,7 +16249,7 @@ theorem one_le_finrank_congruentNumberCurve_2967 :
 
 /-- `2967` is a congruent number, since `E_2967` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2967 : (2967 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2967)
 
 /-- `E_2968` has rank at least `1`: `(-4725814023 / 4695889, 901360838974995 / 10175991463)` has infinite order, since `y ≠ 0`. -/
@@ -16260,7 +16260,7 @@ theorem one_le_finrank_congruentNumberCurve_2968 :
 
 /-- `2968` is a congruent number, since `E_2968` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2968 : (2968 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2968)
 
 /-- `E_2972` has rank at least `1`: `(1788021832338144330297511430026621252325554515536626419552100 / 588369267948515582183087471407274987197414183314956623009, 499076095284307055424219201374219067877735886027807792157031717598271771949502065695216960 / 14271675764257057141532685227995798326360037995551402761758921005318204884625570928527)` has infinite order, since `y ≠ 0`. -/
@@ -16271,7 +16271,7 @@ theorem one_le_finrank_congruentNumberCurve_2972 :
 
 /-- `2972` is a congruent number, since `E_2972` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2972 : (2972 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2972)
 
 /-- `E_2973` has rank at least `1`: `(-665956163112985736828762596095048544567657134244087031413688696437323 / 466746367158706242903857243475932052572995252612931795394006442801, 31416123269930414957521927974219023381838022322611783023845116022226324323314681822434930162612615088020 / 318875696018533572422514492030360658826902740998546152069532895364100471311921080833836930435395799)` has infinite order, since `y ≠ 0`. -/
@@ -16282,7 +16282,7 @@ theorem one_le_finrank_congruentNumberCurve_2973 :
 
 /-- `2973` is a congruent number, since `E_2973` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2973 : (2973 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2973)
 
 /-- `E_2974` has rank at least `1`: `(866445766324704592209611015254172142868827198338 / 129268726801338247413927566970577745594186641, 722776786984331591421061618069914517712709992800224448516838518730013888 / 1469738961300052050734606697090269467357902876419552848385988458311)` has infinite order, since `y ≠ 0`. -/
@@ -16293,7 +16293,7 @@ theorem one_le_finrank_congruentNumberCurve_2974 :
 
 /-- `2974` is a congruent number, since `E_2974` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2974 : (2974 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2974)
 
 /-- `E_2975` has rank at least `1`: `(4225, 195000)` has infinite order, since `y ≠ 0`. -/
@@ -16304,7 +16304,7 @@ theorem one_le_finrank_congruentNumberCurve_2975 :
 
 /-- `2975` is a congruent number, since `E_2975` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2975 : (2975 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2975)
 
 /-- `E_2981` has rank at least `1`: `(64519887690564775282171611 / 332627776821588576769, 518190099299184376988378043948708742800 / 6066493962074000338891114959103)` has infinite order, since `y ≠ 0`. -/
@@ -16315,7 +16315,7 @@ theorem one_le_finrank_congruentNumberCurve_2981 :
 
 /-- `2981` is a congruent number, since `E_2981` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2981 : (2981 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2981)
 
 /-- `E_2982` has rank at least `1`: `(-2100, 97020)` has infinite order, since `y ≠ 0`. -/
@@ -16326,7 +16326,7 @@ theorem one_le_finrank_congruentNumberCurve_2982 :
 
 /-- `2982` is a congruent number, since `E_2982` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2982 : (2982 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2982)
 
 /-- `E_2983` has rank at least `1`: `(-43374248567334163651211316934596 / 14636354638318337788190967025, 32858116744006325360066483778895047636572834958 / 1770717933736575074532428831523200389927625)` has infinite order, since `y ≠ 0`. -/
@@ -16337,7 +16337,7 @@ theorem one_le_finrank_congruentNumberCurve_2983 :
 
 /-- `2983` is a congruent number, since `E_2983` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2983 : (2983 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2983)
 
 /-- `E_2989` has rank at least `1`: `(-501132996 / 198025, 7050966482742 / 88121125)` has infinite order, since `y ≠ 0`. -/
@@ -16348,7 +16348,7 @@ theorem one_le_finrank_congruentNumberCurve_2989 :
 
 /-- `2989` is a congruent number, since `E_2989` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2989 : (2989 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2989)
 
 /-- `E_2990` has rank at least `1`: `(-1690, 101400)` has infinite order, since `y ≠ 0`. -/
@@ -16359,7 +16359,7 @@ theorem one_le_finrank_congruentNumberCurve_2990 :
 
 /-- `2990` is a congruent number, since `E_2990` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2990 : (2990 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2990)
 
 /-- `E_2991` has rank at least `1`: `(-9078226954820748198672903776903364 / 6827975963072964605700306317521, 1743028864821832317466601940078127743073769455862370 / 17841771594911657156910939665978222310966454681)` has infinite order, since `y ≠ 0`. -/
@@ -16370,7 +16370,7 @@ theorem one_le_finrank_congruentNumberCurve_2991 :
 
 /-- `2991` is a congruent number, since `E_2991` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2991 : (2991 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2991)
 
 /-- `E_2996` has rank at least `1`: `(-659743 / 484, 1048843089 / 10648)` has infinite order, since `y ≠ 0`. -/
@@ -16381,7 +16381,7 @@ theorem one_le_finrank_congruentNumberCurve_2996 :
 
 /-- `2996` is a congruent number, since `E_2996` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2996 : (2996 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2996)
 
 /-- `E_2997` has rank at least `1`: `(-142884 / 21025, 23818446414 / 3048625)` has infinite order, since `y ≠ 0`. -/
@@ -16392,7 +16392,7 @@ theorem one_le_finrank_congruentNumberCurve_2997 :
 
 /-- `2997` is a congruent number, since `E_2997` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2997 : (2997 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2997)
 
 /-- `E_2998` has rank at least `1`: `(-228468447405557362919699522 / 78377042027589242383161, 829976329364187153491443186976499442280 / 21942358357517245723425111434176659)` has infinite order, since `y ≠ 0`. -/
@@ -16403,7 +16403,7 @@ theorem one_le_finrank_congruentNumberCurve_2998 :
 
 /-- `2998` is a congruent number, since `E_2998` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2998 : (2998 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2998)
 
 /-- `E_2999` has rank at least `1`: `(35868121 / 7921, 160949104680 / 704969)` has infinite order, since `y ≠ 0`. -/
@@ -16414,7 +16414,7 @@ theorem one_le_finrank_congruentNumberCurve_2999 :
 
 /-- `2999` is a congruent number, since `E_2999` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2999 : (2999 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_2999)
 
 /-- `E_3000` has rank at least `1`: `(-600, 72000)` has infinite order, since `y ≠ 0`. -/
@@ -16425,7 +16425,7 @@ theorem one_le_finrank_congruentNumberCurve_3000 :
 
 /-- `3000` is a congruent number, since `E_3000` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_3000 : (3000 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt one_le_finrank_congruentNumberCurve_3000)
 
 end WeierstrassCurve

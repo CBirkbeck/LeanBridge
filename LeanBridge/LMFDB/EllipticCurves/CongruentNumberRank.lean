@@ -47,7 +47,7 @@ theorem two_le_finrank_congruentNumberCurve_34 :
 
 /-- `34` is a congruent number, since `E_34` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_34 : (34 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_34)
 
 /-- `E_41` has rank at least `2`: `(-9, 120)` and `(841, 24360)` are independent. -/
@@ -82,7 +82,7 @@ theorem two_le_finrank_congruentNumberCurve_41 :
 
 /-- `41` is a congruent number, since `E_41` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_41 : (41 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_41)
 
 /-- `E_65` has rank at least `2`: `(-25, 300)` and `(-16, 252)` are independent. -/
@@ -117,7 +117,7 @@ theorem two_le_finrank_congruentNumberCurve_65 :
 
 /-- `65` is a congruent number, since `E_65` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_65 : (65 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_65)
 
 /-- `E_136` has rank at least `2`: `(-8, 384)` and `(-64, 960)` are independent. -/
@@ -152,7 +152,7 @@ theorem two_le_finrank_congruentNumberCurve_136 :
 
 /-- `136` is a congruent number, since `E_136` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_136 : (136 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_136)
 
 /-- `E_137` has rank at least `2`: `(-3136 / 25, 77112 / 125)` and `(-38025 / 289, 2151240 / 4913)` are independent. -/
@@ -187,7 +187,7 @@ theorem two_le_finrank_congruentNumberCurve_137 :
 
 /-- `137` is a congruent number, since `E_137` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_137 : (137 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_137)
 
 /-- `E_138` has rank at least `2`: `(150, 720)` and `(162, 1080)` are independent. -/
@@ -222,7 +222,7 @@ theorem two_le_finrank_congruentNumberCurve_138 :
 
 /-- `138` is a congruent number, since `E_138` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_138 : (138 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_138)
 
 /-- `E_145` has rank at least `2`: `(-100, 1050)` and `(-144, 204)` are independent. -/
@@ -257,7 +257,7 @@ theorem two_le_finrank_congruentNumberCurve_145 :
 
 /-- `145` is a congruent number, since `E_145` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_145 : (145 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_145)
 
 /-- `E_154` has rank at least `2`: `(-98, 1176)` and `(350, 5880)` are independent. -/
@@ -292,7 +292,7 @@ theorem two_le_finrank_congruentNumberCurve_154 :
 
 /-- `154` is a congruent number, since `E_154` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_154 : (154 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_154)
 
 /-- `E_161` has rank at least `2`: `(-63, 1176)` and `(289, 4080)` are independent. -/
@@ -327,7 +327,7 @@ theorem two_le_finrank_congruentNumberCurve_161 :
 
 /-- `161` is a congruent number, since `E_161` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_161 : (161 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_161)
 
 /-- `E_164` has rank at least `2`: `(-36, 960)` and `(3364, 194880)` are independent. -/
@@ -362,7 +362,7 @@ theorem two_le_finrank_congruentNumberCurve_164 :
 
 /-- `164` is a congruent number, since `E_164` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_164 : (164 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_164)
 
 /-- `E_194` has rank at least `2`: `(-144, 1560)` and `(10658 / 49, 497568 / 343)` are independent. -/
@@ -397,7 +397,7 @@ theorem two_le_finrank_congruentNumberCurve_194 :
 
 /-- `194` is a congruent number, since `E_194` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_194 : (194 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_194)
 
 /-- `E_210` has rank at least `2`: `(-84, 1764)` and `(-35, 1225)` are independent. -/
@@ -432,7 +432,7 @@ theorem two_le_finrank_congruentNumberCurve_210 :
 
 /-- `210` is a congruent number, since `E_210` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_210 : (210 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_210)
 
 /-- `E_219` has rank at least `2`: `(-144, 1980)` and `(507, 10296)` are independent. -/
@@ -467,7 +467,7 @@ theorem two_le_finrank_congruentNumberCurve_219 :
 
 /-- `219` is a congruent number, since `E_219` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_219 : (219 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_219)
 
 /-- `E_226` has rank at least `2`: `(-98, 2016)` and `(6498, 523488)` are independent. -/
@@ -502,7 +502,7 @@ theorem two_le_finrank_congruentNumberCurve_226 :
 
 /-- `226` is a congruent number, since `E_226` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_226 : (226 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_226)
 
 /-- `E_257` has rank at least `2`: `(34225 / 49, 5887440 / 343)` and `(-114383025 / 485809, 535260279840 / 338608873)` are independent. -/
@@ -537,7 +537,7 @@ theorem two_le_finrank_congruentNumberCurve_257 :
 
 /-- `257` is a congruent number, since `E_257` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_257 : (257 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_257)
 
 /-- `E_260` has rank at least `2`: `(-100, 2400)` and `(-64, 2016)` are independent. -/
@@ -572,7 +572,7 @@ theorem two_le_finrank_congruentNumberCurve_260 :
 
 /-- `260` is a congruent number, since `E_260` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_260 : (260 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_260)
 
 /-- `E_265` has rank at least `2`: `(-225, 2100)` and `(7225 / 9, 579700 / 27)` are independent. -/
@@ -607,7 +607,7 @@ theorem two_le_finrank_congruentNumberCurve_265 :
 
 /-- `265` is a congruent number, since `E_265` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_265 : (265 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_265)
 
 /-- `E_291` has rank at least `2`: `(-3, 504)` and `(2883, 154008)` are independent. -/
@@ -642,7 +642,7 @@ theorem two_le_finrank_congruentNumberCurve_291 :
 
 /-- `291` is a congruent number, since `E_291` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_291 : (291 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_291)
 
 /-- `E_299` has rank at least `2`: `(637, 14196)` and `(28561 / 36, 4470895 / 216)` are independent. -/
@@ -677,7 +677,7 @@ theorem two_le_finrank_congruentNumberCurve_299 :
 
 /-- `299` is a congruent number, since `E_299` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_299 : (299 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_299)
 
 /-- `E_306` has rank at least `2`: `(-18, 1296)` and `(-144, 3240)` are independent. -/
@@ -712,7 +712,7 @@ theorem two_le_finrank_congruentNumberCurve_306 :
 
 /-- `306` is a congruent number, since `E_306` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_306 : (306 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_306)
 
 /-- `E_313` has rank at least `2`: `(-25, 1560)` and `(-2379003746601024 / 8394028590025, 54383812638162794191224 / 24319557362306981125)` are independent. -/
@@ -747,7 +747,7 @@ theorem two_le_finrank_congruentNumberCurve_313 :
 
 /-- `313` is a congruent number, since `E_313` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_313 : (313 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_313)
 
 /-- `E_323` has rank at least `2`: `(7225 / 16, 429165 / 64)` and `(8993 / 16, 697935 / 64)` are independent. -/
@@ -782,7 +782,7 @@ theorem two_le_finrank_congruentNumberCurve_323 :
 
 /-- `323` is a congruent number, since `E_323` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_323 : (323 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_323)
 
 /-- `E_330` has rank at least `2`: `(-30, 1800)` and `(-150, 3600)` are independent. -/
@@ -817,7 +817,7 @@ theorem two_le_finrank_congruentNumberCurve_330 :
 
 /-- `330` is a congruent number, since `E_330` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_330 : (330 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_330)
 
 /-- `E_353` has rank at least `2`: `(-225, 4080)` and `(-8590385836096 / 69984057025, 67888429389083699208 / 18513932365678625)` are independent. -/
@@ -852,7 +852,7 @@ theorem two_le_finrank_congruentNumberCurve_353 :
 
 /-- `353` is a congruent number, since `E_353` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_353 : (353 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_353)
 
 /-- `E_369` has rank at least `2`: `(-81, 3240)` and `(7569, 657720)` are independent. -/
@@ -887,7 +887,7 @@ theorem two_le_finrank_congruentNumberCurve_369 :
 
 /-- `369` is a congruent number, since `E_369` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_369 : (369 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_369)
 
 /-- `E_371` has rank at least `2`: `(-196, 4410)` and `(3388 / 9, 33418 / 27)` are independent. -/
@@ -922,7 +922,7 @@ theorem two_le_finrank_congruentNumberCurve_371 :
 
 /-- `371` is a congruent number, since `E_371` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_371 : (371 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_371)
 
 /-- `E_386` has rank at least `2`: `(-98, 3696)` and `(-1245456 / 5329, 1826992440 / 389017)` are independent. -/
@@ -957,7 +957,7 @@ theorem two_le_finrank_congruentNumberCurve_386 :
 
 /-- `386` is a congruent number, since `E_386` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_386 : (386 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_386)
 
 /-- `E_395` has rank at least `2`: `(405, 1800)` and `(198025 / 484, 22968675 / 10648)` are independent. -/
@@ -992,7 +992,7 @@ theorem two_le_finrank_congruentNumberCurve_395 :
 
 /-- `395` is a congruent number, since `E_395` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_395 : (395 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_395)
 
 /-- `E_410` has rank at least `2`: `(-400, 1800)` and `(1210, 39600)` are independent. -/
@@ -1027,7 +1027,7 @@ theorem two_le_finrank_congruentNumberCurve_410 :
 
 /-- `410` is a congruent number, since `E_410` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_410 : (410 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_410)
 
 /-- `E_426` has rank at least `2`: `(726, 15840)` and `(588, 9828)` are independent. -/
@@ -1062,7 +1062,7 @@ theorem two_le_finrank_congruentNumberCurve_426 :
 
 /-- `426` is a congruent number, since `E_426` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_426 : (426 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_426)
 
 /-- `E_434` has rank at least `2`: `(448, 2352)` and `(1134, 35280)` are independent. -/
@@ -1097,7 +1097,7 @@ theorem two_le_finrank_congruentNumberCurve_434 :
 
 /-- `434` is a congruent number, since `E_434` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_434 : (434 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_434)
 
 /-- `E_442` has rank at least `2`: `(5850, 446160)` and `(7225 / 16, 125715 / 64)` are independent. -/
@@ -1132,7 +1132,7 @@ theorem two_le_finrank_congruentNumberCurve_442 :
 
 /-- `442` is a congruent number, since `E_442` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_442 : (442 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_442)
 
 /-- `E_457` has rank at least `2`: `(105625 / 49, 33547800 / 343)` and `(-1016064 / 235225, 108352967184 / 114084125)` are independent. -/
@@ -1167,7 +1167,7 @@ theorem two_le_finrank_congruentNumberCurve_457 :
 
 /-- `457` is a congruent number, since `E_457` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_457 : (457 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_457)
 
 /-- `E_465` has rank at least `2`: `(-15, 1800)` and `(-1815 / 4, 17325 / 8)` are independent. -/
@@ -1202,7 +1202,7 @@ theorem two_le_finrank_congruentNumberCurve_465 :
 
 /-- `465` is a congruent number, since `E_465` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_465 : (465 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_465)
 
 /-- `E_505` has rank at least `2`: `(-100, 4950)` and `(-28224 / 169, 13531224 / 2197)` are independent. -/
@@ -1237,7 +1237,7 @@ theorem two_le_finrank_congruentNumberCurve_505 :
 
 /-- `505` is a congruent number, since `E_505` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_505 : (505 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_505)
 
 /-- `E_514` has rank at least `2`: `(-64, 4080)` and `(-1016738 / 5329, 2564609664 / 389017)` are independent. -/
@@ -1272,7 +1272,7 @@ theorem two_le_finrank_congruentNumberCurve_514 :
 
 /-- `514` is a congruent number, since `E_514` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_514 : (514 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_514)
 
 /-- `E_544` has rank at least `2`: `(-32, 3072)` and `(-256, 7680)` are independent. -/
@@ -1307,7 +1307,7 @@ theorem two_le_finrank_congruentNumberCurve_544 :
 
 /-- `544` is a congruent number, since `E_544` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_544 : (544 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_544)
 
 /-- `E_546` has rank at least `2`: `(-42, 3528)` and `(-507, 4563)` are independent. -/
@@ -1342,7 +1342,7 @@ theorem two_le_finrank_congruentNumberCurve_546 :
 
 /-- `546` is a congruent number, since `E_546` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_546 : (546 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_546)
 
 /-- `E_548` has rank at least `2`: `(-12544 / 25, 616896 / 125)` and `(-152100 / 289, 17209920 / 4913)` are independent. -/
@@ -1377,7 +1377,7 @@ theorem two_le_finrank_congruentNumberCurve_548 :
 
 /-- `548` is a congruent number, since `E_548` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_548 : (548 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_548)
 
 /-- `E_552` has rank at least `2`: `(-23, 2645)` and `(648, 8640)` are independent. -/
@@ -1412,7 +1412,7 @@ theorem two_le_finrank_congruentNumberCurve_552 :
 
 /-- `552` is a congruent number, since `E_552` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_552 : (552 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_552)
 
 /-- `E_561` has rank at least `2`: `(-17, 2312)` and `(-272, 8092)` are independent. -/
@@ -1447,7 +1447,7 @@ theorem two_le_finrank_congruentNumberCurve_561 :
 
 /-- `561` is a congruent number, since `E_561` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_561 : (561 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_561)
 
 /-- `E_580` has rank at least `2`: `(-400, 8400)` and `(-576, 1632)` are independent. -/
@@ -1482,7 +1482,7 @@ theorem two_le_finrank_congruentNumberCurve_580 :
 
 /-- `580` is a congruent number, since `E_580` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_580 : (580 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_580)
 
 /-- `E_585` has rank at least `2`: `(-225, 8100)` and `(-144, 6804)` are independent. -/
@@ -1517,7 +1517,7 @@ theorem two_le_finrank_congruentNumberCurve_585 :
 
 /-- `585` is a congruent number, since `E_585` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_585 : (585 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_585)
 
 /-- `E_602` has rank at least `2`: `(-98, 5880)` and `(-277207 / 484, 47243595 / 10648)` are independent. -/
@@ -1552,7 +1552,7 @@ theorem two_le_finrank_congruentNumberCurve_602 :
 
 /-- `602` is a congruent number, since `E_602` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_602 : (602 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_602)
 
 /-- `E_609` has rank at least `2`: `(-441, 8820)` and `(-567, 5292)` are independent. -/
@@ -1587,7 +1587,7 @@ theorem two_le_finrank_congruentNumberCurve_609 :
 
 /-- `609` is a congruent number, since `E_609` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_609 : (609 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_609)
 
 /-- `E_616` has rank at least `2`: `(-392, 9408)` and `(1400, 47040)` are independent. -/
@@ -1622,7 +1622,7 @@ theorem two_le_finrank_congruentNumberCurve_616 :
 
 /-- `616` is a congruent number, since `E_616` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_616 : (616 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_616)
 
 /-- `E_644` has rank at least `2`: `(-252, 9408)` and `(1156, 32640)` are independent. -/
@@ -1657,7 +1657,7 @@ theorem two_le_finrank_congruentNumberCurve_644 :
 
 /-- `644` is a congruent number, since `E_644` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_644 : (644 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_644)
 
 /-- `E_651` has rank at least `2`: `(-525, 8820)` and `(-363, 10296)` are independent. -/
@@ -1692,7 +1692,7 @@ theorem two_le_finrank_congruentNumberCurve_651 :
 
 /-- `651` is a congruent number, since `E_651` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_651 : (651 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_651)
 
 /-- `E_656` has rank at least `2`: `(-144, 7680)` and `(13456, 1559040)` are independent. -/
@@ -1727,7 +1727,7 @@ theorem two_le_finrank_congruentNumberCurve_656 :
 
 /-- `656` is a congruent number, since `E_656` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_656 : (656 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_656)
 
 /-- `E_658` has rank at least `2`: `(1792, 70560)` and `(1458, 49680)` are independent. -/
@@ -1762,7 +1762,7 @@ theorem two_le_finrank_congruentNumberCurve_658 :
 
 /-- `658` is a congruent number, since `E_658` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_658 : (658 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_658)
 
 /-- `E_674` has rank at least `2`: `(-576, 8400)` and `(-1039682 / 1681, 459109728 / 68921)` are independent. -/
@@ -1797,7 +1797,7 @@ theorem two_le_finrank_congruentNumberCurve_674 :
 
 /-- `674` is a congruent number, since `E_674` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_674 : (674 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_674)
 
 /-- `E_689` has rank at least `2`: `(-400, 11220)` and `(-81796 / 289, 51921870 / 4913)` are independent. -/
@@ -1832,7 +1832,7 @@ theorem two_le_finrank_congruentNumberCurve_689 :
 
 /-- `689` is a congruent number, since `E_689` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_689 : (689 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_689)
 
 /-- `E_721` has rank at least `2`: `(847, 12936)` and `(5329, 385440)` are independent. -/
@@ -1867,7 +1867,7 @@ theorem two_le_finrank_congruentNumberCurve_721 :
 
 /-- `721` is a congruent number, since `E_721` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_721 : (721 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_721)
 
 /-- `E_723` has rank at least `2`: `(-28227 / 49, 3596760 / 343)` and `(-32400 / 169, 21206340 / 2197)` are independent. -/
@@ -1902,7 +1902,7 @@ theorem two_le_finrank_congruentNumberCurve_723 :
 
 /-- `723` is a congruent number, since `E_723` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_723 : (723 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_723)
 
 /-- `E_731` has rank at least `2`: `(25857 / 16, 3708159 / 64)` and `(48841 / 64, 3099525 / 512)` are independent. -/
@@ -1937,7 +1937,7 @@ theorem two_le_finrank_congruentNumberCurve_731 :
 
 /-- `731` is a congruent number, since `E_731` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_731 : (731 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_731)
 
 /-- `E_761` has rank at least `2`: `(-1600 / 841, 25599960 / 24389)` and `(3171961 / 2401, 4617848040 / 117649)` are independent. -/
@@ -1972,7 +1972,7 @@ theorem two_le_finrank_congruentNumberCurve_761 :
 
 /-- `761` is a congruent number, since `E_761` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_761 : (761 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_761)
 
 /-- `E_776` has rank at least `2`: `(-576, 12480)` and `(42632 / 49, 3980544 / 343)` are independent. -/
@@ -2007,7 +2007,7 @@ theorem two_le_finrank_congruentNumberCurve_776 :
 
 /-- `776` is a congruent number, since `E_776` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_776 : (776 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_776)
 
 /-- `E_777` has rank at least `2`: `(-567 / 4, 72765 / 8)` and `(-15876 / 25, 1410318 / 125)` are independent. -/
@@ -2042,7 +2042,7 @@ theorem two_le_finrank_congruentNumberCurve_777 :
 
 /-- `777` is a congruent number, since `E_777` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_777 : (777 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_777)
 
 /-- `E_793` has rank at least `2`: `(-17424 / 25, 1248324 / 125)` and `(-152100 / 841, 253241430 / 24389)` are independent. -/
@@ -2077,7 +2077,7 @@ theorem two_le_finrank_congruentNumberCurve_793 :
 
 /-- `793` is a congruent number, since `E_793` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_793 : (793 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_793)
 
 /-- `E_840` has rank at least `2`: `(-336, 14112)` and `(-140, 9800)` are independent. -/
@@ -2112,7 +2112,7 @@ theorem two_le_finrank_congruentNumberCurve_840 :
 
 /-- `840` is a congruent number, since `E_840` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_840 : (840 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_840)
 
 /-- `E_850` has rank at least `2`: `(-50, 6000)` and `(-306, 13872)` are independent. -/
@@ -2147,7 +2147,7 @@ theorem two_le_finrank_congruentNumberCurve_850 :
 
 /-- `850` is a congruent number, since `E_850` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_850 : (850 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_850)
 
 /-- `E_866` has rank at least `2`: `(-578, 15504)` and `(16600322 / 5329, 64969361856 / 389017)` are independent. -/
@@ -2182,7 +2182,7 @@ theorem two_le_finrank_congruentNumberCurve_866 :
 
 /-- `866` is a congruent number, since `E_866` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_866 : (866 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_866)
 
 /-- `E_876` has rank at least `2`: `(-576, 15840)` and `(2028, 82368)` are independent. -/
@@ -2217,7 +2217,7 @@ theorem two_le_finrank_congruentNumberCurve_876 :
 
 /-- `876` is a congruent number, since `E_876` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_876 : (876 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_876)
 
 /-- `E_889` has rank at least `2`: `(-7, 2352)` and `(436921 / 289, 233597400 / 4913)` are independent. -/
@@ -2252,7 +2252,7 @@ theorem two_le_finrank_congruentNumberCurve_889 :
 
 /-- `889` is a congruent number, since `E_889` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_889 : (889 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_889)
 
 /-- `E_890` has rank at least `2`: `(-90, 8400)` and `(13690, 1598400)` are independent. -/
@@ -2287,7 +2287,7 @@ theorem two_le_finrank_congruentNumberCurve_890 :
 
 /-- `890` is a congruent number, since `E_890` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_890 : (890 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_890)
 
 /-- `E_904` has rank at least `2`: `(-392, 16128)` and `(25992, 4187904)` are independent. -/
@@ -2322,7 +2322,7 @@ theorem two_le_finrank_congruentNumberCurve_904 :
 
 /-- `904` is a congruent number, since `E_904` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_904 : (904 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_904)
 
 /-- `E_905` has rank at least `2`: `(-900, 2850)` and `(-906304 / 2809, 2261098056 / 148877)` are independent. -/
@@ -2357,7 +2357,7 @@ theorem two_le_finrank_congruentNumberCurve_905 :
 
 /-- `905` is a congruent number, since `E_905` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_905 : (905 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_905)
 
 /-- `E_915` has rank at least `2`: `(-900, 4950)` and `(960, 9000)` are independent. -/
@@ -2392,7 +2392,7 @@ theorem two_le_finrank_congruentNumberCurve_915 :
 
 /-- `915` is a congruent number, since `E_915` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_915 : (915 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_915)
 
 /-- `E_985` has rank at least `2`: `(-99225 / 169, 42102900 / 2197)` and `(-166464 / 169, 235416 / 2197)` are independent. -/
@@ -2427,7 +2427,7 @@ theorem two_le_finrank_congruentNumberCurve_985 :
 
 /-- `985` is a congruent number, since `E_985` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_985 : (985 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_985)
 
 /-- `E_987` has rank at least `2`: `(13125, 1499400)` and `(3388, 188650)` are independent. -/
@@ -2462,7 +2462,7 @@ theorem two_le_finrank_congruentNumberCurve_987 :
 
 /-- `987` is a congruent number, since `E_987` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_987 : (987 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_987)
 
 /-- `E_995` has rank at least `2`: `(2205, 92400)` and `(198025 / 4, 88103325 / 8)` are independent. -/
@@ -2497,7 +2497,7 @@ theorem two_le_finrank_congruentNumberCurve_995 :
 
 /-- `995` is a congruent number, since `E_995` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_995 : (995 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_995)
 
 /-- `E_1003` has rank at least `2`: `(67473 / 16, 17023545 / 64)` and `(4515625 / 1024, 9344200875 / 32768)` are independent. -/
@@ -2532,7 +2532,7 @@ theorem two_le_finrank_congruentNumberCurve_1003 :
 
 /-- `1003` is a congruent number, since `E_1003` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1003 : (1003 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1003)
 
 /-- `E_1025` has rank at least `2`: `(-225, 15000)` and `(21025, 3045000)` are independent. -/
@@ -2567,7 +2567,7 @@ theorem two_le_finrank_congruentNumberCurve_1025 :
 
 /-- `1025` is a congruent number, since `E_1025` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1025 : (1025 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1025)
 
 /-- `E_1028` has rank at least `2`: `(136900 / 49, 47099520 / 343)` and `(-457532100 / 485809, 4282082238720 / 338608873)` are independent. -/
@@ -2602,7 +2602,7 @@ theorem two_le_finrank_congruentNumberCurve_1028 :
 
 /-- `1028` is a congruent number, since `E_1028` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1028 : (1028 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1028)
 
 /-- `E_1040` has rank at least `2`: `(-400, 19200)` and `(-256, 16128)` are independent. -/
@@ -2637,7 +2637,7 @@ theorem two_le_finrank_congruentNumberCurve_1040 :
 
 /-- `1040` is a congruent number, since `E_1040` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1040 : (1040 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1040)
 
 /-- `E_1057` has rank at least `2`: `(70225 / 49, 12567360 / 343)` and `(-776223 / 1936, 1668168495 / 85184)` are independent. -/
@@ -2672,7 +2672,7 @@ theorem two_le_finrank_congruentNumberCurve_1057 :
 
 /-- `1057` is a congruent number, since `E_1057` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1057 : (1057 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1057)
 
 /-- `E_1060` has rank at least `2`: `(-900, 16800)` and `(28900 / 9, 4637600 / 27)` are independent. -/
@@ -2707,7 +2707,7 @@ theorem two_le_finrank_congruentNumberCurve_1060 :
 
 /-- `1060` is a congruent number, since `E_1060` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1060 : (1060 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1060)
 
 /-- `E_1073` has rank at least `2`: `(21025 / 9, 2708020 / 27)` and `(2027610841 / 9025, 91300247263764 / 857375)` are independent. -/
@@ -2742,7 +2742,7 @@ theorem two_le_finrank_congruentNumberCurve_1073 :
 
 /-- `1073` is a congruent number, since `E_1073` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1073 : (1073 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1073)
 
 /-- `E_1081` has rank at least `2`: `(1369, 31080)` and `(-2783 / 144, 8210609 / 1728)` are independent. -/
@@ -2777,7 +2777,7 @@ theorem two_le_finrank_congruentNumberCurve_1081 :
 
 /-- `1081` is a congruent number, since `E_1081` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1081 : (1081 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1081)
 
 /-- `E_1105` has rank at least `2`: `(-169, 14196)` and `(-576, 22632)` are independent. -/
@@ -2812,7 +2812,7 @@ theorem two_le_finrank_congruentNumberCurve_1105 :
 
 /-- `1105` is a congruent number, since `E_1105` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1105 : (1105 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1105)
 
 /-- `E_1113` has rank at least `2`: `(-63, 8820)` and `(-11025 / 289, 33754140 / 4913)` are independent. -/
@@ -2847,7 +2847,7 @@ theorem two_le_finrank_congruentNumberCurve_1113 :
 
 /-- `1113` is a congruent number, since `E_1113` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1113 : (1113 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1113)
 
 /-- `E_1122` has rank at least `2`: `(-578, 23120)` and `(-4352 / 9, 601120 / 27)` are independent. -/
@@ -2882,7 +2882,7 @@ theorem two_le_finrank_congruentNumberCurve_1122 :
 
 /-- `1122` is a congruent number, since `E_1122` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1122 : (1122 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1122)
 
 /-- `E_1131` has rank at least `2`: `(-117, 12168)` and `(-61893 / 121, 30365244 / 1331)` are independent. -/
@@ -2917,7 +2917,7 @@ theorem two_le_finrank_congruentNumberCurve_1131 :
 
 /-- `1131` is a congruent number, since `E_1131` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1131 : (1131 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1131)
 
 /-- `E_1145` has rank at least `2`: `(-2704 / 25, 1481844 / 125)` and `(555025 / 484, 22808175 / 10648)` are independent. -/
@@ -2952,7 +2952,7 @@ theorem two_le_finrank_congruentNumberCurve_1145 :
 
 /-- `1145` is a congruent number, since `E_1145` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1145 : (1145 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1145)
 
 /-- `E_1146` has rank at least `2`: `(2028, 75348)` and `(5202, 365976)` are independent. -/
@@ -2987,7 +2987,7 @@ theorem two_le_finrank_congruentNumberCurve_1146 :
 
 /-- `1146` is a congruent number, since `E_1146` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1146 : (1146 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1146)
 
 /-- `E_1154` has rank at least `2`: `(-2, 1632)` and `(590169418178 / 265787809, 387343293177225792 / 4333138650127)` are independent. -/
@@ -3022,7 +3022,7 @@ theorem two_le_finrank_congruentNumberCurve_1154 :
 
 /-- `1154` is a congruent number, since `E_1154` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1154 : (1154 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1154)
 
 /-- `E_1155` has rank at least `2`: `(-420, 22050)` and `(-605, 24200)` are independent. -/
@@ -3057,7 +3057,7 @@ theorem two_le_finrank_congruentNumberCurve_1155 :
 
 /-- `1155` is a congruent number, since `E_1155` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1155 : (1155 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1155)
 
 /-- `E_1164` has rank at least `2`: `(-12, 4032)` and `(11532, 1232064)` are independent. -/
@@ -3092,7 +3092,7 @@ theorem two_le_finrank_congruentNumberCurve_1164 :
 
 /-- `1164` is a congruent number, since `E_1164` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1164 : (1164 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1164)
 
 /-- `E_1169` has rank at least `2`: `(12943, 1466472)` and `(6080368 / 3249, 11708316172 / 185193)` are independent. -/
@@ -3127,7 +3127,7 @@ theorem two_le_finrank_congruentNumberCurve_1169 :
 
 /-- `1169` is a congruent number, since `E_1169` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1169 : (1169 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1169)
 
 /-- `E_1178` has rank at least `2`: `(1900, 64980)` and `(-6935599 / 10000, 25076325351 / 1000000)` are independent. -/
@@ -3162,7 +3162,7 @@ theorem two_le_finrank_congruentNumberCurve_1178 :
 
 /-- `1178` is a congruent number, since `E_1178` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1178 : (1178 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1178)
 
 /-- `E_1185` has rank at least `2`: `(-735, 25200)` and `(-4335 / 4, 126225 / 8)` are independent. -/
@@ -3197,7 +3197,7 @@ theorem two_le_finrank_congruentNumberCurve_1185 :
 
 /-- `1185` is a congruent number, since `E_1185` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1185 : (1185 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1185)
 
 /-- `E_1186` has rank at least `2`: `(206082 / 49, 89756736 / 343)` and `(-15555136 / 37249, 163077261360 / 7189057)` are independent. -/
@@ -3232,7 +3232,7 @@ theorem two_le_finrank_congruentNumberCurve_1186 :
 
 /-- `1186` is a congruent number, since `E_1186` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1186 : (1186 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1186)
 
 /-- `E_1195` has rank at least `2`: `(3645, 207900)` and `(696318005 / 73441, 18227800998000 / 19902511)` are independent. -/
@@ -3267,7 +3267,7 @@ theorem two_le_finrank_congruentNumberCurve_1195 :
 
 /-- `1195` is a congruent number, since `E_1195` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1195 : (1195 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1195)
 
 /-- `E_1196` has rank at least `2`: `(2548, 113568)` and `(28561 / 9, 4470895 / 27)` are independent. -/
@@ -3302,7 +3302,7 @@ theorem two_le_finrank_congruentNumberCurve_1196 :
 
 /-- `1196` is a congruent number, since `E_1196` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1196 : (1196 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1196)
 
 /-- `E_1201` has rank at least `2`: `(-49, 8400)` and `(-6410905121424384 / 6819749446225, 408150362318740042973664 / 17809536987585969625)` are independent. -/
@@ -3337,7 +3337,7 @@ theorem two_le_finrank_congruentNumberCurve_1201 :
 
 /-- `1201` is a congruent number, since `E_1201` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1201 : (1201 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1201)
 
 /-- `E_1217` has rank at least `2`: `(-2262016 / 4225, 6944775648 / 274625)` and `(-7509089025 / 6723649, 281726688174240 / 17434421857)` are independent. -/
@@ -3372,7 +3372,7 @@ theorem two_le_finrank_congruentNumberCurve_1217 :
 
 /-- `1217` is a congruent number, since `E_1217` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1217 : (1217 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1217)
 
 /-- `E_1224` has rank at least `2`: `(-72, 10368)` and `(-576, 25920)` are independent. -/
@@ -3407,7 +3407,7 @@ theorem two_le_finrank_congruentNumberCurve_1224 :
 
 /-- `1224` is a congruent number, since `E_1224` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1224 : (1224 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1224)
 
 /-- `E_1233` has rank at least `2`: `(-28224 / 25, 2082024 / 125)` and `(-342225 / 289, 58083480 / 4913)` are independent. -/
@@ -3442,7 +3442,7 @@ theorem two_le_finrank_congruentNumberCurve_1233 :
 
 /-- `1233` is a congruent number, since `E_1233` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1233 : (1233 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1233)
 
 /-- `E_1241` has rank at least `2`: `(-441, 24360)` and `(2809, 133560)` are independent. -/
@@ -3477,7 +3477,7 @@ theorem two_le_finrank_congruentNumberCurve_1241 :
 
 /-- `1241` is a congruent number, since `E_1241` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1241 : (1241 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1241)
 
 /-- `E_1242` has rank at least `2`: `(1350, 19440)` and `(-1058, 21160)` are independent. -/
@@ -3512,7 +3512,7 @@ theorem two_le_finrank_congruentNumberCurve_1242 :
 
 /-- `1242` is a congruent number, since `E_1242` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1242 : (1242 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1242)
 
 /-- `E_1249` has rank at least `2`: `(-101761 / 289, 110476080 / 4913)` and `(7726038890656321 / 2144839333729, 636972589666349845140960 / 3141175114908131183)` are independent. -/
@@ -3547,7 +3547,7 @@ theorem two_le_finrank_congruentNumberCurve_1249 :
 
 /-- `1249` is a congruent number, since `E_1249` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1249 : (1249 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1249)
 
 /-- `E_1252` has rank at least `2`: `(-100, 12480)` and `(-9516014986404096 / 8394028590025, 435070501105302353529792 / 24319557362306981125)` are independent. -/
@@ -3582,7 +3582,7 @@ theorem two_le_finrank_congruentNumberCurve_1252 :
 
 /-- `1252` is a congruent number, since `E_1252` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1252 : (1252 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1252)
 
 /-- `E_1254` has rank at least `3`: `(-198, 17424)`, `(-528, 26136)` and `(-171, 16245)` are independent. -/
@@ -3645,7 +3645,7 @@ theorem three_le_finrank_congruentNumberCurve_1254 :
 
 /-- `1254` is a congruent number, since `E_1254` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1254 : (1254 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt three_le_finrank_congruentNumberCurve_1254)
 
 /-- `E_1282` has rank at least `2`: `(-400, 24360)` and `(2837576589282 / 2134532401, 1264584017908374240 / 98617531458601)` are independent. -/
@@ -3680,7 +3680,7 @@ theorem two_le_finrank_congruentNumberCurve_1282 :
 
 /-- `1282` is a congruent number, since `E_1282` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1282 : (1282 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1282)
 
 /-- `E_1292` has rank at least `2`: `(7225 / 4, 429165 / 8)` and `(8993 / 4, 697935 / 8)` are independent. -/
@@ -3715,7 +3715,7 @@ theorem two_le_finrank_congruentNumberCurve_1292 :
 
 /-- `1292` is a congruent number, since `E_1292` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1292 : (1292 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1292)
 
 /-- `E_1305` has rank at least `2`: `(-900, 28350)` and `(-1296, 5508)` are independent. -/
@@ -3750,7 +3750,7 @@ theorem two_le_finrank_congruentNumberCurve_1305 :
 
 /-- `1305` is a congruent number, since `E_1305` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1305 : (1305 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1305)
 
 /-- `E_1320` has rank at least `2`: `(-120, 14400)` and `(-495, 27225)` are independent. -/
@@ -3785,7 +3785,7 @@ theorem two_le_finrank_congruentNumberCurve_1320 :
 
 /-- `1320` is a congruent number, since `E_1320` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1320 : (1320 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1320)
 
 /-- `E_1321` has rank at least `2`: `(-8714304 / 7225, 11491259256 / 614125)` and `(2151197161 / 519841, 94554453112680 / 374805361)` are independent. -/
@@ -3820,7 +3820,7 @@ theorem two_le_finrank_congruentNumberCurve_1321 :
 
 /-- `1321` is a congruent number, since `E_1321` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1321 : (1321 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1321)
 
 /-- `E_1330` has rank at least `2`: `(-475, 27075)` and `(19845, 2789325)` are independent. -/
@@ -3855,7 +3855,7 @@ theorem two_le_finrank_congruentNumberCurve_1330 :
 
 /-- `1330` is a congruent number, since `E_1330` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1330 : (1330 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1330)
 
 /-- `E_1339` has rank at least `2`: `(28717, 4861116)` and `(142129 / 36, 50406785 / 216)` are independent. -/
@@ -3890,7 +3890,7 @@ theorem two_le_finrank_congruentNumberCurve_1339 :
 
 /-- `1339` is a congruent number, since `E_1339` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1339 : (1339 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1339)
 
 /-- `E_1346` has rank at least `2`: `(227138, 108249792)` and `(-7056 / 289, 32670120 / 4913)` are independent. -/
@@ -3925,7 +3925,7 @@ theorem two_le_finrank_congruentNumberCurve_1346 :
 
 /-- `1346` is a congruent number, since `E_1346` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1346 : (1346 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1346)
 
 /-- `E_1379` has rank at least `2`: `(-196, 19110)` and `(10726865212 / 7634169, 213188912401654 / 21093208947)` are independent. -/
@@ -3960,7 +3960,7 @@ theorem two_le_finrank_congruentNumberCurve_1379 :
 
 /-- `1379` is a congruent number, since `E_1379` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1379 : (1379 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1379)
 
 /-- `E_1386` has rank at least `2`: `(-308, 23716)` and `(-539, 29645)` are independent. -/
@@ -3995,7 +3995,7 @@ theorem two_le_finrank_congruentNumberCurve_1386 :
 
 /-- `1386` is a congruent number, since `E_1386` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1386 : (1386 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1386)
 
 /-- `E_1387` has rank at least `2`: `(-831744 / 625, 222786096 / 15625)` and `(61218475 / 961, 478873488960 / 29791)` are independent. -/
@@ -4030,7 +4030,7 @@ theorem two_le_finrank_congruentNumberCurve_1387 :
 
 /-- `1387` is a congruent number, since `E_1387` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1387 : (1387 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1387)
 
 /-- `E_1393` has rank at least `2`: `(5286127 / 961, 11757465720 / 29791)` and `(970225, 955670640)` are independent. -/
@@ -4065,7 +4065,7 @@ theorem two_le_finrank_congruentNumberCurve_1393 :
 
 /-- `1393` is a congruent number, since `E_1393` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1393 : (1393 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1393)
 
 /-- `E_1411` has rank at least `2`: `(106097 / 16, 33767049 / 64)` and `(395641 / 256, 101530035 / 4096)` are independent. -/
@@ -4100,7 +4100,7 @@ theorem two_le_finrank_congruentNumberCurve_1411 :
 
 /-- `1411` is a congruent number, since `E_1411` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1411 : (1411 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1411)
 
 /-- `E_1412` has rank at least `2`: `(-900, 32640)` and `(-34361543344384 / 69984057025, 543107435112669593664 / 18513932365678625)` are independent. -/
@@ -4135,7 +4135,7 @@ theorem two_le_finrank_congruentNumberCurve_1412 :
 
 /-- `1412` is a congruent number, since `E_1412` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1412 : (1412 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1412)
 
 /-- `E_1419` has rank at least `2`: `(-363, 26136)` and `(52371 / 25, 8816544 / 125)` are independent. -/
@@ -4170,7 +4170,7 @@ theorem two_le_finrank_congruentNumberCurve_1419 :
 
 /-- `1419` is a congruent number, since `E_1419` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1419 : (1419 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1419)
 
 /-- `E_1434` has rank at least `2`: `(5766, 424080)` and `(28812, 4884516)` are independent. -/
@@ -4205,7 +4205,7 @@ theorem two_le_finrank_congruentNumberCurve_1434 :
 
 /-- `1434` is a congruent number, since `E_1434` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1434 : (1434 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1434)
 
 /-- `E_1443` has rank at least `2`: `(-507, 30420)` and `(40605123 / 6889, 250870789260 / 571787)` are independent. -/
@@ -4240,7 +4240,7 @@ theorem two_le_finrank_congruentNumberCurve_1443 :
 
 /-- `1443` is a congruent number, since `E_1443` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1443 : (1443 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1443)
 
 /-- `E_1449` has rank at least `2`: `(-567, 31752)` and `(2601, 110160)` are independent. -/
@@ -4275,7 +4275,7 @@ theorem two_le_finrank_congruentNumberCurve_1449 :
 
 /-- `1449` is a congruent number, since `E_1449` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1449 : (1449 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1449)
 
 /-- `E_1476` has rank at least `2`: `(-324, 25920)` and `(30276, 5261760)` are independent. -/
@@ -4310,7 +4310,7 @@ theorem two_le_finrank_congruentNumberCurve_1476 :
 
 /-- `1476` is a congruent number, since `E_1476` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1476 : (1476 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1476)
 
 /-- `E_1482` has rank at least `2`: `(-468, 30420)` and `(-507 / 49, 1635075 / 343)` are independent. -/
@@ -4345,7 +4345,7 @@ theorem two_le_finrank_congruentNumberCurve_1482 :
 
 /-- `1482` is a congruent number, since `E_1482` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1482 : (1482 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1482)
 
 /-- `E_1484` has rank at least `2`: `(-784, 35280)` and `(13552 / 9, 267344 / 27)` are independent. -/
@@ -4380,7 +4380,7 @@ theorem two_le_finrank_congruentNumberCurve_1484 :
 
 /-- `1484` is a congruent number, since `E_1484` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1484 : (1484 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1484)
 
 /-- `E_1513` has rank at least `2`: `(-1088, 34680)` and `(-1225, 31080)` are independent. -/
@@ -4415,7 +4415,7 @@ theorem two_le_finrank_congruentNumberCurve_1513 :
 
 /-- `1513` is a congruent number, since `E_1513` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1513 : (1513 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1513)
 
 /-- `E_1544` has rank at least `2`: `(-392, 29568)` and `(-4981824 / 5329, 14615939520 / 389017)` are independent. -/
@@ -4450,7 +4450,7 @@ theorem two_le_finrank_congruentNumberCurve_1544 :
 
 /-- `1544` is a congruent number, since `E_1544` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1544 : (1544 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1544)
 
 /-- `E_1561` has rank at least `2`: `(94192 / 9, 28584836 / 27)` and `(3802183 / 2209, 3123630048 / 103823)` are independent. -/
@@ -4485,7 +4485,7 @@ theorem two_le_finrank_congruentNumberCurve_1561 :
 
 /-- `1561` is a congruent number, since `E_1561` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1561 : (1561 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1561)
 
 /-- `E_1580` has rank at least `2`: `(1620, 14400)` and `(198025 / 121, 22968675 / 1331)` are independent. -/
@@ -4520,7 +4520,7 @@ theorem two_le_finrank_congruentNumberCurve_1580 :
 
 /-- `1580` is a congruent number, since `E_1580` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1580 : (1580 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1580)
 
 /-- `E_1595` has rank at least `2`: `(-605, 36300)` and `(-3049805 / 21609, 59954870800 / 3176523)` are independent. -/
@@ -4555,7 +4555,7 @@ theorem two_le_finrank_congruentNumberCurve_1595 :
 
 /-- `1595` is a congruent number, since `E_1595` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1595 : (1595 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1595)
 
 /-- `E_1610` has rank at least `2`: `(-350, 29400)` and `(-810, 39600)` are independent. -/
@@ -4590,7 +4590,7 @@ theorem two_le_finrank_congruentNumberCurve_1610 :
 
 /-- `1610` is a congruent number, since `E_1610` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1610 : (1610 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1610)
 
 /-- `E_1625` has rank at least `2`: `(-625, 37500)` and `(-400, 31500)` are independent. -/
@@ -4625,7 +4625,7 @@ theorem two_le_finrank_congruentNumberCurve_1625 :
 
 /-- `1625` is a congruent number, since `E_1625` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1625 : (1625 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1625)
 
 /-- `E_1633` has rank at least `2`: `(-947807 / 1296, 1842223985 / 46656)` and `(-2083823 / 1681, 2579509800 / 68921)` are independent. -/
@@ -4660,7 +4660,7 @@ theorem two_le_finrank_congruentNumberCurve_1633 :
 
 /-- `1633` is a congruent number, since `E_1633` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1633 : (1633 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1633)
 
 /-- `E_1635` has rank at least `2`: `(-900, 40950)` and `(507840 / 121, 333311400 / 1331)` are independent. -/
@@ -4695,7 +4695,7 @@ theorem two_le_finrank_congruentNumberCurve_1635 :
 
 /-- `1635` is a congruent number, since `E_1635` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1635 : (1635 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1635)
 
 /-- `E_1640` has rank at least `2`: `(-1600, 14400)` and `(3321, 166419)` are independent. -/
@@ -4730,7 +4730,7 @@ theorem two_le_finrank_congruentNumberCurve_1640 :
 
 /-- `1640` is a congruent number, since `E_1640` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1640 : (1640 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1640)
 
 /-- `E_1649` has rank at least `2`: `(-1600, 15960)` and `(351649 / 49, 202948320 / 343)` are independent. -/
@@ -4765,7 +4765,7 @@ theorem two_le_finrank_congruentNumberCurve_1649 :
 
 /-- `1649` is a congruent number, since `E_1649` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1649 : (1649 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1649)
 
 /-- `E_1651` has rank at least `2`: `(3757, 206856)` and `(15087286357 / 8025889, 886116883215564 / 22737343537)` are independent. -/
@@ -4800,7 +4800,7 @@ theorem two_le_finrank_congruentNumberCurve_1651 :
 
 /-- `1651` is a congruent number, since `E_1651` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1651 : (1651 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1651)
 
 /-- `E_1659` has rank at least `2`: `(2541, 97020)` and `(-567 / 4, 157437 / 8)` are independent. -/
@@ -4835,7 +4835,7 @@ theorem two_le_finrank_congruentNumberCurve_1659 :
 
 /-- `1659` is a congruent number, since `E_1659` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1659 : (1659 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1659)
 
 /-- `E_1666` has rank at least `2`: `(-98, 16464)` and `(-784, 41160)` are independent. -/
@@ -4870,7 +4870,7 @@ theorem two_le_finrank_congruentNumberCurve_1666 :
 
 /-- `1666` is a congruent number, since `E_1666` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1666 : (1666 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1666)
 
 /-- `E_1704` has rank at least `2`: `(2904, 126720)` and `(2352, 78624)` are independent. -/
@@ -4905,7 +4905,7 @@ theorem two_le_finrank_congruentNumberCurve_1704 :
 
 /-- `1704` is a congruent number, since `E_1704` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1704 : (1704 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1704)
 
 /-- `E_1705` has rank at least `2`: `(-495, 36300)` and `(31744 / 9, 4951072 / 27)` are independent. -/
@@ -4940,7 +4940,7 @@ theorem two_le_finrank_congruentNumberCurve_1705 :
 
 /-- `1705` is a congruent number, since `E_1705` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1705 : (1705 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1705)
 
 /-- `E_1731` has rank at least `2`: `(-144, 20700)` and `(-839523 / 6241, 9868524624 / 493039)` are independent. -/
@@ -4975,7 +4975,7 @@ theorem two_le_finrank_congruentNumberCurve_1731 :
 
 /-- `1731` is a congruent number, since `E_1731` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1731 : (1731 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1731)
 
 /-- `E_1736` has rank at least `2`: `(1792, 18816)` and `(-775, 43245)` are independent. -/
@@ -5010,7 +5010,7 @@ theorem two_le_finrank_congruentNumberCurve_1736 :
 
 /-- `1736` is a congruent number, since `E_1736` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1736 : (1736 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1736)
 
 /-- `E_1745` has rank at least `2`: `(-900, 44850)` and `(-321616020544 / 2188087729, 2157659144941632696 / 102352179699433)` are independent. -/
@@ -5045,7 +5045,7 @@ theorem two_le_finrank_congruentNumberCurve_1745 :
 
 /-- `1745` is a congruent number, since `E_1745` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1745 : (1745 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1745)
 
 /-- `E_1746` has rank at least `2`: `(-1296, 42120)` and `(95922 / 49, 13434336 / 343)` are independent. -/
@@ -5080,7 +5080,7 @@ theorem two_le_finrank_congruentNumberCurve_1746 :
 
 /-- `1746` is a congruent number, since `E_1746` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1746 : (1746 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1746)
 
 /-- `E_1762` has rank at least `2`: `(-1600, 29520)` and `(7133496398540310402 / 2822551338480721, 13658705245045808640588436800 / 149955629697337477783769)` are independent. -/
@@ -5115,7 +5115,7 @@ theorem two_le_finrank_congruentNumberCurve_1762 :
 
 /-- `1762` is a congruent number, since `E_1762` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1762 : (1762 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1762)
 
 /-- `E_1768` has rank at least `2`: `(2057, 47685)` and `(7225 / 4, 125715 / 8)` are independent. -/
@@ -5150,7 +5150,7 @@ theorem two_le_finrank_congruentNumberCurve_1768 :
 
 /-- `1768` is a congruent number, since `E_1768` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1768 : (1768 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1768)
 
 /-- `E_1770` has rank at least `2`: `(-150, 21600)` and `(-1470, 37800)` are independent. -/
@@ -5185,7 +5185,7 @@ theorem two_le_finrank_congruentNumberCurve_1770 :
 
 /-- `1770` is a congruent number, since `E_1770` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1770 : (1770 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1770)
 
 /-- `E_1785` has rank at least `2`: `(-735, 44100)` and `(-1764, 11466)` are independent. -/
@@ -5220,7 +5220,7 @@ theorem two_le_finrank_congruentNumberCurve_1785 :
 
 /-- `1785` is a congruent number, since `E_1785` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1785 : (1785 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1785)
 
 /-- `E_1794` has rank at least `2`: `(-1587, 33327)` and `(3381, 166635)` are independent. -/
@@ -5255,7 +5255,7 @@ theorem two_le_finrank_congruentNumberCurve_1794 :
 
 /-- `1794` is a congruent number, since `E_1794` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1794 : (1794 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1794)
 
 /-- `E_1828` has rank at least `2`: `(422500 / 49, 268382400 / 343)` and `(-4064256 / 235225, 866823737472 / 114084125)` are independent. -/
@@ -5290,7 +5290,7 @@ theorem two_le_finrank_congruentNumberCurve_1828 :
 
 /-- `1828` is a congruent number, since `E_1828` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1828 : (1828 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1828)
 
 /-- `E_1858` has rank at least `2`: `(-1058, 49680)` and `(5192341733032621396108712802 / 429948094237640686012369, 369694708678312996059940244973214657851360 / 281918802758893642888989321776463847)` are independent. -/
@@ -5325,7 +5325,7 @@ theorem two_le_finrank_congruentNumberCurve_1858 :
 
 /-- `1858` is a congruent number, since `E_1858` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1858 : (1858 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1858)
 
 /-- `E_1860` has rank at least `2`: `(-60, 14400)` and `(-1815, 17325)` are independent. -/
@@ -5360,7 +5360,7 @@ theorem two_le_finrank_congruentNumberCurve_1860 :
 
 /-- `1860` is a congruent number, since `E_1860` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1860 : (1860 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1860)
 
 /-- `E_1890` has rank at least `2`: `(-756, 47628)` and `(-315, 33075)` are independent. -/
@@ -5395,7 +5395,7 @@ theorem two_le_finrank_congruentNumberCurve_1890 :
 
 /-- `1890` is a congruent number, since `E_1890` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1890 : (1890 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1890)
 
 /-- `E_1939` has rank at least `2`: `(-1764, 33810)` and `(125692 / 9, 44130086 / 27)` are independent. -/
@@ -5430,7 +5430,7 @@ theorem two_le_finrank_congruentNumberCurve_1939 :
 
 /-- `1939` is a congruent number, since `E_1939` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1939 : (1939 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1939)
 
 /-- `E_1971` has rank at least `2`: `(-1296, 53460)` and `(4563, 277992)` are independent. -/
@@ -5465,7 +5465,7 @@ theorem two_le_finrank_congruentNumberCurve_1971 :
 
 /-- `1971` is a congruent number, since `E_1971` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1971 : (1971 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1971)
 
 /-- `E_1995` has rank at least `2`: `(-525, 44100)` and `(-1805, 36100)` are independent. -/
@@ -5500,7 +5500,7 @@ theorem two_le_finrank_congruentNumberCurve_1995 :
 
 /-- `1995` is a congruent number, since `E_1995` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_1995 : (1995 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_1995)
 
 /-- `E_2009` has rank at least `2`: `(-441, 41160)` and `(41209, 8355480)` are independent. -/
@@ -5535,7 +5535,7 @@ theorem two_le_finrank_congruentNumberCurve_2009 :
 
 /-- `2009` is a congruent number, since `E_2009` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2009 : (2009 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2009)
 
 /-- `E_2020` has rank at least `2`: `(-400, 39600)` and `(-112896 / 169, 108249792 / 2197)` are independent. -/
@@ -5570,7 +5570,7 @@ theorem two_le_finrank_congruentNumberCurve_2020 :
 
 /-- `2020` is a congruent number, since `E_2020` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2020 : (2020 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2020)
 
 /-- `E_2034` has rank at least `2`: `(-882, 54432)` and `(58482, 14134176)` are independent. -/
@@ -5605,7 +5605,7 @@ theorem two_le_finrank_congruentNumberCurve_2034 :
 
 /-- `2034` is a congruent number, since `E_2034` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2034 : (2034 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2034)
 
 /-- `E_2035` has rank at least `2`: `(6875, 544500)` and `(-1936, 27588)` are independent. -/
@@ -5640,7 +5640,7 @@ theorem two_le_finrank_congruentNumberCurve_2035 :
 
 /-- `2035` is a congruent number, since `E_2035` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2035 : (2035 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2035)
 
 /-- `E_2056` has rank at least `2`: `(-256, 32640)` and `(-4066952 / 5329, 20516877312 / 389017)` are independent. -/
@@ -5675,7 +5675,7 @@ theorem two_le_finrank_congruentNumberCurve_2056 :
 
 /-- `2056` is a congruent number, since `E_2056` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2056 : (2056 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2056)
 
 /-- `E_2059` has rank at least `2`: `(867941 / 49, 803121360 / 343)` and `(5188941 / 49, 11817782460 / 343)` are independent. -/
@@ -5710,7 +5710,7 @@ theorem two_le_finrank_congruentNumberCurve_2059 :
 
 /-- `2059` is a congruent number, since `E_2059` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2059 : (2059 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2059)
 
 /-- `E_2113` has rank at least `2`: `(14938225 / 5041, 40479907440 / 357911)` and `(-10774990070784 / 9981009025, 59510910280367055264 / 997152706642625)` are independent. -/
@@ -5745,7 +5745,7 @@ theorem two_le_finrank_congruentNumberCurve_2113 :
 
 /-- `2113` is a congruent number, since `E_2113` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2113 : (2113 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2113)
 
 /-- `E_2130` has rank at least `2`: `(3750, 189000)` and `(5070, 327600)` are independent. -/
@@ -5780,7 +5780,7 @@ theorem two_le_finrank_congruentNumberCurve_2130 :
 
 /-- `2130` is a congruent number, since `E_2130` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2130 : (2130 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2130)
 
 /-- `E_2139` has rank at least `2`: `(-1587, 57132)` and `(3100, 124930)` are independent. -/
@@ -5815,7 +5815,7 @@ theorem two_le_finrank_congruentNumberCurve_2139 :
 
 /-- `2139` is a congruent number, since `E_2139` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2139 : (2139 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2139)
 
 /-- `E_2145` has rank at least `2`: `(2695, 84700)` and `(-1911, 42588)` are independent. -/
@@ -5850,7 +5850,7 @@ theorem two_le_finrank_congruentNumberCurve_2145 :
 
 /-- `2145` is a congruent number, since `E_2145` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2145 : (2145 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2145)
 
 /-- `E_2154` has rank at least `2`: `(2178, 15048)` and `(5312886 / 2209, 5447938320 / 103823)` are independent. -/
@@ -5885,7 +5885,7 @@ theorem two_le_finrank_congruentNumberCurve_2154 :
 
 /-- `2154` is a congruent number, since `E_2154` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2154 : (2154 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2154)
 
 /-- `E_2170` has rank at least `2`: `(2205, 18375)` and `(2366, 45864)` are independent. -/
@@ -5920,7 +5920,7 @@ theorem two_le_finrank_congruentNumberCurve_2170 :
 
 /-- `2170` is a congruent number, since `E_2170` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2170 : (2170 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2170)
 
 /-- `E_2176` has rank at least `2`: `(-128, 24576)` and `(-1024, 61440)` are independent. -/
@@ -5955,7 +5955,7 @@ theorem two_le_finrank_congruentNumberCurve_2176 :
 
 /-- `2176` is a congruent number, since `E_2176` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2176 : (2176 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2176)
 
 /-- `E_2184` has rank at least `2`: `(-168, 28224)` and `(-2028, 36504)` are independent. -/
@@ -5990,7 +5990,7 @@ theorem two_le_finrank_congruentNumberCurve_2184 :
 
 /-- `2184` is a congruent number, since `E_2184` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2184 : (2184 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2184)
 
 /-- `E_2192` has rank at least `2`: `(-50176 / 25, 4935168 / 125)` and `(-608400 / 289, 137679360 / 4913)` are independent. -/
@@ -6025,7 +6025,7 @@ theorem two_le_finrank_congruentNumberCurve_2192 :
 
 /-- `2192` is a congruent number, since `E_2192` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2192 : (2192 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2192)
 
 /-- `E_2195` has rank at least `2`: `(2645, 75900)` and `(1022593005 / 58081, 32445362287800 / 13997521)` are independent. -/
@@ -6060,7 +6060,7 @@ theorem two_le_finrank_congruentNumberCurve_2195 :
 
 /-- `2195` is a congruent number, since `E_2195` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2195 : (2195 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2195)
 
 /-- `E_2201` has rank at least `2`: `(-93775 / 64, 32188695 / 512)` and `(2555201401 / 638401, 107880262449960 / 510082399)` are independent. -/
@@ -6095,7 +6095,7 @@ theorem two_le_finrank_congruentNumberCurve_2201 :
 
 /-- `2201` is a congruent number, since `E_2201` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2201 : (2201 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2201)
 
 /-- `E_2208` has rank at least `2`: `(-92, 21160)` and `(2592, 69120)` are independent. -/
@@ -6130,7 +6130,7 @@ theorem two_le_finrank_congruentNumberCurve_2208 :
 
 /-- `2208` is a congruent number, since `E_2208` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2208 : (2208 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2208)
 
 /-- `E_2244` has rank at least `2`: `(-68, 18496)` and `(-1088, 64736)` are independent. -/
@@ -6165,7 +6165,7 @@ theorem two_le_finrank_congruentNumberCurve_2244 :
 
 /-- `2244` is a congruent number, since `E_2244` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2244 : (2244 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2244)
 
 /-- `E_2249` has rank at least `2`: `(-676, 55770)` and `(-472105984 / 319225, 11752207244064 / 180362125)` are independent. -/
@@ -6200,7 +6200,7 @@ theorem two_le_finrank_congruentNumberCurve_2249 :
 
 /-- `2249` is a congruent number, since `E_2249` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2249 : (2249 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2249)
 
 /-- `E_2257` has rank at least `2`: `(7295401 / 625, 19333012524 / 15625)` and `(-665856 / 625, 1014763728 / 15625)` are independent. -/
@@ -6235,7 +6235,7 @@ theorem two_le_finrank_congruentNumberCurve_2257 :
 
 /-- `2257` is a congruent number, since `E_2257` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2257 : (2257 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2257)
 
 /-- `E_2273` has rank at least `2`: `(3045025 / 961, 3702024480 / 29791)` and `(-506238937190018843429025 / 222978776445666784321, 17421793711909145065119449896860240 / 3329624757076087484067927094369)` are independent. -/
@@ -6270,7 +6270,7 @@ theorem two_le_finrank_congruentNumberCurve_2273 :
 
 /-- `2273` is a congruent number, since `E_2273` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2273 : (2273 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2273)
 
 /-- `E_2282` has rank at least `2`: `(66654 / 25, 8898792 / 125)` and `(-94178 / 121, 79656360 / 1331)` are independent. -/
@@ -6305,7 +6305,7 @@ theorem two_le_finrank_congruentNumberCurve_2282 :
 
 /-- `2282` is a congruent number, since `E_2282` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2282 : (2282 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2282)
 
 /-- `E_2298` has rank at least `2`: `(5202, 336600)` and `(2142126150 / 418609, 88585080529680 / 270840023)` are independent. -/
@@ -6340,7 +6340,7 @@ theorem two_le_finrank_congruentNumberCurve_2298 :
 
 /-- `2298` is a congruent number, since `E_2298` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2298 : (2298 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2298)
 
 /-- `E_2306` has rank at least `2`: `(722402 / 49, 606442656 / 343)` and `(-2836099298 / 1540081, 113835971047296 / 1911240521)` are independent. -/
@@ -6375,7 +6375,7 @@ theorem two_le_finrank_congruentNumberCurve_2306 :
 
 /-- `2306` is a congruent number, since `E_2306` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2306 : (2306 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2306)
 
 /-- `E_2313` has rank at least `2`: `(308025 / 49, 158960880 / 343)` and `(-1029447225 / 485809, 14452027555680 / 338608873)` are independent. -/
@@ -6410,7 +6410,7 @@ theorem two_le_finrank_congruentNumberCurve_2313 :
 
 /-- `2313` is a congruent number, since `E_2313` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2313 : (2313 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2313)
 
 /-- `E_2320` has rank at least `2`: `(-1600, 67200)` and `(-2304, 13056)` are independent. -/
@@ -6445,7 +6445,7 @@ theorem two_le_finrank_congruentNumberCurve_2320 :
 
 /-- `2320` is a congruent number, since `E_2320` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2320 : (2320 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2320)
 
 /-- `E_2329` has rank at least `2`: `(-272, 38148)` and `(2873, 90168)` are independent. -/
@@ -6480,7 +6480,7 @@ theorem two_le_finrank_congruentNumberCurve_2329 :
 
 /-- `2329` is a congruent number, since `E_2329` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2329 : (2329 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2329)
 
 /-- `E_2337` has rank at least `2`: `(-912, 64980)` and `(157676497225 / 61763881, 25199134216624160 / 485402340779)` are independent. -/
@@ -6515,7 +6515,7 @@ theorem two_le_finrank_congruentNumberCurve_2337 :
 
 /-- `2337` is a congruent number, since `E_2337` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2337 : (2337 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2337)
 
 /-- `E_2340` has rank at least `2`: `(-900, 64800)` and `(-576, 54432)` are independent. -/
@@ -6550,7 +6550,7 @@ theorem two_le_finrank_congruentNumberCurve_2340 :
 
 /-- `2340` is a congruent number, since `E_2340` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2340 : (2340 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2340)
 
 /-- `E_2379` has rank at least `2`: `(-1296, 71820)` and `(93025 / 4, 28223785 / 8)` are independent. -/
@@ -6585,7 +6585,7 @@ theorem two_le_finrank_congruentNumberCurve_2379 :
 
 /-- `2379` is a congruent number, since `E_2379` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2379 : (2379 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2379)
 
 /-- `E_2385` has rank at least `2`: `(-2025, 56700)` and `(7225, 579700)` are independent. -/
@@ -6620,7 +6620,7 @@ theorem two_le_finrank_congruentNumberCurve_2385 :
 
 /-- `2385` is a congruent number, since `E_2385` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2385 : (2385 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2385)
 
 /-- `E_2408` has rank at least `2`: `(-392, 47040)` and `(-277207 / 121, 47243595 / 1331)` are independent. -/
@@ -6655,7 +6655,7 @@ theorem two_le_finrank_congruentNumberCurve_2408 :
 
 /-- `2408` is a congruent number, since `E_2408` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2408 : (2408 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2408)
 
 /-- `E_2418` has rank at least `2`: `(-507, 53235)` and `(249600 / 49, 109755360 / 343)` are independent. -/
@@ -6690,7 +6690,7 @@ theorem two_le_finrank_congruentNumberCurve_2418 :
 
 /-- `2418` is a congruent number, since `E_2418` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2418 : (2418 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2418)
 
 /-- `E_2434` has rank at least `2`: `(-1922, 65472)` and `(19443436008347077691778 / 1544221290286338049, 2660047498961338563959662752905472 / 1918952848945801876341049343)` are independent. -/
@@ -6725,7 +6725,7 @@ theorem two_le_finrank_congruentNumberCurve_2434 :
 
 /-- `2434` is a congruent number, since `E_2434` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2434 : (2434 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2434)
 
 /-- `E_2436` has rank at least `2`: `(-1764, 70560)` and `(-87, 22707)` are independent. -/
@@ -6760,7 +6760,7 @@ theorem two_le_finrank_congruentNumberCurve_2436 :
 
 /-- `2436` is a congruent number, since `E_2436` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2436 : (2436 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2436)
 
 /-- `E_2464` has rank at least `2`: `(-1568, 75264)` and `(5600, 376320)` are independent. -/
@@ -6795,7 +6795,7 @@ theorem two_le_finrank_congruentNumberCurve_2464 :
 
 /-- `2464` is a congruent number, since `E_2464` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2464 : (2464 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2464)
 
 /-- `E_2465` has rank at least `2`: `(-289, 41616)` and `(-784, 65436)` are independent. -/
@@ -6830,7 +6830,7 @@ theorem two_le_finrank_congruentNumberCurve_2465 :
 
 /-- `2465` is a congruent number, since `E_2465` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2465 : (2465 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2465)
 
 /-- `E_2530` has rank at least `2`: `(-2420, 36300)` and `(-414, 50784)` are independent. -/
@@ -6865,7 +6865,7 @@ theorem two_le_finrank_congruentNumberCurve_2530 :
 
 /-- `2530` is a congruent number, since `E_2530` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2530 : (2530 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2530)
 
 /-- `E_2569` has rank at least `2`: `(3703, 162288)` and `(60333605641 / 15864289, 10927439660092920 / 63187463087)` are independent. -/
@@ -6900,7 +6900,7 @@ theorem two_le_finrank_congruentNumberCurve_2569 :
 
 /-- `2569` is a congruent number, since `E_2569` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2569 : (2569 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2569)
 
 /-- `E_2576` has rank at least `2`: `(-1008, 75264)` and `(4624, 261120)` are independent. -/
@@ -6935,7 +6935,7 @@ theorem two_le_finrank_congruentNumberCurve_2576 :
 
 /-- `2576` is a congruent number, since `E_2576` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2576 : (2576 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2576)
 
 /-- `E_2594` has rank at least `2`: `(-144, 31080)` and `(-5014210082 / 5202961, 887296243658832 / 11867954041)` are independent. -/
@@ -6970,7 +6970,7 @@ theorem two_le_finrank_congruentNumberCurve_2594 :
 
 /-- `2594` is a congruent number, since `E_2594` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2594 : (2594 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2594)
 
 /-- `E_2604` has rank at least `2`: `(-279, 43245)` and `(-1452, 82368)` are independent. -/
@@ -7005,7 +7005,7 @@ theorem two_le_finrank_congruentNumberCurve_2604 :
 
 /-- `2604` is a congruent number, since `E_2604` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2604 : (2604 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2604)
 
 /-- `E_2605` has rank at least `3`: `(-1805, 79800)`, `(-18605 / 9, 1945900 / 27)` and `(99405, 31330200)` are independent. -/
@@ -7068,7 +7068,7 @@ theorem three_le_finrank_congruentNumberCurve_2605 :
 
 /-- `2605` is a congruent number, since `E_2605` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2605 : (2605 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt three_le_finrank_congruentNumberCurve_2605)
 
 /-- `E_2611` has rank at least `2`: `(-1764, 80850)` and `(-668367 / 256, 6616617 / 4096)` are independent. -/
@@ -7103,7 +7103,7 @@ theorem two_le_finrank_congruentNumberCurve_2611 :
 
 /-- `2611` is a congruent number, since `E_2611` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2611 : (2611 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2611)
 
 /-- `E_2619` has rank at least `2`: `(-27, 13608)` and `(25947, 4158216)` are independent. -/
@@ -7138,7 +7138,7 @@ theorem two_le_finrank_congruentNumberCurve_2619 :
 
 /-- `2619` is a congruent number, since `E_2619` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2619 : (2619 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2619)
 
 /-- `E_2624` has rank at least `2`: `(-576, 61440)` and `(53824, 12472320)` are independent. -/
@@ -7173,7 +7173,7 @@ theorem two_le_finrank_congruentNumberCurve_2624 :
 
 /-- `2624` is a congruent number, since `E_2624` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2624 : (2624 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2624)
 
 /-- `E_2632` has rank at least `2`: `(7168, 564480)` and `(5832, 397440)` are independent. -/
@@ -7208,7 +7208,7 @@ theorem two_le_finrank_congruentNumberCurve_2632 :
 
 /-- `2632` is a congruent number, since `E_2632` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2632 : (2632 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2632)
 
 /-- `E_2691` has rank at least `2`: `(5733, 383292)` and `(28561 / 4, 4470895 / 8)` are independent. -/
@@ -7243,7 +7243,7 @@ theorem two_le_finrank_congruentNumberCurve_2691 :
 
 /-- `2691` is a congruent number, since `E_2691` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2691 : (2691 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2691)
 
 /-- `E_2696` has rank at least `2`: `(-2304, 67200)` and `(-4158728 / 1681, 3672877824 / 68921)` are independent. -/
@@ -7278,7 +7278,7 @@ theorem two_le_finrank_congruentNumberCurve_2696 :
 
 /-- `2696` is a congruent number, since `E_2696` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2696 : (2696 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2696)
 
 /-- `E_2698` has rank at least `2`: `(6498, 476520)` and `(357446582 / 6241, 6750474851520 / 493039)` are independent. -/
@@ -7313,7 +7313,7 @@ theorem two_le_finrank_congruentNumberCurve_2698 :
 
 /-- `2698` is a congruent number, since `E_2698` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2698 : (2698 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2698)
 
 /-- `E_2706` has rank at least `2`: `(-656, 67240)` and `(-528, 60984)` are independent. -/
@@ -7348,7 +7348,7 @@ theorem two_le_finrank_congruentNumberCurve_2706 :
 
 /-- `2706` is a congruent number, since `E_2706` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2706 : (2706 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2706)
 
 /-- `E_2730` has rank at least `2`: `(-819, 74529)` and `(-195, 38025)` are independent. -/
@@ -7383,7 +7383,7 @@ theorem two_le_finrank_congruentNumberCurve_2730 :
 
 /-- `2730` is a congruent number, since `E_2730` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2730 : (2730 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2730)
 
 /-- `E_2754` has rank at least `2`: `(-162, 34992)` and `(-1296, 87480)` are independent. -/
@@ -7418,7 +7418,7 @@ theorem two_le_finrank_congruentNumberCurve_2754 :
 
 /-- `2754` is a congruent number, since `E_2754` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2754 : (2754 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2754)
 
 /-- `E_2756` has rank at least `2`: `(-1600, 89760)` and `(811801 / 121, 666870645 / 1331)` are independent. -/
@@ -7453,7 +7453,7 @@ theorem two_le_finrank_congruentNumberCurve_2756 :
 
 /-- `2756` is a congruent number, since `E_2756` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2756 : (2756 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2756)
 
 /-- `E_2774` has rank at least `3`: `(3724, 151620)`, `(-475, 59565)` and `(-31958 / 49, 23618064 / 343)` are independent. -/
@@ -7516,7 +7516,7 @@ theorem three_le_finrank_congruentNumberCurve_2774 :
 
 /-- `2774` is a congruent number, since `E_2774` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2774 : (2774 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt three_le_finrank_congruentNumberCurve_2774)
 
 /-- `E_2777` has rank at least `2`: `(-41267776 / 15625, 86119225368 / 1953125)` and `(2925572863759225 / 670772466049, 122019707400536910179160 / 549367345101393343)` are independent. -/
@@ -7551,7 +7551,7 @@ theorem two_le_finrank_congruentNumberCurve_2777 :
 
 /-- `2777` is a congruent number, since `E_2777` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2777 : (2777 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2777)
 
 /-- `E_2810` has rank at least `2`: `(-1600, 92400)` and `(70278010 / 7921, 558825498000 / 704969)` are independent. -/
@@ -7586,7 +7586,7 @@ theorem two_le_finrank_congruentNumberCurve_2810 :
 
 /-- `2810` is a congruent number, since `E_2810` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2810 : (2810 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2810)
 
 /-- `E_2817` has rank at least `2`: `(-225, 42120)` and `(-21411033719409216 / 8394028590025, 1468362941230395443163048 / 24319557362306981125)` are independent. -/
@@ -7621,7 +7621,7 @@ theorem two_le_finrank_congruentNumberCurve_2817 :
 
 /-- `2817` is a congruent number, since `E_2817` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2817 : (2817 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2817)
 
 /-- `E_2818` has rank at least `2`: `(1441602 / 289, 1428221760 / 4913)` and `(-322144536349728400 / 141367748293489, 133017991942047857600515560 / 1680836656911646501513)` are independent. -/
@@ -7656,7 +7656,7 @@ theorem two_le_finrank_congruentNumberCurve_2818 :
 
 /-- `2818` is a congruent number, since `E_2818` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2818 : (2818 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2818)
 
 /-- `E_2833` has rank at least `2`: `(-364827381207025 / 11142037044961, 602873058414451417919040 / 37191774252931424209)` and `(37953532961722225 / 13263938196961, 1039297286285335157349360 / 48306851731247856209)` are independent. -/
@@ -7691,7 +7691,7 @@ theorem two_le_finrank_congruentNumberCurve_2833 :
 
 /-- `2833` is a congruent number, since `E_2833` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2833 : (2833 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2833)
 
 /-- `E_2849` has rank at least `2`: `(3388, 106722)` and `(231361 / 36, 99752185 / 216)` are independent. -/
@@ -7726,7 +7726,7 @@ theorem two_le_finrank_congruentNumberCurve_2849 :
 
 /-- `2849` is a congruent number, since `E_2849` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2849 : (2849 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2849)
 
 /-- `E_2865` has rank at least `2`: `(4335, 214200)` and `(93025 / 9, 27260900 / 27)` are independent. -/
@@ -7761,7 +7761,7 @@ theorem two_le_finrank_congruentNumberCurve_2865 :
 
 /-- `2865` is a congruent number, since `E_2865` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2865 : (2865 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2865)
 
 /-- `E_2884` has rank at least `2`: `(3388, 103488)` and `(21316, 3083520)` are independent. -/
@@ -7796,7 +7796,7 @@ theorem two_le_finrank_congruentNumberCurve_2884 :
 
 /-- `2884` is a congruent number, since `E_2884` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2884 : (2884 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2884)
 
 /-- `E_2892` has rank at least `2`: `(-112908 / 49, 28774080 / 343)` and `(-129600 / 169, 169650720 / 2197)` are independent. -/
@@ -7831,7 +7831,7 @@ theorem two_le_finrank_congruentNumberCurve_2892 :
 
 /-- `2892` is a congruent number, since `E_2892` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2892 : (2892 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2892)
 
 /-- `E_2907` has rank at least `2`: `(65025 / 16, 11587455 / 64)` and `(80937 / 16, 18844245 / 64)` are independent. -/
@@ -7866,7 +7866,7 @@ theorem two_le_finrank_congruentNumberCurve_2907 :
 
 /-- `2907` is a congruent number, since `E_2907` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2907 : (2907 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2907)
 
 /-- `E_2914` has rank at least `2`: `(36848, 7051128)` and `(-62775 / 196, 142232805 / 2744)` are independent. -/
@@ -7901,7 +7901,7 @@ theorem two_le_finrank_congruentNumberCurve_2914 :
 
 /-- `2914` is a congruent number, since `E_2914` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2914 : (2914 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2914)
 
 /-- `E_2924` has rank at least `2`: `(25857 / 4, 3708159 / 8)` and `(48841 / 16, 3099525 / 64)` are independent. -/
@@ -7936,7 +7936,7 @@ theorem two_le_finrank_congruentNumberCurve_2924 :
 
 /-- `2924` is a congruent number, since `E_2924` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2924 : (2924 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2924)
 
 /-- `E_2929` has rank at least `2`: `(243049 / 81, 26020540 / 729)` and `(-30306283569 / 12033961, 3133147400845020 / 41745810709)` are independent. -/
@@ -7971,7 +7971,7 @@ theorem two_le_finrank_congruentNumberCurve_2929 :
 
 /-- `2929` is a congruent number, since `E_2929` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2929 : (2929 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2929)
 
 /-- `E_2945` has rank at least `2`: `(11495, 1191300)` and `(-31 / 16, 262353 / 64)` are independent. -/
@@ -8006,7 +8006,7 @@ theorem two_le_finrank_congruentNumberCurve_2945 :
 
 /-- `2945` is a congruent number, since `E_2945` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2945 : (2945 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2945)
 
 /-- `E_2953` has rank at least `2`: `(-13875625 / 83521, 917269657800 / 24137569)` and `(-626631365554366178304 / 212932341699105625, 1302897505495924149712322691744 / 98256761377759866800828125)` are independent. -/
@@ -8041,7 +8041,7 @@ theorem two_le_finrank_congruentNumberCurve_2953 :
 
 /-- `2953` is a congruent number, since `E_2953` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2953 : (2953 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2953)
 
 /-- `E_2970` has rank at least `2`: `(-270, 48600)` and `(-1350, 97200)` are independent. -/
@@ -8076,7 +8076,7 @@ theorem two_le_finrank_congruentNumberCurve_2970 :
 
 /-- `2970` is a congruent number, since `E_2970` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2970 : (2970 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2970)
 
 /-- `E_2995` has rank at least `2`: `(4205, 191400)` and `(6016858511445 / 162588001, 14710510333005309900 / 2073159600751)` are independent. -/
@@ -8111,7 +8111,7 @@ theorem two_le_finrank_congruentNumberCurve_2995 :
 
 /-- `2995` is a congruent number, since `E_2995` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_2995 : (2995 : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt two_le_finrank_congruentNumberCurve_2995)
 
 end WeierstrassCurve

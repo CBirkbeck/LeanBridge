@@ -7,7 +7,7 @@ script writes `k <= finrank`, where k is the number of generators, proved with
 `one_le_finrank_congruentNumberCurve_of_y_ne_zero` instead: a point with y != 0 has infinite order,
 so no certificate is needed (--rank-one-certificate keeps the general certificate for k = 1). For
 each n it also writes that n is a congruent number, from the bound on the rank with
-`Rat.isCongruentNumber_of_finrank_pos`. Every point is checked on the curve, the
+`Rat.isCongruentNumber_iff_finrank_pos`. Every point is checked on the curve, the
 x-coordinates of the 2^k - 1 nonempty sums are recomputed here, and for each one a witness that x,
 x - n or x + n is not a square is searched (a negative value, or a prime p with a*b not a square mod
 p for x = a/b), and the same for the three translates by the points of order 2. Lean checks all of
@@ -113,7 +113,7 @@ def theorem_congruent(n, k):
     return """
 /-- `{n}` is a congruent number, since `E_{n}` has positive rank. -/
 theorem _root_.Rat.isCongruentNumber_{n} : ({n} : ℚ).IsCongruentNumber :=
-  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mpr
     (Nat.zero_lt_of_lt {word}_le_finrank_congruentNumberCurve_{n})
 """.format(n=n, word=WORDS[k])
 
