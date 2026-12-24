@@ -570,6 +570,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.BadPrime
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Basic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.CentralPoint
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Completed
+import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros
 import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalStrip
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Dirichlet
 import LeanBridge.ForMathlib.NumberTheory.LFunction.EulerProduct
@@ -581,6 +582,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.Primitive
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RamanujanConjecture
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Rational
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RootAnalyticConductor

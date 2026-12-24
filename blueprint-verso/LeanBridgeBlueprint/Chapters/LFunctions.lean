@@ -1019,7 +1019,7 @@ Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/Rie
 Depends on: {uses "lfunction"}[]
 :::
 
-:::definition "lfunction.riemann"
+:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le")
 *Riemann zeta-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.riemann))
 
 The *Riemann zeta-function* is defined by the {bpref "lfunction.dirichlet_series"}[Dirichlet series]
@@ -1048,8 +1048,6 @@ He calculated the first few zeros and verified that they are on the {bpref "lfun
 and in doing so proved the Prime Number Theorem, that the number of primes less than a large number $`x` is asymptotic to $`\frac{x}{\log x}`.
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `isBigO_riemannZetaData_zeroCountingFunction_sub`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`.
 
 Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 

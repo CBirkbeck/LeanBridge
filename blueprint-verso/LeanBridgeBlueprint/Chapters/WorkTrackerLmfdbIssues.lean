@@ -6319,9 +6319,9 @@ open Verso.Genre.Manual
   $\Gamma$ of a {{ KNOWL('mf.bianchi.bianchigroup', 'Bianchi group') }} $\textrm{PSL}_2(\mathcal{O}_K)$ that contains the matrices $\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}$ for all $b \in \mathcal{O}_K$, such as $\Gamma_0(\mathcal{N})$.
   ```
 
-* [`mf.bianchi.hecke_algebra`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hecke_algebra_FLQQ_--statement) — Hecke algebra. Kind: Errors in the text. Category: Error or typo.
+* [`mf.bianchi.hecke_algebra`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hecke_algebra_FLQQ_--statement) — Hecke algebra. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  For 𝔭 \| 𝒩, T\_𝔭 = U\_𝔭 is not self-adjoint: on the oldspace of a newform of level 𝒩/𝔭 it has characteristic polynomial X² − a\_𝔭X + N𝔭 (weight 2), with non-real roots when a\_𝔭² \< 4N𝔭. Self-adjointness gives real eigenvalues, not integrality; the eigenvalues are algebraic integers because 𝕋 preserves the integral structure (mf.bianchi.spaces).
+  For 𝔭 \| 𝒩, T\_𝔭 = U\_𝔭 is not self-adjoint: on the oldspace of a newform of level 𝒩/𝔭 it has characteristic polynomial X² − a\_𝔭X + N𝔭 (weight 2), with non-real roots when a\_𝔭² \< 4N𝔭. Self-adjointness gives real eigenvalues, not integrality; the eigenvalues are algebraic integers because 𝕋 preserves the integral structure (mf.bianchi.spaces). Also: Same error as the round BQ entry for mf.bianchi.spaces (mergeBQ/new\_errorsBQ.json, v100). The knowl lets k be any weight (k \>= 0 by mf.bianchi and the recorded correction of mf.bianchi.weight) and says that T preserves the rational and integral structures, from which the round of 29 October pair derives that the eigenvalues are totally real algebraic integers. In weight 0 the cusp forms are Maass forms of Laplace eigenvalue 1 that do not contribute to the cohomology of Gamma\_0(N), where these structures come from for k \> 0 (Eichler-Shimura-Harder); no rational or integral structure is known, and the algebraicity of the eigenvalues is open. All of the LMFDB's data are in weight 2; the editors could instead restrict the weight to k \> 0. This pair is compatible with the round of 29 October pairs (mergeZH/new\_errorsZH.json), which change a later sentence. Added 2026-12-24 at the user's request (decision 30).
 
   Old:
 
@@ -6347,6 +6347,18 @@ open Verso.Genre.Manual
   and hence has real eigenvalues; since $\mathbb{T}$ preserves the rational and integral structures, these are totally real algebraic integers.
   ```
 
+  Old:
+
+  ```
+  and also preserves the rational and integral structures on these.
+  ```
+
+  New:
+
+  ```
+  and, for $k>0$, also preserves the rational and integral structures on these (in weight $0$, where the forms do not contribute to cohomology, no such structures are known).
+  ```
+
 * [`mf.bianchi.hyperbolic3space`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hyperbolic3space_FLQQ_--statement) — Hyperbolic 3-space. Kind: Errors in the text. Category: Error or typo.
 
   Found by the review of 2026-12-04 and checked on 2026-12-07. Without completeness the uniqueness fails: an open ball in hyperbolic 3-space is connected, simply connected and of constant sectional curvature -1. The Killing-Hopf theorem is about complete manifolds.
@@ -6363,9 +6375,9 @@ open Verso.Genre.Manual
   is the unique complete, connected, simply connected Riemannian manifold
   ```
 
-* [`mf.bianchi.newform`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___newform_FLQQ_--statement) — Bianchi newform. Kind: Errors in the text. Category: Error or typo.
+* [`mf.bianchi.newform`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___newform_FLQQ_--statement) — Bianchi newform. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  Conjugate newforms correspond to the embeddings of the Hecke field into ℂ, not to its automorphisms, so it need not be Galois. For example, T₂ on S₂(Γ₀(61)) has characteristic polynomial (x + 1)(x³ − x² − 3x + 1), whose cubic factor has discriminant 148, not a square; so the Hecke field ℚ(a₂) of 61.2.a.b is a non-Galois cubic field, and so is the Hecke field of its base change to ℚ(√−7), where 2 splits and a\_𝔭 = a₂ for 𝔭 \| 2. "an normalised" is a typo.
+  Conjugate newforms correspond to the embeddings of the Hecke field into ℂ, not to its automorphisms, so it need not be Galois. For example, T₂ on S₂(Γ₀(61)) has characteristic polynomial (x + 1)(x³ − x² − 3x + 1), whose cubic factor has discriminant 148, not a square; so the Hecke field ℚ(a₂) of 61.2.a.b is a non-Galois cubic field, and so is the Hecke field of its base change to ℚ(√−7), where 2 splits and a\_𝔭 = a₂ for 𝔭 \| 2. "an normalised" is a typo. Also: Same error as the round BQ entry for mf.bianchi.spaces (mergeBQ/new\_errorsBQ.json, v100): the knowl states that the Hecke eigenvalues of a newform of any weight k are algebraic integers lying in a number field, which comes from the rational and integral structures on cohomology for k \> 0 (Eichler-Shimura-Harder); in weight 0 the forms are Maass forms of Laplace eigenvalue 1 that do not contribute to cohomology, and the algebraicity of their eigenvalues is open. All of the LMFDB's data are in weight 2; the editors could instead restrict the weight to k \> 0. This pair is compatible with the round of 29 October pairs (mergeZH/new\_errorsZH.json): with both, the next sentence reads 'This is a totally real number field'. Added 2026-12-24 at the user's request (decision 30).
 
   Old:
 
@@ -6389,6 +6401,18 @@ open Verso.Genre.Manual
 
   ```
   This is a totally real number field
+  ```
+
+  Old:
+
+  ```
+  the eigenvalue $a_{\frak{p}}$ of $T_{\frak{p}}$ on $F$ is an algebraic integer lying in the *Hecke field* of $F$.
+  ```
+
+  New:
+
+  ```
+  the eigenvalue $a_{\frak{p}}$ of $T_{\frak{p}}$ on $F$ is, for $k>0$, an algebraic integer lying in the *Hecke field* of $F$ (in weight $0$ its algebraicity is open).
   ```
 
 * [`mf.bianchi.sign`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___sign_FLQQ_--statement) — Sign of a Bianchi newform. Kind: Errors in the text. Category: Error or typo.

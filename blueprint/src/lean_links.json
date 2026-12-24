@@ -4946,6 +4946,16 @@
     "riemannHypothesis_iff_zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta",
     "RiemannHypothesis": "Mathlib.NumberTheory.LSeries.RiemannZeta"
   },
+  "lfunction.riemann": {
+    "riemannZeta": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "TauCeti.LFunctions.riemannXi": "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi",
+    "zeta_eq_tsum_one_div_nat_cpow": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "riemannZeta_residue_one": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "orderLE_riemannXi_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
+    "isBigO_riemannZetaData_zeroCountingFunction_sub": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic",
+    "RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros",
+    "RiemannHypothesis.mul_zeroCountingFunction_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros"
+  },
   "lfunction.riemann.euler_product": {
     "riemannZeta_eulerProduct_tprod": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
     "riemannZeta_eulerProduct_hasProd": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries"

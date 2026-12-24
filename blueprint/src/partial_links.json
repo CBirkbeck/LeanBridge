@@ -1662,16 +1662,6 @@
     "AnalyticLFunction.arithmeticCoeff": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic",
     "AnalyticLFunction.isIntegral_arithmeticCoeff_motivicWeight": "LeanBridge.ForMathlib.NumberTheory.LFunction.Basic"
   },
-  "lfunction.riemann": {
-    "riemannZeta": "Mathlib.NumberTheory.LSeries.RiemannZeta",
-    "AnalyticLFunction.zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta",
-    "TauCeti.LFunctions.riemannXi": "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi",
-    "zeta_eq_tsum_one_div_nat_cpow": "Mathlib.NumberTheory.LSeries.RiemannZeta",
-    "riemannZeta_residue_one": "Mathlib.NumberTheory.LSeries.RiemannZeta",
-    "orderLE_riemannXi_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
-    "isBigO_riemannZetaData_zeroCountingFunction_sub": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic",
-    "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
-  },
   "lfunction.symm": {
     "AnalyticLFunction.symmetricPowerEulerFactor": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
     "AnalyticLFunction.IsSymmetricPower": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
