@@ -265,6 +265,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaCoefficients
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaExamples
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality
+import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityAtTwo
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityTwo
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaInvariants
 import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality
