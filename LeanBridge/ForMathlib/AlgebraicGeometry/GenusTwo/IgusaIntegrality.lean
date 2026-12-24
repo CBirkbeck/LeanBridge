@@ -47,7 +47,8 @@ G2-invariants are integral, in residue characteristic `3` too.
   of `y² + 2h(x)y = 4f(x)` are integers for an integral equation.
 * `HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two` (LMFDB `g2c.g2_invariants`): the
   G2-invariants of an equation over a ring in which `2` and the discriminant are invertible are
-  integral over it, in residue characteristic `3` too.
+  integral over it, in residue characteristic `3` too. Deprecated in favour of
+  `HyperellipticEquation.isIntegral_g2Invariants_map_of_injective` (`IgusaIntegralityAtTwo.lean`).
 
 ## References
 
@@ -491,6 +492,9 @@ genus two Weierstrass equation over a subring `R` of a field `K` in which `6 ≠
 discriminant of `E₀` invertible in `R`. Then its G2-invariants over `K` are integral over `R`. This
 extends `HyperellipticEquation.isIntegral_g2Invariants_map` to residue characteristic `3`: for a
 valuation ring `R` of `K` of residue characteristic other than `2`, they lie in `R`. -/
+@[deprecated
+  "use `HyperellipticEquation.isIntegral_g2Invariants_map_of_injective`, which drops `h2`"
+  (since := "2026-12-24")]
 lemma isIntegral_g2Invariants_map_of_isUnit_two [Algebra R K]
     (hR : Function.Injective (algebraMap R K)) (h2 : IsUnit (2 : R)) (h6 : (6 : K) ≠ 0)
     {E₀ : HyperellipticEquation 2 R} (hE₀ : IsUnit E₀.toModel.Δ) (k : Fin 3) :

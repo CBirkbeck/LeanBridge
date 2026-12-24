@@ -36,11 +36,13 @@ code in the LMFDB knowl `lattice.history`.
 * `LeanBridge.ExtendedHamming.generator_mul_transpose_eq_zero` and
   `LeanBridge.ExtendedHamming.vecMulLinear_generator_injective`: the rows of `generator` are
   orthogonal, each to itself too, and linearly independent.
-* `LeanBridge.ExtendedHamming.finrank_code` and `LeanBridge.ExtendedHamming.hammingMinDist_code`:
-  the code has dimension four and minimum distance four.
-* `LeanBridge.ExtendedHamming.isDoublyEven_code`, `LeanBridge.ExtendedHamming.isSelfDual_code` and
-  `LeanBridge.ExtendedHamming.isTypeII_code`: the code is doubly even and Euclidean self-dual, so it
-  is Type II.
+* `LeanBridge.ExtendedHamming.finrank_extendedHammingCode` and
+  `LeanBridge.ExtendedHamming.hammingMinDist_extendedHammingCode`: the code has dimension four and
+  minimum distance four.
+* `LeanBridge.ExtendedHamming.isDoublyEven_extendedHammingCode`,
+  `LeanBridge.ExtendedHamming.isSelfDual_extendedHammingCode` and
+  `LeanBridge.ExtendedHamming.isTypeII_extendedHammingCode`: the code is doubly even and Euclidean
+  self-dual, so it is Type II.
 * `LeanBridge.ExtendedHamming.generatedBy_parityCheck` and
   `LeanBridge.ExtendedHamming.checkedBy_parityCheck`: the rows of `parityCheck` span the code, and
   they check it.
@@ -120,20 +122,21 @@ lemma vecMulLinear_generator_injective : Function.Injective generator.vecMulLine
   decide +kernel
 
 /-- **The extended Hamming code has dimension four.** -/
-lemma finrank_code : finrank (ZMod 2) extendedHammingCode = 4 :=
+lemma finrank_extendedHammingCode : finrank (ZMod 2) extendedHammingCode = 4 :=
   (LinearMap.finrank_range_of_inj vecMulLinear_generator_injective).trans <| finrank_fin_fun _
 
 /-- The extended Hamming code is doubly even: its weights are divisible by four. -/
-lemma isDoublyEven_code : BinaryCode.IsDoublyEven extendedHammingCode :=
+lemma isDoublyEven_extendedHammingCode : BinaryCode.IsDoublyEven extendedHammingCode :=
   BinaryCode.isDoublyEven_generatedBy_iff.mpr ⟨by decide +kernel, generator_mul_transpose_eq_zero⟩
 
 /-- The extended Hamming code is Euclidean self-dual. -/
-lemma isSelfDual_code : extendedHammingCode.IsSelfDual :=
-  isDoublyEven_code.isSelfOrthogonal.isSelfDual_of_card_le_two_mul_finrank <| by simp [finrank_code]
+lemma isSelfDual_extendedHammingCode : extendedHammingCode.IsSelfDual :=
+  isDoublyEven_extendedHammingCode.isSelfOrthogonal.isSelfDual_of_card_le_two_mul_finrank <| by
+    simp [finrank_extendedHammingCode]
 
 /-- **The extended Hamming code is a Type II code**: doubly even and Euclidean self-dual. -/
-lemma isTypeII_code : BinaryCode.IsTypeII extendedHammingCode :=
-  isDoublyEven_code.isTypeII isSelfDual_code
+lemma isTypeII_extendedHammingCode : BinaryCode.IsTypeII extendedHammingCode :=
+  isDoublyEven_extendedHammingCode.isTypeII isSelfDual_extendedHammingCode
 
 /-- The rows of `parityCheck` also span the extended Hamming code. -/
 lemma generatedBy_parityCheck : parityCheck.generatedBy = extendedHammingCode := by
@@ -144,10 +147,10 @@ lemma generatedBy_parityCheck : parityCheck.generatedBy = extendedHammingCode :=
 weight whose first seven coordinates lie in the `[7, 4]` Hamming code. -/
 lemma checkedBy_parityCheck : parityCheck.checkedBy = extendedHammingCode :=
   (checkedBy_eq_euclideanDual_generatedBy _).trans <|
-    generatedBy_parityCheck ▸ isSelfDual_code.euclideanDual_eq
+    generatedBy_parityCheck ▸ isSelfDual_extendedHammingCode.euclideanDual_eq
 
 /-- **The extended Hamming code has minimum distance four**, so it corrects one error. -/
-lemma hammingMinDist_code :
+lemma hammingMinDist_extendedHammingCode :
     (extendedHammingCode : Set (Fin 8 → ZMod 2)).hammingMinDist = 4 := by
   have h0 : generator.row 0 ≠ 0 := by decide
   have hrow : generator.row 0 ∈ extendedHammingCode := generator.row_mem_generatedBy 0
@@ -156,13 +159,14 @@ lemma hammingMinDist_code :
   · decide
   · rw [← Submodule.coe_toAddSubgroup, Set.le_hammingMinDist_iff_hammingNorm fun h ↦ h0 <|
       AddSubgroup.mem_bot.mp <| h ▸ hrow]
-    exact fun x hx hx0 ↦ Nat.le_of_dvd (hammingNorm_pos_iff.mpr hx0) (isDoublyEven_code x hx)
+    exact fun x hx hx0 ↦ Nat.le_of_dvd (hammingNorm_pos_iff.mpr hx0)
+      (isDoublyEven_extendedHammingCode x hx)
 
 /-- **The Construction A lattice of the extended Hamming code**: the integer vectors of `ℚ⁸` whose
 reduction modulo two lies in `extendedHammingCode`, with the dot product halved. -/
 def constructionALattice : IntegralLattice (Fin 8 → ℚ) :=
   integralLattice 2 extendedHammingCode.toAddSubgroup
-    (TwoPowCode.isTypeII_one_iff.mpr isTypeII_code).le_euclideanDual
+    (TwoPowCode.isTypeII_one_iff.mpr isTypeII_extendedHammingCode).le_euclideanDual
 
 /-- **The Construction A lattice of the extended Hamming code is positive definite.** -/
 lemma isPosDef_constructionALattice : constructionALattice.IsPosDef :=
@@ -170,11 +174,11 @@ lemma isPosDef_constructionALattice : constructionALattice.IsPosDef :=
 
 /-- **The Construction A lattice of the extended Hamming code is even.** -/
 lemma isEven_constructionALattice : constructionALattice.IsEven :=
-  isEven_integralLattice_two_of_isDoublyEven isDoublyEven_code
+  isEven_integralLattice_two_of_isDoublyEven isDoublyEven_extendedHammingCode
 
 /-- **The Construction A lattice of the extended Hamming code is unimodular.** -/
 lemma isUnimodular_constructionALattice : constructionALattice.IsUnimodular :=
-  isUnimodular_integralLattice_toAddSubgroup_of_isSelfDual 2 isSelfDual_code
+  isUnimodular_integralLattice_toAddSubgroup_of_isSelfDual 2 isSelfDual_extendedHammingCode
 
 /-- **The Construction A lattice of the extended Hamming code has rank eight.** -/
 lemma finrank_constructionALattice : finrank ℤ constructionALattice = 8 :=
@@ -184,8 +188,8 @@ lemma finrank_constructionALattice : finrank ℤ constructionALattice = 8 :=
 is isometric to the Construction A lattice of the extended binary Hamming code. -/
 lemma nonempty_isometry_typeE₈RootLattice_constructionALattice :
     Nonempty (Isometry typeE₈RootLattice constructionALattice) :=
-  ConstructionA.nonempty_isometry_typeE₈RootLattice_integralLattice_of_isTypeII isTypeII_code <|
-    Fintype.card_fin 8
+  ConstructionA.nonempty_isometry_typeE₈RootLattice_integralLattice_of_isTypeII
+    isTypeII_extendedHammingCode <| Fintype.card_fin 8
 
 end ExtendedHamming
 
