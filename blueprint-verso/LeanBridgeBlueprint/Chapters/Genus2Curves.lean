@@ -225,7 +225,7 @@ except when $`J_4` is also zero, in which case
 
 $$`(g_1,g_2,g_3) = (0,\,0,\,J_6^5 / J_{10}^3).\qquad\qquad\quad`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map`, `HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two`, `HyperellipticEquation.igusa_four`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map_of_injective`, `HyperellipticEquation.exists_g2Invariants_eq_algebraMap`, `HyperellipticEquation.igusa_four`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_invariants"}[]
 :::

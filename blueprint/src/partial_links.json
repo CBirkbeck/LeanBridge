@@ -999,8 +999,8 @@
     "HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
     "GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaTheorem",
     "HyperellipticEquation.g2Invariants_mem_range_algebraMap": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "HyperellipticEquation.isIntegral_g2Invariants_map": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaRationality",
-    "HyperellipticEquation.isIntegral_g2Invariants_map_of_isUnit_two": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality",
+    "HyperellipticEquation.isIntegral_g2Invariants_map_of_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityAtTwo",
+    "HyperellipticEquation.exists_g2Invariants_eq_algebraMap": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegralityAtTwo",
     "HyperellipticEquation.igusa_four": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaDiscriminant"
   },
   "g2c.galois_rep": {
