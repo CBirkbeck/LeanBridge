@@ -69,8 +69,8 @@
     "AlgebraicGeometry.Scheme.abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
-    "AlgebraicGeometry.Scheme.isFinite_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
-    "AlgebraicGeometry.Scheme.not_isClosedImmersion_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
+    "AlgebraicGeometry.Scheme.isClosedImmersion_abelJacobiMorphism_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiEmbedding",
+    "AlgebraicGeometry.Scheme.not_isIso_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
     "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
   },
   "ag.modcurve.x0": {
@@ -268,8 +268,8 @@
     "AlgebraicGeometry.Scheme.abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian",
-    "AlgebraicGeometry.Scheme.isFinite_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
-    "AlgebraicGeometry.Scheme.not_isClosedImmersion_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
+    "AlgebraicGeometry.Scheme.isClosedImmersion_abelJacobiMorphism_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiEmbedding",
+    "AlgebraicGeometry.Scheme.not_isIso_abelJacobiMorphism": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AbelJacobiMorphism",
     "AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
   },
   "av.fq.l-polynomial": {

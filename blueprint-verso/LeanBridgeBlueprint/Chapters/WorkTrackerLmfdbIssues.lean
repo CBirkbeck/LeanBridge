@@ -195,6 +195,22 @@ open Verso.Genre.Manual
   and $f(x,y,z)$ is a homogeneous polynomial of degree $g+1$, the variable $w$ having weight $(g+1)/2$. When $g$ is even, $Y$ has a divisor of odd degree $g-1$ defined over $k$, so $Y\cong\mathbb{P}^1$ and $X$ has a Weierstrass model over $k$.
   ```
 
+* [`ag.jacobian`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___jacobian_FLQQ_--statement) — Jacobian of a curve. Kind: Errors in the text, Duplicates, Suggested recategorisations. Category: Error or typo (for the editors to decide); Duplicate; Suggested category: av.
+
+  The Torelli sentence is false as written over a field where curves of genus 0 or 1 can lack rational points, such as Q. Genus 0: a conic with no rational point (x² + y² + z² = 0) and P¹ over Q both have the zero Jacobian, but they are not isomorphic. Genus 1: a genus-one curve with no rational point, such as Selmer's 3x³ + 4y³ + 5z³ = 0, is not isomorphic to its Jacobian E, although E is its own Jacobian. In genus at least 2 the statement holds over every field (Serre, appendix to Lauter, J. Algebraic Geom. 10 (2001)): over the algebraic closure an isomorphism of principally polarised Jacobians is ±f\_\* for an isomorphism f of the curves, unique once the sign is fixed, hence defined over the base field. 'Over an algebraically closed field' would also make the sentence true. Over a finite field every curve of genus 0 or 1 has a rational point, so av.fq.jacobian, which transcludes this knowl, is not affected. Found in round CM (the review of CM2\_abeljacobi), 2026-12-24; recorded under the user's decisions 15 and 30 of 2026-12-23 (errors are recorded, and reported together later). — Duplicate: Duplicates 'av.fq.jacobian': the second includes the first. — Suggested recategorisation: Defines the Jacobian as a principally polarised abelian variety (Abel–Jacobi map, Torelli), so it belongs with the abelian varieties.
+
+  Old:
+
+  ```
+  if $X$ and $Y$ are curves whose Jacobians are isomorphic
+  ```
+
+  New:
+
+  ```
+  if $X$ and $Y$ are curves of genus at least 2 whose Jacobians are isomorphic
+  ```
+
 * [`ag.kodaira_dimension`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___kodaira_dimension_FLQQ_--statement) — Kodaira dimension. Kind: Errors in the text, Duplicates. Category: Error or typo; Duplicate.
 
   For a nonempty connected proper variety P₀ = h⁰(X, 𝒪\_X) = 1, so "P\_d = 0 for all d" with d ≥ 0 never holds; the condition is for d ≥ 1. X must also be projective (or proper): otherwise H⁰(X, K\^\{⊗d\}) can be infinite-dimensional, for example for X = 𝔸¹, and P\_d is not defined. — Duplicate: Duplicates 'hmsurface.kodaira\_dimension': same notion.
@@ -343,19 +359,15 @@ open Verso.Genre.Manual
   homogeneous polynomials in $K[x_0,\dots,x_n]$
   ```
 
+# Background › Algebraic geometry (16–30 of 39)
+
 * [`ag.aut_group`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___aut_group_FLQQ_--statement) — Automorphism group. Kind: Duplicates. Category: Duplicate.
 
   Duplicates 'av.aut\_group': word for word, and g2c.aut\_grp is a near copy.
 
-# Background › Algebraic geometry (16–30 of 39)
-
 * [`ag.geom_simple`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___geom_simple_FLQQ_--statement) — Geometrically simple. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
 
   Duplicates 'av.geometrically\_simple': same notion. — Suggested recategorisation: Geometrically simple abelian variety; duplicates av.geometrically\_simple.
-
-* [`ag.jacobian`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___jacobian_FLQQ_--statement) — Jacobian of a curve. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: av.
-
-  Duplicates 'av.fq.jacobian': the second includes the first. — Suggested recategorisation: Defines the Jacobian as a principally polarised abelian variety (Abel–Jacobi map, Torelli), so it belongs with the abelian varieties.
 
 * [`ag.modcurve.x0`](https://cbirkbeck.github.io/LeanBridge/Background/Algebraic-geometry/#--informal-preview-_FLQQ_ag___modcurve___x0_FLQQ_--statement) — Modular curve \$X\_0(N)\$. Kind: Duplicates, Suggested recategorisations. Category: Duplicate; Suggested category: modcurve.
 
