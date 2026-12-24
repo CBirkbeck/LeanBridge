@@ -5,7 +5,9 @@ For each n with at least two listed generators (by default; see --min-rank and -
 script writes `k <= finrank`, where k is the number of generators, proved with
 `le_finrank_congruentNumberCurve_of_certificate`. For k = 1 it uses
 `one_le_finrank_congruentNumberCurve_of_y_ne_zero` instead: a point with y != 0 has infinite order,
-so no certificate is needed (--rank-one-certificate keeps the general certificate for k = 1). Every point is checked on the curve, the
+so no certificate is needed (--rank-one-certificate keeps the general certificate for k = 1). For
+each n it also writes that n is a congruent number, from the bound on the rank with
+`Rat.isCongruentNumber_of_finrank_pos`. Every point is checked on the curve, the
 x-coordinates of the 2^k - 1 nonempty sums are recomputed here, and for each one a witness that x,
 x - n or x + n is not a square is searched (a negative value, or a prime p with a*b not a square mod
 p for x = a/b), and the same for the three translates by the points of order 2. Lean checks all of
@@ -17,9 +19,10 @@ number data (file CN.MWgroup, https://www.lmfdb.org/EllipticCurve/Q/CongruentNum
 Usage: python scripts/congruent_number_rank.py CN.MWgroup OUTPUT.lean [--min-rank K] [--max-rank K]
            [--min-n N] [--max-n N] [--rank-one-certificate]
 
-The whole file for n <= 3000 is about 0.4 MB with the default --min-rank 2. The 1492 curves with
-exactly one generator (--min-rank 1 --max-rank 1) take 0.8 MB, and are written in three parts
-by n (CongruentNumberRankOne_part_{0,1,2}.lean). For the file of a single curve, or one file for
+The whole file for n <= 3000 is about 0.5 MB with the default --min-rank 2. The 1492 curves with
+exactly one generator (--min-rank 1 --max-rank 1) take 1.2 MB (CongruentNumberRankOne.lean), and the
+31 curves with four generators (--min-rank 4 --max-n 1000000) 0.25 MB
+(CongruentNumberRankFour.lean). For the file of a single curve, or one file for
 each curve, see scripts/congruent_number_rank_curve.py.
 """
 import argparse
@@ -105,6 +108,16 @@ def sum_coords(pts):
     return s + [p] + [chord(p, q) for q in s]
 
 
+def theorem_congruent(n, k):
+    """The Lean theorem that n is a congruent number, from the theorem `k ≤ finrank`."""
+    return """
+/-- `{n}` is a congruent number, since `E_{n}` has positive rank. -/
+theorem _root_.Rat.isCongruentNumber_{n} : ({n} : ℚ).IsCongruentNumber :=
+  Rat.isCongruentNumber_of_finrank_pos (by norm_num)
+    (Nat.zero_lt_of_lt {word}_le_finrank_congruentNumberCurve_{n})
+""".format(n=n, word=WORDS[k])
+
+
 def theorem_rank_one(n, p):
     """The Lean theorem `1 ≤ finrank` for the point `p` of E_n with y != 0."""
     x, y = p
@@ -149,22 +162,26 @@ theorem {word}_le_finrank_congruentNumberCurve_{n} :
 
 
 def theorem_any_order(n, pts, rank_one_certificate=False):
-    """`theorem` for the first ordering of `pts` for which every chord is defined."""
+    """`theorem` for the first ordering of `pts` for which every chord is defined, and
+    `theorem_congruent`."""
     for perm in itertools.permutations(pts):
         try:
-            return theorem(n, list(perm), rank_one_certificate)
+            return theorem(n, list(perm), rank_one_certificate) + theorem_congruent(n, len(pts))
         except (ValueError, ZeroDivisionError):
             continue
     raise ValueError("no certificate for n = %d" % n)
 
 
-def generators(path, max_n=None):
+def generators(path, max_n=None, min_rank=1):
+    """The generators listed for each n; lines with fewer than `min_rank` are skipped unread."""
     out = {}
     for line in open(path, encoding="utf-8"):
         a, b = line.rstrip("\n").split("\t")
         n = int(a)
         if max_n is not None and n > max_n:
             break
+        if b.count("[") - 1 < min_rank:
+            continue
         s = b.strip()[1:-1]
         pts = []
         for part in s.split("],[") if s else []:
@@ -205,7 +222,7 @@ def main():
     ap.add_argument("--rank-one-certificate", action="store_true",
                     help="for k = 1, use the general certificate instead of y != 0")
     args = ap.parse_args()
-    gens = generators(args.data, args.max_n)
+    gens = generators(args.data, args.max_n, args.min_rank)
     thms, count, failed = [], {}, []
     for n in sorted(gens):
         k = len(gens[n])
@@ -229,7 +246,8 @@ def main():
         rng_lean = "`%d ≤ n ≤ %d`" % (args.min_n, args.max_n)
     text = ("For each %s for which the LMFDB congruent number data (file `CN.MWgroup`) lists %s of "
             "`E_n(ℚ)`, this file proves that the rank of `E_n` is at least the number of generators "
-            "listed. The points are those generators" % (rng_lean, which))
+            "listed, and that `n` is a congruent number. The points are those generators"
+            % (rng_lean, which))
     if args.max_rank == 1 and not args.rank_one_certificate:
         text += (", and `one_le_finrank_congruentNumberCurve_of_y_ne_zero` checks that the generator "
                  "is a point with `y ≠ 0`, so of infinite order.")

@@ -22,10 +22,11 @@ The certificates for the generators listed in the LMFDB, for `n ≤ 3000`, are i
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` (rank at least `2` and `3`),
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankFour` (the 31 curves of rank `4` with
 `n ≤ 10⁶`, the largest rank in the LMFDB data) and
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne_part_0` to `_part_2` (rank at least `1`,
-by `one_le_finrank_congruentNumberCurve_of_y_ne_zero`: one point with `y ≠ 0` is enough, which is
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` (rank at least `1`, by
+`one_le_finrank_congruentNumberCurve_of_y_ne_zero`: one point with `y ≠ 0` is enough, which is
 cheaper to check than the certificate), written by `scripts/congruent_number_rank.py`;
-`scripts/congruent_number_rank_curve.py` writes the file of a single curve.
+`scripts/congruent_number_rank_curve.py` writes the file of a single curve. For each curve they also
+prove that `n` is a congruent number, from the bound on the rank.
 
 ## Main results
 
@@ -35,6 +36,7 @@ cheaper to check than the certificate), written by `scripts/congruent_number_ran
   certificate for each of their `2 ^ k - 1` nonempty sums give rank at least `k`.
 * `WeierstrassCurve.one_le_finrank_congruentNumberCurve_of_y_ne_zero`: a point `(x, y)` with
   `y ≠ 0` gives rank at least `1`.
+* `Rat.isCongruentNumber_of_finrank_pos`: if the rank of `E_n` is positive, `n` is congruent.
 -/
 
 open WeierstrassCurve Affine
@@ -233,6 +235,15 @@ theorem one_le_finrank_congruentNumberCurve_of_y_ne_zero (hn : n ≠ 0) {x y : �
     ← isAddTorsion_iff_isTorsion_int]
   exact fun htors => hy (y_eq_zero_of_isOfFinAddOrder_congruentNumberCurve hn
     (h := nonsingular_congruentNumberCurve_of_sq_eq hn h) (htors _))
+
+/-- **If `E_n(ℚ)` has positive rank, then `n` is congruent**, for a positive rational `n`: the group
+is then infinite. For integers this is one direction of `Rat.isCongruentNumber_iff_finrank_pos`; for
+a rational `n` it applies to numerals without casts. -/
+theorem _root_.Rat.isCongruentNumber_of_finrank_pos {n : ℚ} (hn : 0 < n)
+    (h : 0 < Module.finrank ℤ (congruentNumberCurve n).toAffine.Point) : n.IsCongruentNumber := by
+  refine Rat.isCongruentNumber_of_infinite hn (not_finite_iff_infinite.mp fun _ ↦ h.ne' ?_)
+  rw [Module.finrank_eq_zero_iff_isTorsion, ← isAddTorsion_iff_isTorsion_int]
+  exact isAddTorsion_of_finite
 
 /-- Evaluates `sumCoords` and `ChordsDefined` on explicit points, for the certificates. -/
 macro "sum_coords_norm_num" : tactic =>
