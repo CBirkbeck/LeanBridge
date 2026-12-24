@@ -105,7 +105,8 @@ noncomputable def directionalDeriv (E : Matrix l l ℂ) (F : SiegelUpperHalfSpac
 
 /-- The **Jacobian** `det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω)` of four functions `Fᵢ` on `ℋ₂` of weights
 `kᵢ`, where `Ω = (τ, z; z, ω)`. For Siegel modular forms `Fᵢ` of weights `kᵢ` on `Γ`, it is a
-Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`, which is not proved here. -/
+Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`
+(`SiegelUpperHalfSpace.jacobianDet_mem_scalarModularForms`). -/
 noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → ℂ) (k : Fin 4 → ℕ)
     (Ω : SiegelUpperHalfSpace (Fin 2)) : ℂ :=
   (of fun i ↦ ![k i * F i Ω, directionalDeriv !![1, 0; 0, 0] (F i) Ω,
@@ -113,8 +114,9 @@ noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → �
 
 /-- The **graded ring** `M_*(Γ) = ⊕_{k ≥ 0} M_k(Γ)` of scalar-valued Siegel modular forms of
 degree `n` on `Γ` (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_4`), as the sum of
-the spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. The sum is direct, and a subalgebra,
-which is not proved here. -/
+the spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. The sum is direct, and a subalgebra, which
+is not proved here, except that the sum is direct for `Sp(4, ℤ)`
+(`SiegelUpperHalfSpace.iSupIndep_scalarModularForms`). -/
 noncomputable def gradedModularForms : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, scalarModularForms k Γ
 

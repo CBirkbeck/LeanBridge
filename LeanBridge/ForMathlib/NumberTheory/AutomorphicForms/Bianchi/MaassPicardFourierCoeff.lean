@@ -149,7 +149,7 @@ lemma toComplex_ne_zero (hn : n ≠ 0) : (n : ℂ) ≠ 0 :=
 lemma two_pi_mul_norm_pos (hn : n ≠ 0) : 0 < 2 * π * ‖(n : ℂ)‖ :=
   mul_pos two_pi_pos (norm_pos_iff.mpr (toComplex_ne_zero hn))
 
-lemma isOpen_setOf_snd_pos : IsOpen {p : ℂ × ℝ | 0 < p.2} :=
+lemma isOpen_setOfPred_snd_pos : IsOpen {p : ℂ × ℝ | 0 < p.2} :=
   isOpen_lt continuous_const continuous_snd
 
 lemma re_ofReal_add_ofReal_mul_I : ((s : ℂ) + t * I).re = s := by
@@ -289,7 +289,7 @@ lemma hasDerivAt_picardFourierCoeff (hg : ContDiffOn ℝ 1 g {p | 0 < p.2}) (hy 
     HasDerivAt (picardFourierCoeff g n) (picardFourierCoeff (fun p ↦ fderiv ℝ g p (0, 1)) n y)
       y := by
   have hD : ContinuousOn (fun p : ℂ × ℝ ↦ fderiv ℝ g p (0, 1)) {p | 0 < p.2} :=
-    (hg.continuousOn_fderiv_of_isOpen isOpen_setOf_snd_pos le_rfl).clm_apply continuousOn_const
+    (hg.continuousOn_fderiv_of_isOpen isOpen_setOfPred_snd_pos le_rfl).clm_apply continuousOn_const
   have hsub : Metric.closedBall y (y / 2) ⊆ Ioi 0 := fun s hs ↦ by
     have h : |s - y| ≤ y / 2 := Metric.mem_closedBall.mp hs
     have h' : -(y / 2) ≤ s - y := (abs_le.mp h).1
@@ -303,7 +303,7 @@ lemma hasDerivAt_picardFourierCoeff (hg : ContDiffOn ℝ 1 g {p | 0 < p.2}) (hy 
     have hd : HasDerivAt (fun r : ℝ ↦ (x, r)) ((0 : ℂ), (1 : ℝ)) s :=
       (hasDerivAt_const s x).prodMk (hasDerivAt_id' s)
     exact ((hg.differentiableOn one_ne_zero (x, s) hs).differentiableAt
-      (isOpen_setOf_snd_pos.mem_nhds hs)).hasFDerivAt.comp_hasDerivAt s hd
+      (isOpen_setOfPred_snd_pos.mem_nhds hs)).hasFDerivAt.comp_hasDerivAt s hd
   have hc (s : ℝ) (hs : 0 < s) :
       Continuous fun x : ℂ ↦ cexp (-(2 * π * I * ((n : ℂ) * x).re)) * g (x, s) :=
     continuous_cexp_mul_comp_prodMk hg.continuousOn hs
@@ -322,7 +322,7 @@ lemma hasDerivAt_picardFourierCoeff (hg : ContDiffOn ℝ 1 g {p | 0 < p.2}) (hy 
 
 lemma contDiffOn_fderiv_apply (hf : ContDiffOn ℝ ∞ f {p | 0 < p.2}) :
     ContDiffOn ℝ ∞ (fun q ↦ fderiv ℝ f q u) {p | 0 < p.2} :=
-  (hf.fderiv_of_isOpen isOpen_setOf_snd_pos le_rfl).clm_apply contDiffOn_const
+  (hf.fderiv_of_isOpen isOpen_setOfPred_snd_pos le_rfl).clm_apply contDiffOn_const
 
 variable (x w) in
 lemma hasDerivAt_comp_line (hf : ContDiffOn ℝ ∞ f {p | 0 < p.2}) (hy : 0 < y) :
@@ -331,14 +331,14 @@ lemma hasDerivAt_comp_line (hf : ContDiffOn ℝ ∞ f {p | 0 < p.2}) (hy : 0 < y
     simpa using (((hasDerivAt_id t).ofReal_comp.mul_const w).const_add x).prodMk
       (hasDerivAt_const t y)
   exact ((hf.differentiableOn (by simp) _ hy).differentiableAt
-    (isOpen_setOf_snd_pos.mem_nhds hy)).hasFDerivAt.comp_hasDerivAt t hd
+    (isOpen_setOfPred_snd_pos.mem_nhds hy)).hasFDerivAt.comp_hasDerivAt t hd
 
 lemma fderiv_add_apply_eq (hf : ∀ p : ℂ × ℝ, 0 < p.2 → f (p.1 + x, p.2) = f p) {p : ℂ × ℝ}
     (hp : 0 < p.2) : fderiv ℝ f (p.1 + x, p.2) u = fderiv ℝ f p u := by
   have e (q : ℂ × ℝ) : q + (x, (0 : ℝ)) = (q.1 + x, q.2) :=
     Prod.ext rfl (add_zero q.2)
   have h : (fun q ↦ f (q + (x, (0 : ℝ)))) =ᶠ[nhds p] f :=
-    Filter.eventually_of_mem (isOpen_setOf_snd_pos.mem_nhds hp) fun q hq ↦
+    Filter.eventually_of_mem (isOpen_setOfPred_snd_pos.mem_nhds hp) fun q hq ↦
       (congrArg f (e q)).trans (hf q hq)
   rw [← e, ← fderiv_comp_add_right, h.fderiv_eq]
 

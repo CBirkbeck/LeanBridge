@@ -31,8 +31,8 @@ increasing rams this says that `r_k` lies in `𝓡_1^{e₀ ε p ^ (k - 1)}`, as 
   denominator and the numerator of `α` say that `(p ^ k - 1) α` is an integer prime to `p`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.natCast_mul_div_notMem_ramSet`: the set `𝓡_1^z` of
   the knowl as written does not contain `p z / (p - 1)`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.ramSet_eq_setOf`: the sets of the knowl as written
-  are defined by the strict bound `α < p z / (p - 1)`, also when `k = 1`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.ramSet_eq_setOfPred`: the sets of the knowl as
+  written are defined by the strict bound `α < p z / (p - 1)`, also when `k = 1`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.possibleRamSet_eq_ramSet_union`: the corrected set
   is the set of the knowl as written together with `p z / (p - 1)` when `k = 1`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.isGeometricRam_or_isArithmeticRam_iff`: a ram is
@@ -129,7 +129,7 @@ variable (n) in
 `z`, the set `𝓡_k^z` of LMFDB `lf.rams` as written consists of the positive rationals `α` with
 denominator dividing `p ^ k - 1` and numerator prime to `p` such that `α < p z / (p - 1)`, also
 when `k = 1`. -/
-lemma ramSet_eq_setOf : ramSet p k n =
+lemma ramSet_eq_setOfPred : ramSet p k n =
     {α : ℚ | 0 < α ∧ α.den ∣ p ^ k - 1 ∧ ¬(p : ℤ) ∣ α.num ∧ α < p * n / (p - 1)} := by
   ext α
   by_cases hk : k = 1
@@ -146,7 +146,7 @@ number `z`, the set `𝓡_k^z` of possible rams is the set of the knowl as writt
 `k = 1`, the arithmetic ram `p z / (p - 1)`. -/
 lemma possibleRamSet_eq_ramSet_union :
     possibleRamSet p k n = ramSet p k n ∪ {α : ℚ | k = 1 ∧ 0 < α ∧ α = p * n / (p - 1)} := by
-  rw [ramSet_eq_setOf]
+  rw [ramSet_eq_setOfPred]
   ext α
   simp only [possibleRamSet, Set.mem_ofPred_eq, Set.mem_union]
   tauto

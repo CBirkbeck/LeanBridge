@@ -126,7 +126,7 @@ private lemma eq_one_or_eq_neg_one
 
 /-! ### Null sets -/
 
-private lemma invariantMeasure_setOf_linear_eq_zero {a b c : ℝ} (h : ¬(a = 0 ∧ b = 0 ∧ c = 0)) :
+private lemma invariantMeasure_setOfPred_linear_eq_zero {a b c : ℝ} (h : ¬(a = 0 ∧ b = 0 ∧ c = 0)) :
     invariantMeasure (Fin 2) {Z | a * (Z.val 0 0).im + b * (Z.val 0 1).im + c * (Z.val 1 1).im =
       0} = 0 := by
   let p : MvPolynomial (Sym2 (Fin 2) ⊕ Sym2 (Fin 2)) ℝ :=
@@ -145,12 +145,12 @@ private lemma invariantMeasure_setOf_linear_eq_zero {a b c : ℝ} (h : ¬(a = 0 
     · simpa using hv (Pi.single (.inr s(0, 0)) 1)
     · simpa using hv (Pi.single (.inr s(0, 1)) 1)
     · simpa using hv (Pi.single (.inr s(1, 1)) 1)
-  refine measure_mono_null (fun Z hZ ↦ ?_) (invariantMeasure_setOf_eval_eq_zero hp)
+  refine measure_mono_null (fun Z hZ ↦ ?_) (invariantMeasure_setOfPred_eval_eq_zero hp)
   rw [mem_ofPred_eq, hev]
   simpa [toCoords_apply] using hZ
 
 variable {U} in
-private lemma invariantMeasure_setOf_parabolicWeight_eq (h₁ : U ≠ 1) (h₂ : U ≠ -1) :
+private lemma invariantMeasure_setOfPred_parabolicWeight_eq (h₁ : U ≠ 1) (h₂ : U ≠ -1) :
     invariantMeasure (Fin 2) {Z | parabolicWeight (leviR U • Z) = parabolicWeight Z} = 0 := by
   have hne : ¬(((3 * U.1 0 0 ^ 2 + 2 * U.1 0 0 * U.1 1 0 + 4 * U.1 1 0 ^ 2 : ℤ) : ℝ) - 3 = 0 ∧
       ((6 * U.1 0 0 * U.1 0 1 + 2 * (U.1 0 0 * U.1 1 1 + U.1 0 1 * U.1 1 0) +
@@ -161,7 +161,7 @@ private lemma invariantMeasure_setOf_parabolicWeight_eq (h₁ : U ≠ 1) (h₂ :
       (by exact_mod_cast sub_eq_zero.mp e₂) (by exact_mod_cast sub_eq_zero.mp e₃) with h | h
     · exact h₁ h
     · exact h₂ h
-  refine measure_mono_null (fun Z hZ ↦ ?_) (invariantMeasure_setOf_linear_eq_zero hne)
+  refine measure_mono_null (fun Z hZ ↦ ?_) (invariantMeasure_setOfPred_linear_eq_zero hne)
   rw [mem_ofPred_eq] at hZ ⊢
   rw [parabolicWeight_leviR_smul, parabolicWeight] at hZ
   linarith
@@ -174,7 +174,7 @@ private lemma ae_parabolicWeight_ne : ∀ᵐ Z ∂invariantMeasure (Fin 2), ∀ 
       {Z | parabolicWeight (leviR U • Z) = parabolicWeight Z}) =
         invariantMeasure (Fin 2) {Z | parabolicWeight (leviR U • Z) = parabolicWeight Z} :=
     measure_preimage_smul (invariantMeasure (Fin 2)) (leviR V) _
-  rw [invariantMeasure_setOf_parabolicWeight_eq h₁ h₂] at h₃
+  rw [invariantMeasure_setOfPred_parabolicWeight_eq h₁ h₂] at h₃
   rw [ae_iff]
   simpa using h₃
 
@@ -210,7 +210,7 @@ private lemma le_parabolicWeight_leviR_smul :
     mul_nonneg hT.le (hq₀ r s)]
 
 variable (Z) in
-private lemma finite_setOf_parabolicWeight_le (c : ℝ) :
+private lemma finite_setOfPred_parabolicWeight_le (c : ℝ) :
     {U : GL (Fin 2) ℤ | parabolicWeight (leviR U • Z) ≤ c}.Finite := by
   have hT : 0 < (Z.val 0 0).im + (Z.val 1 1).im := add_pos (im_zero_zero_pos Z) (im_one_one_pos Z)
   generalize hm : ((Z.val 0 0).im * (Z.val 1 1).im - (Z.val 0 1).im ^ 2) /
@@ -244,7 +244,7 @@ private lemma exists_forall_parabolicWeight_le : ∃ V : GL (Fin 2) ℤ, ∀ U :
   have h₁ : (1 : GL (Fin 2) ℤ) ∈ {U | parabolicWeight (leviR U • Z) ≤ parabolicWeight Z} := by
     simp [leviR_one]
   rcases Set.exists_min_image _ (fun U : GL (Fin 2) ℤ ↦ parabolicWeight (leviR U • Z))
-    (finite_setOf_parabolicWeight_le Z _) ⟨1, h₁⟩ with ⟨V, hV, hmin⟩
+    (finite_setOfPred_parabolicWeight_le Z _) ⟨1, h₁⟩ with ⟨V, hV, hmin⟩
   refine ⟨V, fun U ↦ ?_⟩
   by_cases hU : parabolicWeight (leviR U • Z) ≤ parabolicWeight Z
   · exact hmin U hU

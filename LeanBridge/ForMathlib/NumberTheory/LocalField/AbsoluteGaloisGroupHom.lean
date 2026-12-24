@@ -23,8 +23,8 @@ intermediate field of the Galois extension `K̄/K` is the fixed field of its fix
 * `IsNonarchimedeanLocalField.finite_continuousMonoidHom_absoluteGaloisGroup`: for a finite
   extension `K` of `ℚ_p` and a finite Hausdorff group `G`, there are finitely many continuous
   homomorphisms `Gal(K̄/K) → G`.
-* `IsNonarchimedeanLocalField.finite_setOf_finrank_eq`: a finite extension `K` of `ℚ_p` has finitely
-  many extensions of degree `n ≠ 0` inside `K̄`.
+* `IsNonarchimedeanLocalField.finite_setOfPred_finrank_eq`: a finite extension `K` of `ℚ_p` has
+  finitely many extensions of degree `n ≠ 0` inside `K̄`.
 * `Padic.finite_continuousMonoidHom_absoluteGaloisGroup` (LMFDB `nf.inertial_height_function`):
   the set `Hom(Γ_{ℚ_p}, G)` of continuous homomorphisms `Gal(ℚ̄_p/ℚ_p) → G` is finite for every
   finite Hausdorff group `G`.
@@ -69,7 +69,7 @@ lemma finite_continuousMonoidHom_absoluteGaloisGroup (p : ℕ) [Fact p.Prime] [A
 extension `K` of `ℚ_p` and `n ≠ 0`, finitely many intermediate fields of `K̄/K` have degree `n` over
 `K`. Their fixing subgroups are open subgroups of index `n` of the topologically finitely generated
 group `Gal(K̄/K)`, of which there are finitely many, and they determine the fields. -/
-lemma finite_setOf_finrank_eq (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] K] [Module.Finite ℚ_[p] K]
+lemma finite_setOfPred_finrank_eq (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] K] [Module.Finite ℚ_[p] K]
     [ValuativeExtension ℚ_[p] K] {n : ℕ} (hn : n ≠ 0) :
     {L : IntermediateField K (AlgebraicClosure K) | Module.finrank K L = n}.Finite := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective

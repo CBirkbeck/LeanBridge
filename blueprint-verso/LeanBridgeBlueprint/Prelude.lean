@@ -47,9 +47,13 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.BaseChangeInvariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Descent
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisAction
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisGroup
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GaloisOrbits
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.GeometricGaloisGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Passport
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.BranchPoints
@@ -81,7 +85,6 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.StandardGenerators
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.TwoChartQuotient
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.CanonicalHeightBaseChange
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.EverywhereGoodReduction
-import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.IntegralPoints
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.LocalData
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.MordellWeilGenerators
@@ -95,6 +98,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BaseChangeCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRingRat
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinitionExample
@@ -106,9 +110,12 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllIma
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GenusOneCurve
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GeometricEndomorphismRing
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GlobalMinimalityClassSurjective
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicDegree
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicExists
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.CyclicFactor
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Graph
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferentialScalar
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Matrix
@@ -306,6 +313,9 @@ import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineGroup
 import LeanBridge.ForMathlib.LinearAlgebra.AffineSpace.AffineSemilinear
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelExponent
 import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification
+import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
@@ -434,11 +444,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinear
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinearKFinite
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HolomorphicSlashConvention
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.KernelPair
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Label
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LaplaceBeltrami
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ModerateGrowth
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Newform
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAnalyticLFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformCoefficients
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformDichotomy
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformLabel
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformLabelInjective
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformSpectrum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ReflectionAutomorphism
@@ -448,6 +463,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigen
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WaveFunction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Weight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightRaising
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.WeightSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspForm
@@ -455,6 +472,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormsFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DefiningPolynomial
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeOneGrowth
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeOneHecke
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoOrthogonalDecomposition
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoSubspaces
@@ -476,6 +494,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeOperator
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeTensorProduct
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicRational
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaStructureTheorem
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenDegreeOne
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein
@@ -498,7 +519,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDeg
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RhoKJHighestWeight
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaIsLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeTheorem
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarValued
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinBottomRows
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisensteinModularity
@@ -508,6 +531,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlas
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenEisenstein
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.TransformationLaw
 import LeanBridge.ForMathlib.NumberTheory.BernoulliRadius
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.LeastLevel
 import LeanBridge.ForMathlib.NumberTheory.Cyclotomic.MaximalRealSubfieldAdjoin
@@ -539,12 +563,14 @@ import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.LeveltMatrices
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.MotiveLabelLMFDB
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.RotationNumber
 import LeanBridge.ForMathlib.NumberTheory.Hypergeometric.Weight
+import LeanBridge.ForMathlib.NumberTheory.LFunction.Algebraic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticConductor
 import LeanBridge.ForMathlib.NumberTheory.LFunction.AnalyticRank
 import LeanBridge.ForMathlib.NumberTheory.LFunction.BadPrime
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Basic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.CentralPoint
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Completed
+import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros
 import LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalStrip
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Dirichlet
 import LeanBridge.ForMathlib.NumberTheory.LFunction.EulerProduct
@@ -556,6 +582,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.Primitive
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RamanujanConjecture
 import LeanBridge.ForMathlib.NumberTheory.LFunction.Rational
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis
+import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta
 import LeanBridge.ForMathlib.NumberTheory.LFunction.RootAnalyticConductor
@@ -569,6 +596,7 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.TrivialZero
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction
 import LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunctionZeros
 import LeanBridge.ForMathlib.NumberTheory.LSeries.DirichletModThree
+import LeanBridge.ForMathlib.NumberTheory.LSeries.RiemannZetaReal
 import LeanBridge.ForMathlib.NumberTheory.LargestPrimeBelowTwoPow128
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AbsoluteGaloisGroupHom
 import LeanBridge.ForMathlib.NumberTheory.LocalField.AssociatedInertia
@@ -685,6 +713,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotient
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.GrowthCondition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.HeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.BoundedAtCusps
@@ -1103,6 +1132,7 @@ import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.JacobiSum.Basic
 import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -1146,6 +1176,7 @@ import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.NumberField.Units.Regulator
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.NumberTheory.RamificationInertia.Unramified
+import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.Order.Atoms
 import Mathlib.Order.Defs.PartialOrder
 import Mathlib.RepresentationTheory.Basic
@@ -1224,6 +1255,7 @@ import TauCeti.Algebra.Quaternion.SplittingCriterion
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.BaseChange
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
+import TauCeti.AlgebraicGeometry.AbelianVariety.Hom.Coefficient
 import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.Product
 import TauCeti.AlgebraicGeometry.Cohomology.Basic
@@ -1262,6 +1294,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Global
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass
@@ -1294,6 +1327,7 @@ import TauCeti.Combinatorics.PermutationTriple.Basic
 import TauCeti.Combinatorics.PermutationTriple.GeometryType
 import TauCeti.Combinatorics.PermutationTriple.IsoClass
 import TauCeti.Combinatorics.PermutationTriple.Passport.Basic
+import TauCeti.Combinatorics.PermutationTriple.Passport.Class
 import TauCeti.Data.ZMod.ExactDivisor
 import TauCeti.FieldTheory.FunctionField.Automorphism.HigherGenus
 import TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound
@@ -1636,7 +1670,9 @@ run_meta do
     "Group.isSolvable_iff_exists_subnormalSeries",
     "GroupExtension",
     "HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul",
+    "HeckeRing.GL2.Newform.analyticLFunction",
     "HeckeRing.GL2.heckeTNat",
+    "HilbertModularForm.space",
     "HilbertModularGroup.gammaZero",
     "HyperbolicThreeSpace.pslEquivOrientationPreservingIsom",
     "HyperbolicThreeSpace.toQuaternion_smul",
@@ -1658,6 +1694,11 @@ run_meta do
     "IsNatEuclidean",
     "IsNormalClosure",
     "IsRationallyConj",
+    "LeanBridge.AbelianVariety.IsSimple",
+    "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod",
+    "LeanBridge.AbelianVariety.isSimple_congr",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one",
+    "LeanBridge.AbelianVariety.not_isSimple_trivial",
     "LinearMap.BilinForm",
     "LocalizedModule",
     "Matrix.GeneralLinearGroup.adelicLevel",
@@ -1703,6 +1744,7 @@ run_meta do
     "Representation.frobeniusSchurIndicator_eq_zero_iff_isComplexType",
     "Representation.ofMulAction",
     "SemidirectProduct",
+    "SiegelUpperHalfSpace.modularForms",
     "Subalgebra.relativeConductor",
     "Subgroup.IsGassmannEquivalent",
     "Subgroup.IsSubnormal",
@@ -1724,8 +1766,6 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra",
@@ -1733,12 +1773,9 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod",
     "TauCeti.CharacterField",
     "TauCeti.GlobalNumberFields.NumberFieldOrder.conductor",

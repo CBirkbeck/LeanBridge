@@ -6,7 +6,7 @@ import TauCeti.AlgebraicGeometry.Modules.Stalk
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.GlobalCoordinates
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Naturality
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 import TauCeti.AlgebraicGeometry.Scheme.FunctionField
 
 /-!

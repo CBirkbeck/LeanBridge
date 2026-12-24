@@ -32,7 +32,7 @@ The same automorphisms act semilinearly on `S_k(Γ₁(N))`, so that they map `S_
   maps `S_k^{new}(N, χ)` onto `S_k^{new}(N, σ ∘ χ)` (LMFDB `cmf.decomposition.new.gamma1`).
 * `HeckeRing.GL2.Newform.exists_conjCusp_mem_iff_of_mem_galoisOrbit`: the spaces of newforms of two
   characters in the same Galois orbit are Galois conjugate (LMFDB `cmf.decomposition.new.gamma1`).
-* `HeckeRing.GL2.Newform.image_smul_setOf_χ_eq`,
+* `HeckeRing.GL2.Newform.image_smul_setOfPred_χ_eq`,
   `HeckeRing.GL2.Newform.finrank_cuspFormsNew_inf_cuspFormCharSpace_comp`: then `σ` maps the
   newforms of nebentypus `χ` onto those of nebentypus `σ ∘ χ`, and the two spaces have the same
   dimension (LMFDB `cmf.decomposition.new.gamma1`).
@@ -214,7 +214,7 @@ lemma exists_conjCusp_mem_iff_of_mem_galoisOrbit {ψ ψ' : DirichletCharacter �
 
 /-- **The conjugation by `σ` maps the newforms of nebentypus `χ` onto those of nebentypus
 `σ ∘ χ`** (LMFDB `cmf.decomposition.new.gamma1`). -/
-lemma image_smul_setOf_χ_eq :
+lemma image_smul_setOfPred_χ_eq :
     (σ • ·) '' {f : Newform N k | f.χ = χ} = {g | g.χ = (Units.map (σ : ℂ →* ℂ)).comp χ} := by
   refine Set.ext fun g ↦ ⟨?_, fun hg ↦ ⟨σ⁻¹ • g, ?_, smul_inv_smul σ g⟩⟩
   · rintro ⟨f, hf, rfl⟩
@@ -231,7 +231,7 @@ lemma finrank_cuspFormsNew_inf_cuspFormCharSpace_comp : finrank ℂ
       finrank ℂ ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k χ) := by
   rw [← span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace,
     ← span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace, finrank_span_image_toCuspForm,
-    finrank_span_image_toCuspForm, ← image_smul_setOf_χ_eq σ χ,
+    finrank_span_image_toCuspForm, ← image_smul_setOfPred_χ_eq σ χ,
     Set.ncard_image_of_injective _ (MulAction.injective σ)]
 
 instance : Countable (algebraicClosure ℚ ℂ) := by

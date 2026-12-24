@@ -255,7 +255,7 @@ The ring of modular forms is
 
 $$`M(\Gamma_0(2)) = \C[X,Y,Z,K] + \chi_{19}\,\C[X,Y,Z,K].`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_scalarModularForms`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_constant"}[]
 :::
@@ -604,7 +604,7 @@ Dimension formulas for paramodular cusp forms $`S_k(K(p))` for $`p` prime for we
 Depends on: {uses "mf.siegel.cusp_form"}[] {uses "mf.siegel.newform.paramodular"}[] {uses "mf.siegel.weight"}[]
 :::
 
-:::definition "mf.siegel.family.sp4z"
+:::definition "mf.siegel.family.sp4z" (lean := "SiegelUpperHalfSpace.Igusa.IgusaStructure, SiegelUpperHalfSpace.Igusa.chi10, SiegelUpperHalfSpace.Igusa.chi12, SiegelUpperHalfSpace.Igusa.chi35, SiegelUpperHalfSpace.Igusa.igusaStructure, SiegelUpperHalfSpace.Igusa.iSup_two_mul_eq, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12")
 *The ring of Siegel modular forms of degree 2 with respect to the full modular group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.family.sp4z))
 
 By a classical result of Jun-Ichi Igusa \[[MR:0141643](https://www.ams.org/mathscinet-getitem?mr=0141643)\], the ring $`M_{2}({\rm Sp}(4,\mathbb{Z}))` of {bpref "mf.siegel"}[Siegel modular forms] of {bpref "mf.siegel.degree"}[degree] 2 with \*even weights\* with respect to
@@ -646,8 +646,6 @@ We write
 - $`D=12\chi_{12}`,
 
 for short in the modular form pages.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Igusa.IgusaStructure`, `SiegelUpperHalfSpace.Igusa.psi`, `SiegelUpperHalfSpace.Igusa.chi10`, `SiegelUpperHalfSpace.Igusa.chi12`, `SiegelUpperHalfSpace.Igusa.chi35`.
 
 Depends on: {uses "group.sp2gr"}[] {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.eisenstein_series"}[]
 :::
@@ -882,12 +880,10 @@ and the principal congruence subgroups
 Depends on: {uses "mf.siegel"}[]
 :::
 
-:::definition "mf.siegel.lift"
+:::definition "mf.siegel.lift" (lean := "SiegelUpperHalfSpace.SiegelEigenform.IsLift, SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor, HeckeRing.GL2.Newform.siegelEigenform, SiegelUpperHalfSpace.IsSaitoKurokawaLift.isLift, SiegelUpperHalfSpace.satakeParametersExist, SiegelUpperHalfSpace.eulerFactorsWellDefined, SiegelUpperHalfSpace.satakeInvariantsHom_bijective, SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero")
 *Lift Siegel modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.lift))
 
 A Siegel eigenform is a lift if its Euler factors are products of Euler factors that arise from Siegel modular forms of lower genus.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.SiegelEigenform.IsLift`, `SiegelUpperHalfSpace.satakeParametersExist`, `SiegelUpperHalfSpace.eulerFactorsWellDefined`, `SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor`, `SiegelUpperHalfSpace.satakeInvariantsHom_bijective`, `SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero`.
 :::
 
 :::definition "mf.siegel.lift.gritsenko"
@@ -1065,7 +1061,7 @@ $$`L(s,F)=L(s,f)\zeta(s+1/2)\zeta(s-1/2),`
 
 where $`\zeta` is the {bpref "lfunction.riemann"}[Riemann zeta function]. The space spanned by all Saito-Kurokawa lifts is the same as the space spanned by all Maass lifts.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.cuspidalMaassSpace`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`, `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.span_setOfPred_isSaitoKurokawaLift`.
 :::
 
 :::definition "mf.siegel.newform"
@@ -1175,7 +1171,7 @@ $$`f(\tau)=\sum_{n\in L_{\Gamma}^{\vee}} a(n) e^{2 \pi i \text{tr}(n\tau)}.`
 Depends on: {uses "commensurable.group"}[] {uses "mf.siegel"}[] {uses "mf.siegel.weight"}[]
 :::
 
-:::definition "mf.siegel.slash.op" (lean := "SiegelUpperHalfSpace.gspSlash, SiegelUpperHalfSpace.gspPlus, SiegelUpperHalfSpace.multiplier, SiegelUpperHalfSpace.gspSmul_val, SiegelUpperHalfSpace.gspSlash_ofSp")
+:::definition "mf.siegel.slash.op" (lean := "SiegelUpperHalfSpace.gspSlash, SiegelUpperHalfSpace.gspPlus, SiegelUpperHalfSpace.multiplier, SiegelUpperHalfSpace.gspSmul_val, SiegelUpperHalfSpace.gspSlash_ofSp, SiegelUpperHalfSpace.heckeMonoidSlash_toUpperHalfPlane")
 *Siegel slash operator.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.slash.op))
 
 For a positive integer $`g`, let
@@ -1237,7 +1233,7 @@ to some subgroup of the integral
 {bpref "group.sp2gr"}[symplectic group]
 with some character.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.thetaConstant`, `SiegelUpperHalfSpace.thetaConstant_zero_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SiegelUpperHalfSpace.thetaConstant`, `TauCeti.riemannThetaChar`, `SiegelUpperHalfSpace.thetaConstant_eq_riemannThetaChar`, `SiegelUpperHalfSpace.summable_norm_thetaConstant_term`, `SiegelUpperHalfSpace.hasSum_thetaConstant`, `SiegelUpperHalfSpace.thetaConstant_zero_zero`, `SiegelUpperHalfSpace.thetaConstant_smul_of_mem_siegelParabolic`, `SiegelUpperHalfSpace.IgusaLevelTwo.thetaConstant_pow_four_mem_scalarModularForms`.
 :::
 
 :::definition "mf.siegel.theta_series"

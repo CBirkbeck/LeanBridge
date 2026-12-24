@@ -16,17 +16,18 @@ that the minimum is `2ρ`, which is the length of a shortest vector, not the min
 
 The density is the volume of a ball of radius `ρ` divided by the covolume of `L` realized in
 `ℝⁿ` (`density_eq_volume_div_covolume`), the proportion of space that the packing fills. That this
-is the limit of the proportion of large balls covered by the packing is not formalised.
+is the limit of the proportion of large balls covered by the packing, in positive rank, is proved
+downstream (`TauCeti.IntegralLattice.tendsto_volume_iUnion_ball_inter_ball_div`).
 
-The lattice packing problem in dimension `n` asks for the positive definite lattices of rank `n`
-of largest density, `TauCeti.IntegralLattice.IsDensestLattice`, and their density is
-`TauCeti.IntegralLattice.latticePackingDensity n`. As in the LMFDB, lattices are integral; since
-the largest density of a lattice of `ℝⁿ` is attained by a perfect lattice, which is similar to an
-integral one (Voronoi), this is the classical lattice packing problem of `ℝⁿ`, but that is not
-formalised. The sphere packing problem asks for the largest density
-`EuclideanSpace.spherePackingDensity n` of a packing of balls of the same radius, whose centres
-need not form a lattice, the density of a packing being the upper limit of the proportion of large
-balls that it covers.
+The lattice packing problem in dimension `n` asks for the positive definite lattices of rank `n` of
+largest density, `TauCeti.IntegralLattice.IsDensestLattice`, and their density is
+`TauCeti.IntegralLattice.latticePackingDensity n`. As in the LMFDB, lattices are integral; since the
+largest density of a lattice of `ℝⁿ` is attained by a perfect lattice, which is similar to an
+integral one (Voronoi), this is the classical lattice packing problem of `ℝⁿ` for `n ≥ 1`
+(`EuclideanSpace.latticePackingDensity_eq`). The sphere packing problem asks for the largest density
+`EuclideanSpace.spherePackingDensity n` of a packing of balls of the same radius, whose centres need
+not form a lattice, the density of a packing being the upper limit of the proportion of large balls
+that it covers.
 
 ## Main definitions
 

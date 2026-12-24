@@ -122,7 +122,7 @@ The Galois orbit of a cusp of $`H` is its orbit under the action of $`\Gal_{\Q}`
 
 The sizes of the Galois orbits of the cusps of $`H` form a multiset of integers that may be expressed in exponential notation, for example $`2^2\cdot 4^3` indicates that there are five *cusp orbits*, 2 of size 2 and 3 of size 4, and a total of 16 cusps.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.CuspOrbit`, `Matrix.GeneralLinearGroup.cuspOrbitSize`, `Matrix.GeneralLinearGroup.numCuspOrbitsOfSize`, `Matrix.GeneralLinearGroup.cuspGaloisRel`, `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.cuspGaloisAction`, `Matrix.GeneralLinearGroup.CuspOrbit`, `Matrix.GeneralLinearGroup.cuspOrbitEquiv`, `Matrix.GeneralLinearGroup.numCuspOrbitsOfSize`, `Matrix.GeneralLinearGroup.cuspGaloisAction_mk`, `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter_spec`, `Matrix.GeneralLinearGroup.cuspOrbitSize_eq_natCard_orbit`.
 
 Depends on: {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::
@@ -134,9 +134,9 @@ For an open subgroup $`H` of $`\GL_2(\widehat{\Z})` with $`\det(H) =\widehat{\Z}
 
 The *width* of a cusp $`c \in \pm H  \backslash \GL_2(\widehat{\Z}) /\langle \delta\rangle` is the number of right cosets it contains, or equivalently the smallest integer $`h` such that $`c\delta^h = c`. The sum of the cusp widths is equal to the {bpref "modcurve.psl2index"}[$`\PSL_2`-index] of $`H`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.adelicCuspWidth`, `Subgroup.adjoinNegOne`, `DoubleCoset.Quotient`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `Matrix.GeneralLinearGroup.adelicCusps`, `Matrix.GeneralLinearGroup.adelicCuspWidth`, `Subgroup.adjoinNegOne`, `Matrix.GeneralLinearGroup.psl2Index`, `Matrix.GeneralLinearGroup.finiteIndex_of_isOpen`, `Matrix.GeneralLinearGroup.finite_image_mk_rightRel`, `Matrix.GeneralLinearGroup.isLeast_adelicCuspWidth`, `Matrix.GeneralLinearGroup.sum_adelicCuspWidth_eq_psl2Index`.
 
-Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne), [`DoubleCoset.Quotient`](https://taucetiproject.org/review/#/d/DoubleCoset.Quotient).
+Tau Ceti Review: [`Subgroup.adjoinNegOne`](https://taucetiproject.org/review/#/d/Subgroup.adjoinNegOne).
 
 Depends on: {uses "modcurve.cusps"}[] {uses "modcurve.psl2index"}[]
 :::
@@ -233,7 +233,7 @@ For an {bpref "gl2.open"}[open subgroup] $`H \leq \GL_2(\widehat{\Z})`, the *Gas
 
 Let $`H,H' \leq \GL_2(\widehat{\Z})` be in the same Gassmann class.  Then $`H,H'` have the same {bpref "modcurve.level"}[level], {bpref "modcurve.index"}[index] and {bpref "modcurve.genus"}[genus].  Moreover, the {bpref "ag.jacobian"}[Jacobians] of $`X_H` and $`X_{H'}` are {bpref "av.isogeny"}[isogenous] (see Corollary 4 of Prasad-Rajan \[[10.1016/S0022-314X(02)00053-7](https://doi.org/10.1016/S0022-314X%2802%2900053-7)\], applied to the covering curve $`X_{\mathrm{full}}(N)`), hence $`L(X_H,s)=L(X_{H'},s)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `Matrix.GeneralLinearGroup.gassmannClass`, `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`, `Subgroup.IsGassmannEquivalent`, `Subgroup.AlmostConjugate.equivalence`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.gassmannClass`, `Matrix.GeneralLinearGroup.IsAdelicGassmannEquivalent`, `Subgroup.IsGassmannEquivalent`, `Matrix.GeneralLinearGroup.isAdelicGassmannEquivalent_iff_isRepGassmannEquivalent`, `Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem`, `Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass`, `Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass`, `Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent`.
 
 Depends on: {uses "ag.jacobian"}[] {uses "av.isogeny"}[] {uses "gl2.open"}[] {uses "group.gassmann_equivalence"}[] {uses "modcurve.genus"}[] {uses "modcurve.index"}[] {uses "modcurve.level"}[]
 :::
@@ -355,7 +355,7 @@ When $`\det(H)=\widehat{\Z}^\times` and $`-I\not \in H` this label has the form 
 
 - $`n` is a positive integer that distinguishes $`H` from nonconjugate refinements of $`H'` of the same level.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.ModularCurveLabel`, `Matrix.GeneralLinearGroup.modularCurveLabel`, `Matrix.GeneralLinearGroup.index_eq_two_mul_index_adjoinNegOne`, `Matrix.GeneralLinearGroup.adelicLevel_conj`, `Matrix.GeneralLinearGroup.index_conj`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.ModularCurveLabel`, `Matrix.GeneralLinearGroup.modularCurveLabel`, `Matrix.GeneralLinearGroup.index_eq_two_mul_index_adjoinNegOne`, `Matrix.GeneralLinearGroup.adelicLevel_conj`, `Matrix.GeneralLinearGroup.index_conj`, `Matrix.GeneralLinearGroup.adelicGenus_conj`.
 
 Depends on: {uses "gl2.genus"}[] {uses "gl2.index"}[] {uses "gl2.label"}[] {uses "gl2.level"}[] {uses "gl2.open"}[] {uses "modcurve"}[] {uses "modcurve.gassmann_class"}[]
 :::
@@ -550,6 +550,8 @@ The rational points on a {bpref "modcurve"}[modular curve] $`X_H` may be divided
 
 {bpref "modcurve.genus"}[Genus] zero curves with a rational point are isomorphic to $`\mathbb{P}^1` and therefore have infinitely many rational points.  Genus one curves with a rational point whose {bpref "ag.jacobian"}[Jacobian] has positive Mordell-Weil rank are isomorphic to an {bpref "ec"}[elliptic curve] with infinitely many rational points.  In all other cases, the set of rational points is finite.
 
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero_of_smooth`, `AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos`.
+
 Depends on: {uses "ag.jacobian"}[] {uses "ec"}[] {uses "modcurve"}[] {uses "modcurve.cm_discriminants"}[] {uses "modcurve.cusps"}[] {uses "modcurve.genus"}[]
 :::
 
@@ -570,7 +572,7 @@ Depends on: {uses "gl2.index"}[] {uses "gl2.open"}[] {uses "modcurve"}[]
 
 A {bpref "modcurve"}[modular curve] $`X_H` is *simple* if its {bpref "ag.jacobian"}[Jacobian] is a {bpref "av.simple"}[simple] {bpref "ag.abelian_variety"}[abelian variety].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`, `AlgebraicGeometry.Scheme.hasSimpleJacobian_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSimpleJacobian`, `AlgebraicGeometry.Scheme.hasSimpleJacobian_iff`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `LeanBridge.AbelianVariety.IsSimple`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "av.simple"}[] {uses "modcurve"}[]
 :::
@@ -592,7 +594,7 @@ $`X_0(N)` is the {bpref "modcurve"}[modular curve] $`X_H` for $`H\le \GL_2(\wide
 
 - $`C` is a $`\Gal_k`-stable cyclic subgroup of $`E[N](\overline{k})` of order $`N` (equivalently, the kernel of a $`k`-rational isogeny $`E\to E'` of degree $`N`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `Matrix.GeneralLinearGroup.index_adelicGammaZero`, `WeierstrassCurve.IsGammaZeroLevelStructure`, `WeierstrassCurve.exists_isGammaZeroLevelStructure_iff`, `WeierstrassCurve.GammaZeroModuli`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGammaZero`, `WeierstrassCurve.IsGammaZeroLevelStructure`, `WeierstrassCurve.GammaZeroModuli`, `LeanBridge.ModularFunctionField.gammaZeroCurve`, `Matrix.GeneralLinearGroup.modularGamma_adelicGammaZero`, `WeierstrassCurve.exists_isGammaZeroLevelStructure_iff`, `LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff`, `LeanBridge.ModularFunctionField.geometricallyIntegral_gammaZeroCurve`.
 
 Depends on: {uses "modcurve"}[] {uses "modcurve.cusps"}[]
 :::

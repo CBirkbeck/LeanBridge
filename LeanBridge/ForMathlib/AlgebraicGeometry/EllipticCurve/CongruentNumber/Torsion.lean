@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
@@ -36,7 +37,8 @@ dividing `2` are all of them.
   `E_n(ℚ)` are the point at infinity and the points `(x, 0)`.
 * `Rat.isCongruentNumber_iff_infinite`: a positive integer `n` is congruent if and only if
   `E_n(ℚ)` is infinite.
-* `Rat.isCongruentNumber_iff_finrank_pos`: a positive integer `n` is congruent if and only if the
+* `WeierstrassCurve.finrank_congruentNumberCurve_mul_sq`: `E_{n t²}` and `E_n` have the same rank.
+* `Rat.isCongruentNumber_iff_finrank_pos`: a positive rational `n` is congruent if and only if the
   rank of `E_n(ℚ)` is positive.
 * `WeierstrassCurve.finrank_congruentNumberCurve_six_pos`: `E_6` has positive rank.
 -/
@@ -256,6 +258,21 @@ lemma isOfFinAddOrder_congruentNumberCurve_iff (hn : n ≠ 0)
     · exact IsOfFinAddOrder.zero
     · exact isOfFinAddOrder_some_congruentNumberCurve h
 
+/-- The change of variables `(x, y) ↦ (t² x, t³ y)` takes `E_{n t²}` to `E_n`. -/
+lemma smul_congruentNumberCurve_mul_sq {n t : ℚ} (ht : t ≠ 0) :
+    (⟨Units.mk0 t ht, 0, 0, 0⟩ : VariableChange ℚ) • congruentNumberCurve (n * t ^ 2) =
+      congruentNumberCurve n := by
+  ext <;> simp [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
+    variableChange_a₆, congruentNumberCurve]
+  field_simp
+
+/-- **`E_{n t²}` and `E_n` have the same rank** for `t ≠ 0`, the two curves being isomorphic. -/
+lemma finrank_congruentNumberCurve_mul_sq {n t : ℚ} (ht : t ≠ 0) :
+    Module.finrank ℤ (congruentNumberCurve (n * t ^ 2)).toAffine.Point =
+      Module.finrank ℤ (congruentNumberCurve n).toAffine.Point := by
+  rw [← smul_congruentNumberCurve_mul_sq (n := n) ht]
+  exact (Affine.Point.addEquivVariableChange _ _).toIntLinearEquiv.finrank_eq.symm
+
 end WeierstrassCurve
 
 namespace Rat
@@ -279,7 +296,7 @@ lemma isCongruentNumber_iff_infinite (hn : 0 < n) :
 /-- **A positive integer `n` is congruent if and only if `E_n(ℚ)` has positive rank** (LMFDB
 `ec.congruent_number_curve`, `ec.rank`): the rank of the finitely generated group `E_n(ℚ)` is
 positive exactly when `E_n(ℚ)` has a point of infinite order. -/
-lemma isCongruentNumber_iff_finrank_pos (hn : 0 < n) : (n : ℚ).IsCongruentNumber ↔
+lemma isCongruentNumber_intCast_iff_finrank_pos (hn : 0 < n) : (n : ℚ).IsCongruentNumber ↔
     0 < Module.finrank ℤ (congruentNumberCurve (n : ℚ)).toAffine.Point := by
   have hn' : (0 : ℚ) < n :=
     Int.cast_pos.mpr hn
@@ -298,14 +315,30 @@ lemma isCongruentNumber_iff_finrank_pos (hn : 0 < n) : (n : ℚ).IsCongruentNumb
   subst hy
   exact isOfFinAddOrder_some_congruentNumberCurve hxy
 
+/-- **A positive rational `n` is congruent if and only if `E_n(ℚ)` has positive rank** (LMFDB
+`ec.congruent_number_curve`, `ec.rank`): multiplying `n` by the square of its denominator changes
+neither side, and gives the integer case `Rat.isCongruentNumber_intCast_iff_finrank_pos`. -/
+lemma isCongruentNumber_iff_finrank_pos {n : ℚ} (hn : 0 < n) : n.IsCongruentNumber ↔
+    0 < Module.finrank ℤ (congruentNumberCurve n).toAffine.Point := by
+  have hd : (n.den : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr n.den_nz
+  have hm : ((n.num * n.den : ℤ) : ℚ) = n * (n.den : ℚ) ^ 2 := by
+    push_cast
+    rw [← Rat.mul_den_eq_num]
+    ring
+  have hm0 : 0 < n.num * n.den := by
+    have := Rat.num_pos.mpr hn
+    positivity
+  rw [← isCongruentNumber_mul_sq_iff hd, ← finrank_congruentNumberCurve_mul_sq (n := n) hd, ← hm]
+  exact isCongruentNumber_intCast_iff_finrank_pos hm0
+
 end Rat
 
 namespace WeierstrassCurve
 
 /-- **`E_6` has positive rank**, `6` being congruent; the knowl states that its rank is `1`. -/
 lemma finrank_congruentNumberCurve_six_pos :
-    0 < Module.finrank ℤ (congruentNumberCurve (6 : ℚ)).toAffine.Point := by
-  simpa using (Rat.isCongruentNumber_iff_finrank_pos (n := 6) (by norm_num)).mp
-    (by simpa using Rat.isCongruentNumber_six)
+    0 < Module.finrank ℤ (congruentNumberCurve (6 : ℚ)).toAffine.Point :=
+  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mp Rat.isCongruentNumber_six
 
 end WeierstrassCurve

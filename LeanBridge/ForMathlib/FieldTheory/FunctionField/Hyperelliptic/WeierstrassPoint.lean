@@ -186,7 +186,7 @@ lemma adjoin_inv_sub_algebraMap : k⟮(x - algebraMap k F c)⁻¹⟯ = k⟮x⟯ 
   rw [IntermediateField.adjoin_simple_inv, sub_eq_add_neg, ← map_neg,
     IntermediateField.adjoin_simple_add_algebraMap]
 
-lemma subsingleton_setOf_ord_sub_algebraMap_pos :
+lemma subsingleton_setOfPred_ord_sub_algebraMap_pos :
     {α : k | 0 < P.ord (x - algebraMap k F α)}.Subsingleton := by
   intro α hα β hβ
   rw [Set.mem_ofPred_eq] at hα hβ
@@ -539,7 +539,7 @@ lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_of_infinite [Infinit
     rw [weierstrassPlaces_eq_coe_support_different hex hhyp.two_le_genus hx hdeg]
     exact Finset.finite_toSet _
   have hfin : (⋃ P ∈ weierstrassPlaces k F, {α : k | 0 < P.ord (x - algebraMap k F α)}).Finite :=
-    hW.biUnion fun _ _ ↦ subsingleton_setOf_ord_sub_algebraMap_pos.finite
+    hW.biUnion fun _ _ ↦ subsingleton_setOfPred_ord_sub_algebraMap_pos.finite
   rcases hfin.exists_notMem with ⟨α, hα⟩
   exact exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two h2 hex hx hdeg
     (Or.inr ⟨α, fun P hP ↦ not_lt.mp fun h ↦ hα (Set.mem_biUnion hP h)⟩)

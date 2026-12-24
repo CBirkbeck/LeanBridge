@@ -160,7 +160,7 @@ for all primes $`p<10^{12}` except two cases:
 
 - for $`p=6692367337`, the Conrey generator is $`7` instead of $`5`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.conreyGenerator`, `TauCeti.orderOf_conreyGenerator`, `TauCeti.conreyGenerator_le`, `ZMod.orderOf_natCast_prime_pow_eq_totient`.
 :::
 
 :::definition "character.dirichlet.degree" (lean := "MulChar.degree, MulChar.degree_eq_totient, Nat.totient, ZMod.card_units_eq_totient")
@@ -538,7 +538,7 @@ Tau Ceti Review: [`Units`](https://taucetiproject.org/review/#/d/Units), [`ZMod`
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.modulus"}[]
 :::
 
-:::definition "portrait.character.dirichlet" (lean := "DirichletCharacter.partialGaussSum, DirichletCharacter.partialGaussSum_modulus_sub_one, DirichletCharacter.partialGaussSum_succ_of_not_coprime, DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive, DirichletCharacter.isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt, DirichletCharacter.image_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive, DirichletCharacter.partialGaussSum_neg, DirichletCharacter.partialGaussSum_one_zero")
+:::definition "portrait.character.dirichlet" (lean := "DirichletCharacter.partialGaussSum, DirichletCharacter.partialGaussSum_modulus_sub_one, DirichletCharacter.partialGaussSum_succ_of_not_coprime, DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive, DirichletCharacter.isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt, DirichletCharacter.image_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive, DirichletCharacter.partialGaussSum_neg, DirichletCharacter.partialGaussSum_one_zero")
 *Pictures for Dirichlet characters.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/portrait.character.dirichlet))
 
 For each {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of {bpref "character.dirichlet.modulus"}[modulus] $`N` and each residue $`a` modulo $`N`, we draw the partial {bpref "character.dirichlet.gauss_sum"}[Gauss sums]

@@ -32,8 +32,26 @@ open Matrix
 
 namespace SymplecticGroup
 
-variable {l : Type*} [DecidableEq l] [Fintype l] {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (N : ℕ) {A : symplecticGroup l ℤ} {g : symplecticGroup l R}
+variable {l : Type*} [DecidableEq l]
+
+/-- The rational matrix `δ = diag(1_g, d)` conjugating the paramodular group of type `d` into
+`Sp(2g, ℚ)`. -/
+def paramodularDelta (d : l → ℕ+) : Matrix (l ⊕ l) (l ⊕ l) ℚ :=
+  fromBlocks 1 0 0 (diagonal fun i ↦ ((d i : ℕ) : ℚ))
+
+/-- The inverse `δ⁻¹ = diag(1_g, d⁻¹)` of `paramodularDelta d`. -/
+def paramodularDeltaInv (d : l → ℕ+) : Matrix (l ⊕ l) (l ⊕ l) ℚ :=
+  fromBlocks 1 0 0 (diagonal fun i ↦ ((d i : ℕ) : ℚ)⁻¹)
+
+lemma transpose_paramodularDelta (d : l → ℕ+) : (paramodularDelta d)ᵀ = paramodularDelta d := by
+  simp [paramodularDelta, fromBlocks_transpose]
+
+lemma transpose_paramodularDeltaInv (d : l → ℕ+) :
+    (paramodularDeltaInv d)ᵀ = paramodularDeltaInv d := by
+  simp [paramodularDeltaInv, fromBlocks_transpose]
+
+variable [Fintype l] {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (N : ℕ)
+  {A : symplecticGroup l ℤ} {g : symplecticGroup l R}
 
 /-- The homomorphism `Sp(2g, R) → Sp(2g, S)` induced by a ring homomorphism `f : R → S`, applying
 `f` to the entries. -/
@@ -165,15 +183,6 @@ def paramodularGL : Subgroup (GL (l ⊕ l) ℤ) where
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, Units.mul_inv, transpose_one,
       Matrix.one_mul, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]
 
-/-- The rational matrix `δ = diag(1_g, d)` conjugating the paramodular group of type `d` into
-`Sp(2g, ℚ)`. -/
-def paramodularDelta : Matrix (l ⊕ l) (l ⊕ l) ℚ :=
-  fromBlocks 1 0 0 (diagonal fun i ↦ ((d i : ℕ) : ℚ))
-
-/-- The inverse `δ⁻¹ = diag(1_g, d⁻¹)` of `paramodularDelta d`. -/
-def paramodularDeltaInv : Matrix (l ⊕ l) (l ⊕ l) ℚ :=
-  fromBlocks 1 0 0 (diagonal fun i ↦ ((d i : ℕ) : ℚ)⁻¹)
-
 lemma paramodularDelta_mul_paramodularDeltaInv :
     paramodularDelta d * paramodularDeltaInv d = 1 := by
   simp [paramodularDelta, paramodularDeltaInv, fromBlocks_multiply]
@@ -181,14 +190,6 @@ lemma paramodularDelta_mul_paramodularDeltaInv :
 lemma paramodularDeltaInv_mul_paramodularDelta :
     paramodularDeltaInv d * paramodularDelta d = 1 := by
   simp [paramodularDelta, paramodularDeltaInv, fromBlocks_multiply]
-
-omit [Fintype l] in
-lemma transpose_paramodularDelta : (paramodularDelta d)ᵀ = paramodularDelta d := by
-  simp [paramodularDelta, fromBlocks_transpose]
-
-omit [Fintype l] in
-lemma transpose_paramodularDeltaInv : (paramodularDeltaInv d)ᵀ = paramodularDeltaInv d := by
-  simp [paramodularDeltaInv, fromBlocks_transpose]
 
 lemma paramodularDelta_mul_J_mul_paramodularDelta : paramodularDelta d * J l ℚ *
     paramodularDelta d = -(paramodularForm d).map (Int.castRingHom ℚ) := by

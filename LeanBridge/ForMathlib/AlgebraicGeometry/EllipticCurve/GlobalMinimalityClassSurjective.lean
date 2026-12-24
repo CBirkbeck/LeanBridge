@@ -21,7 +21,7 @@ containing `6`. For suitable `a₄`, `a₆ ∈ O`, chosen by the Chinese remaind
   is one (`WeierstrassCurve.obstructionExponentAt_baseChange_eq_one`).
 
 Its global-minimality class is therefore the class of `𝔭`. Every ideal class of a number field
-contains infinitely many primes (`NumberField.infinite_setOf_classGroupMk_eq`), hence one not
+contains infinitely many primes (`NumberField.infinite_setOfPred_classGroupMk_eq`), hence one not
 containing `6`. So every ideal class of a number field is the obstruction class of an elliptic curve
 (`WeierstrassCurve.exists_globalMinimalityClass_eq`), and over every number field of class number
 greater than one some elliptic curve has no global minimal model
@@ -150,7 +150,7 @@ lemma exists_isSharpSemiGlobalMinimalAt_of_six_notMem (h6 : (6 : O) ∉ v₀.asI
         (((v₀.intValuation_le_pow_iff_mem i 5).mpr hi).trans_lt (by simp))
   have hc₄₀ : 1 - 48 * a₄ ≠ 0 := fun h ↦ WithZero.exp_ne_zero (by rw [← hvc₄, h, map_zero])
   have hS : {q : HeightOneSpectrum O | 1 - 48 * a₄ ∈ q.asIdeal}.Finite :=
-    HeightOneSpectrum.finite_setOf_mem hc₄₀
+    HeightOneSpectrum.finite_setOfPred_mem hc₄₀
   have hv₀S : v₀ ∈ hS.toFinset :=
     hS.mem_toFinset.mpr ((v₀.intValuation_lt_one_iff_mem _).mp (by simp [hvc₄]))
   classical
@@ -213,8 +213,8 @@ prime of a semi-global minimal model of some elliptic curve. -/
 lemma exists_globalMinimalityClass_eq (c : ClassGroup (𝓞 K)) :
     ∃ (E : WeierstrassCurve K) (_ : E.IsElliptic), globalMinimalityClass (𝓞 K) E = c := by
   have hfin : {v : HeightOneSpectrum (𝓞 K) | (6 : 𝓞 K) ∈ v.asIdeal}.Finite :=
-    HeightOneSpectrum.finite_setOf_mem (by simp)
-  rcases ((infinite_setOf_classGroupMk_eq c).sdiff hfin).nonempty with ⟨v₀, hv₀, h6⟩
+    HeightOneSpectrum.finite_setOfPred_mem (by simp)
+  rcases ((infinite_setOfPred_classGroupMk_eq c).sdiff hfin).nonempty with ⟨v₀, hv₀, h6⟩
   rcases exists_isSharpSemiGlobalMinimalAt_of_six_notMem (K := K) h6 with ⟨E, hE, h⟩
   exact ⟨E, hE, h.classGroupMk_eq_globalMinimalityClass.symm.trans hv₀⟩
 

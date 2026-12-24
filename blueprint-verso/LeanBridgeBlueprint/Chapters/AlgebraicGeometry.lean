@@ -149,7 +149,9 @@ $$`\langle-,-\rangle : A(L)\times A(L) \to \R`
 
 defined by $`\langle P,Q\rangle = \frac{1}{2}(\hat{h}(P+Q)-\hat{h}(P)-\hat{h}(Q))`, which is a positive definite quadratic form on $`A(L)\otimes\R`, used in defining the {bpref "ag.regulator"}[regulator] of $`A/L`.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `WeierstrassCurve.Affine.Point.canonicalHeight`, `WeierstrassCurve.Affine.neronTatePairing`, `TauCeti.tateLimit`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.Point.canonicalHeight`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.Point.canonicalHeight), [`WeierstrassCurve.Affine.neronTatePairing`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.neronTatePairing).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.mordell_weil"}[] {uses "av.princ_polarizable"}[] {uses "av.theta_divisor"}[] {uses "nf"}[] {uses "nf.weil_height"}[]
 :::
@@ -269,7 +271,7 @@ Tau Ceti Review: [`topologicalKrullDim`](https://taucetiproject.org/review/#/d/t
 Depends on: {uses "ag.irreducible"}[] {uses "ag.variety"}[]
 :::
 
-:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.End, TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra")
+:::definition "ag.endomorphism_algebra" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra, TauCeti.AlgebraicGeometry.AbelianVariety.End0, TauCeti.AlgebraicGeometry.AbelianVariety.End")
 *Endomorphism algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.endomorphism_algebra))
 
 The *endomorphism algebra* of an {bpref "ag.abelian_variety"}[abelian variety] $`A` is the $`\Q`-algebra $`\textrm{End}(A)\otimes\Q`, where $`\textrm{End}(A)` is the {bpref "ag.endomorphism_ring"}[endomorphism ring] of $`A`.
@@ -329,7 +331,7 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucet
 Depends on: {uses "ag.endomorphism_ring"}[]
 :::
 
-:::definition "ag.geom_simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, AlgebraicClosure, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one, TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange")
+:::definition "ag.geom_simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple, LeanBridge.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.baseChange, AlgebraicClosure, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one, TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange")
 *Geometrically simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.geom_simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] over a field $`k` is *geometrically (or absolutely) simple* if it is {bpref "ag.simple"}[simple] when viewed as a variety over $`\bar k`.
@@ -439,7 +441,7 @@ If $`X` has a $`k`-rational point, then $`J(k)` is isomorphic to the group of de
 
 The Torelli theorem states that if $`X` and $`Y` are curves whose Jacobians are isomorphic as \*principally polarized\* abelian varieties, then $`X` and $`Y` are isomorphic.  It is possible, however, for non-isomorphic curves to have Jacobians that are isomorphic as unpolarized abelian varieties.
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.weightedDegreeZeroQuotientAddEquivPicZero`, `AlgebraicGeometry.Scheme.abelJacobiMorphism`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_iso`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian.nonempty_relativePicardDegreeZeroFunctor_iso`, `AlgebraicGeometry.Scheme.isFinite_abelJacobiMorphism`, `AlgebraicGeometry.Scheme.not_isClosedImmersion_abelJacobiMorphism`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`.
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
@@ -458,7 +460,7 @@ $$`\kappa(X) \colonequals \sup_d \, \dim(\varphi_d(X))`
 otherwise.
 :::
 
-:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOf_isMinimalFieldOfDefinition_gaussianQuintic")
+:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic")
 *Minimal field of definition.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.minimal_field))
 
 Let $`V/k` be an {bpref "ag.variety"}[algebraic variety] defined over a {bpref "ring.field"}[field] $`k` and let $`S` be the set of subfields $`k_0\subseteq k`  for which there exists an algebraic variety $`V_0/k_0` whose {bpref "ag.base_change"}[base change] to $`k` is isomorphic to $`V`.
@@ -630,7 +632,9 @@ If $`A(K)` has rank $`1`, then $`\operatorname{Reg}(A/K)` equals the {bpref "ag.
 
 This is a generalisation of the {bpref "ec.regulator"}[regulator of an elliptic curve].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.Affine.normalizedRegulator`, `WeierstrassCurve.Affine.regulator`, `TauCeti.tateLimit`.
+
+Tau Ceti Review: [`WeierstrassCurve.Affine.regulator`](https://taucetiproject.org/review/#/d/WeierstrassCurve.Affine.regulator).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.canonical_height"}[] {uses "ag.mordell_weil"}[] {uses "ec.regulator"}[] {uses "nf"}[]
 :::
@@ -685,7 +689,7 @@ Then, *(connected) Shimura varieties* are quotients of Hermitian symmetric domai
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsHermitianSymmetricDomain`, `biholomorphismGroup`, `Subgroup.IsDefinedOverRat`, `IsArithmeticSubgroup`, `IsConnectedShimuraVarietyGroup`, `ConnectedShimuraVariety`, `isHermitianSymmetricDomain_polydisc`, `isConnectedShimuraVarietyGroup_bot_ball_zero`.
 :::
 
-:::definition "ag.simple" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_congr, TauCeti.AlgebraicGeometry.AbelianVariety.not_isSimple_trivial, TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple.not_isIsogenous_prod, TauCeti.AlgebraicGeometry.AbelianVariety.isSimple_of_dim_eq_one")
+:::definition "ag.simple" (lean := "LeanBridge.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, LeanBridge.AbelianVariety.isSimple_congr, LeanBridge.AbelianVariety.not_isSimple_trivial, LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod, LeanBridge.AbelianVariety.isSimple_of_dim_eq_one")
 *Simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero and not isogenous to a product of abelian varieties of lower dimension.

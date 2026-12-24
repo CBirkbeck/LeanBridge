@@ -106,7 +106,7 @@ lemma hasFiniteMulSupport_numberFieldTamagawaNumber [W.IsElliptic] :
   rcases exists_smul_isIntegral (𝓞 K) W with ⟨C, hC⟩
   have hΔ : (integralModel (𝓞 K) (C • W)).Δ ≠ 0 :=
     fun h0 ↦ (C • W).isUnit_Δ.ne_zero <| by rw [← integralModel_Δ_eq (𝓞 K) (C • W), h0, map_zero]
-  refine (finite_setOf_mem hΔ).subset fun p hp ↦ ?_
+  refine (finite_setOfPred_mem hΔ).subset fun p hp ↦ ?_
   by_contra hΔp
   exact hp <| W.numberFieldTamagawaNumber_eq_one_of_Δ_notMem p C
     (baseChange_integralModel_eq _ _).symm hΔp

@@ -41,8 +41,8 @@ form of weight `k` on `SL(2, ℤ)`, is a multiplier system of weight `k`, hence 
 * `ModularForm.isMultiplierSystemOfWeight_iff_exists_etaMultiplier` (LMFDB `mf.maass.mwf`): the
   multiplier systems of weight `k` on `SL(2, ℤ)` are the six `v_η^{2(k + 2m)}`, `m = 0, …, 5`.
 * `ModularForm.injective_etaMultiplier_add_two_mul`: these six are distinct.
-* `ModularForm.ncard_setOf_isMultiplierSystemOfWeight` (LMFDB `mf.maass.mwf`): there are exactly six
-  multiplier systems of weight `k` on `SL(2, ℤ)`.
+* `ModularForm.ncard_setOfPred_isMultiplierSystemOfWeight` (LMFDB `mf.maass.mwf`): there are exactly
+  six multiplier systems of weight `k` on `SL(2, ℤ)`.
 * `ModularForm.IsMultiplierSystemOfWeight.ext_T`,
   `ModularForm.IsMultiplierSystemOfWeight.pow_six_apply_T`: Strömberg's form of the
   classification, a multiplier system `v` of weight `k` on `SL(2, ℤ)` is determined by `v(T)`, and
@@ -247,7 +247,7 @@ lemma injective_etaMultiplier_add_two_mul :
 
 /-- **There are exactly six multiplier systems of weight `k` on `SL(2, ℤ)`** (LMFDB `mf.maass.mwf`,
 Strömberg's Remark 2.6), for every real `k`: the six `v_η^{2(k + 2m)}`, `m = 0, …, 5`. -/
-lemma ncard_setOf_isMultiplierSystemOfWeight :
+lemma ncard_setOfPred_isMultiplierSystemOfWeight :
     {v : 𝒮ℒ → Circle | IsMultiplierSystemOfWeight 𝒮ℒ k v}.ncard = 6 := by
   have h : {v : 𝒮ℒ → Circle | IsMultiplierSystemOfWeight 𝒮ℒ k v} =
       Set.range fun (m : Fin 6) (γ : 𝒮ℒ) ↦ etaMultiplier (k + 2 * (m : ℕ)) γ := by

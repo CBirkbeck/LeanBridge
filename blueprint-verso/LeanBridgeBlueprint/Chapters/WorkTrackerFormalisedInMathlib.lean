@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "Formalised in Mathlib" =>
 
-205 entries. Every notion the knowl defines is in Mathlib (at the pin or on its latest main).
+204 entries. Every notion the knowl defines is in Mathlib (at the pin or on its latest main).
 
 # Background › Algebraic geometry
 
@@ -183,7 +183,6 @@ open Verso.Genre.Manual
 
 * [`af`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-af--statement) — Arithmetic function. Declarations (Mathlib): `ArithmeticFunction`.
 * [`af.multiplicative`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_af___multiplicative_FLQQ_--statement) — Multiplicative arithmetic function. Declarations (Mathlib): `ArithmeticFunction.IsMultiplicative`.
-* [`lfunction.arithmetic`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___arithmetic_FLQQ_--statement) — Arithmetic L-function. Declarations (Mathlib): `IsAlgebraic`, `LSeries`.
 * [`lfunction.dirichlet_series`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___dirichlet_series_FLQQ_--statement) — Dirichlet series. Declarations (Mathlib): `LSeries`, `LSeries.term`, `ArithmeticFunction`.
 * [`lfunction.dual`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___dual_FLQQ_--statement) — Dual of an L-function. Declarations (Mathlib): `LSeries`, `starRingEnd`.
 * [`lfunction.gamma_factor`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___gamma_factor_FLQQ_--statement) — Gamma factors. Declarations (Mathlib): `Complex.Gammaℝ`, `Complex.Gammaℂ`, `Complex.Gammaℝ_mul_Gammaℝ_add_one`.

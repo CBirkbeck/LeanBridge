@@ -16,7 +16,7 @@ Silverman, VII.7.2). So isogenous curves over `K` have good reduction at the sam
 
 Over a number field `K`, an elliptic curve `W` has good reduction outside a finite set of primes,
 and so does every curve isogenous to it. By Shafarevich's theorem
-(`WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction`) the isogeny class of `W` is
+(`WeierstrassCurve.IsomorphismClass.finite_setOfPred_hasGoodReduction`) the isogeny class of `W` is
 finite (LMFDB `ec.isogeny_class`, `ec.isogeny`).
 
 The isogeny matrix of `W` is then a finite matrix of positive integers, and the least common
@@ -46,8 +46,8 @@ positive. With complex multiplication over `K` these degrees have no common mult
   least common multiple of the entries of their isogeny matrices.
 * `WeierstrassCurve.isogenyMatrixLcm_eq_isogenyClassDegree`: over a field of characteristic zero and
   without complex multiplication, it is the isogeny class degree.
-* `WeierstrassCurve.isogenyMatrixLcm_pos`: over a field of characteristic zero and for a finite
-  isogeny class, such as over a number field, it is positive.
+* `WeierstrassCurve.isogenyMatrixLcm_pos`: for a finite isogeny class, such as over a number field,
+  it is positive.
 * `WeierstrassCurve.isogenyClassDegree_pos`: over a field of characteristic zero and for a finite
   isogeny class without complex multiplication, the isogeny class degree is positive.
 * `WeierstrassCurve.isogenyClassDegree_eq_zero_iff`: over a field of characteristic zero and for a
@@ -105,8 +105,8 @@ variable (W) [NumberField K] in
 does, that is, outside a finite set of primes, and by Shafarevich's theorem only finitely many
 isomorphism classes of elliptic curves do. -/
 lemma finite_isogenyClass [W.IsElliptic] : W.isogenyClass.Finite :=
-  (IsomorphismClass.finite_setOf_hasGoodReduction <|
-    finite_setOf_not_hasGoodReduction_minimal W).subset <| by
+  (IsomorphismClass.finite_setOfPred_hasGoodReduction <|
+    finite_setOfPred_not_hasGoodReduction_minimal W).subset <| by
       rintro _ ⟨E, ⟨_, h⟩, rfl⟩
       exact ⟨E, ‹_›, rfl, fun v hv ↦ (h.hasGoodReduction_minimal_iff v).mp (not_not.mp hv)⟩
 
@@ -153,9 +153,8 @@ lemma isogenyMatrixLcm_eq_isogenyClassDegree [W.IsElliptic] (hW : ¬W.HasCM) :
     Prod.forall]
   rfl
 
-variable [CharZero K] in
-/-- **The least common multiple of the entries of a finite isogeny matrix is positive**, over a
-field of characteristic zero: the entries are degrees of isogenies. Over a number field isogeny
+/-- **The least common multiple of the entries of a finite isogeny matrix is positive** (LMFDB
+`ec.isogeny_class_degree`): the entries are degrees of isogenies. Over a number field isogeny
 classes are finite (`finite_isogenyClass`), so it is positive there, also for classes with complex
 multiplication over `K`, whose isogeny class degree `isogenyClassDegree` is `0`. -/
 lemma isogenyMatrixLcm_pos [W.IsElliptic] [Finite W.isogenyClass] : 0 < W.isogenyMatrixLcm := by

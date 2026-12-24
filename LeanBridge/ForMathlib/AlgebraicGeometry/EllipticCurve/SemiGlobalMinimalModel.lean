@@ -25,9 +25,10 @@ obstruction class
 
 Tau Ceti proves that `E` has a sharp semi-global model at `v₀` exactly when the class of `v₀` is the
 obstruction class (`WeierstrassCurve.globalMinimalityClass_eq_classGroupMk_iff`). Every ideal class
-of a number field contains infinitely many primes (`NumberField.infinite_setOf_classGroupMk_eq`), so
-every elliptic curve over a number field has semi-global minimal models, at infinitely many primes
-(`WeierstrassCurve.infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul`).
+of a number field contains infinitely many primes
+(`NumberField.infinite_setOfPred_classGroupMk_eq`), so every elliptic curve over a number field has
+semi-global minimal models, at infinitely many primes
+(`WeierstrassCurve.infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul`).
 
 The real quadratic field `ℚ(√65)` has class number greater than one
 (`NumberField.one_lt_classNumber_qSqrt65`), and Tau Ceti's curve
@@ -48,7 +49,7 @@ class number greater than one, an elliptic curve need not have a global minimal 
 * `WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one` (LMFDB
   `ec.global_minimal_model`): over a number field of class number one every elliptic curve has a
   global minimal model.
-* `WeierstrassCurve.infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul` (LMFDB
+* `WeierstrassCurve.infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul` (LMFDB
   `ec.semi_global_minimal_model`): an elliptic curve over a number field has semi-global minimal
   models at infinitely many primes.
 * `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul` (LMFDB `ec.semi_global_minimal_model`,
@@ -128,9 +129,9 @@ lemma exists_isGlobalMinimal_smul_of_classNumber_eq_one (h : classNumber K = 1) 
 
 /-- **An elliptic curve over a number field has semi-global minimal models at infinitely many
 primes** (LMFDB `ec.semi_global_minimal_model`): at every prime of its obstruction class. -/
-lemma infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul : {v₀ : HeightOneSpectrum (𝓞 K) |
+lemma infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul : {v₀ : HeightOneSpectrum (𝓞 K) |
     ∃ C : VariableChange K, IsSharpSemiGlobalMinimalAt (𝓞 K) v₀ (C • E)}.Infinite :=
-  (infinite_setOf_classGroupMk_eq (globalMinimalityClass (𝓞 K) E)).mono fun v₀ hv₀ ↦
+  (infinite_setOfPred_classGroupMk_eq (globalMinimalityClass (𝓞 K) E)).mono fun v₀ hv₀ ↦
     (globalMinimalityClass_eq_classGroupMk_iff (𝓞 K) E v₀).mp (Eq.symm hv₀)
 
 /-- **Every elliptic curve over a number field has a semi-global minimal model** (LMFDB
@@ -138,7 +139,7 @@ lemma infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul : {v₀ : HeightOneS
 at every prime but one, where its obstruction exponent is one. -/
 lemma exists_isSharpSemiGlobalMinimalAt_smul : ∃ (v₀ : HeightOneSpectrum (𝓞 K))
     (C : VariableChange K), IsSharpSemiGlobalMinimalAt (𝓞 K) v₀ (C • E) :=
-  (infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul E).nonempty
+  (infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul E).nonempty
 
 end NumberField
 

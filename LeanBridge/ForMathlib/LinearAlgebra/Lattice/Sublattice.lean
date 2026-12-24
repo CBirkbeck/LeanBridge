@@ -47,7 +47,7 @@ following ones.
 * `TauCeti.IntegralLattice.normOneSubmodule_unitLattice`: the norm 1 sublattice of `ℤⁿ` is `ℤⁿ`.
 * `TauCeti.IntegralLattice.kissingNumber_eq_ncard_minimalVectors`: the kissing number counts the
   minimal vectors.
-* `TauCeti.IntegralLattice.span_setOf_even_integralNorm`: the vectors of even norm generate Tau
+* `TauCeti.IntegralLattice.span_setOfPred_even_integralNorm`: the vectors of even norm generate Tau
   Ceti's `TauCeti.IntegralLattice.evenSubmodule`.
 -/
 
@@ -100,7 +100,7 @@ lemma kissingNumber_eq_ncard_minimalVectors : L.kissingNumber = L.minimalVectors
   L.kissingNumber_def
 
 /-- **The vectors of even norm generate Tau Ceti's even submodule**, which consists of them. -/
-lemma span_setOf_even_integralNorm :
+lemma span_setOfPred_even_integralNorm :
     Submodule.span ℤ {x : L | Even (L.integralNorm x)} = L.evenSubmodule :=
   le_antisymm (Submodule.span_le.mpr fun x hx ↦ (L.mem_evenSubmodule_iff x).mpr hx)
     fun x hx ↦ Submodule.subset_span ((L.mem_evenSubmodule_iff x).mp hx)

@@ -38,8 +38,8 @@ over to the base change, so that `X_K̄` is a smooth proper curve over `K̄`. It
 then the `K̄`-automorphisms of `K̄(X_K̄)`, each quotient curve by a group `H` has the genus of the
 fixed field of `H`, and an automorphism fixes as many closed points of `X_K̄` as places of
 `K̄(X_K̄)` (`LeanBridge.genus_functionField_eq_of_isQuotientCurve` and
-`LeanBridge.encard_setOf_isClosed_and_left_apply_eq`), so that the three conditions become those of
-`LeanBridge.isBiellipticFunctionField_iff_exists_isBiellipticInvolution` and
+`LeanBridge.encard_setOfPred_isClosed_and_left_apply_eq`), so that the three conditions become those
+of `LeanBridge.isBiellipticFunctionField_iff_exists_isBiellipticInvolution` and
 `LeanBridge.isBiellipticFunctionField_iff_exists_ncard_fixedBy`.
 
 ## Main definitions
@@ -151,7 +151,7 @@ lemma isBiellipticInvolution_iff_ncard (hK : ringChar K ≠ 2) {w : Aut (X.geome
     (hw : orderOf w = 2) : IsBiellipticInvolution K w ↔
       {x : (X.geometricBaseChange K).left | IsClosed {x} ∧ w.asIso.hom.left x = x}.ncard =
         2 * genus (AlgebraicClosure K) (X.geometricBaseChange K).left.functionField - 2 := by
-  rw [isBiellipticInvolution_iff_autMulEquivAlgEquiv, ncard_setOf_isClosed_and_left_apply_eq]
+  rw [isBiellipticInvolution_iff_autMulEquivAlgEquiv, ncard_setOfPred_isClosed_and_left_apply_eq]
   exact isBiellipticInvolution_iff_ncard_fixedBy (Algebra.ringChar_eq K (AlgebraicClosure K) ▸ hK)
     IsAlgebraicCurveOver.isFunctionField ((MulEquiv.orderOf_eq _ w).trans hw)
 
@@ -179,7 +179,7 @@ lemma IsBiellipticInvolution.encard_add_one_le (hK : ringChar K = 2)
     {w : Aut (X.geometricBaseChange K)} (hw : IsBiellipticInvolution K w) :
     {x : (X.geometricBaseChange K).left | IsClosed {x} ∧ w.asIso.hom.left x = x}.encard + 1 ≤
       genus (AlgebraicClosure K) (X.geometricBaseChange K).left.functionField := by
-  rw [encard_setOf_isClosed_and_left_apply_eq]
+  rw [encard_setOfPred_isClosed_and_left_apply_eq]
   exact ((isBiellipticInvolution_iff_autMulEquivAlgEquiv w).mp hw).encard_fixedBy_add_one_le
     (Algebra.ringChar_eq K (AlgebraicClosure K) ▸ hK) IsAlgebraicCurveOver.isFunctionField
 

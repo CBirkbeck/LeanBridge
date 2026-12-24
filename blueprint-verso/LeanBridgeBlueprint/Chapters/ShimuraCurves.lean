@@ -11,7 +11,7 @@ open Informal
 
 This section lists the LMFDB definitions in the category `shimcurve`. Each definition links back to its LMFDB knowl. `sh.disc` and `sh.level` also belong here, although their ids put them in another LMFDB category.
 
-:::definition "sh.disc" (lean := "QuaternionAlgebra.discriminant, QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.finite_setOf_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod, PolarizedQuaternionOrder.shimuraCurveLabel")
+:::definition "sh.disc" (lean := "QuaternionAlgebra.discriminant, QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.finite_setOfPred_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod, PolarizedQuaternionOrder.shimuraCurveLabel")
 *Discriminant of a Shimura curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/sh.disc))
 
 The discriminant of a Shimura curve is the discriminant of the associated quaternion algebra.
@@ -130,7 +130,7 @@ When $`X_H` has {bpref "modcurve.genus"}[genus] zero, $`J_H` is the trivial abel
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "av.decomposition"}[] {uses "av.isogeny"}[] {uses "av.simple"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.label"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "modcurve.genus"}[] {uses "shimcurve"}[]
 :::
 
-:::definition "shimcurve.discb" (lean := "QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.IsSplitAt, QuaternionAlgebra.discriminant, QuaternionAlgebra.finite_setOf_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod")
+:::definition "shimcurve.discb" (lean := "QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.IsSplitAt, QuaternionAlgebra.discriminant, QuaternionAlgebra.finite_setOfPred_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod")
 *Discriminant of a quaternion algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.discb))
 
 Let $`B` be a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] over $`\Q`. We say that $`B` is *ramified* at a
@@ -418,7 +418,7 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "ag.morde
 
 {bpref "shimcurve.genus"}[Genus] zero curves with a rational point are isomorphic to $`\mathbb{P}^1` and therefore have infinitely many rational points. Genus one curves with a rational point whose {bpref "ag.jacobian"}[Jacobian] has positive Mordell-Weil rank are isomorphic to an {bpref "ec"}[elliptic curve] with infinitely many rational points. In all other cases, the set of rational points is finite.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`, `TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos`.
 
 Tau Ceti Review: [`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`](https://taucetiproject.org/review/#/d/TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one).
 

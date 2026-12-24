@@ -29,9 +29,9 @@ In particular the unimodular lattices `ℤ` (`TauCeti.IntegralLattice.rankOne 1`
 every lattice of rank one) and `E₈` (`TauCeti.IntegralLattice.typeE₈RootLattice`, indecomposable as
 its Dynkin diagram is connected) are additively indecomposable. The lattices `E₆` and `E₇`, which
 are not unimodular, are additively indecomposable by
-`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual`. The rest of the theorem of
-Mordell and Ko, that `ℤ`, `E₆`, `E₇` and `E₈` are the only additively indecomposable lattices of
-rank at most `8`, is not formalised.
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual`. By the theorem of Mordell
+and Ko, proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification`,
+these four are the only additively indecomposable lattices of rank at most `8`.
 
 ## Main results
 

@@ -24,7 +24,7 @@ determines `P`.
 ## Main results
 
 * `Polynomial.eq_of_polredabsSignVector_eq`: a monic polynomial is determined by its vector `S(P)`.
-* `NumberField.finite_setOf_isDefiningPolynomial_t2Norm_le`: there are finitely many defining
+* `NumberField.finite_setOfPred_isDefiningPolynomial_t2Norm_le`: there are finitely many defining
   polynomials of bounded `T₂` norm.
 * `NumberField.exists_isPolredabs`: every number field has a reduced defining polynomial.
 * `NumberField.IsPolredabs.eq`: the reduced defining polynomial is unique.
@@ -123,7 +123,7 @@ lemma exists_isDefiningPolynomial : ∃ P, IsDefiningPolynomial K P := by
 
 /-- A number field has finitely many defining polynomials of bounded `T₂` norm: their roots are
 bounded, so their Mahler measures are, and Northcott's theorem applies. -/
-lemma finite_setOf_isDefiningPolynomial_t2Norm_le (B : ℝ) :
+lemma finite_setOfPred_isDefiningPolynomial_t2Norm_le (B : ℝ) :
     {P : ℤ[X] | IsDefiningPolynomial K P ∧ P.t2Norm ≤ B}.Finite :=
   finite_mahlerMeasure_le (Module.finrank ℚ K) ⟨max 1 √B ^ Module.finrank ℚ K, by positivity⟩
     |>.subset fun _ ⟨hP, hB⟩ ↦
@@ -134,7 +134,8 @@ lemma exists_isPolredabs : ∃ P, IsPolredabs K P := by
   rcases exists_isDefiningPolynomial K with ⟨P₀, hP₀⟩
   rcases Set.exists_min_image {P | IsDefiningPolynomial K P ∧ P.t2Norm ≤ P₀.t2Norm}
     (fun P ↦ toLex (P.t2Norm, toLex (|P.discr|, P.polredabsSignVector)))
-    (finite_setOf_isDefiningPolynomial_t2Norm_le K _) ⟨P₀, hP₀, le_rfl⟩ with ⟨P, ⟨hP, hPB⟩, hmin⟩
+    (finite_setOfPred_isDefiningPolynomial_t2Norm_le K _) ⟨P₀, hP₀, le_rfl⟩ with
+    ⟨P, ⟨hP, hPB⟩, hmin⟩
   refine ⟨P, hP, fun Q hQ ↦ ?_⟩
   rcases le_or_gt Q.t2Norm P₀.t2Norm with h | h
   · exact hmin Q ⟨hQ, h⟩

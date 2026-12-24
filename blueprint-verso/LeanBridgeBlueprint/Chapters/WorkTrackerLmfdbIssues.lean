@@ -7,7 +7,7 @@ open Verso.Genre.Manual
 
 #doc (Manual) "LMFDB issues" =>
 
-671 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
+675 entries. Errors found in the knowl texts while formalising them, one entry per knowl, with the exact old and new text of each correction where there is one.
 
 # Background › Algebraic geometry (1–15 of 39)
 
@@ -591,6 +591,34 @@ open Verso.Genre.Manual
   If $R \ne 0$, the Cartan subgroup has index $2$ in the extended Cartan subgroup.
   ```
 
+* [`gl2.genus`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___genus_FLQQ_--statement) — Genus of a subgroup of \$\\GL\_2\$. Kind: Errors in the text. Category: Typo.
+
+  Found in round BY (BY10\_genus, author and review). (1) The group of the ℓ-adic case is GL₂(ℤ\_ℓ): the hat of GL₂(Ẑ) was carried over to ℤ\_ℓ. (2) The bullet of ν₃ has a double space and a stray 'matrix'; the bullets of ν₂ and ν\_∞ read 'right action of \<small\>'.
+
+  Old:
+
+  ```
+  $\GL_2(\widehat\Z_\ell)$
+  ```
+
+  New:
+
+  ```
+  $\GL_2(\Z_\ell)$
+  ```
+
+  Old:
+
+  ```
+  right action of  matrix <small>
+  ```
+
+  New:
+
+  ```
+  right action of <small>
+  ```
+
 * [`gl2.label`](https://cbirkbeck.github.io/LeanBridge/Background/Ring-theory/#--informal-preview-_FLQQ_gl2___label_FLQQ_--statement) — Label of a subgroup \$\\GL\_2(\\widehat\{\\Z\})\$. Kind: Errors in the text. Category: Error or typo.
 
   The subgroups are ordered inside GL₂(ℤ/Nℤ), N being the level; n is the label's last component. Also: Found in round AQ (AQ4\_labels, review). RSZB (arXiv:2106.11141, Remark 2.4.2, and their Magma code groups/gl2.m: GL2RelativeLevel, GL1Label) take both the level N and the index i relative to the inverse image of det(H), and order only the open subgroups of GL\_1(Z\^) of level M and index d, by the increasing lists of Conrey indices of the characters whose kernels contain them; the knowl says the first only of i and omits the second.
@@ -1053,21 +1081,9 @@ open Verso.Genre.Manual
   The Galois mean slope can be computed as a weighted average of the {{KNOWL('lf.slopes', 'wild Artin slopes')}} of $K$ and of $(t-1)/t$, where $t$ is the {{KNOWL('lf.tame_degree', 'tame degree')}} of $K$.
   ```
 
-* [`lf.heights`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___heights_FLQQ_--statement) — Heights of an extension. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
+* [`lf.heights`](https://cbirkbeck.github.io/LeanBridge/Fields/Local-fields/#--informal-preview-_FLQQ_lf___heights_FLQQ_--statement) — Heights of an extension. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
-  Residue degree f = 1 means totally ramified, not unramified. Also: The sentence is right for every ramified L/K (then K ⊆ K\_f ⊊ L\_1). For L/K unramified with L ≠ K the ramification polygon, which is that of L over its maximal unramified subextension K\_f, has no segment, so r = 0 and L\_r = L fails; starting the chain at K\_f covers this case too. Proved in LeanBridge in both forms (round AN: ramificationTower, self\_mem\_ramificationTower\_iff).
-
-  Old:
-
-  ```
-  If $L/K$ is unramified (i.e., $f=1$)
-  ```
-
-  New:
-
-  ```
-  If $L/K$ is totally ramified (i.e., $f=1$)
-  ```
+  The sentence is right for every ramified L/K (then K ⊆ K\_f ⊊ L\_1). For L/K unramified with L ≠ K the ramification polygon, which is that of L over its maximal unramified subextension K\_f, has no segment, so r = 0 and L\_r = L fails; starting the chain at K\_f covers this case too. Proved in LeanBridge in both forms (round AN: ramificationTower, self\_mem\_ramificationTower\_iff).
 
   Old:
 
@@ -2163,7 +2179,7 @@ open Verso.Genre.Manual
 
   Weil q-polynomials and their relation to the characteristic polynomials of simple abelian varieties over 𝔽\_q are Honda–Tate theory, like 'av.fq.weil\_polynomial'.
 
-# Groups › Abstract groups (1–15 of 79)
+# Groups › Abstract groups (1–15 of 81)
 
 * [`group.abelian_invariants`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___abelian_invariants_FLQQ_--statement) — Abelian invariants. Kind: Errors in the text. Category: Error or typo.
 
@@ -2275,6 +2291,22 @@ open Verso.Genre.Manual
 
   ```
   Gassmann vectors
+  ```
+
+* [`group.coxeter`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___coxeter_FLQQ_--statement) — Coxeter group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  Found in round BY (BY1\_coxeter, review; the author suggested the same wording as optional). The sentence gives 'the triangle group' as an example of a Euclidean reflection group. The triangle groups Δ(l, m, n) of group.triangle\_group with 1/l + 1/m + 1/n \< 1, such as Δ(2, 3, 7), are infinite and not virtually abelian, so they are neither finite groups generated by reflections of a Euclidean space nor discrete groups generated by affine reflections, which are virtually abelian. Those with 1/l + 1/m + 1/n = 1 are affine reflection groups of the plane but infinite, while this knowl is about finite Coxeter groups. The spherical ones (sum \> 1) are finite groups generated by three reflections of R\^3 (A1 x I2(n), A3, B3 and H3), an example in either reading. Every triangle group is a Coxeter group, as group.triangle\_group says, so the editors may instead keep 'the triangle group' as an example of a Coxeter group and drop the link to Euclidean reflection groups.
+
+  Old:
+
+  ```
+  (e.g. the {{KNOWL('group.triangle_group', 'triangle group')}})
+  ```
+
+  New:
+
+  ```
+  (e.g. the {{KNOWL('group.triangle_group', 'triangle groups')}} $\Delta(l, m, n)$ with $\frac1l + \frac1m + \frac1n > 1$)
   ```
 
 * [`group.dicyclic`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___dicyclic_FLQQ_--statement) — Dicyclic group. Kind: Errors in the text. Category: Wrong Mathlib link; Error or typo.
@@ -2437,6 +2469,8 @@ open Verso.Genre.Manual
   For a finite group, the product of two normal nilpotent subgroups is nilpotent (Fitting's theorem), so the Fitting subgroup exists and is unique.
   ```
 
+# Groups › Abstract groups (16–30 of 81)
+
 * [`group.frobenius`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___frobenius_FLQQ_--statement) — Frobenius group. Kind: Errors in the text. Category: Error or typo.
 
   For q = p\^k with k ≥ 2 the Sylow p-subgroup of F\_q is the translation group (𝔽\_q, +) ≅ C\_p\^k, which is not cyclic, so F\_q is not a Z-group; it is not metacyclic either, since every nontrivial normal subgroup of F\_q contains the translations (F\_4 ≅ A\_4, F\_8 ≅ C\_2\^3 ⋊ C\_7). F\_q is solvable for every q, and is a Z-group, hence metacyclic, when q is prime.
@@ -2452,8 +2486,6 @@ open Verso.Genre.Manual
   ```
   and is {{KNOWL('group.solvable', 'solvable')}}; if $q$ is prime, it is moreover a {{KNOWL('group.z_group', 'Z-group')}} (and hence is {{KNOWL('group.metacyclic', 'metacyclic')}}).
   ```
-
-# Groups › Abstract groups (16–30 of 79)
 
 * [`group.fuchsian`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___fuchsian_FLQQ_--statement) — Fuchsian group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
 
@@ -2859,6 +2891,8 @@ open Verso.Genre.Manual
   extraspecial groups
   ```
 
+# Groups › Abstract groups (31–45 of 81)
+
 * [`group.min_complex_irrep_deg`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___min_complex_irrep_deg_FLQQ_--statement) — Minimal degree of a complex irrep. Kind: Errors in the text. Category: Error or typo.
 
   Found by the review of 2026-12-04 and checked on 2026-12-07. A group need not have a faithful irreducible representation: an abelian group has one only if it is cyclic (its image in an irreducible representation lies in the multiplicative group of a field), so for C\_2\^2 no such d exists. The site shows "none" then (a stored -1, lmfdb/groups/abstract/web\_groups.py).
@@ -2874,8 +2908,6 @@ open Verso.Genre.Manual
   ```
   complex representation of degree $d$, or none if $G$ has no such representation (for example the Klein four-group $C_2^2$).
   ```
-
-# Groups › Abstract groups (31–45 of 79)
 
 * [`group.min_faithful_linear`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___min_faithful_linear_FLQQ_--statement) — Minimal faithful linear representations. Kind: Errors in the text. Category: Error or typo; Typo.
 
@@ -3047,7 +3079,7 @@ open Verso.Genre.Manual
 
 * [`group.orthogonal`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___orthogonal_FLQQ_--statement) — Orthogonal group. Kind: Errors in the text. Category: Error or typo.
 
-  For q odd there are two isometry classes of nondegenerate quadratic forms in odd dimension, distinguished by the discriminant; scaling by a non-square swaps them, so they form one similarity class, which is what makes GO(n, q) unique. Also: The counts of classes (one for odd n, two for even n) and the uniqueness of GO(n, q) and GO\^±(n, q) hold only for nondegenerate quadratic forms: the zero form, for instance, lies in a class of its own, and its orthogonal group is all of GL(n, q).
+  For q odd there are two isometry classes of nondegenerate quadratic forms in odd dimension, distinguished by the discriminant; scaling by a non-square swaps them, so they form one similarity class, which is what makes GO(n, q) unique. Also: The counts of classes (one for odd n, two for even n) and the uniqueness of GO(n, q) and GO\^±(n, q) hold only for nondegenerate quadratic forms: the zero form, for instance, lies in a class of its own, and its orthogonal group is all of GL(n, q). Notation inconsistency: the knowl writes GO(n, q), GO\^±(n, q) and PGO for the isometry groups, while the LMFDB's group pages and group.lie\_type write O for the isometries and GO for the similitudes: O(3, 5) = 240.189 and GO(3, 5) = 480.943 (lmfdb/groups/abstract/test\_browse\_page.py, lines 251-258; main.py: 'we print GO and GU for the conformal groups Magma calls CO and CU'). Found in round BQ2 (review/BQ2\_lietype.md, 'group.orthogonal and group.unitary'). Added 2026-12-23 at the user's request (decision 29: 'Add GO/GU against O/U to the errors list.').
 
   Old:
 
@@ -3185,6 +3217,8 @@ open Verso.Genre.Manual
   of a finite group $G$ is the subgroup of $G$
   ```
 
+# Groups › Abstract groups (46–60 of 81)
+
 * [`group.representation.character`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___character_FLQQ_--statement) — Character of a group representation. Kind: Errors in the text. Category: Typo.
 
   The character table consists of the character values χ(g), not the matrices ρ(g), and what ranges over the irreducible characters is χ, not the representation ρ; 'classees' should be 'classes'.
@@ -3200,8 +3234,6 @@ open Verso.Genre.Manual
   ```
   the values $\chi(g)$ for $g$ ranging over the conjugacy classes of $G$ and $\chi$ ranging over all
   ```
-
-# Groups › Abstract groups (46–60 of 79)
 
 * [`group.representation.cyclotomic_n`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___representation___cyclotomic_n_FLQQ_--statement) — Conductor of the field generated by the character values. Kind: Errors in the text. Category: Error or typo.
 
@@ -3531,9 +3563,9 @@ open Verso.Genre.Manual
   where $\Omega$ is any fixed invertible alternating matrix over $\F_q$, that is, a {{KNOWL('alg.matrix.skew_symmetric', 'skew-symmetric matrix')}} with zeros on the diagonal (for odd $q$ every skew-symmetric matrix is alternating, but for even $q$ the diagonal condition is needed).
   ```
 
-* [`group.triangle_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___triangle_group_FLQQ_--statement) — Triangle group. Kind: Errors in the text. Category: Error or typo.
+* [`group.triangle_group`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___triangle_group_FLQQ_--statement) — Triangle group. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide); Typo.
 
-  Found in round BT (BT6\_belyi, review). Both presentations omit '= 1', so their relations do not give the groups meant: in the quaternion group, i, j, k satisfy a² = b² = c² = (ab)² = (bc)² = (ca)², and i, j satisfy x² = y² = (xy)², all equal to −1 ≠ 1, while a² = 1 in Δ(2,2,2) and x² = 1 in D(2,2,2) (checked in Lean).
+  Found in round BT (BT6\_belyi, review). Both presentations omit '= 1', so their relations do not give the groups meant: in the quaternion group, i, j, k satisfy a² = b² = c² = (ab)² = (bc)² = (ca)², and i, j satisfy x² = y² = (xy)², all equal to −1 ≠ 1, while a² = 1 in Δ(2,2,2) and x² = 1 in D(2,2,2) (checked in Lean). Also: Found in round BZ (BZ7\_triangle, author and review). Δ(l, m, n) is generated by the reflections in the sides of a triangle with angles π/l, π/m, π/n and acts simply transitively on the triangles of the tiling, but it is the whole symmetry group of the tiling only when l, m, n are distinct: when two are equal, the reflection symmetry of the isosceles triangle preserves the tiling without lying in Δ (Δ(3,3,3) has index 6 in Δ(2,3,6), the symmetry group of the triangular tiling; Δ(2,2,n) has index 2 in Δ(2,2,2n) for n ≥ 3). Under a 'labelled tiling' reading the sentence is true, so it is for the editors to decide. Also: Found in round BZ (BZ7\_triangle, author and review). The name is Walther von Dyck (group.abstract.12.3.bottom writes 'von Dyck'), and 'orientation-preserving' is a compound modifier.
 
   Old:
 
@@ -3559,6 +3591,44 @@ open Verso.Genre.Manual
   (xy)^n = 1 \rangle$
   ```
 
+  Old:
+
+  ```
+  and forms the symmetry group of a tiling of either
+  ```
+
+  New:
+
+  ```
+  and is generated by the reflections in the sides of a triangle whose images under it form a tiling of either
+  ```
+
+  Old:
+
+  ```
+  The **Von Dyck group**
+  ```
+
+  New:
+
+  ```
+  The **von Dyck group**
+  ```
+
+  Old:
+
+  ```
+  orientation preserving elements
+  ```
+
+  New:
+
+  ```
+  orientation-preserving elements
+  ```
+
+# Groups › Abstract groups (61–75 of 81)
+
 * [`group.type`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___type_FLQQ_--statement) — Type of groups. Kind: Errors in the text. Category: Error or typo.
 
   With \$d\_i\>0\$, factors \$C\_1\$ can be added freely, so \$n\$ is not unique; the invariant factors must satisfy \$d\_i\>1\$. A group of prime order is both cyclic and simple, so both 'Cyclic' and 'Simple' apply to it: unlike the other items, 'If G is simple' does not exclude the earlier cases. If the database writes 'Cyclic' for groups of prime order, as the order of the items suggests, that item should read 'If G is non-abelian simple'; otherwise the first item must exclude them.
@@ -3575,7 +3645,9 @@ open Verso.Genre.Manual
   with $d_i\mid d_{i+1}$ and $d_i>1$.
   ```
 
-# Groups › Abstract groups (61–75 of 79)
+* [`group.unitary`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___unitary_FLQQ_--statement) — Unitary group. Kind: Errors in the text. Category: Error or typo (for the editors to decide).
+
+  Notation inconsistency: the knowl writes GU(n, q) for the unitary (isometry) group, while the LMFDB's group pages and group.lie\_type write U for the isometries and GU for the similitudes: U(3, 5) = 2268000.a and GU(3, 5) = 9072000.a (lmfdb/groups/abstract/test\_browse\_page.py, lines 251-258). Found in round BQ2 (review/BQ2\_lietype.md). Added 2026-12-23 at the user's request (decision 29: 'Add GO/GU against O/U to the errors list.').
 
 * [`group.weight_function`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___weight_function_FLQQ_--statement) — Weight function. Kind: Errors in the text. Category: Error or typo.
 
@@ -3653,6 +3725,8 @@ open Verso.Genre.Manual
 
   Gamma\_0(N) is the congruence subgroup of SL(2,Z) on which classical newforms of level N live (cited by cmf and cmf.atkin-lehner); it duplicates mf.sl2.subgroup.gamma0n and should sit with cmf.congruence\_subgroup. Another possible category: 'mf'. Confidence: medium.
 
+# Groups › Abstract groups (76–81 of 81)
+
 * [`group.sl2z.subgroup.gamma1n`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sl2z___subgroup___gamma1n_FLQQ_--statement) — Subgroup \$\\Gamma\_1(N)\$ of \$\\textrm\{SL\}(2,\\mathbb\{Z\})\$. Kind: Suggested recategorisations. Category: Suggested category: cmf.
 
   Gamma\_1(N) is the congruence subgroup defining classical modular forms of level N (cited by cmf); it duplicates mf.sl2.subgroup.gamma1n and should sit with cmf.congruence\_subgroup. Another possible category: 'mf'. Confidence: medium.
@@ -3660,8 +3734,6 @@ open Verso.Genre.Manual
 * [`group.sp2gr`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr_FLQQ_--statement) — Symplectic group. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
   This defines Sp(2g,R) and the Siegel modular group Sp(2g,Z) and is cited only by Siegel modular form knowls (mf.siegel, mf.siegel.halfspace, mf.siegel.eisenstein\_series, the lifts and the families).
-
-# Groups › Abstract groups (76–79 of 79)
 
 * [`group.sp2gr.gamma0`](https://cbirkbeck.github.io/LeanBridge/Groups/Abstract-groups/#--informal-preview-_FLQQ_group___sp2gr___gamma0_FLQQ_--statement) — Subgroup \$\\Gamma\_0(N)\$ of \$\\Sp(2g,\\Z)\$. Kind: Suggested recategorisations. Category: Suggested category: mf.siegel.
 
@@ -3853,7 +3925,7 @@ open Verso.Genre.Manual
 
   Defines the order, cyclicity, commutativity, solvability and character table of an abstract group, duplicating group.order, group.cyclic, group.abelian and group.solvable; the gg prefix only records that Galois-group pages display them under this heading. Another possible category: 'gg'. Confidence: medium.
 
-# Groups › Lattices (1–15 of 33)
+# Groups › Lattices (1–15 of 34)
 
 * [`lattice.additively_indecomposable`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___additively_indecomposable_FLQQ_--statement) — Additively indecomposable lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4227,7 +4299,7 @@ open Verso.Genre.Manual
   if there exists a bijective $\mathbb Z$-linear map $\sigma:L\rightarrow L'$
   ```
 
-# Groups › Lattices (16–30 of 33)
+# Groups › Lattices (16–30 of 34)
 
 * [`lattice.kissing`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___kissing_FLQQ_--statement) — Kissing number. Kind: Errors in the text. Category: Error or typo.
 
@@ -4565,7 +4637,7 @@ open Verso.Genre.Manual
   by Minkowski's Successive Minima Theorem, where $\text{covol}(L) = \sqrt{\det(L)}$ is the volume of a fundamental parallelotope of $L$.
   ```
 
-# Groups › Lattices (31–33 of 33)
+# Groups › Lattices (31–34 of 34)
 
 * [`lattice.tensor_decomposition`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___tensor_decomposition_FLQQ_--statement) — Tensor decomposition of a lattice. Kind: Errors in the text. Category: Error or typo.
 
@@ -4581,6 +4653,22 @@ open Verso.Genre.Manual
 
   ```
   if it can be written as $L = L_1 \otimes L_2$ for some integral lattices $L_1$ and $L_2$ of rank at least $2$.
+  ```
+
+* [`lattice.theta`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___theta_FLQQ_--statement) — Theta series for an integral lattice. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BZ (BZ6\_halftheta, author and review). With the knowl's Θ\_L(q) = Σ q\^\{½⟨v,v⟩\} and q = e\^\{2πiz\}, Θ\_L(z + 1) − Θ\_L(z) = −2 Σ\_\{⟨v,v⟩ odd\} e\^\{πi⟨v,v⟩z\}, which is not 0 for an odd lattice L, so Θ\_L(q) is then a modular form of no level: for ℤ (odd, of level 2), Θ(i) ≈ 1.0864 and Θ(1 + i) ≈ 0.9136. The statement holds for even L. For odd L, Θ\_L(q²) is the theta series of the even lattice √2L, whose level is 2N.
+
+  Old:
+
+  ```
+  this will be a modular form of {{KNOWL('cmf.weight', 'weight')}} $k = \frac{n}{2}$ and {{KNOWL("cmf.level", "level")}} $N$.
+  ```
+
+  New:
+
+  ```
+  this will be a modular form of {{KNOWL('cmf.weight', 'weight')}} $k = \frac{n}{2}$ and {{KNOWL("cmf.level", "level")}} $N$ when $L$ is even. When $L$ is odd, $\Theta_L(q)$ is not invariant under $z \mapsto z+1$, and $\Theta_L(q^2)$, the theta series of the even lattice $\sqrt{2}L$, is a modular form of weight $\frac{n}{2}$ and level $2N$.
   ```
 
 * [`lattice.unimodular`](https://cbirkbeck.github.io/LeanBridge/Groups/Lattices/#--informal-preview-_FLQQ_lattice___unimodular_FLQQ_--statement) — Unimodular lattice. Kind: Errors in the text. Category: Error or typo.
@@ -4944,6 +5032,10 @@ open Verso.Genre.Manual
   ```
   $u^\intercal\Omega v=\omega(u,v)$
   ```
+
+* [`st_group.trace_moments`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___trace_moments_FLQQ_--statement) — Trace moments of a Sato-Tate group. Kind: Errors in the text. Category: Website code bug (for the editors; to be reported with the rest).
+
+  Not an error of the knowl's text: the website's moments are wrong for SU(2)\[C\_n\] and U(1)\[D\_n\] (round BM1, review/BM1\_larsen.author-report.md, 'Side finding'). In lmfdb/sato\_tate\_groups/main.py (clone at f753c9a4e) lines 771 and 825 test m % n == 0 where m % (2\*n) == 0 is right; lines 772 and 826 should read 1 if n == 1 else 0; lines 773 and 827 should test 2 % n == 0. For example the code gives E\[a\_1\^2\] = 1 for SU(2)\[C\_2\], E\[a\_1\^4\] = 2 for SU(2)\[C\_4\] and E\[a\_1\^4\] = 3 for U(1)\[D\_4\], and all three are 0 (checked by quadrature). Lines 783 and 837 also use the angles 2πm/n where πm/n is right. Added 2026-12-23 at the user's request (decision 15).
 
 * [`st_group.trace_zero_density`](https://cbirkbeck.github.io/LeanBridge/Groups/Sato-Tate-groups/#--informal-preview-_FLQQ_st_group___trace_zero_density_FLQQ_--statement) — Trace zero density of a Sato-Tate group. Kind: Errors in the text. Category: Error or typo.
 
@@ -5697,7 +5789,7 @@ open Verso.Genre.Manual
 
 * [`lfunction.spectral_label`](https://cbirkbeck.github.io/LeanBridge/L-functions/#--informal-preview-_FLQQ_lfunction___spectral_label_FLQQ_--statement) — Spectral label. Kind: Errors in the text. Category: Error or typo.
 
-  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00.
+  The text does not determine the label. The rule is that of the LMFDB's code (make\_label in edgarcosta/motivic-lfunctions, commit f55827e), which agrees with the labels on the website (checked on 2026-12-15). (1) r0r0r0r0 could be shortened to r0r0e2 or to r0e4; the code and the website write r0e4, so n is the greatest common divisor of the multiplicities. (2) The text does not say which of −t and t comes first, nor how many of them are combined into a term c. (3) An imaginary part 0 is also smaller than 0.5·10⁻² in absolute value, but it is written p0, and a pair ±t of such small imaginary parts gives c0.00. Knowl/program mismatch: the LMFDB's program (make\_label) and the knowl give different spectral labels in two situations. (1) Two or more shifts are 0 and another is not real: for the shifts 0, 0 and 14.07i the program writes r0e3-c0p14.07 and the knowl gives r0e3-p0p0p14.07. (2) The shifts are it and 1 + it with t != 0: the program keeps two factors, r0r1, and the knowl combines them into one, c0. No L-function of the LMFDB was found in either situation. LeanBridge follows the knowl for now (round BL1, review/BL1\_code.md, 'Question for the user'). Added 2026-12-23 at the user's request (decision 11: 'Yes for now: Lean follows the knowl. Maybe report an error later: record the program/knowl mismatch in the errors list.'). Not an error of the knowl's text: in parse\_spectral (lmfdb/lfunctions/main.py, lines 251-252) both lines subtract from GRcount\[x\], and the second should subtract from GRcount\[x+1\], so a search for r0r1 looks for r1c0-0 instead of c0-0; prelabel has the same two lines (read\_lfunctions.py, lines 799-800). Found in round BL1 (review/BL1\_code.md, 'Open points'). Added 2026-12-23 at the user's request (decision 15).
 
   Old:
 
@@ -6227,9 +6319,9 @@ open Verso.Genre.Manual
   $\Gamma$ of a {{ KNOWL('mf.bianchi.bianchigroup', 'Bianchi group') }} $\textrm{PSL}_2(\mathcal{O}_K)$ that contains the matrices $\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}$ for all $b \in \mathcal{O}_K$, such as $\Gamma_0(\mathcal{N})$.
   ```
 
-* [`mf.bianchi.hecke_algebra`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hecke_algebra_FLQQ_--statement) — Hecke algebra. Kind: Errors in the text. Category: Error or typo.
+* [`mf.bianchi.hecke_algebra`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hecke_algebra_FLQQ_--statement) — Hecke algebra. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  For 𝔭 \| 𝒩, T\_𝔭 = U\_𝔭 is not self-adjoint: on the oldspace of a newform of level 𝒩/𝔭 it has characteristic polynomial X² − a\_𝔭X + N𝔭 (weight 2), with non-real roots when a\_𝔭² \< 4N𝔭. Self-adjointness gives real eigenvalues, not integrality; the eigenvalues are algebraic integers because 𝕋 preserves the integral structure (mf.bianchi.spaces).
+  For 𝔭 \| 𝒩, T\_𝔭 = U\_𝔭 is not self-adjoint: on the oldspace of a newform of level 𝒩/𝔭 it has characteristic polynomial X² − a\_𝔭X + N𝔭 (weight 2), with non-real roots when a\_𝔭² \< 4N𝔭. Self-adjointness gives real eigenvalues, not integrality; the eigenvalues are algebraic integers because 𝕋 preserves the integral structure (mf.bianchi.spaces). Also: Same error as the round BQ entry for mf.bianchi.spaces (mergeBQ/new\_errorsBQ.json, v100). The knowl lets k be any weight (k \>= 0 by mf.bianchi and the recorded correction of mf.bianchi.weight) and says that T preserves the rational and integral structures, from which the round of 29 October pair derives that the eigenvalues are totally real algebraic integers. In weight 0 the cusp forms are Maass forms of Laplace eigenvalue 1 that do not contribute to the cohomology of Gamma\_0(N), where these structures come from for k \> 0 (Eichler-Shimura-Harder); no rational or integral structure is known, and the algebraicity of the eigenvalues is open. All of the LMFDB's data are in weight 2; the editors could instead restrict the weight to k \> 0. This pair is compatible with the round of 29 October pairs (mergeZH/new\_errorsZH.json), which change a later sentence. Added 2026-12-24 at the user's request (decision 30).
 
   Old:
 
@@ -6255,6 +6347,18 @@ open Verso.Genre.Manual
   and hence has real eigenvalues; since $\mathbb{T}$ preserves the rational and integral structures, these are totally real algebraic integers.
   ```
 
+  Old:
+
+  ```
+  and also preserves the rational and integral structures on these.
+  ```
+
+  New:
+
+  ```
+  and, for $k>0$, also preserves the rational and integral structures on these (in weight $0$, where the forms do not contribute to cohomology, no such structures are known).
+  ```
+
 * [`mf.bianchi.hyperbolic3space`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___hyperbolic3space_FLQQ_--statement) — Hyperbolic 3-space. Kind: Errors in the text. Category: Error or typo.
 
   Found by the review of 2026-12-04 and checked on 2026-12-07. Without completeness the uniqueness fails: an open ball in hyperbolic 3-space is connected, simply connected and of constant sectional curvature -1. The Killing-Hopf theorem is about complete manifolds.
@@ -6271,9 +6375,9 @@ open Verso.Genre.Manual
   is the unique complete, connected, simply connected Riemannian manifold
   ```
 
-* [`mf.bianchi.newform`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___newform_FLQQ_--statement) — Bianchi newform. Kind: Errors in the text. Category: Error or typo.
+* [`mf.bianchi.newform`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___newform_FLQQ_--statement) — Bianchi newform. Kind: Errors in the text. Category: Error or typo; Error or typo (for the editors to decide).
 
-  Conjugate newforms correspond to the embeddings of the Hecke field into ℂ, not to its automorphisms, so it need not be Galois. For example, T₂ on S₂(Γ₀(61)) has characteristic polynomial (x + 1)(x³ − x² − 3x + 1), whose cubic factor has discriminant 148, not a square; so the Hecke field ℚ(a₂) of 61.2.a.b is a non-Galois cubic field, and so is the Hecke field of its base change to ℚ(√−7), where 2 splits and a\_𝔭 = a₂ for 𝔭 \| 2. "an normalised" is a typo.
+  Conjugate newforms correspond to the embeddings of the Hecke field into ℂ, not to its automorphisms, so it need not be Galois. For example, T₂ on S₂(Γ₀(61)) has characteristic polynomial (x + 1)(x³ − x² − 3x + 1), whose cubic factor has discriminant 148, not a square; so the Hecke field ℚ(a₂) of 61.2.a.b is a non-Galois cubic field, and so is the Hecke field of its base change to ℚ(√−7), where 2 splits and a\_𝔭 = a₂ for 𝔭 \| 2. "an normalised" is a typo. Also: Same error as the round BQ entry for mf.bianchi.spaces (mergeBQ/new\_errorsBQ.json, v100): the knowl states that the Hecke eigenvalues of a newform of any weight k are algebraic integers lying in a number field, which comes from the rational and integral structures on cohomology for k \> 0 (Eichler-Shimura-Harder); in weight 0 the forms are Maass forms of Laplace eigenvalue 1 that do not contribute to cohomology, and the algebraicity of their eigenvalues is open. All of the LMFDB's data are in weight 2; the editors could instead restrict the weight to k \> 0. This pair is compatible with the round of 29 October pairs (mergeZH/new\_errorsZH.json): with both, the next sentence reads 'This is a totally real number field'. Added 2026-12-24 at the user's request (decision 30).
 
   Old:
 
@@ -6297,6 +6401,18 @@ open Verso.Genre.Manual
 
   ```
   This is a totally real number field
+  ```
+
+  Old:
+
+  ```
+  the eigenvalue $a_{\frak{p}}$ of $T_{\frak{p}}$ on $F$ is an algebraic integer lying in the *Hecke field* of $F$.
+  ```
+
+  New:
+
+  ```
+  the eigenvalue $a_{\frak{p}}$ of $T_{\frak{p}}$ on $F$ is, for $k>0$, an algebraic integer lying in the *Hecke field* of $F$ (in weight $0$ its algebraicity is open).
   ```
 
 * [`mf.bianchi.sign`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Bianchi-modular-forms/#--informal-preview-_FLQQ_mf___bianchi___sign_FLQQ_--statement) — Sign of a Bianchi newform. Kind: Errors in the text. Category: Error or typo.
@@ -11617,7 +11733,7 @@ open Verso.Genre.Manual
 
 * [`ec.isogeny`](https://cbirkbeck.github.io/LeanBridge/Varieties/Elliptic-curves/#--informal-preview-_FLQQ_ec___isogeny_FLQQ_--statement) — Isogeny between elliptic curves. Kind: Errors in the text. Category: Error found while formalising; Error or typo (for the editors to decide).
 
-  Typo. Also: Found in round BR (BR1\_ecsmall, author and review). In characteristic p the sentence is false for every elliptic curve E without additional endomorphisms, for example the curve with j = t over 𝔽\_p(t): E\[p\] has 1 or p points over an algebraic closure, so the identity and \[p\] are both cyclic isogenies E → E, of degrees 1 and p² (checked in Lean). In characteristic 0 the sentence holds (proved in LeanBridge, round BR). For the editors: the knowl is written for every field K and discusses characteristic p, but the LMFDB's elliptic curves are over number fields, where the correction changes nothing.
+  Typo. Also: Found in round BR (BR1\_ecsmall, author and review). In characteristic p the sentence is false for every elliptic curve E without additional endomorphisms, for example the curve with j = t over 𝔽\_p(t): E\[p\] has 1 or p points over an algebraic closure, so the identity and \[p\] are both cyclic isogenies E → E, of degrees 1 and p² (checked in Lean). In characteristic 0 the sentence holds (proved in LeanBridge, round BR). For the editors: the knowl is written for every field K and discusses characteristic p, but the LMFDB's elliptic curves are over number fields, where the correction changes nothing. Also: Found in round BX (BX1\_isogenychar, author; confirmed in review). For an inseparable isogeny the sentence can fail: over 𝔽\_2(t), the kernel of multiplication by 2 on y² + xy = x³ + t contains the point (0,√t), and √t lies in no Galois extension of 𝔽\_2(t), as it is not separable over 𝔽\_2(t) (proved in LeanBridge, for every field of characteristic 2 and every t in it that is not a square). For a separable isogeny the sentence holds (proved in LeanBridge). For the editors: over a field of characteristic 0 every isogeny is separable, so for the LMFDB's elliptic curves the correction changes nothing. Instead, 'Galois' could become 'normal', which is right for every isogeny (also proved in LeanBridge). Also: Found in round BX (BX1\_isogenychar, author; confirmed in review). The knowl's isogenies are non-constant, so the zero map from E to itself is not one of them, but the endomorphisms form a ring only together with it: \[1\] + \[-1\] = 0. The linked knowl ec.endomorphism includes it, as it defines an endomorphism as a homomorphism from E to E.
 
   Old:
 
@@ -11641,6 +11757,30 @@ open Verso.Genre.Manual
 
   ```
   Over a field of characteristic $0$, between any two curves in an isogeny class there is a unique degree of cyclic isogeny between them,
+  ```
+
+  Old:
+
+  ```
+  in general the points in the kernel are not individually defined over $K$ but
+  ```
+
+  New:
+
+  ```
+  for a separable isogeny, the points in the kernel are in general not individually defined over $K$ but
+  ```
+
+  Old:
+
+  ```
+  Isogenies from an elliptic curve $E$ to itself are called
+  ```
+
+  New:
+
+  ```
+  Isogenies from an elliptic curve $E$ to itself, together with the zero map, are called
   ```
 
 # Varieties › Elliptic curves (16–30 of 50)
@@ -12317,7 +12457,7 @@ open Verso.Genre.Manual
   Magma implementation
   ```
 
-# Varieties › Genus 2 curves (1–15 of 42)
+# Varieties › Genus 2 curves (1–15 of 43)
 
 * [`g2c.aut_grp`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___aut_grp_FLQQ_--statement) — Automorphism group of an algebraic curve. Kind: Errors in the text, Suggested recategorisations. Category: Error found while formalising; Suggested category: ag.
 
@@ -12441,6 +12581,46 @@ open Verso.Genre.Manual
 
   ```
   \text{if }f+h^2/4\text{ has degree }6
+  ```
+
+* [`g2c.end_alg`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___end_alg_FLQQ_--statement) — Endomorphism algebra. Kind: Errors in the text. Category: Error or typo.
+
+  Found in round BY (BY6\_endalg, author and review; left out of the merge of v120 by the lead, added at v123). (1) End(A) is the ring of endomorphisms over K (sentence 1), so the last two cases occur when A is isogenous to E₁ × E₂ over K, not over K̄: the sentence was copied from g2c.geom\_end\_alg. A counterexample that needs no data: A = Res\_\{L/ℚ\} E, for an elliptic curve E without CM over a quadratic field L that is not isogenous to its conjugate, has End(A) ⊗ ℚ = ℚ (case 1, A simple over ℚ), yet A\_L is isogenous to E × E\^σ. (2) Being isogenous is a relation between E₁ and E₂: the 'and/or' is left over from g2c.geom\_end\_alg's clause on complex multiplication. (3) The list ends with a semicolon.
+
+  Old:
+
+  ```
+  $E_1\times E_2$ over $\overline K$
+  ```
+
+  New:
+
+  ```
+  $E_1\times E_2$ over $K$
+  ```
+
+  Old:
+
+  ```
+  whether $E_1$ and/or $E_2$ are isogenous or not
+  ```
+
+  New:
+
+  ```
+  whether $E_1$ and $E_2$ are isogenous or not
+  ```
+
+  Old:
+
+  ```
+  5. $\mathrm{M}_2(\Q)$;
+  ```
+
+  New:
+
+  ```
+  5. $\mathrm{M}_2(\Q)$.
   ```
 
 * [`g2c.galois_rep.non_maximal_primes`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___galois_rep___non_maximal_primes_FLQQ_--statement) — Nonmaximal primes associated to genus \$2\$ curve. Kind: Errors in the text. Category: Typo.
@@ -12723,6 +12903,8 @@ open Verso.Genre.Manual
   of which at most $2g+2$, and never exactly $2g+1$, may be rational (defined over the field of definition of the curve); over $\Q$ every other number between $0$ and $2g+2$ occurs.
   ```
 
+# Varieties › Genus 2 curves (16–30 of 43)
+
 * [`g2c.simple_equation`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___simple_equation_FLQQ_--statement) — Simplified equation. Kind: Errors in the text. Category: Error or typo.
 
   Found by the review of 2026-12-04 and checked on 2026-12-07. The site divides 4f + h\^2 by the largest square s\^2 dividing its content (lmfdb/genus2\_curves/web\_g2c.py, simplify\_hyperelliptic), and only then do the two equations coincide when h = 0, as the last paragraph says: with g = 4f + h\^2, h = 0 gives y\^2 = 4f, not y\^2 = f.
@@ -12738,8 +12920,6 @@ open Verso.Genre.Manual
   ```
   with $g\in \Z[x]$ defined by $g:=(4f+h^2)/s^2$, where $s^2$ is the largest square dividing all the coefficients of $4f+h^2$.
   ```
-
-# Varieties › Genus 2 curves (16–30 of 42)
 
 * [`g2c.st_group`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___st_group_FLQQ_--statement) — Sato-Tate group of a genus 2 curve over Q. Kind: Errors in the text. Category: Error or typo.
 
@@ -12869,11 +13049,11 @@ open Verso.Genre.Manual
 
   Its content, the Poonen-Stoll theorem that Sha of a Jacobian has square or twice-square order, holds for all curves, but the knowl serves as the 'has square Sha' flag of the genus 2 database and contrasts genus 1 with genus 2. Another possible category: 'g2c'. Confidence: low.
 
+# Varieties › Genus 2 curves (31–43 of 43)
+
 * [`g2c.hasse_weil_conjecture`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___hasse_weil_conjecture_FLQQ_--statement) — Hasse-Weil conjecture. Kind: Suggested recategorisations. Category: Suggested category: av.
 
   Analytic continuation and functional equation of the L-function of an abelian variety over a number field; as a statement about L-functions, it would also fit in 'lfunction'. Another possible category: 'lfunction'. Confidence: medium.
-
-# Varieties › Genus 2 curves (31–42 of 42)
 
 * [`g2c.jac_end_lattice`](https://cbirkbeck.github.io/LeanBridge/Varieties/Genus-2-curves/#--informal-preview-_FLQQ_g2c___jac_end_lattice_FLQQ_--statement) — Endomorphism lattice. Kind: Suggested recategorisations. Category: Suggested category: av.
 
@@ -13361,7 +13541,7 @@ open Verso.Genre.Manual
 
   Counts of Jacobians in isogeny classes over F\_q.
 
-# Varieties › Modular curves (1–15 of 28)
+# Varieties › Modular curves (1–15 of 27)
 
 * [`modcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-modcurve--statement) — Modular curve. Kind: Errors in the text. Category: Typo.
 
@@ -13411,20 +13591,20 @@ open Verso.Genre.Manual
   -3,-4,-7,-8,-11,-12,-16,-19,-27,-28,-43,-67,-163,
   ```
 
-* [`modcurve.cusp_orbits`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusp_orbits_FLQQ_--statement) — Cusp orbits. Kind: Errors in the text. Category: Error or typo.
+* [`modcurve.cusp_widths`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___cusp_widths_FLQQ_--statement) — Cusp widths. Kind: Errors in the text. Category: Error or typo.
 
-  2²·4³ means three orbits of size 4 (2·2 + 3·4 = 16 cusps); also a typo.
+  Found in round BZ (BZ2\_cusps, author and review). In the knowl a cusp c is a double coset in ±H\\GL₂(Ẑ)/⟨δ⟩, and c⟨δ⟩ = c, so cδʰ = c holds for every integer h: no integer is the smallest such h. The intended condition is on a right coset ±Hg contained in c, and 'smallest integer' needs 'positive', as the solutions form wℤ. All right cosets in c have the same period, so 'for any' reads correctly both as 'for every' and as 'for some'. The companion modcurve.cusp\_orbits also writes cusps as double cosets.
 
   Old:
 
   ```
-  $2^2\cdot 4^3$ indcates that there are five **cusp orbits**, 2 of size 2 and 3 of size 3,
+  the smallest integer $h$ such that $c\delta^h = c$
   ```
 
   New:
 
   ```
-  $2^2\cdot 4^3$ indicates that there are five **cusp orbits**, 2 of size 2 and 3 of size 4,
+  the smallest positive integer $h$ such that $\pm Hg\delta^h = \pm Hg$ for any right coset $\pm Hg$ contained in $c$
   ```
 
 * [`modcurve.decomposition`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___decomposition_FLQQ_--statement) — Isogeny decomposition of the Jacobian of a modular curve. Kind: Errors in the text. Category: Error or typo.
@@ -13497,6 +13677,22 @@ open Verso.Genre.Manual
 
   ```
   whose stabilizer under the action of the image in $\PSL_2(\Z)$ of the {{ KNOWL('cmf.congruence_subgroup','congruence subgroup') }} $\Gamma_H$ is finite and nontrivial.
+  ```
+
+* [`modcurve.gassmann_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___gassmann_class_FLQQ_--statement) — Gassmann class. Kind: Errors in the text, Suggested recategorisations. Category: Typo; Suggested category: gl2.
+
+  Found in round CA (CA2\_gassmann, author and review). N is not defined: Prasad–Rajan's Corollary 4 is applied to the covering curve X\_full(N) with N the common level of H and H' (any common multiple of the levels would do). — Suggested recategorisation: Defines a class of open subgroups of GL₂(Ẑ) by Gassmann equivalence; it is used in modular curve labels and gives isogenous Jacobians, so it could also stay in 'modcurve'. Another possible category: 'modcurve'. Confidence: medium.
+
+  Old:
+
+  ```
+  applied to the covering curve $X_{\mathrm{full}}(N)$)
+  ```
+
+  New:
+
+  ```
+  applied to the covering curve $X_{\mathrm{full}}(N)$, where $N$ is the common level of $H$ and $H'$)
   ```
 
 * [`modcurve.known_points`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___known_points_FLQQ_--statement) — Known points. Kind: Errors in the text. Category: Typo.
@@ -13591,22 +13787,6 @@ open Verso.Genre.Manual
   When $\det(H)=\widehat\Z^\times$, this is equal to the {{KNOWL('modcurve.index','index')}} of the modular curve when $-1 \in H$, and equals half the index if $-1 \notin H$.
   ```
 
-* [`modcurve.relative_index`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___relative_index_FLQQ_--statement) — Index of a modular map. Kind: Errors in the text. Category: Error or typo.
-
-  An inclusion H ≤ G induces a map X\_H → X\_G (compare 'modcurve.modular\_cover').
-
-  Old:
-
-  ```
-  Given a map $f : X_G \to X_H$
-  ```
-
-  New:
-
-  ```
-  Given a map $f : X_H \to X_G$
-  ```
-
 * [`modcurve.x0.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___x0___remarks_FLQQ_--statement) — Remarks on \$X\_0(N)\$. Kind: Errors in the text. Category: Error or typo.
 
   Of the 41 bielliptic levels listed just before, the 30 non-hyperelliptic ones are 34, 38, 42, 43, 44, 45, 51, 53, 54, 55, 56, 60, 61, 62, 63, 64, 65, 69, 72, 75, 79, 81, 83, 89, 92, 94, 95, 101, 119, 131 (Bars); the list has 102, which is not one of the 41, in place of 101.
@@ -13639,7 +13819,7 @@ open Verso.Genre.Manual
   \begin{pmatrix} 1 & M* \\ 0 & 1+M* \end{pmatrix}
   ```
 
-# Varieties › Modular curves (16–28 of 28)
+# Varieties › Modular curves (16–27 of 27)
 
 * [`modcurve.xfull.remarks`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___xfull___remarks_FLQQ_--statement) — Remarks on \$X(N)\$. Kind: Errors in the text. Category: Typo.
 
@@ -13809,10 +13989,6 @@ open Verso.Genre.Manual
 
   Defines the entanglement index and quotient of an open subgroup H of GL₂(Ẑ) and never mentions modular curves; the elliptic-curve remark is only an application.
 
-* [`modcurve.gassmann_class`](https://cbirkbeck.github.io/LeanBridge/Varieties/Modular-curves/#--informal-preview-_FLQQ_modcurve___gassmann_class_FLQQ_--statement) — Gassmann class. Kind: Suggested recategorisations. Category: Suggested category: gl2.
-
-  Defines a class of open subgroups of GL₂(Ẑ) by Gassmann equivalence; it is used in modular curve labels and gives isogenous Jacobians, so it could also stay in 'modcurve'. Another possible category: 'modcurve'. Confidence: medium.
-
 # Varieties › Shimura curves
 
 * [`shimcurve`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-shimcurve--statement) — Shimura curve. Kind: Errors in the text. Category: Error or typo.
@@ -13829,22 +14005,6 @@ open Verso.Genre.Manual
 
   ```
   when $N = 1$ and $\operatorname{nrd}(\widehat{O}^\times) = \widehat{\Z}^\times$ (for instance when $O$ is maximal or Eichler), the **level $1$ Shimura curve associated to $O$** can
-  ```
-
-* [`shimcurve.decomposition`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___decomposition_FLQQ_--statement) — Isogeny decomposition of the Jacobian of a Shimura curve. Kind: Errors in the text. Category: Error or typo.
-
-  The example newform is 13.2.e.a (as earlier in the same sentence).
-
-  Old:
-
-  ```
-  newform labelled $\texttt{13.2.3.a}$
-  ```
-
-  New:
-
-  ```
-  newform labelled $\texttt{13.2.e.a}$
   ```
 
 * [`shimcurve.disco`](https://cbirkbeck.github.io/LeanBridge/Varieties/Shimura-curves/#--informal-preview-_FLQQ_shimcurve___disco_FLQQ_--statement) — Discriminant of a quaternion order. Kind: Errors in the text. Category: Error or typo.

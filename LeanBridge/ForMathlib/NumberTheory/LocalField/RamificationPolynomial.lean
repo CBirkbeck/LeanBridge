@@ -52,7 +52,7 @@ Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
   `IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight` are the valuations of the
   coefficients of the ramification polynomial.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.segmentSlopes_reflectedPolygon` and
-  `IsNonarchimedeanLocalField.HerbrandInvariant.setOf_mem_segmentSlopes_reflectedPolygon_ne_zero`
+  `IsNonarchimedeanLocalField.HerbrandInvariant.setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero`
   (LMFDB `lf.ramification_polygon`): the nonzero slopes of the segments of the ramification polygon
   of `I` are its rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_pow_mem_reflectedPolygon` and
@@ -265,11 +265,11 @@ lemma mk_neg_ramificationIndex_mem_reflectedPolygon :
 its rams** (LMFDB `lf.ramification_polygon`, with "nonzero slopes" for "slopes"): the nonzero
 slopes of the segments of the ramification polygon of `I = (r_1, …, r_w)_ε^f` are `r_1, …, r_w`.
 The slope `0`, which occurs when `ε > 1`, is not a ram. -/
-lemma setOf_mem_segmentSlopes_reflectedPolygon_ne_zero :
+lemma setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero :
     {s | s ≠ 0 ∧ s ∈ segmentSlopes I.reflectedPolygon} =
       {s | ∃ j < I.w, (I.ram (j + 1) : ℝ) = s} := by
   rw [segmentSlopes_reflectedPolygon]
-  exact I.setOf_neg_unitSlope_ramificationPolygon_ne_zero
+  exact I.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero
 
 variable {I}
 

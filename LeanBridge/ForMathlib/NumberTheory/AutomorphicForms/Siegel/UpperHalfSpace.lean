@@ -40,11 +40,11 @@ open Matrix Complex
 
 open scoped ComplexOrder
 
-variable {l : Type*} [Fintype l]
+variable {l : Type*}
 
 namespace Matrix
 
-variable {Y : Matrix l l ℝ}
+variable [Fintype l] {Y : Matrix l l ℝ}
 
 private lemma star_dotProduct_map_ofReal_mulVec (hY : Y.IsHermitian) (v : l → ℂ) :
     star v ⬝ᵥ (Y.map ((↑) : ℝ → ℂ) *ᵥ v) = (((fun i ↦ (v i).re) ⬝ᵥ (Y *ᵥ fun i ↦ (v i).re) +
@@ -103,6 +103,94 @@ namespace SiegelUpperHalfSpace
 lemma val_one_zero (Z : SiegelUpperHalfSpace (Fin 2)) : Z.val 1 0 = Z.val 0 1 :=
   congrFun (congrFun Z.transpose_val 0) 1
 
+private lemma sub_conjTranspose_of_transpose_eq {M : Matrix l l ℂ} (hM : Mᵀ = M) :
+    M - Mᴴ = (2 * I) • (M.map im).map ofReal := by
+  ext i j
+  have h : M j i = M i j := by rw [← transpose_apply M i j, hM]
+  simp only [Matrix.sub_apply, conjTranspose_apply, h, Matrix.smul_apply, map_apply]
+  rw [star_def, sub_conj]
+  push_cast
+  ring1
+
+variable (u v : SiegelUpperHalfSpace l → ℂ) (Z : l → l → ℂ) (c : ℂ)
+
+/-- The symmetrisation `(Z + Zᵀ) / 2` of a square complex matrix given by its entries. -/
+noncomputable def symmetrize : Matrix l l ℂ :=
+  (2⁻¹ : ℂ) • (of Z + (of Z)ᵀ)
+
+lemma transpose_symmetrize : (symmetrize Z)ᵀ = symmetrize Z := by
+  rw [symmetrize, transpose_smul, transpose_add, transpose_transpose, add_comm]
+
+variable (l) in
+/-- The square complex matrices whose symmetrisation lies in the Siegel upper half-space. -/
+def symmetrizePreimage : Set (l → l → ℂ) :=
+  {Z | ((symmetrize Z).map im).PosDef}
+
+open scoped Classical in
+/-- The extension `Z ↦ u((Z + Zᵀ) / 2)` of a complex function `u` on the Siegel upper half-space
+to the square complex matrices whose symmetrisation lies in it, and `0` elsewhere. -/
+noncomputable def extend : ℂ :=
+  if h : ((symmetrize Z).map im).PosDef then u ⟨symmetrize Z, transpose_symmetrize Z, h⟩ else 0
+
+private lemma extend_add : extend (u + v) = extend u + extend v := by
+  ext Z
+  simp only [extend, Pi.add_apply]
+  split_ifs <;> simp
+
+private lemma extend_smul : extend (c • u) = c • extend u := by
+  ext Z
+  simp only [extend, Pi.smul_apply]
+  split_ifs <;> simp
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V] {f g : SiegelUpperHalfSpace l → V}
+
+variable (f) in
+/-- A function `f : ℋ_g → V` to a complex vector space is **holomorphic** if, for every linear
+form `φ` on `V`, `φ ∘ f` is holomorphic in the `g(g + 1) / 2` entries `τ_ij` (`i ≤ j`) of `τ`:
+`Z ↦ φ(f((Z + Zᵀ) / 2))` is complex differentiable on the open set (`isOpen_symmetrizePreimage`)
+of the square matrices `Z` whose symmetrisation lies in `ℋ_g`. For finite-dimensional `V` this
+is holomorphy of the coordinates of `f`. -/
+def IsHolomorphic : Prop :=
+  ∀ φ : Module.Dual ℂ V, DifferentiableOn ℂ (extend (φ ∘ f)) (symmetrizePreimage l)
+
+lemma isHolomorphic_zero : IsHolomorphic (0 : SiegelUpperHalfSpace l → V) := fun φ ↦ by
+  have h : extend (φ ∘ (0 : SiegelUpperHalfSpace l → V)) = 0 := by
+    simpa using extend_smul (0 : SiegelUpperHalfSpace l → ℂ) 0
+  rw [h]
+  exact differentiableOn_const 0
+
+lemma IsHolomorphic.add (hf : IsHolomorphic f) (hg : IsHolomorphic g) : IsHolomorphic (f + g) :=
+  fun φ ↦ by
+    have h : φ ∘ (f + g) = φ ∘ f + φ ∘ g := funext fun τ ↦ map_add φ (f τ) (g τ)
+    rw [h, extend_add]
+    exact (hf φ).add (hg φ)
+
+lemma IsHolomorphic.const_smul (hf : IsHolomorphic f) : IsHolomorphic (c • f) := fun φ ↦ by
+  have h : φ ∘ (c • f) = c • (φ ∘ f) := funext fun τ ↦ map_smul φ c (f τ)
+  rw [h, extend_smul]
+  exact (hf φ).const_smul c
+
+variable [Fintype l]
+
+lemma isOpen_symmetrizePreimage : IsOpen (symmetrizePreimage l) := by
+  have h : symmetrizePreimage l = (fun Z ↦ (symmetrize Z).map im) ⁻¹'
+      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < RCLike.re (star x ⬝ᵥ M *ᵥ x)} := by
+    ext Z
+    have hH : ((symmetrize Z).map im).IsHermitian := by
+      rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, ← transpose_map,
+        transpose_symmetrize]
+    simp only [symmetrizePreimage, Set.mem_ofPred_eq, Set.mem_preimage,
+      posDef_iff_dotProduct_mulVec, star_trivial, RCLike.re_to_real, hH, true_and]
+  rw [h]
+  refine TauCeti.isOpen_setOfPred_re_dotProduct_pos.preimage <|
+    continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
+  simp only [map_apply, symmetrize]
+  fun_prop
+
+private lemma mul_mul_mul_mul_assoc (A : Matrix l (l ⊕ l) ℂ) (B C D : Matrix (l ⊕ l) (l ⊕ l) ℂ)
+    (E : Matrix (l ⊕ l) l ℂ) : A * B * C * (D * E) = A * (B * C * D) * E := by
+  simp only [Matrix.mul_assoc]
+
 variable [DecidableEq l] (γ γ' : symplecticGroup l ℝ) (M X Y : Matrix l l ℂ)
 
 /-- The numerator `aM + b` of the action of `γ = (a, b; c, d) ∈ Sp(2g, ℝ)` on a matrix `M`. -/
@@ -140,11 +228,6 @@ private lemma fromRows_conjTranspose_mul_J_mul :
     fromCols_mul_fromRows]
   simp [sub_eq_add_neg]
 
-omit [DecidableEq l] in
-private lemma mul_mul_mul_mul_assoc (A : Matrix l (l ⊕ l) ℂ) (B C D : Matrix (l ⊕ l) (l ⊕ l) ℂ)
-    (E : Matrix (l ⊕ l) l ℂ) : A * B * C * (D * E) = A * (B * C * D) * E := by
-  simp only [Matrix.mul_assoc]
-
 /-- The symplectic relation `γᵀ J γ = J`, written for a complex matrix `M` stacked over the
 identity: `(cM + d)ᵀ (aM + b) - (aM + b)ᵀ (cM + d) = M - Mᵀ`. -/
 lemma transpose_denom_mul_num_sub : (denom γ M)ᵀ * num γ M - (num γ M)ᵀ * denom γ M = M - Mᵀ := by
@@ -163,17 +246,6 @@ lemma conjTranspose_denom_mul_num_sub :
   rw [← fromRows_conjTranspose_mul_J_mul, ← map_mul_fromRows, conjTranspose_mul,
     mul_mul_mul_mul_assoc, h, transpose_map_mul_J_mul_map, fromRows_conjTranspose_mul_J_mul]
   simp
-
-variable {M} in
-omit [Fintype l] [DecidableEq l] in
-private lemma sub_conjTranspose_of_transpose_eq (hM : Mᵀ = M) :
-    M - Mᴴ = (2 * I) • (M.map im).map ofReal := by
-  ext i j
-  have h : M j i = M i j := by rw [← transpose_apply M i j, hM]
-  simp only [Matrix.sub_apply, conjTranspose_apply, h, Matrix.smul_apply, map_apply]
-  rw [star_def, sub_conj]
-  push_cast
-  ring1
 
 variable (τ : SiegelUpperHalfSpace l)
 
@@ -268,85 +340,5 @@ lemma coe_denomGL : (denomGL γ τ : Matrix l l ℂ) = denom γ τ.val :=
 
 lemma denomGL_mul : denomGL (γ * γ') τ = denomGL γ (γ' • τ) * denomGL γ' τ :=
   Units.ext <| denom_mul γ γ' τ
-
-variable (u v : SiegelUpperHalfSpace l → ℂ) (Z : l → l → ℂ) (c : ℂ)
-
-/-- The symmetrisation `(Z + Zᵀ) / 2` of a square complex matrix given by its entries. -/
-noncomputable def symmetrize : Matrix l l ℂ :=
-  (2⁻¹ : ℂ) • (of Z + (of Z)ᵀ)
-
-omit [Fintype l] [DecidableEq l] in
-lemma transpose_symmetrize : (symmetrize Z)ᵀ = symmetrize Z := by
-  rw [symmetrize, transpose_smul, transpose_add, transpose_transpose, add_comm]
-
-variable (l) in
-/-- The square complex matrices whose symmetrisation lies in the Siegel upper half-space. -/
-def symmetrizePreimage : Set (l → l → ℂ) :=
-  {Z | ((symmetrize Z).map im).PosDef}
-
-omit [DecidableEq l] in
-lemma isOpen_symmetrizePreimage : IsOpen (symmetrizePreimage l) := by
-  have h : symmetrizePreimage l = (fun Z ↦ (symmetrize Z).map im) ⁻¹'
-      {M | ∀ x : l → ℝ, x ≠ 0 → 0 < RCLike.re (star x ⬝ᵥ M *ᵥ x)} := by
-    ext Z
-    have hH : ((symmetrize Z).map im).IsHermitian := by
-      rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, ← transpose_map,
-        transpose_symmetrize]
-    simp only [symmetrizePreimage, Set.mem_ofPred_eq, Set.mem_preimage,
-      posDef_iff_dotProduct_mulVec, star_trivial, RCLike.re_to_real, hH, true_and]
-  rw [h]
-  refine TauCeti.isOpen_setOfPred_re_dotProduct_pos.preimage <|
-    continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
-  simp only [map_apply, symmetrize]
-  fun_prop
-
-open scoped Classical in
-/-- The extension `Z ↦ u((Z + Zᵀ) / 2)` of a complex function `u` on the Siegel upper half-space
-to the square complex matrices whose symmetrisation lies in it, and `0` elsewhere. -/
-noncomputable def extend : ℂ :=
-  if h : ((symmetrize Z).map im).PosDef then u ⟨symmetrize Z, transpose_symmetrize Z, h⟩ else 0
-
-omit [Fintype l] [DecidableEq l] in
-private lemma extend_add : extend (u + v) = extend u + extend v := by
-  ext Z
-  simp only [extend, Pi.add_apply]
-  split_ifs <;> simp
-
-omit [Fintype l] [DecidableEq l] in
-private lemma extend_smul : extend (c • u) = c • extend u := by
-  ext Z
-  simp only [extend, Pi.smul_apply]
-  split_ifs <;> simp
-
-variable {V : Type*} [AddCommGroup V] [Module ℂ V] {f g : SiegelUpperHalfSpace l → V}
-
-variable (f) in
-/-- A function `f : ℋ_g → V` to a complex vector space is **holomorphic** if, for every linear
-form `φ` on `V`, `φ ∘ f` is holomorphic in the `g(g + 1) / 2` entries `τ_ij` (`i ≤ j`) of `τ`:
-`Z ↦ φ(f((Z + Zᵀ) / 2))` is complex differentiable on the open set (`isOpen_symmetrizePreimage`)
-of the square matrices `Z` whose symmetrisation lies in `ℋ_g`. For finite-dimensional `V` this
-is holomorphy of the coordinates of `f`. -/
-def IsHolomorphic : Prop :=
-  ∀ φ : Module.Dual ℂ V, DifferentiableOn ℂ (extend (φ ∘ f)) (symmetrizePreimage l)
-
-omit [Fintype l] [DecidableEq l] in
-lemma isHolomorphic_zero : IsHolomorphic (0 : SiegelUpperHalfSpace l → V) := fun φ ↦ by
-  have h : extend (φ ∘ (0 : SiegelUpperHalfSpace l → V)) = 0 := by
-    simpa using extend_smul (0 : SiegelUpperHalfSpace l → ℂ) 0
-  rw [h]
-  exact differentiableOn_const 0
-
-omit [Fintype l] [DecidableEq l] in
-lemma IsHolomorphic.add (hf : IsHolomorphic f) (hg : IsHolomorphic g) : IsHolomorphic (f + g) :=
-  fun φ ↦ by
-    have h : φ ∘ (f + g) = φ ∘ f + φ ∘ g := funext fun τ ↦ map_add φ (f τ) (g τ)
-    rw [h, extend_add]
-    exact (hf φ).add (hg φ)
-
-omit [Fintype l] [DecidableEq l] in
-lemma IsHolomorphic.const_smul (hf : IsHolomorphic f) : IsHolomorphic (c • f) := fun φ ↦ by
-  have h : φ ∘ (c • f) = c • (φ ∘ f) := funext fun τ ↦ map_smul φ c (f τ)
-  rw [h, extend_smul]
-  exact (hf φ).const_smul c
 
 end SiegelUpperHalfSpace

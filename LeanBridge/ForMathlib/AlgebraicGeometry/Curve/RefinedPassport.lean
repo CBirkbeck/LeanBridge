@@ -9,7 +9,9 @@ The refined passport of the action is the tuple `(g, G, (C₁, …, Cₙ))`.
 
 The group `G` is the ambient type, so the refined passport records the genus and the vector of
 conjugacy classes. The generating vector (LMFDB `curve.highergenus.aut.generatingvector`), the
-images of standard generators under the monodromy representation, is taken as given.
+images of standard generators under the monodromy representation, is taken as given here; the
+refined passports of an action, from its generating vectors read in `G`, are
+`MulAction.refinedPassports` (`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeneratingTuple`).
 
 ## Main definitions
 

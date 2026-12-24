@@ -13,7 +13,8 @@ weight `det^k` on `ℂ`, through the identification of `ℂ` with `Sym⁰(ℂ²)
 
 Not proved here: that the newforms form a basis of `S_{k,j}^new(K(N))`. A basis of eigenforms of the
 good Hecke operators needs their adjoints on `K(N)`, which are proved here only for `Sp(4, ℤ)`
-(`SiegelUpperHalfSpace.peterssonProduct_heckeOperator`). A basis of eigenforms of all Hecke
+(`SiegelUpperHalfSpace.peterssonProduct_heckeOperator`), where such a basis exists
+(`SiegelUpperHalfSpace.exists_basis_isHeckeEigenform_rhoKJ`). A basis of eigenforms of all Hecke
 operators, with multiplicity one, is the theory of Roberts and Schmidt, which is absent from the
 pins.
 

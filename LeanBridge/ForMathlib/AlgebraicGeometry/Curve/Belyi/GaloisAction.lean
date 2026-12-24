@@ -168,7 +168,9 @@ variable (G P) in
 acting on `ℂ` by ring automorphisms, such as `Aut(ℂ) = ℂ ≃ₐ[ℚ] ℂ`: the isomorphism classes of
 algebraic Belyi pairs over `ℂ` with the passport form a finite set stable under `G`
 (`TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_smul_iff`), hence a disjoint union of finitely
-many orbits, whose number this is. -/
+many orbits, whose number this is. For `Aut(ℂ)` this is also the number of orbits of `Gal(ℚ̄/ℚ)` on
+the isomorphism classes over `ℚ̄` with the passport
+(`TauCeti.AlgebraicBelyiPair.IsoClass.natCard_orbitRel_quotient_baseChange`). -/
 noncomputable def numOrbits : ℕ :=
   Nat.card (orbitRel.Quotient G {c : IsoClass ℂ // c.HasPassport P})
 

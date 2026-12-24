@@ -1,4 +1,3 @@
-import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.GlobalPeriod
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Regulator
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Tamagawa
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.LFunction
@@ -6,6 +5,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.BSD.Sha
 import Mathlib.NumberTheory.Height.EllipticCurve
 import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence
+import TauCeti.AlgebraicGeometry.EllipticCurve.Periods.Global
 
 /-!
 # The Birch and Swinnerton-Dyer conjecture
@@ -17,7 +17,7 @@ the rank of `E(K)`, and the strong form also that
 
 `L⁽ʳ⁾(E, 1) / r! = #Ш(E / K) Ω(E / K) Reg_NT(E / K) ∏_𝔭 c_𝔭 / (|d_K| ^ (1 / 2) #E(K)_tors ^ 2)`.
 
-The invariants are in the LMFDB's normalisation: `Ω(E / K)` is the global period
+The invariants are in the LMFDB's normalisation: `Ω(E / K)` is Tau Ceti's global period
 `WeierstrassCurve.globalPeriod`, which on a global minimal model is the product over the infinite
 places of the real periods and of the complex periods `|∫ ω ∧ ω̄|`; `Reg_NT(E / K)` is the
 Néron-Tate regulator `WeierstrassCurve.Affine.regulator`, for the canonical height relative to
@@ -154,10 +154,7 @@ lemma exists_isGlobalMinimal_smul_rat : ∃ C : VariableChange ℚ, IsGlobalMini
 `ec.q.real_period`). -/
 lemma globalPeriod_eq_realPeriod_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 ℚ) E) :
     E.globalPeriod = (E⁄ℝ).realPeriod := by
-  rw [E.globalPeriod_eq_prod_of_isGlobalMinimal hE, Fintype.prod_unique,
-    localPeriod_of_isReal E default Rat.isReal_infinitePlace,
-    RingHom.ext_rat (InfinitePlace.embedding_of_isReal _) (algebraMap ℚ ℝ)]
-  rfl
+  rw [E.globalPeriod_eq_prod_of_isGlobalMinimal hE, Fintype.prod_unique, localPeriod_rat]
 
 /-- The Birch and Swinnerton-Dyer conjecture over `ℚ` (LMFDB `ec.q.bsdconjecture`), for a globally
 minimal equation: `L⁽ʳ⁾(E, 1) / r! = #Ш(E / ℚ) Ω_E Reg(E / ℚ) ∏_p c_p / #E(ℚ)_tors ^ 2`, where `Ω_E`

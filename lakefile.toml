@@ -24,7 +24,7 @@ rev = "v4.37.0"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1d6a8ac64b727b6ae196f7180bc4dad2759c9ebc" # Tau Ceti snapshot `main-2026-12-18`
+rev = "0e9d92a3853f25ee45d1b1d8c857c001e078f638" # Tau Ceti snapshot `main-2026-12-19`
 
 # Tau Ceti builds with `warningAsError`, so mathlib must be pinned to exactly the commit in Tau Ceti's
 # `lake-manifest.json` (and `lean-toolchain` must match Tau Ceti's): bump all three together.

@@ -62,8 +62,10 @@ lemma not_connectedSpace_satoTateTorusNormalizer : ¬ConnectedSpace satoTateToru
     ext g
     exact ⟨fun hg hg' ↦ not_isSatoTateTorusMatrix_of_isSatoTateAntidiagonalMatrix hg' hg,
       fun hg ↦ Or.resolve_right g.2 hg⟩
-  have hT' : IsClopen T := ⟨isClosed_setOf_isSatoTateTorusMatrix.preimage continuous_subtypeVal,
-    hT ▸ (isClosed_setOf_isSatoTateAntidiagonalMatrix.preimage continuous_subtypeVal).isOpen_compl⟩
+  have hT' : IsClopen T :=
+    ⟨isClosed_setOfPred_isSatoTateTorusMatrix.preimage continuous_subtypeVal,
+      hT ▸ (isClosed_setOfPred_isSatoTateAntidiagonalMatrix.preimage
+        continuous_subtypeVal).isOpen_compl⟩
   rcases isClopen_iff.mp hT' with h | h
   · exact Set.eq_empty_iff_forall_notMem.mp h 1 isSatoTateTorusMatrix_one
   · have hJ : (⟨satoTateJ, satoTateJ_mem_satoTateTorusNormalizer⟩ : satoTateTorusNormalizer) ∈ T :=

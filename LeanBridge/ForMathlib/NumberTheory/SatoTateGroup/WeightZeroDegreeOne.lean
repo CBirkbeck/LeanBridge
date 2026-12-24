@@ -32,9 +32,9 @@ long as the identity character `g ↦ g` is one; and every Sato–Tate group of 
   satisfies the rationality condition for every finite-dimensional representation of `GL₁(ℂ)`.
 * `SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup` (LMFDB `rcs.cande.st_group`): a finite
   subgroup of `U(1)` is rational exactly when it lies in `O(1) = {±1}`.
-* `SatoTateGroup.setOf_isRationalSubgroup_eq` and `SatoTateGroup.ncard_setOf_isRationalSubgroup`
-  (LMFDB `rcs.cande.st_group`): the rational Sato–Tate groups of weight `0` and degree `1` are the
-  two groups `μ(1) = 1` and `μ(2) = O(1)`.
+* `SatoTateGroup.setOfPred_isRationalSubgroup_eq` and
+  `SatoTateGroup.ncard_setOfPred_isRationalSubgroup` (LMFDB `rcs.cande.st_group`): the rational
+  Sato–Tate groups of weight `0` and degree `1` are the two groups `μ(1) = 1` and `μ(2) = O(1)`.
 * `SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one`: every Sato–Tate group of weight
   `0` and degree `1` in LeanBridge's sense is rational.
 -/
@@ -172,7 +172,7 @@ lemma isRationalSubgroup_iff_le_ambientGroup (hK : IsClosed (K : Set (unitaryGro
 /-- **The two rational Sato–Tate groups of weight `0` and degree `1`** (LMFDB
 `rcs.cande.st_group`): the finite subgroups of `U(1)` that are rational are the trivial group
 `μ(1)` and `O(1) = μ(2) = {±1}`. -/
-lemma setOf_isRationalSubgroup_eq : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
+lemma setOfPred_isRationalSubgroup_eq : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
     ∃ hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ)), IsRationalSubgroup K hK} =
       {⊥, ambientGroup 0 1} := by
   ext K
@@ -186,9 +186,9 @@ lemma setOf_isRationalSubgroup_eq : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | F
 
 /-- **There are exactly two rational Sato–Tate groups of weight `0` and degree `1`** (LMFDB
 `rcs.cande.st_group`). -/
-lemma ncard_setOf_isRationalSubgroup : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
+lemma ncard_setOfPred_isRationalSubgroup : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
     ∃ hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ)), IsRationalSubgroup K hK}.ncard = 2 :=
-  setOf_isRationalSubgroup_eq ▸ Set.ncard_pair bot_lt_ambientGroup_zero_one.ne
+  setOfPred_isRationalSubgroup_eq ▸ Set.ncard_pair bot_lt_ambientGroup_zero_one.ne
 
 /-- **Every Sato–Tate group of weight `0` and degree `1` is rational**, in LeanBridge's sense, where
 it is a subgroup of `O(1) = {±1}`. -/

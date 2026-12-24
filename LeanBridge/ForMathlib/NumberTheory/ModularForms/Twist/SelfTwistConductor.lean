@@ -25,7 +25,7 @@ prime to `P₀` removed (`HeckeRing.GL2.Newform.coprimeFilter`), a cusp form of 
   of a self twist exactly once divides the level.
 * `HeckeRing.GL2.Newform.HasSelfTwist.dvd_eight_mul_level`: the modulus of a self twist divides
   `8 N`.
-* `HeckeRing.GL2.Newform.finite_setOf_hasSelfTwist`: a newform has finitely many self twists.
+* `HeckeRing.GL2.Newform.finite_setOfPred_hasSelfTwist`: a newform has finitely many self twists.
 -/
 
 open UpperHalfPlane LeanBridge TauCeti
@@ -125,7 +125,7 @@ lemma HasSelfTwist.dvd_eight_mul_level (hf : f.HasSelfTwist ψ) : M ∣ 8 * N :=
 
 variable (f) in
 /-- **A newform has finitely many self twists**: their moduli divide `8 N`. -/
-lemma finite_setOf_hasSelfTwist :
+lemma finite_setOfPred_hasSelfTwist :
     {x : Σ M : ℕ+, DirichletCharacter ℂ M | f.HasSelfTwist x.2}.Finite := by
   have hs : {M : ℕ+ | (M : ℕ) ∣ 8 * N}.Finite :=
     ((Nat.divisors (8 * N)).finite_toSet.preimage PNat.coe_injective.injOn).subset fun M hM ↦

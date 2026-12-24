@@ -1,6 +1,6 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic
 import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Basic
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricBaseChange
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
 
 /-!
 # The projective line is an algebraic curve

@@ -578,7 +578,7 @@ lemma contDiffAt_extendGL_of_pos (hf : MDiff f) (h₀ : GL (Fin 2) ℝ)
     rw [← hLm m hm, GeneralLinearGroup.val_det_apply, det_fin_two]
   let U : Set (Fin 2 → Fin 2 → mixedSpace ℚ) :=
     {m | IsUnit (of m)} ∩ {m | 0 < L m 0 0 * L m 1 1 - L m 0 1 * L m 1 0}
-  have hU : IsOpen U := (isOpen_setOf_isUnit ℚ).inter (isOpen_lt continuous_const
+  have hU : IsOpen U := (isOpen_setOfPred_isUnit ℚ).inter (isOpen_lt continuous_const
     (((hL.continuous.matrix_elem 0 0).mul (hL.continuous.matrix_elem 1 1)).sub
       ((hL.continuous.matrix_elem 0 1).mul (hL.continuous.matrix_elem 1 0))))
   have hm₀U : m₀ ∈ U := ⟨hm₀, by rw [Set.mem_ofPred_eq, ← hdet m₀ hm₀]; exact hpos⟩

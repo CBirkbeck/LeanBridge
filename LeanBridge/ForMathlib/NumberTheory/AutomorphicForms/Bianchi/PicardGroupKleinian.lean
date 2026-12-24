@@ -65,7 +65,7 @@ open scoped ComplexConjugate MatrixGroups Pointwise
 
 namespace GaussianInt
 
-lemma finite_setOf_norm_le (C : ℝ) : {a : GaussianInt | ‖(a : ℂ)‖ ≤ C}.Finite := by
+lemma finite_setOfPred_norm_le (C : ℝ) : {a : GaussianInt | ‖(a : ℂ)‖ ≤ C}.Finite := by
   refine ((finite_Icc (-⌈C⌉) ⌈C⌉).prod (finite_Icc (-⌈C⌉) ⌈C⌉)).preimage
     (f := fun a : GaussianInt ↦ (a.re, a.im))
     (fun a _ b _ h ↦ Zsqrtd.ext (congrArg Prod.fst h) (congrArg Prod.snd h)) |>.subset ?_
@@ -124,7 +124,7 @@ image of `γ` in `PSL(2, ℂ)`. -/
 lemma picardToPSL_smul : picardToPSL γ • z = γ • z :=
   QuotientGroup.induction_on γ fun _ ↦ rfl
 
-lemma finite_setOf_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgroup ∧ ∃ g : SL(2, ℂ),
+lemma finite_setOfPred_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgroup ∧ ∃ g : SL(2, ℂ),
     (QuotientGroup.mk g : PSL(2, ℂ)) = δ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite := by
   let F : Set SL(2, GaussianInt) := {a | ∀ i j, ‖((a i j : GaussianInt) : ℂ)‖ ≤ C}
   have hF : F.Finite := by
@@ -132,7 +132,7 @@ lemma finite_setOf_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgrou
       ((a : Matrix (Fin 2) (Fin 2) GaussianInt) : Fin 2 → Fin 2 → GaussianInt)) ?_
         Subtype.val_injective.injOn
     refine (Finite.pi fun _ : Fin 2 ↦ Finite.pi fun _ : Fin 2 ↦
-      GaussianInt.finite_setOf_norm_le C).subset ?_
+      GaussianInt.finite_setOfPred_norm_le C).subset ?_
     rintro _ ⟨a, ha, rfl⟩ i - j -
     exact ha i j
   refine (hF.image fun a ↦ picardToPSL (QuotientGroup.mk a)).subset ?_
@@ -144,18 +144,18 @@ lemma finite_setOf_mem_picardSubgroup : {δ : PSL(2, ℂ) | δ ∈ picardSubgrou
 
 /-- **The Picard group is a discrete subgroup of `PSL(2, ℂ)`** (LMFDB `mf.maass.picard`). -/
 lemma discreteTopology_picardSubgroup : DiscreteTopology picardSubgroup :=
-  discreteTopology_of_finite finite_setOf_mem_picardSubgroup
+  discreteTopology_of_finite finite_setOfPred_mem_picardSubgroup
 
 instance : Countable picardSubgroup :=
-  countable_of_finite finite_setOf_mem_picardSubgroup
+  countable_of_finite finite_setOfPred_mem_picardSubgroup
 
 instance : ProperlyDiscontinuousSMul picardSubgroup HyperbolicThreeSpace :=
-  properlyDiscontinuousSMul_of_finite finite_setOf_mem_picardSubgroup
+  properlyDiscontinuousSMul_of_finite finite_setOfPred_mem_picardSubgroup
 
 /-- **The Picard group has a measurable fundamental domain** in `ℋ₃` (LMFDB `mf.maass.picard`). -/
 lemma exists_isFundamentalDomain_picardSubgroup : ∃ s : Set HyperbolicThreeSpace, MeasurableSet s ∧
     IsFundamentalDomain picardSubgroup s hyperbolicVolume :=
-  exists_isFundamentalDomain_of_finite finite_setOf_mem_picardSubgroup
+  exists_isFundamentalDomain_of_finite finite_setOfPred_mem_picardSubgroup
 
 lemma exists_forall_height_smul_le : ∃ a : SL(2, GaussianInt), ∀ b : SL(2, GaussianInt),
     (gaussianIntToSL2C b • z).height ≤ (gaussianIntToSL2C a • z).height := by
@@ -168,8 +168,8 @@ lemma exists_forall_height_smul_le : ∃ a : SL(2, GaussianInt), ∀ b : SL(2, G
   let T : Set (GaussianInt × GaussianInt) :=
     (fun b : SL(2, GaussianInt) ↦ (b 1 0, b 1 1)) '' {b | f (b 1 0, b 1 1) ≤ 1}
   have hT : T.Finite := by
-    refine ((GaussianInt.finite_setOf_norm_le z.coords.2⁻¹).prod
-      (GaussianInt.finite_setOf_norm_le (1 + z.coords.2⁻¹ * ‖z.coords.1‖))).subset ?_
+    refine ((GaussianInt.finite_setOfPred_norm_le z.coords.2⁻¹).prod
+      (GaussianInt.finite_setOfPred_norm_le (1 + z.coords.2⁻¹ * ‖z.coords.1‖))).subset ?_
     rintro _ ⟨b, hb, rfl⟩
     have h₁ : normSq ((b 1 0 : GaussianInt) : ℂ) * z.coords.2 ^ 2 ≤ 1 :=
       (le_add_of_nonneg_left (normSq_nonneg _)).trans hb

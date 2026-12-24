@@ -177,7 +177,7 @@ The genus $`g(H)` is a nonnegative integer that equals the genus of each {bpref 
 
 This coincides with the genus of the Riemann surface $`\mathcal H^*/\Gamma`, where   $`\mathcal H^*` is the {bpref "mf.upper_half_plane"}[completed upper half-plane] and $`\Gamma` is the inverse image of $`\Gamma_H` in $`\SL_2(\Z)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGenus`, `Matrix.GeneralLinearGroup.padicGenus`, `Matrix.GeneralLinearGroup.reductionGenus`, `Subgroup.modularGenusFormula`, `Subgroup.numFixedRightCosets`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Matrix.GeneralLinearGroup.adelicGenus`, `Matrix.GeneralLinearGroup.padicGenus`, `Matrix.GeneralLinearGroup.adelicGamma`, `Matrix.GeneralLinearGroup.padicGamma`, `Matrix.GeneralLinearGroup.adelicGenus_eq_genus`, `Matrix.GeneralLinearGroup.padicGenus_eq_genus`, `Matrix.GeneralLinearGroup.adelicGenus_eq_riemannSurfaceGenus`, `Matrix.GeneralLinearGroup.padicGenus_eq_riemannSurfaceGenus`.
 
 Depends on: {uses "ag.geom_component"}[] {uses "gl2.open"}[] {uses "mf.upper_half_plane"}[] {uses "modcurve"}[]
 :::

@@ -31,10 +31,11 @@ proved. The **spinor** and **standard Euler factors** are
 normalisation `F ∣_k α = r^{gk - g(g+1)/2} det(CZ + D)^{-k} F(αZ)` of the slash operator
 (`SiegelUpperHalfSpace.gspSlash`), the Satake parameters of an eigenform of weight `k` satisfy
 `α₀² α_0 ⋯ α_{g-1} = p^{gk - g(g+1)/2}`, since `ω` sends `p 1_{2g}` to
-`x₀² x_0 ⋯ x_{g-1} p^{-g(g+1)/2}`. In degree `2` this follows from
-`SiegelUpperHalfSpace.satakeMap_T₀`, `ω_α(T_0(p²)) = α₀² α_0 α_1 p⁻³`, and
+`x₀² x_0 ⋯ x_{g-1} p^{-g(g+1)/2}`, and this scalar acts by `p^{gk - g(g+1)}` in weight `det^k`: this
+is `SiegelUpperHalfSpace.IsSatakeParameter.sq_mul_prod_eq`, in every degree. In degree `2` the two
+facts are `SiegelUpperHalfSpace.satakeMap_T₀`, `ω_α(T_0(p²)) = α₀² α_0 α_1 p⁻³`, and
 `SiegelUpperHalfSpace.heckeOperator_T₀_detPowerRep`, by which `T_0(p²)` acts by `p^{2k-6}` in weight
-`det^k`; in the other degrees it is not proved. The spinor and standard Euler factors of the Satake
+`det^k`, the case `g = 2` of `p^{gk - g(g+1)}`. The spinor and standard Euler factors of the Satake
 parameters are the classical Euler factors of `L^spin(F, s)` and `L^st(F, s)` (in degree `1`,
 `Q_p^spin(X) = 1 - a_p X + p^{k-1} X²`; in degree `2`, Andrianov's
 `1 - λ(p) X + (λ(p)² - λ(p²) - p^{2k-4}) X² - p^{2k-3} λ(p) X³ + p^{4k-6} X⁴`). In every degree they
@@ -42,8 +43,9 @@ are functions of the Satake map (`SiegelUpperHalfSpace.spinorEulerFactor_eq_of_s
 `SiegelUpperHalfSpace.standardEulerFactor_eq_of_satakeMap_eq`), and in degree `2` of the eigenvalues
 of `T(p)`, `T_1(p²)` and `T_0(p²)` (`SiegelUpperHalfSpace.spinorEulerFactor_eq_satakeMap`,
 `SiegelUpperHalfSpace.standardEulerFactor_eq_satakeMap`), which in weight `det^k` gives Andrianov's
-coefficients of `X`, `X³` and `X⁴`. The classical forms themselves, the coefficient of `X²` through
-`λ(p²)` and the factor of degree `1`, are not proved: they were checked numerically, by enumerating
+coefficients of `X`, `X³` and `X⁴`. The factor of degree `1` is proved for the newforms of level `1`
+(`HeckeRing.GL2.Newform.isEulerFactor_spinor_siegelEigenform`); the coefficient of `X²` through
+`λ(p²)` is not proved here. All the classical forms were also checked numerically, by enumerating
 the right cosets of `T(p)` and `T_i(p²)` in degrees `1` to `3` (whose images under `ω` are
 `W_g`-invariant with the shift `p^{-(g-j)}`, and not with `p^{-(j+1)}`), and against the eigenvalues
 of `χ₁₀` and of the Siegel Eisenstein series of degree `2` computed from their Fourier coefficients.

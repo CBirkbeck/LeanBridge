@@ -101,7 +101,7 @@ def IsSplitAt : Prop :=
 open scoped Classical in
 /-- The **discriminant** `disc(B)` of a quaternion algebra `B` over `ℚ` (LMFDB `shimcurve.discb`):
 the product of the primes at which `B` is ramified. There are finitely many of them
-(`QuaternionAlgebra.finite_setOf_isRamifiedAt`), so that this is their finite product
+(`QuaternionAlgebra.finite_setOfPred_isRamifiedAt`), so that this is their finite product
 (`QuaternionAlgebra.discriminant_eq_prod`). -/
 noncomputable def discriminant : ℕ :=
   ∏ᶠ p : Nat.Primes, if IsRamifiedAt B p then (p : ℕ) else 1

@@ -20,7 +20,7 @@ and Momose (`LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistRib
 the map `(χ, σ) ↦ (χ, σ|_K)` to `G` induces the group law on `G`; it is surjective, as automorphisms
 of `K` extend to `ℂ`. The group `G` is commutative by the symmetry of `χ σ(χ')` in the two pairs. It
 is finite as `Aut_ℚ(K)` is finite and a newform has finitely many self twists
-(`HeckeRing.GL2.Newform.finite_setOf_hasSelfTwist`).
+(`HeckeRing.GL2.Newform.finite_setOfPred_hasSelfTwist`).
 
 The elements `(χ, τ)` of `G` are in bijection with the inner twists `(χ, g)` of `f` of
 `HeckeRing.GL2.Newform.innerTwists`, for `g` the conjugate of `f` by `τ`. So there are finitely many
@@ -445,7 +445,7 @@ lemma isMulCommutative_range_innerTwistGroupToAut :
 
 instance : Finite f.innerTwistGroup := by
   have hfin : Finite {x : Σ M : ℕ+, DirichletCharacter ℂ M | f.HasSelfTwist x.2} :=
-    (finite_setOf_hasSelfTwist f).to_subtype
+    (finite_setOfPred_hasSelfTwist f).to_subtype
   have hker : Finite (innerTwistGroupToAut f).ker :=
     Finite.of_injective (fun t : (innerTwistGroupToAut f).ker ↦
       (⟨t.1.1.1, by

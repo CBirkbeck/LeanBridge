@@ -46,7 +46,7 @@ polarisations and is not formalised here, so the definition is a predicate on li
 function of `A`. Being isogenous is symmetric (not formalised here), so the direction of the isogeny
 `A ⟶ B₁ × ⋯ × Bₙ` does not matter. -/
 def IsIsogenyDecomposition : Prop :=
-  (∀ B ∈ l, B.IsSimple) ∧ IsIsogenous A (listProd K l)
+  (∀ B ∈ l, LeanBridge.AbelianVariety.IsSimple B) ∧ IsIsogenous A (listProd K l)
 
 /-- The trivial abelian variety has the empty isogeny decomposition. -/
 lemma isIsogenyDecomposition_trivial_nil : (trivial K).IsIsogenyDecomposition [] :=

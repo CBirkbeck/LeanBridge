@@ -44,8 +44,8 @@ of these two curves, the only curves of their genera attaining the bound, is not
   automorphism group is isomorphic to `Δ(2, 3, 7) / N`.
 * `LeanBridge.TriangleGroup.exists_natCard_algEquiv_eq_natCard`: so does a surjective homomorphism
   from `Δ(2, 3, 7)` onto a nontrivial finite group `G`, with automorphism group isomorphic to `G`.
-* `LeanBridge.infinite_setOf_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one`: Hurwitz's bound is
-  attained for infinitely many genera.
+* `LeanBridge.infinite_setOfPred_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one`: Hurwitz's bound
+  is attained for infinitely many genera.
 * `LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq`: it is attained in genus `3`, with
   automorphism group `PSL(2, 7)`.
 * `LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq`: it is attained in genus `7`, with
@@ -156,7 +156,7 @@ namespace LeanBridge
 over `ℂ` has exactly `84 (g - 1)` automorphisms over `ℂ`, the bound of Hurwitz's theorem
 (`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`). Indeed the triangle group
 `Δ(2, 3, 7)` has normal subgroups of arbitrarily large finite index, by Mal'cev's theorem. -/
-lemma infinite_setOf_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one : {g : ℕ | 2 ≤ g ∧
+lemma infinite_setOfPred_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one : {g : ℕ | 2 ≤ g ∧
     ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F), IsFunctionField ℂ F ∧ genus ℂ F = g ∧ Nat.card
     (F ≃ₐ[ℂ] F) = 84 * (g - 1)}.Infinite := by
   refine Set.infinite_of_not_bddAbove fun ⟨M, hM⟩ ↦ ?_

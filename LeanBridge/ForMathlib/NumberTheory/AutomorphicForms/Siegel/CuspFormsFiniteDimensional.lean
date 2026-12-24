@@ -708,7 +708,7 @@ private lemma dualCoords_injective : Function.Injective dualCoords := by
   · exact hz₁.trans hz₁'.symm
 
 variable (R) in
-private lemma finite_setOf_traceNat_lt : {n : dualLattice (integral (Fin 2)) |
+private lemma finite_setOfPred_traceNat_lt : {n : dualLattice (integral (Fin 2)) |
     (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef ∧ traceNat n < R}.Finite := by
   refine ((Set.finite_Icc ((0 : ℤ), -(2 * (R : ℤ)), (0 : ℤ))
     ((R : ℤ), 2 * (R : ℤ), (R : ℤ))).preimage dualCoords_injective.injOn).subset ?_
@@ -782,7 +782,7 @@ lemma finiteDimensional_cuspFormsKJ : FiniteDimensional ℂ (cuspFormsKJ k j (in
   rcases exists_frequency_bound k j with ⟨R, hR⟩
   have : Finite {n : dualLattice (integral (Fin 2)) | (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef ∧
       traceNat n < R} :=
-    (finite_setOf_traceNat_lt R).to_subtype
+    (finite_setOfPred_traceNat_lt R).to_subtype
   refine FiniteDimensional.of_injective (cuspCoeffMap R k j) ((injective_iff_map_eq_zero _).mpr
     fun F hF ↦ Subtype.ext ?_)
   refine eq_zero_of_forall_traceNat_le hR F.2 (hasSiegelFourierExpansion_cuspCoeff F) fun n hn ↦ ?_

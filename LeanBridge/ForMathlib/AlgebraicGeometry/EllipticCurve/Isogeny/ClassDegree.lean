@@ -6,9 +6,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class
 The degree of the isogeny class of an elliptic curve `W` over a field `K` is the least common
 multiple of the degrees of the cyclic isogenies over `K` between curves in the class.
 
-When the curves have complex multiplication defined over `K`, there are cyclic isogenies of
-infinitely many degrees between any two curves of the class, so these degrees have no common
-multiple; the degree of the class is then `0` here.
+When the curves have complex multiplication defined over `K`, or `K` has positive characteristic,
+there are cyclic isogenies of infinitely many degrees between any two curves of the class, so these
+degrees have no common multiple; the degree of the class is then `0` here.
 
 ## Main definitions
 
@@ -71,13 +71,13 @@ def isogenyClassCyclicDegrees : Set ℕ :=
 
 variable (W) in
 /-- The **isogeny class degree** (LMFDB `ec.isogeny_class_degree`) of an elliptic curve `W` over
-`K`: the least common multiple of the degrees of the cyclic isogenies over `K` between curves in
-the isogeny class of `W` (`isogenyClassCyclicDegrees`), that is, their least positive common
-multiple. It is `0` if these degrees have no positive common multiple, as happens when the curves
-have complex multiplication over `K`: then there are cyclic isogenies of infinitely many degrees.
-The LMFDB shows the least common multiple of the entries of the isogeny matrix,
-`WeierstrassCurve.isogenyMatrixLcm`, which is this degree over a field of characteristic zero
-without complex multiplication over `K`. -/
+`K`: the least common multiple of the degrees of the cyclic isogenies over `K` between curves in the
+isogeny class of `W` (`isogenyClassCyclicDegrees`), that is, their least positive common multiple.
+It is `0` if these degrees have no positive common multiple, as happens when the curves have complex
+multiplication over `K`, and always when `K` has positive characteristic: then there are cyclic
+isogenies of infinitely many degrees. The LMFDB shows the least common multiple of the entries of
+the isogeny matrix, `WeierstrassCurve.isogenyMatrixLcm`, which is this degree over a field of
+characteristic zero without complex multiplication over `K`. -/
 noncomputable def isogenyClassDegree : ℕ :=
   sInf {m | 0 < m ∧ ∀ n ∈ W.isogenyClassCyclicDegrees, n ∣ m}
 
@@ -100,18 +100,17 @@ lemma isogenyClassDegree_eq_lcm (h : W.isogenyClassCyclicDegrees.Finite) :
   exact IsLeast.csInf_eq ⟨⟨hpos, fun n hn ↦ Finset.dvd_lcm (h.mem_toFinset.mpr hn)⟩, fun m hm ↦
     Nat.le_of_dvd hm.1 <| Finset.lcm_dvd fun n hn ↦ hm.2 n (h.mem_toFinset.mp hn)⟩
 
-variable [W.IsElliptic]
-
-variable (W) in
+variable (W) [W.IsElliptic] in
 lemma IsomorphismClass.one_mem_cyclicIsogenyDegrees : 1 ∈ cyclicIsogenyDegrees ⟦W⟧ ⟦W⟧ :=
   ⟨W, W, ‹_›, ‹_›, rfl, rfl, Isogeny.id W.toAffine, Isogeny.isCyclic_id W.toAffine,
     Isogeny.degree_id W.toAffine⟩
 
-variable (W) in
+variable (W) [W.IsElliptic] in
 lemma one_mem_isogenyClassCyclicDegrees : 1 ∈ W.isogenyClassCyclicDegrees :=
   Set.mem_iUnion₂_of_mem (mk_mem_isogenyClass_self W) <| Set.mem_iUnion₂_of_mem
     (mk_mem_isogenyClass_self W) <| IsomorphismClass.one_mem_cyclicIsogenyDegrees W
 
+variable [W.IsElliptic] in
 /-- **Isogenous elliptic curves have the same isogeny class degree**, their isogeny classes being
 equal. -/
 lemma isogenyClassDegree_eq_of_isIsogenous [W'.IsElliptic] (h : W.IsIsogenous W') :

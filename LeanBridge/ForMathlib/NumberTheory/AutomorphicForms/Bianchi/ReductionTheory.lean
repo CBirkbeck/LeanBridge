@@ -38,7 +38,7 @@ namespace HyperbolicThreeSpace
 variable {K : Type*} [Field K] {σ : K →+* ℂ} {x : K} {k : ℕ}
   {F : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
 
-lemma volume_setOf_norm_mul_le {w : ℂ} {y ρ : ℝ} (hy : 0 < y) :
+lemma volume_setOfPred_norm_mul_le {w : ℂ} {y ρ : ℝ} (hy : 0 < y) :
     volume {p : ℂ × ℂ | ‖p.1‖ * y ≤ ρ ∧ ‖p.1 * w + p.2‖ ≤ ρ} =
       ENNReal.ofReal (ρ / y) ^ 2 * NNReal.pi * (ENNReal.ofReal ρ ^ 2 * NNReal.pi) := by
   have hc : IsClosed {p : ℂ × ℂ | ‖p.1‖ * y ≤ ρ ∧ ‖p.1 * w + p.2‖ ≤ ρ} :=
@@ -66,7 +66,7 @@ lemma volume_setOf_norm_mul_le {w : ℂ} {y ρ : ℝ} (hy : 0 < y) :
   rw [lintegral_indicator Metric.isClosed_closedBall.measurableSet, setLIntegral_const,
     Complex.volume_closedBall, mul_comm]
 
-lemma convex_setOf_norm_mul_le {w : ℂ} {y ρ : ℝ} (hy : 0 < y) :
+lemma convex_setOfPred_norm_mul_le {w : ℂ} {y ρ : ℝ} (hy : 0 < y) :
     Convex ℝ {p : ℂ × ℂ | ‖p.1‖ * y ≤ ρ ∧ ‖p.1 * w + p.2‖ ≤ ρ} := by
   intro p hp q hq a b ha hb hab
   have hp₁ : ‖p.1‖ * y ≤ ρ := hp.1
@@ -153,7 +153,7 @@ lemma exists_ne_zero_norm_le (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) : �
         ENNReal.ofReal_ofNat]
     have hρy : 0 ≤ √((16 * (volume (ZSpan.fundamentalDomain B)).toReal + 1) * y) / y :=
       div_nonneg (Real.sqrt_nonneg _) hy.le
-    rw [volume_setOf_norm_mul_le hy, hfr, h₂, hπ, ← ENNReal.ofReal_toReal hfin,
+    rw [volume_setOfPred_norm_mul_le hy, hfr, h₂, hπ, ← ENNReal.ofReal_toReal hfin,
       ENNReal.toReal_ofReal ENNReal.toReal_nonneg, ← ENNReal.ofReal_pow hρy,
       ← ENNReal.ofReal_pow (Real.sqrt_nonneg _), ← ENNReal.ofReal_mul hv,
       ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
@@ -180,7 +180,7 @@ lemma exists_ne_zero_norm_le (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) : �
       rw [e, norm_neg]
       exact hp.2⟩
   rcases exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure fund hsymm
-    (convex_setOf_norm_mul_le hy) hvol with ⟨⟨p, hp⟩, hp₀, hpS⟩
+    (convex_setOfPred_norm_mul_le hy) hvol with ⟨⟨p, hp⟩, hp₀, hpS⟩
   rcases exists_apply_eq_of_mem_span_prod hK hx hp with ⟨c, d, rfl⟩
   refine ⟨c, d, ?_, ?_, ?_⟩
   · by_contra hcd

@@ -24,14 +24,12 @@ see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=16624
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
-
-Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.spherePackingDensity`, `EuclideanSpace.kissingNumber_eight`, `EuclideanSpace.kissingNumber_twentyFour`, `LeanBridge.IntegralLattice.latticeKissingNumber_eight`, `LeanBridge.IntegralLattice.latticePackingDensity_two`.
 
 Depends on: {uses "lattice.gram"}[]
 :::
 
-:::definition "lattice.additively_indecomposable"
+:::definition "lattice.additively_indecomposable" (lean := "TauCeti.IntegralLattice.IsAdditivelyIndecomposable, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two, LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular, LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight")
 *Additively indecomposable lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.additively_indecomposable))
 
 A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definition"}[integral lattice] $`L` is *additively indecomposable* if it cannot be written as a sum of two nonzero {bpref "lattice.nondegenerate"}[positive semi-definite] integral lattices.
@@ -39,8 +37,6 @@ A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definit
 Every additively indecomposable lattice is (orthogonally) {bpref "lattice.orthogonal_decomposition"}[indecomposable], though the converse is not true in general.  However, every {bpref "lattice.unimodular"}[unimodular] (orthogonally) indecomposable lattice is additively indecomposable.
 
 The only additively indecomposable integral lattices of {bpref "lattice.dimension"}[rank] up to $`8` are $`\Z`, $`E_6`, $`E_7`, and $`E_8`, proven by Mordell and Ko.
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.IntegralLattice.IsAdditivelyIndecomposable`, `TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable`, `LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two`, `LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two`, `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₆RootLattice`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₇RootLattice`, `LeanBridge.IntegralLattice.isAdditivelyIndecomposable_typeE₈RootLattice`.
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.nondegenerate"}[] {uses "lattice.orthogonal_decomposition"}[] {uses "lattice.positive_definite"}[] {uses "lattice.unimodular"}[]
 :::
@@ -187,7 +183,7 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.determinant`](https://taucetiproject.
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.hyperbolic_plane"}[] {uses "lattice.postive_definite"}[] {uses "lattice.quadratic_form"}[]
 :::
 
-:::definition "lattice.discriminant_group" (lean := "TauCeti.IntegralLattice.DiscriminantGroup, TauCeti.IntegralLattice.discriminantPairing, TauCeti.IntegralLattice.torsionQuadraticForm, TauCeti.IntegralLattice.IsDiscriminantGramMatrix, TauCeti.IntegralLattice.isDiscriminantGramMatrix_form, LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule, TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq, TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantQuadraticModule")
+:::definition "lattice.discriminant_group" (lean := "TauCeti.IntegralLattice.DiscriminantGroup, TauCeti.IntegralLattice.discriminantPairing, TauCeti.IntegralLattice.torsionQuadraticForm, TauCeti.IntegralLattice.IsDiscriminantGramMatrix, TauCeti.IntegralLattice.isDiscriminantGramMatrix_form, LeanBridge.IntegralLattice.sameGenus_iff_nonempty_isometry_discriminantBilinearModule, TauCeti.IntegralLattice.sameGenus_iff_exists_torsionQuadraticForm_apply_eq, TauCeti.IntegralLattice.isUnimodular_iff_subsingleton_discriminantGroup")
 *Discriminant group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.discriminant_group))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L` with associated bilinear form $`B`, the *discriminant group* is the finite {bpref "group.abelian"}[abelian group] $`L^\vee / L`, where $`L^\vee` is the {bpref "lattice.dual"}[dual lattice] of $`L`.
@@ -247,7 +243,7 @@ where the sum is over all the {bpref "lattice.minimal_vector"}[minimal vectors] 
 Depends on: {uses "lattice.arithmetic"}[] {uses "lattice.minimal_vector"}[] {uses "lattice.similarity"}[] {uses "lattice.well_rounded"}[]
 :::
 
-:::definition "lattice.even_sublattice" (lean := "TauCeti.IntegralLattice.evenSublattice, TauCeti.IntegralLattice.evenSubmodule, TauCeti.IntegralLattice.span_setOf_even_integralNorm, TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq, TauCeti.IntegralLattice.isEven_iff_evenSubmodule_eq_top, TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two")
+:::definition "lattice.even_sublattice" (lean := "TauCeti.IntegralLattice.evenSublattice, TauCeti.IntegralLattice.evenSubmodule, TauCeti.IntegralLattice.span_setOfPred_even_integralNorm, TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq, TauCeti.IntegralLattice.isEven_iff_evenSubmodule_eq_top, TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two")
 *Even sublattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.even_sublattice))
 
 The *even sublattice* of an {bpref "lattice.definition"}[integral lattice] $`L` is the sublattice of $`L` spanned by vectors of even length.
@@ -379,9 +375,9 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `QuadraticMap.Represents`, `TauCeti.ConstructionA.lattice`, `TauCeti.leechLattice`, `ModularForm.thetaSeries_mem_halfIntegralWeightSpace`, `ZLattice.IsEven.qExpansion_thetaSeries_coeff`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `ZLattice.thetaFormTwoSMul`, `TauCeti.leechLattice`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`, `LeanBridge.ConstructionA.thetaSeries_euclideanLattice`, `LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice`.
 
-Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice), [`ZLattice.IsEven.qExpansion_thetaSeries_coeff`](https://taucetiproject.org/review/#/d/ZLattice.IsEven.qExpansion_thetaSeries_coeff).
+Tau Ceti Review: [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
@@ -419,7 +415,7 @@ The *kissing number* of a lattice, $`L`, is the number of vectors of {bpref "lat
 
 The *lattice kissing number problem* in {bpref "lattice.dimension"}[dimension] $`n` is to find the lattices of dimension $`n` which maximize the kissing number. In general, these may not be solutions of the *general kissing number problem*, which asks for the maximum number of spheres with non-overlapping interiors in dimension $`n` which are all tangent to a single sphere.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.latticeKissingNumber`, `EuclideanSpace.kissingNumber`, `EuclideanSpace.latticeKissingNumber_eq`, `EuclideanSpace.exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
 
 Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber).
 
@@ -594,7 +590,7 @@ We denote the $`p`-neighborhood relation as $`L \sim_p M`.  This is a symmetric 
 Tau Ceti Review: [`TauCeti.IntegralLattice.IsNeighbor`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor), [`TauCeti.IntegralLattice.IsNeighbor.symm`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.symm), [`TauCeti.IntegralLattice.isNeighbor_one_iff`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.isNeighbor_one_iff), [`TauCeti.IntegralLattice.IsNeighbor.sameGenus`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.sameGenus).
 :::
 
-:::definition "lattice.pneighbor_adjacency" (lean := "TauCeti.IntegralLattice.neighborAdjacencyMatrix, TauCeti.IntegralLattice.neighborCount, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsNeighbor, TauCeti.IntegralLattice.finite_setOf_isNeighbor, TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply, TauCeti.IntegralLattice.not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23, TauCeti.IntegralLattice.neighborAdjacencyMatrix_binaryDeterminant23_det23_det23")
+:::definition "lattice.pneighbor_adjacency" (lean := "TauCeti.IntegralLattice.neighborAdjacencyMatrix, TauCeti.IntegralLattice.neighborCount, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsNeighbor, TauCeti.IntegralLattice.finite_setOfPred_isNeighbor, TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply, TauCeti.IntegralLattice.not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23, TauCeti.IntegralLattice.neighborAdjacencyMatrix_binaryDeterminant23_det23_det23")
 *p-Neighbor adjacency matrix of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.pneighbor_adjacency))
 
 Let $`\mathcal{G}` be a {bpref "lattice.genus"}[genus]  of {bpref "lattice.definition"}[integral lattices], with {bpref "lattice.class_number"}[class number] $`h` and with representatives $`\{L_1, L_2, \dots, L_h\}`.  The *p-neighbor adjacency graph* of $`\mathcal{G}` is the weighted directed graph with $`h` vertices  $`\{L_1, L_2, \dots, L_h\}`, and with a directed edge from $`L_i` to $`L_j`, where the edge weight is the number of {bpref "lattice.pneighbor"}[$`p`-neighbors] of $`L_i` which are {bpref "lattice.isometry"}[isometric] to $`L_j`.
@@ -796,7 +792,7 @@ $$`\Theta_L(q^2) = \sum_{v \in L} q^{\langle v,v \rangle},`
 
 which allows a more direct recovery of the number of vectors of each possible norm.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `ZLattice.thetaSeries`, `ZLattice.thetaSeries_slash_S`, `ZLattice.thetaFormOfLevel`, `ZLattice.thetaFormGamma0`, `ZLattice.IsEven.thetaSeries_slash_of_mem_Gamma0`, `ZLattice.IsEven.nebentypus`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `ZLattice.thetaSeries`, `ZLattice.thetaFormOfLevel`, `ZLattice.thetaFormTwoSMul`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `ZLattice.IsIntegral.level_sqrt_two_smul`, `ZLattice.coe_thetaFormTwoSMul`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.thetaSeries_sqrt_two_smul_span_orthonormalBasis_mem_halfIntegralWeightSpace`.
 
 Tau Ceti Review: [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries).
 
@@ -834,9 +830,7 @@ see Conway-Sloane \[[MR:1662447](https://www.ams.org/mathscinet-getitem?mr=16624
 The other known solutions of the sphere packing problem are due to Ferguson and Hales in dimension 3 \[[MR:3075372](https://www.ams.org/mathscinet-getitem?mr=3075372)\], Viazovska in dimension 8 (\[[arXiv:1603.04246](https://arxiv.org/abs/1603.04246)\], \[[10.4007/annals.2017.185.3.7](https://doi.org/10.4007/annals.2017.185.3.7)\]) and Cohn, Kumar, Miller, Radchenko, and Viazovska in dimension 24 (\[[arXiv:1603.06518](https://arxiv.org/abs/1603.06518)\], \[[10.4007/annals.2017.185.3.8](https://doi.org/10.4007/annals.2017.185.3.8)\]).
 The other known solutions of the kissing number problem are due to Musin in dimension 4 \[[MR:2415397](https://www.ams.org/mathscinet-getitem?mr=2415397)\], Levenshtein in dimension 8 \[[MR:0529659](https://www.ams.org/mathscinet-getitem?mr=0529659)\], and Odlyzko and Sloane in dimension 24 \[[MR:0530296](https://www.ams.org/mathscinet-getitem?mr=0530296)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `EuclideanSpace.spherePackingDensity`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`.
-
-Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber_typeE%E2%82%88RootLattice).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `EuclideanSpace.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.latticePackingDensity`, `EuclideanSpace.spherePackingDensity`, `EuclideanSpace.kissingNumber_eight`, `EuclideanSpace.kissingNumber_twentyFour`, `LeanBridge.IntegralLattice.latticeKissingNumber_eight`, `LeanBridge.IntegralLattice.latticePackingDensity_two`.
 
 Depends on: {uses "lattice.gram"}[]
 :::

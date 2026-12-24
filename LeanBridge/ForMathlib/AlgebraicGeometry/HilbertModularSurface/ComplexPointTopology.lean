@@ -97,7 +97,7 @@ private lemma sectionValue_appIso_inv {R : CommRingCat} (g : Spec R ⟶ X) [IsOp
   simp
 
 /-- The `ℂ`-points of `X` lying in an open subscheme `U` form an open set for the chart topology. -/
-private lemma isOpen_setOf_closedPoint_mem :
+private lemma isOpen_setOfPred_closedPoint_mem :
     IsOpen {p : Points (R := ℂ) (X ↘ Spec (.of k)) | p.val (closedPoint ℂ) ∈ U} := by
   have h : Set.range (map (fY := X ↘ Spec (.of k)) U.ι rfl) = {p | p.val (closedPoint ℂ) ∈ U} :=
     Set.ext fun p ↦ by rw [mem_range_map_iff_closedPoint, Opens.opensRange_ι, Set.mem_ofPred_eq]
@@ -126,7 +126,8 @@ private lemma isOpen_preimage_equivPoints_symm {W : Set ℂ} (hW : IsOpen W) :
       fun ⟨hU, hf⟩ ↦ ⟨(preimage_eq_top_of_closedPoint_mem p.val hU).ge,
         Set.mem_of_eq_of_mem (eval_eq_sectionValue f _ _) (Set.mem_preimage.1 hf)⟩⟩
   exact h ▸ ContinuousOn.isOpen_inter_preimage
-    (fun p hp ↦ (continuousAt_sectionValue f hp).continuousWithinAt) isOpen_setOf_closedPoint_mem hW
+    (fun p hp ↦ (continuousAt_sectionValue f hp).continuousWithinAt)
+    isOpen_setOfPred_closedPoint_mem hW
 
 /-- The identification of the complex points of `X` with Tau Ceti's `ℂ`-points is continuous for
 the chart topology. -/
@@ -146,7 +147,7 @@ private lemma continuousAt_equivPoints : ContinuousAt equivPoints x := by
     rw [eval_eq_sectionValue, e, sectionValue_chartPoint _ A i hi (i.preimage_image_eq ⊤),
       sectionValue_appIso_inv]
   have hx : {y : X.ComplexPoint k | ⊤ ≤ y.1 ⁻¹ᵁ i ''ᵁ ⊤} ∈ 𝓝 x :=
-    (isOpen_setOf_le_preimage _).mem_nhds (preimage_eq_top_of_closedPoint_mem x.1
+    (isOpen_setOfPred_le_preimage _).mem_nhds (preimage_eq_top_of_closedPoint_mem x.1
       (i.image_top_eq_opensRange ▸ (mem_range_chartPoint_iff_closedPoint _ A i hi _).1 ⟨φ, hφ⟩)).ge
   exact continuousOn_iff_continuous_domRestrict.2 (((continuous_chartPoint _ A i hi).comp hψ).congr
     fun y ↦ Function.invFun_eq (hmem y)) |>.continuousAt hx

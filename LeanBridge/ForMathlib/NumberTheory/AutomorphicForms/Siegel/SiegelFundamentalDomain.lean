@@ -18,9 +18,9 @@ set, unless these polynomials vanish identically, in which case `γ` acts trivia
 
 * `SiegelUpperHalfSpace.exists_eq_smul_one_of_forall_smul_eq`: an element of `Sp(2g, ℝ)` acting
   trivially is a scalar matrix.
-* `SiegelUpperHalfSpace.invariantMeasure_setOf_smul_eq_eq_zero`: an element of `Sp(2g, ℝ)` acting
-  nontrivially has a null set of fixed points.
-* `SiegelUpperHalfSpace.invariantMeasure_setOf_eval_eq_zero`: a nonzero polynomial in the real
+* `SiegelUpperHalfSpace.invariantMeasure_setOfPred_smul_eq_eq_zero`: an element of `Sp(2g, ℝ)`
+  acting nontrivially has a null set of fixed points.
+* `SiegelUpperHalfSpace.invariantMeasure_setOfPred_eval_eq_zero`: a nonzero polynomial in the real
   coordinates vanishes on a null set.
 * `SiegelUpperHalfSpace.exists_isFundamentalDomain`: an arithmetic subgroup has a fundamental
   domain.
@@ -310,7 +310,7 @@ lemma exists_eq_smul_one_of_forall_smul_eq (h : ∀ τ : SiegelUpperHalfSpace l,
 /-- **An element of `Sp(2g, ℝ)` acting nontrivially has a null set of fixed points**: the equation
 `aZ + b = Z(cZ + d)` of a fixed point `Z = X + iY` is polynomial in the real coordinates of `Z`, so
 either some polynomial is nonzero, and its zero locus is null, or every point is fixed. -/
-lemma invariantMeasure_setOf_smul_eq_eq_zero (hγ : ∃ τ : SiegelUpperHalfSpace l, γ • τ ≠ τ) :
+lemma invariantMeasure_setOfPred_smul_eq_eq_zero (hγ : ∃ τ : SiegelUpperHalfSpace l, γ • τ ≠ τ) :
     invariantMeasure l {τ | γ • τ = τ} = 0 := by
   let P : Matrix l l (MvPolynomial (Sym2 l ⊕ Sym2 l) ℝ) :=
     polyReal (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₁₁ (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ).toBlocks₁₂
@@ -353,7 +353,7 @@ lemma invariantMeasure_setOf_smul_eq_eq_zero (hγ : ∃ τ : SiegelUpperHalfSpac
 
 /-- **A nonzero polynomial in the real coordinates of `ℋ_g` vanishes on a null set**, for the
 invariant measure. -/
-lemma invariantMeasure_setOf_eval_eq_zero {p : MvPolynomial (Sym2 l ⊕ Sym2 l) ℝ} (hp : p ≠ 0) :
+lemma invariantMeasure_setOfPred_eval_eq_zero {p : MvPolynomial (Sym2 l ⊕ Sym2 l) ℝ} (hp : p ≠ 0) :
     invariantMeasure l {τ | MvPolynomial.eval
       (Sum.elim (fun s ↦ (τ.toCoords s).re) fun s ↦ (τ.toCoords s).im) p = 0} = 0 := by
   refine invariantMeasure_eq_zero_of_volume <| measure_mono_null ?_
@@ -379,7 +379,7 @@ private lemma invariantMeasure_compl_freeLocus :
     fun τ hτ ↦ hτ.2
   refine measure_mono_null hsub₁ ?_
   rcases g with ⟨_, γ, hγ, rfl⟩
-  refine invariantMeasure_setOf_smul_eq_eq_zero (γ := SymplecticGroup.map (algebraMap ℚ ℝ) γ) ?_
+  refine invariantMeasure_setOfPred_smul_eq_eq_zero (γ := SymplecticGroup.map (algebraMap ℚ ℝ) γ) ?_
   by_contra hall
   push Not at hall
   exact hg <| Subtype.ext <| Equiv.ext hall

@@ -58,7 +58,7 @@ end SymplecticGroup
 
 namespace SiegelUpperHalfSpace
 
-lemma isCompact_setOf_abs_apply_le (M : ℝ) :
+lemma isCompact_setOfPred_abs_apply_le (M : ℝ) :
     IsCompact {γ : symplecticGroup l ℝ | ∀ x y, |(γ : Matrix (l ⊕ l) (l ⊕ l) ℝ) x y| ≤ M} := by
   have h₁ : IsClosed (symplecticGroup l ℝ : Set (Matrix (l ⊕ l) (l ⊕ l) ℝ)) :=
     isClosed_eq (by fun_prop) continuous_const
@@ -82,7 +82,7 @@ lemma properlyDiscontinuousSMul_of_discreteTopology (Γ : Subgroup (symplecticGr
     have hΓ : IsClosed (Γ : Set (symplecticGroup l ℝ)) := Subgroup.isClosed_of_discreteTopology
     have hc : IsCompact {γ : Γ | ∀ x y,
         |((γ : symplecticGroup l ℝ) : Matrix (l ⊕ l) (l ⊕ l) ℝ) x y| ≤ M} :=
-      hΓ.isClosedEmbedding_subtypeVal.isCompact_preimage (isCompact_setOf_abs_apply_le M)
+      hΓ.isClosedEmbedding_subtypeVal.isCompact_preimage (isCompact_setOfPred_abs_apply_le M)
     refine hc.finite_of_discrete.subset fun γ hγ x y ↦ ?_
     rcases hγ with ⟨_, ⟨τ, hτ, rfl⟩, hτL⟩
     exact hM γ τ hτ hτL x y

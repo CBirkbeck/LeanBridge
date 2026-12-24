@@ -172,7 +172,7 @@ Let $`G` be a group of automorphisms acting on a compact {bpref "ag.riemann_surf
 
 The tuple $`(g,G,\mathcal{C})` is called a *refined passport* (some authors say that $`X` is of ramification type $`(g,G,\mathcal{C})`).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `RefinedPassport`, `RefinedPassport.ofGeneratingVector`, `RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.refinedPassports`, `MulAction.IsGeneratingTuple`, `RefinedPassport`, `RefinedPassport.ofGeneratingVector`, `RefinedPassport.ofGeneratingVector_eq_ofGeneratingVector_iff`, `MulAction.exists_isGeneratingTuple`, `MulAction.IsGeneratingTuple.ofFn_orderOf`.
 
 Depends on: {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.generatingvector"}[]
 :::
@@ -205,7 +205,7 @@ $$`\begin{matrix}\Gamma & \xrightarrow{\mathit{\eta_1}}& G \\ \Big\downarrow h &
 Depends on: {uses "curve.highergenus.aut.group_action"}[] {uses "group.fuchsian"}[]
 :::
 
-:::definition "curve.highergenus.hurwitz_bound" (lean := "TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero, TauCeti.finite_algEquiv_of_two_le_genus, MulAction.natCard_le_eighty_four_mul_genus_sub_one, MulAction.natCard_lt_eighty_four_of_genus_eq_two, LeanBridge.infinite_setOf_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one, LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq, LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq, RiemannSurface.genus_meromorphicFunction")
+:::definition "curve.highergenus.hurwitz_bound" (lean := "TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero, TauCeti.finite_algEquiv_of_two_le_genus, MulAction.natCard_le_eighty_four_mul_genus_sub_one, MulAction.natCard_lt_eighty_four_of_genus_eq_two, LeanBridge.infinite_setOfPred_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one, LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq, LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq, RiemannSurface.genus_meromorphicFunction")
 *Hurwitz bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.hurwitz_bound))
 
 For any integer $`g > 1`, the automorphism group of any curve of genus $`g` over $`\C` has order at most $`84(g-1)`. This is not best possible for every $`g`, but there do exist infinitely many $`g` for which the bound is achieved; examples include  ($`g=3`) and the  ($`g=7`). See also [Wikipedia](https://en.wikipedia.org/wiki/Hurwitz%27s_automorphisms_theorem).
@@ -236,7 +236,7 @@ The suffixes $`1` and $`2` are ordinals that are assigned by lexicographically o
 
 In order to explicitly identify elements of $`G` listed in {bpref "curve.highergenus.aut.generatingvector"}[generating vectors] for a given refined passport (and elsewhere), we choose a particular permutation representation of $`G` as a subgroup of $`S_{|G|}`, the symmetric group on $`|G|` elements (this choice depends only on the isomorphism class of $`G` and is the same for all $`G` with the same {bpref "group.small_group_label"}[group identifier]).
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `MulAction.quotientSignature`, `RefinedPassport`, `Group.SmallGroupId.toLabel`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.HurwitzGenusThree.hurwitzPassports`, `MulAction.quotientSignature`, `MulAction.refinedPassports`, `Group.SmallGroupId.toLabel`, `LeanBridge.HurwitzGenusThree.genus_eq_three`, `LeanBridge.HurwitzGenusThree.nonempty_mulEquiv_diff`, `LeanBridge.HurwitzGenusThree.periods_quotientSignature`, `LeanBridge.HurwitzGenusThree.ncard_hurwitzPassports`.
 
 Depends on: {uses "ag.curve"}[] {uses "ag.quotient_curve"}[] {uses "ag.riemann_surface"}[] {uses "curve.highergenus.aut.branchpoints"}[] {uses "curve.highergenus.aut.conjugacyclasses"}[] {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.generators"}[] {uses "group.small_group_label"}[] {uses "curve.highergenus.aut.monodromy"}[] {uses "curve.highergenus.aut.refinedpassport"}[] {uses "curve.highergenus.aut.signature"}[]
 :::

@@ -29,7 +29,7 @@ optional factored form `a₁ e ε₁ _ ⋯ _ aₖ e εₖ` of the part `D`, a di
 * `NumberField.labelPrefix_eq_iff`: the prefix determines the degree, the number of real places
   and the absolute discriminant.
 * `NumberField.labelPrefix_eq_of_algEquiv`: isomorphic number fields have the same prefix.
-* `NumberField.finite_setOf_labelPrefix_eq`: finitely many number fields have a given prefix.
+* `NumberField.finite_setOfPred_labelPrefix_eq`: finitely many number fields have a given prefix.
 * `NumberField.labelPrefix_rat`: the prefix of `ℚ` is `1.1.1`, as in its label `1.1.1.1`.
 -/
 
@@ -42,8 +42,8 @@ variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
 /-- The **label prefix** `d.r.D` of a number field `K` (LMFDB `nf.label`): its degree `d`, its
 number `r` of real places, and the absolute value `D` of its discriminant, in decimal and separated
 by dots. The LMFDB label of `K` is `d.r.D.i`, where the index `i` numbers the finitely many fields
-with the same prefix (`finite_setOf_labelPrefix_eq`) by a database convention that the knowl does
-not specify and that is not formalised. -/
+with the same prefix (`finite_setOfPred_labelPrefix_eq`) by a database convention that the knowl
+does not specify and that is not formalised. -/
 noncomputable def labelPrefix : String :=
   toString (finrank ℚ K) ++ "." ++ toString (nrRealPlaces K) ++ "." ++ toString (discr K).natAbs
 
@@ -122,7 +122,7 @@ discriminant, and there are finitely many of them by Hermite's theorem
 (`NumberField.finite_of_discr_bdd`). As every number field embeds into an algebraic closure of `ℚ`,
 there are finitely many isomorphism classes of number fields with a given prefix, which the index
 of the label numbers. -/
-lemma finite_setOf_labelPrefix_eq (A : Type*) [Field A] [CharZero A] (s : String) :
+lemma finite_setOfPred_labelPrefix_eq (A : Type*) [Field A] [CharZero A] (s : String) :
     {F : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
       haveI : NumberField F := { to_finiteDimensional := F.prop }
       labelPrefix F = s}.Finite := by

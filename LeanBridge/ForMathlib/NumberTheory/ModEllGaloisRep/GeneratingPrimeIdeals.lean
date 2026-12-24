@@ -51,8 +51,8 @@ many primes of norm at most its own, so this order qualifies.
   finitely many primes below it.
 * `MonoidHom.isGeneratingPrimeIdeals_generatingPrimeIdeals`: `MonoidHom.generatingPrimeIdeals` is
   the sequence of generating primes for such an order.
-* `NumberField.finite_setOf_lt_primeLinearOrder`: every prime has finitely many primes below it in
-  the Cremona–Page–Sutherland order.
+* `NumberField.finite_setOfPred_lt_primeLinearOrder`: every prime has finitely many primes below it
+  in the Cremona–Page–Sutherland order.
 * `MonoidHom.isGeneratingPrimeIdeals_primeLinearOrder` (LMFDB `modlgal.generating_primes`): the
   generating primes for the Cremona–Page–Sutherland order.
 
@@ -72,7 +72,7 @@ variable {K : Type*} [Field K] [NumberField K] (α : 𝓞 K) (hα : ℚ⟮(α : 
 
 /-- **A prime has finitely many primes below it in the Cremona–Page–Sutherland order**
 (`NumberField.primeLinearOrder`), which orders the primes first by norm. -/
-lemma finite_setOf_lt_primeLinearOrder (v : HeightOneSpectrum (𝓞 K)) :
+lemma finite_setOfPred_lt_primeLinearOrder (v : HeightOneSpectrum (𝓞 K)) :
     letI : LinearOrder (HeightOneSpectrum (𝓞 K)) := primeLinearOrder α hα
     {w | w < v}.Finite := by
   refine ((HasFiniteQuotients.finite_absNorm_le (Ideal.absNorm v.asIdeal)).preimage
@@ -143,7 +143,7 @@ lemma exists_isGoodPrimeIdeal_mem_primeFrobeniusImage (hℓ : ℓ ≠ 0) (σ : G
     (hs : s.Finite) :
     ∃ w ∉ s, IsGoodPrimeIdeal hρ w ∧ galoisFactor hρ σ ∈ primeFrobeniusImage hρ w := by
   have hℓs : {w : HeightOneSpectrum (𝓞 K) | (ℓ : 𝓞 K) ∈ w.asIdeal}.Finite :=
-    HeightOneSpectrum.finite_setOf_mem (by simpa using hℓ)
+    HeightOneSpectrum.finite_setOfPred_mem (by simpa using hℓ)
   rcases ((Chebotarev.infinite_frobeniusPrimeSet K _ (ConjClasses.mk σ)).sdiff
     (hs.union hℓs)).nonempty with ⟨w, ⟨hur, hw⟩, hws⟩
   refine ⟨w, fun h ↦ hws (Or.inl h), ⟨fun h ↦ hws (Or.inr h), hur⟩, ?_⟩
@@ -347,6 +347,6 @@ lemma isGeneratingPrimeIdeals_primeLinearOrder (hℓ : ℓ ≠ 0) (α : 𝓞 K) 
     letI : LinearOrder (HeightOneSpectrum (𝓞 K)) := primeLinearOrder α hα
     IsGeneratingPrimeIdeals hρ (generatingPrimeIdeals hρ) :=
   let _ : LinearOrder (HeightOneSpectrum (𝓞 K)) := primeLinearOrder α hα
-  isGeneratingPrimeIdeals_generatingPrimeIdeals hρ hℓ (finite_setOf_lt_primeLinearOrder α hα)
+  isGeneratingPrimeIdeals_generatingPrimeIdeals hρ hℓ (finite_setOfPred_lt_primeLinearOrder α hα)
 
 end MonoidHom

@@ -25,9 +25,9 @@ Weierstrass equation, so that the primes above `2` and `3` need no special treat
 * Globally, the class of `Δ` modulo twelfth powers lies in the Selmer group `K(S,12)`, which is
   finite. After a change of variables, the discriminant is one of finitely many representatives `D`
   of these classes, each a unit outside a finite set `T ⊇ S`. Then `c₄` is a `T`-integer and
-  `c₆² = c₄³ - 1728 D`, so Siegel's theorem (`Polynomial.Separable.finite_setOf_sq_eq_eval`) leaves
-  finitely many pairs `(c₄,c₆)`. In characteristic `0` the pair determines the equation up to a
-  change of variables (Tau Ceti's `WeierstrassCurve.smul_ofCInvariants`).
+  `c₆² = c₄³ - 1728 D`, so Siegel's theorem (`Polynomial.Separable.finite_setOfPred_sq_eq_eval`)
+  leaves finitely many pairs `(c₄,c₆)`. In characteristic `0` the pair determines the equation up to
+  a change of variables (Tau Ceti's `WeierstrassCurve.smul_ofCInvariants`).
 
 ## Main results
 
@@ -37,9 +37,9 @@ Weierstrass equation, so that the primes above `2` and `3` need no special treat
   `v(c₄) ≤ v(u)⁴`.
 * `WeierstrassCurve.valuation_c₄_le_one_of_hasGoodReduction_minimal`: a curve with good reduction
   whose discriminant is a unit has integral `c₄`.
-* `WeierstrassCurve.finite_setOf_not_hasGoodReduction_minimal`: an elliptic curve over the fraction
-  field of a Dedekind domain has good reduction at all but finitely many primes.
-* `WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction`: **Shafarevich's theorem**.
+* `WeierstrassCurve.finite_setOfPred_not_hasGoodReduction_minimal`: an elliptic curve over the
+  fraction field of a Dedekind domain has good reduction at all but finitely many primes.
+* `WeierstrassCurve.IsomorphismClass.finite_setOfPred_hasGoodReduction`: **Shafarevich's theorem**.
 
 ## References
 
@@ -91,7 +91,7 @@ variable (W) in
 field of a Dedekind domain `O`, the primes `v` at which the minimal equation over
 `Oᵥ = Localization.AtPrime v.asIdeal` has bad reduction are those dividing the minimal discriminant
 ideal (Tau Ceti's `WeierstrassCurve.dvd_minimalDiscriminantIdeal_iff`), which is nonzero. -/
-lemma finite_setOf_not_hasGoodReduction_minimal [W.IsElliptic] : {v : HeightOneSpectrum O |
+lemma finite_setOfPred_not_hasGoodReduction_minimal [W.IsElliptic] : {v : HeightOneSpectrum O |
     ¬(W.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
       (Localization.AtPrime v.asIdeal)}.Finite :=
   (Ideal.finite_factors (minimalDiscriminantIdeal_ne_bot O W)).subset fun v hv ↦
@@ -102,7 +102,7 @@ variable [NumberField K] in
 primes of `𝓞 K`. Then only finitely many isomorphism classes of elliptic curves over `K` have good
 reduction at every prime `v ∉ S`, that is, a minimal equation over `Localization.AtPrime v.asIdeal`
 with good reduction. -/
-lemma IsomorphismClass.finite_setOf_hasGoodReduction {S : Set (HeightOneSpectrum (𝓞 K))}
+lemma IsomorphismClass.finite_setOfPred_hasGoodReduction {S : Set (HeightOneSpectrum (𝓞 K))}
     (hS : S.Finite) : {c : IsomorphismClass K | ∃ (E : WeierstrassCurve K) (_ : E.IsElliptic),
       ⟦E⟧ = c ∧ ∀ v ∉ S, (E.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
         (Localization.AtPrime v.asIdeal)}.Finite := by
@@ -116,7 +116,7 @@ lemma IsomorphismClass.finite_setOf_hasGoodReduction {S : Set (HeightOneSpectrum
   have hP (c : Units.ModPow K 12) :
       {p : K × K | p.1 ∈ T.integer K ∧ p.2 ^ 2 = (X ^ 3 - C (1728 * r c)).eval p.1}.Finite :=
     (separable_X_pow_sub_C (1728 * r c) (by norm_num) <| mul_ne_zero (by norm_num)
-      (Units.ne_zero _)).finite_setOf_sq_eq_eval (natDegree_X_pow_sub_C _).ge hT
+      (Units.ne_zero _)).finite_setOfPred_sq_eq_eval (natDegree_X_pow_sub_C _).ge hT
   refine (hG.biUnion fun c _ ↦ (hP c).image fun p ↦
     (⟦ofCInvariants p.1 p.2⟧ : IsomorphismClass K)).subset ?_
   rintro _ ⟨E, _, rfl, hE⟩

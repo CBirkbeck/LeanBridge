@@ -317,7 +317,7 @@ lemma hasDerivAt_sl2Exp : HasDerivAt
       | simpa using (hasDerivAt_id (0 : ℝ)).smul_const y
 
 variable (F) in
-lemma isOpen_setOf_isUnit : IsOpen {m : Fin 2 → Fin 2 → mixedSpace F | IsUnit (of m)} := by
+lemma isOpen_setOfPred_isUnit : IsOpen {m : Fin 2 → Fin 2 → mixedSpace F | IsUnit (of m)} := by
   have h : {m : Fin 2 → Fin 2 → mixedSpace F | IsUnit (of m)} =
       (fun m ↦ (of m).det) ⁻¹' {z | IsUnit z} := by
     ext m
@@ -338,7 +338,8 @@ lemma IsSmoothOnGL.hasDerivAt_mul_sl2Exp (hΦ : IsSmoothOnGL Φ) (x : GL (Fin 2)
   have hd : HasFDerivAt (extendGL Φ) (fderiv ℝ (extendGL Φ)
       (fun i j ↦ (x : Matrix (Fin 2) (Fin 2) (mixedSpace F)) i j))
       (fun i j ↦ (x : Matrix (Fin 2) (Fin 2) (mixedSpace F)) i j) :=
-    ((hΦ.contDiffAt ((isOpen_setOf_isUnit F).mem_nhds hm)).differentiableAt (by simp)).hasFDerivAt
+    ((hΦ.contDiffAt ((isOpen_setOfPred_isUnit F).mem_nhds hm)).differentiableAt
+      (by simp)).hasFDerivAt
   have hc : HasDerivAt (fun (t : ℝ) (i j : Fin 2) ↦
       ((x * sl2Exp b (t • y) : GL (Fin 2) (mixedSpace F)) :
         Matrix (Fin 2) (Fin 2) (mixedSpace F)) i j)
@@ -414,7 +415,7 @@ lemma IsSmoothAtInfinity.lieDeriv (h : IsSmoothAtInfinity φ) :
   have hf : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun m : Fin 2 → Fin 2 → mixedSpace F ↦
       fderiv ℝ (extendGL fun x ↦ φ (g * ofInf F x)) m (fun i j ↦ (of m * lieMatrix b y) i j))
       {m | IsUnit (of m)} :=
-    ((h g).fderiv_of_isOpen (isOpen_setOf_isUnit F) (by simp)).clm_apply hmul.contDiffOn
+    ((h g).fderiv_of_isOpen (isOpen_setOfPred_isUnit F) (by simp)).clm_apply hmul.contDiffOn
   refine hf.congr fun m hm ↦ ?_
   rw [extendGL_of_isUnit _ hm, lieDeriv_mul_ofInf b y h]
   rfl

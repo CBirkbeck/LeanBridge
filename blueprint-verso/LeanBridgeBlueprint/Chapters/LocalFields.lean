@@ -98,7 +98,7 @@ Tau Ceti Review: [`TauCeti.discriminantExponent`](https://taucetiproject.org/rev
 Depends on: {uses "lf.padic_field"}[] {uses "lf.ramification_index"}[] {uses "lf.ring_of_integers"}[]
 :::
 
-:::definition "lf.discriminant_root_field" (lean := "TauCeti.discrField, Polynomial.discrField_eq_discrField, Padic.setOf_finrank_eq_two_eq_range_of_ne_two, Padic.adjoin_eq_unramifiedExtension_of_ne_two, Padic.setOf_finrank_eq_two_eq_range_padicTwo, Padic.adjoin_eq_unramifiedExtension_padicTwo")
+:::definition "lf.discriminant_root_field" (lean := "TauCeti.discrField, Polynomial.discrField_eq_discrField, Padic.setOfPred_finrank_eq_two_eq_range_of_ne_two, Padic.adjoin_eq_unramifiedExtension_of_ne_two, Padic.setOfPred_finrank_eq_two_eq_range_padicTwo, Padic.adjoin_eq_unramifiedExtension_padicTwo")
 *Discriminant root field of a local field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.discriminant_root_field))
 
 {bpref "nf.discriminant_root_field"}[]
@@ -288,7 +288,7 @@ For each $`L/K` in the {bpref "lf.family_polynomial"}[family]
 $`I/K`, the number of semicanonical polynomials representing $`L/K` is
 a divisor of $`\frac{\operatorname{Amb}(I/K)}{\lvert\operatorname{Aut}(L/K)\rvert}`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity`, `IsNonarchimedeanLocalField.HerbrandInvariant`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd`, `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`, `IsNonarchimedeanLocalField.HerbrandInvariant.eq_of_add_lt_mongeLevel`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity`, `IsNonarchimedeanLocalField.HerbrandInvariant`, `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOfPred_eval_mongePolynomial_eq_zero_dvd`, `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`, `IsNonarchimedeanLocalField.HerbrandInvariant.eq_of_add_lt_mongeLevel`, `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation`.
 
 Depends on: {uses "lf.family_polynomial"}[] {uses "lf.herbrand_invariant"}[] {uses "lf.padic_field"}[] {uses "lf.rams"}[] {uses "lf.residue_field_degree"}[]
 :::
@@ -304,7 +304,7 @@ is called the *base field* of the family.
 Depends on: {uses "lf.family_polynomial"}[] {uses "lf.padic_field"}[]
 :::
 
-:::definition "lf.family_diagrams" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon, IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight, IsNonarchimedeanLocalField.visibleRams, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.lowerConvexEnvelope_minpoly, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.setOf_neg_unitSlope_ne_zero, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.map_visibleRams_eq_map_neg_unitSlope, IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon, IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_eq_zero_iff")
+:::definition "lf.family_diagrams" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon, IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight, IsNonarchimedeanLocalField.visibleRams, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.lowerConvexEnvelope_minpoly, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.setOfPred_neg_unitSlope_ne_zero, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.map_visibleRams_eq_map_neg_unitSlope, IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon, IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_eq_zero_iff")
 *$`p`-adic field family diagrams.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.family_diagrams))
 
 There are three diagrams that are helpful for visualizing a {bpref "lf.family_polynomial"}[$`p`-adic family] with wild ramification:
@@ -428,7 +428,7 @@ For some families, not all of the fields within the family are contained within 
 Depends on: {uses "lf.family_base"}[] {uses "lf.family_polynomial"}[] {uses "lf.residue_field_degree"}[] {uses "lf.unramified_degree"}[]
 :::
 
-:::definition "lf.family_polynomial" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.family, IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily, IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial, IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials, IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation, IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf, IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity, IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOf_mem_mongeSemicanonicalPolynomials_le")
+:::definition "lf.family_polynomial" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.family, IsNonarchimedeanLocalField.HerbrandInvariant.absoluteFamily, IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial, IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials, IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation, IsNonarchimedeanLocalField.HerbrandInvariant.inseparabilityIndex_eq_of_isInvariantOf, IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity, IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOfPred_mem_mongeSemicanonicalPolynomials_le")
 *Families of extensions of local fields.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.family_polynomial))
 
 Let $`K` be a {bpref "lf.padic_field"}[$`p`-adic field] whose {bpref "lf.residue_field"}[residue field] has cardinality $`q` and
@@ -1095,7 +1095,7 @@ Tau Ceti Review: [`TauCeti.IsTamelyRamified`](https://taucetiproject.org/review/
 Depends on: {uses "lf.padic_field"}[] {uses "lf.ring_of_integers"}[]
 :::
 
-:::definition "lf.ramification_polygon" (lean := "IsNonarchimedeanLocalField.ramificationPolynomial, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.reflectedPolygon, IsNonarchimedeanLocalField.isEisensteinAt_minpoly_unramifiedExtension, IsNonarchimedeanLocalField.ramificationPolygonOf_eq_image_reflectVertical, IsNonarchimedeanLocalField.ramificationPolygonOf_minpoly_eq_visibleHerbrandInvariant, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ramificationPolygonOf_minpoly, IsNonarchimedeanLocalField.setOf_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero")
+:::definition "lf.ramification_polygon" (lean := "IsNonarchimedeanLocalField.ramificationPolynomial, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.reflectedPolygon, IsNonarchimedeanLocalField.isEisensteinAt_minpoly_unramifiedExtension, IsNonarchimedeanLocalField.ramificationPolygonOf_eq_image_reflectVertical, IsNonarchimedeanLocalField.ramificationPolygonOf_minpoly_eq_visibleHerbrandInvariant, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ramificationPolygonOf_minpoly, IsNonarchimedeanLocalField.setOfPred_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero")
 *Ramification polygon.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.ramification_polygon))
 
 Let $`L/K` be a finite extension of {bpref "lf.padic_field"}[$`p`-adic fields]
@@ -1524,7 +1524,7 @@ Tau Ceti Review: [`TauCeti.LocalFieldsRamification.lowerRamificationGroup`](http
 Depends on: {uses "gg.label"}[] {uses "group.small_group_label"}[] {uses "lf.wild_inertia_group"}[] {uses "nf.galois_group.name"}[]
 :::
 
-:::definition "lf.wild_segments" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount, polygonEdges, polygonEdgesWithSlope, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOf_mem_visibleSwanSlopes, IsNonarchimedeanLocalField.ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly, LeanBridge.mem_polygonEdges_polygonGraph_iff")
+:::definition "lf.wild_segments" (lean := "IsNonarchimedeanLocalField.HerbrandInvariant.wildSegmentCount, polygonEdges, polygonEdgesWithSlope, IsNonarchimedeanLocalField.ramificationPolygonOf, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq, IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOfPred_mem_visibleSwanSlopes, IsNonarchimedeanLocalField.ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly, LeanBridge.mem_polygonEdges_polygonGraph_iff")
 *Number of wild segments of a family.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lf.wild_segments))
 
 Let $`I/K` be a {bpref "lf.family_polynomial"}[family]

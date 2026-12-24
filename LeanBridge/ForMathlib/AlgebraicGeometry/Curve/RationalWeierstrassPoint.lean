@@ -17,7 +17,7 @@ over `k`.
 
 ## Main results
 
-* `LeanBridge.ncard_setOf_toPlace_mem_weierstrassPlaces_and_residueDegree_eq_one` (LMFDB
+* `LeanBridge.ncard_setOfPred_toPlace_mem_weierstrassPlaces_and_residueDegree_eq_one` (LMFDB
   `g2c.num_rat_wpts`): the `k`-rational points of `X` that are Weierstrass points are as many as
   the rational Weierstrass points of `k(X)`.
 
@@ -37,7 +37,7 @@ variable {k : Type u} [Field k]
 /-- **The rational Weierstrass points of a regular proper curve** (LMFDB `g2c.num_rat_wpts`): for a
 regular proper curve `X` over `k`, the closed points of `X` with residue field `k` whose place is a
 Weierstrass place of `k(X)` are as many as the rational Weierstrass points of `k(X)`. -/
-lemma ncard_setOf_toPlace_mem_weierstrassPlaces_and_residueDegree_eq_one
+lemma ncard_setOfPred_toPlace_mem_weierstrassPlaces_and_residueDegree_eq_one
     (X : RegularProperCurveCat k) : {y : CodimensionOnePoint X.toScheme |
       X.toScheme.toPlace y.1 ∈ weierstrassPlaces k X.toScheme.functionField ∧
         (X.toScheme ↘ Spec (.of k)).residueDegree y.1 = 1}.ncard =

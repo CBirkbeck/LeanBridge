@@ -237,7 +237,7 @@ lemma finite_of_isClosed_of_genericPoint_notMem [NoetherianSpace X] (hX : topolo
   have hsingle : t = {(hirr t ht).genericPoint} := hζ.def.symm.trans (hcl _ hne).closure_eq
   exact hsingle ▸ Set.finite_singleton _
 
-lemma isOpen_setOf_mem_range_stalk (y : X.functionField) :
+lemma isOpen_setOfPred_mem_range_stalk (y : X.functionField) :
     IsOpen {x : X | y ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range} := by
   refine isOpen_iff_forall_mem_open.mpr fun x hx ↦ ?_
   rcases hx with ⟨g, rfl⟩
@@ -343,7 +343,7 @@ lemma exists_isAffineOpen_forall_mem (K : Type u) [Field K] [X.Over (Spec (.of K
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of K))
   have : IsNoetherian X := {}
   rcases exists_ne_zero_forall_mem_maximalIdeal K hX hS hη with ⟨y, hy0, hy⟩
-  let U : X.Opens := ⟨_, isOpen_setOf_mem_range_stalk y⟩
+  let U : X.Opens := ⟨_, isOpen_setOfPred_mem_range_stalk y⟩
   have hSU : S ⊆ U := fun x hx ↦ (hy x hx).elim fun w hw ↦ ⟨w, hw.2⟩
   have : Nonempty U := ⟨⟨x₀, hSU hx₀⟩⟩
   rcases exists_germToFunctionField_eq_of_forall_mem_range (U := U) (f := y) fun u hu ↦ hu with

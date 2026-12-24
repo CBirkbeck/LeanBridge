@@ -15,7 +15,9 @@ on `ℚ` by `Rat.logHeight₁_eq_log_max`, and `NumberField.absLogHeight₁`.
 * `Projectivization.absLogHeight` (LMFDB `nf.weil_height`).
 
 The heights `h_L` attached to line bundles `L` on projective varieties, which the LMFDB knowl also
-defines, need very ample line bundles and projective embeddings, which are not available.
+defines, are `AlgebraicGeometry.Scheme.Hom.lineBundleHeight` in `WeilHeightLinearSystem.lean` for
+globally generated invertible sheaves, very ample ones included; their extension to all line bundles
+is not available.
 -/
 
 namespace Projectivization

@@ -149,7 +149,7 @@ lemma finiteDimensional_of_isBianchiCuspFunction (hK : finrank ℚ K = 2) (hR₀
             ).hasBianchiWhittakerExpansion_bianchiWhittakerCoeff
     have hfinR : Finite R := hR₀.to_subtype
     have hfinA : {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B}.Finite :=
-      (finite_setOf_norm_apply_le hK B).subset fun _ hα ↦ hα.2
+      (finite_setOfPred_norm_apply_le hK B).subset fun _ hα ↦ hα.2
     have hfinA' : Finite {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B} := hfinA.to_subtype
     let Ψ : S →ₗ[ℂ] (R × {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B} → ℂ) :=
       { toFun := fun Φ p ↦ bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k

@@ -54,7 +54,7 @@ zero ideal, the only one of norm `0`, has the label `(0, 1)`. -/
 noncomputable def normLabel : ℕ × ℕ :=
   (absNorm I, normLabelIndex r I)
 
-lemma ncard_lt_ncard_setOf_absNorm_eq {s : Set (Ideal S)}
+lemma ncard_lt_ncard_setOfPred_absNorm_eq {s : Set (Ideal S)}
     (hs : s ⊆ {J : Ideal S | absNorm J = absNorm I}) (hI : I ∉ s) :
     s.ncard < {J : Ideal S | absNorm J = absNorm I}.ncard :=
   have : HasFiniteQuotients S := .of_module_finite ℤ S
@@ -85,7 +85,7 @@ lemma normLabel_injective : Function.Injective (normLabel r) := by
 
 /-- **The index of an ideal of norm `N` is at most the number of ideals of norm `N`.** -/
 lemma normLabelIndex_le : normLabelIndex r I ≤ {J : Ideal S | absNorm J = absNorm I}.ncard :=
-  ncard_lt_ncard_setOf_absNorm_eq I (fun _ hJ ↦ hJ.1) fun h ↦ irrefl I h.2
+  ncard_lt_ncard_setOfPred_absNorm_eq I (fun _ hJ ↦ hJ.1) fun h ↦ irrefl I h.2
 
 /-- **Every `N.i` with `1 ≤ i ≤ #{J | N(J) = N}` is the label of an ideal**: the labels of the
 ideals of norm `N` are exactly `N.1, …, N.m`, `m` the number of ideals of norm `N`. -/

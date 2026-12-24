@@ -33,7 +33,7 @@ that `y' - k y ∈ L` for an integer `k` are then equal, since `2 k B(y, y' - k 
 
 ## Main results
 
-* `TauCeti.IntegralLattice.finite_setOf_isNeighbor` (LMFDB `lattice.pneighbor_adjacency`): a
+* `TauCeti.IntegralLattice.finite_setOfPred_isNeighbor` (LMFDB `lattice.pneighbor_adjacency`): a
   lattice has finitely many `p`-neighbours.
 * `TauCeti.IntegralLattice.neighborCount_congr_left` and
   `TauCeti.IntegralLattice.neighborCount_congr_right`: the counts depend only on isometry classes.
@@ -64,7 +64,7 @@ variable {G V : Type*} [AddCommGroup V] [Module ℚ V] {L L' M M' N N' : Integra
 
 /-! ### Finiteness of the set of neighbours -/
 
-private lemma finite_setOf_le_le [AddCommGroup G] {A B : Submodule ℤ G}
+private lemma finite_setOfPred_le_le [AddCommGroup G] {A B : Submodule ℤ G}
     (h : A.toAddSubgroup.relIndex B.toAddSubgroup ≠ 0) :
     {P : Submodule ℤ G | A ≤ P ∧ P ≤ B}.Finite := by
   let A' : AddSubgroup B.toAddSubgroup := A.toAddSubgroup.addSubgroupOf B.toAddSubgroup
@@ -95,11 +95,11 @@ variable (L p) in
 /-- **A lattice has finitely many `p`-neighbours** (LMFDB `lattice.pneighbor_adjacency`): a
 `p`-neighbour `M` of `L` lies between `p L` and `p⁻¹ L`, as `p L ⊆ L ∩ M` and `p M ⊆ L ∩ M`, and
 only finitely many lattices with the form of `L` do. -/
-lemma finite_setOf_isNeighbor : {M : IntegralLattice V | L.IsNeighbor M p}.Finite := by
+lemma finite_setOfPred_isNeighbor : {M : IntegralLattice V | L.IsNeighbor M p}.Finite := by
   rcases eq_or_ne p 0 with rfl | hp
   · exact Set.finite_empty.subset fun M hM ↦ hM.ne_zero rfl
   let a : ℚˣ := Units.mk0 p (Nat.cast_ne_zero.mpr hp)
-  refine ((finite_setOf_le_le (A := a • L.carrier) (B := a⁻¹ • L.carrier)
+  refine ((finite_setOfPred_le_le (A := a • L.carrier) (B := a⁻¹ • L.carrier)
     AddSubgroup.relIndex_ne_zero).subset ?_).of_finite_image
       fun M hM M' hM' hMM' ↦ IntegralLattice.ext hMM' (hM.form_eq.symm.trans hM'.form_eq)
   rintro _ ⟨M, hM, rfl⟩
@@ -122,9 +122,9 @@ noncomputable def neighborCount : ℕ :=
   Nat.card {M : IntegralLattice V // L.IsNeighbor M p ∧ Nonempty (Isometry M N)}
 
 variable (L N p) in
-lemma finite_setOf_isNeighbor_isometry :
+lemma finite_setOfPred_isNeighbor_isometry :
     {M : IntegralLattice V | L.IsNeighbor M p ∧ Nonempty (Isometry M N)}.Finite :=
-  (finite_setOf_isNeighbor L p).subset fun _ hM ↦ hM.1
+  (finite_setOfPred_isNeighbor L p).subset fun _ hM ↦ hM.1
 
 private lemma transport_transport_symm (e : V ≃ₗ[ℚ] V) : (M.transport e).transport e.symm = M :=
   (M.transportIsometry e).transport_symm_eq

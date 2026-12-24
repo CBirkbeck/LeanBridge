@@ -200,7 +200,7 @@ lemma finiteDimensional_bianchiCuspForms (hK : finrank ℚ K = 2) {𝔑 : Ideal 
             ).hasBianchiWhittakerExpansion_bianchiWhittakerCoeff
     have hfinR : Finite R := hR.to_subtype
     have hfinA : {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B}.Finite :=
-      (finite_setOf_norm_apply_le hK B).subset fun _ hα ↦ hα.2
+      (finite_setOfPred_norm_apply_le hK B).subset fun _ hα ↦ hα.2
     have hfinA' : Finite {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B} := hfinA.to_subtype
     let Ψ : bianchiCuspForms σ (Ideal.span {(N : 𝓞 K)}).gamma0GL k →ₗ[ℂ]
         (R × {α : 𝓞 K | α ≠ 0 ∧ ‖σ α‖ ≤ B} → ℂ) :=

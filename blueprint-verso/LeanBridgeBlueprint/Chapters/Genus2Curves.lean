@@ -199,9 +199,9 @@ When $`A` is an abelian surface over $`\Q`, there are five possibilities for $`\
 
 The first three cases occur when $`A` is {bpref "ag.simple"}[simple], while the last two cases occur when $`A` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last two cases occurs depends on whether $`E_1` and/or $`E_2` are isogenous or not.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · Mathlib · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `TauCeti.AlgebraicGeometry.AbelianVariety.dim`, `QuadraticAlgebra`, `LeanBridge.end0_trichotomy`, `LeanBridge.end0PiToAbelianVarietyAlgEquivRatMatrix`, `LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero`, `LeanBridge.isIsogeny_of_ne_one_of_dim_eq_one`, `LeanBridge.not_hasComplexMultiplication`.
 
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim).
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_algebra"}[] {uses "ag.simple"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ring.field"}[]
 :::
@@ -225,7 +225,7 @@ except when $`J_4` is also zero, in which case
 
 $$`(g_1,g_2,g_3) = (0,\,0,\,J_6^5 / J_{10}^3).\qquad\qquad\quad`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map`, `HyperellipticEquation.igusa_four`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HyperellipticEquation.g2Invariants`, `Polynomial.g2Invariants`, `HyperellipticEquation.nonempty_algEquiv_iff_g2Invariants_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_g2Invariants_eq`, `HyperellipticEquation.g2Invariants_mem_range_algebraMap`, `HyperellipticEquation.isIntegral_g2Invariants_map_of_injective`, `HyperellipticEquation.exists_g2Invariants_eq_algebraMap`, `HyperellipticEquation.igusa_four`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_invariants"}[]
 :::
@@ -337,9 +337,9 @@ When $`A` is an abelian surface over a number field $`K`, there are nine possibi
 
 The first four cases occur when $`A` is {bpref "ag.geom_simple"}[geometrically simple], while the last five cases occur when $`A_{\overline{K}}` is {bpref "av.isogeny"}[isogenous] to a product of {bpref "ec"}[elliptic curves] $`E_1\times E_2` over $`\overline{K}`. Which of the last five cases occurs depends on whether $`E_1` and/or $`E_2` have {bpref "ec.complex_multiplication"}[complex multiplication], and whether $`E_1` and $`E_2` are isogenous or not.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEndAlgebra`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `TauCeti.AlgebraicGeometry.AbelianVariety.End`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`.
 
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.End`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End), [`TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.baseChange), [`TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange).
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.geom_endomorphism_algebra"}[] {uses "ag.geom_simple"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "nf.cm_field"}[] {uses "ring.field"}[]
 :::
@@ -468,7 +468,7 @@ J_{10} = I_{10} / 4096.\qquad\qquad\qquad\ \,`
 
 These invariants will be integral whenever $`f` is integral. The invariant $`J_8` may appear redundant, but is crucial when reducing to a field of even characteristic.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `HyperellipticEquation.nonempty_algEquiv_iff_exists_igusa_eq`, `Polynomial.exists_normalizeWeighted_eq`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `GenusTwoCurve.exists_h_eq_zero_natDegree_f_eq`, `HyperellipticEquation.igusa_four_toRat`, `Polynomial.isIntegral_igusa`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.igusa`, `HyperellipticEquation.igusa`, `Polynomial.normalizeWeighted`, `GenusTwoCurve.nonempty_algEquiv_iff_exists_normalizeWeighted_igusa_eq`, `HyperellipticEquation.igusa_xPowFive_modEq_igusa_xPowSixAddXPowFive_iff`, `HyperellipticEquation.hasPotentialGoodReductionAt_twoMulXPowFive`, `HyperellipticEquation.igusa_two_toRat`, `HyperellipticEquation.igusa_three_toRat`.
 
 Depends on: {uses "g2c.g2curve"}[] {uses "g2c.geom_iso_class"}[] {uses "g2c.igusa_clebsch_invariants"}[]
 :::
@@ -532,7 +532,7 @@ The {bpref "ag.jacobian"}[Jacobian] of a {bpref "g2c.g2curve"}[genus 2 curve] is
 
 Properties of the Jacobian include its {bpref "ag.mordell_weil"}[Mordell-Weil group] and its {bpref "ag.endomorphism_ring"}[endomorphism ring].
 
-*Partially formalised*: the Work tracker says what is missing.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `HyperellipticEquation.projModel`, `HyperellipticEquation.smoothOfRelativeDimension_projModel`.
 
 Depends on: {uses "ag.abelian_surface"}[] {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ag.jacobian"}[] {uses "ag.mordell_weil"}[] {uses "g2c.g2curve"}[]
 :::
@@ -770,7 +770,7 @@ Depends on: {uses "ag.regulator"}[] {uses "g2c.g2curve"}[]
 A curve $`C` over a local field $`K` is said to have _semistable reduction_ if there exists a model over $`\mathcal{O}_K`, such that the special fibre is semistable, i.e., the special fibre is a geometrically reduced curve with at most nodal singularities, and each component of geometric genus 0 has at least 2 singular points, counted with multiplicity.
 This is the equivalent of {bpref "ec.semistable"}[semistable reduction for elliptic curves].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.IsSemistableOver.isReduced`, `AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced`, `AlgebraicGeometry.Scheme.HasSemistableReduction.exists_isReduced`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AlgebraicGeometry.Scheme.HasSemistableReduction`, `AlgebraicGeometry.Scheme.IsSemistableOver`, `AlgebraicGeometry.Scheme.componentGenus`, `AlgebraicGeometry.Scheme.componentSingularPointCount`, `TauCeti.Model.geometricSpecialFiber`, `WeierstrassCurve.HasMultiplicativeReduction.hasSemistableReduction_weierstrassModel`, `WeierstrassCurve.HasGoodReduction.hasSemistableReduction_weierstrassModel`, `WeierstrassCurve.hasSemistableReduction_weierstrassModel`.
 
 Depends on: {uses "ec.semistable"}[]
 :::

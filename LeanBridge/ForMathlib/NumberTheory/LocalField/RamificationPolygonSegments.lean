@@ -78,7 +78,7 @@ lemma edgeStart_of_mem (hb : b ∈ (Finset.Icc 1 I.w).image I.ram) : I.edgeStart
   have hb₀ : b ≠ 0 := (I.pos_of_mem_image_ram hb).ne'
   rw [edgeStart, ite_eq_right hb₀]
 
-lemma finite_setOf_ramificationPolygon_ne_top : {n | I.ramificationPolygon n ≠ ⊤}.Finite :=
+lemma finite_setOfPred_ramificationPolygon_ne_top : {n | I.ramificationPolygon n ≠ ⊤}.Finite :=
   (Set.finite_Icc 1 I.ramificationIndex).subset fun _ hn ↦ I.ramificationPolygon_ne_top_iff.mp hn
 
 private lemma sSup_Ico_add_one {a c : ℕ} (h : a < c) : sSup (Set.Ico a c) + 1 = c := by
@@ -237,7 +237,7 @@ lemma mem_polygonEdges_reflectedPolygon_iff : σ ∈ polygonEdges I.reflectedPol
       fun h ↦ by rw [h, image_reflectVertical_image_reflectVertical]⟩
   rw [reflectedPolygon, mem_polygonEdges_image_reflectVertical,
     mem_polygonEdges_polygonGraph_iff I.isConvexSeq_ramificationPolygon
-      I.finite_setOf_ramificationPolygon_ne_top]
+      I.finite_setOfPred_ramificationPolygon_ne_top]
   constructor
   · rintro ⟨s, hs, hσs⟩
     rw [eq_comm, hσ] at hσs

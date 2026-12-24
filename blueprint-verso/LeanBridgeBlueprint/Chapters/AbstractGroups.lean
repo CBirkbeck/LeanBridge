@@ -447,9 +447,7 @@ All finite irreducible Coxeter groups have been classified - every such group li
 
 Every finite Coxeter group is a {bpref "group.direct_product"}[direct product] of finite irreducible Coxeter groups.  In the LMFDB, we use the notation $`W( \_ )` to denote irreducible Coxeter groups which are also Weyl groups.  This avoids a clash of notation with the {bpref "group.alternating"}[alternating group] $`A_n`, the dihedral group $`D_n`, and the {bpref "group.frobenius"}[Frobenius group] $`F_n`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `CoxeterMatrix.coxeterGraph`, `CoxeterMatrix.IsIrreducible`, `IsIrreducibleCoxeterGroup`, `IsCoxeterGroup`, `CoxeterMatrix.coxeterGraph_adj_iff`.
-
-Tau Ceti Review: [`IsCoxeterGroup`](https://taucetiproject.org/review/#/d/IsCoxeterGroup).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `CoxeterMatrix.coxeterGraph`, `IsIrreducibleCoxeterGroup`, `CoxeterSystem.mulEquivPerm`, `CoxeterSystem.mulEquivWreathProduct`, `CoxeterSystem.mulEquivTypeDWeylSubgroup`, `CoxeterSystem.mulEquivDihedralGroup`, `isCoxeterGroup_iff_of_finite`, `IsCoxeterGroup.exists_mulEquiv_pi`.
 
 Depends on: {uses "group.alternating"}[] {uses "group.dihedral"}[] {uses "group.direct_product"}[] {uses "group.frobenius"}[] {uses "group.order"}[] {uses "group.symmetric"}[] {uses "group.triangle_group"}[] {uses "group.wreath_product"}[]
 :::
@@ -1037,7 +1035,7 @@ $`\mathrm{P}\Omega^{+}(n,q)` and $`\mathrm{P}\Omega^{-}(n,q)` are defined in a s
 
 Note that Magma uses slightly different notation.  You can see the  [Magma documentation](https://magma.maths.usyd.edu.au/magma/handbook/text/770) for more details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `QuadraticForm.conformalSpecialOrthogonalGroup`, `Matrix.generalSymplecticGroup`, `Matrix.conformalUnitaryGroup`, `QuadraticForm.omegaGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `Matrix.conformalUnitaryGroup`, `Matrix.ProjectiveGeneralUnitarySemilinearGroup`, `Matrix.ProjectiveSymplecticSemilinearGroup`, `AffineEquiv.AffineSymplecticSemilinearGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`.
 
 Depends on: {uses "group"}[] {uses "group.affine_general_linear"}[] {uses "group.affine_special_linear"}[] {uses "group.affine_symplectic"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.chevalley"}[] {uses "group.general_linear"}[] {uses "group.orthogonal"}[] {uses "group.simple"}[] {uses "group.special_linear"}[] {uses "group.subgroup"}[] {uses "group.symplectic"}[] {uses "group.unitary"}[]
 :::
@@ -2393,7 +2391,7 @@ Tau Ceti Review: [`Subgroup.normal_of_characteristic`](https://taucetiproject.or
 Depends on: {uses "group.abelian"}[] {uses "group.automorphism"}[] {uses "group.central"}[] {uses "group.characteristic_subgroup"}[] {uses "group.cyclic"}[] {uses "group.inner_automorphism"}[] {uses "group.nilpotent"}[] {uses "group.solvable"}[] {uses "group.stem_extension"}[] {uses "group.subgroup.normal"}[] {uses "group.sylow_subgroup"}[] {uses "group.upper_central_series"}[]
 :::
 
-:::definition "group.subgroups_beyond_bound" (lean := "Subgroup.normalSublattice, Equiv.permutationRepresentation, Subgroup.IsConjugate, Sylow.natCard_eq_iff_isConjugate, Subgroup.one_lt_ncard_setOf_normal_isComplement'_kleinFour, Subgroup.faithfulSMul_quotient_iff, Subgroup.injective_permutationRepresentation, Subgroup.exists_permutationRepresentation_apply_eq")
+:::definition "group.subgroups_beyond_bound" (lean := "Subgroup.normalSublattice, Equiv.permutationRepresentation, Subgroup.IsConjugate, Sylow.natCard_eq_iff_isConjugate, Subgroup.one_lt_ncard_setOfPred_normal_isComplement'_kleinFour, Subgroup.faithfulSMul_quotient_iff, Subgroup.injective_permutationRepresentation, Subgroup.exists_permutationRepresentation_apply_eq")
 *Subgroups beyond an index bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.subgroups_beyond_bound))
 
 In cases where we do not compute the whole subgroup lattice of a group, we still attempt to compute all {bpref "group.subgroup"}[subgroups] up to a certain {bpref "group.subgroup.index"}[index] bound. However, we often still want to store the following subgroups, even if they happen to fall beyond the index bound.
@@ -2499,9 +2497,7 @@ Given positive integers $`l, m, n \ge 2`, the *triangle group* $`\Delta(l, m, n)
 
 The *Von Dyck group* $`D(l, m, n)` is the subgroup of index $`2` generated by $`x = ab, y = bc` and $`z = ca`.  It has presentation $`\langle x, y | x^l = y^m = (xy)^n \rangle` and can be interpreted as the orientation preserving elements of the triangle group.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti): `TauCeti.TriangleGroup`.
-
-Tau Ceti Review: [`TauCeti.TriangleGroup`](https://taucetiproject.org/review/#/d/TauCeti.TriangleGroup).
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.ExtendedTriangleGroup`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.presentedGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.triangleGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.isCoxeterGroup`, `LeanBridge.ExtendedTriangleGroup.index_vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.isFundamentalDomain_triangleGroup_doubleTriangle`.
 :::
 
 :::definition "group.trivial_subgroup" (lean := "Subgroup.mem_bot")
@@ -2594,7 +2590,7 @@ Any weight function takes constant value on each {bpref "group.division"}[ration
 Depends on: {uses "group.division"}[]
 :::
 
-:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOf_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
+:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
 *Weyl group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.weyl_group))
 
 The *Weyl group* associated to a {bpref "group.subgroup"}[subgroup] $`H \subseteq G` is the quotient $`W = N_G(H) / Z_G(H)` of the {bpref "group.subgroup.normalizer"}[normalizer] of $`H` by the {bpref "group.centralizer"}[centralizer] of $`H`.  The terminology is taken from the theory of Lie groups, where there is a unique conjugacy class of maximal tori in a Lie group $`G` and if $`T` is any such maximal torus then $`Z_G(T) = T` has finite {bpref "group.subgroup.index"}[index] in $`N_G(T)`.  In that context we may thus speak of the Weyl group of $`G`.

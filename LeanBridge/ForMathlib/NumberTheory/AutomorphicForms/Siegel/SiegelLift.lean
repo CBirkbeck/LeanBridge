@@ -32,10 +32,10 @@ Saito–Kurokawa lift, `SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem`, is prove
 (`SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`). Not proved: that the Satake parameters of an
 eigenform form a single orbit of the Weyl group, the existence of a Saito–Kurokawa lift of each
 newform (Kohnen's theorem), and the existence of the Miyawaki lifts of type II, Miyawaki's
-conjecture (`SiegelUpperHalfSpace.MiyawakiConjectureTypeII`). No eigenform of degree `≥ 3` and no
-Saito–Kurokawa lift is shown to be a lift in the sense of
-`SiegelUpperHalfSpace.SiegelEigenform.IsLift`; the constant of degree `2` is
-(`SiegelUpperHalfSpace.SiegelEigenform.isLift_const_two`).
+conjecture (`SiegelUpperHalfSpace.MiyawakiConjectureTypeII`). The Saito–Kurokawa lifts
+(`SiegelUpperHalfSpace.IsSaitoKurokawaLift.isLift`) and the constant of degree `2`
+(`SiegelUpperHalfSpace.SiegelEigenform.isLift_const_two`) are lifts in the sense of
+`SiegelUpperHalfSpace.SiegelEigenform.IsLift`; no eigenform of degree `≥ 3` is shown to be one.
 
 ## Main definitions
 

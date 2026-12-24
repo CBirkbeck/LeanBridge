@@ -56,14 +56,17 @@ variable (A) in
 `ag.complex_multiplication`), or is CM, if its endomorphism algebra `End(A) ⊗ ℚ` is a CM field of
 degree `2g`: it is isomorphic as a `ℚ`-algebra to a CM number field `F` with `[F : ℚ] = 2g`.
 
-Simplicity is simplicity over `K`, `IsSimple`, as the word "simple" of the LMFDB's text says, and
-the endomorphisms are those defined over `K`, as in LMFDB `ag.endomorphism_algebra`; the knowl's
-link on "simple" points to geometric simplicity, LMFDB `ag.geom_simple`, instead. -/
+Simplicity is simplicity over `K`, `LeanBridge.AbelianVariety.IsSimple`, as the word "simple" of
+the LMFDB's text says, and the endomorphisms are those defined over `K`, as in LMFDB
+`ag.endomorphism_algebra`; the knowl's link on "simple" points to geometric simplicity, LMFDB
+`ag.geom_simple`, instead. -/
 def HasComplexMultiplication : Prop :=
-  A.IsSimple ∧ ∃ (F : Type u) (_ : Field F) (_ : NumberField F), IsCMField F ∧
-    (Module.finrank ℚ F : WithBot ℕ∞) = 2 * A.dim ∧ Nonempty (A.EndAlgebra ≃ₐ[ℚ] F)
+  LeanBridge.AbelianVariety.IsSimple A ∧
+    ∃ (F : Type u) (_ : Field F) (_ : NumberField F), IsCMField F ∧
+      (Module.finrank ℚ F : WithBot ℕ∞) = 2 * A.dim ∧ Nonempty (A.EndAlgebra ≃ₐ[ℚ] F)
 
-lemma HasComplexMultiplication.isSimple (hA : A.HasComplexMultiplication) : A.IsSimple :=
+lemma HasComplexMultiplication.isSimple (hA : A.HasComplexMultiplication) :
+    LeanBridge.AbelianVariety.IsSimple A :=
   hA.1
 
 lemma HasComplexMultiplication.of_iso (e : A ≅ B) (hA : A.HasComplexMultiplication) :

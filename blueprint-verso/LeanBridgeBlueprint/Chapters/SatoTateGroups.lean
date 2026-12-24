@@ -15,7 +15,7 @@ file := "Sato-Tate-groups"
 
 This section lists the LMFDB definitions in the category `st_group`. Each definition links back to its LMFDB knowl. It also lists the knowls about the LMFDB's data on this subject that have mathematical content, from the category `rcs`.
 
-:::definition "rcs.cande.st_group" (lean := "SatoTateGroup.IsRationalSubgroup, SatoTateGroup.IsRational, LeanBridge.character_rationalWeylRep_fin_one, SatoTateGroup.exists_setIntegral_character_div_eq_intCast, SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup, SatoTateGroup.setOf_isRationalSubgroup_eq, SatoTateGroup.ncard_setOf_isRationalSubgroup, SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one")
+:::definition "rcs.cande.st_group" (lean := "SatoTateGroup.IsRationalSubgroup, SatoTateGroup.IsRational, LeanBridge.character_rationalWeylRep_fin_one, SatoTateGroup.exists_setIntegral_character_div_eq_intCast, SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup, SatoTateGroup.setOfPred_isRationalSubgroup_eq, SatoTateGroup.ncard_setOfPred_isRationalSubgroup, SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one")
 *Completeness of Sato-Tate Group Data.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/rcs.cande.st_group))
 
 The database currently contains all {bpref "st_group.rational"}[rational] {bpref "st_group.definition"}[Sato-Tate groups] of {bpref "st_group.weight"}[weight] 1 and {bpref "st_group.degree"}[degree] up to 6, as well as the two rational Sato-Tate groups of weight 0 and degree 1. Pages for irrational Sato-Tate groups of weight 0 and degree 1 are available for component groups of order up to $`10^{20}`, but only those order up to $`10^{4}` are shown in search results.
@@ -268,7 +268,7 @@ The *moment sequence* of $`a_i` (or any random variable) is the integer sequence
 Depends on: {uses "st_group.definition"}[]
 :::
 
-:::definition "st_group.probabilities" (lean := "SatoTateGroup.probability, SatoTateGroup.probability_eq_card_div_card, SatoTateGroup.finite_setOf_probability_ne_zero, SatoTateGroup.probability_eq_zero_iff, SatoTateGroup.probability_eq_zero_iff_of_finite, SatoTateGroup.probability_torusU1_one_zero, SatoTateGroup.nonempty_setOf_charpolyCoeff_torusU1_one_eq_zero, SatoTateGroup.IsEntryPolynomial.measureReal_setOf_eq")
+:::definition "st_group.probabilities" (lean := "SatoTateGroup.probability, SatoTateGroup.probability_eq_card_div_card, SatoTateGroup.finite_setOfPred_probability_ne_zero, SatoTateGroup.probability_eq_zero_iff, SatoTateGroup.probability_eq_zero_iff_of_finite, SatoTateGroup.probability_torusU1_one_zero, SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero, SatoTateGroup.IsEntryPolynomial.measureReal_setOfPred_eq")
 *Event probabilities.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/st_group.probabilities))
 
 If $`a_i:=a_i(g)` denotes the $`i`th coefficient of the characteristic polynomial $`\sum a_ix^i` of a random matrix $`g` in a {bpref "st_group.definition"}[Sato-Tate group] $`G` with {bpref "group.haar_measure"}[Haar measure] $`\mu`, then
@@ -319,7 +319,7 @@ The *second trace moment* of a {bpref "st_group.definition"}[Sato-Tate group] $`
 
 When $`G` is the Sato-Tate group of an abelian variety, this is equal to the dimension of its {bpref "ag.endomorphism_algebra"}[endomorphism algebra] \[[arXiv:1910.00518](https://arxiv.org/abs/1910.00518), [MR:4038255](https://www.ams.org/mathscinet-getitem?mr=4038255)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.secondTraceMoment`, `SatoTateGroup.traceMoment`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SatoTateGroup.secondTraceMoment`, `WeierstrassCurve.satoTateGroup`, `TauCeti.AlgebraicGeometry.AbelianVariety.End0`, `WeierstrassCurve.endAlgebraEquiv`, `WeierstrassCurve.secondTraceMoment_satoTateGroup`, `SatoTateGroup.secondTraceMoment_eq_one`, `WeierstrassCurve.secondTraceMoment_satoTateU1`, `WeierstrassCurve.secondTraceMoment_satoTateNU1`.
 
 Depends on: {uses "ag.endomorphism_algebra"}[] {uses "group.haar_measure"}[] {uses "st_group.definition"}[]
 :::
@@ -342,7 +342,7 @@ The set of {bpref "st_group.subgroups"}[maximal subgroups] of a Sato-Tate group 
 
 For rational Sato-Tate groups the set of minimal supergroups that are also rational is finite, and we restrict to these when listing minimal supergroups of rational Sato-Tate groups; for irrational Sato-Tate groups we list just the first few minimal supergroups.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SatoTateGroup.IsMaximalSubgroup`, `SatoTateGroup.IsMinimalSupergroup`, `SatoTateGroup.IsMinimalRationalSupergroup`, `SatoTateGroup.IsRational`, `SatoTateGroup.trivialGroup`, `SatoTateGroup.finite_setOfPred_isMaximalSubgroup`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`, `SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Subgroup.ClosedConjClasses`, `SatoTateGroup.conjClass`, `SatoTateGroup.conjClassesWithIdentityComponent`, `Subgroup.ClosedConjClasses.mk_le_mk`, `Subgroup.smul_eq_self_of_le_smul`, `SatoTateGroup.finite_setOfPred_isMaximalSubgroup`, `SatoTateGroup.finiteIndex_connectedComponentOfOne`, `SatoTateGroup.infinite_image_quotientMk_setOfPred_isMinimalSupergroup_trivialGroup`.
 
 Depends on: {uses "st_group.component_group"}[] {uses "st_group.definition"}[] {uses "st_group.degree"}[] {uses "st_group.identity_component"}[] {uses "st_group.rational"}[] {uses "st_group.subgroups"}[] {uses "st_group.supgroups"}[] {uses "st_group.weight"}[]
 :::

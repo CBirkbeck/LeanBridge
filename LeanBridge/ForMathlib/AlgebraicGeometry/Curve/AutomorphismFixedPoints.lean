@@ -24,7 +24,7 @@ an automorphism acting on `k(C)` by pulling back rational functions along its in
 
 * `LeanBridge.genus_functionField_eq_of_isQuotientCurve`: a quotient curve `C / H` has the genus of
   the fixed field `k(C)^H`.
-* `LeanBridge.encard_setOf_isClosed_and_left_apply_eq`: an automorphism of `C` has as many fixed
+* `LeanBridge.encard_setOfPred_isClosed_and_left_apply_eq`: an automorphism of `C` has as many fixed
   closed points as its action on `k(C)` has fixed places.
 
 ## References
@@ -71,7 +71,7 @@ lemma smul_toPlace_eq_toPlace_iff (σ : Aut X) (y : CodimensionOnePoint X.toSche
     (toPlace_hom_hom_apply σ y.1).symm
   rw [hσ, toPlace_eq_iff]
 
-lemma encard_setOf_isClosed_and_hom_apply_eq (σ : Aut X) :
+lemma encard_setOfPred_isClosed_and_hom_apply_eq (σ : Aut X) :
     {x : X.toScheme | IsClosed {x} ∧ σ.asIso.hom.hom x = x}.encard =
       (fixedBy (Place k X.toScheme.functionField) (autToAlgEquiv σ)).encard := by
   have : X.toScheme.IsSeparated := .of_isSeparated (X.toScheme ↘ Spec (.of k))
@@ -114,17 +114,17 @@ regular algebraic curve `C` over `k`, such as a smooth projective curve, the clo
 fixed by an automorphism `σ` correspond to the places of `k(C)` fixed by the action of `σ` on
 `k(C)`, through the bijection between the closed points of `C` and the places of `k(C)`, so that
 there are as many of each, finitely or infinitely many. -/
-lemma encard_setOf_isClosed_and_left_apply_eq (σ : Aut C) :
+lemma encard_setOfPred_isClosed_and_left_apply_eq (σ : Aut C) :
     {x : C.left | IsClosed {x} ∧ σ.asIso.hom.left x = x}.encard =
       (fixedBy (Place k C.left.functionField) (autMulEquivAlgEquiv σ)).encard := by
   rcases (autMulEquivToOver (X := of C.left)).surjective σ with ⟨τ, rfl⟩
   rw [autMulEquivAlgEquiv_autMulEquivToOver]
-  exact encard_setOf_isClosed_and_hom_apply_eq τ
+  exact encard_setOfPred_isClosed_and_hom_apply_eq τ
 
-lemma ncard_setOf_isClosed_and_left_apply_eq (σ : Aut C) :
+lemma ncard_setOfPred_isClosed_and_left_apply_eq (σ : Aut C) :
     {x : C.left | IsClosed {x} ∧ σ.asIso.hom.left x = x}.ncard =
       (fixedBy (Place k C.left.functionField) (autMulEquivAlgEquiv σ)).ncard :=
-  congrArg ENat.toNat (encard_setOf_isClosed_and_left_apply_eq σ)
+  congrArg ENat.toNat (encard_setOfPred_isClosed_and_left_apply_eq σ)
 
 lemma genus_functionField_eq_of_iso {Y Y' : Over (Spec (.of k))} [IsIntegral Y.left]
     [IsIntegral Y'.left] (e : Y ≅ Y') :
