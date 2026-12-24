@@ -4954,7 +4954,9 @@
     "orderLE_riemannXi_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
     "isBigO_riemannZetaData_zeroCountingFunction_sub": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic",
     "RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros",
-    "RiemannHypothesis.mul_zeroCountingFunction_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros"
+    "RiemannHypothesis.mul_zeroCountingFunction_le": "LeanBridge.ForMathlib.NumberTheory.LFunction.CriticalLineZeros",
+    "AnalyticLFunction.zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta",
+    "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
   },
   "lfunction.riemann.euler_product": {
     "riemannZeta_eulerProduct_tprod": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",

@@ -1019,7 +1019,7 @@ Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/Rie
 Depends on: {uses "lfunction"}[]
 :::
 
-:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le")
+:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le, AnalyticLFunction.zeta, exists_setOfPred_riemannXi_eq_zero_eq_insert")
 *Riemann zeta-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.riemann))
 
 The *Riemann zeta-function* is defined by the {bpref "lfunction.dirichlet_series"}[Dirichlet series]
