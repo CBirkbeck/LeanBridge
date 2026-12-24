@@ -340,7 +340,7 @@ Tau Ceti Review: [`WeierstrassCurve.algorithmicOggExponent`](https://taucetiproj
 Depends on: {uses "ec.conductor"}[]
 :::
 
-:::definition "ec.congruent_number" (lean := "Rat.IsCongruentNumber, Rat.IsCongruentNumber.pos, Rat.isCongruentNumber_six, Rat.isCongruentNumber_five")
+:::definition "ec.congruent_number"
 *Congruent numbers.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.congruent_number))
 
 A <b>congruent number</b>  $`n` is a positive rational number which is the area
@@ -355,6 +355,8 @@ $`3,4,5` right triangle.  So is $`5`, with $`(X,Y,Z)=(3/2,20/3,41/6)`, while non
 
 $$`5,6,7,13,14,15,20,21,22,23,24,28,29,30,31,34,37,38,39,41,45,46,47,
 52,53,54,55,56,60,61,62,63,65,69,70,71,77,78,79,80,84,85,86,87,88,92,93,94,95,96`
+
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Rat.IsCongruentNumber`, `Rat.IsCongruentNumber.pos`, `Rat.isCongruentNumber_6`, `Rat.isCongruentNumber_5`, `Rat.isCongruentNumber_natCast_of_mem`.
 :::
 
 :::definition "ec.congruent_number_curve"
@@ -382,7 +384,7 @@ The {bpref "ec.q.conductor"}[conductor] of $`E_n` is $`32n_0^2` when the square-
 Each congruent number elliptic curve $`E_n` belongs to an {bpref "ec.isogeny_class"}[isogeny class] of four  isogenous curves, connected by {bpref "ec.isogeny"}[2-isogenies].  The curves $`2`-isogenous to
 $`E_n=[0,0,0,-n^2,0]` are $`[0,0,0,4n^2,0]` and $`[0,\pm 12n,0,n^2,0]`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.congruentNumberCurve`, `WeierstrassCurve.congruentNumberPoint`, `WeierstrassCurve.isOfFinAddOrder_congruentNumberCurve_iff`, `Rat.isCongruentNumber_iff_finrank_pos`, `WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.congruentNumberCurve`, `WeierstrassCurve.congruentNumberPoint`, `Rat.isCongruentNumber_iff_exists_equation`, `WeierstrassCurve.isOfFinAddOrder_congruentNumberCurve_iff`, `Rat.isCongruentNumber_iff_infinite`, `Rat.isCongruentNumber_iff_finrank_pos`, `WeierstrassCurve.one_le_finrank_congruentNumberCurve_6`, `WeierstrassCurve.one_le_finrank_congruentNumberCurve_of_y_ne_zero`, `WeierstrassCurve.le_finrank_congruentNumberCurve_of_certificate`, `WeierstrassCurve.two_nsmul_congruentNumberCurve_six`, `WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[] {uses "ec.isogeny_class"}[] {uses "ec.mordell_weil_group"}[] {uses "ec.q.conductor"}[] {uses "ec.rank"}[] {uses "ec.weierstrass_coeffs"}[]
 :::

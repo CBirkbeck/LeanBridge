@@ -1716,12 +1716,6 @@
     "WeierstrassCurve.algorithmicOggExponent_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive",
     "WeierstrassCurve.count_algorithmicConductor_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive"
   },
-  "ec.congruent_number": {
-    "Rat.IsCongruentNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
-    "Rat.IsCongruentNumber.pos": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
-    "Rat.isCongruentNumber_six": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
-    "Rat.isCongruentNumber_five": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic"
-  },
   "ec.congruent_number_problem": {
     "Rat.isCongruentNumber_iff_exists_isSquare": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
     "Rat.isCongruentNumber_iff_exists_equation": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",

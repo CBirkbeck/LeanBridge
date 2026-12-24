@@ -668,11 +668,24 @@
     "WeierstrassCurve.algorithmicConductor": "TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Conductor",
     "Ideal.absNorm": "Mathlib.RingTheory.Ideal.Norm.AbsNorm"
   },
+  "ec.congruent_number": {
+    "Rat.IsCongruentNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
+    "Rat.IsCongruentNumber.pos": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
+    "Rat.isCongruentNumber_6": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne",
+    "Rat.isCongruentNumber_5": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne",
+    "Rat.isCongruentNumber_natCast_of_mem": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberBelowHundred"
+  },
   "ec.congruent_number_curve": {
     "WeierstrassCurve.congruentNumberCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",
     "WeierstrassCurve.congruentNumberPoint": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",
+    "Rat.isCongruentNumber_iff_exists_equation": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",
     "WeierstrassCurve.isOfFinAddOrder_congruentNumberCurve_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion",
+    "Rat.isCongruentNumber_iff_infinite": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion",
     "Rat.isCongruentNumber_iff_finrank_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion",
+    "WeierstrassCurve.one_le_finrank_congruentNumberCurve_6": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne",
+    "WeierstrassCurve.one_le_finrank_congruentNumberCurve_of_y_ne_zero": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate",
+    "WeierstrassCurve.le_finrank_congruentNumberCurve_of_certificate": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate",
+    "WeierstrassCurve.two_nsmul_congruentNumberCurve_six": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",
     "WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve"
   },
   "ec.curve_label": {
