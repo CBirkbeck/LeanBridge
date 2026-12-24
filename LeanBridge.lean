@@ -64,6 +64,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SelmerSequence
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleEndAlgebra
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleOfDivision
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleProd
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TateShafarevichGroup
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.TorsionField
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Torsor
