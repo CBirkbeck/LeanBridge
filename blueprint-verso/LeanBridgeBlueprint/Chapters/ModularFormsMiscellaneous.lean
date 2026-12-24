@@ -129,14 +129,14 @@ A general framework, also valid in several dimensions, has been given by W. Nahm
 $$`f(z)=\sum_{N\in\Z_{\ge0}^d}\dfrac{q^{(1/2)N^tAN+BN+C}}{\prod_{1\le i\le d}(q)_{n_i}}\;,`
  where $`N=(n_1,\dots,n_d)^t` is considered as a column vector and the $`n_i` range though all nonnegative integers. The question is to determine all triples $`(A,B,C)` such that $`f` is {bpref "mf.transformation_property"}[modular] on some subgroup of {bpref "group.sl2z"}[$`\Gamma`]. For $`d=1`, the above examples give $`(A,B,C)=(1,1/2,1/24)`, $`(1,-1/2,1/24)`, and $`(1,0,-1/48)`, and the Rogers&#8210;Ramanujan identities give the additional examples $`(A,B,C)=(2,1,11/60)` and $`(2,0,-1/60)`. It has been shown by Don Zagier that together with two other identities corresponding to $`(A,B,C)=(1/2,1,1/40)` and $`(1/2,0,-1/40)`, these are the only examples in dimension $`1`. On the other hand, for $`d=2` many examples are known, but the complete list has not been found.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `ModularForm.eta`, `Nat.Partition.card_odds_eq_card_distincts`, `hasSum_tprod_one_sub_mul_pow_add_one`, `ModularForm.hasSum_eta`, `ModularForm.hasSum_eta_two_mul_div_eta`, `ModularForm.hasSum_two_mul_eta_two_mul_div_eta`, `ModularForm.hasSum_eta_div_two_div_eta`, `ModularForm.hasSum_eta_sq_div_eta_div_two_mul_eta_two_mul`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `ModularForm.eta`, `Nat.Partition.genFun`, `Nat.Partition.card_odds_eq_card_distincts`, `hasSum_tprod_one_sub_mul_pow_add_one`, `ModularForm.hasSum_eta`, `ModularForm.hasSum_eta_two_mul_div_eta`, `ModularForm.hasSum_two_mul_eta_two_mul_div_eta`, `ModularForm.hasSum_eta_div_two_div_eta`, `ModularForm.hasSum_eta_sq_div_eta_div_two_mul_eta_two_mul`, `TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`.
 
-Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta).
+Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/ModularForm.eta), [`TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd`](https://taucetiproject.org/review/#/d/TauCeti.tprod_one_add_pow_mul_tprod_one_sub_pow_odd).
 
 Depends on: {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.half_integral_weight.dedekind_eta"}[] {uses "mf.transformation_property"}[]
 :::
 
-:::definition "mf.gl2.history.elliptic" (lean := "ModularForm.E, ModularForm.eisensteinF, ModularForm.eisensteinF_eq, ModularForm.tsum_eisSummand_eq_two_mul_riemannZeta_mul_E, ModularForm.isQuasiModularForm_E2, ModularForm.discriminant, TauCeti.ModularForm.j, TauCeti.ModularForm.j_smul")
+:::definition "mf.gl2.history.elliptic" (lean := "ModularForm.E, ModularForm.eisensteinF, ModularForm.eisensteinF_eq, ModularForm.tsum_eisSummand_eq_two_mul_riemannZeta_mul_E, ModularForm.isQuasiModularForm_E2, ModularForm.discriminant, TauCeti.ModularForm.j, TauCeti.ModularForm.j_smul, ModularForm.hasQuasiModularDepth_E2")
 *Elliptic functions.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.gl2.history.elliptic))
 
 The first example is through the theory of {bpref "cmf"}[elliptic
@@ -173,7 +173,7 @@ Tau Ceti Review: [`ModularForm.eta`](https://taucetiproject.org/review/#/d/Modul
 Depends on: {uses "mf"}[] {uses "mf.half_integral_weight.dedekind_eta"}[] {uses "mf.transformation_property"}[]
 :::
 
-:::definition "mf.gl2.history.new" (lean := "ModularForm.multiplierSpace, ModularForm.derivOfComplex_smul, ModularForm.isQuasiModularForm_derivOfComplex, ModularForm.rankinCohenBracket, ModularForm.rankinCohenBracket_mem_multiplierSpace, ModularForm.qExpansion_twistOfWidth_coeff, ModularForm.sum_slash_eq_trace, HeckeRing.GL2.heckeTNat_apply_of_level_one")
+:::definition "mf.gl2.history.new" (lean := "ModularForm.multiplierSpace, ModularForm.instGCommRing, ModularForm.trace, Derivative.serreDerivativeMF, ModularForm.derivOfComplex_smul, ModularForm.isQuasiModularForm_derivOfComplex, ModularForm.rankinCohenBracket, ModularForm.rankinCohenBracket_mem_multiplierSpace, ModularForm.qExpansion_twistOfWidth_coeff, ModularForm.sum_slash_eq_trace, HeckeRing.GL2.heckeTNat_apply_of_level_one")
 *New modular forms from given ones.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.gl2.history.new))
 
 In addition to the different situations we have seen above, which involve modular functions and forms, there are also many ways to create new {bpref "mf"}[modular forms] from given ones.
@@ -196,7 +196,7 @@ Even more interesting is the possibility to \*enlarge\* the group on which a fun
 Depends on: {uses "cmf.hecke_operator"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[] {uses "group.sl2z.subgroup.gamma0n"}[] {uses "group.subgroup.index"}[] {uses "mf"}[] {uses "mf.multipliersystem"}[] {uses "mf.quasi_modular"}[] {uses "mf.slash_action"}[] {uses "mf.transformation_property"}[]
 :::
 
-:::definition "mf.gl2.history.poincare" (lean := "ModularForm.averageSeries, ModularForm.averageSeries_smul, ModularForm.summable_norm_averageTerm, ModularForm.averageSeries_one_eq_E, ModularForm.cexp_smul_T, ModularForm.averageSeries_cexp, ModularForm.summable_norm_averageTerm_zpow, ModularForm.fullAverageSeries_eq_averageSeries")
+:::definition "mf.gl2.history.poincare" (lean := "ModularForm.averageSeries, ModularForm.averageTerm, ModularForm.fullAverageSeries, ModularForm.poincareSeries, ModularForm.E, ModularForm.averageSeries_smul, ModularForm.summable_norm_averageTerm, ModularForm.averageSeries_one_eq_E, ModularForm.cexp_smul_T, ModularForm.averageSeries_cexp, ModularForm.summable_norm_averageTerm_zpow, ModularForm.fullAverageSeries_eq_averageSeries, ModularForm.averageSeries_one, ModularForm.averageSeries_eq_zero_of_odd, ModularForm.tsum_zpow_smul_T, ModularForm.not_summable_averageTerm_one")
 *Poincar&eacute; series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.gl2.history.poincare))
 
 We can define a function which has the {bpref "mf.transformation_property"}[modular transformation] property of {bpref "mf"}[modular forms] by averaging over the group action:
@@ -204,6 +204,8 @@ We can define a function which has the {bpref "mf.transformation_property"}[modu
 $$`f(z)=\sum_{\gamma\in\langle T\rangle\backslash\Gamma}h(\gamma z)(cz+d)^{-k},`
 
 whenever this makes sense, where $`T=\left(\begin{matrix}1&1\\0&1\end{matrix}\right)` acts on {bpref "group.sl2z"}[$`\Gamma`] by left-multiplication. If $`h=1` we recover the {bpref "cmf.eisenstein"}[Eisenstein series]. If $`h(z)=\exp(2\pi i nz)` with $`n\in\Z`, which is indeed $`1`-periodic, we produce what are called {bpref "specialfunction.poincare"}[Poincar\'e; series].  A special case for which it is <em>not</em> necessary to divide by the left-action of $`T` is the function $`f(z)=\sum_{\gamma\in\Gamma}(\gamma z)^{-n}(cz+d)^{-k}`, for suitable values of $`n`.
+
+Tau Ceti Review: [`ModularForm.E`](https://taucetiproject.org/review/#/d/ModularForm.E).
 
 Depends on: {uses "cmf.eisenstein"}[] {uses "group.sl2z"}[] {uses "mf"}[] {uses "mf.transformation_property"}[] {uses "specialfunction.poincare"}[]
 :::

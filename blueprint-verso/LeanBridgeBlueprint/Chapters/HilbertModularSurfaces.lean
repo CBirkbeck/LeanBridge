@@ -64,7 +64,7 @@ $$`\operatorname{tr}(\alpha_i)^2 - 4\det(\alpha_i) < 0.`
 If $`F` is a real quadratic field, an element $`\alpha \in \GL_2^+(F)` is called *elliptic* if the above condition holds for each real embedding of $`F`. An *elliptic point* is the (necessarily unique) fixed point in $`\frak{h}^2` of an elliptic element.
 :::
 
-:::definition "hmsurface.euler_number" (lean := "AlgebraicGeometry.Scheme.topologicalEulerNumber, AlgebraicGeometry.Scheme.bettiNumber, AlgebraicGeometry.Scheme.ComplexPoint, TopCat.singularCohomology, AlgebraicGeometry.Scheme.ComplexPoint.homeomorphPoints, TauCeti.SchemePointTopology.pointsFunctor, AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation, AlgebraicGeometry.Scheme.topologicalEulerNumber_eq_sum_pointsFunctor")
+:::definition "hmsurface.euler_number" (lean := "AlgebraicGeometry.Scheme.topologicalEulerNumber, AlgebraicGeometry.Scheme.bettiNumber, AlgebraicGeometry.Scheme.ComplexPoint, TopCat.singularCohomology, AlgebraicGeometry.Scheme.ComplexPoint.homeomorphPoints, TauCeti.SchemePointTopology.pointsFunctor, AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation, AlgebraicGeometry.Scheme.topologicalEulerNumber_eq_sum_pointsFunctor, AlgebraicGeometry.Scheme.bettiNumber_eq_finrank_pointsFunctor")
 *Topological Euler number.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/hmsurface.euler_number))
 
 The *(topological) Euler number* of a smooth projective variety $`X` over a field of characteristic zero is the quantity

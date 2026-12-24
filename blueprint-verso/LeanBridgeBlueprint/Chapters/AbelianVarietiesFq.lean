@@ -166,12 +166,12 @@ Tau Ceti Review: [`Polynomial.Gal`](https://taucetiproject.org/review/#/d/Polyno
 Depends on: {uses "av.isogeny_class"}[]
 :::
 
-:::definition "av.fq.group_structure" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj, TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint, TauCeti.AlgebraicGeometry.AbelianVariety.Point, TauCeti.GroupScheme.restrictIntegralPointsHom, TauCeti.AlgebraicGeometry.AbelianVariety.restrictIntegralPointsHom_injective, TauCeti.GroupScheme.baseChangeSectionMulEquiv, TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointInclusion_injective")
+:::definition "av.fq.group_structure" (lean := "TauCeti.AlgebraicGeometry.AbelianVariety, TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj, TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint, TauCeti.AlgebraicGeometry.AbelianVariety.Point, TauCeti.GroupScheme.restrictIntegralPointsHom, TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointInclusion, CategoryTheory.Hom.commGroup, TauCeti.AlgebraicGeometry.AbelianVariety.restrictIntegralPointsHom_injective, TauCeti.GroupScheme.baseChangeSectionMulEquiv, TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointInclusion_injective")
 *Group of points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/av.fq.group_structure))
 
 The set of *rational $`k`-points* $`A(k)` of an {bpref "ag.abelian_variety"}[abelian variety] $`A` defined over a field $`k` is an abelian group. If $`k\subseteq K` is a field extension, then we have an inlcusion of abelian groups $`A(k)\subseteq A(K)`.
 
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety), [`TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj), [`CategoryTheory.Hom.commGroup`](https://taucetiproject.org/review/#/d/CategoryTheory.Hom.commGroup).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::

@@ -25,12 +25,14 @@ Two generating vectors from the same refined passport are considered  *braid equ
 Depends on: {uses "curve.highergenus.aut.generatingvector"}[] {uses "curve.highergenus.aut.refinedpassport"}[]
 :::
 
-:::definition "curve.highergenus.aut.branchpoints" (lean := "MulAction.branchPoints, MulAction.quotientChartedSpace, MulAction.quotientFiniteHolomorphicMap, MulAction.isManifold_quotientChartedSpace, MulAction.t2Space_quotient, MulAction.maximalAtlas_eq_atlas_quotientChartedSpace, MulAction.eventually_ncard_preimage_quotientMk, MulAction.branchValues_quotientFiniteHolomorphicMap")
+:::definition "curve.highergenus.aut.branchpoints" (lean := "MulAction.branchPoints, MulAction.quotientChartedSpace, MulAction.quotientFiniteHolomorphicMap, TauCeti.Diff, MulAction.isManifold_quotientChartedSpace, MulAction.t2Space_quotient, MulAction.maximalAtlas_eq_atlas_quotientChartedSpace, MulAction.eventually_ncard_preimage_quotientMk, MulAction.branchValues_quotientFiniteHolomorphicMap, MulAction.mk_mem_branchPoints_iff, MulAction.finite_branchPoints, MulAction.finite_branchPoints_of_subgroup")
 *Branch Points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/curve.highergenus.aut.branchpoints))
 
 If $`G` is a finite group of automorphisms acting on a {bpref "ag.riemann_surface"}[Riemann surface] $`X`, and $`\phi\colon X\to X/G` is the natural projection to the quotient $`X/G` (the compact Riemann surface whose points are the $`G`-orbits of $`X`), then all but finitely many fibers of the map $`\phi` have cardinality $`d:=|G|`.
 
 The points $`P` of $`X/G` whose fibers $`\phi^{-1}(P)` have cardinality strictly less than $`d` are called *branch points*.
+
+Tau Ceti Review: [`TauCeti.Diff`](https://taucetiproject.org/review/#/d/TauCeti.Diff).
 
 Depends on: {uses "ag.riemann_surface"}[]
 :::

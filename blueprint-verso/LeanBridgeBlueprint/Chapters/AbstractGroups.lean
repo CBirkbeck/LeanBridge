@@ -356,7 +356,7 @@ Tau Ceti Review: [`TauCeti.characterTable`](https://taucetiproject.org/review/#/
 Depends on: {uses "group"}[] {uses "group.label_complex_group_char"}[] {uses "group.label_conjugacy_class"}[] {uses "group.representation.character"}[]
 :::
 
-:::definition "group.computing_subgroup_labels" (lean := "Subgroup.IsGassmannEquivalent, Subgroup.IsAutGassmannEquivalent, Subgroup.natCard_inter_eq_sum, Subgroup.mk_le_mk_iff_exists_smul_le, TauCeti.AffineGroup.Ioi_mk_map_inl_ne, Equiv.Perm.Ioi_mk_range_kleinFourOnFourHom_ne, DihedralGroup.isConjugate_zpowers_sr_zero_zpowers_sr_two, DihedralGroup.not_isConjugate_subgroupOf_centralizer")
+:::definition "group.computing_subgroup_labels" (lean := "Subgroup.IsGassmannEquivalent, Subgroup.IsAutGassmannEquivalent, Subgroup.natCard_inter_eq_sum, Subgroup.mk_le_mk_iff_exists_smul_le, TauCeti.AffineGroup.Ioi_mk_map_inl_ne, Equiv.Perm.Ioi_mk_range_kleinFourOnFourHom_ne, DihedralGroup.isConjugate_zpowers_sr_zero_zpowers_sr_two, DihedralGroup.not_isConjugate_subgroupOf_centralizer, Subgroup.natCard_orbit_inter_eq_finsum, Subgroup.IsGassmannEquivalent.isAutGassmannEquivalent, Subgroup.mk_lt_mk_iff_exists_smul_le, TauCeti.AffineGroup.isGassmannEquivalent_map_inl, Equiv.Perm.isAutGassmannEquivalent_range_kleinFourOnFourHom")
 *Computing labels of subgroups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.computing_subgroup_labels))
 
 In order to label {bpref "group.gassmann_equivalence"}[Gassmann classes] we first fix an ordering of the {bpref "group.conjugacy_class"}[conjugacy classes] of $`G`. Having fixed such an ordering, it is easy to compute a unique identifier for each Gassmann class: we count the intersection of $`H` with each $`G`-conjugacy class. We enumerate $`H`-conjugacy classes of elements of $`H` in any order, then determine which $`G`-conjugacy class they belong to, adding the size of the $`H`-conjugacy class to a running tally of the intersection.  An analogous process works for Gassman vectors up to automorphism, where we collect together $`G`-conjugacy classes that are related by an automorphism of $`G`.
@@ -447,7 +447,7 @@ All finite irreducible Coxeter groups have been classified - every such group li
 
 Every finite Coxeter group is a {bpref "group.direct_product"}[direct product] of finite irreducible Coxeter groups.  In the LMFDB, we use the notation $`W( \_ )` to denote irreducible Coxeter groups which are also Weyl groups.  This avoids a clash of notation with the {bpref "group.alternating"}[alternating group] $`A_n`, the dihedral group $`D_n`, and the {bpref "group.frobenius"}[Frobenius group] $`F_n`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `CoxeterMatrix.coxeterGraph`, `IsIrreducibleCoxeterGroup`, `CoxeterSystem.mulEquivPerm`, `CoxeterSystem.mulEquivWreathProduct`, `CoxeterSystem.mulEquivTypeDWeylSubgroup`, `CoxeterSystem.mulEquivDihedralGroup`, `isCoxeterGroup_iff_of_finite`, `IsCoxeterGroup.exists_mulEquiv_pi`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `CoxeterMatrix.coxeterGraph`, `IsIrreducibleCoxeterGroup`, `CoxeterSystem.mulEquivPerm`, `CoxeterSystem.mulEquivWreathProduct`, `CoxeterSystem.mulEquivTypeDWeylSubgroup`, `CoxeterSystem.mulEquivDihedralGroup`, `CoxeterSystem.piRestrictMulEquiv`, `CoxeterSystem.kerToPermOfDMulEquiv`, `isCoxeterGroup_iff_of_finite`, `IsCoxeterGroup.exists_mulEquiv_pi`, `LeanBridge.ExtendedTriangleGroup.isCoxeterGroup`, `RootPairing.isCoxeterGroup_weylGroup`, `CoxeterSystem.nat_card_of_A`, `CoxeterSystem.nat_card_of_B`, `CoxeterSystem.nat_card_of_D`, `CoxeterSystem.nat_card_of_two`.
 
 Depends on: {uses "group.alternating"}[] {uses "group.dihedral"}[] {uses "group.direct_product"}[] {uses "group.frobenius"}[] {uses "group.order"}[] {uses "group.symmetric"}[] {uses "group.triangle_group"}[] {uses "group.wreath_product"}[]
 :::
@@ -708,7 +708,7 @@ Tau Ceti Review: [`Field.absoluteGaloisGroup`](https://taucetiproject.org/review
 Depends on: {uses "ring.field"}[]
 :::
 
-:::definition "group.gassmann_equivalence" (lean := "Subgroup.IsGassmannEquivalent, Subgroup.gassmannClassLinearOrder, Subgroup.isGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.IsRepGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map_mk', NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent")
+:::definition "group.gassmann_equivalence" (lean := "Subgroup.IsGassmannEquivalent, Subgroup.gassmannClassLinearOrder, Subgroup.gassmannVector, Subgroup.gassmannSetoid, Subgroup.AlmostConjugate, Subgroup.isGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.IsRepGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_nonempty_equiv_ofMulAction_rightRel, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map_mk', NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent, Subgroup.isRepGassmannEquivalent_equivalence, Subgroup.IsRepGassmannEquivalent.index_eq, Subgroup.isRepGassmannEquivalent_iff_forall_natCard_fixedBy_eq, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map, Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map_normalCore, Subgroup.isGassmannEquivalent_iff_gassmannVector_eq, TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction")
 *Gassmann equivalence.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.gassmann_equivalence))
 
 Two {bpref "group.subgroup"}[subgroups] $`H_1` and $`H_2` of a finite {bpref "group"}[group] $`G` are *Gassmann equivalent* if, for every {bpref "group.conjugacy_class"}[conjugacy class] $`C` of $`G`, the sets $`C \cap H_1` and $`C \cap H_2` have the same size.  An ordering of the conjugacy classes of $`G` then induces an ordering of the Gassmann equivalence classes of subgroups of $`G`, just by lexicographically ordering the vectors of intersection counts.
@@ -839,7 +839,7 @@ Tau Ceti Review: [`MonoidHom`](https://taucetiproject.org/review/#/d/MonoidHom),
 Depends on: {uses "group"}[]
 :::
 
-:::definition "group.hyperelementary" (lean := "TauCeti.IsHyperelementary, TauCeti.IsPHyperelementary, isHyperelementary_iff_exists_mulEquiv_semidirectProduct, isPHyperelementary_iff_exists_mulEquiv_semidirectProduct, one_mem_closure_indClassFun_one_isHyperelementary, one_mem_closure_character_ind_trivial_isHyperelementary, one_mem_closure_indClassFun_one_isPHyperelementary, one_mem_permCharSpan_isHyperelementary")
+:::definition "group.hyperelementary" (lean := "TauCeti.IsHyperelementary, TauCeti.IsPHyperelementary, isHyperelementary_iff_exists_mulEquiv_semidirectProduct, isPHyperelementary_iff_exists_mulEquiv_semidirectProduct, one_mem_closure_indClassFun_one_isHyperelementary, one_mem_closure_character_ind_trivial_isHyperelementary, one_mem_closure_indClassFun_one_isPHyperelementary, one_mem_permCharSpan_isHyperelementary, one_mem_permCharSpan_isPHyperelementary, mul_mem_permCharSpan_isPHyperelementary, natCard_fixedBy_pHyperelementaryOfSylow_self, MulAction.natCard_fixedBy_modEq_pFreePart, natCard_fixedBy_mem_permCharSpan, exists_nsmul_one_mem_permCharSpan_isPHyperelementary, isPHyperelementary_pHyperelementaryOfSylow, TauCeti.IsPHyperelementary.isCyclic_of_not_dvd")
 *Hyperelementary group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.hyperelementary))
 
 A finite {bpref "group"}[group] $`G` is *hyperelementary* if it is an {bpref "group.nonsplit_product"}[extension] $`G \simeq C \rtimes P` of a {bpref "group.pgroup"}[$`p`-group] $`P` by a {bpref "group.cyclic"}[cyclic] group $`C` of order prime to $`p`.  Solomon's induction theorem states that the trivial {bpref "group.representation.character"}[character] is an integer linear combination of inductions of trivial characters from hyperelementary subgroups of $`G` (for various primes dividing the {bpref "group.order"}[order] of $`G`).
@@ -870,7 +870,7 @@ Tau Ceti Review: [`MulAut.conj`](https://taucetiproject.org/review/#/d/MulAut.co
 Depends on: {uses "group"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.subgroup"}[]
 :::
 
-:::definition "group.isoclinism" (lean := "Group.Isoclinism, Group.centralCommutatorMap, Group.IsIsoclinic, Group.exists_finite_isStemGroup_isIsoclinic, Group.not_forall_nat_card_eq_of_isIsoclinic, Group.IsIsoclinic.nilpotencyClass_eq, Group.IsIsoclinic.derivedLength_eq, Group.IsIsoclinic.derivedLength_eq_of_isPerfect_iff")
+:::definition "group.isoclinism" (lean := "Group.Isoclinism, Group.centralCommutatorMap, Group.IsIsoclinic, Group.Isoclinism.centerInfCommutatorEquiv, Group.exists_finite_isStemGroup_isIsoclinic, Group.not_forall_nat_card_eq_of_isIsoclinic, Group.IsIsoclinic.nilpotencyClass_eq, Group.IsIsoclinic.derivedLength_eq, Group.IsIsoclinic.derivedLength_eq_of_isPerfect_iff, Group.IsIsoclinic.refl, Group.IsIsoclinic.symm, Group.IsIsoclinic.trans, Group.exists_isStemGroup_isIsoclinic, Group.IsIsoclinic.isNilpotent_iff, Group.IsIsoclinic.isSolvable_iff, Group.IsIsoclinic.nilpotencyClass_ne_of_subsingleton, Group.IsIsoclinic.derivedLength_ne_of_subsingleton, Group.isIsoclinic_of_surjective, Group.isIsoclinic_quotient")
 *Isoclinism.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.isoclinism))
 
 For a group $`G` and its {bpref "group.commutator_subgroup"}[commutator] $`G'`, write $`\omega_G` for the map $`G \times G \to G'` defined by $`\omega_G(x, y) = x^{-1}y^{-1}xy`, and note that $`\omega_G` descends to a map on $`G / Z(G) \times G / Z(G)`.
@@ -1035,12 +1035,12 @@ $`\mathrm{P}\Omega^{+}(n,q)` and $`\mathrm{P}\Omega^{-}(n,q)` are defined in a s
 
 Note that Magma uses slightly different notation.  You can see the  [Magma documentation](https://magma.maths.usyd.edu.au/magma/handbook/text/770) for more details.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `Matrix.conformalUnitaryGroup`, `Matrix.ProjectiveGeneralUnitarySemilinearGroup`, `Matrix.ProjectiveSymplecticSemilinearGroup`, `AffineEquiv.AffineSymplecticSemilinearGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `QuadraticForm.conformalOrthogonalGroup`, `Matrix.conformalUnitaryGroup`, `Matrix.ProjectiveGeneralUnitarySemilinearGroup`, `Matrix.ProjectiveSymplecticSemilinearGroup`, `AffineEquiv.AffineSymplecticSemilinearGroup`, `CliffordAlgebra.spinDoubleCoverSpinorNormKernel`, `Matrix.generalSymplecticGroup`, `QuadraticForm.omegaGroup`, `QuadraticForm.specialOrthogonalGroupParabolicFormEquiv`, `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm`, `QuadraticForm.isSimpleGroup_projectiveOmegaGroup_parabolicForm_of_ne_zero`, `QuadraticForm.isSolvable_chevalleyB_one`, `QuadraticForm.not_isSimpleGroup_chevalleyB_one`, `QuadraticForm.not_isSimpleGroup_quotient_center_chevalleyB_one`, `QuadraticForm.not_isSimpleGroup_projectiveOmegaGroup_parabolicForm_one`, `QuadraticForm.isSimpleGroup_projectiveSpecialOrthogonalGroup_parabolicForm`, `QuadraticForm.not_isSimpleGroup_projectiveSpecialOrthogonalGroup_parabolicForm_two`.
 
 Depends on: {uses "group"}[] {uses "group.affine_general_linear"}[] {uses "group.affine_special_linear"}[] {uses "group.affine_symplectic"}[] {uses "group.automorphism"}[] {uses "group.center"}[] {uses "group.chevalley"}[] {uses "group.general_linear"}[] {uses "group.orthogonal"}[] {uses "group.simple"}[] {uses "group.special_linear"}[] {uses "group.subgroup"}[] {uses "group.symplectic"}[] {uses "group.unitary"}[]
 :::
 
-:::definition "group.linear" (lean := "Matrix.ProjGenLinGroup, TauCeti.GeneralLinear.hopfIdealPointsSubgroup, TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.ProjGenLinGroup.mulEquivRangeToPermHom, Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_fin, Matrix.ProjGenLinGroup.isAlmostSimple_fin, Matrix.ProjGenLinGroup.isSimpleGroup_fin_iff")
+:::definition "group.linear" (lean := "Matrix.ProjGenLinGroup, TauCeti.GeneralLinear.hopfIdealPointsSubgroup, TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.ProjGenLinGroup.mulEquivRangeToPermHom, Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_fin, Matrix.ProjGenLinGroup.isAlmostSimple_fin, Matrix.ProjGenLinGroup.isSimpleGroup_fin_iff, Matrix.ProjectiveSpecialLinearGroup.centralizer_range_toPGL, Matrix.ProjGenLinGroup.isAlmostSimple_of_isSimpleGroup, Matrix.ProjGenLinGroup.isSimpleGroup_iff_coprime, IsAlmostSimple.of_centralizer_eq_bot, Matrix.ProjectiveSpecialLinearGroup.toPGL_injective, Matrix.ProjGenLinGroup.toPermHom_injective")
 *Linear and Projective Linear Groups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.linear))
 
 Over any field $`K`, linear group usually refers to an algebraic group which is a (Zariski closed) subgroup of the general linear group GL$`(n,K)` of invertible $`n\times n` matrices with coefficients in $`K`. Similarly, projective linear group refers to a closed subgroup of $`\text{PGL}(n,K)=\text{GL}(n,K)/\{\text{scalar matrices}\}`, the group of linear automorphisms of the projective $`n`-space. When $`K=\mathbb{F}_q` is a finite field, these groups are finite, and often simple or almost simple, and so they play an important role in the classification of finite simple groups.
@@ -1102,7 +1102,7 @@ If $`G` is a group, a subgroup $`M` is a *maximal subgroup* if for every subgrou
 Tau Ceti Review: [`IsCoatom`](https://taucetiproject.org/review/#/d/IsCoatom), [`IsCoatom.le_iff`](https://taucetiproject.org/review/#/d/IsCoatom.le_iff).
 :::
 
-:::definition "group.metabelian" (lean := "IsMetabelian, isMetabelian_iff_exists_normal, IsMetacyclic.isMetabelian, DihedralGroup.isMetabelian, QuaternionGroup.isMetabelian, IsExtraspecial.isMetabelian, IsPGroup.isMetabelian_of_pRank_le_one, not_isMetacyclic_elementaryAbelian_two_three")
+:::definition "group.metabelian" (lean := "IsMetabelian, Group.pRank, IsExtraspecial, isMetabelian_iff_exists_normal, IsMetacyclic.isMetabelian, DihedralGroup.isMetabelian, QuaternionGroup.isMetabelian, IsExtraspecial.isMetabelian, IsPGroup.isMetabelian_of_pRank_le_one, not_isMetacyclic_elementaryAbelian_two_three, isMetabelian_of_commutator_le_center")
 *Metabelian group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.metabelian))
 
 A finite group $`G` is *metabelian* if its commutator subgroup is abelian. Equivalently, $`G` is an extension of an abelian group by an abelian group. Metabelian groups are {bpref "group.solvable"}[solvable], and they include all {bpref "group.abelian"}[abelian], {bpref "group.dihedral"}[dihedral], {bpref "group.generalized_quaternion"}[quaternion], {bpref "group.metacyclic"}[metacyclic], extra​special groups and groups of $`p`-rank one.
@@ -1138,7 +1138,7 @@ The smallest positive integer $`d` such that the group $`G` admits a {bpref "gro
 Depends on: {uses "group.representation.faithful"}[]
 :::
 
-:::definition "group.min_faithful_linear" (lean := "linearDegree, irreducibleDegree, linearDegree_eq, irreducibleDegree_eq, linearDegree_complex_eq, irreducibleDegree_complex_eq, IsKleinFour.irreducibleDegree_complex_eq_neg_one, FDRep.exists_character_eq_galoisOrbitSum, FDRep.galoisOrbitSum_faithful_iff_forall, FDRep.isLeast_schurIndex_galoisOrbitSum")
+:::definition "group.min_faithful_linear" (lean := "linearDegree, irreducibleDegree, linearDegree_eq, irreducibleDegree_eq, linearDegree_complex_eq, irreducibleDegree_complex_eq, IsKleinFour.irreducibleDegree_complex_eq_neg_one, FDRep.exists_character_eq_galoisOrbitSum, FDRep.galoisOrbitSum_faithful_iff_forall, FDRep.isLeast_schurIndex_galoisOrbitSum, toHomUnits_permMatrixHom_comp_injective, Representation.injective_iff_character_eq_character_one, QuaternionGroup.three_le_linearDegree_rat, FDRep.algEquiv_comp_faithful_iff, QuaternionGroup.isRational_two, QuaternionGroup.injective_twoDimHom, exists_injective_iff_exists_nsmul_sum, irreducibleDegree_complex_eq_neg_one_of_not_isCyclic, FDRep.faithful_iff_of_mem_realGaloisConjugates, FDRep.sum_faithful_iff, QuaternionGroup.not_exists_trace_eq_twoDimHom, FDRep.exists_character_eq_trace, IntermediateField.trace_inclusion, FDRep.schurIndex_dvd_finrank_hom_baseChange, FDRep.algebraMap_character_eq_schurIndex_mul_galoisOrbitSum, FDRep.exists_character_eq_iff_mem_closure_rationalCharacter, FDRep.exists_character_eq_iff_mem_closure_realCharacter, FDRep.exists_character_eq_mul_rationalCharacter_iff, FDRep.exists_character_eq_mul_realCharacter_iff, FDRep.schurIndex_real_pos, QuaternionGroup.trace_ratQuaternionHom")
 *Minimal faithful linear representations.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.min_faithful_linear))
 
 A {bpref "group"}[group] $`G` can always be represented as a {bpref "group.matrix_group"}[matrix group], but the degree of the matrix group is constrained both by $`G` and the {bpref "ring"}[ring] $`R` from which the matrix entries are drawn.  The *linear degree* $`\operatorname{lin}_R(G)` is the minimal degree $`n` of a {bpref "group.representation.faithful"}[faithful] {bpref "group.representation.irrep"}[linear representation] $`\rho : G \hookrightarrow \GL_n(R)`, and the *irreducible degree* $`\operatorname{irr}_R(G)` is the minimal degree $`n` of a faithful {bpref "group.representation.irrep"}[irreducible] representation $`\rho: G \hookrightarrow \GL_n(R)`.  Note that, while a faithful linear representation always exists, there may be no faithful irreducible representations of $`G` (in which case we conventionally set $`\operatorname{irr}_R(G) = -1`).
@@ -1200,7 +1200,7 @@ While every supersolvable group is monomial, the converse does not hold, as show
 Depends on: {uses "group.solvable"}[] {uses "group.supersolvable"}[]
 :::
 
-:::definition "group.name" (lean := "TauCeti.AffineGroup, TauCeti.AffineGroup.mulEquivRangeToPermHom, OtherDihedralGroup, ZMod.involutionMulAut_otherDihedralUnit_ne_one, SemidirectProduct.nonempty_mulEquiv_otherDihedralGroup_iff, TauCeti.HeisenbergGroup.natCard_zmod, TauCeti.HeisenbergGroup.exponent_zmod, TauCeti.HeisenbergGroup.nonempty_mulEquiv_of_exponent_eq")
+:::definition "group.name" (lean := "TauCeti.AffineGroup, TauCeti.AffineGroup.mulEquivRangeToPermHom, OtherDihedralGroup, ZMod.involutionMulAut_otherDihedralUnit_ne_one, SemidirectProduct.nonempty_mulEquiv_otherDihedralGroup_iff, TauCeti.HeisenbergGroup.natCard_zmod, TauCeti.HeisenbergGroup.exponent_zmod, TauCeti.HeisenbergGroup.nonempty_mulEquiv_of_exponent_eq, TauCeti.HeisenbergGroup.not_isMulCommutative")
 *Abstract group name.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.name))
 
 We describe abstract groups using standard building blocks:
@@ -1426,7 +1426,7 @@ but the symplectic conditions imply that such matrices satisfy the stronger entr
 Depends on: {uses "group.sp2gr"}[]
 :::
 
-:::definition "group.perfect" (lean := "Group.IsPerfect, Group.isPerfect_iff_forall_isCyclic, Group.isPerfect_iff_forall_commutative, Group.isPerfect_iff_forall_isSolvable, Group.isPerfect_SL_two_five, Matrix.ProjectiveSpecialLinearGroup.twoZModFiveEquivAlternatingGroup")
+:::definition "group.perfect" (lean := "Group.IsPerfect, Group.isPerfect_iff_forall_isCyclic, Group.isPerfect_iff_forall_commutative, Group.isPerfect_iff_forall_isSolvable, Group.isPerfect_SL_two_five, Matrix.ProjectiveSpecialLinearGroup.twoZModFiveEquivAlternatingGroup, Group.subsingleton_of_surjective_rat, Group.exists_card_factor_eq_two_SL_two_five, Matrix.SpecialLinearGroup.card_center_two_zmod_five")
 *Perfect groups.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.perfect))
 
 A {bpref "group"}[group] $`G` is *perfect* if it is equal to its own {bpref "group.commutator_subgroup"}[commutator subgroup] $`G'`. Equivalently, $`G` has no non-trivial cyclic (equivalently abelian, equivalently soluble) quotients. All non-abelian simple and quasisimple groups are perfect.
@@ -1556,7 +1556,7 @@ Tau Ceti Review: [`Subgroup`](https://taucetiproject.org/review/#/d/Subgroup).
 Depends on: {uses "group"}[] {uses "group.subgroup"}[]
 :::
 
-:::definition "group.properties_interdependencies" (lean := "IsZGroup.isAGroup, IsMetacyclic.isMetabelian, Group.IsNilpotent.isSupersolvable, IsMGroup.of_isSupersolvable, IsMGroup.isSolvable, IsZGroup.isMetacyclic, IsSimpleGroup.isAlmostSimple, IsSimpleGroup.isQuasisimple")
+:::definition "group.properties_interdependencies" (lean := "IsZGroup.isAGroup, IsMetacyclic.isMetabelian, Group.IsNilpotent.isSupersolvable, IsMGroup.of_isSupersolvable, IsMGroup.isSolvable, IsZGroup.isMetacyclic, IsSimpleGroup.isAlmostSimple, IsSimpleGroup.isQuasisimple, IsCyclic.isMulCommutative, CommGroup.isNilpotent")
 *Interdependencies of group properties.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.properties_interdependencies))
 
 Certain properties of groups automatically imply other properties. We briefly explain the connections here.
@@ -1578,6 +1578,8 @@ Since the definition of a metabelian group ensures the existence of a {bpref "gr
 If all the Sylow subgroups are cyclic, then the group is  metacyclic. Hence Z-groups are metacyclic (see Theorem 9.4.3 in \[[MR:0103215](https://www.ams.org/mathscinet-getitem?mr=0103215)\]).
 
 Nonabelian {bpref "group.simple"}[simple groups] are always {bpref "group.perfect"}[perfect groups] since the {bpref "group.commutator_subgroup"}[commutator subgroup] of a group is a normal subgroup and hence must be the whole group in this case. In addition, nonabelian simple groups are also {bpref "group.almost_simple"}[almost simple] and {bpref "group.quasisimple"}[quasi-simple].
+
+Tau Ceti Review: [`IsCyclic.isMulCommutative`](https://taucetiproject.org/review/#/d/IsCyclic.isMulCommutative), [`CommGroup.isNilpotent`](https://taucetiproject.org/review/#/d/CommGroup.isNilpotent).
 
 Depends on: {uses "group.a_group"}[] {uses "group.abelian"}[] {uses "group.almost_simple"}[] {uses "group.center"}[] {uses "group.commutator_subgroup"}[] {uses "group.cyclic"}[] {uses "group.metabelian"}[] {uses "group.metacyclic"}[] {uses "group.monomial"}[] {uses "group.nilpotent"}[] {uses "group.perfect"}[] {uses "group.quasisimple"}[] {uses "group.simple"}[] {uses "group.solvable"}[] {uses "group.subgroup.normal"}[] {uses "group.supersolvable"}[] {uses "group.upper_central_series"}[] {uses "group.z_group"}[]
 :::
@@ -1920,7 +1922,7 @@ Tau Ceti Review: [`ModularGroup.fd`](https://taucetiproject.org/review/#/d/Modul
 Depends on: {uses "group.fuchsian.fundamental_domain"}[]
 :::
 
-:::definition "group.sl2z.genus_subgroup" (lean := "ModularGroup.riemannSurfaceGenus, Subgroup.CompactifiedQuotient, Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R, TauCeti.RiemannSurface.genus, ModularGroup.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus, ModularGroup.riemannSurfaceGenus_eq_genus, ModularGroup.genus")
+:::definition "group.sl2z.genus_subgroup" (lean := "ModularGroup.riemannSurfaceGenus, Subgroup.CompactifiedQuotient, Subgroup.compactSpace_compactifiedQuotient_map_sl2zToPSL2R, TauCeti.RiemannSurface.genus, ModularGroup.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus, ModularGroup.riemannSurfaceGenus_eq_genus, ModularGroup.genus, Subgroup.orbitRel_map_sl2zToPSL2R_iff, ModularGroup.eulerChar_compactifiedQuotient_eq_two_mul_sub_ramificationDegree, ModularGroup.finiteCWType_compl_of_finite")
 *Genus of a subgroup of the modular group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.sl2z.genus_subgroup))
 
 The *genus* of a finite index subgroup $`G` of the {bpref "group.sl2z"}[modular group] is the genus of the corresponding compact {bpref "ag.riemann_surface"}[Riemann surface] arising from the compactification of $`G\backslash\mathcal{H},` which is obtained by adjoining the {bpref "group.fuchsian.cusps"}[cusps] of $`G`.
@@ -2206,7 +2208,7 @@ is a *stem extension* if $`K` is contained in both the {bpref "group.center"}[ce
 Depends on: {uses "group.center"}[] {uses "group.commutator_subgroup"}[] {uses "group.isoclinism"}[] {uses "group.perfect"}[] {uses "group.schur_multiplier"}[]
 :::
 
-:::definition "group.stem_group" (lean := "Group.IsStemGroup, Group.exists_isStemGroup_isIsoclinic, Group.exists_finite_isStemGroup_isIsoclinic, Group.not_forall_nonempty_mulEquiv_of_isStemGroup, Group.isIsoclinic_dihedralGroup_quaternionGroup, Group.IsStemGroup.nat_card_dvd, Group.IsStemGroup.finite_of_isIsoclinic, Group.IsStemGroup.lift_mk_dvd")
+:::definition "group.stem_group" (lean := "Group.IsStemGroup, Group.Isoclinism.centerInfCommutatorEquiv, Group.exists_isStemGroup_isIsoclinic, Group.exists_finite_isStemGroup_isIsoclinic, Group.not_forall_nonempty_mulEquiv_of_isStemGroup, Group.isIsoclinic_dihedralGroup_quaternionGroup, Group.IsStemGroup.nat_card_dvd, Group.IsStemGroup.finite_of_isIsoclinic, Group.IsStemGroup.lift_mk_dvd, Group.IsStemGroup.isStemGroup_iff_nat_card_eq, DihedralGroup.isStemGroup_four, QuaternionGroup.isStemGroup_two")
 *Stem group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.stem_group))
 
 A *stem group* is a {bpref "group"}[group] $`G` whose {bpref "group.center"}[center] is contained in its {bpref "group.commutator_subgroup"}[commutator subgroup].  Any group is {bpref "group.isoclinism"}[isoclinic] to a stem group (not necessarily unique), and the order of a stem group divides the order of every other group in its isoclinism class.
@@ -2411,7 +2413,7 @@ Tau Ceti Review: [`Equiv.permutationRepresentation`](https://taucetiproject.org/
 Depends on: {uses "group.core"}[] {uses "group.maximal_subgroup"}[] {uses "group.semidirect_product"}[] {uses "group.subgroup"}[] {uses "group.subgroup.complement"}[] {uses "group.subgroup.index"}[] {uses "group.subgroup.normal"}[] {uses "group.sylow_subgroup"}[]
 :::
 
-:::definition "group.supersolvable" (lean := "Group.IsSupersolvable, Group.isSupersolvable_iff_exists_strictMono, Group.IsSupersolvable.isSolvable, Group.isSolvable_and_not_isSupersolvable_iff, IsMGroup.of_isSupersolvable, Group.IsSupersolvable.subgroup, Group.not_forall_isSupersolvable_of_isSupersolvable_quotient, Group.isSupersolvable_iff_forall_isCoatom_index_prime")
+:::definition "group.supersolvable" (lean := "Group.IsSupersolvable, Group.isSupersolvable_iff_exists_strictMono, Group.IsSupersolvable.isSolvable, Group.isSolvable_and_not_isSupersolvable_iff, IsMGroup.of_isSupersolvable, Group.IsSupersolvable.subgroup, Group.not_forall_isSupersolvable_of_isSupersolvable_quotient, Group.isSupersolvable_iff_forall_isCoatom_index_prime, Group.IsNilpotent.isSupersolvable, Group.IsSupersolvable.quotient")
 *Supersolvable group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.supersolvable))
 
 A group is *supersolvable* if there are nested {bpref "group.subgroup.normal"}[normal] subgroups $`N_i\lhd G`
@@ -2497,7 +2499,7 @@ Given positive integers $`l, m, n \ge 2`, the *triangle group* $`\Delta(l, m, n)
 
 The *Von Dyck group* $`D(l, m, n)` is the subgroup of index $`2` generated by $`x = ab, y = bc` and $`z = ca`.  It has presentation $`\langle x, y | x^l = y^m = (xy)^n \rangle` and can be interpreted as the orientation preserving elements of the triangle group.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.ExtendedTriangleGroup`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.presentedGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.triangleGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.isCoxeterGroup`, `LeanBridge.ExtendedTriangleGroup.index_vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.isFundamentalDomain_triangleGroup_doubleTriangle`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `LeanBridge.ExtendedTriangleGroup`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.presentedGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.triangleGroupMulEquiv`, `LeanBridge.ExtendedTriangleGroup.vonDyckSubgroupMulEquiv`, `LeanBridge.vonDyckRelators`, `LeanBridge.ExtendedTriangleGroup.coxeterSystem`, `LeanBridge.ExtendedTriangleGroup.coxeterMatrix`, `LeanBridge.ExtendedTriangleGroup.isCoxeterGroup`, `LeanBridge.ExtendedTriangleGroup.index_vonDyckSubgroup`, `LeanBridge.ExtendedTriangleGroup.isFundamentalDomain_triangleGroup_doubleTriangle`, `LeanBridge.ExtendedTriangleGroup.ker_sign`, `LeanBridge.ExtendedTriangleGroup.ker_lengthParity`, `LeanBridge.ExtendedTriangleGroup.exists_interiorAngle_eq_iff`, `LeanBridge.ExtendedTriangleGroup.isCofinite_triangleGroup`, `LeanBridge.ExtendedTriangleGroup.range_ofTriangleGroup`, `LeanBridge.ExtendedTriangleGroup.ofTriangleGroup_injective`.
 :::
 
 :::definition "group.trivial_subgroup" (lean := "Subgroup.mem_bot")
@@ -2590,7 +2592,7 @@ Any weight function takes constant value on each {bpref "group.division"}[ration
 Depends on: {uses "group.division"}[]
 :::
 
-:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
+:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut, TauCeti.Lie.IsMaximalTorus.weylGroupEquiv, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv, TauCeti.Lie.IsMaximalTorus.finite_weylGroup")
 *Weyl group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.weyl_group))
 
 The *Weyl group* associated to a {bpref "group.subgroup"}[subgroup] $`H \subseteq G` is the quotient $`W = N_G(H) / Z_G(H)` of the {bpref "group.subgroup.normalizer"}[normalizer] of $`H` by the {bpref "group.centralizer"}[centralizer] of $`H`.  The terminology is taken from the theory of Lie groups, where there is a unique conjugacy class of maximal tori in a Lie group $`G` and if $`T` is any such maximal torus then $`Z_G(T) = T` has finite {bpref "group.subgroup.index"}[index] in $`N_G(T)`.  In that context we may thus speak of the Weyl group of $`G`.

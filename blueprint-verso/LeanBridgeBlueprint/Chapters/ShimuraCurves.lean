@@ -142,7 +142,7 @@ The *discriminant* $`\operatorname{disc}(B)` of $`B` is the product of primes $`
 Depends on: {uses "shimcurve.quaternion_algebra"}[]
 :::
 
-:::definition "shimcurve.disco" (lean := "Subalgebra.quaternionDisc, Subalgebra.quaternionDiscrd, Subalgebra.quaternionDisc_eq_quaternionDiscOfBasis, Subalgebra.exists_quaternionDiscrd_eq_natCast, Subalgebra.quaternionDiscrd_pos, Subalgebra.quaternionDiscrd_sq")
+:::definition "shimcurve.disco" (lean := "Subalgebra.quaternionDisc, Subalgebra.quaternionDiscrd, Subalgebra.quaternionDisc_eq_quaternionDiscOfBasis, Subalgebra.exists_quaternionDiscrd_eq_natCast, Subalgebra.quaternionDiscrd_pos, Subalgebra.quaternionDiscrd_sq, Subalgebra.exists_quaternionDisc_eq_natCast")
 *Discriminant of a quaternion order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.disco))
 
 Let $`B` be a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] over $`\Q`, and let $`O\subset B` be an
@@ -163,7 +163,7 @@ $$`\operatorname{discrd}(O)^2 = \operatorname{disc}(O).`
 Depends on: {uses "shimcurve.order"}[] {uses "shimcurve.quaternion_algebra"}[]
 :::
 
-:::definition "shimcurve.eichler" (lean := "Subalgebra.IsEichlerOrder, Subalgebra.IsEichlerOrderOfLevel, Subalgebra.eichlerLevel, Subalgebra.IsMaximalQuaternionOrder, Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel, Subalgebra.IsEichlerOrderOfLevel.unique, Subalgebra.IsEichlerOrder.isQuaternionOrder, Subalgebra.isMaximalQuaternionOrder_iff_isMaximalOrder")
+:::definition "shimcurve.eichler" (lean := "Subalgebra.IsEichlerOrder, Subalgebra.IsEichlerOrderOfLevel, Subalgebra.eichlerLevel, Subalgebra.IsMaximalQuaternionOrder, Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel, Subalgebra.IsEichlerOrderOfLevel.unique, Subalgebra.IsEichlerOrder.isQuaternionOrder, Subalgebra.isMaximalQuaternionOrder_iff_isMaximalOrder, Subalgebra.dvd_of_quaternionDiscrd_eq, Subalgebra.IsEichlerOrder.not_sq_dvd_of_quaternionDiscrd_eq, Subalgebra.IsEichlerOrderOfLevel.eichlerLevel_eq, Subalgebra.exists_isEichlerOrderOfLevel_iff, Subalgebra.isQuaternionOrder_iff_isOrder")
 *Eichler Orders.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.eichler))
 
 An *Eichler {bpref "shimcurve.order"}[order]* $`O` inside a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] $`B` is the intersection of two (not necessarily distinct) maximal orders. Over $`\Q`, the {bpref "shimcurve.disco"}[reduced discriminant] of an Eichler order $`O` is of the form $`\mathrm{disc}(O)=D\cdot M` with $`\gcd(D,M)=1`, in which case we say $`O` is *Eichler of level $`M`*.
@@ -418,7 +418,7 @@ Depends on: {uses "ag.abelian_variety"}[] {uses "ag.jacobian"}[] {uses "ag.morde
 
 {bpref "shimcurve.genus"}[Genus] zero curves with a rational point are isomorphic to $`\mathbb{P}^1` and therefore have infinitely many rational points. Genus one curves with a rational point whose {bpref "ag.jacobian"}[Jacobian] has positive Mordell-Weil rank are isomorphic to an {bpref "ec"}[elliptic curve] with infinitely many rational points. In all other cases, the set of rational points is finite.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`, `TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AlgebraicGeometry.Scheme.abelJacobiRationalPoint`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`, `AlgebraicGeometry.Scheme.IsEllipticCurve`, `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`, `TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero`, `AlgebraicGeometry.Scheme.isEllipticCurve_of_genus_eq_one`, `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero_of_smooth`, `AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian`, `AlgebraicGeometry.Scheme.infinite_rationalPoints_of_isJacobian`, `AlgebraicGeometry.Scheme.abelJacobiMapToPicZero_app_bijective_of_genus_eq_one`, `AlgebraicGeometry.Scheme.relativePicardDegreeZeroToFppfSheafOfMul_app_injective`, `TauCeti.AlgebraicGeometry.abelJacobiMapToPicZeroFppf_app_bijective_of_genus_eq_one`.
 
 Tau Ceti Review: [`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`](https://taucetiproject.org/review/#/d/TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one).
 

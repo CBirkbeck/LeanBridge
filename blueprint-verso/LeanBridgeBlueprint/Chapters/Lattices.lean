@@ -29,7 +29,7 @@ The other known solutions of the kissing number problem are due to Musin in dime
 Depends on: {uses "lattice.gram"}[]
 :::
 
-:::definition "lattice.additively_indecomposable" (lean := "TauCeti.IntegralLattice.IsAdditivelyIndecomposable, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two, LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular, LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight")
+:::definition "lattice.additively_indecomposable" (lean := "TauCeti.IntegralLattice.IsAdditivelyIndecomposable, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable, TauCeti.IntegralLattice.typeARootLattice, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.isOrthogonallyIndecomposable, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeARootLattice_two, LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two, TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular, LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight, TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_of_finrank_eq_one, LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeE₈RootLattice, LinearMap.BilinForm.eq_zero_of_isSelfAdjoint_of_lt, LinearMap.BilinForm.isIdempotentElem_of_isSelfAdjoint_of_nonneg_of_le, TauCeti.IntegralLattice.IsRootLattice.isAdditivelyIndecomposable_iff_of_one_lt_form_self")
 *Additively indecomposable lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.additively_indecomposable))
 
 A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definition"}[integral lattice] $`L` is *additively indecomposable* if it cannot be written as a sum of two nonzero {bpref "lattice.nondegenerate"}[positive semi-definite] integral lattices.
@@ -37,6 +37,8 @@ A {bpref "lattice.positive_definite"}[positive definite] {bpref "lattice.definit
 Every additively indecomposable lattice is (orthogonally) {bpref "lattice.orthogonal_decomposition"}[indecomposable], though the converse is not true in general.  However, every {bpref "lattice.unimodular"}[unimodular] (orthogonally) indecomposable lattice is additively indecomposable.
 
 The only additively indecomposable integral lattices of {bpref "lattice.dimension"}[rank] up to $`8` are $`\Z`, $`E_6`, $`E_7`, and $`E_8`, proven by Mordell and Ko.
+
+Tau Ceti Review: [`TauCeti.IntegralLattice.typeARootLattice`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.typeARootLattice).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.nondegenerate"}[] {uses "lattice.orthogonal_decomposition"}[] {uses "lattice.positive_definite"}[] {uses "lattice.unimodular"}[]
 :::
@@ -159,7 +161,7 @@ Tau Ceti Review: [`Module.finrank`](https://taucetiproject.org/review/#/d/Module
 Depends on: {uses "lattice.definition"}[]
 :::
 
-:::definition "lattice.discriminant" (lean := "TauCeti.IntegralLattice.determinant, TauCeti.IntegralLattice.wittDiscriminant, TauCeti.IntegralLattice.halfDiscriminant, TauCeti.IntegralLattice.wittDiscriminant_orthogonalSum_hyperbolicPlane, TauCeti.IntegralLattice.nonempty_center_even_algEquiv_adjoinRoot, TauCeti.IntegralLattice.nonempty_center_algEquiv_adjoinRoot, TauCeti.IntegralLattice.etale_adjoinRoot_wittDiscriminant, TauCeti.IntegralLattice.twoAdicUnitDiscriminant_eq_iff")
+:::definition "lattice.discriminant" (lean := "TauCeti.IntegralLattice.determinant, TauCeti.IntegralLattice.wittDiscriminant, TauCeti.IntegralLattice.halfDiscriminant, TauCeti.IntegralLattice.discriminant, TauCeti.IntegralLattice.geometricDiscriminant, TauCeti.IntegralLattice.quadraticDiscriminant, TauCeti.IntegralLattice.twoAdicUnitDiscriminant, CliffordAlgebra.adjoinRootEquivCenter, TauCeti.IntegralLattice.wittDiscriminant_orthogonalSum_hyperbolicPlane, TauCeti.IntegralLattice.nonempty_center_even_algEquiv_adjoinRoot, TauCeti.IntegralLattice.nonempty_center_algEquiv_adjoinRoot, TauCeti.IntegralLattice.etale_adjoinRoot_wittDiscriminant, TauCeti.IntegralLattice.twoAdicUnitDiscriminant_eq_iff, TauCeti.IntegralLattice.wittDiscriminant_hyperbolicPlane, TauCeti.IntegralLattice.covolume_range_eq_sqrt_discriminant, TauCeti.IntegralLattice.discr_inv_two_smul_norm_rationalBasis")
 *Discriminant of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.discriminant))
 
 For an {bpref "lattice.definition"}[integral lattice] $`L`, the *discriminant* $`D` of $`L` is defined as the determinant of the {bpref "lattice.gram"}[Gram matrix] associated to any basis of $`L`.
@@ -178,7 +180,7 @@ There are several different conventions for the term "discriminant" in the liter
 
 - The *2-adic unit discriminant* of $`L` is the the quantity $`2^{-v_2(D)} D \pmod{8}`.  This is used in the $`2`-adic classification of quadratic spaces, and gives the $`2`-adic square class of the odd part of the discriminant.  It is defined in O'Meara's \*Introduction to Quadratic Forms\* and Earnest–Hsia's \*$`2`-adic Quadratic Forms\*.
 
-Tau Ceti Review: [`TauCeti.IntegralLattice.determinant`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.determinant).
+Tau Ceti Review: [`TauCeti.IntegralLattice.determinant`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.determinant), [`TauCeti.IntegralLattice.discriminant`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.discriminant).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.hyperbolic_plane"}[] {uses "lattice.postive_definite"}[] {uses "lattice.quadratic_form"}[]
 :::
@@ -231,7 +233,7 @@ Tau Ceti Review: [`Matrix.gram`](https://taucetiproject.org/review/#/d/Matrix.gr
 Depends on: {uses "lattice.definition"}[] {uses "lattice.dimension"}[] {uses "lattice.gram"}[] {uses "lattice.positive_definite"}[]
 :::
 
-:::definition "lattice.eutactic" (lean := "ZLattice.IsEutactic, ZLattice.IsStronglyEutactic, ZLattice.minimalVectors, ZLattice.IsEutactic.relIndex_span_minimalVectors_ne_zero, ZLattice.eutacticSimilaritySetoid, ZLattice.finite_quotient_eutacticSimilaritySetoid, ZLattice.IsStronglyEutactic.isArithmetic, ZLattice.IsStronglyEutactic.exists_isIntegralLattice_isSimilarLattice")
+:::definition "lattice.eutactic" (lean := "ZLattice.IsEutactic, ZLattice.IsStronglyEutactic, ZLattice.minimalVectors, ZLattice.IsEutactic.relIndex_span_minimalVectors_ne_zero, ZLattice.eutacticSimilaritySetoid, ZLattice.finite_quotient_eutacticSimilaritySetoid, ZLattice.IsStronglyEutactic.isArithmetic, ZLattice.IsStronglyEutactic.exists_isIntegralLattice_isSimilarLattice, ZLattice.IsStronglyEutactic.isEutactic, ZLattice.IsEutactic.span_minimalVectors")
 *Eutactic lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.eutactic))
 
 A lattice $`L` in $`\mathbb{R}^n` is called *eutactic* if there exist positive real numbers $`c_1,\dots,c_m` such that for every $`v \in \mathbb{R}^n`, the inner product
@@ -375,14 +377,14 @@ There is also an important connection between lattices and codes described by Eb
 
 As an example, the 8-dimensional root lattice $`E_8` ([8.1.1.1.1](/Lattice/8.1.1.1.1)) corresponds to the well-known Hamming code, an error-correcting code over the finite field $`\mathbb{F}_2`.  In addition, the 24-dimensional Leech lattice ([24.1.1.24.1](/Lattice/24.1.1.24.1)) corresponds to the Golay code.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `ZLattice.thetaFormTwoSMul`, `TauCeti.leechLattice`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`, `LeanBridge.ConstructionA.thetaSeries_euclideanLattice`, `LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `ZLattice.thetaFormTwoSMul`, `TauCeti.leechLattice`, `TauCeti.ConstructionA.lattice`, `LeanBridge.BinaryCode.typeIICliffordWeilGroup`, `ZLattice.thetaSeries`, `QuadraticMap.Represents`, `ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace`, `ZLattice.IsIntegral.hasSum_thetaSeries_two_smul`, `QuadraticForm.represents_iff_locallyRepresentsScalar`, `LeanBridge.IntegralLattice.not_forall_represents_integralNorm`, `LeanBridge.ConstructionA.thetaSeries_euclideanLattice`, `LeanBridge.ExtendedHamming.nonempty_isometry_typeE₈RootLattice_constructionALattice`, `LeanBridge.IntegralLattice.binaryDeterminant23_norm_eq_two`, `LeanBridge.IntegralLattice.represents_localIntegralForm_binaryDeterminant23_two`, `LeanBridge.IntegralLattice.not_represents_integralNorm_binaryDeterminant23_two`, `LeanBridge.BinaryCode.linearSubst_map_weightEnumerator`, `LeanBridge.ConstructionA.thetaSeries_euclideanLattice_S_smul_of_isSelfDual`.
 
-Tau Ceti Review: [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice).
+Tau Ceti Review: [`TauCeti.leechLattice`](https://taucetiproject.org/review/#/d/TauCeti.leechLattice), [`TauCeti.ConstructionA.lattice`](https://taucetiproject.org/review/#/d/TauCeti.ConstructionA.lattice), [`ZLattice.thetaSeries`](https://taucetiproject.org/review/#/d/ZLattice.thetaSeries), [`QuadraticMap.Represents`](https://taucetiproject.org/review/#/d/QuadraticMap.Represents).
 
 Depends on: {uses "lattice.definition"}[] {uses "lattice.theta"}[] {uses "mf.half_integral_weight.theta"}[] {uses "mf.siegel"}[]
 :::
 
-:::definition "lattice.hyperbolic_plane" (lean := "TauCeti.IntegralLattice.hyperbolicPlane, QuadraticForm.gramHyperbolicPlane, QuadraticForm.exists_equivalent_prod_pi_gramHyperbolicPlane, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_e8PowLattice, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_neg_e8PowLattice, LeanBridge.nonempty_isometry_of_isEven_of_isUnimodular_of_isIndefinite, LeanBridge.signedUnitLattice, LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower")
+:::definition "lattice.hyperbolic_plane" (lean := "TauCeti.IntegralLattice.hyperbolicPlane, QuadraticForm.gramHyperbolicPlane, QuadraticForm.exists_equivalent_prod_pi_gramHyperbolicPlane, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_e8PowLattice, TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_neg_e8PowLattice, LeanBridge.nonempty_isometry_of_isEven_of_isUnimodular_of_isIndefinite, LeanBridge.signedUnitLattice, LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower, QuadraticForm.not_anisotropic_iff_isLocallyIsotropic, QuadraticForm.realSignature_eq_sigPos_sigNeg, QuadraticForm.not_anisotropic_of_sigPos_pos_of_sigNeg_pos")
 *Hyperbolic plane.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.hyperbolic_plane))
 
 The *hyperbolic plane* $`U` is the {bpref "lattice.definition"}[integral lattice] with {bpref "lattice.gram"}[Gram matrix]
@@ -415,7 +417,7 @@ The *kissing number* of a lattice, $`L`, is the number of vectors of {bpref "lat
 
 The *lattice kissing number problem* in {bpref "lattice.dimension"}[dimension] $`n` is to find the lattices of dimension $`n` which maximize the kissing number. In general, these may not be solutions of the *general kissing number problem*, which asks for the maximum number of spheres with non-overlapping interiors in dimension $`n` which are all tangent to a single sphere.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.latticeKissingNumber`, `EuclideanSpace.kissingNumber`, `EuclideanSpace.latticeKissingNumber_eq`, `EuclideanSpace.exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.IntegralLattice.kissingNumber`, `TauCeti.IntegralLattice.latticeKissingNumber`, `TauCeti.IntegralLattice.IsKissingOptimal`, `EuclideanSpace.latticeKissingNumber`, `EuclideanSpace.kissingNumber`, `EuclideanSpace.latticeKissingNumber_eq`, `EuclideanSpace.exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber`, `TauCeti.IntegralLattice.kissingNumber_le_euclideanSpace_kissingNumber`, `ZLattice.exists_isPerfect_map`.
 
 Tau Ceti Review: [`TauCeti.IntegralLattice.kissingNumber`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.kissingNumber).
 
@@ -438,14 +440,14 @@ Tau Ceti Review: [`TauCeti.IntegralLattice.classNumber`](https://taucetiproject.
 Depends on: {uses "lattice.class_number"}[] {uses "lattice.determinant"}[] {uses "lattice.dimension"}[] {uses "lattice.level"}[]
 :::
 
-:::definition "lattice.level" (lean := "TauCeti.IntegralLattice.level, TauCeti.IntegralLattice.isLeast_level_dualCarrier, TauCeti.IntegralLattice.highestDyadicIndex, TauCeti.IntegralLattice.level_eq_exponent_or_eq_two_mul_exponent, TauCeti.IntegralLattice.level_eq_two_mul_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_of_isEven_of_odd_determinant, TauCeti.IntegralLattice.level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant")
+:::definition "lattice.level" (lean := "TauCeti.IntegralLattice.level, TauCeti.IntegralLattice.isLeast_level_dualCarrier, TauCeti.IntegralLattice.highestDyadicIndex, TauCeti.IntegralLattice.level_eq_exponent_or_eq_two_mul_exponent, TauCeti.IntegralLattice.level_eq_two_mul_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_iff, TauCeti.IntegralLattice.level_eq_exponent_of_isEven_of_odd_determinant, TauCeti.IntegralLattice.level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant, TauCeti.IntegralLattice.exponent_discriminantGroup_dvd_level, TauCeti.IntegralLattice.level_dvd_two_mul_exponent")
 *Level of an integral lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.level))
 
 For an {bpref "lattice.definition"}[integral lattice], $`L`, the *level* is the smallest integer, $`N`, such that $`N\cdot B(\vec{v},\vec{v})\in 2\mathbb{Z}` for all $`\vec{v}` in the {bpref "lattice.dual"}[dual] of $`L`.
 
 This is related to the {bpref "group.exponent"}[exponent] $`e` of the {bpref "lattice.discriminant_group"}[discriminant group]: either $`N = e` or $`N = 2e`.  You can determine when the second case occurs using the {bpref "lattice.conway_genus_symbol"}[Conway genus symbol]: the level will be $`2e` when the highest $`2`-adic block is of type I, and it will be $`e` when the highest $`2`-adic block is of type II (or if $`2` does not divide the {bpref "lattice.discriminant"}[discriminant]).
 
-Tau Ceti Review: [`TauCeti.IntegralLattice.level`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.level).
+Tau Ceti Review: [`TauCeti.IntegralLattice.level`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.level), [`TauCeti.IntegralLattice.exponent_discriminantGroup_dvd_level`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.exponent_discriminantGroup_dvd_level).
 
 Depends on: {uses "group.exponent"}[] {uses "lattice.conway_genus_symbol"}[] {uses "lattice.definition"}[] {uses "lattice.discriminant"}[] {uses "lattice.discriminant_group"}[] {uses "lattice.dual"}[]
 :::

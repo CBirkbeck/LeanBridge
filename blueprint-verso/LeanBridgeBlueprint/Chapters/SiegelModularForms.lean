@@ -604,7 +604,7 @@ Dimension formulas for paramodular cusp forms $`S_k(K(p))` for $`p` prime for we
 Depends on: {uses "mf.siegel.cusp_form"}[] {uses "mf.siegel.newform.paramodular"}[] {uses "mf.siegel.weight"}[]
 :::
 
-:::definition "mf.siegel.family.sp4z" (lean := "SiegelUpperHalfSpace.Igusa.IgusaStructure, SiegelUpperHalfSpace.Igusa.chi10, SiegelUpperHalfSpace.Igusa.chi12, SiegelUpperHalfSpace.Igusa.chi35, SiegelUpperHalfSpace.Igusa.igusaStructure, SiegelUpperHalfSpace.Igusa.iSup_two_mul_eq, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12")
+:::definition "mf.siegel.family.sp4z" (lean := "SiegelUpperHalfSpace.Igusa.IgusaStructure, SiegelUpperHalfSpace.Igusa.chi10, SiegelUpperHalfSpace.Igusa.chi12, SiegelUpperHalfSpace.Igusa.chi35, SiegelUpperHalfSpace.Igusa.psi, SiegelUpperHalfSpace.Igusa.igusaStructure, SiegelUpperHalfSpace.Igusa.iSup_two_mul_eq, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10, SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12, SiegelUpperHalfSpace.Igusa.iSup_two_mul_add_one_eq, SiegelUpperHalfSpace.Igusa.chi35_ne_zero, SiegelUpperHalfSpace.Igusa.exists_isLift_chi10")
 *The ring of Siegel modular forms of degree 2 with respect to the full modular group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.family.sp4z))
 
 By a classical result of Jun-Ichi Igusa \[[MR:0141643](https://www.ams.org/mathscinet-getitem?mr=0141643)\], the ring $`M_{2}({\rm Sp}(4,\mathbb{Z}))` of {bpref "mf.siegel"}[Siegel modular forms] of {bpref "mf.siegel.degree"}[degree] 2 with \*even weights\* with respect to
@@ -814,7 +814,7 @@ A *Hecke eigenform* is a form in $`M_{\rho}(\Gamma)` which is a simultaneous eig
 Depends on: {uses "mf.siegel"}[] {uses "repn.highest.weight"}[]
 :::
 
-:::definition "mf.siegel.klingen_eisenstein_series" (lean := "SiegelUpperHalfSpace.klingenEisensteinSeries, SiegelUpperHalfSpace.siegelPhiIter, SiegelUpperHalfSpace.summable_norm_klingenTerm, SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms, SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries, SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms, SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le")
+:::definition "mf.siegel.klingen_eisenstein_series" (lean := "SiegelUpperHalfSpace.klingenEisensteinSeries, SiegelUpperHalfSpace.siegelPhiIter, SiegelUpperHalfSpace.klingenPoint, SiegelUpperHalfSpace.summable_norm_klingenTerm, SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms, SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries, SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms, SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le, SiegelUpperHalfSpace.apply_smul_of_mem_modularForms_det_zpow, SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint")
 *Siegel Klingen-Eisenstein series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.klingen_eisenstein_series))
 
 Given a modular form $`f` of degree $`n_1 \le n` and  weight $`k > n + n_1 + 1` the
@@ -856,7 +856,7 @@ For each embedding of the {bpref "mf.siegel.coefficient_field"}[coefficient fiel
 
 - $`i` is an integer ranging from 1 to the relative dimension of the newform that distinguishes embeddings with the same character $`\chi`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.EmbeddedNewformLabel`, `SiegelUpperHalfSpace.embeddedNewformLabel`, `SiegelUpperHalfSpace.NewformLabel`, `SiegelUpperHalfSpace.newformLabel`, `SiegelUpperHalfSpace.Family`, `DirichletCharacter.lmfdbConreyIndex`, `SiegelUpperHalfSpace.newformLabel_eq_newformLabel_iff`, `SiegelUpperHalfSpace.embeddedNewformLabel_eq_embeddedNewformLabel_iff`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `SiegelUpperHalfSpace.EmbeddedNewformLabel`, `SiegelUpperHalfSpace.embeddedNewformLabel`, `SiegelUpperHalfSpace.NewformLabel`, `SiegelUpperHalfSpace.newformLabel`, `SiegelUpperHalfSpace.Family`, `DirichletCharacter.lmfdbConreyIndex`, `TauCeti.conreyCharacter`, `DirichletCharacter.galoisOrbitLabel`, `SiegelUpperHalfSpace.newformLabel_eq_newformLabel_iff`, `SiegelUpperHalfSpace.embeddedNewformLabel_eq_embeddedNewformLabel_iff`, `SiegelUpperHalfSpace.newformLabel_conreyCharacter`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "character.dirichlet.galois_orbit_label"}[] {uses "mf.siegel.coefficient_field"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.family"}[] {uses "mf.siegel.level"}[] {uses "mf.siegel.newform"}[] {uses "mf.siegel.weight"}[]
 :::
@@ -1022,7 +1022,7 @@ $`L`-function that is a product of $`L`-functions related to those of $`f` and $
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor`, `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor_eq`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor_eq`, `HeckeRing.GL2.Newform.ellipticEulerFactor`.
 :::
 
-:::definition "mf.siegel.lift.miyawaki2" (lean := "SiegelUpperHalfSpace.MiyawakiConjectureTypeII, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII, HeckeRing.GL2.Newform.miyawaki2StandardEulerFactor, HeckeRing.GL2.Newform.miyawaki2SpinorEulerFactor, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq, HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2, HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2")
+:::definition "mf.siegel.lift.miyawaki2" (lean := "SiegelUpperHalfSpace.MiyawakiConjectureTypeII, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII, HeckeRing.GL2.Newform.miyawaki2StandardEulerFactor, HeckeRing.GL2.Newform.miyawaki2SpinorEulerFactor, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq, HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2, HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2, SiegelUpperHalfSpace.isSiegelCuspForm_comp_reindex_iff")
 *Miyawaki lift of type II.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.lift.miyawaki2))
 
 <b>Miyawaki Lift, Type II (conjectural):</b>  Let $`k` be an even weight.
@@ -1134,7 +1134,7 @@ The *new subspace* $`S_{k,j}^{\rm new}(K(N),\chi)` is the orthogonal complement 
 Depends on: {uses "mf.siegel.character"}[] {uses "mf.siegel.level"}[] {uses "mf.siegel.newform"}[] {uses "mf.siegel.weight_k_j"}[]
 :::
 
-:::definition "mf.siegel.phi" (lean := "SiegelUpperHalfSpace.siegelPhi, SiegelUpperHalfSpace.HasSiegelPhi, SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi, SiegelUpperHalfSpace.siegelPhiLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularForms, SiegelUpperHalfSpace.isArithmetic_phiSubgroup, SiegelUpperHalfSpace.siegelPhiDegreeOneLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne")
+:::definition "mf.siegel.phi" (lean := "SiegelUpperHalfSpace.siegelPhi, SiegelUpperHalfSpace.HasSiegelPhi, SiegelUpperHalfSpace.phiPoint, SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi, SiegelUpperHalfSpace.siegelPhiLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularForms, SiegelUpperHalfSpace.isArithmetic_phiSubgroup, SiegelUpperHalfSpace.siegelPhiDegreeOneLinearMap, SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhi_eq, SiegelUpperHalfSpace.HasSiegelPhi.add, SiegelUpperHalfSpace.siegelPhi_eq_siegelPhiSeries, SiegelUpperHalfSpace.siegelPhi_slash_embedSumUnit, SiegelUpperHalfSpace.IsHolomorphic.slash_of_isHolomorphicRep, SiegelUpperHalfSpace.isHolomorphicRep_of_isRationalRep, SiegelUpperHalfSpace.isHolomorphicRep_rhoKJ")
 *Siegel $`\Phi` operator.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.phi))
 
 The *Siegel $`\Phi` operator* is a linear map that sends {bpref "mf.siegel.degree"}[degree] $`g` Siegel modular forms to degree $`g-1` ones; it is defined by
@@ -1350,7 +1350,7 @@ In degree $`2`,
 Depends on: {uses "group.paramodular"}[]
 :::
 
-:::definition "repn.highest.weight" (lean := "Representation.highestWeight, Representation.IsGLHighestWeightVector, Representation.existsUnique_isGLHighestWeightVector, Representation.IsGLHighestWeightVector.mem_span_singleton_iff, Representation.IsGLHighestWeightVector.eq_highestWeight, Representation.antitone_highestWeight, SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep, Representation.highestWeight_stdRep")
+:::definition "repn.highest.weight" (lean := "Representation.highestWeight, Representation.IsGLHighestWeightVector, Representation.existsUnique_isGLHighestWeightVector, Representation.IsGLHighestWeightVector.mem_span_singleton_iff, Representation.IsGLHighestWeightVector.eq_highestWeight, Representation.antitone_highestWeight, SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep, Representation.highestWeight_stdRep, Representation.highestWeight_detPowerRep")
 *Highest weight of an irreducible representation of $`\GL(g,\C)`..* ([LMFDB](https://beta.lmfdb.org/knowledge/show/repn.highest.weight))
 
 Let $`\rho\colon \GL(g,\C)\to \GL(V)` be a finite-dimensional irreducible representation  Then there exists a unique $`1`-dimensional subspace $`\langle v_0 \rangle` of $`V`

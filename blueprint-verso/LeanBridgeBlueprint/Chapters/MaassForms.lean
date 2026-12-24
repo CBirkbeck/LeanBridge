@@ -158,7 +158,7 @@ This eigenvalue is a real number that is typically written in the form $`\lambda
 Depends on: {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.laplacian"}[] {uses "mf.maass.mwf.spectralparameter"}[]
 :::
 
-:::definition "mf.maass.mwf.fourierexpansion" (lean := "UpperHalfPlane.HasMaassFourierExpansion, UpperHalfPlane.HasMaassCosineExpansion, UpperHalfPlane.HasMaassSineExpansion, UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd")
+:::definition "mf.maass.mwf.fourierexpansion" (lean := "UpperHalfPlane.HasMaassFourierExpansion, UpperHalfPlane.HasMaassCosineExpansion, UpperHalfPlane.HasMaassSineExpansion, UpperHalfPlane.maassHeckeOperator, UpperHalfPlane.maassHeckeOperatorChar, UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd, UpperHalfPlane.IsMaassHeckeEigenform.coeff_prime_eq, UpperHalfPlane.HasMaassFourierExpansion.coeff_prime_eq")
 *Fourier expansion of Maass form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.mwf.fourierexpansion))
 
 The *Fourier expansion* (at infinity) of a {bpref "mf.maass.mwf"}[Maass form] of a non-cocompact subgroup of PSL$`(2,\R)` reads
@@ -259,7 +259,7 @@ Each {bpref "mf.maass.picard"}[Maass form] is associated to an *eigenvalue* via 
 Depends on: {uses "mf.bianchi.hyperbolic3space"}[] {uses "mf.maass.picard"}[]
 :::
 
-:::definition "mf.maass.picard.fourierexpansion" (lean := "HyperbolicThreeSpace.HasPicardFourierExpansion, Complex.besselK, HyperbolicThreeSpace.IsPicardMaassCuspForm, HyperbolicThreeSpace.IsPicardMaassCuspForm.hasPicardFourierExpansion, HyperbolicThreeSpace.picardHeckeOperator, HyperbolicThreeSpace.isPicardMaassCuspForm_picardHeckeOperator, HyperbolicThreeSpace.hasPicardFourierExpansion_picardHeckeOperator, HyperbolicThreeSpace.IsPicardHeckeEigenform.picardMaassCoeff_eq")
+:::definition "mf.maass.picard.fourierexpansion" (lean := "HyperbolicThreeSpace.HasPicardFourierExpansion, Complex.besselK, HyperbolicThreeSpace.IsPicardMaassCuspForm, HyperbolicThreeSpace.picardFourierTerm, HyperbolicThreeSpace.IsPicardMaassCuspForm.hasPicardFourierExpansion, HyperbolicThreeSpace.picardHeckeOperator, HyperbolicThreeSpace.isPicardMaassCuspForm_picardHeckeOperator, HyperbolicThreeSpace.hasPicardFourierExpansion_picardHeckeOperator, HyperbolicThreeSpace.IsPicardHeckeEigenform.picardMaassCoeff_eq")
 *Fourier expansion of a Maass form on PSL(2,Z\[i\]).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.picard.fourierexpansion))
 
 The *Fourier expansion* of a Maass forrm on PSL$`(2,\Z[i])` reads
@@ -294,7 +294,7 @@ Exceptional eigenvalues are conjectured to not exist. In practice, the latter in
 Depends on: {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.spectralparameter"}[] {uses "mf.maass.exceptional_eigenvalue"}[]
 :::
 
-:::definition "portrait.maass" (lean := "UpperHalfPlane.portraitMoebius, UpperHalfPlane.bijOn_portraitMoebius, UpperHalfPlane.portraitMoebius_neg_I, UpperHalfPlane.portraitMoebiusMatrix_smul_I, UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul, UpperHalfPlane.IsMaassCuspNewform.exists_forall_mem_ball_norm_lt, UpperHalfPlane.IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm, UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform")
+:::definition "portrait.maass" (lean := "UpperHalfPlane.portraitMoebius, UpperHalfPlane.bijOn_portraitMoebius, UpperHalfPlane.portraitMoebius_neg_I, UpperHalfPlane.portraitMoebiusMatrix_smul_I, UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul, UpperHalfPlane.IsMaassCuspNewform.exists_forall_mem_ball_norm_lt, UpperHalfPlane.IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm, UpperHalfPlane.IsMaassCuspNewform.conj_maassNormalisedNewform, UpperHalfPlane.portraitMoebius_zero, UpperHalfPlane.isZeroAtImInfty_of_mem_maassSpace, UpperHalfPlane.bijOn_portraitMoebius_ball, Complex.eventually_exp_le_norm_besselK")
 *Pictures for Maass forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/portrait.maass))
 
 For each {bpref "mf.maass.mwf"}[Maass newform] $`f`, we use domain coloring to show the plot of $`f`. The form $`f` is approximated using the first $`50` coefficients across a $`200 \times 200` mesh.

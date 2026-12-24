@@ -389,7 +389,7 @@ Tau Ceti Review: [`ModularForm.E`](https://taucetiproject.org/review/#/d/Modular
 Depends on: {uses "af.bernoulli_numbers"}[] {uses "af.divisor_function"}[] {uses "cmf"}[] {uses "cmf.level"}[] {uses "cmf.q-expansion"}[] {uses "cmf.weight"}[] {uses "group.sl2z"}[]
 :::
 
-:::definition "cmf.eisenstein_form" (lean := "ModularForm.eisensteinFormSubmodule, ModularForm.eisensteinFormCharSpace, ModularForm.eisensteinSpan, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero, ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries_one, ModularForm.coe_ne_charEisensteinSeries_two_one_one_comp_scaleGL_smul")
+:::definition "cmf.eisenstein_form" (lean := "ModularForm.eisensteinFormSubmodule, ModularForm.eisensteinFormCharSpace, ModularForm.eisensteinSpan, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero, ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries, ModularForm.charIndexSeries_apply_eq_charEisensteinSeries_one, ModularForm.coe_ne_charEisensteinSeries_two_one_one_comp_scaleGL_smul, ModularForm.charIndexSeries_mem_eisensteinFormSubmodule_of_ne_zero, ModularForm.peterssonScalarProduct_heckeTNat, ModularForm.isCompl_eisensteinFormSubmodule_cuspFormSubmodule")
 *Holomorphic Eisenstein modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_form))
 
 Let $`k` be a positive integer and let $`\Gamma` be a finite index subgroup of the {bpref "group.sl2z"}[modular group] $`\SL(2,\Z)`.
@@ -425,7 +425,7 @@ For each {bpref "cmf.embedding"}[embedding] of the {bpref "cmf.coefficient_field
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.galois_orbit"}[] {uses "character.dirichlet.galois_orbit_label"}[] {uses "cmf.coefficient_field"}[] {uses "cmf.eisenstein_newform"}[] {uses "cmf.embedding"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.level"}[] {uses "cmf.relative_dimension"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.eisenstein_newform" (lean := "ModularForm.EisensteinNewform, ModularForm.EisensteinNewform.basis, ModularForm.EisensteinNewform.coe_basis_apply, ModularForm.EisensteinNewform.linearIndependent_toModularForm, ModularForm.EisensteinNewform.span_toModularForm, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.EisensteinNewform.exists_eq_ofCharIndex, ModularForm.heckeTNat_charIndexSeries")
+:::definition "cmf.eisenstein_newform" (lean := "ModularForm.EisensteinNewform, ModularForm.EisensteinNewform.basis, ModularForm.EisensteinNewform.coe_basis_apply, ModularForm.EisensteinNewform.linearIndependent_toModularForm, ModularForm.EisensteinNewform.span_toModularForm, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.EisensteinNewform.exists_eq_ofCharIndex, ModularForm.heckeTNat_charIndexSeries, ModularForm.heckeTNat_charIndexSeries_of_eq_one, ModularForm.exists_heckeRingHomCharSpace_eq_smul, ModularForm.EisensteinNewform.heckeRingHomCharSpace_eq_coeff_smul")
 *Eisenstein newform.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_newform))
 
 An *Eisenstein newform* is an Eisenstein form $`f\in E_k^{\rm new}(N,\chi)` in the {bpref "cmf.eisenstein_newspace"}[Eisenstein new subspace] that is also an eigenform of all {bpref "cmf.hecke_operator"}[Hecke operators], normalized so that the {bpref "cmf.fouriercoefficients"}[$`q`-expansion]  $`f(z)=\sum a_n q^n`, where $`q=e^{2\pi i z}`, has coefficient $`a_1=1`.  The Eisenstein newforms are a basis for the Eisenstein new subspace.
@@ -433,7 +433,7 @@ An *Eisenstein newform* is an Eisenstein form $`f\in E_k^{\rm new}(N,\chi)` in t
 Depends on: {uses "cmf.eisenstein_newspace"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.hecke_operator"}[]
 :::
 
-:::definition "cmf.eisenstein_newspace" (lean := "ModularForm.eisensteinSpanOld, ModularForm.eisensteinSpanNew, ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.eisensteinSpanNew_two_one_eq_sup, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero")
+:::definition "cmf.eisenstein_newspace" (lean := "ModularForm.eisensteinSpanOld, ModularForm.eisensteinSpanNew, ModularForm.eisensteinFormsOld, ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld, ModularForm.eisensteinSpanNew_sup_eisensteinSpanOld, ModularForm.disjoint_eisensteinSpanNew_eisensteinSpanOld, ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one, ModularForm.eisensteinSpanNew_two_one_eq_sup, ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero")
 *New Eisenstein subspace.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.eisenstein_newspace))
 
 The space $`E_k(N,\chi)` of {bpref "cmf.eisenstein_form"}[Eisenstein] {bpref "cmf"}[modular forms] of {bpref "cmf.level"}[level] $`N`, {bpref "cmf.weight"}[weight] $`k`, and {bpref "cmf.character"}[character] $`\chi` can be decomposed
@@ -504,7 +504,7 @@ The stored values are the approximations to 53 bits of $`\iota(a_n)` initially c
 Depends on: {uses "cmf.character"}[] {uses "cmf.embedding_label"}[] {uses "cmf.hecke_operator"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.satake_angles"}[] {uses "cmf.satake_parameters"}[] {uses "cmf.weight"}[] {uses "nf.embedding"}[]
 :::
 
-:::definition "cmf.embedding_label" (lean := "HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.EmbeddedLabel.toLmfdbString, HeckeRing.GL2.Newform.embeddingSortKey, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingIndex_eq, HeckeRing.GL2.Newform.IsEmbedding.χ_apply, HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_eq_iff, HeckeRing.GL2.Newform.IsEmbedding.algHom_eq_of_lmfdbConreyIndex_eq")
+:::definition "cmf.embedding_label" (lean := "HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.EmbeddedLabel.toLmfdbString, HeckeRing.GL2.Newform.embeddingSortKey, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.lmfdbEmbeddingKey, DirichletCharacter.lmfdbConreyIndex, HeckeRing.GL2.Newform.galoisOrbitEmbedding, HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingIndex_eq, HeckeRing.GL2.Newform.IsEmbedding.χ_apply, HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_eq_iff, HeckeRing.GL2.Newform.IsEmbedding.algHom_eq_of_lmfdbConreyIndex_eq, HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_toLabel, HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingKey_eq, HeckeRing.GL2.Newform.image_lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.injective_lmfdbLabel_sigma, HeckeRing.GL2.Newform.IsEmbedding.χ_eq_iff")
 *Complex embedding label.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.embedding_label))
 
 The *label* complex embedded holomorphic {bpref "cmf.cusp_form"}[cusp form] $`f` is $`N.k.a.x.c.j` (sometimes shortened as $`a.j` ), where
@@ -629,7 +629,7 @@ Conversely, every {bpref "artin.parity"}[odd] irreducible two-dimensional Artin 
 
 Composing the representation $`\rho` with the natural map $`\GL_2(\C)\to \PGL_2(\C)` yields the *projective Galois representation* $`\bar\rho\colon \Gal(\overline{\Q}/\Q)\to \PGL_2(\C)`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep`, `HeckeRing.GL2.Newform.GaloisRep.projective`, `HeckeRing.GL2.Newform.GaloisRep.toArtinRep`, `HeckeRing.GL2.Newform.GaloisRep.nonempty_equiv`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_eq`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_projective_eq`, `HeckeRing.GL2.Newform.GaloisRep.character_toArtinRep_eq`, `HeckeRing.GL2.Newform.GaloisRep.charpoly_frob_of_isArithFrobAtIntegralPrime`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.GaloisRep`, `HeckeRing.GL2.Newform.GaloisRep.projective`, `HeckeRing.GL2.Newform.GaloisRep.toArtinRep`, `HeckeRing.GL2.Newform.GaloisRep.nonempty_equiv`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_eq`, `HeckeRing.GL2.Newform.GaloisRep.exists_conj_comp_projective_eq`, `HeckeRing.GL2.Newform.GaloisRep.character_toArtinRep_eq`, `HeckeRing.GL2.Newform.GaloisRep.charpoly_frob_of_isArithFrobAtIntegralPrime`, `HeckeRing.GL2.Newform.GaloisRep.ker_toArtinRep`, `HeckeRing.GL2.Newform.GaloisRep.artinField_toArtinRep`, `HeckeRing.GL2.Newform.GaloisRep.character_toArtinRep_apply`.
 
 Depends on: {uses "artin"}[] {uses "artin.conductor"}[] {uses "artin.parity"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
@@ -787,7 +787,7 @@ The set of inner twists listed for a newform in the LMFDB is always guaranteed t
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.primitive"}[] {uses "cmf.inner_twist"}[] {uses "cmf.newform"}[] {uses "cmf.sturm_bound"}[]
 :::
 
-:::definition "cmf.label" (lean := "HeckeRing.GL2.NewformOrbit.lmfdbLabel, HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.Label.toLmfdbString, HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift, DirichletCharacter.natCast_lmfdbConreyIndex, HeckeRing.GL2.Newform.image_lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex_eq_iff, HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel")
+:::definition "cmf.label" (lean := "HeckeRing.GL2.NewformOrbit.lmfdbLabel, HeckeRing.GL2.Newform.lmfdbLabel, HeckeRing.GL2.NewformOrbit.Label.toLmfdbString, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex, DirichletCharacter.lmfdbConreyIndex, HeckeRing.GL2.NewformOrbit.letterLabel, HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift, DirichletCharacter.natCast_lmfdbConreyIndex, HeckeRing.GL2.Newform.image_lmfdbEmbeddingIndex, HeckeRing.GL2.Newform.lmfdbEmbeddingIndex_eq_iff, HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel, HeckeRing.GL2.Newform.injective_lmfdbLabel_sigma, HeckeRing.GL2.NewformOrbit.lmfdbLabel_injective, HeckeRing.GL2.Newform.lmfdbLabel_injective, HeckeRing.GL2.Newform.IsGaloisConjugate.relativeDimension_eq, DirichletCharacter.lmfdbConreyIndex_lt_max, DirichletCharacter.lmfdbConreyIndex_injective, HeckeRing.GL2.Newform.exists_isEmbedding")
 *Label of a classical modular form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.label))
 
 The *label* of a {bpref "cmf.newform"}[newform] $`f\in S_k^{\rm new}(N,\chi)` has the format $`N.k.a.x`, where
@@ -988,7 +988,7 @@ An {bpref "cmf.inner_twist"}[inner twist] is *nontrivial* if it is not the {bpre
 Depends on: {uses "cmf.inner_twist"}[] {uses "cmf.self_twist"}[]
 :::
 
-:::definition "cmf.oldspace" (lean := "TauCeti.cuspFormsOld, HeckeRing.GL2.OldSpace.inducedChar, HeckeRing.GL2.OldSpace.comp_unitsMap_eq_iff, HeckeRing.GL2.OldSpace.levelRaise, HeckeRing.GL2.OldSpace.levelRaise_injective, HeckeRing.GL2.OldSpace.cuspFormCharSpaceEquiv, HeckeRing.GL2.OldSpace.card_index_fst_eq, HeckeRing.GL2.OldSpace.oldSpaceEquiv")
+:::definition "cmf.oldspace" (lean := "TauCeti.cuspFormsOld, HeckeRing.GL2.OldSpace.inducedChar, HeckeRing.GL2.OldSpace.levelRaiseEquivRange, HeckeRing.GL2.OldSpace.comp_unitsMap_eq_iff, HeckeRing.GL2.OldSpace.levelRaise, HeckeRing.GL2.OldSpace.levelRaise_injective, HeckeRing.GL2.OldSpace.cuspFormCharSpaceEquiv, HeckeRing.GL2.OldSpace.card_index_fst_eq, HeckeRing.GL2.OldSpace.oldSpaceEquiv, HeckeRing.GL2.OldSpace.levelRaise_apply, HeckeRing.GL2.OldSpace.cuspFormCharSpaceEquiv_symm_lof, HeckeRing.GL2.OldSpace.card_oldIndex_fst_eq, HeckeRing.GL2.OldSpace.iSup_map_levelRaiseₗ_eq_cuspFormsOld_inf, HeckeRing.GL2.OldSpace.isInternal_oldSpace, TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace, TauCeti.cuspFormsOld_inf_cuspFormCharSpace_eq_iSup, TauCeti.disjoint_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace, TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace")
 *Old subspace of modular forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.oldspace))
 
 Each space of $`S_k(N,\chi)` of {bpref "cmf.cusp_form"}[cuspidal] {bpref "cmf"}[modular forms] of {bpref "cmf.weight"}[weight] $`k`, {bpref "cmf.level"}[level] $`N`, and {bpref "cmf.character"}[character] $`\chi` contains an *old* subspace $`S_k^{\rm old}(N,\chi)` that can be expressed as a direct sum of {bpref "cmf.newspace"}[spaces of newforms] $`S_k^{\rm new}(N_i,\chi_i)`, where each $`N_i` is a proper divisor of $`N` divisible by the {bpref "character.dirichlet.conductor"}[conductor] of $`\chi`, and each $`\chi_i` is the unique character of modulus $`N_i` {bpref "character.dirichlet.induce"}[induced] by the {bpref "character.dirichlet.primitive"}[primitive character] that induces $`\chi`.
@@ -1243,7 +1243,7 @@ This map is Hecke linear. If $`k\geq5`, it takes cusp forms to cusp forms.
 Depends on: {uses "character.dirichlet"}[]
 :::
 
-:::definition "cmf.sort_order" (lean := "HeckeRing.GL2.AllNewformOrbits, HeckeRing.GL2.AllNewformOrbits.sortKey, HeckeRing.GL2.AllNewformOrbits.sortOrder, HeckeRing.GL2.AllNewformOrbits.sortKey_injective, HeckeRing.GL2.AllNewformOrbits.sortOrderBy, HeckeRing.GL2.AllNewformOrbits.injective_toLex_sortKey, HeckeRing.GL2.NewformOrbit.characterOrbitIndex, HeckeRing.GL2.NewformOrbit.traceSeq, HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one")
+:::definition "cmf.sort_order" (lean := "HeckeRing.GL2.AllNewformOrbits, HeckeRing.GL2.AllNewformOrbits.sortKey, HeckeRing.GL2.AllNewformOrbits.sortOrder, HeckeRing.GL2.AllNewformOrbits.sortKey_injective, HeckeRing.GL2.AllNewformOrbits.sortOrderBy, HeckeRing.GL2.AllNewformOrbits.injective_toLex_sortKey, HeckeRing.GL2.NewformOrbit.characterOrbitIndex, HeckeRing.GL2.NewformOrbit.traceSeq, HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one, HeckeRing.GL2.NewformOrbit.traceSeq_injective")
 *Sort order.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sort_order))
 
 By default {bpref "cmf.newform"}[newform] search results are sorted by {bpref "cmf.level"}[level],
@@ -1302,7 +1302,7 @@ In the case where the coefficients of $`\text{Tr}(bf)` are in $`\mathbb{Z}`, Chi
 Depends on: {uses "cmf.artin_field"}[] {uses "cmf.galois_representation"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound" (lean := "ModularForm.sturmBoundGamma0, ModularForm.sturmBoundGamma0_eq, ModularForm.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBoundGamma0, HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five, HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five, CuspForm.eq_of_sturmBoundGamma0")
+:::definition "cmf.sturm_bound" (lean := "ModularForm.sturmBoundGamma0, ModularForm.sturmBoundGamma0_eq, ModularForm.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, HeckeRing.GL2.Newform.eq_of_forall_prime_le_sturmBoundGamma0, HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five, HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five, CuspForm.eq_of_sturmBoundGamma0, ModularForm.eq_zero_of_sturmBoundGamma0_lt_order, CongruenceSubgroup.index_Gamma0_eq_mul_prod")
 *Sturm bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space $`M_k(N,\chi)` must differ.
@@ -1328,7 +1328,7 @@ associated to the Galois orbit $`[\chi]`; rather, it applies to each direct summ
 Depends on: {uses "cmf.character"}[] {uses "cmf.fouriercoefficients"}[] {uses "cmf.level"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[]
 :::
 
-:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, ModularForm.sturmBoundGamma0_le_sturmBoundGamma1, ModularForm.sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1, ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one")
+:::definition "cmf.sturm_bound_gamma1" (lean := "ModularForm.sturmBoundGamma1, CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod, ModularForm.sturmBoundGamma1_eq, ModularForm.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma1, HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0, ModularForm.sturmBoundGamma0_le_sturmBoundGamma1, ModularForm.sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1, ModularForm.sturmBoundGamma1_eq_sturmLength_sub_one, ModularForm.eq_of_sturm_bound")
 *Sturm bound for Gamma1(N).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.sturm_bound_gamma1))
 
 The *Sturm bound* is an upper bound on the least index where the coefficients of the {bpref "cmf.fouriercoefficients"}[Fourier expansions] of distinct modular forms in the same space must differ.
@@ -1404,7 +1404,7 @@ The graphical plot displayed in the properties box on the home page of each newf
 Depends on: {uses "cmf.coefficient_field"}[] {uses "cmf.dimension"}[] {uses "cmf.newform"}[] {uses "cmf.newspace"}[]
 :::
 
-:::definition "cmf.twist" (lean := "HeckeRing.GL2.Newform.IsTwistBy, HeckeRing.GL2.Newform.isTwistBy_primitiveTwist, HeckeRing.GL2.Newform.IsTwistBy.sigma_eq, HeckeRing.GL2.Newform.equivalence_exists_isTwistBy, HeckeRing.GL2.Newform.mem_twistClass_iff_exists_isTwistBy, HeckeRing.GL2.Newform.IsOrbitTwistBy, HeckeRing.GL2.NewformOrbit.twistClass, HeckeRing.GL2.Newform.exists_one_lt_twistMultiplicity")
+:::definition "cmf.twist" (lean := "HeckeRing.GL2.Newform.IsTwistBy, HeckeRing.GL2.Newform.twistClass, HeckeRing.GL2.Newform.isTwistBy_primitiveTwist, HeckeRing.GL2.Newform.IsTwistBy.sigma_eq, HeckeRing.GL2.Newform.equivalence_exists_isTwistBy, HeckeRing.GL2.Newform.mem_twistClass_iff_exists_isTwistBy, HeckeRing.GL2.Newform.IsOrbitTwistBy, HeckeRing.GL2.NewformOrbit.twistClass, HeckeRing.GL2.Newform.exists_one_lt_twistMultiplicity, HeckeRing.GL2.Newform.IsTwistBy.weight_eq, HeckeRing.GL2.Newform.isTwistEquivalent_iff_exists_isTwistBy, HeckeRing.GL2.Newform.isTwistBy_iff_isTwistAtAlmostAllPrimes, HeckeRing.GL2.Newform.one_lt_twistMultiplicity_primitiveTwist")
 *Twist.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/cmf.twist))
 
 Associated to each {bpref "cmf.newform"}[newform] $`f` and {bpref "character.dirichlet.primitive"}[primitive] {bpref "character.dirichlet"}[Dirichlet character] $`\psi`, there is a unique newform $`g:=f\otimes\psi`, the *twist* of $`f` by $`\psi`, that satisfies

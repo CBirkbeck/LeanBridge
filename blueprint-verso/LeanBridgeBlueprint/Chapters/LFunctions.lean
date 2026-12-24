@@ -557,7 +557,7 @@ developed by Hecke in his 1910 dissertation.
 
 {bpref "lfunction.history.langlands_program"}[]
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`, `RankinSelberg.completedLFunction_discriminant_twentyThree_sub`.
 
 Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`](https://taucetiproject.org/review/#/d/DirichletCharacter.IsPrimitive.completedLFunction_one_sub), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_mul), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -573,7 +573,7 @@ entire remains unsolved, though many instances are known.
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Representation.artinLFunction`.
 :::
 
-:::definition "lfunction.history.dirichlet" (lean := "DirichletCharacter.χ₃, DirichletCharacter.χ₃_intCast, DirichletCharacter.LFunction_eulerProduct_hasProd, DirichletCharacter.completedLFunctionModThree_one_sub, DirichletCharacter.completedLFunctionModThree_eq, DirichletCharacter.LFunction_χ₃_apply_one, Nat.infinite_setOfPred_prime_and_modEq, DirichletCharacter.LFunction_apply_one_ne_zero")
+:::definition "lfunction.history.dirichlet" (lean := "DirichletCharacter.χ₃, DirichletCharacter.LFunction, MulChar.equivToUnitHom, DirichletCharacter.completedLFunctionModThree, DirichletCharacter.χ₃_intCast, DirichletCharacter.LFunction_eulerProduct_hasProd, DirichletCharacter.completedLFunctionModThree_one_sub, DirichletCharacter.completedLFunctionModThree_eq, DirichletCharacter.LFunction_χ₃_apply_one, Nat.infinite_setOfPred_prime_and_modEq, DirichletCharacter.LFunction_apply_one_ne_zero, DirichletCharacter.LFunction_eq_LSeries, DirichletCharacter.LSeries_eulerProduct_tprod, DirichletCharacter.Gamma_mul_LFunction_χ₃_one_sub, DirichletCharacter.differentiable_completedLFunctionModThree, DirichletCharacter.hasSum_LFunction_χ₃_one, DirichletCharacter.gaussSum_χ₃, DirichletCharacter.rootNumber_χ₃, DirichletCharacter.isPrimitive_χ₃, DirichletCharacter.χ₃_natCast, DirichletCharacter.LFunction_χ₃_apply_one_ne_zero")
 *Dirichlet's work on L-functions.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.dirichlet))
 
 The first use of the letter L to denote  these functions was by Dirichlet in 1837 (see <i>Werke I</i> \[[MR:249268](https://www.ams.org/mathscinet-getitem?mr=249268)\] pages 313-342)
@@ -608,7 +608,7 @@ used special values to prove this fact.
 Dirichlet's original proof was for prime moduli; for composite moduli he required
 his class number formula which was proven in 1839 - 1840 (see his _Werke I_, pp. 411-496).
 
-Tau Ceti Review: [`Nat.infinite_setOfPred_prime_and_modEq`](https://taucetiproject.org/review/#/d/Nat.infinite_setOfPred_prime_and_modEq), [`DirichletCharacter.LFunction_apply_one_ne_zero`](https://taucetiproject.org/review/#/d/DirichletCharacter.LFunction_apply_one_ne_zero).
+Tau Ceti Review: [`DirichletCharacter.LFunction`](https://taucetiproject.org/review/#/d/DirichletCharacter.LFunction), [`MulChar.equivToUnitHom`](https://taucetiproject.org/review/#/d/MulChar.equivToUnitHom), [`Nat.infinite_setOfPred_prime_and_modEq`](https://taucetiproject.org/review/#/d/Nat.infinite_setOfPred_prime_and_modEq), [`DirichletCharacter.LFunction_apply_one_ne_zero`](https://taucetiproject.org/review/#/d/DirichletCharacter.LFunction_apply_one_ne_zero), [`DirichletCharacter.LFunction_eq_LSeries`](https://taucetiproject.org/review/#/d/DirichletCharacter.LFunction_eq_LSeries).
 
 Depends on: {uses "character.dirichlet"}[]
 :::
@@ -684,7 +684,7 @@ Tau Ceti Review: [`NumberField.dedekindZeta`](https://taucetiproject.org/review/
 Depends on: {uses "character.dirichlet"}[] {uses "character.hecke"}[]
 :::
 
-:::definition "lfunction.history.hecke_operators" (lean := "HeckeRing.GL2.Eigenform, HeckeRing.GL2.heckeTNat, HeckeRing.GL2.Eigenform.qExpansion_coeff_mul, HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd, CuspForm.frickeCompletedL_eq_mul_LSeries, CuspForm.frickeCompletedL_functional_equation_gamma1, CuspForm.frickeCompletedL_sub_eq_of_level_one, HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul")
+:::definition "lfunction.history.hecke_operators" (lean := "HeckeRing.GL2.Eigenform, HeckeRing.GL2.heckeTNat, HeckeRing.GL2.Eigenform.qExpansion_coeff_mul, HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd, CuspForm.frickeCompletedL_eq_mul_LSeries, CuspForm.frickeCompletedL_functional_equation_gamma1, CuspForm.frickeCompletedL_sub_eq_of_level_one, HeckeRing.GL2.Newform.analyticCompletedL_eq_rootNumber_mul, CuspForm.normalizedFrickeOperatorCusp_eq_self, CuspForm.differentiable_frickeCompletedL")
 *Hecke operators, history.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.hecke_operators))
 
 Hecke \[[MR:1513122](https://www.ams.org/mathscinet-getitem?mr=1513122)\], building on Mordell, introduced operators acting on
@@ -756,7 +756,7 @@ to include all elliptic curves \[[MR:1839918](https://www.ams.org/mathscinet-get
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.IsModular`, `AnalyticLFunction.IsSymmetricPower`, `RankinSelberg.LFunction`, `AnalyticLFunction.IsRankinSelbergProduct`, `RankinSelberg.analyticAt_LFunction`, `RankinSelberg.completedLFunction_two_mul_sub_one_sub`, `AnalyticLFunction.IsRankinSelbergProduct.degree_eq`, `HeckeRing.GL2.Newform.rankinSelbergEulerFactor_analyticLFunction`.
 :::
 
-:::definition "lfunction.history.maass" (lean := "UpperHalfPlane.IsMaassWaveFunction, UpperHalfPlane.maassLFunction, UpperHalfPlane.completedEisensteinHalfLFunction, UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub, NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta, NumberField.isMaassWaveFunction_eisensteinHalf, NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta, NumberField.completedEisensteinHalfLFunction_one_sub")
+:::definition "lfunction.history.maass" (lean := "UpperHalfPlane.IsMaassWaveFunction, UpperHalfPlane.maassLFunction, UpperHalfPlane.completedEisensteinHalfLFunction, UpperHalfPlane.IsMaassForm, UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub, NumberField.LSeries_normalizedCharE1MF_eq_dedekindZeta, NumberField.isMaassWaveFunction_eisensteinHalf, NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta, NumberField.completedEisensteinHalfLFunction_one_sub, UpperHalfPlane.HasMaassSineExpansion.completedMaassLFunction_one_sub")
 *L-functions of Maass forms.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.maass))
 
 In 1949 Hans Maass made his profound discovery that there are L-functions associated with
@@ -819,7 +819,7 @@ around the
 same time.
 :::
 
-:::definition "lfunction.history.riemanns_memoir" (lean := "TauCeti.LFunctions.riemannXi, differentiableAt_riemannZeta, riemannZeta_residue_one, orderLE_riemannXi_iff, TauCeti.LFunctions.riemannXi_one_sub, infinite_setOfPred_riemannXi_eq_zero, riemannXi_eq_zero_iff, exists_setOfPred_riemannXi_eq_zero_eq_insert")
+:::definition "lfunction.history.riemanns_memoir" (lean := "TauCeti.LFunctions.riemannXi, RiemannHypothesis, TauCeti.LFunctions.AnalyticLFunctionData.zeroCountingFunction, differentiableAt_riemannZeta, riemannZeta_residue_one, orderLE_riemannXi_iff, TauCeti.LFunctions.riemannXi_one_sub, infinite_setOfPred_riemannXi_eq_zero, riemannXi_eq_zero_iff, exists_setOfPred_riemannXi_eq_zero_eq_insert, TauCeti.LFunctions.differentiable_riemannXi, riemannZetaData_zeroCountingFunction_seventyOne_div_four, riemannZetaData_zeroCountingFunction_twentyThree, riemannZetaData_zeroCountingFunction_oneHundredThirtyEight_div_five, tendsto_riemannZetaS_nhdsGT")
 *Riemann's memoir.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.riemanns_memoir))
 
 In 1859, in an 8 page paper "Uber die Anzahl der Primzahlen unter einer
@@ -841,7 +841,7 @@ notes left to the Gottingen library) and found them to lie on the critical line
 $`\sigma=1/2`. He conjectured that all of the zeros are on this line.
 And the analytic theory of L-functions was born!
 
-Tau Ceti Review: [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
+Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 :::
 
 :::definition "lfunction.infinity_factor" (lean := "AnalyticLFunction.SelbergData.gammaFactor, AnalyticLFunction.SelbergData.μ, AnalyticLFunction.SelbergData.ν, AnalyticLFunction.completed_eq, AnalyticLFunction.completed_eq_of_notMem_gammaPoles, AnalyticLFunction.completed_eq_sign_mul_conj")
@@ -945,7 +945,7 @@ Each {bpref "lfunction"}[L-function] $`L` has a label of the form d-N-q.k-x-y-i,
 
 - i is a non-negative integer disambiguating between L-functions that would otherwise have the same label.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `AnalyticLFunction.label`, `AnalyticLFunction.conreyLabelPrefix`, `AnalyticLFunction.centralCharacterConductor`, `AnalyticLFunction.centralCharacterConreyIndex`, `DirichletCharacter.lmfdbConreyIndex`, `AnalyticLFunction.spectralLabel`, `AnalyticLFunction.IsCentralCharacter.centralCharacterConreyIndex_eq`, `AnalyticLFunction.label_zeta`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `AnalyticLFunction.label`, `AnalyticLFunction.conreyLabelPrefix`, `AnalyticLFunction.centralCharacterConductor`, `AnalyticLFunction.centralCharacterConreyIndex`, `DirichletCharacter.lmfdbConreyIndex`, `AnalyticLFunction.spectralLabel`, `AnalyticLFunction.labelPrefix`, `TauCeti.conreyCharacter`, `AnalyticLFunction.IsCentralCharacter.centralCharacterConreyIndex_eq`, `AnalyticLFunction.label_zeta`, `AnalyticLFunction.labelPrefix_zeta`, `AnalyticLFunction.centralCharacterConreyIndex_zeta`, `AnalyticLFunction.conreyLabelPrefix_zeta`.
 
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.conrey"}[] {uses "character.dirichlet.induce"}[] {uses "character.dirichlet.primitive"}[] {uses "lfunction"}[] {uses "lfunction.central_character"}[] {uses "lfunction.conductor"}[] {uses "lfunction.degree"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.normalization"}[] {uses "lfunction.spectral_label"}[]
 :::
@@ -1019,7 +1019,7 @@ Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/Rie
 Depends on: {uses "lfunction"}[]
 :::
 
-:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le, AnalyticLFunction.zeta, exists_setOfPred_riemannXi_eq_zero_eq_insert")
+:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, TauCeti.LFunctions.riemannZetaS, TauCeti.riemannSiegelTheta, TauCeti.LFunctions.AnalyticLFunctionData.zeroCountingFunction, RiemannHypothesis, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le, AnalyticLFunction.zeta, exists_setOfPred_riemannXi_eq_zero_eq_insert, tendsto_riemannZetaS_nhdsGT, completedRiemannZeta_one_sub, TauCeti.LFunctions.riemannXi_one_sub, AnalyticLFunction.infinite_zeros_diff_trivialZeros_zeta, riemannZeta_eulerProduct_tprod, differentiableAt_riemannZeta, riemannXi_eq_zero_iff, riemannZeta_ne_zero_of_one_le_re, Nat.isEquivalent_primeCounting, TauCeti.LFunctions.exists_abs_riemannZetaS_le_mul_log, TauCeti.LFunctions.abs_riemannZetaS_le")
 *Riemann zeta-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.riemann))
 
 The *Riemann zeta-function* is defined by the {bpref "lfunction.dirichlet_series"}[Dirichlet series]
@@ -1049,7 +1049,7 @@ and in doing so proved the Prime Number Theorem, that the number of primes less 
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
 
-Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
+Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`completedRiemannZeta_one_sub`](https://taucetiproject.org/review/#/d/completedRiemannZeta_one_sub), [`riemannZeta_ne_zero_of_one_le_re`](https://taucetiproject.org/review/#/d/riemannZeta_ne_zero_of_one_le_re).
 
 Depends on: {uses "lfunction.critical_line"}[] {uses "lfunction.critical_strip"}[] {uses "lfunction.dirichlet_series"}[] {uses "lfunction.euler_product"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.rh"}[] {uses "lfunction.zeros"}[]
 :::
@@ -1440,7 +1440,7 @@ The *lowest zero* of an L-function $`L(s)` is the least $`\gamma>0` for which $`
 Depends on: {uses "lfunction"}[] {uses "lfunction.critical_line"}[] {uses "lfunction.normalization"}[] {uses "lfunction.rh"}[]
 :::
 
-:::definition "lfunction.zfunction" (lean := "AnalyticLFunction.zFunction, TauCeti.riemannSiegelTheta, TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul, AnalyticLFunction.ofReal_zFunction, AnalyticLFunction.eventually_zFunction_pos, AnalyticLFunction.contDiff_zFunction, AnalyticLFunction.analyticOrderAt_zFunction, AnalyticLFunction.eventually_zFunction_mul_zFunction_neg")
+:::definition "lfunction.zfunction" (lean := "AnalyticLFunction.zFunction, TauCeti.riemannSiegelTheta, TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul, AnalyticLFunction.ofReal_zFunction, AnalyticLFunction.eventually_zFunction_pos, AnalyticLFunction.contDiff_zFunction, AnalyticLFunction.analyticOrderAt_zFunction, AnalyticLFunction.eventually_zFunction_mul_zFunction_neg, AnalyticLFunction.abs_zFunction")
 *Z-function of an L-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.zfunction))
 
 The (Hardy or Riemann-Siegel) *Z-function* for the Riemann zeta-function is  a real-valued function defined in terms of the values of $`\zeta(s)` on the {bpref "lfunction.critical_line"}[ critical line] via the formula

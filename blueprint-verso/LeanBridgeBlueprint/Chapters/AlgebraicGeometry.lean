@@ -109,7 +109,7 @@ Tau Ceti Review: [`AlgebraicGeometry.Scheme.Over`](https://taucetiproject.org/re
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.minimal_field"}[]
 :::
 
-:::definition "ag.bielliptic_curve" (lean := "AlgebraicGeometry.Scheme.IsBiellipticCurveOver, AlgebraicGeometry.Scheme.IsBiellipticInvolution, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_isBiellipticInvolution, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_ncard, AlgebraicGeometry.Scheme.isBiellipticInvolution_iff_ncard, AlgebraicGeometry.Scheme.IsBiellipticInvolution.encard_add_one_le, LeanBridge.IsBiellipticFunctionField, TauCeti.IsEllipticFunctionField")
+:::definition "ag.bielliptic_curve" (lean := "AlgebraicGeometry.Scheme.IsBiellipticCurveOver, AlgebraicGeometry.Scheme.IsBiellipticInvolution, LeanBridge.autMulEquivAlgEquiv, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_isBiellipticInvolution, AlgebraicGeometry.Scheme.isBiellipticCurveOver_iff_exists_ncard, AlgebraicGeometry.Scheme.isBiellipticInvolution_iff_ncard, AlgebraicGeometry.Scheme.IsBiellipticInvolution.encard_add_one_le, LeanBridge.IsBiellipticFunctionField, TauCeti.IsEllipticFunctionField, LeanBridge.isSeparable_of_genus_ne, LeanBridge.isBiellipticFunctionField_iff_exists_isBiellipticInvolution, LeanBridge.fixedBy_eq_support_tameDifferent, LeanBridge.ncard_fixedBy_add_four_mul_genus, LeanBridge.isBiellipticInvolution_iff_ncard_fixedBy, LeanBridge.isBiellipticFunctionField_iff_exists_ncard_fixedBy, LeanBridge.two_mul_ncard_fixedBy_add_four_mul_genus_le, LeanBridge.IsBiellipticInvolution.encard_fixedBy_add_one_le, LeanBridge.genus_functionField_eq_of_isQuotientCurve, LeanBridge.encard_setOfPred_isClosed_and_left_apply_eq")
 *Bielliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.bielliptic_curve))
 
 A smooth projective {bpref "ag.curve"}[algebraic curve] $`X` defined over a field $`k` of {bpref "ag.curve.genus"}[genus] $`g\ge 2` is a *bielliptic curve* if and only if it satisfies one of the following conditions:
@@ -180,7 +180,7 @@ More information about cluster pictures can be found in _A user's guide to the l
 Depends on: {uses "ag.hyperelliptic_curve"}[] {uses "ec"}[]
 :::
 
-:::definition "ag.cohen_macaulay_type" (lean := "Subalgebra.cohenMacaulayType, Module.IsCanonicalModule, Subalgebra.traceDual, Subalgebra.isCanonicalModule_traceDual, Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank, Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice, Subalgebra.IsGorenstein, Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice")
+:::definition "ag.cohen_macaulay_type" (lean := "Subalgebra.cohenMacaulayType, Module.IsCanonicalModule, Subalgebra.traceDual, IsLocalRing.IsCanonicalModule, Subalgebra.cohenMacaulayTypeAt, Subalgebra.isCanonicalModule_traceDual, Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank, Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice, Subalgebra.IsGorenstein, Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice, IsLocalRing.IsCanonicalModule.nonempty_linearEquiv, IsLocalRing.IsCanonicalModule.of_linearEquiv, Subalgebra.spanFinrank_localizedModule_of_isCanonicalModule, Subalgebra.bijective_tracePairing, Subalgebra.ringKrullDim_localization_eq_one")
 *Cohen-Macaulay type.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.cohen_macaulay_type))
 
 The *Cohen-Macaulay* type of an order $`R`, is the minimal number of generators (as an $`R`-module) of a canonical module of $`R`.
@@ -237,12 +237,12 @@ Tau Ceti Review: [`AlgebraicGeometry.Scheme.genus`](https://taucetiproject.org/r
 Depends on: {uses "ag.riemann_surface"}[]
 :::
 
-:::definition "ag.curve.smooth" (lean := "AlgebraicGeometry.Scheme.IsGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.geometricBaseChange, AlgebraicGeometry.Scheme.IsAlgebraicCurveOver, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_smooth, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isClosed, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isNonsingularAt, AlgebraicGeometry.Smooth")
+:::definition "ag.curve.smooth" (lean := "AlgebraicGeometry.Scheme.IsGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.geometricBaseChange, AlgebraicGeometry.Scheme.IsAlgebraicCurveOver, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_smooth, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isClosed, AlgebraicGeometry.Scheme.isGeometricallyNonsingular_iff_forall_isNonsingularAt, AlgebraicGeometry.Smooth, AlgebraicGeometry.Scheme.smooth_iff_forall_isNonsingularAt, AlgebraicGeometry.Scheme.smooth_iff_forall_isClosed_isNonsingularAt, KaehlerDifferential.isSmoothAt_of_mem_freeLocus, AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff")
 *Smoothness of an algebraic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.curve.smooth))
 
 Let $`C` be an {bpref "ag.curve"}[algebraic curve] over a perfect field $`k`. Then $`C` is called *smooth* if the extension of $`C` to the algebraic closure of $`k` is {bpref "ag.singular_point"}[non-singular] at all of its points.
 
-Tau Ceti Review: [`AlgebraicGeometry.Smooth`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Smooth).
+Tau Ceti Review: [`AlgebraicGeometry.Smooth`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Smooth), [`AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff`](https://taucetiproject.org/review/#/d/AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.singular_point"}[]
 :::
@@ -405,7 +405,7 @@ $$`h(x,y,z)=0\qquad w^2=f(x,y,z)`
 
 where $`h(x,y,z)` is a homogeneous polynomial of degree $`2` (a *conic*) and $`f(x,y,z)` is a homogeneous polynomial of degree $`g+1`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_iso_projModel`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Mathlib): `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`, `HyperellipticEquation.simplifiedAlgEquiv`, `AlgebraicGeometry.Scheme.isHyperellipticCurveOver_iff`, `HyperellipticEquation`, `HyperellipticEquation.FunctionField`, `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_iso_projModel`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates_h_eq_zero`, `HyperellipticEquation.isHyperellipticFunctionField`, `MvPolynomial.IsHomogeneous`, `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates`, `HyperellipticEquation.IsWeierstrassCoordinates.simplified`.
 
 Tau Ceti Review: [`MvPolynomial.IsHomogeneous`](https://taucetiproject.org/review/#/d/MvPolynomial.IsHomogeneous).
 
@@ -446,7 +446,7 @@ The Torelli theorem states that if $`X` and $`Y` are curves whose Jacobians are 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "ag.kodaira_dimension" (lean := "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps, AlgebraicGeometry.Scheme.plurigenus, AlgebraicGeometry.Scheme.rank_cohomology_eq_plurigenus, AlgebraicGeometry.Scheme.pluricanonicalRationalMap, AlgebraicGeometry.Scheme.pluricanonicalProjIso, AlgebraicGeometry.Scheme.pluricanonicalImage, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff_plurigenus_eq_zero, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_iSup")
+:::definition "ag.kodaira_dimension" (lean := "AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps, AlgebraicGeometry.Scheme.plurigenus, AlgebraicGeometry.Scheme.rank_cohomology_eq_plurigenus, AlgebraicGeometry.Scheme.pluricanonicalRationalMap, AlgebraicGeometry.Scheme.pluricanonicalProjIso, AlgebraicGeometry.Scheme.pluricanonicalImage, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_bot_iff_plurigenus_eq_zero, AlgebraicGeometry.Scheme.kodairaDimensionOfPluricanonicalMaps_eq_iSup, AlgebraicGeometry.Scheme.isInvertible_canonicalSheaf_of_smooth")
 *Kodaira dimension.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.kodaira_dimension))
 
 Let $`X` be a nonsingular complex algebraic variety with canonical divisor $`K`. For each $`d \in \mathbb{Z}_{\geq 0}`, the $`d^\text{th}` plurigenus of $`X` is $`P_d \colonequals \dim H^0(X, K^{\otimes d})`. The global sections of $`K^{\otimes d}` define a rational map
@@ -460,7 +460,7 @@ $$`\kappa(X) \colonequals \sup_d \, \dim(\varphi_d(X))`
 otherwise.
 :::
 
-:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic")
+:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic, AlgebraicGeometry.Scheme.top_mem_fieldsOfDefinition, AlgebraicGeometry.Scheme.isUpperSet_fieldsOfDefinition, AlgebraicGeometry.Scheme.mem_fieldsOfDefinition_pullback")
 *Minimal field of definition.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.minimal_field))
 
 Let $`V/k` be an {bpref "ag.variety"}[algebraic variety] defined over a {bpref "ring.field"}[field] $`k` and let $`S` be the set of subfields $`k_0\subseteq k`  for which there exists an algebraic variety $`V_0/k_0` whose {bpref "ag.base_change"}[base change] to $`k` is isomorphic to $`V`.
@@ -699,7 +699,7 @@ Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://tauce
 Depends on: {uses "ag.abelian_variety"}[]
 :::
 
-:::definition "ag.singular_point" (lean := "AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk, AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus, AlgHom.jacobianAt, AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq, AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq, MvPolynomial.mem_freeLocus_of_rank_jacobian_eq, MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq, AlgHom.jacobianAt_eq_jacobiMatrixAt")
+:::definition "ag.singular_point" (lean := "AlgebraicGeometry.Scheme.IsNonsingularAt, AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk, AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus, AlgHom.jacobianAt, AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq, AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq, MvPolynomial.mem_freeLocus_of_rank_jacobian_eq, MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq, AlgHom.jacobianAt_eq_jacobiMatrixAt, AlgHom.mem_freeLocus_of_rank_jacobianAt_eq, AlgHom.mem_freeLocus_iff_rank_jacobianAt_eq, AlgHom.rank_jacobianAt_le, AlgHom.finrank_tensorProduct_add_rank_jacobianAt, KaehlerDifferential.finrank_fractionRing_tensorProduct, KaehlerDifferential.mem_freeLocus_iff_finrank_tensorProduct_le, Module.mem_freeLocus_iff_finrank_le, Module.free_of_finrank_residueField_le, AlgebraicGeometry.Scheme.smooth_iff_forall_isNonsingularAt")
 *Non-singular point (definition).* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.singular_point))
 
 Let $`V` be a variety over a perfect field $`F`. A point $`P` of $`V` is *non-singular* if the module of differentials of $`V` is locally free at $`P`.  According to the Jacobian criterion, if $`V` is defined in a neighborhood of $`P` by affine polynomial equations $`f_1(X_1, \ldots, X_n) = \ldots =f_r(X_1, \ldots, X_n)=0`, then $`V` is non-singular at $`P` if the Jacobian matrix $`\left( \frac{\partial f_i}{\partial X_j} \right)_{ij}` has the same rank as the codimension of $`V` in $`\mathbb{A}^n`.

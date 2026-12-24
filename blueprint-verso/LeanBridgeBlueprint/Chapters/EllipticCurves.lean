@@ -99,14 +99,14 @@ Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org
 Depends on: {uses "ec.base_change"}[] {uses "ec.complex_multiplication"}[] {uses "ec.global_minimal_model"}[] {uses "ec.isogeny"}[] {uses "ec.local_data"}[] {uses "group.generators"}[] {uses "nf.class_number"}[] {uses "nf.degree"}[]
 :::
 
-:::definition "ec" (lean := "WeierstrassCurve.IsElliptic, AlgebraicGeometry.Scheme.IsEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.isGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsEllipticCurve.genus_eq_one, AlgebraicGeometry.IsWeierstrassEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.isWeierstrassEllipticCurve, WeierstrassCurve.isEllipticCurve_projModelZero, AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve")
+:::definition "ec" (lean := "WeierstrassCurve.IsElliptic, AlgebraicGeometry.Scheme.IsEllipticCurve, TauCeti.AlgebraicGeometry.EllipticCurveGeom, AlgebraicGeometry.Scheme.IsEllipticCurve.isGeometricallyNonsingular, AlgebraicGeometry.Scheme.IsEllipticCurve.genus_eq_one, AlgebraicGeometry.IsWeierstrassEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.isWeierstrassEllipticCurve, WeierstrassCurve.isEllipticCurve_projModelZero, AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllipticCurve, AlgebraicGeometry.Scheme.IsEllipticCurve.of_iso, AlgebraicGeometry.Scheme.isElliptic_of_isWeierstrassCoordinates, AlgebraicGeometry.Scheme.adjoin_functionFieldMap_eq_top_of_isPullback")
 *Elliptic curve over a field.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec))
 
 An *elliptic curve* $`E` over a field $`k` is a {bpref "ag.curve.smooth"}[smooth] {bpref "ag.curve"}[projective curve] of {bpref "ag.curve.genus"}[genus] $`1` together with a distinguished $`k`-rational point $`O`.
 
 The most commonly used model for elliptic curves is a {bpref "ec.weierstrass_coeffs"}[Weierstrass model]: a smooth plane cubic with the point $`O` as the unique point at infinity.
 
-Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic).
+Tau Ceti Review: [`WeierstrassCurve.IsElliptic`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsElliptic), [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
 
 Depends on: {uses "ag.curve"}[] {uses "ag.curve.genus"}[] {uses "ag.curve.smooth"}[]
 :::
@@ -545,7 +545,7 @@ $$`\rho_{E}: \Gal(\overline{K}/K) \to \GL(2,\hat{\Z}).`
 
 If $`E` is an elliptic curve without {bpref "ec.complex_multiplication"}[complex multiplication] that is defined over a {bpref "nf"}[number field], then the image of $`\rho_E` is an {bpref "gl2.open"}[open subgroup] of $`\GL(2,\hat{\Z})` that has an associated {bpref "gl2.level"}[level], {bpref "gl2.index"}[index], and {bpref "gl2.genus"}[genus].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.modGaloisRepresentation`, `WeierstrassCurve.modGaloisRepresentationGL`, `WeierstrassCurve.tateModuleGaloisRepresentation`, `WeierstrassCurve.tateModuleGaloisRepresentationGL`, `WeierstrassCurve.adelicGaloisRepresentationGL`, `WeierstrassCurve.isLocallyConstant_modGaloisRepresentation`, `WeierstrassCurve.continuous_tateModuleGaloisRepresentationGL`, `WeierstrassCurve.continuous_adelicGaloisRepresentationGL`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.modGaloisRepresentation`, `WeierstrassCurve.modGaloisRepresentationGL`, `WeierstrassCurve.tateModuleGaloisRepresentation`, `WeierstrassCurve.tateModuleGaloisRepresentationGL`, `WeierstrassCurve.adelicGaloisRepresentationGL`, `WeierstrassCurve.isLocallyConstant_modGaloisRepresentation`, `WeierstrassCurve.continuous_tateModuleGaloisRepresentationGL`, `WeierstrassCurve.continuous_adelicGaloisRepresentationGL`, `WeierstrassCurve.continuous_tateModuleGaloisRepresentation_apply`.
 
 Tau Ceti Review: [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://taucetiproject.org/review/#/d/WeierstrassCurve.tateModuleGaloisRepresentation).
 
@@ -620,14 +620,14 @@ Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/T
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.geom_endomorphism_ring"}[] {uses "ec.endomorphism_ring"}[]
 :::
 
-:::definition "ec.global_minimal_model" (lean := "WeierstrassCurve.IsGlobalMinimal, WeierstrassCurve.IsGlobalMinimal.isIntegral, WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one, WeierstrassCurve.globalMinimalityClass, WeierstrassCurve.globalMinimalityClass_eq_one_iff, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.classGroupMk_eq_globalMinimalityClass")
+:::definition "ec.global_minimal_model" (lean := "WeierstrassCurve.IsGlobalMinimal, WeierstrassCurve.IsGlobalMinimal.isIntegral, WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one, WeierstrassCurve.globalMinimalityClass, WeierstrassCurve.globalMinimalityClass_eq_one_iff, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.classGroupMk_eq_globalMinimalityClass, WeierstrassCurve.globalMinimalityClass_eq_classGroupMk_iff, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.isMinimal, WeierstrassCurve.exists_isGlobalMinimal_smul")
 *Global minimal model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.global_minimal_model))
 
 A *global minimal model* for an {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` is a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation] for $`E` which is {bpref "ec.integral_model"}[integral] and is a {bpref "ec.local_minimal_model"}[local minimal model] at all primes of $`K`.
 
 When $`K` has {bpref "nf.class_number"}[class number] $`1` all elliptic curves over $`K` have global minimal models.  In general, there is an {bpref "ec.obstruction_class"}[obstruction] to the existence of a global minimal model for each elliptic curve $`E` defined over $`K`, which is an {bpref "nf.ideal_class_group"}[ideal class] of $`K`.  In case this class is nontrivial for $`E`, there is a {bpref "ec.semi_global_minimal_model"}[semi-global minimal model] for $`E`, which is minimal at all primes except one, the ideal class of that one prime being the {bpref "ec.obstruction_class"}[obstruction class].
 
-Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.globalMinimalityClass`](https://taucetiproject.org/review/#/d/WeierstrassCurve.globalMinimalityClass).
+Tau Ceti Review: [`WeierstrassCurve.IsGlobalMinimal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.IsGlobalMinimal), [`WeierstrassCurve.globalMinimalityClass`](https://taucetiproject.org/review/#/d/WeierstrassCurve.globalMinimalityClass), [`WeierstrassCurve.exists_isGlobalMinimal_smul`](https://taucetiproject.org/review/#/d/WeierstrassCurve.exists_isGlobalMinimal_smul).
 
 Depends on: {uses "ec"}[] {uses "ec.integral_model"}[] {uses "ec.local_minimal_model"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "nf.class_number"}[] {uses "nf.ideal_class_group"}[]
 :::
@@ -724,7 +724,7 @@ Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiprojec
 Depends on: {uses "ec"}[] {uses "ec.conductor"}[] {uses "ec.discriminant"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "ring.ideal"}[] {uses "st_group.definition"}[]
 :::
 
-:::definition "ec.isogeny" (lean := "TauCeti.Isogeny, WeierstrassCurve.IsIsogenous, TauCeti.Isogeny.degree, TauCeti.Isogeny.IsCyclic, WeierstrassCurve.isogenySetoid, TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq, WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree, WeierstrassCurve.IsIsogenous.infinite_setOfPred_isCyclic_degree")
+:::definition "ec.isogeny" (lean := "TauCeti.Isogeny, WeierstrassCurve.IsIsogenous, TauCeti.Isogeny.degree, TauCeti.Isogeny.IsCyclic, WeierstrassCurve.isogenySetoid, TauCeti.Isogeny.Hom.pointMapHom, TauCeti.Isogeny.Hom.map, TauCeti.Isogeny.kernelField, TauCeti.Isogeny.Hom, TauCeti.Isogeny.equivAbelianVarietyHom, TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq, WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree, WeierstrassCurve.IsIsogenous.infinite_setOfPred_isCyclic_degree, TauCeti.Isogeny.map_mem_geometricKer_iff, TauCeti.Isogeny.kernelField_le_iff_forall_exists_map_eq, TauCeti.Isogeny.isGalois_kernelField, TauCeti.Isogeny.kernelField_ne_bot, TauCeti.Isogeny.not_kernelField_le, TauCeti.Isogeny.card_geometricKer, TauCeti.Isogeny.card_geometricKer_eq_separableDegree, TauCeti.Isogeny.isSeparable_of_coprime_degree, WeierstrassCurve.finite_isogenyClass, TauCeti.Isogeny.Hom.add_pointMap, TauCeti.Isogeny.Hom.comp_pointMap, TauCeti.Isogeny.Hom.ofIsogeny_ne_zero, TauCeti.Isogeny.toAbelianVarietyHom_id, TauCeti.Isogeny.toAbelianVarietyHom_comp, TauCeti.Isogeny.deg_toAbelianVarietyHom, WeierstrassCurve.isIsogenous_toAbelianVariety_iff")
 *Isogeny between elliptic curves.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny))
 
 Let $`E_1` and $`E_2` be two {bpref "ec"}[elliptic curves] defined over a field $`K`. An *isogeny* (over $`K`) between $`E_1` and $`E_2` is a non-constant morphism $`f\colon E_1 \to E_2` defined over $`K`, i.e., a morphism of curves given by rational functions with coefficients in $`K`, such that $`f(O_{E_1})= O_{E_2}`.  Elliptic curves $`E_1` and $`E_2` are called *isogenous* if there exists an isogeny $`f\colon E_1 \to E_2`.
@@ -741,7 +741,7 @@ Isogenies from an elliptic curve $`E` to itself are called {bpref "ec.endomorphi
 
 An isogeny of elliptic curves is a special case of an {bpref "av.isogeny"}[isogeny of abelian varieties].
 
-Tau Ceti Review: [`TauCeti.Isogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny), [`TauCeti.Isogeny.degree`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.degree).
+Tau Ceti Review: [`TauCeti.Isogeny`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny), [`TauCeti.Isogeny.degree`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.degree), [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom).
 
 Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.endomorphism_ring"}[] {uses "group.homomorphism"}[] {uses "nf"}[] {uses "nf.is_galois"}[]
 :::
@@ -756,7 +756,7 @@ The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 :::
 
-:::definition "ec.isogeny_class_degree" (lean := "WeierstrassCurve.isogenyMatrixLcm, WeierstrassCurve.isogenyMatrix, WeierstrassCurve.isogenyClassDegree, WeierstrassCurve.isLeast_isogenyMatrix, WeierstrassCurve.finite_isogenyClass, WeierstrassCurve.isogenyMatrixLcm_eq_lcm, WeierstrassCurve.isogenyMatrixLcm_pos, WeierstrassCurve.isogenyMatrixLcm_eq_isogenyClassDegree")
+:::definition "ec.isogeny_class_degree" (lean := "WeierstrassCurve.isogenyMatrixLcm, WeierstrassCurve.isogenyMatrix, WeierstrassCurve.isogenyClassDegree, WeierstrassCurve.isLeast_isogenyMatrix, WeierstrassCurve.finite_isogenyClass, WeierstrassCurve.isogenyMatrixLcm_eq_lcm, WeierstrassCurve.isogenyMatrixLcm_pos, WeierstrassCurve.isogenyMatrixLcm_eq_isogenyClassDegree, WeierstrassCurve.isogenyMatrixLcm_eq_of_isIsogenous")
 *Isogeny class degree.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny_class_degree))
 
 The *isogeny class degree* of an {bpref "ec.isogeny_class"}[isogeny class] of {bpref "ec"}[elliptic curves] is the least common multiple of the degrees of all rational cyclic {bpref "ec.isogeny"}[isogenies] between elliptic curves in the isogeny class.
@@ -948,7 +948,7 @@ For an elliptic curve defined over $`\Q`, the root number at a prime $`p` is als
 Depends on: {uses "cmf"}[] {uses "cmf.atkin-lehner"}[] {uses "ec"}[] {uses "ec.additive_reduction"}[] {uses "ec.good_reduction"}[] {uses "ec.nonsplit_multiplicative_reduction"}[] {uses "ec.split_multiplicative_reduction"}[] {uses "nf"}[] {uses "nf.prime"}[]
 :::
 
-:::definition "ec.maximal_elladic_galois_rep" (lean := "WeierstrassCurve.IsMaximalTateModuleGaloisRepresentation, WeierstrassCurve.tateModuleGeometricEndCentralizer, WeierstrassCurve.tateModuleGaloisRepresentation, WeierstrassCurve.GeometricEnd, WeierstrassCurve.tateModuleGeometricEndAction, WeierstrassCurve.isMaximalTateModuleGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.range_tateModuleGaloisRepresentation_le_tateModuleGeometricEndCentralizer, WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_adjoin_I_le")
+:::definition "ec.maximal_elladic_galois_rep" (lean := "WeierstrassCurve.IsMaximalTateModuleGaloisRepresentation, WeierstrassCurve.tateModuleGeometricEndCentralizer, WeierstrassCurve.tateModuleGaloisRepresentation, WeierstrassCurve.GeometricEnd, WeierstrassCurve.tateModuleGeometricEndAction, WeierstrassCurve.isMaximalTateModuleGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.range_tateModuleGaloisRepresentation_le_tateModuleGeometricEndCentralizer, WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_adjoin_I_le, WeierstrassCurve.tateModuleGeometricEndCentralizer_eq_top, WeierstrassCurve.range_tateModuleGaloisRepresentation_le_of_forall_mem_range, WeierstrassCurve.pointMap_map_of_invariantDifferentialScalar_mem_range")
 *Maximal $`l`-adic Galois representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.maximal_elladic_galois_rep))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] over a {bpref "nf"}[number field] $`K`, let $`\ell` be prime, and let
@@ -966,7 +966,7 @@ Tau Ceti Review: [`WeierstrassCurve.tateModuleGaloisRepresentation`](https://tau
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "ec.geom_endomorphism_ring"}[] {uses "nf"}[]
 :::
 
-:::definition "ec.maximal_galois_rep" (lean := "WeierstrassCurve.IsMaximalModGaloisRepresentation, WeierstrassCurve.isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.modGaloisImageGL_eq_top_of_not_hasGeometricCM, WeierstrassCurve.isSplitIn_or_isInertIn_or_isRamifiedIn_geometricEnd, WeierstrassCurve.isSplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.isNonsplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus, WeierstrassCurve.isBorelSubgroup_modGaloisImageGL_iff")
+:::definition "ec.maximal_galois_rep" (lean := "WeierstrassCurve.IsMaximalModGaloisRepresentation, WeierstrassCurve.torsionGeometricEndCentralizer, WeierstrassCurve.GeometricEnd, TauCeti.Isogeny.Hom.torsionRepresentation, Nat.IsSplitIn, Nat.IsInertIn, Nat.IsRamifiedIn, WeierstrassCurve.isMaximalModGaloisRepresentation_iff_of_not_hasGeometricCM, WeierstrassCurve.modGaloisImageGL_eq_top_of_not_hasGeometricCM, WeierstrassCurve.isSplitIn_or_isInertIn_or_isRamifiedIn_geometricEnd, WeierstrassCurve.isSplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.isNonsplitCartanNormalizer_modGaloisImageGL, WeierstrassCurve.exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus, WeierstrassCurve.isBorelSubgroup_modGaloisImageGL_iff, WeierstrassCurve.exists_linearEquiv_geometricEndTorsion, WeierstrassCurve.map_torsionGeometricEndCentralizer, WeierstrassCurve.exists_mem_geometricEndFixingSubgroup_det_eq_of_discr")
 *Maximal Galois representation.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.maximal_galois_rep))
 
 Let $`E` be an {bpref "ec"}[elliptic curve] over a {bpref "nf"}[number field] $`K`, let $`\ell` be prime, and let
@@ -980,6 +980,8 @@ If E does not have {bpref "ec.complex_multiplication"}[potential complex multipl
 In general, let $`\mathcal{O}` be the {bpref "ec.geom_endomorphism_ring"}[geometric endomorphism ring].  Then $`E[\ell]` is an $`\mathcal{O}`-module and we view $`\Aut_{\mathcal{O}}(E[\ell]) \leq \Aut(E[\ell]) \simeq \GL_2(\F_{\ell})`.  We say that $`\bar\rho_{E,\ell}` is *maximal* if its image contains $`\SL_2(\F_{\ell}) \cap \Aut_{\mathcal{O}}(E[\ell])`.
 
 For $`K=\Q`, the image of a maximal $`\bar\rho_{E,\ell}` is $`\GL_2(\F_{\ell})`, a {bpref "gl2.borel"}[Borel subgroup], the {bpref "gl2.normalizer_split_cartan"}[normalizer of a split Cartan subgroup], or the {bpref "gl2.normalizer_nonsplit_cartan"}[normalizer of a non-split Cartan subgroup], depending on whether $`\mathcal{O}=\Z` or $`\mathcal{O}\ne \Z` and $`\ell` is ramified, split, or inert in $`\mathcal{O}`, respectively.
+
+Tau Ceti Review: [`WeierstrassCurve.GeometricEnd`](https://taucetiproject.org/review/#/d/WeierstrassCurve.GeometricEnd), [`TauCeti.Isogeny.Hom.torsionRepresentation`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom.torsionRepresentation).
 
 Depends on: {uses "ec"}[] {uses "ec.complex_multiplication"}[] {uses "ec.galois_rep"}[] {uses "ec.geom_endomorphism_ring"}[] {uses "gl2.borel"}[] {uses "gl2.normalizer_nonsplit_cartan"}[] {uses "gl2.normalizer_split_cartan"}[] {uses "nf"}[]
 :::
@@ -1131,7 +1133,7 @@ $$`\Omega(E/K) = \left|\frac{N(\Delta(E))}{N(\mathfrak{d}(E))}\right|^{1/12}\pro
 
 where $`\mathfrak{d}` is the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] of $`E` and $`N(\mathfrak{d})` denotes its norm.  This quantity is independent of the model of $`E`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.globalPeriod`, `WeierstrassCurve.localPeriod`, `WeierstrassCurve.complexPeriod`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.periodCovolume_eq_covolume_periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.complexPeriod_eq_two_mul_covolume_periodLattice`.
 
 Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod).
 
@@ -1373,7 +1375,7 @@ Tau Ceti Review: [`WeierstrassCurve.minimalDiscriminantIdeal`](https://taucetipr
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.q.minimal_weierstrass_equation"}[]
 :::
 
-:::definition "ec.q.endomorphism_ring" (lean := "TauCeti.Isogeny.Hom, WeierstrassCurve.GeometricEnd, WeierstrassCurve.intRingEquivOfNotHasCM, WeierstrassCurve.bijective_intCast_of_rat, WeierstrassCurve.pointMap_intRingEquivOfNotHasCM, TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny, WeierstrassCurve.not_hasCM_of_rat, WeierstrassCurve.Affine.invariantDifferentialScalarHom")
+:::definition "ec.q.endomorphism_ring" (lean := "TauCeti.Isogeny.Hom, WeierstrassCurve.GeometricEnd, WeierstrassCurve.intRingEquivOfNotHasCM, WeierstrassCurve.HasGeometricCM, TauCeti.Isogeny.Hom.pullbackDifferential, WeierstrassCurve.bijective_intCast_of_rat, WeierstrassCurve.pointMap_intRingEquivOfNotHasCM, TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny, WeierstrassCurve.not_hasCM_of_rat, WeierstrassCurve.Affine.invariantDifferentialScalarHom, WeierstrassCurve.Affine.invariantDifferentialScalar_mem_integralClosure, WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective")
 *Endomorphism ring of an elliptic curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.endomorphism_ring))
 
 The *endomorphism ring* $`\End(E)` of an {bpref "ec"}[elliptic curve] $`E` is the ring of all {bpref "ec.endomorphism"}[endomorphisms] of $`E` defined over $`K`.  For endomorphisms defined over extensions, we speak of the {bpref "ec.geom_endomorphism_ring"}[geometric endomorphism ring] of $`E`.
@@ -1382,7 +1384,7 @@ For elliptic curves defined over $`\Q`, this ring is always isomorphic to $`\Z` 
 
 This is a special case of the {bpref "ag.endomorphism_ring"}[endomorphism ring] of an {bpref "ag.abelian_variety"}[abelian variety].
 
-Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom), [`WeierstrassCurve.GeometricEnd`](https://taucetiproject.org/review/#/d/WeierstrassCurve.GeometricEnd).
+Tau Ceti Review: [`TauCeti.Isogeny.Hom`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom), [`WeierstrassCurve.GeometricEnd`](https://taucetiproject.org/review/#/d/WeierstrassCurve.GeometricEnd), [`WeierstrassCurve.HasGeometricCM`](https://taucetiproject.org/review/#/d/WeierstrassCurve.HasGeometricCM), [`TauCeti.Isogeny.Hom.pullbackDifferential`](https://taucetiproject.org/review/#/d/TauCeti.Isogeny.Hom.pullbackDifferential).
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.endomorphism_ring"}[] {uses "ec"}[] {uses "ec.endomorphism"}[] {uses "ec.geom_endomorphism_ring"}[]
 :::
@@ -1403,7 +1405,9 @@ $$`h_{\mathrm{stable}}(E) = \frac{1}{12}(\log\mathrm{denom}(j)-\log(|\Delta|)) -
 where $`j` is the {bpref "ec.j_invariant"}[$`j`-invariant] of $`E`, $`\Delta` the {bpref "ec.discriminant"}[discriminant] of any model of $`E` and $`A` the covolume of the period lattice of that model.
 The stable height is independent of the model of $`E`, and the unstable and stable heights are equal for {bpref "ec.semistable"}[semistable] curves, for which $`\mathrm{denom}(j)=|\Delta|`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.latticeFaltingsHeight`, `WeierstrassCurve.latticeStableFaltingsHeight`, `WeierstrassCurve.neronLattice`, `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.latticeStableFaltingsHeight_variableChange`, `WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq`, `WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge · Tau Ceti): `WeierstrassCurve.latticeFaltingsHeight`, `WeierstrassCurve.latticeStableFaltingsHeight`, `WeierstrassCurve.neronLattice`, `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.latticeStableFaltingsHeight_variableChange`, `WeierstrassCurve.IsSemistable.latticeStableFaltingsHeight_eq`, `WeierstrassCurve.IsSemistable.den_j_eq_abs_Δ`, `WeierstrassCurve.latticeFaltingsHeight_variableChange`, `WeierstrassCurve.covolume_periodLattice_map_variableChange`, `WeierstrassCurve.latticeStableFaltingsHeight_reducedMinimalModel`, `WeierstrassCurve.latticeStableFaltingsHeight_eq_latticeFaltingsHeight_add`, `WeierstrassCurve.IsSemistable.den_j_eq_absNorm_minimalDiscriminantIdeal`, `WeierstrassCurve.IsGlobalMinimal.neronLattice_eq`, `WeierstrassCurve.absNorm_minimalDiscriminantIdeal`, `PeriodPair.covolume_lattice`.
+
+Tau Ceti Review: [`WeierstrassCurve.absNorm_minimalDiscriminantIdeal`](https://taucetiproject.org/review/#/d/WeierstrassCurve.absNorm_minimalDiscriminantIdeal).
 
 Depends on: {uses "ec"}[] {uses "ec.discriminant"}[] {uses "ec.j_invariant"}[] {uses "ec.q.period_lattice"}[] {uses "ec.semistable"}[]
 :::
@@ -1663,7 +1667,9 @@ The *real period*  of $`E` is defined to be $`2x` in each case, so is equal to t
 
 Note that the period lattice depends on the choice of Weierstrass model of $`E`; different models have {bpref "ec.q.real_period"}[homothetic] lattices.  For elliptic curves defined over $`\Q`, the period lattice associated to a {bpref "ec.global_minimal_model"}[global minimal model] of $`E` is called the *N\'e;ron lattice* of $`E`.  The real period of the Ne;ron lattice is denoted $`\Omega_E`, and appears in the Birch Swinnerton-Dyer conjecture for $`E`.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP`, `WeierstrassCurve.exists_basis_periodLattice_of_pos`, `WeierstrassCurve.exists_basis_periodLattice_of_neg`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.periodLattice`, `WeierstrassCurve.Projective.invariantDifferential`, `WeierstrassCurve.Projective.expQuotientKerDiffeomorph`, `WeierstrassCurve.realPeriod`, `WeierstrassCurve.realComponentCount`, `WeierstrassCurve.neronLattice`, `WeierstrassCurve.minimalRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.Projective.exists_expQuotientKerDiffeomorph_mk_eq_some_weierstrassP`, `WeierstrassCurve.exists_basis_periodLattice_of_pos`, `WeierstrassCurve.exists_basis_periodLattice_of_neg`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.realPeriod_eq_of_basis_of_neg`, `WeierstrassCurve.Projective.invariantDifferential_eq_inv_smul_mvfderiv`, `WeierstrassCurve.Projective.ker_exp`, `WeierstrassCurve.variableChange_periodLattice`, `WeierstrassCurve.IsGlobalMinimal.neronLattice_eq`, `WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_monodromyIntegral_invariantDifferential`, `WeierstrassCurve.Projective.range_periodHom_invariantDifferential`, `WeierstrassCurve.Projective.exists_exp_eq_some_weierstrassP`, `WeierstrassCurve.finrank_periodLattice`, `WeierstrassCurve.variableChange_periodLattice_ne`, `WeierstrassCurve.exists_basis_neronLattice_of_pos`, `WeierstrassCurve.exists_basis_neronLattice_of_neg`, `WeierstrassCurve.minimalRealPeriod_eq_of_basis_of_pos`, `WeierstrassCurve.minimalRealPeriod_eq_of_basis_of_neg`.
+
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod).
 
 Depends on: {uses "ec"}[] {uses "ec.global_minimal_model"}[] {uses "ec.q.discriminant"}[] {uses "ec.q.real_period"}[] {uses "ec.weierstrass_coeffs"}[] {uses "group.rank"}[]
 :::
@@ -1675,9 +1681,9 @@ For an elliptic curve $`E` defined over $`\R` with period lattice $`\Lambda`, th
 
 When an elliptic curve is defined by means of a {bpref "ec.weierstrass_coeffs"}[Weierstrass equation], the period lattice $`\Lambda` is the lattice of periods of the invariant differential $`dx/(2y+a_1x+a_3)`.  Different Weierstrass models defining {bpref "ec.weierstrass_isomorphism"}[isomorphic]  curves have period lattices which are *homothetic*, meaning that they differ by a nonzero multiplicative constant.  When we speak of *the* period lattice or *the* real period for an elliptic curve defined over $`\Q`, we always mean the lattice and period associated with a {bpref "ec.q.minimal_weierstrass_equation"}[minimal] equation.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.realPeriod`, `WeierstrassCurve.periodLattice`, `Submodule.leastPositiveRealPeriod`, `WeierstrassCurve.reducedMinimalModel`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.periodLattice_map_variableChange`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `WeierstrassCurve.realPeriod`, `WeierstrassCurve.periodLattice`, `Submodule.leastPositiveRealPeriod`, `WeierstrassCurve.reducedMinimalModel`, `WeierstrassCurve.realComponentCount`, `WeierstrassCurve.realPeriodLIntegral`, `WeierstrassCurve.minimalRealPeriod`, `WeierstrassCurve.card_connectedComponents_eq_realComponentCount`, `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod`, `WeierstrassCurve.Projective.range_homologyPeriodHom_invariantDifferential`, `WeierstrassCurve.periodLattice_map_variableChange`, `WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`, `WeierstrassCurve.variableChange_periodLattice`.
 
-Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel).
+Tau Ceti Review: [`WeierstrassCurve.realPeriod`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriod), [`WeierstrassCurve.reducedMinimalModel`](https://taucetiproject.org/review/#/d/WeierstrassCurve.reducedMinimalModel), [`WeierstrassCurve.realPeriodLIntegral`](https://taucetiproject.org/review/#/d/WeierstrassCurve.realPeriodLIntegral).
 
 Depends on: {uses "ec.q.minimal_weierstrass_equation"}[] {uses "ec.weierstrass_coeffs"}[] {uses "ec.weierstrass_isomorphism"}[]
 :::
@@ -1951,7 +1957,7 @@ An *elliptic scheme* over a scheme $`S` is a smooth proper morphism $`E \to S` w
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
 :::
 
-:::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal")
+:::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.ord_Δ_eq_count_minimalDiscriminantIdeal_add_twelve, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.isMinimal, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.isSemiGlobalMinimal, WeierstrassCurve.globalMinimalityClass_eq_classGroupMk_iff, WeierstrassCurve.exists_globalMinimalityClass_eq")
 *Semi-global minimal model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.semi_global_minimal_model))
 
 An {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` of {bpref "nf.class_number"}[class number] $`h(K)` greater than $`1` may not have a {bpref "ec.global_minimal_model"}[global minimal model].  In this case there still exist *semi-global minimal models* for $`E` which are {bpref "ec.local_minimal_model"}[local minimal models] at all except one prime.  At this prime, the {bpref "ec.discriminant"}[discriminant] valuation exceeds that of the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] by $`12`.
@@ -2074,7 +2080,7 @@ Tau Ceti Review: [`WeierstrassCurve.quadraticTwist`](https://taucetiproject.org/
 Depends on: {uses "av.twist"}[] {uses "ec"}[] {uses "ec.j_invariant"}[] {uses "g2c.aut_grp"}[] {uses "ring.characteristic"}[] {uses "ring.field"}[]
 :::
 
-:::definition "ec.weierstrass_coeffs" (lean := "WeierstrassCurve, WeierstrassCurve.coeffVector, WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero, WeierstrassCurve.Projective.nonsingular_zero, WeierstrassCurve.range_projModelZero, WeierstrassCurve.isGeometricallyNonsingular_projModel_iff, WeierstrassCurve.isEllipticCurve_projModelZero, WeierstrassCurve.exists_iso_projModel_iff_exists_variableChange")
+:::definition "ec.weierstrass_coeffs" (lean := "WeierstrassCurve, WeierstrassCurve.coeffVector, WeierstrassCurve.projModel, WeierstrassCurve.VariableChange, WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero, WeierstrassCurve.Projective.nonsingular_zero, WeierstrassCurve.range_projModelZero, WeierstrassCurve.isGeometricallyNonsingular_projModel_iff, WeierstrassCurve.isEllipticCurve_projModelZero, WeierstrassCurve.exists_iso_projModel_iff_exists_variableChange, WeierstrassCurve.Δ_ne_zero_iff_freeLocus_baseChange_eq_univ, WeierstrassCurve.smooth_projModelOver_iff")
 *Weierstrass equation or model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.weierstrass_coeffs))
 
 A *Weierstrass equation* or *Weierstrass model* over a field $`k` is a plane curve $`E` of the form
@@ -2091,7 +2097,7 @@ A Weierstrass model is smooth if and only if its {bpref "ec.discriminant"}[discr
 
 Two smooth Weierstrass models define isomorphic elliptic curves if and only if they are {bpref "ec.weierstrass_isomorphism"}[isomorphic] as Weierstrass models.
 
-Tau Ceti Review: [`WeierstrassCurve`](https://taucetiproject.org/review/#/d/WeierstrassCurve).
+Tau Ceti Review: [`WeierstrassCurve`](https://taucetiproject.org/review/#/d/WeierstrassCurve), [`WeierstrassCurve.VariableChange`](https://taucetiproject.org/review/#/d/WeierstrassCurve.VariableChange).
 
 Depends on: {uses "ec"}[]
 :::

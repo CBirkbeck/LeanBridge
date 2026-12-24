@@ -157,7 +157,7 @@ where $`(x)_n = x(x+1)\cdots(x+n-1)` is the Pochhammer symbol.
 Depends on: {uses "hgm.cusp_index"}[] {uses "hgm.degree"}[]
 :::
 
-:::definition "hgm.field.label" (lean := "Hypergeometric.Parameters.lmfdbMotiveLabel, Hypergeometric.Parameters.lmfdbLabel, Hypergeometric.abtLabel, Hypergeometric.normalizeMotive, Hypergeometric.Parameters.lmfdbMotiveLabel_eq_lmfdbMotiveLabel_iff, Hypergeometric.Parameters.lmfdbMotiveLabel_eq, Hypergeometric.lmfdbMotiveLabel_exampleParameters, Hypergeometric.lmfdbLabel_exampleParameters")
+:::definition "hgm.field.label" (lean := "Hypergeometric.Parameters.lmfdbMotiveLabel, Hypergeometric.Parameters.lmfdbLabel, Hypergeometric.abtLabel, Hypergeometric.normalizeMotive, Hypergeometric.Parameters.IsNormal, Hypergeometric.Parameters.normalize, Hypergeometric.abLabel, Hypergeometric.parseFamilyLabel, Hypergeometric.parseMotiveLabel, Hypergeometric.Parameters.lmfdbMotiveLabel_eq_lmfdbMotiveLabel_iff, Hypergeometric.Parameters.lmfdbMotiveLabel_eq, Hypergeometric.lmfdbMotiveLabel_exampleParameters, Hypergeometric.lmfdbLabel_exampleParameters, Hypergeometric.parseFamilyLabel_abLabel, Hypergeometric.parseMotiveLabel_abtLabel, Hypergeometric.Parameters.normalize_normalize, Hypergeometric.Parameters.lmfdbLabel_eq_lmfdbLabel_iff, Hypergeometric.Parameters.normalize_swap, Hypergeometric.normalizeMotive_exampleParameters, Hypergeometric.lmfdbLabel_swap_jumpExampleParameters")
 *Label of a hypergeometric motive.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/hgm.field.label))
 
 {bpref "hgm.motive"}[Hypergeometric motives] $`H(A,B,t) \in M(\Q,\Q)` are labeled following the pattern of $`H([3,3],[2,2,4],-1/3)` having label A3.3\_B2.2.4\_t-1.3  and the corresponding {bpref "hgm.familes"}[family] having label A3.3\_B2.2.4 .
