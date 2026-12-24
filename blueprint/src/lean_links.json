@@ -252,10 +252,14 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.prodIsoListProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+    "LeanBridge.AbelianVariety.isSimple_iff_forall_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleProd",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim_listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "ag.singular_point": {
     "AlgebraicGeometry.Scheme.IsNonsingularAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularPoint",
@@ -566,10 +570,14 @@
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod": "TauCeti.AlgebraicGeometry.AbelianVariety.Product",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim": "TauCeti.AlgebraicGeometry.AbelianVariety.Basic",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.prodIsoListProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.isSimple_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.not_isSimple_trivial": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
     "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
-    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
+    "LeanBridge.AbelianVariety.isSimple_iff_forall_prod": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleProd",
+    "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim_listProd": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple"
   },
   "av.twist": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsTwist": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Twist",

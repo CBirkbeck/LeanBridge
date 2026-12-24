@@ -38,6 +38,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealEndomorphismAlgebra
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.RealMultiplication
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.SimpleProd
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Twist
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Analytification.Equivalence
@@ -1697,6 +1698,7 @@ run_meta do
     "LeanBridge.AbelianVariety.IsSimple",
     "LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod",
     "LeanBridge.AbelianVariety.isSimple_congr",
+    "LeanBridge.AbelianVariety.isSimple_iff_forall_prod",
     "LeanBridge.AbelianVariety.isSimple_of_dim_eq_one",
     "LeanBridge.AbelianVariety.not_isSimple_trivial",
     "LinearMap.BilinForm",
@@ -1770,13 +1772,16 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra",
     "TauCeti.AlgebraicGeometry.AbelianVariety.baseChange",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim",
     "TauCeti.AlgebraicGeometry.AbelianVariety.dim_baseChange",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.dim_listProd",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_congr",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySimple_of_dim_eq_one",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff",
     "TauCeti.AlgebraicGeometry.AbelianVariety.listProd",
     "TauCeti.AlgebraicGeometry.AbelianVariety.prod",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.prodIsoListProd",
     "TauCeti.CharacterField",
     "TauCeti.GlobalNumberFields.NumberFieldOrder.conductor",
     "TauCeti.PermutationWreathProduct",

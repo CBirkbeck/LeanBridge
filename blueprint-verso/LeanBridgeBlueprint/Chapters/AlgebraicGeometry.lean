@@ -689,12 +689,12 @@ Then, *(connected) Shimura varieties* are quotients of Hermitian symmetric domai
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `IsHermitianSymmetricDomain`, `biholomorphismGroup`, `Subgroup.IsDefinedOverRat`, `IsArithmeticSubgroup`, `IsConnectedShimuraVarietyGroup`, `ConnectedShimuraVariety`, `isHermitianSymmetricDomain_polydisc`, `isConnectedShimuraVarietyGroup_bot_ball_zero`.
 :::
 
-:::definition "ag.simple" (lean := "LeanBridge.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, LeanBridge.AbelianVariety.isSimple_congr, LeanBridge.AbelianVariety.not_isSimple_trivial, LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod, LeanBridge.AbelianVariety.isSimple_of_dim_eq_one")
+:::definition "ag.simple" (lean := "LeanBridge.AbelianVariety.IsSimple, TauCeti.AlgebraicGeometry.AbelianVariety.listProd, TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous, TauCeti.AlgebraicGeometry.AbelianVariety.prod, TauCeti.AlgebraicGeometry.AbelianVariety.dim, TauCeti.AlgebraicGeometry.AbelianVariety.prodIsoListProd, LeanBridge.AbelianVariety.isSimple_congr, LeanBridge.AbelianVariety.not_isSimple_trivial, LeanBridge.AbelianVariety.IsSimple.not_isIsogenous_prod, LeanBridge.AbelianVariety.isSimple_iff_forall_prod, LeanBridge.AbelianVariety.isSimple_of_dim_eq_one, TauCeti.AlgebraicGeometry.AbelianVariety.dim_listProd")
 *Simple.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.simple))
 
 An {bpref "ag.abelian_variety"}[abelian variety] is *simple* if it is nonzero and not isogenous to a product of abelian varieties of lower dimension.
 
-Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod).
+Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.prod`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.prod), [`TauCeti.AlgebraicGeometry.AbelianVariety.dim`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.dim).
 
 Depends on: {uses "ag.abelian_variety"}[]
 :::
