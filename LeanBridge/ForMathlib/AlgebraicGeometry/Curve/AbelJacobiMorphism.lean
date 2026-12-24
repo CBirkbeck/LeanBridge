@@ -14,7 +14,7 @@ of `J`, bijective at every `T` over which `X` has a point. This file constructs 
 morphism `X ⟶ J` of the knowl's second paragraph ("A choice of rational point on `X` determines a
 morphism `X → J` called an Abel–Jacobi map; it is an embedding if and only if `g ≥ 1`"). It proves
 the "only if" of the embedding, and of its "if" that the morphism is universally injective and
-finite.
+finite; `AbelJacobiEmbedding.lean` proves the "if".
 
 As `X` has a point over every `T` (the base change of `x₀`), `φ` identifies `Pic⁰_{X/K}` with the
 functor of points of `J`, which is an fppf sheaf. So `Pic⁰_{X/K}` is an fppf sheaf, it agrees with
@@ -34,18 +34,19 @@ When `dim_K H¹(X, 𝒪_X) ≥ 1`, every field-valued fibre of `X` has positive 
 universally injective and finite by Tau Ceti's
 `TauCeti.AlgebraicGeometry.universallyInjective_abelJacobi` and
 `TauCeti.AlgebraicGeometry.isFinite_abelJacobi`. It is therefore a closed immersion if and only if
-it is a monomorphism, which is not proved here: it needs injectivity on `T`-points for every `T`,
-for instance on tangent vectors. When `dim_K H¹(X, 𝒪_X) = 0`, `Pic⁰_{X/K}(K)` is trivial
+it is a monomorphism, which `AbelJacobiEmbedding.lean` proves from its injectivity on tangent
+vectors (`AbelJacobiTangent.lean`). When `dim_K H¹(X, 𝒪_X) = 0`, `Pic⁰_{X/K}(K)` is trivial
 (`AlgebraicGeometry.Scheme.subsingleton_relativePicardDegreeZeroFunctor_obj_of_genus_eq_zero`) and
 `X ≅ ℙ¹_K` has two distinct rational points with the same image: the morphism is neither a
 monomorphism, nor a closed immersion, nor an isomorphism, and the Abel–Jacobi map is not injective
 on rational points.
 
 Of "an isomorphism if and only if `g = 1`", only the case `g = 0` of the "only if" is formalised;
-the rest needs the dimension of the Jacobian, and the "if" also the embedding (on rational points,
-bijectivity in genus one is `AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`). The
-existence of the Jacobian is not formalised either: no curve is shown here to have one, so no
-example meets the hypothesis `hφ` of the morphism, the bijectivity of `φ`.
+the rest needs the dimension of the Jacobian (the embedding, which the "if" also needs, is in
+`AbelJacobiEmbedding.lean`; on rational points, bijectivity in genus one is
+`AlgebraicGeometry.Scheme.abelJacobiRationalPoint_bijective`). The existence of the Jacobian is not
+formalised either: no curve is shown here to have one, so no example meets the hypothesis `hφ` of
+the morphism, the bijectivity of `φ`.
 
 ## Main definitions
 
