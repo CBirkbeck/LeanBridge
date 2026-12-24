@@ -7,14 +7,13 @@ import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension
 
 Let `A` be an abelian variety over a field `K` of characteristic zero whose rational endomorphism
 algebra `End0 A = ℚ ⊗ End(A)` is a division algebra. Then `A` is simple in the sense of LMFDB
-`ag.simple` (`LeanBridge.AbelianVariety.IsSimple`): it is not
-isogenous, in either direction, to a product of abelian varieties of lower dimension. An isogeny
-becomes an isomorphism with rational coefficients, so the endomorphism algebra of such a product
-would be a division algebra too. Up to factors of dimension zero, the product is `B × C` with `B`
-and `C` of positive dimension, and the projections onto `B` and `C`, followed by the inclusions,
-give two endomorphisms of `B × C` whose composite is zero. Neither is zero with rational
-coefficients, since `End0 B` and `End0 C` are nonzero in characteristic zero
-(`TauCeti.AlgebraicGeometry.AbelianVariety.nontrivial_end0`).
+`ag.simple` (`LeanBridge.AbelianVariety.IsSimple`): it is not isogenous, in either direction, to a
+product of abelian varieties of lower dimension. An isogeny becomes an isomorphism with rational
+coefficients, so the endomorphism algebra of such a product would be a division algebra too. Up to
+factors of dimension zero, the product is `B × C` with `B` and `C` of positive dimension, and the
+projections onto `B` and `C`, followed by the inclusions, give two endomorphisms of `B × C` whose
+composite is zero. Neither is zero with rational coefficients, since `End0 B` and `End0 C` are
+nonzero in characteristic zero (`TauCeti.AlgebraicGeometry.AbelianVariety.nontrivial_end0`).
 
 This is the converse of the first half of the fourth sentence of LMFDB `g2c.end_alg`: the cases
 `ℚ` and the quadratic fields occur only for simple abelian surfaces. The other direction, that a
@@ -25,9 +24,9 @@ be an isogeny, a consequence of the theorem of the cube.
 
 ## Main results
 
-* `LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero` (LMFDB `g2c.end_alg`): over a field of
-  characteristic zero, an abelian variety whose endomorphism algebra is a division algebra is
-  simple.
+* `LeanBridge.AbelianVariety.isSimple_of_isUnit_of_ne_zero` (LMFDB `g2c.end_alg`,
+  `g2c.geom_end_alg`): over a field of characteristic zero, an abelian variety whose endomorphism
+  algebra is a division algebra is simple.
 
 ## References
 
@@ -104,10 +103,10 @@ private lemma not_nonempty_iso_listProd (hA : ∀ x : End0 A, x ≠ 0 → IsUnit
 
 variable [CharZero K] [Nontrivial (End0 A)] in
 /-- **An abelian variety whose endomorphism algebra is a division algebra is simple** (LMFDB
-`g2c.end_alg`, `ag.simple`), over a field of characteristic zero: it is not isogenous, in either
-direction, to a product of abelian varieties of lower dimension. In particular an abelian surface
-over `ℚ` whose endomorphism algebra is `ℚ` or a quadratic field, one of the first three cases of
-LMFDB `g2c.end_alg`, is simple. -/
+`g2c.end_alg`, `g2c.geom_end_alg`), over a field of characteristic zero: it is not isogenous, in
+either direction, to a product of abelian varieties of lower dimension. In particular an abelian
+surface over `ℚ` whose endomorphism algebra is `ℚ` or a quadratic field, one of the first three
+cases of LMFDB `g2c.end_alg`, is simple. -/
 lemma isSimple_of_isUnit_of_ne_zero (hA : ∀ x : End0 A, x ≠ 0 → IsUnit x) : IsSimple A := by
   refine ⟨not_isZero_of_nontrivial_end0, fun l hl ↦ ⟨fun ⟨f, hf⟩ ↦ ?_, fun ⟨g, hg⟩ ↦ ?_⟩⟩
   · have : IsIso ((coefficientFunctor ℚ).map f) := hf.isIso_coefficientFunctor_map ℚ

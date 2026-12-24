@@ -47,6 +47,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.FiniteField.WeilPo
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GL2Type
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisCoefficients
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.GaloisRepresentation
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IdempotentSplitting
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IntegerEndomorphisms
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass
