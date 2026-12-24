@@ -15,25 +15,25 @@ random variable on `G` that is a polynomial in the entries of the matrices
 the trace, is real-analytic along the one-parameter subgroups `t ↦ exp (t • X)` of `G`, which
 generate its identity component `G⁰`
 (`SatoTateGroup.connectedComponentOfOne_le_closure_iUnion_range_expOneParameter`). So, by Serre's
-argument (`MeasureTheory.measure_setOf_eq_sdiff_setOf_forall_mem_closure_eq_zero`), almost every
-point of a level set has its coset `G⁰ g` in the level set
-(`SatoTateGroup.IsEntryPolynomial.measure_setOf_eq_sdiff_eq_zero`): on each connected component of
-`G` the random variable is either identically equal to a value `z` or equal to `z` with
+argument (`MeasureTheory.measure_setOfPred_eq_sdiff_setOfPred_forall_mem_closure_eq_zero`), almost
+every point of a level set has its coset `G⁰ g` in the level set
+(`SatoTateGroup.IsEntryPolynomial.measure_setOfPred_eq_sdiff_eq_zero`): on each connected component
+of `G` the random variable is either identically equal to a value `z` or equal to `z` with
 probability zero (`SatoTateGroup.IsEntryPolynomial.forall_eq_or_measure_eq_zero`), and the
 probability that it equals `z` is the proportion of the connected components on which it is
-identically `z` (`SatoTateGroup.IsEntryPolynomial.measureReal_setOf_eq`), a rational number, as
+identically `z` (`SatoTateGroup.IsEntryPolynomial.measureReal_setOfPred_eq`), a rational number, as
 `G` has finitely many connected components. This is Proposition 8.4.3.3 of Serre's *Lectures on
 `N_X(p)`*.
 
 For the event probabilities `Pr[aᵢ = n]` (LMFDB `st_group.probabilities`):
 * `Pr[aᵢ = n]` is a rational number, the proportion of the connected components on which `aᵢ` is
   identically `n` (`SatoTateGroup.probability_eq_card_div_card`), and it vanishes unless `n` is one
-  of finitely many integers (`SatoTateGroup.finite_setOf_probability_ne_zero`);
+  of finitely many integers (`SatoTateGroup.finite_setOfPred_probability_ne_zero`);
 * `Pr[aᵢ = n] = 0` exactly when `{g | aᵢ(g) = n}` has measure zero
   (`SatoTateGroup.probability_eq_zero_iff`), and on a finite group exactly when that set is empty
   (`SatoTateGroup.probability_eq_zero_iff_of_finite`), but not in general: on the Sato–Tate group
   `U(1)` of weight `1` and degree `2` (`SatoTateGroup.torusU1`), `a₁ = -(u + ū)` vanishes at
-  `u = i` (`SatoTateGroup.nonempty_setOf_charpolyCoeff_torusU1_one_eq_zero`), though with
+  `u = i` (`SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero`), though with
   probability zero (`SatoTateGroup.probability_torusU1_one_zero`).
 
 The knowl writes the characteristic polynomial as `∑ aᵢ xⁱ`, while the LMFDB, and
@@ -64,14 +64,15 @@ the Hodge condition (`SatoTateGroup.HodgeCondition`).
 
 ## Main results
 
-* `SatoTateGroup.IsEntryPolynomial.measure_setOf_eq_sdiff_eq_zero`,
+* `SatoTateGroup.IsEntryPolynomial.measure_setOfPred_eq_sdiff_eq_zero`,
   `SatoTateGroup.IsEntryPolynomial.forall_eq_or_measure_eq_zero`,
-  `SatoTateGroup.IsEntryPolynomial.measureReal_setOf_eq`: Serre's Proposition 8.4.3.3 for the
+  `SatoTateGroup.IsEntryPolynomial.measureReal_setOfPred_eq`: Serre's Proposition 8.4.3.3 for the
   polynomials in the entries.
-* `SatoTateGroup.probability_eq_card_div_card`, `SatoTateGroup.finite_setOf_probability_ne_zero`,
-  `SatoTateGroup.probability_eq_zero_iff`, `SatoTateGroup.probability_eq_zero_iff_of_finite`,
-  `SatoTateGroup.probability_torusU1_one_zero`,
-  `SatoTateGroup.nonempty_setOf_charpolyCoeff_torusU1_one_eq_zero` (LMFDB `st_group.probabilities`).
+* `SatoTateGroup.probability_eq_card_div_card`,
+  `SatoTateGroup.finite_setOfPred_probability_ne_zero`, `SatoTateGroup.probability_eq_zero_iff`,
+  `SatoTateGroup.probability_eq_zero_iff_of_finite`, `SatoTateGroup.probability_torusU1_one_zero`,
+  `SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero`
+  (LMFDB `st_group.probabilities`).
 * `SatoTateGroup.trace_const_or_forall_measure_eq_zero`,
   `SatoTateGroup.traceZeroDensity_eq_card_div_card`,
   `SatoTateGroup.eq_zero_of_trace_eq_of_neg_one_mem`,
@@ -102,7 +103,7 @@ variable {G : SatoTateGroup} {f : G.toSubgroup → ℂ} (z : ℂ)
 /-- **Almost every point of a level set of a polynomial in the entries of a Sato–Tate group `G` has
 its whole coset `G⁰ g` in the level set**: the polynomial is real-analytic along the
 one-parameter subgroups `t ↦ exp (t • X)` of `G`, which generate a subgroup containing `G⁰`. -/
-lemma measure_setOf_eq_sdiff_eq_zero (hf : G.IsEntryPolynomial f) : haarProb G.toSubgroup
+lemma measure_setOfPred_eq_sdiff_eq_zero (hf : G.IsEntryPolynomial f) : haarProb G.toSubgroup
     ({g | f g = z} \ {g | ∀ h ∈ connectedComponentOfOne G.toSubgroup, f (h * g) = z}) = 0 := by
   have hFγ (X : G.matrixLieAlgebra) (w g : G.toSubgroup) :
       AnalyticOnNhd ℝ (fun s ↦ f (w * expOneParameter X s * g)) univ := by
@@ -115,8 +116,9 @@ lemma measure_setOf_eq_sdiff_eq_zero (hf : G.IsEntryPolynomial f) : haarProb G.t
       rfl
     rw [h]
     exact analyticAt_eval_mul_exp_smul_mul _ _ _ s P
-  refine measure_mono_null ?_ (measure_setOf_eq_sdiff_setOf_forall_mem_closure_eq_zero (z := z)
-    continuous_expOneParameter expOneParameter_zero expOneParameter_neg hf.continuous hFγ)
+  refine measure_mono_null ?_
+    (measure_setOfPred_eq_sdiff_setOfPred_forall_mem_closure_eq_zero (z := z)
+      continuous_expOneParameter expOneParameter_zero expOneParameter_neg hf.continuous hFγ)
   exact fun g hg ↦ ⟨hg.1, fun hT ↦ hg.2 fun h hh ↦
     hT h (G.connectedComponentOfOne_le_closure_iUnion_range_expOneParameter hh)⟩
 
@@ -128,16 +130,16 @@ lemma forall_eq_or_measure_eq_zero (hf : G.IsEntryPolynomial f)
   rcases ConnectedComponents.surjective_coe c with ⟨g₀, rfl⟩
   rw [connectedComponents_preimage_singleton]
   refine (forall_eq_or_measure_inter_connectedComponent_eq_zero
-    (hf.measure_setOf_eq_sdiff_eq_zero z) g₀).imp (fun h g hg ↦ h g ?_) id
+    (hf.measure_setOfPred_eq_sdiff_eq_zero z) g₀).imp (fun h g hg ↦ h g ?_) id
   exact ConnectedComponents.coe_eq_coe.mp hg ▸ mem_connectedComponent
 
 /-- **The probability that a polynomial in the entries of a Sato–Tate group `G` equals `z` is the
 proportion of the connected components of `G` on which it is identically `z`** (Serre,
 Proposition 8.4.3.3), the connected components being finitely many. -/
-lemma measureReal_setOf_eq (hf : G.IsEntryPolynomial f) :
+lemma measureReal_setOfPred_eq (hf : G.IsEntryPolynomial f) :
     (haarProb G.toSubgroup).real {g | f g = z} = Nat.card {c : ConnectedComponents G.toSubgroup //
       ∀ g, ConnectedComponents.mk g = c → f g = z} / Nat.card (ConnectedComponents G.toSubgroup) :=
-  measureReal_setOf_eq_eq_card_div_card (hf.measure_setOf_eq_sdiff_eq_zero z)
+  measureReal_setOfPred_eq_eq_card_div_card (hf.measure_setOfPred_eq_sdiff_eq_zero z)
 
 end SatoTateGroup.IsEntryPolynomial
 
@@ -153,12 +155,12 @@ lemma probability_eq_card_div_card : G.probability i n = ((Nat.card
     {c : ConnectedComponents G.toSubgroup // ∀ g, ConnectedComponents.mk g = c →
       G.charpolyCoeff i g = n} / Nat.card (ConnectedComponents G.toSubgroup) : ℚ) : ℝ) := by
   push_cast
-  exact (G.isEntryPolynomial_charpolyCoeff i).measureReal_setOf_eq n
+  exact (G.isEntryPolynomial_charpolyCoeff i).measureReal_setOfPred_eq n
 
 /-- **`Pr[aᵢ = n]` vanishes unless `n` is one of finitely many integers** (LMFDB
 `st_group.probabilities`): the values of `aᵢ` on the connected components on which it is
 constant. -/
-lemma finite_setOf_probability_ne_zero : {n : ℤ | G.probability i n ≠ 0}.Finite := by
+lemma finite_setOfPred_probability_ne_zero : {n : ℤ | G.probability i n ≠ 0}.Finite := by
   let v : ConnectedComponents G.toSubgroup → ℂ := fun c ↦
     G.charpolyCoeff i (Function.surjInv ConnectedComponents.surjective_coe c)
   refine ((finite_range v).preimage Int.cast_injective.injOn).subset fun n hn ↦ ?_
@@ -220,7 +222,7 @@ lemma probability_torusU1_one_zero : torusU1.probability 1 0 = 0 := by
 
 /-- **On the Sato–Tate group `U(1)`, `a₁ = 0` at `diag(i, -i)`** (LMFDB `st_group.probabilities`):
 an event of probability zero need not be empty. -/
-lemma nonempty_setOf_charpolyCoeff_torusU1_one_eq_zero :
+lemma nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero :
     {g | torusU1.charpolyCoeff 1 g = 0}.Nonempty := by
   refine ⟨ofTorusEquiv (⊤ : Subgroup (Fin 1 → Circle)) isClosed_univ
     ⟨fun _ ↦ Circle.exp (Real.pi / 2), Subgroup.mem_top _⟩, ?_⟩
@@ -247,7 +249,7 @@ on which the trace is identically zero** (LMFDB `st_group.trace_zero_density`). 
 lemma traceZeroDensity_eq_card_div_card : G.traceZeroDensity = Nat.card
     {c : ConnectedComponents G.toSubgroup // ∀ g, ConnectedComponents.mk g = c → G.trace g = 0} /
       Nat.card (ConnectedComponents G.toSubgroup) :=
-  G.isEntryPolynomial_trace.measureReal_setOf_eq 0
+  G.isEntryPolynomial_trace.measureReal_setOfPred_eq 0
 
 /-- **A trace constant on a connected component is zero when `-1` lies in the identity
 component** (LMFDB `st_group.trace_zero_density`): translating by `-1` keeps the component and

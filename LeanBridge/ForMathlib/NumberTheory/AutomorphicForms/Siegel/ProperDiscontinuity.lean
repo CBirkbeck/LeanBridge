@@ -28,8 +28,8 @@ arithmetic subgroup is a finite union of translates of a subgroup of `Sp(2g, ℤ
 * The instance `ContinuousConstSMul (symplecticGroup l ℝ) (SiegelUpperHalfSpace l)`.
 * `SiegelUpperHalfSpace.exists_abs_apply_le_of_isCompact`: the elements of `Sp(2g, ℝ)` moving a
   compact set `K` into a compact set `L` are bounded.
-* `SiegelUpperHalfSpace.finite_setOf_smul_mem_of_isArithmetic`: an arithmetic subgroup has finitely
-  many elements moving a point of `K` into `L`.
+* `SiegelUpperHalfSpace.finite_setOfPred_smul_mem_of_isArithmetic`: an arithmetic subgroup has
+  finitely many elements moving a point of `K` into `L`.
 * `SiegelUpperHalfSpace.properlyDiscontinuousSMul_transformationGroup`: an arithmetic subgroup acts
   properly discontinuously on `ℋ_g`.
 -/
@@ -298,7 +298,7 @@ lemma exists_abs_apply_le_of_isCompact (hK : IsCompact K) (hL : IsCompact L) : �
 
 /-! ### Proper discontinuity -/
 
-private lemma finite_setOf_smul_mem_integral (hK : IsCompact K) (hL : IsCompact L) :
+private lemma finite_setOfPred_smul_mem_integral (hK : IsCompact K) (hL : IsCompact L) :
     {γ : symplecticGroup l ℤ | ∃ τ ∈ K, SymplecticGroup.map (Int.castRingHom ℝ) γ • τ ∈
       L}.Finite := by
   rcases exists_abs_apply_le_of_isCompact hK hL with ⟨M, hM⟩
@@ -325,8 +325,8 @@ variable {Γ : Subgroup (symplecticGroup l ℚ)}
 
 /-- **An arithmetic subgroup has finitely many elements moving a compact set `K` to meet a compact
 set `L`**: it is a finite union of translates of a subgroup of `Sp(2g, ℤ)`. -/
-lemma finite_setOf_smul_mem_of_isArithmetic (hΓ : SymplecticGroup.IsArithmetic Γ) (hK : IsCompact K)
-    (hL : IsCompact L) : {γ : Γ | ∃ τ ∈ K,
+lemma finite_setOfPred_smul_mem_of_isArithmetic (hΓ : SymplecticGroup.IsArithmetic Γ)
+    (hK : IsCompact K) (hL : IsCompact L) : {γ : Γ | ∃ τ ∈ K,
       SymplecticGroup.map (algebraMap ℚ ℝ) (γ : symplecticGroup l ℚ) • τ ∈ L}.Finite := by
   have hi : ((SymplecticGroup.integral l).subgroupOf Γ).FiniteIndex := ⟨hΓ.2.relIndex_ne_zero⟩
   have hfinq : Finite (Γ ⧸ (SymplecticGroup.integral l).subgroupOf Γ) :=
@@ -338,7 +338,7 @@ lemma finite_setOf_smul_mem_of_isArithmetic (hΓ : SymplecticGroup.IsArithmetic 
   let A (q : Γ ⧸ (SymplecticGroup.integral l).subgroupOf Γ) : Set (symplecticGroup l ℤ) :=
     {γ | ∃ τ ∈ K, SymplecticGroup.map (Int.castRingHom ℝ) γ • τ ∈
       (fun τ ↦ (SymplecticGroup.map (algebraMap ℚ ℝ) (r q : symplecticGroup l ℚ))⁻¹ • τ) '' L}
-  have hA (q) : (A q).Finite := finite_setOf_smul_mem_integral hK (hr q)
+  have hA (q) : (A q).Finite := finite_setOfPred_smul_mem_integral hK (hr q)
   have hinj : Function.Injective fun γ : Γ ↦ (γ : symplecticGroup l ℚ) := Subtype.val_injective
   refine Finite.of_finite_image (f := fun γ : Γ ↦ (γ : symplecticGroup l ℚ))
     ((finite_iUnion fun q ↦ (hA q).image fun γ ↦
@@ -366,7 +366,7 @@ lemma finite_setOf_smul_mem_of_isArithmetic (hΓ : SymplecticGroup.IsArithmetic 
 lemma properlyDiscontinuousSMul_transformationGroup (hΓ : SymplecticGroup.IsArithmetic Γ) :
     ProperlyDiscontinuousSMul (transformationGroup Γ) (SiegelUpperHalfSpace l) where
   finite_disjoint_inter_image {K L} hK hL := by
-    refine ((finite_setOf_smul_mem_of_isArithmetic hΓ hK hL).image fun γ : Γ ↦
+    refine ((finite_setOfPred_smul_mem_of_isArithmetic hΓ hK hL).image fun γ : Γ ↦
       (⟨_, (γ : symplecticGroup l ℚ), γ.2, rfl⟩ : transformationGroup Γ)).subset ?_
     rintro ⟨_, γ, hγ, rfl⟩ hg
     rcases hg with ⟨_, ⟨τ, hτ, rfl⟩, hτL⟩

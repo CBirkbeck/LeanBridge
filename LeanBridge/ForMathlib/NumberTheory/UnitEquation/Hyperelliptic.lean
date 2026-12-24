@@ -27,15 +27,16 @@ The proof, as in Silverman's book, deduces this from the finiteness of the solut
 
 ## Main results
 
-* `NumberField.finite_setOf_forall_isSquare_sub`: given three distinct elements `e₁`, `e₂`, `e₃` of
-  `K`, the three `x - eᵢ` are all squares for only finitely many `S`-integers `x`.
+* `NumberField.finite_setOfPred_forall_isSquare_sub`: given three distinct elements `e₁`, `e₂`, `e₃`
+  of `K`, the three `x - eᵢ` are all squares for only finitely many `S`-integers `x`.
 * `Polynomial.exists_finset_forall_sub_mem_selmerGroup`: if `n` is prime to the multiplicity of `e`
   as a root of `f`, then for all large enough `S` and every `S`-integer `x` such that `f(x)` is an
   `n`-th power, the class of `x - e` modulo `n`-th powers lies in the Selmer group `K(S,n)`.
-* `Polynomial.finite_setOf_isSquare_eval`: **Siegel's theorem**, if `f` has three distinct roots of
-  odd multiplicity, then `f(x)` is a square for only finitely many `S`-integers `x`.
-* `Polynomial.Separable.finite_setOf_sq_eq_eval`: **Siegel's theorem** for a separable `f` of degree
-  at least `3`, the equation `y² = f(x)` has only finitely many solutions with `x` an `S`-integer.
+* `Polynomial.finite_setOfPred_isSquare_eval`: **Siegel's theorem**, if `f` has three distinct roots
+  of odd multiplicity, then `f(x)` is a square for only finitely many `S`-integers `x`.
+* `Polynomial.Separable.finite_setOfPred_sq_eq_eval`: **Siegel's theorem** for a separable `f` of
+  degree at least `3`, the equation `y² = f(x)` has only finitely many solutions with `x` an
+  `S`-integer.
 
 ## References
 
@@ -51,7 +52,7 @@ namespace NumberField
 /-- Given three distinct elements `e₁`, `e₂`, `e₃` of a number field `K` and a finite set `S` of
 primes of `𝓞 K`, the elements `x - e₁`, `x - e₂` and `x - e₃` are all squares in `K` for only
 finitely many `S`-integers `x`. -/
-lemma finite_setOf_forall_isSquare_sub (hS : S.Finite) {e : Fin 3 → K} (he : e.Injective) :
+lemma finite_setOfPred_forall_isSquare_sub (hS : S.Finite) {e : Fin 3 → K} (he : e.Injective) :
     {x | x ∈ S.integer K ∧ ∀ i, IsSquare (x - e i)}.Finite := by
   classical
   let A : Finset K :=
@@ -157,7 +158,7 @@ lemma exists_finset_forall_sub_mem_selmerGroup {R F : Type*} [CommRing R] [IsDed
     simpa [hgx] using congrArg (WithZero.log <| v.valuation F ·) hyu
   exact (Nat.isCoprime_iff_coprime.mpr hn).dvd_of_dvd_mul_left ⟨_, hlog.symm⟩
 
-private lemma finite_setOf_isSquare_eval_of_injective (hS : S.Finite) {f : K[X]} {e : Fin 3 → K}
+private lemma finite_setOfPred_isSquare_eval_of_injective (hS : S.Finite) {f : K[X]} {e : Fin 3 → K}
     (he : e.Injective) (hodd : ∀ i, Odd (f.rootMultiplicity (e i))) :
     {x | x ∈ S.integer K ∧ IsSquare (f.eval x)}.Finite := by
   classical
@@ -174,7 +175,7 @@ private lemma finite_setOf_isSquare_eval_of_injective (hS : S.Finite) {f : K[X]}
   have : NumberField L := .of_module_finite K L
   have hfin : {x | x ∈ (primesAbove (𝓞 K) (𝓞 L) T).integer L ∧
       ∀ i, IsSquare (x - algebraMap K L (e i))}.Finite :=
-    finite_setOf_forall_isSquare_sub (primesAbove_finite (𝓞 K) (𝓞 L) hT)
+    finite_setOfPred_forall_isSquare_sub (primesAbove_finite (𝓞 K) (𝓞 L) hT)
       ((algebraMap K L).injective.comp he)
   refine ((finite_setOfPred_isRoot hf).union <|
     hfin.preimage (algebraMap K L).injective.injOn).subset ?_
@@ -200,7 +201,7 @@ private lemma finite_setOf_isSquare_eval_of_injective (hS : S.Finite) {f : K[X]}
 /-- **Siegel's theorem**: let `K` be a number field, `S` a finite set of primes of `𝓞 K`, and
 `f ∈ K[X]` a polynomial with three distinct roots of odd multiplicity in some extension of `K`. Then
 `f(x)` is a square in `K` for only finitely many `S`-integers `x`. -/
-lemma finite_setOf_isSquare_eval (hS : S.Finite) {f : K[X]} {E : Type*} [Field E] [Algebra K E]
+lemma finite_setOfPred_isSquare_eval (hS : S.Finite) {f : K[X]} {E : Type*} [Field E] [Algebra K E]
     {e : Fin 3 → E} (he : e.Injective)
     (hodd : ∀ i, Odd ((f.map (algebraMap K E)).rootMultiplicity (e i))) :
     {x | x ∈ S.integer K ∧ IsSquare (f.eval x)}.Finite := by
@@ -218,7 +219,7 @@ lemma finite_setOf_isSquare_eval (hS : S.Finite) {f : K[X]} {E : Type*} [Field E
     rw [map_map, ← IsScalarTower.algebraMap_eq]
   have hfin : {x | x ∈ (primesAbove (𝓞 K) (𝓞 F) S).integer F ∧
       IsSquare ((f.map (algebraMap K F)).eval x)}.Finite :=
-    finite_setOf_isSquare_eval_of_injective (primesAbove_finite (𝓞 K) (𝓞 F) hS)
+    finite_setOfPred_isSquare_eval_of_injective (primesAbove_finite (𝓞 K) (𝓞 F) hS)
       (e := e') (fun i j hij ↦ he congr(($hij : E))) fun i ↦ by
         rw [eq_rootMultiplicity_map (algebraMap F E).injective, hmap]
         exact hodd i
@@ -231,7 +232,7 @@ lemma finite_setOf_isSquare_eval (hS : S.Finite) {f : K[X]} {E : Type*} [Field E
 field, `S` a finite set of primes of `𝓞 K`, and `f ∈ K[X]` a separable polynomial of degree at least
 `3`. Then the equation `y² = f(x)` has only finitely many solutions `(x,y)` with `x` an `S`-integer
 and `y ∈ K`. -/
-lemma Separable.finite_setOf_sq_eq_eval {f : K[X]} (hf : f.Separable) (hdeg : 3 ≤ f.natDegree)
+lemma Separable.finite_setOfPred_sq_eq_eval {f : K[X]} (hf : f.Separable) (hdeg : 3 ≤ f.natDegree)
     (hS : S.Finite) : {p : K × K | p.1 ∈ S.integer K ∧ p.2 ^ 2 = f.eval p.1}.Finite := by
   have hcard : Fintype.card (Fin 3) ≤ Fintype.card (f.rootSet (AlgebraicClosure K)) := by
     rwa [Fintype.card_fin, card_rootSet_eq_natDegree hf (IsAlgClosed.splits _)]
@@ -242,7 +243,7 @@ lemma Separable.finite_setOf_sq_eq_eval {f : K[X]} (hf : f.Separable) (hdeg : 3 
     rw [(rootMultiplicity_le_one_of_separable hf.map _).antisymm <|
       (rootMultiplicity_pos hf.map.ne_zero).mpr hroot]
     exact odd_one
-  refine .of_finite_fibers Prod.fst ((finite_setOf_isSquare_eval hS
+  refine .of_finite_fibers Prod.fst ((finite_setOfPred_isSquare_eval hS
     (Subtype.val_injective.comp e.injective) hodd).subset ?_) fun x _ ↦ ?_
   · rintro _ ⟨p, ⟨hp, hsq⟩, rfl⟩
     exact ⟨hp, p.2, by rw [← hsq, sq]⟩

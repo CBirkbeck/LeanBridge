@@ -44,7 +44,7 @@ The model of `C` is a smooth proper geometrically integral curve of genus two, l
   `ℚ(i)` is a minimal field of definition of `C`.
 * `GenusTwoCurve.isMinimalFieldOfDefinition_gaussianQuintic_closure_sqrt_two_mul_I` (LMFDB
   `ag.minimal_field`): `ℚ(√-2)` is a minimal field of definition of `C`.
-* `GenusTwoCurve.nontrivial_setOf_isMinimalFieldOfDefinition_gaussianQuintic` (LMFDB
+* `GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic` (LMFDB
   `ag.minimal_field`): `C` has more than one minimal field of definition.
 
 ## References
@@ -256,7 +256,7 @@ private lemma closure_I_ne_closure_sqrt_two_mul_I :
 `ag.minimal_field`: "an algebraic variety may have more than one minimal field of definition; … it
 does occur for curves of genus 2"): the minimal fields of definition of the genus 2 curve
 `y² = x(x - 1)(x + 2)(x² - 2i)` over `ℂ` include `ℚ(i)` and `ℚ(√-2)`, which are different. -/
-lemma nontrivial_setOf_isMinimalFieldOfDefinition_gaussianQuintic :
+lemma nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic :
     {k₀ | gaussianQuintic.projModel.IsMinimalFieldOfDefinition ℂ k₀}.Nontrivial :=
   ⟨_, isMinimalFieldOfDefinition_gaussianQuintic_closure_I, _,
     isMinimalFieldOfDefinition_gaussianQuintic_closure_sqrt_two_mul_I,

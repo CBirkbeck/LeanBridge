@@ -33,9 +33,9 @@ of a zero is used.
   `riemannZetaData_zeroCountingFunction_twentyThree` and
   `riemannZetaData_zeroCountingFunction_oneHundredThirtyEight_div_five`: the values `1`, `2` and `3`
   of `N(T)` at `T = 71 / 4`, `23` and `138 / 5`.
-* `exists_setOf_riemannXi_eq_zero_eq_singleton`: if `N(T) = N(S) + 1`, then `ξ` has exactly one zero
-  with ordinate in `(S, T]`, and it is on the critical line.
-* `exists_setOf_riemannXi_eq_zero_eq_insert` (LMFDB `lfunction.riemann`,
+* `exists_setOfPred_riemannXi_eq_zero_eq_singleton`: if `N(T) = N(S) + 1`, then `ξ` has exactly one
+  zero with ordinate in `(S, T]`, and it is on the critical line.
+* `exists_setOfPred_riemannXi_eq_zero_eq_insert` (LMFDB `lfunction.riemann`,
   `lfunction.history.riemanns_memoir`): the first three zeros of `ξ` lie on the critical line.
 * `riemannHypothesisUpTo_oneHundredThirtyEight_div_five`: the Riemann hypothesis up to height
   `138 / 5`.
@@ -255,7 +255,7 @@ lemma zetaZeroMult_eq_one_of_zeroCountingFunction_eq_add_one (hS : 0 ≤ S) (hST
 /-- **A single zero between two heights lies on the critical line**: if `N(T) = N(S) + 1` for some
 `0 ≤ S ≤ T`, then `ξ` has exactly one zero with ordinate in `(S, T]`. It lies on the critical line,
 because its reflection `1 - conj s` is a zero with the same ordinate. -/
-lemma exists_setOf_riemannXi_eq_zero_eq_singleton (hS : 0 ≤ S) (hST : S ≤ T)
+lemma exists_setOfPred_riemannXi_eq_zero_eq_singleton (hS : 0 ≤ S) (hST : S ≤ T)
     (h : riemannZetaData.zeroCountingFunction T = riemannZetaData.zeroCountingFunction S + 1) :
     ∃ γ ∈ Ioc S T, {s : ℂ | riemannXi s = 0 ∧ s.im ∈ Ioc S T} = {1 / 2 + γ * I} := by
   have hunique {z w : ℂ} (hz : riemannXi z = 0 ∧ z.im ∈ Ioc S T)
@@ -287,11 +287,11 @@ lemma exists_setOf_riemannXi_eq_zero_eq_singleton (hS : 0 ≤ S) (hST : S ≤ T)
 
 /-- If `T` is `71 / 4`, `23` or `138 / 5` and `N(T) = N(S) + 1`, then the ordinate of the only zero
 of `ξ` with ordinate in `(S, T]` is less than `T`, because `Re ζ(1 / 2 + i T) > 0`. -/
-private lemma exists_mem_Ioo_setOf_riemannXi_eq_zero_eq_singleton (hS : 0 ≤ S) (hST : S ≤ T)
+private lemma exists_mem_Ioo_setOfPred_riemannXi_eq_zero_eq_singleton (hS : 0 ≤ S) (hST : S ≤ T)
     (hT : T = 71 / 4 ∨ T = 23 ∨ T = 138 / 5)
     (h : riemannZetaData.zeroCountingFunction T = riemannZetaData.zeroCountingFunction S + 1) :
     ∃ γ ∈ Ioo S T, {s : ℂ | riemannXi s = 0 ∧ s.im ∈ Ioc S T} = {1 / 2 + γ * I} := by
-  rcases exists_setOf_riemannXi_eq_zero_eq_singleton hS hST h with ⟨γ, hγ, hξ⟩
+  rcases exists_setOfPred_riemannXi_eq_zero_eq_singleton hS hST h with ⟨γ, hγ, hξ⟩
   refine ⟨γ, ⟨hγ.1, hγ.2.lt_of_ne ?_⟩, hξ⟩
   rintro rfl
   exact (re_riemannZeta_pos_of_im_eq (by norm_num) <| by simpa using hT).ne' <|
@@ -311,17 +311,17 @@ lemma deriv_riemannZeta_ne_zero_of_zetaZeroMult_eq_one (hs : zetaZeroMult s = 1)
 `lfunction.riemann`, `lfunction.history.riemanns_memoir`): Riemann's function `ξ` has exactly three
 zeros with `0 ≤ Im s ≤ 138 / 5`. They are `1 / 2 + i γ` with one `γ` in each of the intervals
 `(0, 71 / 4)`, `(71 / 4, 23)` and `(23, 138 / 5)`. -/
-lemma exists_setOf_riemannXi_eq_zero_eq_insert : ∃ γ₁ ∈ Ioo (0 : ℝ) (71 / 4),
+lemma exists_setOfPred_riemannXi_eq_zero_eq_insert : ∃ γ₁ ∈ Ioo (0 : ℝ) (71 / 4),
     ∃ γ₂ ∈ Ioo (71 / 4 : ℝ) 23, ∃ γ₃ ∈ Ioo (23 : ℝ) (138 / 5),
       {s : ℂ | riemannXi s = 0 ∧ s.im ∈ Icc 0 (138 / 5)} =
         {1 / 2 + γ₁ * I, 1 / 2 + γ₂ * I, 1 / 2 + γ₃ * I} := by
-  rcases exists_mem_Ioo_setOf_riemannXi_eq_zero_eq_singleton le_rfl (by norm_num) (.inl rfl)
+  rcases exists_mem_Ioo_setOfPred_riemannXi_eq_zero_eq_singleton le_rfl (by norm_num) (.inl rfl)
     (by simp [riemannZetaData_zeroCountingFunction_seventyOne_div_four]) with ⟨γ₁, hγ₁, h₁⟩
-  rcases exists_mem_Ioo_setOf_riemannXi_eq_zero_eq_singleton (S := 71 / 4) (by norm_num)
+  rcases exists_mem_Ioo_setOfPred_riemannXi_eq_zero_eq_singleton (S := 71 / 4) (by norm_num)
     (by norm_num) (.inr <| .inl rfl) (by rw [riemannZetaData_zeroCountingFunction_twentyThree,
       riemannZetaData_zeroCountingFunction_seventyOne_div_four]) with ⟨γ₂, hγ₂, h₂⟩
-  rcases exists_mem_Ioo_setOf_riemannXi_eq_zero_eq_singleton (S := 23) (by norm_num) (by norm_num)
-    (.inr <| .inr rfl) (by rw [riemannZetaData_zeroCountingFunction_twentyThree,
+  rcases exists_mem_Ioo_setOfPred_riemannXi_eq_zero_eq_singleton (S := 23) (by norm_num)
+    (by norm_num) (.inr <| .inr rfl) (by rw [riemannZetaData_zeroCountingFunction_twentyThree,
       riemannZetaData_zeroCountingFunction_oneHundredThirtyEight_div_five]) with ⟨γ₃, hγ₃, h₃⟩
   refine ⟨γ₁, hγ₁, γ₂, hγ₂, γ₃, hγ₃, ?_⟩
   rw [insert_eq, insert_eq, ← h₁, ← h₂, ← h₃]
@@ -333,7 +333,7 @@ and `|Im s| ≤ 138 / 5` lies on the critical line. -/
 lemma riemannHypothesisUpTo_oneHundredThirtyEight_div_five : RiemannHypothesisUpTo (138 / 5) := by
   rw [riemannHypothesisUpTo_iff_pos_im]
   intro s hs hs₀ hs₁ him him'
-  rcases exists_setOf_riemannXi_eq_zero_eq_insert with ⟨γ₁, -, γ₂, -, γ₃, -, h⟩
+  rcases exists_setOfPred_riemannXi_eq_zero_eq_insert with ⟨γ₁, -, γ₂, -, γ₃, -, h⟩
   rcases h.le ⟨riemannXi_eq_zero_iff.mpr ⟨hs, hs₀, hs₁⟩, him.le, him'⟩ with rfl | rfl | rfl <;> simp
 
 /-- **The zeros of `ζ` with `0 < Im s ≤ 138 / 5` are simple**: `ζ'` does not vanish there. -/

@@ -50,7 +50,8 @@ lemma eval_eq_zero_of_mem_span (h : ∀ g ∈ S, eval v g = 0) {f : MvPolynomial
     (hf : f ∈ Ideal.span S) : eval v f = 0 :=
   (Ideal.span_le.mpr h : Ideal.span S ≤ RingHom.ker (eval v)) hf
 
-lemma span_setOf_isHomogeneous_of_isHomogeneous (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
+lemma span_setOfPred_isHomogeneous_of_isHomogeneous
+    (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     Ideal.span {f | f ∈ I ∧ ∃ n, f.IsHomogeneous n} = I := by
   refine le_antisymm (Ideal.span_le.mpr fun f hf ↦ hf.1)
     (hI.toIdeal_homogeneousCore_eq_self.ge.trans (Ideal.span_mono ?_))
@@ -91,7 +92,7 @@ lemma mk_mem_projectiveZeroLocus_iff_of_forall_isHomogeneous
 element of `I` vanishes at a given nonzero vector representing it. -/
 lemma mk_mem_projectiveZeroLocus_iff (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     Projectivization.mk L v hv ∈ projectiveZeroLocus I ↔ ∀ f ∈ I, eval v f = 0 := by
-  rw [← span_setOf_isHomogeneous_of_isHomogeneous hI, projectiveZeroLocus_span]
+  rw [← span_setOfPred_isHomogeneous_of_isHomogeneous hI, projectiveZeroLocus_span]
   refine (mk_mem_projectiveZeroLocus_iff_of_forall_isHomogeneous hv fun _ hf ↦ ?_).trans
     ⟨fun h _ ↦ eval_eq_zero_of_mem_span h, fun h f hf ↦ h f (Ideal.subset_span hf)⟩
   exact hf.2
@@ -113,7 +114,7 @@ lemma subset_projectiveZeroLocus_projectiveVanishingIdeal :
 lemma le_projectiveVanishingIdeal_projectiveZeroLocus
     (hI : I.IsHomogeneous (homogeneousSubmodule σ L)) :
     I ≤ projectiveVanishingIdeal (projectiveZeroLocus I) :=
-  (span_setOf_isHomogeneous_of_isHomogeneous hI).ge.trans <| Ideal.span_mono fun g hg ↦
+  (span_setOfPred_isHomogeneous_of_isHomogeneous hI).ge.trans <| Ideal.span_mono fun g hg ↦
     ⟨hg.2, fun _ hp ↦ hp g hg.1⟩
 
 variable (V) in

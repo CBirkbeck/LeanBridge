@@ -79,8 +79,9 @@ lemma IsPicardMaassForm.integrableOn_siegelSet (hf : IsPicardMaassForm f eigenva
             (.of_forall fun z hz ↦ ?_))
     rw [norm_pow, norm_norm]
     exact pow_le_pow_left₀ (norm_nonneg _) (hM _ hz) 2
-  refine (hlow.union ((integrableOn_finite_biUnion (GaussianInt.finite_setOf_norm_le (R + 2))).mpr
-    fun k _ ↦ hE k)).mono_set fun z hz ↦ ?_
+  refine (hlow.union
+    ((integrableOn_finite_biUnion (GaussianInt.finite_setOfPred_norm_le (R + 2))).mpr
+      fun k _ ↦ hE k)).mono_set fun z hz ↦ ?_
   by_cases hz₁ : z.coords.2 ≤ 1
   · exact Or.inl ⟨hz.1, hz.2, hz₁⟩
   · rcases GaussianInt.exists_sub_mem_reProdIm_Ico z.coords.1 with ⟨k, hk⟩

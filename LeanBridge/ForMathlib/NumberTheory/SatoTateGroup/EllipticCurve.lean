@@ -145,14 +145,14 @@ private lemma mem_ambientGroup_one_two_iff :
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, one_smul]⟩
   simpa [satoTateForm] using congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ ↦ M 1 0) h
 
-lemma isClosed_setOf_isSatoTateTorusMatrix :
+lemma isClosed_setOfPred_isSatoTateTorusMatrix :
     IsClosed {A : unitaryGroup (Fin 2) ℂ | IsSatoTateTorusMatrix A} :=
   (isClosed_eq (continuous_subtypeVal.matrix_elem 0 1) continuous_const).inter
     ((isClosed_eq (continuous_subtypeVal.matrix_elem 1 0) continuous_const).inter
       (isClosed_eq (continuous_subtypeVal.matrix_elem 1 1)
         (continuous_subtypeVal.matrix_elem 0 0).star))
 
-lemma isClosed_setOf_isSatoTateAntidiagonalMatrix :
+lemma isClosed_setOfPred_isSatoTateAntidiagonalMatrix :
     IsClosed {A : unitaryGroup (Fin 2) ℂ | IsSatoTateAntidiagonalMatrix A} :=
   (isClosed_eq (continuous_subtypeVal.matrix_elem 0 0) continuous_const).inter
     ((isClosed_eq (continuous_subtypeVal.matrix_elem 1 1) continuous_const).inter
@@ -178,7 +178,7 @@ def satoTateU1 : SatoTateGroup where
   degree := 2
   even_degree_of_odd_weight _ := even_two
   toSubgroup := satoTateTorus
-  isClosed := isClosed_setOf_isSatoTateTorusMatrix
+  isClosed := isClosed_setOfPred_isSatoTateTorusMatrix
   le_ambientGroup U hU :=
     (mem_ambientGroup_one_two_iff U).mpr (det_eq_one_of_isSatoTateTorusMatrix hU)
 
@@ -191,7 +191,7 @@ def satoTateNU1 : SatoTateGroup where
   even_degree_of_odd_weight _ := even_two
   toSubgroup := satoTateTorusNormalizer
   isClosed :=
-    isClosed_setOf_isSatoTateTorusMatrix.union isClosed_setOf_isSatoTateAntidiagonalMatrix
+    isClosed_setOfPred_isSatoTateTorusMatrix.union isClosed_setOfPred_isSatoTateAntidiagonalMatrix
   le_ambientGroup U hU := (mem_ambientGroup_one_two_iff U).mpr <|
     hU.elim det_eq_one_of_isSatoTateTorusMatrix det_eq_one_of_isSatoTateAntidiagonalMatrix
 

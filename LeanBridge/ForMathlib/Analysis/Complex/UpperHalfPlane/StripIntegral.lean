@@ -108,7 +108,7 @@ lemma integrableOn_re_im_mem_prod_iff (hs : MeasurableSet s) (ht : MeasurableSet
   refine integrableOn_congr_fun (fun c _ ↦ ?_) (measurableEquivRealProd.measurable (hs.prod ht))
   simp
 
-lemma setOf_re_mem_eq : {z : ℍ | z.re ∈ s} = {z : ℍ | z.re ∈ s ∧ z.im ∈ Ioi 0} :=
+lemma setOfPred_re_mem_eq : {z : ℍ | z.re ∈ s} = {z : ℍ | z.re ∈ s ∧ z.im ∈ Ioi 0} :=
   Set.ext fun z ↦ (and_iff_left z.im_pos).symm
 
 /-- **The integral over a vertical strip in coordinates**: the integral over
@@ -116,7 +116,7 @@ lemma setOf_re_mem_eq : {z : ℍ | z.re ∈ s} = {z : ℍ | z.re ∈ s ∧ z.im 
 `[0, b) × (0, ∞)` of `y⁻² g(x + iy)`. -/
 lemma setIntegral_re_mem_Ico : ∫ z in {z : ℍ | z.re ∈ Ico 0 b}, g z =
     ∫ p in Ico 0 b ×ˢ Ioi 0, ((p.2 ^ 2)⁻¹ : ℝ) • g (ofComplex (p.1 + p.2 * Complex.I)) :=
-  setOf_re_mem_eq ▸ setIntegral_re_im_mem_prod g measurableSet_Ico measurableSet_Ioi subset_rfl
+  setOfPred_re_mem_eq ▸ setIntegral_re_im_mem_prod g measurableSet_Ico measurableSet_Ioi subset_rfl
 
 variable {g} in
 /-- **Integrability over a vertical strip in coordinates**: `g` is integrable on
@@ -125,7 +125,8 @@ integrable on `[0, b) × (0, ∞)`. -/
 lemma integrableOn_re_mem_Ico_iff : IntegrableOn g {z : ℍ | z.re ∈ Ico 0 b} ↔ IntegrableOn
     (fun p : ℝ × ℝ ↦ ((p.2 ^ 2)⁻¹ : ℝ) • g (ofComplex (p.1 + p.2 * Complex.I)))
       (Ico 0 b ×ˢ Ioi 0) :=
-  setOf_re_mem_eq ▸ integrableOn_re_im_mem_prod_iff measurableSet_Ico measurableSet_Ioi subset_rfl
+  setOfPred_re_mem_eq ▸
+    integrableOn_re_im_mem_prod_iff measurableSet_Ico measurableSet_Ioi subset_rfl
 
 lemma conj_exp_mul_exp (m : ℕ) (x : ℝ) :
     conj (exp (2 * Real.pi * Complex.I * (n / w) * (x + y * Complex.I))) *

@@ -281,7 +281,7 @@ lemma setLIntegral_coords_eq {A : Set HyperbolicThreeSpace} (hA : MeasurableSet 
   rw [mul_comm]
   rfl
 
-lemma coords_image_setOf_mem_reProdIm_and_one_lt :
+lemma coords_image_setOfPred_mem_reProdIm_and_one_lt :
     coords '' {z : HyperbolicThreeSpace | z.coords.1 ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧ 1 < z.coords.2} =
       (Ico (0 : ℝ) 1 ×ℂ Ico 0 1) ×ˢ Ioi 1 := by
   ext p
@@ -289,7 +289,7 @@ lemma coords_image_setOf_mem_reProdIm_and_one_lt :
   rintro ⟨z, hz, rfl⟩
   exact hz
 
-lemma measurableSet_setOf_mem_reProdIm_and_one_lt : MeasurableSet
+lemma measurableSet_setOfPred_mem_reProdIm_and_one_lt : MeasurableSet
     {z : HyperbolicThreeSpace | z.coords.1 ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧ 1 < z.coords.2} :=
   (measurableSet_reProdIm_Ico.preimage (measurable_fst.comp
     measurableEmbedding_coords.measurable)).inter ((measurableSet_Ioi (a := (1 : ℝ))).preimage
@@ -318,7 +318,7 @@ lemma IsPicardMaassForm.integrableOn_sq_norm (hf : IsPicardMaassForm f eigenvalu
   refine ⟨(hco.norm.pow 2).aestronglyMeasurable,
     (hasFiniteIntegral_iff_ofReal (.of_forall fun _ ↦ sq_nonneg _)).mpr ?_⟩
   exact ((isFundamentalDomain_picardGroup_iff.mp hD).setLIntegral_le_two_mul
-    measurableSet_setOf_mem_reProdIm_and_one_lt (hco.norm.pow 2).measurable.ennreal_ofReal
+    measurableSet_setOfPred_mem_reProdIm_and_one_lt (hco.norm.pow 2).measurable.ennreal_ofReal
       (fun g z ↦ congrArg (fun w ↦ ENNReal.ofReal (‖w‖ ^ 2))
         (apply_coords_smul_picardSubgroup hf.2.2.1 g z))
       exists_forall_smul_mem_eq_or_eq).trans_lt
@@ -335,7 +335,7 @@ lemma IsPicardMaassForm.integrableOn_norm_div_pow (hf : IsPicardMaassForm f eige
     hSpos hp
   have hΦ : Measurable ({p : ℂ × ℝ | 0 < p.2}.piecewise (fun p ↦ ENNReal.ofReal (‖f p‖ ^ 2)) 0) :=
     ((ENNReal.continuous_ofReal.comp_continuousOn (hc.norm.pow 2))).measurable_piecewise
-      continuousOn_const isOpen_setOf_snd_pos.measurableSet
+      continuousOn_const isOpen_setOfPred_snd_pos.measurableSet
   have hΦc (z : HyperbolicThreeSpace) : ENNReal.ofReal (‖f z.coords‖ ^ 2) =
       {p : ℂ × ℝ | 0 < p.2}.piecewise (fun p ↦ ENNReal.ofReal (‖f p‖ ^ 2)) 0 z.coords :=
     (piecewise_eq_of_mem {p : ℂ × ℝ | 0 < p.2} (fun p ↦ ENNReal.ofReal (‖f p‖ ^ 2)) 0
@@ -345,9 +345,9 @@ lemma IsPicardMaassForm.integrableOn_norm_div_pow (hf : IsPicardMaassForm f eige
     have h₁ : ∫⁻ z in {z : HyperbolicThreeSpace | z.coords.1 ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧
         1 < z.coords.2}, ENNReal.ofReal (‖f z.coords‖ ^ 2) ∂hyperbolicVolume =
           ∫⁻ p in (Ico (0 : ℝ) 1 ×ℂ Ico 0 1) ×ˢ Ioi 1, ENNReal.ofReal (‖f p‖ ^ 2 / p.2 ^ 3) := by
-      rw [setLIntegral_congr_fun measurableSet_setOf_mem_reProdIm_and_one_lt fun z _ ↦ hΦc z,
-        setLIntegral_coords_eq measurableSet_setOf_mem_reProdIm_and_one_lt hΦ,
-        coords_image_setOf_mem_reProdIm_and_one_lt]
+      rw [setLIntegral_congr_fun measurableSet_setOfPred_mem_reProdIm_and_one_lt fun z _ ↦ hΦc z,
+        setLIntegral_coords_eq measurableSet_setOfPred_mem_reProdIm_and_one_lt hΦ,
+        coords_image_setOfPred_mem_reProdIm_and_one_lt]
       refine setLIntegral_congr_fun hS fun p hp ↦ ?_
       rw [piecewise_eq_of_mem _ _ _ (hSpos hp), ← ENNReal.ofReal_mul (sq_nonneg _), div_eq_mul_inv]
     rw [← h₁]

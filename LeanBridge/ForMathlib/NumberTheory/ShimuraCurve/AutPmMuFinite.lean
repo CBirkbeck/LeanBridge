@@ -41,14 +41,14 @@ open Module QuaternionAlgebra Topology
 
 namespace Subalgebra
 
-lemma finite_setOf_mul_sq_eq {a : ℚ} (ha : a ≠ 0) (q : ℚ) : {r : ℚ | a * r ^ 2 = q}.Finite := by
+lemma finite_setOfPred_mul_sq_eq {a : ℚ} (ha : a ≠ 0) (q : ℚ) : {r : ℚ | a * r ^ 2 = q}.Finite := by
   by_cases h : ∃ r₀ : ℚ, a * r₀ ^ 2 = q
   · rcases h with ⟨r₀, rfl⟩
     exact ((Set.finite_singleton (-r₀)).insert r₀).subset fun r hr ↦
       sq_eq_sq_iff_eq_or_eq_neg.mp (mul_left_cancel₀ ha hr)
   · exact Set.finite_empty.subset fun r hr ↦ h ⟨r, hr⟩
 
-lemma finite_setOf_exists_lt_four_mul_sq_eq (m : ℚ) :
+lemma finite_setOfPred_exists_lt_four_mul_sq_eq (m : ℚ) :
     {r : ℚ | ∃ c : ℕ, c < 4 ∧ (4 - (c : ℚ)) * r ^ 2 = -(c * m)}.Finite := by
   have h : {r : ℚ | ∃ c : ℕ, c < 4 ∧ (4 - (c : ℚ)) * r ^ 2 = -(c * m)} =
       ⋃ c ∈ Set.Iio (4 : ℕ), {r : ℚ | (4 - (c : ℚ)) * r ^ 2 = -(c * m)} := by
@@ -56,7 +56,7 @@ lemma finite_setOf_exists_lt_four_mul_sq_eq (m : ℚ) :
     simp
   rw [h]
   exact (Set.finite_Iio 4).biUnion fun c hc ↦
-    finite_setOf_mul_sq_eq (sub_ne_zero.mpr (by exact_mod_cast (Set.mem_Iio.mp hc).ne')) _
+    finite_setOfPred_mul_sq_eq (sub_ne_zero.mpr (by exact_mod_cast (Set.mem_Iio.mp hc).ne')) _
 
 variable {B : Type*} [Ring B] [Algebra ℚ B] [Algebra.IsCentral ℚ B] [IsSimpleRing B]
   {O : Subalgebra ℤ B} {μ : B} {m : ℚ} {γ : Bˣ}
@@ -92,8 +92,8 @@ lemma exists_lt_four_mul_sq_eq (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrde
   rw [div_pow, mul_div_assoc', div_eq_iff (pow_ne_zero 2 ht)]
   linear_combination hz
 
-lemma finite_image_mk_setOf_mul_comm (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) (hm : m < 0)
-    (hμ : μ * μ = algebraMap ℚ B m) : (QuotientGroup.mk' O.normalizerRatUnits ''
+lemma finite_image_mk_setOfPred_mul_comm (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder)
+    (hm : m < 0) (hμ : μ * μ = algebraMap ℚ B m) : (QuotientGroup.mk' O.normalizerRatUnits ''
       {γ : O.unitsNormalizer | ((γ : Bˣ) : B) * μ = μ * ((γ : Bˣ) : B)}).Finite := by
   classical
   let P : ℚ → O.unitsNormalizer → Prop := fun r δ ↦
@@ -111,7 +111,7 @@ lemma finite_image_mk_setOf_mul_comm (h4 : finrank ℚ B = 4) (hO : O.IsQuaterni
   let g : ℚ → O.NormalizerModScalars := fun r ↦
     if h : ∃ δ, P r δ then QuotientGroup.mk' O.normalizerRatUnits h.choose else 1
   refine ((Set.finite_singleton 1).union
-    ((finite_setOf_exists_lt_four_mul_sq_eq m).image g)).subset ?_
+    ((finite_setOfPred_exists_lt_four_mul_sq_eq m).image g)).subset ?_
   rintro _ ⟨γ, hγ, rfl⟩
   let s : ℚ := ratReducedTrace B ((γ : Bˣ) : B) / 2
   let t : ℚ := ratReducedTrace B (((γ : Bˣ) : B) * μ) / (2 * m)
@@ -138,7 +138,7 @@ lemma finite_autPmMu (h4 : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) (hm : m
     (hμ : μ * μ = algebraMap ℚ B m) : Finite (O.autPmMu μ) := by
   have hF : (QuotientGroup.mk' O.normalizerRatUnits ''
       {γ : O.unitsNormalizer | ((γ : Bˣ) : B) * μ = μ * ((γ : Bˣ) : B)}).Finite :=
-    finite_image_mk_setOf_mul_comm h4 hO hm hμ
+    finite_image_mk_setOfPred_mul_comm h4 hO hm hμ
   have hc (γ : O.unitsNormalizer) (h : (↑(γ : Bˣ)⁻¹ : B) * μ * (γ : Bˣ) = μ) :
       ((γ : Bˣ) : B) * μ = μ * ((γ : Bˣ) : B) := by
     rw [← h, mul_assoc, mul_assoc, Units.mul_inv_cancel_left, ← mul_assoc, ← mul_assoc, h]

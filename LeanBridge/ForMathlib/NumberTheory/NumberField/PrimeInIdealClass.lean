@@ -7,8 +7,8 @@ import TauCeti.RingTheory.ClassGroup.Basic
 # Every ideal class of a number field contains infinitely many primes
 
 Let `K` be a number field. Every class of the ideal class group of `𝓞 K` contains infinitely many
-prime ideals (`NumberField.infinite_setOf_classGroupMk_eq`). This is the fact that the existence of
-semi-global minimal models of elliptic curves over `K` rests on (LMFDB
+prime ideals (`NumberField.infinite_setOfPred_classGroupMk_eq`). This is the fact that the existence
+of semi-global minimal models of elliptic curves over `K` rests on (LMFDB
 `ec.semi_global_minimal_model`, `ec.global_minimal_model`).
 
 The proof is the classical one, through the Hilbert class field `H` of `K` (Tau Ceti's
@@ -27,8 +27,8 @@ groups (`ClassGroup.mulEquiv`) compatibly with the class of a prime.
 
 ## Main results
 
-* `NumberField.infinite_setOf_classGroupMk_eq` (LMFDB `ec.semi_global_minimal_model`): every ideal
-  class of a number field contains infinitely many primes.
+* `NumberField.infinite_setOfPred_classGroupMk_eq` (LMFDB `ec.semi_global_minimal_model`): every
+  ideal class of a number field contains infinitely many primes.
 
 ## References
 
@@ -75,7 +75,7 @@ variable {K : Type*} [Field K] [NumberField K]
 `ec.semi_global_minimal_model`): the primes of `K` whose Frobenius class in the Hilbert class field
 is the Artin image of the class `c` lie in `c`, and there are infinitely many of them by the
 Chebotarev density theorem. -/
-lemma infinite_setOf_classGroupMk_eq (c : ClassGroup (𝓞 K)) :
+lemma infinite_setOfPred_classGroupMk_eq (c : ClassGroup (𝓞 K)) :
     {v : HeightOneSpectrum (𝓞 K) | v.classGroupMk = c}.Infinite := by
   -- pass to the image `L` of `K` in `ℚ̄`, a field in `Type`
   let φ : K →ₐ[ℚ] AlgebraicClosure ℚ := IsAlgClosed.lift

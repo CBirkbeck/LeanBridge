@@ -38,9 +38,9 @@ extension in the family, which is the statement of LMFDB `lf.family_diagrams` an
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.map_visibleRams_eq_map_neg_unitSlope`
   (LMFDB `lf.family_diagrams`): the rams of every extension in `I / K` are the negatives of the
   slopes of the ramification polygon of `I` between the consecutive powers of `p`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.setOf_neg_unitSlope_ne_zero` (LMFDB
-  `lf.family_diagrams`): the nonzero slopes of the reflection of the ramification polygon of `I`
-  are the rams of every extension in `I / K`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.setOfPred_neg_unitSlope_ne_zero`
+  (LMFDB `lf.family_diagrams`): the nonzero slopes of the reflection of the ramification polygon of
+  `I` are the rams of every extension in `I / K`.
 
 ## References
 
@@ -219,13 +219,13 @@ in the family** (LMFDB `lf.family_diagrams`, with "nonzero slopes" for "slopes")
 `I`, on its edges from `n` to `n + 1` for `1 ≤ n < e`, are the rams of `E`. This polygon is the
 ramification polygon of `E` at every uniformiser
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.lowerConvexEnvelope_minpoly`). -/
-lemma IsInvariantOf.setOf_neg_unitSlope_ne_zero (hp : ringChar 𝓀[K] = p)
+lemma IsInvariantOf.setOfPred_neg_unitSlope_ne_zero (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) :
     {s : ℝ | s ≠ 0 ∧ ∃ n ∈ Set.Ico 1 I.ramificationIndex, -unitSlope I.ramificationPolygon n = s} =
       {s | ∃ r ∈ visibleRams E, (r : ℝ) = s} := by
   subst hp
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩
-  rw [I.setOf_neg_unitSlope_ramificationPolygon_ne_zero, hE.visibleRams_eq rfl]
+  rw [I.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero, hE.visibleRams_eq rfl]
   simp
 
 end IsNonarchimedeanLocalField.HerbrandInvariant

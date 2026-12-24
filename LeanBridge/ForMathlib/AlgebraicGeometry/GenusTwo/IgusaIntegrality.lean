@@ -346,7 +346,7 @@ lemma J₄_map (E : HyperellipticEquation 2 R) (φ : R →+* S) : (E.map φ).J�
   simp [J₄, J₄part₀, J₄part₁, J₄part₂, J₄part₃, J₄part₄, map_ofNat]
 
 /-- The coefficients of the sextic `4f + h²`. -/
-private lemma coeff_simplifiedPolynomial (E : HyperellipticEquation 2 R) (j : ℕ) :
+lemma coeff_simplifiedPolynomial (E : HyperellipticEquation 2 R) (j : ℕ) :
     E.simplifiedPolynomial.coeff j = 4 * E.f.coeff j +
       ∑ i ∈ range (j + 1), E.h.coeff i * E.h.coeff (j - i) := by
   rw [simplifiedPolynomial, coeff_add, coeff_ofNat_mul, sq, coeff_mul,

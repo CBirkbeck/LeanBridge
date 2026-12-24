@@ -501,7 +501,7 @@ lemma sq_norm_integral_kernel_mul_comp_smul_le (hN : 0 < N) (hφ : ContDiff ℝ 
     pow_le_pow_left₀ (norm_nonneg _) h4 2
   rwa [mul_pow, Real.sq_sqrt hE] at h5
 
-lemma finite_setOf_sl_smul_inter_nonempty (hK : IsCompact K) :
+lemma finite_setOfPred_sl_smul_inter_nonempty (hK : IsCompact K) :
     {γ : SL(2, ℤ) | ((γ • ·) '' K ∩ K).Nonempty}.Finite := by
   have h : {g : 𝒮ℒ | ((g • ·) '' K ∩ K).Nonempty}.Finite :=
     ProperlyDiscontinuousSMul.finite_disjoint_inter_image hK hK
@@ -522,7 +522,7 @@ lemma exists_lintegral_le_mul_of_isCompact (hK : IsCompact K) : ∃ M : ℕ, ∀
       (x : ℍ) : g • x = γ • x := by
     rw [Subgroup.smul_def, ← hγ, QuotientGroup.mk'_apply, pslMk_smul]
   have hfin : {g : G | ((g • ·) '' K ∩ K).Nonempty}.Finite := by
-    refine (((finite_setOf_sl_smul_inter_nonempty hK).image
+    refine (((finite_setOfPred_sl_smul_inter_nonempty hK).image
       (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))).preimage
       Subtype.val_injective.injOn).subset fun g hg ↦ ?_
     rcases g.2 with ⟨γ, -, hγ⟩

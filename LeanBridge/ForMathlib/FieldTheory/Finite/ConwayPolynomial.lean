@@ -357,7 +357,7 @@ lemma isConwayCompatible_dite_iff :
       IsConwayCompatible p (conwayPolynomial p) n f :=
   isConwayCompatible_congr fun _ hm ↦ dite_eq_left (Nat.mem_properDivisors.mp hm).2
 
-lemma nonempty_setOf_isConwayCompatible (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
+lemma nonempty_setOfPred_isConwayCompatible (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
     {g | IsConwayCompatible p (fun m ↦ if _ : m < n then conwayPolynomial p m else 0) n
       g}.Nonempty :=
   ⟨f, (isConwayCompatible_dite_iff n f).mpr hf⟩
@@ -365,12 +365,12 @@ lemma nonempty_setOf_isConwayCompatible (hf : IsConwayCompatible p (conwayPolyno
 lemma isConwayCompatible_conwayPolynomial_of_isConwayCompatible
     (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
     IsConwayCompatible p (conwayPolynomial p) n (conwayPolynomial p n) := by
-  rw [conwayPolynomial, dite_eq_left (nonempty_setOf_isConwayCompatible hf)]
+  rw [conwayPolynomial, dite_eq_left (nonempty_setOfPred_isConwayCompatible hf)]
   exact (isConwayCompatible_dite_iff n _).mp (Function.argminOn_mem _ _ _).out
 
 lemma conwayKey_conwayPolynomial_le (hf : IsConwayCompatible p (conwayPolynomial p) n f) :
     conwayKey p n (conwayPolynomial p n) ≤ conwayKey p n f := by
-  rw [conwayPolynomial, dite_eq_left (nonempty_setOf_isConwayCompatible hf)]
+  rw [conwayPolynomial, dite_eq_left (nonempty_setOfPred_isConwayCompatible hf)]
   exact Function.argminOn_le _ _ ((isConwayCompatible_dite_iff n f).mpr hf)
 
 lemma val_neg_one_pow_mul_inj {k : ℕ} {u v : ZMod p} :

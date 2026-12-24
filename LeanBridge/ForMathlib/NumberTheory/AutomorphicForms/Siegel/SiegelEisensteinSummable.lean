@@ -35,8 +35,8 @@ a constant times the product over `i` of the geometric series `∑ 2^{(g + 1 - s
 
 ## Main results
 
-* `SiegelUpperHalfSpace.isCompact_setOf_norm_le_and_posSemidef`: the points of `ℋ_g` with bounded
-  entries and `Im τ ≥ c · 1` form a compact set.
+* `SiegelUpperHalfSpace.isCompact_setOfPred_norm_le_and_posSemidef`: the points of `ℋ_g` with
+  bounded entries and `Im τ ≥ c · 1` form a compact set.
 * `SiegelUpperHalfSpace.exists_finset_forall_inv_mul_mem`: boundedly many `γ ∈ Sp(2g, ℤ)` have `hγZ`
   in a compact set, uniformly in `h ∈ Sp(2g, ℝ)`.
 * `SiegelUpperHalfSpace.exists_pos_forall_exists_smul_mem_parabolicSet`: reduction modulo `P`.
@@ -64,7 +64,7 @@ variable {l : Type*} [DecidableEq l]
 
 /-- **The points of `ℋ_g` with bounded entries and with `Im τ ≥ c · 1` form a compact set**, for
 `c > 0`: their coordinates form a closed and bounded subset of `ℂ^{g(g + 1) / 2}`. -/
-lemma isCompact_setOf_norm_le_and_posSemidef (R : ℝ) {c : ℝ} (hc : 0 < c) :
+lemma isCompact_setOfPred_norm_le_and_posSemidef (R : ℝ) {c : ℝ} (hc : 0 < c) :
     IsCompact {τ : SiegelUpperHalfSpace l | (∀ i j, ‖τ.val i j‖ ≤ R) ∧
       (τ.val.map im - c • 1).PosSemidef} := by
   have h₁ : Continuous fun h : Sym2 l → ℂ ↦ (ofSymCoords h).map im - c • 1 :=
@@ -96,7 +96,7 @@ lemma exists_finset_forall_inv_mul_mem {K : Set (SiegelUpperHalfSpace l)} (hK : 
   rcases exists_abs_apply_le_of_isCompact isCompact_singleton hK with ⟨M, hM⟩
   let S : Set (symplecticGroup l ℝ) := {γ | ∀ x y, |(γ : Matrix (l ⊕ l) (l ⊕ l) ℝ) x y| ≤ M}
   have hS : IsCompact (S⁻¹ * S) :=
-    (isCompact_setOf_abs_apply_le M).inv.mul (isCompact_setOf_abs_apply_le M)
+    (isCompact_setOfPred_abs_apply_le M).inv.mul (isCompact_setOfPred_abs_apply_le M)
   have hc (x y : l ⊕ l) :
       Continuous fun γ : symplecticGroup l ℝ ↦ (γ : Matrix (l ⊕ l) (l ⊕ l) ℝ) x y :=
     (continuous_apply_apply x y).comp continuous_subtypeVal
@@ -318,7 +318,7 @@ private lemma exists_forall_card_le (hε : 0 < ε) : ∃ N : ℕ,
       (∀ γ ∈ t, SymplecticGroup.map (Int.castRingHom ℝ) γ • Z ∈ dyadicSet C ε a) →
         t.card ≤ N * (∏ i, 2 ^ a i) ^ (Fintype.card l + 1) := by
   rcases exists_finset_forall_inv_mul_mem Z (K := boxSet C ε)
-    (isCompact_setOf_norm_le_and_posSemidef _ (by positivity)) with ⟨F, hF⟩
+    (isCompact_setOfPred_norm_le_and_posSemidef _ (by positivity)) with ⟨F, hF⟩
   refine ⟨F.card, fun a t ht ↦ ?_⟩
   let n (γ : symplecticGroup l ℤ) (z : Sym2 l) : ℤ :=
     ⌊2 ^ pairSum a z * ((SymplecticGroup.map (Int.castRingHom ℝ) γ • Z).toCoords z).re⌋

@@ -41,7 +41,7 @@ corrected here to final `k`.
   congruent modulo `y ^ (m + 1)` have the same digits below the level of `m`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero`: they differ by a root
   of `S_m`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd`
+* `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOfPred_eval_mongePolynomial_eq_zero_dvd`
   (LMFDB `lf.family_ambiguity`): Monge's kernel bound, `|ker S_m|` divides `gcd(p ^ ρ, q)`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_diamondPoints` (LMFDB
   `lf.eisenstein_diagram`): `⌊r_k⌋` red diamonds on or below the top edge of `B_k`.
@@ -637,7 +637,7 @@ lemma pow_succ_dvd_coeff_mongeShift_of_gt (h : IsMongeRoot g π p) (hP : I.IsRam
   nlinarith
 
 variable [Fact p.Prime] [CharP S p] in
-lemma ncard_setOf_eval_eq_zero_le {P : S[X]} {a b : ℕ}
+lemma ncard_setOfPred_eval_eq_zero_le {P : S[X]} {a b : ℕ}
     (hP : ∀ r, P.coeff r ≠ 0 → ∃ i, a ≤ i ∧ i ≤ b ∧ r = p ^ i) (ha : P.coeff (p ^ a) ≠ 0) :
     {x | P.eval x = 0}.ncard ≤ p ^ (b - a) := by
   classical
@@ -684,7 +684,7 @@ variable [Fact p.Prime] [IsDomain R] [IsDiscreteValuationRing R] [IsDiscreteValu
 `m ≥ 1`, the roots of Monge's additive polynomial `S_m` in a finite residue field form a group whose
 order divides `gcd(p ^ ρ, q)`, for the multiplicity `ρ` of `m` among the rams and the order `q` of
 the residue field. In particular `0` is the only root of `S_m` unless `m` is an integral ram. -/
-lemma ncard_setOf_eval_mongePolynomial_eq_zero_dvd [Finite (S ⧸ span {π})]
+lemma ncard_setOfPred_eval_mongePolynomial_eq_zero_dvd [Finite (S ⧸ span {π})]
     (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π p) (hP : I.IsRamificationPolygon g π)
     (hp : π ∣ (p : S)) (hm : 1 ≤ m) : {x | (mongePolynomial g π m).eval x = 0}.ncard ∣
       (p ^ I.ramMultiplicity m).gcd (Nat.card (S ⧸ span {π})) := by
@@ -751,7 +751,7 @@ lemma ncard_setOf_eval_mongePolynomial_eq_zero_dvd [Finite (S ⧸ span {π})]
             (Nat.pow_lt_pow_right hpr.one_lt (by omega))))
     · exact absurd (coeff_mongePolynomial_eq_zero h hm hN (not_exists.mp hrp)) hr
   have hle : {x | (mongePolynomial g π m).eval x = 0}.ncard ≤ p ^ I.ramMultiplicity m :=
-    (ncard_setOf_eval_eq_zero_le hP' ha).trans (Nat.pow_le_pow_right hpr.pos (by omega))
+    (ncard_setOfPred_eval_eq_zero_le hP' ha).trans (Nat.pow_le_pow_right hpr.pos (by omega))
   let φ : (S ⧸ span {π}) →+ S ⧸ span {π} :=
     AddMonoidHom.mk' (fun x ↦ (mongePolynomial g π m).eval x) (eval_mongePolynomial_add h hm hN)
   have hker : {x | (mongePolynomial g π m).eval x = 0}.ncard = Nat.card φ.ker := by

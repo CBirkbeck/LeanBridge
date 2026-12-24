@@ -302,12 +302,12 @@ lemma laplacian_picardHeckeOperator (hϖ : ϖ ≠ 0) (hf : ContDiffOn ℝ ∞ f 
       (fun q ↦ f (picardHeckeUnit ϖ j * q.1 + picardHeckeShift ϖ j, ‖picardHeckeUnit ϖ j‖ * q.2))
         p :=
     ((contDiffOn_comp_affine _ hf (picardHeckeUnit_ne_zero hϖ j)).contDiffAt
-      (isOpen_setOf_snd_pos.mem_nhds hp)).of_le (by simp)
+      (isOpen_setOfPred_snd_pos.mem_nhds hp)).of_le (by simp)
   rw [picardHeckeOperator_eq_sum hϖ, picardHeckeOperator_eq_sum hϖ,
     laplacian_sum _ fun j _ ↦ contDiffAt_const.mul (hc j)]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [laplacian_const_mul _ (hc j), laplacian_comp_affine _ _]
-  exact (hf.contDiffAt (isOpen_setOf_snd_pos.mem_nhds
+  exact (hf.contDiffAt (isOpen_setOfPred_snd_pos.mem_nhds
     (mul_pos (norm_pos_iff.mpr (picardHeckeUnit_ne_zero hϖ j)) hp))).of_le (by simp)
 
 /-- **`T_ϖ` preserves the eigenspaces of the hyperbolic Laplacian**: if `f` is smooth on `ℋ₃` with

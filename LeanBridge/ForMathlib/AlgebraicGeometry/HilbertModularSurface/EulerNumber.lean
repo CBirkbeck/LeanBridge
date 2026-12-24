@@ -34,8 +34,8 @@ The dimension of `X` is the Krull dimension of its topological space, read as a 
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.ComplexPoint.isOpen_setOf_le_preimage`: the complex points of an open
-  subscheme form an open set.
+* `AlgebraicGeometry.Scheme.ComplexPoint.isOpen_setOfPred_le_preimage`: the complex points of an
+  open subscheme form an open set.
 * `AlgebraicGeometry.Scheme.ComplexPoint.continuous_eval`: a regular function on an open subscheme
   is continuous on its complex points.
 -/
@@ -50,7 +50,7 @@ variable (k : Type) [Field k] [Algebra k ℂ] (X : Scheme.{0}) [X.Over (Spec (.o
 given by the algebra structure: the morphisms `Spec ℂ ⟶ X` over `Spec k`. They carry the analytic
 topology, the coarsest topology making the complex points of every open subscheme `U` an open set
 on which the regular functions on `U` are continuous
-(`ComplexPoint.isOpen_setOf_le_preimage`, `ComplexPoint.continuous_eval`). -/
+(`ComplexPoint.isOpen_setOfPred_le_preimage`, `ComplexPoint.continuous_eval`). -/
 def ComplexPoint : Type :=
   {x : Spec (.of ℂ) ⟶ X // x.IsOver (Spec (.of k))}
 
@@ -67,20 +67,20 @@ instance : TopologicalSpace (X.ComplexPoint k) :=
 
 namespace ComplexPoint
 
-lemma isOpen_setOf_eval_mem {W : Set ℂ} (hW : IsOpen W) :
+lemma isOpen_setOfPred_eval_mem {W : Set ℂ} (hW : IsOpen W) :
     IsOpen {x : X.ComplexPoint k | ∃ h : ⊤ ≤ x.1 ⁻¹ᵁ U, x.eval U f h ∈ W} :=
   TopologicalSpace.isOpen_generateFrom_of_mem ⟨U, f, W, hW, rfl⟩
 
 /-- **The complex points of an open subscheme `U` of `X` form an open set** of `X(ℂ)`. -/
-lemma isOpen_setOf_le_preimage : IsOpen {x : X.ComplexPoint k | ⊤ ≤ x.1 ⁻¹ᵁ U} := by
-  simpa using isOpen_setOf_eval_mem (k := k) U 0 isOpen_univ
+lemma isOpen_setOfPred_le_preimage : IsOpen {x : X.ComplexPoint k | ⊤ ≤ x.1 ⁻¹ᵁ U} := by
+  simpa using isOpen_setOfPred_eval_mem (k := k) U 0 isOpen_univ
 
 /-- **A regular function on an open subscheme `U` of `X` is continuous on the complex points of
 `U`.** -/
 lemma continuous_eval :
     Continuous fun x : {x : X.ComplexPoint k // ⊤ ≤ x.1 ⁻¹ᵁ U} ↦ x.1.eval U f x.2 := by
   refine continuous_def.mpr fun W hW ↦ ?_
-  convert (isOpen_setOf_eval_mem U f hW).preimage continuous_subtypeVal using 1
+  convert (isOpen_setOfPred_eval_mem U f hW).preimage continuous_subtypeVal using 1
   ext x
   exact ⟨fun h ↦ ⟨x.2, h⟩, fun ⟨_, h⟩ ↦ h⟩
 

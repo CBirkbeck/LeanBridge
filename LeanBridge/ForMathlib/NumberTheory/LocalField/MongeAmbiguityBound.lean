@@ -43,7 +43,7 @@ equality (LMFDB `lf.eisenstein_diagram`) is proved here.
   residue of the quotient of two reduced uniformisers is an `e`-th root of unity.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.eq_of_pow_succ_dvd_sub`: reduced uniformisers
   congruent far enough down are roots of the same semicanonical polynomial.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOf_mem_mongeSemicanonicalPolynomials_le`
+* `IsNonarchimedeanLocalField.HerbrandInvariant.encard_setOfPred_mem_mongeSemicanonicalPolynomials_le`
   (LMFDB `lf.family_polynomial`): the bound `gcd(ε, q - 1) · ∏_j gcd(p ^ ρ_j, q)` for a totally
   ramified extension of `K_f`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.encard_le_ambiguity` (LMFDB `lf.family_polynomial`):
@@ -94,7 +94,7 @@ lemma card_image_le_card_image_mul {d : α → γ} {n : ℕ}
   exact mem_biUnion.mpr ⟨c a, mem_image_of_mem c ha, mem_image_of_mem d (mem_filter.mpr ⟨ha, rfl⟩)⟩
 
 variable [Fact p.Prime] in
-lemma ncard_setOf_pow_ramificationIndex_eq_one_le {k : Type*} [Field k] [Finite k] [CharP k p] :
+lemma ncard_setOfPred_pow_ramificationIndex_eq_one_le {k : Type*} [Field k] [Finite k] [CharP k p] :
     {x : k | x ^ I.ramificationIndex = 1}.ncard ≤ I.ε.gcd (Nat.card k - 1) := by
   classical
   have hg : 0 < I.ε.gcd (Nat.card k - 1) :=
@@ -295,7 +295,7 @@ ramified, all of whose stages have the ramification polygon of `I`, with Monge's
 under `π ↦ π + O(π ^ 2)`. Then at most `gcd(ε, q - 1) · ∏_j gcd(p ^ ρ_j, q)` semicanonical
 polynomials have a root generating `L`, for the order `q` of the residue field of `K_f` and the
 multiplicities `ρ_j` of the distinct integral rams. -/
-lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le (htr : IsTotallyRamified F L)
+lemma encard_setOfPred_mem_mongeSemicanonicalPolynomials_le (htr : IsTotallyRamified F L)
     (hub : ∀ {g : 𝒪[F][X]} {π : 𝒪[L]}, IsMongeStage g π → I.IsRamificationPolygon g π)
     (hinv : ∀ {g g' : 𝒪[F][X]} {π π' : 𝒪[L]}, IsMongeStage g π → IsMongeStage g' π' →
       π ^ 2 ∣ π' - π → mongeSubgroup ϖ 𝓂[F] g' π' = mongeSubgroup ϖ 𝓂[F] g π) (hϖ : Irreducible ϖ)
@@ -343,7 +343,7 @@ lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le (htr : IsTotallyRamified
       choose θ hθ using fun q ↦ exists_dvd_sub_of_surjective htr hirr (t q : 𝒪[L])
       refine (card_image_le_ncard_of_mapsTo (fun q ↦ residue 𝒪[F] (θ q))
         {x : 𝓀[F] | x ^ I.ramificationIndex = 1}.toFinite (fun q hq ↦ ?_)
-        fun q hq q' hq' h ↦ ?_).trans ncard_setOf_pow_ramificationIndex_eq_one_le
+        fun q hq q' hq' h ↦ ?_).trans ncard_setOfPred_pow_ramificationIndex_eq_one_le
       · rw [Set.mem_ofPred_eq, ← map_pow, ← sub_eq_zero, ← map_one (residue 𝒪[F]), ← map_sub,
           residue_eq_zero_iff]
         exact pow_ramificationIndex_sub_one_mem_maximalIdeal hϖ (hr' q₀ hq₀).1 (hr' q hq).1
@@ -393,7 +393,7 @@ lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le (htr : IsTotallyRamified
             CharP.cast_eq_zero]
         refine Nat.le_of_dvd (Nat.gcd_pos_of_pos_left _ (pow_pos (Fact.out : p.Prime).pos _)) ?_
         rw [← natCard_quotient_span_eq htr hirr]
-        exact ncard_setOf_eval_mongePolynomial_eq_zero_dvd he₀ (hst q₀ hq₀).isMongeRoot
+        exact ncard_setOfPred_eval_mongePolynomial_eq_zero_dvd he₀ (hst q₀ hq₀).isMongeRoot
           (hub (hst q₀ hq₀)) hp (Nat.le_add_left 1 k)
   have hw : I.ram I.w ≤ (I.genericIndices.sup id + ⌈I.ram I.w⌉₊ : ℕ) := by
     push_cast
@@ -405,7 +405,7 @@ lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le (htr : IsTotallyRamified
       (Nat.le_add_right _ _))) ((hcls _ (hst q hq).irreducible q' q).mp h.symm)
 
 variable (K L M) in
-lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le_of_hasSameRams
+lemma encard_setOfPred_mem_mongeSemicanonicalPolynomials_le_of_hasSameRams
     (hI : I.HasSameRams (herbrandInvariantOfTower K M L))
     (hf : inertiaDegree K L = Module.finrank K F) (hϖ : Irreducible ϖ) :
     {q | ∃ y : 𝒪[L], F⟮(y : L)⟯ = ⊤ ∧ q ∈ I.mongeSemicanonicalPolynomials ϖ y D}.encard ≤
@@ -422,13 +422,13 @@ lemma encard_setOf_mem_mongeSemicanonicalPolynomials_le_of_hasSameRams
   have hcL : CharP 𝓀[L] (ringChar 𝓀[K]) :=
     charP_of_injective_algebraMap (algebraMap 𝓀[K] 𝓀[L]).injective _
   rcases exists_addVal_natCast_eq K F (Fact.out : (ringChar 𝓀[K]).Prime).ne_zero with ⟨e₀, he₀⟩
-  exact encard_setOf_mem_mongeSemicanonicalPolynomials_le htr
+  exact encard_setOfPred_mem_mongeSemicanonicalPolynomials_le htr
     (IsMongeStage.isRamificationPolygon_of_hasSameRams K M hI)
     (fun hst hst' hdvd ↦ funext fun σ ↦ mongeSubgroup_eq_of_pow_two_dvd_sub M 𝓂[F] σ hst.monic
       hst.isEisensteinAt hst.isRoot hst.adjoin_eq_top hst'.monic hst'.isEisensteinAt hst'.isRoot
       hst'.adjoin_eq_top hϖ hdvd) hϖ he₀
 
-lemma encard_setOf_eq_restrictScalars_adjoin_le (hp : ringChar 𝓀[K] = p)
+lemma encard_setOfPred_eq_restrictScalars_adjoin_le (hp : ringChar 𝓀[K] = p)
     {E : IntermediateField K (AlgebraicClosure K)} [FiniteDimensional K E] (hFE : Kf ≤ E)
     (hfin : Module.finrank K Kf = I.f)
     (hur : letI : ValuativeRel Kf := finiteIntermediateFieldValuativeRel K (AlgebraicClosure K) Kf
@@ -510,7 +510,7 @@ lemma encard_setOf_eq_restrictScalars_adjoin_le (hp : ringChar 𝓀[K] = p)
     ((algebraMap Kf (AlgebraicClosure K)).comp (algebraMap 𝒪[Kf] Kf)).toAlgebra
   intro ϖ hϖ C
   refine (Set.encard_le_encard fun q hq ↦ ?_).trans
-    (encard_setOf_mem_mongeSemicanonicalPolynomials_le_of_hasSameRams K E (galoisClosure K E) hs
+    (encard_setOfPred_mem_mongeSemicanonicalPolynomials_le_of_hasSameRams K E (galoisClosure K E) hs
       (hI.1.trans hfin.symm) hϖ (D := C))
   rcases hq with ⟨α, hEα, hq⟩
   have hαE : α ∈ E := by
@@ -592,7 +592,7 @@ lemma encard_le_ambiguity_of_forall_le (hp : ringChar 𝓀[K] = p) (hfin : Modul
       I.IsInvariantOf K (E₀.1.map (σ.liftNormal (AlgebraicClosure K)).symm.toAlgHom) :=
     IsInvariantOf.of_algEquiv (E₀.1.equivMap _) hE₀
   refine (Set.encard_le_encard fun q hq ↦ ?_).trans ((Set.encard_iUnion_le_of_fintype _).trans
-    ((sum_le_sum fun σ _ ↦ encard_setOf_eq_restrictScalars_adjoin_le hp (hle _ (hI σ)) hfin hur
+    ((sum_le_sum fun σ _ ↦ encard_setOfPred_eq_restrictScalars_adjoin_le hp (hle _ (hI σ)) hfin hur
       (hI σ) ϖ hϖ C).trans_eq ?_))
   · rcases hq with ⟨α, E, hE, hEc, hqα⟩
     rcases Quotient.exact hEc with ⟨φ⟩

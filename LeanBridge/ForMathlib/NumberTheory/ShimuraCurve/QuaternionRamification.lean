@@ -23,8 +23,8 @@ symbol `(a, b)_p` is `1`. By Hensel's lemma it is `1` at every odd prime at whic
 
 * `QuaternionAlgebra.not_isRamifiedAt_of_exists_eq_sq_sub_mul_sq`: `(a, b / ℚ)` is split at `p` if
   `b = x² - a y²` is solvable in `ℚ_p`.
-* `QuaternionAlgebra.finite_setOf_isRamifiedAt` (LMFDB `shimcurve.discb`): a quaternion algebra over
-  `ℚ` is ramified at finitely many primes.
+* `QuaternionAlgebra.finite_setOfPred_isRamifiedAt` (LMFDB `shimcurve.discb`): a quaternion algebra
+  over `ℚ` is ramified at finitely many primes.
 * `QuaternionAlgebra.discriminant_eq_prod` (LMFDB `shimcurve.discb`): the discriminant of a
   quaternion algebra over `ℚ` is the product of its ramified primes.
 -/
@@ -61,7 +61,7 @@ open Rat HeightOneSpectrum in
 /-- **A quaternion algebra over `ℚ` is ramified at finitely many primes** (LMFDB
 `shimcurve.discb`): for `B ≅ (a, b / ℚ)`, it is split at every prime `p` at which the Hilbert symbol
 `(a, b)_p` is `1`, that is, at all but finitely many primes. -/
-lemma finite_setOf_isRamifiedAt (h4 : finrank ℚ B = 4) :
+lemma finite_setOfPred_isRamifiedAt (h4 : finrank ℚ B = 4) :
     {p : Nat.Primes | IsRamifiedAt B p}.Finite := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩
   refine ((hasFiniteMulSupport_hilbertSymbol_unitAtFinitePlace a b).image primesEquiv).subset
@@ -72,12 +72,12 @@ lemma finite_setOf_isRamifiedAt (h4 : finrank ℚ B = 4) :
 /-- **The discriminant of a quaternion algebra over `ℚ` is the product of its ramified primes**
 (LMFDB `shimcurve.discb`), a finite product. -/
 lemma discriminant_eq_prod (h4 : finrank ℚ B = 4) :
-    discriminant B = ∏ p ∈ (finite_setOf_isRamifiedAt B h4).toFinset, (p : ℕ) := by
+    discriminant B = ∏ p ∈ (finite_setOfPred_isRamifiedAt B h4).toFinset, (p : ℕ) := by
   classical
   rw [discriminant, finprod_eq_prod_of_mulSupport_subset _ fun p hp ↦ ?_]
   · exact Finset.prod_congr rfl fun p hp ↦
-      ite_eq_left ((finite_setOf_isRamifiedAt B h4).mem_toFinset.mp hp)
-  rw [(finite_setOf_isRamifiedAt B h4).coe_toFinset]
+      ite_eq_left ((finite_setOfPred_isRamifiedAt B h4).mem_toFinset.mp hp)
+  rw [(finite_setOfPred_isRamifiedAt B h4).coe_toFinset]
   by_contra h
   exact hp (ite_eq_right h)
 

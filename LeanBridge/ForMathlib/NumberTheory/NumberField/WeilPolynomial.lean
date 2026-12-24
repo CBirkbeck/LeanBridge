@@ -14,8 +14,8 @@ is the subject of Honda–Tate theory, which this file does not touch.
 
 ## Main results
 
-* `Polynomial.finite_setOf_isWeilPolynomial`: there are only finitely many Weil `q`-polynomials of
-  each degree. The Mahler measure of a Weil `q`-polynomial of degree `d` is at most
+* `Polynomial.finite_setOfPred_isWeilPolynomial`: there are only finitely many Weil `q`-polynomials
+  of each degree. The Mahler measure of a Weil `q`-polynomial of degree `d` is at most
   `max 1 √q ^ d`, so this is an instance of Northcott's theorem
   `Polynomial.finite_mahlerMeasure_le`.
 -/
@@ -48,7 +48,7 @@ lemma IsWeilPolynomial.mahlerMeasure_le (hP : P.IsWeilPolynomial q) :
   hP.1.mahlerMeasure_map_le fun z hz ↦ (hP.2 z hz).le
 
 /-- There are only finitely many Weil `q`-polynomials of each degree. -/
-lemma finite_setOf_isWeilPolynomial (d : ℕ) :
+lemma finite_setOfPred_isWeilPolynomial (d : ℕ) :
     {P : ℤ[X] | P.natDegree = d ∧ P.IsWeilPolynomial q}.Finite :=
   (finite_mahlerMeasure_le d ⟨max 1 √q ^ d, by positivity⟩).subset fun _ hP ↦
     ⟨hP.1.le, hP.1 ▸ hP.2.mahlerMeasure_le⟩

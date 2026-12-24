@@ -63,13 +63,13 @@ the standard additive character is proved here and should be replaced by it.
   `portrait.character.dirichlet`): `|τ_a(χ)| = √N` for primitive `χ` and `a` coprime to `N`.
 * `DirichletCharacter.gaussSum_mulShift_eq_zero_of_isPrimitive`: `τ_a(χ) = 0` for primitive `χ`
   and `a` not coprime to `N`.
-* `DirichletCharacter.ncard_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive`: for primitive
+* `DirichletCharacter.ncard_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive`: for primitive
   `χ`, exactly `φ(N)` of the `τ_a(χ)` lie on the circle of radius `√N`.
 * `DirichletCharacter.range_gaussSum_mulShift_units`: the complete Gauss sums at the units are the
   points `τ_1(χ) ζ`, `ζ` an `n`-th root of unity, `n` the order of `χ`.
 * `DirichletCharacter.range_gaussSum_mulShift_units_eq_image_exp`: they are the points
   `τ_1(χ) e^{2πik/n}`, `0 ≤ k < n`.
-* `DirichletCharacter.image_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive` (LMFDB
+* `DirichletCharacter.image_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive` (LMFDB
   `portrait.character.dirichlet`): for primitive `χ`, the complete Gauss sums on the circle of
   radius `√N` are these points.
 * `DirichletCharacter.ncard_range_gaussSum_mulShift_units_of_isPrimitive`: for primitive `χ`, there
@@ -250,16 +250,16 @@ lemma norm_gaussSum_mulShift_eq_sqrt_iff_of_isPrimitive (hχ : χ.IsPrimitive) :
   rw [χ.gaussSum_mulShift_eq_zero_of_isPrimitive hχ ha, norm_zero] at h
   exact (Real.sqrt_pos.mpr <| Nat.cast_pos.mpr <| NeZero.pos N).ne h
 
-lemma setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
+lemma setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
     {a : ZMod N | ‖gaussSum χ (stdAddChar.mulShift a)‖ = √N} =
       Set.range ((↑) : (ZMod N)ˣ → ZMod N) :=
   Set.ext fun _ ↦ χ.norm_gaussSum_mulShift_eq_sqrt_iff_of_isPrimitive hχ
 
 /-- **The portrait of a primitive character has `φ(N)` dots on the circle**: exactly `φ(N)` of
 the complete Gauss sums `τ_a(χ)` have absolute value `√N`, those with `a` coprime to `N`. -/
-lemma ncard_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
+lemma ncard_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
     {a : ZMod N | ‖gaussSum χ (stdAddChar.mulShift a)‖ = √N}.ncard = N.totient := by
-  rw [χ.setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive hχ,
+  rw [χ.setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive hχ,
     Set.ncard_range_of_injective Units.val_injective, Nat.card_eq_fintype_card,
     card_units_eq_totient]
 
@@ -293,12 +293,12 @@ lemma range_gaussSum_mulShift_units_eq_image_exp :
 /-- **The dots on the circle of a primitive character are the vertices of a regular `n`-gon**, `n`
 the order of `χ`: the complete Gauss sums `τ_a(χ)` of absolute value `√N` are the points
 `τ_1(χ) e^{2πik/n}`, `0 ≤ k < n`. -/
-lemma image_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
+lemma image_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
     (fun a ↦ gaussSum χ (stdAddChar.mulShift a)) ''
         {a : ZMod N | ‖gaussSum χ (stdAddChar.mulShift a)‖ = √N} =
       (fun k : ℕ ↦ gaussSum χ stdAddChar *
           Complex.exp (2 * Real.pi * Complex.I * (k / orderOf χ))) '' Set.Iio (orderOf χ) := by
-  rw [χ.setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive hχ, ← Set.range_comp,
+  rw [χ.setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive hχ, ← Set.range_comp,
     ← χ.range_gaussSum_mulShift_units_eq_image_exp]
   rfl
 

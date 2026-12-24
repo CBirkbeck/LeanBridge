@@ -16,7 +16,7 @@ Silverman, VII.7.2). So isogenous curves over `K` have good reduction at the sam
 
 Over a number field `K`, an elliptic curve `W` has good reduction outside a finite set of primes,
 and so does every curve isogenous to it. By Shafarevich's theorem
-(`WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction`) the isogeny class of `W` is
+(`WeierstrassCurve.IsomorphismClass.finite_setOfPred_hasGoodReduction`) the isogeny class of `W` is
 finite (LMFDB `ec.isogeny_class`, `ec.isogeny`).
 
 The isogeny matrix of `W` is then a finite matrix of positive integers, and the least common
@@ -105,8 +105,8 @@ variable (W) [NumberField K] in
 does, that is, outside a finite set of primes, and by Shafarevich's theorem only finitely many
 isomorphism classes of elliptic curves do. -/
 lemma finite_isogenyClass [W.IsElliptic] : W.isogenyClass.Finite :=
-  (IsomorphismClass.finite_setOf_hasGoodReduction <|
-    finite_setOf_not_hasGoodReduction_minimal W).subset <| by
+  (IsomorphismClass.finite_setOfPred_hasGoodReduction <|
+    finite_setOfPred_not_hasGoodReduction_minimal W).subset <| by
       rintro _ ⟨E, ⟨_, h⟩, rfl⟩
       exact ⟨E, ‹_›, rfl, fun v hv ↦ (h.hasGoodReduction_minimal_iff v).mp (not_not.mp hv)⟩
 

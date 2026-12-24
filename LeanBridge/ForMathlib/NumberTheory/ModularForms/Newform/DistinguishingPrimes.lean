@@ -125,7 +125,7 @@ lemma heckeCharpolyClassCount_le_ncard_newformOrbit :
   rw [heckeCharpolyClassCount, h]
   exact Set.ncard_image_le (Set.toFinite _)
 
-private lemma setOf_mem_append_singleton {n : ℕ} (hn : n.Prime) :
+private lemma setOfPred_mem_append_singleton {n : ℕ} (hn : n.Prime) :
     {q : Nat.Primes | (q : ℕ) ∈ l ++ [n]} = insert ⟨n, hn⟩ {q : Nat.Primes | (q : ℕ) ∈ l} :=
   Set.ext fun _ ↦ ⟨fun h ↦ (List.mem_append.mp h).elim Or.inr fun h ↦
     Or.inl <| Subtype.ext <| List.mem_singleton.mp h, fun h ↦ List.mem_append.mpr <|
@@ -177,7 +177,7 @@ private lemma exists_isDistinguishingPrimeSeq_aux (j : ℕ)
         exact hl m hm
       · rw [List.getElem_concat_length rfl, List.take_left]
         exact ⟨Nat.sInf_mem hs, fun _ hn ↦ Nat.sInf_le hn⟩
-    · rw [setOf_mem_append_singleton hn]
+    · rw [setOfPred_mem_append_singleton hn]
       omega
 
 variable (N k χ) in
@@ -247,7 +247,7 @@ lemma heckeCharpolyClassCount_take_lt (hm : m < (distinguishingPrimes N k χ).le
       heckeCharpolyClassCount N k χ {q | (q : ℕ) ∈ (distinguishingPrimes N k χ).take (m + 1)} := by
   rcases (isDistinguishingPrimeSeq_distinguishingPrimes.isLeast m hm).1 with ⟨hn, -, hlt⟩
   rwa [List.take_add_one, List.getElem?_eq_getElem hm, Option.toList_some,
-    setOf_mem_append_singleton hn]
+    setOfPred_mem_append_singleton hn]
 
 /-- **The distinguishing primes are increasing**: a prime below `pₘ` that does not increase the
 count at an earlier step does not increase it at a later one. -/

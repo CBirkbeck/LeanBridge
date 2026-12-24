@@ -124,7 +124,7 @@ private lemma norm_fourierExp_basePoint :
   congr 1
   simp [basePoint, ht]
 
-private lemma finite_setOf_one_le (ha : HasSiegelFourierExpansion Γ f a) :
+private lemma finite_setOfPred_one_le (ha : HasSiegelFourierExpansion Γ f a) :
     {n | 1 ≤ ‖fourierExp n τ‖ * ‖b.equivFun (a n)‖}.Finite := by
   have hT : Tendsto (fun n ↦ fourierExp n τ • b.equivFun (a n)) cofinite (𝓝 0) :=
     tendsto_pi_nhds.mpr fun i ↦ by
@@ -232,7 +232,7 @@ private lemma koecher_aux (hΓ : SymplecticGroup.IsArithmetic Γ) (hf : f ∈ mo
       ((fun i ↦ (y i : ℚ)) ⬝ᵥ (fun i ↦ (y i : ℚ))) : ℚ) : ℝ) < 0 := by
     exact_mod_cast mul_neg_of_neg_of_pos hx hw
   have hm' : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-  rcases ((finite_setOf_one_le basePoint b ha).image
+  rcases ((finite_setOfPred_one_le basePoint b ha).image
     fun n : dualLattice Γ ↦ ((n : Matrix l l ℚ).trace : ℝ)).bddBelow with ⟨B, hB⟩
   rcases ((tendsto_quadratic (α := -((T : Matrix l l ℚ).trace : ℝ))
     (β := -(((vecMulVec (fun i ↦ (y i : ℚ)) (fun i ↦ (x i : ℚ)) * (T : Matrix l l ℚ)).trace +

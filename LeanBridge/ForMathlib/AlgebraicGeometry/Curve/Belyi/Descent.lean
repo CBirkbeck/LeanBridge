@@ -117,13 +117,13 @@ lemma exists_finiteDimensional_isDefinedOver_of_trueOrbitSize_pos (hd : 0 < d.tr
 variable (n) in
 /-- There are finitely many isomorphism classes of Belyi maps of degree `n` over `ℂ`: they
 correspond to the isomorphism classes of connected permutation triples of degree `n`. -/
-lemma finite_setOf_degree_eq : {c : IsoClass ℂ | c.degree = n}.Finite :=
+lemma finite_setOfPred_degree_eq : {c : IsoClass ℂ | c.degree = n}.Finite :=
   Set.finite_coe_iff.mp (.of_equiv _ (connectedIsoClassEquiv n).symm)
 
 /-- **Galois orbits of Belyi maps over `ℂ` are finite**: a group acting on `ℂ` by ring automorphisms
 preserves the degree of a class, and there are finitely many classes of a given degree. -/
 lemma finite_orbit_complex {G : Type*} [Group G] [MulSemiringAction G ℂ] : (orbit G c).Finite :=
-  (finite_setOf_degree_eq c.degree).subset <| Set.range_subset_iff.mpr fun g ↦ degree_smul g c
+  (finite_setOfPred_degree_eq c.degree).subset <| Set.range_subset_iff.mpr fun g ↦ degree_smul g c
 
 /-- The Galois orbit of a Belyi map over `ℂ` has positive size, as it is finite. -/
 lemma trueOrbitSize_pos_complex : 0 < c.trueOrbitSize :=

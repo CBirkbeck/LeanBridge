@@ -50,12 +50,12 @@ degree is then `0` here.
 * `WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree`: over a field of characteristic zero,
   two isogenous elliptic curves without complex multiplication have a unique degree of cyclic
   isogeny between them.
-* `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree_of_charP`: over a field of
+* `WeierstrassCurve.IsIsogenous.infinite_setOfPred_isCyclic_degree_of_charP`: over a field of
   characteristic `p`, there are cyclic isogenies of infinitely many degrees between any two
   isogenous elliptic curves.
 * `WeierstrassCurve.IsIsogenous.finrank_hom_eq_two`: over a field of characteristic zero, the
   morphisms between two isogenous elliptic curves with complex multiplication have rank `2`.
-* `WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree`: between two isogenous elliptic
+* `WeierstrassCurve.IsIsogenous.infinite_setOfPred_isCyclic_degree`: between two isogenous elliptic
   curves with complex multiplication there are cyclic isogenies of infinitely many degrees.
 * `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees_eq_singleton`: over a field of
   characteristic zero, in the isogeny class of an elliptic curve without complex multiplication, the
@@ -137,7 +137,7 @@ lemma IsIsogenous.hasCM_iff (h : W₁.IsIsogenous W₂) : W₁.HasCM ↔ W₂.Ha
 variable [CharZero K] in
 /-- **Between two isogenous curves without complex multiplication there is a unique degree of cyclic
 isogeny** (LMFDB `ec.isogeny`), over a field of characteristic zero. This fails for all isogenous
-curves in characteristic `p` (`infinite_setOf_isCyclic_degree_of_charP`). -/
+curves in characteristic `p` (`infinite_setOfPred_isCyclic_degree_of_charP`). -/
 lemma IsIsogenous.existsUnique_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW : ¬W₂.HasCM) :
     ∃! d : ℕ, ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d := by
   rcases h.exists_isCyclic with ⟨α, hα⟩
@@ -146,7 +146,7 @@ lemma IsIsogenous.existsUnique_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW :
 /-- **Between any two isogenous curves in characteristic `p` there are cyclic isogenies of
 infinitely many degrees** (LMFDB `ec.isogeny`), with or without complex multiplication: if `ψ` is a
 cyclic isogeny between them, so is `[pᵏ] ∘ ψ`, of degree `p²ᵏ deg ψ`. -/
-lemma IsIsogenous.infinite_setOf_isCyclic_degree_of_charP (p : ℕ) [Fact p.Prime] [CharP K p]
+lemma IsIsogenous.infinite_setOfPred_isCyclic_degree_of_charP (p : ℕ) [Fact p.Prime] [CharP K p]
     (h : W₁.IsIsogenous W₂) :
     {d : ℕ | ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d}.Infinite := by
   rcases h.exists_isCyclic with ⟨ψ, hψ⟩
@@ -185,11 +185,11 @@ lemma IsIsogenous.finrank_hom_eq_two (h : W₁.IsIsogenous W₂) (hW : W₂.HasC
 infinitely many degrees** (LMFDB `ec.isogeny`). In characteristic zero, if `f` and `g` form a basis
 of the group of morphisms `W₁ → W₂`, no `f + n • g` is a proper multiple, so it is a cyclic isogeny,
 and its degree is a quadratic polynomial in `n` with leading coefficient `deg g > 0`. In
-characteristic `p` this is `infinite_setOf_isCyclic_degree_of_charP`. -/
-lemma IsIsogenous.infinite_setOf_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW : W₂.HasCM) :
+characteristic `p` this is `infinite_setOfPred_isCyclic_degree_of_charP`. -/
+lemma IsIsogenous.infinite_setOfPred_isCyclic_degree (h : W₁.IsIsogenous W₂) (hW : W₂.HasCM) :
     {d : ℕ | ∃ α : Isogeny W₁.toAffine W₂.toAffine, α.IsCyclic ∧ α.degree = d}.Infinite := by
   rcases (CharP.exists' K).symm with ⟨p, _, _⟩ | _
-  · exact h.infinite_setOf_isCyclic_degree_of_charP p
+  · exact h.infinite_setOfPred_isCyclic_degree_of_charP p
   have : Module.Finite ℤ (Hom W₁.toAffine W₂.toAffine) := h.module_finite_hom
   let b : Module.Basis (Fin 2) ℤ (Hom W₁.toAffine W₂.toAffine) :=
     Module.finBasisOfFinrankEq ℤ _ <| h.finrank_hom_eq_two hW
@@ -266,7 +266,8 @@ lemma isogenyClassDegree_eq_zero_of_infinite (h : {d : ℕ | ∃ α : Isogeny W.
 `ec.isogeny_class_degree`): the cyclic isogenies within the isogeny class have infinitely many
 degrees, which have no positive common multiple. -/
 lemma HasCM.isogenyClassDegree_eq_zero (hW : W.HasCM) : W.isogenyClassDegree = 0 :=
-  isogenyClassDegree_eq_zero_of_infinite <| (IsIsogenous.refl W).infinite_setOf_isCyclic_degree hW
+  isogenyClassDegree_eq_zero_of_infinite <|
+    (IsIsogenous.refl W).infinite_setOfPred_isCyclic_degree hW
 
 variable (W) in
 /-- **The isogeny class degree of every curve in characteristic `p` is `0`** (LMFDB
@@ -275,6 +276,6 @@ degrees, which have no positive common multiple. -/
 lemma isogenyClassDegree_eq_zero_of_charP (p : ℕ) [Fact p.Prime] [CharP K p] :
     W.isogenyClassDegree = 0 :=
   isogenyClassDegree_eq_zero_of_infinite <|
-    (IsIsogenous.refl W).infinite_setOf_isCyclic_degree_of_charP p
+    (IsIsogenous.refl W).infinite_setOfPred_isCyclic_degree_of_charP p
 
 end WeierstrassCurve

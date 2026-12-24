@@ -303,7 +303,7 @@ lemma finite_heckeCosets (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) (h𝔫 : �
   rcases Submodule.exists_mem_ne_zero_of_ne_bot h𝔑 with ⟨n, hn, hn0⟩
   rcases Submodule.exists_mem_ne_zero_of_ne_bot h𝔫 with ⟨e, he, he0⟩
   have hB : {N | (n * e) • lattice 𝔟 ≤ N ∧ (n * e) • N ≤ lattice 𝔟}.Finite :=
-    finite_setOf_isBand (isCommensurableLattice_lattice h𝔟) (mul_ne_zero hn0 he0)
+    finite_setOfPred_isBand (isCommensurableLattice_lattice h𝔟) (mul_ne_zero hn0 he0)
   have hout (α : GL (Fin 2) F) : (⟦α⟧ : gammaZeroRightCosets 𝔑 𝔠).out =
       (⟦α⟧ : gammaZeroRightCosets 𝔑 𝔠).out * α⁻¹ * α :=
     (inv_mul_cancel_right _ _).symm

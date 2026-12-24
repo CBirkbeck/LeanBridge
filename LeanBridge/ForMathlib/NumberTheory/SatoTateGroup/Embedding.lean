@@ -295,18 +295,18 @@ private lemma measure_charpolyCoeff_one_regularCubeRoots_pos :
   exact (charpolyCoeff_one_ofTorusEquiv three_pos x).trans <| by
     rw [sum_add_sum_inv_eq_zero x.2 hx, neg_zero]
 
-private lemma finite_setOf_coe_pow_eq {n : ℕ} (hn : 0 < n) (w : ℂ) :
+private lemma finite_setOfPred_coe_pow_eq {n : ℕ} (hn : 0 < n) (w : ℂ) :
     {z : Circle | (z : ℂ) ^ n = w}.Finite :=
   ((Polynomial.nthRoots n w).toFinset.finite_toSet.preimage Circle.coe_injective.injOn).subset
     fun _ hz ↦ Finset.mem_coe.mpr <| Multiset.mem_toFinset.mpr <|
       (Polynomial.mem_nthRoots hn).mpr hz
 
-private lemma finite_setOf_sum_add_sum_inv_eq_zero :
+private lemma finite_setOfPred_sum_add_sum_inv_eq_zero :
     {y : reflectionCubeTorus | ∑ j, (y.1 j : ℂ) + ∑ j, (((y.1 j)⁻¹ : Circle) : ℂ) = 0}.Finite := by
   have hF : (⋃ t ∈ {t : Circle | (t : ℂ) ^ 3 = 1}, (fun a : Circle ↦ (a, t * a)) ''
       {a : Circle | (a : ℂ) ^ 2 = -(2 + (t : ℂ)⁻¹) / (2 + t)}).Finite :=
-    (finite_setOf_coe_pow_eq three_pos 1).biUnion fun t _ ↦
-      (finite_setOf_coe_pow_eq two_pos _).image _
+    (finite_setOfPred_coe_pow_eq three_pos 1).biUnion fun t _ ↦
+      (finite_setOfPred_coe_pow_eq two_pos _).image _
   have hinj : Function.Injective fun y : reflectionCubeTorus ↦ (y.1 0, y.1 2) := fun y y' h ↦ by
     rcases Prod.ext_iff.mp h with ⟨h₀, h₂⟩
     refine Subtype.ext <| funext fun k ↦ ?_
@@ -346,7 +346,7 @@ private lemma measure_charpolyCoeff_one_reflectionCubeRoots :
   have _ : (𝓝[≠] (1 : reflectionCubeRoots.toSubgroup)).NeBot :=
     neBot_nhdsNE_one_reflectionCubeRoots
   let e : reflectionCubeTorus ≃ₜ* reflectionCubeRoots.toSubgroup := ofTorusEquiv _ _
-  refine ((finite_setOf_sum_add_sum_inv_eq_zero.image e).subset fun g hg ↦ ?_).measure_zero _
+  refine ((finite_setOfPred_sum_add_sum_inv_eq_zero.image e).subset fun g hg ↦ ?_).measure_zero _
   refine ⟨e.symm g, ?_, e.apply_symm_apply g⟩
   have h : reflectionCubeRoots.charpolyCoeff 1 (e (e.symm g)) = 0 := by
     rwa [e.apply_symm_apply]

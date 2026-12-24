@@ -73,7 +73,7 @@ lemma bianchiToPSL_injective : Function.Injective (bianchiToPSL σ) :=
 
 variable [NumberField K] [IsTotallyComplex K] {σ}
 
-lemma finite_setOf_mem_bianchiSubgroup (hK : finrank ℚ K = 2) (C : ℝ) : {γ : PSL(2, ℂ) |
+lemma finite_setOfPred_mem_bianchiSubgroup (hK : finrank ℚ K = 2) (C : ℝ) : {γ : PSL(2, ℂ) |
     γ ∈ bianchiSubgroup σ ∧ ∃ g : SL(2, ℂ), (QuotientGroup.mk g : PSL(2, ℂ)) = γ ∧
       ∀ i j, ‖g i j‖ ≤ C}.Finite := by
   let F : Set SL(2, 𝓞 K) := {a | ∀ i j, ‖σ (a i j : 𝓞 K)‖ ≤ C}
@@ -81,7 +81,7 @@ lemma finite_setOf_mem_bianchiSubgroup (hK : finrank ℚ K = 2) (C : ℝ) : {γ 
     refine Finite.of_finite_image (f := fun a : SL(2, 𝓞 K) ↦
       ((a : Matrix (Fin 2) (Fin 2) (𝓞 K)) : Fin 2 → Fin 2 → 𝓞 K)) ?_ Subtype.val_injective.injOn
     refine (Finite.pi fun _ : Fin 2 ↦ Finite.pi fun _ : Fin 2 ↦
-      finite_setOf_norm_apply_le (σ := σ) hK C).subset ?_
+      finite_setOfPred_norm_apply_le (σ := σ) hK C).subset ?_
     rintro _ ⟨a, ha, rfl⟩ i - j -
     exact ha i j
   refine (hF.image fun a ↦ bianchiToPSL σ (QuotientGroup.mk a)).subset ?_
@@ -95,20 +95,20 @@ lemma finite_setOf_mem_bianchiSubgroup (hK : finrank ℚ K = 2) (C : ℝ) : {γ 
 for an imaginary quadratic field `K`. -/
 lemma discreteTopology_bianchiSubgroup (hK : finrank ℚ K = 2) :
     DiscreteTopology (bianchiSubgroup σ) :=
-  discreteTopology_of_finite (finite_setOf_mem_bianchiSubgroup hK)
+  discreteTopology_of_finite (finite_setOfPred_mem_bianchiSubgroup hK)
 
 /-- **The Bianchi group acts properly discontinuously on `ℋ₃`** (LMFDB `mf.bianchi.bianchigroup`),
 for an imaginary quadratic field `K`. -/
 lemma properlyDiscontinuousSMul_bianchiSubgroup (hK : finrank ℚ K = 2) :
     ProperlyDiscontinuousSMul (bianchiSubgroup σ) HyperbolicThreeSpace :=
-  properlyDiscontinuousSMul_of_finite (finite_setOf_mem_bianchiSubgroup hK)
+  properlyDiscontinuousSMul_of_finite (finite_setOfPred_mem_bianchiSubgroup hK)
 
 /-- **The Bianchi group has a measurable fundamental domain** in `ℋ₃`, for an imaginary quadratic
 field `K`. -/
 lemma exists_isFundamentalDomain_bianchiSubgroup (hK : finrank ℚ K = 2) :
     ∃ s : Set HyperbolicThreeSpace, MeasurableSet s ∧
       IsFundamentalDomain (bianchiSubgroup σ) s hyperbolicVolume :=
-  exists_isFundamentalDomain_of_finite (finite_setOf_mem_bianchiSubgroup hK)
+  exists_isFundamentalDomain_of_finite (finite_setOfPred_mem_bianchiSubgroup hK)
 
 lemma height_smul_bianchiSubgroup (hK : finrank ℚ K = 2) {γ : PSL(2, ℂ)}
     (hγ : γ ∈ bianchiSubgroup σ) (z : HyperbolicThreeSpace) :
@@ -208,7 +208,8 @@ Siegel set of finite volume whose translates under the group cover `ℋ₃`. Fun
 `covolume` takes when there is none. -/
 lemma covolume_bianchiSubgroup_lt_top (hK : finrank ℚ K = 2) :
     covolume (bianchiSubgroup σ) HyperbolicThreeSpace hyperbolicVolume < ⊤ := by
-  have : Countable (bianchiSubgroup σ) := countable_of_finite (finite_setOf_mem_bianchiSubgroup hK)
+  have : Countable (bianchiSubgroup σ) :=
+    countable_of_finite (finite_setOfPred_mem_bianchiSubgroup hK)
   rcases exists_isFundamentalDomain_bianchiSubgroup (σ := σ) hK with ⟨s, -, hs⟩
   rcases exists_mem_bianchiSubgroup_smul_mem (σ := σ) hK with ⟨U, hU, hcov⟩
   rw [hs.covolume_eq_volume]

@@ -81,7 +81,7 @@ private lemma natCast_traceFreq (hΓ : IsArithmetic Γ) {n : dualLattice Γ}
         ((n : Matrix (Fin 2) (Fin 2) ℚ) 1 1 : ℂ)) := by
   exact_mod_cast congrArg (fun q : ℚ ↦ (q : ℂ)) (cast_traceFreq hΓ hn)
 
-private lemma finite_setOf_traceFreq_lt (hΓ : IsArithmetic Γ) (R : ℕ) :
+private lemma finite_setOfPred_traceFreq_lt (hΓ : IsArithmetic Γ) (R : ℕ) :
     {n : dualLattice Γ | (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef ∧ traceFreq n < R}.Finite := by
   have hM : (0 : ℚ) < dualDenom Γ := by
     exact_mod_cast dualDenom_pos
@@ -433,7 +433,7 @@ lemma finiteDimensional_cuspFormsKJ_map :
     ⟨R, hR⟩
   have : Finite {n : dualLattice (H.map (SymplecticGroup.map (Int.castRingHom ℚ))) |
       (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef ∧ traceFreq n < R} :=
-    (finite_setOf_traceFreq_lt (isArithmetic_map H) R).to_subtype
+    (finite_setOfPred_traceFreq_lt (isArithmetic_map H) R).to_subtype
   refine FiniteDimensional.of_injective (slashCoeffMap k j R H) ((injective_iff_map_eq_zero _).mpr
     fun F hF ↦ Subtype.ext ?_)
   refine eq_zero_of_forall_traceFreq_le hR F.2 (hasSiegelFourierExpansion_slashCoeff F)

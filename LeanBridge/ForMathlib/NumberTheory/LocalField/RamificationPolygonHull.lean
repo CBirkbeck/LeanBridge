@@ -57,7 +57,7 @@ convex hull of the points `(i, v_S(ρ_i))` is the ramification polygon of `I`.
   its slopes is the negative of a ram, or `0`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_eq_zero_iff`: its
   slope is `0` exactly on `[p ^ w, e]`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.setOf_neg_unitSlope_ramificationPolygon_ne_zero`
+* `IsNonarchimedeanLocalField.HerbrandInvariant.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero`
   (LMFDB `lf.ramification_polygon`): the nonzero slopes of its reflection are the rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.lowerConvexEnvelope_eq`
   (LMFDB `lf.ramification_polygon`): the lower convex hull of the points `(i, v_S(ρ_i))` is the
@@ -460,7 +460,7 @@ lemma unitSlope_ramificationPolygon_eq_zero_iff (hn : n ≠ 0) (hn' : n < I.rami
 nonzero slopes of the reflection through the vertical axis of the ramification polygon of
 `I = (r_1, …, r_w)_ε^f`, on its edges from `n` to `n + 1` for `1 ≤ n < e`, are `r_1, …, r_w`. The
 slope `0`, which occurs when `ε > 1`, is not a ram. -/
-lemma setOf_neg_unitSlope_ramificationPolygon_ne_zero :
+lemma setOfPred_neg_unitSlope_ramificationPolygon_ne_zero :
     {s : ℝ | s ≠ 0 ∧ ∃ n ∈ Set.Ico 1 I.ramificationIndex, -unitSlope I.ramificationPolygon n = s} =
       {s | ∃ j < I.w, (I.ram (j + 1) : ℝ) = s} := by
   have hp : p.Prime := Fact.out

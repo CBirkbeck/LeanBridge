@@ -100,7 +100,7 @@ lemma toSubmodule_le_toSubmodule_mul (O' O : Subalgebra ℤ B) :
   simpa using mul_mem_mul ((mem_toSubmodule O').mpr O'.one_mem) hx
 
 variable [Algebra ℚ B] in
-lemma finite_setOf_toSubmodule_le {O : Subalgebra ℤ B} (hO : O.IsQuaternionOrder) {K : ℕ}
+lemma finite_setOfPred_toSubmodule_le {O : Subalgebra ℤ B} (hO : O.IsQuaternionOrder) {K : ℕ}
     (hK : K ≠ 0) : {J : Submodule ℤ B | toSubmodule O ≤ J ∧ ∀ x ∈ J, K • x ∈ O}.Finite := by
   have : IsFullLattice ℚ (toSubmodule O) := hO
   have : Free ℤ (toSubmodule O) := IsLattice.free ℚ (toSubmodule O)
@@ -390,7 +390,7 @@ lemma finite_maximalOrderClasses_of_isDivision (h4 : finrank ℚ B = 4) (hB : Is
     (maximalOrderClasses B).Finite := by
   rcases exists_isQuaternionOrder B h4 with ⟨O, hO⟩
   rcases Subalgebra.exists_map_conj_eq_leftOrder h4 hB hO with ⟨K, hK, h⟩
-  refine ((Subalgebra.finite_setOf_toSubmodule_le hO hK).image
+  refine ((Subalgebra.finite_setOfPred_toSubmodule_le hO hK).image
     fun J ↦ Quotient.mk _ J.leftOrder.toSubring).subset ?_
   rintro _ ⟨O', hO', rfl⟩
   rcases h O' hO' with ⟨J, hOJ, hJK, γ, hγ⟩

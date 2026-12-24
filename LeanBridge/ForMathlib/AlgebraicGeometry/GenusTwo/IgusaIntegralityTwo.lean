@@ -75,8 +75,7 @@ private lemma coeff_map_simplifiedPolynomial (n : ℕ) {r g : ℕ → ℤ}
       ∑ i ∈ range (j + 1), (fun i ↦ (r i : ZMod n)) i * (fun i ↦ (r i : ZMod n)) (j - i) := by
   have h : E.simplifiedPolynomial.coeff j = 4 * (E.f.coeff j + ∑ i ∈ range (j + 1),
       (r i * g (j - i) + g i * g (j - i))) + ∑ i ∈ range (j + 1), r i * r (j - i) := by
-    rw [simplifiedPolynomial, coeff_add, coeff_ofNat_mul, sq, coeff_mul,
-      Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+    rw [coeff_simplifiedPolynomial]
     interval_cases j <;> simp only [sum_range_succ, hh] <;> ring1
   rw [coeff_map, h, eq_intCast]
   push_cast

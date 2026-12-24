@@ -38,7 +38,7 @@ has the equality `TauCeti.IntermediateField.adjoin_simple_eq_of_isSquare_mul`).
 
 ## Main results
 
-* `IntermediateField.setOf_finrank_eq_two_eq_range`: the quadratic intermediate fields are the
+* `IntermediateField.setOfPred_finrank_eq_two_eq_range`: the quadratic intermediate fields are the
   `F(√r i)` when the `r i` are nonsquares representing every nontrivial square class.
 * `IntermediateField.injective_adjoin_simple`: the `F(√r i)` are distinct when the `r i` lie in
   distinct square classes.
@@ -46,12 +46,13 @@ has the equality `TauCeti.IntermediateField.adjoin_simple_eq_of_isSquare_mul`).
   maximal unramified extension is the unramified quadratic extension.
 * `Padic.exists_isSquare_mul_of_ne_two`: representatives of the square classes of `ℚ_p` for odd
   `p`.
-* `Padic.setOf_finrank_eq_two_eq_range_of_ne_two`, `Padic.injective_adjoin_of_not_isSquare_toZMod`,
-  `Padic.ncard_setOf_finrank_eq_two_of_ne_two`, `Padic.adjoin_eq_unramifiedExtension_of_ne_two`
-  (LMFDB `lf.discriminant_root_field`): the quadratic extensions of `ℚ_p` for odd `p`.
-* `Padic.setOf_finrank_eq_two_eq_range_padicTwo`, `Padic.injective_adjoin_padicTwo`,
-  `Padic.ncard_setOf_finrank_eq_two_padicTwo`, `Padic.adjoin_eq_unramifiedExtension_padicTwo` (LMFDB
-  `lf.discriminant_root_field`): the seven quadratic extensions of `ℚ_2`.
+* `Padic.setOfPred_finrank_eq_two_eq_range_of_ne_two`,
+  `Padic.injective_adjoin_of_not_isSquare_toZMod`, `Padic.ncard_setOfPred_finrank_eq_two_of_ne_two`,
+  `Padic.adjoin_eq_unramifiedExtension_of_ne_two` (LMFDB `lf.discriminant_root_field`): the
+  quadratic extensions of `ℚ_p` for odd `p`.
+* `Padic.setOfPred_finrank_eq_two_eq_range_padicTwo`, `Padic.injective_adjoin_padicTwo`,
+  `Padic.ncard_setOfPred_finrank_eq_two_padicTwo`, `Padic.adjoin_eq_unramifiedExtension_padicTwo`
+  (LMFDB `lf.discriminant_root_field`): the seven quadratic extensions of `ℚ_2`.
 -/
 
 open IntermediateField Module TauCeti ValuativeRel PadicInt
@@ -97,7 +98,7 @@ variable [NeZero (2 : F)] {ι : Type*} {r : ι → F} {x : ι → Ω}
 /-- **The quadratic intermediate fields** (LMFDB `lf.discriminant_root_field`): if `2 ≠ 0` in `F`,
 the `r i` are nonsquares such that every nonsquare of `F` is `r i` times a square for some `i`, and
 `x i` is a square root of `r i`, then the intermediate fields of degree `2` are the `F(x i)`. -/
-lemma setOf_finrank_eq_two_eq_range (hx : ∀ i, x i ^ 2 = algebraMap F Ω (r i))
+lemma setOfPred_finrank_eq_two_eq_range (hx : ∀ i, x i ^ 2 = algebraMap F Ω (r i))
     (hr : ∀ i, ¬IsSquare (r i)) (hrep : ∀ a : F, ¬IsSquare a → ∃ i, IsSquare (a * r i)) :
     {E : IntermediateField F Ω | finrank F E = 2} = Set.range fun i ↦ F⟮x i⟯ := by
   ext E
@@ -205,11 +206,11 @@ lemma exists_isSquare_mul_of_ne_two (hp : p ≠ 2) (hu : ¬IsSquare (toZMod u)) 
 is a `p`-adic integer that is not a square modulo `p` (hence a unit) and `x 0`, `x 1`, `x 2` are
 square roots of `u`, `p`, `pu` in an extension `Ω` of `ℚ_p`, then the quadratic intermediate fields
 of `Ω` are `ℚ_p(√u)`, `ℚ_p(√p)`, `ℚ_p(√(pu))`. -/
-lemma setOf_finrank_eq_two_eq_range_of_ne_two (hp : p ≠ 2) (hu : ¬IsSquare (toZMod u))
+lemma setOfPred_finrank_eq_two_eq_range_of_ne_two (hp : p ≠ 2) (hu : ¬IsSquare (toZMod u))
     {x : Fin 3 → Ω} (hx : ∀ i, x i ^ 2 = algebraMap ℚ_[p] Ω (![(u : ℚ_[p]), p, p * u] i)) :
     {E : IntermediateField ℚ_[p] Ω | finrank ℚ_[p] E = 2} = Set.range fun i ↦ ℚ_[p]⟮x i⟯ := by
   have hu1 : IsUnit u := isUnit_of_not_isSquare_toZMod hu
-  refine setOf_finrank_eq_two_eq_range hx (fun i ↦ ?_) fun a ha ↦ ?_
+  refine setOfPred_finrank_eq_two_eq_range hx (fun i ↦ ?_) fun a ha ↦ ?_
   · fin_cases i
     · exact not_isSquare_coe_of_not_isSquare_toZMod hu
     · exact not_isSquare_of_odd_valuation (by simp)
@@ -249,7 +250,7 @@ lemma injective_adjoin_of_not_isSquare_toZMod (hu : ¬IsSquare (toZMod u)) {x : 
 
 /-- **There are three quadratic extensions of `ℚ_p` for odd `p`** (LMFDB
 `lf.discriminant_root_field`), inside a separably closed extension `Ω` of `ℚ_p`. -/
-lemma ncard_setOf_finrank_eq_two_of_ne_two [IsSepClosed Ω] (hp : p ≠ 2) :
+lemma ncard_setOfPred_finrank_eq_two_of_ne_two [IsSepClosed Ω] (hp : p ≠ 2) :
     {E : IntermediateField ℚ_[p] Ω | finrank ℚ_[p] E = 2}.ncard = 3 := by
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap ℚ_[p] Ω).injective
   rcases FiniteField.exists_nonsquare (F := ZMod p) (by rwa [ZMod.ringChar_zmod_n]) with ⟨b, hb⟩
@@ -257,7 +258,7 @@ lemma ncard_setOf_finrank_eq_two_of_ne_two [IsSepClosed Ω] (hp : p ≠ 2) :
     rwa [map_natCast, ZMod.natCast_zmod_val]
   choose x hx using fun i ↦ IsSepClosed.exists_pow_nat_eq
     (algebraMap ℚ_[p] Ω (![((b.val : ℤ_[p]) : ℚ_[p]), p, p * (b.val : ℤ_[p])] i)) 2
-  rw [setOf_finrank_eq_two_eq_range_of_ne_two hp hu hx,
+  rw [setOfPred_finrank_eq_two_eq_range_of_ne_two hp hu hx,
     Set.ncard_range_of_injective (injective_adjoin_of_not_isSquare_toZMod hu hx),
     Nat.card_eq_fintype_card, Fintype.card_fin]
 
@@ -340,10 +341,10 @@ private lemma not_isSquare_vec_padicTwo (hu : toZModPow 3 u = 5) (i : Fin 7) :
 integer with `u ≡ 5 mod 8` and `x 0`, …, `x 6` are square roots of `u`, `-1`, `-u`, `2`, `2u`, `-2`,
 `-2u` in an extension `Ω` of `ℚ_2`, then the quadratic intermediate fields of `Ω` are `ℚ_2(√u)`,
 `ℚ_2(√-1)`, `ℚ_2(√-u)`, `ℚ_2(√2)`, `ℚ_2(√(2u))`, `ℚ_2(√-2)`, `ℚ_2(√(-2u))`. -/
-lemma setOf_finrank_eq_two_eq_range_padicTwo (hu : toZModPow 3 u = 5) {x : Fin 7 → Ω}
+lemma setOfPred_finrank_eq_two_eq_range_padicTwo (hu : toZModPow 3 u = 5) {x : Fin 7 → Ω}
     (hx : ∀ i, x i ^ 2 = algebraMap ℚ_[2] Ω (![(u : ℚ_[2]), -1, -u, 2, 2 * u, -2, -2 * u] i)) :
     {E : IntermediateField ℚ_[2] Ω | finrank ℚ_[2] E = 2} = Set.range fun i ↦ ℚ_[2]⟮x i⟯ := by
-  refine setOf_finrank_eq_two_eq_range hx (not_isSquare_vec_padicTwo hu) fun a ha ↦ ?_
+  refine setOfPred_finrank_eq_two_eq_range hx (not_isSquare_vec_padicTwo hu) fun a ha ↦ ?_
   have ha0 : a ≠ 0 := by
     rintro rfl
     exact ha .zero
@@ -372,13 +373,13 @@ lemma injective_adjoin_padicTwo (hu : toZModPow 3 u = 5) {x : Fin 7 → Ω}
 
 /-- **There are seven quadratic extensions of `ℚ_2`** (LMFDB `lf.discriminant_root_field`), inside a
 separably closed extension `Ω` of `ℚ_2`. -/
-lemma ncard_setOf_finrank_eq_two_padicTwo [IsSepClosed Ω] :
+lemma ncard_setOfPred_finrank_eq_two_padicTwo [IsSepClosed Ω] :
     {E : IntermediateField ℚ_[2] Ω | finrank ℚ_[2] E = 2}.ncard = 7 := by
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap ℚ_[2] Ω).injective
   rcases (⟨5, map_ofNat _ 5⟩ : ∃ v : ℤ_[2], toZModPow 3 v = 5) with ⟨v, hv⟩
   choose x hx using fun i ↦ IsSepClosed.exists_pow_nat_eq
     (algebraMap ℚ_[2] Ω (![(v : ℚ_[2]), -1, -v, 2, 2 * v, -2, -2 * v] i)) 2
-  rw [setOf_finrank_eq_two_eq_range_padicTwo hv hx,
+  rw [setOfPred_finrank_eq_two_eq_range_padicTwo hv hx,
     Set.ncard_range_of_injective (injective_adjoin_padicTwo hv hx), Nat.card_eq_fintype_card,
     Fintype.card_fin]
 

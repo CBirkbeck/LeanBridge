@@ -158,7 +158,7 @@ lemma pslToIsom_injective : Function.Injective pslToIsom := by
     Set.eq_univ_of_forall fun z ↦ (pslToIsom_apply γ z).symm.trans <| by
       rw [hγ, RiemannianIsometry.one_apply]
   have h₀ : hyperbolicVolume {z : HyperbolicThreeSpace | γ • z = z} = 0 :=
-    hyperbolicVolume_setOf_smul_eq_self_of_ne_one h
+    hyperbolicVolume_setOfPred_smul_eq_self_of_ne_one h
   rw [hfix] at h₀
   exact isOpen_univ.measure_ne_zero hyperbolicVolume ⟨basePoint, trivial⟩ h₀
 

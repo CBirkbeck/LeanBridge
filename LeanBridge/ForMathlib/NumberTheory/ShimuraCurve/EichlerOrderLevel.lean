@@ -184,9 +184,9 @@ divides `discrd(O)` but its square does not. -/
 lemma exists_isEichlerOrderOfLevel_iff (h4 : finrank ℚ B = 4) (hO : O.IsEichlerOrder) {d : ℕ}
     (hd : O.quaternionDiscrd = d) : (∃ M : ℕ, O.IsEichlerOrderOfLevel M) ↔
       ∀ p : Nat.Primes, IsRamifiedAt B p → (p : ℕ) ∣ d ∧ ¬(p : ℕ) ^ 2 ∣ d := by
-  let S : Finset Nat.Primes := (finite_setOf_isRamifiedAt B h4).toFinset
+  let S : Finset Nat.Primes := (finite_setOfPred_isRamifiedAt B h4).toFinset
   have hS (p : Nat.Primes) : p ∈ S ↔ IsRamifiedAt B p :=
-    (finite_setOf_isRamifiedAt B h4).mem_toFinset
+    (finite_setOfPred_isRamifiedAt B h4).mem_toFinset
   have hD : discriminant B = ∏ p ∈ S, (p : ℕ) := discriminant_eq_prod B h4
   refine ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨M, -, hM, hcop⟩ p hp

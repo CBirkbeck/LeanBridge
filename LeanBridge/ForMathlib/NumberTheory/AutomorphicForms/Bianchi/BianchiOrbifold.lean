@@ -120,7 +120,8 @@ Fundamental domains exist (`exists_isFundamentalDomain_bianchiSubgroup`), so thi
 `0` that Mathlib's `covolume` takes when there is none. -/
 lemma covolume_bianchiSubgroup_lt_top_of_finrank (hK : finrank ℚ K = 2) :
     covolume (bianchiSubgroup σ) HyperbolicThreeSpace hyperbolicVolume < ⊤ := by
-  have : Countable (bianchiSubgroup σ) := countable_of_finite (finite_setOf_mem_bianchiSubgroup hK)
+  have : Countable (bianchiSubgroup σ) :=
+    countable_of_finite (finite_setOfPred_mem_bianchiSubgroup hK)
   rcases exists_isFundamentalDomain_bianchiSubgroup (σ := σ) hK with ⟨s, -, hs⟩
   rcases exists_mem_bianchiSubgroup_smul_mem_of_finrank (σ := σ) hK with ⟨U, hU, hcov⟩
   rw [hs.covolume_eq_volume]

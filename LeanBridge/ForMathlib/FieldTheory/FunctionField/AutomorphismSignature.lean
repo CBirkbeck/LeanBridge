@@ -125,7 +125,7 @@ lemma two_le_of_mem_signaturePeriods (hm : m ∈ G.signaturePeriods) : 2 ≤ m :
   · exact absurd hm (Multiset.notMem_zero m)
 
 variable (G) in
-lemma ncard_setOf_restrict_eq_pos :
+lemma ncard_setOfPred_restrict_eq_pos :
     0 < {Q : Place k F | Q.restrict k (fixedField G) = P'.restrict k (fixedField G)}.ncard :=
   (Set.ncard_pos (Place.finite_setOf_restrict_eq k _ _)).mpr ⟨P', rfl⟩
 
@@ -152,7 +152,7 @@ lemma natCard_stabilizer_eq_ramificationIdxIn (hF : IsFunctionField k F) :
     Nat.card (MulAction.stabilizer (F ≃ₐ[fixedField G] F) P') =
       (P'.restrict k (fixedField G)).ramificationIdxIn F := by
   rw [Place.ramificationIdxIn_eq_ramificationIdx rfl]
-  refine Nat.eq_of_mul_eq_mul_left (G.ncard_setOf_restrict_eq_pos P') ?_
+  refine Nat.eq_of_mul_eq_mul_left (G.ncard_setOfPred_restrict_eq_pos P') ?_
   rw [Place.ncard_mul_card_stabilizer_eq_finrank,
     ← Place.ncard_mul_ramificationIdx_mul_relativeDegree_eq_finrank P',
     G.relativeDegree_fixedField_eq_one P' hF, mul_one]
@@ -168,7 +168,7 @@ lemma mem_branchPlaces_iff (hF : IsFunctionField k F) {P : Place k (fixedField G
     ← G.finrank_fixedField_eq_card,
     ← Place.ncard_mul_ramificationIdx_mul_relativeDegree_eq_finrank P',
     G.relativeDegree_fixedField_eq_one P' hF, mul_one]
-  exact (lt_mul_iff_one_lt_right (G.ncard_setOf_restrict_eq_pos P')).symm
+  exact (lt_mul_iff_one_lt_right (G.ncard_setOfPred_restrict_eq_pos P')).symm
 
 variable [CharZero k] in
 /-- **The Riemann–Hurwitz formula in terms of the signature**: over an algebraically closed field of

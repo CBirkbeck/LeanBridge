@@ -4,7 +4,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Sublattice
 # The even sublattice of an integral lattice
 
 The even sublattice `L₀` of an integral lattice `L` (LMFDB `lattice.even_sublattice`) is generated
-by the vectors of even norm (`TauCeti.IntegralLattice.span_setOf_even_integralNorm`), which form
+by the vectors of even norm (`TauCeti.IntegralLattice.span_setOfPred_even_integralNorm`), which form
 Tau Ceti's submodule `TauCeti.IntegralLattice.evenSubmodule` of the carrier of `L`, and Tau Ceti's
 `TauCeti.IntegralLattice.evenSublattice` is the corresponding integral lattice. The knowl says
 "vectors of even length", where the norm is meant: the root lattice `A₂` is even but has no

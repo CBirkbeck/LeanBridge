@@ -85,7 +85,7 @@ imaginary quadratic field `K` (LMFDB `mf.bianchi.level`): this holds for every s
 lemma discreteTopology_bianchiPSLGroup (hK : finrank ℚ K = 2) {Γ : Subgroup (GL (Fin 2) K)}
     (hΓ : Γ ≤ (GeneralLinearGroup.map (algebraMap (𝓞 K) K)).range) :
     DiscreteTopology (bianchiPSLGroup σ Γ) :=
-  discreteTopology_of_finite (finite_setOf_mem_bianchiPSLGroup hK hΓ)
+  discreteTopology_of_finite (finite_setOfPred_mem_bianchiPSLGroup hK hΓ)
 
 /-- **The level `Γ₀(𝔑)` is a discrete subgroup of `PSL(2, ℂ)`** (LMFDB `mf.bianchi.level`): its
 image there is discrete, for an imaginary quadratic field `K`. -/

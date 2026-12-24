@@ -15,9 +15,9 @@ moves a point of a compact set `A` to a point of a compact set `B`, then the ent
 bounded in terms of `A` and `B` (`norm_apply_le_of_moebius`), while a representative of a matrix of
 `GL₂(𝒪_K)` is that matrix up to a scalar of absolute value `1`, the units of `𝒪_K` having absolute
 value `1`, and there are finitely many integers of `K` of bounded absolute value
-(`finite_setOf_norm_apply_le`). A point of `ℋ₃` fixed by `g ≠ ±1` lies on a hemisphere or a line,
-so that the fixed points of the elements of `Γ̄₀(𝔑)` form a set of hyperbolic volume `0`
-(`hyperbolicVolume_setOf_smul_eq_self`). Hence `Γ̄₀(𝔑)` has a measurable fundamental domain
+(`finite_setOfPred_norm_apply_le`). A point of `ℋ₃` fixed by `g ≠ ±1` lies on a hemisphere or a
+line, so that the fixed points of the elements of `Γ̄₀(𝔑)` form a set of hyperbolic volume `0`
+(`hyperbolicVolume_setOfPred_smul_eq_self`). Hence `Γ̄₀(𝔑)` has a measurable fundamental domain
 (`exists_isFundamentalDomain_bianchiPSLGroup`), and the orthogonality relation of
 `IsBianchiPeterssonOrthogonal`, which runs over the fundamental domains of `Γ̄₀(𝔑)`, is not vacuous.
 Both arguments hold for every subgroup of `PSL(2, ℂ)` with finitely many elements of bounded
@@ -33,13 +33,13 @@ and the volume is invariant, a function of the old space which is orthogonal to 
 
 * `HyperbolicThreeSpace.norm_apply_le_of_moebius`: the bound of the entries of a matrix moving a
   point of a compact set to a compact set.
-* `HyperbolicThreeSpace.hyperbolicVolume_setOf_smul_eq_self`: the fixed points of `g ≠ ±1` form a
-  null set.
+* `HyperbolicThreeSpace.hyperbolicVolume_setOfPred_smul_eq_self`: the fixed points of `g ≠ ±1` form
+  a null set.
 * `HyperbolicThreeSpace.properlyDiscontinuousSMul_of_finite`: a subgroup of `PSL(2, ℂ)` with
   finitely many elements of bounded entries acts properly discontinuously on `ℋ₃`.
 * `HyperbolicThreeSpace.exists_isFundamentalDomain_of_finite`: such a subgroup has a measurable
   fundamental domain.
-* `HyperbolicThreeSpace.finite_setOf_norm_apply_le`: there are finitely many integers of bounded
+* `HyperbolicThreeSpace.finite_setOfPred_norm_apply_le`: there are finitely many integers of bounded
   absolute value.
 * `HyperbolicThreeSpace.norm_unit_eq_one`: the units have absolute value `1`.
 * `HyperbolicThreeSpace.one_le_norm_apply`: a nonzero integer has absolute value at least `1`.
@@ -151,7 +151,7 @@ lemma norm_apply_le_of_moebius (hR : 1 ≤ R) (hp : 0 < p.2) (hx : ‖p.1‖ ≤
 /-- **The fixed points of `g ≠ ±1` form a null set**: for `g = (a, b; c, d) ∈ SL(2, ℂ)`, a fixed
 point `(x, y)` of `g` satisfies `|cx + d|² + |c|²y² = 1` when `c ≠ 0`, the equation of a graph over
 `x`, and `a²x + ab = x` when `c = 0`, where `a² ≠ 1` unless `g = ±1`. -/
-lemma hyperbolicVolume_setOf_smul_eq_self (h₁ : g ≠ 1) (h₂ : g ≠ -1) :
+lemma hyperbolicVolume_setOfPred_smul_eq_self (h₁ : g ≠ 1) (h₂ : g ≠ -1) :
     hyperbolicVolume {z | g • z = z} = 0 := by
   refine withDensity_absolutelyContinuous _ _ ?_
   rw [measurableEmbedding_coords.comap_apply]
@@ -214,11 +214,11 @@ lemma hyperbolicVolume_setOf_smul_eq_self (h₁ : g ≠ 1) (h₂ : g ≠ -1) :
     have h₃ : y₁ ^ 2 = y₂ ^ 2 := mul_left_cancel₀ hc' (by linarith)
     exact (sq_eq_sq₀ (le_of_lt hy₁) (le_of_lt hy₂)).mp h₃
 
-lemma hyperbolicVolume_setOf_smul_eq_self_of_ne_one {γ : PSL(2, ℂ)} (hγ : γ ≠ 1) :
+lemma hyperbolicVolume_setOfPred_smul_eq_self_of_ne_one {γ : PSL(2, ℂ)} (hγ : γ ≠ 1) :
     hyperbolicVolume {z : HyperbolicThreeSpace | γ • z = z} = 0 := by
   induction γ using QuotientGroup.induction_on with
   | H g =>
-    refine hyperbolicVolume_setOf_smul_eq_self g (fun h ↦ hγ ?_) fun h ↦ hγ ?_
+    refine hyperbolicVolume_setOfPred_smul_eq_self g (fun h ↦ hγ ?_) fun h ↦ hγ ?_
     · rw [h]
       rfl
     · rw [h]
@@ -304,7 +304,7 @@ lemma exists_isFundamentalDomain_of_finite (hΓ : ∀ C : ℝ, {γ : PSL(2, ℂ)
       exact mem_iUnion.mpr ⟨⟨γ, fun h ↦ hγ₁ (Subtype.ext h)⟩, hγ⟩
     refine measure_mono_null hsub (measure_iUnion_null fun γ ↦ ?_)
     rcases γ with ⟨⟨γ', _⟩, hγ₁⟩
-    exact hyperbolicVolume_setOf_smul_eq_self_of_ne_one fun h ↦ hγ₁ (Subtype.ext h)
+    exact hyperbolicVolume_setOfPred_smul_eq_self_of_ne_one fun h ↦ hγ₁ (Subtype.ext h)
   rcases Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul hyperbolicVolume hnull with
     ⟨s, hs, -, hF⟩
   exact ⟨s, hs, hF⟩
@@ -367,7 +367,8 @@ variable [NumberField K]
 
 /-- **There are finitely many integers of bounded absolute value** in an imaginary quadratic
 field. -/
-lemma finite_setOf_norm_apply_le (hK : finrank ℚ K = 2) (C : ℝ) : {a : 𝓞 K | ‖σ a‖ ≤ C}.Finite := by
+lemma finite_setOfPred_norm_apply_le (hK : finrank ℚ K = 2) (C : ℝ) :
+    {a : 𝓞 K | ‖σ a‖ ≤ C}.Finite := by
   have : Subsingleton (InfinitePlace K) := subsingleton_infinitePlace hK
   refine Finite.of_finite_image (f := fun a : 𝓞 K ↦ (a : K)) ?_
     RingOfIntegers.coe_injective.injOn
@@ -402,7 +403,7 @@ lemma one_le_norm_apply (hK : finrank ℚ K = 2) {a : 𝓞 K} (ha : a ≠ 0) : 1
   exact (one_le_pow_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h₁
 
 lemma finite_units (τ : K →+* ℂ) (hK : finrank ℚ K = 2) : Finite (𝓞 K)ˣ :=
-  have : Finite {a : 𝓞 K | ‖τ (a : K)‖ ≤ 1} := (finite_setOf_norm_apply_le hK 1).to_subtype
+  have : Finite {a : 𝓞 K | ‖τ (a : K)‖ ≤ 1} := (finite_setOfPred_norm_apply_le hK 1).to_subtype
   Finite.of_injective (fun u : (𝓞 K)ˣ ↦ (⟨u, (norm_unit_eq_one hK u).le⟩ :
     {a : 𝓞 K | ‖τ (a : K)‖ ≤ 1})) fun _ _ h ↦ Units.ext (congrArg Subtype.val h)
 
@@ -437,7 +438,7 @@ lemma norm_apply_eq_of_isSLRepresentative (hK : finrank ℚ K = 2)
   rw [hs, h₂]
   simp [h₅]
 
-lemma finite_setOf_mem_bianchiPSLGroup (hK : finrank ℚ K = 2) {G : Subgroup (GL (Fin 2) K)}
+lemma finite_setOfPred_mem_bianchiPSLGroup (hK : finrank ℚ K = 2) {G : Subgroup (GL (Fin 2) K)}
     (hG : G ≤ (GeneralLinearGroup.map (algebraMap (𝓞 K) K)).range) (C : ℝ) :
     {γ : PSL(2, ℂ) | γ ∈ bianchiPSLGroup σ G ∧ ∃ g : SL(2, ℂ),
       (QuotientGroup.mk g : PSL(2, ℂ)) = γ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite := by
@@ -446,7 +447,7 @@ lemma finite_setOf_mem_bianchiPSLGroup (hK : finrank ℚ K = 2) {G : Subgroup (G
     refine Finite.of_finite_image (f := fun γ : GL (Fin 2) (𝓞 K) ↦
       ((γ : Matrix (Fin 2) (Fin 2) (𝓞 K)) : Fin 2 → Fin 2 → 𝓞 K)) ?_ Units.val_injective.injOn
     refine ((Finite.pi fun _ : Fin 2 ↦ Finite.pi fun _ : Fin 2 ↦
-      finite_setOf_norm_apply_le (σ := σ) hK C)).subset ?_
+      finite_setOfPred_norm_apply_le (σ := σ) hK C)).subset ?_
     rintro _ ⟨γ, hγ, rfl⟩ i - j -
     exact hγ i j
   refine (hT.image (glToPSL σ)).subset ?_
@@ -459,10 +460,10 @@ lemma finite_setOf_mem_bianchiPSLGroup (hK : finrank ℚ K = 2) {G : Subgroup (G
 variable (𝔑) in
 /-- **`Γ̄₀(𝔑)` acts properly discontinuously on `ℋ₃`**, for an imaginary quadratic field `K`: the
 matrices of `Γ₀(𝔑)` moving a point of a compact set to a point of a compact set have bounded entries
-(`norm_apply_le_of_moebius`), so they are finitely many (`finite_setOf_norm_apply_le`). -/
+(`norm_apply_le_of_moebius`), so they are finitely many (`finite_setOfPred_norm_apply_le`). -/
 lemma properlyDiscontinuousSMul_bianchiPSLGroup (hK : finrank ℚ K = 2) :
     ProperlyDiscontinuousSMul (bianchiPSLGroup σ (bianchiGammaZero 𝔑)) HyperbolicThreeSpace :=
-  properlyDiscontinuousSMul_of_finite <| finite_setOf_mem_bianchiPSLGroup hK
+  properlyDiscontinuousSMul_of_finite <| finite_setOfPred_mem_bianchiPSLGroup hK
     bianchiGammaZero_le_range
 
 variable (𝔑) in
@@ -473,7 +474,7 @@ vacuous. -/
 lemma exists_isFundamentalDomain_bianchiPSLGroup (hK : finrank ℚ K = 2) :
     ∃ s : Set HyperbolicThreeSpace, MeasurableSet s ∧
       IsFundamentalDomain (bianchiPSLGroup σ (bianchiGammaZero 𝔑)) s hyperbolicVolume :=
-  exists_isFundamentalDomain_of_finite <| finite_setOf_mem_bianchiPSLGroup hK
+  exists_isFundamentalDomain_of_finite <| finite_setOfPred_mem_bianchiPSLGroup hK
     bianchiGammaZero_le_range
 
 instance : hyperbolicVolume.IsOpenPosMeasure where

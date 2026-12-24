@@ -37,7 +37,7 @@ for `G = ℝ × U(1)`, or the disconnected `U(1) × C₂`, the centralizer of th
 * `Subgroup.weylGroupToMulAut_injective`: the Weyl group embeds into `Aut(H)`.
 * `Subgroup.mem_range_weylGroupToMulAut_iff`: its image consists of the automorphisms of `H`
   induced by conjugation within `G`.
-* `TauCeti.Lie.IsMaximalTorus.setOf_isMaximalTorus_eq`: the maximal tori of a compact Lie group
+* `TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq`: the maximal tori of a compact Lie group
   are the conjugates of any one of them.
 * `TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer`: a maximal torus has finite index
   in its normalizer.
@@ -98,7 +98,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-- **The maximal tori of a compact Lie group form a single conjugacy class**: they are the
 conjugates `g T g⁻¹` of any one of them, `T`. Maximal tori exist
 (`TauCeti.Lie.exists_isMaximalTorus`). -/
-lemma IsMaximalTorus.setOf_isMaximalTorus_eq (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G]
+lemma IsMaximalTorus.setOfPred_isMaximalTorus_eq (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G]
     (hT : IsMaximalTorus T) :
     {S : Subgroup G | IsMaximalTorus S} = Set.range fun g ↦ T.map (MulAut.conj g).toMonoidHom := by
   have : T2Space G := I.t2Space_of_lieGroup ∞

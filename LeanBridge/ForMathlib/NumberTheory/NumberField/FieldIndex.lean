@@ -51,13 +51,13 @@ divisor in the sense of divisibility as well). -/
 noncomputable def fieldIndex : ℕ :=
   sSup {d | ∀ θ : IntegralPrimitiveElement K, d ∣ θ.index}
 
-private lemma bddAbove_setOf_dvd_index :
+private lemma bddAbove_setOfPred_dvd_index :
     BddAbove {d | ∀ θ : IntegralPrimitiveElement K, d ∣ θ.index} := by
   rcases nonempty_integralPrimitiveElement K with ⟨θ⟩
   exact ⟨θ.index, fun _ hd ↦ Nat.le_of_dvd θ.index_pos (hd θ)⟩
 
 private lemma fieldIndex_mem : fieldIndex K ∈ {d | ∀ θ : IntegralPrimitiveElement K, d ∣ θ.index} :=
-  Nat.sSup_mem ⟨1, fun θ ↦ one_dvd θ.index⟩ (bddAbove_setOf_dvd_index K)
+  Nat.sSup_mem ⟨1, fun θ ↦ one_dvd θ.index⟩ (bddAbove_setOfPred_dvd_index K)
 
 lemma fieldIndex_dvd_index (θ : IntegralPrimitiveElement K) : fieldIndex K ∣ θ.index :=
   fieldIndex_mem K θ
@@ -73,7 +73,7 @@ lemma dvd_fieldIndex_iff : d ∣ fieldIndex K ↔ ∀ θ : IntegralPrimitiveElem
   refine ⟨fun h θ ↦ h.trans (fieldIndex_dvd_index K θ), fun h ↦ ?_⟩
   rcases nonempty_integralPrimitiveElement K with ⟨θ⟩
   have hle : d.lcm (fieldIndex K) ≤ fieldIndex K :=
-    le_csSup (bddAbove_setOf_dvd_index K) fun θ ↦ Nat.lcm_dvd (h θ) (fieldIndex_dvd_index K θ)
+    le_csSup (bddAbove_setOfPred_dvd_index K) fun θ ↦ Nat.lcm_dvd (h θ) (fieldIndex_dvd_index K θ)
   exact (d.dvd_lcm_left _).trans <| dvd_of_eq <| hle.antisymm <| Nat.le_of_dvd
     (Nat.lcm_pos (Nat.pos_of_dvd_of_pos (h θ) θ.index_pos) (fieldIndex_pos K))
     (Nat.dvd_lcm_right _ _)

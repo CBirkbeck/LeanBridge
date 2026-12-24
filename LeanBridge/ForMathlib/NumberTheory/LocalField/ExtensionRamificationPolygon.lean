@@ -34,9 +34,9 @@ the rams" needs "nonzero slopes".
   `lf.ramification_polygon`): the same for a finite extension inside `K̄`.
 * `IsNonarchimedeanLocalField.ramificationPolygonOf_minpoly_eq_of_irreducible` (LMFDB
   `lf.ramification_polygon`): the ramification polygon does not depend on the uniformiser.
-* `IsNonarchimedeanLocalField.setOf_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero` (LMFDB
-  `lf.ramification_polygon`): the nonzero slopes of the segments of the ramification polygon of
-  `L / K` are the rams of `L / K`.
+* `IsNonarchimedeanLocalField.setOfPred_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero`
+  (LMFDB `lf.ramification_polygon`): the nonzero slopes of the segments of the ramification polygon
+  of `L / K` are the rams of `L / K`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ramificationPolygonOf_minpoly` (LMFDB
   `lf.ramification_polygon`): the ramification polygon of every extension in a family `I / K`, at
   every uniformiser, is the ramification polygon of `I`.
@@ -131,13 +131,13 @@ lemma ramificationPolygonOf_minpoly_eq_of_irreducible (hπ : Irreducible π) (h�
 `p`-adic field `K` inside `K̄` and a uniformiser `π` of `E`, the nonzero slopes of the segments of
 the ramification polygon of `E / K` at `π` are the rams of `E / K`, Deligne's positive lower
 ramification breaks `IsNonarchimedeanLocalField.visibleRams`. -/
-lemma setOf_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero (hπ : Irreducible π) :
+lemma setOfPred_mem_segmentSlopes_ramificationPolygonOf_minpoly_ne_zero (hπ : Irreducible π) :
     {s | s ≠ 0 ∧ s ∈ segmentSlopes (ramificationPolygonOf
       (minpoly (unramifiedExtension K E (inertiaDegree K E)) (π : E)) (π : E))} =
       {s | ∃ r ∈ visibleRams E, (r : ℝ) = s} := by
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩
   rw [ramificationPolygonOf_minpoly_eq_visibleHerbrandInvariant E hπ,
-    setOf_mem_segmentSlopes_reflectedPolygon_ne_zero,
+    setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero,
     (isInvariantOf_visibleHerbrandInvariant E).visibleRams_eq rfl]
   simp
 
@@ -152,7 +152,7 @@ inside `K̄` in the family `I / K`, with maximal unramified subextension `K'`, a
 of `E`, the ramification polygon of `E / K` at `π` is the ramification polygon of `I`. So the
 ramification polygon of the family `I / K` is that of any extension in `I / K`, at any uniformiser;
 its nonzero slopes are the rams of `I`
-(`IsNonarchimedeanLocalField.HerbrandInvariant.setOf_mem_segmentSlopes_reflectedPolygon_ne_zero`),
+(`IsNonarchimedeanLocalField.HerbrandInvariant.setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero`),
 which are those of every extension in `I / K`. -/
 lemma IsInvariantOf.ramificationPolygonOf_minpoly (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) (hπ : Irreducible π) :

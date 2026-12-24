@@ -607,7 +607,7 @@ lemma lowerConvexHull_subgroupMeanPoints : lowerConvexHull (subgroupMeanPoints K
   rw [(isLowerHullVertices_subgroupMeanPoints _).lowerConvexHull_eq, Nat.cast_zero,
     subgroupMeanAbscissa_sup_zero, subgroupMeanAbscissa_largestLowerJump, Nat.cast_one]
 
-private lemma sInf_setOf_mem_graph {g : ℝ → ℝ} {A : Set ℝ} {x : ℝ} (hx : x ∈ A) :
+private lemma sInf_setOfPred_mem_graph {g : ℝ → ℝ} {A : Set ℝ} {x : ℝ} (hx : x ∈ A) :
     sInf {y | (x, y) ∈ {q : ℝ × ℝ | q.1 ∈ A ∧ q.2 = g q.1}} = g x := by
   have h : {y | (x, y) ∈ {q : ℝ × ℝ | q.1 ∈ A ∧ q.2 = g q.1}} = {g x} :=
     Set.ext fun _ ↦ ⟨fun h ↦ h.2, fun h ↦ ⟨hx, h⟩⟩
@@ -625,7 +625,7 @@ lemma meanPolygonFunction_eq {x : ℝ} (hx : x ∈ Icc (1 : ℝ) (ramificationIn
           lowerRamificationGroup K (Algebra.galoisClosure K L) t) : ℝ))
       (fun t ↦ (subgroupSlope K (Algebra.galoisClosure K L) (t + 1) - 1 : ℚ)) x := by
   rw [meanPolygonFunction, meanPolygon_eq_lowerConvexHull, lowerConvexHull_subgroupMeanPoints]
-  exact sInf_setOf_mem_graph hx
+  exact sInf_setOfPred_mem_graph hx
 
 /-- **The slope polygon is the graph of `h` on `[1, e]`** (LMFDB `lf.means`): the slope polygon `S`
 of a finite separable extension `L / K` inside `K̄` is the graph of the function

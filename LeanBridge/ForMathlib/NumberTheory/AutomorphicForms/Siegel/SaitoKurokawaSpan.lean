@@ -31,7 +31,7 @@ not proved here: this is the theorem of Kohnen, with Eichler and Zagier, by whic
   eigenforms of the `T(p)` in the cuspidal Maass space.
 * `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`: the cuspidal Maass space has an
   orthogonal basis of Saito–Kurokawa lifts.
-* `SiegelUpperHalfSpace.span_setOf_isSaitoKurokawaLift`,
+* `SiegelUpperHalfSpace.span_setOfPred_isSaitoKurokawaLift`,
   `SiegelUpperHalfSpace.saitoKurokawaSpanTheorem`: the Saito–Kurokawa lifts span the cuspidal Maass
   space.
 * `SiegelUpperHalfSpace.existsUnique_isSaitoKurokawaLift_of_fourierJacobiCoeff_ne_zero`: a cusp form
@@ -111,7 +111,7 @@ lemma exists_basis_isSaitoKurokawaLift :
 /-- **The Saito–Kurokawa lifts span the cuspidal Maass space** (LMFDB
 `mf.siegel.lift.saito_kurokawa`), the span being that of the Saito–Kurokawa lifts of all normalised
 Hecke eigenforms in `S_{2k}(SL(2, ℤ))`. -/
-lemma span_setOf_isSaitoKurokawaLift :
+lemma span_setOfPred_isSaitoKurokawaLift :
     Submodule.span ℂ {F | ∃ f : Newform 1 (2 * k), IsSaitoKurokawaLift k f F} =
       cuspidalMaassSpace (k + 1) := by
   refine le_antisymm (Submodule.span_le.mpr ?_) fun F hF ↦ ?_
@@ -128,7 +128,7 @@ lemma span_setOf_isSaitoKurokawaLift :
 knowl says "all Maass lifts", which is false as written: these include the Maass lift of the Jacobi
 Eisenstein series, which is not a cusp form. -/
 lemma saitoKurokawaSpanTheorem : SaitoKurokawaSpanTheorem :=
-  fun k ↦ span_setOf_isSaitoKurokawaLift.trans (cuspidalMaassSpace (k + 1)).span_eq.symm
+  fun k ↦ span_setOfPred_isSaitoKurokawaLift.trans (cuspidalMaassSpace (k + 1)).span_eq.symm
 
 /-- **A cusp form that spans `S_{k+1}(Sp(4, ℤ))` is a Saito–Kurokawa lift** (LMFDB
 `mf.siegel.lift.saito_kurokawa`) if its first Fourier–Jacobi coefficient `φ₁` is not zero: the Maass

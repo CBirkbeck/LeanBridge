@@ -28,8 +28,8 @@ exponential type. So `ξ` has infinitely many zeros.
 * `not_isBigO_riemannXi_exp_mul_norm`: `ξ` is not of exponential type, so its order is at least one.
 * `riemannXi_eq_zero_iff` (LMFDB `lfunction.history.riemanns_memoir`): the zeros of `ξ` are the
   zeros of `ζ` in the critical strip.
-* `infinite_setOf_riemannXi_eq_zero` (LMFDB `lfunction.history.riemanns_memoir`): `ξ` has infinitely
-  many zeros.
+* `infinite_setOfPred_riemannXi_eq_zero` (LMFDB `lfunction.history.riemanns_memoir`): `ξ` has
+  infinitely many zeros.
 * `AnalyticLFunction.infinite_zeros_diff_trivialZeros_zeta` (LMFDB `lfunction.riemann`): the Riemann
   zeta function has infinitely many nontrivial zeros.
 
@@ -94,7 +94,7 @@ lemma riemannXi_eq_zero_iff {s : ℂ} : riemannXi s = 0 ↔ riemannZeta s = 0 �
 /-- **Riemann's ξ-function has infinitely many zeros** (LMFDB `lfunction.history.riemanns_memoir`).
 Otherwise, being entire of order at most one, it would be a polynomial times the exponential of an
 affine function, and so of exponential type. -/
-lemma infinite_setOf_riemannXi_eq_zero : {s : ℂ | riemannXi s = 0}.Infinite := by
+lemma infinite_setOfPred_riemannXi_eq_zero : {s : ℂ | riemannXi s = 0}.Infinite := by
   intro hfin
   rcases orderLE_riemannXi.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros
     differentiable_riemannXi hfin with ⟨P, Q, hQ, hPQ⟩
@@ -117,7 +117,7 @@ namespace AnalyticLFunction
 zeros (LMFDB `lfunction.zeros`) that are not trivial zeros (LMFDB `lfunction.trivial_zero`). Among
 them are the infinitely many zeros of Riemann's ξ-function, in the critical strip `0 < re s < 1`. -/
 lemma infinite_zeros_diff_trivialZeros_zeta : (zeta.zeros \ zeta.trivialZeros).Infinite :=
-  infinite_setOf_riemannXi_eq_zero.mono fun s hs ↦ by
+  infinite_setOfPred_riemannXi_eq_zero.mono fun s hs ↦ by
     rcases riemannXi_eq_zero_iff.mp hs with ⟨hζ, hre⟩
     exact ⟨(zeta.mem_zeros_iff fun h ↦ hre.2.ne (by rw [h, one_re])).mpr hζ,
       fun h ↦ zeta.selbergData.notMem_gammaPoles_of_re_pos hre.1 h.2⟩

@@ -27,7 +27,7 @@ which is the number of distinct Swan slopes, as `s_j = s_k` exactly when `r_j = 
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq`
   (LMFDB `lf.wild_segments`): for every extension in `I / K` and every uniformiser, the number of
   segments of positive slope of its ramification polygon is the number of wild segments of `I / K`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOf_mem_visibleSwanSlopes`
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOfPred_mem_visibleSwanSlopes`
   (LMFDB `lf.wild_segments`): the number of distinct positive Swan slopes of every extension in
   `I / K` is the number of wild segments of `I / K`.
 * `IsNonarchimedeanLocalField.ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly` (LMFDB
@@ -120,7 +120,7 @@ lemma wildSegmentCount_eq_ncard_image_ram : I.wildSegmentCount = (I.ram '' Icc 1
     ncard_polygonEdgesWithSlope_image_reflectVertical,
     ncard_polygonEdgesWithSlope_polygonGraph _ I.isConvexSeq_ramificationPolygon
       (hset ▸ finite_Icc _ _), hS, ncard_image_of_injective _ neg_injective,
-    I.setOf_neg_unitSlope_ramificationPolygon_ne_zero, hR,
+    I.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero, hR,
     ncard_image_of_injective _ Rat.cast_injective]
 
 /-- **The number of wild segments is the number of distinct Swan slopes**: the Swan slopes
@@ -139,7 +139,7 @@ variable {I} in
 characteristic of `K`, the number of distinct positive Swan slopes of `E / K` (Deligne's positive
 upper ramification breaks `IsNonarchimedeanLocalField.visibleSwanSlopes`) is the number of wild
 segments of `I / K`. -/
-lemma IsInvariantOf.ncard_setOf_mem_visibleSwanSlopes (hE : I.IsInvariantOf K E) :
+lemma IsInvariantOf.ncard_setOfPred_mem_visibleSwanSlopes (hE : I.IsInvariantOf K E) :
     {s : ℝ | 0 < s ∧ s ∈ visibleSwanSlopes E}.ncard = I.wildSegmentCount := by
   have h :
       {s : ℝ | 0 < s ∧ s ∈ visibleSwanSlopes E} = ((↑) : ℚ → ℝ) '' (I.swanSlope '' Icc 1 I.w) := by
@@ -168,6 +168,6 @@ lemma ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly (hπ : Irreducib
         {s : ℝ | 0 < s ∧ s ∈ visibleSwanSlopes E}.ncard := by
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩
   rw [(isInvariantOf_visibleHerbrandInvariant E).ncard_polygonEdgesWithSlope_eq
-    rfl hπ, (isInvariantOf_visibleHerbrandInvariant E).ncard_setOf_mem_visibleSwanSlopes]
+    rfl hπ, (isInvariantOf_visibleHerbrandInvariant E).ncard_setOfPred_mem_visibleSwanSlopes]
 
 end IsNonarchimedeanLocalField

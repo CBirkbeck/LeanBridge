@@ -97,7 +97,7 @@ lemma finite_closedBall_inter : (closedBall (0 : E) t ∩ Λ).Finite := by
   exact AddSubgroup.isClosed_of_discreteTopology
 
 variable [Nontrivial E] in
-lemma setOf_norm_pow_le_pow (ht : 0 ≤ t) :
+lemma setOfPred_norm_pow_le_pow (ht : 0 ≤ t) :
     {x ∈ (univ : Set E) | ‖x‖ ^ finrank ℝ E ≤ t ^ finrank ℝ E} = closedBall 0 t := by
   ext x
   rw [mem_closedBall_zero_iff, mem_ofPred_eq,
@@ -159,7 +159,7 @@ lemma tendsto_card_closedBall_inter_div_pow :
     Tendsto (fun t : ℝ ↦ (Nat.card (closedBall (0 : E) t ∩ Λ : Set E) : ℝ) / t ^ finrank ℝ E)
       atTop (𝓝 (volume.real (ball (0 : E) 1) / covolume Λ)) := by
   have h₁ : {x ∈ (univ : Set E) | ‖x‖ ^ finrank ℝ E ≤ 1 ^ finrank ℝ E} = closedBall (0 : E) 1 :=
-    setOf_norm_pow_le_pow (E := E) zero_le_one
+    setOfPred_norm_pow_le_pow (E := E) zero_le_one
   rw [one_pow] at h₁
   have h : Tendsto ((fun c : ℝ ↦ Nat.card ({x ∈ univ | ‖x‖ ^ finrank ℝ E ≤ c} ∩ Λ : Set E) / c) ∘
       fun t : ℝ ↦ t ^ finrank ℝ E) atTop
@@ -171,7 +171,7 @@ lemma tendsto_card_closedBall_inter_div_pow :
         (tendsto_pow_atTop (finrank_pos (R := ℝ) (M := E)).ne')
   rw [h₁, Measure.addHaar_real_closedBall_eq_addHaar_real_ball] at h
   refine h.congr' ((eventually_ge_atTop 0).mono fun t ht ↦ ?_)
-  rw [Function.comp_apply, setOf_norm_pow_le_pow ht]
+  rw [Function.comp_apply, setOfPred_norm_pow_le_pow ht]
 
 lemma tendsto_card_mul_measureReal_ball_div {s : ℝ → ℝ} (hs : Tendsto s atTop atTop)
     (hsR : Tendsto (fun R ↦ s R / R) atTop (𝓝 1)) :
