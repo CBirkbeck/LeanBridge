@@ -722,7 +722,7 @@ Tau Ceti Review: [`WeierstrassCurve.algorithmicConductor`](https://taucetiprojec
 Depends on: {uses "ec"}[] {uses "ec.conductor"}[] {uses "ec.discriminant"}[] {uses "ec.endomorphism_ring"}[] {uses "ec.j_invariant"}[] {uses "ec.minimal_discriminant"}[] {uses "ec.weierstrass_coeffs"}[] {uses "nf"}[] {uses "ring.ideal"}[] {uses "st_group.definition"}[]
 :::
 
-:::definition "ec.isogeny" (lean := "TauCeti.Isogeny, WeierstrassCurve.IsIsogenous, TauCeti.Isogeny.degree, TauCeti.Isogeny.IsCyclic, WeierstrassCurve.isogenySetoid, TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq, WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree, WeierstrassCurve.IsIsogenous.infinite_setOf_isCyclic_degree")
+:::definition "ec.isogeny" (lean := "TauCeti.Isogeny, WeierstrassCurve.IsIsogenous, TauCeti.Isogeny.degree, TauCeti.Isogeny.IsCyclic, WeierstrassCurve.isogenySetoid, TauCeti.Isogeny.exists_isCyclic_mulByIntIsogenyOfNeZero_comp_eq, WeierstrassCurve.IsIsogenous.existsUnique_isCyclic_degree, WeierstrassCurve.IsIsogenous.infinite_setOfPred_isCyclic_degree")
 *Isogeny between elliptic curves.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.isogeny))
 
 Let $`E_1` and $`E_2` be two {bpref "ec"}[elliptic curves] defined over a field $`K`. An *isogeny* (over $`K`) between $`E_1` and $`E_2` is a non-constant morphism $`f\colon E_1 \to E_2` defined over $`K`, i.e., a morphism of curves given by rational functions with coefficients in $`K`, such that $`f(O_{E_1})= O_{E_2}`.  Elliptic curves $`E_1` and $`E_2` are called *isogenous* if there exists an isogeny $`f\colon E_1 \to E_2`.
@@ -749,7 +749,7 @@ Depends on: {uses "ag.base_field"}[] {uses "av.isogeny"}[] {uses "ec"}[] {uses "
 
 The *isogeny class (over a field $`K`)* of an {bpref "ec"}[elliptic curve] $`E` defined over $`K` is the set of all isomorphism classes of elliptic curves defined over $`K` that are {bpref "ec.isogeny"}[isogenous] to $`E` over $`K`.  Over a number field $`K` this is always a finite set; over $`\Q`, it has at most 8 elements by a theorem of Kenku \[[MR:0675184](https://www.ams.org/mathscinet-getitem?mr=0675184), [10.1016/0022-314X(82)90025-7](https://doi.org/10.1016/0022-314X%2882%2990025-7)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.IsomorphismClass`, `WeierstrassCurve.IsIsogenous`, `WeierstrassCurve.mk_mem_isogenyClass_iff`, `WeierstrassCurve.finite_isogenyClass`, `WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction`, `WeierstrassCurve.IsIsogenous.hasGoodReduction_minimal_iff`, `WeierstrassCurve.finite_setOf_not_hasGoodReduction_minimal`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `WeierstrassCurve.isogenyClass`, `WeierstrassCurve.IsomorphismClass`, `WeierstrassCurve.IsIsogenous`, `WeierstrassCurve.mk_mem_isogenyClass_iff`, `WeierstrassCurve.finite_isogenyClass`, `WeierstrassCurve.IsomorphismClass.finite_setOfPred_hasGoodReduction`, `WeierstrassCurve.IsIsogenous.hasGoodReduction_minimal_iff`, `WeierstrassCurve.finite_setOfPred_not_hasGoodReduction_minimal`.
 
 Depends on: {uses "ec"}[] {uses "ec.isogeny"}[]
 :::
@@ -1428,7 +1428,7 @@ $$`y^2 = x(x-A)(x+B).`
 Tau Ceti Review: [`TauCeti.freyCurve`](https://taucetiproject.org/review/#/d/TauCeti.freyCurve), [`TauCeti.isElliptic_freyCurve_iff_ne_zero`](https://taucetiproject.org/review/#/d/TauCeti.isElliptic_freyCurve_iff_ne_zero).
 :::
 
-:::definition "ec.q.integral_points" (lean := "WeierstrassCurve.Affine.Point.HasIntegralCoordinates, WeierstrassCurve.integralPoints, WeierstrassCurve.hasIntegralCoordinates_iff_mem_integralPoints, WeierstrassCurve.finite_setOf_hasIntegralCoordinates, WeierstrassCurve.finite_integralPoints, WeierstrassCurve.finite_setOf_equation, WeierstrassCurve.Affine.finite_setOf_xCoord_mem_integer, Polynomial.Separable.finite_setOf_sq_eq_eval")
+:::definition "ec.q.integral_points" (lean := "WeierstrassCurve.Affine.Point.HasIntegralCoordinates, WeierstrassCurve.integralPoints, WeierstrassCurve.hasIntegralCoordinates_iff_mem_integralPoints, WeierstrassCurve.finite_setOfPred_hasIntegralCoordinates, WeierstrassCurve.finite_integralPoints, WeierstrassCurve.finite_setOfPred_equation, WeierstrassCurve.Affine.finite_setOfPred_xCoord_mem_integer, Polynomial.Separable.finite_setOfPred_sq_eq_eval")
 *Integral points.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.q.integral_points))
 
 The *integral points* on a given model of an elliptic curve $`E` defined over $`\Q` are the points $`P=(x,y)` on the model that have integral coordinates $`x` and $`y`.
@@ -1949,7 +1949,7 @@ An *elliptic scheme* over a scheme $`S` is a smooth proper morphism $`E \to S` w
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.EllipticCurveGeom`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.EllipticCurveGeom).
 :::
 
-:::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOf_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal")
+:::definition "ec.semi_global_minimal_model" (lean := "WeierstrassCurve.IsSharpSemiGlobalMinimalAt, WeierstrassCurve.isSharpSemiGlobalMinimalAt_iff, WeierstrassCurve.exists_forall_not_isGlobalMinimal_smul, TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65, NumberField.one_lt_classNumber_qSqrt65, WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.infinite_setOfPred_exists_isSharpSemiGlobalMinimalAt_smul, WeierstrassCurve.IsSharpSemiGlobalMinimalAt.not_isMinimal")
 *Semi-global minimal model.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ec.semi_global_minimal_model))
 
 An {bpref "ec"}[elliptic curve] $`E` defined over a {bpref "nf"}[number field] $`K` of {bpref "nf.class_number"}[class number] $`h(K)` greater than $`1` may not have a {bpref "ec.global_minimal_model"}[global minimal model].  In this case there still exist *semi-global minimal models* for $`E` which are {bpref "ec.local_minimal_model"}[local minimal models] at all except one prime.  At this prime, the {bpref "ec.discriminant"}[discriminant] valuation exceeds that of the {bpref "ec.minimal_discriminant"}[minimal discriminant ideal] by $`12`.

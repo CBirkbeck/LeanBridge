@@ -517,7 +517,7 @@ Each (global) number field has a unique label of the form d.r.D.i where
 The discriminant portion of the label can take the form $`a_1` e $`\epsilon_1` \textit\{ $`a}2` e $`\epsilon_2` _$`\cdots`_ $`a_k` e $`\epsilon_k` to mean the absolute value of the
 discriminant equals $`a_1^{\epsilon_1}a_2^{\epsilon_2}\cdots a_k^{\epsilon_k}`.  The separators are the letter e and the underscore symbol.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.labelPrefix`, `NumberField.labelPrefix_eq_iff`, `NumberField.labelPrefix_eq_of_algEquiv`, `NumberField.finite_setOf_labelPrefix_eq`, `NumberField.nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `NumberField.labelPrefix`, `NumberField.labelPrefix_eq_iff`, `NumberField.labelPrefix_eq_of_algEquiv`, `NumberField.finite_setOfPred_labelPrefix_eq`, `NumberField.nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two`.
 
 Depends on: {uses "nf.degree"}[] {uses "nf.discriminant"}[] {uses "nf.signature"}[]
 :::
@@ -1159,7 +1159,7 @@ Given $`q` and a nonnegative integer $`d`, there are only finitely many Weil $`q
 
 The {bpref "av.fq.weil_polynomial"}[characteristic polynomial] of an {bpref "ag.abelian_variety"}[abelian variety] over $`\F_q` is a Weil $`q`-polynomial, but it is not quite true that every Weil $`q`-polynomial arises in this way.  Every irreducible Weil $`q`-polynomial has a unique power that is the characteristic polynomial of a {bpref "av.simple"}[simple abelian variety] over $`\F_q`; it is the products of these powers that arise from abelian varieties.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.IsWeilPolynomial`, `Polynomial.finite_setOf_isWeilPolynomial`, `Polynomial.IsWeilPolynomial.mahlerMeasure_le`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `Polynomial.IsWeilPolynomial`, `Polynomial.finite_setOfPred_isWeilPolynomial`, `Polynomial.IsWeilPolynomial.mahlerMeasure_le`.
 
 Depends on: {uses "ag.abelian_variety"}[] {uses "av.simple"}[]
 :::

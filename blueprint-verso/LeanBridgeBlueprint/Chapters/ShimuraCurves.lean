@@ -11,7 +11,7 @@ open Informal
 
 This section lists the LMFDB definitions in the category `shimcurve`. Each definition links back to its LMFDB knowl. `sh.disc` and `sh.level` also belong here, although their ids put them in another LMFDB category.
 
-:::definition "sh.disc" (lean := "QuaternionAlgebra.discriminant, QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.finite_setOf_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod, PolarizedQuaternionOrder.shimuraCurveLabel")
+:::definition "sh.disc" (lean := "QuaternionAlgebra.discriminant, QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.finite_setOfPred_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod, PolarizedQuaternionOrder.shimuraCurveLabel")
 *Discriminant of a Shimura curve.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/sh.disc))
 
 The discriminant of a Shimura curve is the discriminant of the associated quaternion algebra.
@@ -130,7 +130,7 @@ When $`X_H` has {bpref "modcurve.genus"}[genus] zero, $`J_H` is the trivial abel
 Depends on: {uses "ag.abelian_variety"}[] {uses "ag.dimension"}[] {uses "ag.jacobian"}[] {uses "av.decomposition"}[] {uses "av.isogeny"}[] {uses "av.simple"}[] {uses "cmf.galois_orbit"}[] {uses "cmf.label"}[] {uses "cmf.newform"}[] {uses "cmf.weight"}[] {uses "modcurve.genus"}[] {uses "shimcurve"}[]
 :::
 
-:::definition "shimcurve.discb" (lean := "QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.IsSplitAt, QuaternionAlgebra.discriminant, QuaternionAlgebra.finite_setOf_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod")
+:::definition "shimcurve.discb" (lean := "QuaternionAlgebra.IsRamifiedAt, QuaternionAlgebra.IsSplitAt, QuaternionAlgebra.discriminant, QuaternionAlgebra.finite_setOfPred_isRamifiedAt, QuaternionAlgebra.discriminant_eq_prod")
 *Discriminant of a quaternion algebra.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/shimcurve.discb))
 
 Let $`B` be a {bpref "shimcurve.quaternion_algebra"}[quaternion algebra] over $`\Q`. We say that $`B` is *ramified* at a

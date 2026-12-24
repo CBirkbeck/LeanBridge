@@ -737,9 +737,9 @@
     "WeierstrassCurve.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Basic",
     "WeierstrassCurve.mk_mem_isogenyClass_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.Class",
     "WeierstrassCurve.finite_isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
-    "WeierstrassCurve.IsomorphismClass.finite_setOf_hasGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Shafarevich",
+    "WeierstrassCurve.IsomorphismClass.finite_setOfPred_hasGoodReduction": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Shafarevich",
     "WeierstrassCurve.IsIsogenous.hasGoodReduction_minimal_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.ClassFinite",
-    "WeierstrassCurve.finite_setOf_not_hasGoodReduction_minimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Shafarevich"
+    "WeierstrassCurve.finite_setOfPred_not_hasGoodReduction_minimal": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Arithmetic.Shafarevich"
   },
   "ec.iwasawa_invariants": {},
   "ec.kodaira_symbol": {
@@ -1467,7 +1467,7 @@
     "AnalyticLFunction.zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta",
     "AnalyticLFunction.zFunction": "LeanBridge.ForMathlib.NumberTheory.LFunction.ZFunction",
     "GeneralizedRiemannHypothesis": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannHypothesis",
-    "exists_setOf_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
+    "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
   },
   "lattice.history": {
     "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
@@ -1523,7 +1523,7 @@
   "lf.family_ambiguity": {
     "IsNonarchimedeanLocalField.HerbrandInvariant.ambiguity": "LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantFamily",
     "IsNonarchimedeanLocalField.HerbrandInvariant": "LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantFamily",
-    "IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOf_eval_mongePolynomial_eq_zero_dvd": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount",
+    "IsNonarchimedeanLocalField.HerbrandInvariant.ncard_setOfPred_eval_mongePolynomial_eq_zero_dvd": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount",
     "IsNonarchimedeanLocalField.HerbrandInvariant.eval_mongePolynomial_eq_zero": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount",
     "IsNonarchimedeanLocalField.HerbrandInvariant.eq_of_add_lt_mongeLevel": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount",
     "IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation": "LeanBridge.ForMathlib.NumberTheory.LocalField.MongeRepresentationProof"
@@ -1588,7 +1588,7 @@
     "DirichletCharacter.IsPrimitive.completedLFunction_one_sub": "Mathlib.NumberTheory.LSeries.DirichletContinuation",
     "TauCeti.ModularForm.discriminant_qExpansion_coeff_mul": "TauCeti.NumberTheory.ModularForms.LevelOne.DiscriminantEigenform",
     "RiemannHypothesis": "Mathlib.NumberTheory.LSeries.RiemannZeta",
-    "exists_setOf_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros",
+    "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros",
     "UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FunctionalEquation",
     "NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.RealQuadraticZeta"
   },
@@ -1670,7 +1670,7 @@
     "riemannZeta_residue_one": "Mathlib.NumberTheory.LSeries.RiemannZeta",
     "orderLE_riemannXi_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
     "isBigO_riemannZetaData_zeroCountingFunction_sub": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldtAsymptotic",
-    "exists_setOf_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
+    "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros"
   },
   "lfunction.symm": {
     "AnalyticLFunction.symmetricPowerEulerFactor": "LeanBridge.ForMathlib.NumberTheory.LFunction.SymmetricPower",
@@ -2022,7 +2022,7 @@
     "SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan",
     "SiegelUpperHalfSpace.saitoKurokawaSpinTheorem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaEigenvalues",
     "HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
-    "SiegelUpperHalfSpace.span_setOf_isSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan"
+    "SiegelUpperHalfSpace.span_setOfPred_isSaitoKurokawaLift": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan"
   },
   "mf.siegel.newform": {
     "SiegelUpperHalfSpace.IsParamodularNewform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewform",
@@ -2330,7 +2330,7 @@
     "NumberField.labelPrefix": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label",
     "NumberField.labelPrefix_eq_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label",
     "NumberField.labelPrefix_eq_of_algEquiv": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label",
-    "NumberField.finite_setOf_labelPrefix_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label",
+    "NumberField.finite_setOfPred_labelPrefix_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label",
     "NumberField.nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two": "LeanBridge.ForMathlib.NumberTheory.NumberField.Label"
   },
   "nf.minimal_sibling": {
@@ -2362,7 +2362,7 @@
   },
   "nf.weil_polynomial": {
     "Polynomial.IsWeilPolynomial": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial",
-    "Polynomial.finite_setOf_isWeilPolynomial": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial",
+    "Polynomial.finite_setOfPred_isWeilPolynomial": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial",
     "Polynomial.IsWeilPolynomial.mahlerMeasure_le": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial"
   },
   "rcs.cande.cmf": {

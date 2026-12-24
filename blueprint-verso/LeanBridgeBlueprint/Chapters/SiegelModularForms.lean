@@ -1061,7 +1061,7 @@ $$`L(s,F)=L(s,f)\zeta(s+1/2)\zeta(s-1/2),`
 
 where $`\zeta` is the {bpref "lfunction.riemann"}[Riemann zeta function]. The space spanned by all Saito-Kurokawa lifts is the same as the space spanned by all Maass lifts.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.cuspidalMaassSpace`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`, `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.span_setOf_isSaitoKurokawaLift`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.IsSaitoKurokawaLift`, `SiegelUpperHalfSpace.cuspidalMaassSpace`, `SiegelUpperHalfSpace.maassLiftTheorem`, `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`, `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`, `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`, `HeckeRing.GL2.Newform.eval_spinorEulerFactor_saitoKurokawa`, `SiegelUpperHalfSpace.span_setOfPred_isSaitoKurokawaLift`.
 :::
 
 :::definition "mf.siegel.newform"

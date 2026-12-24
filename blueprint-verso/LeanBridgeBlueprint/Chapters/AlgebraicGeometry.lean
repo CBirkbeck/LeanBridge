@@ -460,7 +460,7 @@ $$`\kappa(X) \colonequals \sup_d \, \dim(\varphi_d(X))`
 otherwise.
 :::
 
-:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOf_isMinimalFieldOfDefinition_gaussianQuintic")
+:::definition "ag.minimal_field" (lean := "AlgebraicGeometry.Scheme.fieldsOfDefinition, AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition, GenusTwoCurve.gaussianQuintic, AlgebraicGeometry.Scheme.IsEllipticCurve.mem_fieldsOfDefinition_iff, AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition, WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition, HyperellipticEquation.finrank_cohomology_projModel, GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic")
 *Minimal field of definition.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/ag.minimal_field))
 
 Let $`V/k` be an {bpref "ag.variety"}[algebraic variety] defined over a {bpref "ring.field"}[field] $`k` and let $`S` be the set of subfields $`k_0\subseteq k`  for which there exists an algebraic variety $`V_0/k_0` whose {bpref "ag.base_change"}[base change] to $`k` is isomorphic to $`V`.

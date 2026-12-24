@@ -243,7 +243,7 @@ where the sum is over all the {bpref "lattice.minimal_vector"}[minimal vectors] 
 Depends on: {uses "lattice.arithmetic"}[] {uses "lattice.minimal_vector"}[] {uses "lattice.similarity"}[] {uses "lattice.well_rounded"}[]
 :::
 
-:::definition "lattice.even_sublattice" (lean := "TauCeti.IntegralLattice.evenSublattice, TauCeti.IntegralLattice.evenSubmodule, TauCeti.IntegralLattice.span_setOf_even_integralNorm, TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq, TauCeti.IntegralLattice.isEven_iff_evenSubmodule_eq_top, TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two")
+:::definition "lattice.even_sublattice" (lean := "TauCeti.IntegralLattice.evenSublattice, TauCeti.IntegralLattice.evenSubmodule, TauCeti.IntegralLattice.span_setOfPred_even_integralNorm, TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq, TauCeti.IntegralLattice.isEven_iff_evenSubmodule_eq_top, TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two")
 *Even sublattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.even_sublattice))
 
 The *even sublattice* of an {bpref "lattice.definition"}[integral lattice] $`L` is the sublattice of $`L` spanned by vectors of even length.
@@ -590,7 +590,7 @@ We denote the $`p`-neighborhood relation as $`L \sim_p M`.  This is a symmetric 
 Tau Ceti Review: [`TauCeti.IntegralLattice.IsNeighbor`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor), [`TauCeti.IntegralLattice.IsNeighbor.symm`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.symm), [`TauCeti.IntegralLattice.isNeighbor_one_iff`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.isNeighbor_one_iff), [`TauCeti.IntegralLattice.IsNeighbor.sameGenus`](https://taucetiproject.org/review/#/d/TauCeti.IntegralLattice.IsNeighbor.sameGenus).
 :::
 
-:::definition "lattice.pneighbor_adjacency" (lean := "TauCeti.IntegralLattice.neighborAdjacencyMatrix, TauCeti.IntegralLattice.neighborCount, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsNeighbor, TauCeti.IntegralLattice.finite_setOf_isNeighbor, TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply, TauCeti.IntegralLattice.not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23, TauCeti.IntegralLattice.neighborAdjacencyMatrix_binaryDeterminant23_det23_det23")
+:::definition "lattice.pneighbor_adjacency" (lean := "TauCeti.IntegralLattice.neighborAdjacencyMatrix, TauCeti.IntegralLattice.neighborCount, TauCeti.IntegralLattice.genusClasses, TauCeti.IntegralLattice.IsNeighbor, TauCeti.IntegralLattice.finite_setOfPred_isNeighbor, TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply, TauCeti.IntegralLattice.not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23, TauCeti.IntegralLattice.neighborAdjacencyMatrix_binaryDeterminant23_det23_det23")
 *p-Neighbor adjacency matrix of a lattice.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lattice.pneighbor_adjacency))
 
 Let $`\mathcal{G}` be a {bpref "lattice.genus"}[genus]  of {bpref "lattice.definition"}[integral lattices], with {bpref "lattice.class_number"}[class number] $`h` and with representatives $`\{L_1, L_2, \dots, L_h\}`.  The *p-neighbor adjacency graph* of $`\mathcal{G}` is the weighted directed graph with $`h` vertices  $`\{L_1, L_2, \dots, L_h\}`, and with a directed edge from $`L_i` to $`L_j`, where the edge weight is the number of {bpref "lattice.pneighbor"}[$`p`-neighbors] of $`L_i` which are {bpref "lattice.isometry"}[isometric] to $`L_j`.

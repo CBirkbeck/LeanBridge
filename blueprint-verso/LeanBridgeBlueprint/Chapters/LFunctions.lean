@@ -213,7 +213,7 @@ its Selberg data using the notation $`(1,1,(0:),1)`, where the first value $`1` 
 {bpref "lfunction.degree"}[degree], the second is the {bpref "lfunction.conductor"}[conductor], $`(0:)` indicates the {bpref "lfunction.spectral_parameters"}[spectral
 parameters] and the last $`1` is the {bpref "lfunction.sign"}[sign] of the functional equation.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_one_sub`, `riemannZeta_eulerProduct_tprod`, `RiemannHypothesis`, `AnalyticLFunction.zeta`, `AnalyticLFunction.zFunction`, `GeneralizedRiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge): `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_one_sub`, `riemannZeta_eulerProduct_tprod`, `RiemannHypothesis`, `AnalyticLFunction.zeta`, `AnalyticLFunction.zFunction`, `GeneralizedRiemannHypothesis`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`.
 
 Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -557,7 +557,7 @@ developed by Hecke in his 1910 dissertation.
 
 {bpref "lfunction.history.langlands_program"}[]
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOf_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `riemannZeta_two`, `riemannZeta_residue_one`, `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, `TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`, `RiemannHypothesis`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`, `UpperHalfPlane.HasMaassCosineExpansion.completedMaassLFunction_one_sub`, `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`.
 
 Tau Ceti Review: [`riemannZeta_two`](https://taucetiproject.org/review/#/d/riemannZeta_two), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`](https://taucetiproject.org/review/#/d/DirichletCharacter.IsPrimitive.completedLFunction_one_sub), [`TauCeti.ModularForm.discriminant_qExpansion_coeff_mul`](https://taucetiproject.org/review/#/d/TauCeti.ModularForm.discriminant_qExpansion_coeff_mul), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis).
 
@@ -819,7 +819,7 @@ around the
 same time.
 :::
 
-:::definition "lfunction.history.riemanns_memoir" (lean := "TauCeti.LFunctions.riemannXi, differentiableAt_riemannZeta, riemannZeta_residue_one, orderLE_riemannXi_iff, TauCeti.LFunctions.riemannXi_one_sub, infinite_setOf_riemannXi_eq_zero, riemannXi_eq_zero_iff, exists_setOf_riemannXi_eq_zero_eq_insert")
+:::definition "lfunction.history.riemanns_memoir" (lean := "TauCeti.LFunctions.riemannXi, differentiableAt_riemannZeta, riemannZeta_residue_one, orderLE_riemannXi_iff, TauCeti.LFunctions.riemannXi_one_sub, infinite_setOfPred_riemannXi_eq_zero, riemannXi_eq_zero_iff, exists_setOfPred_riemannXi_eq_zero_eq_insert")
 *Riemann's memoir.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.history.riemanns_memoir))
 
 In 1859, in an 8 page paper "Uber die Anzahl der Primzahlen unter einer
@@ -1049,7 +1049,7 @@ and in doing so proved the Prime Number Theorem, that the number of primes less 
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `isBigO_riemannZetaData_zeroCountingFunction_sub`, `exists_setOf_riemannXi_eq_zero_eq_insert`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · LeanBridge · Tau Ceti): `riemannZeta`, `AnalyticLFunction.zeta`, `TauCeti.LFunctions.riemannXi`, `zeta_eq_tsum_one_div_nat_cpow`, `riemannZeta_residue_one`, `orderLE_riemannXi_iff`, `isBigO_riemannZetaData_zeroCountingFunction_sub`, `exists_setOfPred_riemannXi_eq_zero_eq_insert`.
 
 Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one).
 

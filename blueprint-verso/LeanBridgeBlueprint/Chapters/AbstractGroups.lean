@@ -2391,7 +2391,7 @@ Tau Ceti Review: [`Subgroup.normal_of_characteristic`](https://taucetiproject.or
 Depends on: {uses "group.abelian"}[] {uses "group.automorphism"}[] {uses "group.central"}[] {uses "group.characteristic_subgroup"}[] {uses "group.cyclic"}[] {uses "group.inner_automorphism"}[] {uses "group.nilpotent"}[] {uses "group.solvable"}[] {uses "group.stem_extension"}[] {uses "group.subgroup.normal"}[] {uses "group.sylow_subgroup"}[] {uses "group.upper_central_series"}[]
 :::
 
-:::definition "group.subgroups_beyond_bound" (lean := "Subgroup.normalSublattice, Equiv.permutationRepresentation, Subgroup.IsConjugate, Sylow.natCard_eq_iff_isConjugate, Subgroup.one_lt_ncard_setOf_normal_isComplement'_kleinFour, Subgroup.faithfulSMul_quotient_iff, Subgroup.injective_permutationRepresentation, Subgroup.exists_permutationRepresentation_apply_eq")
+:::definition "group.subgroups_beyond_bound" (lean := "Subgroup.normalSublattice, Equiv.permutationRepresentation, Subgroup.IsConjugate, Sylow.natCard_eq_iff_isConjugate, Subgroup.one_lt_ncard_setOfPred_normal_isComplement'_kleinFour, Subgroup.faithfulSMul_quotient_iff, Subgroup.injective_permutationRepresentation, Subgroup.exists_permutationRepresentation_apply_eq")
 *Subgroups beyond an index bound.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.subgroups_beyond_bound))
 
 In cases where we do not compute the whole subgroup lattice of a group, we still attempt to compute all {bpref "group.subgroup"}[subgroups] up to a certain {bpref "group.subgroup.index"}[index] bound. However, we often still want to store the following subgroups, even if they happen to fall beyond the index bound.
@@ -2590,7 +2590,7 @@ Any weight function takes constant value on each {bpref "group.division"}[ration
 Depends on: {uses "group.division"}[]
 :::
 
-:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOf_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
+:::definition "group.weyl_group" (lean := "Subgroup.weylGroup, Subgroup.weylGroupToMulAut_injective, Subgroup.mem_range_weylGroupToMulAut_iff, TauCeti.Lie.exists_isMaximalTorus, TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq, TauCeti.Lie.IsMaximalTorus.centralizer_eq, TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer, TauCeti.Lie.IsMaximalTorus.nonempty_weylGroup_mulEquiv")
 *Weyl group.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/group.weyl_group))
 
 The *Weyl group* associated to a {bpref "group.subgroup"}[subgroup] $`H \subseteq G` is the quotient $`W = N_G(H) / Z_G(H)` of the {bpref "group.subgroup.normalizer"}[normalizer] of $`H` by the {bpref "group.centralizer"}[centralizer] of $`H`.  The terminology is taken from the theory of Lie groups, where there is a unique conjugacy class of maximal tori in a Lie group $`G` and if $`T` is any such maximal torus then $`Z_G(T) = T` has finite {bpref "group.subgroup.index"}[index] in $`N_G(T)`.  In that context we may thus speak of the Weyl group of $`G`.

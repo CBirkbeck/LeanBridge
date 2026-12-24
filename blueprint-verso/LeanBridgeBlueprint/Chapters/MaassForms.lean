@@ -57,7 +57,7 @@ For squarefree level, it is conjectured that there is only one Maass form per ei
 Depends on: {uses "character.dirichlet"}[] {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.eigenvalue"}[] {uses "mf.maass.mwf.level"}[] {uses "mf.maass.mwf.weight"}[] {uses "mf.maass.spectral_index"}[]
 :::
 
-:::definition "mf.maass.mwf" (lean := "UpperHalfPlane.IsMaassForm, UpperHalfPlane.IsMaassFormOfWeight, ModularForm.IsMultiplierSystemOfWeight, ModularForm.etaMultiplier, ModularForm.coe_etaMultiplier, ModularForm.isMultiplierSystemOfWeight_iff_exists_etaMultiplier, ModularForm.ncard_setOf_isMultiplierSystemOfWeight, UpperHalfPlane.maassLaplacian_im_rpow_mul_eq")
+:::definition "mf.maass.mwf" (lean := "UpperHalfPlane.IsMaassForm, UpperHalfPlane.IsMaassFormOfWeight, ModularForm.IsMultiplierSystemOfWeight, ModularForm.etaMultiplier, ModularForm.coe_etaMultiplier, ModularForm.isMultiplierSystemOfWeight_iff_exists_etaMultiplier, ModularForm.ncard_setOfPred_isMultiplierSystemOfWeight, UpperHalfPlane.maassLaplacian_im_rpow_mul_eq")
 *Maass form on GL2(R) with trivial character.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.mwf))
 
 Maass forms

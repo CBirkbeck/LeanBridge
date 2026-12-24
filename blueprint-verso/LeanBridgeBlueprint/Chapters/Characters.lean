@@ -538,7 +538,7 @@ Tau Ceti Review: [`Units`](https://taucetiproject.org/review/#/d/Units), [`ZMod`
 Depends on: {uses "character.dirichlet"}[] {uses "character.dirichlet.modulus"}[]
 :::
 
-:::definition "portrait.character.dirichlet" (lean := "DirichletCharacter.partialGaussSum, DirichletCharacter.partialGaussSum_modulus_sub_one, DirichletCharacter.partialGaussSum_succ_of_not_coprime, DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive, DirichletCharacter.isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt, DirichletCharacter.image_setOf_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive, DirichletCharacter.partialGaussSum_neg, DirichletCharacter.partialGaussSum_one_zero")
+:::definition "portrait.character.dirichlet" (lean := "DirichletCharacter.partialGaussSum, DirichletCharacter.partialGaussSum_modulus_sub_one, DirichletCharacter.partialGaussSum_succ_of_not_coprime, DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive, DirichletCharacter.isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt, DirichletCharacter.image_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive, DirichletCharacter.partialGaussSum_neg, DirichletCharacter.partialGaussSum_one_zero")
 *Pictures for Dirichlet characters.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/portrait.character.dirichlet))
 
 For each {bpref "character.dirichlet"}[Dirichlet character] $`\chi` of {bpref "character.dirichlet.modulus"}[modulus] $`N` and each residue $`a` modulo $`N`, we draw the partial {bpref "character.dirichlet.gauss_sum"}[Gauss sums]
