@@ -149,7 +149,7 @@ lemma isSimple_of_dim_eq_one (hA : A.dim = 1) : IsSimple A := by
 
 end LeanBridge.AbelianVariety
 
-open LeanBridge.AbelianVariety
+open LeanBridge AbelianVariety
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
 

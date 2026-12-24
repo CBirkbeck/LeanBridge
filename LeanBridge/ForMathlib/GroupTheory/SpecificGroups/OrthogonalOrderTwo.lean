@@ -22,8 +22,8 @@ This gives the orders of LMFDB `group.lie_type` for every `q`:
 `|O⁻(2m + 2, q)| = 2 q^{m(m+1)} (q^{m+1} + 1) ∏_{i=1}^{m} (q^{2i} - 1)`, the statements of
 `QuadraticForm.natCard_orthogonalGroup_hyperbolicForm_of_invertible_two` and
 `QuadraticForm.natCard_orthogonalGroup_ellipticForm_of_invertible_two` without their hypothesis
-that `2` is invertible. So `O⁺(n, q) ≇ O⁻(n, q)` for every even `n ≥ 2` and every `q`, and so are `SO⁺(n, q)`
-and `SO⁻(n, q)`: for even `q`, `SO = O` (`QuadraticForm.specialOrthogonalGroup_eq_orthogonalGroup`).
+that `2` is invertible. So `O⁺(n, q) ≇ O⁻(n, q)` for every even `n ≥ 2` and every `q`, and so are
+`SO⁺(n, q)` and `SO⁻(n, q)`: for even `q`, `SO = O` (`QuadraticForm.specialOrthogonalGroup_eq_orthogonalGroup`).
 
 ## Main definitions
 

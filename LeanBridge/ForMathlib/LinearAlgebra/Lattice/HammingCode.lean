@@ -80,7 +80,9 @@ lemma nonempty_isometry_typeE₈RootLattice_integralLattice_of_isTypeII (hC : Bi
 
 end LeanBridge.ConstructionA
 
-namespace LeanBridge.ExtendedHamming
+namespace LeanBridge
+
+namespace ExtendedHamming
 
 /-- The generator matrix `[I₄ | J₄ - I₄]` of the extended binary Hamming code: the generator matrix
 `[I₄ | A]` of the `[7, 4]` Hamming code, with `A` the matrix of the first three columns of
@@ -100,10 +102,14 @@ def parityCheck : Matrix (Fin 4) (Fin 8) (ZMod 2) :=
      1, 0, 1, 1, 0, 1, 0, 0;
      1, 1, 0, 1, 0, 0, 1, 0]
 
+end ExtendedHamming
+
 /-- **The extended binary Hamming code** `[8, 4, 4]`, the code of length eight over `𝔽₂` spanned by
 the rows of `generator`. -/
-def _root_.LeanBridge.extendedHammingCode : LinearCode (ZMod 2) (Fin 8) :=
+def extendedHammingCode : LinearCode (ZMod 2) (Fin 8) :=
   ExtendedHamming.generator.generatedBy
+
+namespace ExtendedHamming
 
 /-- The rows of `generator` are pairwise orthogonal, and each is orthogonal to itself. -/
 lemma generator_mul_transpose_eq_zero : generator * generatorᵀ = 0 := by
@@ -181,4 +187,6 @@ lemma nonempty_isometry_typeE₈RootLattice_constructionALattice :
   ConstructionA.nonempty_isometry_typeE₈RootLattice_integralLattice_of_isTypeII isTypeII_code <|
     Fintype.card_fin 8
 
-end LeanBridge.ExtendedHamming
+end ExtendedHamming
+
+end LeanBridge
