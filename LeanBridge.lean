@@ -52,6 +52,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IntegerEndomorphis
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition
+import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecompositionExistence
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian
 import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Kummer

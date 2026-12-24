@@ -5,9 +5,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Simple
 
 Every abelian variety `A` is isogenous to a product `B₁ × ⋯ × Bₙ` of simple abelian varieties, its
 isogeny factors, unique up to isogeny and order (Poincaré's complete reducibility theorem, which
-needs polarisations and is not formalised here). An abelian variety is squarefree if no simple
-factor occurs twice up to isogeny, and geometrically squarefree if it is squarefree over an
-algebraic closure of its base field.
+needs polarisations and is not formalised). Over a field of characteristic zero, existence alone
+needs no polarisations: it is `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition`. An abelian
+variety is squarefree if no simple factor occurs twice up to isogeny, and geometrically squarefree
+if it is squarefree over an algebraic closure of its base field.
 
 ## Main definitions
 
@@ -41,10 +42,12 @@ isogenous to the product `B₁ × ⋯ × Bₙ`.
 
 Factors may repeat, up to isogeny or even up to isomorphism: the LMFDB's isogeny factors come with
 multiplicities. Every abelian variety has an isogeny decomposition, unique up to reordering and
-replacing the factors by isogenous ones (Poincaré's complete reducibility theorem); this needs
-polarisations and is not formalised here, so the definition is a predicate on lists rather than a
-function of `A`. Being isogenous is symmetric (not formalised here), so the direction of the isogeny
-`A ⟶ B₁ × ⋯ × Bₙ` does not matter. -/
+replacing the factors by isogenous ones (Poincaré's complete reducibility theorem). Uniqueness needs
+polarisations and is not formalised, so the definition is a predicate on lists rather than a
+function of `A`. Over a field of characteristic zero, existence is
+`LeanBridge.AbelianVariety.exists_isIsogenyDecomposition`, and being isogenous is symmetric
+(`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`), so that the direction of the isogeny
+`A ⟶ B₁ × ⋯ × Bₙ` does not matter there. -/
 def IsIsogenyDecomposition : Prop :=
   (∀ B ∈ l, LeanBridge.AbelianVariety.IsSimple B) ∧ IsIsogenous A (listProd K l)
 
@@ -64,10 +67,12 @@ occurs twice up to isogeny in its isogeny decomposition: `A` has an isogeny deco
 
 The LMFDB speaks of the isogeny decomposition of `A`, which exists and is unique up to reordering
 and replacing the factors by isogenous ones (Poincaré's complete reducibility theorem, not
-formalised here), so asking it of one decomposition is the same as asking it of all; asking it of
-all would make every abelian variety without an isogeny decomposition vacuously squarefree. Being
-isogenous is symmetric (not formalised here), so it does not matter that only the pairs `i < j` are
-compared. -/
+formalised; existence alone is `LeanBridge.AbelianVariety.exists_isIsogenyDecomposition` over a
+field of characteristic zero), so asking it of one decomposition is the same as asking it of all;
+asking it of all would make every abelian variety without an isogeny decomposition vacuously
+squarefree. Being isogenous is symmetric over a field of characteristic zero
+(`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`), so it does not matter there that only
+the pairs `i < j` are compared. -/
 def IsSquarefree : Prop :=
   ∃ l, A.IsIsogenyDecomposition l ∧ l.Pairwise fun B C ↦ ¬IsIsogenous B C
 
