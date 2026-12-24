@@ -936,8 +936,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicOpe
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicRational
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaParabolic
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFour
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp
@@ -961,6 +963,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenst
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KoecherPrinciple
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Label
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein
@@ -1064,6 +1068,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlas
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SlashHolomorphy
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SymmetricCongruence
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantDiagonal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantRiemannTheta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaTransformation
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice

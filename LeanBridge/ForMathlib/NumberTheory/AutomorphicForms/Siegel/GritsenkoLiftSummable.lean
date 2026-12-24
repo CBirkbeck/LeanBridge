@@ -53,7 +53,7 @@ private lemma add_mul_add_nonneg {n r M a e c : ℝ} (hn : 0 ≤ n) (hM : 0 ≤ 
     mul_le_mul hr he (sq_nonneg e) (by positivity)
   nlinarith [sq_nonneg (n * a - M * c), mul_nonneg hn ha, mul_nonneg hM hc]
 
-private lemma decay_mul_add_le {n r M : ℝ} (hn : 0 ≤ n) (hM : 0 ≤ M) (hr : r ^ 2 ≤ 4 * n * M) :
+lemma decay_mul_add_le {n r M : ℝ} (hn : 0 ≤ n) (hM : 0 ≤ M) (hr : r ^ 2 ≤ 4 * n * M) :
     decay Ω * (n + M) ≤ n * (Ω.val 0 0).im + r * (Ω.val 0 1).im + M * (Ω.val 1 1).im := by
   have ha : 0 < (Ω.val 0 0).im := im_zero_zero_pos Ω
   have hc : 0 < (Ω.val 1 1).im := im_one_one_pos Ω

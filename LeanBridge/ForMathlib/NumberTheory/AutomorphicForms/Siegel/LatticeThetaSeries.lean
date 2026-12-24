@@ -13,7 +13,9 @@ for all columns `i, j`: in coordinates `Y = FN` with `Q = FᵀF`, this is the us
 `∑_r ∂²P/∂Y_{ri}∂Y_{rj} = 0`. If moreover `P(NA) = det(A)^ν P(N)` for `A ∈ GL(g, ℂ)`, then `θ_{Q,P}`
 is a Siegel modular form of weight `m/2 + ν` on `Γ₀(ℓ)`, where `ℓQ⁻¹` is even, with the character
 `γ ↦ ((-1)^{m/2} det Q / det D)` for even `m`, and a cusp form if `ν > 0` (Freitag, Andrianov); this
-is not proved here.
+is not proved here, but `LatticeThetaModular.lean` proves it for `g = 2`, `P = 1` and `ℓ ≤ 4`, for
+every character equal to `det(D)^{m/2}` on the Siegel parabolic subgroup and to `1` at
+`ι₁(1, 0; ℓ, 1)` (`SiegelUpperHalfSpace.latticeTheta_mem_modularForms`).
 
 ## Main definitions
 
@@ -32,8 +34,11 @@ variable {ι l : Type*} [Fintype ι] [Fintype l] (Q : Matrix ι ι ℚ) (P : MvP
 /-- The **theta series** `θ_{Q,P}(Ω) = ∑_{N ∈ ℤ^{m × g}} P(N) e^{πi tr(NᵀQNΩ)}` (LMFDB
 `mf.siegel.theta_series`) of degree `g = |l|` of a rational symmetric `m × m` matrix `Q`, `m = |ι|`,
 with coefficient the polynomial `P` in the entries `N_{ai}` of `N`. For `Q` the Gram matrix of a
-positive definite even lattice the series converges absolutely, which is not proved here; the
-`tsum` is the junk value `0` where it does not. The knowl writes `exp(πi N'QNΩ)` for the scalar
+positive definite even lattice the series converges absolutely, which is not proved here in general;
+for `g = 2` and `P = 1` it is the theta series of a pair of lattices
+(`SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta`, in `LatticeThetaModular.lean`), which
+converges absolutely (`SiegelUpperHalfSpace.summable_latticePairTheta`). The `tsum` is the junk
+value `0` where it does not converge. The knowl writes `exp(πi N'QNΩ)` for the scalar
 `exp(πi tr(N'QNΩ))`. -/
 noncomputable def latticeTheta (Ω : SiegelUpperHalfSpace l) : ℂ :=
   ∑' N : Matrix ι l ℤ, eval (fun p ↦ (N p.1 p.2 : ℂ)) P *

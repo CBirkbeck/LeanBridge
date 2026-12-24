@@ -179,7 +179,9 @@ noncomputable def chi14 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 /-- The generators of the knowls `mf.siegel.family.gamma0_3` and `mf.siegel.family.gamma0_3_psi_3`,
 as a statement: `α₁, β₃, δ₃` are Siegel modular forms on `Γ₀(3)` of weights 1, 3, 3 and character
 `ψ₃`, `γ₄` is a cusp form of weight 4, `χ₁₄` is a cusp form of weight 14 and character `ψ₃`, and
-`α₁, β₃, γ₄, δ₃` are algebraically independent. These are theorems of Ibukiyama, which are not
+`α₁, β₃, γ₄, δ₃` are algebraically independent. These are theorems of Ibukiyama; the fields
+`alpha1_mem`, `beta3_mem` and `delta3_mem` are proved in `IbukiyamaLevelThreeTheta.lean`
+(`alpha1_mem_modularForms`, `beta3_mem_modularForms`, `delta3_mem_modularForms`), the others are not
 proved here. -/
 structure Gamma0ThreeGenerators : Prop where
   alpha1_mem : alpha1 ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (Ibukiyama.gamma0 3)

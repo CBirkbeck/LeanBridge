@@ -174,8 +174,9 @@ Jacobian of `X`, `Y`, `Z`, `K`. The knowl gives the formula
 the factor `θ' = (θ₁₀₀₀¹² + θ₁₀₀₁¹² + θ₁₁₀₀¹² + θ₁₁₁₁¹²) / 1536` is not an eigenvector of the
 translation `Ω ↦ Ω + diag(0, 1)` of `Γ₀(2)`, which exchanges `θ₁₀₀₀¹²` and `θ₁₀₀₁¹²` and negates
 `θ₁₁₀₀¹²` and `θ₁₁₁₁¹²`. By the structure theorem, `M₁₉(Γ₀(2)) = ℂ χ₁₉`, and the Jacobian is a
-nonzero form of weight `2 + 4 + 4 + 6 + 3 = 19`, so it is `χ₁₉` up to a constant, as in the work of
-Aoki and Ibukiyama; the LMFDB's normalisation of `χ₁₉` is not determined here. -/
+nonzero form of weight `2 + 4 + 4 + 6 + 3 = 19` (`SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`), so
+it is `χ₁₉` up to a constant, as in the work of Aoki and Ibukiyama; the LMFDB's normalisation of
+`χ₁₉` is not determined here. -/
 noncomputable def chi19 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   jacobianDet ![X, Y, Z, K] ![2, 4, 4, 6]
 

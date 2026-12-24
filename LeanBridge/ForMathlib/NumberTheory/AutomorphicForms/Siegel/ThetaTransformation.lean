@@ -347,7 +347,7 @@ private lemma re_exponent (r : Fin 2 → ℝ) :
   simp [dotProduct, mulVec, val_one_zero]
   ring1
 
-private lemma summable_rexp_neg_mul_add_sq {ε : ℝ} (hε : 0 < ε) (c : ℝ) :
+lemma summable_rexp_neg_mul_add_sq {ε : ℝ} (hε : 0 < ε) (c : ℝ) :
     Summable fun n : ℤ ↦ rexp (-(π * ε * (n + c) ^ 2)) := by
   have h : ∀ n : ℤ, rexp (-(π * ε * (n + c) ^ 2)) =
       ‖jacobiTheta₂_term n (c * ε * I) (ε * I)‖ * rexp (-(π * ε * c ^ 2)) := fun n ↦ by
