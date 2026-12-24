@@ -8,7 +8,9 @@ The LMFDB lists the integers below `100` that are congruent numbers (LMFDB `ec.c
 Each of them is congruent here because the congruent number curve `E_n : y² = x³ - n² x` has rank
 at least `1`, which `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` and
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` prove from the generators that the LMFDB
-lists. That the other integers below `100` are not congruent is not proved.
+lists. That 43 of the other 49 integers below `100` are not congruent is proved by 2-descent in
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescentBelowHundred`; that `17`, `68`, `73`, `82`,
+`89` and `97` are not congruent is not proved.
 
 ## Main results
 

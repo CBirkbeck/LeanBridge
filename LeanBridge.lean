@@ -178,6 +178,8 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplicati
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplication.GeometricDescent
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.DescentClass
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing
