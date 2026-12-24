@@ -210,7 +210,8 @@ noncomputable def f1 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 `Y`, `Z`, `K` are modular forms of weights 2, 4, 4, 6 on `Γ₀(2)` and `χ₁₉` is a cusp form of
 weight 19, the forms `X`, `Y`, `Z`, `K` are algebraically independent, and the graded ring of
 modular forms on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of
-Ibukiyama, whose proof rests on dimension formulas, and is not proved here. -/
+Ibukiyama, whose proof rests on dimension formulas. Its first five fields are proved, so it is
+equivalent to the last (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`), which is not. -/
 structure Gamma0TwoStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 2)
   Y_mem : Y ∈ scalarModularForms 4 (gamma0 2)

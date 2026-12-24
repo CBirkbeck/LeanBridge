@@ -4,11 +4,12 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRe
 /-!
 # The form `χ₁₉` on `Γ₀(2)` is a Siegel modular form
 
-Ibukiyama's form `χ₁₉` (LMFDB `mf.siegel.family.gamma0_2`) is taken as the Jacobian of his four
+Ibukiyama's form `χ₁₉` (LMFDB `mf.siegel.family.gamma0_2`) is taken as the Jacobian of the four
 forms `X`, `Y`, `Z`, `K` of weights `2`, `4`, `4`, `6` on `Γ₀(2)`. These are modular on `Γ₀(2)`, so
-the Jacobian theorem `SiegelUpperHalfSpace.jacobianDet_mem_scalarModularForms` makes `χ₁₉` a
-Siegel modular form of weight `2 + 4 + 4 + 6 + 3 = 19` on `Γ₀(2)`. That it is a nonzero cusp form,
-and its normalisation in the LMFDB, are not proved here.
+the Jacobian theorem `SiegelUpperHalfSpace.jacobianDet_mem_scalarModularForms` makes `χ₁₉` a Siegel
+modular form of weight `2 + 4 + 4 + 6 + 3 = 19` on `Γ₀(2)`; it is a cusp form by
+`SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms`. That it is nonzero, and its normalisation in
+the LMFDB, are not proved.
 
 ## Main results
 
