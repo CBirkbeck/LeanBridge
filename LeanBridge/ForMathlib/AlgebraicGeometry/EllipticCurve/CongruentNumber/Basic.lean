@@ -22,7 +22,10 @@ and `a - n = C²`, the triangle is `(X, Y, Z) = (B + C, B - C, 2 A)`. The knowl 
 gives `(5, 4, 3)`, and `5² + 4² ≠ 3²`.
 
 The characterisation by rational points of the congruent number curve `E_n : y² = x³ - n² x` is in
-`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve`.
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve`. That `5`, `6` and the
+other congruent integers listed by the LMFDB are congruent is proved from the rank of `E_n`, in
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` (`Rat.isCongruentNumber_5`,
+`Rat.isCongruentNumber_6`, …) and the files generated with it.
 
 ## Main definitions
 
@@ -30,8 +33,6 @@ The characterisation by rational points of the congruent number curve `E_n : y²
 
 ## Main results
 
-* `Rat.isCongruentNumber_six`, `Rat.isCongruentNumber_five`: `6` and `5` are congruent numbers,
-  with the triangles `(3, 4, 5)` and `(3 / 2, 20 / 3, 41 / 6)`.
 * `Rat.isCongruentNumber_mul_sq_iff`: `n t²` is congruent if and only if `n` is, for `t ≠ 0`.
 * `Rat.exists_squarefree_mul_sq`: every positive rational is `n₀ t²` for a squarefree positive
   integer `n₀` and a rational `t ≠ 0`.
@@ -54,14 +55,6 @@ def IsCongruentNumber : Prop :=
 lemma IsCongruentNumber.pos (h : n.IsCongruentNumber) : 0 < n := by
   rcases h with ⟨X, Y, -, hX, hY, -, -, rfl⟩
   positivity
-
-/-- **`6` is a congruent number**, the area of the right triangle `(3, 4, 5)`. -/
-lemma isCongruentNumber_six : (6 : ℚ).IsCongruentNumber :=
-  ⟨3, 4, 5, by norm_num⟩
-
-/-- **`5` is a congruent number**, the area of the right triangle `(3 / 2, 20 / 3, 41 / 6)`. -/
-lemma isCongruentNumber_five : (5 : ℚ).IsCongruentNumber :=
-  ⟨3 / 2, 20 / 3, 41 / 6, by norm_num⟩
 
 lemma IsCongruentNumber.mul_sq (h : n.IsCongruentNumber) (ht : t ≠ 0) :
     (n * t ^ 2).IsCongruentNumber := by

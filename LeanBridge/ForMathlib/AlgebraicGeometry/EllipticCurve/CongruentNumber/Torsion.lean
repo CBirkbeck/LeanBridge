@@ -26,6 +26,10 @@ which bound the `2`-part of the order by `4`, and such primes `p ≡ 2 q + 1 mod
 prime `q`, which exclude `q`. So the torsion has at most `4` points, and the four points of order
 dividing `2` are all of them.
 
+Lower bounds on the rank, from the generators that the LMFDB lists (rank at least `1` for `E_6`, for
+instance), are proved in `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate` and the
+files generated with it.
+
 ## Main results
 
 * `WeierstrassCurve.card_point_congruentNumberCurve`: over a finite field of odd characteristic in
@@ -37,10 +41,10 @@ dividing `2` are all of them.
   `E_n(ℚ)` are the point at infinity and the points `(x, 0)`.
 * `Rat.isCongruentNumber_iff_infinite`: a positive integer `n` is congruent if and only if
   `E_n(ℚ)` is infinite.
-* `WeierstrassCurve.finrank_congruentNumberCurve_mul_sq`: `E_{n t²}` and `E_n` have the same rank.
+* `WeierstrassCurve.finrank_congruentNumberCurve_mul_sq`: `E_{q t²}` and `E_q` have the same rank,
+  for rationals `q` and `t ≠ 0`.
 * `Rat.isCongruentNumber_iff_finrank_pos`: a positive rational `n` is congruent if and only if the
   rank of `E_n(ℚ)` is positive.
-* `WeierstrassCurve.finrank_congruentNumberCurve_six_pos`: `E_6` has positive rank.
 -/
 
 open Finset WeierstrassCurve Affine
@@ -258,19 +262,19 @@ lemma isOfFinAddOrder_congruentNumberCurve_iff (hn : n ≠ 0)
     · exact IsOfFinAddOrder.zero
     · exact isOfFinAddOrder_some_congruentNumberCurve h
 
-/-- The change of variables `(x, y) ↦ (t² x, t³ y)` takes `E_{n t²}` to `E_n`. -/
-lemma smul_congruentNumberCurve_mul_sq {n t : ℚ} (ht : t ≠ 0) :
-    (⟨Units.mk0 t ht, 0, 0, 0⟩ : VariableChange ℚ) • congruentNumberCurve (n * t ^ 2) =
-      congruentNumberCurve n := by
+lemma smul_congruentNumberCurve_mul_sq {q t : ℚ} (ht : t ≠ 0) :
+    (⟨Units.mk0 t ht, 0, 0, 0⟩ : VariableChange ℚ) • congruentNumberCurve (q * t ^ 2) =
+      congruentNumberCurve q := by
   ext <;> simp [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
-    variableChange_a₆, congruentNumberCurve]
+    variableChange_a₆]
   field_simp
 
-/-- **`E_{n t²}` and `E_n` have the same rank** for `t ≠ 0`, the two curves being isomorphic. -/
-lemma finrank_congruentNumberCurve_mul_sq {n t : ℚ} (ht : t ≠ 0) :
-    Module.finrank ℤ (congruentNumberCurve (n * t ^ 2)).toAffine.Point =
-      Module.finrank ℤ (congruentNumberCurve n).toAffine.Point := by
-  rw [← smul_congruentNumberCurve_mul_sq (n := n) ht]
+/-- **`E_{q t²}` and `E_q` have the same rank** for rationals `q` and `t ≠ 0`, the two curves being
+isomorphic. -/
+lemma finrank_congruentNumberCurve_mul_sq {q t : ℚ} (ht : t ≠ 0) :
+    Module.finrank ℤ (congruentNumberCurve (q * t ^ 2)).toAffine.Point =
+      Module.finrank ℤ (congruentNumberCurve q).toAffine.Point := by
+  rw [← smul_congruentNumberCurve_mul_sq (q := q) ht]
   exact (Affine.Point.addEquivVariableChange _ _).toIntLinearEquiv.finrank_eq.symm
 
 end WeierstrassCurve
@@ -293,9 +297,6 @@ lemma isCongruentNumber_iff_infinite (hn : 0 < n) :
   exact hy (y_eq_zero_of_isOfFinAddOrder_congruentNumberCurve hn.ne'
     (h := nonsingular_congruentNumberCurve_of_equation hn'.ne' hxy) (isOfFinAddOrder_of_finite _))
 
-/-- **A positive integer `n` is congruent if and only if `E_n(ℚ)` has positive rank** (LMFDB
-`ec.congruent_number_curve`, `ec.rank`): the rank of the finitely generated group `E_n(ℚ)` is
-positive exactly when `E_n(ℚ)` has a point of infinite order. -/
 lemma isCongruentNumber_intCast_iff_finrank_pos (hn : 0 < n) : (n : ℚ).IsCongruentNumber ↔
     0 < Module.finrank ℤ (congruentNumberCurve (n : ℚ)).toAffine.Point := by
   have hn' : (0 : ℚ) < n :=
@@ -315,30 +316,22 @@ lemma isCongruentNumber_intCast_iff_finrank_pos (hn : 0 < n) : (n : ℚ).IsCongr
   subst hy
   exact isOfFinAddOrder_some_congruentNumberCurve hxy
 
-/-- **A positive rational `n` is congruent if and only if `E_n(ℚ)` has positive rank** (LMFDB
-`ec.congruent_number_curve`, `ec.rank`): multiplying `n` by the square of its denominator changes
-neither side, and gives the integer case `Rat.isCongruentNumber_intCast_iff_finrank_pos`. -/
-lemma isCongruentNumber_iff_finrank_pos {n : ℚ} (hn : 0 < n) : n.IsCongruentNumber ↔
-    0 < Module.finrank ℤ (congruentNumberCurve n).toAffine.Point := by
-  have hd : (n.den : ℚ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr n.den_nz
-  have hm : ((n.num * n.den : ℤ) : ℚ) = n * (n.den : ℚ) ^ 2 := by
+/-- **A positive rational `q` is congruent if and only if `E_q(ℚ)` has positive rank** (LMFDB
+`ec.congruent_number_curve`, `ec.rank`): the rank of the finitely generated group `E_q(ℚ)` is
+positive exactly when `E_q(ℚ)` has a point of infinite order. Multiplying `q` by the square of its
+denominator changes neither side and reduces the statement to integers. -/
+lemma isCongruentNumber_iff_finrank_pos {q : ℚ} (hq : 0 < q) : q.IsCongruentNumber ↔
+    0 < Module.finrank ℤ (congruentNumberCurve q).toAffine.Point := by
+  have hd : (q.den : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr q.den_nz
+  have hm : ((q.num * q.den : ℤ) : ℚ) = q * (q.den : ℚ) ^ 2 := by
     push_cast
     rw [← Rat.mul_den_eq_num]
-    ring
-  have hm0 : 0 < n.num * n.den := by
-    have := Rat.num_pos.mpr hn
+    ring1
+  have hm0 : 0 < q.num * q.den := by
+    have hnum : 0 < q.num := Rat.num_pos.mpr hq
     positivity
-  rw [← isCongruentNumber_mul_sq_iff hd, ← finrank_congruentNumberCurve_mul_sq (n := n) hd, ← hm]
+  rw [← isCongruentNumber_mul_sq_iff hd, ← finrank_congruentNumberCurve_mul_sq (q := q) hd, ← hm]
   exact isCongruentNumber_intCast_iff_finrank_pos hm0
 
 end Rat
-
-namespace WeierstrassCurve
-
-/-- **`E_6` has positive rank**, `6` being congruent; the knowl states that its rank is `1`. -/
-lemma finrank_congruentNumberCurve_six_pos :
-    0 < Module.finrank ℤ (congruentNumberCurve (6 : ℚ)).toAffine.Point :=
-  (Rat.isCongruentNumber_iff_finrank_pos (by norm_num)).mp Rat.isCongruentNumber_six
-
-end WeierstrassCurve
