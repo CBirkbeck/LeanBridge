@@ -255,7 +255,7 @@ The ring of modular forms is
 
 $$`M(\Gamma_0(2)) = \C[X,Y,Z,K] + \chi_{19}\,\C[X,Y,Z,K].`
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_scalarModularForms`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.gradedModularForms`, `SiegelUpperHalfSpace.IsFreeOverAdjoin`, `SiegelUpperHalfSpace.Ibukiyama.X`, `SiegelUpperHalfSpace.Ibukiyama.Y`, `SiegelUpperHalfSpace.Ibukiyama.Z`, `SiegelUpperHalfSpace.Ibukiyama.K`, `SiegelUpperHalfSpace.Ibukiyama.chi19`, `SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`, `SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two`, `SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero`, `SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms`, `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_constant"}[]
 :::
