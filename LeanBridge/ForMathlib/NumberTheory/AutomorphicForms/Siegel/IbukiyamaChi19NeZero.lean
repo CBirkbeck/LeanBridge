@@ -49,12 +49,14 @@ variable {k : ℤ} {i : ℕ} {τ ω : ℍ} {g : ℂ → ℂ} {c w : ℂ}
 
 /-! ### Odd Taylor coefficients of forms on `Γ₀(N)` -/
 
-private def reflection : symplecticGroup (Fin 2) ℤ :=
+/-- The element `(U, 0; 0, U)` of the Siegel parabolic subgroup of `Sp(4, ℤ)`, `U = diag(1, -1)`,
+which acts on `ℋ₂` by `(τ, z; z, ω) ↦ (τ, -z; -z, ω)`. -/
+def reflection : symplecticGroup (Fin 2) ℤ :=
   ⟨fromBlocks !![1, 0; 0, -1] 0 0 !![1, 0; 0, -1], fromBlocks_mem_iff.mpr ⟨by simp, by simp, by
     ext a b
     fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply]⟩⟩
 
-private lemma reflection_mem_siegelParabolic : reflection ∈ siegelParabolic (Fin 2) ℤ :=
+lemma reflection_mem_siegelParabolic : reflection ∈ siegelParabolic (Fin 2) ℤ :=
   toBlocks_fromBlocks₂₁ _ _ _ _
 
 private lemma eq_zero_of_neg_one_pow_mul (h : Odd (k + i)) (hc : (-1) ^ i * c = (-1) ^ k * c) :

@@ -18,9 +18,9 @@ invariant, while `det(cΩ + d) = det D = ±1`. Hence `X` and `Y` are Siegel modu
 2 and 4 on `P(ℤ)`. Similarly `(A, 2B; 0, D) ∈ P(ℤ)` sends `2Ω` to `2γΩ` and fixes `θ₀₀₀₀`, and
 `ψ₄(γ) = det D`, so `f₁(2Ω) = θ₀₀₀₀(2Ω)²` is a form of weight 1 and character `ψ₄` on `P(ℤ)`. The
 rest of `Γ₀(2)` and `Γ₀(4)` needs the inversions, whose transformation law is
-`SiegelUpperHalfSpace.thetaConstant_eq_partialInversion`, and generators of `Γ₀(2)` and `Γ₀(4)`,
-which are not formalised: the modularity on `Γ₀(2)` remains a statement
-(`SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`).
+`SiegelUpperHalfSpace.thetaConstant_eq_partialInversion`, and generators of `Γ₀(2)` and `Γ₀(4)`
+(`SymplecticGroup.closure_insert_siegelParabolic_eq_Gamma0`), with which `IbukiyamaGamma0.lean`
+makes `X`, `Y` and `K` modular forms on `Γ₀(2)` and `f₁(2Ω)` a form with character `ψ₄` on `Γ₀(4)`.
 
 ## Main definitions
 

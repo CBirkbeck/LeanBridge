@@ -9,7 +9,9 @@ Ibukiyama's forms `X`, `Y`, `Z`, `K` on `Γ₀(2)` (LMFDB `mf.siegel.family.gamm
 nonzero. As `Γ₀(2)` is arithmetic, the Jacobian criterion makes the four forms algebraically
 independent. This is the first field, `algebraicIndependent`, of the field `isFreeOverAdjoin` of the
 statement `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure` of Ibukiyama's theorem; the other two,
-that `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`, are not proved here.
+that `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`, are not proved here:
+`IbukiyamaDirectSum.lean` proves that the sum is direct and lies in `M_*(Γ₀(2))`, and the other
+inclusion is not proved.
 
 ## Main results
 

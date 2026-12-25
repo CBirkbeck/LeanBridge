@@ -18,7 +18,9 @@ the cusp form `χ₁₄` of weight 14 and character `ψ₃`, a Jacobian of the o
 `C = ℂ[α₁², β₃², γ₄, δ₃²]`, over which `B` is free with basis the `α₁^a β₃^b δ₃^d`, `a, b, d ≤ 1`,
 `M_*(Γ₀(3)) = B^even ⊕ B^odd χ₁₄` and `⊕_k M_k(Γ₀(3), ψ₃) = B^odd ⊕ B^even χ₁₄`, the exponents
 `even` and `odd` referring to the weight. The structure theorems are stated here, not proved; the
-statement on the generators is proved in `IbukiyamaLevelThreeGenerators.lean`.
+statement on the generators is proved in `IbukiyamaLevelThreeGenerators.lean`, and
+`IbukiyamaDirectSum.lean` proves the rest except the inclusions of the modules of forms in the sums,
+which need Ibukiyama's dimension formulas.
 
 The knowls' formulas were checked exactly on Fourier coefficients `a(n, r, m)` of
 `e^{2πi(nτ + rz + mω)}`, computed by counting lattice vectors. Corrections:
@@ -243,8 +245,10 @@ generators are as in `Gamma0ThreeGenerators`, and with `B = ℂ[α₁, β₃, γ
 `C = ℂ[α₁², β₃², γ₄, δ₃²]`, the graded ring of Siegel modular forms on `Γ₀(3)` is
 `M_*(Γ₀(3)) = B^even ⊕ Cα₁χ₁₄ ⊕ Cβ₃χ₁₄ ⊕ Cδ₃χ₁₄ ⊕ Cα₁β₃δ₃χ₁₄`, where
 `B^even = C ⊕ Cα₁β₃ ⊕ Cα₁δ₃ ⊕ Cβ₃δ₃` is the part of `B` of even weight: `M_*(Γ₀(3))` is the free
-`C`-module with basis `1, α₁β₃, α₁δ₃, β₃δ₃, α₁χ₁₄, β₃χ₁₄, δ₃χ₁₄, α₁β₃δ₃χ₁₄`. It is not proved
-here. -/
+`C`-module with basis `1, α₁β₃, α₁δ₃, β₃δ₃, α₁χ₁₄, β₃χ₁₄, δ₃χ₁₄, α₁β₃δ₃χ₁₄`. It is not proved, but
+all of it except one inclusion is: it comes down to the inclusion of `M_*(Γ₀(3))` in the sum
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreeStructure_iff_le_iSup`, in
+`IbukiyamaDirectSum.lean`), which needs Ibukiyama's dimension formulas. -/
 structure Gamma0ThreeStructure : Prop extends Gamma0ThreeGenerators where
   isFreeOverAdjoin : IsFreeOverAdjoin (gradedModularForms (Ibukiyama.gamma0 3))
     ![alpha1 ^ 2, beta3 ^ 2, gamma4, delta3 ^ 2] ![1, alpha1 * beta3, alpha1 * delta3,
@@ -256,8 +260,10 @@ structure Gamma0ThreeStructure : Prop extends Gamma0ThreeGenerators where
 `Gamma0ThreeGenerators`, and with `B = ℂ[α₁, β₃, γ₄, δ₃]` and `C = ℂ[α₁², β₃², γ₄, δ₃²]`,
 `⊕_k M_k(Γ₀(3), ψ₃) = B^odd ⊕ B^even χ₁₄`, where `B^odd = Cα₁ ⊕ Cβ₃ ⊕ Cδ₃ ⊕ Cα₁β₃δ₃` and
 `B^even = C ⊕ Cα₁β₃ ⊕ Cα₁δ₃ ⊕ Cβ₃δ₃` are the parts of `B` of odd and even weight: it is the free
-`C`-module with basis `α₁, β₃, δ₃, α₁β₃δ₃, χ₁₄, α₁β₃χ₁₄, α₁δ₃χ₁₄, β₃δ₃χ₁₄`. It is not proved
-here. -/
+`C`-module with basis `α₁, β₃, δ₃, α₁β₃δ₃, χ₁₄, α₁β₃χ₁₄, α₁δ₃χ₁₄, β₃δ₃χ₁₄`. It is not proved, but
+all of it except one inclusion is: it comes down to the inclusion of `⊕_k M_k(Γ₀(3), ψ₃)` in the sum
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreePsi3Structure_iff_le_iSup`, in
+`IbukiyamaDirectSum.lean`), which needs Ibukiyama's dimension formulas. -/
 structure Gamma0ThreePsi3Structure : Prop extends Gamma0ThreeGenerators where
   isFreeOverAdjoin : IsFreeOverAdjoin
     (gradedModularFormsChar (Ibukiyama.gamma0 3) (SymplecticGroup.psi3Rat (Fin 2)))

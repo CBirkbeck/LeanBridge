@@ -213,9 +213,12 @@ weight 19, the forms `X`, `Y`, `Z`, `K` are algebraically independent, and the g
 modular forms on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of
 Ibukiyama, whose proof rests on dimension formulas. Its first five fields are proved, so it is
 equivalent to the last (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`), of which the
-algebraic independence of `X`, `Y`, `Z`, `K` is proved
+algebraic independence of `X`, `Y`, `Z`, `K`
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`, in
-`IbukiyamaLevelTwoGenerators.lean`) and the rest is not. -/
+`IbukiyamaLevelTwoGenerators.lean`) and the directness of the sum
+(`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19`, in `IbukiyamaDirectSum.lean`) are proved: it
+comes down to the inclusion of `M_*(Γ₀(2))` in the sum
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup`), which is not proved. -/
 structure Gamma0TwoStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 2)
   Y_mem : Y ∈ scalarModularForms 4 (gamma0 2)

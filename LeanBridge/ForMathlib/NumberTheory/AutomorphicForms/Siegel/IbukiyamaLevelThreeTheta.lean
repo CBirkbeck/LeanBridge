@@ -56,7 +56,7 @@ lemma pow_mem_modularForms {Γ : Subgroup (symplecticGroup (Fin n) ℚ)} {ψ : �
 
 namespace IbukiyamaThree
 
-private lemma psi3_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 2) ℤ) (hn : Odd n) :
+lemma psi3_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 2) ℤ) (hn : Odd n) :
     (psi3 (Fin 2) ⟨p, siegelParabolic_le_Gamma0 hp⟩ : ℂ) = (p.1.toBlocks₂₂.det : ℂ) ^ n := by
   have h3 :
       (p.1.map (Int.castRingHom (ZMod 3))).toBlocks₂₂.det = (p.1.toBlocks₂₂.det : ZMod 3) := by
