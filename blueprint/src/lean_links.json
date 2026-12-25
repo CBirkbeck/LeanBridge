@@ -1824,6 +1824,19 @@
     "WeierstrassCurve.algorithmicOggExponent_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive",
     "WeierstrassCurve.count_algorithmicConductor_eq_two": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.OggExponentAdditive"
   },
+  "ec.congruent_number": {
+    "Rat.IsCongruentNumber": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
+    "Rat.IsCongruentNumber.pos": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
+    "Rat.isCongruentNumber_6": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne",
+    "WeierstrassCurve.two_nsmul_congruentNumberCurve_six": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",
+    "Rat.isCongruentNumber_5": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne",
+    "WeierstrassCurve.two_nsmul_congruentNumberCurve_five": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberFive",
+    "Rat.not_isCongruentNumber_1": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent1",
+    "Rat.not_isCongruentNumber_2": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent2",
+    "Rat.not_isCongruentNumber_3": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent3",
+    "Rat.not_isCongruentNumber_4": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent1",
+    "Rat.isCongruentNumber_natCast_iff_mem": "LeanBridge.LMFDB.EllipticCurves.CongruentNumberSecondDescentBelowHundred"
+  },
   "ec.congruent_number_problem": {
     "Rat.isCongruentNumber_iff_exists_isSquare": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic",
     "Rat.isCongruentNumber_iff_exists_equation": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Curve",

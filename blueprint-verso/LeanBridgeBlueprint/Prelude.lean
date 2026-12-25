@@ -982,6 +982,12 @@ import LeanBridge.ForMathlib.RingTheory.WittVector.NonsplitCartanAlgebra
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ConnectedComponents
 import LeanBridge.ForMathlib.Topology.Algebra.Group.GL2ZHat
 import LeanBridge.ForMathlib.Topology.Algebra.Group.ProfiniteOpenSubgroup
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent1
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent2
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescent3
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberFive
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne
+import LeanBridge.LMFDB.EllipticCurves.CongruentNumberSecondDescentBelowHundred
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Algebra.Equiv
 import Mathlib.Algebra.Algebra.Operations
