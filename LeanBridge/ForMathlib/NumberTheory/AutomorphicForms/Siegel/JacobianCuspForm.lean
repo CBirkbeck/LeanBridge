@@ -18,7 +18,9 @@ is a cusp form. For `γ ∈ Sp(4, ℚ)`, the slash of the Jacobian is the Jacobi
 bounded, by Cauchy's estimate on discs of a fixed radius in `τ` and in `z`. So the Jacobian tends to
 `0` as `t → ∞`: its Siegel operator vanishes.
 
-Ibukiyama's form `χ₁₉` on `Γ₀(2)` is such a Jacobian (LMFDB `mf.siegel.family.gamma0_2`).
+Ibukiyama's form `χ₁₉` on `Γ₀(2)` is such a Jacobian, and so is, up to a constant, his form `χ₁₄` on
+the kernel of the character `ψ₃` of `Γ₀(3)` (LMFDB `mf.siegel.family.gamma0_2`,
+`mf.siegel.family.gamma0_3`).
 
 ## Main results
 

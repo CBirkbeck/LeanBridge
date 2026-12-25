@@ -17,7 +17,8 @@ the cusp form `χ₁₄` of weight 14 and character `ψ₃`, a Jacobian of the o
 `B = ℂ[α₁, β₃, γ₄, δ₃]`, the four being algebraically independent, and
 `C = ℂ[α₁², β₃², γ₄, δ₃²]`, over which `B` is free with basis the `α₁^a β₃^b δ₃^d`, `a, b, d ≤ 1`,
 `M_*(Γ₀(3)) = B^even ⊕ B^odd χ₁₄` and `⊕_k M_k(Γ₀(3), ψ₃) = B^odd ⊕ B^even χ₁₄`, the exponents
-`even` and `odd` referring to the weight. The structure theorems are stated here, not proved.
+`even` and `odd` referring to the weight. The structure theorems are stated here, not proved; the
+statement on the generators is proved in `IbukiyamaLevelThreeGenerators.lean`.
 
 The knowls' formulas were checked exactly on Fourier coefficients `a(n, r, m)` of
 `e^{2πi(nτ + rz + mω)}`, computed by counting lattice vectors. Corrections:
@@ -77,6 +78,11 @@ noncomputable def psi3 : Gamma0 l 3 →* ℂˣ :=
 `mf.siegel.family.gamma0_3_psi_3`). -/
 noncomputable def psi3Rat : (Gamma0 l 3).map (map (Int.castRingHom ℚ)) →* ℂˣ :=
   (psi3 l).comp ((Gamma0 l 3).equivMapOfInjective _ map_intCast_injective).symm.toMonoidHom
+
+lemma psi3Rat_pow_three : psi3Rat l ^ 3 = psi3Rat l := by
+  refine MonoidHom.ext fun γ ↦ ?_
+  rw [MonoidHom.pow_apply, pow_succ, psi3Rat, MonoidHom.comp_apply, psi3, MonoidHom.comp_apply,
+    ← map_pow, Int.units_sq, map_one, one_mul]
 
 end SymplecticGroup
 
@@ -202,7 +208,10 @@ noncomputable def gamma4 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 as `(α₁, 3β₃, 4γ₄/2, 3δ₄)`, with two typos: the Jacobian of modular forms has the first row
 `(kᵢFᵢ)`. With this normalisation the Fourier coefficient of `χ₁₄` at `e^{2πi(2τ + z + 3ω)}` is `1`,
 as computed by counting lattice vectors, which is not proved here; that `χ₁₄` is nonzero is proved
-(`SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero`, in `IbukiyamaChi14NeZero.lean`). -/
+(`SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero`, in `IbukiyamaChi14NeZero.lean`), and so is
+that it is a cusp form of weight 14 and character `ψ₃`
+(`SiegelUpperHalfSpace.IbukiyamaThree.chi14_mem_cuspForms`, in
+`IbukiyamaLevelThreeGenerators.lean`). -/
 noncomputable def chi14 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   ((2 ^ 9 * 3 ^ 10 : ℂ) * (2 * π * I) ^ 3)⁻¹ •
     jacobianDet ![alpha1, beta3, gamma4, delta3] ![1, 3, 4, 3]
@@ -210,10 +219,13 @@ noncomputable def chi14 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 /-- The generators of the knowls `mf.siegel.family.gamma0_3` and `mf.siegel.family.gamma0_3_psi_3`,
 as a statement: `α₁, β₃, δ₃` are Siegel modular forms on `Γ₀(3)` of weights 1, 3, 3 and character
 `ψ₃`, `γ₄` is a cusp form of weight 4, `χ₁₄` is a cusp form of weight 14 and character `ψ₃`, and
-`α₁, β₃, γ₄, δ₃` are algebraically independent. These are theorems of Ibukiyama; the fields
-`alpha1_mem`, `beta3_mem` and `delta3_mem` are proved in `IbukiyamaLevelThreeTheta.lean`
-(`alpha1_mem_modularForms`, `beta3_mem_modularForms`, `delta3_mem_modularForms`) and `gamma4_mem` in
-`IbukiyamaLevelThreeGamma4.lean` (`gamma4_mem_cuspForms`), the others are not proved here. -/
+`α₁, β₃, γ₄, δ₃` are algebraically independent. These are theorems of Ibukiyama, all proved
+(`gamma0ThreeGenerators`, in `IbukiyamaLevelThreeGenerators.lean`): the fields `alpha1_mem`,
+`beta3_mem` and `delta3_mem` in `IbukiyamaLevelThreeTheta.lean` (`alpha1_mem_modularForms`,
+`beta3_mem_modularForms`, `delta3_mem_modularForms`), `gamma4_mem` in
+`IbukiyamaLevelThreeGamma4.lean` (`gamma4_mem_cuspForms`), and `chi14_mem` and
+`algebraicIndependent` in `IbukiyamaLevelThreeGenerators.lean` (`chi14_mem_cuspForms`,
+`algebraicIndependent_generators`). -/
 structure Gamma0ThreeGenerators : Prop where
   alpha1_mem : alpha1 ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (Ibukiyama.gamma0 3)
     (SymplecticGroup.psi3Rat (Fin 2))

@@ -19,9 +19,11 @@ unitriangular.
 
 This proves three of the six fields of `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`,
 and `IbukiyamaLevelThreeGamma4.lean` a fourth: `γ₄ = θ_{2S,P}` is a cusp form
-(`SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms`). The other two are not proved: that
-`χ₁₄` is a cusp form needs the cusp condition for Jacobians with a character, and the algebraic
-independence needs a Jacobian criterion, for which the Jacobian `χ₁₄` of the four is nonzero
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms`). `IbukiyamaLevelThreeGenerators.lean`
+proves the other two, and so the whole statement
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreeGenerators`): `χ₁₄` is a cusp form, as a multiple
+of the Jacobian of four modular forms on the kernel of `ψ₃`, and the four forms are algebraically
+independent by the Jacobian criterion, as `χ₁₄` is nonzero
 (`SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero`).
 
 ## Main results
@@ -85,11 +87,6 @@ private lemma psi3_embedFirst_lowerUnipotent
   rw [psi3, MonoidHom.comp_apply, MonoidHom.comp_apply]
   erw [MonoidHom.comp_apply, hm']
   rw [map_one, map_one, map_one]
-
-private lemma psi3Rat_pow_three : psi3Rat (Fin 2) ^ 3 = psi3Rat (Fin 2) := by
-  refine MonoidHom.ext fun γ ↦ ?_
-  rw [MonoidHom.pow_apply, pow_succ, psi3Rat, MonoidHom.comp_apply, psi3, MonoidHom.comp_apply,
-    ← map_pow, Int.units_sq, map_one, one_mul]
 
 /-- The upper triangular half `U = (1, 1; 0, 1)` of `A₂`, an integral matrix with `A₂ = U + Uᵀ`. -/
 def A2Upper : Matrix (Fin 2) (Fin 2) ℤ :=

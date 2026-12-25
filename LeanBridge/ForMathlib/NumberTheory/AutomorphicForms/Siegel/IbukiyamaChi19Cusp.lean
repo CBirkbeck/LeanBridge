@@ -9,7 +9,9 @@ forms `X`, `Y`, `Z`, `K` of weights `2`, `4`, `4`, `6` on `Γ₀(2)`. As `Γ₀(
 Jacobian theorem `SiegelUpperHalfSpace.jacobianDet_mem_cuspForms` makes `χ₁₉` a cusp form of weight
 `19` on `Γ₀(2)`. So the first five fields of the statement
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure` of Ibukiyama's theorem hold, and the theorem
-comes down to its last field: `X`, `Y`, `Z`, `K` are algebraically independent and
+comes down to its last field: `X`, `Y`, `Z`, `K` are algebraically independent, which
+`IbukiyamaLevelTwoGenerators.lean` proves
+(`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`), and
 `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. The form `χ₁₉` is nonzero by
 `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`; its normalisation in the LMFDB is not proved here.
 
