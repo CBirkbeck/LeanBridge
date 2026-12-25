@@ -24,12 +24,14 @@ modularity of the two generators that were not covered before, through the gener
   of `GL(2, ℤ/2ℤ)`.
 
 Hence `f₁₁(2Ω) ∈ M₁₁(Γ₀(4))` and `f₃(2Ω) ∈ M₃(Γ₀(4), ψ₄)`. The cusp condition for `f₁₁(2Ω)`, the
-algebraic independence of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` and the structure theorem are stated, not
-proved, in `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, which also corrects the
-knowl's decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`; the cusp condition at the standard cusp is proved
-in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, and the
-algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators`.
+algebraic independence of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` and the structure theorem are stated in
+`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, which also corrects the knowl's
+decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`. The cusp condition at the standard cusp is proved in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, and the algebraic
+independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` and that of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators` and
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators`; the rest is
+not proved.
 
 ## Main definitions
 
@@ -468,7 +470,9 @@ weight and trivial character. As `C = B ⊕ Y(2Ω) B`
 `(t¹² + t¹⁴)/((1 - t²)³ (1 - t⁶))` of the module is the sum of those of the two summands. The first
 four fields are proved, and so is the algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
-in `IbukiyamaLevelFourGenerators.lean`), part of the last; the rest is not proved here. -/
+in `IbukiyamaLevelFourGenerators.lean`), part of the last. So is the field `algebraicIndependent`:
+`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double`,
+in `IbukiyamaPsiFourGenerators.lean`. The rest is not proved here. -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))

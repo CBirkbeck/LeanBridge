@@ -26,9 +26,10 @@ lemma and the identity theorem on the convex set of the coordinates of `ℋ_g`, 
 
 By this criterion, Ibukiyama's generators are algebraically independent: `X`, `Y`, `Z`, `K` on
 `Γ₀(2)`, whose Jacobian is `χ₁₉`; `α₁`, `β₃`, `γ₄`, `δ₃` on `Γ₀(3)`, whose Jacobian is a nonzero
-multiple of `χ₁₄`; and `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` on `Γ₀(4)`, whose Jacobian is nonzero by its
-coefficient of `z` along the diagonal (LMFDB `mf.siegel.family.gamma0_2`,
-`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_4`, `mf.siegel.family.gamma0_4_psi_4`).
+multiple of `χ₁₄`; and `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` on `Γ₀(4)` and `f₁(2Ω)`, `X`, `X(2Ω)`,
+`f₃(2Ω)` on `Γ₀^{ψ₄}(4) = ker ψ₄`, whose Jacobians are nonzero by their coefficients of `z` along
+the diagonal (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_3`,
+`mf.siegel.family.gamma0_4`, `mf.siegel.family.gamma0_4_psi_4`).
 
 ## Main results
 

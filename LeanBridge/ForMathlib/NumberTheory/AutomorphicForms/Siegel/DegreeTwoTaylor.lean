@@ -94,6 +94,11 @@ lemma taylorCoeff_sub (hF : IsHolomorphic F) (hG : IsHolomorphic G) :
   rw [taylorCoeff, h, iteratedDeriv_fun_sub (analyticAt_extend hF).contDiffAt
     (analyticAt_extend hG).contDiffAt, sub_div, taylorCoeff, taylorCoeff]
 
+/-- The Taylor coefficients along the diagonal are additive. -/
+lemma taylorCoeff_add (hF : IsHolomorphic F) (hG : IsHolomorphic G) :
+    taylorCoeff (F + G) i τ ω = taylorCoeff F i τ ω + taylorCoeff G i τ ω := by
+  rw [← sub_eq_iff_eq_add, ← taylorCoeff_sub (hF.add hG) hG, add_sub_cancel_right]
+
 /-- **The Taylor coefficients of a product**: `(fg)_i = ∑_{p + q = i} f_p g_q`. -/
 lemma taylorCoeff_mul (hF : IsHolomorphic F) (hG : IsHolomorphic G) : taylorCoeff (F * G) i τ ω =
     ∑ p ∈ antidiagonal i, taylorCoeff F p.1 τ ω * taylorCoeff G p.2 τ ω := by
@@ -151,6 +156,34 @@ lemma taylorCoeff_pow_mul_eq_pow (hF : IsHolomorphic F) (hp : ∀ i < p, taylorC
   | succ n ih =>
     rw [pow_succ, add_one_mul, taylorCoeff_mul_add_eq_mul (hF.pow n) hF
       (fun _ ↦ taylorCoeff_pow_eq_zero_of_lt_mul hF hp) hp, ih, pow_succ]
+
+lemma taylorCoeff_one_mul_eq_zero (hF : IsHolomorphic F) (hG : IsHolomorphic G)
+    (hF₁ : taylorCoeff F 1 τ ω = 0) (hG₁ : taylorCoeff G 1 τ ω = 0) :
+    taylorCoeff (F * G) 1 τ ω = 0 := by
+  simp [taylorCoeff_mul hF hG, Nat.sum_antidiagonal_succ, hF₁, hG₁]
+
+lemma taylorCoeff_two_mul (hF : IsHolomorphic F) (hG : IsHolomorphic G)
+    (hG₁ : taylorCoeff G 1 τ ω = 0) : taylorCoeff (F * G) 2 τ ω =
+    taylorCoeff F 0 τ ω * taylorCoeff G 2 τ ω + taylorCoeff F 2 τ ω * taylorCoeff G 0 τ ω := by
+  simp [taylorCoeff_mul hF hG, Nat.sum_antidiagonal_succ, hG₁]
+
+lemma taylorCoeff_one_pow_eq_zero (hF : IsHolomorphic F) (hF₁ : taylorCoeff F 1 τ ω = 0) :
+    taylorCoeff (F ^ (n + 1)) 1 τ ω = 0 := by
+  induction n with
+  | zero => simpa using hF₁
+  | succ n ih =>
+    rw [pow_succ]
+    exact taylorCoeff_one_mul_eq_zero (hF.pow _) hF ih hF₁
+
+lemma taylorCoeff_two_pow (hF : IsHolomorphic F) (hF₁ : taylorCoeff F 1 τ ω = 0) :
+    taylorCoeff (F ^ (n + 1)) 2 τ ω = (n + 1) * taylorCoeff F 0 τ ω ^ n * taylorCoeff F 2 τ ω := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, taylorCoeff_two_mul (hF.pow _) hF hF₁, ih]
+    simp only [taylorCoeff_zero, Pi.pow_apply]
+    push_cast
+    ring1
 
 /-- **A holomorphic function on the Siegel upper half-space of degree `2` whose Taylor coefficients
 along the diagonal all vanish is zero**, by the identity theorem on the convex set of the `z` with

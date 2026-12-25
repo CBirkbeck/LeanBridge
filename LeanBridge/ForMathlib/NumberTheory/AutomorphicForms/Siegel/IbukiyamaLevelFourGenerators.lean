@@ -44,10 +44,12 @@ variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {i : ℕ} {τ ω : ℍ} {g :
 /-! ### Doubling on the diagonal -/
 
 variable (τ) in
-private def twice : ℍ :=
+/-- The point `2τ` of `ℍ`: along the diagonal, the Taylor coefficients of `F(2Ω)` at `(τ,ω)` are
+`2ⁱ` times those of `F` at `(2τ,2ω)` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_comp_double`). -/
+def twice : ℍ :=
   ⟨2 * τ, by simpa using τ.im_pos⟩
 
-private lemma taylorCoeff_comp_double :
+lemma taylorCoeff_comp_double :
     taylorCoeff (F ∘ double) i τ ω = 2 ^ i * taylorCoeff F i (twice τ) (twice ω) := by
   have h : (fun z ↦ extend (F ∘ double) !![(τ : ℂ), z; z, ω]) =ᶠ[𝓝 0] fun z ↦ extend F
       !![(twice τ : ℂ), 2 * z; 2 * z, twice ω] := by
@@ -66,7 +68,10 @@ private lemma taylorCoeff_comp_double :
 /-! ### The forms on the diagonal -/
 
 variable (w) in
-private noncomputable def factorA : ℂ :=
+/-- The function `θ₃(w)⁴(1 + λ(w))`, for Jacobi's theta constant `θ₃` and the modular lambda
+function `λ`: `factorX τ = factorA (2 * τ)` by a step of the arithmetic-geometric mean
+(`SiegelUpperHalfSpace.Ibukiyama.factorX_eq_factorA`). -/
+noncomputable def factorA : ℂ :=
   jacobiTheta w ^ 4 * (1 + modularLambda w)
 
 variable (w) in
@@ -74,7 +79,7 @@ private noncomputable def factorC : ℂ :=
   jacobiTheta w ^ 4
 
 variable (τ) in
-private lemma factorX_eq_factorA : factorX τ = factorA (2 * τ) := by
+lemma factorX_eq_factorA : factorX τ = factorA (2 * τ) := by
   have h₁ : (jacobiTheta τ ^ 2 + jacobiThetaFour 0 τ ^ 2) ^ 2 = 4 * jacobiTheta (2 * τ) ^ 4 := by
     rw [← jacobiThetaThree_zero, ← jacobiThetaThree_zero,
       jacobiThetaThree_zero_sq_add_jacobiThetaFour_zero_sq]
@@ -87,7 +92,7 @@ private lemma factorX_eq_factorA : factorX τ = factorA (2 * τ) := by
   rw [factorA, factorX]
   linear_combination (h₁ - 2 * h₂ - 2 * h₃ - jacobiThetaFour_pow_four τ) / 2
 
-private lemma taylorCoeff_zero_X_comp_double :
+lemma taylorCoeff_zero_X_comp_double :
     taylorCoeff (X ∘ double) 0 τ ω = factorX (2 * τ) * factorX (2 * ω) :=
   taylorCoeff_comp_double.trans <| (one_mul _).trans taylorCoeff_zero_X
 
@@ -107,7 +112,7 @@ private lemma taylorCoeff_two_K_comp_double : taylorCoeff (K ∘ double) 2 τ ω
 /-! ### Derivatives on the diagonal -/
 
 variable (τ) in
-private lemma deriv_factorA : deriv factorA τ =
+lemma deriv_factorA : deriv factorA τ =
     4 * jacobiTheta τ ^ 3 * deriv jacobiTheta τ * (1 + modularLambda τ) +
       jacobiTheta τ ^ 4 * deriv modularLambda τ :=
   ((((differentiableAt_jacobiTheta τ.im_pos).hasDerivAt).fun_pow 4).fun_mul
@@ -117,14 +122,14 @@ variable (τ) in
 private lemma deriv_factorC : deriv factorC τ = 4 * jacobiTheta τ ^ 3 * deriv jacobiTheta τ :=
   (((differentiableAt_jacobiTheta τ.im_pos).hasDerivAt).fun_pow 4).deriv.trans (by ring1)
 
-private lemma normalizedDerivOfComplex_mul_const_two_mul :
+lemma normalizedDerivOfComplex_mul_const_two_mul :
     D (fun v : ℍ ↦ g (2 * v) * c) τ = 2 * deriv g (twice τ) * c / (2 * π * I) := by
   rw [normalizedDerivOfComplex, div_eq_inv_mul]
   exact congrArg _ <| ((eventuallyEq_coe_comp_ofComplex τ.im_pos).fun_comp
     fun v ↦ g (2 * v) * c).deriv_eq.trans <| (deriv_mul_const_field c).trans <| congrArg (· * c)
       (deriv_comp_mul_left 2 g τ)
 
-private lemma normalizedDerivOfComplex_const_mul_two_mul :
+lemma normalizedDerivOfComplex_const_mul_two_mul :
     D (fun v : ℍ ↦ c * g (2 * v)) τ = c * (2 * deriv g (twice τ)) / (2 * π * I) := by
   rw [normalizedDerivOfComplex, div_eq_inv_mul]
   exact congrArg _ <| ((eventuallyEq_coe_comp_ofComplex τ.im_pos).fun_comp
@@ -162,19 +167,12 @@ private lemma taylorCoeff_one_jacobianDet_gamma0_four : taylorCoeff
 
 private lemma exists_taylorCoeff_one_ne_zero : ∃ τ ω : ℍ, taylorCoeff
     (jacobianDet ![X, X ∘ double, f2 ∘ double, K ∘ double] ![2, 2, 2, 6]) 1 τ ω ≠ 0 := by
-  rcases exists_deriv_modularLambda_ne_zero with ⟨τ, h⟩
-  have h₁ : ∀ᶠ v in 𝓝[≠] (τ : ℂ), modularLambda v ≠ modularLambda τ :=
-    (differentiableAt_modularLambda τ.im_pos).hasDerivAt.eventually_ne h
-  have h₂ : ∀ᶠ v in 𝓝 (τ : ℂ), deriv modularLambda v ≠ 0 ∧ 0 < v.im :=
-    ((differentiableOn_modularLambda.analyticAt (isOpen_upperHalfPlaneSet.mem_nhds
-      τ.im_pos)).deriv.continuousAt.eventually_ne h).and
-      (isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos)
-  rcases (h₁.and (h₂.filter_mono nhdsWithin_le_nhds)).exists with ⟨v, h₃, h₄, hv⟩
-  refine ⟨⟨τ / 2, by simpa using τ.im_pos⟩, ⟨v / 2, by simpa using hv⟩, ?_⟩
+  rcases exists_modularLambda_ne_and_deriv_ne_zero with ⟨τ, ω, h, h₁, h₂⟩
+  refine ⟨⟨τ / 2, by simpa using τ.im_pos⟩, ⟨ω / 2, by simpa using ω.im_pos⟩, ?_⟩
   simp [taylorCoeff_one_jacobianDet_gamma0_four, mul_div_cancel₀ _ (two_ne_zero' ℂ), sub_eq_zero,
-    jacobiTheta_ne_zero τ.im_pos, jacobiTheta_ne_zero hv, modularLambda_ne_zero τ.im_pos,
-    (modularLambda_ne_one τ.im_pos).symm, h, modularLambda_ne_zero hv,
-    (modularLambda_ne_one hv).symm, h₄, h₃.symm]
+    jacobiTheta_ne_zero τ.im_pos, jacobiTheta_ne_zero ω.im_pos, modularLambda_ne_zero τ.im_pos,
+    (modularLambda_ne_one τ.im_pos).symm, h₁, modularLambda_ne_zero ω.im_pos,
+    (modularLambda_ne_one ω.im_pos).symm, h₂, h.symm]
 
 /-! ### The main results -/
 

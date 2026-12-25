@@ -63,13 +63,6 @@ namespace SiegelUpperHalfSpace
 lemma taylorCoeff_zero_left : taylorCoeff (0 : SiegelUpperHalfSpace (Fin 2) → ℂ) i τ ω = 0 := by
   simpa using taylorCoeff_const_smul 0 (F := 0) (i := i) (τ := τ) (ω := ω)
 
-/-- The Taylor coefficients along the diagonal are additive. -/
-lemma taylorCoeff_add (hF : IsHolomorphic F) (hG : IsHolomorphic G) :
-    taylorCoeff (F + G) i τ ω = taylorCoeff F i τ ω + taylorCoeff G i τ ω := by
-  rw [← sub_neg_eq_add F G, ← neg_one_smul ℂ G, taylorCoeff_sub hF (hG.const_smul _),
-    taylorCoeff_const_smul]
-  ring1
-
 /-- The value on the diagonal of a product is the product of the values. -/
 lemma taylorCoeff_zero_mul :
     taylorCoeff (F * G) 0 τ ω = taylorCoeff F 0 τ ω * taylorCoeff G 0 τ ω := by

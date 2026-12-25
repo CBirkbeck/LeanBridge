@@ -114,7 +114,7 @@ lemma theta_diagonalPoint (μ₁ μ₂ ν₁ ν₂ : ℤ) :
 lemma thetaDiag_zero_zero : thetaDiag w 0 0 = jacobiTheta w := by
   simp [thetaDiag, jacobiTheta_eq_jacobiTheta₂]
 
-private lemma thetaDiag_zero_one : thetaDiag w 0 1 = jacobiThetaFour 0 w := by
+lemma thetaDiag_zero_one : thetaDiag w 0 1 = jacobiThetaFour 0 w := by
   simp [thetaDiag, jacobiThetaFour_def]
 
 private lemma thetaDiag_one_zero : thetaDiag w 1 0 = jacobiThetaTwo 0 w := by
@@ -291,6 +291,18 @@ lemma exists_deriv_modularLambda_ne_zero : ∃ τ : ℍ, deriv modularLambda τ 
     tendsto_modularLambda_I_mul_atTop
   filter_upwards [eventually_gt_atTop 0] with _ ht
   exact (hc _ (by simpa using ht)).symm
+
+lemma exists_modularLambda_ne_and_deriv_ne_zero : ∃ τ ω : ℍ, modularLambda ω ≠ modularLambda τ ∧
+    deriv modularLambda τ ≠ 0 ∧ deriv modularLambda ω ≠ 0 := by
+  rcases exists_deriv_modularLambda_ne_zero with ⟨τ, h⟩
+  have h₁ : ∀ᶠ v in 𝓝[≠] (τ : ℂ), modularLambda v ≠ modularLambda τ :=
+    (hasDerivAt_modularLambda τ).eventually_ne h
+  have h₂ : ∀ᶠ v in 𝓝 (τ : ℂ), deriv modularLambda v ≠ 0 ∧ 0 < v.im :=
+    ((differentiableOn_modularLambda.analyticAt (isOpen_upperHalfPlaneSet.mem_nhds
+      τ.im_pos)).deriv.continuousAt.eventually_ne h).and
+      (isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos)
+  rcases (h₁.and (h₂.filter_mono nhdsWithin_le_nhds)).exists with ⟨v, h₃, h₄, hv⟩
+  exact ⟨τ, ⟨v, hv⟩, h₃, h, h₄⟩
 
 private lemma pow_mul_deriv_modularLambda_ne_zero (hw : 0 < w.im) (h : deriv modularLambda w ≠ 0) :
     modularLambda w ^ 3 * (1 - modularLambda w) * deriv modularLambda w ≠ 0 :=
