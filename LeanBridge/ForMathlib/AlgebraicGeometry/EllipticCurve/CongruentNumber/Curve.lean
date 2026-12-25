@@ -1,5 +1,6 @@
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib.Tactic.NormNum.IsSquare
 
 /-!
@@ -21,16 +22,17 @@ points of `2 E_n(ℚ)` come from triangles, and for `n ≠ 0` a rational point `
 `2 E_n(ℚ)` if and only if `x`, `x - n` and `x + n` are all squares, in which case it is the point of
 a triangle.
 
-That the torsion subgroup of `E_n(ℚ)` is exactly `{O, (0, 0), (± n, 0)}`, so that a positive
-integer `n` is congruent if and only if `E_n(ℚ)` is infinite, that is if and only if its rank is
-positive, is proved in the file `CongruentNumber/Torsion.lean`. The knowl's other facts are not
-formalised: the conductor of `E_n` is `32 n₀²` or `16 n₀²` for the squarefree part `n₀` of `n`, and
-`E_n` lies in an isogeny class of four curves linked by `2`-isogenies. In that last statement the
-knowl gives `[0, ± 12 n, 0, n², 0]` for two of the curves `2`-isogenous to
-`E_n = [0, 0, 0, -n², 0]`. Vélu's formulae for the kernels `⟨(± n, 0)⟩` give `[0, ∓ 6 n, 0, n², 0]`
-instead: the curve `[0, 12 n, 0, n², 0]` has discriminant `2240 n⁶ = 2⁶ · 5 · 7 · n⁶`, so for
-`n = 1` it has bad reduction at `5` and `7` and cannot be isogenous to `E_1`, which has conductor
-`32`.
+That the torsion subgroup of `E_n(ℚ)` is exactly `{O, (0,0), (±n,0)}`, so that a positive integer
+`n` is congruent if and only if `E_n(ℚ)` is infinite, that is if and only if its rank is positive,
+is proved in the file `CongruentNumber/Torsion.lean`, and that `E_6(ℚ)` has rank `1` in
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberExactRank6`. The knowl's other facts are not
+formalised: `(-3,9)` generates `E_6(ℚ)` modulo torsion, the conductor of `E_n` is `32 n₀²` or
+`16 n₀²` for the squarefree part `n₀` of `n`, and `E_n` lies in an isogeny class of four curves
+linked by `2`-isogenies. In that last statement the knowl gives `[0, ± 12 n, 0, n², 0]` for two of
+the curves `2`-isogenous to `E_n = [0, 0, 0, -n², 0]`. Vélu's formulae for the kernels `⟨(±n,0)⟩`
+give `[0, ∓ 6 n, 0, n², 0]` instead: the curve `[0, 12 n, 0, n², 0]` has discriminant
+`2240 n⁶ = 2⁶ · 5 · 7 · n⁶`, so for `n = 1` it has bad reduction at `5` and `7` and cannot be
+isogenous to `E_1`, which has conductor `32`.
 
 ## Main definitions
 
@@ -91,6 +93,9 @@ lemma isElliptic_congruentNumberCurve (h₂ : IsUnit (2 : R)) (hn : IsUnit n) :
   rw [isElliptic_iff, Δ_congruentNumberCurve, show (64 : R) = 2 ^ 6 by norm_num]
   exact (h₂.pow 6).mul (hn.pow 6)
 
+instance : (congruentNumberCurve n).IsCharNeTwoNF :=
+  ⟨rfl, rfl⟩
+
 variable {n} in
 lemma equation_congruentNumberCurve_iff (x y : R) :
     (congruentNumberCurve n).toAffine.Equation x y ↔ y ^ 2 = x ^ 3 - n ^ 2 * x := by
@@ -105,7 +110,7 @@ variable {n X Y Z x y : ℚ}
 lemma nonsingular_congruentNumberCurve_of_equation (hn : n ≠ 0)
     (h : (congruentNumberCurve n).toAffine.Equation x y) :
     (congruentNumberCurve n).toAffine.Nonsingular x y :=
-  (equation_iff_nonsingular_of_Δ_ne_zero (by simp [Δ_congruentNumberCurve, hn])).mp h
+  (equation_iff_nonsingular_of_Δ_ne_zero (by simp [hn])).mp h
 
 /-- **The point of a triangle lies on `E_n`**: for rationals `X`, `Y`, `Z` with `X² + Y² = Z²` and
 `X Y = 2 n`, the point `(Z² / 4, Z (X² - Y²) / 8)` satisfies `y² = x³ - n² x`. -/
@@ -238,8 +243,8 @@ lemma exists_two_nsmul_eq_some_congruentNumberCurve_iff (hn : n ≠ 0)
       rw [two_nsmul_congruentNumberHalfPoint, congruentNumberPoint]
       congr 1 <;> ring1
 
-/-- **The knowl's example on `E_6`**: `2 (-3, 9) = (25 / 4, -35 / 8)` on `E_6 : y² = x³ - 36 x`, the
-point of the triangle `(3, 4, 5)`. -/
+/-- **The knowl's example on `E_6`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`):
+`2 (-3,9) = (25/4,-35/8)` on `E_6 : y² = x³ - 36 x`, the point of the triangle `(3,4,5)`. -/
 lemma two_nsmul_congruentNumberCurve_six : 2 • Point.some (-3) 9
     (nonsingular_congruentNumberCurve_of_equation (n := 6) (by norm_num)
     ((equation_congruentNumberCurve_iff _ _).mpr (by norm_num))) = congruentNumberPoint (n := 6)

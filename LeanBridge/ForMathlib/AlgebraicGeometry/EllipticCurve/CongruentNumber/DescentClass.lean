@@ -19,13 +19,17 @@ meets: `b₁ ∣ n`, `b₂ ∣ 2 n` and `b₁ b₂ > 0` (the real place); at eve
 `4 ∤ n` and `v₂(x) < v₂(n)`, a condition modulo `8`. When `(1, 1)` is the only pair of divisors of
 `n` that meets them (`IsTrivialCongruentDescent n`, which the kernel decides for a given `n`), the
 2-descent leaves only the trivial class, and `E_n(ℚ)` has rank `0` (proved in
-`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent`).
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent`). In general, if the
+pairs of divisors of `n` that meet them (`congruentDescentClasses n`) lie in a finite set `C`, then
+`2 ^ rank E_n(ℚ) ≤ #C` (proved in
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.DescentRank`).
 
 ## Main definitions
 
 * `WeierstrassCurve.CongruentDescentAtTwo`: the condition at `2` on a descent class `(b₁, b₂)`.
 * `WeierstrassCurve.CongruentDescentAt`: the condition at an odd prime `p ∥ n`.
 * `WeierstrassCurve.IsTrivialCongruentDescent`: the 2-descent for `E_n` leaves only `(1, 1)`.
+* `WeierstrassCurve.congruentDescentClasses`: the classes that the 2-descent for `E_n` leaves.
 
 ## Main results
 
@@ -142,6 +146,28 @@ def IsTrivialCongruentDescent : Prop :=
   ∀ b₁ b₂ : ℤ, b₁ ∣ n → b₂ ∣ n → 0 < b₁ * b₂ → CongruentDescentAtTwo n b₁ b₂ →
     (∀ p : ℕ, p.Prime → p ≠ 2 → (p : ℤ) ∣ n → ¬(p : ℤ) ^ 2 ∣ n → CongruentDescentAt n p b₁ b₂) →
     b₁ = 1 ∧ b₂ = 1
+
+variable (n) in
+/-- The **classes that the 2-descent for `E_n` leaves** (LMFDB `ec.congruent_number_curve`): the
+pairs `(b₁, b₂)` of divisors of `n` with `b₁ b₂ > 0` (the condition at the real place) that meet the
+condition at `2` (`CongruentDescentAtTwo`) and the condition at every odd prime `p ∥ n`
+(`CongruentDescentAt`). For `n > 0` with `4 ∤ n`, the class of every point `(x,y)` of `E_n(ℚ)` with
+`y ≠ 0` and `v₂(x) < v₂(n)` is one of them; `IsTrivialCongruentDescent n` says that `(1, 1)` is the
+only one. -/
+def congruentDescentClasses : Set (ℤ × ℤ) :=
+  {b | b.1 ∣ n ∧ b.2 ∣ n ∧ 0 < b.1 * b.2 ∧ CongruentDescentAtTwo n b.1 b.2 ∧
+    ∀ p : ℕ, p.Prime → p ≠ 2 → (p : ℤ) ∣ n → ¬(p : ℤ) ^ 2 ∣ n → CongruentDescentAt n p b.1 b.2}
+
+lemma one_one_mem_congruentDescentClasses : (1, 1) ∈ congruentDescentClasses n := by
+  refine ⟨one_dvd n, one_dvd n, one_pos, .inl ⟨rfl, rfl⟩, fun p hp _ _ _ ↦ .inl ?_⟩
+  have hp1 : ¬(p : ℤ) ∣ 1 :=
+    (Nat.prime_iff_prime_int.mp hp).not_dvd_one
+  exact ⟨hp1, hp1, by simp, by simp⟩
+
+lemma isTrivialCongruentDescent_iff :
+    IsTrivialCongruentDescent n ↔ congruentDescentClasses n ⊆ {(1, 1)} :=
+  ⟨fun h b hb ↦ Prod.ext_iff.mpr (h b.1 b.2 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2.1 hb.2.2.2.2),
+    fun h _ _ hb₁ hb₂ hr h2 hp ↦ Prod.mk.inj (h ⟨hb₁, hb₂, hr, h2, hp⟩)⟩
 
 /-- **The first descent class divides `n`** (LMFDB `ec.congruent_number`): if `x = A / D²` in lowest
 terms is the `x`-coordinate of a point of `E_n` with `y ≠ 0`, so that `A (A - n D²) (A + n D²)` is a

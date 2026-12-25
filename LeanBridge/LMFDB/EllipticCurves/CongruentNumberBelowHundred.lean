@@ -5,12 +5,14 @@ import LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne
 # The congruent integers below `100`
 
 The LMFDB lists the integers below `100` that are congruent numbers (LMFDB `ec.congruent_number`).
-Each of them is congruent here because the congruent number curve `E_n : y² = x³ - n² x` has rank
-at least `1`, which `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` and
+Each of them is congruent here because the congruent number curve `E_n : y² = x³ - n² x` has rank at
+least `1`, which `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` and
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` prove from the generators that the LMFDB
 lists. That 43 of the other 49 integers below `100` are not congruent is proved by 2-descent in
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescentBelowHundred`; that `17`, `68`, `73`, `82`,
-`89` and `97` are not congruent is not proved.
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescentBelowHundred`, and that `17`, `68`, `73`,
+`82`, `89` and `97` are not is proved by a second descent in
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberSecondDescentBelowHundred`, which proves that an
+integer below `100` is congruent if and only if the LMFDB lists it.
 
 ## Main results
 

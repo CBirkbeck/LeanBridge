@@ -28,7 +28,9 @@ dividing `2` are all of them.
 
 Lower bounds on the rank, from the generators that the LMFDB lists (rank at least `1` for `E_6`, for
 instance), are proved in `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate` and the
-files generated with it.
+files generated with it, and upper bounds by 2-descent in
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent` (rank `0`) and
+`LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.DescentRank`.
 
 ## Main results
 
