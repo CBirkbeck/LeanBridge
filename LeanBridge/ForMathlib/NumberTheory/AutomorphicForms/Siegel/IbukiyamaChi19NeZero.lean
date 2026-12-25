@@ -99,15 +99,19 @@ lemma taylorCoeff_eq_zero_of_odd_of_mem_gamma0 {F : SiegelUpperHalfSpace (Fin 2)
 /-! ### The theta constants and the forms on the diagonal -/
 
 variable (w) in
-private noncomputable def thetaDiag (μ ν : ℤ) : ℂ :=
+/-- The theta constant `θ_{μν}(w) = ∑_{n ∈ ℤ} e^{πi((n + μ/2)²w + (n + μ/2)ν)}` of degree 1 and
+characteristic `(μ, ν)`, written with `jacobiTheta₂`. At the diagonal points of `ℋ₂`, the theta
+constants of degree 2 are products of two of them
+(`SiegelUpperHalfSpace.Ibukiyama.theta_diagonalPoint`). -/
+noncomputable def thetaDiag (μ ν : ℤ) : ℂ :=
   cexp (π * I * (μ ^ 2 * w / 4 + μ * ν / 2)) * jacobiTheta₂ ((μ * w + ν) / 2) w
 
-private lemma theta_diagonalPoint (μ₁ μ₂ ν₁ ν₂ : ℤ) :
+lemma theta_diagonalPoint (μ₁ μ₂ ν₁ ν₂ : ℤ) :
     theta μ₁ μ₂ ν₁ ν₂ (diagonalPoint τ ω) = thetaDiag τ μ₁ ν₁ * thetaDiag ω μ₂ ν₂ :=
   thetaConstant_diagonalPoint (hasSum_cexp_jacobiTheta₂ μ₁ ν₁ τ.im_pos)
     (hasSum_cexp_jacobiTheta₂ μ₂ ν₂ ω.im_pos)
 
-private lemma thetaDiag_zero_zero : thetaDiag w 0 0 = jacobiTheta w := by
+lemma thetaDiag_zero_zero : thetaDiag w 0 0 = jacobiTheta w := by
   simp [thetaDiag, jacobiTheta_eq_jacobiTheta₂]
 
 private lemma thetaDiag_zero_one : thetaDiag w 0 1 = jacobiThetaFour 0 w := by
@@ -125,7 +129,7 @@ private lemma jacobiThetaTwo_pow_four :
     div_pow, div_mul_cancel₀ _ (pow_ne_zero 4 (jacobiTheta_ne_zero τ.im_pos))]
 
 variable (τ) in
-private lemma jacobiThetaFour_pow_four :
+lemma jacobiThetaFour_pow_four :
     jacobiThetaFour 0 τ ^ 4 = (1 - modularLambda τ) * jacobiTheta τ ^ 4 := by
   rw [one_sub_modularLambda_eq_jacobiThetaFour_div_jacobiThetaThree_pow_four τ.im_pos,
     jacobiThetaThree_zero, div_pow,
@@ -138,7 +142,10 @@ private lemma jacobiThetaTwo_pow_eight_mul : (jacobiThetaTwo 0 τ ^ 4) ^ 2 * jac
   ring1
 
 variable (w) in
-private noncomputable def factorX : ℂ :=
+/-- The function `θ₃(w)⁴(2 - λ(w))/2`, for Jacobi's theta constant `θ₃` and the modular lambda
+function `λ`: `X(τ, 0; 0, ω) = factorX τ * factorX ω` at the diagonal points of `ℋ₂`
+(`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_zero_X`). -/
+noncomputable def factorX : ℂ :=
   jacobiTheta w ^ 4 * (2 - modularLambda w) / 2
 
 variable (w) in
@@ -149,7 +156,7 @@ variable (w) in
 private noncomputable def factorZ : ℂ :=
   jacobiTheta w ^ 8 * modularLambda w ^ 2 / 128
 
-private lemma taylorCoeff_zero_X : taylorCoeff X 0 τ ω = factorX τ * factorX ω := by
+lemma taylorCoeff_zero_X : taylorCoeff X 0 τ ω = factorX τ * factorX ω := by
   rw [taylorCoeff_zero]
   simp [X, theta_diagonalPoint, thetaDiag_zero_zero, thetaDiag_zero_one, mul_pow,
     jacobiThetaFour_pow_four, factorX]
@@ -168,10 +175,10 @@ private lemma taylorCoeff_zero_Z : taylorCoeff Z 0 τ ω = factorZ τ * factorZ 
     mul_pow, jacobiThetaTwo_pow_four, jacobiThetaFour_pow_four, factorZ]
   ring1
 
-private lemma taylorCoeff_zero_K : taylorCoeff K 0 τ ω = 0 := by
+lemma taylorCoeff_zero_K : taylorCoeff K 0 τ ω = 0 := by
   simp [taylorCoeff_zero, K, thetaConstant_one_one_diagonalPoint]
 
-private lemma taylorCoeff_two_K : taylorCoeff K 2 τ ω = -(π ^ 2 / 16384) *
+lemma taylorCoeff_two_K : taylorCoeff K 2 τ ω = -(π ^ 2 / 16384) *
     (modularLambda τ ^ 2 * (1 - modularLambda τ) * jacobiTheta τ ^ 16) *
     (modularLambda ω ^ 2 * (1 - modularLambda ω) * jacobiTheta ω ^ 16) := by
   let P : SiegelUpperHalfSpace (Fin 2) → ℂ :=
@@ -208,7 +215,7 @@ private lemma hasDerivAt_modularLambda : HasDerivAt modularLambda (deriv modular
   (differentiableAt_modularLambda τ.im_pos).hasDerivAt
 
 variable (τ) in
-private lemma deriv_factorX : deriv factorX τ =
+lemma deriv_factorX : deriv factorX τ =
     (4 * jacobiTheta τ ^ 3 * deriv jacobiTheta τ * (2 - modularLambda τ) -
       jacobiTheta τ ^ 4 * deriv modularLambda τ) / 2 :=
   ((((hasDerivAt_jacobiTheta τ).fun_pow 4).fun_mul
@@ -271,10 +278,10 @@ lemma taylorCoeff_one_chi19 : taylorCoeff chi19 1 τ ω = π ^ 2 / 2 ^ 26 *
 
 /-! ### Points where the coefficient of `z` in `χ₁₉` does not vanish -/
 
-private lemma differentiableOn_modularLambda : DifferentiableOn ℂ modularLambda upperHalfPlaneSet :=
+lemma differentiableOn_modularLambda : DifferentiableOn ℂ modularLambda upperHalfPlaneSet :=
   fun _ hv ↦ (differentiableAt_modularLambda hv).differentiableWithinAt
 
-private lemma exists_deriv_modularLambda_ne_zero : ∃ τ : ℍ, deriv modularLambda τ ≠ 0 := by
+lemma exists_deriv_modularLambda_ne_zero : ∃ τ : ℍ, deriv modularLambda τ ≠ 0 := by
   by_contra! h
   have hc (v : ℂ) (hv : 0 < v.im) : modularLambda v = 1 / 2 :=
     (isOpen_upperHalfPlaneSet.is_const_of_deriv_eq_zero (convex_halfSpace_im_gt 0).isPreconnected

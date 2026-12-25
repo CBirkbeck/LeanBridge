@@ -24,9 +24,11 @@ each `(∂R/∂Xᵢ)(f)` vanishes. The holomorphic functions on `ℋ_g` have no 
 lemma and the identity theorem on the convex set of the coordinates of `ℋ_g`, so the relations
 `∂R/∂Xᵢ`, of smaller weights, are zero by induction, and so is `nR`.
 
-Ibukiyama's generators `X`, `Y`, `Z`, `K` on `Γ₀(2)`, whose Jacobian is `χ₁₉`, and `α₁`, `β₃`, `γ₄`,
-`δ₃` on `Γ₀(3)`, whose Jacobian is a nonzero multiple of `χ₁₄`, are algebraically independent by
-this criterion (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_3`).
+By this criterion, Ibukiyama's generators are algebraically independent: `X`, `Y`, `Z`, `K` on
+`Γ₀(2)`, whose Jacobian is `χ₁₉`; `α₁`, `β₃`, `γ₄`, `δ₃` on `Γ₀(3)`, whose Jacobian is a nonzero
+multiple of `χ₁₄`; and `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` on `Γ₀(4)`, whose Jacobian is nonzero by its
+coefficient of `z` along the diagonal (LMFDB `mf.siegel.family.gamma0_2`,
+`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_4`, `mf.siegel.family.gamma0_4_psi_4`).
 
 ## Main results
 

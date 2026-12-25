@@ -233,8 +233,12 @@ forms on `Γ₀(4)` of weights 2, 2, 2, 6, 4 and `f₁₁(2Ω)` is a cusp form o
 `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` are algebraically independent, and with `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`,
 `M_*(Γ₀(4)) = B ⊕ Y(2Ω) B ⊕ f₁₁(2Ω) B ⊕ f₁₁(2Ω) Y(2Ω) B`. The knowl gives `f₂(2Ω)` the weight 4,
 but `f₂ = θ₀₀₀₀⁴` has weight 2, and it leaves `Y(2Ω)` out of its list of generators, although
-`Y(2Ω)` is not a polynomial in the listed ones (as their Fourier expansions in weight 4 show). It
-is not proved here. -/
+`Y(2Ω)` is not a polynomial in the listed ones (as their Fourier expansions in weight 4 show). Its
+first five fields are proved, in `IbukiyamaGamma0.lean`, and so is the algebraic independence of
+`X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
+(`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
+in `IbukiyamaLevelFourGenerators.lean`); the cusp condition for `f₁₁(2Ω)` away from the standard
+cusp and the decomposition are not proved. -/
 structure Gamma0FourStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 4)
   X_comp_double_mem : X ∘ double ∈ scalarModularForms 2 (gamma0 4)

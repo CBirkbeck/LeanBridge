@@ -24,10 +24,12 @@ modularity of the two generators that were not covered before, through the gener
   of `GL(2, ℤ/2ℤ)`.
 
 Hence `f₁₁(2Ω) ∈ M₁₁(Γ₀(4))` and `f₃(2Ω) ∈ M₃(Γ₀(4), ψ₄)`. The cusp condition for `f₁₁(2Ω)`, the
-algebraic independence and the structure theorem are stated, not proved, in
-`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, which also corrects the knowl's
-decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`; the cusp condition at the standard cusp is proved in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`.
+algebraic independence of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` and the structure theorem are stated, not
+proved, in `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, which also corrects the
+knowl's decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`; the cusp condition at the standard cusp is proved
+in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, and the
+algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators`.
 
 ## Main definitions
 
@@ -464,7 +466,9 @@ weight and trivial character. As `C = B ⊕ Y(2Ω) B`
 (`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure`), `Y(2Ω) = f₁ f₃`, `f₁² = f₂(2Ω) ∈ B` and
 `f₃² ∈ C`, the module is `χ₁₁ (f₁ B + f₃ B)`; the sum is direct, since the Hilbert series
 `(t¹² + t¹⁴)/((1 - t²)³ (1 - t⁶))` of the module is the sum of those of the two summands. The first
-four fields are proved; the rest is not proved here. -/
+four fields are proved, and so is the algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
+(`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
+in `IbukiyamaLevelFourGenerators.lean`), part of the last; the rest is not proved here. -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))
