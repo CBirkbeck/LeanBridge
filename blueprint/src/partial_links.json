@@ -2156,7 +2156,10 @@
     "SiegelUpperHalfSpace.IbukiyamaThree.beta3_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta",
     "SiegelUpperHalfSpace.IbukiyamaThree.delta3_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta",
     "SiegelUpperHalfSpace.latticeTheta_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular",
-    "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion"
+    "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion",
+    "SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGamma4",
+    "SiegelUpperHalfSpace.latticeTheta_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero"
   },
   "mf.siegel.family.gamma0_3_psi_3": {
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreePsi3Structure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
@@ -2179,7 +2182,10 @@
     "SiegelUpperHalfSpace.IbukiyamaThree.beta3_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta",
     "SiegelUpperHalfSpace.IbukiyamaThree.delta3_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta",
     "SiegelUpperHalfSpace.latticeTheta_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular",
-    "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion"
+    "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion",
+    "SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGamma4",
+    "SiegelUpperHalfSpace.latticeTheta_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero"
   },
   "mf.siegel.family.gamma0_4": {
     "SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
@@ -2314,9 +2320,11 @@
     "SiegelUpperHalfSpace.IsPluriharmonic": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries",
     "SiegelUpperHalfSpace.IbukiyamaThree.isPluriharmonic_P": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
     "SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular",
-    "SiegelUpperHalfSpace.summable_latticePairTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion",
     "SiegelUpperHalfSpace.isHolomorphic_latticeTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular",
-    "SiegelUpperHalfSpace.latticeTheta_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular"
+    "SiegelUpperHalfSpace.latticeTheta_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular",
+    "SiegelUpperHalfSpace.latticeTheta_eq_cosetPairTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
+    "SiegelUpperHalfSpace.latticeTheta_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
+    "SiegelUpperHalfSpace.summable_latticeTheta": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular"
   },
   "modcurve": {},
   "modcurve.canonical_field": {

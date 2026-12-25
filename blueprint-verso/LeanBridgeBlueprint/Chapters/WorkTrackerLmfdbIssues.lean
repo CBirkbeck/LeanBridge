@@ -10237,7 +10237,7 @@ open Verso.Genre.Manual
 
 * [`mf.siegel.theta_series`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___theta_series_FLQQ_--statement) — Siegel theta series and theta series with pluriharmonics. Kind: Errors in the text. Category: Error or typo.
 
-  N′QNΩ is a g × g matrix, so the exponent needs its trace. The theta series have the character γ ↦ (det Q / det D) on Γ₀(ℓ), which is not trivial in general: for the A₄ lattice (det 5, ℓ = 5, g = 1) the automorphy ratio under (3, 1; 5, 2) is −1. The pluriharmonic condition has rows and columns exchanged (and n undefined): as written, for g = 1 it makes all second derivatives vanish, so deg P ≤ 1. It must sum over the m rows for each pair of columns, weighted by Q⁻¹ for θ\_\{Q,P\} = Σ P(N)… to be modular (for Q = 1 this is the usual condition; the P of mf.siegel.family.gamma0\_3 is pluriharmonic with respect to 2S but not to the identity). For g ≥ 2 a homogeneous P of degree ν does not give the scalar weight m/2 + ν: that needs P(NA) = det(A)\^ν P(N), so P has degree gν (the P of mf.siegel.family.gamma0\_3 has degree 4 and gives weight 4/2 + 2); a general pluriharmonic P gives a vector-valued form.
+  N′QNΩ is a g × g matrix, so the exponent needs its trace. The theta series have the character γ ↦ (det Q / det D) on Γ₀(ℓ), which is not trivial in general: for the A₄ lattice (det 5, ℓ = 5, g = 1) the automorphy ratio under (3, 1; 5, 2) is −1. The pluriharmonic condition has rows and columns exchanged (and n undefined): as written, for g = 1 it makes all second derivatives vanish, so deg P ≤ 1. It must sum over the m rows for each pair of columns, weighted by Q⁻¹ for θ\_\{Q,P\} = Σ P(N)… to be modular (for Q = 1 this is the usual condition; the P of mf.siegel.family.gamma0\_3 is pluriharmonic with respect to 2S but not to the identity). For g ≥ 2 a homogeneous P of degree ν does not give the scalar weight m/2 + ν: that needs P(NA) = det(A)\^ν P(N), so P has degree gν (the P of mf.siegel.family.gamma0\_3 has degree 4 and gives weight 4/2 + 2); a general pluriharmonic P gives a vector-valued form. Also: Found in round CP (CP1\_gamma4, review). The cusp-form statement needs ν \> 0: for ν = 0 the polynomial P is a constant c, and ϑ\_\{Q,P\} = cϑ\_Q has the Fourier coefficient c at 0, so it is a cusp form only for c = 0 (LeanBridge's docstring of LatticeThetaSeries already says 'a cusp form if ν \> 0').
 
   Old:
 
@@ -10311,6 +10311,20 @@ open Verso.Genre.Manual
 
   ```
   with respect to the subgroup $\Gamma_0(\ell)$ and the same character.
+  ```
+
+  Old:
+
+  ```
+  If $m$ is a multiple of 4,
+  this is a Siegel cusp form
+  ```
+
+  New:
+
+  ```
+  If $m$ is a multiple of 4 and $\nu>0$,
+  this is a Siegel cusp form
   ```
 
 * [`mf.siegel.vector_valued`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___vector_valued_FLQQ_--statement) — Vector-valued Siegel modular forms. Kind: Errors in the text. Category: Error or typo.
