@@ -45,10 +45,25 @@ open Complex Matrix Module Real SymplecticGroup SpecialLinearGroup ZLattice
 
 open scoped RealInnerProductSpace Topology UpperHalfPlane
 
-namespace SiegelUpperHalfSpace
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (L₁ L₂ L : Submodule ℤ E)
     (Ω : SiegelUpperHalfSpace (Fin 2)) {k : ℕ}
+
+namespace ZLattice
+
+variable [FiniteDimensional ℝ E] [DiscreteTopology L] in
+lemma summable_exp_neg_quadratic_norm_add {α : ℝ} (hα : 0 < α) (β γ : ℝ) (μ : E) :
+    Summable fun x : L ↦ rexp (-α * ‖μ + x‖ ^ 2 + β * ‖μ + x‖ + γ) := by
+  refine ((summable_exp_neg_mul_norm_add_sq L (half_pos hα) μ).mul_left
+    (rexp (γ + β ^ 2 / (2 * α)))).of_nonneg_of_le (fun _ ↦ Real.exp_nonneg _) fun x ↦ ?_
+  have h : α / 2 * (‖μ + x‖ - β / α) ^ 2 = β ^ 2 / (2 * α) + α / 2 * ‖μ + x‖ ^ 2 - β * ‖μ + x‖ := by
+    field_simp
+    ring1
+  rw [← Real.exp_add, Real.exp_le_exp]
+  nlinarith [mul_nonneg (half_pos hα).le (sq_nonneg (‖μ + x‖ - β / α))]
+
+end ZLattice
+
+namespace SiegelUpperHalfSpace
 
 /-- The **theta series of degree 2 of a pair of lattices** `L₁, L₂` in a real inner product space:
 `Θ_{L₁,L₂}(Ω) = ∑_{(u,v) ∈ L₁ × L₂} e^{πi(τ‖u‖² + 2z⟪u, v⟫ + ω‖v‖²)}` for `Ω = (τ, z; z, ω) ∈ ℋ₂`,
@@ -69,9 +84,8 @@ lemma norm_cexp_latticePairTheta_le (u v : E) : ‖cexp (π * I * (Ω.val 0 0 * 
   nlinarith [Real.pi_pos, decay_mul_add_le Ω (sq_nonneg ‖u‖) (sq_nonneg ‖v‖) hr]
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L₁] [DiscreteTopology L₂] in
-/-- **The theta series of degree 2 of a pair of discrete lattices converges absolutely** on `ℋ₂`
-(LMFDB `mf.siegel.theta_series`): its terms are bounded by `e^{-πε‖u‖²} e^{-πε‖v‖²}` with
-`ε = det(Im Ω) / tr(Im Ω)`. -/
+/-- **The theta series of degree 2 of a pair of discrete lattices converges absolutely** on `ℋ₂`:
+its terms are bounded by `e^{-πε‖u‖²} e^{-πε‖v‖²}` with `ε = det(Im Ω) / tr(Im Ω)`. -/
 lemma summable_latticePairTheta : Summable fun p : L₁ × L₂ ↦ cexp (π * I *
     (Ω.val 0 0 * (‖(p.1 : E)‖ ^ 2 : ℝ) + 2 * Ω.val 0 1 * ⟪(p.1 : E), p.2⟫ +
       Ω.val 1 1 * (‖(p.2 : E)‖ ^ 2 : ℝ))) := by
@@ -103,27 +117,15 @@ lemma latticePairTheta_embedFirst_upperUnipotent_smul (c : ℤ)
   linear_combination π * I * hm'
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] in
-private lemma summable_rexp_neg_mul_sq_add {α : ℝ} (hα : 0 < α) (β γ : ℝ) :
-    Summable fun x : L ↦ rexp (-α * ‖(x : E)‖ ^ 2 + β * ‖(x : E)‖ + γ) := by
-  refine ((summable_exp_neg_mul_norm_add_sq L (half_pos hα) 0).mul_left
-    (rexp (γ + β ^ 2 / (2 * α)))).of_nonneg_of_le (fun _ ↦ Real.exp_nonneg _) fun x ↦ ?_
-  have h : α / 2 * (‖(x : E)‖ - β / α) ^ 2 = β ^ 2 / (2 * α) + α / 2 * ‖(x : E)‖ ^ 2 -
-      β * ‖(x : E)‖ := by
-    field_simp
-    ring1
-  rw [zero_add, ← Real.exp_add, Real.exp_le_exp]
-  nlinarith [mul_nonneg (half_pos hα).le (sq_nonneg (‖(x : E)‖ - β / α))]
-
-variable [FiniteDimensional ℝ E] [DiscreteTopology L] in
 private lemma differentiable_tsum_cexp_shift {τ : ℂ} (hτ : 0 < τ.im) (y : E) :
     Differentiable ℂ fun t : ℂ ↦ ∑' x : L, cexp (π * I * τ * ((‖(x : E)‖ ^ 2 : ℝ) +
       2 * t * ⟪(x : E), y⟫ + t ^ 2 * (‖y‖ ^ 2 : ℝ))) := by
   intro t₀
   have hR : t₀ ∈ Metric.ball (0 : ℂ) (‖t₀‖ + 1) := mem_ball_zero_iff.mpr (lt_add_one _)
-  refine (differentiableOn_tsum_of_summable_norm (summable_rexp_neg_mul_sq_add L
-    (mul_pos Real.pi_pos hτ) (2 * π * ‖τ‖ * (‖t₀‖ + 1) * ‖y‖)
-      (π * ‖τ‖ * (‖t₀‖ + 1) ^ 2 * ‖y‖ ^ 2)) (fun _ ↦ by fun_prop) Metric.isOpen_ball
-        fun x t ht ↦ ?_).differentiableAt (Metric.isOpen_ball.mem_nhds hR)
+  refine (differentiableOn_tsum_of_summable_norm (summable_exp_neg_quadratic_norm_add L
+    (mul_pos Real.pi_pos hτ) (2 * π * ‖τ‖ * (‖t₀‖ + 1) * ‖y‖) (π * ‖τ‖ * (‖t₀‖ + 1) ^ 2 * ‖y‖ ^ 2)
+      0) (fun _ ↦ by fun_prop) Metric.isOpen_ball fun x t ht ↦ ?_).differentiableAt
+        (Metric.isOpen_ball.mem_nhds hR)
   have ht' : ‖t‖ ≤ ‖t₀‖ + 1 := (mem_ball_zero_iff.mp ht).le
   have hb : ‖t‖ * |⟪(x : E), y⟫| ≤ (‖t₀‖ + 1) * (‖(x : E)‖ * ‖y‖) :=
     mul_le_mul ht' (abs_real_inner_le_norm _ _) (abs_nonneg _) (by positivity)
@@ -141,7 +143,7 @@ private lemma differentiable_tsum_cexp_shift {τ : ℂ} (hτ : 0 < τ.im) (y : E
     refine (re_le_norm _).trans ?_
     simp
     nlinarith [mul_le_mul_of_nonneg_left ht₂ (mul_nonneg hπτ (sq_nonneg ‖y‖))]
-  rw [Complex.norm_exp, Real.exp_le_exp, mul_add, mul_add, add_re, add_re, e₁]
+  rw [Complex.norm_exp, Real.exp_le_exp, zero_add, mul_add, mul_add, add_re, add_re, e₁]
   linarith
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] in
@@ -150,8 +152,8 @@ private lemma differentiable_tsum_cexp_dual {σ : ℂ} (hσ : 0 < σ.im) (y : E)
       cexp (π * I * (‖(m : E)‖ ^ 2 : ℝ) * σ) := by
   intro t₀
   have hR : t₀ ∈ Metric.ball (0 : ℂ) (‖t₀‖ + 1) := mem_ball_zero_iff.mpr (lt_add_one _)
-  refine (differentiableOn_tsum_of_summable_norm (summable_rexp_neg_mul_sq_add L
-    (mul_pos Real.pi_pos hσ) (2 * π * (‖t₀‖ + 1) * ‖y‖) 0) (fun _ ↦ by fun_prop)
+  refine (differentiableOn_tsum_of_summable_norm (summable_exp_neg_quadratic_norm_add L
+    (mul_pos Real.pi_pos hσ) (2 * π * (‖t₀‖ + 1) * ‖y‖) 0 0) (fun _ ↦ by fun_prop)
       Metric.isOpen_ball fun m t ht ↦ ?_).differentiableAt (Metric.isOpen_ball.mem_nhds hR)
   have ht' : ‖t‖ ≤ ‖t₀‖ + 1 := (mem_ball_zero_iff.mp ht).le
   have hb : ‖t‖ * |⟪y, (m : E)⟫| ≤ (‖t₀‖ + 1) * (‖y‖ * ‖(m : E)‖) :=
@@ -163,7 +165,7 @@ private lemma differentiable_tsum_cexp_dual {σ : ℂ} (hσ : 0 < σ.im) (y : E)
   have e₂ : (π * I * ((‖(m : E)‖ ^ 2 : ℝ) : ℂ) * σ).re = -(π * σ.im) * ‖(m : E)‖ ^ 2 := by
     simp only [mul_re, mul_im, I_re, I_im, ofReal_re, ofReal_im]
     ring1
-  rw [norm_mul, Complex.norm_exp, Complex.norm_exp, ← Real.exp_add, Real.exp_le_exp, e₂]
+  rw [norm_mul, Complex.norm_exp, Complex.norm_exp, ← Real.exp_add, Real.exp_le_exp, zero_add, e₂]
   linarith
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
@@ -246,6 +248,13 @@ lemma latticePairTheta_eq_partialInversion (hk : finrank ℝ E = 2 * k) : lattic
   rw [tsum_congr hA, tsum_mul_left, h, tsum_congr hG, tsum_mul_left]
   ring1
 
+lemma inv_val_zero_zero_embedFirst_lowerUnipotent_smul (n : ℤ) :
+    ((map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent n)) • Ω).val 0 0)⁻¹ =
+      (denom (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent n))) Ω.val).det *
+        (Ω.val 0 0)⁻¹ := by
+  rw [← det_denom_embedFirst_lowerUnipotent_mul_val Ω n, mul_inv, ← mul_assoc,
+    mul_inv_cancel₀ (isUnit_det_denom _ Ω).ne_zero, one_mul]
+
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [DiscreteTopology L]
   [IsZLattice ℝ L] in
 /-- **The law of the theta series of degree 2 of a lattice under `ι₁(1, 0; N, 1)`**: for a lattice
@@ -258,14 +267,10 @@ lemma latticePairTheta_embedFirst_lowerUnipotent_smul (hk : finrank ℝ E = 2 * 
     latticePairTheta L L (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent N)) • Ω) =
       (denom (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent N))) Ω.val).det ^ k *
         latticePairTheta L L Ω := by
-  have hinv : ((map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent N)) • Ω).val 0 0)⁻¹ =
-      (denom (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent N))) Ω.val).det *
-        (Ω.val 0 0)⁻¹ := by
-    rw [← det_denom_embedFirst_lowerUnipotent_mul_val Ω N, mul_inv, ← mul_assoc,
-      mul_inv_cancel₀ (isUnit_det_denom _ Ω).ne_zero, one_mul]
   rw [latticePairTheta_eq_partialInversion L _ hk, latticePairTheta_eq_partialInversion L Ω hk,
     ← mul_smul, map_partialInversion_mul_embedFirst_lowerUnipotent, mul_smul,
-    latticePairTheta_embedFirst_upperUnipotent_smul, hinv]
+    latticePairTheta_embedFirst_upperUnipotent_smul,
+    inv_val_zero_zero_embedFirst_lowerUnipotent_smul]
   · ring1
   · intro μ hμ
     rcases hN μ hμ with ⟨m, hm⟩

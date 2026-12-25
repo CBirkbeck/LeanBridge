@@ -17,10 +17,12 @@ also has weight 3 and character `ψ₃`. Positive definiteness is read on the de
 `A₂ = Bᵀ diag(2, 3/2) B` and `E₆ = Bᵀ diag(2, 3/2, 4/3, 5/4, 6/5, 1/2) B` with `B` upper
 unitriangular.
 
-This proves three of the six fields of `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`.
-The other three are not proved: that `γ₄ = θ_{2S,P}` is a cusp form needs the transformation law of
-theta series with a pluriharmonic coefficient and the cusp condition at every cusp of `Γ₀(3)`, `χ₁₄`
-is built from `γ₄`, and the algebraic independence needs a nonvanishing Jacobian.
+This proves three of the six fields of `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators`,
+and `IbukiyamaLevelThreeGamma4.lean` a fourth: `γ₄ = θ_{2S,P}` is a cusp form
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms`). The other two are not proved: that
+`χ₁₄` is a cusp form needs the cusp condition for Jacobians with a character, and the algebraic
+independence needs a Jacobian criterion, for which the Jacobian `χ₁₄` of the four is nonzero
+(`SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero`).
 
 ## Main results
 
@@ -89,38 +91,31 @@ private lemma psi3Rat_pow_three : psi3Rat (Fin 2) ^ 3 = psi3Rat (Fin 2) := by
   rw [MonoidHom.pow_apply, pow_succ, psi3Rat, MonoidHom.comp_apply, psi3, MonoidHom.comp_apply,
     ← map_pow, Int.units_sq, map_one, one_mul]
 
-private lemma posDef_of_eq_transpose_mul_diagonal_mul {Q B C : Matrix (Fin n) (Fin n) ℚ}
-    {d : Fin n → ℚ} (hd : ∀ i, 0 < d i) (hCB : C * B = 1) (hQ : Q = Bᵀ * diagonal d * B) :
-    Q.PosDef := by
-  rw [hQ, ← conjTranspose_eq_transpose_of_trivial]
-  exact (PosDef.diagonal hd).conjTranspose_mul_mul_same fun _ _ h ↦ by
-    simpa [hCB] using congrArg (C *ᵥ ·) h
-
-/-- The upper triangular half `(1, 1; 0, 1)` of `A₂`. -/
-private def U2 : Matrix (Fin 2) (Fin 2) ℤ :=
+/-- The upper triangular half `U = (1, 1; 0, 1)` of `A₂`, an integral matrix with `A₂ = U + Uᵀ`. -/
+def A2Upper : Matrix (Fin 2) (Fin 2) ℤ :=
   !![1, 1; 0, 1]
 
 /-- The upper triangular half `(1, -1; 0, 1)` of `3A₂⁻¹`. -/
 private def V2 : Matrix (Fin 2) (Fin 2) ℤ :=
   !![1, -1; 0, 1]
 
-/-- The upper triangular half of `E₆`. -/
-private def U6 : Matrix (Fin 6) (Fin 6) ℤ :=
+/-- The upper triangular half `U` of `E₆`, an integral matrix with `E₆ = U + Uᵀ`. -/
+def E6Upper : Matrix (Fin 6) (Fin 6) ℤ :=
   !![1, -1, 0, 0, 0, 0; 0, 1, -1, 0, 0, 0; 0, 0, 1, -1, 0, -1; 0, 0, 0, 1, -1, 0; 0, 0, 0, 0, 1, 0;
     0, 0, 0, 0, 0, 1]
 
-/-- The upper triangular half of `E₆^* = 3E₆⁻¹`. -/
-private def V6 : Matrix (Fin 6) (Fin 6) ℤ :=
+/-- The upper triangular half `U` of `E₆^* = 3E₆⁻¹`, an integral matrix with `E₆^* = U + Uᵀ`. -/
+def E6dualUpper : Matrix (Fin 6) (Fin 6) ℤ :=
   !![2, 5, 6, 4, 2, 3; 0, 5, 12, 8, 4, 6; 0, 0, 9, 12, 6, 9; 0, 0, 0, 5, 5, 6; 0, 0, 0, 0, 2, 3;
     0, 0, 0, 0, 0, 3]
 
-private lemma posDef_A2 : A2.PosDef :=
-  posDef_of_eq_transpose_mul_diagonal_mul (B := !![1, 1 / 2; 0, 1]) (C := !![1, -1 / 2; 0, 1])
+lemma posDef_A2 : A2.PosDef :=
+  PosDef.of_eq_transpose_mul_diagonal_mul (B := !![1, 1 / 2; 0, 1]) (C := !![1, -1 / 2; 0, 1])
     (d := ![2, 3 / 2]) (fun i ↦ by fin_cases i <;> norm_num)
     (by ext i j; fin_cases i <;> fin_cases j <;> norm_num)
     (by ext i j; fin_cases i <;> fin_cases j <;> norm_num [A2, Matrix.mul_apply])
 
-private lemma A2_eq : A2 = (U2 + U2ᵀ).map (↑) := by
+lemma A2_eq : A2 = (A2Upper + A2Upperᵀ).map (↑) := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
@@ -131,8 +126,8 @@ private lemma three_smul_inv_A2 : (3 : ℚ) • A2⁻¹ = (V2 + V2ᵀ).map (↑)
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-private lemma posDef_E6 : E6.PosDef :=
-  posDef_of_eq_transpose_mul_diagonal_mul
+lemma posDef_E6 : E6.PosDef :=
+  PosDef.of_eq_transpose_mul_diagonal_mul
     (B := !![1, -1 / 2, 0, 0, 0, 0; 0, 1, -2 / 3, 0, 0, 0; 0, 0, 1, -3 / 4, 0, -3 / 4;
       0, 0, 0, 1, -4 / 5, -3 / 5; 0, 0, 0, 0, 1, -1 / 2; 0, 0, 0, 0, 0, 1])
     (C := !![1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 2; 0, 1, 2 / 3, 1 / 2, 2 / 5, 1;
@@ -141,22 +136,25 @@ private lemma posDef_E6 : E6.PosDef :=
     (by ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_succ])
     (by ext i j; fin_cases i <;> fin_cases j <;> norm_num [E6, Matrix.mul_apply, Fin.sum_univ_succ])
 
-private lemma E6_eq : E6 = (U6 + U6ᵀ).map (↑) := by
+lemma E6_eq : E6 = (E6Upper + E6Upperᵀ).map (↑) := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-private lemma E6_mul_eq_one : E6 * ((1 / 3 : ℚ) • !![4, 5, 6, 4, 2, 3; 5, 10, 12, 8, 4, 6;
+lemma E6_mul_eq_one : E6 * ((1 / 3 : ℚ) • !![4, 5, 6, 4, 2, 3; 5, 10, 12, 8, 4, 6;
     6, 12, 18, 12, 6, 9; 4, 8, 12, 10, 5, 6; 2, 4, 6, 5, 4, 3; 3, 6, 9, 6, 3, 6]) = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [E6]
 
-private lemma E6dual_eq : E6dual = (V6 + V6ᵀ).map (↑) := by
+lemma E6dual_eq : E6dual = (E6dualUpper + E6dualUpperᵀ).map (↑) := by
   rw [E6dual, inv_eq_left_inv (mul_eq_one_comm.mp E6_mul_eq_one), smul_smul]
   norm_num
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-private lemma three_smul_inv_E6dual : (3 : ℚ) • E6dual⁻¹ = (U6 + U6ᵀ).map (↑) := by
+lemma posDef_E6dual : E6dual.PosDef :=
+  posDef_E6.inv.smul (by norm_num : (0 : ℚ) < 3)
+
+private lemma three_smul_inv_E6dual : (3 : ℚ) • E6dual⁻¹ = (E6Upper + E6Upperᵀ).map (↑) := by
   have h : (1 / 3 : ℚ) • E6 * E6dual = 1 := by
     rw [E6dual, inv_eq_left_inv (mul_eq_one_comm.mp E6_mul_eq_one), smul_mul_smul_comm,
       E6_mul_eq_one]
@@ -172,9 +170,9 @@ lemma latticeTheta_E6_mem_modularForms : latticeTheta E6 1 ∈
 
 lemma latticeTheta_E6dual_mem_modularForms : latticeTheta E6dual 1 ∈
     modularForms (TauCeti.detPowerRep ℂ 2 3) (Ibukiyama.gamma0 3) (psi3Rat (Fin 2)) :=
-  latticeTheta_mem_modularForms three_pos (by norm_num) (by simp)
-    (posDef_E6.inv.smul (by norm_num : (0 : ℚ) < 3)) E6dual_eq three_smul_inv_E6dual (psi3 (Fin 2))
-    (fun _ hp ↦ psi3_of_mem_siegelParabolic hp (by decide)) (psi3_embedFirst_lowerUnipotent _)
+  latticeTheta_mem_modularForms three_pos (by norm_num) (by simp) posDef_E6dual E6dual_eq
+    three_smul_inv_E6dual (psi3 (Fin 2)) (fun _ hp ↦ psi3_of_mem_siegelParabolic hp (by decide))
+    (psi3_embedFirst_lowerUnipotent _)
 
 /-- **`α₁ = θ_{A₂}` is a Siegel modular form of weight 1 and character `ψ₃` on `Γ₀(3)`** (LMFDB
 `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`): `A₂` is even of rank 2, and

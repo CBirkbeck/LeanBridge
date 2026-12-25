@@ -649,6 +649,7 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.MulAut
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.InertiaEigenvalues
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.Pfaffian
+import LeanBridge.ForMathlib.LinearAlgebra.Matrix.PosDef
 import LeanBridge.ForMathlib.LinearAlgebra.Matrix.SemilinearGroup
 import LeanBridge.ForMathlib.LinearAlgebra.Projectivization.PSLSimple
 import LeanBridge.ForMathlib.LinearAlgebra.Projectivization.ProjGenLinAction
@@ -938,11 +939,14 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeTensorPro
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicCoordinates
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicOperations
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicRational
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeDiagonal
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGamma4
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeTheta
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaParabolic
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFour
@@ -967,8 +971,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenst
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KoecherPrinciple
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Label
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaDiagonal
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonic
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicCusp
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaModular
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaPolynomial
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein

@@ -409,7 +409,7 @@ private noncomputable def slashCoeffMap :
           ((F : SiegelUpperHalfSpace (Fin 2) → Sym[ℂ]^j (Fin 2 → ℂ)) + G)) (slashCoeff (F + G) q) :=
       hasSiegelFourierExpansion_slashCoeff (F + G) q
     rw [slash_add] at h
-    exact (congrFun (((hasSiegelFourierExpansion_slashCoeff F q).add _
+    exact (congrFun (((hasSiegelFourierExpansion_slashCoeff F q).add
       (hasSiegelFourierExpansion_slashCoeff G q)).unique_of_isArithmetic (isArithmetic_map H) h)
         n).symm
   map_smul' c F := by
@@ -419,7 +419,7 @@ private noncomputable def slashCoeffMap :
           (c • (F : SiegelUpperHalfSpace (Fin 2) → Sym[ℂ]^j (Fin 2 → ℂ)))) (slashCoeff (c • F) q) :=
       hasSiegelFourierExpansion_slashCoeff (c • F) q
     rw [slash_smul] at h
-    exact (congrFun (((hasSiegelFourierExpansion_slashCoeff F q).const_smul _
+    exact (congrFun (((hasSiegelFourierExpansion_slashCoeff F q).const_smul
       c).unique_of_isArithmetic (isArithmetic_map H) h) n).symm
 
 variable (k j H) in

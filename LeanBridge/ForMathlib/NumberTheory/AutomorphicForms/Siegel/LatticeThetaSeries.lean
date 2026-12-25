@@ -15,7 +15,11 @@ is a Siegel modular form of weight `m/2 + ν` on `Γ₀(ℓ)`, where `ℓQ⁻¹`
 `γ ↦ ((-1)^{m/2} det Q / det D)` for even `m`, and a cusp form if `ν > 0` (Freitag, Andrianov); this
 is not proved here, but `LatticeThetaModular.lean` proves it for `g = 2`, `P = 1` and `ℓ ≤ 4`, for
 every character equal to `det(D)^{m/2}` on the Siegel parabolic subgroup and to `1` at
-`ι₁(1, 0; ℓ, 1)` (`SiegelUpperHalfSpace.latticeTheta_mem_modularForms`).
+`ι₁(1, 0; ℓ, 1)` (`SiegelUpperHalfSpace.latticeTheta_mem_modularForms`), and
+`LatticeThetaHarmonicModular.lean` for `g = 2`, `ν = 2` and `ℓ ≤ 4`, with `P(N) = ∑ᵢ tᵢ (xᵀMᵢy)²` in
+the columns `x, y` of `N` for antisymmetric `Mᵢ` with `∑ᵢ tᵢ MᵢᵀQ⁻¹Mᵢ = 0`, for every character
+equal to `det(D)^{m/2+2}` on the Siegel parabolic subgroup and to `1` at `ι₁(1, 0; ℓ, 1)`
+(`SiegelUpperHalfSpace.latticeTheta_mem_cuspForms`).
 
 ## Main definitions
 
@@ -34,12 +38,16 @@ variable {ι l : Type*} [Fintype ι] [Fintype l] (Q : Matrix ι ι ℚ) (P : MvP
 /-- The **theta series** `θ_{Q,P}(Ω) = ∑_{N ∈ ℤ^{m × g}} P(N) e^{πi tr(NᵀQNΩ)}` (LMFDB
 `mf.siegel.theta_series`) of degree `g = |l|` of a rational symmetric `m × m` matrix `Q`, `m = |ι|`,
 with coefficient the polynomial `P` in the entries `N_{ai}` of `N`. For `Q` the Gram matrix of a
-positive definite even lattice the series converges absolutely, which is not proved here in general;
-for `g = 2` and `P = 1` it is the theta series of a pair of lattices
-(`SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta`, in `LatticeThetaModular.lean`), which
-converges absolutely (`SiegelUpperHalfSpace.summable_latticePairTheta`). The `tsum` is the junk
-value `0` where it does not converge. The knowl writes `exp(πi N'QNΩ)` for the scalar
-`exp(πi tr(N'QNΩ))`. -/
+positive definite even lattice the series converges absolutely, which is proved for `g = 2` and
+every polynomial `P` (`SiegelUpperHalfSpace.summable_latticeTheta`, in `LatticeThetaModular.lean`)
+but not here in general. For `g = 2` and `P = 1` it is the theta series of a pair of lattices
+(`SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta`, in the same file), which converges
+absolutely (`SiegelUpperHalfSpace.summable_latticePairTheta`), and for `g = 2` and `P(N) = H(x, y)`
+in the columns `x, y` of `N` it is the theta series of degree 2 of a lattice with the coefficient
+`H` (`SiegelUpperHalfSpace.latticeTheta_eq_cosetPairTheta`, in `LatticeThetaHarmonicModular.lean`),
+which converges absolutely when `|H(x, y)| ≤ C‖x‖²‖y‖²`
+(`SiegelUpperHalfSpace.summable_cosetPairTheta`). The `tsum` is the junk value `0` where it does not
+converge. The knowl writes `exp(πi N'QNΩ)` for the scalar `exp(πi tr(N'QNΩ))`. -/
 noncomputable def latticeTheta (Ω : SiegelUpperHalfSpace l) : ℂ :=
   ∑' N : Matrix ι l ℤ, eval (fun p ↦ (N p.1 p.2 : ℂ)) P *
     cexp (π * I * ((N.map ((↑) : ℤ → ℂ))ᵀ * Q.map ((↑) : ℚ → ℂ) * N.map ((↑) : ℤ → ℂ) *

@@ -102,11 +102,13 @@ def HasSiegelFourierExpansion : Prop :=
   ∀ (τ : SiegelUpperHalfSpace l) (φ : Dual ℂ V),
     HasSum (fun n ↦ fourierExp n τ * φ (a n)) (φ (f τ))
 
+variable {Γ} in
 /-- **Fourier expansions are additive**. -/
 lemma HasSiegelFourierExpansion.add (hf : HasSiegelFourierExpansion Γ f a)
     (hg : HasSiegelFourierExpansion Γ g b) : HasSiegelFourierExpansion Γ (f + g) (a + b) :=
   fun τ φ ↦ by simpa [mul_add] using (hf τ φ).add (hg τ φ)
 
+variable {Γ} in
 /-- **Fourier expansions are `ℂ`-linear**. -/
 lemma HasSiegelFourierExpansion.const_smul (hf : HasSiegelFourierExpansion Γ f a) (c : ℂ) :
     HasSiegelFourierExpansion Γ (c • f) (c • a) :=

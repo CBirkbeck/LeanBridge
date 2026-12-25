@@ -75,8 +75,7 @@ private lemma IsGaloisConjugateBy.of_eqOn (hσ : IsGaloisConjugateBy Γ B σ f g
 lemma IsGaloisConjugateBy.const_smul (hσ : IsGaloisConjugateBy Γ B σ f g) (c : ℂ) :
     IsGaloisConjugateBy Γ B σ (c • f) (σ c • g) := by
   rcases hσ with ⟨a, a', ha, ha', h⟩
-  exact ⟨c • a, σ c • a', ha.const_smul Γ c, ha'.const_smul Γ (σ c), fun n i ↦ by
-    simp [h]⟩
+  exact ⟨c • a, σ c • a', ha.const_smul c, ha'.const_smul (σ c), fun n i ↦ by simp [h]⟩
 
 variable (Γ B f) in
 /-- The restriction to the coefficient field `K` of `f` of an automorphism `σ` of `ℂ` with

@@ -346,9 +346,9 @@ lemma disjoint_sup_siegelEisensteinSubspaceKJ (hk : 4 < k) : Disjoint
       have h₁ :
           HasSiegelFourierExpansion (integral (Fin 2)) (c • siegelEisensteinKJ k) (bs + bκ) := by
         rw [← hsum]
-        exact hbs.add _ hbκ
+        exact hbs.add hbκ
       have h₂ : bs + bκ = c • bψ :=
-        h₁.unique_of_isArithmetic (isArithmetic_integral (Fin 2)) (hbψ.const_smul _ c)
+        h₁.unique_of_isArithmetic (isArithmetic_integral (Fin 2)) (hbψ.const_smul c)
       have h₃ : symConstCoeff 0 ((bs + bκ) 0) = symConstCoeff 0 ((c • bψ) 0) :=
         congrArg (symConstCoeff 0) (congrFun h₂ 0)
       simp only [Pi.add_apply, Pi.smul_apply, map_smul, smul_eq_mul,

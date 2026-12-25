@@ -764,12 +764,12 @@ private noncomputable def cuspCoeffMap : cuspFormsKJ k j (integral (Fin 2)) →�
   toFun F n := cuspCoeff F n
   map_add' F G := by
     funext n
-    exact (congrFun (((hasSiegelFourierExpansion_cuspCoeff F).add _
+    exact (congrFun (((hasSiegelFourierExpansion_cuspCoeff F).add
       (hasSiegelFourierExpansion_cuspCoeff G)).unique_of_isArithmetic
         (isArithmetic_integral (Fin 2)) (hasSiegelFourierExpansion_cuspCoeff (F + G))) n).symm
   map_smul' c F := by
     funext n
-    exact (congrFun (((hasSiegelFourierExpansion_cuspCoeff F).const_smul _ c).unique_of_isArithmetic
+    exact (congrFun (((hasSiegelFourierExpansion_cuspCoeff F).const_smul c).unique_of_isArithmetic
       (isArithmetic_integral (Fin 2)) (hasSiegelFourierExpansion_cuspCoeff (c • F))) n).symm
 
 variable (k j) in

@@ -497,11 +497,11 @@ noncomputable def fourierCoeffMap (hΓ : IsArithmetic Γ) :
   toFun f := (exists_hasSiegelFourierExpansion ρ hΓ f.2).choose
   map_add' f g :=
     (exists_hasSiegelFourierExpansion ρ hΓ (f + g).2).choose_spec.unique_of_isArithmetic hΓ <|
-      (exists_hasSiegelFourierExpansion ρ hΓ f.2).choose_spec.add _
+      (exists_hasSiegelFourierExpansion ρ hΓ f.2).choose_spec.add
         (exists_hasSiegelFourierExpansion ρ hΓ g.2).choose_spec
   map_smul' c f :=
     (exists_hasSiegelFourierExpansion ρ hΓ (c • f).2).choose_spec.unique_of_isArithmetic hΓ <|
-      (exists_hasSiegelFourierExpansion ρ hΓ f.2).choose_spec.const_smul _ c
+      (exists_hasSiegelFourierExpansion ρ hΓ f.2).choose_spec.const_smul c
 
 lemma hasSiegelFourierExpansion_fourierCoeffMap (hΓ : IsArithmetic Γ) (f : modularForms ρ Γ 1) :
     HasSiegelFourierExpansion Γ (f : SiegelUpperHalfSpace l → V) (fourierCoeffMap ρ hΓ f) :=

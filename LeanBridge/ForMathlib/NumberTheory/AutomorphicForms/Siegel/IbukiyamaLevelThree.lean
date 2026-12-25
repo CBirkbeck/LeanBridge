@@ -1,6 +1,8 @@
+import LeanBridge.ForMathlib.LinearAlgebra.Matrix.PosDef
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaSeries
 import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.Algebra.Order.Star.Rat
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
@@ -71,7 +73,8 @@ noncomputable def psi3 : Gamma0 l 3 →* ℂˣ :=
     siegelParabolicDet.comp <|
       (map (Int.castRingHom (ZMod 3))).subgroupComap (siegelParabolic l (ZMod 3))
 
-/-- The character `ψ₃` of `Γ₀(3)`, on its image in `Sp(2g, ℚ)`. -/
+/-- The character `ψ₃` of `Γ₀(3)`, on its image in `Sp(2g, ℚ)` (LMFDB
+`mf.siegel.family.gamma0_3_psi_3`). -/
 noncomputable def psi3Rat : (Gamma0 l 3).map (map (Int.castRingHom ℚ)) →* ℂˣ :=
   (psi3 l).comp ((Gamma0 l 3).equivMapOfInjective _ map_intCast_injective).symm.toMonoidHom
 
@@ -88,58 +91,85 @@ noncomputable def gradedModularFormsChar {n : ℕ} (Γ : Subgroup (symplecticGro
 
 namespace IbukiyamaThree
 
-/-- The Gram matrix `A₂ = (2, 1; 1, 2)` of the root lattice `A₂` (LMFDB
-`mf.siegel.family.gamma0_3`). -/
+/-- The Gram matrix `A₂ = (2, 1; 1, 2)` of the root lattice `A₂` (LMFDB `mf.siegel.family.gamma0_3`,
+`mf.siegel.family.gamma0_3_psi_3`). -/
 def A2 : Matrix (Fin 2) (Fin 2) ℚ :=
   !![2, 1; 1, 2]
 
-/-- The Gram matrix of the root lattice `E₆`, its Cartan matrix (LMFDB
-`mf.siegel.family.gamma0_3`). -/
+/-- The Gram matrix of the root lattice `E₆`, its Cartan matrix (LMFDB `mf.siegel.family.gamma0_3`,
+`mf.siegel.family.gamma0_3_psi_3`). -/
 def E6 : Matrix (Fin 6) (Fin 6) ℚ :=
   !![2, -1, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0; 0, -1, 2, -1, 0, -1; 0, 0, -1, 2, -1, 0;
     0, 0, 0, -1, 2, 0; 0, 0, -1, 0, 0, 2]
 
 /-- The Gram matrix `E₆^* = 3E₆⁻¹` of the dual lattice of `E₆`, scaled by `3` (LMFDB
-`mf.siegel.family.gamma0_3`), an even matrix of determinant `3⁵`. -/
+`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`), an even matrix of determinant
+`3⁵`. -/
 noncomputable def E6dual : Matrix (Fin 6) (Fin 6) ℚ :=
   (3 : ℚ) • E6⁻¹
 
 /-- The half-integral matrix `S = (1, 0, 3/2, 0; 0, 1, 0, 3/2; 3/2, 0, 3, 0; 0, 3/2, 0, 3)` (LMFDB
-`mf.siegel.family.gamma0_3`); `2S` is the Gram matrix of a lattice isometric to `A₂ ⊕ A₂`. -/
+`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`); `2S` is the Gram matrix of a
+lattice isometric to `A₂ ⊕ A₂`. -/
 def S : Matrix (Fin 4) (Fin 4) ℚ :=
   !![1, 0, 3 / 2, 0; 0, 1, 0, 3 / 2; 3 / 2, 0, 3, 0; 0, 3 / 2, 0, 3]
+
+/-- The upper triangular half `U = (1, 0, 3, 0; 0, 1, 0, 3; 0, 0, 3, 0; 0, 0, 0, 3)` of `2S`, an
+integral matrix with `2S = U + Uᵀ`. -/
+def SUpper : Matrix (Fin 4) (Fin 4) ℤ :=
+  !![1, 0, 3, 0; 0, 1, 0, 3; 0, 0, 3, 0; 0, 0, 0, 3]
+
+lemma two_smul_S_eq : (2 : ℚ) • S = (SUpper + SUpperᵀ).map (↑) := by
+  ext i j
+  simp only [map_apply]
+  fin_cases i <;> fin_cases j <;> norm_num [S, SUpper]
+
+lemma posDef_two_smul_S : ((2 : ℚ) • S).PosDef := by
+  refine PosDef.of_eq_transpose_mul_diagonal_mul (d := ![2, 2, 3 / 2, 3 / 2])
+    (B := !![1, 0, 3 / 2, 0; 0, 1, 0, 3 / 2; 0, 0, 1, 0; 0, 0, 0, 1])
+    (C := !![1, 0, -3 / 2, 0; 0, 1, 0, -3 / 2; 0, 0, 1, 0; 0, 0, 0, 1])
+    (fun i ↦ by fin_cases i <;> norm_num) ?_ ?_
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [S, Matrix.mul_apply, Fin.sum_univ_four]
+
+lemma inv_two_smul_S :
+    ((2 : ℚ) • S)⁻¹ = !![2, 0, -1, 0; 0, 2, 0, -1; -1, 0, 2 / 3, 0; 0, -1, 0, 2 / 3] := by
+  refine inv_eq_left_inv ?_
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [S]
 
 variable (i : Fin 4)
 
 /-- The coordinate `xᵢ = N_{i1}` of the first column of `N ∈ ℂ^{4 × 2}`. -/
-private noncomputable def xVar : MvPolynomial (Fin 4 × Fin 2) ℂ :=
+noncomputable def xVar : MvPolynomial (Fin 4 × Fin 2) ℂ :=
   X (i, 0)
 
 /-- The coordinate `yᵢ = N_{i2}` of the second column of `N ∈ ℂ^{4 × 2}`. -/
-private noncomputable def yVar : MvPolynomial (Fin 4 × Fin 2) ℂ :=
+noncomputable def yVar : MvPolynomial (Fin 4 × Fin 2) ℂ :=
   X (i, 1)
 
 /-- The pluriharmonic polynomial
 `P(x, y) = (x₁y₃ - x₃y₁)² + (x₂y₄ - x₄y₂)² - (x₁y₄ - x₄y₁ + x₃y₂ - x₂y₃ + x₁y₂ - x₂y₁)²` of the
-columns `x, y` of `N ∈ ℂ^{4 × 2}` (LMFDB `mf.siegel.family.gamma0_3`). The knowls write the first
-term `(x₁y₃ - x₃y₁)` without the square, which makes `P` neither homogeneous nor pluriharmonic; with
-the square, `P` is a quadratic form in the `2 × 2` minors of `N`, so `P(NA) = det(A)² P(N)`. -/
+columns `x, y` of `N ∈ ℂ^{4 × 2}` (LMFDB `mf.siegel.family.gamma0_3`,
+`mf.siegel.family.gamma0_3_psi_3`). The knowls write the first term `(x₁y₃ - x₃y₁)` without the
+square, which makes `P` neither homogeneous nor pluriharmonic; with the square, `P` is a quadratic
+form in the `2 × 2` minors of `N`, so `P(NA) = det(A)² P(N)`. -/
 noncomputable def P : MvPolynomial (Fin 4 × Fin 2) ℂ :=
   (xVar 0 * yVar 2 - xVar 2 * yVar 0) ^ 2 + (xVar 1 * yVar 3 - xVar 3 * yVar 1) ^ 2 -
     (xVar 0 * yVar 3 - xVar 3 * yVar 0 + xVar 2 * yVar 1 - xVar 1 * yVar 2 + xVar 0 * yVar 1 -
       xVar 1 * yVar 0) ^ 2
 
-/-- **`P` is pluriharmonic with respect to `2S`**: `∑_{a, b} ((2S)⁻¹)_{ab} ∂²P/∂N_{ai}∂N_{bj} = 0`
-for all columns `i, j`, so that `θ_{2S,P}` transforms like a modular form of weight `4/2 + 2`. -/
+/-- **`P` is pluriharmonic with respect to `2S`** (LMFDB `mf.siegel.family.gamma0_3`,
+`mf.siegel.family.gamma0_3_psi_3`, `mf.siegel.theta_series`):
+`∑_{a, b} ((2S)⁻¹)_{ab} ∂²P/∂N_{ai}∂N_{bj} = 0` for all columns `i, j`, so that `θ_{2S,P}`
+transforms like a modular form of weight `4/2 + 2`. -/
 lemma isPluriharmonic_P : IsPluriharmonic ((2 : ℚ) • S) P := by
-  have hinv : ((2 : ℚ) • S)⁻¹ = !![2, 0, -1, 0; 0, 2, 0, -1; -1, 0, 2 / 3, 0; 0, -1, 0, 2 / 3] := by
-    refine inv_eq_left_inv ?_
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [S]
   have h2 (a : Fin 4 × Fin 2) : pderiv a (2 : MvPolynomial (Fin 4 × Fin 2) ℂ) = 0 := by
     simpa using (pderiv a).map_natCast 2
   intro i j
-  rw [hinv]
+  rw [inv_two_smul_S]
   refine MvPolynomial.funext fun x ↦ ?_
   fin_cases i <;> fin_cases j <;>
     simp [Fin.sum_univ_four, P, xVar, yVar, h2] <;> ring1
@@ -170,8 +200,9 @@ noncomputable def gamma4 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 `χ₁₄ = 2⁻⁹ 3⁻¹⁰ (2πi)⁻³ det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω)` for
 `(F₁, F₂, F₃, F₄) = (α₁, β₃, γ₄, δ₃)`, of weights `kᵢ = 1, 3, 4, 3`. The knowls write the first row
 as `(α₁, 3β₃, 4γ₄/2, 3δ₄)`, with two typos: the Jacobian of modular forms has the first row
-`(kᵢFᵢ)`. With this normalisation the Fourier coefficient of `χ₁₄` at `e^{2πi(2τ + z + 3ω)}` is
-`1`. -/
+`(kᵢFᵢ)`. With this normalisation the Fourier coefficient of `χ₁₄` at `e^{2πi(2τ + z + 3ω)}` is `1`,
+as computed by counting lattice vectors, which is not proved here; that `χ₁₄` is nonzero is proved
+(`SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero`, in `IbukiyamaChi14NeZero.lean`). -/
 noncomputable def chi14 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   ((2 ^ 9 * 3 ^ 10 : ℂ) * (2 * π * I) ^ 3)⁻¹ •
     jacobianDet ![alpha1, beta3, gamma4, delta3] ![1, 3, 4, 3]
@@ -181,8 +212,8 @@ as a statement: `α₁, β₃, δ₃` are Siegel modular forms on `Γ₀(3)` of 
 `ψ₃`, `γ₄` is a cusp form of weight 4, `χ₁₄` is a cusp form of weight 14 and character `ψ₃`, and
 `α₁, β₃, γ₄, δ₃` are algebraically independent. These are theorems of Ibukiyama; the fields
 `alpha1_mem`, `beta3_mem` and `delta3_mem` are proved in `IbukiyamaLevelThreeTheta.lean`
-(`alpha1_mem_modularForms`, `beta3_mem_modularForms`, `delta3_mem_modularForms`), the others are not
-proved here. -/
+(`alpha1_mem_modularForms`, `beta3_mem_modularForms`, `delta3_mem_modularForms`) and `gamma4_mem` in
+`IbukiyamaLevelThreeGamma4.lean` (`gamma4_mem_cuspForms`), the others are not proved here. -/
 structure Gamma0ThreeGenerators : Prop where
   alpha1_mem : alpha1 ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (Ibukiyama.gamma0 3)
     (SymplecticGroup.psi3Rat (Fin 2))
