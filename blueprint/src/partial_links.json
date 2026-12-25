@@ -2135,7 +2135,8 @@
     "SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRelation",
     "SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp",
     "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp",
-    "SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero"
+    "SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero",
+    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoGenerators"
   },
   "mf.siegel.family.gamma0_3": {
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
@@ -2159,7 +2160,10 @@
     "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion",
     "SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGamma4",
     "SiegelUpperHalfSpace.latticeTheta_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
-    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero"
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero",
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators",
+    "SiegelUpperHalfSpace.IbukiyamaThree.algebraicIndependent_generators": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators",
+    "SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreeGenerators": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators"
   },
   "mf.siegel.family.gamma0_3_psi_3": {
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreePsi3Structure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
@@ -2185,7 +2189,10 @@
     "SiegelUpperHalfSpace.latticePairTheta_eq_partialInversion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaInversion",
     "SiegelUpperHalfSpace.IbukiyamaThree.gamma4_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGamma4",
     "SiegelUpperHalfSpace.latticeTheta_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LatticeThetaHarmonicModular",
-    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero"
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi14NeZero",
+    "SiegelUpperHalfSpace.IbukiyamaThree.chi14_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators",
+    "SiegelUpperHalfSpace.IbukiyamaThree.algebraicIndependent_generators": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators",
+    "SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreeGenerators": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators"
   },
   "mf.siegel.family.gamma0_4": {
     "SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",

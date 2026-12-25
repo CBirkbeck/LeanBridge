@@ -9005,7 +9005,7 @@ open Verso.Genre.Manual
 
 * [`mf.siegel.family.gamma0_3`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___family___gamma0_3_FLQQ_--statement) — The ring of Siegel modular forms of degree 2 with respect to \$\\Gamma\_0(3)\$. Kind: Errors in the text. Category: Error or typo.
 
-  As written P has degrees 2 and 4, is not pluriharmonic, and θ\_\{2S,P\} is not modular (automorphy ratio 1.026 + 0.344i under an element of Γ₀(3)); with the first term squared, P is pluriharmonic with respect to 2S and θ\_\{2S,P\} has weight 4. The first row of the Jacobian must be (k\_iF\_i) = (α₁, 3β₃, 4γ₄, 3δ₃) for χ₁₄ to be modular; with it the factor 2⁻⁹3⁻¹⁰ gives a(2,1,3) = 1. α₁, β₃ and δ₃ are not cusp forms (a(0,0,0) = 1, 0, −8 and a(1,0,0) = 6, −108, 72), so they lie in M₁ and M₃. S is not an even integral matrix (it has entries 3/2 and odd diagonal entries), so with the exp(πi N′QNΩ) of mf.siegel.theta\_series the theta series must be θ\_\{2S,P\} (2S ≅ A₂ ⊕ A₂ is even, of level 3). The link mf.siegel.pluriharmonic points to a knowl that does not exist; pluriharmonic polynomials are defined in mf.siegel.theta\_series. "E6" and "\\delta3" are typos.
+  As written P has degrees 2 and 4, is not pluriharmonic, and θ\_\{2S,P\} is not modular (automorphy ratio 1.026 + 0.344i under an element of Γ₀(3)); with the first term squared, P is pluriharmonic with respect to 2S and θ\_\{2S,P\} has weight 4. The first row of the Jacobian must be (k\_iF\_i) = (α₁, 3β₃, 4γ₄, 3δ₃) for χ₁₄ to be modular; with it the factor 2⁻⁹3⁻¹⁰ gives a(2,1,3) = 1. α₁, β₃ and δ₃ are not cusp forms (a(0,0,0) = 1, 0, −8 and a(1,0,0) = 6, −108, 72), so they lie in M₁ and M₃. S is not an even integral matrix (it has entries 3/2 and odd diagonal entries), so with the exp(πi N′QNΩ) of mf.siegel.theta\_series the theta series must be θ\_\{2S,P\} (2S ≅ A₂ ⊕ A₂ is even, of level 3). The link mf.siegel.pluriharmonic points to a knowl that does not exist; pluriharmonic polynomials are defined in mf.siegel.theta\_series. "E6" and "\\delta3" are typos. Also: Found in round CQ (CQ1\_independence, review). The definitions of A\_2, E\_6 and S lack the equals sign before their matrices.
 
   Old:
 
@@ -9127,9 +9127,33 @@ open Verso.Genre.Manual
   \delta_3\chi_{14}
   ```
 
+  Old:
+
+  ```
+  A_2\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad E_6\begin{pmatrix}
+  ```
+
+  New:
+
+  ```
+  A_2 = \begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad E_6 = \begin{pmatrix}
+  ```
+
+  Old:
+
+  ```
+  S\begin{pmatrix}
+  ```
+
+  New:
+
+  ```
+  S = \begin{pmatrix}
+  ```
+
 * [`mf.siegel.family.gamma0_3_psi_3`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___family___gamma0_3_psi_3_FLQQ_--statement) — The ring of Siegel modular forms of degree 2 with respect to \$\\Gamma\_0(3)\$ with character \$\\psi\_3\$. Kind: Errors in the text. Category: Error or typo.
 
-  The same errors as in mf.siegel.family.gamma0\_3: the first term of P must be squared (as written P is not pluriharmonic and θ\_\{2S,P\} is not modular), the first row of the Jacobian must be (α₁, 3β₃, 4γ₄, 3δ₃), α₁, β₃ and δ₃ are not cusp forms, the theta series of S must be θ\_\{2S,P\}, the link mf.siegel.pluriharmonic points to a knowl that does not exist, and "E6" is a typo; "x(\_2y\_4" is a further typo.
+  The same errors as in mf.siegel.family.gamma0\_3: the first term of P must be squared (as written P is not pluriharmonic and θ\_\{2S,P\} is not modular), the first row of the Jacobian must be (α₁, 3β₃, 4γ₄, 3δ₃), α₁, β₃ and δ₃ are not cusp forms, the theta series of S must be θ\_\{2S,P\}, the link mf.siegel.pluriharmonic points to a knowl that does not exist, and "E6" is a typo; "x(\_2y\_4" is a further typo. Also: Found in round CQ (CQ1\_independence, review). The definitions of A\_2, E\_6 and S lack the equals sign before their matrices.
 
   Old:
 
@@ -9249,6 +9273,30 @@ open Verso.Genre.Manual
 
   ```
   3\delta_3
+  ```
+
+  Old:
+
+  ```
+  A_2\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad E_6\begin{pmatrix}
+  ```
+
+  New:
+
+  ```
+  A_2 = \begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad E_6 = \begin{pmatrix}
+  ```
+
+  Old:
+
+  ```
+  S\begin{pmatrix}
+  ```
+
+  New:
+
+  ```
+  S = \begin{pmatrix}
   ```
 
 * [`mf.siegel.family.gamma0_4`](https://cbirkbeck.github.io/LeanBridge/Modular-forms/Siegel-modular-forms/#--informal-preview-_FLQQ_mf___siegel___family___gamma0_4_FLQQ_--statement) — The ring of Siegel modular forms of degree 2 with respect to \$\\Gamma\_0(4)\$. Kind: Errors in the text. Category: Error or typo.
