@@ -27,11 +27,13 @@ Hence `f₁₁(2Ω) ∈ M₁₁(Γ₀(4))` and `f₃(2Ω) ∈ M₃(Γ₀(4), ψ�
 algebraic independence of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` and the structure theorem are stated in
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, which also corrects the knowl's
 decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`. The cusp condition at the standard cusp is proved in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, and the algebraic
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, the algebraic
 independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` and that of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators` and
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators`; the rest is
-not proved.
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators`, and the
+directness of the decomposition in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum`; the rest
+is not proved.
 
 ## Main definitions
 
@@ -455,7 +457,8 @@ cusp form of weight 11; `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` are algebraicall
 `Γ₀^{ψ₄}(4) = ker ψ₄`. The sources write `f₁`, `f₃` for our `f₁(2Ω)`, `f₃(2Ω)`, and use
 `G₂ = g₂ = Σ_μ θ_{μ,0}(2Ω)⁴`, `h₂ = 4X(2Ω)` and `χ₁₁ = f₁₁(2Ω)/2¹⁸` (their `χ₅` is the product of
 the ten theta constants divided by 64, as their `a(3, 2, 1; χ₁₁) = -1` shows); `g₂ = X` by the
-duplication formula `θ_{0,ν}(Ω)² = Σ_μ (-1)^{μ·ν} θ_{μ,0}(2Ω)²`, which is not proved here.
+duplication formula `θ_{0,ν}(Ω)² = Σ_μ (-1)^{μ·ν} θ_{μ,0}(2Ω)²`
+(`SiegelUpperHalfSpace.Ibukiyama.X_eq_sum_double`, in `IbukiyamaLevelFourDirectSum.lean`).
 
 The last field is the decomposition of the knowl, corrected: with `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`,
 `⊕_k M_{2k}(Γ₀(4), ψ₄) = f₁₁(2Ω) f₁(2Ω) B ⊕ f₁₁(2Ω) f₃(2Ω) B`. The knowl adds a summand
@@ -466,11 +469,14 @@ add up to an odd number and its degree in `χ₁₁` is odd, and `χ₁₁² ∈
 character `ψ₄²²`), so the module is `χ₁₁ (f₁ C + f₃ C)`, where `C` is the ring of forms of even
 weight and trivial character. As `C = B ⊕ Y(2Ω) B`
 (`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure`), `Y(2Ω) = f₁ f₃`, `f₁² = f₂(2Ω) ∈ B` and
-`f₃² ∈ C`, the module is `χ₁₁ (f₁ B + f₃ B)`; the sum is direct, since the Hilbert series
-`(t¹² + t¹⁴)/((1 - t²)³ (1 - t⁶))` of the module is the sum of those of the two summands. The first
-four fields are proved, and so is the algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
+`f₃² ∈ C`, the module is `χ₁₁ (f₁ B + f₃ B)`. The sum is direct: cancelling `χ₁₁` unless it is `0`,
+`f₁ b₁ = f₃ b₂` with `b₁, b₂ ∈ B` gives `Y(2Ω) b₂ = f₂(2Ω) b₁ ∈ B`, so `b₂ = 0`, as `Y(2Ω)` is not
+in the fraction field of `B`. The first four fields are proved, and so are two parts of the last,
+the algebraic independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
-in `IbukiyamaLevelFourGenerators.lean`), part of the last. So is the field `algebraicIndependent`:
+in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
+(`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0FourPsiFour`, in
+`IbukiyamaLevelFourDirectSum.lean`). So is the field `algebraicIndependent`:
 `SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double`,
 in `IbukiyamaPsiFourGenerators.lean`. The rest is not proved here. -/
 structure Gamma0FourPsiFourStructure : Prop where

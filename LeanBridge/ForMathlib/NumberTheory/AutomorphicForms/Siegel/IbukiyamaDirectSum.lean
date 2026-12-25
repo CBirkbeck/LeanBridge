@@ -130,7 +130,7 @@ lemma reflect_of_even (hf : f ∈ scalarModularForms k (gamma0 N)) (hk : Even k)
 lemma reflect_of_odd (hf : f ∈ scalarModularForms k (gamma0 N)) (hk : Odd k) : reflect f = -f := by
   simpa [hk.neg_one_zpow] using reflect_of_mem_modularForms hf (map_reflection_mem_gamma0 N)
 
-private lemma disjoint_eqLocus : Disjoint (LinearMap.eqLocus reflect.toLinearMap LinearMap.id)
+lemma disjoint_eqLocus : Disjoint (LinearMap.eqLocus reflect.toLinearMap LinearMap.id)
     (LinearMap.eqLocus reflect.toLinearMap (-LinearMap.id)) :=
   Submodule.disjoint_def.mpr fun _ h₁ h₂ ↦ funext fun Ω ↦ CharZero.eq_neg_self_iff.mp <|
     congrFun ((LinearMap.mem_eqLocus.mp h₁).symm.trans (LinearMap.mem_eqLocus.mp h₂)) Ω
