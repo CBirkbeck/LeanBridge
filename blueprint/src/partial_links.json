@@ -2229,7 +2229,8 @@
     "SiegelUpperHalfSpace.Ibukiyama.K_comp_double_mem_gamma0_four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.Y_comp_double_mem_gamma0_four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_gamma0_four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFour",
-    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators"
+    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators",
+    "SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0Four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum"
   },
   "mf.siegel.family.gamma0_4_psi_4": {
     "SymplecticGroup.psi4Rat": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
@@ -2255,7 +2256,9 @@
     "SiegelUpperHalfSpace.Ibukiyama.K_comp_double_mem_gamma0_four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.Y_comp_double_mem_gamma0_four": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
     "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators",
-    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators"
+    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators",
+    "SiegelUpperHalfSpace.Ibukiyama.X_eq_sum_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum",
+    "SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0FourPsiFour": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum"
   },
   "mf.siegel.family.gamma_2": {
     "SymplecticGroup.quotientGammaTwoEquivPerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics",
