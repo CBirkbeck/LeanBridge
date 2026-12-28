@@ -244,9 +244,11 @@ in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0Four`, in `IbukiyamaLevelFourDirectSum.lean`), and
 the sum lies in `M_*(Γ₀(4))`
 (`SiegelUpperHalfSpace.Ibukiyama.iSup_le_gradedModularForms_gamma0_four`, in
-`IbukiyamaLevelFourInclusions.lean`). So the statement comes down to the cusp condition for
-`f₁₁(2Ω)` away from the standard cusp and the inclusion of `M_*(Γ₀(4))` in the sum
-(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff`), which are not proved. -/
+`IbukiyamaLevelFourInclusions.lean`). The sixth field, that `f₁₁(2Ω)` is a cusp form, is
+`SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`, in
+`IbukiyamaLevelFourCuspForm.lean`. So the statement comes down to the inclusion of `M_*(Γ₀(4))` in
+the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup`, in the same file), which
+is not proved. -/
 structure Gamma0FourStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 4)
   X_comp_double_mem : X ∘ double ∈ scalarModularForms 2 (gamma0 4)

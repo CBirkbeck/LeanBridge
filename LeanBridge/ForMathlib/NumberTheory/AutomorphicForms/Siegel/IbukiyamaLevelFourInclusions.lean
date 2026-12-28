@@ -14,9 +14,10 @@ these are the statements `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` an
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`. This file proves that each sum or ring
 on the right lies in the module on the left, as a product of modular forms is a modular form of the
 sum of their weights with the product of their characters, and `ψ₄² = 1`. The other parts of the two
-statements are proved but for the cusp condition for `f₁₁(2Ω)` away from the standard cusp, so each
-statement is equivalent to that condition and the inclusions of the modules on the left in the
-right-hand sides, which rest on dimension formulas.
+statements are proved, the cusp condition for `f₁₁(2Ω)` in `IbukiyamaLevelFourCuspForm.lean`, so
+each statement is equivalent to the inclusions of the modules on the left in the right-hand sides,
+which rest on dimension formulas; the equivalences here keep the cusp condition, which
+`IbukiyamaLevelFourCuspForm.lean` drops.
 
 ## Main results
 
@@ -66,9 +67,10 @@ lemma iSup_le_gradedModularForms_gamma0_four : ⨆ i,
 /-- **The theorem of Aoki, Hayashida and Ibukiyama on `Γ₀(4)` is the cusp condition for `f₁₁(2Ω)`
 and the inclusion `M_*(Γ₀(4)) ⊆ B + Y(2Ω) B + f₁₁(2Ω) B + f₁₁(2Ω) Y(2Ω) B`,
 `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`** (LMFDB `mf.siegel.family.gamma0_4`): the other parts of
-`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` are proved, and the cusp condition holds at the
-standard cusp (`SiegelUpperHalfSpace.Ibukiyama.siegelOperatorVanishes_f11_comp_double`, in
-`IbukiyamaPsiFourCusp.lean`). -/
+`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` are proved. So is the cusp condition
+(`SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`, in `IbukiyamaLevelFourCuspForm.lean`),
+which reduces the statement to the inclusion
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup`). -/
 lemma gamma0FourStructure_iff : Gamma0FourStructure ↔
     IsCuspForm (TauCeti.detPowerRep ℂ 2 11) (f11 ∘ double) ∧ gradedModularForms (gamma0 4) ≤ ⨆ i,
       (Algebra.adjoin ℂ (Set.range ![X, X ∘ double, f2 ∘ double, K ∘ double])).toSubmodule.map
@@ -138,9 +140,10 @@ condition for `f₁₁(2Ω)` and the inclusions `⊕_k M_k(Γ₀(4), ψ₄^k) �
 `M_*(Γ₀^{ψ₄}(4)) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω), f₁₁(2Ω)]` and
 `⊕_k M_{2k}(Γ₀(4), ψ₄) ⊆ f₁₁(2Ω) f₁(2Ω) B + f₁₁(2Ω) f₃(2Ω) B`, `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`**
 (LMFDB `mf.siegel.family.gamma0_4_psi_4`): the other parts of
-`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure` are proved, and the cusp condition holds
-at the standard cusp (`SiegelUpperHalfSpace.Ibukiyama.siegelOperatorVanishes_f11_comp_double`, in
-`IbukiyamaPsiFourCusp.lean`). -/
+`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure` are proved. So is the cusp condition
+(`SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`, in `IbukiyamaLevelFourCuspForm.lean`),
+which reduces the statement to the three inclusions
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`). -/
 lemma gamma0FourPsiFourStructure_iff : Gamma0FourPsiFourStructure ↔
     IsCuspForm (TauCeti.detPowerRep ℂ 2 11) (f11 ∘ double) ∧
       ⨆ k : ℕ, modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 4) (psi4Rat (Fin 2) ^ k) ≤

@@ -3,18 +3,20 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFo
 /-!
 # The Siegel operator of `f₁₁(2Ω)` at the standard cusp
 
-The form `f₁₁(2Ω) = f₆(2Ω) χ₅(2Ω)` of weight 11 on `Γ₀(4)` (LMFDB
-`mf.siegel.family.gamma0_4_psi_4`; the generator `χ₁₁ = f₁₁(2Ω)/4096` of Aoki and Ibukiyama, §5)
-is a cusp form. This file proves the cusp condition at the standard cusp: `Φ(f₁₁(2Ω)) = 0`, that is
-`f₁₁(2 diag(τ', it)) → 0` as `t → ∞`. At `W = 2 diag(τ', it)` the term `n` of the theta series of
-characteristic `(μ, ν)` has absolute value `e^{-π(2 Im(τ') x₁² + 2t x₂²)}`, `x = n + μ/2`, so every
-theta constant is bounded for `t ≥ 1` by the sum of these terms at `t = 1`, and when `μ₂` is odd,
-`x₂² ≥ 1/4` and the theta constant is at most `e^{-π(t - 1)/2}` times that sum. The factor
-`θ₀₁₀₀` of `χ₅` therefore tends to 0, and the other factors of `f₁₁` stay bounded.
+The form `f₁₁(2Ω) = f₆(2Ω) χ₅(2Ω)` of weight 11 on `Γ₀(4)` (LMFDB `mf.siegel.family.gamma0_4_psi_4`;
+the generator `χ₁₁ = f₁₁(2Ω)/2¹⁸` of Aoki and Ibukiyama, §5) is a cusp form. This file proves the
+cusp condition at the standard cusp: `Φ(f₁₁(2Ω)) = 0`, that is `f₁₁(2 diag(τ', it)) → 0` as `t → ∞`.
+At `W = 2 diag(τ', it)` the term `n` of the theta series of characteristic `(μ, ν)` has absolute
+value `e^{-π(2 Im(τ') x₁² + 2t x₂²)}`, `x = n + μ/2`, so every theta constant is bounded for `t ≥ 1`
+by the sum of these terms at `t = 1`, and when `μ₂` is odd, `x₂² ≥ 1/4` and the theta constant is at
+most `e^{-π(t - 1)/2}` times that sum. The factor `θ₀₁₀₀` of `χ₅` therefore tends to 0, and the
+other factors of `f₁₁` stay bounded.
 
-The cusp condition at the other cusps, `Φ(f₁₁(2Ω) ∣ γ) = 0` for every `γ ∈ Sp(4, ℚ)`, is not proved
-here: it needs the transformation of `f₁₁(2Ω)` under all of `Sp(4, ℤ)`, that is of `f₁₁` under the
-conjugates of `Sp(4, ℤ)` by `diag(2, 2, 1, 1)`.
+The cusp condition at the other cusps, `Φ(f₁₁(2Ω) ∣ γ) = 0` for every `γ ∈ Sp(4, ℚ)`, is proved in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm`
+(`SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`), from the bounds of this file at the
+points `2 diag(τ', it)`: `χ₅` is a cusp form on `Γ[2]`, so is `f₁₁ = f₆ χ₅`, and so is `f₁₁(2Ω)`, a
+constant multiple of the slash of `f₁₁` by `diag(2, 2, 1, 1)`.
 
 ## Main results
 

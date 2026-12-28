@@ -24,9 +24,9 @@ constants, `Γ[2]` is the normal closure of `ι₁(1, 0; 2, 1)` and `P(ℤ) ∩ 
   `N₁₁ + N₂₂` modulo 2, so `χ₅(pΩ) = (-1)^{N₁₁ + N₂₂} χ₅(Ω) = det(D)⁵ χ₅(Ω)`, since
   `det D = det(1 + 2N) ≡ 1 + 2(N₁₁ + N₂₂) (mod 4)` and `det D = ±1`.
 
-The space here is `M₅(Γ[2])`, as in Igusa's theorem and in the knowl; `χ₅` is moreover a cusp form,
-which is not proved here: the cusp condition `Φ(χ₅ ∣ γ) = 0` for all `γ ∈ Sp(4, ℚ)` needs the
-behaviour of the theta constants at the boundary.
+The space here is `M₅(Γ[2])`, as in Igusa's theorem and in the knowl; `χ₅` is moreover a cusp form
+(`SiegelUpperHalfSpace.Ibukiyama.chi5_mem_cuspForms`, in `IbukiyamaLevelFourCuspForm.lean`), as
+`Φ(χ₅) = 0` and every `g ∈ Sp(4, ℤ)` sends `χ₅` to a multiple of itself.
 
 ## Main definitions
 

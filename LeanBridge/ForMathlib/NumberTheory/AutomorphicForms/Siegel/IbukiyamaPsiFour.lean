@@ -34,9 +34,11 @@ independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` and that of `f₁(2Ω)`, `X
 directness of the decomposition in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum`, and the
 inclusions of the two rings and of the decomposition in the modules of forms in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions`, which
-reduces the statement to the cusp condition away from the standard cusp and the other inclusions;
-these are not proved.
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions`, and the
+cusp condition at every cusp in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm`, which
+reduces the statement to the other inclusions
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`); these are not proved.
 
 ## Main definitions
 
@@ -386,7 +388,8 @@ weight 5. An element `(A, B; 0, D)` of `P(ℤ)` acts on `2Ω` as `(A, 2B; 0, D)`
 this fixes `θ₀₀₀₁`, `θ₀₀₁₀`, `θ₀₀₁₁` and multiplies `χ₅` by `det(D)⁵ = det(D)¹¹`; the swap of the
 coordinates and the rotation by `(1, 1; 0, 1)` send `f₆` to `-f₆` and `χ₅` to `χ₅` and `-χ₅`, with
 `det D = -1` and `1`; and these elements generate `P(ℤ)`, which with `ι₁(1, 0; 4, 1)` generates
-`Γ₀(4)`. That `f₁₁(2Ω)` is a cusp form is proved only at the standard cusp. -/
+`Γ₀(4)`. It is moreover a cusp form (`SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`,
+in `IbukiyamaLevelFourCuspForm.lean`). -/
 lemma f11_comp_double_mem_gamma0_four : f11 ∘ double ∈ scalarModularForms 11 (gamma0 4) := by
   have hle : Gamma0 (Fin 2) 4 ≤ slashCharStabilizer (TauCeti.detPowerRep ℂ 2 11) (f11 ∘ double)
       (Gamma0 (Fin 2) 4) 1 := by
@@ -481,11 +484,11 @@ in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0FourPsiFour`, in
 `IbukiyamaLevelFourDirectSum.lean`). So is the field `algebraicIndependent`:
 `SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double`,
-in `IbukiyamaPsiFourGenerators.lean`. The two rings and the sum lie in the modules of forms, so the
-statement comes down to the cusp condition for `f₁₁(2Ω)` away from the standard cusp and the
-inclusions of the modules of forms in the rings and the sum
-(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff`, in
-`IbukiyamaLevelFourInclusions.lean`), which are not proved. -/
+in `IbukiyamaPsiFourGenerators.lean`. The two rings and the sum lie in the modules of forms, and the
+fifth field is `SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`, in
+`IbukiyamaLevelFourCuspForm.lean`, so the statement comes down to the inclusions of the modules of
+forms in the rings and the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`,
+in the same file), which are not proved. -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))
