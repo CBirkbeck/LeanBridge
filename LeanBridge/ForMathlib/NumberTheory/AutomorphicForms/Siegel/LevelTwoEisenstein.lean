@@ -20,7 +20,6 @@ Not proved here: that `E_{k,j}(Γ[2])` is stable under `S₆`, and the relation
 
 ## Main results
 
-* `SiegelUpperHalfSpace.isArithmetic_principal`: `Γ[2]` is arithmetic.
 * `SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_principal`: `M_{k,j}(Γ[2])` is
   finite-dimensional.
 * `SiegelUpperHalfSpace.finiteDimensional_cuspFormsKJ_principal`: `S_{k,j}(Γ[2])` is
@@ -30,16 +29,9 @@ Not proved here: that `E_{k,j}(Γ[2])` is stable under `S₆`, and the relation
   `M_{k,j}(Γ[2]) = S_{k,j}(Γ[2]) ⊕ E_{k,j}(Γ[2])`.
 -/
 
-open SymplecticGroup
-
-open scoped ComplexOrder TensorProduct
+open scoped TensorProduct
 
 namespace SiegelUpperHalfSpace
-
-/-- **The principal congruence subgroup `Γ[2]` is arithmetic.** -/
-lemma isArithmetic_principal : IsArithmetic IgusaLevelTwo.principal := by
-  have : (Gamma (Fin 2) 2).FiniteIndex := Subgroup.finiteIndex_ker _
-  exact isArithmetic_map (Gamma (Fin 2) 2)
 
 variable (k : ℤ) (j : ℕ)
 

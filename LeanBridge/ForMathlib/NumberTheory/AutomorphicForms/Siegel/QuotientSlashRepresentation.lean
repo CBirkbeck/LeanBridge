@@ -20,6 +20,8 @@ the isotypic multiplicities are defined in
 ## Main definitions
 
 * The instance `(SymplecticGroup.Gamma l N).Normal`: `Γ(N)` is normal in `Sp(2g, ℤ)`, as a kernel.
+* The instance `(SymplecticGroup.Gamma l N).FiniteIndex`: `Γ(N)` has finite index in `Sp(2g, ℤ)` for
+  `N ≠ 0`, as the kernel of a map to the finite group `Sp(2g, ℤ/Nℤ)`.
 * `SiegelUpperHalfSpace.intSlashInvariants`: the functions invariant under a subgroup of
   `Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.intSlashRep`: the representation `g ↦ (f ↦ f ∣_ρ g⁻¹)` of `Sp(2g, ℤ)` on
@@ -43,6 +45,9 @@ variable {l : Type*} [Fintype l] [DecidableEq l] {V : Type*} [AddCommGroup V] [M
 
 instance (N : ℕ) : (SymplecticGroup.Gamma l N).Normal :=
   MonoidHom.normal_ker _
+
+instance (N : ℕ) [NeZero N] : (SymplecticGroup.Gamma l N).FiniteIndex :=
+  Subgroup.finiteIndex_ker _
 
 /-- The space of functions `f : ℋ_g → V` invariant under the slash operator of weight `ρ` of a
 subgroup `Γ` of `Sp(2g, ℤ)`: `f ∣_ρ γ = f` for every `γ ∈ Γ`. -/

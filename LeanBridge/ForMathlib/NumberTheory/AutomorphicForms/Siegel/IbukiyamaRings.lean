@@ -7,19 +7,18 @@ import Mathlib.RingTheory.AlgebraicIndependent.Defs
 /-!
 # Rings of Siegel modular forms of degree 2 on `Γ₀(2)` and `Γ₀(4)`
 
-The graded rings of Siegel modular forms of degree 2 on the congruence subgroups `Γ₀(2)` and
-`Γ₀(4)` of `Sp(4, ℤ)` were determined by Ibukiyama, Aoki and Hayashida. Their generators are
-polynomials in the ten even theta constants `θ_{abcd}` of degree 2 (`thetaConstant`), evaluated at
-`Ω` or at `2Ω`, and the rings are free modules over polynomial rings in four algebraically
-independent generators. The structure theorems rest on dimension formulas; they are stated here,
-not proved.
+The graded rings of Siegel modular forms of degree 2 on the congruence subgroups `Γ₀(2)` and `Γ₀(4)`
+of `Sp(4, ℤ)` were determined by Ibukiyama, Aoki and Hayashida. Their generators are polynomials in
+the ten even theta constants `θ_{abcd}` of degree 2 (`thetaConstant`), evaluated at `Ω` or at `2Ω`,
+and the rings are free modules over polynomial rings in four algebraically independent generators.
+The structure theorems rest on dimension formulas; they are stated here, not proved.
 
 The formulas of the knowls were checked numerically: `X`, `Y`, `Z`, `K` transform as modular forms
 of weights 2, 4, 4, 6 under generators of `Γ₀(2)`, and `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`, `Y(2Ω)`,
 `f₁₁(2Ω)` as forms of weights 2, 2, 2, 6, 4, 11 under generators of `Γ₀(4)`, while `f₁(2Ω)` has
 weight 1 and character `ψ₄`. Four statements of the knowls are wrong as written: the theta formula
-for `χ₁₉` (replaced here by the Jacobian of `X`, `Y`, `Z`, `K`), the weight 4 of `f₂(2Ω)` (it is
-2), the list of generators of `M_*(Γ₀(4))`, which omits `Y(2Ω)`, and the decomposition of
+for `χ₁₉` (replaced here by the Jacobian of `X`, `Y`, `Z`, `K`), the weight 4 of `f₂(2Ω)` (it is 2),
+the list of generators of `M_*(Γ₀(4))`, which omits `Y(2Ω)`, and the decomposition of
 `⊕ M_{2k}(Γ₀(4), ψ₄)`, whose summand `Y(2Ω) B` has trivial character and whose
 `f₃ = (θ₀₀₀₀ θ₀₀₀₁ θ₀₀₁₁)²` is not modular (the swap of the two coordinates, which lies in `Γ₀(4)`,
 sends it to `(θ₀₀₀₀ θ₀₀₁₀ θ₀₀₁₁)²`); that decomposition is not formalised.
@@ -76,10 +75,10 @@ noncomputable def siegelParabolicDet : siegelParabolic l R →* Rˣ where
 
 variable (l) in
 /-- The character `ψ₄(γ) = (-4 / det D)` of `Γ₀(4)` (LMFDB `mf.siegel.family.gamma0_4_psi_4`): the
-nontrivial Dirichlet character `χ₋₄` modulo `4` applied to `det D`, for
-`γ = (A, B; C, D) ∈ Γ₀(4)`, where `det D` is odd since `C ≡ 0 (mod 4)`. The knowl names `ψ₄`
-without defining it; this is the definition of Hayashida and Ibukiyama, the analogue of the
-character `ψ₃(γ) = (-3 / det D)` of `Γ₀(3)` (LMFDB `mf.siegel.family.gamma0_3_psi_3`). -/
+nontrivial Dirichlet character `χ₋₄` modulo `4` applied to `det D`, for `γ = (A, B; C, D) ∈ Γ₀(4)`,
+where `det D` is odd since `C ≡ 0 (mod 4)`. The knowl names `ψ₄` without defining it; this is the
+definition of Hayashida and Ibukiyama, the analogue of the character `ψ₃(γ) = (-3 / det D)` of
+`Γ₀(3)` (LMFDB `mf.siegel.family.gamma0_3_psi_3`). -/
 noncomputable def psi4 : Gamma0 l 4 →* ℂˣ :=
   (Units.map (Int.castRingHom ℂ).toMonoidHom).comp <| ZMod.χ₄.toUnitHom.comp <|
     siegelParabolicDet.comp <|
@@ -104,8 +103,8 @@ noncomputable def directionalDeriv (E : Matrix l l ℂ) (F : SiegelUpperHalfSpac
   deriv (fun t : ℂ ↦ extend F (Ω.val + t • E)) 0
 
 /-- The **Jacobian** `det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω)` of four functions `Fᵢ` on `ℋ₂` of weights
-`kᵢ`, where `Ω = (τ, z; z, ω)`. For Siegel modular forms `Fᵢ` of weights `kᵢ` on `Γ`, it is a
-Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`
+`kᵢ`, where `Ω = (τ, z; z, ω)`. For Siegel modular forms `Fᵢ` of weights `kᵢ` on `Γ`, it is a Siegel
+modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` on `Γ`
 (`SiegelUpperHalfSpace.jacobianDet_mem_scalarModularForms`). -/
 noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → ℂ) (k : Fin 4 → ℕ)
     (Ω : SiegelUpperHalfSpace (Fin 2)) : ℂ :=
@@ -119,8 +118,8 @@ spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. It is a subalgebra: as
 (`SiegelUpperHalfSpace.one_mem_gradedModularFormsChar` and
 `SiegelUpperHalfSpace.mul_mem_gradedModularFormsChar`, in `ModularFormsMul.lean`). The sum is direct
 in degree 2 when `Γ` is arithmetic (`SymplecticGroup.IsArithmetic.iSupIndep_scalarModularForms`, in
-`IbukiyamaLevelFourGrading.lean`, and `SiegelUpperHalfSpace.iSupIndep_scalarModularForms` for
-`Sp(4, ℤ)`). -/
+`JacobianCriterion.lean`), in particular on `Sp(4, ℤ)`
+(`SiegelUpperHalfSpace.iSupIndep_scalarModularForms`). -/
 noncomputable def gradedModularForms : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, scalarModularForms k Γ
 
@@ -174,8 +173,8 @@ noncomputable def K : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 
 /-- The cusp form `χ₁₉` of weight 19 on `Γ₀(2)` (LMFDB `mf.siegel.family.gamma0_2`), taken as the
 Jacobian of `X`, `Y`, `Z`, `K`. The knowl gives the formula
-`χ₁₉ = θθ'(8YZ - X²T + YT + 1024ZT + 96T² - 8XK) / 32` in theta constants, which is not modular:
-the factor `θ' = (θ₁₀₀₀¹² + θ₁₀₀₁¹² + θ₁₁₀₀¹² + θ₁₁₁₁¹²) / 1536` is not an eigenvector of the
+`χ₁₉ = θθ'(8YZ - X²T + YT + 1024ZT + 96T² - 8XK) / 32` in theta constants, which is not modular: the
+factor `θ' = (θ₁₀₀₀¹² + θ₁₀₀₁¹² + θ₁₁₀₀¹² + θ₁₁₁₁¹²) / 1536` is not an eigenvector of the
 translation `Ω ↦ Ω + diag(0, 1)` of `Γ₀(2)`, which exchanges `θ₁₀₀₀¹²` and `θ₁₀₀₁¹²` and negates
 `θ₁₁₀₀¹²` and `θ₁₁₁₁¹²`. By the structure theorem, `M₁₉(Γ₀(2)) = ℂ χ₁₉`, and the Jacobian is a
 nonzero form of weight `2 + 4 + 4 + 6 + 3 = 19` (`SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`), so
@@ -206,19 +205,18 @@ noncomputable def f11 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 noncomputable def f2 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   theta 0 0 0 0 ^ 4
 
-/-- The form `f₁ = θ₀₀₀₀²` (LMFDB `mf.siegel.family.gamma0_4_psi_4`); `f₁(2Ω)` is a form of
-weight 1 and character `ψ₄` on `Γ₀(4)`. -/
+/-- The form `f₁ = θ₀₀₀₀²` (LMFDB `mf.siegel.family.gamma0_4_psi_4`); `f₁(2Ω)` is a form of weight 1
+and character `ψ₄` on `Γ₀(4)`. -/
 noncomputable def f1 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   theta 0 0 0 0 ^ 2
 
 /-- **Ibukiyama's theorem on `Γ₀(2)`** (LMFDB `mf.siegel.family.gamma0_2`), as a statement: `X`,
-`Y`, `Z`, `K` are modular forms of weights 2, 4, 4, 6 on `Γ₀(2)` and `χ₁₉` is a cusp form of
-weight 19, the forms `X`, `Y`, `Z`, `K` are algebraically independent, and the graded ring of
-modular forms on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of
-Ibukiyama, whose proof rests on dimension formulas. Its first five fields are proved, so it is
-equivalent to the last (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`), of which the
-algebraic independence of `X`, `Y`, `Z`, `K`
-(`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`, in
+`Y`, `Z`, `K` are modular forms of weights 2, 4, 4, 6 on `Γ₀(2)` and `χ₁₉` is a cusp form of weight
+19, the forms `X`, `Y`, `Z`, `K` are algebraically independent, and the graded ring of modular forms
+on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of Ibukiyama, whose
+proof rests on dimension formulas. Its first five fields are proved, so it is equivalent to the last
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`), of which the algebraic independence of
+`X`, `Y`, `Z`, `K` (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`, in
 `IbukiyamaLevelTwoGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19`, in `IbukiyamaDirectSum.lean`) are proved: it
 comes down to the inclusion of `M_*(Γ₀(2))` in the sum
@@ -231,15 +229,15 @@ structure Gamma0TwoStructure : Prop where
   chi19_mem : chi19 ∈ cuspForms (TauCeti.detPowerRep ℂ 2 19) (gamma0 2) 1
   isFreeOverAdjoin : IsFreeOverAdjoin (gradedModularForms (gamma0 2)) ![X, Y, Z, K] ![1, chi19]
 
-/-- **The theorem of Aoki, Hayashida and Ibukiyama on `Γ₀(4)`** (LMFDB
-`mf.siegel.family.gamma0_4`), as a statement: `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`, `Y(2Ω)` are modular
-forms on `Γ₀(4)` of weights 2, 2, 2, 6, 4 and `f₁₁(2Ω)` is a cusp form of weight 11, the forms `X`,
-`X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` are algebraically independent, and with `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`,
-`M_*(Γ₀(4)) = B ⊕ Y(2Ω) B ⊕ f₁₁(2Ω) B ⊕ f₁₁(2Ω) Y(2Ω) B`. The knowl gives `f₂(2Ω)` the weight 4,
-but `f₂ = θ₀₀₀₀⁴` has weight 2, and it leaves `Y(2Ω)` out of its list of generators, although
-`Y(2Ω)` is not a polynomial in the listed ones (as their Fourier expansions in weight 4 show). Its
-first five fields are proved, in `IbukiyamaGamma0.lean`, and so are the algebraic independence of
-`X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
+/-- **The theorem of Aoki, Hayashida and Ibukiyama on `Γ₀(4)`** (LMFDB `mf.siegel.family.gamma0_4`),
+as a statement: `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`, `Y(2Ω)` are modular forms on `Γ₀(4)` of weights 2,
+2, 2, 6, 4 and `f₁₁(2Ω)` is a cusp form of weight 11, the forms `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` are
+algebraically independent, and with `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`,
+`M_*(Γ₀(4)) = B ⊕ Y(2Ω) B ⊕ f₁₁(2Ω) B ⊕ f₁₁(2Ω) Y(2Ω) B`. The knowl gives `f₂(2Ω)` the weight 4, but
+`f₂ = θ₀₀₀₀⁴` has weight 2, and it leaves `Y(2Ω)` out of its list of generators, although `Y(2Ω)` is
+not a polynomial in the listed ones (as their Fourier expansions in weight 4 show). Its first five
+fields are proved, in `IbukiyamaGamma0.lean`, and so are the algebraic independence of `X`, `X(2Ω)`,
+`f₂(2Ω)`, `K(2Ω)`
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
 in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0Four`, in `IbukiyamaLevelFourDirectSum.lean`), and

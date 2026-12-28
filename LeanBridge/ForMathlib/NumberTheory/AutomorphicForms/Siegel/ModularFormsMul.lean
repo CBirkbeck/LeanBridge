@@ -16,6 +16,7 @@ easy inclusions in the structure theorems of Ibukiyama, Aoki and Hayashida on `�
 ## Main results
 
 * `SiegelUpperHalfSpace.mul_mem_modularForms`: `M_k(Γ, ψ) M_l(Γ, ψ') ⊆ M_{k + l}(Γ, ψψ')`.
+* `SiegelUpperHalfSpace.slash_detPowerRep_mul`: `(fg) ∣_{k + l} γ = (f ∣_k γ)(g ∣_l γ)`.
 -/
 
 open Matrix
@@ -33,6 +34,18 @@ lemma mul_mem_modularForms (hf : f ∈ modularForms (TauCeti.detPowerRep ℂ n k
     f * g ∈ modularForms (TauCeti.detPowerRep ℂ n (k + l)) Γ (ψ * ψ') := by
   refine ⟨hf.1.mul hg.1, fun γ τ ↦ ?_⟩
   simp [hf.2, hg.2, zpow_add₀ (isUnit_det_denom _ _).ne_zero]
+  ring1
+
+variable (f g) in
+/-- **The slash operators of scalar weight are multiplicative** (LMFDB `mf.siegel.slash.op`): for
+`γ ∈ Sp(2n, ℝ)` and `f, g : ℋ_n → ℂ`, `(fg) ∣_{k + l} γ = (f ∣_k γ)(g ∣_l γ)`, as
+`det(CΩ + D)^{-(k + l)} = det(CΩ + D)^{-k} det(CΩ + D)^{-l}`. -/
+lemma slash_detPowerRep_mul (γ : symplecticGroup (Fin n) ℝ) :
+    slash (TauCeti.detPowerRep ℂ n (k + l)) γ (f * g) =
+      slash (TauCeti.detPowerRep ℂ n k) γ f * slash (TauCeti.detPowerRep ℂ n l) γ g := by
+  funext τ
+  simp only [Pi.mul_apply, slash_apply, TauCeti.detPowerRep_apply, Units.val_zpow_eq_zpow_val,
+    zpow_add₀ (Units.ne_zero _)]
   ring1
 
 lemma one_mem_modularForms : 1 ∈ modularForms (TauCeti.detPowerRep ℂ n 0) Γ 1 :=

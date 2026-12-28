@@ -34,16 +34,7 @@ namespace SiegelUpperHalfSpace
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (GL (Fin 2) ℂ) V)
     (M p : ℕ+) {F : slashInvariantsOf ρ (gspPlusGL (Fin 2)) (heckeGammaOf (paramodularLevel M))}
-    {f g : SiegelUpperHalfSpace (Fin 2) → V}
-
-private lemma IsCuspForm.add (hf : IsCuspForm ρ f) (hg : IsCuspForm ρ g) : IsCuspForm ρ (f + g) :=
-  fun γ ↦ by
-    rw [slash_add]
-    exact (hf γ).add (hg γ)
-
-private lemma isCuspForm_zero : IsCuspForm ρ (0 : SiegelUpperHalfSpace (Fin 2) → V) := fun γ ↦ by
-  rw [slash_zero]
-  exact siegelOperatorVanishes_zero
+    {f : SiegelUpperHalfSpace (Fin 2) → V}
 
 lemma IsCuspForm.slash (hf : IsCuspForm ρ f) (γ : symplecticGroup (Fin 2) ℚ) :
     IsCuspForm ρ (slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) γ) f) := fun δ ↦ by
@@ -72,7 +63,7 @@ lemma levelRaisingTheta_mem_paramodularCuspForms
   rw [levelRaisingTheta, coe_doubleCosetOperator]
   · exact Finset.sum_induction _ IsHolomorphic (fun _ _ ↦ IsHolomorphic.add) isHolomorphic_zero
       fun _ _ ↦ hρ _ _ hF.1.1
-  · refine Finset.sum_induction _ (IsCuspForm ρ) (fun _ _ ↦ IsCuspForm.add ρ) (isCuspForm_zero ρ)
+  · refine Finset.sum_induction _ (IsCuspForm ρ) (fun _ _ ↦ IsCuspForm.add) isCuspForm_zero
       fun v _ ↦ ?_
     have hle (Γ : Subgroup (symplecticGroup (Fin 2) ℚ)) :
         heckeGammaOf Γ ≤ (⊤ : Subgroup (symplecticGroup (Fin 2) ℚ)).map (spRatToGL (Fin 2)) :=

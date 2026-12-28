@@ -19,6 +19,12 @@ slash operator of `ρ` and `Φ(G)(τ') = lim_{t → ∞} G(diag(τ', it))` is th
 * `SiegelUpperHalfSpace.IsCuspForm` (LMFDB `mf.siegel.cusp_form_degree2`): cusp forms of degree 2.
 * `SiegelUpperHalfSpace.cuspForms` and `SiegelUpperHalfSpace.cuspFormsKJ` (LMFDB
   `mf.siegel.cusp_form_degree2`): the spaces `S_ρ(Γ, ψ)` and `S_{k,j}(Γ)` of degree 2.
+
+## Main results
+
+* `SiegelUpperHalfSpace.IsCuspForm.add`, `SiegelUpperHalfSpace.isCuspForm_zero` and
+  `SiegelUpperHalfSpace.IsCuspForm.const_smul`: sums, zero and multiples of cusp forms are cusp
+  forms.
 -/
 
 open Filter Module
@@ -102,21 +108,30 @@ def IsCuspForm : Prop :=
   ∀ γ : Matrix.symplecticGroup (Fin 2) ℚ,
     SiegelOperatorVanishes (slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) γ) F)
 
+variable {ρ} in
+/-- **Sums of cusp forms are cusp forms** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+lemma IsCuspForm.add (hF : IsCuspForm ρ F) (hG : IsCuspForm ρ G) : IsCuspForm ρ (F + G) :=
+  fun γ ↦ slash_add ρ _ F G ▸ (hF γ).add (hG γ)
+
+variable {ρ} in
+/-- **The zero function is a cusp form** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+lemma isCuspForm_zero : IsCuspForm ρ 0 :=
+  fun γ ↦ by simpa [slash_zero] using siegelOperatorVanishes_zero
+
+variable {ρ} in
+/-- **Multiples of cusp forms are cusp forms** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+lemma IsCuspForm.const_smul (hF : IsCuspForm ρ F) (c : ℂ) : IsCuspForm ρ (c • F) :=
+  fun γ ↦ slash_smul ρ _ F c ▸ (hF γ).const_smul c
+
 /-- The space `S_ρ(Γ, ψ)` of **Siegel cusp forms of degree 2** (LMFDB
 `mf.siegel.cusp_form_degree2`) with character `ψ` and weight `ρ` on a subgroup `Γ` of `Sp(4, ℚ)`:
 the Siegel modular forms `F ∈ M_ρ(Γ, ψ)` with `Φ(F ∣_ρ γ) = 0` for every `γ ∈ Sp(4, ℚ)`. The LMFDB
 allows arithmetic subgroups of `GSp(4, ℚ)`; see `modularForms`. -/
 def cuspForms : Submodule ℂ (SiegelUpperHalfSpace (Fin 2) → V) where
   carrier := {F | F ∈ modularForms ρ Γ ψ ∧ IsCuspForm ρ F}
-  add_mem' {F G} hF hG := ⟨add_mem hF.1 hG.1, fun γ ↦ by
-    rw [slash_add]
-    exact (hF.2 γ).add (hG.2 γ)⟩
-  zero_mem' := ⟨zero_mem _, fun γ ↦ by
-    rw [slash_zero]
-    exact siegelOperatorVanishes_zero⟩
-  smul_mem' c F hF := ⟨Submodule.smul_mem _ c hF.1, fun γ ↦ by
-    rw [slash_smul]
-    exact (hF.2 γ).const_smul c⟩
+  add_mem' hF hG := ⟨add_mem hF.1 hG.1, hF.2.add hG.2⟩
+  zero_mem' := ⟨zero_mem _, isCuspForm_zero⟩
+  smul_mem' c _ hF := ⟨Submodule.smul_mem _ c hF.1, hF.2.const_smul c⟩
 
 lemma cuspForms_le_modularForms : cuspForms ρ Γ ψ ≤ modularForms ρ Γ ψ :=
   fun _ hF ↦ hF.1

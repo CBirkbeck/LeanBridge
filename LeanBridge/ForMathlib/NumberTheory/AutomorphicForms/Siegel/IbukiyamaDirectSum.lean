@@ -28,14 +28,14 @@ of four distinct degrees for the grading by the parities of the exponents of `X�
 
 ## Main results
 
-* `SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19`: the sum
-  `ℂ[X, Y, Z, K] + χ₁₉ ℂ[X, Y, Z, K]` is direct.
+* `SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19`: the sum `ℂ[X, Y, Z, K] + χ₁₉ ℂ[X, Y, Z, K]`
+  is direct.
 * `SiegelUpperHalfSpace.Ibukiyama.iSup_le_gradedModularForms_gamma0_two`:
   `ℂ[X, Y, Z, K] + χ₁₉ ℂ[X, Y, Z, K] ⊆ M_*(Γ₀(2))`.
 * `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_iSup_eq` and
-  `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup`: Ibukiyama's theorem on `Γ₀(2)`
-  is the equality `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`, or the inclusion of
-  `M_*(Γ₀(2))` in the sum.
+  `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup`: Ibukiyama's theorem on `Γ₀(2)` is
+  the equality `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`, or the inclusion of `M_*(Γ₀(2))` in
+  the sum.
 * `SiegelUpperHalfSpace.IbukiyamaThree.algebraicIndependent_alpha1_sq_beta3_sq_gamma4_delta3_sq`:
   `α₁²`, `β₃²`, `γ₄`, `δ₃²` are algebraically independent.
 * `SiegelUpperHalfSpace.IbukiyamaThree.iSupIndep_gamma0Three` and
@@ -299,8 +299,8 @@ lemma iSupIndep_gamma0Three : iSupIndep fun i ↦
     fun i ↦ by fin_cases i <;> simp [parityMonomial, ZMod.val_one]
 
 /-- **The sum `Cα₁ + Cβ₃ + Cδ₃ + Cα₁β₃δ₃ + Cχ₁₄ + Cα₁β₃χ₁₄ + Cα₁δ₃χ₁₄ + Cβ₃δ₃χ₁₄`,
-`C = ℂ[α₁², β₃², γ₄, δ₃²]`, in Ibukiyama's theorem on `Γ₀(3)` with character `ψ₃` is direct**
-(LMFDB `mf.siegel.family.gamma0_3_psi_3`), the field `iSupIndep` of the field `isFreeOverAdjoin` of
+`C = ℂ[α₁², β₃², γ₄, δ₃²]`, in Ibukiyama's theorem on `Γ₀(3)` with character `ψ₃` is direct** (LMFDB
+`mf.siegel.family.gamma0_3_psi_3`), the field `iSupIndep` of the field `isFreeOverAdjoin` of
 `SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreePsi3Structure`, by parity as for
 `SiegelUpperHalfSpace.IbukiyamaThree.iSupIndep_gamma0Three`. -/
 lemma iSupIndep_gamma0ThreePsi3 : iSupIndep fun i ↦
@@ -433,8 +433,8 @@ lemma gamma0ThreeStructure_iff_le_iSup : Gamma0ThreeStructure ↔
           beta3 * chi14, delta3 * chi14, alpha1 * beta3 * delta3 * chi14] i)) :=
   gamma0ThreeStructure_iff_iSup_eq.trans iSup_le_gradedModularForms.ge_iff_eq.symm
 
-/-- **Ibukiyama's theorem on `Γ₀(3)` with character `ψ₃` is the inclusion of `⊕_k M_k(Γ₀(3), ψ₃)`
-in the sum `Cα₁ + Cβ₃ + Cδ₃ + Cα₁β₃δ₃ + Cχ₁₄ + Cα₁β₃χ₁₄ + Cα₁δ₃χ₁₄ + Cβ₃δ₃χ₁₄`,
+/-- **Ibukiyama's theorem on `Γ₀(3)` with character `ψ₃` is the inclusion of `⊕_k M_k(Γ₀(3), ψ₃)` in
+the sum `Cα₁ + Cβ₃ + Cδ₃ + Cα₁β₃δ₃ + Cχ₁₄ + Cα₁β₃χ₁₄ + Cα₁δ₃χ₁₄ + Cβ₃δ₃χ₁₄`,
 `C = ℂ[α₁², β₃², γ₄, δ₃²]`** (LMFDB `mf.siegel.family.gamma0_3_psi_3`). -/
 lemma gamma0ThreePsi3Structure_iff_le_iSup : Gamma0ThreePsi3Structure ↔
     gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2)) ≤ ⨆ i,

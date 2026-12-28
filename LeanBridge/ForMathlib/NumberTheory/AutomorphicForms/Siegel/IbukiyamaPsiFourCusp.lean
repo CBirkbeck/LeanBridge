@@ -95,6 +95,18 @@ lemma tendsto_theta_double_diagPoint :
   filter_upwards [eventually_ge_atTop ⟨1, Set.mem_Ioi.mpr one_pos⟩] with s hs
   exact norm_thetaConstant_double_diagPoint_le τ' ![a, 1] ![c, d] s hc hs
 
+lemma isLittleO_chi5_double_diagPoint :
+    (fun s : Set.Ioi (0 : ℝ) ↦ chi5 (double (diagPoint τ' s))) =o[atTop] fun _ ↦ (1 : ℂ) := by
+  simpa [chi5] using ((((((((((isBigO_theta_double_diagPoint τ' 0 0 0 0).mul
+    (isBigO_theta_double_diagPoint τ' 0 0 0 1)).mul (isBigO_theta_double_diagPoint τ' 0 0 1 0)).mul
+      (isBigO_theta_double_diagPoint τ' 0 0 1 1)).mul_isLittleO
+        ((isLittleO_one_iff ℂ).mpr (tendsto_theta_double_diagPoint τ' 0 0 0))).mul_isBigO
+          (isBigO_theta_double_diagPoint τ' 0 1 1 0)).mul_isBigO
+            (isBigO_theta_double_diagPoint τ' 1 0 0 0)).mul_isBigO
+              (isBigO_theta_double_diagPoint τ' 1 0 0 1)).mul_isBigO
+                (isBigO_theta_double_diagPoint τ' 1 1 0 0)).mul_isBigO
+                  (isBigO_theta_double_diagPoint τ' 1 1 1 1))
+
 /-- **`f₁₁(2Ω)` vanishes at the standard cusp**: `f₁₁(2 diag(τ', it)) → 0` as `t → ∞`. The factor
 `θ₀₁₀₀(2 diag(τ', it))` of `χ₅(2 diag(τ', it))` tends to 0, as `e^{-π(t - 1)/2}`, and the other
 theta constants of `f₁₁ = f₆ χ₅` are bounded for `t ≥ 1`. -/
@@ -108,20 +120,8 @@ lemma tendsto_f11_double_diagPoint :
           ((isBigO_theta_double_diagPoint τ' 0 0 1 1).pow 4))).mul
             (((isBigO_theta_double_diagPoint τ' 0 0 1 0).pow 4).sub
               ((isBigO_theta_double_diagPoint τ' 0 0 1 1).pow 4))
-  have h5 : (fun s : Set.Ioi (0 : ℝ) ↦ chi5 (double (diagPoint τ' s))) =o[atTop]
-      fun _ ↦ (1 : ℂ) := by
-    simpa [chi5] using ((((((((((isBigO_theta_double_diagPoint τ' 0 0 0 0).mul
-      (isBigO_theta_double_diagPoint τ' 0 0 0 1)).mul
-        (isBigO_theta_double_diagPoint τ' 0 0 1 0)).mul
-          (isBigO_theta_double_diagPoint τ' 0 0 1 1)).mul_isLittleO
-            ((isLittleO_one_iff ℂ).mpr (tendsto_theta_double_diagPoint τ' 0 0 0))).mul_isBigO
-              (isBigO_theta_double_diagPoint τ' 0 1 1 0)).mul_isBigO
-                (isBigO_theta_double_diagPoint τ' 1 0 0 0)).mul_isBigO
-                  (isBigO_theta_double_diagPoint τ' 1 0 0 1)).mul_isBigO
-                    (isBigO_theta_double_diagPoint τ' 1 1 0 0)).mul_isBigO
-                      (isBigO_theta_double_diagPoint τ' 1 1 1 1))
   rw [← isLittleO_one_iff ℂ]
-  simpa [f11] using h6.mul_isLittleO h5
+  simpa [f11] using h6.mul_isLittleO (isLittleO_chi5_double_diagPoint τ')
 
 /-- **The Siegel operator kills `f₁₁(2Ω)`** (LMFDB `mf.siegel.family.gamma0_4_psi_4`):
 `Φ(f₁₁(2Ω)) = 0`, the cusp condition for `f₁₁(2Ω)` at the standard cusp, `γ = 1`. -/

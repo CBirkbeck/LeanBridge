@@ -1,6 +1,6 @@
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticSiegelOperator
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp
-import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein
 
 /-!
 # `f₁₁(2Ω)` is a cusp form on `Γ₀(4)`
@@ -31,12 +31,10 @@ the first.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.slash_detPowerRep_mul`: `(uv) ∣_{k + l} γ = (u ∣_k γ)(v ∣_l γ)`.
 * `SiegelUpperHalfSpace.siegelOperatorVanishes_iff_tendsto`: `Φ(f) = 0` for `f : ℋ₂ → ℂ` exactly
   when `f(diag(τ', it)) → 0`.
 * `SiegelUpperHalfSpace.SiegelOperatorVanishes.mul_left`: `Φ(fg) = 0` when `f` is a modular form on
   an arithmetic subgroup and `Φ(g) = 0`.
-* `SiegelUpperHalfSpace.IsCuspForm.const_smul`: multiples of cusp forms are cusp forms.
 * `SiegelUpperHalfSpace.IsCuspForm.mul_left`: a modular form times a cusp form is a cusp form.
 * `SiegelUpperHalfSpace.IsCuspForm.comp_double`: `F(2Ω)` is a cusp form when `F` is one.
 * `SiegelUpperHalfSpace.Ibukiyama.tendsto_chi5_diagPoint`: `χ₅(diag(τ', it)) → 0` as `t → ∞`.
@@ -71,18 +69,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ (G
   {F : SiegelUpperHalfSpace (Fin 2) → V} {Γ : Subgroup (symplecticGroup (Fin 2) ℚ)}
   {f g : SiegelUpperHalfSpace (Fin 2) → ℂ} {k l : ℤ}
 
-/-! ### Products, multiples and doubles of cusp forms -/
-
-/-- **The slash operators of scalar weight are multiplicative** (LMFDB `mf.siegel.slash.op`): for
-`γ ∈ Sp(2n, ℝ)` and `u, v : ℋ_n → ℂ`, `(uv) ∣_{k + l} γ = (u ∣_k γ)(v ∣_l γ)`, as
-`det(CΩ + D)^{-(k + l)} = det(CΩ + D)^{-k} det(CΩ + D)^{-l}`. -/
-lemma slash_detPowerRep_mul {n : ℕ} (γ : symplecticGroup (Fin n) ℝ)
-    (u v : SiegelUpperHalfSpace (Fin n) → ℂ) : slash (TauCeti.detPowerRep ℂ n (k + l)) γ (u * v) =
-      slash (TauCeti.detPowerRep ℂ n k) γ u * slash (TauCeti.detPowerRep ℂ n l) γ v := by
-  funext τ
-  simp only [Pi.mul_apply, slash_apply, TauCeti.detPowerRep_apply, Units.val_zpow_eq_zpow_val,
-    zpow_add₀ (Units.ne_zero _)]
-  ring1
+/-! ### Products and doubles of cusp forms -/
 
 /-- **The Siegel operator of a scalar-valued function** `f : ℋ₂ → ℂ` vanishes exactly when
 `f(diag(τ', it)) → 0` as `t → ∞` for every `τ'` (LMFDB `mf.siegel.phi`), as the linear forms on `ℂ`
@@ -102,10 +89,6 @@ lemma SiegelOperatorVanishes.mul_left (hg : SiegelOperatorVanishes g) (hΓ : IsA
   refine siegelOperatorVanishes_iff_tendsto.mpr fun τ' ↦ ?_
   simpa using (tendsto_dual_diagPoint τ' LinearMap.id ha
     (koecherPrinciple _ hΓ (by simp) f hf a ha)).mul (hg τ' LinearMap.id)
-
-/-- **Multiples of cusp forms are cusp forms** (LMFDB `mf.siegel.cusp_form_degree2`). -/
-lemma IsCuspForm.const_smul (hF : IsCuspForm ρ F) (c : ℂ) : IsCuspForm ρ (c • F) :=
-  fun γ ↦ by simpa [slash_smul] using (hF γ).const_smul c
 
 /-- **A modular form times a cusp form is a cusp form** (LMFDB `mf.siegel.cusp_form_degree2`): for
 `f ∈ M_k(Γ)` on an arithmetic subgroup `Γ` and a cusp form `g` of weight `l`, `fg` is a cusp form of
@@ -150,19 +133,8 @@ lemma tendsto_chi5_diagPoint (τ' : ℍ) :
     SiegelUpperHalfSpace.ext <| by
       ext i j
       fin_cases i <;> fin_cases j <;> simp [diagPoint, double, s] <;> ring1
-  have h5 :
-      (fun t : Set.Ioi (0 : ℝ) ↦ chi5 (double (diagPoint τ'' t))) =o[atTop] fun _ ↦ (1 : ℂ) := by
-    simpa [chi5] using ((((((((((isBigO_theta_double_diagPoint τ'' 0 0 0 0).mul
-      (isBigO_theta_double_diagPoint τ'' 0 0 0 1)).mul
-        (isBigO_theta_double_diagPoint τ'' 0 0 1 0)).mul
-          (isBigO_theta_double_diagPoint τ'' 0 0 1 1)).mul_isLittleO
-            ((isLittleO_one_iff ℂ).mpr (tendsto_theta_double_diagPoint τ'' 0 0 0))).mul_isBigO
-              (isBigO_theta_double_diagPoint τ'' 0 1 1 0)).mul_isBigO
-                (isBigO_theta_double_diagPoint τ'' 1 0 0 0)).mul_isBigO
-                  (isBigO_theta_double_diagPoint τ'' 1 0 0 1)).mul_isBigO
-                    (isBigO_theta_double_diagPoint τ'' 1 1 0 0)).mul_isBigO
-                      (isBigO_theta_double_diagPoint τ'' 1 1 1 1))
-  exact (((isLittleO_one_iff ℂ).mp h5).comp hs).congr fun t ↦ congrArg chi5 (e t).symm
+  exact (((isLittleO_one_iff ℂ).mp (isLittleO_chi5_double_diagPoint τ'')).comp hs).congr fun t ↦
+    congrArg chi5 (e t).symm
 
 /-- **The Siegel operator kills `χ₅`** (LMFDB `mf.siegel.family.gamma0_4`): `Φ(χ₅) = 0`, the cusp
 condition for `χ₅` at the standard cusp. -/
@@ -172,9 +144,8 @@ lemma siegelOperatorVanishes_chi5 : SiegelOperatorVanishes chi5 :=
 /-- **`χ₅` is a cusp form** (LMFDB `mf.siegel.family.gamma_2`, `mf.siegel.family.gamma0_4`): every
 `g ∈ Sp(4, ℤ)` sends `χ₅` to a multiple of itself in weight 5, so `Φ(χ₅ ∣ g) = 0`, and `χ₅` is a
 modular form on the image of the normal subgroup `Γ[2]` of finite index. -/
-lemma isCuspForm_chi5 : IsCuspForm (TauCeti.detPowerRep ℂ 2 5) chi5 := by
-  have : (Gamma (Fin 2) 2).FiniteIndex := Subgroup.finiteIndex_ker _
-  exact isCuspForm_of_forall_siegelOperatorVanishes_slash (fun g _ hf ↦ hf.slash_detPowerRep g 5)
+lemma isCuspForm_chi5 : IsCuspForm (TauCeti.detPowerRep ℂ 2 5) chi5 :=
+  isCuspForm_of_forall_siegelOperatorVanishes_slash (fun g _ hf ↦ hf.slash_detPowerRep g 5)
     chi5_mem_scalarModularForms fun g ↦ (exists_slash_chi5_eq_smul g).elim fun c hc ↦ hc ▸
       siegelOperatorVanishes_chi5.const_smul c
 

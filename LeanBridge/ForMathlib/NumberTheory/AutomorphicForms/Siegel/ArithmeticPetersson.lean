@@ -20,6 +20,7 @@ complement.
   subgroup of finite index of `Sp(4, ℤ)`.
 * `SiegelUpperHalfSpace.isArithmetic_map`: the image of a subgroup of finite index of `Sp(4, ℤ)` is
   arithmetic.
+* `SiegelUpperHalfSpace.isArithmetic_principal`: `Γ[2]` is arithmetic.
 * `SiegelUpperHalfSpace.slash_mem_modularForms_map`, `SiegelUpperHalfSpace.slash_mem_cuspForms_map`:
   the slash operators of `Sp(4, ℤ)` preserve the modular forms and the cusp forms on the image of a
   normal subgroup.
@@ -63,6 +64,10 @@ lemma isArithmetic_map (H : Subgroup (symplecticGroup (Fin 2) ℤ)) [H.FiniteInd
     exact index_ne_zero_of_finite
   · rw [e, relIndex_eq_one.mpr (map_mono le_top)]
     exact one_ne_zero
+
+/-- **The principal congruence subgroup `Γ[2]` is arithmetic.** -/
+lemma isArithmetic_principal : IsArithmetic IgusaLevelTwo.principal :=
+  isArithmetic_map _
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ (GL (Fin 2) ℂ) V}
     {b : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ} {F G : SiegelUpperHalfSpace (Fin 2) → V}

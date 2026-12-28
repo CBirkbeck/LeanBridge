@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoLeadingFormOrder
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaChi35
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaCuspForms
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.JacobianCriterion
 
 /-!
 # The order of vanishing of Siegel modular forms of degree 2 along the diagonal
@@ -44,7 +45,7 @@ The sum over the weights `k ≥ 0` of the spaces `M_k(Sp(4, ℤ))` is direct, as
   and Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
 -/
 
-open Matrix ModularForm MvPolynomial SpecialLinearGroup SymplecticGroup UpperHalfPlane
+open Matrix ModularForm MvPolynomial SymplecticGroup UpperHalfPlane
 
 variable {n : ℕ} {Γ : Subgroup (symplecticGroup (Fin n) ℚ)} {k m : ℤ}
   {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {i j ν : ℕ} {τ ω : ℍ} {P : MvPolynomial (Fin 3) ℂ}
@@ -64,27 +65,8 @@ instance : SetLike.GradedMonoid fun k : ℤ ↦ scalarModularForms k Γ where
 `F(γZ) = (mτ + 1) ^ k F(Z)` for a form `F` of weight `k`, so that the terms of a vanishing sum are
 the coefficients of a polynomial with the infinitely many roots `mτ + 1`. -/
 lemma iSupIndep_scalarModularForms :
-    iSupIndep fun k : ℕ ↦ scalarModularForms k (integral (Fin 2)) := by
-  classical
-  refine iSupIndep_of_dfinsupp_lsum_injective _ ((injective_iff_map_eq_zero _).mpr fun v hv ↦ ?_)
-  ext k Z
-  have hv' (W : SiegelUpperHalfSpace (Fin 2)) : ∑ i ∈ v.support, (v i : _ → ℂ) W = 0 := by
-    simpa [DFinsupp.sumAddHom_apply, DFinsupp.sum] using congrFun hv W
-  have h (m : ℕ) : (∑ i ∈ v.support, Polynomial.C ((v i : _ → ℂ) Z) * Polynomial.X ^ i).eval
-      (m * Z.val 0 0 + 1) = 0 := by
-    rw [← hv' (SymplecticGroup.map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent m)) • Z),
-      Polynomial.eval_finsetSum]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [apply_smul_embedFirst _ _ (v i).2, denom_toJacobiPoint, Polynomial.eval_mul,
-      Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, mul_comm, zpow_natCast]
-    simp [coe_lowerUnipotent]
-  have hP : ∑ i ∈ v.support, Polynomial.C ((v i : _ → ℂ) Z) * Polynomial.X ^ i = 0 :=
-    Polynomial.eq_zero_of_infinite_isRoot _ <| Set.infinite_of_injective_forall_mem
-      (f := fun m : ℕ ↦ (m : ℂ) * Z.val 0 0 + 1) (fun _ _ hmn ↦ by
-        exact_mod_cast mul_right_cancel₀ (toJacobiPoint Z).1.ne_zero (add_right_cancel hmn)) h
-  by_cases hk : k ∈ v.support
-  · simpa [hk] using congrArg (fun p : Polynomial ℂ ↦ p.coeff k) hP
-  · simp [DFinsupp.notMem_support_iff.mp hk]
+    iSupIndep fun k : ℕ ↦ scalarModularForms k (integral (Fin 2)) :=
+  (isArithmetic_integral _).iSupIndep_scalarModularForms
 
 /-- **A Siegel modular form of weight `k` on `Sp(4, ℤ)` vanishing to order `ν` along the diagonal
 is zero if `k < 5ν`**: each Taylor coefficient `f_i` with `i ≥ ν` is in turn a modular form of

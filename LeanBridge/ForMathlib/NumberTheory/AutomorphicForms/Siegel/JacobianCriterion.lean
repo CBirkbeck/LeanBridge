@@ -40,6 +40,8 @@ the diagonal (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_3`,
 * `SiegelUpperHalfSpace.directionalDeriv_aeval`: the chain rule for polynomials in holomorphic
   functions.
 * `SiegelUpperHalfSpace.algebraicIndependent_of_jacobianDet_ne_zero`: the Jacobian criterion.
+* `SymplecticGroup.IsArithmetic.iSupIndep_scalarModularForms`: on an arithmetic subgroup of
+  `Sp(4, ℚ)`, Siegel modular forms of distinct weights are independent.
 
 ## References
 
@@ -232,4 +234,43 @@ lemma algebraicIndependent_of_jacobianDet_ne_zero (hΓ : IsArithmetic Γ)
       (weightedHomogeneousComponent_isWeightedHomogeneous n R)
       (aeval_weightedHomogeneousComponent_eq_zero hΓ hf hR)
 
+private lemma iSupIndep_scalarModularForms_of_forall_mem (hN : N ≠ 0)
+    (hγ : ∀ m : ℕ, map (Int.castRingHom ℚ) (embedFirst (lowerUnipotent (N * m : ℕ))) ∈ Γ) :
+    iSupIndep fun k : ℕ ↦ scalarModularForms k Γ := by
+  classical
+  refine iSupIndep_of_dfinsupp_lsum_injective _ ((injective_iff_map_eq_zero _).mpr fun v hv ↦ ?_)
+  ext k Z
+  have hv' (W : SiegelUpperHalfSpace (Fin 2)) : ∑ i ∈ v.support, (v i : _ → ℂ) W = 0 := by
+    simpa [DFinsupp.sumAddHom_apply, DFinsupp.sum] using congrFun hv W
+  have h (m : ℕ) : (∑ i ∈ v.support, Polynomial.C ((v i : _ → ℂ) Z) * Polynomial.X ^ i).eval
+      ((N * m : ℕ) * Z.val 0 0 + 1) = 0 := by
+    rw [← hv' (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent (N * m : ℕ))) • Z),
+      Polynomial.eval_finsetSum]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [apply_smul_embedFirst_of_mem Z (v i).2 (hγ m), denom_toJacobiPoint, Polynomial.eval_mul,
+      Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, mul_comm, zpow_natCast]
+    simp [coe_lowerUnipotent]
+  have hP : ∑ i ∈ v.support, Polynomial.C ((v i : _ → ℂ) Z) * Polynomial.X ^ i = 0 :=
+    Polynomial.eq_zero_of_infinite_isRoot _ <| Set.infinite_of_injective_forall_mem
+      (f := fun m : ℕ ↦ ((N * m : ℕ) : ℂ) * Z.val 0 0 + 1) (fun _ _ hab ↦ by
+        simpa [hN] using mul_right_cancel₀ (toJacobiPoint Z).1.ne_zero (add_right_cancel hab)) h
+  by_cases hk : k ∈ v.support
+  · simpa [hk] using congrArg (fun p : Polynomial ℂ ↦ p.coeff k) hP
+  · simp [DFinsupp.notMem_support_iff.mp hk]
+
 end SiegelUpperHalfSpace
+
+namespace SymplecticGroup
+
+/-- **Siegel modular forms of distinct weights are independent** on an arithmetic subgroup `Γ` of
+`Sp(4, ℚ)` (LMFDB `mf.siegel`): if `Σ_k F_k = 0` with `F_k ∈ M_k(Γ)`, then every `F_k = 0`. Indeed
+`Γ` contains the image `γ` of `ι₁(1, 0; c, 1)` for the multiples `c` of some `N ≠ 0`, and
+`F_k(γZ) = (cτ + 1)^k F_k(Z)`, so the `F_k(Z)` are the coefficients of a polynomial with the
+infinitely many roots `cτ + 1`. -/
+lemma IsArithmetic.iSupIndep_scalarModularForms (hΓ : IsArithmetic Γ) :
+    iSupIndep fun k : ℕ ↦ SiegelUpperHalfSpace.scalarModularForms k Γ :=
+  SiegelUpperHalfSpace.iSupIndep_scalarModularForms_of_forall_mem
+    hΓ.finiteIndex_normalCore_comap.index_ne_zero fun m ↦ Subgroup.mem_comap.mp <|
+      Subgroup.normalCore_le _ (embedFirst_lowerUnipotent_mem m)
+
+end SymplecticGroup
