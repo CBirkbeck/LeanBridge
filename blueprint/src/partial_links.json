@@ -2235,7 +2235,9 @@
     "SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions",
     "SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
     "SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm"
+    "SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
+    "SiegelUpperHalfSpace.Ibukiyama.gradedModularForms_gamma0_four_le_iSup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading",
+    "SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading"
   },
   "mf.siegel.family.gamma0_4_psi_4": {
     "SymplecticGroup.psi4Rat": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
@@ -2270,7 +2272,9 @@
     "SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions",
     "SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
     "SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm"
+    "SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm",
+    "SiegelUpperHalfSpace.Ibukiyama.evenWeightModularForms_le_iSup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading",
+    "SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading"
   },
   "mf.siegel.family.gamma_2": {
     "SymplecticGroup.quotientGammaTwoEquivPerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics",
