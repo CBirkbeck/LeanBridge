@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThreeGenerators
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoGenerators
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularFormsMul
 
 /-!
 # The direct sums in Ibukiyama's structure theorems on `Γ₀(2)` and `Γ₀(3)`
@@ -60,43 +61,9 @@ open Function Matrix MvPolynomial SymplecticGroup
 
 namespace SiegelUpperHalfSpace
 
-variable {Γ : Subgroup (symplecticGroup (Fin 2) ℚ)} {ψ ψ' ψ'' : Γ →* ℂˣ}
-  {f g : SiegelUpperHalfSpace (Fin 2) → ℂ} {k l : ℤ} {N : ℕ} {ι : Type*}
+variable {Γ : Subgroup (symplecticGroup (Fin 2) ℚ)} {ψ : Γ →* ℂˣ}
+  {f g : SiegelUpperHalfSpace (Fin 2) → ℂ} {k : ℤ} {N : ℕ} {ι : Type*}
   {b : ι → SiegelUpperHalfSpace (Fin 2) → ℂ} (e : ZMod 2 × ZMod 2 × ZMod 2)
-
-/-! ### Products of forms with characters -/
-
-private lemma mul_mem_modularForms (hf : f ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) Γ ψ)
-    (hg : g ∈ modularForms (TauCeti.detPowerRep ℂ 2 l) Γ ψ') :
-    f * g ∈ modularForms (TauCeti.detPowerRep ℂ 2 (k + l)) Γ (ψ * ψ') := by
-  refine ⟨hf.1.mul hg.1, fun γ τ ↦ ?_⟩
-  rw [Pi.mul_apply, Pi.mul_apply, hf.2 γ τ, hg.2 γ τ, detPowerRep_denomGL, detPowerRep_denomGL,
-    detPowerRep_denomGL, MonoidHom.mul_apply, Units.val_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-    zpow_add₀ (isUnit_det_denom _ _).ne_zero]
-  ring1
-
-private lemma mul_mem_gradedModularFormsChar (h : ψ * ψ' = ψ'')
-    (hf : f ∈ gradedModularFormsChar Γ ψ) (hg : g ∈ gradedModularFormsChar Γ ψ') :
-    f * g ∈ gradedModularFormsChar Γ ψ'' := by
-  subst h
-  refine Submodule.mul_le.mp ?_ f hf g hg
-  simp only [gradedModularFormsChar, Submodule.iSup_mul, Submodule.mul_iSup]
-  exact iSup₂_le fun j i ↦ Submodule.mul_le.mpr fun _ hf _ hg ↦
-    Submodule.mem_iSup_of_mem (i + j) (by simpa using mul_mem_modularForms hf hg)
-
-private lemma one_mem_gradedModularFormsChar : 1 ∈ gradedModularFormsChar Γ 1 :=
-  Submodule.mem_iSup_of_mem 0 <| by
-    simpa [pow_zero (1 : Γ →* ℂˣ)] using pow_mem_modularForms
-      (zero_mem (modularForms (TauCeti.detPowerRep ℂ 2 0) Γ 1)) 0
-
-private lemma iSup_le_of_mem {s : Set (SiegelUpperHalfSpace (Fin 2) → ℂ)}
-    (hs : s ⊆ gradedModularFormsChar Γ 1) (hb : ∀ i, b i ∈ gradedModularFormsChar Γ ψ) : ⨆ i,
-      (Algebra.adjoin ℂ s).toSubmodule.map (LinearMap.mulLeft ℂ (b i)) ≤
-        gradedModularFormsChar Γ ψ :=
-  iSup_le fun i ↦ Submodule.map_le_iff_le_comap.mpr fun _ hx ↦
-    mul_mem_gradedModularFormsChar (mul_one ψ) (hb i) <| Algebra.adjoin_le
-      (S := (gradedModularFormsChar Γ 1).toSubalgebra one_mem_gradedModularFormsChar
-        fun _ _ ↦ mul_mem_gradedModularFormsChar (mul_one (1 : Γ →* ℂˣ))) hs hx
 
 namespace Ibukiyama
 
@@ -171,7 +138,8 @@ products of Siegel modular forms on `Γ₀(2)` are Siegel modular forms on `Γ�
 lemma iSup_le_gradedModularForms_gamma0_two : ⨆ i,
     (Algebra.adjoin ℂ (Set.range ![X, Y, Z, K])).toSubmodule.map
       (LinearMap.mulLeft ℂ (![1, chi19] i)) ≤ gradedModularForms (gamma0 2) := by
-  refine iSup_le_of_mem (Set.range_subset_iff.mpr fun i ↦ ?_) fun i ↦ ?_ <;> fin_cases i
+  refine iSup_map_mulLeft_le_gradedModularFormsChar (Set.range_subset_iff.mpr fun i ↦ ?_)
+    fun i ↦ ?_ <;> fin_cases i
   exacts [Submodule.mem_iSup_of_mem 2 X_mem_gamma0_two,
     Submodule.mem_iSup_of_mem 4 Y_mem_gamma0_two, Submodule.mem_iSup_of_mem 4 Z_mem_gamma0_two,
     Submodule.mem_iSup_of_mem 6 K_mem_gamma0_two, one_mem_gradedModularFormsChar,
@@ -419,7 +387,7 @@ lemma iSup_le_gradedModularForms : ⨆ i,
       (LinearMap.mulLeft ℂ (![1, alpha1 * beta3, alpha1 * delta3, beta3 * delta3, alpha1 * chi14,
         beta3 * chi14, delta3 * chi14, alpha1 * beta3 * delta3 * chi14] i)) ≤
           gradedModularForms (Ibukiyama.gamma0 3) :=
-  iSup_le_of_mem range_subset_gradedModularFormsChar fun i ↦ by
+  iSup_map_mulLeft_le_gradedModularFormsChar range_subset_gradedModularFormsChar fun i ↦ by
     fin_cases i
     · exact one_mem_gradedModularFormsChar
     · exact mul_mem_one_of_psi3 alpha1_mem_gradedModularFormsChar beta3_mem_gradedModularFormsChar
@@ -440,7 +408,7 @@ lemma iSup_le_gradedModularFormsChar : ⨆ i,
       (LinearMap.mulLeft ℂ (![alpha1, beta3, delta3, alpha1 * beta3 * delta3, chi14,
         alpha1 * beta3 * chi14, alpha1 * delta3 * chi14, beta3 * delta3 * chi14] i)) ≤
           gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2)) :=
-  iSup_le_of_mem range_subset_gradedModularFormsChar fun i ↦ by
+  iSup_map_mulLeft_le_gradedModularFormsChar range_subset_gradedModularFormsChar fun i ↦ by
     fin_cases i
     · exact alpha1_mem_gradedModularFormsChar
     · exact beta3_mem_gradedModularFormsChar

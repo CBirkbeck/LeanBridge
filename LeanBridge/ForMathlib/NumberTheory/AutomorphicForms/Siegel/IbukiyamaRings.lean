@@ -112,10 +112,13 @@ noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → �
   (of fun i ↦ ![k i * F i Ω, directionalDeriv !![1, 0; 0, 0] (F i) Ω,
     directionalDeriv !![0, 1; 1, 0] (F i) Ω, directionalDeriv !![0, 0; 0, 1] (F i) Ω]).det
 
-/-- The **graded ring** `M_*(Γ) = ⊕_{k ≥ 0} M_k(Γ)` of scalar-valued Siegel modular forms of
-degree `n` on `Γ` (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_4`), as the sum of
-the spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. The sum is direct, and a subalgebra, which
-is not proved here, except that the sum is direct for `Sp(4, ℤ)`
+/-- The **graded ring** `M_*(Γ) = ⊕_{k ≥ 0} M_k(Γ)` of scalar-valued Siegel modular forms of degree
+`n` on `Γ` (LMFDB `mf.siegel.family.gamma0_2`, `mf.siegel.family.gamma0_4`), as the sum of the
+spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. It is a subalgebra: as
+`gradedModularFormsChar Γ 1`, it contains `1` and is closed under products
+(`SiegelUpperHalfSpace.one_mem_gradedModularFormsChar` and
+`SiegelUpperHalfSpace.mul_mem_gradedModularFormsChar`, in `ModularFormsMul.lean`). The sum is
+direct, which is not proved here, except for `Sp(4, ℤ)`
 (`SiegelUpperHalfSpace.iSupIndep_scalarModularForms`). -/
 noncomputable def gradedModularForms : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, scalarModularForms k Γ
@@ -238,9 +241,12 @@ first five fields are proved, in `IbukiyamaGamma0.lean`, and so are the algebrai
 `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double`,
 in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
-(`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0Four`, in `IbukiyamaLevelFourDirectSum.lean`); the
-cusp condition for `f₁₁(2Ω)` away from the standard cusp and the equality of `M_*(Γ₀(4))` with the
-sum are not proved. -/
+(`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0Four`, in `IbukiyamaLevelFourDirectSum.lean`), and
+the sum lies in `M_*(Γ₀(4))`
+(`SiegelUpperHalfSpace.Ibukiyama.iSup_le_gradedModularForms_gamma0_four`, in
+`IbukiyamaLevelFourInclusions.lean`). So the statement comes down to the cusp condition for
+`f₁₁(2Ω)` away from the standard cusp and the inclusion of `M_*(Γ₀(4))` in the sum
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff`), which are not proved. -/
 structure Gamma0FourStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 4)
   X_comp_double_mem : X ∘ double ∈ scalarModularForms 2 (gamma0 4)

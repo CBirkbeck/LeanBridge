@@ -30,10 +30,13 @@ decomposition of `⊕_k M_{2k}(Γ₀(4), ψ₄)`. The cusp condition at the stan
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourCusp`, the algebraic
 independence of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` and that of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators` and
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators`, and the
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFourGenerators`, the
 directness of the decomposition in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum`; the rest
-is not proved.
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum`, and the
+inclusions of the two rings and of the decomposition in the modules of forms in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions`, which
+reduces the statement to the cusp condition away from the standard cusp and the other inclusions;
+these are not proved.
 
 ## Main definitions
 
@@ -478,7 +481,11 @@ in `IbukiyamaLevelFourGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_gamma0FourPsiFour`, in
 `IbukiyamaLevelFourDirectSum.lean`). So is the field `algebraicIndependent`:
 `SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double`,
-in `IbukiyamaPsiFourGenerators.lean`. The rest is not proved here. -/
+in `IbukiyamaPsiFourGenerators.lean`. The two rings and the sum lie in the modules of forms, so the
+statement comes down to the cusp condition for `f₁₁(2Ω)` away from the standard cusp and the
+inclusions of the modules of forms in the rings and the sum
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff`, in
+`IbukiyamaLevelFourInclusions.lean`), which are not proved. -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))
