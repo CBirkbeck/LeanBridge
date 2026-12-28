@@ -191,6 +191,12 @@ lemma iSupIndep_gamma0Four : iSupIndep fun i ↦
   · simp [hf, (AlgHom.mem_equalizer _ _ _).mp (hB hb)]
   · simp [hf, hY, Pi.mul_comp, (AlgHom.mem_equalizer _ _ _).mp (hB hb)]
 
+lemma f1_comp_double_mul_self : f1 ∘ double * f1 ∘ double = f2 ∘ double := by
+  rw [← Pi.mul_comp, ← sq, f1, f2, ← pow_mul]
+
+lemma f1_comp_double_mul_f3_comp_double : f1 ∘ double * f3 ∘ double = Y ∘ double := by
+  rw [← Pi.mul_comp, f1, f3, Y, ← mul_pow, ← mul_assoc, ← mul_assoc]
+
 /-- **The sum `f₁₁(2Ω) f₁(2Ω) B + f₁₁(2Ω) f₃(2Ω) B`, `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`, is direct**
 (LMFDB `mf.siegel.family.gamma0_4_psi_4`), the field `iSupIndep` of the field `isFreeOverAdjoin` of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`: cancelling `f₁₁(2Ω)` unless it is `0`,
@@ -208,12 +214,9 @@ lemma iSupIndep_gamma0FourPsiFour : iSupIndep fun i ↦
     ((isHolomorphic_f1.comp_double.mul (isHolomorphic_of_mem_adjoin hb₁)).sub
       (isHolomorphic_f3.comp_double.mul (isHolomorphic_of_mem_adjoin hb₂))) h₀ with h₀ | h₀
   · rw [h₀, zero_mul, zero_mul]
-  have hf1 : f1 ∘ double * f1 ∘ double = f2 ∘ double := by
-    rw [← Pi.mul_comp, ← sq, f1, f2, ← pow_mul]
-  have hY : f1 ∘ double * f3 ∘ double = Y ∘ double := by
-    rw [← Pi.mul_comp, f1, f3, Y, ← mul_pow, ← mul_assoc, ← mul_assoc]
   have h₂ : Y ∘ double * b₂ = f2 ∘ double * b₁ := by
-    linear_combination -(f1 ∘ double) * h₀ + b₁ * hf1 - b₂ * hY
+    linear_combination -(f1 ∘ double) * h₀ + b₁ * f1_comp_double_mul_self -
+      b₂ * f1_comp_double_mul_f3_comp_double
   rw [← h, (Y_comp_double_mul_mem_adjoin_iff hb₂).mp
     (h₂ ▸ mul_mem (Algebra.subset_adjoin ⟨2, rfl⟩) hb₁), mul_zero]
 

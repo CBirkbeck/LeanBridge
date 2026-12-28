@@ -87,9 +87,7 @@ lemma disjoint_modularForms {l : Type*} [Fintype l] [DecidableEq l] {V : Type*} 
   · exact absurd (Units.val_injective (sub_eq_zero.mp h₀)) hγ
   · simpa using congrArg (ρ (denomGL (map (algebraMap ℚ ℝ) γ) τ)⁻¹) h₀
 
-end SiegelUpperHalfSpace
-
-namespace SiegelUpperHalfSpace.Ibukiyama
+namespace Ibukiyama
 
 /-- **`ψ₄ ≠ 1`** (LMFDB `mf.siegel.family.gamma0_4_psi_4`): on the element `(U, 0; 0, U)` of the
 Siegel parabolic subgroup with `U = (0, 1; 1, 0)`, `ψ₄` takes the value `det U = -1`. -/
@@ -118,12 +116,6 @@ private noncomputable abbrev evenPart : Submodule ℂ (SiegelUpperHalfSpace (Fin
 private noncomputable abbrev oddPart : Submodule ℂ (SiegelUpperHalfSpace (Fin 2) → ℂ) :=
   ringB.toSubmodule.map (LinearMap.mulLeft ℂ (f1 ∘ double)) ⊔
     ringB.toSubmodule.map (LinearMap.mulLeft ℂ (f3 ∘ double))
-
-private lemma f1_comp_double_mul_self : f1 ∘ double * f1 ∘ double = f2 ∘ double := by
-  rw [← Pi.mul_comp, ← sq, f1, f2, ← pow_mul]
-
-private lemma f1_comp_double_mul_f3_comp_double : f1 ∘ double * f3 ∘ double = Y ∘ double := by
-  rw [← Pi.mul_comp, f1, f3, Y, ← mul_pow, ← mul_assoc, ← mul_assoc]
 
 private lemma f3_comp_double_mul_self_mem : f3 ∘ double * f3 ∘ double ∈ evenPart := by
   have hX : X ∈ ringB := Algebra.subset_adjoin ⟨0, rfl⟩
@@ -367,4 +359,6 @@ lemma Gamma0FourPsiFourStructure.gamma0FourStructure (h : Gamma0FourPsiFourStruc
   gamma0FourStructure_iff_le_iSup.mpr <| gradedModularForms_gamma0_four_le_iSup
     (sq_f11_comp_double_mem h.iSup_modularForms_psi4_pow_eq.le) h.gradedModularForms_eq.le
 
-end SiegelUpperHalfSpace.Ibukiyama
+end Ibukiyama
+
+end SiegelUpperHalfSpace
