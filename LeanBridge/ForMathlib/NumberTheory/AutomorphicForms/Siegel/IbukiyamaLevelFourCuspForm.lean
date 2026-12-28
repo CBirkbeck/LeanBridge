@@ -10,8 +10,11 @@ The form `f₁₁(2Ω) = f₆(2Ω) χ₅(2Ω)` of weight 11 on `Γ₀(4)` (LMFDB
 This is the cusp condition in the field `f11_comp_double_mem` of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` and of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, so each of these statements is
-equivalent to the inclusions of modules of forms in the sums and rings on its right, which rest on
-dimension formulas and are not proved.
+equivalent to the inclusions of modules of forms in the sums and rings on its right. In
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading`, the
+inclusions of `⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the two rings, which rest on dimension
+formulas and are not proved, give the others, so the second statement amounts to them and implies
+the first.
 
 * `χ₅` is a cusp form on `Γ[2]`. As `diag(τ', it) = 2 diag(τ'/2, it/2)`, the bounds on the theta
   constants at `2 diag(τ', it)` show that the factor `θ₀₁₀₀` of `χ₅` tends to `0` along
@@ -222,7 +225,10 @@ lemma f11_comp_double_mem_cuspForms :
 `M_*(Γ₀(4)) ⊆ B + Y(2Ω) B + f₁₁(2Ω) B + f₁₁(2Ω) Y(2Ω) B`, `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`** (LMFDB
 `mf.siegel.family.gamma0_4`): the other parts of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` are proved, the cusp condition for `f₁₁(2Ω)` by
-`SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`. -/
+`SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`. The statement follows from the theorem
+on `Γ₀(4)` with the character `ψ₄`
+(`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`, in
+`IbukiyamaLevelFourGrading.lean`). -/
 lemma gamma0FourStructure_iff_le_iSup : Gamma0FourStructure ↔ gradedModularForms (gamma0 4) ≤ ⨆ i,
     (Algebra.adjoin ℂ (Set.range ![X, X ∘ double, f2 ∘ double, K ∘ double])).toSubmodule.map
       (LinearMap.mulLeft ℂ (![1, Y ∘ double, f11 ∘ double, (f11 * Y) ∘ double] i)) :=
@@ -234,7 +240,9 @@ inclusions `⊕_k M_k(Γ₀(4), ψ₄^k) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω)
 `⊕_k M_{2k}(Γ₀(4), ψ₄) ⊆ f₁₁(2Ω) f₁(2Ω) B + f₁₁(2Ω) f₃(2Ω) B`, `B = ℂ[X, X(2Ω), f₂(2Ω), K(2Ω)]`**
 (LMFDB `mf.siegel.family.gamma0_4_psi_4`): the other parts of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure` are proved, the cusp condition for
-`f₁₁(2Ω)` by `SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`. -/
+`f₁₁(2Ω)` by `SiegelUpperHalfSpace.Ibukiyama.isCuspForm_f11_comp_double`. The first two inclusions
+give the third (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`, in
+`IbukiyamaLevelFourGrading.lean`). -/
 lemma gamma0FourPsiFourStructure_iff_le : Gamma0FourPsiFourStructure ↔
     ⨆ k : ℕ, modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 4) (psi4Rat (Fin 2) ^ k) ≤
         (Algebra.adjoin ℂ {f1 ∘ double, X, X ∘ double, f3 ∘ double}).toSubmodule ∧

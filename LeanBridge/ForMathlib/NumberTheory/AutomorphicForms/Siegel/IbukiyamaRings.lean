@@ -117,9 +117,10 @@ noncomputable def jacobianDet (F : Fin 4 → SiegelUpperHalfSpace (Fin 2) → �
 spaces `M_k(Γ)` in the algebra of functions on `ℋ_n`. It is a subalgebra: as
 `gradedModularFormsChar Γ 1`, it contains `1` and is closed under products
 (`SiegelUpperHalfSpace.one_mem_gradedModularFormsChar` and
-`SiegelUpperHalfSpace.mul_mem_gradedModularFormsChar`, in `ModularFormsMul.lean`). The sum is
-direct, which is not proved here, except for `Sp(4, ℤ)`
-(`SiegelUpperHalfSpace.iSupIndep_scalarModularForms`). -/
+`SiegelUpperHalfSpace.mul_mem_gradedModularFormsChar`, in `ModularFormsMul.lean`). The sum is direct
+in degree 2 when `Γ` is arithmetic (`SymplecticGroup.IsArithmetic.iSupIndep_scalarModularForms`, in
+`IbukiyamaLevelFourGrading.lean`, and `SiegelUpperHalfSpace.iSupIndep_scalarModularForms` for
+`Sp(4, ℤ)`). -/
 noncomputable def gradedModularForms : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, scalarModularForms k Γ
 
@@ -248,7 +249,11 @@ the sum lies in `M_*(Γ₀(4))`
 `SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`, in
 `IbukiyamaLevelFourCuspForm.lean`. So the statement comes down to the inclusion of `M_*(Γ₀(4))` in
 the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup`, in the same file), which
-is not proved. -/
+is not proved. It follows from `f₁₁(2Ω)² ∈ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω)]` and
+`M_*(Γ₀^{ψ₄}(4)) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω), f₁₁(2Ω)]`
+(`SiegelUpperHalfSpace.Ibukiyama.gradedModularForms_gamma0_four_le_iSup`, in
+`IbukiyamaLevelFourGrading.lean`), so the statement follows from the theorem on `Γ₀(4)` with the
+character `ψ₄` (`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`). -/
 structure Gamma0FourStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 4)
   X_comp_double_mem : X ∘ double ∈ scalarModularForms 2 (gamma0 4)

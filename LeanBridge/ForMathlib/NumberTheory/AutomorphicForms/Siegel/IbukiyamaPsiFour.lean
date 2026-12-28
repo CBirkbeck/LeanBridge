@@ -38,7 +38,10 @@ inclusions of the two rings and of the decomposition in the modules of forms in
 cusp condition at every cusp in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm`, which
 reduces the statement to the other inclusions
-(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`); these are not proved.
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`). Of these, the inclusions of
+`⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the rings, which are not proved, give the third, in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading`
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`).
 
 ## Main definitions
 
@@ -488,7 +491,11 @@ in `IbukiyamaPsiFourGenerators.lean`. The two rings and the sum lie in the modul
 fifth field is `SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`, in
 `IbukiyamaLevelFourCuspForm.lean`, so the statement comes down to the inclusions of the modules of
 forms in the rings and the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`,
-in the same file), which are not proved. -/
+in the same file). The inclusions in the rings give the one in the sum without the theorem on
+`Γ₀(4)`, as `f₃² ∈ B + Y(2Ω) B` by a relation of weight 6 for `K(2Ω)`, so the statement comes down
+to them (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`, in
+`IbukiyamaLevelFourGrading.lean`), which are not proved, and it implies the theorem on `Γ₀(4)`
+(`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`). -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))
