@@ -14,9 +14,12 @@ import TauCeti.Analysis.SpecialFunctions.QPochhammer
 For a Jacobi form `φ` of index `N` and `τ` in the upper half-plane, the function `z ↦ φ(τ, z)` is a
 theta function of level `2N`: it is entire, `φ(τ, z + 1) = φ(τ, z)` and
 `φ(τ, z + τ) = e^{-2πiN(τ + 2z)} φ(τ, z)`. A nonzero theta function of level `n` has at most `n`
-zeros modulo `ℤτ + ℤ`, counted with multiplicity, so `φ(τ, ·)` is zero if it vanishes at `0` to an
-order greater than `2N`. In odd weight `φ(τ, ·)` is odd and vanishes at the three nonzero points of
-order `2` of `ℂ / (ℤτ + ℤ)`, so it is zero if it vanishes at `0` to an order greater than `2N - 3`.
+zeros modulo `ℤτ + ℤ`, counted with multiplicity, so it is zero if it vanishes at a point to an
+order greater than `n`. An odd theta function `s` of even level `n` with characteristics `(0, 0)`
+vanishes at the three nonzero points `x = (pτ + q)/2` of order `2` of `ℂ / (ℤτ + ℤ)`, since
+`s(x) = e^{πinpq} s(-x)`, so it is zero if it vanishes at `0` to an order greater than `n - 3`.
+Hence `φ(τ, ·)` is zero if it vanishes at a point to an order greater than `2N`, and, in odd weight,
+where it is odd, if it vanishes at `0` to an order greater than `2N - 3`.
 
 The bound for theta functions is an induction on the level. If `s(x) = 0`, then
 `s(z) = ϑ(z - x) g(z)` for the theta product `ϑ`, which has level `1` and simple zeros at the points
@@ -27,6 +30,12 @@ is `0` by Liouville's theorem, after multiplication by some `e^{cz}`.
 
 * `ModularForm.sum_analyticOrderAt_le_of_mem_thetaSections`: a nonzero theta function of level `n`
   has at most `n` zeros modulo `ℤτ + ℤ`, counted with multiplicity.
+* `ModularForm.eq_zero_of_lt_analyticOrderAt`: a theta function of level `n` is `0` if it vanishes
+  to an order greater than `n` at a point.
+* `ModularForm.apply_div_two_eq_zero_of_mem_thetaSections`: an odd theta function of even level with
+  characteristics `(0, 0)` vanishes at `(pτ + q)/2` for `p, q ∈ ℤ`.
+* `ModularForm.eq_zero_of_odd_of_lt_analyticOrderAt`: such a function of level `n` is `0` if it
+  vanishes to an order greater than `n - 3` at `0`.
 * `ModularForm.mem_thetaSections_of_mem_jacobiFormSpace`: `φ(τ, ·)` is a theta function of level
   `2N` for a Jacobi form `φ` of index `N`.
 * `ModularForm.sum_analyticOrderAt_le_of_mem_jacobiFormSpace`: if `φ(τ, ·) ≠ 0`, it has at most `2N`
@@ -242,6 +251,53 @@ lemma sum_analyticOrderAt_le_of_mem_thetaSections (hs : s ∈ thetaSections n τ
     ⟨hs.1, hs.2.1, fun z ↦ by rw [hs.2.2, ← Complex.exp_add, ← sub_eq_add_neg]⟩
   exact h.sum_analyticOrderAt_le h₀ hy
 
+/-- **The zero bound at a point for theta functions**: a theta function of level `n` that vanishes
+at some point to an order greater than `n` is `0`. -/
+lemma eq_zero_of_lt_analyticOrderAt (hs : s ∈ thetaSections n τ α β) (h : n < analyticOrderAt s x) :
+    s = 0 := by
+  by_contra h₀
+  refine h.not_ge ?_
+  simpa using sum_analyticOrderAt_le_of_mem_thetaSections (t := {()}) (y := fun _ ↦ x) hs h₀
+    (by simp)
+
+/-- **An odd theta function of even level vanishes at the points of order `2`**: if `s` is odd and a
+theta function of even level `n` with characteristics `(0, 0)`, then `s((pτ + q)/2) = 0` for all
+`p, q ∈ ℤ`, since `s(x) = e^{πinpq} s(-x)` at `x = (pτ + q)/2`. -/
+lemma apply_div_two_eq_zero_of_mem_thetaSections (hn : Even n) (hs : s ∈ thetaSections n τ 0 0)
+    (hodd : s.Odd) (p q : ℤ) : s ((p * τ + q) / 2) = 0 := by
+  rcases hn with ⟨c, rfl⟩
+  have h₁ : thetaFactor (c + c : ℕ) τ 0 0 q p (-((p * τ + q) / 2)) = 1 :=
+    Complex.exp_eq_one_iff.mpr ⟨c * p * q, by push_cast; ring1⟩
+  have h₂ : -(((p : ℂ) * τ + q) / 2) + q + p * τ = (p * τ + q) / 2 := by
+    ring1
+  have h₃ : s ((p * τ + q) / 2) = s (-((p * τ + q) / 2)) := by
+    rw [← congrArg s h₂, add_eq_thetaFactor_mul_of_mem_thetaSections hs, h₁, one_mul]
+  exact self_eq_neg.mp (h₃.trans (hodd _))
+
+/-- **The zero bound for odd theta functions**: if `s` is odd and a theta function of even level `n`
+with characteristics `(0, 0)` that vanishes at `0` to an order greater than `n - 3`, then `s = 0`,
+since it also vanishes at `1/2`, `τ/2` and `(τ + 1)/2`. -/
+lemma eq_zero_of_odd_of_lt_analyticOrderAt (hn : Even n) (hs : s ∈ thetaSections n τ 0 0)
+    (hodd : s.Odd) (h : n < analyticOrderAt s 0 + 3) : s = 0 := by
+  let y : Fin 2 × Fin 2 → ℂ := fun i ↦ (((i.1 : ℕ) : ℤ) * τ + ((i.2 : ℕ) : ℤ)) / 2
+  have h₁ (i : Fin 2 × Fin 2) : 1 ≤ analyticOrderAt s (y i) :=
+    Order.one_le_iff_ne_zero.mpr <| (hs.1.analyticAt _).analyticOrderAt_ne_zero.mpr <|
+      apply_div_two_eq_zero_of_mem_thetaSections hn hs hodd _ _
+  by_contra h₀
+  refine h.not_ge <| (sum_analyticOrderAt_le_of_mem_thetaSections (t := Finset.univ) (y := y) hs h₀
+    fun i _ j _ hij ↦ ?_).trans' ?_
+  · have h₂ : y i - y j = (((i.1 : ℕ) - (j.1 : ℕ) : ℤ) * τ.periodPair.ω₁ +
+        ((i.2 : ℕ) - (j.2 : ℕ) : ℤ) * τ.periodPair.ω₂) / 2 := by
+      simp [y]
+      ring1
+    rw [h₂, PeriodPair.div_two_mem_lattice_iff] at hij
+    rcases hij with ⟨⟨p, hp⟩, ⟨q, hq⟩⟩
+    exact Prod.ext (Fin.ext <| by omega) (Fin.ext <| by omega)
+  · rw [Fintype.sum_eq_add_sum_compl 0]
+    refine add_le_add (by simp [y]) ?_
+    simpa [Finset.card_compl] using
+      Finset.card_nsmul_le_sum ({0}ᶜ : Finset (Fin 2 × Fin 2)) _ 1 fun i _ ↦ h₁ i
+
 /-! ### Jacobi forms -/
 
 variable (τ) in
@@ -270,53 +326,27 @@ lemma sum_analyticOrderAt_le_of_mem_jacobiFormSpace (hφ : φ ∈ jacobiFormSpac
 /-- **The zero bound at a point**: if `z ↦ φ(τ, z)` vanishes at some point to an order greater than
 `2N`, for a Jacobi form `φ` of index `N`, then it is `0`. -/
 lemma apply_eq_zero_of_lt_analyticOrderAt (hφ : φ ∈ jacobiFormSpace k N)
-    (h : 2 * N < analyticOrderAt (fun z ↦ φ (τ, z)) x) : φ (τ, z) = 0 := by
-  by_contra hz
-  refine h.not_ge ?_
-  simpa using sum_analyticOrderAt_le_of_mem_jacobiFormSpace (t := {()}) (y := fun _ ↦ x) hφ
-    (fun h ↦ hz <| congrFun h z) (by simp)
+    (h : 2 * N < analyticOrderAt (fun z ↦ φ (τ, z)) x) : φ (τ, z) = 0 :=
+  congrFun (eq_zero_of_lt_analyticOrderAt (mem_thetaSections_of_mem_jacobiFormSpace τ hφ)
+    (mod_cast h)) z
 
-private lemma apply_neg (hφ : φ ∈ jacobiFormSpace k N) : φ (τ, -z) = (-1) ^ k * φ (τ, z) := by
-  simpa [jacobiFactor, denom, div_neg] using hφ.2.1 (-1) (τ, z)
+private lemma odd_of_odd (hk : Odd k) (hφ : φ ∈ jacobiFormSpace k N) : (fun z ↦ φ (τ, z)).Odd :=
+  fun z ↦ by simpa [jacobiFactor, denom, div_neg, hk.neg_one_zpow] using hφ.2.1 (-1) (τ, z)
 
 variable (τ) in
 /-- **A Jacobi form of odd weight vanishes at the points of order `2`**: `φ(τ, (pτ + q)/2) = 0` for
 all `p, q ∈ ℤ`. -/
 lemma apply_div_two_eq_zero_of_odd (hk : Odd k) (hφ : φ ∈ jacobiFormSpace k N) (p q : ℤ) :
-    φ (τ, (p * τ + q) / 2) = 0 := by
-  have h₁ : cexp (-2 * π * I * N * (p ^ 2 * τ + 2 * p * -((p * τ + q) / 2))) = 1 :=
-    Complex.exp_eq_one_iff.mpr ⟨N * p * q, by push_cast; ring1⟩
-  have h₂ : -(((p : ℂ) * τ + q) / 2) + p * τ + q = (p * τ + q) / 2 := by
-    ring1
-  have h₃ : φ (τ, -((p * τ + q) / 2) + p * τ + q) =
-      cexp (-2 * π * I * N * (p ^ 2 * τ + 2 * p * -((p * τ + q) / 2))) *
-        φ (τ, -((p * τ + q) / 2)) :=
-    apply_add_mul_add_of_mem_jacobiFormSpace τ _ p q hφ
-  rw [h₁, h₂, one_mul, apply_neg _ hφ, hk.neg_one_zpow, neg_one_mul] at h₃
-  exact self_eq_neg.mp h₃
+    φ (τ, (p * τ + q) / 2) = 0 :=
+  apply_div_two_eq_zero_of_mem_thetaSections (even_two_mul N)
+    (mem_thetaSections_of_mem_jacobiFormSpace τ hφ) (odd_of_odd hk hφ) p q
 
 /-- **The zero bound in odd weight**: for a Jacobi form `φ` of odd weight and index `N`, if
 `z ↦ φ(τ, z)` vanishes at `0` to an order greater than `2N - 3`, then it is `0`, since it also
 vanishes at `1/2`, `τ/2` and `(τ + 1)/2`. -/
 lemma apply_eq_zero_of_odd_of_lt_analyticOrderAt (hk : Odd k) (hφ : φ ∈ jacobiFormSpace k N)
-    (h : 2 * N < analyticOrderAt (fun z ↦ φ (τ, z)) 0 + 3) : φ (τ, z) = 0 := by
-  let y : Fin 2 × Fin 2 → ℂ := fun i ↦ (((i.1 : ℕ) : ℤ) * τ + ((i.2 : ℕ) : ℤ)) / 2
-  have h₁ (i : Fin 2 × Fin 2) : 1 ≤ analyticOrderAt (fun z ↦ φ (τ, z)) (y i) :=
-    Order.one_le_iff_ne_zero.mpr <| ((mem_thetaSections_of_mem_jacobiFormSpace τ
-      hφ).1.analyticAt _).analyticOrderAt_ne_zero.mpr <| apply_div_two_eq_zero_of_odd τ hk hφ _ _
-  by_contra hz
-  refine h.not_ge <| (sum_analyticOrderAt_le_of_mem_jacobiFormSpace (t := Finset.univ) (y := y) hφ
-    (fun h ↦ hz <| congrFun h z) fun i _ j _ hij ↦ ?_).trans' ?_
-  · have h₂ : y i - y j = (((i.1 : ℕ) - (j.1 : ℕ) : ℤ) * τ.periodPair.ω₁ +
-        ((i.2 : ℕ) - (j.2 : ℕ) : ℤ) * τ.periodPair.ω₂) / 2 := by
-      simp [y]
-      ring1
-    rw [h₂, PeriodPair.div_two_mem_lattice_iff] at hij
-    rcases hij with ⟨⟨p, hp⟩, ⟨q, hq⟩⟩
-    exact Prod.ext (Fin.ext <| by omega) (Fin.ext <| by omega)
-  · rw [Fintype.sum_eq_add_sum_compl 0]
-    refine add_le_add (by simp [y]) ?_
-    simpa [Finset.card_compl] using
-      Finset.card_nsmul_le_sum ({0}ᶜ : Finset (Fin 2 × Fin 2)) _ 1 fun i _ ↦ h₁ i
+    (h : 2 * N < analyticOrderAt (fun z ↦ φ (τ, z)) 0 + 3) : φ (τ, z) = 0 :=
+  congrFun (eq_zero_of_odd_of_lt_analyticOrderAt (even_two_mul N)
+    (mem_thetaSections_of_mem_jacobiFormSpace τ hφ) (odd_of_odd hk hφ) (mod_cast h)) z
 
 end ModularForm

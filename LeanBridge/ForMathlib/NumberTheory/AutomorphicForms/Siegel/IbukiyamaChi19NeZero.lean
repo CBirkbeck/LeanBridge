@@ -82,7 +82,9 @@ variable (N) in
 def coordSwapGamma0 : gamma0 N :=
   ⟨_, coordSwap, siegelParabolic_le_Gamma0 coordSwap_mem_siegelParabolic, rfl⟩
 
-private lemma apply_smul_of_mem_modularForms
+/-- The transformation law of a Siegel modular form `F` of weight `k` on `Γ₀(N)` with character `ψ`:
+`F(γZ) = ψ(γ) det(CZ + D)^k F(Z)` for `γ = (A, B; C, D) ∈ Γ₀(N)`. -/
+lemma apply_smul_of_mem_modularForms
     (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) {γ : symplecticGroup (Fin 2) ℤ}
     (hγ : γ ∈ Gamma0 (Fin 2) N) (Z : SiegelUpperHalfSpace (Fin 2)) :
     F (map (Int.castRingHom ℝ) γ • Z) =
