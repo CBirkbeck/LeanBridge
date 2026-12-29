@@ -3,8 +3,10 @@ name: Blueprint (Verso)
 # Builds the Verso blueprint in blueprint-verso/ and deploys it to GitHub Pages.
 # (Replaces the old leanblueprint LaTeX pipeline, which built the whole project.)
 # The blueprint depends on LeanBridge for its `(lean := ...)` links, so Mathlib comes from its
-# cache, Tau Ceti from Tau Ceti's public cache (`scripts/tauceti-cache.toml`), and the other
-# packages and LeanBridge's own build outputs are kept in the Actions cache.
+# cache, Tau Ceti from Tau Ceti's public cache (`scripts/tauceti-cache.toml`), Tau Ceti's and
+# LeanBridge's own build outputs from the Build workflow's Actions cache (restored, never saved
+# here), and only the other packages (Verso and its stack) are kept in this workflow's own cache.
+# Its cache then stays small enough that both workflows' caches fit in the repository's 10 GB.
 
 on:
   push:
@@ -48,18 +50,31 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Restore Lake packages and LeanBridge build outputs
+      - name: Restore the Verso packages
         uses: actions/cache/restore@v5
         with:
           path: |
             .lake/packages
             !.lake/packages/mathlib
-            .lake/build
-          key: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
-          restore-keys: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-
+            !.lake/packages/TauCeti
+          key: blueprint-packages-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
+          restore-keys: blueprint-packages-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-
+      # Clones the missing dependencies (Mathlib, Tau Ceti) into .lake/packages, so the build outputs
+      # are restored only after.
       - name: Fetch Mathlib's cache
         working-directory: blueprint-verso
         run: lake exe cache get
+      # The Build workflow's cache, of this commit if its build has saved it, else of the latest
+      # commit that has one. The paths must be the Build workflow's, in its order, for its cache to
+      # match. Modules changed since are built here, and not saved.
+      - name: Restore Tau Ceti and LeanBridge build outputs (from the Build workflow)
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .lake/packages/TauCeti/.lake/build
+            .lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       # Only the mappings: the build then fetches the Tau Ceti modules it needs. If the cache is
       # unreachable, the build falls back to building Tau Ceti from source.
       - name: Fetch Tau Ceti's cache mappings
@@ -75,15 +90,15 @@ jobs:
         env:
           LAKE_CONFIG: ${{ github.workspace }}/scripts/tauceti-cache.toml
         run: ./scripts/ci-pages.sh
-      - name: Save Lake packages and LeanBridge build outputs
+      - name: Save the Verso packages
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v5
         with:
           path: |
             .lake/packages
             !.lake/packages/mathlib
-            .lake/build
-          key: blueprint-lake-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
+            !.lake/packages/TauCeti
+          key: blueprint-packages-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: blueprint-verso/_out/site/html-multi
