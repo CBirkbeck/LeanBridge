@@ -10,7 +10,8 @@ is a modular form of weight `k + ν` on `SL(2, ℤ)` for every `τ`, and so is `
 `F(τ - cz² / j, z / j; z / j, γω) = j^k F(τ, z; z, ω)`, where `γ = (a, b; c, d) ∈ SL(2, ℤ)` and
 `j = cω + d`, by `(z / j)^ν` and let `z → 0`. As `τ - cz² / j` moves with `z`, this needs Taylor's
 formula uniformly in a neighbourhood of `τ`, which follows from the Fourier expansion by dominated
-convergence.
+convergence. Taylor's formula and the holomorphy and growth of the `f_i` in `ω` hold for every `F`
+with a Fourier expansion with Koecher's support (`SiegelUpperHalfSpace.HasKoecherExpansion`).
 
 ## Main definitions
 
@@ -80,11 +81,11 @@ private lemma tendsto_exp_sub_sum_div_pow : Tendsto
   ring1
 
 variable (ν) in
-/-- **The Fourier expansion of the Taylor remainder** of a Siegel modular form on `Sp(4, ℤ)`:
+/-- **The Fourier expansion of the Taylor remainder**:
 `(F(τ, z; z, ω) - ∑_{i < ν} f_i(τ, ω) z^i) / z^ν` is the sum of the
 `a(n, r, m) R_ν(2πirz) / z^ν e^{2πi(nτ + mω)}`, where `R_ν(x) = e^x - ∑_{i < ν} x^i / i!`. -/
-lemma hasSum_extend_sub_div_pow (hF : F ∈ scalarModularForms k (integral (Fin 2)))
-    (hz : z.im ^ 2 < τ.im * ω.im) : HasSum (fun T : ℤ × ℤ × ℤ ↦ degreeTwoCoeff F T *
+lemma hasSum_extend_sub_div_pow (hF : HasKoecherExpansion F) (hz : z.im ^ 2 < τ.im * ω.im) : HasSum
+    (fun T : ℤ × ℤ × ℤ ↦ degreeTwoCoeff F T *
       ((cexp (2 * π * I * T.2.1 * z) - ∑ i ∈ range ν, (2 * π * I * T.2.1 * z) ^ i / i !) / z ^ ν) *
         cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))) ((extend F !![(τ : ℂ), z; z, ω] -
           ∑ i ∈ range ν, taylorCoeff F i τ ω * z ^ i) / z ^ ν) := by
@@ -94,13 +95,12 @@ lemma hasSum_extend_sub_div_pow (hF : F ∈ scalarModularForms k (integral (Fin 
   congr 2
   exact sum_congr rfl fun i _ ↦ by ring1
 
-/-- **Taylor's formula along the diagonal**, uniformly in a neighbourhood of `τ`: for a Siegel
-modular form on `Sp(4, ℤ)`, `(F(τ', z; z, ω) - ∑_{i < ν} f_i(τ', ω) z^i) / z^ν → f_ν(τ, ω)` as
-`(τ', z) → (τ, 0)` with `z ≠ 0`. -/
-lemma tendsto_extend_sub_div_pow (hF : F ∈ scalarModularForms k (integral (Fin 2))) : Tendsto
-    (fun x : ℍ × ℂ ↦ (extend F !![(x.1 : ℂ), x.2; x.2, ω] -
-      ∑ i ∈ range ν, taylorCoeff F i x.1 ω * x.2 ^ i) / x.2 ^ ν) (𝓝 τ ×ˢ 𝓝[≠] 0)
-        (𝓝 (taylorCoeff F ν τ ω)) := by
+/-- **Taylor's formula along the diagonal**, uniformly in a neighbourhood of `τ`:
+`(F(τ', z; z, ω) - ∑_{i < ν} f_i(τ', ω) z^i) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`.
+-/
+lemma tendsto_extend_sub_div_pow (hF : HasKoecherExpansion F) : Tendsto (fun x : ℍ × ℂ ↦
+    (extend F !![(x.1 : ℂ), x.2; x.2, ω] - ∑ i ∈ range ν, taylorCoeff F i x.1 ω * x.2 ^ i) /
+      x.2 ^ ν) (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω)) := by
   rcases exists_between (div_pos (lt_min τ.im_pos ω.im_pos) four_pos) with ⟨δ, hδ, hδ'⟩
   have hτ : 0 < τ.im - 3 * δ := by linarith [min_le_left τ.im ω.im]
   have hω : 0 < ω.im - 2 * δ := by linarith [min_le_right τ.im ω.im]
@@ -120,9 +120,9 @@ lemma tendsto_extend_sub_div_pow (hF : F ∈ scalarModularForms k (integral (Fin
       ((hc.tendsto τ).comp tendsto_fst)
   · simp
 
-/-- If the Taylor coefficients `f_i` of a Siegel modular form on `Sp(4, ℤ)` vanish for `i < ν`, then
-`F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`. -/
-lemma tendsto_extend_div_pow (hF : F ∈ scalarModularForms k (integral (Fin 2)))
+/-- If the Taylor coefficients `f_i` vanish for `i < ν`, then `F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as
+`(τ', z) → (τ, 0)` with `z ≠ 0`. -/
+lemma tendsto_extend_div_pow (hF : HasKoecherExpansion F)
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : Tendsto (fun x : ℍ × ℂ ↦
       extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν) (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω)) := by
   refine (tendsto_extend_sub_div_pow hF).congr fun x ↦ ?_
@@ -160,6 +160,7 @@ lemma extend_embedSecond (hF : F ∈ scalarModularForms k (integral (Fin 2)))
 lemma taylorCoeff_smul (hF : F ∈ scalarModularForms k (integral (Fin 2)))
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) :
     taylorCoeff F ν τ (g • ω) = UpperHalfPlane.denom g ω ^ (k + ν) * taylorCoeff F ν τ ω := by
+  have hK : HasKoecherExpansion F := hasKoecherExpansion hF
   have hj : UpperHalfPlane.denom g ω ≠ 0 := UpperHalfPlane.denom_ne_zero _ ω
   have h₁ :
       Tendsto (fun z : ℂ ↦ (τ : ℂ) - g 1 0 * z ^ 2 / UpperHalfPlane.denom g ω) (𝓝[≠] 0) (𝓝 τ) :=
@@ -171,8 +172,8 @@ lemma taylorCoeff_smul (hF : F ∈ scalarModularForms k (integral (Fin 2)))
   have h₄ : ∀ᶠ z : ℂ in 𝓝[≠] 0, z.im ^ 2 < τ.im * ω.im :=
     nhdsWithin_le_nhds <| (isOpen_lt (by fun_prop) continuous_const).mem_nhds <| by
       simpa using mul_pos τ.im_pos ω.im_pos
-  refine tendsto_nhds_unique ((tendsto_extend_div_pow hF hν).comp ((h₃.comp h₁).prodMk h₂)) <|
-    ((tendsto_extend_div_pow hF hν).comp (tendsto_const_nhds.prodMk tendsto_id)).const_mul _
+  refine tendsto_nhds_unique ((tendsto_extend_div_pow hK hν).comp ((h₃.comp h₁).prodMk h₂)) <|
+    ((tendsto_extend_div_pow hK hν).comp (tendsto_const_nhds.prodMk tendsto_id)).const_mul _
       |>.congr' ?_
   filter_upwards [h₄, h₁.eventually (UpperHalfPlane.eventuallyEq_coe_comp_ofComplex τ.im_pos)] with
     z hz hw
@@ -189,18 +190,16 @@ private lemma slash_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fin 
 
 /-! ### Holomorphy and growth -/
 
-private lemma norm_taylorCoeff_term_le (hF : F ∈ scalarModularForms k (integral (Fin 2)))
-    (hδ : 0 < δ) (hω : 2 * δ ≤ ω.im) : ‖degreeTwoCoeff F T * (2 * π * I * T.2.1) ^ ν / ν ! *
+private lemma norm_taylorCoeff_term_le (hF : HasKoecherExpansion F) (hδ : 0 < δ)
+    (hω : 2 * δ ≤ ω.im) : ‖degreeTwoCoeff F T * (2 * π * I * T.2.1) ^ ν / ν ! *
       cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))‖ ≤
         (δ ^ ν)⁻¹ * (‖degreeTwoCoeff F T‖ * rexp (-(2 * π * (T.1 * (τ.im - δ) + T.2.2 * δ)))) := by
   rw [mul_div_assoc]
   refine norm_degreeTwoCoeff_mul_le hF hδ.le le_rfl (by linarith) ?_
   simpa using pow_div_factorial_le (ν := ν) (norm_nonneg (2 * π * I * T.2.1 : ℂ)) hδ
 
-/-- **The Taylor coefficients `f_ν(τ, ω)` of a Siegel modular form on `Sp(4, ℤ)` are holomorphic in
-`ω`.** -/
-lemma mdifferentiable_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
-    MDiff (taylorCoeff F ν τ) := by
+/-- **The Taylor coefficients `f_ν(τ, ω)` are holomorphic in `ω`.** -/
+lemma mdifferentiable_taylorCoeff (hF : HasKoecherExpansion F) : MDiff (taylorCoeff F ν τ) := by
   refine UpperHalfPlane.mdifferentiable_iff.mpr fun w (hw : 0 < w.im) ↦ ?_
   rcases exists_between (lt_min τ.im_pos (half_pos hw)) with ⟨δ, hδ, hδ'⟩
   have hx : 0 < τ.im - δ := sub_pos.mpr (hδ'.trans_le (min_le_left _ _))
@@ -218,9 +217,8 @@ lemma mdifferentiable_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fi
   rw [Function.comp_apply, UpperHalfPlane.ofComplex_apply_of_im_pos hw']
   exact (hasSum_taylorCoeff hF).tsum_eq.symm
 
-/-- **The Taylor coefficients `f_ν(τ, ω)` of a Siegel modular form on `Sp(4, ℤ)` are bounded as
-`ω → i∞`.** -/
-lemma isBoundedAtImInfty_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
+/-- **The Taylor coefficients `f_ν(τ, ω)` are bounded as `ω → i∞`.** -/
+lemma isBoundedAtImInfty_taylorCoeff (hF : HasKoecherExpansion F) :
     UpperHalfPlane.IsBoundedAtImInfty (taylorCoeff F ν τ) := by
   rcases exists_between τ.im_pos with ⟨δ, hδ, hδ'⟩
   exact UpperHalfPlane.isBoundedAtImInfty_iff.mpr ⟨_, 2 * δ, fun ω hω ↦
@@ -236,9 +234,9 @@ noncomputable def leadingForm (hF : F ∈ scalarModularForms k (integral (Fin 2)
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (τ₀ : ℍ) : ModularForm 𝒮ℒ (k + ν) where
   toFun := taylorCoeff F ν τ₀
   slash_action_eq' := fun _ ⟨g, hg⟩ ↦ hg ▸ slash_taylorCoeff g hF hν
-  holo' := mdifferentiable_taylorCoeff hF
+  holo' := mdifferentiable_taylorCoeff (hasKoecherExpansion hF)
   bdd_at_cusps' hc := (OnePoint.isBoundedAt_iff_forall_SL2Z hc).mpr fun g _ ↦
-    (slash_taylorCoeff g hF hν).symm ▸ isBoundedAtImInfty_taylorCoeff hF
+    (slash_taylorCoeff g hF hν).symm ▸ isBoundedAtImInfty_taylorCoeff (hasKoecherExpansion hF)
 
 /-- The value of the leading form at `ω` is the Taylor coefficient `f_ν(τ, ω)`. -/
 @[simp]

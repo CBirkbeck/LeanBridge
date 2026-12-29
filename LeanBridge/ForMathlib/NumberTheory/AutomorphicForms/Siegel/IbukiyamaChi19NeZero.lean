@@ -28,6 +28,10 @@ does not vanish everywhere: `λ′` is not identically zero, since `λ(i) = 1/2`
 
 * `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_eq_zero_of_odd_of_mem_gamma0`: `f_i = 0` for a Siegel
   modular form of weight `k` on `Γ₀(N)` when `k + i` is odd.
+* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_eq_zero_of_mem_modularForms`: the same with a
+  character `ψ`: `f_i = 0` unless `(-1)^i = ψ(U, 0; 0, U) (-1)^k`.
+* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_comm_of_mem_modularForms`:
+  `f_i(ω, τ) = ψ(V, 0; 0, V) (-1)^k f_i(τ, ω)`, for `V = (0, 1; 1, 0)`.
 * `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_one_chi19`: the coefficient of `z` in `χ₁₉` along the
   diagonal.
 * `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero` (LMFDB `mf.siegel.family.gamma0_2`): `χ₁₉ ≠ 0`.
@@ -44,7 +48,8 @@ open Complex Derivative Filter Matrix Real SymplecticGroup Topology UpperHalfPla
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 
-variable {k : ℤ} {i : ℕ} {τ ω : ℍ} {g : ℂ → ℂ} {c w : ℂ}
+variable {k : ℤ} {i : ℕ} {τ ω : ℍ} {g : ℂ → ℂ} {c w : ℂ} {F : SiegelUpperHalfSpace (Fin 2) → ℂ}
+    {N : ℕ} {ψ : gamma0 N →* ℂˣ}
 
 /-! ### Odd Taylor coefficients of forms on `Γ₀(N)` -/
 
@@ -66,13 +71,32 @@ private lemma eq_zero_of_neg_one_pow_mul (h : Odd (k + i)) (hc : (-1) ^ i * c = 
     rw [← mul_pow, neg_one_mul, neg_neg, one_pow]
   linear_combination ((-1) ^ i * hc + c * h₁ - c * h₂) / 2
 
+variable (N) in
+/-- The element `(U, 0; 0, U)` of `Γ₀(N)`, `U = diag(1, -1)`
+(`SiegelUpperHalfSpace.Ibukiyama.reflection`). -/
+def reflectionGamma0 : gamma0 N :=
+  ⟨_, reflection, siegelParabolic_le_Gamma0 reflection_mem_siegelParabolic, rfl⟩
+
+variable (N) in
+/-- The element `(V, 0; 0, V)` of `Γ₀(N)`, `V = (0, 1; 1, 0)` (`SymplecticGroup.coordSwap`). -/
+def coordSwapGamma0 : gamma0 N :=
+  ⟨_, coordSwap, siegelParabolic_le_Gamma0 coordSwap_mem_siegelParabolic, rfl⟩
+
+private lemma apply_smul_of_mem_modularForms
+    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) {γ : symplecticGroup (Fin 2) ℤ}
+    (hγ : γ ∈ Gamma0 (Fin 2) N) (Z : SiegelUpperHalfSpace (Fin 2)) :
+    F (map (Int.castRingHom ℝ) γ • Z) =
+      ψ ⟨_, γ, hγ, rfl⟩ * ((denom (map (Int.castRingHom ℝ) γ) Z.val).det ^ k * F Z) := by
+  simpa [map_algebraMap_map_intCast] using hF.2 ⟨_, γ, hγ, rfl⟩ Z
+
 /-- **The Taylor coefficients `f_i` along the diagonal of a Siegel modular form of weight `k` on
-`Γ₀(N)` vanish for `k + i` odd**: `(U, 0; 0, U) ∈ Γ₀(N)`, `U = diag(1, -1)`, maps `(τ, z; z, ω)` to
-`(τ, -z; -z, ω)` with automorphy factor `det U = -1`. -/
-lemma taylorCoeff_eq_zero_of_odd_of_mem_gamma0 {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {N : ℕ}
-    (hF : F ∈ scalarModularForms k (gamma0 N)) (h : Odd (k + i)) : taylorCoeff F i τ ω = 0 := by
+`Γ₀(N)` with character `ψ` vanish unless `(-1)^i = ψ(U, 0; 0, U) (-1)^k`**, `U = diag(1, -1)`: this
+element maps `(τ, z; z, ω)` to `(τ, -z; -z, ω)` with automorphy factor `det U = -1`. -/
+lemma taylorCoeff_eq_zero_of_mem_modularForms
+    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ)
+    (hi : (-1) ^ i ≠ (ψ (reflectionGamma0 N) : ℂ) * (-1) ^ k) : taylorCoeff F i τ ω = 0 := by
   have h₁ : (fun z ↦ extend F !![(τ : ℂ), -z; -z, ω]) =ᶠ[𝓝 0]
-      fun z ↦ (-1) ^ k * extend F !![(τ : ℂ), z; z, ω] := by
+      fun z ↦ (ψ (reflectionGamma0 N) : ℂ) * (-1) ^ k * extend F !![(τ : ℂ), z; z, ω] := by
     filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
       (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
       with z hz
@@ -85,15 +109,52 @@ lemma taylorCoeff_eq_zero_of_odd_of_mem_gamma0 {F : SiegelUpperHalfSpace (Fin 2)
         -1 := by
       rw [denom_of_mem_siegelParabolic _ reflection_mem_siegelParabolic]
       simp [reflection, det_fin_two]
-    rw [← h₂, extend_val, apply_smul_of_mem_gamma0 hF
+    rw [← h₂, extend_val, apply_smul_of_mem_modularForms hF
       (siegelParabolic_le_Gamma0 reflection_mem_siegelParabolic), h₃,
-      ← extend_val F (ofEntries τ z ω τ.im_pos hz)]
+      ← extend_val F (ofEntries τ z ω τ.im_pos hz), mul_assoc]
     rfl
   have h₂ : (-1 : ℂ) ^ i * iteratedDeriv i (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) 0 =
-      (-1) ^ k * iteratedDeriv i (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) 0 := by
+      (ψ (reflectionGamma0 N) : ℂ) * (-1) ^ k *
+        iteratedDeriv i (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) 0 := by
     simpa using (iteratedDeriv_comp_neg i (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) 0).symm.trans
       ((h₁.iteratedDeriv_eq i).trans (iteratedDeriv_const_mul_field _ _))
-  rw [taylorCoeff, eq_zero_of_neg_one_pow_mul h h₂, zero_div]
+  rw [taylorCoeff, div_eq_zero_iff]
+  exact .inl <| not_not.mp fun hD ↦ hi (mul_right_cancel₀ hD h₂)
+
+/-- **The Taylor coefficients `f_i` along the diagonal of a Siegel modular form of weight `k` on
+`Γ₀(N)` vanish for `k + i` odd**: `(U, 0; 0, U) ∈ Γ₀(N)`, `U = diag(1, -1)`, maps `(τ, z; z, ω)` to
+`(τ, -z; -z, ω)` with automorphy factor `det U = -1`. -/
+lemma taylorCoeff_eq_zero_of_odd_of_mem_gamma0 (hF : F ∈ scalarModularForms k (gamma0 N))
+    (h : Odd (k + i)) : taylorCoeff F i τ ω = 0 := by
+  refine taylorCoeff_eq_zero_of_mem_modularForms hF fun hi ↦ ?_
+  exact one_ne_zero (eq_zero_of_neg_one_pow_mul (c := 1) h (by simpa using hi))
+
+/-- **The Taylor coefficients `f_i` along the diagonal of a Siegel modular form of weight `k` on
+`Γ₀(N)` with character `ψ` satisfy `f_i(ω, τ) = ψ(V, 0; 0, V) (-1)^k f_i(τ, ω)`**,
+`V = (0, 1; 1, 0)`: this element maps `(τ, z; z, ω)` to `(ω, z; z, τ)` with automorphy factor
+`det V = -1`. -/
+lemma taylorCoeff_comm_of_mem_modularForms
+    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) :
+    taylorCoeff F i ω τ = (ψ (coordSwapGamma0 N) : ℂ) * (-1) ^ k * taylorCoeff F i τ ω := by
+  have h₁ : (fun z ↦ extend F !![(ω : ℂ), z; z, τ]) =ᶠ[𝓝 0]
+      fun z ↦ (ψ (coordSwapGamma0 N) : ℂ) * (-1) ^ k * extend F !![(τ : ℂ), z; z, ω] := by
+    filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
+      (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
+      with z hz
+    have h₂ : (map (Int.castRingHom ℝ) coordSwap • ofEntries τ z ω τ.im_pos hz).val =
+        !![(ω : ℂ), z; z, τ] := by
+      rw [val_smul_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
+      ext a b
+      fin_cases a <;> fin_cases b <;> simp [coordSwap, ofEntries, Matrix.mul_apply]
+    have h₃ : (denom (map (Int.castRingHom ℝ) coordSwap) (ofEntries τ z ω τ.im_pos hz).val).det =
+        -1 := by
+      rw [denom_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
+      simp [coordSwap, det_fin_two]
+    rw [← h₂, extend_val, apply_smul_of_mem_modularForms hF
+      (siegelParabolic_le_Gamma0 coordSwap_mem_siegelParabolic), h₃,
+      ← extend_val F (ofEntries τ z ω τ.im_pos hz), mul_assoc]
+    rfl
+  rw [taylorCoeff, taylorCoeff, h₁.iteratedDeriv_eq i, iteratedDeriv_const_mul_field, mul_div_assoc]
 
 /-! ### The theta constants and the forms on the diagonal -/
 

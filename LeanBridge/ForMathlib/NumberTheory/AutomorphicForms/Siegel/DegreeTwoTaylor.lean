@@ -11,7 +11,9 @@ modular form `F` of weight `k` on `Sp(4, ℤ)` with Fourier coefficients `a(n, r
 `f_i(τ, ω) = ∑ a(n, r, m) (2πir)^i / i! e^{2πi(nτ + mω)}`, so the action of `GL(2, ℤ)` on the
 Fourier coefficients gives `f_i(ω, τ) = (-1)^k f_i(τ, ω)`, and `f_i = 0` if `k + i` is odd. The
 series converge because `|r| ≤ n + m` whenever `a(n, r, m) ≠ 0`: a multiplier of size `e^{2π|r|δ}`
-costs no more than a decrease of the imaginary parts of `τ` and `ω` by `δ`.
+costs no more than a decrease of the imaginary parts of `τ` and `ω` by `δ`. The expansions of the
+`f_i` hold for every `F` with a Fourier expansion with Koecher's support
+(`SiegelUpperHalfSpace.HasKoecherExpansion`).
 
 ## Main definitions
 
@@ -26,7 +28,7 @@ costs no more than a decrease of the imaginary parts of `τ` and `ω` by `δ`.
   powers.
 * `SiegelUpperHalfSpace.eq_zero_of_taylorCoeff`: a holomorphic function whose Taylor coefficients
   all vanish is zero.
-* `SiegelUpperHalfSpace.hasSum_extend`: the Fourier expansion of a modular form at `(τ, z; z, ω)`.
+* `SiegelUpperHalfSpace.hasSum_extend`: the Fourier expansion at `(τ, z; z, ω)`.
 * `SiegelUpperHalfSpace.norm_degreeTwoCoeff_mul_le`: the majorant of the Fourier series with
   multipliers of size `e^{2π|r|δ}`.
 * `SiegelUpperHalfSpace.hasSum_taylorCoeff`: the Fourier expansion of the Taylor coefficients.
@@ -68,7 +70,8 @@ private lemma isOpen_strip : IsOpen {z : ℂ | z.im ^ 2 < τ.im * ω.im} :=
 private lemma zero_mem_strip : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im} := by
   simpa using mul_pos τ.im_pos ω.im_pos
 
-private lemma analyticAt_extend (hF : IsHolomorphic F) :
+/-- A holomorphic function `F` on `ℋ₂` is analytic in `z` at `(τ, 0; 0, ω)`. -/
+lemma analyticAt_extend (hF : IsHolomorphic F) :
     AnalyticAt ℂ (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) 0 :=
   (differentiableOn_extend hF).analyticAt (isOpen_strip.mem_nhds zero_mem_strip)
 
@@ -208,14 +211,13 @@ lemma eq_zero_of_taylorCoeff (hF : IsHolomorphic F) (h : ∀ i τ ω, taylorCoef
 
 /-! ### The Fourier expansion of the Taylor coefficients -/
 
-/-- **The Fourier expansion at `(τ, z; z, ω)`** of a Siegel modular form on `Sp(4, ℤ)`:
+/-- **The Fourier expansion at `(τ, z; z, ω)`**:
 `F(τ, z; z, ω) = ∑ a(n, r, m) e^{2πirz} e^{2πi(nτ + mω)}`. -/
-lemma hasSum_extend (hF : F ∈ scalarModularForms k (integral (Fin 2)))
-    (hz : z.im ^ 2 < τ.im * ω.im) : HasSum (fun T : ℤ × ℤ × ℤ ↦
-      degreeTwoCoeff F T * cexp (2 * π * I * T.2.1 * z) * cexp (2 * π * I * (T.1 * τ + T.2.2 * ω)))
-        (extend F !![(τ : ℂ), z; z, ω]) := by
+lemma hasSum_extend (hF : HasKoecherExpansion F) (hz : z.im ^ 2 < τ.im * ω.im) : HasSum
+    (fun T : ℤ × ℤ × ℤ ↦ degreeTwoCoeff F T * cexp (2 * π * I * T.2.1 * z) *
+      cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))) (extend F !![(τ : ℂ), z; z, ω]) := by
   rw [← ofEntries_val τ z ω τ.im_pos hz, extend_val]
-  refine (hasSum_degreeTwoCoeff hF _).congr_fun fun T ↦ ?_
+  refine (hF.hasSum _).congr_fun fun T ↦ ?_
   rw [mul_assoc, ← Complex.exp_add, liftExp]
   congr 2
   simp [ofEntries]
@@ -223,25 +225,24 @@ lemma hasSum_extend (hF : F ∈ scalarModularForms k (integral (Fin 2)))
 
 /-- The series `∑ |a(n, r, m)| e^{-2π(nx + my)}` converges for `x, y > 0`: these are the absolute
 values of the terms of the Fourier series at `diag(ix, iy)`. -/
-lemma summable_norm_degreeTwoCoeff_mul_rexp (hF : F ∈ scalarModularForms k (integral (Fin 2)))
-    (hx : 0 < x) (hy : 0 < y) : Summable fun T : ℤ × ℤ × ℤ ↦
-      ‖degreeTwoCoeff F T‖ * rexp (-(2 * π * (T.1 * x + T.2.2 * y))) := by
+lemma summable_norm_degreeTwoCoeff_mul_rexp (hF : HasKoecherExpansion F) (hx : 0 < x) (hy : 0 < y) :
+    Summable fun T : ℤ × ℤ × ℤ ↦ ‖degreeTwoCoeff F T‖ *
+      rexp (-(2 * π * (T.1 * x + T.2.2 * y))) := by
   have h : (0 : ℂ).im ^ 2 < (x * I).im * (y * I).im := by
     simpa using mul_pos hx hy
-  refine (hasSum_degreeTwoCoeff hF (ofEntries (x * I) 0 (y * I) (by simpa) h)).summable.norm.congr
-    fun T ↦ ?_
+  refine (hF.hasSum (ofEntries (x * I) 0 (y * I) (by simpa) h)).summable.norm.congr fun T ↦ ?_
   simp [liftExp, ofEntries_val, Complex.norm_exp]
 
 /-- **The majorant of the Fourier series with multipliers of size `e^{2π|r|δ}`**: for `δ ≥ 0`,
 `|c| ≤ C e^{2π|r|δ}`, `x ≤ Im τ - δ` and `y ≤ Im ω - δ`, the term `a(n, r, m) c e^{2πi(nτ + mω)}` is
 at most `C |a(n, r, m)| e^{-2π(nx + my)}`, since `|r| ≤ n + m` if `a(n, r, m) ≠ 0`. -/
-lemma norm_degreeTwoCoeff_mul_le (hF : F ∈ scalarModularForms k (integral (Fin 2))) (hδ : 0 ≤ δ)
-    (hx : x ≤ τ.im - δ) (hy : y ≤ ω.im - δ) (hc : ‖c‖ ≤ C * rexp (2 * π * |(T.2.1 : ℝ)| * δ)) :
+lemma norm_degreeTwoCoeff_mul_le (hF : HasKoecherExpansion F) (hδ : 0 ≤ δ) (hx : x ≤ τ.im - δ)
+    (hy : y ≤ ω.im - δ) (hc : ‖c‖ ≤ C * rexp (2 * π * |(T.2.1 : ℝ)| * δ)) :
     ‖degreeTwoCoeff F T * c * cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))‖ ≤
       C * (‖degreeTwoCoeff F T‖ * rexp (-(2 * π * (T.1 * x + T.2.2 * y)))) := by
   by_cases h : degreeTwoCoeff F T = 0
   · simp [h]
-  rcases not_imp_comm.mp (degreeTwoCoeff_eq_zero hF) h with ⟨h₁, h₂, h₃⟩
+  rcases not_imp_comm.mp hF.degreeTwoCoeff_eq_zero h with ⟨h₁, h₂, h₃⟩
   have h₄ : (0 : ℝ) ≤ T.1 := mod_cast h₁
   have h₅ : (0 : ℝ) ≤ T.2.2 := mod_cast h₂
   have h₆ : (T.2.1 : ℝ) ^ 2 ≤ 4 * T.1 * T.2.2 := mod_cast h₃
@@ -261,11 +262,11 @@ lemma norm_degreeTwoCoeff_mul_le (hF : F ∈ scalarModularForms k (integral (Fin
     (nonneg_of_mul_nonneg_left ((norm_nonneg c).trans hc) (Real.exp_pos _))
   linarith [mul_le_mul_of_nonneg_left key two_pi_pos.le]
 
-/-- **The Fourier expansion of the Taylor coefficients** of a Siegel modular form on `Sp(4, ℤ)`:
+/-- **The Fourier expansion of the Taylor coefficients**:
 `f_i(τ, ω) = ∑ a(n, r, m) (2πir)^i / i! e^{2πi(nτ + mω)}`. -/
-lemma hasSum_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) : HasSum
-    (fun T : ℤ × ℤ × ℤ ↦ degreeTwoCoeff F T * (2 * π * I * T.2.1) ^ i / i ! *
-      cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))) (taylorCoeff F i τ ω) := by
+lemma hasSum_taylorCoeff (hF : HasKoecherExpansion F) : HasSum (fun T : ℤ × ℤ × ℤ ↦
+    degreeTwoCoeff F T * (2 * π * I * T.2.1) ^ i / i ! * cexp (2 * π * I * (T.1 * τ + T.2.2 * ω)))
+      (taylorCoeff F i τ ω) := by
   rcases exists_between (lt_min τ.im_pos ω.im_pos) with ⟨δ, hδ, h⟩
   have hx : 0 < τ.im - δ := sub_pos.mpr (h.trans_le (min_le_left _ _))
   have hy : 0 < ω.im - δ := sub_pos.mpr (h.trans_le (min_le_right _ _))
@@ -289,8 +290,8 @@ lemma hasSum_taylorCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) : 
 `k` on `Sp(4, ℤ)`. -/
 lemma taylorCoeff_comm (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
     taylorCoeff F i ω τ = (-1) ^ k * taylorCoeff F i τ ω := by
-  refine (swapIndex.hasSum_iff.mpr (hasSum_taylorCoeff hF)).unique
-    (((hasSum_taylorCoeff hF).mul_left ((-1) ^ k)).congr_fun fun T ↦ ?_)
+  refine (swapIndex.hasSum_iff.mpr (hasSum_taylorCoeff (hasKoecherExpansion hF))).unique
+    (((hasSum_taylorCoeff (hasKoecherExpansion hF)).mul_left ((-1) ^ k)).congr_fun fun T ↦ ?_)
   simp only [Function.comp_apply, swapIndex, Equiv.coe_fn_mk]
   rw [degreeTwoCoeff_swap hF, add_comm]
   ring1
@@ -300,8 +301,9 @@ lemma taylorCoeff_comm (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
 lemma taylorCoeff_eq_zero_of_odd (hF : F ∈ scalarModularForms k (integral (Fin 2)))
     (h : Odd (k + i)) : taylorCoeff F i τ ω = 0 := by
   have he : Function.Involutive fun T : ℤ × ℤ × ℤ ↦ (T.1, -T.2.1, T.2.2) := fun T ↦ by simp
-  refine self_eq_neg.mp <| (hasSum_taylorCoeff hF).unique <| he.toPerm.hasSum_iff.mp <|
-    (hasSum_taylorCoeff hF).neg.congr_fun fun T ↦ ?_
+  refine self_eq_neg.mp <| (hasSum_taylorCoeff (hasKoecherExpansion hF)).unique <|
+    he.toPerm.hasSum_iff.mp <| (hasSum_taylorCoeff (hasKoecherExpansion hF)).neg.congr_fun
+      fun T ↦ ?_
   have h₁ : (-1 : ℂ) ^ k * (-1) ^ i = -1 := by
     rw [← zpow_natCast, ← zpow_add₀ (neg_ne_zero.mpr one_ne_zero), h.neg_one_zpow]
   have h₂ : (2 * π * I * (-T.2.1 : ℤ)) ^ i = (-1) ^ i * (2 * π * I * T.2.1) ^ i := by

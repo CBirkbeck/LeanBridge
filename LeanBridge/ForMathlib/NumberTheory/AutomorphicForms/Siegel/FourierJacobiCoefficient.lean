@@ -11,7 +11,8 @@ coefficients `a(n, r, m)`. For every `m ≥ 0` the series
 `φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}` converges absolutely on `ℍ × ℂ`, and
 `F(Z) = ∑_{m ≥ 0} φ_m(τ, z) e^{2πimω}` for `Z = (τ, z; z, ω)`: this is the Fourier–Jacobi expansion
 of `F`. The Fourier–Jacobi coefficient `φ_m` is a Jacobi form of weight `k` and index `m`, and a
-Jacobi cusp form if `F` is a cusp form.
+Jacobi cusp form if `F` is a cusp form. The expansions and the holomorphy of the `φ_m` only need a
+Fourier expansion of `F` with Koecher's support (`SiegelUpperHalfSpace.HasKoecherExpansion`).
 
 The embedding `ι₁` of `SL(2, ℤ)` into `Sp(4, ℤ)` in the first coordinate acts on `ℋ₂` by
 `(τ, z, ω) ↦ (γτ, z / (cτ + d), ω - cz² / (cτ + d))`, for `γ = (a, b; c, d)`, with automorphy factor
@@ -30,6 +31,7 @@ The embedding `ι₁` of `SL(2, ℤ)` into `Sp(4, ℤ)` in the first coordinate 
   horizontal line.
 * `SiegelUpperHalfSpace.hasJacobiFourierExpansion_fourierJacobiCoeff`: the Fourier expansion of
   `φ_m`.
+* `SiegelUpperHalfSpace.mdifferentiable_fourierJacobiCoeff`: `φ_m` is holomorphic.
 * `SiegelUpperHalfSpace.hasSum_fourierJacobiCoeff`: the Fourier–Jacobi expansion of `F`.
 * `SiegelUpperHalfSpace.fourierJacobiCoeff_smul`: the transformation law of `φ_m` under `SL(2, ℤ)`.
 * `SiegelUpperHalfSpace.fourierJacobiCoeff_mem_jacobiFormSpace`: `φ_m` is a Jacobi form of weight
@@ -46,7 +48,7 @@ The embedding `ι₁` of `SL(2, ℤ)` into `Sp(4, ℤ)` in the first coordinate 
 
 open Complex Matrix ModularForm Real SymplecticGroup
 
-open scoped MatrixGroups UpperHalfPlane
+open scoped Manifold MatrixGroups UpperHalfPlane
 
 namespace SiegelUpperHalfSpace
 
@@ -157,43 +159,47 @@ private lemma liftExp_eq_mul (q : ℤ × ℤ) : liftExp 1 q.1 q.2 m Z =
 variable (F m) in
 /-- The `m`-th **Fourier–Jacobi coefficient** `φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}` of
 a function `F` on the Siegel upper half-space of degree `2` with Fourier coefficients `a(n, r, m)`.
-For a Siegel modular form `F` on `Sp(4, ℤ)` the series converges absolutely on `ℍ × ℂ`, and
-`F(Z) = ∑_{m ≥ 0} φ_m(τ, z) e^{2πimω}` (`SiegelUpperHalfSpace.hasSum_fourierJacobiCoeff`). -/
+If `F` has a Fourier expansion with Koecher's support, the series converges absolutely on `ℍ × ℂ`,
+and `F(Z) = ∑_{m ≥ 0} φ_m(τ, z) e^{2πimω}` (`SiegelUpperHalfSpace.hasSum_fourierJacobiCoeff`). -/
 noncomputable def fourierJacobiCoeff : ℂ :=
   ∑' q : ℤ × ℤ, degreeTwoCoeff F (q.1, q.2, m) * jacobiFourierExp q x
 
-/-- **The Fourier expansion of a Fourier–Jacobi coefficient** of a Siegel modular form on
-`Sp(4, ℤ)`: `φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}`, the sum converging absolutely for
-every `(τ, z) ∈ ℍ × ℂ`. -/
-lemma hasJacobiFourierExpansion_fourierJacobiCoeff
-    (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
+/-- **The Fourier expansion of a Fourier–Jacobi coefficient**:
+`φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}`, the sum converging absolutely for every
+`(τ, z) ∈ ℍ × ℂ`. -/
+lemma hasJacobiFourierExpansion_fourierJacobiCoeff (hF : HasKoecherExpansion F) :
     HasJacobiFourierExpansion (fourierJacobiCoeff F m) fun q ↦ degreeTwoCoeff F (q.1, q.2, m) := by
   intro x
   let Z : SiegelUpperHalfSpace (Fin 2) :=
     ofEntries x.1 x.2 ⟨0, x.2.im ^ 2 / x.1.im + 1⟩ x.1.im_pos (sq_im_lt x rfl)
   have h : Summable fun q : ℤ × ℤ ↦ degreeTwoCoeff F (q.1, q.2, m) * liftExp 1 q.1 q.2 m Z :=
-    (hasSum_degreeTwoCoeff hF Z).summable.comp_injective (i := fun q : ℤ × ℤ ↦ (q.1, q.2, (m : ℤ)))
+    (hF.hasSum Z).summable.comp_injective (i := fun q : ℤ × ℤ ↦ (q.1, q.2, (m : ℤ)))
       fun q q' h ↦ by simpa [Prod.ext_iff] using h
   refine ((h.mul_right (cexp (2 * π * I * m * Z.val 1 1))⁻¹).congr fun q ↦ ?_).hasSum
   rw [liftExp_eq_mul, ← mul_assoc, mul_inv_cancel_right₀ (Complex.exp_ne_zero _)]
   rfl
 
-/-- A series over the Fourier coefficients `a(n, r, m)` of a Siegel modular form on `Sp(4, ℤ)` can
-be summed over `n` and `r` first, and then over `m ≥ 0`. -/
-lemma hasSum_fiberwise_degreeTwoCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2)))
+/-- **The Fourier–Jacobi coefficients are holomorphic** on `ℍ × ℂ`. -/
+lemma mdifferentiable_fourierJacobiCoeff (hF : HasKoecherExpansion F) :
+    MDiff (fourierJacobiCoeff F m) :=
+  (hasJacobiFourierExpansion_fourierJacobiCoeff hF).mdifferentiable fun _ hp ↦
+    (not_not.mp <| mt hF.degreeTwoCoeff_eq_zero hp).1
+
+/-- A series over the Fourier coefficients `a(n, r, m)` can be summed over `n` and `r` first, and
+then over `m ≥ 0`. -/
+lemma hasSum_fiberwise_degreeTwoCoeff (hF : HasKoecherExpansion F)
     (h : HasSum (fun T ↦ degreeTwoCoeff F T * f T) a) (hb : ∀ m : ℕ, HasSum (fun q : ℤ × ℤ ↦
       degreeTwoCoeff F (q.1, q.2, m) * f (q.1, q.2, m)) (b m)) : HasSum b a := by
   have hi : Function.Injective fun p : ℕ × ℤ × ℤ ↦ (p.2.1, p.2.2, (p.1 : ℤ)) := fun p q h ↦ by
     simp_all [Prod.ext_iff]
   refine ((hi.hasSum_iff fun T hT ↦ ?_).mpr h).prod_fiberwise hb
-  rw [degreeTwoCoeff_eq_zero hF fun h ↦ hT ⟨(T.2.2.toNat, T.1, T.2.1), by simp [h.2.1]⟩, zero_mul]
+  rw [hF.degreeTwoCoeff_eq_zero fun h ↦ hT ⟨(T.2.2.toNat, T.1, T.2.1), by simp [h.2.1]⟩, zero_mul]
 
-/-- **The Fourier–Jacobi expansion of a Siegel modular form of degree `2`** on `Sp(4, ℤ)`:
-`F(Z) = ∑_{m ≥ 0} φ_m(τ, z) e^{2πimω}` for `Z = (τ, z; z, ω)`. -/
-lemma hasSum_fourierJacobiCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) : HasSum
-    (fun m : ℕ ↦ fourierJacobiCoeff F m (toJacobiPoint Z) * cexp (2 * π * I * m * Z.val 1 1))
-      (F Z) := by
-  refine hasSum_fiberwise_degreeTwoCoeff hF (hasSum_degreeTwoCoeff hF Z) fun m ↦
+/-- **The Fourier–Jacobi expansion**: `F(Z) = ∑_{m ≥ 0} φ_m(τ, z) e^{2πimω}` for `Z = (τ, z; z, ω)`.
+-/
+lemma hasSum_fourierJacobiCoeff (hF : HasKoecherExpansion F) : HasSum (fun m : ℕ ↦
+    fourierJacobiCoeff F m (toJacobiPoint Z) * cexp (2 * π * I * m * Z.val 1 1)) (F Z) := by
+  refine hasSum_fiberwise_degreeTwoCoeff hF (hF.hasSum Z) fun m ↦
     ((hasJacobiFourierExpansion_fourierJacobiCoeff hF _).mul_right _).congr_fun fun q ↦ ?_
   rw [liftExp_eq_mul, ← mul_assoc]
 
@@ -211,8 +217,8 @@ private lemma hasSum_fourierJacobiCoeff_smul_sub (hF : F ∈ scalarModularForms 
     rfl
   rw [← sub_self (F (map (Int.castRingHom ℝ) (embedFirst g) • Z))]
   nth_rw 2 [apply_smul_embedFirst g Z hF]
-  refine ((hasSum_fourierJacobiCoeff _ hF).sub <|
-    (hasSum_fourierJacobiCoeff Z hF).mul_left _).congr_fun fun m ↦ ?_
+  refine ((hasSum_fourierJacobiCoeff _ (hasKoecherExpansion hF)).sub <|
+    (hasSum_fourierJacobiCoeff Z (hasKoecherExpansion hF)).mul_left _).congr_fun fun m ↦ ?_
   rw [toJacobiPoint_smul_embedFirst, h, sub_mul, mul_assoc, ← Complex.exp_add, mul_assoc (_ ^ k)]
   congr 3
   ring1
@@ -234,18 +240,19 @@ lemma fourierJacobiCoeff_smul (hF : F ∈ scalarModularForms k (integral (Fin 2)
 `k` on `Sp(4, ℤ)`, then `φ_m` has weight `k` and index `m`. -/
 lemma fourierJacobiCoeff_mem_jacobiFormSpace (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
     fourierJacobiCoeff F m ∈ jacobiFormSpace k m := by
+  have hK : HasKoecherExpansion F := hasKoecherExpansion hF
   have h (p : ℤ × ℤ) (hp : degreeTwoCoeff F (p.1, p.2, m) ≠ 0) :
       0 ≤ p.1 ∧ (0 : ℤ) ≤ m ∧ p.2 ^ 2 ≤ 4 * p.1 * m :=
     not_not.mp <| mt (degreeTwoCoeff_eq_zero (T := (p.1, p.2, m)) hF) hp
-  exact ⟨(hasJacobiFourierExpansion_fourierJacobiCoeff hF).mdifferentiable fun p hp ↦ (h p hp).1,
-    fun γ x ↦ fourierJacobiCoeff_smul γ x hF, _, hasJacobiFourierExpansion_fourierJacobiCoeff hF,
-      fun p hp ↦ ⟨(h p hp).1, (h p hp).2.2⟩⟩
+  exact ⟨mdifferentiable_fourierJacobiCoeff hK, fun γ x ↦ fourierJacobiCoeff_smul γ x hF, _,
+    hasJacobiFourierExpansion_fourierJacobiCoeff hK, fun p hp ↦ ⟨(h p hp).1, (h p hp).2.2⟩⟩
 
 /-- The Fourier coefficients of the Fourier–Jacobi coefficient `φ_m` of a Siegel modular form on
 `Sp(4, ℤ)` are its coefficients `a(n, r, m)`. -/
 lemma jacobiCoeff_fourierJacobiCoeff (hF : F ∈ scalarModularForms k (integral (Fin 2))) (n r : ℤ) :
     jacobiCoeff (fourierJacobiCoeff F m) (n, r) = degreeTwoCoeff F (n, r, m) :=
-  congrFun (hasJacobiFourierExpansion_fourierJacobiCoeff hF).jacobiCoeff_eq (n, r)
+  congrFun (hasJacobiFourierExpansion_fourierJacobiCoeff (hasKoecherExpansion hF)).jacobiCoeff_eq
+    (n, r)
 
 /-! ### Cusp forms -/
 
@@ -276,7 +283,8 @@ lemma fourierJacobiCoeff_mem_jacobiCuspFormSpace
     (hF : F ∈ cuspForms (TauCeti.detPowerRep ℂ 2 k) (integral (Fin 2)) 1) :
     fourierJacobiCoeff F m ∈ jacobiCuspFormSpace k m :=
   ⟨fourierJacobiCoeff_mem_jacobiFormSpace <| cuspForms_le_modularForms _ _ _ hF, _,
-    hasJacobiFourierExpansion_fourierJacobiCoeff <| cuspForms_le_modularForms _ _ _ hF,
+    hasJacobiFourierExpansion_fourierJacobiCoeff <| hasKoecherExpansion <|
+      cuspForms_le_modularForms _ _ _ hF,
       fun _ hp ↦ (not_not.mp <| mt (degreeTwoCoeff_eq_zero_of_mem_cuspForms hF) hp).2.2⟩
 
 end SiegelUpperHalfSpace

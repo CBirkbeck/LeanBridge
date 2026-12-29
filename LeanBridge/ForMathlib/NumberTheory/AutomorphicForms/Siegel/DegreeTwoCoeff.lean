@@ -19,12 +19,16 @@ dual lattice of the translation lattice of `Sp(4, ℤ)` consists of the half-int
 * `SiegelUpperHalfSpace.dualLatticeIntegralEquiv`: the bijection `(n, r, m) ↦ (n, r/2; r/2, m)` from
   `ℤ³` to the dual lattice of the translation lattice of `Sp(4, ℤ)`.
 * `SiegelUpperHalfSpace.degreeTwoCoeff`: the Fourier coefficients `a(n, r, m)`.
+* `SiegelUpperHalfSpace.HasKoecherExpansion`: `F` has a Fourier expansion with Koecher's support.
 
 ## Main results
 
 * `SiegelUpperHalfSpace.hasSum_degreeTwoCoeff`: the Fourier expansion of `F`.
 * `SiegelUpperHalfSpace.degreeTwoCoeff_eq`: the uniqueness of the Fourier expansion.
 * `SiegelUpperHalfSpace.degreeTwoCoeff_eq_zero`: Koecher's principle.
+* `SiegelUpperHalfSpace.hasKoecherExpansion`: the Siegel modular forms on `Sp(4, ℤ)` have a Fourier
+  expansion with Koecher's support.
+* `SiegelUpperHalfSpace.HasKoecherExpansion.isHolomorphic`: such a function is holomorphic.
 * `SiegelUpperHalfSpace.degreeTwoCoeff_levi`: the action of `GL(2, ℤ)`, with the special cases
   `SiegelUpperHalfSpace.degreeTwoCoeff_swap`, `SiegelUpperHalfSpace.degreeTwoCoeff_neg` and
   `SiegelUpperHalfSpace.degreeTwoCoeff_shear`.
@@ -160,6 +164,31 @@ lemma degreeTwoCoeff_eq_zero (hF : F ∈ scalarModularForms k (integral (Fin 2))
     simpa [coe_dualLatticeIntegralEquiv, det_fin_two] using (hp.map_ratCast (F := ℝ)).det_nonneg
   have h₄ : (T.2.1 : ℝ) ^ 2 ≤ 4 * T.1 * T.2.2 := by linarith
   exact hT ⟨mod_cast h₁, mod_cast h₂, mod_cast h₄⟩
+
+variable (F) in
+/-- `F` **has a Fourier expansion with Koecher's support**:
+`F(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}` for `Z = (τ, z; z, ω)`, where `a = degreeTwoCoeff F`,
+and `a(n, r, m) = 0` unless `n, m ≥ 0` and `r² ≤ 4nm`. The Siegel modular forms on `Sp(4, ℤ)` have
+one (`SiegelUpperHalfSpace.hasKoecherExpansion`). -/
+structure HasKoecherExpansion : Prop where
+  /-- The Fourier expansion `F(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}`. -/
+  hasSum (Z : SiegelUpperHalfSpace (Fin 2)) :
+    HasSum (fun T : ℤ × ℤ × ℤ ↦ degreeTwoCoeff F T * liftExp 1 T.1 T.2.1 T.2.2 Z) (F Z)
+  /-- Koecher's principle: `a(n, r, m) = 0` unless `n, m ≥ 0` and `r² ≤ 4nm`. -/
+  degreeTwoCoeff_eq_zero {T : ℤ × ℤ × ℤ}
+    (hT : ¬(0 ≤ T.1 ∧ 0 ≤ T.2.2 ∧ T.2.1 ^ 2 ≤ 4 * T.1 * T.2.2)) : degreeTwoCoeff F T = 0
+
+/-- **The Siegel modular forms on `Sp(4, ℤ)` have a Fourier expansion with Koecher's support.** -/
+lemma hasKoecherExpansion (hF : F ∈ scalarModularForms k (integral (Fin 2))) :
+    HasKoecherExpansion F :=
+  ⟨hasSum_degreeTwoCoeff hF, degreeTwoCoeff_eq_zero hF⟩
+
+/-- **A function with a Fourier expansion with Koecher's support is holomorphic** on `ℋ₂`
+(`SiegelUpperHalfSpace.isHolomorphic_tsum_mul_liftExp`). -/
+lemma HasKoecherExpansion.isHolomorphic (hF : HasKoecherExpansion F) : IsHolomorphic F := by
+  rw [← funext fun Z ↦ (hF.hasSum Z).tsum_eq]
+  exact isHolomorphic_tsum_mul_liftExp (fun T hT ↦ hF.degreeTwoCoeff_eq_zero fun h ↦
+    hT ⟨h.1, h.2.1, by simpa using h.2.2⟩) fun Z ↦ (hF.hasSum Z).summable
 
 variable (n r m) in
 /-- **The action of `GL(2, ℤ)` on the Fourier coefficients** of a Siegel modular form of weight `k`
