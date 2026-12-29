@@ -24,7 +24,8 @@ So for an integral full lattice `L` of rank `2k` in a nontrivial space, `z ↦ �
 form of weight `k` on `Γ₁(2N)`, `N = level L`, with the nebentypus of `√2 • L` on `Γ₀(2N)`: the
 knowl's statement, as corrected in the tracker, for the odd lattices of even rank, and for the even
 ones too. Odd rank needs the theta transformation formula in half-integral weight, which no tree has
-for a general lattice.
+for a general lattice: only the inversion law `Θ_L(-1/τ) = covol(L)⁻¹ (τ/i)^{n/2} Θ_{L^∨}(τ)` is
+proved in every rank (`ZLattice.weightedThetaSeries_S_smul` with `P = 1`).
 
 ## Main definitions
 

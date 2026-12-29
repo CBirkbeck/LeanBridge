@@ -371,6 +371,7 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueComplex
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueIntegrable
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.Elliptic.Period.InvariantDifferential
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.ExpAddInvIntegral
+import LeanBridge.ForMathlib.Analysis.SpecialFunctions.Gaussian.HarmonicPolynomial
 import LeanBridge.ForMathlib.Analysis.SpecialFunctions.JacobiTripleProduct
 import LeanBridge.ForMathlib.Data.Finsupp.Weight
 import LeanBridge.ForMathlib.Data.String.Digits
@@ -1522,9 +1523,11 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresenta
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentationUniqueness
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageType
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Harmonic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.WeightEnumerator
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Weighted
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.AlmostAllPrimes
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Basic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist
