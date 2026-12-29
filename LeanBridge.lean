@@ -1380,6 +1380,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Subspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQSeries
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotient
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotientCusp
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.CharPoly
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Conjugate
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Division
@@ -1392,6 +1393,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.LevelOne
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Trace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1Index
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1TwoGenerators
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GrowthCondition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.HeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.BaseChange
@@ -1513,6 +1515,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.StrongMainLemma
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceBoundExists
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceForm
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.NonvanishingDivision
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.PlusMinusSubspace
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.CuspForm
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant
@@ -1528,6 +1531,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresenta
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.GaloisRepresentationUniqueness
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageType
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.SymmetricTensors
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Harmonic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank

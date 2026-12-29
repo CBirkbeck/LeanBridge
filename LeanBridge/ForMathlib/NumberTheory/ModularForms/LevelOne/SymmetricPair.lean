@@ -30,8 +30,10 @@ coefficient of `E₄(τ)³ E₆(ω)² - E₆(τ)² E₄(ω)³`.
 
 ## Main results
 
+* `ModularForm.exists_forall_dual_eq_sum`: the linear forms on a finite-dimensional `M_w(Γ)` are
+  combinations of evaluations at points of `ℍ`.
 * `ModularForm.exists_forall_apply_eq_dual`: a linear form of the second variable of a family in two
-  variables is a modular form in the first variable.
+  variables is a modular form in the first variable, on any `Γ` with `M_w(Γ)` finite-dimensional.
 * `ModularForm.exists_forall_apply_eq_mul_of_rank_eq_one`: if `M_w(SL(2, ℤ))` is spanned by `f`,
   then a symmetric family of weight `w` is a multiple of `f(τ) f(ω)`.
 * `ModularForm.exists_forall_apply_eq_aeval_E₄_E₆`: a modular form of weight `w` on `SL(2, ℤ)` is an
@@ -60,34 +62,36 @@ open scoped MatrixGroups Topology
 
 namespace ModularForm
 
-variable {j : ℕ} {ε : ℂ} {w w' : ℤ} {f : ModularForm 𝒮ℒ w} {g : ℍ → ModularForm 𝒮ℒ w}
+variable {j : ℕ} {ε : ℂ} {w w' : ℤ} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne]
+    [FiniteDimensional ℂ (ModularForm Γ w)] {F : ModularForm Γ w} {G : ℍ → ModularForm Γ w}
+    {f : ModularForm 𝒮ℒ w} {g : ℍ → ModularForm 𝒮ℒ w}
 
 /-! ### Linear forms of one of the two variables -/
 
-/-- **The linear forms on `M_w(SL(2, ℤ))` are combinations of evaluations** at points of `ℍ`, since
-the space is finite-dimensional. -/
-lemma exists_forall_dual_eq_sum (φ : Dual ℂ (ModularForm 𝒮ℒ w)) :
+/-- **The linear forms on a finite-dimensional `M_w(Γ)` are combinations of evaluations** at points
+of `ℍ`. -/
+lemma exists_forall_dual_eq_sum (φ : Dual ℂ (ModularForm Γ w)) :
     ∃ c : ℍ →₀ ℂ, ∀ f, φ f = c.sum fun τ a ↦ a * f τ := by
-  have h : Submodule.span ℂ (range fun τ : ℍ ↦ (LinearMap.proj τ).comp (coeLinearMap 𝒮ℒ w)) = ⊤ :=
+  have h : Submodule.span ℂ (range fun τ : ℍ ↦ (LinearMap.proj τ).comp (coeLinearMap Γ w)) = ⊤ :=
     Submodule.span_eq_top_of_ne_zero fun _ hf ↦ by
       rcases DFunLike.ne_iff.1 hf with ⟨τ, hτ⟩
       exact ⟨_, mem_range_self τ, hτ⟩
   rcases Finsupp.mem_span_range_iff_exists_finsupp.1 (h ▸ Submodule.mem_top : φ ∈ _) with ⟨c, rfl⟩
   exact ⟨c, fun _ ↦ by simp⟩
 
-/-- **A linear form of one variable of a family in two variables**: if `g τ ω = g' ω τ` for families
-of modular forms `g τ` and `g' ω`, then `φ (g τ)` is a modular form in `τ`, of the weight of `g'`,
-for every linear form `φ`. -/
-lemma exists_forall_apply_eq_dual {g' : ℍ → ModularForm 𝒮ℒ w'} (hg : ∀ τ ω, g τ ω = g' ω τ)
-    (φ : Dual ℂ (ModularForm 𝒮ℒ w)) : ∃ f : ModularForm 𝒮ℒ w', ∀ τ, f τ = φ (g τ) := by
+/-- **A linear form of one variable of a family in two variables**: if `G τ ω = G' ω τ` for families
+of modular forms `G τ` and `G' ω` on `Γ`, then `φ (G τ)` is a modular form in `τ`, of the weight of
+`G'`, for every linear form `φ`. -/
+lemma exists_forall_apply_eq_dual {G' : ℍ → ModularForm Γ w'} (hg : ∀ τ ω, G τ ω = G' ω τ)
+    (φ : Dual ℂ (ModularForm Γ w)) : ∃ f : ModularForm Γ w', ∀ τ, f τ = φ (G τ) := by
   rcases exists_forall_dual_eq_sum φ with ⟨c, hc⟩
-  exact ⟨∑ σ ∈ c.support, c σ • g' σ, fun τ ↦ by simp [hc, hg, Finsupp.sum]⟩
+  exact ⟨∑ σ ∈ c.support, c σ • G' σ, fun τ ↦ by simp [hc, hg, Finsupp.sum]⟩
 
-/-- For an antisymmetric family, the modular form `φ (g τ)` is in the kernel of `φ`. -/
-lemma dual_eq_zero_of_antisymm (hg : ∀ τ ω, g τ ω = -g ω τ) {φ : Dual ℂ (ModularForm 𝒮ℒ w)}
-    (hf : ∀ τ, f τ = φ (g τ)) : φ f = 0 := by
+/-- For an antisymmetric family, the modular form `φ (G τ)` is in the kernel of `φ`. -/
+lemma dual_eq_zero_of_antisymm (hg : ∀ τ ω, G τ ω = -G ω τ) {φ : Dual ℂ (ModularForm Γ w)}
+    (hf : ∀ τ, F τ = φ (G τ)) : φ F = 0 := by
   rcases exists_forall_dual_eq_sum φ with ⟨c, hc⟩
-  have h : φ f = ∑ τ ∈ c.support, ∑ ω ∈ c.support, c τ * (c ω * g τ ω) := by
+  have h : φ F = ∑ τ ∈ c.support, ∑ ω ∈ c.support, c τ * (c ω * G τ ω) := by
     simp [hc, hf, Finsupp.sum, Finset.mul_sum]
   refine self_eq_neg.1 <| h.trans <| Finset.sum_comm.trans ?_
   simp only [h, ← Finset.sum_neg_distrib]
