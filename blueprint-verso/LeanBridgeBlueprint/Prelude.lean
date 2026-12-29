@@ -72,6 +72,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityMorphism
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyRiemannSurface
@@ -1386,6 +1387,7 @@ import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
 import TauCeti.FieldTheory.FunctionField.Place.Extension.LocalData
+import TauCeti.FieldTheory.FunctionField.PlaneCurve.KleinQuartic
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
 import TauCeti.FieldTheory.GaloisGroups.Blocks
 import TauCeti.FieldTheory.GaloisGroups.Cubic

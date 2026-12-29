@@ -1734,7 +1734,11 @@
     "LeanBridge.infinite_setOfPred_natCard_algEquiv_eq_eighty_four_mul_genus_sub_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
     "LeanBridge.exists_genus_eq_three_natCard_algEquiv_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
     "LeanBridge.exists_genus_eq_seven_natCard_algEquiv_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves",
-    "RiemannSurface.genus_meromorphicFunction": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FunctionFieldGenus"
+    "RiemannSurface.genus_meromorphicFunction": "LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FunctionFieldGenus",
+    "LeanBridge.KleinQuartic.isFunctionField": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic",
+    "TauCeti.genus_eq_three_of_pow_three_mul_add_pow_three_add_eq_zero": "TauCeti.FieldTheory.FunctionField.PlaneCurve.KleinQuartic",
+    "LeanBridge.KleinQuartic.natCard_algEquiv_eq_eighty_four_mul_genus_sub_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic",
+    "LeanBridge.KleinQuartic.psl27MulEquiv": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic"
   },
   "dq.mf.bianchi.source": {
     "IsNatEuclidean": "LeanBridge.ForMathlib.Algebra.EuclideanDomain.NatEuclidean",

@@ -619,6 +619,7 @@
     "LeanBridge.HurwitzGenusThree.genus_eq_three": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
     "LeanBridge.HurwitzGenusThree.nonempty_mulEquiv_diff": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
     "LeanBridge.HurwitzGenusThree.periods_quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
+    "LeanBridge.HurwitzGenusThree.h_quotientSignature": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree",
     "LeanBridge.HurwitzGenusThree.ncard_hurwitzPassports": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree"
   },
   "dq.curve.highergenus.aut.source": {
