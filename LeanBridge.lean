@@ -118,6 +118,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzGenusThree
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.IsolatedPoint
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyRiemannSurface
@@ -522,6 +523,7 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalOrderTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OrthogonalSymplecticTwo
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.OtherDihedralSemidirect
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Classes
+import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Presentation
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL2ZModFive
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.Quasisimple
 import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.QuasisimpleAlmostSimple
