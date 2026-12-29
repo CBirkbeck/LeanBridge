@@ -29,11 +29,6 @@ in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierExistence`
 * `SiegelUpperHalfSpace.coefficientRing` (LMFDB `mf.siegel.coefficient_ring`): its coefficient ring.
 * `SiegelUpperHalfSpace.IsDefiningPolynomial` (LMFDB `mf.siegel.defining_polynomial`): a defining
   polynomial of the coefficient field.
-
-## Main results
-
-* `SiegelUpperHalfSpace.HasSiegelFourierExpansion.add` and
-  `SiegelUpperHalfSpace.HasSiegelFourierExpansion.const_smul`: Fourier expansions are linear.
 -/
 
 open Complex Matrix Module Real
@@ -102,13 +97,13 @@ def HasSiegelFourierExpansion : Prop :=
     HasSum (fun n ↦ fourierExp n τ * φ (a n)) (φ (f τ))
 
 variable {Γ} in
-/-- **Fourier expansions are additive**. -/
+/-- Fourier expansions are additive. -/
 lemma HasSiegelFourierExpansion.add (hf : HasSiegelFourierExpansion Γ f a)
     (hg : HasSiegelFourierExpansion Γ g b) : HasSiegelFourierExpansion Γ (f + g) (a + b) :=
   fun τ φ ↦ by simpa [mul_add] using (hf τ φ).add (hg τ φ)
 
 variable {Γ} in
-/-- **Fourier expansions are `ℂ`-linear**. -/
+/-- Fourier expansions are `ℂ`-linear. -/
 lemma HasSiegelFourierExpansion.const_smul (hf : HasSiegelFourierExpansion Γ f a) (c : ℂ) :
     HasSiegelFourierExpansion Γ (c • f) (c • a) :=
   fun τ φ ↦ by simpa [mul_left_comm] using (hf τ φ).mul_left c

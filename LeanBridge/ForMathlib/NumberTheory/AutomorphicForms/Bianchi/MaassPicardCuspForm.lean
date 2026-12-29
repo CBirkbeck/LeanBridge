@@ -36,7 +36,6 @@ is integrable on `(1, ∞)`.
 
 ## Main results
 
-* `HyperbolicThreeSpace.isPicardMaassCuspForm_zero`: the zero function is a Maass cusp form.
 * `HyperbolicThreeSpace.exists_coords_smul_eq`: an element of the Picard group keeping a point of
   height `> 1` at height `> 1` acts by `(x, y) ↦ (±x + β, y)`.
 * `HyperbolicThreeSpace.eq_of_smul_mem_of_smul_mem`: `[0,1)² × (1, ∞)` meets every orbit of the
@@ -68,7 +67,7 @@ def IsPicardMaassCuspForm : Prop :=
     ∀ y : ℝ, 0 < y → ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f (s + t * I, y) = 0
 
 variable (eigenvalue) in
-/-- **The zero function is a Maass cusp form** on the Picard group, for every eigenvalue. -/
+/-- The zero function is a Maass cusp form on the Picard group, for every eigenvalue. -/
 lemma isPicardMaassCuspForm_zero : IsPicardMaassCuspForm (fun _ ↦ 0) eigenvalue := by
   rcases exists_isFundamentalDomain_picardGroup with ⟨D, -, hD⟩
   refine ⟨⟨contDiffOn_const, ⟨D, hD, by simp⟩, fun _ _ ↦ rfl, fun p _ ↦ ?_⟩, fun _ _ ↦ by simp⟩

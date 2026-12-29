@@ -37,8 +37,6 @@ parts are at least `1`, since `|e^{2πi Tr(νz)}| = e^{-2π ∑_w w(ν) Im z_w}`
 ## Main results
 
 * `HilbertModularForm.fourierDual_eq`: `(𝔟⁻¹)^∨ = 𝔟𝔡⁻¹`.
-* `HilbertModularForm.HasHilbertFourierExpansion.add` and
-  `HilbertModularForm.HasHilbertFourierExpansion.const_smul`: Fourier expansions are linear.
 * `HilbertModularForm.coe_trace_eq_sum`: for `F` totally real, `Tr(x) = ∑_w w(x)`.
 * `HilbertModularForm.eq_zero_of_hasSum_fourierExp`: if `∑ c(ν) e^{2πi Tr(νz)} = 0` on `ℍⁿ`, then
   `c = 0`.
@@ -102,12 +100,12 @@ form over a totally real field has an expansion
 def HasHilbertFourierExpansion : Prop :=
   ∀ z, HasSum (fun ν ↦ a ν * fourierExp (ν : F) z) (φ z)
 
-/-- **Fourier expansions are additive**. -/
+/-- Fourier expansions are additive. -/
 lemma HasHilbertFourierExpansion.add (hφ : HasHilbertFourierExpansion 𝔟 φ a)
     (hψ : HasHilbertFourierExpansion 𝔟 ψ b) : HasHilbertFourierExpansion 𝔟 (φ + ψ) (a + b) :=
   fun z ↦ by simpa [add_mul] using (hφ z).add (hψ z)
 
-/-- **Fourier expansions are `ℂ`-linear**. -/
+/-- Fourier expansions are `ℂ`-linear. -/
 lemma HasHilbertFourierExpansion.const_smul (hφ : HasHilbertFourierExpansion 𝔟 φ a) (c : ℂ) :
     HasHilbertFourierExpansion 𝔟 (c • φ) (c • a) :=
   fun z ↦ by simpa [mul_assoc] using (hφ z).mul_left c

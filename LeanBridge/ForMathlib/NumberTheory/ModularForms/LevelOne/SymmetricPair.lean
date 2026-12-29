@@ -36,12 +36,18 @@ coefficient of `E₄(τ)³ E₆(ω)² - E₆(τ)² E₄(ω)³`.
   variables is a modular form in the first variable, on any `Γ` with `M_w(Γ)` finite-dimensional.
 * `ModularForm.exists_forall_apply_eq_mul_of_rank_eq_one`: if `M_w(SL(2, ℤ))` is spanned by `f`,
   then a symmetric family of weight `w` is a multiple of `f(τ) f(ω)`.
+* `ModularForm.exists_forall_apply_eq_aeval_mul`: for `P` weighted homogeneous of weight `w` for the
+  weights `4, 6`, the function `P(a E₄, b E₆)` is a modular form of weight `w` with constant
+  coefficient `P(a, b)`.
 * `ModularForm.exists_forall_apply_eq_aeval_E₄_E₆`: a modular form of weight `w` on `SL(2, ℤ)` is an
   isobaric polynomial of weight `w` in `E₄` and `E₆`.
 * `ModularForm.exists_forall_apply_eq_discriminant_pow_mul`: a modular form of weight `w` on
   `SL(2, ℤ)` whose `q`-expansion is divisible by `q ^ j` is `Δ ^ j` times one of weight `w - 12 j`.
 * `ModularForm.eq_zero_of_X_pow_dvd_qExpansion`: a modular form of weight less than `12 j` on
   `SL(2, ℤ)` whose `q`-expansion is divisible by `q ^ j` vanishes.
+* `ModularForm.exists_forall_apply_eq_mul_discriminant_pow_mul`: if the `q`-expansions of a
+  symmetric or antisymmetric family of weight `w` are divisible by `q ^ j`, then `(Δ(τ) Δ(ω)) ^ j`
+  splits off, leaving a family of weight `w - 12 j` with the same symmetry.
 * `ModularForm.exists_forall_apply_eq_aeval_of_symm`: the structure of symmetric families.
 * `ModularForm.exists_forall_apply_eq_aeval_of_antisymm`: the structure of antisymmetric families.
 * `ModularForm.eq_zero_of_antisymm_of_lt`: an antisymmetric family of weight less than `12 j + 12`

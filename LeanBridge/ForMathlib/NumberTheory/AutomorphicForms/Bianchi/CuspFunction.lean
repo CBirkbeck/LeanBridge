@@ -33,11 +33,8 @@ matrix.
 * `HyperbolicThreeSpace.bianchiGLSlash_of_eq_smul_one`: scalar matrices act trivially.
 * `HyperbolicThreeSpace.mem_bianchiSlashInvariants_iff`: invariance in even weight.
 * `HyperbolicThreeSpace.extend_bianchiGLSlash_heckeUpper`: the slash operator of `(1, b; 0, u)`.
-* `HyperbolicThreeSpace.isBianchiCuspFunction_zero`,
-  `HyperbolicThreeSpace.IsBianchiCuspFunction.add`,
-  `HyperbolicThreeSpace.IsBianchiCuspFunction.sum`,
-  `HyperbolicThreeSpace.IsBianchiCuspFunction.const_smul`,
-  `HyperbolicThreeSpace.IsBianchiCuspFunction.slash`: the closure properties of cuspidal functions.
+* `HyperbolicThreeSpace.IsBianchiCuspFunction.slash`: in even weight, the slash operators of
+  `GL₂(K)` preserve cuspidal functions.
 * `HyperbolicThreeSpace.exists_eq_toGL_mul_heckeUpper`: a matrix of `GL₂(K)` is the product of a
   matrix of `SL₂(K)` and of an upper triangular matrix.
 * `HyperbolicThreeSpace.HasVanishingMean.bianchiGLSlash_heckeUpper`: the slash operator of an upper
@@ -198,7 +195,7 @@ lemma bianchiCuspSection_smul :
 lemma bianchiCuspSection_zero : bianchiCuspSection σ k 0 g x y = 0 := by
   simp [bianchiCuspSection, bianchiSlash_zero, extend_zero]
 
-/-- **A scalar multiple of a cuspidal function is cuspidal.** -/
+/-- A scalar multiple of a cuspidal function is cuspidal. -/
 lemma IsBianchiCuspFunction.const_smul (hF : IsBianchiCuspFunction σ k F) :
     IsBianchiCuspFunction σ k (c • F) where
   analyticAt z := by
@@ -217,7 +214,7 @@ lemma IsBianchiCuspFunction.const_smul (hF : IsBianchiCuspFunction σ k F) :
     · simp only [bianchiCuspSection_smul]
       rw [integral_smul, hz y P hy hP, smul_zero]
 
-/-- **The zero function is cuspidal.** -/
+/-- The zero function is cuspidal. -/
 lemma isBianchiCuspFunction_zero : IsBianchiCuspFunction σ k 0 where
   analyticAt z := by
     rw [extend_zero]
@@ -304,8 +301,8 @@ lemma setIntegral_eq_zero_of_mul_eq_zero (hK : finrank ℚ K = 2) (ht : t ≠ 0)
     ← Nat.cast_smul_eq_nsmul ℝ] at h₀
   exact (smul_eq_zero.mp h₀).resolve_left hn
 
-/-- **The sum of two cuspidal functions is cuspidal**, over an imaginary quadratic field: `F ∣_k g`
-and `G ∣_k g` are periodic for a common lattice, on which their means vanish. -/
+/-- The sum of two cuspidal functions is cuspidal, over an imaginary quadratic field: `F ∣_k g` and
+`G ∣_k g` are periodic for a common lattice, on which their means vanish. -/
 lemma IsBianchiCuspFunction.add (hK : finrank ℚ K = 2) (hF : IsBianchiCuspFunction σ k F)
     (hG : IsBianchiCuspFunction σ k G) : IsBianchiCuspFunction σ k (F + G) where
   analyticAt z := by
@@ -341,7 +338,7 @@ lemma IsBianchiCuspFunction.add (hK : finrank ℚ K = 2) (hF : IsBianchiCuspFunc
         setIntegral_eq_zero_of_mul hK ht₂ hw₂ hc₂ (hp₂ y hy) hP₂ fun P hP ↦ hz₂ y P hy hP,
         add_zero]
 
-/-- **A finite sum of cuspidal functions is cuspidal.** -/
+/-- A finite sum of cuspidal functions is cuspidal. -/
 lemma IsBianchiCuspFunction.sum (hK : finrank ℚ K = 2) {ι : Type*} (s : Finset ι)
     {H : ι → HyperbolicThreeSpace → Fin (k + 1) → ℂ}
     (hH : ∀ i ∈ s, IsBianchiCuspFunction σ k (H i)) : IsBianchiCuspFunction σ k (∑ i ∈ s, H i) :=

@@ -16,11 +16,6 @@ half-space of `1 × 1` matrices, indexed by `Fin 1`, and `x + iy` is the entry o
   `|F(x + iy)| ≪ y^ε` for `y ≥ 1`.
 * `SiegelUpperHalfSpace.modularFormsDegreeOne` (LMFDB `mf.siegel.vector_valued`): the space of
   Siegel modular forms of degree `1`, with the growth condition at every cusp.
-
-## Main results
-
-* `SiegelUpperHalfSpace.HasModerateGrowth.add` and
-  `SiegelUpperHalfSpace.HasModerateGrowth.const_smul`: the growth condition is linear.
 -/
 
 open Module
@@ -44,7 +39,7 @@ def HasModerateGrowth : Prop :=
 lemma hasModerateGrowth_zero : HasModerateGrowth (0 : SiegelUpperHalfSpace (Fin 1) → V) :=
   ⟨1, one_pos, fun _ ↦ ⟨0, fun _ _ ↦ by simp⟩⟩
 
-/-- **The growth condition is additive**, with the larger of the two exponents. -/
+/-- The growth condition is additive, with the larger of the two exponents. -/
 lemma HasModerateGrowth.add (hF : HasModerateGrowth F) (hG : HasModerateGrowth G) :
     HasModerateGrowth (F + G) := by
   rcases hF with ⟨ε, hε, hF⟩
@@ -62,7 +57,7 @@ lemma HasModerateGrowth.add (hF : HasModerateGrowth F) (hG : HasModerateGrowth G
   refine (norm_add_le _ _).trans <| (add_le_add (hC τ hτ) (hD τ hτ)).trans ?_
   nlinarith [le_abs_self C, le_abs_self D, abs_nonneg C, abs_nonneg D, hy ε, hy δ]
 
-/-- **The growth condition is preserved by scalars.** -/
+/-- The growth condition is preserved by scalars. -/
 lemma HasModerateGrowth.const_smul (hF : HasModerateGrowth F) (c : ℂ) :
     HasModerateGrowth (c • F) := by
   rcases hF with ⟨ε, hε, hF⟩

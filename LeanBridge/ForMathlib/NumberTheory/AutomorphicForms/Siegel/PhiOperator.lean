@@ -19,8 +19,6 @@ target space `V`, as in `SiegelUpperHalfSpace.SiegelOperatorVanishes`.
 ## Main results
 
 * `SiegelUpperHalfSpace.siegelPhi_eq`: `Φ(f) = F` whenever `f(diag(τ, it))` tends to `F(τ)`.
-* `SiegelUpperHalfSpace.HasSiegelPhi.add` and `SiegelUpperHalfSpace.HasSiegelPhi.const_smul`: `Φ` is
-  linear where it is defined.
 -/
 
 open Filter Matrix Module
@@ -102,12 +100,12 @@ lemma siegelPhi_eq (h : HasSiegelPhi f F) : siegelPhi f = F := by
   refine sub_eq_zero.mp <| (forall_dual_apply_eq_zero_iff ℂ _).mp fun φ ↦ ?_
   rw [map_sub, tendsto_nhds_unique (hex.choose_spec φ) (h τ φ), sub_self]
 
-/-- **`Φ` is additive** where it is defined. -/
+/-- `Φ` is additive where it is defined. -/
 lemma HasSiegelPhi.add (hf : HasSiegelPhi f F) (hg : HasSiegelPhi g G) :
     HasSiegelPhi (f + g) (F + G) :=
   fun τ φ ↦ by simpa using (hf τ φ).add (hg τ φ)
 
-/-- **`Φ` is `ℂ`-linear** where it is defined. -/
+/-- `Φ` is `ℂ`-linear where it is defined. -/
 lemma HasSiegelPhi.const_smul (hf : HasSiegelPhi f F) (c : ℂ) : HasSiegelPhi (c • f) (c • F) :=
   fun τ φ ↦ by simpa using (hf τ φ).const_mul c
 
