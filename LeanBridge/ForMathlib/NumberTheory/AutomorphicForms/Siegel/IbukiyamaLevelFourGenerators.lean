@@ -75,7 +75,9 @@ noncomputable def factorA : ℂ :=
   jacobiTheta w ^ 4 * (1 + modularLambda w)
 
 variable (w) in
-private noncomputable def factorC : ℂ :=
+/-- The function `θ₃(w)⁴`, for Jacobi's theta constant `θ₃`: on the diagonal, `f₂(2Ω)` is
+`θ₃(2τ)⁴θ₃(2ω)⁴`. -/
+noncomputable def factorC : ℂ :=
   jacobiTheta w ^ 4
 
 variable (τ) in

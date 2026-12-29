@@ -234,7 +234,8 @@ private lemma adjoin_le_sup
   iterate 4 exact Submodule.mem_sup_left (Algebra.subset_adjoin (by simp))
   exact Submodule.mem_sup_right ⟨1, Subalgebra.one_mem _, mul_one _⟩
 
-private lemma modularForms_le_scalarModularForms :
+/-- A form of weight `k` and character `ψ₄^j` on `Γ₀(4)` is a form of weight `k` on `ker ψ₄`. -/
+lemma modularForms_le_scalarModularForms :
     modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 4) (psi4Rat (Fin 2) ^ j) ≤
       scalarModularForms k gamma0Psi4 :=
   modularForms_le_modularForms_ker.trans <| modularForms_anti <| Subgroup.map_mono fun γ hγ ↦ by

@@ -62,23 +62,32 @@ private lemma jacobiTheta₂_inv_two : jacobiTheta₂ 2⁻¹ = jacobiThetaFour 0
   funext fun _ ↦ by simp [jacobiThetaFour_def]
 
 variable (w) in
-private noncomputable def factorB : ℂ :=
+/-- The function `θ₃(w)²`, for Jacobi's theta constant `θ₃`: `f₁(2Ω)` is
+`factorB (2 * τ) * factorB (2 * ω)` at the diagonal points `(τ, 0; 0, ω)` of `ℋ₂`
+(`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_zero_f1_comp_double`). -/
+noncomputable def factorB : ℂ :=
   jacobiTheta w ^ 2
 
 variable (w) in
-private noncomputable def factorF : ℂ :=
+/-- The function `θ₃(w)⁶(1 - λ(w))`, for Jacobi's theta constant `θ₃` and the modular lambda
+function `λ`: `f₃(2Ω)` is `factorF (2 * τ) * factorF (2 * ω)` at the diagonal points `(τ, 0; 0, ω)`
+of `ℋ₂` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_zero_f3_comp_double`). -/
+noncomputable def factorF : ℂ :=
   jacobiTheta w ^ 6 * (1 - modularLambda w)
 
 variable (w) in
 private noncomputable def factorQ : ℂ :=
   jacobiThetaFour 0 w ^ 4
 
-private lemma taylorCoeff_zero_f1_comp_double :
+/-- On the diagonal, `f₁(2Ω) = θ₀₀₀₀(2Ω)²` is `θ₃(2τ)²θ₃(2ω)²`. -/
+lemma taylorCoeff_zero_f1_comp_double :
     taylorCoeff (f1 ∘ double) 0 τ ω = factorB (2 * τ) * factorB (2 * ω) := by
   rw [taylorCoeff_comp_double, pow_zero, one_mul, taylorCoeff_zero]
   simp [f1, theta_diagonalPoint, thetaDiag_zero_zero, mul_pow, factorB, twice]
 
-private lemma taylorCoeff_zero_f3_comp_double :
+/-- On the diagonal, `f₃(2Ω) = (θ₀₀₀₁ θ₀₀₁₀ θ₀₀₁₁)²(2Ω)` is `a(2τ)a(2ω)` for `a = θ₃⁶(1 - λ)`, as
+`θ₄⁴ = (1 - λ)θ₃⁴`. -/
+lemma taylorCoeff_zero_f3_comp_double :
     taylorCoeff (f3 ∘ double) 0 τ ω = factorF (2 * τ) * factorF (2 * ω) := by
   have h (v : ℍ) : jacobiTheta (2 * v) ^ 2 * factorQ (2 * v) = factorF (2 * v) := by
     have h₁ : factorQ (2 * v) = (1 - modularLambda (2 * v)) * jacobiTheta (2 * v) ^ 4 :=
