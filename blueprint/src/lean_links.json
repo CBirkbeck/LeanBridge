@@ -46,14 +46,6 @@
     "AlgebraicGeometry.Scheme.IsBiellipticInvolution.encard_add_one_le": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Bielliptic",
     "LeanBridge.IsBiellipticFunctionField": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
     "TauCeti.IsEllipticFunctionField": "TauCeti.FieldTheory.FunctionField.Elliptic.Basic",
-    "LeanBridge.isSeparable_of_genus_ne": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.isBiellipticFunctionField_iff_exists_isBiellipticInvolution": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.fixedBy_eq_support_tameDifferent": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.ncard_fixedBy_add_four_mul_genus": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.isBiellipticInvolution_iff_ncard_fixedBy": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.isBiellipticFunctionField_iff_exists_ncard_fixedBy": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.two_mul_ncard_fixedBy_add_four_mul_genus_le": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
-    "LeanBridge.IsBiellipticInvolution.encard_fixedBy_add_one_le": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic",
     "LeanBridge.genus_functionField_eq_of_isQuotientCurve": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AutomorphismFixedPoints",
     "LeanBridge.encard_setOfPred_isClosed_and_left_apply_eq": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.AutomorphismFixedPoints"
   },
@@ -77,10 +69,7 @@
     "Subalgebra.IsGorenstein": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.BassOrder",
     "Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.GorensteinOrder",
     "IsLocalRing.IsCanonicalModule.nonempty_linearEquiv": "LeanBridge.ForMathlib.RingTheory.CanonicalModule.DimensionOne",
-    "IsLocalRing.IsCanonicalModule.of_linearEquiv": "LeanBridge.ForMathlib.RingTheory.CanonicalModule.Basic",
-    "Subalgebra.spanFinrank_localizedModule_of_isCanonicalModule": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical",
-    "Subalgebra.bijective_tracePairing": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical",
-    "Subalgebra.ringKrullDim_localization_eq_one": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TracePairing"
+    "Subalgebra.spanFinrank_localizedModule_of_isCanonicalModule": "LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical"
   },
   "ag.curve": {
     "AlgebraicGeometry.Scheme.IsAlgebraicCurveOver": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Basic",
@@ -212,10 +201,7 @@
     "AlgebraicGeometry.Scheme.IsEllipticCurve.existsUnique_isMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinition",
     "WeierstrassCurve.not_existsUnique_isMinimalFieldOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.FieldOfDefinitionExample",
     "HyperellipticEquation.finrank_cohomology_projModel": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.FieldOfDefinition",
-    "GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.TwoMinimalFieldsOfDefinition",
-    "AlgebraicGeometry.Scheme.top_mem_fieldsOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
-    "AlgebraicGeometry.Scheme.isUpperSet_fieldsOfDefinition": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition",
-    "AlgebraicGeometry.Scheme.mem_fieldsOfDefinition_pullback": "LeanBridge.ForMathlib.AlgebraicGeometry.Variety.FieldOfDefinition"
+    "GenusTwoCurve.nontrivial_setOfPred_isMinimalFieldOfDefinition_gaussianQuintic": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.TwoMinimalFieldsOfDefinition"
   },
   "ag.plane_model": {
     "AlgebraicGeometry.Scheme.PlaneModel": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.PlaneModel",
@@ -297,14 +283,7 @@
     "MvPolynomial.mem_freeLocus_of_rank_jacobian_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
     "MvPolynomial.mem_freeLocus_iff_rank_jacobian_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
     "AlgHom.jacobianAt_eq_jacobiMatrixAt": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "AlgHom.mem_freeLocus_of_rank_jacobianAt_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "AlgHom.mem_freeLocus_iff_rank_jacobianAt_eq": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
     "AlgHom.rank_jacobianAt_le": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "AlgHom.finrank_tensorProduct_add_rank_jacobianAt": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "KaehlerDifferential.finrank_fractionRing_tensorProduct": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "KaehlerDifferential.mem_freeLocus_iff_finrank_tensorProduct_le": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "Module.mem_freeLocus_iff_finrank_le": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
-    "Module.free_of_finrank_residueField_le": "LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion",
     "AlgebraicGeometry.Scheme.smooth_iff_forall_isNonsingularAt": "LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularSmooth"
   },
   "ag.splitting_field": {
@@ -1933,8 +1912,6 @@
     "TauCeti.Isogeny.Hom.add_pointMap": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap",
     "TauCeti.Isogeny.Hom.comp_pointMap": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap",
     "TauCeti.Isogeny.Hom.ofIsogeny_ne_zero": "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic",
-    "TauCeti.Isogeny.toAbelianVarietyHom_id": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety",
-    "TauCeti.Isogeny.toAbelianVarietyHom_comp": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety",
     "TauCeti.Isogeny.deg_toAbelianVarietyHom": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety",
     "WeierstrassCurve.isIsogenous_toAbelianVariety_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.AbelianVariety"
   },
@@ -2007,7 +1984,6 @@
     "WeierstrassCurve.isNonsplitCartanNormalizer_modGaloisImageGL": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat",
     "WeierstrassCurve.exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat",
     "WeierstrassCurve.isBorelSubgroup_modGaloisImageGL_iff": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat",
-    "WeierstrassCurve.exists_linearEquiv_geometricEndTorsion": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllCMTorsion",
     "WeierstrassCurve.map_torsionGeometricEndCentralizer": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllCMTorsion",
     "WeierstrassCurve.exists_mem_geometricEndFixingSubgroup_det_eq_of_discr": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.MaximalModEllRat"
   },
@@ -2421,13 +2397,6 @@
     "LeanBridge.numRationalGeometricWeierstrassPoints_ne_two_mul_genus_add_one_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
     "LeanBridge.numRationalGeometricWeierstrassPoints_weierstrassCountEquation": "LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricWeierstrassPointCount",
     "LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
-    "LeanBridge.squarefree_of_genus_eq": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.squarefree_map_of_genus_eq": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.mem_weierstrassPlaces_iff_exists_aeval_eq_zero": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.mem_weierstrassPlaces_iff_exists_aeval_eq_zero_of_genus_eq": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.mem_weierstrassPlaces_iff_exists_aeval_eq_zero_of_perfectField": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.adjoin_adjoin_algebraMap_eq_top_of_constantCompositum_eq_top": "LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange",
-    "LeanBridge.restrict_mem_weierstrassPlaces_iff_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
     "LeanBridge.numRationalGeometricWeierstrassPoints_eq_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
     "LeanBridge.numRationalGeometricWeierstrassPoints_eq_zero_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint",
     "LeanBridge.numRationalGeometricWeierstrassPoints_le_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GeometricWeierstrassPoint"
@@ -2464,12 +2433,9 @@
     "MulAction.arithmeticallyEquivalentCount_eq": "LeanBridge.ForMathlib.GroupTheory.ArithmeticallyEquivalent",
     "NumberField.finite_arithmeticallyEquivalentFields": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
     "NumberField.mk_fieldRange_mem_arithmeticallyEquivalentFields_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
-    "MulAction.arithmeticallyEquivalentCount_congr": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
     "NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis",
     "NumberField.isGassmannEquivalent_of_dedekindZeta_fixedField_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis",
     "NumberField.nonempty_algHom_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis",
-    "NumberField.frobeniusCycleType_fixedField_eq_of_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.NumberField.GassmannSplitting",
-    "Ideal.natCard_inertia_mul_finsum_inertiaDeg": "LeanBridge.ForMathlib.NumberTheory.NumberField.GassmannSplitting",
     "NumberField.arithmeticallyEquivalentFieldCount_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentCount",
     "NumberField.isEmpty_algEquiv_qEighthRootFortyEight": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic",
     "NumberField.isEmpty_ringEquiv_qEighthRootFortyEight": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic",
@@ -3166,9 +3132,7 @@
     "Group.IsIsoclinic.isNilpotent_iff": "LeanBridge.ForMathlib.GroupTheory.IsoclinismInvariants",
     "Group.IsIsoclinic.isSolvable_iff": "LeanBridge.ForMathlib.GroupTheory.IsoclinismInvariants",
     "Group.IsIsoclinic.nilpotencyClass_ne_of_subsingleton": "LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength",
-    "Group.IsIsoclinic.derivedLength_ne_of_subsingleton": "LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength",
-    "Group.isIsoclinic_of_surjective": "LeanBridge.ForMathlib.GroupTheory.Isoclinism.Surjective",
-    "Group.isIsoclinic_quotient": "LeanBridge.ForMathlib.GroupTheory.Isoclinism.Surjective"
+    "Group.IsIsoclinic.derivedLength_ne_of_subsingleton": "LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength"
   },
   "group.isomorphism": {
     "MulEquiv": "Mathlib.Algebra.Group.Equiv.Defs",
@@ -3182,13 +3146,7 @@
     "Matrix.ProjGenLinGroup.mulEquivRangeToPermHom": "LeanBridge.ForMathlib.LinearAlgebra.Projectivization.ProjGenLinAction",
     "Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_fin": "LeanBridge.ForMathlib.LinearAlgebra.Projectivization.PSLSimple",
     "Matrix.ProjGenLinGroup.isAlmostSimple_fin": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple",
-    "Matrix.ProjGenLinGroup.isSimpleGroup_fin_iff": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple",
-    "Matrix.ProjectiveSpecialLinearGroup.centralizer_range_toPGL": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple",
-    "Matrix.ProjGenLinGroup.isAlmostSimple_of_isSimpleGroup": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple",
-    "Matrix.ProjGenLinGroup.isSimpleGroup_iff_coprime": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple",
-    "IsAlmostSimple.of_centralizer_eq_bot": "LeanBridge.ForMathlib.GroupTheory.SpecificGroups.AlmostSimple",
-    "Matrix.ProjectiveSpecialLinearGroup.toPGL_injective": "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective",
-    "Matrix.ProjGenLinGroup.toPermHom_injective": "LeanBridge.ForMathlib.LinearAlgebra.Projectivization.ProjGenLinAction"
+    "Matrix.ProjGenLinGroup.isSimpleGroup_fin_iff": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveAlmostSimple"
   },
   "group.linear_automorphism": {
     "Matrix.GeneralSemilinearGroup": "LeanBridge.ForMathlib.LinearAlgebra.Matrix.SemilinearGroup",
@@ -3260,23 +3218,7 @@
     "toHomUnits_permMatrixHom_comp_injective": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive",
     "Representation.injective_iff_character_eq_character_one": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulCharacter",
     "QuaternionGroup.three_le_linearDegree_rat": "LeanBridge.ForMathlib.RepresentationTheory.QuaternionRationalDegree",
-    "FDRep.algEquiv_comp_faithful_iff": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulRationalCharacter",
-    "QuaternionGroup.isRational_two": "LeanBridge.ForMathlib.RepresentationTheory.RationalGroup",
-    "QuaternionGroup.injective_twoDimHom": "LeanBridge.ForMathlib.RepresentationTheory.QuaternionRationalDegree",
-    "exists_injective_iff_exists_nsmul_sum": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination",
-    "irreducibleDegree_complex_eq_neg_one_of_not_isCyclic": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination",
-    "FDRep.faithful_iff_of_mem_realGaloisConjugates": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulRealCharacter",
-    "FDRep.sum_faithful_iff": "LeanBridge.ForMathlib.RepresentationTheory.FaithfulRationalCharacter",
     "QuaternionGroup.not_exists_trace_eq_twoDimHom": "LeanBridge.ForMathlib.RepresentationTheory.QuaternionRationalQuaternions",
-    "FDRep.exists_character_eq_trace": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiple",
-    "IntermediateField.trace_inclusion": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiple",
-    "FDRep.schurIndex_dvd_finrank_hom_baseChange": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.algebraMap_character_eq_schurIndex_mul_galoisOrbitSum": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.exists_character_eq_iff_mem_closure_rationalCharacter": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.exists_character_eq_iff_mem_closure_realCharacter": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.exists_character_eq_mul_rationalCharacter_iff": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.exists_character_eq_mul_realCharacter_iff": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
-    "FDRep.schurIndex_real_pos": "LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity",
     "QuaternionGroup.trace_ratQuaternionHom": "LeanBridge.ForMathlib.RepresentationTheory.QuaternionRationalQuaternions"
   },
   "group.min_rational_irrep_deg": {
@@ -4128,8 +4070,6 @@
     "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification",
     "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_of_finrank_eq_one": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeE₈RootLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
-    "LinearMap.BilinForm.eq_zero_of_isSelfAdjoint_of_lt": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
-    "LinearMap.BilinForm.isIdempotentElem_of_isSelfAdjoint_of_nonneg_of_le": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "TauCeti.IntegralLattice.IsRootLattice.isAdditivelyIndecomposable_iff_of_one_lt_form_self": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual"
   },
   "lattice.algebraic": {
@@ -5311,16 +5251,13 @@
     "AnalyticLFunction.zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannZeta",
     "exists_setOfPred_riemannXi_eq_zero_eq_insert": "LeanBridge.ForMathlib.NumberTheory.LFunction.FirstZeros",
     "tendsto_riemannZetaS_nhdsGT": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannVonMangoldt",
-    "completedRiemannZeta_one_sub": "Mathlib.NumberTheory.LSeries.RiemannZeta",
     "TauCeti.LFunctions.riemannXi_one_sub": "TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi",
     "AnalyticLFunction.infinite_zeros_diff_trivialZeros_zeta": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
     "riemannZeta_eulerProduct_tprod": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
     "differentiableAt_riemannZeta": "Mathlib.NumberTheory.LSeries.RiemannZeta",
     "riemannXi_eq_zero_iff": "LeanBridge.ForMathlib.NumberTheory.LFunction.RiemannXiOrder",
     "riemannZeta_ne_zero_of_one_le_re": "Mathlib.NumberTheory.LSeries.Nonvanishing",
-    "Nat.isEquivalent_primeCounting": "Mathlib.NumberTheory.LSeries.WeakPNT",
-    "TauCeti.LFunctions.exists_abs_riemannZetaS_le_mul_log": "TauCeti.NumberTheory.LFunctions.Zeros.RiemannVonMangoldt.Backlund",
-    "TauCeti.LFunctions.abs_riemannZetaS_le": "TauCeti.NumberTheory.LFunctions.Zeros.RiemannVonMangoldt.Backlund"
+    "Nat.isEquivalent_primeCounting": "Mathlib.NumberTheory.LSeries.WeakPNT"
   },
   "lfunction.riemann.euler_product": {
     "riemannZeta_eulerProduct_tprod": "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
@@ -5706,9 +5643,7 @@
     "UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpansion",
     "UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpansion",
     "UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue",
-    "UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue",
-    "UpperHalfPlane.IsMaassHeckeEigenform.coeff_prime_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HeckeFourier",
-    "UpperHalfPlane.HasMaassFourierExpansion.coeff_prime_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HeckeFourier"
+    "UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue"
   },
   "mf.maass.mwf.laplacian": {
     "UpperHalfPlane.hyperbolicLaplacian": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane",
@@ -5891,15 +5826,12 @@
   "mf.siegel.klingen_eisenstein_series": {
     "SiegelUpperHalfSpace.klingenEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenEisenstein",
     "SiegelUpperHalfSpace.siegelPhiIter": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate",
-    "SiegelUpperHalfSpace.klingenPoint": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
     "SiegelUpperHalfSpace.summable_norm_klingenTerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenConvergence",
     "SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
     "SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenDegreeOne",
     "SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorIterate",
     "SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound",
-    "SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity",
-    "SiegelUpperHalfSpace.apply_smul_of_mem_modularForms_det_zpow": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound",
-    "SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity"
+    "SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KlingenModularity"
   },
   "mf.siegel.koecher.principle": {
     "SiegelUpperHalfSpace.KoecherPrinciple": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierExpansion",
@@ -5944,8 +5876,7 @@
     "SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform",
     "SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeEigenform",
     "HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
-    "HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift",
-    "SiegelUpperHalfSpace.isSiegelCuspForm_comp_reindex_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormReindex"
+    "HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift"
   },
   "mf.siegel.newform.paramodular": {
     "SiegelUpperHalfSpace.IsNewParamodularEigenform": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewEigenform",
@@ -6344,7 +6275,6 @@
     "NumberField.hasArithmeticallyEquivalentSibling_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
     "NumberField.hasArithmeticallyEquivalentSibling_qEighthRootThree": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
     "LeanBridge.completedDedekindZeta_one_sub": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
-    "LeanBridge.dedekindZetaC_one_sub": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
     "LeanBridge.meromorphicOrderAt_dedekindZetaC_zero": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
     "LeanBridge.meromorphicOrderAt_dedekindZetaC_neg_one": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation"
   },

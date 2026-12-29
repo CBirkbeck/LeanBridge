@@ -1019,7 +1019,7 @@ Tau Ceti Review: [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/Rie
 Depends on: {uses "lfunction"}[]
 :::
 
-:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, TauCeti.LFunctions.riemannZetaS, TauCeti.riemannSiegelTheta, TauCeti.LFunctions.AnalyticLFunctionData.zeroCountingFunction, RiemannHypothesis, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le, AnalyticLFunction.zeta, exists_setOfPred_riemannXi_eq_zero_eq_insert, tendsto_riemannZetaS_nhdsGT, completedRiemannZeta_one_sub, TauCeti.LFunctions.riemannXi_one_sub, AnalyticLFunction.infinite_zeros_diff_trivialZeros_zeta, riemannZeta_eulerProduct_tprod, differentiableAt_riemannZeta, riemannXi_eq_zero_iff, riemannZeta_ne_zero_of_one_le_re, Nat.isEquivalent_primeCounting, TauCeti.LFunctions.exists_abs_riemannZetaS_le_mul_log, TauCeti.LFunctions.abs_riemannZetaS_le")
+:::definition "lfunction.riemann" (lean := "riemannZeta, TauCeti.LFunctions.riemannXi, TauCeti.LFunctions.riemannZetaS, TauCeti.riemannSiegelTheta, TauCeti.LFunctions.AnalyticLFunctionData.zeroCountingFunction, RiemannHypothesis, zeta_eq_tsum_one_div_nat_cpow, riemannZeta_residue_one, orderLE_riemannXi_iff, isBigO_riemannZetaData_zeroCountingFunction_sub, RiemannHypothesis.re_eq_one_half_of_zeroCountingFunction_le, RiemannHypothesis.mul_zeroCountingFunction_le, AnalyticLFunction.zeta, exists_setOfPred_riemannXi_eq_zero_eq_insert, tendsto_riemannZetaS_nhdsGT, TauCeti.LFunctions.riemannXi_one_sub, AnalyticLFunction.infinite_zeros_diff_trivialZeros_zeta, riemannZeta_eulerProduct_tprod, differentiableAt_riemannZeta, riemannXi_eq_zero_iff, riemannZeta_ne_zero_of_one_le_re, Nat.isEquivalent_primeCounting")
 *Riemann zeta-function.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/lfunction.riemann))
 
 The *Riemann zeta-function* is defined by the {bpref "lfunction.dirichlet_series"}[Dirichlet series]
@@ -1049,7 +1049,7 @@ and in doing so proved the Prime Number Theorem, that the number of primes less 
 
 Today we know that the first 10 trillion zeros of $`\zeta(s)` are all on the critical line and that at least 41% of all of the complex zeros are on the critical line.
 
-Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`completedRiemannZeta_one_sub`](https://taucetiproject.org/review/#/d/completedRiemannZeta_one_sub), [`riemannZeta_ne_zero_of_one_le_re`](https://taucetiproject.org/review/#/d/riemannZeta_ne_zero_of_one_le_re).
+Tau Ceti Review: [`riemannZeta`](https://taucetiproject.org/review/#/d/riemannZeta), [`RiemannHypothesis`](https://taucetiproject.org/review/#/d/RiemannHypothesis), [`riemannZeta_residue_one`](https://taucetiproject.org/review/#/d/riemannZeta_residue_one), [`riemannZeta_ne_zero_of_one_le_re`](https://taucetiproject.org/review/#/d/riemannZeta_ne_zero_of_one_le_re).
 
 Depends on: {uses "lfunction.critical_line"}[] {uses "lfunction.critical_strip"}[] {uses "lfunction.dirichlet_series"}[] {uses "lfunction.euler_product"}[] {uses "lfunction.functional_equation"}[] {uses "lfunction.rh"}[] {uses "lfunction.zeros"}[]
 :::

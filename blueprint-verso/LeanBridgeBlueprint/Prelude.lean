@@ -202,7 +202,6 @@ import LeanBridge.ForMathlib.FieldTheory.Finite.ConwayPolynomial
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Bielliptic
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.BranchLocus
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.GeometricWeierstrassPoint
-import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.ModelBaseChange
 import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.WeierstrassPoint
 import LeanBridge.ForMathlib.FieldTheory.Galois.PrimitiveRootAction
 import LeanBridge.ForMathlib.FieldTheory.Galois.StemFieldAutomorphisms
@@ -242,7 +241,6 @@ import LeanBridge.ForMathlib.GroupTheory.Isoclinism
 import LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength
 import LeanBridge.ForMathlib.GroupTheory.Isoclinism.DihedralQuaternion
 import LeanBridge.ForMathlib.GroupTheory.Isoclinism.StemGroup
-import LeanBridge.ForMathlib.GroupTheory.Isoclinism.Surjective
 import LeanBridge.ForMathlib.GroupTheory.IsoclinismInvariants
 import LeanBridge.ForMathlib.GroupTheory.Label.ConjClass
 import LeanBridge.ForMathlib.GroupTheory.Label.Subgroup
@@ -455,7 +453,6 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FunctionalEquat
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinear
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinearKFinite
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Hecke
-import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HeckeFourier
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.HolomorphicSlashConvention
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.KernelPair
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Label
@@ -483,7 +480,6 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ArithmeticFini
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormBound
-import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormReindex
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CuspFormsFiniteDimensional
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DefiningPolynomial
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeOneGrowth
@@ -833,7 +829,6 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadrati
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FieldIndex
 import LeanBridge.ForMathlib.NumberTheory.NumberField.FrobeniusCycleType
 import LeanBridge.ForMathlib.NumberTheory.NumberField.GaloisEighthRootThree
-import LeanBridge.ForMathlib.NumberTheory.NumberField.GassmannSplitting
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacter
 import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacterIdelic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.IdealLabelHMF
@@ -885,7 +880,6 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.OrderIndex
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.SingularDimension
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.SingularPrime
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical
-import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TracePairing
 import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.WeakEquivalence
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPicture
 import LeanBridge.ForMathlib.NumberTheory.Padics.ClusterPictureTree
@@ -941,8 +935,6 @@ import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeCombination
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreePositive
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulDegreeSchurIndex
 import LeanBridge.ForMathlib.RepresentationTheory.FaithfulIrreducibleCharacter
-import LeanBridge.ForMathlib.RepresentationTheory.FaithfulRationalCharacter
-import LeanBridge.ForMathlib.RepresentationTheory.FaithfulRealCharacter
 import LeanBridge.ForMathlib.RepresentationTheory.FrobeniusSchurType
 import LeanBridge.ForMathlib.RepresentationTheory.HighestWeight
 import LeanBridge.ForMathlib.RepresentationTheory.HighestWeightTheorem
@@ -958,8 +950,6 @@ import LeanBridge.ForMathlib.RepresentationTheory.RationalCharacterBasis
 import LeanBridge.ForMathlib.RepresentationTheory.RationalCharacterTable
 import LeanBridge.ForMathlib.RepresentationTheory.RationalGroup
 import LeanBridge.ForMathlib.RepresentationTheory.SchurIndex
-import LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiple
-import LeanBridge.ForMathlib.RepresentationTheory.SchurIndexMultiplicity
 import LeanBridge.ForMathlib.RepresentationTheory.SolomonInduction
 import LeanBridge.ForMathlib.RingTheory.CanonicalModule.Basic
 import LeanBridge.ForMathlib.RingTheory.CanonicalModule.DimensionOne
@@ -1484,7 +1474,6 @@ import TauCeti.NumberTheory.LFunctions.DedekindZeta.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannXi
 import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.RiemannVonMangoldt.Argument
-import TauCeti.NumberTheory.LFunctions.Zeros.RiemannVonMangoldt.Backlund
 import TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.HardyZ
 import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol

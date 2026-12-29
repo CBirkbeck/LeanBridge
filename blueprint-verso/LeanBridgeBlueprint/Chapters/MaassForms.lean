@@ -158,7 +158,7 @@ This eigenvalue is a real number that is typically written in the form $`\lambda
 Depends on: {uses "mf.maass.mwf"}[] {uses "mf.maass.mwf.laplacian"}[] {uses "mf.maass.mwf.spectralparameter"}[]
 :::
 
-:::definition "mf.maass.mwf.fourierexpansion" (lean := "UpperHalfPlane.HasMaassFourierExpansion, UpperHalfPlane.HasMaassCosineExpansion, UpperHalfPlane.HasMaassSineExpansion, UpperHalfPlane.maassHeckeOperator, UpperHalfPlane.maassHeckeOperatorChar, UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd, UpperHalfPlane.IsMaassHeckeEigenform.coeff_prime_eq, UpperHalfPlane.HasMaassFourierExpansion.coeff_prime_eq")
+:::definition "mf.maass.mwf.fourierexpansion" (lean := "UpperHalfPlane.HasMaassFourierExpansion, UpperHalfPlane.HasMaassCosineExpansion, UpperHalfPlane.HasMaassSineExpansion, UpperHalfPlane.maassHeckeOperator, UpperHalfPlane.maassHeckeOperatorChar, UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion, UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even, UpperHalfPlane.IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd")
 *Fourier expansion of Maass form.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.maass.mwf.fourierexpansion))
 
 The *Fourier expansion* (at infinity) of a {bpref "mf.maass.mwf"}[Maass form] of a non-cocompact subgroup of PSL$`(2,\R)` reads

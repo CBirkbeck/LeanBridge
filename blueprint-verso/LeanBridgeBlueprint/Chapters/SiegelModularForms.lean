@@ -814,7 +814,7 @@ A *Hecke eigenform* is a form in $`M_{\rho}(\Gamma)` which is a simultaneous eig
 Depends on: {uses "mf.siegel"}[] {uses "repn.highest.weight"}[]
 :::
 
-:::definition "mf.siegel.klingen_eisenstein_series" (lean := "SiegelUpperHalfSpace.klingenEisensteinSeries, SiegelUpperHalfSpace.siegelPhiIter, SiegelUpperHalfSpace.klingenPoint, SiegelUpperHalfSpace.summable_norm_klingenTerm, SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms, SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries, SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms, SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le, SiegelUpperHalfSpace.apply_smul_of_mem_modularForms_det_zpow, SiegelUpperHalfSpace.tendsto_klingenEisensteinSeries_klingenPoint")
+:::definition "mf.siegel.klingen_eisenstein_series" (lean := "SiegelUpperHalfSpace.klingenEisensteinSeries, SiegelUpperHalfSpace.siegelPhiIter, SiegelUpperHalfSpace.summable_norm_klingenTerm, SiegelUpperHalfSpace.klingenEisensteinSeries_mem_modularForms, SiegelUpperHalfSpace.klingenEisensteinSeries_comp_reindex_mem_modularFormsDegreeOne, SiegelUpperHalfSpace.siegelPhiIter_klingenEisensteinSeries, SiegelUpperHalfSpace.exists_norm_le_of_mem_siegelCuspForms, SiegelUpperHalfSpace.exists_norm_cuspForm_toUpperHalfPlane_le")
 *Siegel Klingen-Eisenstein series.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.klingen_eisenstein_series))
 
 Given a modular form $`f` of degree $`n_1 \le n` and  weight $`k > n + n_1 + 1` the
@@ -1022,7 +1022,7 @@ $`L`-function that is a product of $`L`-functions related to those of $`f` and $
 *Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor`, `HeckeRing.GL2.Newform.miyawakiStandardEulerFactor_eq`, `HeckeRing.GL2.Newform.miyawakiSpinorEulerFactor_eq`, `HeckeRing.GL2.Newform.ellipticEulerFactor`.
 :::
 
-:::definition "mf.siegel.lift.miyawaki2" (lean := "SiegelUpperHalfSpace.MiyawakiConjectureTypeII, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII, HeckeRing.GL2.Newform.miyawaki2StandardEulerFactor, HeckeRing.GL2.Newform.miyawaki2SpinorEulerFactor, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq, HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2, HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2, SiegelUpperHalfSpace.isSiegelCuspForm_comp_reindex_iff")
+:::definition "mf.siegel.lift.miyawaki2" (lean := "SiegelUpperHalfSpace.MiyawakiConjectureTypeII, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII, HeckeRing.GL2.Newform.miyawaki2StandardEulerFactor, HeckeRing.GL2.Newform.miyawaki2SpinorEulerFactor, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq, SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq, HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2, HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2")
 *Miyawaki lift of type II.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.lift.miyawaki2))
 
 <b>Miyawaki Lift, Type II (conjectural):</b>  Let $`k` be an even weight.

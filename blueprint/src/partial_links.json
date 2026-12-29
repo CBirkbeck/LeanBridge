@@ -403,22 +403,13 @@
   "av.isogeny": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.degree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.TangentSpace",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_toSchemeHom_of_surjective": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_mul": "TauCeti.AlgebraicGeometry.AbelianVariety.Hom.TangentSpace",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.tangentSpaceMap_mulBy": "TauCeti.AlgebraicGeometry.AbelianVariety.End.TangentSpace",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isogenyOfDegree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.comp_factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.factorisationDual_comp": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.dim_eq": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Dimension"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
   },
   "av.squarefree": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
@@ -1310,8 +1301,7 @@
     "AlgebraicGeometry.Scheme.HasSemistableReduction.exists_isReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
     "WeierstrassCurve.affineAtWorstNodal_projModelOver": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel",
     "WeierstrassCurve.HasMultiplicativeReduction.affineAtWorstNodal_projModelOver": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.NodalProjModel",
-    "AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced",
-    "AlgebraicGeometry.Scheme.isSemistableOver_of_isIntegral": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableIrreducible"
+    "AlgebraicGeometry.Scheme.IsSemistableOver.geometricallyReduced": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SemistableReduced"
   },
   "g2c.st_group": {
     "SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup": "LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.AbelianSurfaceIdentityComponent",
@@ -2465,34 +2455,7 @@
     "Matrix.GeneralLinearGroup.gassmannClass_eq_of_mem": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
     "Matrix.GeneralLinearGroup.adelicLevel_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
     "Matrix.GeneralLinearGroup.index_eq_of_mem_gassmannClass": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.reductionGenus_eq_of_isGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Matrix.GeneralLinearGroup.ker_adelicReduction_le": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Matrix.GeneralLinearGroup.ker_adelicReduction_le_ker": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.inf_left": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.neg_one_mem_iff": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.adjoinNegOne": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.index_sup_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.comap_subtype": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.numFixedRightCosets_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.natCard_doubleCosetQuotient_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.IsGassmannEquivalent.modularGenusFormula_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.natCard_fixedBy_comap_subtype": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannInvariants",
-    "Subgroup.natCard_fixedBy_eq_index_sup_mul": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.natCard_orbitRel_map_subtype_eq_index_sup_mul": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.index_eq_index_comap_subtype_mul": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.IsGassmannEquivalent.index_comap_subtype_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.IsGassmannEquivalent.natCard_fixedBy_comap_subtype_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.IsGassmannEquivalent.natCard_doubleCosetQuotient_comap_subtype_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.IsGassmannEquivalent.modularGenusFormula_comap_subtype_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Subgroup.zpowers_zpow_eq_of_zpow_mul_eq": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.exists_sq_add_sq_eq_or_eq_neg": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.exists_sq_sub_mul_add_sq_eq_or_eq_neg": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.exists_conjNormal_S_inv": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.exists_conjNormal_sl2zOrderThree": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.exists_zpowers_conjNormal_T": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.val_sl2zAdelicReduction_apply": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus",
-    "Matrix.GeneralLinearGroup.adelicGenus_conj": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus"
+    "Matrix.GeneralLinearGroup.adelicGenus_eq_of_isAdelicGassmannEquivalent": "LeanBridge.ForMathlib.NumberTheory.ModularCurve.GassmannGenus"
   },
   "modcurve.genus": {},
   "modcurve.gonality": {},
@@ -2557,11 +2520,7 @@
     "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
     "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
     "TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one": "TauCeti.FieldTheory.FunctionField.Consequences.GenusZero",
-    "TauCeti.AlgebraicGeometry.abelJacobiMapToPicZeroFppf_app_bijective_of_genus_eq_one": "TauCeti.AlgebraicGeometry.PicardFunctor.Abel.GenusOne",
-    "AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.abelJacobiMapToPicZero_app_bijective_of_genus_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.relativePicardDegreeZeroToFppfSheafOfMul_app_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
   },
   "modcurve.relative_index": {
     "Subgroup.relIndex": "Mathlib.GroupTheory.Index"
@@ -2879,11 +2838,7 @@
     "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_not_isMulTorsion": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
     "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_freeRank_pos": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
     "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_genus_eq_zero_of_smooth": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusZero",
-    "AlgebraicGeometry.Scheme.nonempty_equiv_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.abelJacobiMapToPicZero_app_bijective_of_genus_eq_one": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "AlgebraicGeometry.Scheme.relativePicardDegreeZeroToFppfSheafOfMul_app_injective": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne",
-    "TauCeti.AlgebraicGeometry.abelJacobiMapToPicZeroFppf_app_bijective_of_genus_eq_one": "TauCeti.AlgebraicGeometry.PicardFunctor.Abel.GenusOne"
+    "AlgebraicGeometry.Scheme.infinite_rationalPoints_of_isJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RationalPointsGenusOne"
   },
   "shimcurve.simple": {
     "AlgebraicGeometry.Scheme.HasSimpleJacobian": "LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SimpleJacobian"
