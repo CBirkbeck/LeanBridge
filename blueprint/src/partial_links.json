@@ -2020,11 +2020,19 @@
   "mf.gl2.history.theta": {
     "ZLattice.thetaSeries": "TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic",
     "ZLattice.thetaFormTwoSMul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddLattice",
+    "ZLattice.weightedThetaSeries": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Weighted",
+    "ZLattice.harmonicThetaForm": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Harmonic",
     "jacobiTheta_S_smul": "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
     "Real.tsum_eq_tsum_fourier_of_rpow_decay": "Mathlib.Analysis.Fourier.PoissonSummation",
+    "SchwartzMap.tsum_eq_tsum_dual_fourier": "TauCeti.Analysis.Fourier.Poisson.Lattice",
     "fourier_gaussian_pi": "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
     "jacobiTheta₂'_functional_equation": "Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable",
-    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank"
+    "ZLattice.thetaSeries_span_orthonormalBasis_two_smul_mem_halfIntegralWeightSpace": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.OddRank",
+    "ZLattice.weightedThetaSeries_one": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Weighted",
+    "MvPolynomial.fourier_eval_repr_mul_cexp_neg_mul_norm_sq": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Gaussian.HarmonicPolynomial",
+    "MvPolynomial.fourier_eval_repr_mul_cexp_neg_pi_mul_norm_sq": "LeanBridge.ForMathlib.Analysis.SpecialFunctions.Gaussian.HarmonicPolynomial",
+    "ZLattice.weightedThetaSeries_S_smul": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Harmonic",
+    "ZLattice.coe_harmonicThetaForm": "LeanBridge.ForMathlib.NumberTheory.ModularForms.ThetaSeries.Harmonic"
   },
   "mf.gl2.history.varieties": {
     "WeierstrassCurve.IsModular": "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Modularity.AssociatedNewform",
