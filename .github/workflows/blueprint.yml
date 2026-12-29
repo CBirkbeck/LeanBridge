@@ -50,11 +50,14 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # Each package is matched on its own (`.lake/packages/*`): the cache action matches a directory
+      # without its contents, so an exclusion inside a matched directory would remove nothing. The
+      # paths must be the same here and in the save step, for the saved cache to match.
       - name: Restore the Verso packages
         uses: actions/cache/restore@v5
         with:
           path: |
-            .lake/packages
+            .lake/packages/*
             !.lake/packages/mathlib
             !.lake/packages/TauCeti
           key: blueprint-packages-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
@@ -95,7 +98,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            .lake/packages
+            .lake/packages/*
             !.lake/packages/mathlib
             !.lake/packages/TauCeti
           key: blueprint-packages-${{ hashFiles('blueprint-verso/lake-manifest.json', 'blueprint-verso/lean-toolchain') }}-${{ github.sha }}
