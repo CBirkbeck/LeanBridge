@@ -33,8 +33,8 @@ the inclusion of `M_*(Γ₀(2))` in the sum. The form `χ₁₉` is nonzero by
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 
-/-- **`χ₁₉` is a Siegel cusp form of weight `19` on `Γ₀(2)`** (LMFDB
-`mf.siegel.family.gamma0_2`). -/
+/-- **`χ₁₉` is a Siegel cusp form of weight `19` on `Γ₀(2)`** (LMFDB `mf.siegel.family.gamma0_2`).
+-/
 lemma chi19_mem_cuspForms : chi19 ∈ cuspForms (TauCeti.detPowerRep ℂ 2 19) (gamma0 2) 1 := by
   refine jacobianDet_mem_cuspForms (k := ![2, 4, 4, 6]) (isArithmetic_Gamma0 2) fun i ↦ ?_
   fin_cases i

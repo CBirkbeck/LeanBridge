@@ -171,8 +171,8 @@ lemma gramTheta_slash_frickeGL (hQ : Q.PosDef) {k : ℕ} (hk : Fintype.card ι =
     thetaSeries_slash_frickeGL _ N (by simp [hk]), covolume_span_eq hb]
 
 variable [DecidableEq ι] in
-/-- **The Fricke law of the theta series of degree 1 of `NQ⁻¹`**: for `Q` positive definite of
-size `2k` and `N ≥ 1`, `θ_{NQ⁻¹} ∣[k] W_N = (-i)^k N⁻¹ (det Q)^{1/2} θ_Q`. -/
+/-- **The Fricke law of the theta series of degree 1 of `NQ⁻¹`**: for `Q` positive definite of size
+`2k` and `N ≥ 1`, `θ_{NQ⁻¹} ∣[k] W_N = (-i)^k N⁻¹ (det Q)^{1/2} θ_Q`. -/
 lemma gramTheta_smul_inv_slash_frickeGL (hQ : Q.PosDef) {k : ℕ} (hk : Fintype.card ι = 2 * k)
     [NeZero N] : gramTheta ((N : ℚ) • Q⁻¹) ∣[(k : ℤ)] frickeGL ℝ N =
       ((-I) ^ k * (N : ℂ)⁻¹ * (√(Q.det : ℝ) : ℂ)) • gramTheta Q := by
@@ -235,8 +235,8 @@ lemma tendsto_gramTheta_sub_one_mul (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (�
   rw [ofReal_tsum]
   exact hlim.congr' hθ
 
-/-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even,
-`θ_Q(it) → 1` as `t → ∞`. -/
+/-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even, `θ_Q(it) → 1` as
+`t → ∞`. -/
 lemma tendsto_gramTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
     Tendsto (fun t : ℝ ↦ gramTheta Q (ofComplex (I * t))) atTop (𝓝 1) := by
   have h (t : ℝ) : (gramTheta Q (ofComplex (I * t)) - 1) * rexp (2 * π * t) * rexp (-(2 * π * t)) +

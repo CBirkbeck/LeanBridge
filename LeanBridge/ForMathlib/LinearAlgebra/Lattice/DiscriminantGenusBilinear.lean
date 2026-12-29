@@ -11,7 +11,7 @@ import TauCeti.NumberTheory.IntegralLattice.Localization.Operations
 Nikulin's theorem: two nondegenerate integral lattices, odd or even, lie in the same genus exactly
 when they have the same signature, the same parity and isometric discriminant bilinear forms
 `B_L : L^∨ / L × L^∨ / L → ℚ / ℤ` (LMFDB `lattice.discriminant_group`). The parity has to be given:
-`ℤ⁸` and `E₈` are unimodular of signature `(8,0)`, the first odd and the second even. For even
+`ℤ⁸` and `E₈` are unimodular of signature `(8, 0)`, the first odd and the second even. For even
 lattices the discriminant quadratic form may take the place of the bilinear form
 (`DiscriminantGenus.lean`).
 
@@ -25,7 +25,7 @@ numbers with `c + d ≡ 1` modulo `N` that act as zero on the part of `A` of odd
 
 * The map `x ↦ c x` from `A` onto its `2`-primary part shows that `S₂(n)` is the product of
   `S(n c²)` and a factor that depends only on `N`.
-* The map `(x,y) ↦ c x + d y` from `A × A` onto `A` shows that `S(c²) S(d²) = N S(1)`. Milgram's
+* The map `(x, y) ↦ c x + d y` from `A × A` onto `A` shows that `S(c²) S(d²) = N S(1)`. Milgram's
   formula computes `S(1)`, which is not zero, from `N` and the signature. So `S(d²)`, where `d` may
   be taken even, determines `S(c²)` and with it `S₂(1)`.
 
@@ -91,7 +91,7 @@ private lemma exists_add_two_mul_modEq_one {N : ℕ} (hN : N ≠ 0) :
     ((Nat.modEq_and_modEq_iff_modEq_mul h).mp ⟨hc.add he, hc'.add he'⟩).of_dvd hN'⟩
 
 /-- **The Gauss sum as a product**: if `c` and `d` act on `A` as zero on the part of odd order and
-on the `2`-primary part respectively and `c + d` acts as `1`, then `(x,y) ↦ c x + d y` maps `A × A`
+on the `2`-primary part respectively and `c + d` acts as `1`, then `(x, y) ↦ c x + d y` maps `A × A`
 onto `A` and carries `q` to `c² q(x) + d² q(y)`, so that `S(c²) S(d²) = #A S(1)` for the Gauss sums
 `S(n) = Σ_x e(n q(x))`. -/
 private lemma scaledGaussSum_sq_mul_scaledGaussSum_sq (hc : ordCompl[2] (Nat.card A) ∣ c)

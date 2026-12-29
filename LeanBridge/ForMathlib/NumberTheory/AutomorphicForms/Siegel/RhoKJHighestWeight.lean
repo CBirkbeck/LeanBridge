@@ -6,17 +6,17 @@ import TauCeti.RepresentationTheory.ClassicalGroups.ExtremeShape
 # The irreducible rational representations `ρ_{k,j}` of `GL(2, ℂ)`
 
 Vector-valued Siegel modular forms of degree `2` take their weight among the representations
-`ρ_{k,j} = det^k ⊗ Sym^j(St)` of `GL(2, ℂ)`, for `k ∈ ℤ` and `j ≥ 0`
-(`SiegelUpperHalfSpace.rhoKJ`, which lets `g` act on `Sym^j(ℂ²)` by `det(g)^k Sym^j(g)`). The LMFDB
-knowls `mf.siegel.vector_valued`, `mf.siegel.weight` and `mf.siegel.vector_valued_degree_two` state
-that `ρ_{k,j}` is irreducible of highest weight `(j + k, k)` and that the `ρ_{k,j}` are all the
+`ρ_{k,j} = det^k ⊗ Sym^j(St)` of `GL(2, ℂ)`, for `k ∈ ℤ` and `j ≥ 0` (`SiegelUpperHalfSpace.rhoKJ`,
+which lets `g` act on `Sym^j(ℂ²)` by `det(g)^k Sym^j(g)`). The LMFDB knowls
+`mf.siegel.vector_valued`, `mf.siegel.weight` and `mf.siegel.vector_valued_degree_two` state that
+`ρ_{k,j}` is irreducible of highest weight `(j + k, k)` and that the `ρ_{k,j}` are all the
 irreducible representations of `GL(2, ℂ)`. The last statement holds for the rational (holomorphic)
 representations, which the theorem of the highest weight classifies: `g ↦ |det g|` is irreducible
 and not rational.
 
 The proof identifies `ρ_{k,j}` with Tau Ceti's rational Weyl module `V_λ` of the dominant weight
-`λ = (j + k, k)`. That module is the twist by `det ^ λ₂ = det ^ k` of the Weyl module of the
-one-row Young diagram with `λ₁ - λ₂ = j` boxes, which is the symmetric power `Sym^j(ℂ²)`
+`λ = (j + k, k)`. That module is the twist by `det ^ λ₂ = det ^ k` of the Weyl module of the one-row
+Young diagram with `λ₁ - λ₂ = j` boxes, which is the symmetric power `Sym^j(ℂ²)`
 (`TauCeti.weylRepOfShapeEquivSymPowerRep`). So `ρ_{k,j}` is irreducible
 (`TauCeti.isIrreducible_rationalWeylRep`) of highest weight `λ`
 (`Representation.highestWeight_rationalWeylRep`), and by the theorem of the highest weight
@@ -46,8 +46,8 @@ representation of `GL(2, ℂ)` is isomorphic to `ρ_{k,j}` exactly when its high
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Springer, 1991,
-  Lecture 6 and §15.5.
+* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Springer, 1991, Lecture
+  6 and §15.5.
 * G. van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of Modular Forms*,
   Universitext, Springer, 2008.
 -/
@@ -76,8 +76,8 @@ lemma card_detShiftShape_dominantWeightKJ : (dominantWeightKJ k j).detShiftShape
   simp [dominantWeightKJ] at h
   exact_mod_cast h
 
-/-- The isomorphism `det^k ⊗ Sym^j(St) ≅ ρ_{k,j}`: the tensor product with the line of `det ^ k`
-is the twist of `Sym^j(St)` by `det ^ k`, along `TensorProduct.lid`. -/
+/-- The isomorphism `det^k ⊗ Sym^j(St) ≅ ρ_{k,j}`: the tensor product with the line of `det ^ k` is
+the twist of `Sym^j(St)` by `det ^ k`, along `TensorProduct.lid`. -/
 noncomputable def tprodEquivRhoKJ :
     ((detPowerRep ℂ 2 k).tprod (symPowerRep ℂ 2 j)).Equiv (rhoKJ k j) := by
   rw [detPowerRep_def]
@@ -95,8 +95,8 @@ private lemma nonempty_equiv_charTwist_symPowerRep {μ : YoungDiagram} (hμ : μ
   congr 1
   exact IntertwiningMap.isIntertwining _ _ e.toIntertwiningMap g v
 
-/-- **`ρ_{k,j}` is the rational Weyl module `V_{(j + k, k)}`**: the Weyl module of the one-row
-Young diagram with `j` boxes is `Sym^j(ℂ²)`, and both sides are twisted by `det ^ k`. -/
+/-- **`ρ_{k,j}` is the rational Weyl module `V_{(j + k, k)}`**: the Weyl module of the one-row Young
+diagram with `j` boxes is `Sym^j(ℂ²)`, and both sides are twisted by `det ^ k`. -/
 lemma nonempty_equiv_rationalWeylRep_rhoKJ :
     Nonempty ((rhoKJ k j).Equiv (rationalWeylRep ℂ 2 (dominantWeightKJ k j))) := by
   rw [rationalWeylRep_def, rhoKJ_eq_charTwist]
@@ -135,10 +135,10 @@ lemma nonempty_equiv_rhoKJ_iff (h : IsRationalRep ρ) :
   rcases nonempty_equiv_rationalWeylRep_rhoKJ k j with ⟨e'⟩
   exact ⟨e.trans e'.symm⟩
 
-/-- **The `ρ_{k,j}` are the irreducible rational representations of `GL(2, ℂ)`**
-(LMFDB `mf.siegel.vector_valued`, `mf.siegel.vector_valued_degree_two`): each is isomorphic to
-`ρ_{k,j}` for exactly one pair `(k, j)` with `k ∈ ℤ` and `j ∈ ℕ`, namely `k = λ₂` and
-`j = λ₁ - λ₂` for its highest weight `(λ₁, λ₂)`. -/
+/-- **The `ρ_{k,j}` are the irreducible rational representations of `GL(2, ℂ)`** (LMFDB
+`mf.siegel.vector_valued`, `mf.siegel.vector_valued_degree_two`): each is isomorphic to `ρ_{k,j}`
+for exactly one pair `(k, j)` with `k ∈ ℤ` and `j ∈ ℕ`, namely `k = λ₂` and `j = λ₁ - λ₂` for its
+highest weight `(λ₁, λ₂)`. -/
 lemma existsUnique_nonempty_equiv_rhoKJ (h : IsRationalRep ρ) :
     ∃! p : ℤ × ℕ, Nonempty (ρ.Equiv (rhoKJ p.1 p.2)) := by
   have : Nontrivial W := IsIrreducible.nontrivial ‹_›

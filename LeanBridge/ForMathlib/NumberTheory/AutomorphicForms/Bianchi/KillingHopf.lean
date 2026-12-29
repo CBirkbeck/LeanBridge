@@ -8,7 +8,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 /-!
 # The theorem of Killing and Hopf for hyperbolic 3-space
 
-Hyperbolic 3-space `ℋ₃`, the upper half-space `{(x,y) ∈ ℂ × ℝ | y > 0}` with the metric
+Hyperbolic 3-space `ℋ₃`, the upper half-space `{(x, y) ∈ ℂ × ℝ | y > 0}` with the metric
 `ds² = (dx₁² + dx₂² + dy²) / y²` where `x = x₁ + i x₂`, is a complete, simply connected Riemannian
 manifold of dimension 3 and constant sectional curvature `-1`, and by the theorem of Killing and
 Hopf it is the only one up to isometry (LMFDB `mf.bianchi.hyperbolic3space`). The LMFDB leaves out

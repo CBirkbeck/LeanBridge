@@ -59,7 +59,7 @@ def E6G (n : ℕ) : List R :=
 def monomialEisG (a b : ℕ) (c : R) (n : ℕ) : List R :=
   smulTruncG n c (mulTruncG n (powTruncG n (E4G n) a) (powTruncG n (E6G n) b))
 
-/-- Truncated q-expansion of `Σ (a,b,c) ∈ P, c · E₄^a · E₆^b`, over any ring. -/
+/-- Truncated q-expansion of `Σ (a, b, c) ∈ P, c · E₄^a · E₆^b`, over any ring. -/
 def evalEisListG (P : List (ℕ × ℕ × R)) (n : ℕ) : List R :=
   P.foldr (fun abc acc => addTruncG n (monomialEisG abc.1 abc.2.1 abc.2.2 n) acc) []
 

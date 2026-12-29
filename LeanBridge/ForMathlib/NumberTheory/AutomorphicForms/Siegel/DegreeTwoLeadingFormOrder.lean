@@ -24,8 +24,8 @@ of the leading form `f_ν(τ, ·)`, a modular form of weight `k + ν` on `SL(2, 
   odd.
 * `SiegelUpperHalfSpace.coeff_leadingForm`: the `q`-expansion of the leading form.
 * `SiegelUpperHalfSpace.coeff_leadingForm_eq_zero`: it starts at `m ≥ ν / 2`.
-* `SiegelUpperHalfSpace.coeff_leadingForm_eq_zero_of_odd`: it starts at `m ≥ (ν + 3) / 2`, if `k`
-  is odd.
+* `SiegelUpperHalfSpace.coeff_leadingForm_eq_zero_of_odd`: it starts at `m ≥ (ν + 3) / 2`, if `k` is
+  odd.
 -/
 
 open Complex ModularForm Real SymplecticGroup

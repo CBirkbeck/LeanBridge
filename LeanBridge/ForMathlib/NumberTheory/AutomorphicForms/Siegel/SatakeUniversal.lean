@@ -177,8 +177,8 @@ lemma rightCosetRep_mem_gspPlusGL
   heckeMonoid_le_gspPlusGL <| heckeMonoidAt_le_heckeMonoid p <|
     rightCosetRep_mem D D.out.2 (IsHeckeTriple.right_le (H₁ := heckeGamma (Fin n))) v
 
-/-- A **representative in the Borel subgroup** `γ x`, `γ ∈ Sp(2g, ℤ)`, of the right coset `Γ x`
-of `x ∈ GSp(2g, ℚ)⁺` (LMFDB `mf.siegel.lift`, through the Satake map;
+/-- A **representative in the Borel subgroup** `γ x`, `γ ∈ Sp(2g, ℤ)`, of the right coset `Γ x` of
+`x ∈ GSp(2g, ℚ)⁺` (LMFDB `mf.siegel.lift`, through the Satake map;
 `SiegelUpperHalfSpace.exists_mem_heckeGamma_mul_mem_siegelBorel`). -/
 noncomputable def borelRep (hx : x ∈ gspPlusGL (Fin n)) : siegelBorel n :=
   ⟨_, (exists_mem_heckeGamma_mul_mem_siegelBorel hx).choose_spec.2⟩
@@ -217,8 +217,8 @@ lemma satakeEval_satakeCharacterUniv :
 
 variable [NeZero n]
 
-/-- The **universal Satake map** `Ω : 𝓗_p → L_g` (LMFDB `mf.siegel.lift`, through the Satake map)
-of the local Hecke algebra of `Sp(2g, ℤ)` at `p`: the ring homomorphism with
+/-- The **universal Satake map** `Ω : 𝓗_p → L_g` (LMFDB `mf.siegel.lift`, through the Satake map) of
+the local Hecke algebra of `Sp(2g, ℤ)` at `p`: the ring homomorphism with
 `Ω(ΓαΓ) = ∑_{Γx ⊆ ΓαΓ} p^{-∑_j (g-j) d_j} x₀^δ ∏_j x_j^{d_j}` over the right cosets, `(δ; d)` being
 the valuation of the representative of `Γx` in the Borel subgroup. -/
 noncomputable def satakeMapUniv : localSiegelHeckeRing (Fin n) p →+* SatakeLaurent n :=

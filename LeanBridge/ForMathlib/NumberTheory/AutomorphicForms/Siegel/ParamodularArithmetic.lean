@@ -5,9 +5,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level
 
 The paramodular group `Γ^para(d) = δ Γ_d δ⁻¹ ⊆ Sp(2g, ℚ)` of type `d = (d₁, …, d_g)`, with
 `δ = diag(1_g, d)` and `Γ_d` the integral isometry group of `T = (0, d; -d, 0)`, is commensurable
-with `Sp(2g, ℤ)`. With `D = d₁ ⋯ d_g`: an element `γ = 1 + D E` of the principal congruence
-subgroup `Γ(D)` is `δ (1 + (D δ⁻¹) E δ) δ⁻¹`, where `D δ⁻¹` is integral, so `Γ(D) ⊆ Γ^para(d)`; and
-for `γ = 1 + D E ∈ Γ_d`, `δ γ δ⁻¹ = 1 + δ E (D δ⁻¹)` is integral, so the conjugate of the kernel of
+with `Sp(2g, ℤ)`. With `D = d₁ ⋯ d_g`: an element `γ = 1 + D E` of the principal congruence subgroup
+`Γ(D)` is `δ (1 + (D δ⁻¹) E δ) δ⁻¹`, where `D δ⁻¹` is integral, so `Γ(D) ⊆ Γ^para(d)`; and for
+`γ = 1 + D E ∈ Γ_d`, `δ γ δ⁻¹ = 1 + δ E (D δ⁻¹)` is integral, so the conjugate of the kernel of
 reduction modulo `D` on `Γ_d`, of finite index, lies in `Sp(2g, ℤ)`.
 
 ## Main results
@@ -167,8 +167,8 @@ private lemma ker_paramodularReduction_le (hd : ∀ i, (d i : ℕ) ∣ N) :
 variable (d) in
 /-- **Paramodular groups are arithmetic**: `Γ^para(d)` is commensurable with `Sp(2g, ℤ)`. It
 contains `Γ(D)` for `D = d₁ ⋯ d_g` (`SymplecticGroup.isCongruenceOfLevel_paramodular`), of finite
-index in `Sp(2g, ℤ)`; and its intersection with `Sp(2g, ℤ)` contains the conjugate `δ Γ_d(D) δ⁻¹`
-of the kernel of the reduction modulo `D` on `Γ_d`, of finite index in `Γ^para(d) = δ Γ_d δ⁻¹`. -/
+index in `Sp(2g, ℤ)`; and its intersection with `Sp(2g, ℤ)` contains the conjugate `δ Γ_d(D) δ⁻¹` of
+the kernel of the reduction modulo `D` on `Γ_d`, of finite index in `Γ^para(d) = δ Γ_d δ⁻¹`. -/
 lemma isArithmetic_paramodular : IsArithmetic (paramodular d) := by
   have hd (i : l) : (d i : ℕ) ∣ ∏ j, (d j : ℕ) := Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
   have : NeZero (∏ j, (d j : ℕ)) := ⟨Finset.prod_ne_zero_iff.mpr fun j _ ↦ (d j).ne_zero⟩

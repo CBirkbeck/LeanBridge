@@ -12,8 +12,8 @@ the left, a unique Hermite normal form `(p^{e₁}, j; 0, p^{e₂})` with `e₁ +
 `0 ≤ j < p^{e₂}`; its triple `(e₁, e₂, j)` is `SiegelUpperHalfSpace.hnfData p m`. The right cosets
 `GL(2, ℤ) m Q`, `Q ∈ SL(2, ℤ)`, are exactly those with the same `K` and the same content
 `c = gcd(p^{min(e₁, e₂)}, j)` (Tau Ceti's `2 × 2` elementary divisor classification), and their
-triples form the set `SiegelUpperHalfSpace.hnfSet p K c`. In it, the number `N(e₁, e₂)` of `j`
-with given `(e₁, e₂)` is `p^{e₂ - c'} C(c')`, `c' = min(e₁, e₂)`, so that
+triples form the set `SiegelUpperHalfSpace.hnfSet p K c`. In it, the number `N(e₁, e₂)` of `j` with
+given `(e₁, e₂)` is `p^{e₂ - c'} C(c')`, `c' = min(e₁, e₂)`, so that
 `p^{e₁} N(e₁, e₂) = p^{e₂} N(e₂, e₁)`: this is the symmetry of the Satake map of `GL(2)`, and
 `SiegelUpperHalfSpace.sum_hnfSet` is the resulting identity of sums.
 
@@ -47,8 +47,8 @@ namespace SiegelUpperHalfSpace
 
 /-! ### Sums over the orbits of a group action -/
 
-/-- **Sums through an equivariant map over the orbits**: for an action of `G` on a finite set
-`X`, a function `F` constant on the orbits and a map `φ` with `φ x = φ x' → φ (g x) = φ (g x')`,
+/-- **Sums through an equivariant map over the orbits**: for an action of `G` on a finite set `X`, a
+function `F` constant on the orbits and a map `φ` with `φ x = φ x' → φ (g x) = φ (g x')`,
 `∑_x F(x) f(φ(x)) = ∑_x F(x) f'(φ(x))` as soon as `f` and `f'` have the same sum over the image
 `{φ(g x) : g ∈ G}` of each orbit: each point of the image of an orbit is hit equally often. -/
 lemma sum_mul_eq_sum_mul_of_orbit {G X Y R : Type*} [Group G] [MulAction G X] [Fintype X]

@@ -4,12 +4,11 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeTheorem
 # Satake parameters and Euler factors of Siegel eigenforms in every degree
 
 A Hecke eigenform `F` of level `Sp(2g, ℤ)` has an eigencharacter `λ_F` on the local Hecke algebra
-`𝓗_p` at every prime `p`, which does not vanish at the scalar `T_0(p²) = Γ (p 1_{2g}) Γ`: its
-Hecke operator is the slash operator of `p 1_{2g}`, which fixes every point of the Siegel upper
-half-space and is invertible
-(`SiegelUpperHalfSpace.IsHeckeEigenform.eigenvalue_elementaryCoset_two_ne_zero`). So by Satake's
-theorem (`SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero`) `λ_F` is a Satake map `ω_α`, and
-`α` is a Satake parameter of `F`
+`𝓗_p` at every prime `p`, which does not vanish at the scalar `T_0(p²) = Γ (p 1_{2g}) Γ`: its Hecke
+operator is the slash operator of `p 1_{2g}`, which fixes every point of the Siegel upper half-space
+and is invertible (`SiegelUpperHalfSpace.IsHeckeEigenform.eigenvalue_elementaryCoset_two_ne_zero`).
+So by Satake's theorem (`SiegelUpperHalfSpace.exists_satakeMap_eq_of_ne_zero`) `λ_F` is a Satake map
+`ω_α`, and `α` is a Satake parameter of `F`
 (`SiegelUpperHalfSpace.IsHeckeEigenform.exists_satakeParameter`): every Siegel eigenform has Satake
 parameters at every prime, the statement `SiegelUpperHalfSpace.SatakeParametersExist`
 (`SiegelUpperHalfSpace.satakeParametersExist`).
@@ -19,14 +18,14 @@ and `β` agree on the image of the universal Satake map, the Weyl-invariant Laur
 the cone. The coefficients of the universal spinor Euler factor and those of the universal standard
 Euler factor times `t^g`, `t = x₀² ∏_i x_i`, are such polynomials, and `t` is a unit; so the spinor
 and the standard Euler factors at `α` and `β` are equal: the statement
-`SiegelUpperHalfSpace.EulerFactorsWellDefined` (`SiegelUpperHalfSpace.eulerFactorsWellDefined`).
-In particular a Miyawaki lift of type II (`SiegelUpperHalfSpace.IsMiyawakiLiftTypeII`) has the
-knowl's standard and spinor Euler factors at every Satake parameter, not only at one.
+`SiegelUpperHalfSpace.EulerFactorsWellDefined` (`SiegelUpperHalfSpace.eulerFactorsWellDefined`). In
+particular a Miyawaki lift of type II (`SiegelUpperHalfSpace.IsMiyawakiLiftTypeII`) has the knowl's
+standard and spinor Euler factors at every Satake parameter, not only at one.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.IsHeckeEigenform.eigenvalue_elementaryCoset_two_ne_zero`: a Hecke
-  eigenform has a nonzero eigenvalue at `T_0(p²)`.
+* `SiegelUpperHalfSpace.IsHeckeEigenform.eigenvalue_elementaryCoset_two_ne_zero`: a Hecke eigenform
+  has a nonzero eigenvalue at `T_0(p²)`.
 * `SiegelUpperHalfSpace.IsHeckeEigenform.exists_satakeParameter`: a Hecke eigenform for `𝓗_p` has
   Satake parameters at `p`.
 * `SiegelUpperHalfSpace.SiegelEigenform.exists_satakeParameter`,
@@ -39,8 +38,8 @@ knowl's standard and spinor Euler factors at every Satake parameter, not only at
   `SiegelUpperHalfSpace.eulerFactorsWellDefined`: the Euler factors of a Siegel eigenform are well
   defined.
 * `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.standardEulerFactor_eq`,
-  `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq`: the Euler factors of a
-  Miyawaki lift of type II at every Satake parameter.
+  `SiegelUpperHalfSpace.IsMiyawakiLiftTypeII.spinorEulerFactor_eq`: the Euler factors of a Miyawaki
+  lift of type II at every Satake parameter.
 -/
 
 open DoubleCoset Module MonoidAlgebra Polynomial HeckeRing GL2
@@ -280,8 +279,8 @@ section Miyawaki
 variable {k : ℤ} {f : Newform 1 (2 * k - 2)} {g : Newform 1 (k - 2)}
     {F : SiegelUpperHalfSpace (Fin 3) → ℂ} {γ₀ : ℂˣ} {γ : Fin 3 → ℂˣ}
 
-/-- **The standard Euler factor of a Miyawaki lift of type II** (LMFDB
-`mf.siegel.lift.miyawaki2`): at every Satake parameter of `F` at `p`, the standard Euler factor is
+/-- **The standard Euler factor of a Miyawaki lift of type II** (LMFDB `mf.siegel.lift.miyawaki2`):
+at every Satake parameter of `F` at `p`, the standard Euler factor is
 `Q_p(f, p^{1-k} X) Q_p(f, p^{2-k} X) Q_p^st(g, X)`. -/
 lemma IsMiyawakiLiftTypeII.standardEulerFactor_eq (hF : IsMiyawakiLiftTypeII f g F)
     (hγ : IsSatakeParameter p (TauCeti.detPowerRep ℂ 3 k) F γ₀ γ) :
@@ -289,8 +288,8 @@ lemma IsMiyawakiLiftTypeII.standardEulerFactor_eq (hF : IsMiyawakiLiftTypeII f g
   rcases hF.2.2.2 p with ⟨α₀, α, hα, h, -⟩
   exact (standardEulerFactor_eq_of_satakeMap_eq (hα.satakeMap_eq_satakeMap p hγ)).symm.trans h
 
-/-- **The spinor Euler factor of a Miyawaki lift of type II** (LMFDB `mf.siegel.lift.miyawaki2`):
-at every Satake parameter of `F` at `p`, the spinor Euler factor is
+/-- **The spinor Euler factor of a Miyawaki lift of type II** (LMFDB `mf.siegel.lift.miyawaki2`): at
+every Satake parameter of `F` at `p`, the spinor Euler factor is
 `Q_p(g, p^{k-1} X) Q_p(g, p^{k-2} X) Q_p(f ⊗ g, X)`. -/
 lemma IsMiyawakiLiftTypeII.spinorEulerFactor_eq (hF : IsMiyawakiLiftTypeII f g F)
     (hγ : IsSatakeParameter p (TauCeti.detPowerRep ℂ 3 k) F γ₀ γ) :

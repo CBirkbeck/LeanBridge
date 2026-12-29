@@ -44,8 +44,8 @@ variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {i : ℕ} {τ ω : ℍ} {g :
 /-! ### Doubling on the diagonal -/
 
 variable (τ) in
-/-- The point `2τ` of `ℍ`: along the diagonal, the Taylor coefficients of `F(2Ω)` at `(τ,ω)` are
-`2ⁱ` times those of `F` at `(2τ,2ω)` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_comp_double`). -/
+/-- The point `2τ` of `ℍ`: along the diagonal, the Taylor coefficients of `F(2Ω)` at `(τ, ω)` are
+`2ⁱ` times those of `F` at `(2τ, 2ω)` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_comp_double`). -/
 def twice : ℍ :=
   ⟨2 * τ, by simpa using τ.im_pos⟩
 
@@ -178,7 +178,7 @@ private lemma exists_taylorCoeff_one_ne_zero : ∃ τ ω : ℍ, taylorCoeff
 
 /-- **The Jacobian of `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)` is nonzero** (LMFDB
 `mf.siegel.family.gamma0_4`, `mf.siegel.family.gamma0_4_psi_4`): its coefficient of `z` along the
-diagonal does not vanish at some point `(τ,ω)`. -/
+diagonal does not vanish at some point `(τ, ω)`. -/
 lemma jacobianDet_X_X_comp_double_f2_comp_double_K_comp_double_ne_zero :
     jacobianDet ![X, X ∘ double, f2 ∘ double, K ∘ double] ![2, 2, 2, 6] ≠ 0 :=
   fun h ↦ by simpa [h, taylorCoeff, extend] using exists_taylorCoeff_one_ne_zero

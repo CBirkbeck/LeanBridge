@@ -76,9 +76,9 @@ lemma HasModerateGrowth.const_smul (hF : HasModerateGrowth F) (c : ℂ) :
 `ρ` and character `ψ` on a subgroup `Γ` of `Sp(2, ℚ)`: the `F ∈ M_ρ(Γ, ψ)`
 (`SiegelUpperHalfSpace.modularForms`) such that `F ∣_ρ γ` satisfies the growth condition
 `|(F ∣_ρ γ)(x + iy)| ≪ y^ε` for `y ≥ 1` (`SiegelUpperHalfSpace.HasModerateGrowth`) for every
-`γ ∈ Sp(2, ℚ)`. The knowl states the condition for `F` itself (`γ = 1`), which suffices when `Γ`
-has a single cusp, as `Sp(2, ℤ) ≅ SL(2, ℤ)` does; for a general `Γ` it is needed at every cusp,
-as in the classical definition of modular forms. -/
+`γ ∈ Sp(2, ℚ)`. The knowl states the condition for `F` itself (`γ = 1`), which suffices when `Γ` has
+a single cusp, as `Sp(2, ℤ) ≅ SL(2, ℤ)` does; for a general `Γ` it is needed at every cusp, as in
+the classical definition of modular forms. -/
 def modularFormsDegreeOne : Submodule ℂ (SiegelUpperHalfSpace (Fin 1) → V) where
   carrier := {F | F ∈ modularForms ρ Γ ψ ∧
     ∀ γ : Matrix.symplecticGroup (Fin 1) ℚ,

@@ -26,8 +26,8 @@ and the terms are bounded by a summable family near `τ₀`. The embedding
 So `Φ(f ∣_ρ ι(γ)) = Φ(f) ∣_{ρ'} γ` for the weight `ρ'(A) = ρ(diag(A, 1))` of `GL(g - 1, ℂ)`, and
 `Φ(f)` is a Siegel modular form of weight `ρ'` on `Γ' = ι⁻¹(Γ)`, which is arithmetic. Hence `Φ` is a
 linear map from the Siegel modular forms of degree `g` to those of degree `g - 1`. In degree `1`
-Siegel modular forms carry a growth condition at the cusps, which `Φ(f)` satisfies for `g = 2` and
-a holomorphic `ρ`: see
+Siegel modular forms carry a growth condition at the cusps, which `Φ(f)` satisfies for `g = 2` and a
+holomorphic `ρ`: see
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne`.
 
 ## Main definitions
@@ -464,11 +464,11 @@ lemma hasSiegelPhi_siegelPhi (hΓ : IsArithmetic Γ) (hf : f ∈ modularForms ρ
 /-- **The Siegel `Φ` operator sends Siegel modular forms of degree `g` to Siegel modular forms of
 degree `g - 1`** (LMFDB `mf.siegel.phi`): for `f` of weight `ρ` and trivial character on an
 arithmetic subgroup `Γ` of `Sp(2g, ℚ)`, `g ≥ 2`, with values in a finite-dimensional space, `Φ(f)`
-is a Siegel modular form of weight `ρ'(A) = ρ(diag(A, 1))` on the arithmetic subgroup
-`Γ' = ι⁻¹(Γ)` of `Sp(2(g - 1), ℚ)` (`SiegelUpperHalfSpace.isArithmetic_phiSubgroup`). It is
-holomorphic as the sum of `∑_{n_{**} = 0} a(n) e^{2πi tr(n'τ)}`, and `Φ(f) ∣_{ρ'} γ = Φ(f ∣_ρ ι(γ))`
-is `Φ(f)` for `γ ∈ Γ'`. For `g - 1 = 1` the growth condition of Siegel modular forms of degree `1`
-is `SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne`, in
+is a Siegel modular form of weight `ρ'(A) = ρ(diag(A, 1))` on the arithmetic subgroup `Γ' = ι⁻¹(Γ)`
+of `Sp(2(g - 1), ℚ)` (`SiegelUpperHalfSpace.isArithmetic_phiSubgroup`). It is holomorphic as the sum
+of `∑_{n_{**} = 0} a(n) e^{2πi tr(n'τ)}`, and `Φ(f) ∣_{ρ'} γ = Φ(f ∣_ρ ι(γ))` is `Φ(f)` for
+`γ ∈ Γ'`. For `g - 1 = 1` the growth condition of Siegel modular forms of degree `1` is
+`SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne`. -/
 lemma siegelPhi_mem_modularForms (hΓ : IsArithmetic Γ) (hf : f ∈ modularForms ρ Γ 1) :
     siegelPhi f ∈ modularForms (phiWeight ρ) (phiSubgroup Γ) 1 := by

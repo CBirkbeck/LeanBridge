@@ -9,7 +9,7 @@ import TauCeti.RingTheory.Valuation.EqMod
 Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `F` that scales the invariant
 differential `ω = dx / (2y + a₁x + a₃)` by `c ∈ F`, so that `φ^*ω₂ = c ω₁`. The `x`-coordinate of
 `φ` is a rational function `N(x) / D(x)` of `x`, in lowest terms (Tau Ceti's
-`TauCeti.Isogeny.xRatFunc`), also on points: `φ(x₁,y₁) = (x₂,y₂)` has `x₂ = N(x₁) / D(x₁)` (Tau
+`TauCeti.Isogeny.xRatFunc`), also on points: `φ(x₁, y₁) = (x₂, y₂)` has `x₂ = N(x₁) / D(x₁)` (Tau
 Ceti's `TauCeti.Isogeny.xCoord_pointMap_ofIsogeny_some`). This file gives the `y`-coordinate on
 points: with the Wronskian `w = D N' - D' N`,
 
@@ -17,7 +17,7 @@ points: with the Wronskian `w = D N' - D' N`,
 
 This is Tau Ceti's Wronskian identity in the function field of `W₁`
 (`TauCeti.Isogeny.aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom`), reduced at the place of
-the point `(x₁,y₁)`: the pairs `(f,a)` of a function `f` and a constant `a` such that `f - a`
+the point `(x₁, y₁)`: the pairs `(f, a)` of a function `f` and a constant `a` such that `f - a`
 vanishes at that place form a ring, which contains the pairs of the coordinates of `W₁` and of the
 pulled back coordinates of `W₂` with their values. Unlike the identity of the squares of both sides
 (`TauCeti.Isogeny.eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq`), it determines `y₂`, not only up to the
@@ -28,7 +28,7 @@ leading coefficient as `N`, since `deg N = deg D + 1` and `D` is monic.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.eval_wronskian_xRatFunc_mul`: the `y`-coordinate of `φ(x₁,y₁)`.
+* `WeierstrassCurve.Affine.eval_wronskian_xRatFunc_mul`: the `y`-coordinate of `φ(x₁, y₁)`.
 * `WeierstrassCurve.Affine.natDegree_wronskian_xRatFunc` and
   `WeierstrassCurve.Affine.leadingCoeff_wronskian_xRatFunc`: the degree and the leading coefficient
   of the Wronskian.
@@ -45,9 +45,9 @@ namespace WeierstrassCurve.Affine
 variable {F : Type*} [Field F] {W₁ W₂ : Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
   {φ : Isogeny W₁ W₂} {c x₁ y₁ x₂ y₂ : F}
 
-/-- **The `y`-coordinate of an isogeny on points**: if `φ^*ω₂ = c ω₁` and `φ(x₁,y₁) = (x₂,y₂)`, then
-`w(x₁) (2y₁ + a₁x₁ + a₃) = c D(x₁)² (2y₂ + a₁'x₂ + a₃')`, where `N / D` is the `x`-coordinate of `φ`
-in lowest terms and `w = D N' - D' N` is its Wronskian. -/
+/-- **The `y`-coordinate of an isogeny on points**: if `φ^*ω₂ = c ω₁` and `φ(x₁, y₁) = (x₂, y₂)`,
+then `w(x₁) (2y₁ + a₁x₁ + a₃) = c D(x₁)² (2y₂ + a₁'x₂ + a₃')`, where `N / D` is the `x`-coordinate
+of `φ` in lowest terms and `w = D N' - D' N` is its Wronskian. -/
 lemma eval_wronskian_xRatFunc_mul [DecidableEq F]
     (hc : φ.pullbackDifferential W₂.invariantDifferential = c • W₁.invariantDifferential)
     {h₁ : W₁.Nonsingular x₁ y₁} {h₂ : W₂.Nonsingular x₂ y₂}

@@ -6,21 +6,21 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Satake
 A Miyawaki lift (LMFDB `mf.siegel.lift.miyawaki`) is a lift from elliptic modular forms to Siegel
 modular forms of degree `3` on `Sp(6, ℤ)`, described through the Euler factors of the lift. For a
 normalised Hecke eigenform `f ∈ S_k(SL(2, ℤ))` and a prime `p`, the elliptic Euler factor is
-`Q_p(f, X) = 1 - a_p(f) X + p^{k-1} X² = (1 - γ₊X)(1 - γ₋X)`, the standard elliptic Euler factor
-is `Q_p^st(f, X) = (1 - X)(1 - (γ₊/γ₋)X)(1 - (γ₋/γ₊)X)`, and for a second eigenform
-`g ∈ S_ℓ(SL(2, ℤ))` with `Q_p(g, X) = (1 - δ₊X)(1 - δ₋X)` the Rankin–Selberg Euler factor is
-`Q_p(f ⊗ g, X) = ∏ (1 - γ_± δ_± X)`. The knowl expresses the last two through `a_p(f)` and
-`a_p(g)`; these formulas are proved here.
+`Q_p(f, X) = 1 - a_p(f) X + p^{k-1} X² = (1 - γ₊X)(1 - γ₋X)`, the standard elliptic Euler factor is
+`Q_p^st(f, X) = (1 - X)(1 - (γ₊/γ₋)X)(1 - (γ₋/γ₊)X)`, and for a second eigenform `g ∈ S_ℓ(SL(2, ℤ))`
+with `Q_p(g, X) = (1 - δ₊X)(1 - δ₋X)` the Rankin–Selberg Euler factor is
+`Q_p(f ⊗ g, X) = ∏ (1 - γ_± δ_± X)`. The knowl expresses the last two through `a_p(f)` and `a_p(g)`;
+these formulas are proved here.
 
 The Ikeda–Miyawaki lift, or Miyawaki lift of type I (LMFDB `mf.siegel.lift.miyawaki1`), of
 eigenforms `f ∈ S_{2ℓ-4}(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))`, `ℓ` even, is a Siegel eigenform
-`F ∈ S_ℓ(Sp(6, ℤ))` with standard Euler factors `Q_p(f, p^{2-ℓ}X) Q_p(f, p^{3-ℓ}X) Q_p^st(g, X)`
-and spinor Euler factors `Q_p(g, p^{ℓ-2}X) Q_p(g, p^{ℓ-3}X) Q_p(f ⊗ g, X)` when it is nonzero (the
-knowl calls the weight of `g` and `F` `k`). These products are defined here, and they are proved
-to have the shape of the standard and spinor Euler factors of a Siegel eigenform of degree `3` and
-weight `ℓ`: `(1 - X) ∏_{i=1}^3 (1 - α_i X)(1 - α_i⁻¹ X)`, and `∏_{i=1}^4 (1 - β_i X)(1 - β_i' X)`
-with `β_i β_i' = p^{3ℓ-6}`, for nonzero `α_i` and `β_i` given explicitly by the Satake parameters
-of `f` and `g`, taken in either order.
+`F ∈ S_ℓ(Sp(6, ℤ))` with standard Euler factors `Q_p(f, p^{2-ℓ}X) Q_p(f, p^{3-ℓ}X) Q_p^st(g, X)` and
+spinor Euler factors `Q_p(g, p^{ℓ-2}X) Q_p(g, p^{ℓ-3}X) Q_p(f ⊗ g, X)` when it is nonzero (the knowl
+calls the weight of `g` and `F` `k`). These products are defined here, and they are proved to have
+the shape of the standard and spinor Euler factors of a Siegel eigenform of degree `3` and weight
+`ℓ`: `(1 - X) ∏_{i=1}^3 (1 - α_i X)(1 - α_i⁻¹ X)`, and `∏_{i=1}^4 (1 - β_i X)(1 - β_i' X)` with
+`β_i β_i' = p^{3ℓ-6}`, for nonzero `α_i` and `β_i` given explicitly by the Satake parameters of `f`
+and `g`, taken in either order.
 
 The normalised eigenforms of level `1` are Tau Ceti's newforms `HeckeRing.GL2.Newform 1 k`, and
 `γ_±` are their Satake parameters `HeckeRing.GL2.Newform.satakeParameters`. The lifts themselves are
@@ -93,8 +93,8 @@ noncomputable def standardEulerFactor : ℂ[X] :=
   (1 - X) * ((f.satakeRatios p).map fun x ↦ 1 - C x * X).prod
 
 /-- The **Rankin–Selberg Euler factor**
-`Q_p(f ⊗ g, X) = (1 - γ₊δ₊X)(1 - γ₊δ₋X)(1 - γ₋δ₊X)(1 - γ₋δ₋X)` (LMFDB `mf.siegel.lift.miyawaki`)
-of normalised Hecke eigenforms `f ∈ S_k(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))` at `p`, for the Satake
+`Q_p(f ⊗ g, X) = (1 - γ₊δ₊X)(1 - γ₊δ₋X)(1 - γ₋δ₊X)(1 - γ₋δ₋X)` (LMFDB `mf.siegel.lift.miyawaki`) of
+normalised Hecke eigenforms `f ∈ S_k(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))` at `p`, for the Satake
 parameters `γ_±` of `f` and `δ_±` of `g` at `p` (`rankinSelbergEulerFactor_eq`). -/
 noncomputable def rankinSelbergEulerFactor : ℂ[X] :=
   ((f.satakeParameters p ×ˢ g.satakeParameters p).map fun x ↦ 1 - C (x.1 * x.2) * X).prod
@@ -142,9 +142,9 @@ lemma standardEulerFactor_eq (hp : p ≠ 0) : f.standardEulerFactor p = (1 - X) 
     Multiset.prod_singleton]
   linear_combination (1 - X) * X ^ 2 * hC
 
-/-- **The Rankin–Selberg Euler factor of the knowl**: for `p ≠ 0`,
-`Q_p(f ⊗ g, X) = 1 - a_p(f) a_p(g) X + (a_p(f)² p^{ℓ-1} + a_p(g)² p^{k-1} - 2 p^{k+ℓ-2}) X²
-- a_p(f) a_p(g) p^{k+ℓ-2} X³ + p^{2k+2ℓ-4} X⁴`. -/
+/-- **The Rankin–Selberg Euler factor of the knowl**: for `p ≠ 0`, `Q_p(f ⊗ g, X) = 1 - a_p(f)
+a_p(g) X + (a_p(f)² p^{ℓ-1} + a_p(g)² p^{k-1} - 2 p^{k+ℓ-2}) X² - a_p(f) a_p(g) p^{k+ℓ-2} X³ +
+p^{2k+2ℓ-4} X⁴`. -/
 lemma rankinSelbergEulerFactor_eq (hp : p ≠ 0) :
     letI a : ℂ := (qExpansion 1 f.toCuspForm).coeff p
     letI b : ℂ := (qExpansion 1 g.toCuspForm).coeff p
@@ -176,8 +176,8 @@ end
 
 variable {ℓ : ℤ} (f : Newform 1 (2 * ℓ - 4)) (g : Newform 1 ℓ) (p : ℕ) {a b c d : ℂ}
 
-/-- The **standard Euler factor of the Ikeda–Miyawaki lift** (LMFDB `mf.siegel.lift.miyawaki1`)
-of normalised Hecke eigenforms `f ∈ S_{2ℓ-4}(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))` at `p`:
+/-- The **standard Euler factor of the Ikeda–Miyawaki lift** (LMFDB `mf.siegel.lift.miyawaki1`) of
+normalised Hecke eigenforms `f ∈ S_{2ℓ-4}(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))` at `p`:
 `Q_p(f, p^{2-ℓ}X) Q_p(f, p^{3-ℓ}X) Q_p^st(g, X)`, the standard Euler factor `Q_p^st(F, X)` of the
 lift `F ∈ S_ℓ(Sp(6, ℤ))` of `(f, g)` when `F` is nonzero, by Ikeda's theorem (not proved here, nor
 are the lift and its Euler factors defined). It has the shape of a standard Euler factor of degree
@@ -190,16 +190,16 @@ noncomputable def miyawakiStandardEulerFactor : ℂ[X] :=
 normalised Hecke eigenforms `f ∈ S_{2ℓ-4}(SL(2, ℤ))` and `g ∈ S_ℓ(SL(2, ℤ))` at `p`:
 `Q_p(g, p^{ℓ-2}X) Q_p(g, p^{ℓ-3}X) Q_p(f ⊗ g, X)`, the spinor Euler factor `Q_p^spin(F, X)` of the
 lift `F ∈ S_ℓ(Sp(6, ℤ))` of `(f, g)` when `F` is nonzero, by Ikeda's theorem (not proved here, nor
-are the lift and its Euler factors defined). It has the shape of a spinor Euler factor of degree
-`3` and weight `ℓ` (`miyawakiSpinorEulerFactor_eq`). -/
+are the lift and its Euler factors defined). It has the shape of a spinor Euler factor of degree `3`
+and weight `ℓ` (`miyawakiSpinorEulerFactor_eq`). -/
 noncomputable def miyawakiSpinorEulerFactor : ℂ[X] :=
   (g.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (ℓ - 2)) * X) *
     (g.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (ℓ - 3)) * X) * f.rankinSelbergEulerFactor g p
 
-/-- **The standard Euler factor of the Ikeda–Miyawaki lift has the shape of a standard Euler
-factor of degree `3`**: for `p ≠ 0` and Satake parameters `{a, b}` of `f` and `{c, d}` of `g` at
-`p`, taken in either order, it is `(1 - X) ∏_{i=1}^3 (1 - α_i X)(1 - α_i⁻¹ X)` with
-`α_1 = a p^{2-ℓ}`, `α_2 = b p^{2-ℓ}` and `α_3 = c/d`, which are nonzero
+/-- **The standard Euler factor of the Ikeda–Miyawaki lift has the shape of a standard Euler factor
+of degree `3`**: for `p ≠ 0` and Satake parameters `{a, b}` of `f` and `{c, d}` of `g` at `p`, taken
+in either order, it is `(1 - X) ∏_{i=1}^3 (1 - α_i X)(1 - α_i⁻¹ X)` with `α_1 = a p^{2-ℓ}`,
+`α_2 = b p^{2-ℓ}` and `α_3 = c/d`, which are nonzero
 (`HeckeRing.GL2.Newform.zero_notMem_satakeParameters`); the inverses `α_1⁻¹ = b p^{3-ℓ}` and
 `α_2⁻¹ = a p^{3-ℓ}` are the inverse roots of `Q_p(f, p^{3-ℓ}X)`. -/
 lemma miyawakiStandardEulerFactor_eq (hp : p ≠ 0) (hf : f.satakeParameters p = {a, b})
@@ -228,9 +228,9 @@ lemma miyawakiStandardEulerFactor_eq (hp : p ≠ 0) (hf : f.satakeParameters p =
 /-- **The spinor Euler factor of the Ikeda–Miyawaki lift has the shape of a spinor Euler factor of
 degree `3` and weight `ℓ`**: for `p ≠ 0` and Satake parameters `{a, b}` of `f` and `{c, d}` of `g`
 at `p`, taken in either order, it is `∏_{i=1}^4 (1 - β_i X)(1 - p^{3ℓ-6} β_i⁻¹ X)`, the inverse
-roots pairing up with product `p^{3ℓ-6}`, with `β_1 = c p^{ℓ-2}`, `β_2 = d p^{ℓ-2}`, `β_3 = a c`
-and `β_4 = a d`, which are nonzero; their partners `p^{3ℓ-6} β_i⁻¹` are `d p^{ℓ-3}`, `c p^{ℓ-3}`,
-`b d` and `b c`. -/
+roots pairing up with product `p^{3ℓ-6}`, with `β_1 = c p^{ℓ-2}`, `β_2 = d p^{ℓ-2}`, `β_3 = a c` and
+`β_4 = a d`, which are nonzero; their partners `p^{3ℓ-6} β_i⁻¹` are `d p^{ℓ-3}`, `c p^{ℓ-3}`, `b d`
+and `b c`. -/
 lemma miyawakiSpinorEulerFactor_eq (hp : p ≠ 0) (hf : f.satakeParameters p = {a, b})
     (hg : g.satakeParameters p = {c, d}) :
     letI q : ℂ := (p : ℂ) ^ (3 * ℓ - 6)

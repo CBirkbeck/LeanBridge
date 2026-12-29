@@ -3,9 +3,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma
 /-!
 # The transformation of `χ₅` under the partial inversion and `ι₁(1, 0; 2k, 1)`
 
-The form `χ₅ = ∏ θ_m`, the product of the ten even theta constants of degree 2, is the generator
-of weight 5 of the ring of Siegel modular forms on `Γ[2]` (LMFDB `mf.siegel.family.gamma_2`). Its
-law under the partial inversion `J₁` comes from the law of the single theta constants
+The form `χ₅ = ∏ θ_m`, the product of the ten even theta constants of degree 2, is the generator of
+weight 5 of the ring of Siegel modular forms on `Γ[2]` (LMFDB `mf.siegel.family.gamma_2`). Its law
+under the partial inversion `J₁` comes from the law of the single theta constants
 (`SiegelUpperHalfSpace.thetaConstant_eq_partialInversion`),
 `θ_{μ,ν}(Ω) = (-iτ)^{-1/2} e^{πiμ₁ν₁/2} θ_{(ν₁, μ₂), (μ₁, ν₂)}(J₁Ω)`: the exchange of `μ₁` and `ν₁`
 permutes the ten even characteristics, the ten square roots multiply to `(-iτ)^{-5}`, with no
@@ -93,8 +93,8 @@ lemma chi5_embedFirst_upperUnipotent_smul :
   rw [h, he, one_mul]
 
 /-- **The law of `χ₅` under `ι₁(1, 0; 2k, 1)`**: `χ₅(γΩ) = det(CΩ + D)⁵ χ₅(Ω)` for
-`γ = ι₁(1, 0; 2k, 1)`, from `J₁ γ = ι₁(1, -2k; 0, 1) J₁`, the law under `J₁` at `Ω` and at `γΩ`,
-and the invariance of `χ₅` under the translation `ι₁(1, -2k; 0, 1)`. -/
+`γ = ι₁(1, 0; 2k, 1)`, from `J₁ γ = ι₁(1, -2k; 0, 1) J₁`, the law under `J₁` at `Ω` and at `γΩ`, and
+the invariance of `χ₅` under the translation `ι₁(1, -2k; 0, 1)`. -/
 lemma chi5_embedFirst_lowerUnipotent_smul :
     chi5 (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent (2 * k))) • Ω) =
       (denom (map (Int.castRingHom ℝ) (embedFirst (lowerUnipotent (2 * k)))) Ω.val).det ^ 5 *

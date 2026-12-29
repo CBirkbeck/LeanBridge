@@ -18,19 +18,18 @@ their Jacobian comes from their values on the diagonal and the coefficient of `z
 `2` are products of Jacobi's theta constants `θ₂`, `θ₃`, `θ₄`, and `θ₁₁₁₁` vanishes, with
 coefficient of `z` equal to `-(πi/2) θ₁′(0|τ) θ₁′(0|ω)`, where `θ₁′(0) = θ₂θ₃θ₄`. In terms of the
 modular lambda function `λ = θ₂⁴/θ₃⁴`, for which `1 - λ = θ₄⁴/θ₃⁴`, the forms `X`, `Y`, `Z` are
-`a(τ)a(ω)` on the diagonal for `a = θ₃⁴(2 - λ)/2`, `θ₃⁸(1 - λ)` and `θ₃⁸λ²/128`, `K` vanishes
-there, and the coefficient of `z` in `χ₁₉` is
-`π²/2²⁶ (θ₃(τ)θ₃(ω))³⁶ g(τ)g(ω) (λ(ω) - λ(τ))(λ(τ) + λ(ω) - λ(τ)λ(ω))`, with `g = λ³(1 - λ)λ′`.
-It does not vanish everywhere: `λ′` is not identically zero, since `λ(i) = 1/2` and `λ(it) → 0`
-as `t → ∞`, and near a point `τ` with `λ′(τ) ≠ 0` neither of the last two factors vanishes at
-`ω ≠ τ`.
+`a(τ)a(ω)` on the diagonal for `a = θ₃⁴(2 - λ)/2`, `θ₃⁸(1 - λ)` and `θ₃⁸λ²/128`, `K` vanishes there,
+and the coefficient of `z` in `χ₁₉` is
+`π²/2²⁶ (θ₃(τ)θ₃(ω))³⁶ g(τ)g(ω) (λ(ω) - λ(τ))(λ(τ) + λ(ω) - λ(τ)λ(ω))`, with `g = λ³(1 - λ)λ′`. It
+does not vanish everywhere: `λ′` is not identically zero, since `λ(i) = 1/2` and `λ(it) → 0` as
+`t → ∞`, and near a point `τ` with `λ′(τ) ≠ 0` neither of the last two factors vanishes at `ω ≠ τ`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_eq_zero_of_odd_of_mem_gamma0`: `f_i = 0` for a
-  Siegel modular form of weight `k` on `Γ₀(N)` when `k + i` is odd.
-* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_one_chi19`: the coefficient of `z` in `χ₁₉` along
-  the diagonal.
+* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_eq_zero_of_odd_of_mem_gamma0`: `f_i = 0` for a Siegel
+  modular form of weight `k` on `Γ₀(N)` when `k + i` is odd.
+* `SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_one_chi19`: the coefficient of `z` in `χ₁₉` along the
+  diagonal.
 * `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero` (LMFDB `mf.siegel.family.gamma0_2`): `χ₁₉ ≠ 0`.
 
 ## References
@@ -250,8 +249,8 @@ private lemma normalizedDerivOfComplex_const_mul_coe :
 /-! ### The coefficient of `z` in `χ₁₉` -/
 
 /-- **The coefficient of `z` in `χ₁₉` along the diagonal**: at the points `(τ, z; z, ω)` it is
-`π²/2²⁶ (θ₃(τ)θ₃(ω))³⁶ g(τ)g(ω) (λ(ω) - λ(τ))(λ(τ) + λ(ω) - λ(τ)λ(ω))`, where `g = λ³(1 - λ)λ′`
-for the modular lambda function `λ = θ₂⁴/θ₃⁴`. -/
+`π²/2²⁶ (θ₃(τ)θ₃(ω))³⁶ g(τ)g(ω) (λ(ω) - λ(τ))(λ(τ) + λ(ω) - λ(τ)λ(ω))`, where `g = λ³(1 - λ)λ′` for
+the modular lambda function `λ = θ₂⁴/θ₃⁴`. -/
 lemma taylorCoeff_one_chi19 : taylorCoeff chi19 1 τ ω = π ^ 2 / 2 ^ 26 *
     (jacobiTheta τ * jacobiTheta ω) ^ 36 *
     (modularLambda τ ^ 3 * (1 - modularLambda τ) * deriv modularLambda τ) *

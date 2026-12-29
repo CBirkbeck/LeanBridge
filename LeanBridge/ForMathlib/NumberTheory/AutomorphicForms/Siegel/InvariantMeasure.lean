@@ -22,8 +22,8 @@ hence of real Jacobian `|det(cτ + d)|^{-2g-2}`, while `det Im(γτ) = det(Y) |d
 ## Main definitions
 
 * `SiegelUpperHalfSpace.toCoords`: the coordinates of a point of `ℋ_g`,
-  `SiegelUpperHalfSpace.coordSet` the open set they range over, and
-  `SiegelUpperHalfSpace.ofCoords` the point with given coordinates.
+  `SiegelUpperHalfSpace.coordSet` the open set they range over, and `SiegelUpperHalfSpace.ofCoords`
+  the point with given coordinates.
 * The instances `MeasurableSpace (SiegelUpperHalfSpace l)` and
   `TopologicalSpace (SiegelUpperHalfSpace l)`, transported from the coordinates.
 * `SiegelUpperHalfSpace.moebiusCoords`: the action of `γ ∈ Sp(2g, ℝ)` in coordinates.
@@ -236,8 +236,8 @@ lemma map_im_smul : ((γ • τ).val.map im).map ofReal =
       mul_nonsing_inv_cancel_right _ _ (isUnit_det_denom γ τ), conjTranspose_mul]
   exact smul_right_injective _ (by simp) h2
 
-/-- **The determinant of the imaginary part of `γτ`** is
-`det Im(γτ) = det(Im τ) / |det(cτ + d)|²`, from `Im(γτ) = (cτ + d)⁻ᴴ (Im τ) (cτ + d)⁻¹`. -/
+/-- **The determinant of the imaginary part of `γτ`** is `det Im(γτ) = det(Im τ) / |det(cτ + d)|²`,
+from `Im(γτ) = (cτ + d)⁻ᴴ (Im τ) (cτ + d)⁻¹`. -/
 lemma det_im_smul : ((γ • τ).val.map im).det = (τ.val.map im).det / normSq (denom γ τ.val).det := by
   have h : (((γ • τ).val.map im).map ofReal).det =
       ((denom γ τ.val)⁻¹ᴴ * (τ.val.map im).map ofReal * (denom γ τ.val)⁻¹).det :=

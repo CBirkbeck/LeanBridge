@@ -11,9 +11,9 @@ on `B ∩ Γ`. Then `χ(Γx) := χ(b)` for `b ∈ Γx ∩ B` is well defined, an
 product formula (`HeckeCoset.rightCosetSumLinear_single_mul_single`), `ω_χ(D₁D₂)` is the sum of
 `χ(Γaᵥb_w)` over the right coset representatives `aᵥ` of `D₁` and `b_w` of `D₂`; writing
 `b_w = γ_w⁻¹ b'_w` with `b'_w ∈ B`, `χ(Γaᵥb_w) = χ(Γaᵥγ_w⁻¹) χ(b'_w)`, and right multiplication by
-`γ_w⁻¹` permutes the right cosets of `D₁`. This is the construction of the Satake map
-(Andrianov, *Quadratic forms and Hecke operators*, §3.3.3; Satake, *Theory of spherical functions on
-reductive algebraic groups over p-adic fields*) in the generality of a Hecke pair.
+`γ_w⁻¹` permutes the right cosets of `D₁`. This is the construction of the Satake map (Andrianov,
+*Quadratic forms and Hecke operators*, §3.3.3; Satake, *Theory of spherical functions on reductive
+algebraic groups over p-adic fields*) in the generality of a Hecke pair.
 
 ## Main definitions
 
@@ -33,9 +33,9 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} (Γ : Subgroup G) [IsHeckeTrip
   {B : Subgroup G} {R : Type*} [CommRing R] (χ : B →* Rˣ)
 
 open scoped Classical in
-/-- The value `χ(Γx) = χ(γx)` of a character `χ` of `B` on a right coset `Γx` meeting `B` at
-`γx`, `γ ∈ Γ`; it is `0` when `Γx` does not meet `B`. It does not depend on `γ` when `χ` is
-trivial on `B ∩ Γ`. -/
+/-- The value `χ(Γx) = χ(γx)` of a character `χ` of `B` on a right coset `Γx` meeting `B` at `γx`,
+`γ ∈ Γ`; it is `0` when `Γx` does not meet `B`. It does not depend on `γ` when `χ` is trivial on
+`B ∩ Γ`. -/
 noncomputable def borelValue (x : G) : R :=
   if h : ∃ γ ∈ Γ, γ * x ∈ B then (χ ⟨_, h.choose_spec.2⟩ : R) else 0
 

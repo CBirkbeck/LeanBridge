@@ -21,7 +21,7 @@ of finite volume, for every class number of `K`.
   discontinuously. So the quotient is locally the quotient of an open subset of `ℋ₃` by a finite
   group of isometries, with isometries as coordinate changes (`OrbifoldAtlas.quotient`). It is not a
   hyperbolic manifold: the class of the matrix `(0, -1; 1, 0)` is not `1` and fixes the point
-  `j = (0,1)`, so the finite group at the orbit of `j` is not trivial.
+  `j = (0, 1)`, so the finite group at the orbit of `j` is not trivial.
 
 ## Main definitions
 
@@ -63,7 +63,7 @@ noncomputable def bianchiOrbifoldAtlas (hK : finrank ℚ K = 2) : OrbifoldAtlas 
   .quotient (bianchiSubgroup σ)
 
 /-- **The hyperbolic 3-orbifold `PSL(2, 𝒪_K) \ ℋ₃` is not a hyperbolic manifold**: its local group
-at the orbit of `j = (0,1)`, the stabiliser of `j` in the Bianchi group, contains the class of the
+at the orbit of `j = (0, 1)`, the stabiliser of `j` in the Bianchi group, contains the class of the
 matrix `(0, -1; 1, 0)`, which is not `1`. -/
 lemma localGroup_bianchiOrbifoldAtlas_basePoint_ne_bot (hK : finrank ℚ K = 2) :
     (bianchiOrbifoldAtlas σ hK).localGroup basePoint ≠ ⊥ := by

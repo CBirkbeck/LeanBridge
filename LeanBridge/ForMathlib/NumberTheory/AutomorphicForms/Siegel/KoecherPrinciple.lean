@@ -8,19 +8,19 @@ For a Siegel modular form `f(τ) = ∑_{n ∈ L_Γ^∨} a(n) e^{2πi tr(nτ)}` o
 positive semidefinite `n`, which is why no condition at the cusps is imposed in the definition of
 Siegel modular forms of degree `g ≥ 2` (`SiegelUpperHalfSpace.modularForms`).
 
-The proof follows Koecher (and Freitag's book): the elements `(U, 0; 0, U⁻ᵀ)` of `Γ`, with `U` in
-a finite index subgroup of `GL(g, ℤ)`, act on `ℋ_g` by `τ ↦ U τ Uᵀ` with automorphy factor `U⁻ᵀ`,
-so the transformation law and the uniqueness of Fourier expansions give
-`a(Uᵀ n U) = ρ(Uᵀ) a(n)` (`SiegelUpperHalfSpace.apply_dualLevi`). If `xᵀ n x < 0`, the unipotent
-`U = 1 + x yᵀ` with `yᵀ x = 0` (which exists as `g ≥ 2`) moves `n` along an orbit on which
-`tr((U^s)ᵀ n U^s)` decreases like `-c s²`; the terms of the Fourier series at `τ = i 1_g` then grow
-along the orbit, which contradicts their convergence to `0`.
+The proof follows Koecher (and Freitag's book): the elements `(U, 0; 0, U⁻ᵀ)` of `Γ`, with `U` in a
+finite index subgroup of `GL(g, ℤ)`, act on `ℋ_g` by `τ ↦ U τ Uᵀ` with automorphy factor `U⁻ᵀ`, so
+the transformation law and the uniqueness of Fourier expansions give `a(Uᵀ n U) = ρ(Uᵀ) a(n)`
+(`SiegelUpperHalfSpace.apply_dualLevi`). If `xᵀ n x < 0`, the unipotent `U = 1 + x yᵀ` with
+`yᵀ x = 0` (which exists as `g ≥ 2`) moves `n` along an orbit on which `tr((U^s)ᵀ n U^s)` decreases
+like `-c s²`; the terms of the Fourier series at `τ = i 1_g` then grow along the orbit, which
+contradicts their convergence to `0`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.koecherPrinciple` (LMFDB `mf.siegel.koecher.principle`): Koecher's
-  principle `SiegelUpperHalfSpace.KoecherPrinciple` holds for every arithmetic subgroup `Γ` of
-  `Sp(2g, ℚ)` and every finite-dimensional representation `ρ`.
+* `SiegelUpperHalfSpace.koecherPrinciple` (LMFDB `mf.siegel.koecher.principle`): Koecher's principle
+  `SiegelUpperHalfSpace.KoecherPrinciple` holds for every arithmetic subgroup `Γ` of `Sp(2g, ℚ)` and
+  every finite-dimensional representation `ρ`.
 -/
 
 open Complex Equiv Filter Matrix Module Real
@@ -164,8 +164,8 @@ private lemma tendsto_quadratic {α β γ : ℝ} (hγ : 0 < γ) :
   nlinarith [le_abs_self M, neg_abs_le α, neg_abs_le β, abs_nonneg α, abs_nonneg β,
     abs_nonneg M, mul_le_mul_of_nonneg_right hs₃ (zero_le_one.trans hs₁)]
 
-/-- The unipotent matrix `1 + x yᵀ ∈ GL(g, ℤ)`, for integral vectors with `yᵀ x = 0`, whose
-inverse is `1 - x yᵀ`. -/
+/-- The unipotent matrix `1 + x yᵀ ∈ GL(g, ℤ)`, for integral vectors with `yᵀ x = 0`, whose inverse
+is `1 - x yᵀ`. -/
 private def unipotent : GL l ℤ where
   val := 1 + vecMulVec x y
   inv := 1 - vecMulVec x y
@@ -272,16 +272,16 @@ private lemma koecher_aux (hΓ : SymplecticGroup.IsArithmetic Γ) (hf : f ∈ mo
   linarith
 
 variable [FiniteDimensional ℂ V] in
-/-- **Koecher's principle** (LMFDB `mf.siegel.koecher.principle`): for an arithmetic subgroup `Γ`
-of `Sp(2g, ℚ)` with `g ≥ 2` and a finite-dimensional representation `ρ`, every Fourier coefficient
+/-- **Koecher's principle** (LMFDB `mf.siegel.koecher.principle`): for an arithmetic subgroup `Γ` of
+`Sp(2g, ℚ)` with `g ≥ 2` and a finite-dimensional representation `ρ`, every Fourier coefficient
 `a(n) ≠ 0` of a Siegel modular form `f ∈ M_ρ(Γ)` is indexed by a positive semidefinite `n`.
 
 If `xᵀ n x < 0` for an integral `x`, choose an integral `y ≠ 0` with `yᵀ x = 0`, which is possible
-as `g ≥ 2`. A power `U = (1 + x yᵀ)^m` has `(U, 0; 0, U⁻ᵀ) ∈ Γ`, and the transformation law and
-the uniqueness of Fourier expansions give `a((U^s)ᵀ n U^s) = ρ(Uᵀ)^s a(n)`. The trace of
-`(U^s)ᵀ n U^s` decreases like `-c s²` with `c > 0`, so the terms `a(n') e^{-2π tr n'}` of the
-Fourier series at `τ = i 1_g` grow along `n' = (U^s)ᵀ n U^s` faster than `ρ(Uᵀ)^s a(n)` can decay
-(at most exponentially), while they tend to `0` since the series converges. -/
+as `g ≥ 2`. A power `U = (1 + x yᵀ)^m` has `(U, 0; 0, U⁻ᵀ) ∈ Γ`, and the transformation law and the
+uniqueness of Fourier expansions give `a((U^s)ᵀ n U^s) = ρ(Uᵀ)^s a(n)`. The trace of `(U^s)ᵀ n U^s`
+decreases like `-c s²` with `c > 0`, so the terms `a(n') e^{-2π tr n'}` of the Fourier series at
+`τ = i 1_g` grow along `n' = (U^s)ᵀ n U^s` faster than `ρ(Uᵀ)^s a(n)` can decay (at most
+exponentially), while they tend to `0` since the series converges. -/
 lemma koecherPrinciple (hΓ : SymplecticGroup.IsArithmetic Γ) : KoecherPrinciple Γ ρ := by
   intro hl f hf a ha T haT
   by_contra hT

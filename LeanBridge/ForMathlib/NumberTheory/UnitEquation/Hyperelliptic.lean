@@ -10,7 +10,7 @@ import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.NumberField
 Let `K` be a number field, `S` a finite set of primes of `𝓞 K`, and `f ∈ K[X]` a polynomial with
 three distinct roots of odd multiplicity, for instance a separable polynomial of degree at least
 `3`. Siegel's theorem states that `f(x)` is a square in `K` for only finitely many `S`-integers `x`,
-so that the equation `y² = f(x)` has only finitely many solutions `(x,y)` with `x` an `S`-integer
+so that the equation `y² = f(x)` has only finitely many solutions `(x, y)` with `x` an `S`-integer
 and `y ∈ K`.
 
 The proof, as in Silverman's book, deduces this from the finiteness of the solutions in `S`-units of
@@ -18,7 +18,7 @@ The proof, as in Silverman's book, deduces this from the finiteness of the solut
 
 * After adjoining the three roots `e₁`, `e₂`, `e₃` to `K` and replacing `S` by the primes above it,
   they lie in `K`. As `eᵢ` is a root of odd multiplicity, the class of `x - eᵢ` modulo squares lies
-  in the Selmer group `K(S,2)` once `S` is large enough. This group is finite, so its elements all
+  in the Selmer group `K(S, 2)` once `S` is large enough. This group is finite, so its elements all
   become squares in one finite extension `L` of `K`, and so do the `x - eᵢ`.
 * If `x - eᵢ = zᵢ²` in `L` for an `S`-integer `x`, then `(zᵢ - zⱼ)(zᵢ + zⱼ) = eⱼ - eᵢ`, so the
   `zᵢ ± zⱼ` are `S`-units once `S` is large enough. Siegel's identity
@@ -31,7 +31,7 @@ The proof, as in Silverman's book, deduces this from the finiteness of the solut
   of `K`, the three `x - eᵢ` are all squares for only finitely many `S`-integers `x`.
 * `Polynomial.exists_finset_forall_sub_mem_selmerGroup`: if `n` is prime to the multiplicity of `e`
   as a root of `f`, then for all large enough `S` and every `S`-integer `x` such that `f(x)` is an
-  `n`-th power, the class of `x - e` modulo `n`-th powers lies in the Selmer group `K(S,n)`.
+  `n`-th power, the class of `x - e` modulo `n`-th powers lies in the Selmer group `K(S, n)`.
 * `Polynomial.finite_setOfPred_isSquare_eval`: **Siegel's theorem**, if `f` has three distinct roots
   of odd multiplicity, then `f(x)` is a square for only finitely many `S`-integers `x`.
 * `Polynomial.Separable.finite_setOfPred_sq_eq_eval`: **Siegel's theorem** for a separable `f` of
@@ -118,7 +118,7 @@ namespace Polynomial
 `e ∈ F` be such that `n` is prime to the multiplicity of `e` as a root of `f`. Then there is a
 finite set `S₀` of primes of `R` such that, for every set `S` of primes containing `S₀` and every
 `S`-integer `x` for which `f(x)` is an `n`-th power, the class of `x - e` modulo `n`-th powers lies
-in the Selmer group `F(S,n)`. -/
+in the Selmer group `F(S, n)`. -/
 lemma exists_finset_forall_sub_mem_selmerGroup {R F : Type*} [CommRing R] [IsDedekindDomain R]
     [Field F] [Algebra R F] [IsFractionRing R F] {f : F[X]} (hf : f ≠ 0) {e : F} {n : ℕ}
     (hn : n.Coprime (f.rootMultiplicity e)) : ∃ S₀ : Finset (HeightOneSpectrum R),
@@ -230,7 +230,7 @@ lemma finite_setOfPred_isSquare_eval (hS : S.Finite) {f : K[X]} {E : Type*} [Fie
 
 /-- **Siegel's theorem** (Silverman, IX.4.3; LMFDB `ec.q.integral_points`): let `K` be a number
 field, `S` a finite set of primes of `𝓞 K`, and `f ∈ K[X]` a separable polynomial of degree at least
-`3`. Then the equation `y² = f(x)` has only finitely many solutions `(x,y)` with `x` an `S`-integer
+`3`. Then the equation `y² = f(x)` has only finitely many solutions `(x, y)` with `x` an `S`-integer
 and `y ∈ K`. -/
 lemma Separable.finite_setOfPred_sq_eq_eval {f : K[X]} (hf : f.Separable) (hdeg : 3 ≤ f.natDegree)
     (hS : S.Finite) : {p : K × K | p.1 ∈ S.integer K ∧ p.2 ^ 2 = f.eval p.1}.Finite := by

@@ -208,8 +208,8 @@ lemma slash_jacobianDet (hf : ∀ i, IsHolomorphic (f i)) :
   rfl
 
 /-- **The Jacobian of four Siegel modular forms of degree `2`** and weights `k_i` and characters
-`ψ_i` on `Γ` is a Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` and character
-`ψ₁ ψ₂ ψ₃ ψ₄` on `Γ`. -/
+`ψ_i` on `Γ` is a Siegel modular form of weight `k₁ + k₂ + k₃ + k₄ + 3` and character `ψ₁ ψ₂ ψ₃ ψ₄`
+on `Γ`. -/
 lemma jacobianDet_mem_modularForms
     (h : ∀ i, f i ∈ modularForms (TauCeti.detPowerRep ℂ 2 (k i)) Γ₀ (ψ i)) :
     jacobianDet f k ∈ modularForms (TauCeti.detPowerRep ℂ 2 (∑ i, k i + 3)) Γ₀ (∏ i, ψ i) := by

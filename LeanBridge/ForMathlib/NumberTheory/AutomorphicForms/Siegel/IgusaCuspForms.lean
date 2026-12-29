@@ -221,8 +221,8 @@ lemma mul_degreeTwoCoeff_one_one_one (hF : F ∈ scalarModularForms κ (integral
   linear_combination -h₁
 
 /-- **`a(2, 2, 2) = (1 + 2^{k-1})(1 + 2^{k-2}) a(1, 1, 1)`** for the Fourier coefficients `a` of
-`ψ_k`, for even `k > 3`: the eigenvalue of `T(2)` appears as `X² + XY + Y²` has no zero in
-`ℙ¹(𝔽₂)`. -/
+`ψ_k`, for even `k > 3`: the eigenvalue of `T(2)` appears as `X² + XY + Y²` has no zero in `ℙ¹(𝔽₂)`.
+-/
 lemma degreeTwoCoeff_siegelEisensteinSeries_two_two_two (hk : 3 < k) (hk' : Even k) :
     degreeTwoCoeff (siegelEisensteinSeries k) (2, 2, 2) = (1 + 2 ^ (k - 1)) * (1 + 2 ^ (k - 2)) *
       degreeTwoCoeff (siegelEisensteinSeries k) (1, 1, 1) := by
@@ -256,8 +256,8 @@ private lemma constantCoeff_qExpansion_E (hκ : 3 ≤ κ) (hκ' : Even κ) :
     (qExpansion 1 (E hκ)).constantCoeff = 1 := by
   simpa using EisensteinSeries.E_qExpansion_coeff_zero hκ hκ'
 
-/-- **`E₄E₆ = E₁₀`**, as the space of modular forms of weight `10` and level one is
-one-dimensional. -/
+/-- **`E₄E₆ = E₁₀`**, as the space of modular forms of weight `10` and level one is one-dimensional.
+-/
 lemma E₄_mul_E₆ : E₄ τ * E₆ τ = E (by norm_num : 3 ≤ 10) τ := by
   have h : (E₄.mul E₆).mcast (by norm_num : (4 : ℤ) + 6 = 10) = E (by norm_num : 3 ≤ 10) := by
     refine eq_of_sturm_bound_levelOne _ _ fun i _ ↦ ?_

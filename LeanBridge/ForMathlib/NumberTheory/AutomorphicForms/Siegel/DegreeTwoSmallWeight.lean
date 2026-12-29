@@ -31,8 +31,8 @@ the decomposition `N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)` of the k
   `N_{j,k}(Γ₂) = 0` when the Siegel operator vanishes on `M_{j,k}(Γ₂)`.
 * `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_cuspForm`: `N_{j,k}(Γ₂) = 0`
   for `j > 0` when `S_{k+j}(SL(2, ℤ)) = 0`.
-* `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_modularForm`:
-  `N_{j,k}(Γ₂) = 0` when `M_{k+j}(SL(2, ℤ)) = 0`.
+* `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_modularForm`: `N_{j,k}(Γ₂) = 0`
+  when `M_{k+j}(SL(2, ℤ)) = 0`.
 * `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_bot_of_lt_twelve` (LMFDB
   `mf.siegel.subspace.degree.two`): `N_{j,k}(Γ₂) = 0` for `j > 0` and `k + j < 12`.
 * `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_bot_of_eq_fourteen` (LMFDB
@@ -72,8 +72,8 @@ lemma cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_cuspForm (hadm : IsAdmissible
     DFunLike.congr_fun (Subsingleton.elim (siegelOperatorCuspKJ hF hb <| by
       rw [apply_zero_eq_zero hj hF hb, map_zero]) 0)
 
-/-- **`N_{j,k}(Γ₂) = 0` when there are no nonzero modular forms of weight `k + j` on
-`SL(2, ℤ)`**, for an admissible positive definite form `c`. -/
+/-- **`N_{j,k}(Γ₂) = 0` when there are no nonzero modular forms of weight `k + j` on `SL(2, ℤ)`**,
+for an admissible positive definite form `c`. -/
 lemma cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_modularForm
     (hadm : IsAdmissibleForm (rhoKJ k j) c) (hpos : ∀ v, v ≠ 0 → 0 < c v v)
     (hM : Subsingleton (ModularForm 𝒮ℒ (k + j))) :
@@ -81,16 +81,16 @@ lemma cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_modularForm
   cuspFormsOrthogonalKJ_eq_bot_of_forall_siegelOperatorSeries_eq_zero hadm hpos fun F hF b hb ↦
     DFunLike.congr_fun (Subsingleton.elim (siegelOperatorKJ k j F b hF hb) 0)
 
-/-- **`N_{j,k}(Γ₂) = 0` for `j > 0` and `k + j < 12`** (LMFDB `mf.siegel.subspace.degree.two`),
-for an admissible positive definite form `c`. -/
+/-- **`N_{j,k}(Γ₂) = 0` for `j > 0` and `k + j < 12`** (LMFDB `mf.siegel.subspace.degree.two`), for
+an admissible positive definite form `c`. -/
 lemma cuspFormsOrthogonalKJ_eq_bot_of_lt_twelve (hadm : IsAdmissibleForm (rhoKJ k j) c)
     (hpos : ∀ v, v ≠ 0 → 0 < c v v) (hj : j ≠ 0) (hk : k + j < 12) :
     cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ :=
   cuspFormsOrthogonalKJ_eq_bot_of_subsingleton_cuspForm hadm hpos hj
     (rank_zero_iff.mp (CuspForm.rank_eq_zero_of_weight_lt_twelve hk))
 
-/-- **`N_{j,k}(Γ₂) = 0` for `j > 0` and `k + j = 14`** (LMFDB `mf.siegel.subspace.degree.two`),
-for an admissible positive definite form `c`, as `S₁₄(SL(2, ℤ)) ≅ M₂(SL(2, ℤ)) = 0`. -/
+/-- **`N_{j,k}(Γ₂) = 0` for `j > 0` and `k + j = 14`** (LMFDB `mf.siegel.subspace.degree.two`), for
+an admissible positive definite form `c`, as `S₁₄(SL(2, ℤ)) ≅ M₂(SL(2, ℤ)) = 0`. -/
 lemma cuspFormsOrthogonalKJ_eq_bot_of_eq_fourteen (hadm : IsAdmissibleForm (rhoKJ k j) c)
     (hpos : ∀ v, v ≠ 0 → 0 < c v v) (hj : j ≠ 0) (hk : k + j = 14) :
     cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ := by

@@ -9,57 +9,57 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularOld
 The LMFDB knowl `mf.siegel.newform.paramodular` calls a Hecke eigenform on the paramodular group
 `K(N)` a newform if it is not a Gritsenko lift and not the result of applying a level raising
 operator to a paramodular form of lower level, the level raising operators being
-`V_m^±: S_k(K(N)) → S_k(K(mN))` and `U_m: S_k(K(N)) → S_k(K(m²N))`, after Roberts and Schmidt.
-The knowl does not define them. Roberts and Schmidt (*On modular forms for the paramodular group*,
-in *Automorphic forms and zeta functions*, World Scientific 2006, §4;
-https://sites.math.unt.edu/~schmidt/papers/arakawa.pdf) define, for a prime `p`, three level
-raising operators, the classical counterparts of the local operators `η`, `θ`, `θ'` of their book
-*Local newforms for GSp(4)*:
+`V_m^±: S_k(K(N)) → S_k(K(mN))` and `U_m: S_k(K(N)) → S_k(K(m²N))`, after Roberts and Schmidt. The
+knowl does not define them. Roberts and Schmidt (*On modular forms for the paramodular group*, in
+*Automorphic forms and zeta functions*, World Scientific 2006, §4;
+https://sites.math.unt.edu/~schmidt/papers/arakawa.pdf) define, for a prime `p`, three level raising
+operators, the classical counterparts of the local operators `η`, `θ`, `θ'` of their book *Local
+newforms for GSp(4)*:
 * `η_p F = F ∣ η_p⁻¹`, `η_p = diag(1, p⁻¹, 1, p)`, from level `N` to `Np²` (their (7)), so that
   `(η_p F)(τ, z, ω) = p^k F(τ, pz, p²ω)`, compatible with the operator `U_p` of Eichler and Zagier
   on the Fourier–Jacobi coefficients (their (8)): it is `SiegelUpperHalfSpace.levelRaisingEta`
   (`SiegelUpperHalfSpace.coe_levelRaisingEta`, `diag(1, p, 1, p⁻¹) = η_p⁻¹`);
-* `θ_p F = ∑_γ F ∣ diag(1, 1, p⁻¹, p⁻¹) ι(γ)`, `γ ∈ Γ₀(p) \ SL(2, ℤ)`, from level `N` to `Np`
-  (their (10)), compatible with the operator `V_p` of Eichler and Zagier (their (11)): up to the
+* `θ_p F = ∑_γ F ∣ diag(1, 1, p⁻¹, p⁻¹) ι(γ)`, `γ ∈ Γ₀(p) \ SL(2, ℤ)`, from level `N` to `Np` (their
+  (10)), compatible with the operator `V_p` of Eichler and Zagier (their (11)): up to the
   normalisation of the slash operator on scalar matrices it is
   `SiegelUpperHalfSpace.levelRaisingThetaPrime` (`SiegelUpperHalfSpace.coe_levelRaisingThetaPrime`);
 * `θ'_p = u_p θ_p u_p`, its conjugate by the Atkin–Lehner involutions (their (14)), which is the
   trace from `K(N) ∩ K(Np)` to `K(Np)` (their (16)), that is
   `SiegelUpperHalfSpace.levelRaisingTheta`.
-The existing names `levelRaisingTheta` and `levelRaisingThetaPrime` are thus swapped with respect
-to Roberts and Schmidt. Accordingly the knowl's `U_m` is `η_m` (`F ↦ F ∣ diag(1, m, 1, m⁻¹)`,
-defined for every `m`, whose image lies in that of `η_p` for the primes `p ∣ m`,
+
+The existing names `levelRaisingTheta` and `levelRaisingThetaPrime` are thus swapped with respect to
+Roberts and Schmidt. Accordingly the knowl's `U_m` is `η_m` (`F ↦ F ∣ diag(1, m, 1, m⁻¹)`, defined
+for every `m`, whose image lies in that of `η_p` for the primes `p ∣ m`,
 `SiegelUpperHalfSpace.levelRaisingModularImage_levelRaisingEta_mul_le`), and its `V_p^±` are `θ_p`
 and `θ'_p`; which sign is which is not said by the sources, and `V_p^+ = θ_p` (compatible with
 `V_p`), `V_p^- = θ'_p` is used here. For composite `m` the sources define no `V_m^±`; Roberts and
 Schmidt's old forms are those obtained by repeatedly applying `θ_p`, `θ'_p`, `η_p`, and a composite
 from a lower level ends with one of them, applied to a paramodular form of an intermediate lower
 level, the operators preserving modular forms when the slash operator preserves holomorphy
-(`SiegelUpperHalfSpace.levelRaisingModularImage_comp_le`).
-The compatibilities with `U_p`, `V_p` are Roberts and Schmidt's, not proved here. The operators are
-defined here as linear maps between the spaces `S_ρ(K(N))`, when the slash operator preserves
-holomorphy (as it does for the holomorphic representations `ρ`, such as `det^k`, of the LMFDB),
-and the newforms of the knowl, the Hecke eigenforms that are not Gritsenko lifts and not in the
-image of `θ_p`, `θ'_p` (from level `N / p`) or `η_p` (from level `N / p²`) of a paramodular form,
-for the primes `p`.
+(`SiegelUpperHalfSpace.levelRaisingModularImage_comp_le`). The compatibilities with `U_p`, `V_p` are
+Roberts and Schmidt's, not proved here. The operators are defined here as linear maps between the
+spaces `S_ρ(K(N))`, when the slash operator preserves holomorphy (as it does for the holomorphic
+representations `ρ`, such as `det^k`, of the LMFDB), and the newforms of the knowl, the Hecke
+eigenforms that are not Gritsenko lifts and not in the image of `θ_p`, `θ'_p` (from level `N / p`)
+or `η_p` (from level `N / p²`) of a paramodular form, for the primes `p`.
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.paramodularCuspFormsMap`: an operator mapping cusp forms to cusp forms, as
-  a linear map `S_ρ(K(M)) → S_ρ(K(N))`.
+* `SiegelUpperHalfSpace.paramodularCuspFormsMap`: an operator mapping cusp forms to cusp forms, as a
+  linear map `S_ρ(K(M)) → S_ρ(K(N))`.
 * `SiegelUpperHalfSpace.paramodularVPlus`, `SiegelUpperHalfSpace.paramodularVMinus`,
   `SiegelUpperHalfSpace.paramodularU` (LMFDB `mf.siegel.newform.paramodular`): the level raising
   operators `V_p^+ = θ_p`, `V_p^- = θ'_p` and `U_m = η_m`.
-* `SiegelUpperHalfSpace.IsNotLevelRaised` (LMFDB `mf.siegel.newform.paramodular`): not the image
-  of a paramodular form of lower level under a level raising operator.
+* `SiegelUpperHalfSpace.IsNotLevelRaised` (LMFDB `mf.siegel.newform.paramodular`): not the image of
+  a paramodular form of lower level under a level raising operator.
 * `SiegelUpperHalfSpace.IsNewParamodularEigenform` (LMFDB `mf.siegel.newform.paramodular`): the
   paramodular newforms of the knowl.
 
 For the scalar weights `ρ = det^k` of the knowl the slash operator preserves holomorphy
 (`SiegelUpperHalfSpace.isHolomorphic_gspSlash_detPowerRep`), so that the knowl's operators
 `S_k(K(N)) → S_k(K(pN))`, `S_k(K(N)) → S_k(K(m²N))` are
-`paramodularVPlus (TauCeti.detPowerRep ℂ 2 k) N p (isHolomorphic_gspSlash_detPowerRep k) hp` and
-its analogues.
+`paramodularVPlus (TauCeti.detPowerRep ℂ 2 k) N p (isHolomorphic_gspSlash_detPowerRep k) hp` and its
+analogues.
 
 ## Main results
 
@@ -67,22 +67,22 @@ its analogues.
   scalar weight `k` preserves holomorphy.
 * `SiegelUpperHalfSpace.doubleCosetOperator_mem_modularForms`: the level raising operators map
   modular forms to modular forms when the slash operator preserves holomorphy.
-* `SiegelUpperHalfSpace.levelRaisingModularImage_comp_le`: the image of a composite of level
-  raising operators lies in the image of the last one.
+* `SiegelUpperHalfSpace.levelRaisingModularImage_comp_le`: the image of a composite of level raising
+  operators lies in the image of the last one.
 * `SiegelUpperHalfSpace.levelRaisingModularImage_levelRaisingEta_mul_le`: the image of
   `U_{mp} = η_{mp}` lies in the image of `U_p = η_p`.
-* `SiegelUpperHalfSpace.coe_paramodularVPlus`, `SiegelUpperHalfSpace.coe_paramodularU`: the
-  formulas of `V_p^+` and `U_m`.
+* `SiegelUpperHalfSpace.coe_paramodularVPlus`, `SiegelUpperHalfSpace.coe_paramodularU`: the formulas
+  of `V_p^+` and `U_m`.
 * `SiegelUpperHalfSpace.isNotLevelRaised_one`: in level `1` no function is obtained by level
   raising.
 * `SiegelUpperHalfSpace.isNotLevelRaised_of_not_mem_paramodularOldModularForms`: a modular form
   which is not old is not obtained by level raising.
 * `SiegelUpperHalfSpace.IsNotLevelRaised.isNotFromLowerLevel`: not obtained from paramodular forms
   of lower level, a fortiori not from cusp forms of lower level.
-* `SiegelUpperHalfSpace.IsNewParamodularEigenform.isParamodularNonliftNewform`: the newforms of
-  the knowl satisfy the weaker condition of `SiegelUpperHalfSpace.IsParamodularNonliftNewform`.
-* `SiegelUpperHalfSpace.isNewParamodularEigenform_one_iff`: in level `1` the newforms are the
-  Hecke eigenforms that are not Maass lifts of Jacobi cusp forms.
+* `SiegelUpperHalfSpace.IsNewParamodularEigenform.isParamodularNonliftNewform`: the newforms of the
+  knowl satisfy the weaker condition of `SiegelUpperHalfSpace.IsParamodularNonliftNewform`.
+* `SiegelUpperHalfSpace.isNewParamodularEigenform_one_iff`: in level `1` the newforms are the Hecke
+  eigenforms that are not Maass lifts of Jacobi cusp forms.
 -/
 
 open Matrix hiding inv_zpow' zpow_neg
@@ -95,9 +95,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (G
     (M p : ℕ+) (k : ℤ)
 
 /-- **The slash operator of `GSp(4, ℚ)⁺` of scalar weight `k` preserves holomorphy**:
-`f ∣_k β = r(β)^(2k - 3) det(cτ + d)^(-k) f(βτ)` is a constant multiple of the slash operator of
-the symplectic matrix `r(β)^(-1/2) β`. This is the hypothesis `hρ` of the level raising operators
-for `ρ = det^k`. -/
+`f ∣_k β = r(β)^(2k - 3) det(cτ + d)^(-k) f(βτ)` is a constant multiple of the slash operator of the
+symplectic matrix `r(β)^(-1/2) β`. This is the hypothesis `hρ` of the level raising operators for
+`ρ = det^k`. -/
 lemma isHolomorphic_gspSlash_detPowerRep (β : gspPlus (Fin 2))
     (f : SiegelUpperHalfSpace (Fin 2) → ℂ) (hf : IsHolomorphic f) :
     IsHolomorphic (gspSlash (TauCeti.detPowerRep ℂ 2 k) β f) := by
@@ -185,8 +185,8 @@ noncomputable def paramodularCuspFormsMap {N : ℕ+}
 
 variable (hρ : ∀ α f, IsHolomorphic f → IsHolomorphic (gspSlash ρ α f))
 
-/-- The **level raising operator** `V_p^+` (LMFDB `mf.siegel.newform.paramodular`) from
-`S_ρ(K(M))` to `S_ρ(K(Mp))`, for a prime `p`: the operator `θ_p` of Roberts and Schmidt,
+/-- The **level raising operator** `V_p^+` (LMFDB `mf.siegel.newform.paramodular`) from `S_ρ(K(M))`
+to `S_ρ(K(Mp))`, for a prime `p`: the operator `θ_p` of Roberts and Schmidt,
 `F ↦ ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)` over `γ ∈ Γ₀(p) \ SL(2, ℤ)`
 (`SiegelUpperHalfSpace.coe_paramodularVPlus`), the double coset operator of
 `K(M) diag(p, p, 1, 1) K(Mp)`, compatible with the operator `V_p` of Eichler and Zagier on the
@@ -212,13 +212,12 @@ noncomputable def paramodularVMinus :
   paramodularCuspFormsMap ρ (levelRaisingTheta ρ M p) fun _ hF ↦
     levelRaisingTheta_mem_paramodularCuspForms ρ M p hρ hF
 
-/-- The **level raising operator** `U_m` (LMFDB `mf.siegel.newform.paramodular`) from
-`S_ρ(K(M))` to `S_ρ(K(Mm²))`: the operator `η_m F = F ∣_ρ η_m⁻¹`, `η_m = diag(1, m⁻¹, 1, m)`, of
-Roberts and Schmidt (equation (7), for `m = p` prime), that is
-`(U_m F)(τ, z, ω) = ρ(diag(1, m)) F(τ, mz, m²ω)` (`SiegelUpperHalfSpace.coe_paramodularU`),
-compatible with the operator `U_m` of Eichler and Zagier on the Fourier–Jacobi coefficients
-(Roberts–Schmidt, equation (8), not proved here). It is defined when the slash operator preserves
-holomorphy (`hρ`). -/
+/-- The **level raising operator** `U_m` (LMFDB `mf.siegel.newform.paramodular`) from `S_ρ(K(M))` to
+`S_ρ(K(Mm²))`: the operator `η_m F = F ∣_ρ η_m⁻¹`, `η_m = diag(1, m⁻¹, 1, m)`, of Roberts and
+Schmidt (equation (7), for `m = p` prime), that is `(U_m F)(τ, z, ω) = ρ(diag(1, m)) F(τ, mz, m²ω)`
+(`SiegelUpperHalfSpace.coe_paramodularU`), compatible with the operator `U_m` of Eichler and Zagier
+on the Fourier–Jacobi coefficients (Roberts–Schmidt, equation (8), not proved here). It is defined
+when the slash operator preserves holomorphy (`hρ`). -/
 noncomputable def paramodularU :
     paramodularCuspForms ρ M →ₗ[ℂ] paramodularCuspForms ρ (M * p * p) :=
   paramodularCuspFormsMap ρ (levelRaisingEta ρ M p) fun _ hF ↦
@@ -226,9 +225,9 @@ noncomputable def paramodularU :
 
 variable (F : paramodularCuspForms ρ M)
 
-/-- **The level raising operator `V_p^+` is `θ_p`**:
-`V_p^+ F = ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)` over the representatives `γ = (1, 0; c, 1)`,
-`0 ≤ c < p`, and `γ = (0, -1; 1, 0)` of `Γ₀(p) \ SL(2, ℤ)`. -/
+/-- **The level raising operator `V_p^+` is `θ_p`**: `V_p^+ F = ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)`
+over the representatives `γ = (1, 0; c, 1)`, `0 ≤ c < p`, and `γ = (0, -1; 1, 0)` of
+`Γ₀(p) \ SL(2, ℤ)`. -/
 lemma coe_paramodularVPlus (hp : (p : ℕ).Prime) :
     (paramodularVPlus ρ M p hρ hp F : SiegelUpperHalfSpace (Fin 2) → V) =
       ∑ i, heckeMonoidSlash ρ (thetaRep p i) F :=
@@ -246,20 +245,20 @@ lemma coe_paramodularVMinus : (paramodularVMinus ρ M p hρ F : SiegelUpperHalfS
 variable (N : ℕ+) (f : SiegelUpperHalfSpace (Fin 2) → V)
 
 /-- A function `f : ℋ₂ → V`, such as a paramodular form of level `N`, is **not obtained by level
-raising** (LMFDB `mf.siegel.newform.paramodular`): it is not the image of a paramodular form
-(a modular form, not necessarily a cusp form, as in the knowl) of level `N / p` under the level
-raising operators `V_p^+ = θ_p` or `V_p^- = θ'_p` of Roberts and Schmidt
+raising** (LMFDB `mf.siegel.newform.paramodular`): it is not the image of a paramodular form (a
+modular form, not necessarily a cusp form, as in the knowl) of level `N / p` under the level raising
+operators `V_p^+ = θ_p` or `V_p^- = θ'_p` of Roberts and Schmidt
 (`SiegelUpperHalfSpace.levelRaisingThetaPrime`, `SiegelUpperHalfSpace.levelRaisingTheta`), nor of
-one of level `N / p²` under `U_p = η_p` (`SiegelUpperHalfSpace.levelRaisingEta`), for a prime `p`.
-A composite of these operators from a lower level ends with one of them, applied to a paramodular
-form of an intermediate lower level, the operators preserving modular forms when the slash operator
+one of level `N / p²` under `U_p = η_p` (`SiegelUpperHalfSpace.levelRaisingEta`), for a prime `p`. A
+composite of these operators from a lower level ends with one of them, applied to a paramodular form
+of an intermediate lower level, the operators preserving modular forms when the slash operator
 preserves holomorphy (`SiegelUpperHalfSpace.levelRaisingModularImage_comp_le`), as it does for
 `ρ = det^k` (`SiegelUpperHalfSpace.isHolomorphic_gspSlash_detPowerRep`); so this also excludes the
 images of the composites, and those of `U_m = η_m` for every `m`
 (`SiegelUpperHalfSpace.levelRaisingModularImage_levelRaisingEta_mul_le`). This is the knowl's
-literal condition, a single operator applied to a single form; Roberts and Schmidt's old space
-is the span of these images (`SiegelUpperHalfSpace.paramodularOldModularForms`), and a form outside
-it satisfies the condition
+literal condition, a single operator applied to a single form; Roberts and Schmidt's old space is
+the span of these images (`SiegelUpperHalfSpace.paramodularOldModularForms`), and a form outside it
+satisfies the condition
 (`SiegelUpperHalfSpace.isNotLevelRaised_of_not_mem_paramodularOldModularForms`). -/
 def IsNotLevelRaised : Prop :=
   (∀ p : ℕ+, (p : ℕ).Prime → ∀ M : ℕ+, M * p = N →
@@ -308,9 +307,9 @@ lemma isNotLevelRaised_of_not_mem_paramodularOldModularForms
 
 variable (N)
 
-/-- A **paramodular newform** (LMFDB `mf.siegel.newform.paramodular`) of weight `k` and level
-`N`: a Hecke eigenform `G` on the paramodular group `K(N)` (`SiegelUpperHalfSpace.IsHeckeEigenform`,
-an eigenvector of every Hecke operator of `K(N)`) which is not a Gritsenko lift
+/-- A **paramodular newform** (LMFDB `mf.siegel.newform.paramodular`) of weight `k` and level `N`: a
+Hecke eigenform `G` on the paramodular group `K(N)` (`SiegelUpperHalfSpace.IsHeckeEigenform`, an
+eigenvector of every Hecke operator of `K(N)`) which is not a Gritsenko lift
 (`SiegelUpperHalfSpace.IsGritsenkoLift`) and not the image of a paramodular form of lower level
 under a level raising operator `V_p^± ∈ {θ_p, θ'_p}` or `U_p = η_p` of Roberts and Schmidt
 (`SiegelUpperHalfSpace.IsNotLevelRaised`). As in the knowl, `G` is a paramodular form, not required
@@ -331,9 +330,9 @@ lemma IsNewParamodularEigenform.isParamodularNonliftNewform
   ⟨hG.1, hG.2.1, hG.2.2.isNotFromLowerLevel _⟩
 
 variable {k} in
-/-- **The paramodular newforms of level `1`** (LMFDB `mf.siegel.newform.paramodular`) are the
-Hecke eigenforms of weight `k` on `K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms
-of index `1`, that is, not Saito–Kurokawa lifts: in level `1` there is no lower level. -/
+/-- **The paramodular newforms of level `1`** (LMFDB `mf.siegel.newform.paramodular`) are the Hecke
+eigenforms of weight `k` on `K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms of index
+`1`, that is, not Saito–Kurokawa lifts: in level `1` there is no lower level. -/
 lemma isNewParamodularEigenform_one_iff (G : slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k)
     (heckeMonoidOf (paramodularLevel 1)) (heckeGammaOf (paramodularLevel 1))) :
     IsNewParamodularEigenform k 1 G ↔ IsHeckeEigenform (TauCeti.detPowerRep ℂ 2 k) G ∧

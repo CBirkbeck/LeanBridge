@@ -300,8 +300,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] {f : SiegelUpperHalfSpace l
 
 /-- **Periodic holomorphic functions have Fourier expansions**: if the translation lattice `L_Γ`
 contains `N · Sym_g(ℤ)` with `N ≠ 0`, every holomorphic `f : ℋ_g → V`, with `V` finite-dimensional,
-which is periodic under `L_Γ` has a Fourier expansion
-`f(τ) = ∑_{n ∈ L_Γ^∨} a(n) e^{2πi tr(nτ)}`. -/
+which is periodic under `L_Γ` has a Fourier expansion `f(τ) = ∑_{n ∈ L_Γ^∨} a(n) e^{2πi tr(nτ)}`. -/
 lemma exists_hasSiegelFourierExpansion_of_periodic [FiniteDimensional ℂ V] (hN : N ≠ 0)
     (hΓ : ∀ i j : l, (N : ℚ) • (single i j 1 + single j i 1) ∈ translationLattice Γ)
     (hf : IsHolomorphic f) (hp : IsPeriodicOn Γ f) :

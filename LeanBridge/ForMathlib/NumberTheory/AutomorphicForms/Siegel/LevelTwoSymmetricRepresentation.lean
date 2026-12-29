@@ -4,13 +4,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoScalar
 /-!
 # The action of `S₆` on the scalar-valued Siegel modular forms on `Γ[2]`
 
-The knowl `mf.siegel.family.gamma_2` makes `S₆ ≅ Sp(4, ℤ)/Γ[2]` act on the spaces of Siegel
-modular forms on the principal congruence subgroup `Γ[2]`. For the scalar weights `det^k` (the
-case `j = 0` of `M_{k,j}(Γ[2])`), this is the representation
-`SiegelUpperHalfSpace.levelTwoScalarRep` of `Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])` transported through the
-isomorphism `SymplecticGroup.quotientGammaTwoEquivPerm : Sp(4, ℤ)/Γ[2] ≅ S₆` given by the action on
-the six odd theta characteristics. The vector-valued weights `ρ_{k,j}`, `j > 0`, the isotypic
-decompositions and the Eisenstein subspaces are not formalised here.
+The knowl `mf.siegel.family.gamma_2` makes `S₆ ≅ Sp(4, ℤ)/Γ[2]` act on the spaces of Siegel modular
+forms on the principal congruence subgroup `Γ[2]`. For the scalar weights `det^k` (the case `j = 0`
+of `M_{k,j}(Γ[2])`), this is the representation `SiegelUpperHalfSpace.levelTwoScalarRep` of
+`Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])` transported through the isomorphism
+`SymplecticGroup.quotientGammaTwoEquivPerm : Sp(4, ℤ)/Γ[2] ≅ S₆` given by the action on the six odd
+theta characteristics. The vector-valued weights `ρ_{k,j}`, `j > 0`, the isotypic decompositions and
+the Eisenstein subspaces are not formalised here.
 
 ## Main definitions
 

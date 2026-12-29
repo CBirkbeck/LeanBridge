@@ -4,7 +4,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerRadi
 /-!
 # The Fourier–Bessel functions of weight `0`
 
-In weight `0` a Fourier mode `F(x,y) = ψ(μx) f(y)` of frequency `μ ∈ ℂ` (`bianchiFourierMode`,
+In weight `0` a Fourier mode `F(x, y) = ψ(μx) f(y)` of frequency `μ ∈ ℂ` (`bianchiFourierMode`,
 `ψ(z) = e^{2πi(z + z̄)}`) takes values in `ℂ¹`, and its radial function of index `0` is `f` itself.
 As the Casimir operators act on harmonic functions of weight `0` by `(0² - 4) / 8 = -1/2`, the first
 Casimir equation of `F` is `y² f'' - y f' + (1 - 16π²|μ|²y²) f = 0`

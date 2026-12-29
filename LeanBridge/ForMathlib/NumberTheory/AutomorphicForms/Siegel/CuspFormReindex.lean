@@ -20,10 +20,9 @@ knowl `mf.siegel.phi`; in degree `3`, `e(diag(τ, it))` is the matrix with `τ �
 left `2 × 2` block and `it` in its last diagonal entry. The transport of the weight `det^k` is the
 weight `det^k`.
 
-The choice of `e` does not matter: two identifications differ by a permutation of `m`, which acts
-on `ℋ_g` through a symplectic permutation matrix in `Sp(2g, ℚ)`
-(`SiegelUpperHalfSpace.ofPerm_smul`), so the cusp condition along one is the cusp condition along
-the other.
+The choice of `e` does not matter: two identifications differ by a permutation of `m`, which acts on
+`ℋ_g` through a symplectic permutation matrix in `Sp(2g, ℚ)` (`SiegelUpperHalfSpace.ofPerm_smul`),
+so the cusp condition along one is the cusp condition along the other.
 
 ## Main definitions
 
@@ -45,10 +44,10 @@ namespace SiegelUpperHalfSpace
 variable {l m : Type*} [Fintype l] [DecidableEq l] [Fintype m] [DecidableEq m] {n : ℕ}
 
 variable (n) in
-/-- The equivalence `Fin n ⊕ Unit ≃ Fin (n + 1)`, sending `i` to `i` and `()` to the last index
-`n`. Along it, the point `diag(τ, it)` of the Siegel `Φ` operator on `ℋ_{n+1}` indexed by
-`Fin n ⊕ Unit` is the matrix indexed by `Fin (n + 1)` with `τ` in its upper left `n × n` block and
-`it` in its last diagonal entry, as in the knowl `mf.siegel.phi`. -/
+/-- The equivalence `Fin n ⊕ Unit ≃ Fin (n + 1)`, sending `i` to `i` and `()` to the last index `n`.
+Along it, the point `diag(τ, it)` of the Siegel `Φ` operator on `ℋ_{n+1}` indexed by `Fin n ⊕ Unit`
+is the matrix indexed by `Fin (n + 1)` with `τ` in its upper left `n × n` block and `it` in its last
+diagonal entry, as in the knowl `mf.siegel.phi`. -/
 def finSumUnitEquiv : Fin n ⊕ Unit ≃ Fin (n + 1) :=
   (Equiv.sumCongr (Equiv.refl (Fin n)) finOneEquiv.symm).trans finSumFinEquiv
 
@@ -98,9 +97,8 @@ lemma isSiegelCuspForm_comp_reindex_of_comp_reindex
 
 /-- **The transported cusp condition does not depend on the identification** (LMFDB
 `mf.siegel.cusp_form`): for two equivalences `e, e' : l ⊕ Unit ≃ m`, the transport of `f` and `ρ`
-along `e` is a cusp form exactly when the transport along `e'` is. The two differ by the
-permutation `e' e⁻¹` of `m`, which acts on `ℋ_g` through a symplectic permutation matrix of
-`Sp(2g, ℚ)`. -/
+along `e` is a cusp form exactly when the transport along `e'` is. The two differ by the permutation
+`e' e⁻¹` of `m`, which acts on `ℋ_g` through a symplectic permutation matrix of `Sp(2g, ℚ)`. -/
 lemma isSiegelCuspForm_comp_reindex_congr :
     IsSiegelCuspForm (ρ.comp (e.reindexGL ℂ).toMonoidHom) (f ∘ reindex e) ↔
       IsSiegelCuspForm (ρ.comp (e'.reindexGL ℂ).toMonoidHom) (f ∘ reindex e') :=
@@ -108,9 +106,9 @@ lemma isSiegelCuspForm_comp_reindex_congr :
     isSiegelCuspForm_comp_reindex_of_comp_reindex e' e ρ f⟩
 
 /-- **The point `diag(τ, it)` of `ℋ_3`** (LMFDB `mf.siegel.phi`): along
-`SiegelUpperHalfSpace.finSumUnitEquiv`, the point `diag(τ, it)` of the Siegel `Φ` operator on
-`ℋ_3`, for `τ ∈ ℋ_2` and `t > 0`, is the matrix with `τ` in its upper left `2 × 2` block, `it` in
-its last diagonal entry and `0` elsewhere. -/
+`SiegelUpperHalfSpace.finSumUnitEquiv`, the point `diag(τ, it)` of the Siegel `Φ` operator on `ℋ_3`,
+for `τ ∈ ℋ_2` and `t > 0`, is the matrix with `τ` in its upper left `2 × 2` block, `it` in its last
+diagonal entry and `0` elsewhere. -/
 lemma val_reindex_finSumUnitEquiv_phiPoint (τ : SiegelUpperHalfSpace (Fin 2))
     (t : Set.Ioi (0 : ℝ)) : (reindex (finSumUnitEquiv 2) (phiPoint τ t)).val =
       !![τ.val 0 0, τ.val 0 1, 0; τ.val 1 0, τ.val 1 1, 0; 0, 0, (t : ℝ) * Complex.I] := by

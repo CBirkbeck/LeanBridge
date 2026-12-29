@@ -6,19 +6,18 @@ import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 /-!
 # The Hecke relation of the Jacobi form of a Saito–Kurokawa lift
 
-Let `φ ∈ J_{k+1,1}` have coefficients `c(N)` by discriminant whose Kohnen `D`-th Shimura lifts
-are `c(|D|) f` for every fundamental discriminant `D < 0`, `f ∈ S_{2k}(SL(2, ℤ))` a normalised
-Hecke eigenform, as in `SiegelUpperHalfSpace.IsSaitoKurokawaLift`. Then the coefficients satisfy
-the Hecke relation of index `1` of Eichler and Zagier (Theorem 4.5): for every prime `p` and every
+Let `φ ∈ J_{k+1,1}` have coefficients `c(N)` by discriminant whose Kohnen `D`-th Shimura lifts are
+`c(|D|) f` for every fundamental discriminant `D < 0`, `f ∈ S_{2k}(SL(2, ℤ))` a normalised Hecke
+eigenform, as in `SiegelUpperHalfSpace.IsSaitoKurokawaLift`. Then the coefficients satisfy the Hecke
+relation of index `1` of Eichler and Zagier (Theorem 4.5): for every prime `p` and every
 discriminant `N > 0`, `N ≡ 0, 3 (mod 4)`,
-`c(p²N) + (-N/p) p^{k-1} c(N) + p^{2k-1} c(N/p²) = a_p(f) c(N)`,
-where `(-N/p)` is the Kronecker symbol (`ModularForm.negKronecker`) and `c(N/p²) = 0` unless
-`p² ∣ N`. Writing `N = |D| f²` with `D` fundamental, `g(n) = c(|D| n²)` satisfies
-`∑_{d ∣ n} χ_D(d) d^{k-1} g(n/d) = c(|D|) a_n(f)`; convolving the relation with
-`χ_D(d) d^{k-1}`, which is invertible, turns it into the Hecke relation
-`a(pn) + p^{2k-1} a(n/p) = a_p a(n)` of `f`. The relation was checked numerically on
-`φ_{10,1}` (`k = 9`, `f = Δ E₆`) at `p = 2, 3, 5, 7` and `N < 200`. At `p = 2` it fails for
-`N ≡ 1, 2 (mod 4)`, where `c(N) = 0` but `c(4N)` need not vanish (`c(4) = -2` for `φ_{10,1}`).
+`c(p²N) + (-N/p) p^{k-1} c(N) + p^{2k-1} c(N/p²) = a_p(f) c(N)`, where `(-N/p)` is the Kronecker
+symbol (`ModularForm.negKronecker`) and `c(N/p²) = 0` unless `p² ∣ N`. Writing `N = |D| f²` with `D`
+fundamental, `g(n) = c(|D| n²)` satisfies `∑_{d ∣ n} χ_D(d) d^{k-1} g(n/d) = c(|D|) a_n(f)`;
+convolving the relation with `χ_D(d) d^{k-1}`, which is invertible, turns it into the Hecke relation
+`a(pn) + p^{2k-1} a(n/p) = a_p a(n)` of `f`. The relation was checked numerically on `φ_{10,1}`
+(`k = 9`, `f = Δ E₆`) at `p = 2, 3, 5, 7` and `N < 200`. At `p = 2` it fails for `N ≡ 1, 2 (mod 4)`,
+where `c(N) = 0` but `c(4N)` need not vanish (`c(4) = -2` for `φ_{10,1}`).
 
 The Kronecker symbol `(-N/p)` is defined here (`ModularForm.negKronecker`). It is Tau Ceti's
 `TauCeti.kroneckerSym (-N) p` (`ModularForm.negKronecker_eq_kroneckerSym`), at the pin since the
@@ -47,8 +46,8 @@ variable {p n : ℕ} {h g a : ℕ → ℂ} {c₀ w : ℂ}
 /-- **A Hecke operator through a Dirichlet convolution**: if `∑_{d ∣ n} h(d) g(n/d) = c₀ a(n)` for
 every `n ≥ 1`, with `h` completely multiplicative, and `a` is an eigenvector of the Hecke operator
 `a ↦ a(p ·) + w a(· / p)` at the prime `p`, then the convolution of `h` with
-`E(m) = g(pm) + [p ∤ m] h(p) g(m) + [p ∣ m] w g(m/p) - a(p) g(m)` vanishes. The action of the
-Hecke operator on the convolution is `LSeries.convolution_hecke`. -/
+`E(m) = g(pm) + [p ∤ m] h(p) g(m) + [p ∣ m] w g(m/p) - a(p) g(m)` vanishes. The action of the Hecke
+operator on the convolution is `LSeries.convolution_hecke`. -/
 lemma sum_divisors_mul_hecke_eq_zero (hp : p.Prime) (hh : ∀ m n, h (m * n) = h m * h n)
     (hK : ∀ n, 0 < n → ∑ d ∈ n.divisors, h d * g (n / d) = c₀ * a n)
     (ha : ∀ m, 0 < m → a (p * m) = a p * a m - if p ∣ m then w * a (m / p) else 0) (hn : 0 < n) :
@@ -91,11 +90,11 @@ lemma eq_zero_of_sum_divisors_mul_eq_zero (hh : h 1 = 1) {E : ℕ → ℂ}
 /-! ### The Kronecker symbol `(-N/p)` -/
 
 variable (p) in
-/-- The **Kronecker symbol** `(-N/p)` at a prime `p`: the Legendre symbol `(-N/p)` for odd `p`,
-and `χ₈(N)` for `p = 2`, that is `0` for even `N`, `1` for `N ≡ ±1 (mod 8)` and `-1` for
-`N ≡ ±3 (mod 8)`. For `-N = D f²` with `D` a fundamental discriminant it is `χ_D(p)` if `p ∤ f`
-and `0` if `p ∣ f` (`ModularForm.negKronecker_natAbs_mul_sq`); `1 + (-N/p)` is the number of
-roots modulo `p` of a binary quadratic form of discriminant `-N` primitive at `p`. -/
+/-- The **Kronecker symbol** `(-N/p)` at a prime `p`: the Legendre symbol `(-N/p)` for odd `p`, and
+`χ₈(N)` for `p = 2`, that is `0` for even `N`, `1` for `N ≡ ±1 (mod 8)` and `-1` for
+`N ≡ ±3 (mod 8)`. For `-N = D f²` with `D` a fundamental discriminant it is `χ_D(p)` if `p ∤ f` and
+`0` if `p ∣ f` (`ModularForm.negKronecker_natAbs_mul_sq`); `1 + (-N/p)` is the number of roots
+modulo `p` of a binary quadratic form of discriminant `-N` primitive at `p`. -/
 def negKronecker [Fact p.Prime] (N : ℤ) : ℤ :=
   if p = 2 then ZMod.χ₈ (N : ZMod 8) else legendreSym p (-N)
 
@@ -214,11 +213,11 @@ lemma qExpansion_coeff_prime_mul (m : ℕ) : (qExpansion 1 f.toCuspForm).coeff (
     f.mem_charSpace _).mp (f.heckeTCuspNat_eq_qExpansion_coeff_smul Fact.out) m,
     Subsingleton.elim (p : ZMod 1) 1, map_one, one_mul]
 
-/-- **The Hecke relation of the coefficients of a Saito–Kurokawa Jacobi form**: if the Kohnen
-`D`-th Shimura lifts of `φ` are `c(|D|) f` for every fundamental discriminant `D < 0`, then for
-every prime `p` and every `N > 0`, `N ≡ 0, 3 (mod 4)`,
-`c(p²N) + (-N/p) p^{k-1} c(N) + p^{2k-1} c(N/p²) = a_p(f) c(N)`, the term `c(N/p²)` being `0`
-unless `p² ∣ N` (Eichler and Zagier, Theorem 4.5, in index `1`). -/
+/-- **The Hecke relation of the coefficients of a Saito–Kurokawa Jacobi form**: if the Kohnen `D`-th
+Shimura lifts of `φ` are `c(|D|) f` for every fundamental discriminant `D < 0`, then for every prime
+`p` and every `N > 0`, `N ≡ 0, 3 (mod 4)`,
+`c(p²N) + (-N/p) p^{k-1} c(N) + p^{2k-1} c(N/p²) = a_p(f) c(N)`, the term `c(N/p²)` being `0` unless
+`p² ∣ N` (Eichler and Zagier, Theorem 4.5, in index `1`). -/
 lemma jacobiDiscrCoeff_hecke (hK : ∀ (D : ℤ) (hD : D.IsFundamentalDiscr), D < 0 →
     ∀ n : ℕ, 0 < n → jacobiShimuraCoeff k φ D hD n =
       jacobiDiscrCoeff φ D.natAbs * (qExpansion 1 f.toCuspForm).coeff n) {N : ℕ} (hN : 0 < N)

@@ -35,10 +35,10 @@ theorem of Maass is `SiegelUpperHalfSpace.maassLiftTheorem`, in
   and index `1`.
 * `SiegelUpperHalfSpace.maassLift_translationSp_eq_det_zpow_mul`: the transformation law of the
   Maass lift under the translations.
-* `SiegelUpperHalfSpace.maassLift_swapSp_eq_det_zpow_mul`: the transformation law of the Maass
-  lift of even weight under the swap.
-* `SiegelUpperHalfSpace.maassLift_swapSp_eq_det_zpow_mul_of_mem_jacobiFormSpace`: the
-  transformation law of the Maass lift of a Jacobi form of index `1` under the swap.
+* `SiegelUpperHalfSpace.maassLift_swapSp_eq_det_zpow_mul`: the transformation law of the Maass lift
+  of even weight under the swap.
+* `SiegelUpperHalfSpace.maassLift_swapSp_eq_det_zpow_mul_of_mem_jacobiFormSpace`: the transformation
+  law of the Maass lift of a Jacobi form of index `1` under the swap.
 -/
 
 open Matrix hiding one_zpow
@@ -220,9 +220,8 @@ lemma maassLift_translationSp_eq_det_zpow_mul :
   rw [denom_translationSp, det_one, one_zpow, one_mul, maassLift_translationSp]
 
 /-- **The Maass lift of even weight `k` transforms like a Siegel modular form of weight `k` under
-the swap** `(τ, z; z, ω) ↦ (ω, z; z, τ)` of `Sp(4, ℤ)`, whose automorphy factor
-`(0, 1; 1, 0)` has determinant `-1`: its Fourier coefficients `a(n, r, m)` are symmetric in `n`
-and `m`. -/
+the swap** `(τ, z; z, ω) ↦ (ω, z; z, τ)` of `Sp(4, ℤ)`, whose automorphy factor `(0, 1; 1, 0)` has
+determinant `-1`: its Fourier coefficients `a(n, r, m)` are symmetric in `n` and `m`. -/
 lemma maassLift_swapSp_eq_det_zpow_mul (hk : Even k) :
     maassLift k φ (SymplecticGroup.map (algebraMap ℚ ℝ) swapSp • Z) =
       (denom (SymplecticGroup.map (algebraMap ℚ ℝ) swapSp) Z.val).det ^ k * maassLift k φ Z := by
@@ -237,8 +236,8 @@ lemma maassLift_eq_zero_of_odd (hφ : φ ∈ jacobiFormSpace k 1) (hk : Odd k) :
 
 /-- **The Maass lift of a Jacobi form of index `1` transforms like a Siegel modular form of weight
 `k` under the swap** `(τ, z; z, ω) ↦ (ω, z; z, τ)` of `Sp(4, ℤ)`: in even weight by the symmetry of
-its coefficients, and in odd weight because there are no Jacobi forms of odd weight and index
-`1`. -/
+its coefficients, and in odd weight because there are no Jacobi forms of odd weight and index `1`.
+-/
 lemma maassLift_swapSp_eq_det_zpow_mul_of_mem_jacobiFormSpace (hφ : φ ∈ jacobiFormSpace k 1) :
     maassLift k φ (SymplecticGroup.map (algebraMap ℚ ℝ) swapSp • Z) =
       (denom (SymplecticGroup.map (algebraMap ℚ ℝ) swapSp) Z.val).det ^ k * maassLift k φ Z := by

@@ -7,17 +7,17 @@ On a finite-dimensional space `S` of functions `ℋ_g → V` on which the Peters
 subgroup `Γ` is definite, every subspace `W ⊆ S` is complemented by its Petersson orthogonal
 complement `W^⊥` in `S`: `W ∩ W^⊥ = 0` since a form orthogonal to itself vanishes, and
 `dim W^⊥ ≥ dim S - dim W` since `W^⊥` is the kernel of `f ↦ (⟨f, w_i⟩)_i` for a basis `(w_i)` of
-`W`. This is the linear algebra behind the decomposition
-`S_ρ(K(N)) = S_ρ^old(K(N)) ⊕ S_ρ^new(K(N))` of the paramodular cusp forms into old and new forms
-(LMFDB `mf.siegel.newspace`, `mf.siegel.newform`).
+`W`. This is the linear algebra behind the decomposition `S_ρ(K(N)) = S_ρ^old(K(N)) ⊕ S_ρ^new(K(N))`
+of the paramodular cusp forms into old and new forms (LMFDB `mf.siegel.newspace`,
+`mf.siegel.newform`).
 
 For the paramodular cusp forms `S_ρ(K(N))`, with a positive definite admissible Hermitian form `b`
 on `V`, the hypotheses are theorems: `S_ρ(K(N))` is finite-dimensional, the Petersson integral of
 two cusp forms converges absolutely, and `⟨F, F⟩ > 0` for a nonzero cusp form `F`, its integrand
 `b(ρ(Im τ) F(τ), F(τ))` being nonnegative and continuous. They enter here as the hypotheses
 `FiniteDimensional ℂ (paramodularCuspForms ρ N)` and `SiegelUpperHalfSpace.IsPeterssonDefinite`.
-They are proved for the weights `ρ_{k,j}` and the scalar weights, which gives the decomposition
-with no hypothesis (`SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_rhoKJ`,
+They are proved for the weights `ρ_{k,j}` and the scalar weights, which gives the decomposition with
+no hypothesis (`SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_rhoKJ`,
 `SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_scalar`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularDecomposition`).
 
@@ -30,8 +30,8 @@ with no hypothesis (`SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodular
 
 * `SiegelUpperHalfSpace.disjoint_peterssonOrthogonal`: a subspace meets its Petersson orthogonal
   complement in `0`.
-* `SiegelUpperHalfSpace.sup_peterssonOrthogonal`: a subspace and its Petersson orthogonal
-  complement in a finite-dimensional space span it.
+* `SiegelUpperHalfSpace.sup_peterssonOrthogonal`: a subspace and its Petersson orthogonal complement
+  in a finite-dimensional space span it.
 * `SiegelUpperHalfSpace.disjoint_paramodularOldSubspace_paramodularNewSubspace` (LMFDB
   `mf.siegel.newspace`, `mf.siegel.newform`): `S_ρ^old(K(N)) ∩ S_ρ^new(K(N)) = 0`.
 * `SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace` (LMFDB
@@ -50,12 +50,12 @@ variable {l : Type*} [Fintype l] [DecidableEq l] (Γ : Subgroup (Matrix.symplect
     {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (GL l ℂ) V)
     (b : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) (S : Submodule ℂ (SiegelUpperHalfSpace l → V))
 
-/-- The **Petersson product is definite** on a space `S` of functions `ℋ_g → V`, for a subgroup
-`Γ` of `Sp(2g, ℚ)` and a sesquilinear form `b` on `V`: for all `f, g ∈ S` the Petersson integrand
+/-- The **Petersson product is definite** on a space `S` of functions `ℋ_g → V`, for a subgroup `Γ`
+of `Sp(2g, ℚ)` and a sesquilinear form `b` on `V`: for all `f, g ∈ S` the Petersson integrand
 `b(ρ(Im τ) f(τ), g(τ))` is integrable over the chosen fundamental domain of `Γ`
 (`SiegelUpperHalfSpace.fundamentalDomain`), and the Petersson product `⟨f, f⟩` of `f ∈ S` with
-itself vanishes only for `f = 0`. For the cusp forms `S = S_ρ(Γ)` on an arithmetic subgroup `Γ`
-and a positive definite admissible Hermitian form `b`, this is a theorem (the integral converges
+itself vanishes only for `f = 0`. For the cusp forms `S = S_ρ(Γ)` on an arithmetic subgroup `Γ` and
+a positive definite admissible Hermitian form `b`, this is a theorem (the integral converges
 absolutely for cusp forms, and the integrand of `⟨f, f⟩` is nonnegative and continuous), proved for
 a moderate `b` when the slash operators preserve holomorphy
 (`SiegelUpperHalfSpace.isPeterssonDefinite_cuspForms_of_isArithmetic`). -/
@@ -79,8 +79,8 @@ lemma peterssonIntegrand_smul_right (c : ℂ) :
 variable {Γ S} {W : Submodule ℂ (SiegelUpperHalfSpace l → V)}
 
 variable {g} in
-/-- The linear form `f ↦ ⟨f, g⟩` on `W`, for `g` with integrable Petersson integrands against
-`W`. -/
+/-- The linear form `f ↦ ⟨f, g⟩` on `W`, for `g` with integrable Petersson integrands against `W`.
+-/
 noncomputable def peterssonLeft (hg : ∀ f ∈ W, IntegrableOn (peterssonIntegrand ρ b f g)
     (fundamentalDomain Γ) (invariantMeasure l)) : W →ₗ[ℂ] ℂ where
   toFun f := peterssonProduct Γ ρ b f g
@@ -115,8 +115,8 @@ lemma disjoint_peterssonOrthogonal (h : IsPeterssonDefinite Γ ρ b S) (hW : W �
   Submodule.disjoint_def.mpr fun f hfW hf ↦ h.eq_zero f (hW hfW) (hf.2 f hfW).2
 
 /-- **A subspace and its Petersson orthogonal complement span the space**: for `W ⊆ S` with `S`
-finite-dimensional and a definite Petersson product on `S`, `W + W^⊥ = S`, the orthogonal
-complement `W^⊥` being the kernel of `f ↦ (⟨f, w_i⟩)_i` for a basis `(w_i)` of `W`. -/
+finite-dimensional and a definite Petersson product on `S`, `W + W^⊥ = S`, the orthogonal complement
+`W^⊥` being the kernel of `f ↦ (⟨f, w_i⟩)_i` for a basis `(w_i)` of `W`. -/
 lemma sup_peterssonOrthogonal [FiniteDimensional ℂ S] (h : IsPeterssonDefinite Γ ρ b S)
     (hW : W ≤ S) : W ⊔ peterssonOrthogonal Γ ρ b S W = S := by
   have hP : peterssonOrthogonal Γ ρ b S W ≤ S :=
@@ -148,21 +148,20 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ (G
     {b : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ}
 
 /-- **No nonzero paramodular cusp form is both old and new** (LMFDB `mf.siegel.newspace`,
-`mf.siegel.newform`): `S_ρ^old(K(N)) ∩ S_ρ^new(K(N)) = 0`, when the Petersson product of
-`S_ρ(K(N))` is definite (`SiegelUpperHalfSpace.IsPeterssonDefinite`, a theorem for a moderate
-positive definite admissible `b` when the slash operators preserve holomorphy,
+`mf.siegel.newform`): `S_ρ^old(K(N)) ∩ S_ρ^new(K(N)) = 0`, when the Petersson product of `S_ρ(K(N))`
+is definite (`SiegelUpperHalfSpace.IsPeterssonDefinite`, a theorem for a moderate positive definite
+admissible `b` when the slash operators preserve holomorphy,
 `SiegelUpperHalfSpace.isPeterssonDefinite_cuspForms_of_isArithmetic`). -/
 lemma disjoint_paramodularOldSubspace_paramodularNewSubspace
     (h : IsPeterssonDefinite (paramodularLevel N) ρ b (paramodularCuspForms ρ N)) :
     Disjoint (paramodularOldSubspace ρ N) (paramodularNewSubspace ρ N b) :=
   disjoint_peterssonOrthogonal h (paramodularOldSubspace_le ρ N)
 
-/-- **The paramodular cusp forms are the sum of the old and new forms** (LMFDB
-`mf.siegel.newspace`, `mf.siegel.newform`): `S_ρ(K(N)) = S_ρ^old(K(N)) + S_ρ^new(K(N))`, the sum
-being direct (`disjoint_paramodularOldSubspace_paramodularNewSubspace`), when `S_ρ(K(N))` is
-finite-dimensional and its Petersson product is definite
-(`SiegelUpperHalfSpace.IsPeterssonDefinite`), theorems for a positive definite admissible `b` in the
-weights `ρ_{k,j}` and in scalar weight
+/-- **The paramodular cusp forms are the sum of the old and new forms** (LMFDB `mf.siegel.newspace`,
+`mf.siegel.newform`): `S_ρ(K(N)) = S_ρ^old(K(N)) + S_ρ^new(K(N))`, the sum being direct
+(`disjoint_paramodularOldSubspace_paramodularNewSubspace`), when `S_ρ(K(N))` is finite-dimensional
+and its Petersson product is definite (`SiegelUpperHalfSpace.IsPeterssonDefinite`), theorems for a
+positive definite admissible `b` in the weights `ρ_{k,j}` and in scalar weight
 (`SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_rhoKJ`,
 `SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_scalar`). -/
 lemma paramodularOldSubspace_sup_paramodularNewSubspace

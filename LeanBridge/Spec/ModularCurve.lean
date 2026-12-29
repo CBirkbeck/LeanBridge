@@ -91,7 +91,7 @@ theorem wanted_isModularCurve (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] :
 * **Analytic structure.** `X(Γ)` carries a compact Riemann surface structure for which
   `ι` is holomorphic and biholomorphic onto `Y(Γ)`.
 * **Cusp count.** `cusps ≃ Γ \ ℙ¹(ℚ)` (the `Γ`-orbits of the rational boundary points).
-* **Genus formula.** `genus (X Γ) = 1 + d/12 − e₂/4 − e₃/3 − e∞/2`, where `d = [SL(2,ℤ) : Γ]`
+* **Genus formula.** `genus (X Γ) = 1 + d/12 − e₂/4 − e₃/3 − e∞/2`, where `d = [SL(2, ℤ) : Γ]`
   and `e₂, e₃, e∞` count elliptic points of order 2, 3 and cusps.
 * **Moduli property (level `N`).** `X(Γ(N))` is the coarse moduli space of elliptic
   curves with full level-`N` structure: there is a natural bijection between

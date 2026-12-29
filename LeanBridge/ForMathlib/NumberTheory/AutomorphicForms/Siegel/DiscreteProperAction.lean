@@ -6,13 +6,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ProperDisconti
 
 The symplectic group `Sp(2g, R)` over a topological commutative ring `R` is a topological group for
 the topology of its matrix entries, its inverse `-J Aᵀ J` being continuous. Over `ℝ`, a discrete
-subgroup `Γ` of `Sp(2g, ℝ)` is therefore closed, so its elements with bounded entries form a
-compact discrete set, which is finite. The elements of `Sp(2g, ℝ)` moving a compact set `K` of the
-Siegel upper half-space `ℋ_g` to meet a compact set `L` have bounded entries
-(`SiegelUpperHalfSpace.exists_abs_apply_le_of_isCompact`), so only finitely many of them lie in
-`Γ`: the action of every discrete subgroup of `Sp(2g, ℝ)` on `ℋ_g` is properly discontinuous
-(LMFDB `mf.siegel.halfspace`). The action of the integral symplectic group `Γ_g = Sp(2g, ℤ)` is not
-free for `g ≥ 1`: its element `-1 ≠ 1` fixes every point of `ℋ_g`.
+subgroup `Γ` of `Sp(2g, ℝ)` is therefore closed, so its elements with bounded entries form a compact
+discrete set, which is finite. The elements of `Sp(2g, ℝ)` moving a compact set `K` of the Siegel
+upper half-space `ℋ_g` to meet a compact set `L` have bounded entries
+(`SiegelUpperHalfSpace.exists_abs_apply_le_of_isCompact`), so only finitely many of them lie in `Γ`:
+the action of every discrete subgroup of `Sp(2g, ℝ)` on `ℋ_g` is properly discontinuous (LMFDB
+`mf.siegel.halfspace`). The action of the integral symplectic group `Γ_g = Sp(2g, ℤ)` is not free
+for `g ≥ 1`: its element `-1 ≠ 1` fixes every point of `ℋ_g`.
 
 ## Main definitions
 
@@ -22,8 +22,7 @@ free for `g ≥ 1`: its element `-1 ≠ 1` fixes every point of `ℋ_g`.
 
 * The instance `IsTopologicalGroup (symplecticGroup l R)`, for a topological commutative ring `R`.
 * `SiegelUpperHalfSpace.properlyDiscontinuousSMul_of_discreteTopology` (LMFDB
-  `mf.siegel.halfspace`): a discrete subgroup of `Sp(2g, ℝ)` acts properly discontinuously on
-  `ℋ_g`.
+  `mf.siegel.halfspace`): a discrete subgroup of `Sp(2g, ℝ)` acts properly discontinuously on `ℋ_g`.
 * `SiegelUpperHalfSpace.negOne_smul`: `-1` fixes every point of `ℋ_g`.
 * `SiegelUpperHalfSpace.not_free_integral` (LMFDB `mf.siegel.halfspace`): the integral symplectic
   group `Γ_g` does not act freely on `ℋ_g` for `g ≥ 1`.

@@ -4,17 +4,16 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.QuadraticGauss
 /-!
 # The Fourier coefficients of `F ∣ T_1(p²)` in degree `2`
 
-Let `G(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}` on `ℋ₂`, the series converging absolutely. The
-Hecke operator `T_1(p²)` of `Γ = Sp(4, ℤ)` is the sum of the slash operators of the
-`p⁴ + p³ + p² + p` Borel normal forms `SiegelUpperHalfSpace.t1Rep`, with multiplier `p²`, in five
-families with the same `D`. Summing the phases `e^{2πi tr(TX)}` over each family and reindexing,
-`G ∣ T_1(p²)` in weight `det^κ` is the Fourier series with the coefficients
-`SiegelUpperHalfSpace.heckeT₁Coeff`. The family with `D = p 1₂` and the rank-one translations
-`X = l v vᵀ/p`, `l ∈ 𝔽_p^×`, `v ∈ P¹(𝔽_p)`, gives the character sum
-`∑_v ∑_l e(l Q(v)/p) = p ν - p - 1`, with `ν` the number of roots of `Q = [N, R, M]` on `P¹(𝔽_p)`
-(`SiegelUpperHalfSpace.t1RootCount`); the other four families give the forms `Q ∘ g_ℓ` on the
-sublattices of index `p` and their quotients by `p²`. The formula was checked numerically against
-the sum over the cosets on the Fourier coefficients of `χ₁₀` at `p = 2, 3`.
+Let `G(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}` on `ℋ₂`, the series converging absolutely. The Hecke
+operator `T_1(p²)` of `Γ = Sp(4, ℤ)` is the sum of the slash operators of the `p⁴ + p³ + p² + p`
+Borel normal forms `SiegelUpperHalfSpace.t1Rep`, with multiplier `p²`, in five families with the
+same `D`. Summing the phases `e^{2πi tr(TX)}` over each family and reindexing, `G ∣ T_1(p²)` in
+weight `det^κ` is the Fourier series with the coefficients `SiegelUpperHalfSpace.heckeT₁Coeff`. The
+family with `D = p 1₂` and the rank-one translations `X = l v vᵀ/p`, `l ∈ 𝔽_p^×`, `v ∈ P¹(𝔽_p)`,
+gives the character sum `∑_v ∑_l e(l Q(v)/p) = p ν - p - 1`, with `ν` the number of roots of
+`Q = [N, R, M]` on `P¹(𝔽_p)` (`SiegelUpperHalfSpace.t1RootCount`); the other four families give the
+forms `Q ∘ g_ℓ` on the sublattices of index `p` and their quotients by `p²`. The formula was checked
+numerically against the sum over the cosets on the Fourier coefficients of `χ₁₀` at `p = 2, 3`.
 
 ## Main definitions
 
@@ -46,11 +45,10 @@ def t1RootCount (T : ℤ × ℤ × ℤ) : ℕ :=
     T.2.1 * (lineVec v 0 * lineVec v 1) + T.2.2 * (lineVec v 1 * lineVec v 1) = 0).card
 
 /-- The **Fourier coefficient of `G ∣ T_1(p²)`** at `T = (N, R, M)`, in weight `det^κ`, for a
-Fourier series `G` with coefficients `a`: `p^{3κ-6} (a(N/p², R/p, M) +
-∑_{c mod p} a(N, (R + 2cN)/p, (M + Rc + Nc²)/p²)) + p^{2κ-6} (p ν - p - 1) a(N, R, M) +
-p^{κ-3} (a(N, pR, p²M) + ∑_{x mod p} a(p²N, p(R + 2xN), M + Rx + Nx²))`, each term being `0` where
-its argument is not integral, with `ν` the number of roots of `[N, R, M]` on `P¹(𝔽_p)`
-(`SiegelUpperHalfSpace.t1RootCount`). -/
+Fourier series `G` with coefficients `a`: `p^{3κ-6} (a(N/p², R/p, M) + ∑_{c mod p} a(N, (R + 2cN)/p,
+(M + Rc + Nc²)/p²)) + p^{2κ-6} (p ν - p - 1) a(N, R, M) + p^{κ-3} (a(N, pR, p²M) + ∑_{x mod p}
+a(p²N, p(R + 2xN), M + Rx + Nx²))`, each term being `0` where its argument is not integral, with `ν`
+the number of roots of `[N, R, M]` on `P¹(𝔽_p)` (`SiegelUpperHalfSpace.t1RootCount`). -/
 noncomputable def heckeT₁Coeff (T : ℤ × ℤ × ℤ) : ℂ :=
   (p : ℂ) ^ (3 * κ - 6) * ((if (p : ℤ) ^ 2 ∣ T.1 ∧ (p : ℤ) ∣ T.2.1 then
     a (T.1 / p ^ 2, T.2.1 / p, T.2.2) else 0) +

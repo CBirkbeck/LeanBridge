@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 # A second descent for the congruent number curves of `q` and `2 q`
 
 Let `q ≡ 1 (mod 8)` be a prime and `n = q` or `n = 2 q`. The complete 2-descent for the congruent
-number curve `E_n : y² = x³ - n² x` leaves four classes `(b₁, b₂)` of points `(x,y)` with `y ≠ 0`
+number curve `E_n : y² = x³ - n² x` leaves four classes `(b₁, b₂)` of points `(x, y)` with `y ≠ 0`
 and `v₂(x) < v₂(n)`, where `x = A / D²` in lowest terms, `A = U² b₁` and `A - n D² = V² b₂`:
 `(1, 1)`, `(1, q)`, `(q, 1)` and `(q, q)`. This file proves, under conditions on squares modulo `q`
 that the kernel decides for a given `q`, that the last three are not classes of rational points.

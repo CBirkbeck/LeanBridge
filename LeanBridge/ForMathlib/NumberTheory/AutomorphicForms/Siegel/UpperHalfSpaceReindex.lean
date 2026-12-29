@@ -10,10 +10,10 @@ An equivalence `e : l ≃ m` of finite index types renames the rows and columns 
 the symplectic groups `Sp(2g, R)` indexed by `l ⊕ l` and by `m ⊕ m` (through `e ⊕ e`, which
 preserves `J`), and the general linear groups `GL(g, ℂ)` (Tau Ceti's `Equiv.reindexGL`). These
 identifications are compatible with the action of `Sp(2g, ℝ)` on `ℋ_g` and with the automorphy
-factor `cτ + d`, hence with the slash operator: transporting a function on `ℋ_g` and its weight
-`ρ` along `e` commutes with slashing. Through them, a notion that LeanBridge states on one index
-type, such as the cusp forms `SiegelUpperHalfSpace.IsSiegelCuspForm` on `ℋ_g` indexed by
-`l ⊕ Unit`, applies on another, such as `Fin g`.
+factor `cτ + d`, hence with the slash operator: transporting a function on `ℋ_g` and its weight `ρ`
+along `e` commutes with slashing. Through them, a notion that LeanBridge states on one index type,
+such as the cusp forms `SiegelUpperHalfSpace.IsSiegelCuspForm` on `ℋ_g` indexed by `l ⊕ Unit`,
+applies on another, such as `Fin g`.
 
 A permutation `π` of `l` reindexes `ℋ_g` to itself, and this is the action of the block-diagonal
 permutation matrix `diag(P_π, P_π)` of `Sp(2g, ℚ)`, `P_π` the matrix of `e_j ↦ e_{π(j)}`: as
@@ -30,8 +30,8 @@ permutation matrix `diag(P_π, P_π)` of `Sp(2g, ℚ)`, `P_π` the matrix of `e_
 * `SiegelUpperHalfSpace.reindex_smul`: `SiegelUpperHalfSpace.reindex` is equivariant for the action
   of the symplectic group.
 * `SiegelUpperHalfSpace.slash_comp_reindex`: the slash operator commutes with reindexing.
-* `SiegelUpperHalfSpace.ofPerm_smul`: reindexing along a permutation is the action of the
-  symplectic permutation matrix.
+* `SiegelUpperHalfSpace.ofPerm_smul`: reindexing along a permutation is the action of the symplectic
+  permutation matrix.
 -/
 
 open Matrix
@@ -57,9 +57,9 @@ lemma reindex_mem {M : Matrix (l ⊕ l) (l ⊕ l) R} (hM : M ∈ symplecticGroup
   rw [mem_iff, ← hJ, transpose_reindex, reindex_apply, reindex_apply, reindex_apply,
     submatrix_mul_equiv, submatrix_mul_equiv, mem_iff.mp hM]
 
-/-- The isomorphism `Sp(2g, R) ≃* Sp(2g, R)` from the symplectic group indexed by `l ⊕ l` to the
-one indexed by `m ⊕ m`, induced by `e : l ≃ m`: the rows and columns of `γ` are renamed through
-`e ⊕ e`, which preserves `J`. -/
+/-- The isomorphism `Sp(2g, R) ≃* Sp(2g, R)` from the symplectic group indexed by `l ⊕ l` to the one
+indexed by `m ⊕ m`, induced by `e : l ≃ m`: the rows and columns of `γ` are renamed through `e ⊕ e`,
+which preserves `J`. -/
 def reindex : symplecticGroup l R ≃* symplecticGroup m R where
   toFun γ := ⟨γ.1.reindex (e.sumCongr e) (e.sumCongr e), reindex_mem e γ.2⟩
   invFun γ := ⟨(Matrix.reindex (e.sumCongr e) (e.sumCongr e)).symm γ, reindex_mem e.symm γ.2⟩
@@ -78,8 +78,8 @@ lemma map_reindex : map f (reindex e γ) = reindex e (map f γ) :=
 variable (R) in
 /-- The **symplectic permutation matrix** `diag(P_π, P_π)` of `Sp(2g, R)` of a permutation `π` of
 `l`, where `P_π` is the matrix of `e_j ↦ e_{π(j)}` (Mathlib's `Equiv.Perm.permMatrix` of `π⁻¹`): a
-symplectic matrix since `P_πᵀ P_π = 1`. It acts on `ℋ_g` by `τ ↦ P_π τ P_πᵀ`, the reindexing
-along `π` (`SiegelUpperHalfSpace.ofPerm_smul`). -/
+symplectic matrix since `P_πᵀ P_π = 1`. It acts on `ℋ_g` by `τ ↦ P_π τ P_πᵀ`, the reindexing along
+`π` (`SiegelUpperHalfSpace.ofPerm_smul`). -/
 def ofPerm : symplecticGroup l R :=
   ⟨fromBlocks (π⁻¹.permMatrix R) 0 0 (π⁻¹.permMatrix R),
     fromBlocks_diagonal_mem_iff.mpr (transpose_permMatrix_mul_permMatrix π⁻¹)⟩
@@ -99,8 +99,8 @@ namespace SiegelUpperHalfSpace
 
 variable {l m : Type*} (e : l ≃ m) (τ : SiegelUpperHalfSpace l)
 
-/-- The bijection `ℋ_g ≃ ℋ_g` from the Siegel upper half-space indexed by `l` to the one indexed
-by `m`, induced by `e : l ≃ m`: the rows and columns of `τ` are renamed through `e`. -/
+/-- The bijection `ℋ_g ≃ ℋ_g` from the Siegel upper half-space indexed by `l` to the one indexed by
+`m`, induced by `e : l ≃ m`: the rows and columns of `τ` are renamed through `e`. -/
 def reindex : SiegelUpperHalfSpace l ≃ SiegelUpperHalfSpace m where
   toFun τ := ⟨τ.val.reindex e e, by rw [transpose_reindex, τ.transpose_val],
     τ.posDef_im.submatrix e.symm.injective⟩
@@ -145,8 +145,8 @@ lemma denomGL_reindex :
     rw [coe_denomGL, Equiv.coe_reindexGL, coe_denomGL, val_reindex, denom_reindex, reindex_apply]
 
 /-- **The slash operator commutes with reindexing**: for `f : ℋ_g → V` on the Siegel upper
-half-space indexed by `m`, a weight `ρ` of `GL(g, ℂ)` indexed by `m` and `γ ∈ Sp(2g, ℝ)` indexed
-by `l ⊕ l`, the slash of the transport `f ∘ e` of `f` along `e : l ≃ m`, in the transported weight
+half-space indexed by `m`, a weight `ρ` of `GL(g, ℂ)` indexed by `m` and `γ ∈ Sp(2g, ℝ)` indexed by
+`l ⊕ l`, the slash of the transport `f ∘ e` of `f` along `e : l ≃ m`, in the transported weight
 `ρ ∘ e`, is the transport of the slash `f ∣_ρ e(γ)`. -/
 lemma slash_comp_reindex : slash (ρ.comp (e.reindexGL ℂ).toMonoidHom) γ (f ∘ reindex e) =
     slash ρ (SymplecticGroup.reindex e γ) f ∘ reindex e := by

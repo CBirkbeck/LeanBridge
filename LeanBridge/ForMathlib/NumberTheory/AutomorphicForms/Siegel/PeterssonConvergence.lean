@@ -193,8 +193,8 @@ lemma exists_norm_dual_le_of_posSemidef (ha : HasSiegelFourierExpansion Γ f a)
     (four_fifths_le_im_zero_zero hZ) (four_fifths_le_im_one_one hZ)) Real.pi_pos.le
 
 /-- **A positive definite Fourier expansion decays exponentially on the Siegel set**: if `a(n) ≠ 0`
-only for positive semidefinite `n` with `n₀₀, n₁₁ ≥ ε`, then `f` decays like
-`e^{-πε(y₀₀ + y₁₁)}`. -/
+only for positive semidefinite `n` with `n₀₀, n₁₁ ≥ ε`, then `f` decays like `e^{-πε(y₀₀ + y₁₁)}`.
+-/
 lemma exists_norm_dual_le_of_posDef (ha : HasSiegelFourierExpansion Γ f a) {ε : ℚ}
     (hpsd : ∀ n, a n ≠ 0 → (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef)
     (hn₀ : ∀ n, a n ≠ 0 → ε ≤ (n : Matrix (Fin 2) (Fin 2) ℚ) 0 0)
@@ -227,8 +227,8 @@ lemma exists_norm_dual_le_of_posDef (ha : HasSiegelFourierExpansion Γ f a) {ε 
 /-- **A positive definite Fourier expansion decays exponentially on the Siegel set, also after a
 transformation `T` with `Im T(Z) = s A (Im Z) Aᵀ`**, for a rational `s > 0`, an invertible rational
 matrix `A` and a subgroup whose translation lattice contains the `x xᵀ` for `x` integral. The term
-of `n` depends on `n' = s Aᵀ n A`, which is positive definite with diagonal entries bounded below
-by `s / m²`, for an integer `m ≠ 0` with `m A` integral. -/
+of `n` depends on `n' = s Aᵀ n A`, which is positive definite with diagonal entries bounded below by
+`s / m²`, for an integer `m ≠ 0` with `m A` integral. -/
 lemma exists_norm_dual_comp_le_of_posDef (ha : HasSiegelFourierExpansion Γ f a)
     (hL : ∀ x : Fin 2 → ℤ, (vecMulVec x x).map (Int.cast : ℤ → ℚ) ∈ translationLattice Γ)
     (hpd : ∀ n, a n ≠ 0 → (n : Matrix (Fin 2) (Fin 2) ℚ).PosDef) {A : Matrix (Fin 2) (Fin 2) ℚ}
@@ -496,8 +496,8 @@ lemma continuous_peterssonIntegrand (hb : IsModerateForm ρ b) (hf : IsHolomorph
   continuous_peterssonIntegrand_of_dual hb hf.continuous_dual hg.continuous_dual
 
 /-- **The Petersson integrand on the Siegel set**: a bound `|φ(f)| |ψ(g)| ≤ C A` for all linear
-forms `φ, ψ` gives `|b(ρ(Im τ) f(τ), g(τ))| ≤ C' A(τ) (1 + y₀₀ + y₁₁)^N`, for a moderate form
-`b`. -/
+forms `φ, ψ` gives `|b(ρ(Im τ) f(τ), g(τ))| ≤ C' A(τ) (1 + y₀₀ + y₁₁)^N`, for a moderate form `b`.
+-/
 lemma exists_norm_peterssonIntegrand_le (hb : IsModerateForm ρ b)
     {A : SiegelUpperHalfSpace (Fin 2) → ℝ}
     (hfg : ∀ φ ψ : Dual ℂ V, ∃ C, ∀ τ ∈ siegelSet, ‖φ (f τ)‖ * ‖ψ (g τ)‖ ≤ C * A τ) :
@@ -571,8 +571,8 @@ lemma exists_norm_dual_le_of_mem_modularForms (hf : f ∈ modularForms ρ (integ
   exact exists_norm_dual_le_of_posSemidef ha (koecherPrinciple ρ (isArithmetic_integral (Fin 2))
     (by simp) f hf a ha) φ
 
-/-- **A cusp form on `Sp(4, ℤ)` decays exponentially on the Siegel set**, through every linear
-form. -/
+/-- **A cusp form on `Sp(4, ℤ)` decays exponentially on the Siegel set**, through every linear form.
+-/
 lemma exists_norm_dual_le_of_mem_cuspForms (hf : f ∈ cuspForms ρ (integral (Fin 2)) 1)
     (φ : Dual ℂ V) : ∃ C, 0 ≤ C ∧
       ∀ Z ∈ siegelSet, ‖φ (f Z)‖ ≤ C * rexp (-π * ((Z.val 0 0).im + (Z.val 1 1).im)) := by
@@ -635,8 +635,8 @@ lemma integrableOn_peterssonIntegrand_of_cuspForms (hb : IsModerateForm ρ b)
 
 /-! ### Definiteness -/
 
-/-- **The Petersson product is definite on the cusp forms on `Sp(4, ℤ)`**, for a moderate
-admissible positive definite form `b`. -/
+/-- **The Petersson product is definite on the cusp forms on `Sp(4, ℤ)`**, for a moderate admissible
+positive definite form `b`. -/
 lemma isPeterssonDefinite_cuspForms (hb : IsModerateForm ρ b) (hadm : IsAdmissibleForm ρ b)
     (hpos : ∀ v, v ≠ 0 → 0 < b v v) :
     IsPeterssonDefinite (integral (Fin 2)) ρ b (cuspForms ρ (integral (Fin 2)) 1) :=

@@ -138,8 +138,8 @@ variable (k : ℤ)
 
 /-- The **slash operator of Roberts and Schmidt** (*On modular forms for the paramodular group*, §2)
 of weight `k` by `g = (A, B; C, D) ∈ GSp(4, ℚ)⁺`, of multiplier `λ(g)`:
-`(F ∣_k g)(Z) = λ(g)^k det(CZ + D)^(-k) F(g⟨Z⟩)`, normalised so that scalar matrices act
-trivially. -/
+`(F ∣_k g)(Z) = λ(g)^k det(CZ + D)^(-k) F(g⟨Z⟩)`, normalised so that scalar matrices act trivially.
+-/
 noncomputable def rsSlash (g : gspPlusGL (Fin 2)) :
     (SiegelUpperHalfSpace (Fin 2) → ℂ) →ₗ[ℂ] SiegelUpperHalfSpace (Fin 2) → ℂ where
   toFun F τ := (multiplier (submonoidToGSpPlus g) : ℂ) ^ k *
@@ -234,8 +234,8 @@ lemma rsSlash_scalarInvGSp : rsSlash k (scalarInvGSp s) F = F := by
     rw [scalarGSp_mul_scalarInvGSp, rsSlash_one]
   rwa [rsSlash_mul, rsSlash_scalarGSp] at h₁
 
-/-- The similitude `diag(1, 1, p⁻¹, p⁻¹)` of Roberts and Schmidt's definition of `θ_p`, their
-(10). -/
+/-- The similitude `diag(1, 1, p⁻¹, p⁻¹)` of Roberts and Schmidt's definition of `θ_p`, their (10).
+-/
 def rsThetaDiag : gspPlusGL (Fin 2) :=
   diagSimilitude (fun _ ↦ 1) (fun _ ↦ (p : ℚ)⁻¹) (p : ℚ)⁻¹ (by positivity) fun _ ↦ one_mul _
 
@@ -334,8 +334,8 @@ lemma rsEta_eq_levelRaisingEta
 variable {q : ℕ+} {p M F u u'}
 
 /-- **Two Atkin–Lehner elements act in the same way** on the `K(N)`-invariant functions
-(Roberts–Schmidt, §2: "the action of `u_p` on modular forms for `Γ(N)` is unambiguously
-defined"). -/
+(Roberts–Schmidt, §2: "the action of `u_p` on modular forms for `Γ(N)` is unambiguously defined").
+-/
 lemma IsAtkinLehnerElementAt.rsSlash_eq (hc : Nat.Coprime q M) (hu : IsAtkinLehnerElementAt q M u)
     (hu' : IsAtkinLehnerElementAt q M u')
     (hF : F ∈ slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k) (gspPlusGL (Fin 2))

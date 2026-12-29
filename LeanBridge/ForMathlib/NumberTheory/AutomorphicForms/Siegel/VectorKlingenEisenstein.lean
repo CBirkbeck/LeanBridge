@@ -27,8 +27,8 @@ variables of `Z` follows from Mathlib's term-by-term differentiation theorem
 The knowl's isomorphism needs `j` even: for `j` odd, `M_{j,k}(Γ₂) = 0`, the element `-1` of
 `Sp(4, ℤ)` acting by `(-1)^j`, while the space of cusp forms of weight `k + j` need not vanish, for
 instance for `(k, j) = (5, 7)`. For `k` odd and `j` even both spaces vanish. For `k` odd the terms
-of the series depend on the representatives of the cosets, up to a sign, which is why
-`KE_{j,k}(Γ₂)` is taken inside `M_{j,k}(Γ₂)`.
+of the series depend on the representatives of the cosets, up to a sign, which is why `KE_{j,k}(Γ₂)`
+is taken inside `M_{j,k}(Γ₂)`.
 
 By `SiegelUpperHalfSpace.modularFormsKJ_eq_sup`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoDecomposition`,
@@ -205,8 +205,8 @@ lemma summable_dual_vectorKlingenTerm (hk : 4 < k) :
   exact norm_dual_vectorKlingenTerm_le Z φ x.out hC hf (by linarith)
 
 variable (k j) in
-/-- The **vector-valued Klingen–Eisenstein series** of degree `2` and weight `ρ_{k,j}`
-(LMFDB `mf.siegel.klingen_eisenstein_series`, `mf.siegel.subspace.degree.two`) of `u : ℍ → ℂ`:
+/-- The **vector-valued Klingen–Eisenstein series** of degree `2` and weight `ρ_{k,j}` (LMFDB
+`mf.siegel.klingen_eisenstein_series`, `mf.siegel.subspace.degree.two`) of `u : ℍ → ℂ`:
 `E(u)(Z) = ∑_{δ ∈ P \ Sp(4, ℤ)} u((δZ)₀₀) ρ_{k,j}(CZ + D)⁻¹ e₁^j`, the sum over the right cosets of
 the Klingen parabolic subgroup `P`, with chosen representatives (for `u` of weight `k + j` on
 `SL(2, ℤ)` and even `k`, the terms do not depend on them). The sum is taken coordinatewise; it
@@ -223,8 +223,8 @@ lemma hasSum_dual_vectorKlingenEisenstein (hk : 4 < k) : HasSum
   hasSum_dualTsum (fun ψ ↦ summable_dual_vectorKlingenTerm f Z ψ hk) φ
 
 /-- **The vector-valued Klingen–Eisenstein series is invariant under `Sp(4, ℤ)`**, for even `k > 4`:
-the terms at `βZ` are `ρ_{k,j}(C_β Z + D_β)` times the terms at `Z` of the cosets translated by
-`β`. -/
+the terms at `βZ` are `ρ_{k,j}(C_β Z + D_β)` times the terms at `Z` of the cosets translated by `β`.
+-/
 lemma slash_vectorKlingenEisenstein (hk : 4 < k) (hk' : Even k) (β : symplecticGroup (Fin 2) ℤ) :
     slash (rhoKJ k j) (SymplecticGroup.map (Int.castRingHom ℝ) β) (vectorKlingenEisenstein k j f) =
       vectorKlingenEisenstein k j f := by
@@ -748,8 +748,8 @@ lemma disjoint_klingenEisensteinSubspaceKJ_cuspFormsKJ (hk : 4 < k) : Disjoint
 /-- **`KE_{j,k}(Γ₂)` is isomorphic to the space of cusp forms of weight `k + j` on `SL(2, ℤ)`**
 (LMFDB `mf.siegel.subspace.degree.two`), through `f ↦ E(f)`, for `k > 4` and `j` even. For `j` odd
 the knowl's statement fails: `M_{j,k}(Γ₂) = 0`
-(`SiegelUpperHalfSpace.modularFormsKJ_eq_bot_of_odd`), while `S_{k+j}(SL(2, ℤ)) ≠ 0` in general,
-for instance for `(k, j) = (5, 7)`. -/
+(`SiegelUpperHalfSpace.modularFormsKJ_eq_bot_of_odd`), while `S_{k+j}(SL(2, ℤ)) ≠ 0` in general, for
+instance for `(k, j) = (5, 7)`. -/
 noncomputable def klingenEisensteinEquiv (hk : 4 < k) (hj : Even j) :
     CuspForm 𝒮ℒ (k + j) ≃ₗ[ℂ] klingenEisensteinSubspaceKJ k j :=
   (LinearEquiv.ofInjective _ (vectorKlingenEisensteinLinear_injective hk hj)).trans

@@ -22,9 +22,10 @@ prime `p`, are the double coset operators
 * `η_p F = F ∣ η_p⁻¹`, `η_p = diag(1, p⁻¹, 1, p)` (their (7)), the double coset operator of
   `[K(M) diag(1, p, 1, p⁻¹) K(Mp²)]`, a single right coset, with
   `(η_p F)(τ, z, ω) = ρ(diag(1, p)) F(τ, pz, p²ω)`, here `levelRaisingEta`.
+
 The Lean names `levelRaisingTheta` and `levelRaisingThetaPrime` are thus swapped with respect to
-Roberts and Schmidt. These are the classical forms of the local operators `θ`, `θ'` and `η` of
-their book *Local newforms for GSp(4)*. The coset decompositions are not proved here (see
+Roberts and Schmidt. These are the classical forms of the local operators `θ`, `θ'` and `η` of their
+book *Local newforms for GSp(4)*. The coset decompositions are not proved here (see
 `ParamodularLevelRaisingEta` and `ParamodularLevelRaisingThetaPrime`). The comparison with the
 operators of Roberts and Schmidt, with their slash operator for `ρ = det^k`, is in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularRobertsSchmidt`: `θ_p` is
@@ -36,8 +37,8 @@ gives their (16) (`SiegelUpperHalfSpace.rsThetaPrime_eq_rsEta_add_sum`).
 
 ## Main definitions
 
-* The instance `IsHeckeTriple (gspPlusGL l) (heckeGammaOf Γ₁) (heckeGammaOf Γ₂)` for arithmetic
-  `Γ₁` and `Γ₂`.
+* The instance `IsHeckeTriple (gspPlusGL l) (heckeGammaOf Γ₁) (heckeGammaOf Γ₂)` for arithmetic `Γ₁`
+  and `Γ₂`.
 * `SiegelUpperHalfSpace.diagSimilitude`: the diagonal similitude `diag(a, b)` in `GSp(2g, ℚ)⁺`.
 * `SiegelUpperHalfSpace.doubleCosetRep`: the chosen representatives of the right cosets of a double
   coset.
@@ -121,8 +122,8 @@ noncomputable def doubleCosetRep (v : DecompQuotient Γ₂ Γ₁ (D.out : GL _ �
 defined with chosen representatives `αᵢ` but does not depend on them
 (`SiegelUpperHalfSpace.doubleCosetOperator_eq_sum`), and its value is `Γ₂`-invariant since right
 multiplication by `γ ∈ Γ₂` permutes the right cosets `Γ₁ αᵢ`. For `Γ₁ = Γ₂` it is
-`SiegelUpperHalfSpace.heckeOperator`
-(`SiegelUpperHalfSpace.doubleCosetOperator_eq_heckeOperator`). -/
+`SiegelUpperHalfSpace.heckeOperator` (`SiegelUpperHalfSpace.doubleCosetOperator_eq_heckeOperator`).
+-/
 noncomputable def doubleCosetOperator :
     slashInvariantsOf ρ Δ Γ₁ →ₗ[ℂ] slashInvariantsOf ρ Δ Γ₂ where
   toFun f := ⟨∑ v, heckeMonoidSlash ρ (doubleCosetRep D v) f, fun γ hγ ↦ by
@@ -192,9 +193,9 @@ def etaDiag : gspPlusGL (Fin 2) :=
 /-- The **level raising operator** `θ'_p` of Roberts and Schmidt (*On modular forms for the
 paramodular group*, §4, equations (14) and (16)) from paramodular forms of level `M` to those of
 level `Mp`: the trace `F ↦ ∑ᵢ F ∣_ρ γᵢ` over the right cosets `(K(M) ∩ K(Mp)) γᵢ` of `K(Mp)`, that
-is the double coset operator of `K(M) · 1 · K(Mp)`. Roberts and Schmidt define
-`θ'_p = u_p θ_p u_p` with the Atkin–Lehner involutions `u_p` and show (their (16)) that it is this
-trace, for a prime `p`: for `ρ = det^k` and `M = q M₀` with `q p` and `M₀` coprime, this is
+is the double coset operator of `K(M) · 1 · K(Mp)`. Roberts and Schmidt define `θ'_p = u_p θ_p u_p`
+with the Atkin–Lehner involutions `u_p` and show (their (16)) that it is this trace, for a prime
+`p`: for `ρ = det^k` and `M = q M₀` with `q p` and `M₀` coprime, this is
 `SiegelUpperHalfSpace.rsThetaPrime_eq_levelRaisingTheta`. Despite its name, this is their `θ'_p`;
 their `θ_p` is `SiegelUpperHalfSpace.levelRaisingThetaPrime`. -/
 noncomputable def levelRaisingTheta :

@@ -227,8 +227,8 @@ lemma IsHolomorphic.slash_of_isHolomorphicRep (hρ : IsHolomorphicRep ρ) (hf : 
 /-- **The slash operators of `Sp(2g, ℚ)` carry Siegel modular forms to the conjugate groups**: for a
 holomorphic weight `ρ`, a Siegel modular form `f` on `Γ` and `h ∈ Sp(2g, ℚ)`, `f ∣_ρ h` is a Siegel
 modular form on `h⁻¹ Γ h`, which is arithmetic with `Γ` (`SymplecticGroup.IsArithmetic.conj_smul`):
-it is holomorphic (`SiegelUpperHalfSpace.IsHolomorphic.slash_of_isHolomorphicRep`), and for
-`γ ∈ Γ`, `(f ∣_ρ h) ∣_ρ h⁻¹γh = (f ∣_ρ γ) ∣_ρ h = f ∣_ρ h`. -/
+it is holomorphic (`SiegelUpperHalfSpace.IsHolomorphic.slash_of_isHolomorphicRep`), and for `γ ∈ Γ`,
+`(f ∣_ρ h) ∣_ρ h⁻¹γh = (f ∣_ρ γ) ∣_ρ h = f ∣_ρ h`. -/
 lemma slash_mem_modularForms_conj (hρ : IsHolomorphicRep ρ) (hf : f ∈ modularForms ρ Γ 1)
     (h : symplecticGroup l ℚ) : slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) h) f ∈
       modularForms ρ (MulAut.conj h⁻¹ • Γ) 1 := by

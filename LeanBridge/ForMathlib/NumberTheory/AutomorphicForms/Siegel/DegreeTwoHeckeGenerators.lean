@@ -22,8 +22,8 @@ on the multiplier, and for `a = 0` on `t`, concludes.
 
 * `SiegelUpperHalfSpace.mem_of_heckeGenerators`: a subspace of `𝓗_p` containing `1`, `T(p)`,
   `T_1(p²)` and `T_0(p²)` and closed under multiplication is all of `𝓗_p`.
-* `SiegelUpperHalfSpace.ringHom_ext_of_heckeGenerators`: two `ℂ`-linear ring homomorphisms
-  `𝓗_p → ℂ` agreeing on `T(p)`, `T_1(p²)` and `T_0(p²)` are equal.
+* `SiegelUpperHalfSpace.ringHom_ext_of_heckeGenerators`: two `ℂ`-linear ring homomorphisms `𝓗_p → ℂ`
+  agreeing on `T(p)`, `T_1(p²)` and `T_0(p²)` are equal.
 -/
 
 open DoubleCoset
@@ -221,8 +221,8 @@ lemma mem_of_heckeGenerators (S : Submodule ℂ (localSiegelHeckeRing (Fin 2) p)
     rw [← smul_single_one]
     exact S.smul_mem c (key _ a s t rfl)
 
-/-- **Two `ℂ`-linear ring homomorphisms on the local Hecke algebra of `Sp(4, ℤ)` agreeing on
-`T(p)`, `T_1(p²)` and `T_0(p²)` are equal**, by `SiegelUpperHalfSpace.mem_of_heckeGenerators`. -/
+/-- **Two `ℂ`-linear ring homomorphisms on the local Hecke algebra of `Sp(4, ℤ)` agreeing on `T(p)`,
+`T_1(p²)` and `T_0(p²)` are equal**, by `SiegelUpperHalfSpace.mem_of_heckeGenerators`. -/
 lemma ringHom_ext_of_heckeGenerators {f g : localSiegelHeckeRing (Fin 2) p →+* ℂ}
     (hf : ∀ (c : ℂ) x, f (c • x) = c * f x) (hg : ∀ (c : ℂ) x, g (c • x) = c * g x)
     (hT : f (single ℂ (heckeCosetDiag p 0 0 1) 1) = g (single ℂ (heckeCosetDiag p 0 0 1) 1))

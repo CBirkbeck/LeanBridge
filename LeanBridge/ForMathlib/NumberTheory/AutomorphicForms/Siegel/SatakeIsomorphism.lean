@@ -14,9 +14,9 @@ polynomials in `x_0, x_0 x_1, …`).
 Injectivity. By the elementary divisor theorem every double coset is `T(δ; a)` with dominant `a`,
 and `Ω(T(δ; a))` has a nonzero coefficient at the dominant weight `(δ; δ - a)`, while its other
 weights `(δ; δ - a')` with `a'` dominant have `a_0 + ⋯ + a_{k-1} ≤ a'_0 + ⋯ + a'_{k-1}` for every
-`k`, so a larger height `∑_k (a'_0 + ⋯ + a'_{k-1})` (`SiegelUpperHalfSpace.expHeight`). In a
-nonzero combination of double cosets, the coefficient at the dominant weight of one of least height
-does not cancel.
+`k`, so a larger height `∑_k (a'_0 + ⋯ + a'_{k-1})` (`SiegelUpperHalfSpace.expHeight`). In a nonzero
+combination of double cosets, the coefficient at the dominant weight of one of least height does not
+cancel.
 
 Image. A Weyl-invariant `f` has the same coefficient at a weight of the cone as at the dominant
 weight of its orbit (sign changes make `d_j ≥ δ - d_j`, a permutation sorts). Subtracting the
@@ -223,8 +223,8 @@ lemma eq_of_coeff_satakeMapUniv_dominantWeight_ne_zero (ha : ∀ j, a j ≤ δ) 
   simp only [dominantWeight, toAdd_ofAdd] at h'
   exact_mod_cast h'
 
-/-- **The universal Satake map is injective** (LMFDB `mf.siegel.lift`, through Satake's theorem):
-a nonzero combination of double cosets has, at the dominant weight of one of its double cosets of
+/-- **The universal Satake map is injective** (LMFDB `mf.siegel.lift`, through Satake's theorem): a
+nonzero combination of double cosets has, at the dominant weight of one of its double cosets of
 least height, a nonzero coefficient. -/
 lemma satakeMapUniv_injective : Function.Injective (satakeMapUniv p (n := n)) := by
   refine (injective_iff_map_eq_zero _).mpr fun T hT ↦ ?_
@@ -348,9 +348,9 @@ lemma exists_satakeMapUniv_eq_of_lt (N : ℕ) (hf : f ∈ weylInvariants n) (hc 
     refine Prod.ext (by simp [dominantWeight]) (funext fun j ↦ ?_)
     simp [dominantWeight]
 
-/-- **The image of the universal Satake map** (LMFDB `mf.siegel.lift`, through Satake's theorem):
-a Laurent polynomial is `Ω(T)` for some `T ∈ 𝓗_p` exactly when it is Weyl-invariant and supported
-on the cone `0 ≤ d_j ≤ δ`. -/
+/-- **The image of the universal Satake map** (LMFDB `mf.siegel.lift`, through Satake's theorem): a
+Laurent polynomial is `Ω(T)` for some `T ∈ 𝓗_p` exactly when it is Weyl-invariant and supported on
+the cone `0 ≤ d_j ≤ δ`. -/
 lemma exists_satakeMapUniv_eq_iff :
     (∃ T, satakeMapUniv p T = f) ↔ f ∈ weylInvariants n ∧ f ∈ coneAlgebra n := by
   refine ⟨?_, fun ⟨hf, hc⟩ ↦ exists_satakeMapUniv_eq_of_lt p ((n + 1) * (n *

@@ -69,9 +69,8 @@ lemma star_dotProduct_mulVec_eq_hermForm (hY : Y 1 0 = Y 0 1) :
 
 variable {Y}
 
-/-- **The lower bound of a positive definite form**:
-`(det Y / tr Y) (|s₀|² + |s₁|²) ≤ sᴴ Y s`, since
-`(tr Y) sᴴ Y s - (det Y) sᴴ s = ‖Y Re s‖² + ‖Y Im s‖²`. -/
+/-- **The lower bound of a positive definite form**: `(det Y / tr Y) (|s₀|² + |s₁|²) ≤ sᴴ Y s`,
+since `(tr Y) sᴴ Y s - (det Y) sᴴ s = ‖Y Re s‖² + ‖Y Im s‖²`. -/
 lemma det_div_trace_mul_le_hermForm (h₀ : 0 < Y 0 0 + Y 1 1) (hY : Y 1 0 = Y 0 1) :
     (Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0) / (Y 0 0 + Y 1 1) * (normSq (s 0) + normSq (s 1)) ≤
       hermForm Y s := by
@@ -121,8 +120,8 @@ private lemma transpose_im_eq : (Z.val.map im) 1 0 = (Z.val.map im) 0 1 := by
   have h : Z.val 1 0 = Z.val 0 1 := Z.val_one_zero
   simp [h]
 
-/-- The imaginary part of the upper-left entry of `gZ`:
-`Im (gZ)₀₀ |det(CZ + D)|² = sᴴ (Im Z) s`, for `s = (M₁₁, -M₁₀)` and `M = CZ + D`. -/
+/-- The imaginary part of the upper-left entry of `gZ`: `Im (gZ)₀₀ |det(CZ + D)|² = sᴴ (Im Z) s`,
+for `s = (M₁₁, -M₁₀)` and `M = CZ + D`. -/
 lemma im_topLeft_smul_mul_normSq : (topLeft (g • Z)).im * normSq (denom g Z.val).det =
     hermForm (Z.val.map im) (klingenVec Z g) := by
   have hD : normSq (denom g Z.val).det ≠ 0 :=
@@ -370,8 +369,8 @@ lemma norm_dual_vectorKlingenTerm_le_radius (hC : 0 ≤ C)
     (imLam_mul_norm_le_sqrt_hermForm _ Z) k
 
 variable (k j) in
-/-- The constant `λ^(-j) (K / λ)^k` of the estimate of the terms of the Klingen–Eisenstein
-series. -/
+/-- The constant `λ^(-j) (K / λ)^k` of the estimate of the terms of the Klingen–Eisenstein series.
+-/
 noncomputable def klingenConst (W : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=
   imLam W ^ (-(j : ℤ)) * (imK W / imLam W) ^ k
 

@@ -30,12 +30,12 @@ and `n = 11` a Kneser neighbour of `L` leads to a contradiction.
 The last step holds for `I_k ⊕ P`, with `k ≥ 1`, whenever `P` is a positive definite lattice of odd
 discriminant, every vector of `ℚP` is within norm `r` of `P`, and `k / 4 + r < 2`. For `P = E₈` the
 covering radius gives `r = 1`. Suppose that no unit vector `eᵢ` of `I_k` lies in the two-neighbour
-`L`, and let `(a,x) ∈ L` be a vector outside `I_k ⊕ P`. Each `aᵢ` is half an odd integer: `2aᵢ` is
+`L`, and let `(a, x) ∈ L` be a vector outside `I_k ⊕ P`. Each `aᵢ` is half an odd integer: `2aᵢ` is
 an integer, and if `aᵢ` were one, then `eᵢ` would lie in the dual of `L`, hence in `L`, as `L`
 contains `2eᵢ` and has odd index in its dual. Let `w ∈ P` be within norm `r` of `x`. Either
-`(a - (½,…,½),w)` or its sum with `e₁` lies in `L`, and subtracting it from `(a,x)` gives a vector
-`((±½,…,±½),x - w)` of `L`. Its norm is a positive integer and at most `k / 4 + r < 2`, so it is
-`1`.
+`(a - (½, …, ½), w)` or its sum with `e₁` lies in `L`, and subtracting it from `(a, x)` gives a
+vector `((±½, …, ±½), x - w)` of `L`. Its norm is a positive integer and at most `k / 4 + r < 2`, so
+it is `1`.
 
 ## Main results
 
@@ -101,9 +101,9 @@ lemma IsNeighbor.exists_form_eq_add_half (h : L.IsNeighbor N 2) (hd : Odd L.disc
 /-- **A two-neighbour `L` of `I_k ⊕ P` has a vector of norm `1`**, for `k ≥ 1`, if `P` is a positive
 definite lattice of odd discriminant, every vector of `ℚP` is within norm `r` of `P`, and
 `k / 4 + r < 2`. Here `I_k ⊕ P` is any lattice `N` given with an isometry. If no unit vector `eᵢ` of
-`I_k` lies in `L`, then a vector `(a,x) ∈ L` outside `N` has half-integral coordinates `aᵢ`
+`I_k` lies in `L`, then a vector `(a, x) ∈ L` outside `N` has half-integral coordinates `aᵢ`
 (`TauCeti.IntegralLattice.IsNeighbor.exists_form_eq_add_half`). For `w ∈ P` within norm `r` of `x`,
-either `(a - (½,…,½),w)` or its sum with `e₁` lies in `L`, and its difference with `(a,x)` has a
+either `(a - (½, …, ½), w)` or its sum with `e₁` lies in `L`, and its difference with `(a, x)` has a
 positive integral norm that is at most `k / 4 + r`. -/
 lemma IsNeighbor.nonempty_vectorsOfNorm_one (h : L.IsNeighbor N 2) {W : Type*} [AddCommGroup W]
     [Module ℚ W] {P : IntegralLattice W} (hP : P.IsPosDef) (hd : Odd P.discriminant)

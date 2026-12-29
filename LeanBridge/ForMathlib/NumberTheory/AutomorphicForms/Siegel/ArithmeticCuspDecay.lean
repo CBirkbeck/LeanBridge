@@ -193,8 +193,8 @@ lemma posDef_of_mem_cuspForms (hΓ : IsArithmetic Γ) (hF : F ∈ cuspForms ρ �
 
 /-- **A cusp form on an arithmetic subgroup decays exponentially on the Siegel set**, through every
 linear form: the support of its Fourier expansion is positive definite, and the entries of an
-element of the dual lattice lie in `(2 N)⁻¹ ℤ`, for `N` the factorial of the index of
-`Γ ∩ Sp(4, ℤ)` in `Sp(4, ℤ)`. -/
+element of the dual lattice lie in `(2 N)⁻¹ ℤ`, for `N` the factorial of the index of `Γ ∩ Sp(4, ℤ)`
+in `Sp(4, ℤ)`. -/
 lemma exists_norm_dual_le_of_mem_cuspForms_of_isArithmetic (hΓ : IsArithmetic Γ)
     (hF : F ∈ cuspForms ρ Γ 1) : ∃ c : ℝ, 0 < c ∧ ∀ φ : Dual ℂ V, ∃ C, 0 ≤ C ∧ ∀ Z ∈ siegelSet,
       ‖φ (F Z)‖ ≤ C * rexp (-c * ((Z.val 0 0).im + (Z.val 1 1).im)) := by

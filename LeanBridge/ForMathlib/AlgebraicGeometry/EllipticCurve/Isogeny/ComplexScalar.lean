@@ -11,7 +11,7 @@ import TauCeti.Analysis.SpecialFunctions.Elliptic.ScalarMap
 # Isogenies of complex elliptic curves and scalars of lattices
 
 A lattice `Λ` in `ℂ` has the elliptic curve `E_Λ : y² = x³ - (g₂ / 4) x - g₃ / 4`, and `z ∈ ℂ` has
-the point `P_Λ(z)` on it, which is `(℘(z),℘'(z) / 2)` for `z ∉ Λ` and the point at infinity `O` for
+the point `P_Λ(z)` on it, which is `(℘(z), ℘'(z) / 2)` for `z ∉ Λ` and the point at infinity `O` for
 `z ∈ Λ`. A morphism `f : E_Λ → E_Λ'` of elliptic curves (Tau Ceti's `TauCeti.Isogeny.Hom`, an
 algebraic notion) scales the invariant differential by a constant `c(f)`
 (`WeierstrassCurve.Affine.invariantDifferentialScalar`). This file proves that `f` is multiplication
@@ -92,7 +92,7 @@ lemma invariantDifferentialScalar_comp (g : Hom W₂ W₃) (f : Hom W₁ W₂) :
       pullbackDifferential_eq_invariantDifferentialScalar_smul, map_smul,
       pullbackDifferential_eq_invariantDifferentialScalar_smul, smul_smul]
 
-/-- **The constant of a change of variables `(u,r,s,t)` is `u`.** -/
+/-- **The constant of a change of variables `(u, r, s, t)` is `u`.** -/
 lemma invariantDifferentialScalar_variableChangeIsogeny (h : C • W₁ = W₂) :
     invariantDifferentialScalar (Hom.ofIsogeny (variableChangeIsogeny C h)) = C.u :=
   invariantDifferentialScalar_eq_iff.mpr <| by
@@ -148,7 +148,7 @@ lemma tendsto_eval_num_mul_denom_div
     mul_ne_zero X_ne_zero hw).mp <| h.comp_tendsto L.tendsto_weierstrassP_cobounded
 
 /-- **The local parameter along a morphism**: the local parameter `-x / y` of the image of the point
-`(℘(z),℘'(z) / 2)` under a morphism `f : E_Λ → E_Λ'` has the derivative `c(f)` at `z = 0`, where
+`(℘(z), ℘'(z) / 2)` under a morphism `f : E_Λ → E_Λ'` has the derivative `c(f)` at `z = 0`, where
 `c(f)` is the constant by which `f` scales the invariant differential. -/
 lemma hasDerivAt_localParameter_pointMap
     (f : Hom L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine) : HasDerivAt
@@ -198,7 +198,7 @@ lemma hasDerivAt_localParameter_pointMap
 
 /-- **A morphism of complex elliptic curves is multiplication by its constant** (Silverman VI.4.1):
 a morphism `f : E_Λ → E_Λ'` that scales the invariant differential by `c(f)` sends the point
-`(℘(z),℘'(z) / 2)` of `z ∈ ℂ` to the point of `c(f) z`. -/
+`(℘(z), ℘'(z) / 2)` of `z ∈ ℂ` to the point of `c(f) z`. -/
 lemma pointMap_weierstrassPoint (f : Hom L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine)
     (z : ℂ) : f.pointMap (L.weierstrassPoint z) =
       L'.weierstrassPoint (invariantDifferentialScalar f * z) := by

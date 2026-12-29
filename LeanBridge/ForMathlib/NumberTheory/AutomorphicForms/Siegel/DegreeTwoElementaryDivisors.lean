@@ -7,8 +7,8 @@ Let `p` be a prime and `S_p` the semigroup of integral symplectic similitudes of
 multiplier is a power of `p` (`SiegelUpperHalfSpace.heckeMonoidAt`). Every `x ∈ S_p` lies in the
 double coset `Γ diag(p^a, p^{a+s}, p^{a+2s+t}, p^{a+s+t}) Γ` of `Γ = Sp(4, ℤ)` for unique
 `a, s, t ≥ 0`, the coordinates being `(e_0, e_1, f_0, f_1)` (Andrianov, *Quadratic forms and Hecke
-operators*, §3.3, in degree `2`). So the double cosets `T(a, s, t)` form a basis of the local
-Hecke algebra of `Sp(4, ℤ)` at `p`: `T(p) = T(0, 0, 1)`, `T_1(p²) = T(0, 1, 0)` and
+operators*, §3.3, in degree `2`). So the double cosets `T(a, s, t)` form a basis of the local Hecke
+algebra of `Sp(4, ℤ)` at `p`: `T(p) = T(0, 0, 1)`, `T_1(p²) = T(0, 1, 0)` and
 `T_0(p²) = Γ (p 1₄) Γ = T(1, 0, 0)`, in the indexing
 `T_i(p²) = Γ diag(1_i, p 1_{2-i}, p² 1_i, p 1_{2-i}) Γ` of LMFDB `mf.siegel.hecke_operator`
 (`SiegelUpperHalfSpace.heckeTi`); Andrianov indexes the other way and writes the scalar `T_2(p²)`.
@@ -20,9 +20,9 @@ Existence is the case `g = 2` of the symplectic elementary divisor theorem
 `ℤ⁴`, the case `k = 0` of `SiegelUpperHalfSpace.exists_mem_lowFix_mulVec_eq_single`, where
 `Γ_0 = Sp(4, ℤ)`.
 
-Uniqueness. The determinant `p^{4a+4s+2t}`, the largest power `p^a` of `p` dividing every entry
-and the largest power `p^{2a+s}` dividing every `2 × 2` minor are invariants of the double coset.
-The last two (`SiegelUpperHalfSpace.EntriesDvd`, `SiegelUpperHalfSpace.MinorsDvd`) are moreover
+Uniqueness. The determinant `p^{4a+4s+2t}`, the largest power `p^a` of `p` dividing every entry and
+the largest power `p^{2a+s}` dividing every `2 × 2` minor are invariants of the double coset. The
+last two (`SiegelUpperHalfSpace.EntriesDvd`, `SiegelUpperHalfSpace.MinorsDvd`) are moreover
 superadditive under products, the minors by the expansion of a `2 × 2` minor of a product as a sum
 of products of `2 × 2` minors of the factors (the Cauchy–Binet formula for `2 × 2` minors).
 
@@ -36,10 +36,9 @@ of products of `2 × 2` minors of the factors (the Cauchy–Binet formula for `2
 
 ## Main results
 
-* `SiegelUpperHalfSpace.exists_mem_mulVec_eq_single`: `Sp(4, ℤ)` acts transitively on the
-  primitive vectors of `ℤ⁴`.
-* `SiegelUpperHalfSpace.exists_eq_heckeCosetDiag`: every double coset of `S_p` is some
-  `T(a, s, t)`.
+* `SiegelUpperHalfSpace.exists_mem_mulVec_eq_single`: `Sp(4, ℤ)` acts transitively on the primitive
+  vectors of `ℤ⁴`.
+* `SiegelUpperHalfSpace.exists_eq_heckeCosetDiag`: every double coset of `S_p` is some `T(a, s, t)`.
 * `SiegelUpperHalfSpace.heckeCosetDiag_injective`: the exponents `(a, s, t)` are unique.
 -/
 
@@ -206,9 +205,9 @@ def symplecticDiag (a s t : ℕ) : heckeMonoidAt (Fin 2) p :=
     (diagExp_mul_diagExp a s t)
 
 variable (p) in
-/-- The double coset `T(a, s, t) = Γ diag(p^a, p^{a+s}, p^{a+2s+t}, p^{a+s+t}) Γ` of
-`Γ = Sp(4, ℤ)`, an element of the basis of the local Hecke algebra at `p`: `T(p)` is `T(0, 0, 1)`,
-`T_1(p²)` is `T(0, 1, 0)` and the scalar `T_0(p²) = Γ (p 1₄) Γ` is `T(1, 0, 0)`. -/
+/-- The double coset `T(a, s, t) = Γ diag(p^a, p^{a+s}, p^{a+2s+t}, p^{a+s+t}) Γ` of `Γ = Sp(4, ℤ)`,
+an element of the basis of the local Hecke algebra at `p`: `T(p)` is `T(0, 0, 1)`, `T_1(p²)` is
+`T(0, 1, 0)` and the scalar `T_0(p²) = Γ (p 1₄) Γ` is `T(1, 0, 0)`. -/
 def heckeCosetDiag (a s t : ℕ) : HeckeCoset (heckeMonoidAt (Fin 2) p) Γ₂ Γ₂ :=
   HeckeCoset.mk _ _ (symplecticDiag p a s t)
 

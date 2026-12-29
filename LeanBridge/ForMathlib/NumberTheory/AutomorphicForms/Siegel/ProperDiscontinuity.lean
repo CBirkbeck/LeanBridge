@@ -233,9 +233,9 @@ private lemma star_mulVec_dotProduct_eq (τ : SiegelUpperHalfSpace l) (m : l) :
   rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, e]
   simp [dotProduct, Pi.single_apply]
 
-/-- **The elements of `Sp(2g, ℝ)` moving a compact set into a compact set are bounded**: if
-`τ ∈ K` and `γτ ∈ L` for `γ = (a, b; c, d)`, then `Im τ = Jᴴ Im(γτ) J` for `J = cτ + d` bounds `J`,
-then `aτ + b = (γτ) J` is bounded, and a row of `γ` is recovered from these. -/
+/-- **The elements of `Sp(2g, ℝ)` moving a compact set into a compact set are bounded**: if `τ ∈ K`
+and `γτ ∈ L` for `γ = (a, b; c, d)`, then `Im τ = Jᴴ Im(γτ) J` for `J = cτ + d` bounds `J`, then
+`aτ + b = (γτ) J` is bounded, and a row of `γ` is recovered from these. -/
 lemma exists_abs_apply_le_of_isCompact (hK : IsCompact K) (hL : IsCompact L) : ∃ M : ℝ,
     ∀ γ : symplecticGroup l ℝ, ∀ τ ∈ K, γ • τ ∈ L → ∀ x y, |(γ : Matrix (l ⊕ l) (l ⊕ l) ℝ) x y| ≤
       M := by

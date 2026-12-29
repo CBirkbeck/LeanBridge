@@ -409,10 +409,10 @@ private lemma apply_eq_zero_of_det_eq_zero (hF : F ∈ modularForms ρ (integral
   rw [map_zero, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self] at h₂
   exact h₂.symm
 
-/-- **Forms with vanishing Siegel operator have positive definite support**: for
-`F ∈ M_ρ(Sp(4, ℤ))` with `Φ(F) = 0` and Fourier coefficients `a`, one has `a(n) ≠ 0` only for
-positive definite `n`. By the uniqueness of the series of `Φ(F)` one has `a(n) = 0` for `n₁₁ = 0`,
-and each singular `n` is `Uᵀ n' U` for such an `n'` and some `U ∈ GL(2, ℤ)`. -/
+/-- **Forms with vanishing Siegel operator have positive definite support**: for `F ∈ M_ρ(Sp(4, ℤ))`
+with `Φ(F) = 0` and Fourier coefficients `a`, one has `a(n) ≠ 0` only for positive definite `n`. By
+the uniqueness of the series of `Φ(F)` one has `a(n) = 0` for `n₁₁ = 0`, and each singular `n` is
+`Uᵀ n' U` for such an `n'` and some `U ∈ GL(2, ℤ)`. -/
 lemma posDef_of_siegelOperatorVanishes [FiniteDimensional ℂ V]
     (hF : F ∈ modularForms ρ (integral (Fin 2)) 1)
     (hb : HasSiegelFourierExpansion (integral (Fin 2)) F b) (hv : SiegelOperatorVanishes F)

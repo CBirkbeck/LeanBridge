@@ -6,11 +6,11 @@ import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 /-!
 # Fundamental domains of arithmetic subgroups on the Siegel upper half-space
 
-An arithmetic subgroup `Γ` of `Sp(2g, ℚ)` has a measurable fundamental domain on the Siegel
-upper half-space `ℋ_g`, in every degree, for the invariant measure `det(Y)^{-g-1} dX dY`. It acts
-properly discontinuously (`SiegelUpperHalfSpace.properlyDiscontinuousSMul_transformationGroup`), so
-by the general construction of Tau Ceti it suffices that the points with a nontrivial stabilizer
-form a null set. The fixed points of `γ = (a, b; c, d)` satisfy `aZ + b = Z(cZ + d)`, whose real and
+An arithmetic subgroup `Γ` of `Sp(2g, ℚ)` has a measurable fundamental domain on the Siegel upper
+half-space `ℋ_g`, in every degree, for the invariant measure `det(Y)^{-g-1} dX dY`. It acts properly
+discontinuously (`SiegelUpperHalfSpace.properlyDiscontinuousSMul_transformationGroup`), so by the
+general construction of Tau Ceti it suffices that the points with a nontrivial stabilizer form a
+null set. The fixed points of `γ = (a, b; c, d)` satisfy `aZ + b = Z(cZ + d)`, whose real and
 imaginary parts are polynomial equations in the coordinates of `Z = X + iY`. So they form a null
 set, unless these polynomials vanish identically, in which case `γ` acts trivially.
 

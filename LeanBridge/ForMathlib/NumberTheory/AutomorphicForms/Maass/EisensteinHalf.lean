@@ -21,7 +21,7 @@ series of a non-holomorphic automorphic form (LMFDB `lfunction.history.maass`,
 `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`).
 
 The proof follows Maass. For `v > 0` the theta series
-`Θ(v, z) = ∑_{(m,n) ∈ ℤ²} χ⁻¹(n) exp(-π |mNz + n|² / (N² v y))` satisfies `Θ(v, γz) = χ(d) Θ(v, z)`
+`Θ(v, z) = ∑_{(m, n) ∈ ℤ²} χ⁻¹(n) exp(-π |mNz + n|² / (N² v y))` satisfies `Θ(v, γz) = χ(d) Θ(v, z)`
 for `γ = [a, b; c, d]` in `Γ₀(N)`, as `γ` permutes the pairs `(m, n)`. Poisson summation in `n`,
 class by class modulo `N`, and the Gauss sum `τ` of `χ⁻¹` give `Θ(v, z) = 2τ √(vy) S(v, z)`, where
 `S(v, z) = ∑_{k ≥ 1} χ(k) e^{-πyk²v} + 2 ∑_{m, k ≥ 1} χ(k) cos(2πkmx) e^{-πy(k²v + m²/v)}`.
@@ -59,7 +59,7 @@ namespace UpperHalfPlane
 variable {N : ℕ} {χ : DirichletCharacter ℂ N} {v : ℝ} {γ : SL(2, ℤ)}
 
 variable (χ v) in
-/-- The theta series `∑_{(m,n) ∈ ℤ²} χ(n) exp(-π |mNz + n|² / (N² v Im z))`. -/
+/-- The theta series `∑_{(m, n) ∈ ℤ²} χ(n) exp(-π |mNz + n|² / (N² v Im z))`. -/
 private noncomputable def planarTheta (z : ℍ) : ℂ :=
   ∑' p : ℤ × ℤ, χ p.2 * rexp (-π / (N ^ 2 * v) * (‖(p.1 * N * z + p.2 : ℂ)‖ ^ 2 / z.im))
 

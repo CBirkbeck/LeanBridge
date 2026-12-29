@@ -14,8 +14,8 @@ are theta series of lattices: with the Gram matrices `A₂`, `E₆`, `E₆^* = 3
 `α₁ = θ_{A₂}`, `β₃ = θ_{E₆} - 10θ_{A₂}³ + 9θ_{E₆^*}`, `δ₃ = θ_{E₆} - 9θ_{E₆^*}` (weights 1, 3, 3 and
 character `ψ₃`), the cusp form `γ₄ = θ_{2S,P}` of weight 4 with a pluriharmonic coefficient `P`, and
 the cusp form `χ₁₄` of weight 14 and character `ψ₃`, a Jacobian of the other four. With
-`B = ℂ[α₁, β₃, γ₄, δ₃]`, the four being algebraically independent, and
-`C = ℂ[α₁², β₃², γ₄, δ₃²]`, over which `B` is free with basis the `α₁^a β₃^b δ₃^d`, `a, b, d ≤ 1`,
+`B = ℂ[α₁, β₃, γ₄, δ₃]`, the four being algebraically independent, and `C = ℂ[α₁², β₃², γ₄, δ₃²]`,
+over which `B` is free with basis the `α₁^a β₃^b δ₃^d`, `a, b, d ≤ 1`,
 `M_*(Γ₀(3)) = B^even ⊕ B^odd χ₁₄` and `⊕_k M_k(Γ₀(3), ψ₃) = B^odd ⊕ B^even χ₁₄`, the exponents
 `even` and `odd` referring to the weight. The structure theorems are stated here, not proved; the
 statement on the generators is proved in `IbukiyamaLevelThreeGenerators.lean`, and
@@ -25,9 +25,9 @@ which need Ibukiyama's dimension formulas.
 The knowls' formulas were checked exactly on Fourier coefficients `a(n, r, m)` of
 `e^{2πi(nτ + rz + mω)}`, computed by counting lattice vectors. Corrections:
 * the knowls' `P` is not homogeneous, and not pluriharmonic; with the first term squared,
-  `P = (x₁y₃ - x₃y₁)² + (x₂y₄ - x₄y₂)² - (x₁y₄ - x₄y₁ + x₃y₂ - x₂y₃ + x₁y₂ - x₂y₁)²` is
-  homogeneous of degree 2 in the `2 × 2` minors of `(x | y)`, as the weight `4 = 4/2 + 2` of `γ₄`
-  needs, and pluriharmonic with respect to `2S` (`isPluriharmonic_P`);
+  `P = (x₁y₃ - x₃y₁)² + (x₂y₄ - x₄y₂)² - (x₁y₄ - x₄y₁ + x₃y₂ - x₂y₃ + x₁y₂ - x₂y₁)²` is homogeneous
+  of degree 2 in the `2 × 2` minors of `(x | y)`, as the weight `4 = 4/2 + 2` of `γ₄` needs, and
+  pluriharmonic with respect to `2S` (`isPluriharmonic_P`);
 * `S` has half-integral entries, and `θ_{S,P}` is `∑ P(N) e^{2πi tr(NᵀSNΩ)} = θ_{2S,P}`, where
   `2S ≅ A₂ ⊕ A₂` is even (with `θ_{2S} = θ_{A₂}²`, checked);
 * `α₁`, `β₃`, `δ₃` are not cusp forms, as the knowls' `S₁(Γ₀(3), ψ₃)`, `S₃(Γ₀(3), ψ₃)` say: their
@@ -35,10 +35,10 @@ The knowls' formulas were checked exactly on Fourier coefficients `a(n, r, m)` o
   `M₁(Γ₀(3), ψ₃)` and `M₃(Γ₀(3), ψ₃)`;
 * in the determinant defining `χ₁₄`, the first row must be `(kᵢFᵢ) = (α₁, 3β₃, 4γ₄, 3δ₃)` for the
   Jacobian to be modular: the knowls' `4γ₄/2` and `3δ₄` are typos. With this row the knowls'
-  normalisation `2⁻⁹ 3⁻¹⁰ (2πi)⁻³` gives `χ₁₄` the Fourier coefficient `1` at
-  `e^{2πi(2τ + z + 3ω)}` and `-1` at `e^{2πi(3τ + z + 2ω)}`, its only nonzero coefficients
-  `a(n, r, m)` with `n, m ≤ 3` and `r > 0` (the entry `4γ₄` does not contribute to them, so they
-  do not distinguish it from the knowls' `4γ₄/2`; the row is forced by modularity).
+  normalisation `2⁻⁹ 3⁻¹⁰ (2πi)⁻³` gives `χ₁₄` the Fourier coefficient `1` at `e^{2πi(2τ + z + 3ω)}`
+  and `-1` at `e^{2πi(3τ + z + 2ω)}`, its only nonzero coefficients `a(n, r, m)` with `n, m ≤ 3` and
+  `r > 0` (the entry `4γ₄` does not contribute to them, so they do not distinguish it from the
+  knowls' `4γ₄/2`; the row is forced by modularity).
 
 ## Main definitions
 
@@ -91,8 +91,8 @@ end SymplecticGroup
 namespace SiegelUpperHalfSpace
 
 /-- The module `⊕_{k ≥ 0} M_k(Γ, ψ)` of scalar-valued Siegel modular forms of degree `n` with
-character `ψ` on `Γ` (LMFDB `mf.siegel.family.gamma0_3_psi_3`), as the sum of the spaces
-`M_k(Γ, ψ)` in the functions on `ℋ_n`; for `ψ = 1` it is the graded ring `gradedModularForms Γ`. -/
+character `ψ` on `Γ` (LMFDB `mf.siegel.family.gamma0_3_psi_3`), as the sum of the spaces `M_k(Γ, ψ)`
+in the functions on `ℋ_n`; for `ψ = 1` it is the graded ring `gradedModularForms Γ`. -/
 noncomputable def gradedModularFormsChar {n : ℕ} (Γ : Subgroup (symplecticGroup (Fin n) ℚ))
     (ψ : Γ →* ℂˣ) : Submodule ℂ (SiegelUpperHalfSpace (Fin n) → ℂ) :=
   ⨆ k : ℕ, modularForms (TauCeti.detPowerRep ℂ n k) Γ ψ
@@ -111,8 +111,8 @@ def E6 : Matrix (Fin 6) (Fin 6) ℚ :=
     0, 0, 0, -1, 2, 0; 0, 0, -1, 0, 0, 2]
 
 /-- The Gram matrix `E₆^* = 3E₆⁻¹` of the dual lattice of `E₆`, scaled by `3` (LMFDB
-`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`), an even matrix of determinant
-`3⁵`. -/
+`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`), an even matrix of determinant `3⁵`.
+-/
 noncomputable def E6dual : Matrix (Fin 6) (Fin 6) ℚ :=
   (3 : ℚ) • E6⁻¹
 
@@ -198,8 +198,8 @@ noncomputable def delta3 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   latticeTheta E6 1 - (9 : ℂ) • latticeTheta E6dual 1
 
 /-- The cusp form `γ₄ = θ_{S,P} = ∑ P(N) e^{2πi tr(NᵀSNΩ)}` of weight 4 on `Γ₀(3)` (LMFDB
-`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`), the theta series of the even
-matrix `2S` with the pluriharmonic coefficient `P`. -/
+`mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`), the theta series of the even matrix
+`2S` with the pluriharmonic coefficient `P`. -/
 noncomputable def gamma4 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   latticeTheta ((2 : ℚ) • S) P
 

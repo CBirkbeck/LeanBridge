@@ -19,7 +19,7 @@ of `Γ₀(4)`:
   `θ₀₀₁₀`, `θ₀₀₁₁` and multiplies `χ₅` by `det(D)⁵`, by the sign bookkeeping of `χ₅` under
   `P(ℤ) ∩ Γ[2]`. The swap `σ` of the coordinates and the rotation `ε` by `(1, 1; 0, 1)` act on the
   characteristics by `(a, b, c, d) ↦ (b, a, d, c)` and `(a, b, c, d) ↦ (a, a + b, c - d, d)`: `σ`
-  fixes `χ₅` and `f₃` and negates `f₆`, and `ε` negates `χ₅` (through `θ_{(1,1),(-1,1)} = -θ₁₁₁₁`)
+  fixes `χ₅` and `f₃` and negates `f₆`, and `ε` negates `χ₅` (through `θ_{(1, 1),(-1, 1)} = -θ₁₁₁₁`)
   and `f₆` and fixes `f₃`. These elements generate `P(ℤ)`, since `σ` and `ε` reduce to generators of
   `GL(2, ℤ/2ℤ)`.
 

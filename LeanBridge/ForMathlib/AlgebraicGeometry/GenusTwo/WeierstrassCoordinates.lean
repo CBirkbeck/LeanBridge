@@ -280,7 +280,7 @@ structure IsWeierstrassCoordinates : Prop where
   finrank_adjoin : Module.finrank K⟮x⟯ F = 2
   /-- `y` does not lie in `K(x)`. -/
   notMem_adjoin : y ∉ K⟮x⟯
-  /-- `(x,y)` satisfies the equation `y² + h(x)y = f(x)`. -/
+  /-- `(x, y)` satisfies the equation `y² + h(x)y = f(x)`. -/
   equation : y ^ 2 + aeval x E.h * y = aeval x E.f
 
 /-- **A function `x` with `[F : K(x)] = 2` is the first of some Weierstrass coordinates**, for an

@@ -19,7 +19,7 @@ isogenous to its conjugate over an algebraic closure, but not over `ℚ(√2)`.
 * The curve `y² = x³ + 2√2 x² + (1 + √2) x` has the `j`-invariant `60992 - 43136√2`, which is not in
   `ℚ`, so no curve that is isomorphic to it over an algebraic closure is a base-change curve from
   `ℚ`. It is a `ℚ`-curve because it is isogenous to its conjugate `y² = x³ - 2√2 x² + (1 - √2) x`:
-  the quotient of a curve `y² = x³ + a x² + b x` by the point `(0,0)` of order two is
+  the quotient of a curve `y² = x³ + a x² + b x` by the point `(0, 0)` of order two is
   `y² = x³ - 2a x² + (a² - 4b) x` (Silverman III.4.5), which for `a = 2√2` and `b = 1 + √2` is
   `y² = x³ - 4√2 x² + (4 - 4√2) x`, and scaling by `u = √2` takes it to the conjugate.
 * The curve `E : y² = x³ + (1 + √2) x` is a `ℚ`-curve because its `j`-invariant is `1728 ∈ ℚ`, but
@@ -78,7 +78,7 @@ lemma IsBaseChangeCurve.isQCurve [CharZero F] [W.IsElliptic] (hW : W.IsBaseChang
 
 variable (W) in
 /-- The curve `y² = x³ - 2 a₂ x² + (a₂² - 4 a₄) x`, the quotient of `y² = x³ + a₂ x² + a₄ x` by the
-point `(0,0)` of order two (Silverman III.4.5). -/
+point `(0, 0)` of order two (Silverman III.4.5). -/
 def twoIsogenyCurve : WeierstrassCurve F :=
   ⟨0, -2 * W.a₂, 0, W.a₂ ^ 2 - 4 * W.a₄, 0⟩
 
@@ -101,7 +101,7 @@ lemma equation_twoIsogeny (h : W.a₆ = 0) :
       genericY_sq_eq h
 
 variable [W.IsCharNeTwoNF] in
-/-- The isogeny `(x,y) ↦ (y² / x²,y (a₄ - x²) / x²)` from a curve `y² = x³ + a₂ x² + a₄ x` to
+/-- The isogeny `(x, y) ↦ (y² / x², y (a₄ - x²) / x²)` from a curve `y² = x³ + a₂ x² + a₄ x` to
 `y² = x³ - 2 a₂ x² + (a₂² - 4 a₄) x` (Silverman III.4.5). Its degree is `2` if `a₄ ≠ 0`
 (`WeierstrassCurve.degree_twoIsogeny`). -/
 noncomputable def twoIsogeny (h : W.a₆ = 0) : Isogeny W.toAffine W.twoIsogenyCurve.toAffine where

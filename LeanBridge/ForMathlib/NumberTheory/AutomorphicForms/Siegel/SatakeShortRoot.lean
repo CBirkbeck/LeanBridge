@@ -26,8 +26,8 @@ Satake map of every double coset is invariant under the transposition of `x_k` a
 
 * `SiegelUpperHalfSpace.exists_borelRep_smul_eq`: the representatives in the Borel subgroup of the
   right cosets moved by an element of `Γ`.
-* `SiegelUpperHalfSpace.domCongr_weylPerm_swap_satakeMapUniv`: the universal Satake map of a
-  double coset is invariant under the transposition of two consecutive coordinates.
+* `SiegelUpperHalfSpace.domCongr_weylPerm_swap_satakeMapUniv`: the universal Satake map of a double
+  coset is invariant under the transposition of two consecutive coordinates.
 -/
 
 open Matrix DoubleCoset MonoidAlgebra
@@ -194,8 +194,8 @@ lemma pairBlock_map {S : Type*} [CommRing S] (f : R →+* S) :
     Matrix.map_one _ (map_zero f) (map_one f)]
 
 /-- The **integral symplectic matrix `(U, 0; 0, U⁻ᵀ)`**, `U` acting by `h ∈ SL(2, ℤ)` on the
-coordinates `(e_k, e_{k'})` (LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake
-map). -/
+coordinates `(e_k, e_{k'})` (LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake map).
+-/
 def shortEmbedSp : SL(2, ℤ) →* symplecticGroup (Fin n) ℤ where
   toFun h := ⟨fromBlocks (pairBlock hkk' (h : Matrix (Fin 2) (Fin 2) ℤ)) 0 0
     (pairBlock hkk' ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))ᵀ, by
@@ -243,9 +243,9 @@ section Parabolic
 
 variable (k k' : Fin n)
 
-/-- The **parabolic subgroup of the transposition of `k` and `k'`** (LMFDB `mf.siegel.lift`,
-through the Weyl invariance of the Satake map): the `(A, B; 0, D)` whose block `A` is upper
-triangular but for its entry `(k', k)`. -/
+/-- The **parabolic subgroup of the transposition of `k` and `k'`** (LMFDB `mf.siegel.lift`, through
+the Weyl invariance of the Satake map): the `(A, B; 0, D)` whose block `A` is upper triangular but
+for its entry `(k', k)`. -/
 def IsShortParabolic (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) : Prop :=
   x.toBlocks₂₁ = 0 ∧ x.toBlocks₁₁.BlockTriangular fun a ↦ if a = k' then k else a
 
@@ -355,9 +355,9 @@ lemma map_shortBlockZ (hx : x ∈ (Int.castRingHom ℚ).mapMatrix.range) :
   simp [shortBlockZ, shortBlock]
 
 variable (k k') in
-/-- The **outer weight**, `(δ; d)` with `d_k` and `d_{k'}` replaced by `δ` (LMFDB
-`mf.siegel.lift`, through the Weyl invariance of the Satake map): the part of the valuation of a
-representative in the Borel subgroup that the embedded `SL(2, ℤ)` does not change. -/
+/-- The **outer weight**, `(δ; d)` with `d_k` and `d_{k'}` replaced by `δ` (LMFDB `mf.siegel.lift`,
+through the Weyl invariance of the Satake map): the part of the valuation of a representative in the
+Borel subgroup that the embedded `SL(2, ℤ)` does not change. -/
 def shortOutWeight (μ : SatakeWeight n) : SatakeWeight n :=
   .ofAdd (μ.toAdd.1, fun j ↦ if j = k ∨ j = k' then μ.toAdd.1 else μ.toAdd.2 j)
 
@@ -685,14 +685,14 @@ lemma exists_natAbs_det_shortBlockZ (hk : (k' : ℕ) = k + 1) {b : siegelBorel n
     mul_zero, sub_zero, Int.natAbs_mul, pow_add]
   exact congrArg₂ (· * ·) ha ha'
 
-/-- **The universal Satake map is invariant under the transposition of two consecutive
-coordinates** (LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake map): for
-`k' = k + 1`, the universal Satake map `Ω(ΓαΓ)` of every double coset of the local Hecke algebra of
-`Sp(2g, ℤ)` at `p` is fixed by the exchange of `x_k` and `x_{k'}`. The embedded `SL(2, ℤ)` on
-`(e_k, e_{k'})` acts on the right cosets; the representatives in the Borel subgroup change by right
-multiplication of their block at `(k, k')` up to `GL(2, ℤ)` on the left, their other valuations do
-not change, and the rank-one count `SiegelUpperHalfSpace.sum_mul_hnfData_eq` applies, the shifts
-`p^{-(g-k)}` and `p^{-(g-k')}` differing by one power of `p`. -/
+/-- **The universal Satake map is invariant under the transposition of two consecutive coordinates**
+(LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake map): for `k' = k + 1`, the
+universal Satake map `Ω(ΓαΓ)` of every double coset of the local Hecke algebra of `Sp(2g, ℤ)` at `p`
+is fixed by the exchange of `x_k` and `x_{k'}`. The embedded `SL(2, ℤ)` on `(e_k, e_{k'})` acts on
+the right cosets; the representatives in the Borel subgroup change by right multiplication of their
+block at `(k, k')` up to `GL(2, ℤ)` on the left, their other valuations do not change, and the
+rank-one count `SiegelUpperHalfSpace.sum_mul_hnfData_eq` applies, the shifts `p^{-(g-k)}` and
+`p^{-(g-k')}` differing by one power of `p`. -/
 lemma domCongr_weylPerm_swap_satakeMapUniv (hk : (k' : ℕ) = k + 1) :
     domCongr ℂ ℂ (weylPerm (Equiv.swap k k')) (satakeMapUniv p (single ℂ D 1)) =
       satakeMapUniv p (single ℂ D 1) := by

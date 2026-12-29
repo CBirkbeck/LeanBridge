@@ -13,10 +13,10 @@ sum over all of `ℤ⁵` needs `k > 5`.
 The points with `p₀ p₄ ≠ 0` are fibred over `q = (p₁, p₂, p₃) ∈ ℤ³`. For given `q`, the integer
 `m = p₀ p₄ = -(p₂² + p₁ p₃)` is nonzero, with `|m| ≤ 2 ‖q‖²`, so that the fibre has at most
 `2 d(|m|)` points, one for each divisor `p₀` of `m` (Tau Ceti's `Int.card_divisors` counts them),
-and each of them has `‖p‖ ≥ ‖q‖`. The divisor bound `d(n)³ ≤ 8⁴ n` then gives at most
-`64 ‖q‖^{2/3}` points, so that the sum over a fibre is at most `64 ‖q‖^{-10/3}`, whose sum over `ℤ³`
-converges. The points with `p₀ p₄ = 0` are fibred over `(p₁, p₃, p₀ + p₄) ∈ ℤ³`, with at most four
-points in a fibre, as `p₂` is determined up to its sign.
+and each of them has `‖p‖ ≥ ‖q‖`. The divisor bound `d(n)³ ≤ 8⁴ n` then gives at most `64 ‖q‖^{2/3}`
+points, so that the sum over a fibre is at most `64 ‖q‖^{-10/3}`, whose sum over `ℤ³` converges. The
+points with `p₀ p₄ = 0` are fibred over `(p₁, p₃, p₀ + p₄) ∈ ℤ³`, with at most four points in a
+fibre, as `p₂` is determined up to its sign.
 
 ## Main results
 

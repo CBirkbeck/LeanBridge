@@ -6,11 +6,11 @@ import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 # The theta function of the lattice `ℤ τ + ℤ`
 
 For `τ` in the upper half plane, the positive definite binary quadratic form
-`Q_τ(c,d) = |c τ + d| ^ 2 / Im τ` has determinant `1`. This file studies its theta function
-`θ_τ(t) = ∑_{(c,d)} exp (-π Q_τ(c,d) t)`, for `t > 0`. By Poisson summation in the variable `d` it
+`Q_τ(c, d) = |c τ + d| ^ 2 / Im τ` has determinant `1`. This file studies its theta function
+`θ_τ(t) = ∑_{(c, d)} exp (-π Q_τ(c, d) t)`, for `t > 0`. By Poisson summation in the variable `d` it
 satisfies `θ_τ(1 / t) = t θ_τ(t)`. On the standard fundamental domain of `SL₂(ℤ)` the difference
 `θ_τ(t) - 1` is at most a constant times `(Im τ / t) ^ n`, for every `n ≥ 2`, and its Mellin
-transform is `π ^ (-σ) Γ(σ) ∑_{(c,d)} Q_τ(c,d) ^ (-σ)`, the completed Epstein zeta function of
+transform is `π ^ (-σ) Γ(σ) ∑_{(c, d)} Q_τ(c, d) ^ (-σ)`, the completed Epstein zeta function of
 `Q_τ`.
 
 These are the properties of the kernel in the proof that the Rankin–Selberg L-function of two cusp
@@ -43,8 +43,8 @@ namespace RankinSelberg
 variable {τ : ℍ} {x : Fin 2 → ℤ} {t σ p q u : ℝ} {n : ℕ}
 
 variable (τ x) in
-/-- The positive definite quadratic form `Q_τ(c,d) = |c τ + d| ^ 2 / Im τ` of determinant `1`, at
-the vector `x = (c,d)`. -/
+/-- The positive definite quadratic form `Q_τ(c, d) = |c τ + d| ^ 2 / Im τ` of determinant `1`, at
+the vector `x = (c, d)`. -/
 noncomputable def normForm : ℝ :=
   ‖(x 0 : ℂ) * τ + x 1‖ ^ 2 / τ.im
 
@@ -87,7 +87,7 @@ lemma exp_neg_normForm_le (hx : x ≠ 0) (ht : 0 < t) :
   field
 
 variable (τ t) in
-/-- The theta function `θ_τ(t) = ∑_{(c,d)} exp (-π |c τ + d| ^ 2 t / Im τ)` of the lattice
+/-- The theta function `θ_τ(t) = ∑_{(c, d)} exp (-π |c τ + d| ^ 2 t / Im τ)` of the lattice
 `ℤ τ + ℤ`. -/
 noncomputable def theta : ℝ :=
   ∑' x : Fin 2 → ℤ, exp (-π * normForm τ x * t)
@@ -287,7 +287,7 @@ lemma hasSum_mellin_theta_sub_one (hσ : 1 < σ) : HasSum
 
 variable (τ) in
 /-- **The Mellin transform of the theta function** of the lattice `ℤ τ + ℤ` is the completed Epstein
-zeta function `π ^ (-σ) Γ(σ) ∑_{(c,d)} (Im τ / |c τ + d| ^ 2) ^ σ`. -/
+zeta function `π ^ (-σ) Γ(σ) ∑_{(c, d)} (Im τ / |c τ + d| ^ 2) ^ σ`. -/
 lemma integral_rpow_mul_theta_sub_one (hσ : 1 < σ) : ∫ t in Ioi 0, t ^ (σ - 1) * (theta τ t - 1) =
     π ^ (-σ) * Gamma σ * (τ.im ^ σ * ∑' x, latticeTerm τ σ x) := by
   rw [← (hasSum_mellin_theta_sub_one τ hσ).tsum_eq, tsum_mul_left, tsum_mul_left]

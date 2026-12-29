@@ -338,8 +338,8 @@ lemma inv_conj_mem (hx : x ∈ heckeGammaOf (paramodularLevel (q * M))) :
 
 variable {p} (A' : AtkinLehnerParam (q * p) M)
 
-/-- The matrix `T = U diag(p, 1) U' / (q p) ∈ Γ₀(q M)`, for the Atkin–Lehner matrices `U` of
-`q M` and `U'` of `(q p) M`. -/
+/-- The matrix `T = U diag(p, 1) U' / (q p) ∈ Γ₀(q M)`, for the Atkin–Lehner matrices `U` of `q M`
+and `U'` of `(q p) M`. -/
 def productMatrix : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(p : ℤ) ^ 2 * q ^ 3 * A.a * A'.a + (M : ℤ) ^ 2 * A.b * A'.c,
     (M : ℤ) * (q * A.a * A'.b + A.b * A'.d);
@@ -482,8 +482,8 @@ private lemma mul_inv_mem_Gamma {n : ℕ} {γ δ : symplecticGroup (Fin 2) ℤ}
 
 /-- **Two Atkin–Lehner elements differ by an element of `K(N)`** (Roberts–Schmidt, §2: "a different
 choice of `γ_p` results in multiplying `u_p` from the left with an element of the principal
-congruence subgroup `Γ(N)`"), for `N = q M`, `q`, `M` coprime: if `u = γ D` and `v = δ D` are two
-of them, `δ γ⁻¹ ≡ 1` modulo `q` and modulo `M`. -/
+congruence subgroup `Γ(N)`"), for `N = q M`, `q`, `M` coprime: if `u = γ D` and `v = δ D` are two of
+them, `δ γ⁻¹ ≡ 1` modulo `q` and modulo `M`. -/
 lemma IsAtkinLehnerElementAt.mul_inv_mem {u v : gspPlusGL (Fin 2)} (hc : Nat.Coprime q M)
     (hu : IsAtkinLehnerElementAt q M u) (hv : IsAtkinLehnerElementAt q M v) :
     (v : GL (Fin 2 ⊕ Fin 2) ℚ) * (u : GL (Fin 2 ⊕ Fin 2) ℚ)⁻¹ ∈

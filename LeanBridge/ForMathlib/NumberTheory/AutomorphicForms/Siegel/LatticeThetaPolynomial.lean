@@ -98,8 +98,8 @@ lemma hasSum_taylorCoeff_latticeTheta (hQ : Q.PosDef) : HasSum (fun X : Matrix �
   ring1
 
 /-- **The odd Taylor coefficients of `θ_{Q,P}` along the diagonal vanish** when
-`P(x, -y) = P(x, y)`: `X = (x, y) ↦ (x, -y)` leaves `P(X)` and the diagonal of `XᵀQX` unchanged
-and changes the sign of the off-diagonal entry. -/
+`P(x, -y) = P(x, y)`: `X = (x, y) ↦ (x, -y)` leaves `P(X)` and the diagonal of `XᵀQX` unchanged and
+changes the sign of the off-diagonal entry. -/
 lemma taylorCoeff_latticeTheta_eq_zero_of_odd (hQ : Q.PosDef)
     (hP : ∀ t : ι × Fin 2 → ℂ, eval (fun p ↦ (-1) ^ (p.2 : ℕ) * t p) P = eval t P) (hi : Odd i) :
     taylorCoeff (latticeTheta Q P) i τ ω = 0 := by

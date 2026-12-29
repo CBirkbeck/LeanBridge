@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoTaylo
 # Leading Taylor coefficients of Siegel modular forms of degree 2
 
 Let `F` be a Siegel modular form of weight `k` on `Sp(4, ℤ)`, with the Taylor expansion
-`F(τ, z; z, ω) = ∑ f_i(τ, ω) z^i` along the diagonal. If `f_i = 0` for `i < ν`, then
-`ω ↦ f_ν(τ, ω)` is a modular form of weight `k + ν` on `SL(2, ℤ)` for every `τ`, and so is
-`τ ↦ f_ν(τ, ω)`, as `f_ν(ω, τ) = (-1)^k f_ν(τ, ω)`. For the transformation law, divide
+`F(τ, z; z, ω) = ∑ f_i(τ, ω) z^i` along the diagonal. If `f_i = 0` for `i < ν`, then `ω ↦ f_ν(τ, ω)`
+is a modular form of weight `k + ν` on `SL(2, ℤ)` for every `τ`, and so is `τ ↦ f_ν(τ, ω)`, as
+`f_ν(ω, τ) = (-1)^k f_ν(τ, ω)`. For the transformation law, divide
 `F(τ - cz² / j, z / j; z / j, γω) = j^k F(τ, z; z, ω)`, where `γ = (a, b; c, d) ∈ SL(2, ℤ)` and
 `j = cω + d`, by `(z / j)^ν` and let `z → 0`. As `τ - cz² / j` moves with `z`, this needs Taylor's
 formula uniformly in a neighbourhood of `τ`, which follows from the Fourier expansion by dominated

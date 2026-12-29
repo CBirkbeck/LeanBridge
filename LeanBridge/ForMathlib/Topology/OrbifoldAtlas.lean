@@ -5,24 +5,24 @@ import TauCeti.Topology.Algebra.ConstMulAction
 /-!
 # Geometric orbifolds
 
-Let a group `G` act on a topological space `X`. A **`(G,X)`-orbifold** is a Hausdorff space that is
+Let a group `G` act on a topological space `X`. A **`(G, X)`-orbifold** is a Hausdorff space that is
 locally the quotient of an open subset of `X` by a finite subgroup of `G`, in such a way that the
 coordinate changes lift locally to elements of `G`. An atlas of such charts on a space `M` is an
-`OrbifoldAtlas G X M`. When all its finite groups are trivial, it is an atlas of a `(G,X)`-manifold
+`OrbifoldAtlas G X M`. When all its finite groups are trivial, it is an atlas of a `(G, X)`-manifold
 in the sense of Tau Ceti's `TauCeti.smulGroupoid G X`. For hyperbolic 3-space `X = ℋ₃` and its group
 `G = PSL(2, ℂ)` of orientation-preserving isometries, these are the atlases of oriented hyperbolic
 3-orbifolds.
 
 The quotient `Γ \ X` by a subgroup `Γ` of `G` that acts properly discontinuously is a
-`(G,X)`-orbifold (`OrbifoldAtlas.quotient`), also when elements of `Γ` have fixed points. The finite
-group of the chart at the orbit of `x` is the stabiliser `Γₓ` of `x` in `Γ`. The inverse of this
-chart is the projection `Γₓ \ X → Γ \ X`, which is a homeomorphism from an open neighbourhood of the
-orbit of `x` onto an open set, since only the elements of `Γₓ` move a small neighbourhood of `x` to
-one that meets it.
+`(G, X)`-orbifold (`OrbifoldAtlas.quotient`), also when elements of `Γ` have fixed points. The
+finite group of the chart at the orbit of `x` is the stabiliser `Γₓ` of `x` in `Γ`. The inverse of
+this chart is the projection `Γₓ \ X → Γ \ X`, which is a homeomorphism from an open neighbourhood
+of the orbit of `x` onto an open set, since only the elements of `Γₓ` move a small neighbourhood of
+`x` to one that meets it.
 
 ## Main definitions
 
-* `OrbifoldAtlas`: an atlas of a `(G,X)`-orbifold.
+* `OrbifoldAtlas`: an atlas of a `(G, X)`-orbifold.
 * `OrbifoldAtlas.quotient`: the atlas of the quotient of `X` by a subgroup of `G` that acts properly
   discontinuously.
 
@@ -34,7 +34,7 @@ one that meets it.
 
 open Filter MulAction Set TauCeti Topology
 
-/-- An **atlas of a `(G,X)`-orbifold** on a Hausdorff space `M`, for a group `G` that acts on a
+/-- An **atlas of a `(G, X)`-orbifold** on a Hausdorff space `M`, for a group `G` that acts on a
 topological space `X` (Thurston, Section 13.2): `M` is covered by open sets, the sources of the
 charts, each homeomorphic by its chart to an open subset of the quotient of `X` by a finite subgroup
 of `G`, and the coordinate changes lift locally to elements of `G`. -/
@@ -83,7 +83,7 @@ lemma exists_openPartialHomeomorph (x : X) : ∃ e : OpenPartialHomeomorph
       fun _ ↦ rfl⟩
 
 /-- **The quotient of `X` by a subgroup `Γ` of `G` that acts properly discontinuously is a
-`(G,X)`-orbifold** (Thurston, Proposition 13.2.1). The charts are indexed by the points of `X`: the
+`(G, X)`-orbifold** (Thurston, Proposition 13.2.1). The charts are indexed by the points of `X`: the
 one at `x` is defined near the orbit of `x`, its finite group is the stabiliser of `x` in `Γ`, and
 it takes the orbit under `Γ` of a point near `x` to the orbit under this stabiliser. -/
 noncomputable def quotient : OrbifoldAtlas G X (orbitRel.Quotient Γ X) :=

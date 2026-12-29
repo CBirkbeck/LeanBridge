@@ -15,8 +15,8 @@ weighted projective model `y² + h(x, z)y = f(x, z)` is smooth of relative dimen
 
 The charts `D₊(z)` and `D₊(x)` of the model are the affine curves of the equation and of the
 equation at infinity `HyperellipticEquation.reflect`, with polynomials `x^(g + 1) h(1/x)` and
-`x^(2g + 2) f(1/x)`. By the chain rule, a singular point `(1/a,b)` of the equation at infinity is
-the singular point `(a,ba^(g + 1))` of the equation, so that neither affine curve has a singular
+`x^(2g + 2) f(1/x)`. By the chain rule, a singular point `(1/a, b)` of the equation at infinity is
+the singular point `(a, ba^(g + 1))` of the equation, so that neither affine curve has a singular
 point over `L`. By Hilbert's Nullstellensatz, polynomials over `K` without a common zero over `L`
 generate the unit ideal. Hence each affine equation generates the unit ideal together with its
 partial derivatives, which is the Jacobian criterion for its chart.
@@ -85,8 +85,8 @@ lemma reflect_map (φ : K →+* L) : (E.map φ).reflect = E.reflect.map φ := by
   ext1 <;> exact Polynomial.reflect_map ..
 
 /-- **A singular point of the equation at infinity away from infinity is a singular point of the
-equation**: if `(1/a,b)` is a singular point of `y² + x^(g + 1) h(1/x) y = x^(2g + 2) f(1/x)`, then
-`(a,ba^(g + 1))` is a singular point of `y² + h(x)y = f(x)`. -/
+equation**: if `(1/a, b)` is a singular point of `y² + x^(g + 1) h(1/x) y = x^(2g + 2) f(1/x)`, then
+`(a, ba^(g + 1))` is a singular point of `y² + h(x)y = f(x)`. -/
 lemma IsSingularPoint.of_reflect (ha : a ≠ 0) (h : E.reflect.IsSingularPoint a⁻¹ b) :
     E.IsSingularPoint a (b * a ^ (g + 1)) := by
   have h₁ : b ^ 2 + (E.h.reflect (g + 1)).eval a⁻¹ * b = (E.f.reflect (2 * g + 2)).eval a⁻¹ :=

@@ -91,10 +91,10 @@ private lemma norm_tsum_ite_le (hc : Summable fun n ↦ ‖c n‖)
       rw [norm_mul, e, Complex.norm_exp_ofReal_mul_I, mul_one]
       exact hB x hx
 
-/-- **A Fourier series with large frequencies is small inside the disc**: if
-`∑ c_n e^{2πi m_n x}`, with absolutely summable `c_n` and `m_n ≥ R` for `c_n ≠ 0`, is bounded by
-`B`, then `|∑ c_n l^{m_n}| ≤ B l^R / (1 - l)` for `0 ≤ l < 1`: the coefficient of each frequency is
-bounded by `B`. -/
+/-- **A Fourier series with large frequencies is small inside the disc**: if `∑ c_n e^{2πi m_n x}`,
+with absolutely summable `c_n` and `m_n ≥ R` for `c_n ≠ 0`, is bounded by `B`, then
+`|∑ c_n l^{m_n}| ≤ B l^R / (1 - l)` for `0 ≤ l < 1`: the coefficient of each frequency is bounded by
+`B`. -/
 lemma norm_tsum_mul_pow_le (hc : Summable fun n ↦ ‖c n‖) (hR : ∀ n, c n ≠ 0 → R ≤ m n) (hl₀ : 0 ≤ l)
     (hl₁ : l < 1) (hB : ∀ x ∈ Icc (0 : ℝ) 1, ‖∑' n, c n * cexp (2 * π * I * ((m n : ℂ) * x))‖ ≤ B) :
     ‖∑' n, c n * (l : ℂ) ^ m n‖ ≤ B * (l ^ R / (1 - l)) := by

@@ -24,8 +24,8 @@ coset is invariant under the sign change of the last coordinate.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.domCongr_weylSign_last_satakeMapUniv`: the universal Satake map of a
-  double coset is invariant under the sign change of the last coordinate.
+* `SiegelUpperHalfSpace.domCongr_weylSign_last_satakeMapUniv`: the universal Satake map of a double
+  coset is invariant under the sign change of the last coordinate.
 -/
 
 open Matrix DoubleCoset MonoidAlgebra
@@ -128,8 +128,8 @@ def IsLongParabolic (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) : Prop 
     (∀ a c : Fin n, a < c → x (.inr a) (.inr c) = 0) ∧
       ∀ a c : Fin n, ¬(a = j₀ ∧ c = j₀) → x (.inr a) (.inl c) = 0
 
-/-- The **`2 × 2` block of a matrix at the coordinates `(e_{j₀}, f_{j₀})`** (LMFDB
-`mf.siegel.lift`, through the Weyl invariance of the Satake map). -/
+/-- The **`2 × 2` block of a matrix at the coordinates `(e_{j₀}, f_{j₀})`** (LMFDB `mf.siegel.lift`,
+through the Weyl invariance of the Satake map). -/
 def longBlock (x : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℚ) : Matrix (Fin 2) (Fin 2) ℚ :=
   of fun i j ↦ x (![.inl j₀, .inr j₀] i) (![.inl j₀, .inr j₀] j)
 
@@ -246,8 +246,8 @@ def longOutWeight (μ : SatakeWeight n) : SatakeWeight n :=
   .ofAdd (μ.toAdd.1, Function.update μ.toAdd.2 j₀ 0)
 
 variable (j₀) in
-/-- The **block weight** `(0; d)` with `d_{j₀} = e` and `d_j = 0` otherwise (LMFDB
-`mf.siegel.lift`, through the Weyl invariance of the Satake map). -/
+/-- The **block weight** `(0; d)` with `d_{j₀} = e` and `d_j = 0` otherwise (LMFDB `mf.siegel.lift`,
+through the Weyl invariance of the Satake map). -/
 def longBlockWeight (e : ℕ) : SatakeWeight n :=
   .ofAdd (0, Pi.single j₀ (e : ℤ))
 
@@ -517,14 +517,14 @@ lemma weylSign_satakeValuation (hj₀ : (j₀ : ℕ) + 1 = n) {b : siegelBorel n
   · simp [upperData, longBlockZ, longBlock, padicValRat_borelDiag_eq_padicValNat p hb j, borelDiag]
   · simp [Function.update_of_ne hj]
 
-/-- **The universal Satake map is invariant under the sign change of the last coordinate**
-(LMFDB `mf.siegel.lift`, through the Weyl invariance of the Satake map): for `j₀ = g - 1`, the
-universal Satake map `Ω(ΓαΓ)` of every double coset of the local Hecke algebra of `Sp(2g, ℤ)` at
-`p` is fixed by `x₀ ↦ x₀ x_{j₀}`, `x_{j₀} ↦ x_{j₀}⁻¹`. The embedded `SL(2, ℤ)` on
-`(e_{j₀}, f_{j₀})` acts on the right cosets; the representatives in the Borel subgroup change by
-right multiplication of their block at `(e_{j₀}, f_{j₀})` up to `GL(2, ℤ)` on the left, the
-exponents `e₁` of `A_{j₀j₀}` and `e₂` of `D_{j₀j₀}` being exchanged by the sign change, and the
-rank-one count `SiegelUpperHalfSpace.sum_mul_hnfData_eq` applies. -/
+/-- **The universal Satake map is invariant under the sign change of the last coordinate** (LMFDB
+`mf.siegel.lift`, through the Weyl invariance of the Satake map): for `j₀ = g - 1`, the universal
+Satake map `Ω(ΓαΓ)` of every double coset of the local Hecke algebra of `Sp(2g, ℤ)` at `p` is fixed
+by `x₀ ↦ x₀ x_{j₀}`, `x_{j₀} ↦ x_{j₀}⁻¹`. The embedded `SL(2, ℤ)` on `(e_{j₀}, f_{j₀})` acts on the
+right cosets; the representatives in the Borel subgroup change by right multiplication of their
+block at `(e_{j₀}, f_{j₀})` up to `GL(2, ℤ)` on the left, the exponents `e₁` of `A_{j₀j₀}` and `e₂`
+of `D_{j₀j₀}` being exchanged by the sign change, and the rank-one count
+`SiegelUpperHalfSpace.sum_mul_hnfData_eq` applies. -/
 lemma domCongr_weylSign_last_satakeMapUniv (hj₀ : (j₀ : ℕ) + 1 = n) :
     domCongr ℂ ℂ (weylSign j₀) (satakeMapUniv p (single ℂ D 1)) =
       satakeMapUniv p (single ℂ D 1) := by

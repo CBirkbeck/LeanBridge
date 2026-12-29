@@ -4,23 +4,22 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MaassLiftHecke
 /-!
 # The Hecke eigenvalues of the Saito–Kurokawa lifts
 
-A Saito–Kurokawa lift `F = Vφ` of a normalised Hecke eigenform `f ∈ S_{2k}(SL(2, ℤ))` is the
-Maass lift of a nonzero Jacobi cusp form `φ ∈ J_{k+1,1}^cusp` whose Kohnen `D`-th Shimura lifts
-are `c(|D|) f` (`SiegelUpperHalfSpace.IsSaitoKurokawaLift`). Its Fourier coefficients are the
-Maass coefficients `SiegelUpperHalfSpace.maassFormCoeff` of the coefficients `c(N)` of `φ` by
+A Saito–Kurokawa lift `F = Vφ` of a normalised Hecke eigenform `f ∈ S_{2k}(SL(2, ℤ))` is the Maass
+lift of a nonzero Jacobi cusp form `φ ∈ J_{k+1,1}^cusp` whose Kohnen `D`-th Shimura lifts are
+`c(|D|) f` (`SiegelUpperHalfSpace.IsSaitoKurokawaLift`). Its Fourier coefficients are the Maass
+coefficients `SiegelUpperHalfSpace.maassFormCoeff` of the coefficients `c(N)` of `φ` by
 discriminant, which satisfy the Jacobi relation (`ModularForm.jacobiDiscrCoeff_hecke`). From the
 Fourier coefficients of `F ∣ T(p)` and `F ∣ T_1(p²)` and the action of these operators on Maass
 coefficients, `F` is an eigenvector of `T(p)` and `T_1(p²)` with the eigenvalues
-`a_p(f) + p^{k-1} + p^k` and `(p + 1) p^{k-2} a_p(f) + p^{2k-2} - p^{2k-4}`, and it is nonzero
-since `φ` is. By `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem_of_heckeOperator` this proves the
-identity of spin `L`-functions `SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem`.
+`a_p(f) + p^{k-1} + p^k` and `(p + 1) p^{k-2} a_p(f) + p^{2k-2} - p^{2k-4}`, and it is nonzero since
+`φ` is. By `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem_of_heckeOperator` this proves the identity
+of spin `L`-functions `SiegelUpperHalfSpace.SaitoKurokawaSpinTheorem`.
 
 ## Main results
 
 * `SiegelUpperHalfSpace.heckeOperator_Tp_maassLift`: the eigenvalue of `T(p)`.
 * `SiegelUpperHalfSpace.heckeOperator_T₁_maassLift`: the eigenvalue of `T_1(p²)`.
-* `SiegelUpperHalfSpace.maassLift_ne_zero`: the Maass lift of a nonzero Jacobi cusp form is
-  nonzero.
+* `SiegelUpperHalfSpace.maassLift_ne_zero`: the Maass lift of a nonzero Jacobi cusp form is nonzero.
 * `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem`: the spin `L`-function of the Saito–Kurokawa
   lifts.
 -/
@@ -137,9 +136,9 @@ lemma heckeOperator_Tp_maassLift (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1)
   exact heckeTp_maassFormCoeff (fun N hN h4 ↦ jacobiDiscrCoeff_toNat_hecke hK hN h4)
     fun N hN h4 ↦ jacobiDiscrCoeff_eq_zero_of_emod_four (by omega)
 
-/-- **The Hecke operator `T_1(p²)` on a Maass lift of a Saito–Kurokawa Jacobi form**: if the
-Kohnen `D`-th Shimura lifts of `φ ∈ J_{k+1,1}^cusp` are `c(|D|) f`, then the Maass lift `Vφ`
-satisfies `Vφ ∣ T_1(p²) = ((p + 1) p^{k-2} a_p(f) + p^{2k-2} - p^{2k-4}) Vφ`. -/
+/-- **The Hecke operator `T_1(p²)` on a Maass lift of a Saito–Kurokawa Jacobi form**: if the Kohnen
+`D`-th Shimura lifts of `φ ∈ J_{k+1,1}^cusp` are `c(|D|) f`, then the Maass lift `Vφ` satisfies
+`Vφ ∣ T_1(p²) = ((p + 1) p^{k-2} a_p(f) + p^{2k-2} - p^{2k-4}) Vφ`. -/
 lemma heckeOperator_T₁_maassLift (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1)
     (hK : ∀ (D : ℤ) (hD : D.IsFundamentalDiscr), D < 0 → ∀ n : ℕ, 0 < n →
       jacobiShimuraCoeff k φ D hD n =

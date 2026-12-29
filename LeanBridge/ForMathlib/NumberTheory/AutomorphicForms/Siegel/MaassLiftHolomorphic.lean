@@ -20,14 +20,14 @@ estimate for Jacobi forms) is proved in
 
 * `SiegelUpperHalfSpace.isHolomorphic_maassLift`: the Maass lift is holomorphic if its series
   converges absolutely on `ℋ₂`.
-* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_forall_summable`: for `φ ∈ J_{k,1}`
-  with `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)` if its series
+* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_forall_summable`: for `φ ∈ J_{k,1}` with
+  `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)` if its series
   converges absolutely on `ℋ₂`.
 * `SiegelUpperHalfSpace.summable_maassLift_of_norm_jacobiCoeff_le`: the series of the Maass lift
   converges absolutely if the Fourier coefficients of `φ` grow polynomially.
-* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_norm_jacobiCoeff_le`: for
-  `φ ∈ J_{k,1}` with `k ≥ 3` and polynomially bounded Fourier coefficients, the Maass lift is a
-  Siegel modular form of weight `k` on `Sp(4, ℤ)`.
+* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_norm_jacobiCoeff_le`: for `φ ∈ J_{k,1}`
+  with `k ≥ 3` and polynomially bounded Fourier coefficients, the Maass lift is a Siegel modular
+  form of weight `k` on `Sp(4, ℤ)`.
 -/
 
 open ModularForm SymplecticGroup
@@ -80,8 +80,8 @@ private lemma norm_maassCoeff_le (hk : 1 ≤ k) (hC : 0 ≤ C)
 
 /-- **The theorem of Maass, reduced to the convergence of the series** (LMFDB
 `mf.siegel.lift.maass`): for a Jacobi form `φ ∈ J_{k,1}` of weight `k ≥ 3`, if the series of the
-Maass lift converges absolutely at every point of `ℋ₂`, then the Maass lift is a Siegel modular
-form of weight `k` on `Sp(4, ℤ)`: it is then holomorphic (`isHolomorphic_maassLift`). -/
+Maass lift converges absolutely at every point of `ℋ₂`, then the Maass lift is a Siegel modular form
+of weight `k` on `Sp(4, ℤ)`: it is then holomorphic (`isHolomorphic_maassLift`). -/
 lemma maassLift_mem_scalarModularForms_of_forall_summable (hφ : φ ∈ jacobiFormSpace k 1)
     (hk : 3 ≤ k) (hs : ∀ Z : SiegelUpperHalfSpace (Fin 2), Summable fun p : ℤ × ℤ × ℤ ↦
       maassCoeff k (jacobiCoeff φ) p.1 p.2.1 p.2.2 * liftExp 1 p.1 p.2.1 p.2.2 Z) :
@@ -89,12 +89,11 @@ lemma maassLift_mem_scalarModularForms_of_forall_summable (hφ : φ ∈ jacobiFo
   maassLift_mem_scalarModularForms_of_summable_of_isHolomorphic hφ hk hs
     (isHolomorphic_maassLift hφ hs)
 
-/-- **The series of the Maass lift converges absolutely** on `ℋ₂` if the Fourier coefficients of
-the Jacobi form `φ ∈ J_{k,1}`, `k ≥ 1`, grow polynomially: `‖c(n, r)‖ ≤ C (1 + |n|)^A` (as follows
-from a bound `C (1 + 4n - r²)^A` on the support `4n ≥ r²`). Then
-`|a(n, r, m)| ≤ C' (1 + n + m)^{k + 2A}` on the positive semidefinite `(n, r/2; r/2, m)`, which
-carry the coefficients, while `|e^{2πi(nτ + rz + mω)}| ≤ e^{-2πε(n + m)}` with
-`ε = det(Im Z) / tr(Im Z)` and `|r| ≤ n + m`. -/
+/-- **The series of the Maass lift converges absolutely** on `ℋ₂` if the Fourier coefficients of the
+Jacobi form `φ ∈ J_{k,1}`, `k ≥ 1`, grow polynomially: `‖c(n, r)‖ ≤ C (1 + |n|)^A` (as follows from
+a bound `C (1 + 4n - r²)^A` on the support `4n ≥ r²`). Then `|a(n, r, m)| ≤ C' (1 + n + m)^{k + 2A}`
+on the positive semidefinite `(n, r/2; r/2, m)`, which carry the coefficients, while
+`|e^{2πi(nτ + rz + mω)}| ≤ e^{-2πε(n + m)}` with `ε = det(Im Z) / tr(Im Z)` and `|r| ≤ n + m`. -/
 lemma summable_maassLift_of_norm_jacobiCoeff_le (hφ : φ ∈ jacobiFormSpace k 1) (hk : 1 ≤ k)
     (hc : ∀ n r : ℤ, ‖jacobiCoeff φ (n, r)‖ ≤ C * (1 + |(n : ℝ)|) ^ A) :
     Summable fun p : ℤ × ℤ × ℤ ↦
@@ -114,8 +113,8 @@ lemma summable_maassLift_of_norm_jacobiCoeff_le (hφ : φ ∈ jacobiFormSpace k 
 (LMFDB `mf.siegel.lift.maass`): for a Jacobi form `φ ∈ J_{k,1}` of weight `k ≥ 3` whose Fourier
 coefficients satisfy `‖c(n, r)‖ ≤ C (1 + |n|)^A`, the Maass lift is a Siegel modular form of weight
 `k` on `Sp(4, ℤ)`. Every Jacobi form satisfies such a bound
-(`ModularForm.norm_jacobiCoeff_le_of_mem_jacobiFormSpace`), so this gives the
-`mem_modularForms` part of `MaassLiftTheorem` for `k ≥ 3`. -/
+(`ModularForm.norm_jacobiCoeff_le_of_mem_jacobiFormSpace`), so this gives the `mem_modularForms`
+part of `MaassLiftTheorem` for `k ≥ 3`. -/
 lemma maassLift_mem_scalarModularForms_of_norm_jacobiCoeff_le (hφ : φ ∈ jacobiFormSpace k 1)
     (hk : 3 ≤ k) (hc : ∀ n r : ℤ, ‖jacobiCoeff φ (n, r)‖ ≤ C * (1 + |(n : ℝ)|) ^ A) :
     maassLift k φ ∈ scalarModularForms k (integral (Fin 2)) :=

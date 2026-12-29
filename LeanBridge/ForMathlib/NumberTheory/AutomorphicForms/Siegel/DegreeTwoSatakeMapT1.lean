@@ -11,8 +11,8 @@ entries are not (`SiegelUpperHalfSpace.exists_eq_heckeCosetDiag` and its invaria
 
 * `D = diag(1, p)` and `X = 0` (one coset);
 * `D = (p, 0; c, 1)`, `0 ≤ c < p`, and `X = 0` (`p` cosets);
-* `D = p 1` and `X = T/p`, `T` symmetric of rank `1` modulo `p`, so `T = λ v vᵀ` with
-  `λ ∈ (ℤ/p)ˣ` and `v = (0, 1)` or `(1, a)` (`p² - 1` cosets);
+* `D = p 1` and `X = T/p`, `T` symmetric of rank `1` modulo `p`, so `T = λ v vᵀ` with `λ ∈ (ℤ/p)ˣ`
+  and `v = (0, 1)` or `(1, a)` (`p² - 1` cosets);
 * `D = diag(p, p²)` and `X = (0, b/p; b/p, w/p²)` (`p³` cosets);
 * `D = (p², 0; p x, p)` and `X = (w/p², s/p; s/p, 0)` (`p⁴` cosets).
 

@@ -10,19 +10,19 @@ The square of a theta constant of degree 2 is a quadratic form in the four theta
 change of variables `n - m = 2k + a`, `n + m = 2l + a`, with `a ∈ {0, 1}²` and `k, l ∈ ℤ²`, gives
 `xᵀΩx + yᵀΩy = 2uᵀΩu + 2wᵀΩw` with `u = k + a/2` and `w = l + (a + μ)/2`, and `(x + y)ᵀν = 2wᵀν`.
 
-For the three nonzero `μ ∈ {0, 1}²` and the two `ν ∈ {0, 1}²` with `μ·ν` even, the difference of
-the fourth powers is then the same, `16 θ₀₀₀₀(2Ω) θ₀₁₀₀(2Ω) θ₁₀₀₀(2Ω) θ₁₁₀₀(2Ω)`, which gives the
+For the three nonzero `μ ∈ {0, 1}²` and the two `ν ∈ {0, 1}²` with `μ·ν` even, the difference of the
+fourth powers is then the same, `16 θ₀₀₀₀(2Ω) θ₀₁₀₀(2Ω) θ₁₀₀₀(2Ω) θ₁₁₀₀(2Ω)`, which gives the
 Riemann theta relations `θ₀₁₀₀⁴ - θ₀₁₁₀⁴ = θ₁₀₀₀⁴ - θ₁₀₀₁⁴ = θ₁₁₀₀⁴ - θ₁₁₁₁⁴`. Expanding all ten
 `θ_m⁴` in the same way gives the linear relations by which Igusa's forms `x₆, …, x₁₀` of the knowl
-`mf.siegel.family.gamma_2` are linear combinations of `x₁, …, x₅`. An element
-`p = (A, B; 0, D)` of the Siegel parabolic subgroup `P(ℤ)` of `Sp(4, ℤ)` sends `θ_{μ,ν}⁴` to a
-constant depending only on `μ` times `θ_{μ',ν'}⁴`, where `(μ', ν')` is the image of `(μ, ν)` under
-the affine bijection `(μ, ν) ↦ (Aᵀμ, Dᵀ(ν + Sμ + diag S))`, `S = BAᵀ`, of the even characteristics
-modulo 2 (`SiegelUpperHalfSpace.Ibukiyama.charMap`). So it sends the difference
-`θ₀₁₀₀⁴ - θ₀₁₁₀⁴` to a constant times one of the six differences `±(θ_{μ',ν₀}⁴ - θ_{μ',ν₁}⁴)`,
-whose squares agree by the Riemann relations, and the square of the constant is `1`. Hence
-Ibukiyama's form `Z = (θ₀₁₀₀⁴ - θ₀₁₁₀⁴)² / 16384` of the knowl `mf.siegel.family.gamma0_2` is
-invariant under `P(ℤ)`, so a Siegel modular form of weight 4 on `P(ℤ)`, and therefore on `Γ₀(2)`
+`mf.siegel.family.gamma_2` are linear combinations of `x₁, …, x₅`. An element `p = (A, B; 0, D)` of
+the Siegel parabolic subgroup `P(ℤ)` of `Sp(4, ℤ)` sends `θ_{μ,ν}⁴` to a constant depending only on
+`μ` times `θ_{μ',ν'}⁴`, where `(μ', ν')` is the image of `(μ, ν)` under the affine bijection
+`(μ, ν) ↦ (Aᵀμ, Dᵀ(ν + Sμ + diag S))`, `S = BAᵀ`, of the even characteristics modulo 2
+(`SiegelUpperHalfSpace.Ibukiyama.charMap`). So it sends the difference `θ₀₁₀₀⁴ - θ₀₁₁₀⁴` to a
+constant times one of the six differences `±(θ_{μ',ν₀}⁴ - θ_{μ',ν₁}⁴)`, whose squares agree by the
+Riemann relations, and the square of the constant is `1`. Hence Ibukiyama's form
+`Z = (θ₀₁₀₀⁴ - θ₀₁₁₀⁴)² / 16384` of the knowl `mf.siegel.family.gamma0_2` is invariant under `P(ℤ)`,
+so a Siegel modular form of weight 4 on `P(ℤ)`, and therefore on `Γ₀(2)`
 (`SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two_of_mem_parabolic`). With `X`, `Y` and `K`, this
 proves the four modularity fields of `X`, `Y`, `Z`, `K` in Ibukiyama's structure theorem
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`.
@@ -35,8 +35,8 @@ proves the four modularity fields of `X`, `Y`, `Z`, `K` in Ibukiyama's structure
   `θ₀₁₀₀⁴ - θ₀₁₁₀⁴ = θ₁₀₀₀⁴ - θ₁₀₀₁⁴` and `θ₀₁₀₀⁴ - θ₀₁₁₀⁴ = θ₁₁₀₀⁴ - θ₁₁₁₁⁴`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.x_mem_span`: the ten `xᵢ = ϑᵢ⁴` lie in the span of
   `x₁, …, x₅`.
-* `SiegelUpperHalfSpace.Ibukiyama.Z_smul_of_mem_siegelParabolic`: `Z` is invariant under the
-  Siegel parabolic subgroup of `Sp(4, ℤ)`.
+* `SiegelUpperHalfSpace.Ibukiyama.Z_smul_of_mem_siegelParabolic`: `Z` is invariant under the Siegel
+  parabolic subgroup of `Sp(4, ℤ)`.
 * `SiegelUpperHalfSpace.Ibukiyama.Z_mem_parabolic`: `Z ∈ M₄(P(ℤ))`.
 * `SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`: `Z ∈ M₄(Γ₀(2))`.
 -/
@@ -343,8 +343,8 @@ private lemma Z_eq_liftChar : Z Ω = (thetaConstant (liftChar ![0, 1]) (liftChar
 /-- **`Z` is invariant under the Siegel parabolic subgroup of `Sp(4, ℤ)`**: `p = (A, B; 0, D)`
 multiplies `θ₀₁₀₀⁴` and `θ₀₁₁₀⁴` by the same constant, whose square is `1`, and sends them to
 `θ_{μ',ν'₀}⁴` and `θ_{μ',ν'₁}⁴`, where `(μ', ν'ⱼ)` are the images of their characteristics under the
-bijection `(μ, ν) ↦ (Aᵀμ, Dᵀ(ν + Sμ + diag S))`, `S = BAᵀ`, of the even characteristics modulo 2.
-As `μ' ≠ 0` and `ν'₀ ≠ ν'₁`, the Riemann theta relations give
+bijection `(μ, ν) ↦ (Aᵀμ, Dᵀ(ν + Sμ + diag S))`, `S = BAᵀ`, of the even characteristics modulo 2. As
+`μ' ≠ 0` and `ν'₀ ≠ ν'₁`, the Riemann theta relations give
 `(θ_{μ',ν'₀}⁴ - θ_{μ',ν'₁}⁴)² = (θ₀₁₀₀⁴ - θ₀₁₁₀⁴)²`. -/
 lemma Z_smul_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 2) ℤ) :
     Z (map (Int.castRingHom ℝ) p • Ω) = Z Ω := by
@@ -361,8 +361,8 @@ lemma Z_smul_of_mem_siegelParabolic (hp : p ∈ siegelParabolic (Fin 2) ℤ) :
     thetaConstant_liftChar_smul_pow_four Ω _ _ hp, ← mul_sub, mul_pow, cexp_pow_four_sq, one_mul]
   exact congrArg (· / 16384) (sub_sq_charMap Ω hDA hS')
 
-/-- **`Z` is a Siegel modular form of weight 4 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**:
-it is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)⁴ = (det D)⁴ = 1` there. -/
+/-- **`Z` is a Siegel modular form of weight 4 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**: it
+is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)⁴ = (det D)⁴ = 1` there. -/
 lemma Z_mem_parabolic : Z ∈ scalarModularForms 4 parabolic := by
   rw [mem_scalarModularForms_iff]
   refine ⟨isHolomorphic_Z, ?_⟩
@@ -370,8 +370,8 @@ lemma Z_mem_parabolic : Z ∈ scalarModularForms 4 parabolic := by
   rw [map_algebraMap_map_intCast, Z_smul_of_mem_siegelParabolic τ hp, zpow_ofNat,
     pow_four_eq_sq_sq, det_denom_sq_of_mem_siegelParabolic τ hp, one_pow, one_mul]
 
-/-- **`Z` is a Siegel modular form of weight 4 on `Γ₀(2)`** (LMFDB `mf.siegel.family.gamma0_2`):
-it is invariant under the Siegel parabolic subgroup, by the Riemann theta relations, and transforms
+/-- **`Z` is a Siegel modular form of weight 4 on `Γ₀(2)`** (LMFDB `mf.siegel.family.gamma0_2`): it
+is invariant under the Siegel parabolic subgroup, by the Riemann theta relations, and transforms
 with weight 4 under `ι₁(1, 0; 2, 1)`, and these generate `Γ₀(2)`. -/
 lemma Z_mem_gamma0_two : Z ∈ scalarModularForms 4 (gamma0 2) :=
   Z_mem_gamma0_two_of_mem_parabolic Z_mem_parabolic

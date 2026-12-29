@@ -10,12 +10,11 @@ For Siegel modular forms `f, g` of weight `ρ` on a subgroup `Γ` of `Sp(2g, ℚ
 representation of `GL(g, ℂ)` on `V`, the Petersson inner product is
 `⟨f, g⟩ = ∫_𝔉 b(ρ(Im τ) f(τ), g(τ)) det(Im τ)^{-g-1} dX dY`, where `𝔉` is a fundamental domain of
 `Γ` acting on the Siegel upper half-space and `b` is a Hermitian inner product on `V` with
-`b(ρ(A)v, w) = b(v, ρ(Aᴴ)w)` for `A ∈ GL(g, ℂ)`. For scalar weight `ρ = det^k` and
-`b(v, w) = v w̄`, which is Mathlib's `(innerₛₗ ℂ).flip`, the integrand is
-`f(τ) conj(g(τ)) det(Im τ)^k`. The integrand is invariant under
-`Γ` and the measure `det(Y)^{-g-1} dX dY` under `Sp(2g, ℝ)`
-(`SiegelUpperHalfSpace.invariantMeasure_smul`), so the integral does not depend on the
-fundamental domain.
+`b(ρ(A)v, w) = b(v, ρ(Aᴴ)w)` for `A ∈ GL(g, ℂ)`. For scalar weight `ρ = det^k` and `b(v, w) = v w̄`,
+which is Mathlib's `(innerₛₗ ℂ).flip`, the integrand is `f(τ) conj(g(τ)) det(Im τ)^k`. The integrand
+is invariant under `Γ` and the measure `det(Y)^{-g-1} dX dY` under `Sp(2g, ℝ)`
+(`SiegelUpperHalfSpace.invariantMeasure_smul`), so the integral does not depend on the fundamental
+domain.
 
 The group `Γ` acts on `ℋ_g` through its image in the permutations of `ℋ_g`, on which `-1` acts
 trivially: fundamental domains are those of this image. The LMFDB has no knowl for the Petersson
@@ -56,8 +55,8 @@ namespace SiegelUpperHalfSpace
 variable {l : Type*} [Fintype l] [DecidableEq l] (Γ : Subgroup (symplecticGroup l ℚ))
 
 /-- The group of transformations of the Siegel upper half-space induced by a subgroup `Γ` of
-`Sp(2g, ℚ)`: the image of `Γ` in the permutations of `ℋ_g`, through which `Γ` acts. The
-fundamental domains of `Γ` are those of this group, on which `-1` no longer acts trivially. -/
+`Sp(2g, ℚ)`: the image of `Γ` in the permutations of `ℋ_g`, through which `Γ` acts. The fundamental
+domains of `Γ` are those of this group, on which `-1` no longer acts trivially. -/
 noncomputable def transformationGroup : Subgroup (Equiv.Perm (SiegelUpperHalfSpace l)) :=
   Γ.map ((MulAction.toPermHom (symplecticGroup l ℝ) (SiegelUpperHalfSpace l)).comp
     (SymplecticGroup.map (algebraMap ℚ ℝ)))
@@ -112,10 +111,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (G
     (b : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) (f g : SiegelUpperHalfSpace l → V)
 
 /-- A sesquilinear form `b` on `V`, linear in its first and conjugate-linear in its second argument,
-is **admissible** for the representation `ρ` of `GL(g, ℂ)` on `V` if
-`b(ρ(A)v, w) = b(v, ρ(Aᴴ)w)` for all `A ∈ GL(g, ℂ)`. The Petersson inner product of Siegel modular
-forms of weight `ρ` is taken with respect to such a Hermitian inner product `b`; for an irreducible
-rational `ρ`, these are the `U(g)`-invariant Hermitian inner products on `V`. -/
+is **admissible** for the representation `ρ` of `GL(g, ℂ)` on `V` if `b(ρ(A)v, w) = b(v, ρ(Aᴴ)w)`
+for all `A ∈ GL(g, ℂ)`. The Petersson inner product of Siegel modular forms of weight `ρ` is taken
+with respect to such a Hermitian inner product `b`; for an irreducible rational `ρ`, these are the
+`U(g)`-invariant Hermitian inner products on `V`. -/
 def IsAdmissibleForm : Prop :=
   ∀ (A : GL l ℂ) (v w : V), b (ρ A v) w = b v (ρ (star A) w)
 
@@ -148,23 +147,23 @@ lemma peterssonIntegrand_smul (hb : IsAdmissibleForm ρ b) {γ : symplecticGroup
 
 open scoped Classical in
 /-- A **fundamental domain** of `Γ` for its action on the Siegel upper half-space through
-`SiegelUpperHalfSpace.transformationGroup`, measurable up to null sets with respect to the
-invariant measure: a chosen one, or `∅` if there is none. For arithmetic `Γ` a fundamental domain
-exists, and this is one (`SiegelUpperHalfSpace.isFundamentalDomain_fundamentalDomain`). -/
+`SiegelUpperHalfSpace.transformationGroup`, measurable up to null sets with respect to the invariant
+measure: a chosen one, or `∅` if there is none. For arithmetic `Γ` a fundamental domain exists, and
+this is one (`SiegelUpperHalfSpace.isFundamentalDomain_fundamentalDomain`). -/
 noncomputable def fundamentalDomain : Set (SiegelUpperHalfSpace l) :=
   if h : ∃ F, IsFundamentalDomain (transformationGroup Γ) F (invariantMeasure l) then h.choose
   else ∅
 
 variable (ρ b)
 
-/-- The **Petersson inner product** of `f, g : ℋ_g → V` on `Γ`, with respect to a Hermitian form
-`b` on `V`: `⟨f, g⟩ = ∫_𝔉 b(ρ(Im τ) f(τ), g(τ)) det(Im τ)^{-g-1} dX dY`, over the chosen
-fundamental domain `𝔉` of `Γ` (`SiegelUpperHalfSpace.fundamentalDomain`). For Siegel modular forms
-of weight `ρ` with a unitary character, and `b` admissible, it is the integral over any fundamental
-domain (`SiegelUpperHalfSpace.peterssonProduct_eq_setIntegral`). It is linear in `f` and
-conjugate-linear in `g` where the integrals converge, which they do when `f` or `g` is a cusp form
-on `Sp(4, ℤ)` (`SiegelUpperHalfSpace.integrableOn_peterssonIntegrand`; not proved here for other
-groups); elsewhere it takes the value of the Bochner integral. -/
+/-- The **Petersson inner product** of `f, g : ℋ_g → V` on `Γ`, with respect to a Hermitian form `b`
+on `V`: `⟨f, g⟩ = ∫_𝔉 b(ρ(Im τ) f(τ), g(τ)) det(Im τ)^{-g-1} dX dY`, over the chosen fundamental
+domain `𝔉` of `Γ` (`SiegelUpperHalfSpace.fundamentalDomain`). For Siegel modular forms of weight `ρ`
+with a unitary character, and `b` admissible, it is the integral over any fundamental domain
+(`SiegelUpperHalfSpace.peterssonProduct_eq_setIntegral`). It is linear in `f` and conjugate-linear
+in `g` where the integrals converge, which they do when `f` or `g` is a cusp form on `Sp(4, ℤ)`
+(`SiegelUpperHalfSpace.integrableOn_peterssonIntegrand`; not proved here for other groups);
+elsewhere it takes the value of the Bochner integral. -/
 noncomputable def peterssonProduct : ℂ :=
   ∫ τ in fundamentalDomain Γ, peterssonIntegrand ρ b f g τ ∂invariantMeasure l
 
@@ -172,8 +171,8 @@ variable {ρ b f g}
 
 /-- **The Petersson inner product does not depend on the fundamental domain**: for Siegel modular
 forms `f, g ∈ M_ρ(Γ, ψ)` with a unitary character `ψ` and an admissible form `b`,
-`⟨f, g⟩ = ∫_F b(ρ(Im τ) f(τ), g(τ)) det(Im τ)^{-g-1} dX dY` for every fundamental domain `F` of
-`Γ`. -/
+`⟨f, g⟩ = ∫_F b(ρ(Im τ) f(τ), g(τ)) det(Im τ)^{-g-1} dX dY` for every fundamental domain `F` of `Γ`.
+-/
 lemma peterssonProduct_eq_setIntegral (hb : IsAdmissibleForm ρ b) {ψ : Γ →* ℂˣ}
     (hψ : ∀ γ, ‖(ψ γ : ℂ)‖ = 1) (hf : f ∈ modularForms ρ Γ ψ) (hg : g ∈ modularForms ρ Γ ψ)
     {F : Set (SiegelUpperHalfSpace l)}
@@ -218,8 +217,8 @@ lemma peterssonIntegrand_zero_right : peterssonIntegrand ρ b f 0 = 0 := by
 variable (ρ b)
 
 /-- The function `f` is **Petersson orthogonal** to `g` on `Γ`: the Petersson integrand is
-integrable over the chosen fundamental domain and the Petersson inner product `⟨f, g⟩` vanishes.
-For cusp forms on `Sp(4, ℤ)` the integral converges absolutely
+integrable over the chosen fundamental domain and the Petersson inner product `⟨f, g⟩` vanishes. For
+cusp forms on `Sp(4, ℤ)` the integral converges absolutely
 (`SiegelUpperHalfSpace.integrableOn_peterssonIntegrand`), so this is orthogonality for the Petersson
 inner product. -/
 def IsPeterssonOrthogonal : Prop :=
@@ -233,8 +232,8 @@ lemma isPeterssonOrthogonal_of_peterssonIntegrand_eq_zero (h : peterssonIntegran
   exact ⟨integrableOn_zero, integral_zero _ _⟩
 
 /-- The **Petersson orthogonal complement** of `W` in `S`, two spaces of functions `ℋ_g → V`: the
-`f ∈ S` that are Petersson orthogonal on `Γ` (`SiegelUpperHalfSpace.IsPeterssonOrthogonal`) to
-every `g ∈ W`. -/
+`f ∈ S` that are Petersson orthogonal on `Γ` (`SiegelUpperHalfSpace.IsPeterssonOrthogonal`) to every
+`g ∈ W`. -/
 def peterssonOrthogonal (S W : Submodule ℂ (SiegelUpperHalfSpace l → V)) :
     Submodule ℂ (SiegelUpperHalfSpace l → V) where
   carrier := {f | f ∈ S ∧ ∀ g ∈ W, IsPeterssonOrthogonal Γ ρ b f g}

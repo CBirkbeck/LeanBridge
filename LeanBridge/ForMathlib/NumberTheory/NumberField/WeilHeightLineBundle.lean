@@ -73,7 +73,7 @@ variable {K : Type u} [Field K] {V : Scheme.{u}} {ι ι' κ : Type*} (P : Spec (
   (L L' : InvertibleSheaf V) (s : ι → Γ(L.obj, ⊤)) (hs : ⨆ i, L.obj.nonvanishingLocus (s i) = ⊤)
 
 /-- The products `s_i ⊗ t_j` of a family `s` of global sections of `L` and a family `t` of global
-sections of `L'`, global sections of `L ⊗ L'` indexed by the pairs `(i,j)`. -/
+sections of `L'`, global sections of `L ⊗ L'` indexed by the pairs `(i, j)`. -/
 noncomputable def tensorSections (t : κ → Γ(L'.obj, ⊤)) : ι × κ → Γ((L ⊗ L').obj, ⊤) :=
   fun p ↦ Modules.tmulRight L.obj (t p.2) (s p.1)
 

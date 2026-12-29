@@ -13,8 +13,8 @@ import TauCeti.Analysis.InnerProductSpace.Spectral.Commuting
 Let `S_ρ(Sp(4, ℤ))` be the space of Siegel cusp forms of degree `2` and weight `ρ` on `Sp(4, ℤ)`,
 for a holomorphic weight `ρ` with an admissible positive definite Hermitian form `b`, such as
 `ρ_{k,j} = det^k ⊗ Sym^j` or `det^k`. This file proves that it has a basis of Hecke eigenforms that
-is orthogonal for the Petersson product, and that so does every subspace that the Hecke operators
-in question preserve.
+is orthogonal for the Petersson product, and that so does every subspace that the Hecke operators in
+question preserve.
 
 * The Hecke operators commute, since the Hecke algebra of `Sp(2g, ℤ)` is commutative, in every
   degree `g`.

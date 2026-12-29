@@ -6,16 +6,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaTransform
 
 The generators `X`, `Y`, `Z`, `K`, `χ₅`, `f₆`, `f₁₁`, `f₂`, `f₁` of the rings of Siegel modular
 forms of degree 2 on `Γ₀(2)` and `Γ₀(4)` (LMFDB `mf.siegel.family.gamma0_2`,
-`mf.siegel.family.gamma0_4_psi_4`) are polynomials in the theta constants, so they are
-holomorphic (`SiegelUpperHalfSpace.isHolomorphic_thetaConstant`).
+`mf.siegel.family.gamma0_4_psi_4`) are polynomials in the theta constants, so they are holomorphic
+(`SiegelUpperHalfSpace.isHolomorphic_thetaConstant`).
 
 An element `γ = (A, B; 0, D)` of the Siegel parabolic subgroup `P(ℤ)` of `Sp(4, ℤ)`, which lies in
 `Γ₀(N)` for every `N`, sends `θ_{0,ν}` to `θ_{0, Dᵀ(ν + diag(S))}` with `S = BAᵀ`
 (`SiegelUpperHalfSpace.thetaConstant_smul_of_mem_siegelParabolic`), and `θ_{0,ν}` only depends on
 `ν` modulo 2. So `γ` permutes the four theta constants `θ₀₀₀₀, θ₀₀₀₁, θ₀₀₁₀, θ₀₀₁₁` through the
 affine bijection `v ↦ Dᵀ(v + diag(S))` of `(ℤ/2ℤ)²`, and `X` and `Y`, symmetric in them, are
-invariant, while `det(cΩ + d) = det D = ±1`. Hence `X` and `Y` are Siegel modular forms of weights
-2 and 4 on `P(ℤ)`. Similarly `(A, 2B; 0, D) ∈ P(ℤ)` sends `2Ω` to `2γΩ` and fixes `θ₀₀₀₀`, and
+invariant, while `det(cΩ + d) = det D = ±1`. Hence `X` and `Y` are Siegel modular forms of weights 2
+and 4 on `P(ℤ)`. Similarly `(A, 2B; 0, D) ∈ P(ℤ)` sends `2Ω` to `2γΩ` and fixes `θ₀₀₀₀`, and
 `ψ₄(γ) = det D`, so `f₁(2Ω) = θ₀₀₀₀(2Ω)²` is a form of weight 1 and character `ψ₄` on `P(ℤ)`. The
 rest of `Γ₀(2)` and `Γ₀(4)` needs the inversions, whose transformation law is
 `SiegelUpperHalfSpace.thetaConstant_eq_partialInversion`, and generators of `Γ₀(2)` and `Γ₀(4)`
@@ -30,8 +30,8 @@ makes `X`, `Y` and `K` modular forms on `Γ₀(2)` and `f₁(2Ω)` a form with c
 ## Main results
 
 * `SiegelUpperHalfSpace.Ibukiyama.X_smul_of_mem_siegelParabolic`,
-  `SiegelUpperHalfSpace.Ibukiyama.Y_smul_of_mem_siegelParabolic`: `X(γΩ) = X(Ω)` and
-  `Y(γΩ) = Y(Ω)` for `γ` in the Siegel parabolic subgroup of `Sp(4, ℤ)`.
+  `SiegelUpperHalfSpace.Ibukiyama.Y_smul_of_mem_siegelParabolic`: `X(γΩ) = X(Ω)` and `Y(γΩ) = Y(Ω)`
+  for `γ` in the Siegel parabolic subgroup of `Sp(4, ℤ)`.
 * `SiegelUpperHalfSpace.Ibukiyama.X_mem_parabolic`,
   `SiegelUpperHalfSpace.Ibukiyama.Y_mem_parabolic`: `X ∈ M₂(P(ℤ))` and `Y ∈ M₄(P(ℤ))`.
 * `SiegelUpperHalfSpace.Ibukiyama.psi4Rat_map_of_mem_siegelParabolic`: `ψ₄(γ) = det D` on `P(ℤ)`.
@@ -225,8 +225,8 @@ lemma det_denom_sq_of_mem_siegelParabolic (hγ : γ ∈ SymplecticGroup.siegelPa
   rw [det_denom_eq Ω hγ]
   rcases det_toBlocks₂₂_eq_one_or hγ with h1 | h1 <;> simp [h1]
 
-/-- **`X` is a Siegel modular form of weight 2 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**:
-it is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)² = (det D)² = 1` there. -/
+/-- **`X` is a Siegel modular form of weight 2 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**: it
+is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)² = (det D)² = 1` there. -/
 lemma X_mem_parabolic : X ∈ scalarModularForms 2 parabolic := by
   rw [mem_scalarModularForms_iff]
   refine ⟨isHolomorphic_X, ?_⟩
@@ -234,8 +234,8 @@ lemma X_mem_parabolic : X ∈ scalarModularForms 2 parabolic := by
   rw [map_algebraMap_map_intCast, X_smul_of_mem_siegelParabolic τ hγ, zpow_ofNat,
     det_denom_sq_of_mem_siegelParabolic τ hγ, one_mul]
 
-/-- **`Y` is a Siegel modular form of weight 4 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**:
-it is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)⁴ = (det D)⁴ = 1` there. -/
+/-- **`Y` is a Siegel modular form of weight 4 on the Siegel parabolic subgroup of `Sp(4, ℤ)`**: it
+is holomorphic, invariant under `P(ℤ)`, and `det(cΩ + d)⁴ = (det D)⁴ = 1` there. -/
 lemma Y_mem_parabolic : Y ∈ scalarModularForms 4 parabolic := by
   rw [mem_scalarModularForms_iff]
   refine ⟨isHolomorphic_Y, ?_⟩

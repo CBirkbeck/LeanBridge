@@ -10,9 +10,8 @@ form: `F ∈ S_k(K(N))`. The paramodular group has many cusps in general, and th
 not classify them. It rests on a bound for `F` in the invariant norm. The function
 `|φ(τ, z)| v^{k/2} e^{-2πN y²/v}` is bounded for a cusp form
 (`ModularForm.exists_jacobiNorm_mul_sqrt_zpow_le`), `τ = u + iv`, `z = x + iy`, and the Hecke sum
-`φ ∣ V_m` then satisfies
-`|(φ ∣ V_m)(τ, z)| v^{k/2} ≤ C m³ m^{k/2} e^{2πNm y²/v}`. In the Fourier–Jacobi expansion
-`F(Z) = ∑_{m ≥ 1} (φ ∣ V_m)(τ, z) e^{2πiNmω}`, `ω = u' + it`, this gives
+`φ ∣ V_m` then satisfies `|(φ ∣ V_m)(τ, z)| v^{k/2} ≤ C m³ m^{k/2} e^{2πNm y²/v}`. In the
+Fourier–Jacobi expansion `F(Z) = ∑_{m ≥ 1} (φ ∣ V_m)(τ, z) e^{2πiNmω}`, `ω = u' + it`, this gives
 `|F(Z)| det(Y)^{k/2} ≤ C' D^{k/2} ∑_m m³ m^{k/2} e^{-2πNmD}` with `D = t - y²/v = det(Y)/v`, which
 is bounded on `D ≥ D₀`, for every `D₀ > 0`.
 
@@ -264,8 +263,8 @@ variable (N K) in
 /-- **The Gritsenko lift is bounded in the invariant norm away from the boundary**: for
 `φ ∈ J_{K,N}^cusp`, `N ≥ 1`, and `D₀ > 0`, there is a constant `A` with `|F(Z)| det(Y)^{K/2} ≤ A`
 for all `Z = (τ, z; z, ω)` with `D = det(Y)/Im τ ≥ D₀`. In the Fourier–Jacobi expansion,
-`|(φ ∣ V_m)(τ, z) e^{2πiNmω}| det(Y)^{K/2} ≤ C m³ (mD)^{K/2} e^{-2πNmD}`, summable in `m`
-uniformly on `D ≥ D₀`. -/
+`|(φ ∣ V_m)(τ, z) e^{2πiNmω}| det(Y)^{K/2} ≤ C m³ (mD)^{K/2} e^{-2πNmD}`, summable in `m` uniformly
+on `D ≥ D₀`. -/
 lemma exists_norm_gritsenkoLift_mul_sqrt_pow_le (hN : 0 < N)
     (hφ : φ ∈ jacobiCuspFormSpace (K : ℤ) N) {D₀ : ℝ} (hD₀ : 0 < D₀) : ∃ A,
     ∀ Z : SiegelUpperHalfSpace (Fin 2), D₀ ≤ (Z.val.map im).det / (Z.val 0 0).im →
@@ -512,8 +511,8 @@ private def tripleEquiv : (Fin 3 → ℤ) ≃ ℤ × ℤ × ℤ where
 
 /-- **The series of the lift determines its coefficients**: if
 `∑ b(n, r, m) e^{2πi(nτ + rz + Nmω)} = 0` on `ℋ₂`, `N ≥ 1`, the sum converging unconditionally, then
-`b = 0`. On the points `(v₀ + i, v₁; v₁, v₂/N + i)` it is a Fourier series on the torus
-`(ℝ / ℤ)³`. -/
+`b = 0`. On the points `(v₀ + i, v₁; v₁, v₂/N + i)` it is a Fourier series on the torus `(ℝ / ℤ)³`.
+-/
 lemma eq_zero_of_hasSum_mul_liftExp {b : ℤ × ℤ × ℤ → ℂ}
     (hb : ∀ Z, HasSum (fun p : ℤ × ℤ × ℤ ↦ b p * liftExp L p.1 p.2.1 p.2.2 Z) 0) : b = 0 := by
   have hd (v : Fin 3 → ℝ) : HasSum (fun q : Fin 3 → ℤ ↦ b (tripleEquiv q) *

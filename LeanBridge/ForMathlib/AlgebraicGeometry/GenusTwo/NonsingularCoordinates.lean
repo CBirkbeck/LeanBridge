@@ -13,10 +13,10 @@ Weierstrass coordinates of `F` for an equation `y² + h(x)y = f(x)` of genus `g`
 equation has no singular point with coordinates in `K`, neither on the affine curve nor at infinity,
 in every characteristic.
 
-Suppose that `(a,b)` is a singular point. The partial derivative in `y` vanishes, so `a` is a root
+Suppose that `(a, b)` is a singular point. The partial derivative in `y` vanishes, so `a` is a root
 of `h + 2b`, say `h + 2b = (X - a)q`, and the equation and the partial derivative in `x` vanish, so
 `a` is a double root of `f - bh - b²`, say `f - bh - b² = (X - a)²r`. Expanding the equation at
-`(a,b)`, the function `z = (y - b) / (x - a)` satisfies `z² + q(x)z = r(x)`. As `deg q ≤ g` and
+`(a, b)`, the function `z = (y - b) / (x - a)` satisfies `z² + q(x)z = r(x)`. As `deg q ≤ g` and
 `deg r ≤ 2g`, the poles of `z` are bounded by `g (x)_∞`, and Riemann–Roch puts `z` in `K(x)`
 (`LeanBridge.mem_adjoin_of_sq_add_mul_eq`). Then `y = (x - a)z + b` lies in `K(x)`, a contradiction.
 The same argument shows that a singular point with coordinates in `K` makes the genus of `F` smaller
@@ -29,7 +29,7 @@ the same argument applies to them.
 
 Over an imperfect field the singular points of an equation need not have coordinates in `K`: the
 equation `y² = x⁵ - t` over `𝔽₅(t)`, whose function field has genus two, has the singular point
-`(t^(1/5),0)`. The equations of smooth curves have no singular points over an algebraic closure
+`(t^(1/5), 0)`. The equations of smooth curves have no singular points over an algebraic closure
 either, as their genus does not change under extension of the base field; this is proved in
 `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.SmoothModel`.
 
@@ -66,7 +66,7 @@ lemma adjoin_eq_top (hW : E.IsWeierstrassCoordinates x y) : K⟮x, y⟯ = ⊤ :=
   rw [← IntermediateField.adjoin_simple_adjoin_simple, h, IntermediateField.restrictScalars_top]
 
 /-- **The equation of Weierstrass coordinates has no rational singular point** (LMFDB
-`g2c.g2curve`), in every characteristic: at a singular point `(a,b)` with coordinates in the exact
+`g2c.g2curve`), in every characteristic: at a singular point `(a, b)` with coordinates in the exact
 constant field `K`, the function `z = (y - b) / (x - a)` would be a root of `Z² + q(x)Z - r(x)` with
 `deg q ≤ g` and `deg r ≤ 2g`, where `g` is the genus of `F`, putting `z` and `y` in `K(x)`. -/
 lemma not_isSingularPoint (hF : IsFunctionField K F) (hex : IsIntegrallyClosedIn K F)

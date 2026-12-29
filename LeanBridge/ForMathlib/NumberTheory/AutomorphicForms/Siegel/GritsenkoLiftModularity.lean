@@ -38,8 +38,8 @@ under `J₁` also serve the Maass lift `N = 1`, in
 
 ## Main results
 
-* `ModularForm.indexRaising_S_of_index`: the transformation law of `φ ∣ V_m` under
-  `(0, -1; 1, 0)`, in index `N`.
+* `ModularForm.indexRaising_S_of_index`: the transformation law of `φ ∣ V_m` under `(0, -1; 1, 0)`,
+  in index `N`.
 * `SiegelUpperHalfSpace.hasSum_liftDivisorSum_indexRaising`: the Fourier expansion of `φ ∣ V_m`.
 * `SiegelUpperHalfSpace.gritsenkoLift_eq_tsum_fourierJacobi`: the Fourier–Jacobi expansion of the
   lift.

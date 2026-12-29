@@ -95,9 +95,9 @@ lemma IsSaitoKurokawaLift.newform_unique (hf : IsSaitoKurokawaLift k f F)
 /-- **The Maass lift of a Hecke eigenform is a Saito–Kurokawa lift** (LMFDB
 `mf.siegel.lift.saito_kurokawa`; Eichler and Zagier, §6, Kohnen): if `φ ≠ 0` in `J_{k+1,1}^cusp` and
 the Maass lift `Vφ` is an eigenform of the Hecke operator `T(p)` of `Sp(4, ℤ)` for every prime `p`,
-then `Vφ` is a Saito–Kurokawa lift of exactly one normalised Hecke eigenform
-`f ∈ S_{2k}(SL(2, ℤ))`. Its coefficients are `a_p(f) = λ_p - p^k - p^{k-1}` for the eigenvalues
-`λ_p` of the `T(p)`, by `SiegelUpperHalfSpace.IsSaitoKurokawaLift.coeff_prime_eq`. -/
+then `Vφ` is a Saito–Kurokawa lift of exactly one normalised Hecke eigenform `f ∈ S_{2k}(SL(2, ℤ))`.
+Its coefficients are `a_p(f) = λ_p - p^k - p^{k-1}` for the eigenvalues `λ_p` of the `T(p)`, by
+`SiegelUpperHalfSpace.IsSaitoKurokawaLift.coeff_prime_eq`. -/
 lemma existsUnique_isSaitoKurokawaLift (hφ : φ ∈ jacobiCuspFormSpace (k + 1) 1) (h₀ : φ ≠ 0)
     (h : ∀ (p : ℕ) [Fact p.Prime], ∃ a : ℂ,
       heckeOperator (TauCeti.detPowerRep ℂ 2 (k + 1)) (heckeCosetDiag p 0 0 1)

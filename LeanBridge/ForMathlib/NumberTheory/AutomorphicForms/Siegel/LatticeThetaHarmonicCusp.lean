@@ -12,7 +12,7 @@ weight `k + 2` by `Sp(4, ℤ)`:
 
 * for `γ = (M, B; 0, D)` in the Siegel parabolic subgroup, `γΩ = MΩMᵀ + BMᵀ`, the map `X ↦ XM` sends
   `(μ, ν) + L²` to `(μ, ν)M + L²`, `H(XM) = det(M)² H(X) = H(X)`, and `e^{πi tr(XᵀX BMᵀ)}` is
-  constant on `(μ, ν) + L²`, so `Θ_{μ,ν}(γΩ)` is a multiple of `Θ_{(μ,ν)M}(Ω)`;
+  constant on `(μ, ν) + L²`, so `Θ_{μ,ν}(γΩ)` is a multiple of `Θ_{(μ, ν)M}(Ω)`;
 * by the law under the partial inversion `J₁`
   (`SiegelUpperHalfSpace.cosetPairTheta_eq_partialInversion`), `Θ_{μ,ν}` is a multiple of `Θ' ∣ J₁`,
   where `Θ'` is the theta series of `L^∨ × L` with the coefficient `e^{2πi⟪μ, m⟫} H(m, y)`, which is
@@ -190,7 +190,7 @@ private lemma cosetPairTheta_eq_of_val_eq (hL : IsEven L) (hA : ∀ i y, ⟪y, A
 
 /-- **The law of the theta series of a pair of cosets under the Siegel parabolic subgroup**: for an
 even lattice `L`, `μ, ν ∈ L^∨` and `γ = (M, B; 0, D) ∈ P(ℤ)`, `γΩ = MΩMᵀ + T` with `T = BMᵀ`, and
-`Θ_{μ,ν}(γΩ) = e^{πi(T₀₀‖μ‖² + 2T₀₁⟪μ, ν⟫ + T₁₁‖ν‖²)} Θ_{(μ,ν)M}(Ω)`, by the bijection `X ↦ XM` of
+`Θ_{μ,ν}(γΩ) = e^{πi(T₀₀‖μ‖² + 2T₀₁⟪μ, ν⟫ + T₁₁‖ν‖²)} Θ_{(μ, ν)M}(Ω)`, by the bijection `X ↦ XM` of
 `L²`, as `H(XM) = det(M)² H(X) = H(X)` and `e^{πi tr(XᵀXT)}` is constant on `(μ, ν) + L²`. -/
 lemma cosetPairTheta_smul_of_mem_siegelParabolic (hL : IsEven L) (hA : ∀ i y, ⟪y, A i y⟫ = 0)
     (hμ : μ ∈ dual L) (hν : ν ∈ dual L) (hγ : γ ∈ siegelParabolic (Fin 2) ℤ) :

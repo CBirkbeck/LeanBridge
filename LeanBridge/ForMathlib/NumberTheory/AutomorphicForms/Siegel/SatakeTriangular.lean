@@ -7,8 +7,8 @@ import Mathlib.Data.Int.NatAbs
 
 Let `T(δ; a) = Γ diag(p^{a_0}, …, p^{a_{g-1}}, p^{δ-a_0}, …, p^{δ-a_{g-1}}) Γ` be a double coset of
 `Γ = Sp(2g, ℤ)` with dominant exponents, `a_0 ≤ ⋯ ≤ a_{g-1}` and `2 a_j ≤ δ`
-(`SiegelUpperHalfSpace.elementaryCoset`). Every `k × k` minor of the diagonal is a product of `k`
-of its entries, so it is divisible by `p^{a_0 + ⋯ + a_{k-1}}` for `k ≤ g`, the exponents
+(`SiegelUpperHalfSpace.elementaryCoset`). Every `k × k` minor of the diagonal is a product of `k` of
+its entries, so it is divisible by `p^{a_0 + ⋯ + a_{k-1}}` for `k ≤ g`, the exponents
 `a_0 ≤ ⋯ ≤ a_{g-1} ≤ δ - a_{g-1} ≤ ⋯ ≤ δ - a_0` being increasing in this order. The `k × k` minors
 of a product are combinations of the `k × k` minors of each factor (the expansion behind the
 Cauchy–Binet formula), so the same divisibility holds for every integral matrix of `T(δ; a)`.
@@ -16,11 +16,11 @@ Cauchy–Binet formula), so the same divisibility holds for every integral matri
 The representative `b = (A, B; 0, D)` of a right coset `Γx ⊆ T(δ; a)` in the Borel subgroup is
 integral, with `A` upper triangular: its leading `k × k` minor is `A_00 ⋯ A_{k-1,k-1}`, so
 `v_p(A_00) + ⋯ + v_p(A_{k-1,k-1}) ≥ a_0 + ⋯ + a_{k-1}`. In terms of the weights `(δ; d)`,
-`d_j = δ - v_p(A_jj)`, of the universal Satake map: every weight in the support of `Ω(T(δ; a))`
-has first coordinate `δ` and `∑_{j<k} (δ - d_j) ≥ a_0 + ⋯ + a_{k-1}`
-(`SiegelUpperHalfSpace.sum_le_sum_of_coeff_satakeMapUniv_ne_zero`). The right coset of the
-diagonal itself has the weight `(δ; δ - a)` (`SiegelUpperHalfSpace.dominantWeight`), and the
-coefficient of `Ω(T(δ; a))` there is a sum of positive reals, hence nonzero
+`d_j = δ - v_p(A_jj)`, of the universal Satake map: every weight in the support of `Ω(T(δ; a))` has
+first coordinate `δ` and `∑_{j<k} (δ - d_j) ≥ a_0 + ⋯ + a_{k-1}`
+(`SiegelUpperHalfSpace.sum_le_sum_of_coeff_satakeMapUniv_ne_zero`). The right coset of the diagonal
+itself has the weight `(δ; δ - a)` (`SiegelUpperHalfSpace.dominantWeight`), and the coefficient of
+`Ω(T(δ; a))` there is a sum of positive reals, hence nonzero
 (`SiegelUpperHalfSpace.coeff_satakeMapUniv_dominantWeight_ne_zero`). This is the triangularity of
 the Satake map (Andrianov, *Quadratic forms and Hecke operators*, Lemma 3.3.29). Finally the weights
 of every `Ω(T)` lie in the cone `0 ≤ d_j ≤ δ`
@@ -40,10 +40,10 @@ which can replace it.
 ## Main results
 
 * `Matrix.det_mul_eq_sum_det_submatrix`: the determinant of a product, expanded over the columns.
-* `SiegelUpperHalfSpace.sum_le_sum_of_coeff_satakeMapUniv_ne_zero`: the weights of `Ω(T(δ; a))`
-  are below the dominant weight.
-* `SiegelUpperHalfSpace.coeff_satakeMapUniv_dominantWeight_ne_zero`: the coefficient of
-  `Ω(T(δ; a))` at the dominant weight is nonzero.
+* `SiegelUpperHalfSpace.sum_le_sum_of_coeff_satakeMapUniv_ne_zero`: the weights of `Ω(T(δ; a))` are
+  below the dominant weight.
+* `SiegelUpperHalfSpace.coeff_satakeMapUniv_dominantWeight_ne_zero`: the coefficient of `Ω(T(δ; a))`
+  at the dominant weight is nonzero.
 * `SiegelUpperHalfSpace.nonneg_of_coeff_satakeMapUniv_ne_zero`,
   `SiegelUpperHalfSpace.le_of_coeff_satakeMapUniv_ne_zero`: the weights of `Ω(T)` lie in the cone.
 -/
@@ -365,8 +365,8 @@ lemma nonneg_of_coeff_satakeMapUniv_ne_zero {T : localSiegelHeckeRing (Fin n) p}
   omega
 
 /-- **The weights of the universal Satake map lie below their multiplier** (LMFDB `mf.siegel.lift`,
-through Satake's theorem): `d_j = δ - v_p(A_jj) ≤ δ` for the integral representative
-`(A, B; 0, D)` in the Borel subgroup of a right coset. -/
+through Satake's theorem): `d_j = δ - v_p(A_jj) ≤ δ` for the integral representative `(A, B; 0, D)`
+in the Borel subgroup of a right coset. -/
 lemma le_of_coeff_satakeMapUniv_ne_zero {T : localSiegelHeckeRing (Fin n) p} {μ : SatakeWeight n}
     (h : (satakeMapUniv p T).coeff μ ≠ 0) (j : Fin n) : μ.toAdd.2 j ≤ μ.toAdd.1 := by
   rcases exists_coeff_satakeMapUniv_single_ne_zero h with ⟨D, hD⟩
@@ -427,9 +427,9 @@ lemma exists_satakeValuation_eq_dominantWeight : ∃ v, satakeValuation p (borel
   rw [map_mul, map_inv, mul_inv_eq_one] at h₁
   rw [h₁, satakeValuation_elementaryDiag]
 
-/-- **The coefficient of `Ω(T(δ; a))` at the dominant weight is nonzero** (LMFDB
-`mf.siegel.lift`, through Satake's theorem): the right coset of the diagonal has the weight
-`(δ; δ - a)`, and the coefficient there is the number of such right cosets times a unit. -/
+/-- **The coefficient of `Ω(T(δ; a))` at the dominant weight is nonzero** (LMFDB `mf.siegel.lift`,
+through Satake's theorem): the right coset of the diagonal has the weight `(δ; δ - a)`, and the
+coefficient there is the number of such right cosets times a unit. -/
 lemma coeff_satakeMapUniv_dominantWeight_ne_zero :
     (satakeMapUniv p (single ℂ (elementaryCoset p δ a ha) 1)).coeff (dominantWeight δ a) ≠ 0 := by
   rcases exists_satakeValuation_eq_dominantWeight (p := p) (ha := ha) with ⟨v, hv⟩

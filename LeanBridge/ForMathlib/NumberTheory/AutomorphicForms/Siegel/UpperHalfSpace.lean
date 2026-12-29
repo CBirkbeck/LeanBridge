@@ -26,8 +26,8 @@ holomorphic functions on it. The action is well defined because, for `γ ∈ Sp(
 
 ## Main results
 
-* `Matrix.posDef_map_ofReal_iff`: a real matrix is positive definite exactly when it is as a
-  complex matrix.
+* `Matrix.posDef_map_ofReal_iff`: a real matrix is positive definite exactly when it is as a complex
+  matrix.
 * `SiegelUpperHalfSpace.transpose_denom_mul_num_sub` and
   `SiegelUpperHalfSpace.conjTranspose_denom_mul_num_sub`: the symplectic relation in the forms
   `(cτ + d)ᵀ (aτ + b) - (aτ + b)ᵀ (cτ + d) = τ - τᵀ` and
@@ -64,8 +64,7 @@ private lemma star_dotProduct_map_ofReal_mulVec (hY : Y.IsHermitian) (v : l → 
     simp only [h, Finset.sum_sub_distrib]
     rw [Finset.sum_comm, sub_self]
 
-/-- A real matrix is positive definite exactly when it is positive definite as a complex
-matrix. -/
+/-- A real matrix is positive definite exactly when it is positive definite as a complex matrix. -/
 lemma posDef_map_ofReal_iff : (Y.map ((↑) : ℝ → ℂ)).PosDef ↔ Y.PosDef := by
   have hH : (Y.map ((↑) : ℝ → ℂ)).IsHermitian ↔ Y.IsHermitian := by
     rw [IsHermitian, IsHermitian, ← conjTranspose_map _ fun r ↦ (conj_ofReal r).symm,
@@ -127,8 +126,8 @@ def symmetrizePreimage : Set (l → l → ℂ) :=
   {Z | ((symmetrize Z).map im).PosDef}
 
 open scoped Classical in
-/-- The extension `Z ↦ u((Z + Zᵀ) / 2)` of a complex function `u` on the Siegel upper half-space
-to the square complex matrices whose symmetrisation lies in it, and `0` elsewhere. -/
+/-- The extension `Z ↦ u((Z + Zᵀ) / 2)` of a complex function `u` on the Siegel upper half-space to
+the square complex matrices whose symmetrisation lies in it, and `0` elsewhere. -/
 noncomputable def extend : ℂ :=
   if h : ((symmetrize Z).map im).PosDef then u ⟨symmetrize Z, transpose_symmetrize Z, h⟩ else 0
 
@@ -145,11 +144,11 @@ private lemma extend_smul : extend (c • u) = c • extend u := by
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {f g : SiegelUpperHalfSpace l → V}
 
 variable (f) in
-/-- A function `f : ℋ_g → V` to a complex vector space is **holomorphic** if, for every linear
-form `φ` on `V`, `φ ∘ f` is holomorphic in the `g(g + 1) / 2` entries `τ_ij` (`i ≤ j`) of `τ`:
-`Z ↦ φ(f((Z + Zᵀ) / 2))` is complex differentiable on the open set (`isOpen_symmetrizePreimage`)
-of the square matrices `Z` whose symmetrisation lies in `ℋ_g`. For finite-dimensional `V` this
-is holomorphy of the coordinates of `f`. -/
+/-- A function `f : ℋ_g → V` to a complex vector space is **holomorphic** if, for every linear form
+`φ` on `V`, `φ ∘ f` is holomorphic in the `g(g + 1) / 2` entries `τ_ij` (`i ≤ j`) of `τ`:
+`Z ↦ φ(f((Z + Zᵀ) / 2))` is complex differentiable on the open set (`isOpen_symmetrizePreimage`) of
+the square matrices `Z` whose symmetrisation lies in `ℋ_g`. For finite-dimensional `V` this is
+holomorphy of the coordinates of `f`. -/
 def IsHolomorphic : Prop :=
   ∀ φ : Module.Dual ℂ V, DifferentiableOn ℂ (extend (φ ∘ f)) (symmetrizePreimage l)
 
@@ -329,8 +328,8 @@ noncomputable instance : MulAction (symplecticGroup l ℝ) (SiegelUpperHalfSpace
       ← Matrix.mul_assoc _ _ (denom γ (γ' • τ).val)⁻¹, mul_nonsing_inv _ (isUnit_det_denom γ' τ),
       Matrix.one_mul, ← val_smul]
 
-/-- The automorphy factor `cτ + d` of `γ = (a, b; c, d) ∈ Sp(2g, ℝ)` at `τ ∈ ℋ_g`, as an element
-of `GL(g, ℂ)`. -/
+/-- The automorphy factor `cτ + d` of `γ = (a, b; c, d) ∈ Sp(2g, ℝ)` at `τ ∈ ℋ_g`, as an element of
+`GL(g, ℂ)`. -/
 noncomputable def denomGL : GL l ℂ :=
   (isUnit_denom γ τ).unit
 

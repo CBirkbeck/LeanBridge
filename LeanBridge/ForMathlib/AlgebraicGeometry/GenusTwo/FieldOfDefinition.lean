@@ -24,7 +24,7 @@ over `K` exactly when a change of variables relates the equations. So the genus 
 equation is defined over `k₀` exactly when some change of variables over `K` turns the equation into
 one with coefficients in `k₀`. If moreover `K` is separably closed, then only the binary sextic form
 `F(x, z)` of the simplified equation `y² = F(x, 1)` matters, up to scalars and up to linear
-substitutions of `(x,z)`.
+substitutions of `(x, z)`.
 
 ## Main results
 

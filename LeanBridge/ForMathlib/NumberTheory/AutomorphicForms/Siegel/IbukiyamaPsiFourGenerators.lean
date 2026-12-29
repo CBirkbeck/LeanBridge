@@ -251,7 +251,7 @@ private lemma exists_taylorCoeff_one_jacobianDet_psi4_ne_zero : ∃ τ ω : ℍ,
 
 /-- **The Jacobian of `f₁(2Ω)`, `X`, `X(2Ω)`, `f₃(2Ω)` is nonzero** (LMFDB
 `mf.siegel.family.gamma0_4_psi_4`): its coefficient of `z` along the diagonal does not vanish at
-some point `(τ,ω)`. -/
+some point `(τ, ω)`. -/
 lemma jacobianDet_f1_comp_double_X_X_comp_double_f3_comp_double_ne_zero :
     jacobianDet ![f1 ∘ double, X, X ∘ double, f3 ∘ double] ![1, 2, 2, 3] ≠ 0 :=
   fun h ↦ by simpa [h, taylorCoeff, extend] using exists_taylorCoeff_one_jacobianDet_psi4_ne_zero

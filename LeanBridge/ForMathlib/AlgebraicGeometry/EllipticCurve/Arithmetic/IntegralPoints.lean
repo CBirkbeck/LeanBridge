@@ -21,7 +21,7 @@ the theorem follows from Siegel's theorem on the equation `y² = f(x)`
 ## Main results
 
 * `WeierstrassCurve.Affine.finite_setOfPred_mem_integer_and_equation`: the Weierstrass equation has
-  only finitely many solutions `(x,y)` with `x` an `S`-integer.
+  only finitely many solutions `(x, y)` with `x` an `S`-integer.
 * `WeierstrassCurve.Affine.finite_setOfPred_xCoord_mem_integer`: **Siegel's theorem**, only finitely
   many points of `E(K)` have an `S`-integral `x`-coordinate.
 * `WeierstrassCurve.finite_setOfPred_hasIntegralCoordinates`: **Siegel's theorem** over `ℚ`, every
@@ -43,7 +43,7 @@ variable {K : Type*} [Field K] [NumberField K] (W : Affine K) [W.IsElliptic]
   {S : Set (HeightOneSpectrum (𝓞 K))}
 
 /-- The Weierstrass equation of an elliptic curve over a number field `K` has only finitely many
-solutions `(x,y)` with `x` an `S`-integer, for every finite set `S` of primes of `𝓞 K`. -/
+solutions `(x, y)` with `x` an `S`-integer, for every finite set `S` of primes of `𝓞 K`. -/
 lemma finite_setOfPred_mem_integer_and_equation (hS : S.Finite) :
     {p : K × K | p.1 ∈ S.integer K ∧ W.Equation p.1 p.2}.Finite := by
   have hfin : {p : K × K | p.1 ∈ S.integer K ∧ p.2 ^ 2 = W.Ψ₂Sq.eval p.1}.Finite :=
@@ -86,7 +86,7 @@ lemma finite_integralPoints (W : WeierstrassCurve ℤ) [(W.baseChange ℚ).IsEll
   simpa using (W.baseChange ℚ).finite_setOfPred_hasIntegralCoordinates
 
 /-- **Siegel's theorem** (LMFDB `ec.q.integral_points`): a Weierstrass equation over `ℤ` with
-nonzero discriminant has only finitely many integer solutions `(x,y)`. -/
+nonzero discriminant has only finitely many integer solutions `(x, y)`. -/
 lemma finite_setOfPred_equation (W : WeierstrassCurve ℤ) (hW : W.Δ ≠ 0) :
     {p : ℤ × ℤ | W.toAffine.Equation p.1 p.2}.Finite := by
   have : (W.baseChange ℚ).IsElliptic := ⟨by simpa [baseChange] using hW⟩

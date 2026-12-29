@@ -12,8 +12,8 @@ For a Jacobi cusp form `φ ∈ J_{k,N}^cusp` of weight `k` and index `N` with Fo
 `Grit(φ)(Z) = ∑_{n, r, m} a(n, r, m) e^{2πi(nτ + rz + Nmω)}` on the Siegel upper half-space `ℋ₂`,
 `Z = (τ, z; z, ω)`, with `a(n, r, m) = ∑_{d ∣ (n, r, m)} d^{k-1} c(nm/d², r/d)` for `m ≥ 1` and
 `a(n, r, m) = 0` for `m ≤ 0`; its `m`-th Fourier–Jacobi coefficient is the image of `φ` under the
-index raising operator `V_m : J_{k,N} → J_{k,Nm}` of Eichler and Zagier. Gritsenko proved that it
-is a paramodular cusp form of weight `k` and level `N`: `Grit(φ) ∈ S_k(K(N))`. For `N = 1` and any
+index raising operator `V_m : J_{k,N} → J_{k,Nm}` of Eichler and Zagier. Gritsenko proved that it is
+a paramodular cusp form of weight `k` and level `N`: `Grit(φ) ∈ S_k(K(N))`. For `N = 1` and any
 Jacobi form `φ ∈ J_{k,1}`, not only a cusp form, the Maass lift adds the terms with `m = 0`:
 `a(n, 0, 0) = σ_{k-1}(n) c(0, 0)` for `n ≥ 1` and `a(0, 0, 0) = -(B_k / 2k) c(0, 0)`. It is a Siegel
 modular form of weight `k` on `Sp(4, ℤ)` (Maass; Eichler and Zagier, Theorem 6.2), and on cusp forms
@@ -86,11 +86,11 @@ lemma sq_mul_disc_level {d : ℕ} (hd : d ∈ ((n.gcd r : ℤ).gcd m).divisors) 
 
 /-- The **Fourier coefficient** `a(n, r, m)` of the Gritsenko lift (LMFDB
 `mf.siegel.lift.gritsenko`) of weight `k` of a function with Fourier coefficients `c(n, r)`:
-`a(n, r, m) = ∑_{d ∣ (n, r, m)} d^{k-1} c(nm/d², r/d)` for `m ≥ 1` and `a(n, r, m) = 0` for
-`m ≤ 0`. It is the coefficient of `e^{2πi(nτ + rz + Nmω)}`. The knowl states the formula without a
-range; it can only hold for `m ≥ 1`: for `m = n = r = 0` the sum would run over all `d`, and for
-negative `n` and `m` it would give nonzero coefficients at negative definite `(n, r/2; r/2, Nm)`,
-which the Fourier expansion of a Siegel modular form does not have. -/
+`a(n, r, m) = ∑_{d ∣ (n, r, m)} d^{k-1} c(nm/d², r/d)` for `m ≥ 1` and `a(n, r, m) = 0` for `m ≤ 0`.
+It is the coefficient of `e^{2πi(nτ + rz + Nmω)}`. The knowl states the formula without a range; it
+can only hold for `m ≥ 1`: for `m = n = r = 0` the sum would run over all `d`, and for negative `n`
+and `m` it would give nonzero coefficients at negative definite `(n, r/2; r/2, Nm)`, which the
+Fourier expansion of a Siegel modular form does not have. -/
 noncomputable def gritsenkoCoeff : ℂ :=
   if 0 < m then liftDivisorSum k c n r m else 0
 

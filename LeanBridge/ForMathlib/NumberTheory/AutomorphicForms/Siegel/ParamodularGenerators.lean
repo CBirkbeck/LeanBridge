@@ -64,8 +64,8 @@ private def scaleFun : SL(2, ℚ) :=
     linear_combination det_eq_one_of_SL2Z M⟩
 
 /-- The embedding `(a, b; c, d) ↦ (a, b/N; Nc, d)` of `SL(2, ℤ)` in `SL(2, ℚ)`, the conjugation by
-`diag(1, N)`. Through `SymplecticGroup.embedSecond` it acts on `ℋ₂` by
-`Nω ↦ (aNω + b)/(cNω + d)`. -/
+`diag(1, N)`. Through `SymplecticGroup.embedSecond` it acts on `ℋ₂` by `Nω ↦ (aNω + b)/(cNω + d)`.
+-/
 def scaleSL2 : SL(2, ℤ) →* SL(2, ℚ) where
   toFun := scaleFun N
   map_one' := Subtype.ext <| by

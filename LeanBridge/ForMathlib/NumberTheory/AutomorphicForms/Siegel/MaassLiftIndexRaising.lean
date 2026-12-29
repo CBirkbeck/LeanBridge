@@ -3,8 +3,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MaassLiftEisen
 /-!
 # The theorem of Maass from the index raising operators
 
-The Fourier–Jacobi coefficient `φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}` of index
-`m ≥ 1` of the Maass lift of `φ ∈ J_{k,1}` (`SiegelUpperHalfSpace.maassFourierJacobi`, LMFDB
+The Fourier–Jacobi coefficient `φ_m(τ, z) = ∑_{n, r} a(n, r, m) e^{2πi(nτ + rz)}` of index `m ≥ 1`
+of the Maass lift of `φ ∈ J_{k,1}` (`SiegelUpperHalfSpace.maassFourierJacobi`, LMFDB
 `mf.siegel.lift.maass`) is the image `φ ∣ V_m` of `φ` under the index raising operator of Eichler
 and Zagier (`ModularForm.indexRaising`), `(φ ∣ V_m)(τ, z) = m⁻¹ ∑ a^k φ((aτ + b)/d, az)` over
 `ad = m`, `0 ≤ b < d`: the Fourier coefficients of `φ ∣ V_m` are the divisor sums
@@ -16,12 +16,12 @@ series of the lift and its holomorphy, in weight `k ≥ 3`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.maassCoeff_eq_liftDivisorSum`: for `m ≥ 1`, the coefficient `a(n, r, m)`
-  is the divisor sum `∑_{d ∣ (n, r, m)} d^{k-1} c(nm/d², r/d)` for all `n`.
+* `SiegelUpperHalfSpace.maassCoeff_eq_liftDivisorSum`: for `m ≥ 1`, the coefficient `a(n, r, m)` is
+  the divisor sum `∑_{d ∣ (n, r, m)} d^{k-1} c(nm/d², r/d)` for all `n`.
 * `SiegelUpperHalfSpace.maassFourierJacobi_eq_indexRaising`: `φ_m = φ ∣ V_m` for `m ≥ 1`.
 * `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_summable_of_isHolomorphic`: for
-  `φ ∈ J_{k,1}` with `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)`
-  if its series converges absolutely and it is holomorphic.
+  `φ ∈ J_{k,1}` with `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)` if
+  its series converges absolutely and it is holomorphic.
 -/
 
 open ModularForm SymplecticGroup

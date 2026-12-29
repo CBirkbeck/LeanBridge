@@ -5,17 +5,17 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNew
 # Paramodular newforms which are not Gritsenko lifts
 
 A Hecke eigenform of weight `k` on the paramodular group `K(N)` is a paramodular newform in the
-sense of the LMFDB knowl `mf.siegel.newform.paramodular` if it is not a Gritsenko lift and it is
-not the image of a paramodular form of lower level under a level raising operator. Unlike the
-newforms of `SiegelUpperHalfSpace.IsParamodularNewform`, which are defined by the Petersson
-orthogonality to the old forms, these exclude the Gritsenko lifts, and are defined by the images of
-the level raising operators rather than their orthogonal complement.
+sense of the LMFDB knowl `mf.siegel.newform.paramodular` if it is not a Gritsenko lift and it is not
+the image of a paramodular form of lower level under a level raising operator. Unlike the newforms
+of `SiegelUpperHalfSpace.IsParamodularNewform`, which are defined by the Petersson orthogonality to
+the old forms, these exclude the Gritsenko lifts, and are defined by the images of the level raising
+operators rather than their orthogonal complement.
 
 ## Main definitions
 
 * `SiegelUpperHalfSpace.IsGritsenkoLift`: `F = Grit(φ)` for a Jacobi cusp form `φ`.
-* `SiegelUpperHalfSpace.IsParamodularNonliftNewform` (LMFDB `mf.siegel.newform.paramodular`):
-  the paramodular newforms of the knowl.
+* `SiegelUpperHalfSpace.IsParamodularNonliftNewform` (LMFDB `mf.siegel.newform.paramodular`): the
+  paramodular newforms of the knowl.
 -/
 
 open ModularForm
@@ -30,9 +30,9 @@ variable (k : ℤ) (N : ℕ+)
 def IsGritsenkoLift (F : SiegelUpperHalfSpace (Fin 2) → ℂ) : Prop :=
   ∃ φ ∈ jacobiCuspFormSpace k N, F = gritsenkoLift k N φ
 
-/-- A **paramodular newform** (LMFDB `mf.siegel.newform.paramodular`) of weight `k` and level `N`:
-a Hecke eigenform `F` on the paramodular group `K(N)` (`SiegelUpperHalfSpace.IsHeckeEigenform`)
-which is not a Gritsenko lift (`SiegelUpperHalfSpace.IsGritsenkoLift`) and is not the image of a
+/-- A **paramodular newform** (LMFDB `mf.siegel.newform.paramodular`) of weight `k` and level `N`: a
+Hecke eigenform `F` on the paramodular group `K(N)` (`SiegelUpperHalfSpace.IsHeckeEigenform`) which
+is not a Gritsenko lift (`SiegelUpperHalfSpace.IsGritsenkoLift`) and is not the image of a
 paramodular cusp form of lower level under a level raising operator
 (`SiegelUpperHalfSpace.IsNotFromLowerLevel`). The knowl names the level raising operators `V_m^±`
 and `U_m` without defining them; those of Roberts and Schmidt, `θ_p`, `θ'_p` and `η_p` at the primes

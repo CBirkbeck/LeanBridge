@@ -5,14 +5,14 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoM
 
 The slash operator `f ↦ f ∣_k g`, `(f ∣_k g)(Ω) = det(CΩ + D)^{-k} f(gΩ)`, of weight `k` by an
 element `g` of `Sp(4, ℝ)` preserves holomorphy on the Siegel upper half-space of degree 2: the
-entries of `gΩ = (AΩ + B)(CΩ + D)⁻¹` are rational functions of the entries of `Ω` whose
-denominator `det(CΩ + D)` does not vanish on `ℋ₂`, and `gΩ` lies in `ℋ₂`. Hence the slash operator
-of `g ∈ Sp(4, ℤ)` maps `M_k(Γ[2])` to itself, since `Γ[2]` is normal in `Sp(4, ℤ)`, and
-`g ↦ (f ↦ f ∣_k g⁻¹)` is a representation of `Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])`: the action of the
-knowl `mf.siegel.family.gamma_2` on the scalar-valued forms, the case `j = 0` of `M_{k,j}(Γ[2])`.
-It is a subrepresentation of `SiegelUpperHalfSpace.quotientSlashRep` for the weight `det^k`. In
-weight 2 the fourth powers `θ_m⁴` of the theta constants, among them Igusa's generators `xᵢ`, span
-a subrepresentation, since `Sp(4, ℤ)` permutes them up to constants. The knowl identifies
+entries of `gΩ = (AΩ + B)(CΩ + D)⁻¹` are rational functions of the entries of `Ω` whose denominator
+`det(CΩ + D)` does not vanish on `ℋ₂`, and `gΩ` lies in `ℋ₂`. Hence the slash operator of
+`g ∈ Sp(4, ℤ)` maps `M_k(Γ[2])` to itself, since `Γ[2]` is normal in `Sp(4, ℤ)`, and
+`g ↦ (f ↦ f ∣_k g⁻¹)` is a representation of `Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])`: the action of the knowl
+`mf.siegel.family.gamma_2` on the scalar-valued forms, the case `j = 0` of `M_{k,j}(Γ[2])`. It is a
+subrepresentation of `SiegelUpperHalfSpace.quotientSlashRep` for the weight `det^k`. In weight 2 the
+fourth powers `θ_m⁴` of the theta constants, among them Igusa's generators `xᵢ`, span a
+subrepresentation, since `Sp(4, ℤ)` permutes them up to constants. The knowl identifies
 `Sp(4, ℤ)/Γ[2]` with the symmetric group `S₆`, which is
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics`; the
 holomorphy of the slash operator for the vector-valued weights `ρ_{k,j}`, `j > 0`, is
@@ -133,8 +133,8 @@ lemma slash_detPowerRep_apply (τ : SiegelUpperHalfSpace (Fin 2)) :
     inv_zpow' (denom g τ.val).det]
 
 variable (k) in
-/-- **The slash operator of weight `k` preserves holomorphy**: if `f : ℋ₂ → ℂ` is holomorphic, so
-is `f ∣_k g = det(CΩ + D)^{-k} f(gΩ)` for `g ∈ Sp(4, ℝ)`. -/
+/-- **The slash operator of weight `k` preserves holomorphy**: if `f : ℋ₂ → ℂ` is holomorphic, so is
+`f ∣_k g = det(CΩ + D)^{-k} f(gΩ)` for `g ∈ Sp(4, ℝ)`. -/
 lemma IsHolomorphic.slash_detPowerRep (hf : IsHolomorphic f) :
     IsHolomorphic (slash (TauCeti.detPowerRep ℂ 2 k) g f) := by
   rw [show slash (TauCeti.detPowerRep ℂ 2 k) g f =
@@ -152,8 +152,8 @@ lemma slash_mem_scalarModularForms_principal (hf : f ∈ scalarModularForms k pr
     slash_mem_intSlashInvariants (mem_intSlashInvariants_of_mem_modularForms _ _ hf) γ δ hδ
 
 variable (k) in
-/-- The **representation of `Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`),
-by `g ↦ (f ↦ f ∣_k g⁻¹)`, on the scalar-valued Siegel modular forms of weight `k` on the principal
+/-- The **representation of `Sp(4, ℤ)/Γ[2]` on `M_k(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`), by
+`g ↦ (f ↦ f ∣_k g⁻¹)`, on the scalar-valued Siegel modular forms of weight `k` on the principal
 congruence subgroup `Γ[2]`, on which `Γ[2]` acts trivially. The knowl identifies `Sp(4, ℤ)/Γ[2]`
 with the symmetric group `S₆` (`SymplecticGroup.quotientGammaTwoEquivPerm`); the representation of
 `S₆` is `SiegelUpperHalfSpace.levelTwoSymmetricRep`. -/

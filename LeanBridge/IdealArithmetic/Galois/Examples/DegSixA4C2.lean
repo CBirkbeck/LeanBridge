@@ -18,7 +18,7 @@ import Mathlib.Tactic.NormNum.Prime
 # Degree-6 showcase: `Gal(X⁶−5X⁴−50X²+125) ≅ A₄×C₂` (6T6)
 
 The headline degree-6 example. `f = X⁶−5X⁴−50X²+125 = g(X²)` where `g = Y³−5Y²−50Y+125` is an
-irreducible cyclic cubic (`disc g = 875²`). Its splitting field `L = M(√θ₁,√θ₂,√θ₃)` over
+irreducible cyclic cubic (`disc g = 875²`). Its splitting field `L = M(√θ₁, √θ₂, √θ₃)` over
 `M = SplittingField g = ℚ(ζ₇)⁺` has degree `24`, and `Gal(f) ≅ A₄×C₂ = 6T6`.
 
 Method (Awtrey–Jakes, *Galois groups of even sextic polynomials*, Canad. Math. Bull. 63 (2020)):

@@ -4,20 +4,20 @@ import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 /-!
 # Labels of Siegel newforms
 
-The LMFDB labels a newform `f ∈ S_k^new(Γ_F(N), χ)` by `g.F.N.k₁…k_d.a.x`: `g` is the degree, `F`
-is the family of the group `Γ_F(N)` (principal congruence subgroups `Γ(N)`, Siegel parabolic
-subgroups `Γ₀(N)` or paramodular groups), `N` is the level, `k = (k₁, …, k_d)` is the weight, `N.a`
-is the label of the Galois orbit of the Dirichlet character `χ` of modulus `N`, and `x` is the label
-of the Galois orbit of `f`. Each embedding of the coefficient field of `f` into `ℂ` gives a form
-labelled `g.F.N.k₁…k_d.a.x.n.i`, where `N.n` is the Conrey label of its character and `i`
-distinguishes the embeddings with the same character.
+The LMFDB labels a newform `f ∈ S_k^new(Γ_F(N), χ)` by `g.F.N.k₁…k_d.a.x`: `g` is the degree, `F` is
+the family of the group `Γ_F(N)` (principal congruence subgroups `Γ(N)`, Siegel parabolic subgroups
+`Γ₀(N)` or paramodular groups), `N` is the level, `k = (k₁, …, k_d)` is the weight, `N.a` is the
+label of the Galois orbit of the Dirichlet character `χ` of modulus `N`, and `x` is the label of the
+Galois orbit of `f`. Each embedding of the coefficient field of `f` into `ℂ` gives a form labelled
+`g.F.N.k₁…k_d.a.x.n.i`, where `N.n` is the Conrey label of its character and `i` distinguishes the
+embeddings with the same character.
 
 The label `x` follows an ordering of the Galois orbits of Siegel newforms that the knowl does not
-specify (it links to a knowl `mf.siegel.hecke_galois_orbit` that does not exist), and `i` follows
-an LMFDB ordering of the embeddings: they are database numberings, with nothing to formalise in
-them. The Conrey index `n` is a mathematical function of the character, formalised with the labels
-of the embedded forms in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EmbeddedLabel`;
-Siegel newforms are not formalised, outside the spaces of forms. The mathematically defined part
+specify (it links to a knowl `mf.siegel.hecke_galois_orbit` that does not exist), and `i` follows an
+LMFDB ordering of the embeddings: they are database numberings, with nothing to formalise in them.
+The Conrey index `n` is a mathematical function of the character, formalised with the labels of the
+embedded forms in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EmbeddedLabel`; Siegel
+newforms are not formalised, outside the spaces of forms. The mathematically defined part
 `g.F.N.k₁…k_d.a` of the label depends only on the space `S_k^new(Γ_F(N), χ)` that contains `f`, and
 on `χ` only through its Galois orbit: the letters `a` encode the orbit index of `χ`
 (`DirichletCharacter.orbitIndex`), which determines the orbit
@@ -32,8 +32,8 @@ paramodular groups `K(N) = Γ^para(1, N)` (`SiegelUpperHalfSpace.Family.degreeTw
 
 * `SiegelUpperHalfSpace.Family` (LMFDB `mf.siegel.family`, `mf.siegel.label`): the families.
 * `SiegelUpperHalfSpace.Family.degreeTwoGroup`: the group `Γ_F(N)` of a family in degree `2`.
-* `SiegelUpperHalfSpace.NewformLabel` (LMFDB `mf.siegel.label`): the mathematically defined part
-  of the label of a Siegel newform.
+* `SiegelUpperHalfSpace.NewformLabel` (LMFDB `mf.siegel.label`): the mathematically defined part of
+  the label of a Siegel newform.
 * `SiegelUpperHalfSpace.newformLabel` (LMFDB `mf.siegel.label`): that of a newform in
   `S_k^new(Γ_F(N), χ)`.
 

@@ -8,8 +8,8 @@ import TauCeti.Data.Matrix.Countable
 Let `P` be a subgroup of `Sp(4, ℤ)` containing `±1`, and `f₀` a function with `f₀ ∣ p = f₀` for
 `p ∈ P`. For a Poincaré type series `F = ∑_{δ ∈ P \ Sp(4, ℤ)} f₀ ∣ δ` and a cusp form `G`, the
 Petersson integrand is `[F, G](Z) = ∑_δ [f₀, G](δZ)`, so `⟨F, G⟩ = ∫_{𝔉_P} [f₀, G]` for a
-fundamental domain `𝔉_P` of `P`, as soon as the sum over `δ` of the absolute values is integrable
-on the Siegel set.
+fundamental domain `𝔉_P` of `P`, as soon as the sum over `δ` of the absolute values is integrable on
+the Siegel set.
 
 The integral over `𝔉_P` is killed by averaging over the translations `T_u : Z ↦ Z + u E₁₁`, with
 `E₁₁` the matrix unit in the corner of `z₁₁`: if `T_u 𝔉_P` is again a fundamental domain of `P` for
@@ -217,9 +217,8 @@ lemma slash_eq_of_mem_modularForms (hG : G ∈ modularForms ρ (integral (Fin 2)
 
 variable {P : Subgroup (symplecticGroup (Fin 2) ℤ)} {f₀ F : SiegelUpperHalfSpace (Fin 2) → V}
 
-/-- **The Petersson integrand at a translated point**:
-`[f₀, G](δZ) = b(ρ(Im Z) (f₀ ∣ δ)(Z), G(Z))` for a modular form `G` on `Sp(4, ℤ)` and
-`δ ∈ Sp(4, ℤ)`. -/
+/-- **The Petersson integrand at a translated point**: `[f₀, G](δZ) = b(ρ(Im Z) (f₀ ∣ δ)(Z), G(Z))`
+for a modular form `G` on `Sp(4, ℤ)` and `δ ∈ Sp(4, ℤ)`. -/
 lemma peterssonIntegrand_smul_eq_slash (hadm : IsAdmissibleForm ρ b)
     (hG : G ∈ modularForms ρ (integral (Fin 2)) 1) (γ : symplecticGroup (Fin 2) ℤ) :
     peterssonIntegrand ρ b f₀ G (integralTransformation γ • Z) =

@@ -13,8 +13,7 @@ cusp form if `Φ(f ∣_ρ γ) = 0` for every `γ ∈ Sp(2g, ℚ)`, where `∣_ρ
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.IsSiegelCuspForm` (LMFDB `mf.siegel.cusp_form`): cusp forms of every
-  degree.
+* `SiegelUpperHalfSpace.IsSiegelCuspForm` (LMFDB `mf.siegel.cusp_form`): cusp forms of every degree.
 * `SiegelUpperHalfSpace.siegelCuspForms` (LMFDB `mf.siegel.cusp_form`): the space `S_ρ(Γ, ψ)` of
   Siegel cusp forms.
 
@@ -33,9 +32,9 @@ variable {l : Type*} [Fintype l] [DecidableEq l] {V : Type*} [AddCommGroup V] [M
 variable (f) in
 /-- A function `f : ℋ_g → V`, `g = |l| + 1`, is a **cusp form** (LMFDB `mf.siegel.cusp_form`) of
 weight `ρ` if `Φ(f ∣_ρ γ) = 0` for every `γ ∈ Sp(2g, ℚ)`, where `∣_ρ` is the slash operator
-`(f ∣_ρ γ)(τ) = ρ(cτ + d)⁻¹ f(γτ)` and `Φ` the Siegel `Φ` operator: `(f ∣_ρ γ)(diag(τ, it))`
-tends to `0` as `t → ∞`, for every `τ ∈ ℋ_{g-1}`. The limit is taken coordinatewise, through every
-linear form on `V`, as in `SiegelUpperHalfSpace.HasSiegelPhi`. -/
+`(f ∣_ρ γ)(τ) = ρ(cτ + d)⁻¹ f(γτ)` and `Φ` the Siegel `Φ` operator: `(f ∣_ρ γ)(diag(τ, it))` tends
+to `0` as `t → ∞`, for every `τ ∈ ℋ_{g-1}`. The limit is taken coordinatewise, through every linear
+form on `V`, as in `SiegelUpperHalfSpace.HasSiegelPhi`. -/
 def IsSiegelCuspForm : Prop :=
   ∀ γ : Matrix.symplecticGroup (l ⊕ Unit) ℚ,
     HasSiegelPhi (slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) γ) f) 0

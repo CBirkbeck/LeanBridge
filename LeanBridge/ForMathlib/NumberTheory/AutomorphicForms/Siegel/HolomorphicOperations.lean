@@ -6,10 +6,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant
 A function `f : ℋ_g → ℂ` is holomorphic (`SiegelUpperHalfSpace.IsHolomorphic`) exactly when its
 extension `Z ↦ f((Z + Zᵀ)/2)` is complex differentiable on the open set of square matrices whose
 symmetrisation lies in `ℋ_g`. On that set the extension of a product, difference or power is the
-product, difference or power of the extensions, so the holomorphic functions are closed under
-these operations, and under the doubling `Ω ↦ 2Ω`, which the extension turns into `Z ↦ 2Z`. They
-make the polynomials in theta constants, the generators of the rings of Siegel modular forms of the
-knowls `mf.siegel.family.gamma0_2` and `mf.siegel.family.gamma0_4_psi_4`, holomorphic.
+product, difference or power of the extensions, so the holomorphic functions are closed under these
+operations, and under the doubling `Ω ↦ 2Ω`, which the extension turns into `Z ↦ 2Z`. They make the
+polynomials in theta constants, the generators of the rings of Siegel modular forms of the knowls
+`mf.siegel.family.gamma0_2` and `mf.siegel.family.gamma0_4_psi_4`, holomorphic.
 
 ## Main results
 
@@ -35,9 +35,9 @@ lemma symmetrize_two_smul : symmetrize ((2 : ℂ) • Z) = (2 : ℂ) • symmetr
 
 variable [Fintype l] {f g : SiegelUpperHalfSpace l → ℂ}
 
-/-- **A scalar function on `ℋ_g` is holomorphic exactly when its extension
-`Z ↦ f((Z + Zᵀ)/2)` is complex differentiable** on the square matrices whose symmetrisation lies in
-`ℋ_g`: every linear form on `ℂ` is a multiple of the identity. -/
+/-- **A scalar function on `ℋ_g` is holomorphic exactly when its extension `Z ↦ f((Z + Zᵀ)/2)` is
+complex differentiable** on the square matrices whose symmetrisation lies in `ℋ_g`: every linear
+form on `ℂ` is a multiple of the identity. -/
 lemma isHolomorphic_iff_differentiableOn :
     IsHolomorphic f ↔ DifferentiableOn ℂ (extend f) (symmetrizePreimage l) := by
   refine ⟨fun h ↦ h LinearMap.id, fun h φ ↦ (h.const_mul (φ 1)).congr fun Z hZ ↦ ?_⟩

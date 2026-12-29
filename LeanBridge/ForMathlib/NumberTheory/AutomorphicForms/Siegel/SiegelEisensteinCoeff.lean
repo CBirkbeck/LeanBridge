@@ -44,8 +44,8 @@ and the same constant term. Hence `Φ(ψ_k) = E_k`, by multiplicity one in level
 * `SiegelUpperHalfSpace.tendsto_scalarPoint`,
   `SiegelUpperHalfSpace.degreeTwoCoeff_siegelEisensteinSeries_zero`: the constant term.
 * `SiegelUpperHalfSpace.heckeTpCoeff_degreeTwoCoeff_siegelEisensteinSeries`,
-  `SiegelUpperHalfSpace.degreeTwoCoeff_siegelEisensteinSeries_mul`: the eigenvalue of `ψ_k`
-  under `T(p)`, and its consequence for the Fourier coefficients of `ψ_k`.
+  `SiegelUpperHalfSpace.degreeTwoCoeff_siegelEisensteinSeries_mul`: the eigenvalue of `ψ_k` under
+  `T(p)`, and its consequence for the Fourier coefficients of `ψ_k`.
 * `SiegelUpperHalfSpace.scalarSiegelOperator_siegelEisensteinSeries`: `Φ(ψ_k) = E_k`, with
   `SiegelUpperHalfSpace.tendsto_siegelEisensteinSeries_diagPoint` and
   `SiegelUpperHalfSpace.degreeTwoCoeff_siegelEisensteinSeries_natCast` for limits and coefficients.
@@ -95,8 +95,8 @@ lemma coeff_one_smul_eq_of_heckeTLevelOne_eq_smul (hk : k ≠ 0) {f g : ModularF
       · linear_combination a p * ih m hmp hm
 
 /-- **The Eisenstein series `E_k` is determined by its Hecke eigenvalues**: a modular form `f` of
-even weight `k ≥ 3` and level one with `T(p) f = (1 + p^{k-1}) f` for all primes `p` is
-`a₀(f) E_k`. -/
+even weight `k ≥ 3` and level one with `T(p) f = (1 + p^{k-1}) f` for all primes `p` is `a₀(f) E_k`.
+-/
 lemma eq_smul_E_of_heckeTLevelOne_eq_smul (hκ : 3 ≤ κ) (hκ' : Even κ) {f : ModularForm 𝒮ℒ κ}
     (hf : ∀ (p : ℕ) [Fact p.Prime], heckeTLevelOne κ p f = (1 + (p : ℂ) ^ ((κ : ℤ) - 1)) • f) :
     f = (qExpansion 1 f).coeff 0 • E hκ := by
@@ -311,8 +311,8 @@ private lemma hasSum_scalarSiegelOperator (hF : F ∈ scalarModularForms k (inte
     simp [coe_dualLatticeIntegralEquiv]
     ring1
 
-/-- **The `q`-expansion of `Φ(F)`** is `∑ a(n, 0, 0) qⁿ`, for the Fourier coefficients `a` of
-`F`. -/
+/-- **The `q`-expansion of `Φ(F)`** is `∑ a(n, 0, 0) qⁿ`, for the Fourier coefficients `a` of `F`.
+-/
 lemma coeff_scalarSiegelOperator (hF : F ∈ scalarModularForms k (integral (Fin 2))) (n : ℕ) :
     (qExpansion 1 (scalarSiegelOperator k ⟨F, hF⟩)).coeff n = degreeTwoCoeff F (n, 0, 0) :=
   (ModularFormClass.qExpansion_coeff_unique one_pos one_mem_strictPeriods_SL

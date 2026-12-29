@@ -6,7 +6,7 @@ import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 # The partial inversion of theta series of lattices in degree 2
 
 For `ℤ`-submodules `L₁, L₂` of a real inner product space `E`, the theta series of degree 2
-`Θ_{L₁,L₂}(Ω) = ∑_{(u,v) ∈ L₁ × L₂} e^{πi(τ‖u‖² + 2z⟪u, v⟫ + ω‖v‖²)}`, for `Ω = (τ, z; z, ω) ∈ ℋ₂`,
+`Θ_{L₁,L₂}(Ω) = ∑_{(u, v) ∈ L₁ × L₂} e^{πi(τ‖u‖² + 2z⟪u, v⟫ + ω‖v‖²)}`, for `Ω = (τ, z; z, ω) ∈ ℋ₂`,
 converges absolutely when `L₁` and `L₂` are discrete and `E` is finite-dimensional: the imaginary
 part of the exponent is at least `ε(‖u‖² + ‖v‖²)` with `ε = det(Im Ω) / tr(Im Ω)`. For `L₁ = L₂ = L`
 it is the theta series of degree 2 of `L`, that is the lattice theta series `θ_Q` of the Gram matrix
@@ -66,7 +66,7 @@ end ZLattice
 namespace SiegelUpperHalfSpace
 
 /-- The **theta series of degree 2 of a pair of lattices** `L₁, L₂` in a real inner product space:
-`Θ_{L₁,L₂}(Ω) = ∑_{(u,v) ∈ L₁ × L₂} e^{πi(τ‖u‖² + 2z⟪u, v⟫ + ω‖v‖²)}` for `Ω = (τ, z; z, ω) ∈ ℋ₂`,
+`Θ_{L₁,L₂}(Ω) = ∑_{(u, v) ∈ L₁ × L₂} e^{πi(τ‖u‖² + 2z⟪u, v⟫ + ω‖v‖²)}` for `Ω = (τ, z; z, ω) ∈ ℋ₂`,
 with the junk value `0` where the series diverges. -/
 noncomputable def latticePairTheta : ℂ :=
   ∑' p : L₁ × L₂, cexp (π * I * (Ω.val 0 0 * (‖(p.1 : E)‖ ^ 2 : ℝ) +

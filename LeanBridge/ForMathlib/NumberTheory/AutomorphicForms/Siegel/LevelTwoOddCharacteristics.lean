@@ -3,21 +3,21 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoQuotie
 /-!
 # `Sp(4, ℤ)/Γ[2] ≅ S₆` through the six odd theta characteristics
 
-The group `Sp(4, ℤ/2ℤ) ≅ Sp(4, ℤ)/Γ[2]` (`SymplecticGroup.quotientGammaTwoEquiv`) acts faithfully
-on the six odd theta characteristics, and every permutation of them arises, so
-`Sp(4, ℤ)/Γ[2] ≅ S₆` (LMFDB `mf.siegel.family.gamma_2`).
+The group `Sp(4, ℤ/2ℤ) ≅ Sp(4, ℤ)/Γ[2]` (`SymplecticGroup.quotientGammaTwoEquiv`) acts faithfully on
+the six odd theta characteristics, and every permutation of them arises, so `Sp(4, ℤ)/Γ[2] ≅ S₆`
+(LMFDB `mf.siegel.family.gamma_2`).
 
-A characteristic `m = (m', m'') ∈ (ℤ/2ℤ)⁴` defines the quadratic form
-`q_m(x) = x'·x'' + ω(m, x)` on `(ℤ/2ℤ)⁴`, where `ω(x, y) = x'·y'' + x''·y'` is the symplectic form
-modulo 2, and `q_m` polarises to `ω`. For `M ∈ Sp(4, ℤ/2ℤ)` the form `q_m ∘ M⁻¹` polarises to `ω`
-too, so it differs from `q₀` by an additive, hence linear, form, which is `ω(m', ·)` for a unique
-`m'`: this defines the action `m ↦ M · m` with `q_{M·m} = q_m ∘ M⁻¹`
-(`SymplecticGroup.quadChar_charAct`), and `m ↦ q_m` is injective. The odd characteristics
-(`m'·m'' = 1`) are those whose form takes the value 1 exactly ten times, so the action preserves
-them. It is faithful: two forms `q_m` with `m` odd agree at `x` and `y` for all six odd `m` only if
-`x = y` (a finite check), so an element fixing all six fixes every vector. The symplectic
-transvection `x ↦ x + ω(x, m₁ + m₂)(m₁ + m₂)` swaps the odd characteristics `m₁ ≠ m₂` and fixes the
-other four (a finite check, by `decide`), and transpositions generate the symmetric group.
+A characteristic `m = (m', m'') ∈ (ℤ/2ℤ)⁴` defines the quadratic form `q_m(x) = x'·x'' + ω(m, x)` on
+`(ℤ/2ℤ)⁴`, where `ω(x, y) = x'·y'' + x''·y'` is the symplectic form modulo 2, and `q_m` polarises to
+`ω`. For `M ∈ Sp(4, ℤ/2ℤ)` the form `q_m ∘ M⁻¹` polarises to `ω` too, so it differs from `q₀` by an
+additive, hence linear, form, which is `ω(m', ·)` for a unique `m'`: this defines the action
+`m ↦ M · m` with `q_{M·m} = q_m ∘ M⁻¹` (`SymplecticGroup.quadChar_charAct`), and `m ↦ q_m` is
+injective. The odd characteristics (`m'·m'' = 1`) are those whose form takes the value 1 exactly ten
+times, so the action preserves them. It is faithful: two forms `q_m` with `m` odd agree at `x` and
+`y` for all six odd `m` only if `x = y` (a finite check), so an element fixing all six fixes every
+vector. The symplectic transvection `x ↦ x + ω(x, m₁ + m₂)(m₁ + m₂)` swaps the odd characteristics
+`m₁ ≠ m₂` and fixes the other four (a finite check, by `decide`), and transpositions generate the
+symmetric group.
 
 ## Main definitions
 
@@ -115,8 +115,8 @@ lemma charAct_one : charAct 1 m = m :=
   quadChar_injective fun z ↦ by
     rw [quadChar_charAct, inv_one, Submonoid.coe_one, one_mulVec]
 
-/-- The number of `x ∈ (ℤ/2ℤ)⁴` with `q_m(x) = 1`, which is 10 for the odd characteristics and 6
-for the even ones. -/
+/-- The number of `x ∈ (ℤ/2ℤ)⁴` with `q_m(x) = 1`, which is 10 for the odd characteristics and 6 for
+the even ones. -/
 def quadCharCount : ℕ :=
   (Finset.univ.filter fun z ↦ quadChar m z = 1).card
 
@@ -182,8 +182,8 @@ lemma symplecticTransvection_mem :
   revert v
   decide
 
-/-- The **symplectic transvection** `x ↦ x + ω(x, v) v` of `(ℤ/2ℤ)⁴`, an element of
-`Sp(4, ℤ/2ℤ)`. -/
+/-- The **symplectic transvection** `x ↦ x + ω(x, v) v` of `(ℤ/2ℤ)⁴`, an element of `Sp(4, ℤ/2ℤ)`.
+-/
 def symplecticTransvection : symplecticGroup (Fin 2) (ZMod 2) :=
   ⟨1 + vecMulVec v (J (Fin 2) (ZMod 2) *ᵥ v), symplecticTransvection_mem v⟩
 
@@ -206,8 +206,8 @@ lemma surjective_oddCharHom : Function.Surjective oddCharHom := by
 lemma card_oddChar : Fintype.card OddChar = 6 := by
   decide
 
-/-- The isomorphism **`Sp(4, ℤ/2ℤ) ≅ S₆`** (LMFDB `mf.siegel.family.gamma_2`) given by the action
-on the six odd theta characteristics, numbered by an arbitrary bijection with `Fin 6`. -/
+/-- The isomorphism **`Sp(4, ℤ/2ℤ) ≅ S₆`** (LMFDB `mf.siegel.family.gamma_2`) given by the action on
+the six odd theta characteristics, numbered by an arbitrary bijection with `Fin 6`. -/
 noncomputable def oddCharEquiv : symplecticGroup (Fin 2) (ZMod 2) ≃* Equiv.Perm (Fin 6) :=
   (MulEquiv.ofBijective oddCharHom ⟨injective_oddCharHom, surjective_oddCharHom⟩).trans
     (Fintype.equivFinOfCardEq card_oddChar).permCongrHom

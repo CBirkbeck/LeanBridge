@@ -5,12 +5,11 @@ import Mathlib.RepresentationTheory.Basic
 /-!
 # Siegel modular forms with character
 
-For a representation `ρ` of `GL(g, ℂ)` on a complex vector space `V`, a subgroup `Γ` of
-`Sp(2g, ℚ)` and a character `ψ` of `Γ`, a Siegel modular form of weight `ρ` and character `ψ` on
-`Γ` is a holomorphic `f : ℋ_g → V` with `f((aτ + b)(cτ + d)⁻¹) = ψ(γ) ρ(cτ + d) f(τ)` for all
+For a representation `ρ` of `GL(g, ℂ)` on a complex vector space `V`, a subgroup `Γ` of `Sp(2g, ℚ)`
+and a character `ψ` of `Γ`, a Siegel modular form of weight `ρ` and character `ψ` on `Γ` is a
+holomorphic `f : ℋ_g → V` with `f((aτ + b)(cτ + d)⁻¹) = ψ(γ) ρ(cτ + d) f(τ)` for all
 `γ = (a, b; c, d) ∈ Γ`. Equivalently `f ∣ γ = ψ(γ) f` for the slash operator
-`(f ∣ γ)(τ) = ρ(cτ + d)⁻¹ f(γτ)`, a right action of `Sp(2g, ℝ)` by the cocycle relation of
-`cτ + d`.
+`(f ∣ γ)(τ) = ρ(cτ + d)⁻¹ f(γτ)`, a right action of `Sp(2g, ℝ)` by the cocycle relation of `cτ + d`.
 
 ## Main definitions
 
@@ -20,8 +19,8 @@ For a representation `ρ` of `GL(g, ℂ)` on a complex vector space `V`, a subgr
 ## Main results
 
 * `SiegelUpperHalfSpace.slash_mul`: the slash operator is a right action.
-* `SiegelUpperHalfSpace.mem_modularForms_iff_slash`: `f ∈ M_ρ(Γ, ψ)` exactly when `f` is
-  holomorphic and `f ∣ γ = ψ(γ) f` for every `γ ∈ Γ`.
+* `SiegelUpperHalfSpace.mem_modularForms_iff_slash`: `f ∈ M_ρ(Γ, ψ)` exactly when `f` is holomorphic
+  and `f ∣ γ = ψ(γ) f` for every `γ ∈ Γ`.
 -/
 
 open Module
@@ -74,17 +73,17 @@ variable (Γ : Subgroup (Matrix.symplecticGroup l ℚ)) (ψ : Γ →* ℂˣ)
 
 /-- The space `M_ρ(Γ, ψ)` of **Siegel modular forms with character `ψ`** (LMFDB
 `mf.siegel.character`) and weight `ρ` on a subgroup `Γ` of `Sp(2g, ℚ)`: the holomorphic
-`f : ℋ_g → V` with `f((aτ + b)(cτ + d)⁻¹) = ψ(γ) ρ(cτ + d) f(τ)` for every
-`γ = (a, b; c, d) ∈ Γ` and `τ ∈ ℋ_g`. With the trivial character it is the space `M_ρ(Γ)` of
-Siegel modular forms of weight `ρ` (LMFDB `mf.siegel`).
+`f : ℋ_g → V` with `f((aτ + b)(cτ + d)⁻¹) = ψ(γ) ρ(cτ + d) f(τ)` for every `γ = (a, b; c, d) ∈ Γ`
+and `τ ∈ ℋ_g`. With the trivial character it is the space `M_ρ(Γ)` of Siegel modular forms of weight
+`ρ` (LMFDB `mf.siegel`).
 
 The LMFDB takes `Γ` to be an arithmetic subgroup of `GSp(2g, ℚ)`, `ρ` finite-dimensional and
-`g ≥ 2`. Its transformation law has no similitude factor, and the elements of an arithmetic
-subgroup of `GSp(2g, ℚ)` have similitude `±1`, those with `-1` mapping `ℋ_g` to its complex
-conjugate; so `Γ` is taken in `Sp(2g, ℚ)`, where the LMFDB's groups (`Γ(N)`, `Γ₀(N)`, the
-paramodular groups) lie. Arithmeticity, finite dimension and `g ≥ 2` are not imposed: for `g ≥ 2`
-and arithmetic `Γ`, Koecher's principle makes a condition at the cusps superfluous, but for `g = 1`
-the space is larger than that of modular forms, as it has no condition at the cusps. -/
+`g ≥ 2`. Its transformation law has no similitude factor, and the elements of an arithmetic subgroup
+of `GSp(2g, ℚ)` have similitude `±1`, those with `-1` mapping `ℋ_g` to its complex conjugate; so `Γ`
+is taken in `Sp(2g, ℚ)`, where the LMFDB's groups (`Γ(N)`, `Γ₀(N)`, the paramodular groups) lie.
+Arithmeticity, finite dimension and `g ≥ 2` are not imposed: for `g ≥ 2` and arithmetic `Γ`,
+Koecher's principle makes a condition at the cusps superfluous, but for `g = 1` the space is larger
+than that of modular forms, as it has no condition at the cusps. -/
 def modularForms : Submodule ℂ (SiegelUpperHalfSpace l → V) where
   carrier := {f | IsHolomorphic f ∧ ∀ γ : Γ, ∀ τ,
     f (SymplecticGroup.map (algebraMap ℚ ℝ) (γ : Matrix.symplecticGroup l ℚ) • τ) = (ψ γ : ℂ) •
@@ -95,8 +94,8 @@ def modularForms : Submodule ℂ (SiegelUpperHalfSpace l → V) where
   smul_mem' c f hf := ⟨hf.1.const_smul c, fun γ τ ↦ by
     simp [hf.2 γ τ, smul_comm c]⟩
 
-/-- **The transformation law in slash form**: `f ∈ M_ρ(Γ, ψ)` exactly when `f` is holomorphic
-and `f ∣ γ = ψ(γ) f` for every `γ ∈ Γ`. -/
+/-- **The transformation law in slash form**: `f ∈ M_ρ(Γ, ψ)` exactly when `f` is holomorphic and
+`f ∣ γ = ψ(γ) f` for every `γ ∈ Γ`. -/
 lemma mem_modularForms_iff_slash : f ∈ modularForms ρ Γ ψ ↔ IsHolomorphic f ∧ ∀ γ : Γ,
     slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) (γ : Matrix.symplecticGroup l ℚ)) f =
       (ψ γ : ℂ) • f := by

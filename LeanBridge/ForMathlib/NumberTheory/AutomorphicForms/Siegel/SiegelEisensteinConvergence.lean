@@ -16,8 +16,8 @@ absolutely for `k > 3`, the bound of the knowl, and it is a Siegel modular form 
 here, through Plücker coordinates, is special to degree `2`.
 
 The bottom row `(C, D)` has the Plücker vector `p = (det C, c₁ ∧ d₂, c₂ ∧ d₂, c₂ ∧ d₁, det D) ∈ ℤ⁵`,
-the remaining minor being `c₁ ∧ d₁ = -c₂ ∧ d₂`, as `C Dᵀ` is symmetric. The determinant is linear
-in `p`: `det(CZ + D) = p₀ det Z + p₁ z₀₀ + 2 p₂ z₀₁ - p₃ z₁₁ + p₄`. For `Z = X + iY`, the matrix
+the remaining minor being `c₁ ∧ d₁ = -c₂ ∧ d₂`, as `C Dᵀ` is symmetric. The determinant is linear in
+`p`: `det(CZ + D) = p₀ det Z + p₁ z₀₀ + 2 p₂ z₀₁ - p₃ z₁₁ + p₄`. For `Z = X + iY`, the matrix
 `R = adj(CX + D) C` is symmetric, and the Plücker relation gives
 `|det(CZ + D)|² = det(CX + D)² + det(C)² det(Y)² + tr((RY)²)`. The three terms bound the coordinates
 of `p`, which gives `‖p‖ ≤ K(Z) |det(CZ + D)|`, with `K` continuous. The Plücker vector determines

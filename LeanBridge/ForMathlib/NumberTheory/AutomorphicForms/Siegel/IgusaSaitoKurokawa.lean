@@ -13,8 +13,8 @@ or `χ₁₂` vanishes along the diagonal to an order too large for its weight
 `Δ(τ)Δ(ω)`, the first Fourier–Jacobi coefficients of `χ₁₀` and `χ₁₂` are not zero. A cusp form that
 spans its space and has a nonzero first Fourier–Jacobi coefficient is a Saito–Kurokawa lift of
 exactly one newform
-(`SiegelUpperHalfSpace.existsUnique_isSaitoKurokawaLift_of_fourierJacobiCoeff_ne_zero`). As there
-is only one newform of level `1` and weight `18`, and one of weight `22`, `χ₁₀` and `χ₁₂` are the
+(`SiegelUpperHalfSpace.existsUnique_isSaitoKurokawaLift_of_fourierJacobiCoeff_ne_zero`). As there is
+only one newform of level `1` and weight `18`, and one of weight `22`, `χ₁₀` and `χ₁₂` are the
 Saito–Kurokawa lifts of the cusp forms of weights `18` and `22` for `SL(2, ℤ)`, as the LMFDB says
 (`mf.siegel.family.sp4z`), and `χ₁₀` is a lift in the sense of `mf.siegel.lift`.
 
@@ -33,14 +33,14 @@ Saito–Kurokawa lifts of the cusp forms of weights `18` and `22` for `SL(2, ℤ
   and weight `18`, and one of weight `22`.
 * `SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10`,
   `SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12` (LMFDB
-  `mf.siegel.family.sp4z`): `χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts of exactly one newform of
-  level `1`, of weight `18` and `22`.
+  `mf.siegel.family.sp4z`): `χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts of exactly one newform of level
+  `1`, of weight `18` and `22`.
 * `SiegelUpperHalfSpace.Igusa.exists_isLift_chi10` (LMFDB `mf.siegel.lift`): `χ₁₀` is a lift.
 
 ## References
 
-* H. Aoki and T. Ibukiyama, *Simple graded rings of Siegel modular forms, differential operators
-  and Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
+* H. Aoki and T. Ibukiyama, *Simple graded rings of Siegel modular forms, differential operators and
+  Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
 * M. Eichler and D. Zagier, *The theory of Jacobi forms*, Progress in Mathematics 55, Birkhäuser,
   Boston, 1985.
 -/
@@ -149,8 +149,8 @@ lemma fourierJacobiCoeff_one_chi10_ne_zero : fourierJacobiCoeff chi10 1 ≠ 0 :=
   fourierJacobiCoeff_one_ne_zero_of_taylorCoeff_eq chi10_mem.1
     (fun _ hi _ _ ↦ taylorCoeff_chi10_of_lt_two hi) exists_taylorCoeff_two_chi10
 
-/-- The first Fourier–Jacobi coefficient of `χ₁₂` is not zero, as `f₀(χ₁₂)` is a nonzero multiple
-of `Δ(τ)Δ(ω)`. -/
+/-- The first Fourier–Jacobi coefficient of `χ₁₂` is not zero, as `f₀(χ₁₂)` is a nonzero multiple of
+`Δ(τ)Δ(ω)`. -/
 lemma fourierJacobiCoeff_one_chi12_ne_zero : fourierJacobiCoeff chi12 1 ≠ 0 :=
   fourierJacobiCoeff_one_ne_zero_of_taylorCoeff_eq chi12_mem.1 (by simp)
     exists_taylorCoeff_zero_chi12

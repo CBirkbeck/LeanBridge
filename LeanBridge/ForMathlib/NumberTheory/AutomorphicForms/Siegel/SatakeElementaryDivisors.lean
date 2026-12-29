@@ -447,10 +447,10 @@ lemma exists_mem_lowFix_mulVec_eq_single (hk : k < n) {w : Fin n ⊕ Fin n → �
 /-! ### Splitting off the coordinate planes one at a time -/
 
 variable (p δ k a) in
-/-- The integral matrix `M` is **split below `k`** with the exponents `a` (LMFDB
-`mf.siegel.lift`, through the symplectic elementary divisors): for `i < k` its columns at `e_i`
-and `f_i` are `p^{a_i} e_i` and `p^{δ - a_i} f_i`, and `p^{a_i}` divides its entries in the rows
-and the columns of the coordinates of the planes `≥ i`. -/
+/-- The integral matrix `M` is **split below `k`** with the exponents `a` (LMFDB `mf.siegel.lift`,
+through the symplectic elementary divisors): for `i < k` its columns at `e_i` and `f_i` are
+`p^{a_i} e_i` and `p^{δ - a_i} f_i`, and `p^{a_i}` divides its entries in the rows and the columns
+of the coordinates of the planes `≥ i`. -/
 structure IsSplit (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ) : Prop where
   col_inl (i : Fin n) (hi : (i : ℕ) < k) (m : Fin n ⊕ Fin n) :
     M m (.inl i) = (Pi.single (.inl i) ((p : ℤ) ^ a i) : Fin n ⊕ Fin n → ℤ) m
@@ -857,8 +857,8 @@ lemma mapMatrix_elementaryEntries (ha : ∀ j, a j ≤ δ) :
   rw [RingHom.mapMatrix_apply, diagonal_map (map_zero _)]
   rfl
 
-/-- **The symplectic elementary divisor theorem** (LMFDB `mf.siegel.lift`, through Satake's
-theorem; Andrianov, *Quadratic forms and Hecke operators*, Lemma 3.3.6): every double coset of
+/-- **The symplectic elementary divisor theorem** (LMFDB `mf.siegel.lift`, through Satake's theorem;
+Andrianov, *Quadratic forms and Hecke operators*, Lemma 3.3.6): every double coset of
 `Γ = Sp(2g, ℤ)` in `S_p` is `Γ diag(p^{a_0}, …, p^{a_{g-1}}, p^{δ - a_0}, …, p^{δ - a_{g-1}}) Γ`
 with `a_0 ≤ ⋯ ≤ a_{g-1}` and `2 a_j ≤ δ`, `p^δ` being the multiplier. -/
 lemma exists_eq_elementaryCoset

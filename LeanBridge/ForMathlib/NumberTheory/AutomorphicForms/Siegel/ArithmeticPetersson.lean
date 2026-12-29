@@ -10,8 +10,8 @@ the slash operators of `Sp(4, ℤ)`, when these preserve holomorphy. The transla
 by representatives `g` of `Sp(4, ℤ) / H` cover `ℋ₂` up to `H`, and the Petersson integrand of `F`,
 `G` at `g Z` is the integrand of `F ∣ g`, `G ∣ g` at `Z`. For `F` modular and `G` cuspidal, `F ∣ g`
 is bounded and `G ∣ g` decays exponentially on the Siegel set. So the Petersson integrand is
-integrable on every fundamental domain of `Γ`, the Petersson product is definite on `S_ρ(Γ)`, and
-if `S_ρ(Γ)` is finite-dimensional, `M_ρ(Γ)` is the direct sum of `S_ρ(Γ)` and its orthogonal
+integrable on every fundamental domain of `Γ`, the Petersson product is definite on `S_ρ(Γ)`, and if
+`S_ρ(Γ)` is finite-dimensional, `M_ρ(Γ)` is the direct sum of `S_ρ(Γ)` and its orthogonal
 complement.
 
 ## Main results
@@ -97,8 +97,8 @@ lemma slash_mem_modularForms_map
     ← inv_mul_cancel_right (γ * δ) γ, map_mul _ (γ * δ * γ⁻¹) γ, slash_mul, h₁]
   simp
 
-/-- **The slash operators of `Sp(4, ℤ)` preserve the cusp forms on the image of a normal
-subgroup**, if they preserve holomorphy. -/
+/-- **The slash operators of `Sp(4, ℤ)` preserve the cusp forms on the image of a normal subgroup**,
+if they preserve holomorphy. -/
 lemma slash_mem_cuspForms_map
     (hρ : ∀ (g : symplecticGroup (Fin 2) ℝ) (f : SiegelUpperHalfSpace (Fin 2) → V),
       IsHolomorphic f → IsHolomorphic (slash ρ g f))
@@ -206,8 +206,8 @@ lemma isPeterssonDefinite_cuspForms_of_isArithmetic (hb : IsModerateForm ρ b)
       integrableOn_peterssonIntegrand_of_isArithmetic hb hadm hρ hΓ
         (cuspForms_le_modularForms _ _ _ hf) hg (isFundamentalDomain_fundamentalDomain hΓ)
 
-/-- **A form both cuspidal and orthogonal to the cusp forms vanishes**, on an arithmetic
-subgroup. -/
+/-- **A form both cuspidal and orthogonal to the cusp forms vanishes**, on an arithmetic subgroup.
+-/
 lemma disjoint_cuspForms_cuspFormsOrthogonal (hb : IsModerateForm ρ b) (hadm : IsAdmissibleForm ρ b)
     (hpos : ∀ v, v ≠ 0 → 0 < b v v)
     (hρ : ∀ (g : symplecticGroup (Fin 2) ℝ) (f : SiegelUpperHalfSpace (Fin 2) → V),

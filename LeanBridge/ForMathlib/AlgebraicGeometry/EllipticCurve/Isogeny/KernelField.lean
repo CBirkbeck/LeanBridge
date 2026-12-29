@@ -8,13 +8,13 @@ closure of `K`. The kernel of `φ` is a finite group of points of `W₁` over `K
 automorphisms of `K̄` over `K` permute (LMFDB `ec.isogeny`). The coordinates of these points
 generate a finite normal extension `K(ker φ)` of `K`, the smallest extension of `K` over which all
 of them are defined. It can be larger than `K`: the kernel of multiplication by `2` on the elliptic
-curve `y² = x³ + a₂x² + a₄x + a₆` contains the point `(x,0)` for every root `x` of the cubic.
+curve `y² = x³ + a₂x² + a₄x + a₆` contains the point `(x, 0)` for every root `x` of the cubic.
 
 If `φ` is separable, then `K(ker φ)` is a Galois extension of `K`: over a separably closed field the
 kernel of `φ` already has `deg φ` points, so all its points over `K̄` are defined over the separable
 closure of `K`. This can fail for an inseparable isogeny over an imperfect field. In characteristic
 `2`, the kernel of multiplication by `2` on the elliptic curve `y² + xy = x³ + a₂x² + a₆` contains
-the point `(0,√a₆)`, which is defined over no separable extension of `K` if `a₆` is not a square in
+the point `(0, √a₆)`, which is defined over no separable extension of `K` if `a₆` is not a square in
 `K`.
 
 ## Main definitions
@@ -134,7 +134,7 @@ lemma some_mem_geometricKer {x y : AlgebraicClosure K} (h : (W₁⁄(AlgebraicCl
 
 /-- **The points in the kernel of an isogeny need not be defined over `K`** (LMFDB `ec.isogeny`):
 the kernel of multiplication by `2` on the elliptic curve `y² = x³ + a₂x² + a₄x + a₆` contains the
-point `(x,0)` for every root `x` of the cubic, and `x` need not lie in `K`. -/
+point `(x, 0)` for every root `x` of the cubic, and `x` need not lie in `K`. -/
 lemma kernelField_ne_bot [W₁.IsCharNeTwoNF] {x : AlgebraicClosure K}
     (h : (W₁⁄(AlgebraicClosure K)).Equation x 0) (hx : x ∉ Set.range (algebraMap K _)) :
     (mulByIntIsogenyOfNeZero W₁ two_ne_zero).kernelField ≠ ⊥ := fun hK ↦
@@ -142,8 +142,8 @@ lemma kernelField_ne_bot [W₁.IsCharNeTwoNF] {x : AlgebraicClosure K}
 
 /-- **The points in the kernel of an inseparable isogeny need not be defined over a Galois extension
 of `K`** (LMFDB `ec.isogeny`): in characteristic `2`, if `a₆` is not a square in `K`, the kernel of
-multiplication by `2` on the elliptic curve `y² + xy = x³ + a₂x² + a₆` contains the point `(0,√a₆)`,
-which is defined over no separable extension `L` of `K`. -/
+multiplication by `2` on the elliptic curve `y² + xy = x³ + a₂x² + a₆` contains the point
+`(0, √a₆)`, which is defined over no separable extension `L` of `K`. -/
 lemma not_kernelField_le [CharP K 2] [W₁.IsCharTwoJNeZeroNF] [Algebra.IsSeparable K L]
     (h : ¬IsSquare W₁.a₆) : ¬(mulByIntIsogenyOfNeZero W₁ two_ne_zero).kernelField ≤ L := by
   intro hL

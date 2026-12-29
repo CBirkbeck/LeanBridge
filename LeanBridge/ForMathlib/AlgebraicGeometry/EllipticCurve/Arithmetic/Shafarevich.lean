@@ -22,12 +22,12 @@ Weierstrass equation, so that the primes above `2` and `3` need no special treat
   If `C • W` has good reduction, then `v(Δ) = v(u)¹²`, and if `C • W` is integral, then
   `v(c₄) ≤ v(u)⁴`. So at a prime of good reduction `v(Δ)` is divisible by `12`, and if moreover `Δ`
   is a unit there, then `c₄` is integral there.
-* Globally, the class of `Δ` modulo twelfth powers lies in the Selmer group `K(S,12)`, which is
+* Globally, the class of `Δ` modulo twelfth powers lies in the Selmer group `K(S, 12)`, which is
   finite. After a change of variables, the discriminant is one of finitely many representatives `D`
   of these classes, each a unit outside a finite set `T ⊇ S`. Then `c₄` is a `T`-integer and
   `c₆² = c₄³ - 1728 D`, so Siegel's theorem (`Polynomial.Separable.finite_setOfPred_sq_eq_eval`)
-  leaves finitely many pairs `(c₄,c₆)`. In characteristic `0` the pair determines the equation up to
-  a change of variables (Tau Ceti's `WeierstrassCurve.smul_ofCInvariants`).
+  leaves finitely many pairs `(c₄, c₆)`. In characteristic `0` the pair determines the equation up
+  to a change of variables (Tau Ceti's `WeierstrassCurve.smul_ofCInvariants`).
 
 ## Main results
 

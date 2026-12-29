@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.Normalisations
 /-!
 # The Fourier–Jacobi coefficient of index `0` of the Maass lift
 
-The Fourier–Jacobi coefficient `φ₀(τ, z) = ∑_n a(n, 0, 0) qⁿ` of index `0` of the Maass lift
-(LMFDB `mf.siegel.lift.maass`) of a Jacobi form `φ ∈ J_{k,1}` of even weight `k ≥ 4` is
+The Fourier–Jacobi coefficient `φ₀(τ, z) = ∑_n a(n, 0, 0) qⁿ` of index `0` of the Maass lift (LMFDB
+`mf.siegel.lift.maass`) of a Jacobi form `φ ∈ J_{k,1}` of even weight `k ≥ 4` is
 `-(B_k / 2k) c(0, 0) E_k(τ)`, where `E_k = 1 - (2k / B_k) ∑_{n ≥ 1} σ_{k-1}(n) qⁿ` is the normalised
 Eisenstein series of level `1` (Mathlib's `ModularForm.E`): the coefficients of the lift are
 `a(0, 0, 0) = -(B_k / 2k) c(0, 0)`, `a(n, 0, 0) = σ_{k-1}(n) c(0, 0)` for `n ≥ 1`, and
@@ -17,10 +17,10 @@ index raising operators.
 ## Main results
 
 * `SiegelUpperHalfSpace.maassFourierJacobi_zero`: `φ₀ = -(B_k / 2k) c(0, 0) E_k`.
-* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_summable_of_three_le`: for
-  `φ ∈ J_{k,1}` with `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)`
-  if its series converges absolutely, it is holomorphic and every `φ_m`, `m ≥ 1`, transforms
-  under `(0, -1; 1, 0)` like a Jacobi form of index `m`.
+* `SiegelUpperHalfSpace.maassLift_mem_scalarModularForms_of_summable_of_three_le`: for `φ ∈ J_{k,1}`
+  with `k ≥ 3`, the Maass lift is a Siegel modular form of weight `k` on `Sp(4, ℤ)` if its series
+  converges absolutely, it is holomorphic and every `φ_m`, `m ≥ 1`, transforms under `(0, -1; 1, 0)`
+  like a Jacobi form of index `m`.
 -/
 
 open Complex ModularForm ModularGroup Real SymplecticGroup

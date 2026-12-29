@@ -68,7 +68,7 @@ lemma bianchiSlash_apply_eq_iff :
 
 /-- **The transformation property of Bianchi modular forms** (LMFDB `mf.transformation_property`): a
 Bianchi modular form `F : ℋ₃ → ℂ^{k+1}` of weight `k` on a subgroup `Γ` of `GL₂(𝓞_K)` satisfies
-`F(γz) = Sym^k(J(γ, z)) F(z)` for all `z = (x,y) ∈ ℋ₃` and `γ ∈ Γ`, where `J(γ, z)` is the matrix
+`F(γz) = Sym^k(J(γ, z)) F(z)` for all `z = (x, y) ∈ ℋ₃` and `γ ∈ Γ`, where `J(γ, z)` is the matrix
 `(cx + d, -cy; c̄y, conj(cx + d))` (`automorphyFactor`). As in `IsBianchiSlashInvariant`, `γ` acts
 through a matrix `g = s⁻¹ σ(γ)` of `SL(2, ℂ)`, where `s² = det σ(γ)`. -/
 lemma IsBianchiSlashInvariant.apply_smul (hF : IsBianchiSlashInvariant σ Γ k F) (hγ : γ ∈ Γ)

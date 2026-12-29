@@ -3,17 +3,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNon
 /-!
 # Paramodular newforms of level one
 
-In level `1` there is no lower level, so every function is not obtained from a lower level, and
-the Gritsenko lifts of level `1` are the Maass lifts of the Jacobi cusp forms of index `1`
-(`SiegelUpperHalfSpace.maassLift_eq_gritsenkoLift`). So the paramodular newforms of level `1` in
-the sense of the LMFDB knowl `mf.siegel.newform.paramodular` are the Hecke eigenforms on
-`K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms, that is, not Saito–Kurokawa
-lifts.
+In level `1` there is no lower level, so every function is not obtained from a lower level, and the
+Gritsenko lifts of level `1` are the Maass lifts of the Jacobi cusp forms of index `1`
+(`SiegelUpperHalfSpace.maassLift_eq_gritsenkoLift`). So the paramodular newforms of level `1` in the
+sense of the LMFDB knowl `mf.siegel.newform.paramodular` are the Hecke eigenforms on
+`K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms, that is, not Saito–Kurokawa lifts.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.isNotFromLowerLevel_one`: in level `1`, no function is obtained from a
-  lower level.
+* `SiegelUpperHalfSpace.isNotFromLowerLevel_one`: in level `1`, no function is obtained from a lower
+  level.
 * `SiegelUpperHalfSpace.isGritsenkoLift_one_iff`: the Gritsenko lifts of level `1` are the Maass
   lifts of the Jacobi cusp forms of index `1`.
 * `SiegelUpperHalfSpace.isParamodularNonliftNewform_one_iff` (LMFDB
@@ -47,9 +46,9 @@ lemma isGritsenkoLift_one_iff :
     rfl
 
 variable {k} in
-/-- **The paramodular newforms of level `1`** (LMFDB `mf.siegel.newform.paramodular`) are the
-Hecke eigenforms of weight `k` on `K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms of
-index `1`, that is, not Saito–Kurokawa lifts: in level `1` there is no lower level. -/
+/-- **The paramodular newforms of level `1`** (LMFDB `mf.siegel.newform.paramodular`) are the Hecke
+eigenforms of weight `k` on `K(1) = Sp(4, ℤ)` that are not Maass lifts of Jacobi cusp forms of index
+`1`, that is, not Saito–Kurokawa lifts: in level `1` there is no lower level. -/
 lemma isParamodularNonliftNewform_one_iff (G : slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k)
     (heckeMonoidOf (paramodularLevel 1)) (heckeGammaOf (paramodularLevel 1))) :
     IsParamodularNonliftNewform k 1 G ↔ IsHeckeEigenform (TauCeti.detPowerRep ℂ 2 k) G ∧

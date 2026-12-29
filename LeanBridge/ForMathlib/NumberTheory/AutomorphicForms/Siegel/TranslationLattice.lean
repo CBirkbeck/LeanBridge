@@ -7,9 +7,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level
 The translation lattice `L_Γ` of a subgroup `Γ` of `Sp(2g, ℚ)` is the group of the rational
 symmetric matrices `s` with `(1, s; 0, 1) ∈ Γ`: the preimage of `Γ` under the homomorphism
 `s ↦ (1, s; 0, 1)` from the additive group of the vector space `V_g(ℚ)` of rational symmetric
-matrices to `Sp(2g, ℚ)`. Preimages of commensurable subgroups are commensurable, and the
-translation lattice of `Sp(2g, ℤ)` is the group `V_g(ℤ)` of integral symmetric matrices. So the
-translation lattice of a subgroup commensurable with `Sp(2g, ℤ)` is commensurable with `V_g(ℤ)`.
+matrices to `Sp(2g, ℚ)`. Preimages of commensurable subgroups are commensurable, and the translation
+lattice of `Sp(2g, ℤ)` is the group `V_g(ℤ)` of integral symmetric matrices. So the translation
+lattice of a subgroup commensurable with `Sp(2g, ℤ)` is commensurable with `V_g(ℤ)`.
 
 ## Main definitions
 
@@ -43,8 +43,8 @@ def symmetricMatrices : Submodule ℚ (Matrix l l ℚ) :=
   (transposeLinearEquiv l l ℚ ℚ).toLinearMap.eqLocus LinearMap.id
 
 /-- The group `V_g(ℤ)` (LMFDB `mf.siegel.q-expansion`) of the integral symmetric `g × g` matrices,
-as rational matrices. It is the translation lattice of `Sp(2g, ℤ)`
-(`translationLattice_integral`). -/
+as rational matrices. It is the translation lattice of `Sp(2g, ℤ)` (`translationLattice_integral`).
+-/
 def integralSymmetricMatrices : AddSubgroup (Matrix l l ℚ) where
   carrier := {s | sᵀ = s ∧ ∀ i j, ∃ z : ℤ, s i j = z}
   add_mem' {s t} hs ht := ⟨by rw [transpose_add, hs.1, ht.1], fun i j ↦ by

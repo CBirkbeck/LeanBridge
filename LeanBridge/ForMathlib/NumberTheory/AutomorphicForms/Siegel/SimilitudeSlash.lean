@@ -16,8 +16,8 @@ same similitudes and multipliers.
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.gspPlus`: the monoid `GSp(2g, ℚ)⁺`, and
-  `SiegelUpperHalfSpace.multiplier` its multiplier `r`.
+* `SiegelUpperHalfSpace.gspPlus`: the monoid `GSp(2g, ℚ)⁺`, and `SiegelUpperHalfSpace.multiplier`
+  its multiplier `r`.
 * `SiegelUpperHalfSpace.integralGSpPlus`: the semigroup `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)` of the Hecke
   algebra (LMFDB `mf.siegel.hecke_operator`).
 * `SiegelUpperHalfSpace.toSp`: the real symplectic matrix `r(α)^(-1/2) α`.
@@ -59,8 +59,8 @@ symplectic similitudes with positive multiplier, from whose double cosets the He
 def integralGSpPlus : Submonoid (Matrix (l ⊕ l) (l ⊕ l) ℚ) :=
   gspPlus l ⊓ (Int.castRingHom ℚ).mapMatrix.range.toSubmonoid
 
-/-- The element `diag(1_g, p 1_g)` of `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, of multiplier `p`, whose
-double coset is the Hecke operator `T(p)` (LMFDB `mf.siegel.hecke_operator`). -/
+/-- The element `diag(1_g, p 1_g)` of `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, of multiplier `p`, whose double
+coset is the Hecke operator `T(p)` (LMFDB `mf.siegel.hecke_operator`). -/
 def heckeDiag (p : ℕ) (hp : 0 < p) : integralGSpPlus l :=
   ⟨fromBlocks 1 0 0 ((p : ℚ) • 1), ⟨p, by exact_mod_cast hp, by
     simp [J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_smul]⟩,
@@ -68,8 +68,8 @@ def heckeDiag (p : ℕ) (hp : 0 < p) : integralGSpPlus l :=
 
 variable (α : gspPlus l) (τ : SiegelUpperHalfSpace l)
 
-/-- The **multiplier** `r(α) > 0` of `α ∈ GSp(2g, ℚ)⁺`, with `αᵀ J α = r(α) J`. It is unique
-when `g ≥ 1`; for `g = 0` it is a choice, which does not matter, the matrices being empty. -/
+/-- The **multiplier** `r(α) > 0` of `α ∈ GSp(2g, ℚ)⁺`, with `αᵀ J α = r(α) J`. It is unique when
+`g ≥ 1`; for `g = 0` it is a choice, which does not matter, the matrices being empty. -/
 noncomputable def multiplier : ℚ :=
   α.2.choose
 
@@ -176,10 +176,9 @@ noncomputable def slashExponent : ℤ :=
 
 /-- The **slash operator** (LMFDB `mf.siegel.slash.op`) of weight `ρ` by
 `α = (a, b; c, d) ∈ GSp(2g, ℚ)⁺` on functions `f : ℋ_g → V`:
-`(f ∣_ρ α)(τ) = r(α) ^ (λ₁ + ⋯ + λ_g - g(g + 1) / 2) ρ(cτ + d)⁻¹ f((aτ + b)(cτ + d)⁻¹)`, where
-`λ` is the highest weight of `ρ` (`Representation.highestWeight`). The LMFDB takes `ρ`
-irreducible and finite-dimensional, which is not imposed here; for such `ρ`, the highest weight is
-the usual one. -/
+`(f ∣_ρ α)(τ) = r(α) ^ (λ₁ + ⋯ + λ_g - g(g + 1) / 2) ρ(cτ + d)⁻¹ f((aτ + b)(cτ + d)⁻¹)`, where `λ`
+is the highest weight of `ρ` (`Representation.highestWeight`). The LMFDB takes `ρ` irreducible and
+finite-dimensional, which is not imposed here; for such `ρ`, the highest weight is the usual one. -/
 noncomputable def gspSlash : SiegelUpperHalfSpace (Fin n) → V :=
   fun τ ↦ ((multiplier β : ℂ) ^ slashExponent ρ) • ρ (gspDenomGL β τ)⁻¹ (f (gspSmul β τ))
 

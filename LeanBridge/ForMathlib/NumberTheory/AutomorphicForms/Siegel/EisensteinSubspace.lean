@@ -39,23 +39,22 @@ For `j > 0`, `E_{j,k}(Γ₂)` vanishes (`SiegelUpperHalfSpace.siegelEisensteinSu
 
 * `SiegelUpperHalfSpace.vectorSiegelEisensteinTerm`: the term `ρ(CZ + D)⁻¹ v`.
 * `SiegelUpperHalfSpace.IsGLIntInvariant`: `v` is fixed by `ρ(GL(g, ℤ))`.
-* `SiegelUpperHalfSpace.IsVectorSiegelEisensteinSeries`: `F` is the Siegel Eisenstein series of
-  `v`.
-* `SiegelUpperHalfSpace.siegelEisensteinSubspace` (LMFDB `mf.siegel.subspace.degree.two`): the
-  space of Siegel Eisenstein series of weight `ρ` on `Sp(2g, ℤ)`.
+* `SiegelUpperHalfSpace.IsVectorSiegelEisensteinSeries`: `F` is the Siegel Eisenstein series of `v`.
+* `SiegelUpperHalfSpace.siegelEisensteinSubspace` (LMFDB `mf.siegel.subspace.degree.two`): the space
+  of Siegel Eisenstein series of weight `ρ` on `Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ` (LMFDB `mf.siegel.subspace.degree.two`): the
   space `E_{j,k}(Γ₂)`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.vectorSiegelEisensteinTerm_mul`: for invariant `v`, the terms only depend
-  on the cosets of the Siegel parabolic subgroup.
-* `SiegelUpperHalfSpace.IsVectorSiegelEisensteinSeries.unique`: the Siegel Eisenstein series of
-  `v` is unique.
+* `SiegelUpperHalfSpace.vectorSiegelEisensteinTerm_mul`: for invariant `v`, the terms only depend on
+  the cosets of the Siegel parabolic subgroup.
+* `SiegelUpperHalfSpace.IsVectorSiegelEisensteinSeries.unique`: the Siegel Eisenstein series of `v`
+  is unique.
 * `SiegelUpperHalfSpace.isGLIntInvariant_detPowerRep_one`: `1` is invariant under `det^k` for even
   `k`.
-* `SiegelUpperHalfSpace.isVectorSiegelEisensteinSeries_detPowerRep_iff`: in scalar weight `k`,
-  `F` is the Siegel Eisenstein series of `1` exactly when `F(Z) = ∑ det(CZ + D)^{-k}`, the series of
+* `SiegelUpperHalfSpace.isVectorSiegelEisensteinSeries_detPowerRep_iff`: in scalar weight `k`, `F`
+  is the Siegel Eisenstein series of `1` exactly when `F(Z) = ∑ det(CZ + D)^{-k}`, the series of
   `SiegelUpperHalfSpace.siegelEisensteinSeries`.
 -/
 
@@ -125,8 +124,7 @@ def IsVectorSiegelEisensteinSeries (F : SiegelUpperHalfSpace l → V) : Prop :=
     (fun x : SymplecticGroup.SiegelParabolicCosets l ↦ φ (vectorSiegelEisensteinTerm ρ v Z x.out))
       (φ (F Z))
 
-/-- **The Siegel Eisenstein series of `v` is unique**, linear forms separating the points of
-`V`. -/
+/-- **The Siegel Eisenstein series of `v` is unique**, linear forms separating the points of `V`. -/
 lemma IsVectorSiegelEisensteinSeries.unique {F G : SiegelUpperHalfSpace l → V}
     (hF : IsVectorSiegelEisensteinSeries ρ v F) (hG : IsVectorSiegelEisensteinSeries ρ v G) :
     F = G := by
@@ -180,10 +178,9 @@ lemma vectorSiegelEisensteinTerm_detPowerRep (Z : SiegelUpperHalfSpace (Fin n))
     Units.val_zpow_eq_zpow_val, GeneralLinearGroup.val_det_apply, coe_denomGL,
     siegelEisensteinTerm]
 
-/-- **In scalar weight `k`, the Siegel Eisenstein series of `1` is the series of `ψ_k`**: `F` is
-the Siegel Eisenstein series of `1` for `ρ = det^k` exactly when
-`F(Z) = ∑_{(C, D)} det(CZ + D)^{-k}` for every `Z`, the series whose sum is
-`SiegelUpperHalfSpace.siegelEisensteinSeries`. -/
+/-- **In scalar weight `k`, the Siegel Eisenstein series of `1` is the series of `ψ_k`**: `F` is the
+Siegel Eisenstein series of `1` for `ρ = det^k` exactly when `F(Z) = ∑_{(C, D)} det(CZ + D)^{-k}`
+for every `Z`, the series whose sum is `SiegelUpperHalfSpace.siegelEisensteinSeries`. -/
 lemma isVectorSiegelEisensteinSeries_detPowerRep_iff (F : SiegelUpperHalfSpace (Fin n) → ℂ) :
     IsVectorSiegelEisensteinSeries (TauCeti.detPowerRep ℂ n k) 1 F ↔ ∀ Z,
       HasSum (fun x : SymplecticGroup.SiegelParabolicCosets (Fin n) ↦

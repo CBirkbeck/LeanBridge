@@ -98,8 +98,8 @@ lemma coe_siegelPhiDegreeOneLinearMap (hρ : IsHolomorphicRep ρ) (hΓ : IsArith
   rfl
 
 /-- **The weights `ρ_{k,j} = det^k ⊗ Sym^j` of the LMFDB are holomorphic**, with `GL(2, ℂ)` indexed
-by any `l ≃ Fin 2`, such as the index `Fin 1 ⊕ Unit` of `ℋ₂` of the Siegel `Φ` operator:
-`ρ_{k,j}` is rational (`SiegelUpperHalfSpace.isRationalRep_rhoKJ`). So
+by any `l ≃ Fin 2`, such as the index `Fin 1 ⊕ Unit` of `ℋ₂` of the Siegel `Φ` operator: `ρ_{k,j}`
+is rational (`SiegelUpperHalfSpace.isRationalRep_rhoKJ`). So
 `SiegelUpperHalfSpace.siegelPhi_mem_modularFormsDegreeOne` applies to them. -/
 lemma isHolomorphicRep_rhoKJ {l : Type*} [Fintype l] [DecidableEq l] (k : ℤ) (j : ℕ)
     (e : l ≃ Fin 2) : IsHolomorphicRep ((rhoKJ k j).comp (e.reindexGL ℂ).toMonoidHom) :=

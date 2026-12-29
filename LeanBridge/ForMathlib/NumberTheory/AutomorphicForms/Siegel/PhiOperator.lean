@@ -7,8 +7,8 @@ import Mathlib.Topology.Algebra.Module.Basic
 
 The Siegel `Φ` operator sends a function `f` on the Siegel upper half-space `ℋ_g` to the function
 `Φ(f)(τ) = lim_{t → ∞} f(diag(τ, it))` on `ℋ_{g-1}`, where it exists. Here `ℋ_g` is indexed by
-`l ⊕ Unit` and `ℋ_{g-1}` by `l`; the limit is taken coordinatewise, through every linear form on
-the target space `V`, as in `SiegelUpperHalfSpace.SiegelOperatorVanishes`.
+`l ⊕ Unit` and `ℋ_{g-1}` by `l`; the limit is taken coordinatewise, through every linear form on the
+target space `V`, as in `SiegelUpperHalfSpace.SiegelOperatorVanishes`.
 
 ## Main definitions
 
@@ -19,8 +19,8 @@ the target space `V`, as in `SiegelUpperHalfSpace.SiegelOperatorVanishes`.
 ## Main results
 
 * `SiegelUpperHalfSpace.siegelPhi_eq`: `Φ(f) = F` whenever `f(diag(τ, it))` tends to `F(τ)`.
-* `SiegelUpperHalfSpace.HasSiegelPhi.add` and `SiegelUpperHalfSpace.HasSiegelPhi.const_smul`: `Φ`
-  is linear where it is defined.
+* `SiegelUpperHalfSpace.HasSiegelPhi.add` and `SiegelUpperHalfSpace.HasSiegelPhi.const_smul`: `Φ` is
+  linear where it is defined.
 -/
 
 open Filter Matrix Module
@@ -51,8 +51,8 @@ variable {l : Type*} [Fintype l] (τ : SiegelUpperHalfSpace l) (t : Set.Ioi (0 :
     {V : Type*} [AddCommGroup V] [Module ℂ V] (f g : SiegelUpperHalfSpace (l ⊕ Unit) → V)
     (F G : SiegelUpperHalfSpace l → V)
 
-/-- The point `diag(τ, it)` of the Siegel upper half-space `ℋ_g`, indexed by `l ⊕ Unit`, for `τ`
-in `ℋ_{g-1}` and `t > 0`. -/
+/-- The point `diag(τ, it)` of the Siegel upper half-space `ℋ_g`, indexed by `l ⊕ Unit`, for `τ` in
+`ℋ_{g-1}` and `t > 0`. -/
 def phiPoint : SiegelUpperHalfSpace (l ⊕ Unit) where
   val := fromBlocks τ.val 0 0 (diagonal fun _ ↦ (t : ℝ) * Complex.I)
   transpose_val := by
@@ -64,8 +64,8 @@ def phiPoint : SiegelUpperHalfSpace (l ⊕ Unit) where
 
 /-- The function `F : ℋ_{g-1} → V` is **the image `Φ(f)` of `f : ℋ_g → V` under the Siegel `Φ`
 operator**: `f(diag(τ, it))` tends to `F(τ)` as `t → ∞`, for every `τ`. The limit is taken
-coordinatewise, through every linear form on `V`, which is the limit in the usual topology when
-`V` is finite-dimensional. -/
+coordinatewise, through every linear form on `V`, which is the limit in the usual topology when `V`
+is finite-dimensional. -/
 def HasSiegelPhi : Prop :=
   ∀ (τ : SiegelUpperHalfSpace l) (φ : Dual ℂ V),
     Tendsto (fun t ↦ φ (f (phiPoint τ t))) atTop (𝓝 (φ (F τ)))
@@ -73,17 +73,17 @@ def HasSiegelPhi : Prop :=
 open scoped Classical in
 /-- The **Siegel `Φ` operator** (LMFDB `mf.siegel.phi`) `Φ(f)(τ) = lim_{t → ∞} f(diag(τ, it))`,
 sending `f : ℋ_g → V` to a function on `ℋ_{g-1}`. The limit is taken coordinatewise, through every
-linear form on `V`, and `Φ(f)(τ)` is `0` where it does not exist. On a Siegel modular form of
-degree `g ≥ 2` and trivial character on an arithmetic subgroup, with values in a finite-dimensional
-space, the limit exists (`SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi`) and `Φ` is a linear map to
-the Siegel modular forms of degree `g - 1` (`SiegelUpperHalfSpace.siegelPhiLinearMap`; for `g = 2`
-and a holomorphic weight, with the growth condition of degree `1`,
+linear form on `V`, and `Φ(f)(τ)` is `0` where it does not exist. On a Siegel modular form of degree
+`g ≥ 2` and trivial character on an arithmetic subgroup, with values in a finite-dimensional space,
+the limit exists (`SiegelUpperHalfSpace.hasSiegelPhi_siegelPhi`) and `Φ` is a linear map to the
+Siegel modular forms of degree `g - 1` (`SiegelUpperHalfSpace.siegelPhiLinearMap`; for `g = 2` and a
+holomorphic weight, with the growth condition of degree `1`,
 `SiegelUpperHalfSpace.siegelPhiDegreeOneLinearMap`), in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorModularForms` and
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne`. In degree `2`
-on `Sp(4, ℤ)`, with `ℋ₂` indexed by `Fin 2`,
-`F(diag(τ', it))` tends to `u(τ') e₁^j` for `F ∈ M_{k,j}(Sp(4, ℤ))`, where `u` is a modular form of
-weight `k + j` on `SL(2, ℤ)` (`SiegelUpperHalfSpace.siegelOperatorKJ`,
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.PhiOperatorDegreeOne`. In degree `2` on
+`Sp(4, ℤ)`, with `ℋ₂` indexed by `Fin 2`, `F(diag(τ', it))` tends to `u(τ') e₁^j` for
+`F ∈ M_{k,j}(Sp(4, ℤ))`, where `u` is a modular form of weight `k + j` on `SL(2, ℤ)`
+(`SiegelUpperHalfSpace.siegelOperatorKJ`,
 `SiegelUpperHalfSpace.tendsto_dual_diagPoint_siegelOperatorKJ`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelOperatorKJ`). -/
 noncomputable def siegelPhi : SiegelUpperHalfSpace l → V :=
@@ -92,8 +92,8 @@ noncomputable def siegelPhi : SiegelUpperHalfSpace l → V :=
 
 variable {f g F G}
 
-/-- **`Φ(f) = F` whenever `f(diag(τ, it))` tends to `F(τ)`**, by uniqueness of limits, linear
-forms separating the points of `V`. -/
+/-- **`Φ(f) = F` whenever `f(diag(τ, it))` tends to `F(τ)`**, by uniqueness of limits, linear forms
+separating the points of `V`. -/
 lemma siegelPhi_eq (h : HasSiegelPhi f F) : siegelPhi f = F := by
   funext τ
   have hex : ∃ v : V, ∀ φ : Dual ℂ V, Tendsto (fun t ↦ φ (f (phiPoint τ t))) atTop (𝓝 (φ v)) :=

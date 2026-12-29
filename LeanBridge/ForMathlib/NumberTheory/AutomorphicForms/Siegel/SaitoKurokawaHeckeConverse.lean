@@ -130,11 +130,11 @@ lemma jacobiShimuraCoeff_prime_mul (hD : D.IsFundamentalDiscr) (hD₀ : D < 0)
   split_ifs at h₁ ⊢ <;> linear_combination h₁
 
 /-- **Kohnen's Shimura lifts of a Hecke eigenform of index `1`**, the converse of
-`ModularForm.jacobiDiscrCoeff_hecke`: let `f ∈ S_{2k}(SL(2, ℤ))` be a normalised Hecke eigenform.
-If the coefficients `c(N)` by discriminant of a Jacobi form `φ` of index `1` and weight `k + 1` are
-an eigenvector of `T(p)` (`ModularForm.jacobiHeckeCoeff`) with the eigenvalue `a_p(f)`, for every
-prime `p`, then Kohnen's `D`-th Shimura lift of `φ` is `c(|D|) f` for every fundamental
-discriminant `D < 0`. -/
+`ModularForm.jacobiDiscrCoeff_hecke`: let `f ∈ S_{2k}(SL(2, ℤ))` be a normalised Hecke eigenform. If
+the coefficients `c(N)` by discriminant of a Jacobi form `φ` of index `1` and weight `k + 1` are an
+eigenvector of `T(p)` (`ModularForm.jacobiHeckeCoeff`) with the eigenvalue `a_p(f)`, for every prime
+`p`, then Kohnen's `D`-th Shimura lift of `φ` is `c(|D|) f` for every fundamental discriminant
+`D < 0`. -/
 lemma jacobiShimuraCoeff_eq_of_jacobiHeckeCoeff
     (h : ∀ (p : ℕ) [Fact p.Prime] (N : ℕ), 0 < N → (N % 4 = 0 ∨ N % 4 = 3) →
       jacobiHeckeCoeff p k φ N = (qExpansion 1 f.toCuspForm).coeff p * jacobiDiscrCoeff φ N)

@@ -10,8 +10,8 @@ double coset is the single right coset `K(M) η` and `η` is the slash operator
 `F ↦ F ∣_ρ diag(1, p, 1, p⁻¹)`, that is `(ηF)(τ, z, ω) = ρ(diag(1, p)) F(τ, pz, p²ω)`. In terms of
 the integral isometry groups `Γ(T_N)` of `T_N = (0, d; -d, 0)`, `d = diag(1, N)`, whose conjugates
 by `δ_N = diag(1, 1, 1, N)` are the `K(N)`, this is the inclusion `D Γ(T_{Mp²}) D⁻¹ ⊆ Γ(T_M)` for
-`D = diag(1, p, 1, p)`: an element `g` of `Γ(T_N)` has its entries `(1, 2)`, `(1, 4)`, `(3, 2)`
-and `(3, 4)` divisible by `N`, read off from `T_N g = g⁻ᵀ T_N`.
+`D = diag(1, p, 1, p)`: an element `g` of `Γ(T_N)` has its entries `(1, 2)`, `(1, 4)`, `(3, 2)` and
+`(3, 4)` divisible by `N`, read off from `T_N g = g⁻ᵀ T_N`.
 
 ## Main results
 
@@ -123,8 +123,8 @@ private lemma etaConjInv_mul_paramodularForm :
     simp [etaConjInv, SymplecticGroup.paramodularForm] <;>
     field_simp
 
-/-- The integral conjugate `D A D⁻¹` of an integral matrix `A` with `p ∣ A i j` for
-`i ∈ {1, 3}` and `j ∈ {2, 4}`, for `D = diag(1, p, 1, p)`. -/
+/-- The integral conjugate `D A D⁻¹` of an integral matrix `A` with `p ∣ A i j` for `i ∈ {1, 3}` and
+`j ∈ {2, 4}`, for `D = diag(1, p, 1, p)`. -/
 private def etaConjInt (A : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ) :
     Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ :=
   of fun i j ↦
@@ -139,8 +139,8 @@ private lemma map_etaConjInt {A : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ
 
 /-- **`η = diag(1, p, 1, p⁻¹)` conjugates `K(Mp²)` into `K(M)`**: for `γ ∈ K(Mp²)`, `ηγη⁻¹ ∈ K(M)`.
 Writing `γ = δ g δ⁻¹` with `g` in the integral isometry group of `T_{Mp²}`, `ηγη⁻¹` is
-`δ' (D g D⁻¹) δ'⁻¹` with `D = diag(1, p, 1, p)`, and `D g D⁻¹` is integral, of determinant `±1`,
-and an isometry of `T_M`. -/
+`δ' (D g D⁻¹) δ'⁻¹` with `D = diag(1, p, 1, p)`, and `D g D⁻¹` is integral, of determinant `±1`, and
+an isometry of `T_M`. -/
 lemma etaDiag_mul_mul_inv_mem_heckeGammaOf {x : GL (Fin 2 ⊕ Fin 2) ℚ}
     (hx : x ∈ heckeGammaOf (paramodularLevel (M * p * p))) :
     (etaDiag p : GL (Fin 2 ⊕ Fin 2) ℚ) * x * (etaDiag p : GL (Fin 2 ⊕ Fin 2) ℚ)⁻¹ ∈

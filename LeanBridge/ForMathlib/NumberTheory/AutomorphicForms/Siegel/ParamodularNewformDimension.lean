@@ -6,8 +6,8 @@ import Mathlib.FieldTheory.PrimitiveElement
 /-!
 # Dimensions of paramodular newforms
 
-The dimension of a space of Siegel modular forms (LMFDB `mf.siegel.dimension`) is its dimension as
-a complex vector space, Mathlib's `Module.finrank ℂ`. The dimension of a paramodular newform `F` is
+The dimension of a space of Siegel modular forms (LMFDB `mf.siegel.dimension`) is its dimension as a
+complex vector space, Mathlib's `Module.finrank ℂ`. The dimension of a paramodular newform `F` is
 the dimension of its newform subspace `V_F`, the span of its Galois conjugates
 (`SiegelUpperHalfSpace.newformSubspace`), and its relative dimension is the dimension of the
 `χ`-part `V_F ∩ S_ρ(K(N), χ)` of `V_F` for the character `χ` of `F`, which counts the Galois
@@ -17,14 +17,14 @@ paramodular forms of the LMFDB have trivial character, so `ℚ(χ) = ℚ` and th
 nontrivial character is not defined here.
 
 The knowl states that the dimension of `F` is the number of its Galois conjugates and the degree
-`[ℚ(F) : ℚ]` of its coefficient field. Here the dimension is proved to be an invariant of the
-Galois orbit, independent of the normalisation of `F` (which the knowl fixes by `a_1 = 1`, not
-defined for Siegel modular forms), at most the number of Galois conjugates, and equal to it when
-these are linearly independent, which is at most `[ℚ(F) : ℚ]` when the coefficient field `ℚ(F)` is
-a number field, and positive then; the linear independence of the Galois conjugates of a newform
-(for a normalisation of `F` making `ℚ(F)` its Hecke field) and the equality with `[ℚ(F) : ℚ]` are
-not proved. The relative dimension is proved to be the dimension when the Galois conjugates of `F`
-are cusp forms on `K(N)` with the character of `F`, as they are for the trivial character.
+`[ℚ(F) : ℚ]` of its coefficient field. Here the dimension is proved to be an invariant of the Galois
+orbit, independent of the normalisation of `F` (which the knowl fixes by `a_1 = 1`, not defined for
+Siegel modular forms), at most the number of Galois conjugates, and equal to it when these are
+linearly independent, which is at most `[ℚ(F) : ℚ]` when the coefficient field `ℚ(F)` is a number
+field, and positive then; the linear independence of the Galois conjugates of a newform (for a
+normalisation of `F` making `ℚ(F)` its Hecke field) and the equality with `[ℚ(F) : ℚ]` are not
+proved. The relative dimension is proved to be the dimension when the Galois conjugates of `F` are
+cusp forms on `K(N)` with the character of `F`, as they are for the trivial character.
 
 ## Main definitions
 
@@ -42,18 +42,18 @@ are cusp forms on `K(N)` with the character of `F`, as they are for the trivial 
   same dimension.
 * `SiegelUpperHalfSpace.newformSubspace_smul`, `SiegelUpperHalfSpace.newformDimension_smul`: the
   newform subspace and the dimension do not depend on the normalisation of the form.
-* `SiegelUpperHalfSpace.newformDimension_le_ncard`: the dimension of a form is at most the number
-  of its Galois conjugates, and `SiegelUpperHalfSpace.newformDimension_eq_ncard` equal to it when
-  they are linearly independent.
+* `SiegelUpperHalfSpace.newformDimension_le_ncard`: the dimension of a form is at most the number of
+  its Galois conjugates, and `SiegelUpperHalfSpace.newformDimension_eq_ncard` equal to it when they
+  are linearly independent.
 * `SiegelUpperHalfSpace.newformDimension_le_finrank`: it is at most the degree of the coefficient
   field when this is a number field.
-* `SiegelUpperHalfSpace.newformDimension_pos`: it is then positive for a nonzero form with a
-  Fourier expansion, the newform subspace being finite-dimensional (the instance
+* `SiegelUpperHalfSpace.newformDimension_pos`: it is then positive for a nonzero form with a Fourier
+  expansion, the newform subspace being finite-dimensional (the instance
   `FiniteDimensional ℂ (newformSubspace N B f)`).
-* `SiegelUpperHalfSpace.newformRelativeDimension_eq_newformDimension`: the relative dimension is
-  the dimension when the Galois conjugates are cusp forms on `K(N)` with the same character.
-* `SiegelUpperHalfSpace.finrank_span_eq_finrank_paramodularNewSubspace`: a basis of
-  `S_ρ^new(K(N))` spans a space of its dimension over any subfield of `ℂ`, such as `ℚ` or `ℚ(χ)`.
+* `SiegelUpperHalfSpace.newformRelativeDimension_eq_newformDimension`: the relative dimension is the
+  dimension when the Galois conjugates are cusp forms on `K(N)` with the same character.
+* `SiegelUpperHalfSpace.finrank_span_eq_finrank_paramodularNewSubspace`: a basis of `S_ρ^new(K(N))`
+  spans a space of its dimension over any subfield of `ℂ`, such as `ℚ` or `ℚ(χ)`.
 -/
 
 open Module
@@ -118,9 +118,9 @@ conjugates (`SiegelUpperHalfSpace.newformSubspace`). It is an invariant of the G
 (`newformDimension_eq_of_isGaloisConjugate`), does not depend on the normalisation of `f`
 (`newformDimension_smul`), is at most the number of Galois conjugates of `f`
 (`newformDimension_le_ncard`), and equal to it when they are linearly independent
-(`newformDimension_eq_ncard`), and at most the degree of the coefficient field of `f` when this is
-a number field (`newformDimension_le_finrank`). The knowl states that it is equal to both, which
-is not proved here. -/
+(`newformDimension_eq_ncard`), and at most the degree of the coefficient field of `f` when this is a
+number field (`newformDimension_le_finrank`). The knowl states that it is equal to both, which is
+not proved here. -/
 noncomputable def newformDimension : ℕ :=
   finrank ℂ (newformSubspace N B f)
 
@@ -139,8 +139,8 @@ noncomputable def newformRelativeDimension : ℕ :=
 
 variable {N B f}
 
-/-- **Galois conjugate forms have the same newform subspace**, Galois conjugacy being an
-equivalence relation on the paramodular group, which is arithmetic. -/
+/-- **Galois conjugate forms have the same newform subspace**, Galois conjugacy being an equivalence
+relation on the paramodular group, which is arithmetic. -/
 lemma newformSubspace_eq_of_isGaloisConjugate (hfg : IsGaloisConjugate (paramodularLevel N) B f g) :
     newformSubspace N B f = newformSubspace N B g :=
   congrArg (Submodule.span ℂ) <| Set.ext fun _ ↦ ⟨hfg.symm.trans Fact.out, hfg.trans Fact.out⟩
@@ -163,9 +163,9 @@ private lemma smul_mem_newformSubspace (hc : c ≠ 0)
   exact Submodule.smul_mem _ _ <| Submodule.subset_span <| h.isGaloisConjugate
 
 /-- **The newform subspace does not depend on the normalisation**: `c f` and `f` have the same
-newform subspace for `c ≠ 0`, the Galois conjugates of `c f` being the `σ(c) σ(f)`. So the
-dimension of a newform does not depend on the normalisation `a_1 = 1` of the knowl, which is not
-defined for Siegel modular forms. -/
+newform subspace for `c ≠ 0`, the Galois conjugates of `c f` being the `σ(c) σ(f)`. So the dimension
+of a newform does not depend on the normalisation `a_1 = 1` of the knowl, which is not defined for
+Siegel modular forms. -/
 lemma newformSubspace_smul (hc : c ≠ 0) : newformSubspace N B (c • f) = newformSubspace N B f :=
   le_antisymm (Submodule.span_le.mpr fun _ hg ↦ smul_mem_newformSubspace hc hg) <|
     Submodule.span_le.mpr fun _ hg ↦ smul_mem_newformSubspace (inv_ne_zero hc) <| by
@@ -183,8 +183,8 @@ lemma newformDimension_le_ncard (hf : {g | IsGaloisConjugate (paramodularLevel N
   finrank_span_le_ncard _ hf
 
 /-- **The dimension of a newform is the number of its Galois conjugates** when these are linearly
-independent, as for a newform whose Fourier coefficients lie in its Hecke field, its distinct
-Galois conjugates being eigenforms with distinct Hecke eigenvalues (not proved here). -/
+independent, as for a newform whose Fourier coefficients lie in its Hecke field, its distinct Galois
+conjugates being eigenforms with distinct Hecke eigenvalues (not proved here). -/
 lemma newformDimension_eq_ncard
     (hf : LinearIndepOn ℂ id {g | IsGaloisConjugate (paramodularLevel N) B f g}) :
     newformDimension N B f = {g | IsGaloisConjugate (paramodularLevel N) B f g}.ncard :=
@@ -228,11 +228,11 @@ lemma newformRelativeDimension_eq_newformDimension
 variable (b : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) in
 /-- **A basis of `S_ρ^new(K(N))` spans a space of the same dimension over any subfield of `ℂ`**
 (LMFDB `mf.siegel.dimension`): if a set `E` of forms, such as the newforms, is linearly independent
-over `ℂ` and spans `S_ρ^new(K(N))`, as the knowl states for the newforms (not proved here), then
-for every subfield `K` of `ℂ` the `K`-span of `E` has dimension `dim_ℂ S_ρ^new(K(N))` over `K`.
-For `K = ℚ` this is the knowl's description of the dimension of `S_ρ^new(K(N))`, and for the
-character field `K = ℚ(χ)` that of its relative dimension, which for the trivial character of the
-paramodular forms of the LMFDB is its dimension. -/
+over `ℂ` and spans `S_ρ^new(K(N))`, as the knowl states for the newforms (not proved here), then for
+every subfield `K` of `ℂ` the `K`-span of `E` has dimension `dim_ℂ S_ρ^new(K(N))` over `K`. For
+`K = ℚ` this is the knowl's description of the dimension of `S_ρ^new(K(N))`, and for the character
+field `K = ℚ(χ)` that of its relative dimension, which for the trivial character of the paramodular
+forms of the LMFDB is its dimension. -/
 lemma finrank_span_eq_finrank_paramodularNewSubspace (K : IntermediateField ℚ ℂ)
     {E : Set (SiegelUpperHalfSpace (Fin 2) → V)} (hE : LinearIndepOn ℂ id E)
     (hspan : Submodule.span ℂ E = paramodularNewSubspace ρ N b) :

@@ -18,9 +18,9 @@ defined with `J = (0, -1; 1, 0)`, the negative of the LMFDB's `J`, which gives t
 * `SymplecticGroup.Gamma` (LMFDB `group.sp2gr.ppal.congruence`, `mf.siegel.family`).
 * `SymplecticGroup.siegelParabolic`: the Siegel parabolic subgroup `{c = 0}` of `Sp(2g, R)`.
 * `SymplecticGroup.Gamma0` (LMFDB `group.sp2gr.gamma0`, `mf.siegel.family`).
-* `SymplecticGroup.paramodularGL` and `SymplecticGroup.paramodular` (LMFDB
-  `paramodulargroup.sp2gr`, `mf.siegel.family`): the integral isometry group of
-  `T = (0, d; -d, 0)` and its conjugate `δ Γ δ⁻¹` in `Sp(2g, ℚ)`, `δ = diag(1_g, d)`.
+* `SymplecticGroup.paramodularGL` and `SymplecticGroup.paramodular` (LMFDB `paramodulargroup.sp2gr`,
+  `mf.siegel.family`): the integral isometry group of `T = (0, d; -d, 0)` and its conjugate
+  `δ Γ δ⁻¹` in `Sp(2g, ℚ)`, `δ = diag(1_g, d)`.
 
 ## Main results
 
@@ -209,8 +209,8 @@ private lemma paramodularDelta_mul_mul_mem_aux {Γ : Matrix (l ⊕ l) (l ⊕ l) 
     ← Matrix.mul_assoc, paramodularDeltaInv_mul_paramodularDelta, Matrix.one_mul,
     Matrix.mul_assoc, paramodularDelta_mul_paramodularDeltaInv, Matrix.mul_one]
 
-/-- **The conjugate of the paramodular group lies in `Sp(2g, ℚ)`**: if `γᵀ T γ = T`, then
-`δ γ δ⁻¹` is symplectic, since `δ J δ = -T` for `δ = diag(1_g, d)`. -/
+/-- **The conjugate of the paramodular group lies in `Sp(2g, ℚ)`**: if `γᵀ T γ = T`, then `δ γ δ⁻¹`
+is symplectic, since `δ J δ = -T` for `δ = diag(1_g, d)`. -/
 lemma paramodularDelta_mul_mul_mem {γ : GL (l ⊕ l) ℤ} (hγ : γ ∈ paramodularGL d) :
     paramodularDelta d * (γ : Matrix (l ⊕ l) (l ⊕ l) ℤ).map (Int.castRingHom ℚ) *
       paramodularDeltaInv d ∈ symplecticGroup l ℚ := by
@@ -218,8 +218,8 @@ lemma paramodularDelta_mul_mul_mem {γ : GL (l ⊕ l) ℤ} (hγ : γ ∈ paramod
   rw [← transpose_map, ← Matrix.map_mul, ← Matrix.map_mul]
   exact congrArg (Matrix.map · (Int.castRingHom ℚ)) hγ
 
-/-- The conjugation `γ ↦ δ γ δ⁻¹` by `δ = diag(1_g, d)`, from the paramodular group of type `d`
-into `Sp(2g, ℚ)`. -/
+/-- The conjugation `γ ↦ δ γ δ⁻¹` by `δ = diag(1_g, d)`, from the paramodular group of type `d` into
+`Sp(2g, ℚ)`. -/
 def paramodularConj : paramodularGL d →* symplecticGroup l ℚ where
   toFun γ := ⟨paramodularDelta d *
     ((γ : GL (l ⊕ l) ℤ) : Matrix (l ⊕ l) (l ⊕ l) ℤ).map (Int.castRingHom ℚ) *

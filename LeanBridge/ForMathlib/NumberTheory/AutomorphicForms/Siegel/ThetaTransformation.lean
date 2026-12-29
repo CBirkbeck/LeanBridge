@@ -5,9 +5,9 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 /-!
 # Convergence, holomorphy and transformation laws of theta constants
 
-The theta constants `θ_{μ,ν}` (`SiegelUpperHalfSpace.thetaConstant`) transform under `Sp(2g, ℤ)`
-by a change of characteristic, up to an eighth root of unity and, under the inversions, a square
-root of `det(cΩ + d)`. This file proves the transformation law under the Siegel parabolic subgroup
+The theta constants `θ_{μ,ν}` (`SiegelUpperHalfSpace.thetaConstant`) transform under `Sp(2g, ℤ)` by
+a change of characteristic, up to an eighth root of unity and, under the inversions, a square root
+of `det(cΩ + d)`. This file proves the transformation law under the Siegel parabolic subgroup
 `{c = 0}` of `Sp(2g, ℤ)` in every degree `g`, and under the partial inversion `J₁ ∈ Sp(4, ℤ)` in
 degree 2, from Mathlib's functional equation of Jacobi's theta function `jacobiTheta₂`. The
 parabolic subgroup and `J₁` generate `Sp(4, ℤ)`
@@ -41,8 +41,8 @@ variable, uniformly with the derivatives on a ball around each point. The transf
   holomorphic.
 * `SiegelUpperHalfSpace.thetaConstant_eq_partialInversion`: in degree 2,
   `θ_{μ,ν}(Ω) = (-iτ)^{-1/2} e^{πiμ₁ν₁/2} θ_{(-ν₁, μ₂), (μ₁, ν₂)}(J₁Ω)`.
-* `SiegelUpperHalfSpace.thetaConstant_partialInversion_smul_pow_four`: the fourth powers, which
-  span the forms of weight 2 on `Γ(2)` (Igusa), transform under `J₁` with weight 2:
+* `SiegelUpperHalfSpace.thetaConstant_partialInversion_smul_pow_four`: the fourth powers, which span
+  the forms of weight 2 on `Γ(2)` (Igusa), transform under `J₁` with weight 2:
   `θ_{(ν₁, μ₂), (μ₁, ν₂)}(J₁Ω)⁴ = -τ² θ_{μ,ν}(Ω)⁴`.
 -/
 
@@ -97,8 +97,8 @@ lemma thetaConstant_neg : thetaConstant (-μ) (-ν) Ω = thetaConstant μ ν Ω 
     neg_neg]
 
 /-- **The theta constants of odd characteristic vanish**: if `μ ⬝ᵥ ν` is odd, then
-`θ_{μ,ν} = θ_{-μ,-ν} = (-1)^{μ ⬝ᵥ ν} θ_{μ,ν} = -θ_{μ,ν}`. In degree 2 this leaves the ten
-theta constants of even characteristic `(μ, ν) ∈ {0, 1}² × {0, 1}²`. -/
+`θ_{μ,ν} = θ_{-μ,-ν} = (-1)^{μ ⬝ᵥ ν} θ_{μ,ν} = -θ_{μ,ν}`. In degree 2 this leaves the ten theta
+constants of even characteristic `(μ, ν) ∈ {0, 1}² × {0, 1}²`. -/
 lemma thetaConstant_eq_zero_of_odd (h : Odd (μ ⬝ᵥ ν)) : thetaConstant μ ν Ω = 0 := by
   have e : thetaConstant μ ν Ω = -thetaConstant μ ν Ω := by
     conv_lhs => rw [← thetaConstant_neg]
@@ -214,8 +214,8 @@ lemma val_smul_of_mem_siegelParabolic (hγ : γ ∈ SymplecticGroup.siegelParabo
 /-- **The transformation law of theta constants under the Siegel parabolic subgroup** of
 `Sp(2g, ℤ)`: for `γ = (A, B; 0, D)`, which acts by `Ω ↦ AΩAᵀ + S` with `S = BAᵀ` symmetric and
 `D = A⁻ᵀ`, `θ_{μ,ν}(γΩ) = e^{-πi(μᵀSμ/4 + μᵀ diag(S)/2)} θ_{Aᵀμ, Dᵀ(ν + Sμ + diag(S))}(Ω)`. The
-translation by `S` shifts `ν` by `Sμ + diag(S)`, since `nᵀSn ≡ nᵀ diag(S) (mod 2)` for integral
-`n`, and the rotation `Ω ↦ AΩAᵀ` is the change of summation variable `n ↦ Aᵀn`. -/
+translation by `S` shifts `ν` by `Sμ + diag(S)`, since `nᵀSn ≡ nᵀ diag(S) (mod 2)` for integral `n`,
+and the rotation `Ω ↦ AΩAᵀ` is the change of summation variable `n ↦ Aᵀn`. -/
 lemma thetaConstant_smul_of_mem_siegelParabolic (hγ : γ ∈ SymplecticGroup.siegelParabolic l ℤ) :
     letI A : Matrix l l ℤ := (γ : Matrix (l ⊕ l) (l ⊕ l) ℤ).toBlocks₁₁
     letI S : Matrix l l ℤ := (γ : Matrix (l ⊕ l) (l ⊕ l) ℤ).toBlocks₁₂ * Aᵀ
@@ -422,8 +422,8 @@ lemma thetaConstant_eq_partialInversion : thetaConstant μ ν Ω =
 
 /-- **The fourth powers of the theta constants of degree 2 under `J₁`**: the square root disappears
 and `θ_{(ν₁, μ₂), (μ₁, ν₂)}(J₁Ω)⁴ = -τ² θ_{μ,ν}(Ω)⁴`, where `τ = det(cΩ + d)` is the automorphy
-factor of `J₁`: the fourth powers transform with weight 2, up to the sign and the exchange of
-`μ₁` and `ν₁`. -/
+factor of `J₁`: the fourth powers transform with weight 2, up to the sign and the exchange of `μ₁`
+and `ν₁`. -/
 lemma thetaConstant_partialInversion_smul_pow_four : thetaConstant ![ν 0, μ 1] ![μ 0, ν 1]
     (SymplecticGroup.map (Int.castRingHom ℝ) SymplecticGroup.partialInversion • Ω) ^ 4 =
       -Ω.val 0 0 ^ 2 * thetaConstant μ ν Ω ^ 4 := by

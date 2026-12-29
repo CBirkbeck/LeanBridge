@@ -5,17 +5,17 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeParamete
 # Normal forms of the right cosets of `Sp(4, ℤ)` in the Borel subgroup
 
 Every right coset `Γx` of `Γ = Sp(4, ℤ)` in the semigroup `S_p` of integral similitudes of `p`-power
-multiplier `r` contains exactly one element in **Borel normal form**
-`(r D⁻ᵀ, X D; 0, D)` with `D = (d₀, 0; c, d₁)`, `d₀, d₁ > 0`, `0 ≤ c < d₀`, and `X` symmetric
-with entries in `[0, 1)` (Andrianov, *Quadratic forms and Hecke operators*, §3.3, in degree `2`,
-with the Borel subgroup `SiegelUpperHalfSpace.siegelBorel`). Existence: the Iwasawa decomposition
+multiplier `r` contains exactly one element in **Borel normal form** `(r D⁻ᵀ, X D; 0, D)` with
+`D = (d₀, 0; c, d₁)`, `d₀, d₁ > 0`, `0 ≤ c < d₀`, and `X` symmetric with entries in `[0, 1)`
+(Andrianov, *Quadratic forms and Hecke operators*, §3.3, in degree `2`, with the Borel subgroup
+`SiegelUpperHalfSpace.siegelBorel`). Existence: the Iwasawa decomposition
 (`SiegelUpperHalfSpace.exists_mem_heckeGamma_mul_mem_siegelBorel`) gives an element of the Borel
-subgroup, which is the normal form of its own entries; the embedded `-1 ∈ SL(2, ℤ)`
-make `d₀, d₁` positive, a rotation `(U, 0; 0, U⁻ᵀ)` with `U` unipotent reduces `c` modulo `d₀` and
-a translation `(1, S; 0, 1)` reduces `X` modulo `1`. Uniqueness: an element of `Γ` between two
-normal forms is block upper triangular with lower right block `D D'⁻¹`, an integral lower
-triangular matrix of determinant `±1` and positive diagonal, hence unipotent; reduction forces it
-to be `1`, and then the upper right block is `X - X'`, integral with entries in `(-1, 1)`.
+subgroup, which is the normal form of its own entries; the embedded `-1 ∈ SL(2, ℤ)` make `d₀, d₁`
+positive, a rotation `(U, 0; 0, U⁻ᵀ)` with `U` unipotent reduces `c` modulo `d₀` and a translation
+`(1, S; 0, 1)` reduces `X` modulo `1`. Uniqueness: an element of `Γ` between two normal forms is
+block upper triangular with lower right block `D D'⁻¹`, an integral lower triangular matrix of
+determinant `±1` and positive diagonal, hence unipotent; reduction forces it to be `1`, and then the
+upper right block is `X - X'`, integral with entries in `(-1, 1)`.
 
 ## Main definitions
 

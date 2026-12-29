@@ -6,15 +6,15 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelOperator
 
 The space `M_{j,k}(Γ₂)` of Siegel modular forms of degree `2` and weight `ρ_{k,j} = det^k ⊗ Sym^j`
 on `Γ₂ = Sp(4, ℤ)` is the direct sum of the cusp forms, the Siegel Eisenstein series and the
-Klingen–Eisenstein series, for `k > 4` (LMFDB `mf.siegel.subspace.degree.two`). At
-`(j, k) = (0, 4)` it is the direct sum of the cusp forms and `ℂ ψ₄`, there being no
-Klingen–Eisenstein series (`SiegelUpperHalfSpace.modularFormsKJ_four_eq_sup`, in
+Klingen–Eisenstein series, for `k > 4` (LMFDB `mf.siegel.subspace.degree.two`). At `(j, k) = (0, 4)`
+it is the direct sum of the cusp forms and `ℂ ψ₄`, there being no Klingen–Eisenstein series
+(`SiegelUpperHalfSpace.modularFormsKJ_four_eq_sup`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWeightFour`).
 
 For `k` odd, `M_{j,k}(Γ₂) = S_{j,k}(Γ₂)`: the Siegel operator takes values in the modular forms of
 odd weight `k + j` on `SL(2, ℤ)` for `j` even, and `M_{j,k}(Γ₂) = 0` for `j` odd. For `k` even and
-`j > 0`, `Φ(F) = u e₁^j` with `u` a cusp form, and `F - E(u)` has a vanishing Siegel operator, so
-it is a cusp form. For `k` even and `j = 0`, one first subtracts from `F` a multiple of `ψ_k`, whose
+`j > 0`, `Φ(F) = u e₁^j` with `u` a cusp form, and `F - E(u)` has a vanishing Siegel operator, so it
+is a cusp form. For `k` even and `j = 0`, one first subtracts from `F` a multiple of `ψ_k`, whose
 constant term is `1`. The sum is direct since `Φ` determines `u`, and since the constant Fourier
 coefficients of cusp forms and of Klingen–Eisenstein series vanish.
 
@@ -27,8 +27,8 @@ and `KE_{j,k}(Γ₂)` are `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ`,
 `SiegelUpperHalfSpace.heckeOperator_mem_cuspFormsOrthogonalKJ`,
 `SiegelUpperHalfSpace.heckeOperator_mem_siegelEisensteinSubspaceKJ` and
 `SiegelUpperHalfSpace.heckeOperator_mem_klingenEisensteinSubspaceKJ`, the second decomposition and
-the stability of `E_{j,k}(Γ₂)` and `KE_{j,k}(Γ₂)` for `k > 4`; for `k > 4` and for
-`(j, k) = (0, 4)` they are `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_sup_of_range`,
+the stability of `E_{j,k}(Γ₂)` and `KE_{j,k}(Γ₂)` for `k > 4`; for `k > 4` and for `(j, k) = (0, 4)`
+they are `SiegelUpperHalfSpace.cuspFormsOrthogonalKJ_eq_sup_of_range`,
 `SiegelUpperHalfSpace.heckeOperator_mem_siegelEisensteinSubspaceKJ_of_range` and
 `SiegelUpperHalfSpace.heckeOperator_mem_klingenEisensteinSubspaceKJ_of_range`.
 
@@ -75,8 +75,8 @@ variable {F : SiegelUpperHalfSpace (Fin 2) → Sym[ℂ]^j (Fin 2 → ℂ)}
     {b : dualLattice (integral (Fin 2)) → Sym[ℂ]^j (Fin 2 → ℂ)}
 
 /-- **`F - E(Φ(F))` is a cusp form**: for `F ∈ M_{k,j}(Sp(4, ℤ))`, `k > 4` even, with
-`Φ(F) = u e₁^j` for a cusp form `u` of weight `k + j`, the Siegel operator of `F - E(u)`
-vanishes. -/
+`Φ(F) = u e₁^j` for a cusp form `u` of weight `k + j`, the Siegel operator of `F - E(u)` vanishes.
+-/
 lemma sub_vectorKlingenEisenstein_mem_cuspFormsKJ (hk : 4 < k) (hk' : Even k)
     (hF : F ∈ modularFormsKJ k j (integral (Fin 2)))
     (hb : HasSiegelFourierExpansion (integral (Fin 2)) F b) (h₀ : symConstCoeff j (b 0) = 0) : F -

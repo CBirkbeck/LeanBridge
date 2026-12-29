@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.GaloisOrbit
 /-!
 # Fourier coefficients of Siegel modular forms under the Levi subgroup
 
-The elements `(U, 0; 0, U⁻ᵀ)` of `Γ ⊆ Sp(2g, ℚ)`, with `U ∈ GL(g, ℤ)`, act on `ℋ_g` by
-`τ ↦ U τ Uᵀ` with automorphy factor `U⁻ᵀ`, so the transformation law of a Siegel modular form `f`
-and the uniqueness of Fourier expansions give `a(Uᵀ n U) = ρ(Uᵀ) a(n)` for the Fourier coefficients
-`a` of `f`. This is the computation at the heart of Koecher's principle
+The elements `(U, 0; 0, U⁻ᵀ)` of `Γ ⊆ Sp(2g, ℚ)`, with `U ∈ GL(g, ℤ)`, act on `ℋ_g` by `τ ↦ U τ Uᵀ`
+with automorphy factor `U⁻ᵀ`, so the transformation law of a Siegel modular form `f` and the
+uniqueness of Fourier expansions give `a(Uᵀ n U) = ρ(Uᵀ) a(n)` for the Fourier coefficients `a` of
+`f`. This is the computation at the heart of Koecher's principle
 (`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.KoecherPrinciple`).
 
 ## Main definitions

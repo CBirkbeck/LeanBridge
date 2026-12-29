@@ -5,12 +5,12 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.Level
 # `Sp(4, ℚ) = Sp(4, ℤ) P(ℚ)`
 
 Every `γ ∈ Sp(4, ℚ)` is the product `gp` of an integral symplectic matrix `g ∈ Sp(4, ℤ)` and an
-element `p` of the Siegel parabolic subgroup `P(ℚ) = {(A, B; 0, D)}`: the Siegel modular group has
-a single class of rational Lagrangian subspaces (one `0`-dimensional cusp). The lower left block of
-`g⁻¹γ` is cleared column by column by left multiplication with integral matrices: the embeddings
-of `SL(2, ℤ)` on the two coordinates (`SymplecticGroup.embedFirst`, `SymplecticGroup.embedSecond`)
-and the rotations `(U, 0; 0, U⁻ᵀ)`, `U ∈ SL(2, ℤ)`, each chosen with a bottom row `(c, d)` such
-that `cx + dy = 0` for the two rational entries `x, y` to combine. The first column becomes
+element `p` of the Siegel parabolic subgroup `P(ℚ) = {(A, B; 0, D)}`: the Siegel modular group has a
+single class of rational Lagrangian subspaces (one `0`-dimensional cusp). The lower left block of
+`g⁻¹γ` is cleared column by column by left multiplication with integral matrices: the embeddings of
+`SL(2, ℤ)` on the two coordinates (`SymplecticGroup.embedFirst`, `SymplecticGroup.embedSecond`) and
+the rotations `(U, 0; 0, U⁻ᵀ)`, `U ∈ SL(2, ℤ)`, each chosen with a bottom row `(c, d)` such that
+`cx + dy = 0` for the two rational entries `x, y` to combine. The first column becomes
 `(x, 0, 0, 0)`, the symplectic relations then force the entry `(3, 2)` to vanish, and one more
 embedding of `SL(2, ℤ)` on the second coordinate clears the entry `(4, 2)`.
 
@@ -130,8 +130,8 @@ private lemma exists_mul_mem_siegelParabolic (h₀ : γ.1 (.inr 0) (.inl 0) = 0)
 
 variable (γ) in
 /-- **`Sp(4, ℚ) = Sp(4, ℤ) P(ℚ)`**: every `γ ∈ Sp(4, ℚ)` is `gp` with `g ∈ Sp(4, ℤ)` and `p` in the
-Siegel parabolic subgroup `{(A, B; 0, D)}` of `Sp(4, ℚ)`. The lower left block of `g⁻¹γ` is
-cleared by left multiplication with the images of `SL(2, ℤ)` in `Sp(4, ℤ)`. -/
+Siegel parabolic subgroup `{(A, B; 0, D)}` of `Sp(4, ℚ)`. The lower left block of `g⁻¹γ` is cleared
+by left multiplication with the images of `SL(2, ℤ)` in `Sp(4, ℤ)`. -/
 lemma exists_mem_integral_inv_mul_mem_siegelParabolic :
     ∃ g ∈ integral (Fin 2), g⁻¹ * γ ∈ siegelParabolic (Fin 2) ℚ := by
   rcases exists_mul_apply_inr_zero γ with ⟨h₁, hh₁, e₁⟩

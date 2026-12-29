@@ -4,15 +4,15 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoBorel
 /-!
 # The Fourier coefficients of `F ∣ T(p)` in degree `2`
 
-Let `G(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}` on `ℋ₂`, the series converging absolutely. The
-Hecke operator `T(p) = Γ diag(1, 1, p, p) Γ` of `Γ = Sp(4, ℤ)` is the sum of the slash operators of
-the `1 + p + p² + p³` Borel normal forms `SiegelUpperHalfSpace.tpRep`, in four families with the
-same `D`. Summing the phases `e^{2πi tr(TX)}` over each family and reindexing, `G ∣ T(p)` in weight
-`det^κ` is the Fourier series with the coefficients (`SiegelUpperHalfSpace.heckeTpCoeff`)
-`p^{2κ-3} a(N/p) + p^{κ-2} (a(N/p, R, pM) + ∑_{c mod p} a(pN, R + 2cN, (M + Rc + Nc²)/p)) +
-a(pN, pR, pM)` at `(N, R, M)`, a term being `0` where its argument is not integral. In the language
-of binary quadratic forms `Q = [N, R, M]`, the middle terms are `a(Q ∘ g/p)` over the `p + 1`
-sublattices `g ℤ²` of index `p`. This is Andrianov's formula for `T(p)` in degree `2`.
+Let `G(Z) = ∑ a(n, r, m) e^{2πi(nτ + rz + mω)}` on `ℋ₂`, the series converging absolutely. The Hecke
+operator `T(p) = Γ diag(1, 1, p, p) Γ` of `Γ = Sp(4, ℤ)` is the sum of the slash operators of the
+`1 + p + p² + p³` Borel normal forms `SiegelUpperHalfSpace.tpRep`, in four families with the same
+`D`. Summing the phases `e^{2πi tr(TX)}` over each family and reindexing, `G ∣ T(p)` in weight
+`det^κ` is the Fourier series with the coefficients (`SiegelUpperHalfSpace.heckeTpCoeff`) `p^{2κ-3}
+a(N/p) + p^{κ-2} (a(N/p, R, pM) + ∑_{c mod p} a(pN, R + 2cN, (M + Rc + Nc²)/p)) + a(pN, pR, pM)` at
+`(N, R, M)`, a term being `0` where its argument is not integral. In the language of binary
+quadratic forms `Q = [N, R, M]`, the middle terms are `a(Q ∘ g/p)` over the `p + 1` sublattices
+`g ℤ²` of index `p`. This is Andrianov's formula for `T(p)` in degree `2`.
 
 ## Main definitions
 
@@ -37,9 +37,9 @@ local notation "Γ₂" => heckeGamma (Fin 2)
 variable (p : ℕ) (κ : ℤ) (a : ℤ × ℤ × ℤ → ℂ)
 
 /-- The **Fourier coefficient of `G ∣ T(p)`** at `T = (N, R, M)`, in weight `det^κ`, for a Fourier
-series `G` with coefficients `a`:
-`p^{2κ-3} a(N/p, R/p, M/p) + p^{κ-2} (a(N/p, R, pM) + ∑_{c mod p} a(pN, R + 2cN, (M + Rc + Nc²)/p))
-+ a(pN, pR, pM)`, each term being `0` where its argument is not integral. -/
+series `G` with coefficients `a`: `p^{2κ-3} a(N/p, R/p, M/p) + p^{κ-2} (a(N/p, R, pM) + ∑_{c mod p}
+a(pN, R + 2cN, (M + Rc + Nc²)/p)) + a(pN, pR, pM)`, each term being `0` where its argument is not
+integral. -/
 noncomputable def heckeTpCoeff (T : ℤ × ℤ × ℤ) : ℂ :=
   (p : ℂ) ^ (2 * κ - 3) * (if (p : ℤ) ∣ T.1 ∧ (p : ℤ) ∣ T.2.1 ∧ (p : ℤ) ∣ T.2.2 then
     a (T.1 / p, T.2.1 / p, T.2.2 / p) else 0) +

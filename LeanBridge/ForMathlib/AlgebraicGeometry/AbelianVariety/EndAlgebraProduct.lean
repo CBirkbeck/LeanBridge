@@ -13,7 +13,7 @@ by it (`CategoryTheory.Iso.conjAlgEquiv`) identifies the rational endomorphism a
 algebras, over every field.
 
 For abelian varieties `B` and `C`, an endomorphism of `B × C` is a matrix of four homomorphisms
-`B ⟶ B`, `C ⟶ B`, `B ⟶ C` and `C ⟶ C`, through the inclusions `x ↦ (x,0)` and `y ↦ (0,y)` and the
+`B ⟶ B`, `C ⟶ B`, `B ⟶ C` and `C ⟶ C`, through the inclusions `x ↦ (x, 0)` and `y ↦ (0, y)` and the
 projections. If every homomorphism `B ⟶ C` and `C ⟶ B` is zero, only the diagonal remains, and
 `End0 (B × C) ≅ End0 B × End0 C`. For `C = B` the matrix has its entries in `End B`, and
 `End0 (B × B) ≅ M₂(End0 B)`, through Tau Ceti's description of the endomorphisms of a power
@@ -55,7 +55,7 @@ and `f * g` the sum.
 ## Main results
 
 * `LeanBridge.AbelianVariety.fst_comp_prodInl_mul_snd_comp_prodInr`: the identity of `B × C` is
-  `(x,y) ↦ (x,0) + (0,y)`.
+  `(x, y) ↦ (x, 0) + (0, y)`.
 * `LeanBridge.AbelianVariety.eq_one_of_not_isIsogenous`: every homomorphism `B ⟶ C` of abelian
   varieties of dimension one is zero if `B` is not isogenous to `C`.
 * `LeanBridge.AbelianVariety.nonempty_algEquiv_matrix_iff_isIsogenous` (LMFDB `g2c.end_alg`): over
@@ -96,12 +96,12 @@ noncomputable def end0AlgEquivOfIsIsogenous (h : IsIsogenous A B) : End0 A ≃�
   end0AlgEquivOfIsIsogeny h.choose_spec
 
 variable (B C) in
-/-- The inclusion `B ⟶ B × C`, `x ↦ (x,0)`. -/
+/-- The inclusion `B ⟶ B × C`, `x ↦ (x, 0)`. -/
 noncomputable def prodInl : B ⟶ B.prod C :=
   prod.lift (𝟙 B) 1
 
 variable (B C) in
-/-- The inclusion `C ⟶ B × C`, `y ↦ (0,y)`. -/
+/-- The inclusion `C ⟶ B × C`, `y ↦ (0, y)`. -/
 noncomputable def prodInr : C ⟶ B.prod C :=
   prod.lift 1 (𝟙 C)
 
@@ -121,7 +121,7 @@ lemma prodInr_fst : prodInr B C ≫ prod.fst B C = 1 :=
 lemma prodInr_snd : prodInr B C ≫ prod.snd B C = 𝟙 C :=
   prod.lift_snd _ _
 
-/-- The identity of `B × C` is `(x,y) ↦ (x,0) + (0,y)`, written multiplicatively. -/
+/-- The identity of `B × C` is `(x, y) ↦ (x, 0) + (0, y)`, written multiplicatively. -/
 lemma fst_comp_prodInl_mul_snd_comp_prodInr :
     prod.fst B C ≫ prodInl B C * prod.snd B C ≫ prodInr B C = 𝟙 _ :=
   prod.hom_ext (by simp) (by simp)

@@ -4,17 +4,17 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevel
 # The form `χ₁₄` on `Γ₀(3)` is nonzero
 
 Ibukiyama's form `χ₁₄` (LMFDB `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`) is a
-multiple of the Jacobian of the forms `α₁, β₃, γ₄, δ₃` of weights `1, 3, 4, 3` on `Γ₀(3)`. This
-file proves that it is not the zero function on `ℋ₂`, from the coefficient of `z` in its Taylor
-expansion at the points `(τ, z; z, ω)`, without the modularity of `γ₄ = θ_{2S,P}`, whose
-properties are read off its series.
+multiple of the Jacobian of the forms `α₁, β₃, γ₄, δ₃` of weights `1, 3, 4, 3` on `Γ₀(3)`. This file
+proves that it is not the zero function on `ℋ₂`, from the coefficient of `z` in its Taylor expansion
+at the points `(τ, z; z, ω)`, without the modularity of `γ₄ = θ_{2S,P}`, whose properties are read
+off its series.
 
-The form `γ₄` is holomorphic, even in `z`, as `P(x, -y) = P(x, y)`, and it vanishes on the
-diagonal: the automorphisms `x ↦ (-x₁, x₂, -x₃, x₄)` and `y ↦ (-y₂, -y₁, y₂ + y₄, y₁ + y₃)` of
-`2S`, acting on the columns of `N = (x, y)`, keep `xᵀ2Sx` and `yᵀ2Sy`, which alone enter the terms
-of `γ₄` on the diagonal, and `P` sums to zero over the group of order 4 that they generate. So the
-coefficient of `z` in `χ₁₄` is `(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where `f` is the coefficient of `z²`
-in `γ₄` and `J` the Jacobian determinant of `α₁, β₃, δ₃` on the diagonal
+The form `γ₄` is holomorphic, even in `z`, as `P(x, -y) = P(x, y)`, and it vanishes on the diagonal:
+the automorphisms `x ↦ (-x₁, x₂, -x₃, x₄)` and `y ↦ (-y₂, -y₁, y₂ + y₄, y₁ + y₃)` of `2S`, acting on
+the columns of `N = (x, y)`, keep `xᵀ2Sx` and `yᵀ2Sy`, which alone enter the terms of `γ₄` on the
+diagonal, and `P` sums to zero over the group of order 4 that they generate. So the coefficient of
+`z` in `χ₁₄` is `(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where `f` is the coefficient of `z²` in `γ₄` and `J`
+the Jacobian determinant of `α₁, β₃, δ₃` on the diagonal
 (`SiegelUpperHalfSpace.IbukiyamaThree.diagonalJacobian`). By dominated convergence,
 `f(it, is) e^{2πt} e^{2πs} → -96π²` as `t, s → ∞`: the limit comes from the pairs `(x, y)` of the
 twelve roots of `2S`, with `∑ P(x, y) (xᵀ2Sy)² = 48`. As `J(it, is) ≠ 0` for some arbitrarily large
@@ -25,8 +25,8 @@ twelve roots of `2S`, with `∑ P(x, y) (xᵀ2Sy)² = 48`. As `J(it, is) ≠ 0` 
 * `SiegelUpperHalfSpace.IbukiyamaThree.isHolomorphic_gamma4`: `γ₄` is holomorphic.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_gamma4`: `γ₄` is even in `z`.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_zero_gamma4`: `γ₄` vanishes on the diagonal.
-* `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_chi14`: the coefficient of `z` in `χ₁₄`
-  along the diagonal.
+* `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_chi14`: the coefficient of `z` in `χ₁₄` along
+  the diagonal.
 * `SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero` (LMFDB `mf.siegel.family.gamma0_3`,
   `mf.siegel.family.gamma0_3_psi_3`): `χ₁₄ ≠ 0`.
 
@@ -302,8 +302,8 @@ lemma taylorCoeff_one_chi14 : taylorCoeff chi14 1 τ ω =
   rw [I_sq]
   ring1
 
-/-- **`χ₁₄` is nonzero** (LMFDB `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`):
-its coefficient of `z` along the diagonal is `(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where
+/-- **`χ₁₄` is nonzero** (LMFDB `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`): its
+coefficient of `z` along the diagonal is `(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where
 `f(it, is) e^{2πt} e^{2πs} → -96π²` as `t, s → ∞` and `J(it, is) ≠ 0` for some arbitrarily large
 `t, s`. -/
 lemma chi14_ne_zero : chi14 ≠ 0 := by

@@ -9,8 +9,8 @@ If the translation lattice `L_Γ` of `Γ ⊆ Sp(2g, ℚ)` contains `N · Sym_g(�
 instance when `Γ` contains the principal congruence subgroup `Γ(N)`, so whenever `Γ` is
 commensurable with `Sp(2g, ℤ)`), then a function on `ℋ_g` has at most one Fourier expansion on `Γ`.
 
-The proof restricts the expansion to `τ = X + i` with `X = N (A + Aᵀ)` for real `A`: there it is
-an absolutely convergent Fourier series on the torus `(ℝ / ℤ)^{g × g}`, whose coefficients
+The proof restricts the expansion to `τ = X + i` with `X = N (A + Aᵀ)` for real `A`: there it is an
+absolutely convergent Fourier series on the torus `(ℝ / ℤ)^{g × g}`, whose coefficients
 `a(n) e^{-2π tr n}` are recovered from the orthonormality of the monomials in `L²`.
 
 The measure on `ℝ / ℤ` is the Haar probability measure, given by the local instance
@@ -145,8 +145,8 @@ lemma eq_zero_of_hasSum_fourierExp (hN : N ≠ 0)
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {f : SiegelUpperHalfSpace l → V}
     {a b : dualLattice Γ → V}
 
-/-- **Fourier expansions are unique**: if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)`
-with `N ≠ 0`, two families of Fourier coefficients of the same `f : ℋ_g → V` are equal. -/
+/-- **Fourier expansions are unique**: if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)` with
+`N ≠ 0`, two families of Fourier coefficients of the same `f : ℋ_g → V` are equal. -/
 lemma HasSiegelFourierExpansion.unique (hN : N ≠ 0)
     (hΓ : ∀ i j : l, (N : ℚ) • (single i j 1 + single j i 1) ∈ translationLattice Γ)
     (ha : HasSiegelFourierExpansion Γ f a) (hb : HasSiegelFourierExpansion Γ f b) : a = b := by
@@ -156,8 +156,8 @@ lemma HasSiegelFourierExpansion.unique (hN : N ≠ 0)
   refine congrFun (eq_zero_of_hasSum_fourierExp hN hΓ (c := fun n ↦ φ (a n - b n)) fun τ ↦ ?_) n
   simpa [mul_sub] using (ha τ φ).sub (hb τ φ)
 
-/-- The **Fourier coefficients** of `F : ℋ_g → ℂ` with a Fourier expansion `c` on `Γ` are the
-values of `c`, if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)` with `N ≠ 0`. -/
+/-- The **Fourier coefficients** of `F : ℋ_g → ℂ` with a Fourier expansion `c` on `Γ` are the values
+of `c`, if the translation lattice `L_Γ` contains `N · Sym_g(ℤ)` with `N ≠ 0`. -/
 lemma fourierCoeffs_eq_range (hN : N ≠ 0)
     (hΓ : ∀ i j : l, (N : ℚ) • (single i j 1 + single j i 1) ∈ translationLattice Γ)
     {F : SiegelUpperHalfSpace l → ℂ} {c : dualLattice Γ → ℂ}

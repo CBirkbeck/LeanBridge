@@ -5,9 +5,9 @@ import Mathlib.FieldTheory.Galois.Notation
 # Galois conjugates and Galois orbits of Siegel modular forms
 
 An automorphism `σ` of `ℂ` acts on a Siegel modular form `F` with Fourier expansion
-`F(τ) = ∑ a(n) e^{2πi tr(nτ)}` through its Fourier coefficients: `σ(F)` is the function with
-Fourier coefficients `σ(a(n))`. For a vector-valued form `F : ℋ_g → V`, `σ` acts on the
-coordinates of the coefficients `a(n) ∈ V` in a fixed basis of `V`, as for the coefficient field
+`F(τ) = ∑ a(n) e^{2πi tr(nτ)}` through its Fourier coefficients: `σ(F)` is the function with Fourier
+coefficients `σ(a(n))`. For a vector-valued form `F : ℋ_g → V`, `σ` acts on the coordinates of the
+coefficients `a(n) ∈ V` in a fixed basis of `V`, as for the coefficient field
 (`SiegelUpperHalfSpace.vectorCoefficientField`); for `V = ℂ` with its standard basis it acts on the
 coefficients themselves. The Hecke eigenforms fall into Galois orbits (LMFDB
 `mf.siegel.galois_orbit`), the classes of Galois conjugacy, whose members are conjugate over `ℚ`.
@@ -15,9 +15,9 @@ coefficients themselves. The Hecke eigenforms fall into Galois orbits (LMFDB
 The LMFDB takes `σ ∈ Gal(ℚ̄/ℚ)`; here `σ` is an automorphism of `ℂ`, which is the same for forms
 with algebraic Fourier coefficients, such as suitably normalised eigenforms. Fourier expansions on
 an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` are unique, as its translation lattice contains the
-`N (E_ij + E_ji)` for some `N ≠ 0`, so Galois conjugacy is an equivalence relation on the forms
-with a Fourier expansion. That `σ(F)` exists, i.e. that the `σ(a(n))` are the Fourier coefficients
-of a Siegel modular form, and that it is a Hecke eigenform when `F` is one, is not proved here.
+`N (E_ij + E_ji)` for some `N ≠ 0`, so Galois conjugacy is an equivalence relation on the forms with
+a Fourier expansion. That `σ(F)` exists, i.e. that the `σ(a(n))` are the Fourier coefficients of a
+Siegel modular form, and that it is a Hecke eigenform when `F` is one, is not proved here.
 
 ## Main definitions
 
@@ -28,9 +28,9 @@ of a Siegel modular form, and that it is a Hecke eigenform when `F` is one, is n
 
 ## Main results
 
-* `SiegelUpperHalfSpace.smul_mem_translationLattice_of_isArithmetic`: the translation lattice of
-  an arithmetic subgroup `Γ` contains the `m! (E_ij + E_ji)`, where `m` is the index of
-  `Γ ∩ Sp(2g, ℤ)` in `Sp(2g, ℤ)`.
+* `SiegelUpperHalfSpace.smul_mem_translationLattice_of_isArithmetic`: the translation lattice of an
+  arithmetic subgroup `Γ` contains the `m! (E_ij + E_ji)`, where `m` is the index of `Γ ∩ Sp(2g, ℤ)`
+  in `Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.isGaloisConjugateBy_singleton_iff`: for scalar-valued forms, `G = σ(F)`
   exactly when the Fourier coefficients of `G` are the `σ(a(n))`.
 * `SiegelUpperHalfSpace.IsGaloisConjugateBy.unique`: `σ(F)` is unique.
@@ -38,8 +38,8 @@ of a Siegel modular form, and that it is a Hecke eigenform when `F` is one, is n
   field of `F` onto that of `σ(F)`.
 * `SiegelUpperHalfSpace.IsGaloisConjugate.trans`: Galois conjugacy is transitive on an arithmetic
   subgroup; it is reflexive on forms with a Fourier expansion and symmetric.
-* `SiegelUpperHalfSpace.galoisOrbit_eq_iff`, `SiegelUpperHalfSpace.disjoint_galoisOrbit`: the
-  Hecke eigenforms with a Fourier expansion fall into disjoint Galois orbits.
+* `SiegelUpperHalfSpace.galoisOrbit_eq_iff`, `SiegelUpperHalfSpace.disjoint_galoisOrbit`: the Hecke
+  eigenforms with a Fourier expansion fall into disjoint Galois orbits.
 -/
 
 open Matrix Module
@@ -94,20 +94,20 @@ lemma HasSiegelFourierExpansion.unique_of_isArithmetic (hΓ : SymplecticGroup.Is
   ha.unique (Nat.factorial_ne_zero _) (smul_mem_translationLattice_of_isArithmetic · · hΓ) ha'
 
 variable (Γ b σ f g) in
-/-- For an automorphism `σ` of `ℂ`, the function `g : ℋ_g → V` is the **Galois conjugate**
-`σ(f)` of `f : ℋ_g → V` on `Γ`, relative to a basis `b` of `V` (LMFDB `mf.siegel.galois_orbit`):
-`f` and `g` have Fourier expansions `∑ a(n) e^{2πi tr(nτ)}` and `∑ a'(n) e^{2πi tr(nτ)}` on `Γ`
-whose coefficients have coordinates `b^*_i(a'(n)) = σ(b^*_i(a(n)))` in `b`. For scalar-valued
-forms and the standard basis of `ℂ`, this says `a'(n) = σ(a(n))`
+/-- For an automorphism `σ` of `ℂ`, the function `g : ℋ_g → V` is the **Galois conjugate** `σ(f)` of
+`f : ℋ_g → V` on `Γ`, relative to a basis `b` of `V` (LMFDB `mf.siegel.galois_orbit`): `f` and `g`
+have Fourier expansions `∑ a(n) e^{2πi tr(nτ)}` and `∑ a'(n) e^{2πi tr(nτ)}` on `Γ` whose
+coefficients have coordinates `b^*_i(a'(n)) = σ(b^*_i(a(n)))` in `b`. For scalar-valued forms and
+the standard basis of `ℂ`, this says `a'(n) = σ(a(n))`
 (`SiegelUpperHalfSpace.isGaloisConjugateBy_singleton_iff`). The LMFDB takes `σ ∈ Gal(ℚ̄/ℚ)`, which
 is the same for forms with algebraic Fourier coefficients. -/
 def IsGaloisConjugateBy : Prop :=
   ∃ a a' : dualLattice Γ → V, HasSiegelFourierExpansion Γ f a ∧ HasSiegelFourierExpansion Γ g a' ∧
     ∀ n i, b.repr (a' n) i = σ (b.repr (a n) i)
 
-/-- **Galois conjugacy of scalar-valued forms** acts on the Fourier coefficients: `G = σ(F)` for
-the standard basis of `ℂ` exactly when `F` and `G` have Fourier expansions with coefficients
-`a(n)` and `σ(a(n))`. -/
+/-- **Galois conjugacy of scalar-valued forms** acts on the Fourier coefficients: `G = σ(F)` for the
+standard basis of `ℂ` exactly when `F` and `G` have Fourier expansions with coefficients `a(n)` and
+`σ(a(n))`. -/
 lemma isGaloisConjugateBy_singleton_iff {F G : SiegelUpperHalfSpace l → ℂ} :
     IsGaloisConjugateBy Γ (Basis.singleton Unit ℂ) σ F G ↔ ∃ a a' : dualLattice Γ → ℂ,
       HasSiegelFourierExpansion Γ F a ∧ HasSiegelFourierExpansion Γ G a' ∧ ∀ n, a' n = σ (a n) := by
@@ -187,9 +187,9 @@ variable (b) {F G : slashInvariantsOf ρ (heckeMonoidOf Γ₀) (heckeGammaOf Γ�
 
 variable (F) in
 /-- The **Galois orbit** (LMFDB `mf.siegel.galois_orbit`) of a Hecke eigenform `F` of weight `ρ` on
-an arithmetic subgroup `Γ₀` of `Sp(2g, ℚ)`, relative to a basis `b` of `V`: the Hecke eigenforms
-`G` that are Galois conjugate to `F`, `G = σ(F)` for an automorphism `σ` of `ℂ`. The Hecke
-eigenforms with a Fourier expansion fall into disjoint Galois orbits
+an arithmetic subgroup `Γ₀` of `Sp(2g, ℚ)`, relative to a basis `b` of `V`: the Hecke eigenforms `G`
+that are Galois conjugate to `F`, `G = σ(F)` for an automorphism `σ` of `ℂ`. The Hecke eigenforms
+with a Fourier expansion fall into disjoint Galois orbits
 (`SiegelUpperHalfSpace.galoisOrbit_eq_iff`, `SiegelUpperHalfSpace.disjoint_galoisOrbit`). -/
 def galoisOrbit : Set (slashInvariantsOf ρ (heckeMonoidOf Γ₀) (heckeGammaOf Γ₀)) :=
   {G | IsHeckeEigenform ρ G ∧ IsGaloisConjugate Γ₀ b F G}

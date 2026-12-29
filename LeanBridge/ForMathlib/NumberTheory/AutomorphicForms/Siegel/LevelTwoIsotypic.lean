@@ -19,16 +19,16 @@ as soon as the intertwiner spaces are finite-dimensional, which holds since `M_{
 (`SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_principal`). The Eisenstein space
 `E_{k,j}(Γ[2])` is the Petersson complement of the cusp forms
 (`SiegelUpperHalfSpace.levelTwoEisenstein`), with `M_{k,j}(Γ[2]) = S_{k,j}(Γ[2]) ⊕ E_{k,j}(Γ[2])`
-(`SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup`), but its stability under `S₆` is not
-proved here; so its multiplicities are taken in the quotient `M_{k,j}(Γ[2]) / S_{k,j}(Γ[2])`,
-which is isomorphic to `E_{k,j}(Γ[2])` as a vector space. The labels `s[λ]` do not depend on the
-numbering of the six odd theta characteristics (an inner automorphism of `S₆`), but they depend on
-the action on the odd characteristics among the two classes of isomorphisms `Sp(4, ℤ/2ℤ) ≅ S₆`,
-which differ by the outer automorphism of `S₆`; the one used has not been checked formally against
-the knowl's `M₂(Γ[2]) = s[2³]`, which needs `dim M₂(Γ[2]) = 5` (Igusa). By hand it agrees: the
-translation `Ω ↦ Ω + diag(1, 0)` is a transvection, hence a transposition, and has trace `-1` on
-the span of `x₁, …, x₅`, the value on a transposition of the character of `s[2³]` and of no other
-irreducible representation of dimension 5.
+(`SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup`), but its stability under `S₆` is not proved
+here; so its multiplicities are taken in the quotient `M_{k,j}(Γ[2]) / S_{k,j}(Γ[2])`, which is
+isomorphic to `E_{k,j}(Γ[2])` as a vector space. The labels `s[λ]` do not depend on the numbering of
+the six odd theta characteristics (an inner automorphism of `S₆`), but they depend on the action on
+the odd characteristics among the two classes of isomorphisms `Sp(4, ℤ/2ℤ) ≅ S₆`, which differ by
+the outer automorphism of `S₆`; the one used has not been checked formally against the knowl's
+`M₂(Γ[2]) = s[2³]`, which needs `dim M₂(Γ[2]) = 5` (Igusa). By hand it agrees: the translation
+`Ω ↦ Ω + diag(1, 0)` is a transvection, hence a transposition, and has trace `-1` on the span of
+`x₁, …, x₅`, the value on a transposition of the character of `s[2³]` and of no other irreducible
+representation of dimension 5.
 
 ## Main definitions
 
@@ -58,33 +58,33 @@ namespace SiegelUpperHalfSpace
 
 variable (k : ℤ) (j : ℕ) (μ : Nat.Partition 6)
 
-/-- **`S_{k,j}(Γ[2])` as a subrepresentation of `M_{k,j}(Γ[2])`** (LMFDB
-`mf.siegel.family.gamma_2`) under `S₆ ≅ Sp(4, ℤ)/Γ[2]`: the modular forms on `Γ[2]` that are cusp
-forms, a subspace stable under the action of `S₆`. -/
+/-- **`S_{k,j}(Γ[2])` as a subrepresentation of `M_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`)
+under `S₆ ≅ Sp(4, ℤ)/Γ[2]`: the modular forms on `Γ[2]` that are cusp forms, a subspace stable under
+the action of `S₆`. -/
 noncomputable def levelTwoCuspSubrep : Subrepresentation (levelTwoVectorSymmetricRep k j) where
   toSubmodule := (cuspFormsKJ k j IgusaLevelTwo.principal).comap
     (modularFormsKJ k j IgusaLevelTwo.principal).subtype
   apply_mem_toSubmodule σ _ hF := levelTwoVectorSymmetricRep_mem_cuspFormsKJ k σ hF
 
 /-- The **multiplicity `m_{s[λ]}` of the irreducible representation `s[λ]` of `S₆` in
-`M_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the dimension of the space of
-`S₆`-equivariant maps from the complex Specht module `s[λ]` to `M_{k,j}(Γ[2])`, for the action of
+`M_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the dimension of the space of `S₆`-equivariant
+maps from the complex Specht module `s[λ]` to `M_{k,j}(Γ[2])`, for the action of
 `S₆ ≅ Sp(4, ℤ)/Γ[2]` through the six odd theta characteristics. -/
 noncomputable def levelTwoMultiplicity : ℕ :=
   finrank ℂ (Representation.IntertwiningMap (TauCeti.spechtModuleℂ μ).ρ
     (levelTwoVectorSymmetricRep k j))
 
 /-- The **multiplicity `l_{s[λ]}` of the irreducible representation `s[λ]` of `S₆` in
-`S_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the dimension of the space of
-`S₆`-equivariant maps from the complex Specht module `s[λ]` to `S_{k,j}(Γ[2])`. -/
+`S_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the dimension of the space of `S₆`-equivariant
+maps from the complex Specht module `s[λ]` to `S_{k,j}(Γ[2])`. -/
 noncomputable def levelTwoCuspMultiplicity : ℕ :=
   finrank ℂ (Representation.IntertwiningMap (TauCeti.spechtModuleℂ μ).ρ
     (levelTwoCuspSubrep k j).toRepresentation)
 
-/-- The **multiplicity `n_{s[λ]}` of the irreducible representation `s[λ]` of `S₆` in the
-Eisenstein part** (LMFDB `mf.siegel.family.gamma_2`), taken in the quotient
-`M_{k,j}(Γ[2]) / S_{k,j}(Γ[2])`, which is isomorphic to the knowl's `E_{k,j}(Γ[2])` as a vector
-space by its splitting `M_{k,j}(Γ[2]) = S_{k,j}(Γ[2]) ⊕ E_{k,j}(Γ[2])`
+/-- The **multiplicity `n_{s[λ]}` of the irreducible representation `s[λ]` of `S₆` in the Eisenstein
+part** (LMFDB `mf.siegel.family.gamma_2`), taken in the quotient `M_{k,j}(Γ[2]) / S_{k,j}(Γ[2])`,
+which is isomorphic to the knowl's `E_{k,j}(Γ[2])` as a vector space by its splitting
+`M_{k,j}(Γ[2]) = S_{k,j}(Γ[2]) ⊕ E_{k,j}(Γ[2])`
 (`SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup`); the stability of `E_{k,j}(Γ[2])` under
 `S₆` is not proved here. -/
 noncomputable def levelTwoEisensteinMultiplicity : ℕ :=
@@ -92,9 +92,9 @@ noncomputable def levelTwoEisensteinMultiplicity : ℕ :=
     (Subrepresentation.quotient (W := modularFormsKJ k j IgusaLevelTwo.principal)
       (levelTwoCuspSubrep k j)))
 
-/-- The **multiplicity of the irreducible representation `s[λ]` of `S₃` in `M_{k,j}(Γ₁[2])`**
-(LMFDB `mf.siegel.family.gamma_2`): the dimension of the space of `S₃`-equivariant maps from the
-complex Specht module `s[λ]`, `λ` a partition of 3, to `M_{k,j}(Γ₁[2])`, for the action of
+/-- The **multiplicity of the irreducible representation `s[λ]` of `S₃` in `M_{k,j}(Γ₁[2])`** (LMFDB
+`mf.siegel.family.gamma_2`): the dimension of the space of `S₃`-equivariant maps from the complex
+Specht module `s[λ]`, `λ` a partition of 3, to `M_{k,j}(Γ₁[2])`, for the action of
 `S₃ ≅ Γ₀[2]/Γ₁[2]` through the three nonzero vectors of `(ℤ/2ℤ)²`. -/
 noncomputable def gammaOneMultiplicity (ν : Nat.Partition 3) : ℕ :=
   finrank ℂ (Representation.IntertwiningMap (TauCeti.spechtModuleℂ ν).ρ
@@ -146,8 +146,8 @@ lemma map_invariants_levelTwoVectorSymmetricRep : Submodule.map
     rfl
 
 /-- **`M_{k,j}(Γ₀[2])` is the space of `S₃`-invariants of `M_{k,j}(Γ₁[2])`** (LMFDB
-`mf.siegel.family.gamma_2`): a modular form on `Γ₁[2]` is one on `Γ₀[2]` exactly when it is fixed
-by `S₃ ≅ Γ₀[2]/Γ₁[2]`, so the trivial isotypic part of `M_{k,j}(Γ₁[2])` is `M_{k,j}(Γ₀[2])`. -/
+`mf.siegel.family.gamma_2`): a modular form on `Γ₁[2]` is one on `Γ₀[2]` exactly when it is fixed by
+`S₃ ≅ Γ₀[2]/Γ₁[2]`, so the trivial isotypic part of `M_{k,j}(Γ₁[2])` is `M_{k,j}(Γ₀[2])`. -/
 lemma map_invariants_gammaOneVectorSymmetricRep : Submodule.map
     (modularFormsKJ k j ((Gamma1 (Fin 2) 2).map (SymplecticGroup.map (Int.castRingHom ℚ)))).subtype
     (Representation.invariants (V := modularFormsKJ k j ((Gamma1 (Fin 2) 2).map

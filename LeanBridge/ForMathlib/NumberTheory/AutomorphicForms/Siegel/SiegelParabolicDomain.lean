@@ -39,8 +39,8 @@ namespace SiegelUpperHalfSpace
 
 /-! ### The Siegel parabolic subgroup -/
 
-/-- **An element of the Siegel parabolic subgroup of `Sp(4, ℤ)` is
-`(1, S; 0, 1) (U, 0; 0, U⁻ᵀ)`.** -/
+/-- **An element of the Siegel parabolic subgroup of `Sp(4, ℤ)` is `(1, S; 0, 1) (U, 0; 0, U⁻ᵀ)`.**
+-/
 lemma exists_eq_symTranslation_mul_levi {p : symplecticGroup (Fin 2) ℤ}
     (hp : p ∈ siegelParabolic (Fin 2) ℤ) : ∃ (S : Matrix (Fin 2) (Fin 2) ℤ) (hS : Sᵀ = S)
       (U : GL (Fin 2) ℤ), p = symTranslation S hS * levi (Fin 2) ℤ U := by

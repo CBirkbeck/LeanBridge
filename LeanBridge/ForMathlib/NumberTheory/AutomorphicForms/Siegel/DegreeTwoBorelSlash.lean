@@ -5,17 +5,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ScalarSimilitu
 /-!
 # The slash operator of Borel normal forms on Fourier series
 
-A Borel normal form `M = (r D⁻ᵀ, X D; 0, D)`, `D = (d₀, 0; c, d₁)`
-(`SiegelUpperHalfSpace.borelNF`), acts on the Siegel upper half-space `ℋ₂` by
-`Z ↦ r D⁻ᵀ Z D⁻¹ + X`, with automorphy factor `D` and multiplier `r`, so that in weight `det^κ`
-`(G ∣ M)(Z) = r^{2κ - 3} det(D)^{-κ} G(r D⁻ᵀ Z D⁻¹ + X)`. On an exponential
-`e^{2πi(nτ + r'z + mω)}` of a Fourier series, `Z ↦ r D⁻ᵀ Z D⁻¹ + X` multiplies by the phase
-`e^{2πi tr(T X)}` of `T = (n, r'/2; r'/2, m)` and replaces `T` by `r D⁻¹ T D⁻ᵀ`, whose entries are
-rational (`SiegelUpperHalfSpace.borelExp`). The Hecke operators `T(p)` and `T_1(p²)` of
+A Borel normal form `M = (r D⁻ᵀ, X D; 0, D)`, `D = (d₀, 0; c, d₁)` (`SiegelUpperHalfSpace.borelNF`),
+acts on the Siegel upper half-space `ℋ₂` by `Z ↦ r D⁻ᵀ Z D⁻¹ + X`, with automorphy factor `D` and
+multiplier `r`, so that in weight `det^κ` `(G ∣ M)(Z) = r^{2κ - 3} det(D)^{-κ} G(r D⁻ᵀ Z D⁻¹ + X)`.
+On an exponential `e^{2πi(nτ + r'z + mω)}` of a Fourier series, `Z ↦ r D⁻ᵀ Z D⁻¹ + X` multiplies by
+the phase `e^{2πi tr(T X)}` of `T = (n, r'/2; r'/2, m)` and replaces `T` by `r D⁻¹ T D⁻ᵀ`, whose
+entries are rational (`SiegelUpperHalfSpace.borelExp`). The Hecke operators `T(p)` and `T_1(p²)` of
 `Sp(4, ℤ)` are the sums of the slash operators of their right coset representatives in Borel normal
-form, `SiegelUpperHalfSpace.tpRep` and `SiegelUpperHalfSpace.t1Rep`; this file reads the action of
-a family of representatives with the same `D` on a Fourier series `G(Z) = ∑ a(T) e^{2πi tr(TZ)}`,
-as a series in `T` in which the phases are summed over the family.
+form, `SiegelUpperHalfSpace.tpRep` and `SiegelUpperHalfSpace.t1Rep`; this file reads the action of a
+family of representatives with the same `D` on a Fourier series `G(Z) = ∑ a(T) e^{2πi tr(TZ)}`, as a
+series in `T` in which the phases are summed over the family.
 
 ## Main definitions
 
@@ -30,9 +29,8 @@ as a series in `T` in which the phases are summed over the family.
   form in weight `det^κ`.
 * `SiegelUpperHalfSpace.hasSum_sum_heckeMonoidSlash`: a family of Borel normal forms with the same
   `D` on a Fourier series.
-* `SiegelUpperHalfSpace.heckeOperator_Tp_eq_sum`,
-  `SiegelUpperHalfSpace.heckeOperator_T₁_eq_sum`: `F ∣ T(p)` and `F ∣ T_1(p²)` are the sums of the
-  slash operators of the representatives.
+* `SiegelUpperHalfSpace.heckeOperator_Tp_eq_sum`, `SiegelUpperHalfSpace.heckeOperator_T₁_eq_sum`:
+  `F ∣ T(p)` and `F ∣ T_1(p²)` are the sums of the slash operators of the representatives.
 -/
 
 open Complex Real
@@ -233,8 +231,8 @@ lemma heckeOperator_Tp_eq_sum : (heckeOperator ρ (heckeCosetDiag p 0 0 1) F :
     SiegelUpperHalfSpace (Fin 2) → V) = ∑ i : TpIndex p, heckeMonoidSlash ρ (tpRepΔ i) F :=
   heckeOperator_eq_sum ρ _ tpRepΔ doubleCoset_Tp_eq_iUnion injective_op_tpRepΔ_smul F
 
-/-- **`T_1(p²)` as a sum over its right coset representatives**: `F ∣ T_1(p²) = ∑ᵢ F ∣ αᵢ` over
-the `p (p + 1)(p² + 1)` Borel normal forms `SiegelUpperHalfSpace.t1Rep`. -/
+/-- **`T_1(p²)` as a sum over its right coset representatives**: `F ∣ T_1(p²) = ∑ᵢ F ∣ αᵢ` over the
+`p (p + 1)(p² + 1)` Borel normal forms `SiegelUpperHalfSpace.t1Rep`. -/
 lemma heckeOperator_T₁_eq_sum : (heckeOperator ρ (heckeCosetDiag p 0 1 0) F :
     SiegelUpperHalfSpace (Fin 2) → V) = ∑ i : T1Index p, heckeMonoidSlash ρ (t1RepΔ i) F :=
   heckeOperator_eq_sum ρ _ t1RepΔ doubleCoset_T₁_eq_iUnion injective_op_t1RepΔ_smul F

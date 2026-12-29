@@ -9,10 +9,10 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 Every rational symplectic similitude `x` with positive multiplier is `γ⁻¹ b` with `γ ∈ Sp(2g, ℤ)`
 and `b` in the Borel subgroup `B` of the block upper triangular similitudes `(A, B; 0, D)` with `A`
 upper triangular. The proof clears the columns of the left half of `x` one at a time by left
-multiplication with integral symplectic matrices: in the `j`-th column, the integral `SL(2)`s on
-the coordinate pairs `(e_c, f_c)`, `c ≥ j`, clear the `f`-part, the entries `f_c`, `c < j`, being
-already zero by the symplectic relations with the earlier columns; then a rotation
-`(U, 0; 0, U⁻ᵀ)`, `U ∈ SL(g, ℤ)` fixing `e_0, …, e_{j-1}`, clears the entries `e_c`, `c > j`.
+multiplication with integral symplectic matrices: in the `j`-th column, the integral `SL(2)`s on the
+coordinate pairs `(e_c, f_c)`, `c ≥ j`, clear the `f`-part, the entries `f_c`, `c < j`, being
+already zero by the symplectic relations with the earlier columns; then a rotation `(U, 0; 0, U⁻ᵀ)`,
+`U ∈ SL(g, ℤ)` fixing `e_0, …, e_{j-1}`, clears the entries `e_c`, `c > j`.
 
 So every right coset `Γx` of `Γ = Sp(2g, ℤ)` in the Hecke monoid `S` meets `B`, the fact behind the
 Satake map of the local Hecke algebra of `Sp(2g, ℤ)` (Andrianov, *Quadratic forms and Hecke
@@ -416,8 +416,8 @@ lemma borelDiag_ne_zero : borelDiag b j ≠ 0 := by
   exact right_ne_zero_of_mul (h ▸ one_ne_zero)
 
 /-- **The Iwasawa decomposition of `GSp(2g, ℚ)⁺`**: for every `x ∈ GSp(2g, ℚ)⁺` there is
-`γ ∈ Sp(2g, ℤ)` with `γx` in the Borel subgroup `B`; so every right coset `Γx` of `Γ = Sp(2g, ℤ)`
-in the Hecke monoid meets `B`. -/
+`γ ∈ Sp(2g, ℤ)` with `γx` in the Borel subgroup `B`; so every right coset `Γx` of `Γ = Sp(2g, ℤ)` in
+the Hecke monoid meets `B`. -/
 lemma exists_mem_heckeGamma_mul_mem_siegelBorel (hx : x ∈ gspPlusGL (Fin n)) :
     ∃ γ ∈ heckeGamma (Fin n), γ * x ∈ siegelBorel n := by
   rcases hx with ⟨r, hr, h⟩

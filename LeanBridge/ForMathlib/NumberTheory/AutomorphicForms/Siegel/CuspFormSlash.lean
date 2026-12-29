@@ -81,8 +81,8 @@ lemma gspSmul_gspDilation_phiPoint (t : Set.Ioi (0 : ℝ)) : (τ.phiPoint t).gsp
     rw [val_gspSmul_gspDilation]
     ext (i | i) (j | j) <;> simp [phiPoint, val_gspSmul_gspDilation, mul_assoc]
 
-/-- The **symplectic part** `β diag(r(β)⁻¹ 1_g, 1_g) ∈ Sp(2g, ℚ)` of a similitude
-`β ∈ GSp(2g, ℚ)⁺`, where `r(β)` is the multiplier of `β`. -/
+/-- The **symplectic part** `β diag(r(β)⁻¹ 1_g, 1_g) ∈ Sp(2g, ℚ)` of a similitude `β ∈ GSp(2g, ℚ)⁺`,
+where `r(β)` is the multiplier of `β`. -/
 noncomputable def gspSymplecticPart (β : gspPlus l) : symplecticGroup l ℚ :=
   letI Q : Matrix (l ⊕ l) (l ⊕ l) ℚ := fromBlocks ((multiplier β)⁻¹ • 1) 0 0 1
   ⟨β * Q, by

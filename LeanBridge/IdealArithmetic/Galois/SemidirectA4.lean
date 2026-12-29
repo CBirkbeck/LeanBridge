@@ -12,8 +12,8 @@ import Mathlib.Data.FunLike.Fintype
 # The abstract iso `C₂³ ⋊ C₃ ≅ A₄ × C₂` (C8)
 
 The semidirect product of `C₂³ = (ZMod 2)³` by `C₃` acting by cyclic coordinate permutation is
-isomorphic to `A₄ × C₂`. Maschke splits `𝔽₂³ = ⟨(1,1,1)⟩ ⊕ {Σ = 0}`: the `C₃`-fixed diagonal
-`(1,1,1)` is central, giving the `C₂` factor; the sum-zero plane `V₄ ⋊ C₃ = A₄`.
+isomorphic to `A₄ × C₂`. Maschke splits `𝔽₂³ = ⟨(1, 1, 1)⟩ ⊕ {Σ = 0}`: the `C₃`-fixed diagonal
+`(1, 1, 1)` is central, giving the `C₂` factor; the sum-zero plane `V₄ ⋊ C₃ = A₄`.
 
 This is the pure finite-group-theory endpoint used to name `Gal(X⁶−5X⁴−50X²+125)` as `A₄ × C₂`
 (`6T6`). See `.mathlib-quality/decomposition.md`, Result R4 leaf L4.9, and
@@ -97,11 +97,12 @@ noncomputable def A4iso :=
 We realise `A₄ × C₂` as the semidirect product `C₂³ ⋊ C₃` with `C₃` acting by cyclic coordinate
 permutation, then transport a single explicit lift and check bijectivity by `decide` (everything
 in sight is a finite decidable structure). No abstract Maschke splitting is needed: the intertwining
-map `blockHom` bakes the decomposition `𝔽₂³ = ⟨(1,1,1)⟩ ⊕ {Σ = 0}` into its formula, and the
+map `blockHom` bakes the decomposition `𝔽₂³ = ⟨(1, 1, 1)⟩ ⊕ {Σ = 0}` into its formula, and the
 compatibility with the two cyclic actions is a finite check.
 -/
 
-/-- Cyclic coordinate shift `(x,y,z) ↦ (z,x,y)` on `𝔽₂³`, as an additive automorphism of order 3. -/
+/-- Cyclic coordinate shift `(x, y, z) ↦ (z, x, y)` on `𝔽₂³`, as an additive automorphism of order
+3. -/
 def shiftAdd : (ZMod 2 × ZMod 2 × ZMod 2) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) where
   toFun p := (p.2.2, p.1, p.2.1)
   invFun p := (p.2.1, p.2.2, p.1)
@@ -132,14 +133,14 @@ def kleinV : alternatingGroup (Fin 4) := ⟨swap 0 2 * swap 1 3, mem_alternating
 /-- The double transposition `(0 3)(1 2)`. -/
 def kleinW : alternatingGroup (Fin 4) := ⟨swap 0 3 * swap 1 2, mem_alternatingGroup.mpr (by decide)⟩
 
-/-- The Klein-four image of `(x,y,z)`: the invariant `(x+y, y+z)` selects `1 / U / W / V`. This is
+/-- The Klein-four image of `(x, y, z)`: the invariant `(x+y, y+z)` selects `1 / U / W / V`. This is
 `𝔽₂³ ↠ {Σ = 0} ≅ V₄` (the sum-zero plane, `≅ V₄ ⊂ A₄`). -/
 def kleinOf (p : ZMod 2 × ZMod 2 × ZMod 2) : alternatingGroup (Fin 4) :=
   if p.1 + p.2.1 = 0 then (if p.2.1 + p.2.2 = 0 then 1 else kleinU)
   else (if p.2.1 + p.2.2 = 0 then kleinW else kleinV)
 
 /-- The intertwining hom `C₂³ →* A₄ × C₂`: the `V₄`-part is `kleinOf` (the sum-zero plane),
-the `C₂`-part is the coordinate sum `Σ = x+y+z` (the `C₃`-fixed diagonal `⟨(1,1,1)⟩`). -/
+the `C₂`-part is the coordinate sum `Σ = x+y+z` (the `C₃`-fixed diagonal `⟨(1, 1, 1)⟩`). -/
 def blockHom : Multiplicative (ZMod 2 × ZMod 2 × ZMod 2) →* A4timesC2 where
   toFun p := (kleinOf (Multiplicative.toAdd p),
     Multiplicative.ofAdd ((Multiplicative.toAdd p).1 + (Multiplicative.toAdd p).2.1 +

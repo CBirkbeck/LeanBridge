@@ -34,18 +34,17 @@ As `P(ℤ)` and `ι₁(1, 0; N, 1)` generate `Γ₀(N)` for `N ≤ 4`, `θ_Q ∈
 
 ## Main results
 
-* `Matrix.PosDef.exists_basis_inner_eq`: a positive definite rational matrix is the Gram matrix of
-  a basis of a Euclidean space.
+* `Matrix.PosDef.exists_basis_inner_eq`: a positive definite rational matrix is the Gram matrix of a
+  basis of a Euclidean space.
 * `SiegelUpperHalfSpace.isHolomorphic_latticePairTheta`: the theta series of degree 2 of an even
   lattice is holomorphic.
 * `SiegelUpperHalfSpace.columnGram_apply`: the entry `xᵀQy` of `XᵀQX` for the columns `x, y` of `X`.
 * `SiegelUpperHalfSpace.columnGram_self_nonneg`, `SiegelUpperHalfSpace.columnGram_comm`,
   `SiegelUpperHalfSpace.sq_columnGram_le`: `a, c ≥ 0`, symmetry, and `b² ≤ ac`.
 * `SiegelUpperHalfSpace.map_transpose_mul_mul`, `SiegelUpperHalfSpace.columnGram_eq_dotProduct`,
-  `SiegelUpperHalfSpace.two_le_columnGram`: for even `Q = U + Uᵀ`, `XᵀQX = Xᵀ(U + Uᵀ)X` is
-  integral, and the norm of a nonzero column is `xᵀQx ≥ 2`.
-* `SiegelUpperHalfSpace.summable_norm_eval_mul_rexp`: `∑_X |P(X)| e^{-ε tr(XᵀQX)} < ∞` for
-  `ε > 0`.
+  `SiegelUpperHalfSpace.two_le_columnGram`: for even `Q = U + Uᵀ`, `XᵀQX = Xᵀ(U + Uᵀ)X` is integral,
+  and the norm of a nonzero column is `xᵀQx ≥ 2`.
+* `SiegelUpperHalfSpace.summable_norm_eval_mul_rexp`: `∑_X |P(X)| e^{-ε tr(XᵀQX)} < ∞` for `ε > 0`.
 * `SiegelUpperHalfSpace.summable_latticeTheta`: the series `θ_{Q,P}` converges absolutely.
 * `SiegelUpperHalfSpace.latticeTheta_eq_tsum`: `θ_{Q,P}(Ω) = ∑_X P(X) e^{πi(aτ + 2bz + cω)}`.
 * `SiegelUpperHalfSpace.isHolomorphic_latticeTheta`: `θ_{Q,P}` is holomorphic for even `Q`.
@@ -108,7 +107,7 @@ namespace SiegelUpperHalfSpace
 
 variable [FiniteDimensional ℝ E] [DiscreteTopology L] in
 /-- **The theta series of degree 2 of an even lattice is holomorphic** on `ℋ₂`: grouping the pairs
-`(u,v) ∈ L × L` by `(‖u‖²/2, ⟪u, v⟫, ‖v‖²/2) = (n, r, m)` writes it as
+`(u, v) ∈ L × L` by `(‖u‖²/2, ⟪u, v⟫, ‖v‖²/2) = (n, r, m)` writes it as
 `∑ c(n, r, m) e^{2πi(nτ + rz + mω)}`, with `c(n, r, m)` the number of such pairs, supported on the
 positive semidefinite `(n, r/2; r/2, m)` by the Cauchy–Schwarz inequality. -/
 lemma isHolomorphic_latticePairTheta (hL : IsEven L) : IsHolomorphic (latticePairTheta L L) := by
@@ -185,8 +184,8 @@ lemma sq_columnGram_le (hQ : Q.PosDef) :
       fun j ↦ (X j a' : ℝ)
 
 variable {K : Type*} [DivisionRing K] [CharZero K] in
-/-- For even `Q = U + Uᵀ`, the Gram matrix `XᵀQX` of the columns, with entries in a division ring
-of characteristic zero, is the integral matrix `Xᵀ(U + Uᵀ)X`. -/
+/-- For even `Q = U + Uᵀ`, the Gram matrix `XᵀQX` of the columns, with entries in a division ring of
+characteristic zero, is the integral matrix `Xᵀ(U + Uᵀ)X`. -/
 lemma map_transpose_mul_mul (hU : Q = (U + Uᵀ).map (↑)) :
     (X.map ((↑) : ℤ → K))ᵀ * Q.map ((↑) : ℚ → K) * X.map ((↑) : ℤ → K) =
       (Xᵀ * (U + Uᵀ) * X).map (Int.castRingHom K) := by
@@ -402,8 +401,8 @@ lemma isHolomorphic_latticeTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑))
         4 * (Xᵀ * U * X) 0 0 * (((1 : ℕ) : ℤ) * (Xᵀ * U * X) 1 1))
   exact tsum_empty
 
-/-- **The inner products in the lattice spanned by a basis with Gram matrix `Q`**: for
-`x, y ∈ ℤ^ι`, `⟪∑ xᵢ bᵢ, ∑ yᵢ bᵢ⟫ = xᵀQy`. -/
+/-- **The inner products in the lattice spanned by a basis with Gram matrix `Q`**: for `x, y ∈ ℤ^ι`,
+`⟪∑ xᵢ bᵢ, ∑ yᵢ bᵢ⟫ = xᵀQy`. -/
 lemma inner_equivFun_symm_eq_dotProduct (hb : ∀ i j, ⟪b i, b j⟫ = (Q i j : ℝ)) :
     ⟪((b.restrictScalars ℤ).equivFun.symm x : E), (b.restrictScalars ℤ).equivFun.symm y⟫ =
       (fun j ↦ (x j : ℝ)) ⬝ᵥ Q.map (↑) *ᵥ fun j ↦ (y j : ℝ) := by

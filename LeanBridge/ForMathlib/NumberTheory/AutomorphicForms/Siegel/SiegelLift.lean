@@ -6,21 +6,22 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SatakeParamete
 /-!
 # Lifts of Siegel modular forms
 
-A Siegel eigenform is a **lift** (LMFDB `mf.siegel.lift`) if its Euler factors are products of
-Euler factors that arise from Siegel modular forms of lower degree. The Euler factors of a Siegel
-Hecke eigenform `F` of level `Sp(2g, ℤ)` at `p` are the spinor and standard Euler factors of its
-Satake parameters at `p` (`SiegelUpperHalfSpace.IsSatakeParameter`,
+A Siegel eigenform is a **lift** (LMFDB `mf.siegel.lift`) if its Euler factors are products of Euler
+factors that arise from Siegel modular forms of lower degree. The Euler factors of a Siegel Hecke
+eigenform `F` of level `Sp(2g, ℤ)` at `p` are the spinor and standard Euler factors of its Satake
+parameters at `p` (`SiegelUpperHalfSpace.IsSatakeParameter`,
 `SiegelUpperHalfSpace.spinorEulerFactor`, `SiegelUpperHalfSpace.standardEulerFactor`). The knowl
 says neither which Euler factors nor which products: here a lift has, for one kind of Euler factor,
 products of shifted Euler factors of eigenforms of lower degree and of the Riemann zeta function.
 
 The Saito–Kurokawa lift (LMFDB `mf.siegel.lift.saito_kurokawa`) of `f ∈ S_{2k}(SL(2, ℤ))` with
 Satake parameters `γ_±` at `p` has the Satake parameters `(p^{k-1}; γ₊ p^{1-k}, γ₋ p^{1-k})`, whose
-spinor Euler factor is `Q_p(f, X)(1 - p^{k-1} X)(1 - p^k X)`: so `L(s, F) = L(s, f) ζ(s + 1/2)
-ζ(s - 1/2)` in the analytic normalisation of the knowl. The conjectural Miyawaki lift of type II
-(LMFDB `mf.siegel.lift.miyawaki2`) of `f ∈ S_{2k-2}(SL(2, ℤ))` and `g ∈ S_{k-2}(SL(2, ℤ))`, with
-Satake parameters `γ_±` and `δ_±`, has the standard and spinor Euler factors of the knowl, which are
-those of the one point `(δ₋ p^{k-1}; γ₊ p^{1-k}, γ₋ p^{1-k}, δ₊/δ₋)`.
+spinor Euler factor is `Q_p(f, X)(1 - p^{k-1} X)(1 - p^k X)`: so
+`L(s, F) = L(s, f) ζ(s + 1/2) ζ(s - 1/2)` in the analytic normalisation of the knowl. The
+conjectural Miyawaki lift of type II (LMFDB `mf.siegel.lift.miyawaki2`) of `f ∈ S_{2k-2}(SL(2, ℤ))`
+and `g ∈ S_{k-2}(SL(2, ℤ))`, with Satake parameters `γ_±` and `δ_±`, has the standard and spinor
+Euler factors of the knowl, which are those of the one point
+`(δ₋ p^{k-1}; γ₊ p^{1-k}, γ₋ p^{1-k}, δ₊/δ₋)`.
 
 Satake's theorem, the isomorphism of the local Hecke algebra at `p` onto the Weyl-invariant Laurent
 polynomials of the cone, is `SiegelUpperHalfSpace.satakeInvariantsHom_bijective`, in every degree.
@@ -49,8 +50,8 @@ conjecture (`SiegelUpperHalfSpace.MiyawakiConjectureTypeII`). The Saito–Kuroka
 * `SiegelUpperHalfSpace.SiegelEigenform`: a Siegel Hecke eigenform of level `Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.SiegelEigenform.IsEulerFactor`: an Euler factor of a Siegel eigenform.
 * `SiegelUpperHalfSpace.SiegelEigenform.IsLift`: a lift.
-* `SiegelUpperHalfSpace.SatakeParametersExist`, `SiegelUpperHalfSpace.EulerFactorsWellDefined`:
-  two consequences of Satake's theorem, as statements.
+* `SiegelUpperHalfSpace.SatakeParametersExist`, `SiegelUpperHalfSpace.EulerFactorsWellDefined`: two
+  consequences of Satake's theorem, as statements.
 
 ## Main theorems
 
@@ -62,8 +63,8 @@ conjecture (`SiegelUpperHalfSpace.MiyawakiConjectureTypeII`). The Saito–Kuroka
 * `HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2`,
   `HeckeRing.GL2.Newform.spinorEulerFactor_miyawaki2`: the Euler factors of the Miyawaki lift of
   type II are those of one point.
-* `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem_of_isSatakeParameter`: the spin `L`-function of
-  the Saito–Kurokawa lifts follows from their Satake parameters.
+* `SiegelUpperHalfSpace.saitoKurokawaSpinTheorem_of_isSatakeParameter`: the spin `L`-function of the
+  Saito–Kurokawa lifts follows from their Satake parameters.
 * `SiegelUpperHalfSpace.SiegelEigenform.isLift_const_two`: the constant of degree `2` is a lift.
 -/
 
@@ -149,20 +150,20 @@ section Miyawaki
 
 variable {k : ℤ} (f : Newform 1 (2 * k - 2)) (g : Newform 1 (k - 2)) (p : ℕ) {a b c d : ℂ}
 
-/-- The **standard Euler factor of the Miyawaki lift of type II** (LMFDB
-`mf.siegel.lift.miyawaki2`) of normalised Hecke eigenforms `f ∈ S_{2k-2}(SL(2, ℤ))` and
-`g ∈ S_{k-2}(SL(2, ℤ))` at `p`: `Q_p(f, p^{1-k}X) Q_p(f, p^{2-k}X) Q_p^st(g, X)`, the Euler factor
-of `L(f, s + k - 1) L(f, s + k - 2) L^st(g, s)`. It is the standard Euler factor
+/-- The **standard Euler factor of the Miyawaki lift of type II** (LMFDB `mf.siegel.lift.miyawaki2`)
+of normalised Hecke eigenforms `f ∈ S_{2k-2}(SL(2, ℤ))` and `g ∈ S_{k-2}(SL(2, ℤ))` at `p`:
+`Q_p(f, p^{1-k}X) Q_p(f, p^{2-k}X) Q_p^st(g, X)`, the Euler factor of
+`L(f, s + k - 1) L(f, s + k - 2) L^st(g, s)`. It is the standard Euler factor
 `SiegelUpperHalfSpace.standardEulerFactor` of explicit Satake parameters
 (`HeckeRing.GL2.Newform.standardEulerFactor_miyawaki2`). -/
 noncomputable def miyawaki2StandardEulerFactor : ℂ[X] :=
   (f.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (1 - k)) * X) *
     (f.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (2 - k)) * X) * g.standardEulerFactor p
 
-/-- The **spinor Euler factor of the Miyawaki lift of type II** (LMFDB
-`mf.siegel.lift.miyawaki2`) of normalised Hecke eigenforms `f ∈ S_{2k-2}(SL(2, ℤ))` and
-`g ∈ S_{k-2}(SL(2, ℤ))` at `p`: `Q_p(g, p^{k-1}X) Q_p(g, p^{k-2}X) Q_p(f ⊗ g, X)`, the Euler factor
-of `L(g, s - k + 1) L(g, s - k + 2) L(f ⊗ g, s)`. -/
+/-- The **spinor Euler factor of the Miyawaki lift of type II** (LMFDB `mf.siegel.lift.miyawaki2`)
+of normalised Hecke eigenforms `f ∈ S_{2k-2}(SL(2, ℤ))` and `g ∈ S_{k-2}(SL(2, ℤ))` at `p`:
+`Q_p(g, p^{k-1}X) Q_p(g, p^{k-2}X) Q_p(f ⊗ g, X)`, the Euler factor of
+`L(g, s - k + 1) L(g, s - k + 2) L(f ⊗ g, s)`. -/
 noncomputable def miyawaki2SpinorEulerFactor : ℂ[X] :=
   (g.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (k - 1)) * X) *
     (g.ellipticEulerFactor p).comp (C ((p : ℂ) ^ (k - 2)) * X) * f.rankinSelbergEulerFactor g p
@@ -265,9 +266,9 @@ namespace SiegelUpperHalfSpace
 
 /-! ### The Saito–Kurokawa and Miyawaki lifts -/
 
-/-- **The spin `L`-function of a Saito–Kurokawa lift** (LMFDB `mf.siegel.lift.saito_kurokawa`), as
-a statement: for a normalised Hecke eigenform `f ∈ S_{2k}(SL(2, ℤ))` and a Saito–Kurokawa lift `F`
-of `f` (of weight `k + 1`, `SiegelUpperHalfSpace.IsSaitoKurokawaLift`), at every prime `p`, `F` has
+/-- **The spin `L`-function of a Saito–Kurokawa lift** (LMFDB `mf.siegel.lift.saito_kurokawa`), as a
+statement: for a normalised Hecke eigenform `f ∈ S_{2k}(SL(2, ℤ))` and a Saito–Kurokawa lift `F` of
+`f` (of weight `k + 1`, `SiegelUpperHalfSpace.IsSaitoKurokawaLift`), at every prime `p`, `F` has
 Satake parameters whose spinor Euler factor is `Q_p(f, X)(1 - p^{k-1} X)(1 - p^k X)`, so that
 `L^spin(F, s) = L(f, s) ζ(s - k + 1) ζ(s - k)` in the classical normalisation, which is the knowl's
 `L(s, F) = L(s, f) ζ(s + 1/2) ζ(s - 1/2)` in the analytic one
@@ -319,8 +320,8 @@ point `(δ₋ p^{k-1}; γ₊ p^{1-k}, γ₋ p^{1-k}, δ₊/δ₋)`
 That `F` is a cusp form is the knowl's `mf.siegel.cusp_form`: a modular form of weight `k` on
 `Sp(6, ℤ)` with `Φ(F ∣_k γ) = 0` for every `γ ∈ Sp(6, ℚ)`, through
 `SiegelUpperHalfSpace.IsSiegelCuspForm`. That notion lives on `ℋ_3` indexed by `Fin 2 ⊕ Unit`, so
-`F` and its weight `det^k` are transported along `SiegelUpperHalfSpace.finSumUnitEquiv`, which
-puts the limit of the Siegel `Φ` operator in the last diagonal entry: the clause says that
+`F` and its weight `det^k` are transported along `SiegelUpperHalfSpace.finSumUnitEquiv`, which puts
+the limit of the Siegel `Φ` operator in the last diagonal entry: the clause says that
 `(F ∣_k γ)(diag(τ, it))` tends to `0` as `t → ∞` for every `γ ∈ Sp(6, ℚ)` and `τ ∈ ℋ_2`
 (`SiegelUpperHalfSpace.isSiegelCuspForm_comp_reindex_iff`,
 `SiegelUpperHalfSpace.val_reindex_finSumUnitEquiv_phiPoint`). Any other identification of `Fin 3`
@@ -441,12 +442,11 @@ lemma SiegelEigenform.isEulerFactor_const :
         fun i : Fin n ↦ ((primeUnit p ^ (n - (i : ℕ)) : ℂˣ) : ℂ)) :=
   ⟨_, _, isSatakeParameter_const p (one_ne_zero : (1 : ℂ) ≠ 0), rfl⟩
 
-/-- **The constant of degree `2` is a lift of the constant of degree `1`** (LMFDB
-`mf.siegel.lift`): with `e_g` the exponent of the multiplier in the slash operator of trivial weight
-in degree `g`, its spinor Euler factor `∏_{i=0}^3 (1 - p^{e_2 + i} X)` is the product of the spinor
-Euler factors `(1 - p^{e_1} X)(1 - p^{e_1 + 1} X)` of the constant of degree `1` at
-`p^{e_2 - e_1} X` and at `p^{e_2 - e_1 + 2} X`. So `SiegelUpperHalfSpace.SiegelEigenform.IsLift` is
-satisfied. -/
+/-- **The constant of degree `2` is a lift of the constant of degree `1`** (LMFDB `mf.siegel.lift`):
+with `e_g` the exponent of the multiplier in the slash operator of trivial weight in degree `g`, its
+spinor Euler factor `∏_{i=0}^3 (1 - p^{e_2 + i} X)` is the product of the spinor Euler factors
+`(1 - p^{e_1} X)(1 - p^{e_1 + 1} X)` of the constant of degree `1` at `p^{e_2 - e_1} X` and at
+`p^{e_2 - e_1 + 2} X`. So `SiegelUpperHalfSpace.SiegelEigenform.IsLift` is satisfied. -/
 lemma SiegelEigenform.isLift_const_two : (SiegelEigenform.const 2).IsLift := by
   refine ⟨.spinor, 2, fun _ ↦ .const 1, fun _ ↦ .spinor,
     ![slashExponent (Representation.trivial ℂ (GL (Fin 2) ℂ) ℂ) -

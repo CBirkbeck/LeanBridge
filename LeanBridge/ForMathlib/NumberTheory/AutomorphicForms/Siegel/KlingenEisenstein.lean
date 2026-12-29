@@ -56,8 +56,8 @@ in `M_k(Sp(2n, ℤ))` for even `k > n + 1` (`SiegelUpperHalfSpace.summable_norm_
 
 * `SiegelUpperHalfSpace.det_denom_klingen`: `det(CZ + D) = det(c₁Z* + d₁) det v` on `P_{n,r}`.
 * `SiegelUpperHalfSpace.upperLeft_smul`: `(γZ)* = γ*Z*` on `P_{n,r}`.
-* `SiegelUpperHalfSpace.klingenTerm_mul`: for `f` of even weight `k` under `Sp(2r, ℤ)`, the terms
-  of the series only depend on the cosets of `P_{n,r}`.
+* `SiegelUpperHalfSpace.klingenTerm_mul`: for `f` of even weight `k` under `Sp(2r, ℤ)`, the terms of
+  the series only depend on the cosets of `P_{n,r}`.
 -/
 
 open Matrix
@@ -68,8 +68,8 @@ variable {l m : Type*} [Fintype l] [Fintype m] [DecidableEq l] [DecidableEq m] {
     [CommRing R]
 
 variable (l m R) in
-/-- The **Klingen parabolic subgroup** `P_{n,r}` of `Sp(2n, R)`, `n = |l| + |m|`, `r = |l|`: the
-`γ` whose rows of index `(2, m)` are `(0, 0 | 0, V)` and whose columns of index `(1, m)` are
+/-- The **Klingen parabolic subgroup** `P_{n,r}` of `Sp(2n, R)`, `n = |l| + |m|`, `r = |l|`: the `γ`
+whose rows of index `(2, m)` are `(0, 0 | 0, V)` and whose columns of index `(1, m)` are
 `(0; U; 0; 0)`, in the block decomposition along `(l ⊕ m) ⊕ (l ⊕ m)`; it is the stabiliser of the
 isotropic subspace spanned by the basis vectors of index `(1, m)`. Klingen's `Δ_{n,r}` is defined by
 the condition on the rows alone, which implies that on the columns for symplectic matrices
@@ -114,7 +114,7 @@ def klingenProj : klingenParabolic l m R →* symplecticGroup l R where
     rcases x with x | x <;> rcases y with y | y <;>
       simp [Matrix.mul_apply, (γ.2 _).2.2.1, (γ.2 _).2.2.2, (δ.2 _).1, (δ.2 _).2.1]
 
-/-- The block `v = (γ_{(2,j),(2,j')})` of an element `γ` of the Klingen parabolic subgroup. -/
+/-- The block `v = (γ_{(2, j),(2, j')})` of an element `γ` of the Klingen parabolic subgroup. -/
 def klingenV : Matrix m m R :=
   γ.1.1.submatrix (.inr ∘ .inr) (.inr ∘ .inr)
 
@@ -186,8 +186,8 @@ lemma det_denom_klingen : (denom (SymplecticGroup.map (Int.castRingHom ℝ) γ) 
     · simpa using denom_inr_inr Z γ x y
   rw [h, det_fromBlocks_zero₂₁, ← RingHom.mapMatrix_apply, ← RingHom.map_det, eq_intCast]
 
-/-- **The Klingen parabolic acts on the upper-left block through `γ ↦ γ*`**: for `γ` in the
-Klingen parabolic subgroup, `(γZ)* = γ* Z*`. -/
+/-- **The Klingen parabolic acts on the upper-left block through `γ ↦ γ*`**: for `γ` in the Klingen
+parabolic subgroup, `(γZ)* = γ* Z*`. -/
 lemma upperLeft_smul :
     upperLeft (SymplecticGroup.map (Int.castRingHom ℝ) (γ : symplecticGroup (l ⊕ m) ℤ) • Z) =
       SymplecticGroup.map (Int.castRingHom ℝ) (SymplecticGroup.klingenProj l m ℤ γ) •
@@ -216,9 +216,9 @@ noncomputable def klingenTerm : ℂ :=
     (denom (SymplecticGroup.map (Int.castRingHom ℝ) δ) Z.val).det ^ (-k)
 
 /-- **The terms of the Klingen Eisenstein series only depend on the coset `P δ`** of the Klingen
-parabolic subgroup `P`, for `f` of even weight `k` under `Sp(2r, ℤ)`: for `γ ∈ P`, `f((γδZ)*) =
-f(γ* (δZ)*) = det(c₁(δZ)* + d₁)^k f((δZ)*)` and `det(C_{γδ}Z + D_{γδ}) = det(c₁(δZ)* + d₁) det v
-det(C_δ Z + D_δ)`, with `det v = ±1`. -/
+parabolic subgroup `P`, for `f` of even weight `k` under `Sp(2r, ℤ)`: for `γ ∈ P`,
+`f((γδZ)*) = f(γ* (δZ)*) = det(c₁(δZ)* + d₁)^k f((δZ)*)` and
+`det(C_{γδ}Z + D_{γδ}) = det(c₁(δZ)* + d₁) det v det(C_δ Z + D_δ)`, with `det v = ±1`. -/
 lemma klingenTerm_mul (hk : Even k) (hf : ∀ (β : symplecticGroup l ℤ) (τ : SiegelUpperHalfSpace l),
     f (SymplecticGroup.map (Int.castRingHom ℝ) β • τ) =
       (denom (SymplecticGroup.map (Int.castRingHom ℝ) β) τ.val).det ^ k * f τ) :

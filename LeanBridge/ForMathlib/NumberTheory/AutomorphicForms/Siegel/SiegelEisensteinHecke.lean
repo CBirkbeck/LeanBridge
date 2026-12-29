@@ -341,8 +341,8 @@ private lemma hasSum_gspSlash_jSp_mul (hk : 3 < k) (β : gspPlus (Fin 2))
 
 /-- **The Siegel Eisenstein series `ψ_k` is an eigenform of the Hecke operators**, for even `k > 3`:
 `T_D ψ_k = C ψ_k` for a constant `C`, as `ψ_k` is the series over `P(ℤ) \ Sp(4, ℤ)` of the constant
-function, on which the upper triangular `q = (A, B; 0, D)` acts by the factor
-`r(q)^e det(D)^{-k}`. -/
+function, on which the upper triangular `q = (A, B; 0, D)` acts by the factor `r(q)^e det(D)^{-k}`.
+-/
 lemma exists_heckeOperator_siegelEisensteinKJ (hk : 3 < k) (hk' : Even k)
     (D : HeckeCoset (heckeMonoid (Fin 2)) (heckeGamma (Fin 2)) (heckeGamma (Fin 2))) : ∃ C : ℂ,
       ∀ F : slashInvariants (rhoKJ k 0), (F : SiegelUpperHalfSpace (Fin 2) → Sym[ℂ]^0 (Fin 2 → ℂ)) =

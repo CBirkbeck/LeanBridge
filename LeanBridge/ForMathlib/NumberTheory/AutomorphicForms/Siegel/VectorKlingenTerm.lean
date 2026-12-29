@@ -74,8 +74,8 @@ def klingenParabolicTwo : Subgroup (symplecticGroup (Fin 2) ℤ) where
     rw [e₁, h]
     split_ifs <;> simp
 
-/-- **The second column of an element of the Klingen parabolic subgroup is `(0, ±1, 0, 0)`**, by
-the symplectic relation `γ J γᵀ = J`. -/
+/-- **The second column of an element of the Klingen parabolic subgroup is `(0, ±1, 0, 0)`**, by the
+symplectic relation `γ J γᵀ = J`. -/
 lemma apply_inl_one_of_mem (hγ : γ ∈ klingenParabolicTwo) {x : Fin 2 ⊕ Fin 2} (hx : x ≠ .inl 1) :
     γ.1 x (.inl 1) = 0 := by
   rcases hγ with ⟨v, hv⟩

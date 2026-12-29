@@ -22,8 +22,8 @@ The sum over the weights `k ≥ 0` of the spaces `M_k(Sp(4, ℤ))` is direct, as
 
 ## Main definitions
 
-* An instance: the spaces `M_k(Γ)` of scalar-valued Siegel modular forms form a graded monoid in
-  the functions on `ℋ_n`.
+* An instance: the spaces `M_k(Γ)` of scalar-valued Siegel modular forms form a graded monoid in the
+  functions on `ℋ_n`.
 
 ## Main results
 
@@ -41,8 +41,8 @@ The sum over the weights `k ≥ 0` of the spaces `M_k(Sp(4, ℤ))` is direct, as
 
 * J. Igusa, *On Siegel modular forms of genus two*, Amer. J. Math. 84 (1962), 175–200.
 * J. Igusa, *On Siegel modular forms of genus two (II)*, Amer. J. Math. 86 (1964), 392–412.
-* H. Aoki and T. Ibukiyama, *Simple graded rings of Siegel modular forms, differential operators
-  and Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
+* H. Aoki and T. Ibukiyama, *Simple graded rings of Siegel modular forms, differential operators and
+  Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
 -/
 
 open Matrix ModularForm MvPolynomial SymplecticGroup UpperHalfPlane
@@ -68,9 +68,9 @@ lemma iSupIndep_scalarModularForms :
     iSupIndep fun k : ℕ ↦ scalarModularForms k (integral (Fin 2)) :=
   (isArithmetic_integral _).iSupIndep_scalarModularForms
 
-/-- **A Siegel modular form of weight `k` on `Sp(4, ℤ)` vanishing to order `ν` along the diagonal
-is zero if `k < 5ν`**: each Taylor coefficient `f_i` with `i ≥ ν` is in turn a modular form of
-weight `k + i` in `τ` divisible by `q ^ ⌈i / 2⌉`, and `k + i < 12 ⌈i / 2⌉`. -/
+/-- **A Siegel modular form of weight `k` on `Sp(4, ℤ)` vanishing to order `ν` along the diagonal is
+zero if `k < 5ν`**: each Taylor coefficient `f_i` with `i ≥ ν` is in turn a modular form of weight
+`k + i` in `τ` divisible by `q ^ ⌈i / 2⌉`, and `k + i < 12 ⌈i / 2⌉`. -/
 lemma eq_zero_of_lt_five_mul (hF : F ∈ scalarModularForms k (integral (Fin 2)))
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (hk : k < 5 * ν) : F = 0 := by
   refine eq_zero_of_taylorCoeff hF.1 fun i ↦ Nat.strong_induction_on i fun i ih τ ω ↦ ?_
@@ -118,8 +118,8 @@ lemma fourierJacobiCoeff_zero_of_mem_cuspForms
     fourierJacobiCoeff F 0 = 0 :=
   funext fun _ ↦ by simp [fourierJacobiCoeff, degreeTwoCoeff_eq_zero_of_mem_cuspForms hF]
 
-/-- The `q`-expansions of the restriction `f₀(τ, ω) = F(τ, 0; 0, ω)` of a Siegel cusp form of
-degree `2` to the diagonal are divisible by `q`. -/
+/-- The `q`-expansions of the restriction `f₀(τ, ω) = F(τ, 0; 0, ω)` of a Siegel cusp form of degree
+`2` to the diagonal are divisible by `q`. -/
 lemma X_dvd_qExpansion_leadingForm_of_mem_cuspForms
     (hF : F ∈ cuspForms (TauCeti.detPowerRep ℂ 2 k) (integral (Fin 2)) 1)
     (hν : ∀ i < 0, ∀ τ ω, taylorCoeff F i τ ω = 0) :
@@ -132,8 +132,8 @@ end SiegelUpperHalfSpace
 
 namespace MvPolynomial.IsWeightedHomogeneous
 
-/-- A polynomial in three variables of weights `4`, `6`, `12` that is weighted homogeneous of
-weight less than `4` is a constant. -/
+/-- A polynomial in three variables of weights `4`, `6`, `12` that is weighted homogeneous of weight
+less than `4` is a constant. -/
 lemma eq_C_coeff_zero_of_lt_four (hP : P.IsWeightedHomogeneous ![4, 6, 12] m) (hm : m < 4) :
     P = C (P.coeff 0) := by
   ext d

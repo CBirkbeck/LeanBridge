@@ -4,15 +4,15 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoSmall
 # The Witt restriction of Siegel modular forms of degree 2
 
 Let `F ∈ M_{k,j}(Γ₂)` have weight `ρ_{k,j} = det^k ⊗ Sym^j` and Fourier coefficients `a`, and let
-`ψ` be the linear form on `Sym^j(ℂ²)` with `ψ(e₁^j) = 1` (`SiegelUpperHalfSpace.symConstCoeff`).
-For `τ₁` in the upper half-plane, the restriction `τ₂ ↦ ψ(F(diag(τ₁, τ₂)))` of `F` to the diagonal
+`ψ` be the linear form on `Sym^j(ℂ²)` with `ψ(e₁^j) = 1` (`SiegelUpperHalfSpace.symConstCoeff`). For
+`τ₁` in the upper half-plane, the restriction `τ₂ ↦ ψ(F(diag(τ₁, τ₂)))` of `F` to the diagonal
 (Witt's operator) is a modular form of weight `k` on `SL(2, ℤ)`: the embedding of `SL(2, ℤ)` into
 `Sp(4, ℤ)` in the second coordinate acts on `diag(τ₁, τ₂)` through `τ₂`, with automorphy factor
 `diag(1, cτ₂ + d)`, on which `ψ ∘ ρ_{k,j}` is multiplication by `(cτ₂ + d)^k`, and the restriction
 is the series `∑ ψ(a(n)) e^{2πi(n₀₀ τ₁ + n₁₁ τ₂)}`, holomorphic and bounded at `i∞` in `τ₂`. As
-`τ₂ → i∞` it tends to the Siegel operator `Φ(F)(τ₁)`. Hence `Φ(F) = 0` whenever there are no
-nonzero modular forms of weight `k` on `SL(2, ℤ)`, for instance for `k = 2` and `k < 0`; as the
-Siegel operator is injective on the orthogonal complement `N_{j,k}(Γ₂)` of the cusp forms,
+`τ₂ → i∞` it tends to the Siegel operator `Φ(F)(τ₁)`. Hence `Φ(F) = 0` whenever there are no nonzero
+modular forms of weight `k` on `SL(2, ℤ)`, for instance for `k = 2` and `k < 0`; as the Siegel
+operator is injective on the orthogonal complement `N_{j,k}(Γ₂)` of the cusp forms,
 `N_{j,k}(Γ₂) = 0` in these weights, for every `j`. Among them are the weights `(10, 2)` and
 `(16, -2)` of the knowl `mf.siegel.subspace.degree.two`, beyond the reach of
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoSmallWeight`; the weight
@@ -21,8 +21,8 @@ Siegel operator is injective on the orthogonal complement `N_{j,k}(Γ₂)` of th
 
 The series are handled at the points `(p, q; q, r)` of `ℋ₂`, where `e^{2πi tr(nZ)}` is
 `e^{2πi(n₀₀ p + 2 n₀₁ q + n₁₁ r)}`: for a positive semidefinite `n`, `2|n₀₁| ≤ n₀₀ + n₁₁`, so a
-series of Fourier coefficients with a multiplier of linear growth in `n₀₀ + n₁₁` is dominated by
-the Fourier series at a point of `ℋ₂` with smaller imaginary part.
+series of Fourier coefficients with a multiplier of linear growth in `n₀₀ + n₁₁` is dominated by the
+Fourier series at a point of `ℋ₂` with smaller imaginary part.
 
 ## Main definitions
 
@@ -30,8 +30,8 @@ the Fourier series at a point of `ℋ₂` with smaller imaginary part.
 * `SiegelUpperHalfSpace.entriesExp`: the exponential `e^{2πi(n₀₀ p + 2 n₀₁ q + n₁₁ r)}`.
 * `SiegelUpperHalfSpace.diagSeries`: the series `∑ d(n) m(n) e^{2πi(n₀₀ p + n₁₁ r)}`.
 * `SiegelUpperHalfSpace.diagonalPoint`: the point `diag(τ₁, τ₂)` of `ℋ₂`.
-* `SiegelUpperHalfSpace.wittForm`: the Witt restriction `τ₂ ↦ ψ(F(diag(τ₁, τ₂)))`, a modular form
-  of weight `k` on `SL(2, ℤ)`.
+* `SiegelUpperHalfSpace.wittForm`: the Witt restriction `τ₂ ↦ ψ(F(diag(τ₁, τ₂)))`, a modular form of
+  weight `k` on `SL(2, ℤ)`.
 
 ## Main results
 
@@ -76,8 +76,8 @@ section Points
 
 variable (p q r : ℂ) (hp : 0 < p.im) (hq : q.im ^ 2 < p.im * r.im)
 
-/-- The point `(p, q; q, r)` of the Siegel upper half-space `ℋ₂`, for `p, q, r ∈ ℂ` with
-`Im p > 0` and `(Im q)² < Im p Im r`. -/
+/-- The point `(p, q; q, r)` of the Siegel upper half-space `ℋ₂`, for `p, q, r ∈ ℂ` with `Im p > 0`
+and `(Im q)² < Im p Im r`. -/
 def ofEntries : SiegelUpperHalfSpace (Fin 2) where
   val := !![p, q; q, r]
   transpose_val := by
@@ -269,8 +269,8 @@ lemma isBoundedAtImInfty_diagSeries (hs : ∀ Z, Summable fun n ↦ fourierExp n
     hu.of_nonneg_of_le (fun _ ↦ norm_nonneg _) hle
   exact (norm_tsum_le_tsum_norm hs').trans (hs'.tsum_le_tsum hle hu)
 
-/-- **The series `∑ d(n) m(n) e^{2πi(n₀₀ p + n₁₁ r)}` tends to the sum of its terms with
-`n₁₁ = 0` as `r → i∞`**, by dominated convergence. -/
+/-- **The series `∑ d(n) m(n) e^{2πi(n₀₀ p + n₁₁ r)}` tends to the sum of its terms with `n₁₁ = 0`
+as `r → i∞`**, by dominated convergence. -/
 lemma tendsto_diagSeries_atImInfty (hs : ∀ Z, Summable fun n ↦ fourierExp n Z * d n)
     (hpsd : ∀ n, d n ≠ 0 → (n : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef)
     (hm : ∀ n, d n ≠ 0 → ‖m n‖ ≤ K * (1 + ((n : Matrix (Fin 2) (Fin 2) ℚ) 0 0 : ℝ) +
@@ -455,8 +455,8 @@ private lemma mdifferentiable_diagSeries (hF : F ∈ modularFormsKJ k j (integra
   simp only [Function.comp_apply, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
 
 /-- The **Witt restriction** of `F ∈ M_{k,j}(Γ₂)`, with Fourier coefficients `a`, at `τ₁` in the
-upper half-plane: the modular form `τ₂ ↦ ψ(F(diag(τ₁, τ₂))) = ∑ ψ(a(n)) e^{2πi(n₀₀ τ₁ + n₁₁ τ₂)}`
-of weight `k` on `SL(2, ℤ)`, for the linear form `ψ` with `ψ(e₁^j) = 1`. -/
+upper half-plane: the modular form `τ₂ ↦ ψ(F(diag(τ₁, τ₂))) = ∑ ψ(a(n)) e^{2πi(n₀₀ τ₁ + n₁₁ τ₂)}` of
+weight `k` on `SL(2, ℤ)`, for the linear form `ψ` with `ψ(e₁^j) = 1`. -/
 noncomputable def wittForm (hF : F ∈ modularFormsKJ k j (integral (Fin 2)))
     (hb : HasSiegelFourierExpansion (integral (Fin 2)) F b) : ModularForm 𝒮ℒ k where
   toFun τ₂ := diagSeries (fun n ↦ symConstCoeff j (b n)) 1 τ₁ τ₂

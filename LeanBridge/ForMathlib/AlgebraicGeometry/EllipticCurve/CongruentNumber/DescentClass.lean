@@ -9,16 +9,16 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The 2-descent classes of the congruent number curves
 
-Let `(x,y)` be a rational point of the congruent number curve `E_n : y² = x³ - n² x` with `y ≠ 0`,
+Let `(x, y)` be a rational point of the congruent number curve `E_n : y² = x³ - n² x` with `y ≠ 0`,
 for a positive integer `n`. The denominator of `x` is a square, so that `x = A / D²` in lowest
 terms, and `A (A - n D²) (A + n D²)` is a square. Write `A = U² b₁` and `A - n D² = V² b₂` with `b₁`
-and `b₂` squarefree integers: the pair `(b₁, b₂)` represents the image of `(x,y)` under the complete
-2-descent map `P ↦ (x, x - n)` into `(ℚ^× / ℚ^×²)²`. This file proves the conditions that `(b₁, b₂)`
-meets: `b₁ ∣ n`, `b₂ ∣ 2 n` and `b₁ b₂ > 0` (the real place); at every odd prime `p ∥ n`, up to
-`p`-adic squares, `(b₁, b₂)` is the class of one of the points `O`, `(0,0)` and `(±n,0)`; and, when
-`4 ∤ n` and `v₂(x) < v₂(n)`, a condition modulo `8`. When `(1, 1)` is the only pair of divisors of
-`n` that meets them (`IsTrivialCongruentDescent n`, which the kernel decides for a given `n`), the
-2-descent leaves only the trivial class, and `E_n(ℚ)` has rank `0` (proved in
+and `b₂` squarefree integers: the pair `(b₁, b₂)` represents the image of `(x, y)` under the
+complete 2-descent map `P ↦ (x, x - n)` into `(ℚ^× / ℚ^×²)²`. This file proves the conditions that
+`(b₁, b₂)` meets: `b₁ ∣ n`, `b₂ ∣ 2 n` and `b₁ b₂ > 0` (the real place); at every odd prime `p ∥ n`,
+up to `p`-adic squares, `(b₁, b₂)` is the class of one of the points `O`, `(0, 0)` and `(±n, 0)`;
+and, when `4 ∤ n` and `v₂(x) < v₂(n)`, a condition modulo `8`. When `(1, 1)` is the only pair of
+divisors of `n` that meets them (`IsTrivialCongruentDescent n`, which the kernel decides for a given
+`n`), the 2-descent leaves only the trivial class, and `E_n(ℚ)` has rank `0` (proved in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent`). In general, if the
 pairs of divisors of `n` that meet them (`congruentDescentClasses n`) lie in a finite set `C`, then
 `2 ^ rank E_n(ℚ) ≤ #C` (proved in
@@ -107,7 +107,7 @@ namespace WeierstrassCurve
 
 variable (n b₁ b₂) in
 /-- The condition at `2` (LMFDB `ec.congruent_number`) on the descent class `(b₁, b₂)` of a point
-`(x,y)` of `E_n : y² = x³ - n² x` with `y ≠ 0` and `v₂(x) < v₂(n)`, where `x = A / D²` in lowest
+`(x, y)` of `E_n : y² = x³ - n² x` with `y ≠ 0` and `v₂(x) < v₂(n)`, where `x = A / D²` in lowest
 terms, `A = U² b₁` and `A - n D² = V² b₂` with `b₁` and `b₂` squarefree: `b₁ ≡ 1 (mod 8)` and
 `b₂ ≡ 1 (mod 4)` (when `D` is even), or `n` is even, `b₁ ≡ 5` and `b₂ ≡ 5 - n (mod 8)` (when `D` is
 odd). -/
@@ -121,8 +121,8 @@ variable (n p b₁ b₂) in
 /-- The condition at an odd prime `p` with `p ∥ n` (LMFDB `ec.congruent_number`) on the descent
 class `(b₁, b₂)` of a point of `E_n : y² = x³ - n² x` with `y ≠ 0`: up to `p`-adic squares,
 `(b₁, b₂)` is the class `(1, 1)`, `(-1, -n)`, `(n, 2)` or `(-n, -2n)` of one of the points `O`,
-`(0,0)`, `(n,0)` and `(-n,0)`. Here `(b / p) (n / p)` is the unit part of `b n` for `p ∣ b`, and the
-squares are those of `ZMod p`. -/
+`(0, 0)`, `(n, 0)` and `(-n, 0)`. Here `(b / p) (n / p)` is the unit part of `b n` for `p ∣ b`, and
+the squares are those of `ZMod p`. -/
 def CongruentDescentAt : Prop :=
   ¬(p : ℤ) ∣ b₁ ∧ ¬(p : ℤ) ∣ b₂ ∧ IsSquare (b₁ : ZMod p) ∧ IsSquare (b₂ : ZMod p) ∨
     ¬(p : ℤ) ∣ b₁ ∧ (p : ℤ) ∣ b₂ ∧ IsSquare ((-b₁ : ℤ) : ZMod p) ∧
@@ -140,7 +140,7 @@ variable (n) in
 `ec.congruent_number_curve`): the only pair `(b₁, b₂)` of divisors of `n` with `b₁ b₂ > 0` (the
 condition at the real place) that meets the condition at `2` (`CongruentDescentAtTwo`) and the
 condition at every odd prime `p ∥ n` (`CongruentDescentAt`) is `(1, 1)`. The descent class of every
-point `(x,y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)` meets these conditions, for `n > 0` with
+point `(x, y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)` meets these conditions, for `n > 0` with
 `4 ∤ n`. -/
 def IsTrivialCongruentDescent : Prop :=
   ∀ b₁ b₂ : ℤ, b₁ ∣ n → b₂ ∣ n → 0 < b₁ * b₂ → CongruentDescentAtTwo n b₁ b₂ →
@@ -151,7 +151,7 @@ variable (n) in
 /-- The **classes that the 2-descent for `E_n` leaves** (LMFDB `ec.congruent_number_curve`): the
 pairs `(b₁, b₂)` of divisors of `n` with `b₁ b₂ > 0` (the condition at the real place) that meet the
 condition at `2` (`CongruentDescentAtTwo`) and the condition at every odd prime `p ∥ n`
-(`CongruentDescentAt`). For `n > 0` with `4 ∤ n`, the class of every point `(x,y)` of `E_n(ℚ)` with
+(`CongruentDescentAt`). For `n > 0` with `4 ∤ n`, the class of every point `(x, y)` of `E_n(ℚ)` with
 `y ≠ 0` and `v₂(x) < v₂(n)` is one of them; `IsTrivialCongruentDescent n` says that `(1, 1)` is the
 only one. -/
 def congruentDescentClasses : Set (ℤ × ℤ) :=

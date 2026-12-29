@@ -21,14 +21,14 @@ this is `SiegelUpperHalfSpace.SaitoKurokawaSpanTheorem`, the last sentence of th
 
 So some `f` has a Saito–Kurokawa lift if there is a nonzero Jacobi cusp form of weight `k + 1` and
 index `1`. That every `f` with `k` odd has one, and that its lifts are the multiples of one form, is
-not proved here: this is the theorem of Kohnen, with Eichler and Zagier, by which
-`S_{2k}(SL(2, ℤ))` and `J_{k+1,1}^cusp` are isomorphic as Hecke modules.
+not proved here: this is the theorem of Kohnen, with Eichler and Zagier, by which `S_{2k}(SL(2, ℤ))`
+and `J_{k+1,1}^cusp` are isomorphic as Hecke modules.
 
 ## Main results
 
 * `SiegelUpperHalfSpace.existsUnique_isSaitoKurokawaLift_of_mem_cuspidalMaassSpace`,
-  `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`: the Saito–Kurokawa lifts are the
-  eigenforms of the `T(p)` in the cuspidal Maass space.
+  `SiegelUpperHalfSpace.exists_isSaitoKurokawaLift_iff`: the Saito–Kurokawa lifts are the eigenforms
+  of the `T(p)` in the cuspidal Maass space.
 * `SiegelUpperHalfSpace.exists_basis_isSaitoKurokawaLift`: the cuspidal Maass space has an
   orthogonal basis of Saito–Kurokawa lifts.
 * `SiegelUpperHalfSpace.span_setOfPred_isSaitoKurokawaLift`,

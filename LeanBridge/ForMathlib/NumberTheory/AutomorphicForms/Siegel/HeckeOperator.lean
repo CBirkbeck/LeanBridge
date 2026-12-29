@@ -3,13 +3,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing
 /-!
 # Hecke operators on Siegel modular forms
 
-The slash operator of `GSp(2g, ℚ)⁺` is a right action. For a Hecke pair `(Γ, Δ)` in `GL(2g, ℚ)`
-with `Δ ≤ GSp(2g, ℚ)⁺`, such as `(Sp(2g, ℤ), S)` with `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)` or
-`(Γ, S_Γ)` for an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` (of level `N`, say), a double coset
-`ΓαΓ = ⊔ᵢ Γαᵢ` with `α ∈ Δ` acts on `Γ`-invariant functions by `F ↦ ∑ᵢ F ∣_ρ αᵢ`. The sum does
-not depend on the representatives `αᵢ` and is again `Γ`-invariant, since right multiplication by
-`γ ∈ Γ` permutes the right cosets `Γαᵢ`; extending linearly gives the action of the Hecke algebra
-`𝓗(Γ)`. It preserves holomorphy, hence `M_ρ(Γ)`, as soon as the slash operator does.
+The slash operator of `GSp(2g, ℚ)⁺` is a right action. For a Hecke pair `(Γ, Δ)` in `GL(2g, ℚ)` with
+`Δ ≤ GSp(2g, ℚ)⁺`, such as `(Sp(2g, ℤ), S)` with `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)` or `(Γ, S_Γ)` for an
+arithmetic subgroup `Γ` of `Sp(2g, ℚ)` (of level `N`, say), a double coset `ΓαΓ = ⊔ᵢ Γαᵢ` with
+`α ∈ Δ` acts on `Γ`-invariant functions by `F ↦ ∑ᵢ F ∣_ρ αᵢ`. The sum does not depend on the
+representatives `αᵢ` and is again `Γ`-invariant, since right multiplication by `γ ∈ Γ` permutes the
+right cosets `Γαᵢ`; extending linearly gives the action of the Hecke algebra `𝓗(Γ)`. It preserves
+holomorphy, hence `M_ρ(Γ)`, as soon as the slash operator does.
 
 ## Main definitions
 
@@ -24,8 +24,8 @@ not depend on the representatives `αᵢ` and is again `Γ`-invariant, since rig
 ## Main results
 
 * `SiegelUpperHalfSpace.gspSlash_mul`: the slash operator is a right action of `GSp(2g, ℚ)⁺`.
-* `SiegelUpperHalfSpace.mem_modularForms_iff_slashInvariantsOf`: for an arithmetic subgroup `Γ`
-  of `Sp(2g, ℚ)`, `M_ρ(Γ)` consists of the holomorphic `Γ`-invariant functions, and
+* `SiegelUpperHalfSpace.mem_modularForms_iff_slashInvariantsOf`: for an arithmetic subgroup `Γ` of
+  `Sp(2g, ℚ)`, `M_ρ(Γ)` consists of the holomorphic `Γ`-invariant functions, and
   `SiegelUpperHalfSpace.mem_modularForms_iff_slashInvariants` for `Γ = Sp(2g, ℤ)`.
 * `SiegelUpperHalfSpace.heckeOperator_eq_sum`: the Hecke operator is the sum over any family of
   representatives of the right cosets of the double coset.
@@ -102,8 +102,8 @@ variable {Δ : Submonoid (GL (Fin n ⊕ Fin n) ℚ)} [Fact (Δ ≤ gspPlusGL (Fi
 def submonoidToGSpPlus (x : Δ) : gspPlus (Fin n) :=
   ⟨(x : GL (Fin n ⊕ Fin n) ℚ), Fact.out (p := Δ ≤ gspPlusGL (Fin n)) x.2⟩
 
-/-- The slash operator `f ↦ f ∣_ρ α` of an element `α` of a submonoid `Δ` of `GSp(2g, ℚ)⁺`, such
-as `S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, as a linear map. -/
+/-- The slash operator `f ↦ f ∣_ρ α` of an element `α` of a submonoid `Δ` of `GSp(2g, ℚ)⁺`, such as
+`S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, as a linear map. -/
 noncomputable def heckeMonoidSlash (x : Δ) :
     (SiegelUpperHalfSpace (Fin n) → V) →ₗ[ℂ] SiegelUpperHalfSpace (Fin n) → V where
   toFun f := gspSlash ρ (submonoidToGSpPlus x) f
@@ -186,8 +186,8 @@ attribute [local instance] Fintype.ofFinite
 noncomputable def heckeRep (v : DecompQuotient Γ Γ (D.out : GL _ ℚ)⁻¹) : Δ :=
   ⟨rightCosetRep D v, rightCosetRep_mem D D.out.2 (IsHeckeTriple.left_le (H₂ := Γ)) v⟩
 
-/-- The **Hecke operator** (LMFDB `mf.siegel.hecke_operator`) of a double coset
-`D = ΓαΓ = ⊔ᵢ Γαᵢ` of a Hecke pair `(Γ, Δ)` with `Δ ≤ GSp(2g, ℚ)⁺`, such as `Γ = Sp(2g, ℤ)` and
+/-- The **Hecke operator** (LMFDB `mf.siegel.hecke_operator`) of a double coset `D = ΓαΓ = ⊔ᵢ Γαᵢ`
+of a Hecke pair `(Γ, Δ)` with `Δ ≤ GSp(2g, ℚ)⁺`, such as `Γ = Sp(2g, ℤ)` and
 `Δ = S = GSp(2g, ℚ)⁺ ∩ M(2g, ℤ)`, or an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` (of level `N`) and
 `Δ = S_Γ`, on the `Γ`-invariant functions: `F ↦ F ∣_ρ D = ∑ᵢ F ∣_ρ αᵢ`, with the normalised slash
 operator `gspSlash`. It is defined with chosen representatives `αᵢ`, but does not depend on them
@@ -212,8 +212,7 @@ lemma coe_heckeOperator (F : slashInvariantsOf ρ Δ Γ) :
   rfl
 
 /-- **The Hecke operator does not depend on the representatives**: for any family `(aᵢ)` in `Δ`
-whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`,
-`F ∣_ρ D = ∑ᵢ F ∣_ρ aᵢ`. -/
+whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`, `F ∣_ρ D = ∑ᵢ F ∣_ρ aᵢ`. -/
 lemma heckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → Δ)
     (hcover : doubleCoset (D.out : GL (Fin n ⊕ Fin n) ℚ) (Γ : Set (GL (Fin n ⊕ Fin n) ℚ)) Γ =
       ⋃ i, MulOpposite.op (a i : GL (Fin n ⊕ Fin n) ℚ) • (Γ : Set (GL (Fin n ⊕ Fin n) ℚ)))
@@ -232,9 +231,9 @@ lemma isHolomorphic_heckeOperator (hρ : ∀ α f, IsHolomorphic f → IsHolomor
   exact Finset.sum_induction _ IsHolomorphic (fun _ _ ↦ IsHolomorphic.add) isHolomorphic_zero
     fun v _ ↦ hρ _ _ hF
 
-/-- **The Hecke operators preserve `M_ρ(Γ)`** for an arithmetic subgroup `Γ` of `Sp(2g, ℚ)`, such
-as a congruence subgroup of level `N`, when the slash operator of `GSp(2g, ℚ)⁺` preserves
-holomorphy, as it does for the holomorphic finite-dimensional representations `ρ` of the LMFDB. -/
+/-- **The Hecke operators preserve `M_ρ(Γ)`** for an arithmetic subgroup `Γ` of `Sp(2g, ℚ)`, such as
+a congruence subgroup of level `N`, when the slash operator of `GSp(2g, ℚ)⁺` preserves holomorphy,
+as it does for the holomorphic finite-dimensional representations `ρ` of the LMFDB. -/
 lemma heckeOperator_mem_modularForms_of_isArithmetic {Γ₀ : Subgroup (symplecticGroup (Fin n) ℚ)}
     [Fact (SymplecticGroup.IsArithmetic Γ₀)]
     (E : HeckeCoset (heckeMonoidOf Γ₀) (heckeGammaOf Γ₀) (heckeGammaOf Γ₀))
@@ -259,10 +258,10 @@ lemma heckeOperator_mem_modularForms
   exact ⟨isHolomorphic_heckeOperator ρ E hρ hF.1, (heckeOperator ρ E F).2⟩
 
 variable (Δ Γ) in
-/-- The action of the Hecke algebra `𝓗(Γ)` of a Hecke pair `(Γ, Δ)` with `Δ ≤ GSp(2g, ℚ)⁺`, such
-as that of an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` (`siegelHeckeRingOf`), on the `Γ`-invariant
-functions, the linear extension of `F ↦ F ∣_ρ ΓαΓ`: `F ∣_ρ ∑ⱼ cⱼ Dⱼ = ∑ⱼ cⱼ F ∣_ρ Dⱼ`
-(LMFDB `mf.siegel.hecke_operator`). -/
+/-- The action of the Hecke algebra `𝓗(Γ)` of a Hecke pair `(Γ, Δ)` with `Δ ≤ GSp(2g, ℚ)⁺`, such as
+that of an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` (`siegelHeckeRingOf`), on the `Γ`-invariant
+functions, the linear extension of `F ↦ F ∣_ρ ΓαΓ`: `F ∣_ρ ∑ⱼ cⱼ Dⱼ = ∑ⱼ cⱼ F ∣_ρ Dⱼ` (LMFDB
+`mf.siegel.hecke_operator`). -/
 noncomputable def heckeAlgebraActionOf : HeckeRing Δ Γ ℂ →ₗ[ℂ] End ℂ (slashInvariantsOf ρ Δ Γ) :=
   Finsupp.linearCombination ℂ (heckeOperator ρ)
 
@@ -270,8 +269,8 @@ lemma heckeAlgebraActionOf_single (c : ℂ) :
     heckeAlgebraActionOf ρ Δ Γ (HeckeCosetModule.single ℂ D c) = c • heckeOperator ρ D :=
   Finsupp.linearCombination_single ℂ c D
 
-/-- The action of the Hecke algebra `𝓗(Γ)` of `Γ = Sp(2g, ℤ)` on the `Γ`-invariant functions
-(LMFDB `mf.siegel.hecke_operator`). -/
+/-- The action of the Hecke algebra `𝓗(Γ)` of `Γ = Sp(2g, ℤ)` on the `Γ`-invariant functions (LMFDB
+`mf.siegel.hecke_operator`). -/
 noncomputable abbrev heckeAlgebraAction : siegelHeckeRing (Fin n) →ₗ[ℂ] End ℂ (slashInvariants ρ) :=
   heckeAlgebraActionOf ρ (heckeMonoid (Fin n)) (heckeGamma (Fin n))
 
@@ -284,8 +283,8 @@ lemma heckeAlgebraAction_single
 `(Γ, Δ)`, such as `Γ = Sp(2g, ℤ)` with `Δ = S`, or an arithmetic subgroup `Γ` of `Sp(2g, ℚ)` with
 `Δ = S_Γ`: a nonzero holomorphic `Γ`-invariant function `F` (an element of `M_ρ(Γ)`,
 `mem_modularForms_iff_slashInvariantsOf`) which is an eigenvector of every Hecke operator
-`F ↦ F ∣_ρ ΓαΓ`, `α ∈ Δ`; these span the Hecke algebra `𝓗(Γ)`, so `F` is a simultaneous
-eigenvector of `𝓗(Γ)`. -/
+`F ↦ F ∣_ρ ΓαΓ`, `α ∈ Δ`; these span the Hecke algebra `𝓗(Γ)`, so `F` is a simultaneous eigenvector
+of `𝓗(Γ)`. -/
 def IsHeckeEigenform (F : slashInvariantsOf ρ Δ Γ) : Prop :=
   IsHolomorphic (F : SiegelUpperHalfSpace (Fin n) → V) ∧ F ≠ 0 ∧
     ∀ D, ∃ c : ℂ, heckeOperator ρ D F = c • F
@@ -322,8 +321,8 @@ lemma isHeckeEigenform_const_of_isArithmetic (Γ₀ : Subgroup (symplecticGroup 
   isHeckeEigenform_const_of_mem hv _
 
 /-- **Nonzero constants are Hecke eigenforms of trivial weight** for `Sp(2g, ℤ)`, with eigenvalue
-`∑ᵢ r(αᵢ) ^ e` on `ΓαΓ = ⊔ᵢ Γαᵢ`, where `e` is the exponent of the multiplier in the slash
-operator; so `IsHeckeEigenform` is not vacuous. -/
+`∑ᵢ r(αᵢ) ^ e` on `ΓαΓ = ⊔ᵢ Γαᵢ`, where `e` is the exponent of the multiplier in the slash operator;
+so `IsHeckeEigenform` is not vacuous. -/
 lemma isHeckeEigenform_const {v : V} (hv : v ≠ 0) :
     IsHeckeEigenform (Representation.trivial ℂ (GL (Fin n) ℂ) V) ⟨Function.const _ v,
       ((mem_modularForms_iff_slashInvariants _ _).mp (const_mem_modularForms _ v)).2⟩ :=

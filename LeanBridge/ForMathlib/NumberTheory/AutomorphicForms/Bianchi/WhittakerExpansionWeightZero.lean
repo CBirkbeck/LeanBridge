@@ -11,7 +11,7 @@ modes of nonzero frequency are Fourier–Bessel functions
 a series of Fourier–Bessel functions `y W_k(u, 4π|ν|y) ψ(νx)` over the dual lattice of `σ(𝒪_K)`.
 
 In weight `0` the constant term of `F` is `c₁ y + c₂ y log y`, and
-`F(x,y) = c₁ y + c₂ y log y + ∑_{ν ≠ 0} c_ν y K₀(4π|ν|y) ψ(νx)`.
+`F(x, y) = c₁ y + c₂ y log y + ∑_{ν ≠ 0} c_ν y K₀(4π|ν|y) ψ(νx)`.
 
 ## Main results
 
@@ -52,7 +52,7 @@ variable [NumberField K] in
 (LMFDB `mf.bianchi`, `mf.bianchi.spaces`): let `K` be a quadratic field embedded in `ℂ` by `σ` with
 `σ(K) ⊄ ℝ`, `Γ` a level containing the unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as
 `Γ₀(𝔑)`), and `F` a Bianchi modular form of weight `k` and level `Γ`. Then
-`F(x,y) = φ₀(y) + ∑_{ν ≠ 0} (φ_ν(1)₀ / W_k(u, 4π|ν|)₀) y W_k(u, 4π|ν|y) ψ(νx)`, `u = ν / |ν|`, over
+`F(x, y) = φ₀(y) + ∑_{ν ≠ 0} (φ_ν(1)₀ / W_k(u, 4π|ν|)₀) y W_k(u, 4π|ν|y) ψ(νx)`, `u = ν / |ν|`, over
 the frequencies `ν` dual to `σ(𝒪_K)`, the series converging absolutely. -/
 lemma IsBianchiModularForm.hasSum_ite_smul_bianchiWhittakerFunction (hK : finrank ℚ K = 2)
     (hx : (σ x).im ≠ 0) (z : HyperbolicThreeSpace) (hF : IsBianchiModularForm σ Γ k F)
@@ -76,8 +76,8 @@ variable [NumberField K] in
 /-- **The Fourier–Bessel expansion of a Bianchi modular form of weight `0`** (LMFDB `mf.bianchi`):
 let `K` be a quadratic field embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, `Γ` a level containing the
 unipotent matrices `(1, a; 0, 1)`, `a ∈ 𝒪_K` (such as `Γ₀(𝔑)`), and `G` a Bianchi modular form of
-weight `0` and level `Γ`. Then `G(x,y) = c₁ y + c₂ y log y + ∑_{ν ≠ 0} c_ν y K₀(4π|ν|y) ψ(νx)`, over
-the frequencies `ν` dual to `σ(𝒪_K)`, the series converging absolutely, with `c₁ = φ₀(1)`,
+weight `0` and level `Γ`. Then `G(x, y) = c₁ y + c₂ y log y + ∑_{ν ≠ 0} c_ν y K₀(4π|ν|y) ψ(νx)`,
+over the frequencies `ν` dual to `σ(𝒪_K)`, the series converging absolutely, with `c₁ = φ₀(1)`,
 `c₂ = φ₀'(1) - φ₀(1)` and `c_ν = φ_ν(1) / K₀(4π|ν|)` for the Fourier coefficients `φ_ν` of `G` over
 the fundamental parallelogram `P` of `σ(𝒪_K)`. -/
 lemma IsBianchiModularForm.hasSum_ite_besselK_zero (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)

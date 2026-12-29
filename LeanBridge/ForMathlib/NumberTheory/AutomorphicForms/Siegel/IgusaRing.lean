@@ -59,8 +59,8 @@ abbrev gamma2 : Subgroup (Matrix.symplecticGroup (Fin 2) ℚ) :=
   SymplecticGroup.integral (Fin 2)
 
 /-- The Siegel Eisenstein series `ψ_k` of degree 2 (LMFDB `mf.siegel.family.sp4z`,
-`mf.siegel.eisenstein_series`), a Siegel modular form of weight `k` on `Sp(4, ℤ)` for even
-`k ≥ 4`. -/
+`mf.siegel.eisenstein_series`), a Siegel modular form of weight `k` on `Sp(4, ℤ)` for even `k ≥ 4`.
+-/
 noncomputable abbrev psi (k : ℤ) : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   siegelEisensteinSeries k
 
@@ -76,11 +76,11 @@ noncomputable def chi12 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
     ((441 : ℂ) • psi 4 ^ 3 + (250 : ℂ) • psi 6 ^ 2 - (691 : ℂ) • psi 12)
 
 /-- The cusp form `χ₃₅` of weight 35 on `Sp(4, ℤ)` (LMFDB `mf.siegel.family.sp4z`), which the knowl
-does not give explicitly: taken here to be the Jacobian
-`det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω) / (2πi)³` of `(ψ₄, ψ₆, χ₁₀, χ₁₂)`, of weights
-`kᵢ = 4, 6, 10, 12`, which is nonzero (`SiegelUpperHalfSpace.Igusa.chi35_ne_zero`) and so spans the
-one-dimensional space `M₃₅(Sp(4, ℤ))` (Aoki and Ibukiyama; the dimension is a consequence of Igusa's
-theorem that is not stated in Lean). Its Fourier coefficient at `e^{2πi(2τ + z + 3ω)}` is `-864`. -/
+does not give explicitly: taken here to be the Jacobian `det(kᵢFᵢ, ∂Fᵢ/∂τ, ∂Fᵢ/∂z, ∂Fᵢ/∂ω) / (2πi)³`
+of `(ψ₄, ψ₆, χ₁₀, χ₁₂)`, of weights `kᵢ = 4, 6, 10, 12`, which is nonzero
+(`SiegelUpperHalfSpace.Igusa.chi35_ne_zero`) and so spans the one-dimensional space `M₃₅(Sp(4, ℤ))`
+(Aoki and Ibukiyama; the dimension is a consequence of Igusa's theorem that is not stated in Lean).
+Its Fourier coefficient at `e^{2πi(2τ + z + 3ω)}` is `-864`. -/
 noncomputable def chi35 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
   ((2 * π * I) ^ 3)⁻¹ • jacobianDet ![psi 4, psi 6, chi10, chi12] ![4, 6, 10, 12]
 

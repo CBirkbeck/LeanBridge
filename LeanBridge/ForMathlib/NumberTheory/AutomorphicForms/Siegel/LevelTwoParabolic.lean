@@ -4,20 +4,19 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoQuotie
 # `Γ₀[2]/Γ[2] ≅ ℤ/2ℤ × S₄`
 
 Reduction modulo 2 identifies `Γ₀[2]/Γ[2]` with the Siegel parabolic subgroup
-`P(ℤ/2ℤ) = {(A, B; 0, D)}` of `Sp(4, ℤ/2ℤ)` (`SymplecticGroup.quotientGammaTwoGamma0Equiv`), a
-group of order 48. Its element `p = (A, B; 0, D)` factors as `(A, 0; 0, D)(1, S; 0, 1)` with
-`D = A⁻ᵀ` and `S = DᵀB` symmetric, and `S_{pq} = D_qᵀ S_p D_q + S_q`. Two homomorphisms come out of
-this:
+`P(ℤ/2ℤ) = {(A, B; 0, D)}` of `Sp(4, ℤ/2ℤ)` (`SymplecticGroup.quotientGammaTwoGamma0Equiv`), a group
+of order 48. Its element `p = (A, B; 0, D)` factors as `(A, 0; 0, D)(1, S; 0, 1)` with `D = A⁻ᵀ` and
+`S = DᵀB` symmetric, and `S_{pq} = D_qᵀ S_p D_q + S_q`. Two homomorphisms come out of this:
 
 * the sign `p ↦ ℓ(S_p)`, where `ℓ(S) = S₁₁ + S₁₂ + S₂₂`, a linear form on the symmetric matrices
   over `ℤ/2ℤ` invariant under `S ↦ DᵀSD` for invertible `D` (a finite check);
-* the affine action `x ↦ A(x + diag S)` of `P(ℤ/2ℤ)` on the plane `(ℤ/2ℤ)²`, a homomorphism into
-  the permutations of its four points since `diag(DᵀSD) = Dᵀ diag S` for symmetric `S` over
-  `ℤ/2ℤ` (a finite check). It is `x ↦ Ax + diag(ABᵀ)`, the formula of Igusa's action of `p` on
-  the four theta characteristics `(0, x)` modulo 2.
+* the affine action `x ↦ A(x + diag S)` of `P(ℤ/2ℤ)` on the plane `(ℤ/2ℤ)²`, a homomorphism into the
+  permutations of its four points since `diag(DᵀSD) = Dᵀ diag S` for symmetric `S` over `ℤ/2ℤ` (a
+  finite check). It is `x ↦ Ax + diag(ABᵀ)`, the formula of Igusa's action of `p` on the four theta
+  characteristics `(0, x)` modulo 2.
 
-Together they give `P(ℤ/2ℤ) ≅ ℤ/2ℤ × S₄`. The kernel is trivial: if `A(x + diag S) = x` for all
-`x`, then `A = 1` and `diag S = 0`, so `D = 1`, and `ℓ(S) = 0` forces `S = 0`. Every element of
+Together they give `P(ℤ/2ℤ) ≅ ℤ/2ℤ × S₄`. The kernel is trivial: if `A(x + diag S) = x` for all `x`,
+then `A = 1` and `diag S = 0`, so `D = 1`, and `ℓ(S) = 0` forces `S = 0`. Every element of
 `ℤ/2ℤ × S₄` arises: the central element `(1, (0, 1; 1, 0); 0, 1)` has nontrivial sign and trivial
 affine action, and every transposition of the four points is the affine action of some
 `(A, AS; 0, A⁻ᵀ)` with `ℓ(S) = 0` (a finite check), the transpositions generating the symmetric
@@ -152,8 +151,8 @@ def parabolicPermHom : siegelParabolic (Fin 2) (ZMod 2) →* Perm (Fin 2 → ZMo
   map_one' := Equiv.ext parabolicAffine_one
   map_mul' r s := Equiv.ext (parabolicAffine_mul r s)
 
-/-- The homomorphism `p ↦ (ℓ(S_p), x ↦ A(x + diag S_p))` from `P(ℤ/2ℤ)` to
-`ℤ/2ℤ × Perm((ℤ/2ℤ)²)`. -/
+/-- The homomorphism `p ↦ (ℓ(S_p), x ↦ A(x + diag S_p))` from `P(ℤ/2ℤ)` to `ℤ/2ℤ × Perm((ℤ/2ℤ)²)`.
+-/
 def parabolicHom :
     siegelParabolic (Fin 2) (ZMod 2) →* Multiplicative (ZMod 2) × Perm (Fin 2 → ZMod 2) :=
   parabolicSign.prod parabolicPermHom
@@ -241,8 +240,8 @@ lemma card_plane : Fintype.card (Fin 2 → ZMod 2) = 4 := by
   decide
 
 /-- The isomorphism **`P(ℤ/2ℤ) ≅ ℤ/2ℤ × S₄`** (LMFDB `mf.siegel.family.gamma_2`),
-`p ↦ (ℓ(S_p), x ↦ A(x + diag S_p))`, the four points of `(ℤ/2ℤ)²` numbered by an arbitrary
-bijection with `Fin 4`. -/
+`p ↦ (ℓ(S_p), x ↦ A(x + diag S_p))`, the four points of `(ℤ/2ℤ)²` numbered by an arbitrary bijection
+with `Fin 4`. -/
 noncomputable def parabolicTwoEquiv :
     siegelParabolic (Fin 2) (ZMod 2) ≃* Multiplicative (ZMod 2) × Perm (Fin 4) :=
   (MulEquiv.ofBijective parabolicHom ⟨injective_parabolicHom, surjective_parabolicHom⟩).trans

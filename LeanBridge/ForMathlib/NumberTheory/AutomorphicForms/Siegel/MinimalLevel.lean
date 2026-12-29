@@ -5,16 +5,16 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularPat
 
 A subgroup `Γ` of `Sp(2g, ℚ)` is a congruence subgroup of level `N` if it contains the principal
 congruence subgroup `Γ(N)` (`SymplecticGroup.IsCongruenceOfLevel`, LMFDB `mf.siegel.level`). The
-level is not unique, as a congruence subgroup of level `N` has every multiple of `N` as a level,
-and the LMFDB indexes families of congruence subgroups by their **minimal level**, the least
-positive level (LMFDB `mf.siegel.level`).
+level is not unique, as a congruence subgroup of level `N` has every multiple of `N` as a level, and
+the LMFDB indexes families of congruence subgroups by their **minimal level**, the least positive
+level (LMFDB `mf.siegel.level`).
 
 The principal congruence subgroups `Γ(N)` and the Siegel congruence subgroups `Γ₀(N)` of every
 degree `g ≥ 1`, and the paramodular groups `K(N)` of degree `2`, have minimal level `N`, as the
-LMFDB's indexing presumes. Each contains `Γ(N)`. Conversely, the unipotent element
-`(1, M e; 0, 1)` or `(1, 0; M e, 1)` of `Γ(M)`, for a diagonal matrix unit `e`, has an entry `M`
-at a place where the entries of the elements of the group lie in `Nℤ`, so `Γ(M)` is contained in
-the group only if `N ∣ M`.
+LMFDB's indexing presumes. Each contains `Γ(N)`. Conversely, the unipotent element `(1, M e; 0, 1)`
+or `(1, 0; M e, 1)` of `Γ(M)`, for a diagonal matrix unit `e`, has an entry `M` at a place where the
+entries of the elements of the group lie in `Nℤ`, so `Γ(M)` is contained in the group only if
+`N ∣ M`.
 
 ## Main definitions
 
@@ -25,8 +25,8 @@ the group only if `N ∣ M`.
 
 ## Main results
 
-* `SymplecticGroup.isCongruenceOfLevel_minimalLevel`: a congruence subgroup is a congruence
-  subgroup of its minimal level.
+* `SymplecticGroup.isCongruenceOfLevel_minimalLevel`: a congruence subgroup is a congruence subgroup
+  of its minimal level.
 * `SymplecticGroup.minimalLevel_le`: the minimal level is at most every positive level.
 * `SymplecticGroup.minimalLevel_Gamma`: `Γ(N)` has minimal level `N`.
 * `SymplecticGroup.minimalLevel_Gamma0`: `Γ₀(N)` has minimal level `N`.
@@ -92,8 +92,8 @@ lemma mem_of_isCongruenceOfLevel {Δ : Subgroup (symplecticGroup l ℤ)} {A : sy
     (h : IsCongruenceOfLevel M (Δ.map (map (Int.castRingHom ℚ)))) (hA : A ∈ Gamma l M) : A ∈ Δ :=
   (Subgroup.mem_map_iff_mem map_intCast_injective).mp <| h <| Subgroup.mem_map_of_mem _ hA
 
-/-- **The principal congruence subgroup `Γ(N)` has minimal level `N`** (LMFDB `mf.siegel.level`),
-in every degree `g ≥ 1`. -/
+/-- **The principal congruence subgroup `Γ(N)` has minimal level `N`** (LMFDB `mf.siegel.level`), in
+every degree `g ≥ 1`. -/
 lemma minimalLevel_Gamma [Nonempty l] (hN : 0 < N) :
     minimalLevel ((Gamma l N).map (map (Int.castRingHom ℚ))) = N := by
   refine minimalLevel_eq hN (isCongruenceOfLevel_Gamma l N) fun M h ↦ ?_
@@ -102,8 +102,8 @@ lemma minimalLevel_Gamma [Nonempty l] (hN : 0 < N) :
     congrFun₂ (mem_Gamma_iff.mp (mem_of_isCongruenceOfLevel h (upperUnipotentSingle_mem_Gamma i)))
       (.inl i) (.inr i)
 
-/-- **The Siegel congruence subgroup `Γ₀(N)` has minimal level `N`** (LMFDB `mf.siegel.level`),
-in every degree `g ≥ 1`. -/
+/-- **The Siegel congruence subgroup `Γ₀(N)` has minimal level `N`** (LMFDB `mf.siegel.level`), in
+every degree `g ≥ 1`. -/
 lemma minimalLevel_Gamma0 [Nonempty l] (hN : 0 < N) :
     minimalLevel ((Gamma0 l N).map (map (Int.castRingHom ℚ))) = N := by
   refine minimalLevel_eq hN (isCongruenceOfLevel_Gamma0 l N) fun M h ↦ ?_

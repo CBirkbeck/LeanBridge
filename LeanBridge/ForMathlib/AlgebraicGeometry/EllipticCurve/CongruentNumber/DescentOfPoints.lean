@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Des
 # Rank zero from the descent classes of rational points
 
 Let `n` be a positive integer with `4 ∤ n`, and `E_n : y² = x³ - n² x` the congruent number curve.
-For a point `(x,y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)`, write `x = A / D²` in lowest
+For a point `(x, y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)`, write `x = A / D²` in lowest
 terms, `A = U² b₁` and `A - n D² = V² b₂` with `b₁` and `b₂` squarefree: `(b₁, b₂)` is the class of
-`(x,y)` under the complete 2-descent. This file proves that `E_n(ℚ)` has rank `0` when every such
+`(x, y)` under the complete 2-descent. This file proves that `E_n(ℚ)` has rank `0` when every such
 point has class `(1, 1)` (`WeierstrassCurve.IsTrivialCongruentDescentOfPoints n`), with the lemmas
 of `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent`: such a point is
 twice a rational point, and translating by a point of order `2` brings every point to one with
@@ -64,7 +64,7 @@ lemma exists_two_nsmul_eq_four_nsmul_of_isTrivialCongruentDescentOfPoints (hn : 
     fun Q hQ ↦ by rw [← add_zero (2 • P), ← ht, ← nsmul_add, hP, ← hQ, smul_smul]; norm_num
 
 /-- **Rank zero from the classes of points** (LMFDB `ec.congruent_number`,
-`ec.congruent_number_curve`): if `n > 0`, `4 ∤ n` and every point `(x,y)` of `E_n(ℚ)` with `y ≠ 0`
+`ec.congruent_number_curve`): if `n > 0`, `4 ∤ n` and every point `(x, y)` of `E_n(ℚ)` with `y ≠ 0`
 and `v₂(x) < v₂(n)` has descent class `(1, 1)`, then `E_n(ℚ)` has rank `0`. -/
 lemma finrank_congruentNumberCurve_eq_zero_of_isTrivialCongruentDescentOfPoints (hn : 0 < n)
     (h4 : ¬4 ∣ n) (h : IsTrivialCongruentDescentOfPoints n) :

@@ -7,10 +7,10 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 Igusa determined the graded ring `R = ⊕_k M_k(Γ[2])` of Siegel modular forms of degree 2 on the
 principal congruence subgroup `Γ[2]` of `Sp(4, ℤ)` (LMFDB `mf.siegel.family.gamma_2`) in terms of
-the theta constants `ϑᵢ = ϑ_{nᵢ}` of the ten even characteristics `n₁, …, n₁₀`: with `xᵢ = ϑᵢ⁴`,
-the ring of forms of even weight is `R^ev ≅ ℂ[x₁, …, x₅]/(f)` for a quartic `f` (the Igusa
-quartic), and `R = R^ev[χ₅]/(χ₅² + 2¹⁴χ₁₀)` for `χ₅ = ∏ ϑᵢ`. The structure theorem rests on
-dimension formulas and is stated here, not proved (`IgusaLevelTwoStructure`).
+the theta constants `ϑᵢ = ϑ_{nᵢ}` of the ten even characteristics `n₁, …, n₁₀`: with `xᵢ = ϑᵢ⁴`, the
+ring of forms of even weight is `R^ev ≅ ℂ[x₁, …, x₅]/(f)` for a quartic `f` (the Igusa quartic), and
+`R = R^ev[χ₅]/(χ₅² + 2¹⁴χ₁₀)` for `χ₅ = ∏ ϑᵢ`. The structure theorem rests on dimension formulas and
+is stated here, not proved (`IgusaLevelTwoStructure`).
 
 The ten characteristics are exactly the even ones among the sixteen `(μ, ν) ∈ {0, 1}² × {0, 1}²`
 (`exists_evenChar_of_even`); the theta constants of the six odd ones vanish
@@ -38,8 +38,8 @@ subspace `E_{k,j}(Γ[2])` is not formalised.
 
 * `SiegelUpperHalfSpace.IgusaLevelTwo.principal`: the group `Γ[2]`, in `Sp(4, ℚ)`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.evenChar`: the ten even characteristics `n₁, …, n₁₀`.
-* `SiegelUpperHalfSpace.IgusaLevelTwo.thetaEven`, `SiegelUpperHalfSpace.IgusaLevelTwo.x`: the
-  theta constants `ϑᵢ` and their fourth powers `xᵢ`.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.thetaEven`, `SiegelUpperHalfSpace.IgusaLevelTwo.x`: the theta
+  constants `ϑᵢ` and their fourth powers `xᵢ`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure`: Igusa's theorem, as a statement, in
   which `R^ev = ⊕_k M_{2k}(Γ[2])` is `SiegelUpperHalfSpace.evenWeightModularForms` with the trivial
   character.

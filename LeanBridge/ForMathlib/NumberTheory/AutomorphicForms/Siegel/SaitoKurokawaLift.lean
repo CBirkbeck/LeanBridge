@@ -22,17 +22,16 @@ Jacobi forms of index `1` stand for the Kohnen plus space through the second map
 reindexes the coefficients. The Shimura–Kohnen correspondence, as a map, is not available; the
 Jacobi eigenform `φ` corresponding to `f` is characterised by Kohnen's explicit `D`-th Shimura
 lifts: for every fundamental discriminant `D < 0` (that is, `(-1)^k D > 0`),
-`𝒮_D(φ) = ∑_{n ≥ 1} (∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²)) q^n` is `c(|D|) f` (Kohnen,
-*Modular forms of half-integral weight on `Γ₀(4)`*, Theorem 1, and Kohnen and Zagier, §1). By
-these theorems and the multiplicity one of the plus space, the nonzero `φ` with this property are
-the nonzero multiples of the Hecke eigenform of `J_{k+1,1}^cusp` corresponding to `f`: if `φ` is a
-sum of eigenforms `φ_i` corresponding to distinct newforms `f_i`, then
-`∑_i c_{φ_i}(|D|) f_i = c_φ(|D|) f` forces `c_{φ_i}(|D|) = 0`, hence `𝒮_D(φ_i) = 0` and, by
-induction on `m`, `c_{φ_i}(|D| m²) = 0`, for every `D` and every `f_i ≠ f`; so `φ_i = 0`, as every
-positive `N ≡ 0, 3 (mod 4)` is `|D| m²` for a fundamental `D < 0`. Hence the Saito–Kurokawa lift is
-defined up to a nonzero scalar, as the Maass lifts `Vφ` of these `φ`
-(`SiegelUpperHalfSpace.IsSaitoKurokawaLift`); for `k` even there is none, as `J_{k+1,1} = 0`. The
-coefficient formula was checked numerically on `k = 9`, `f = Δ E_6 ∈ S_18` and
+`𝒮_D(φ) = ∑_{n ≥ 1} (∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²)) q^n` is `c(|D|) f` (Kohnen, *Modular
+forms of half-integral weight on `Γ₀(4)`*, Theorem 1, and Kohnen and Zagier, §1). By these theorems
+and the multiplicity one of the plus space, the nonzero `φ` with this property are the nonzero
+multiples of the Hecke eigenform of `J_{k+1,1}^cusp` corresponding to `f`: if `φ` is a sum of
+eigenforms `φ_i` corresponding to distinct newforms `f_i`, then `∑_i c_{φ_i}(|D|) f_i = c_φ(|D|) f`
+forces `c_{φ_i}(|D|) = 0`, hence `𝒮_D(φ_i) = 0` and, by induction on `m`, `c_{φ_i}(|D| m²) = 0`, for
+every `D` and every `f_i ≠ f`; so `φ_i = 0`, as every positive `N ≡ 0, 3 (mod 4)` is `|D| m²` for a
+fundamental `D < 0`. Hence the Saito–Kurokawa lift is defined up to a nonzero scalar, as the Maass
+lifts `Vφ` of these `φ` (`SiegelUpperHalfSpace.IsSaitoKurokawaLift`); for `k` even there is none, as
+`J_{k+1,1} = 0`. The coefficient formula was checked numerically on `k = 9`, `f = Δ E_6 ∈ S_18` and
 `φ = φ_{10,1} = η^{18} ϑ_1²`, for the `21` fundamental `D` from `-3` to `-59` and `n ≤ 6`, the even
 divisors `d` being needed (`(D/2) ≠ 0` for odd `D`): for instance
 `c(12) - 2⁸ c(3) = -272 - 256 = -528 = c(3) a_2(f)` (`D = -3`), `c(16) = 1056 = c(4) a_2(f)`
@@ -81,11 +80,11 @@ namespace ModularForm
 variable {k : ℤ} (φ : ℍ × ℂ → ℂ) (N : ℕ)
 
 /-- The **Fourier coefficient** `c(N)` of a Jacobi form `φ` of index `1` at the discriminant `N`:
-its Fourier coefficient `c(n, r)` at `(n, r) = (N/4, 0)` if `N ≡ 0 (mod 4)` and `((N + 1)/4, 1)`
-if `N ≡ 3 (mod 4)`, which is `c(n, r)` for every `(n, r)` with `4n - r² = N`
-(`jacobiCoeff_eq_jacobiDiscrCoeff`), and `0` if `N ≡ 1, 2 (mod 4)`, when there is no such
-`(n, r)`. These are the coefficients of the form `∑ c(N) q^N` of Kohnen's plus space of weight
-`k - 1/2` that corresponds to `φ ∈ J_{k,1}` (Eichler and Zagier, Theorem 5.4). -/
+its Fourier coefficient `c(n, r)` at `(n, r) = (N/4, 0)` if `N ≡ 0 (mod 4)` and `((N + 1)/4, 1)` if
+`N ≡ 3 (mod 4)`, which is `c(n, r)` for every `(n, r)` with `4n - r² = N`
+(`jacobiCoeff_eq_jacobiDiscrCoeff`), and `0` if `N ≡ 1, 2 (mod 4)`, when there is no such `(n, r)`.
+These are the coefficients of the form `∑ c(N) q^N` of Kohnen's plus space of weight `k - 1/2` that
+corresponds to `φ ∈ J_{k,1}` (Eichler and Zagier, Theorem 5.4). -/
 noncomputable def jacobiDiscrCoeff : ℂ :=
   if N % 4 = 0 then jacobiCoeff φ ((N / 4 : ℕ), 0)
   else if N % 4 = 3 then jacobiCoeff φ (((N + 1) / 4 : ℕ), 1) else 0
@@ -113,10 +112,10 @@ variable (k) in
 lift `𝒮_D(φ)` of a Jacobi form `φ` of index `1` and weight `k + 1`, for a fundamental discriminant
 `D`, where `(D/·)` is the Kronecker symbol of `D`, the primitive quadratic character modulo `|D|`
 (Tau Ceti's `fundamentalDiscriminantChar`), and `c(N)` are the coefficients of `φ` by discriminant
-(`ModularForm.jacobiDiscrCoeff`). Through the isomorphism of `J_{k+1,1}` with Kohnen's plus space
-of weight `k + 1/2`, `𝒮_D(φ) = ∑_{n ≥ 1} (∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²)) q^n` is Kohnen's
-`D`-th Shimura lift, a modular form of weight `2k` on `SL(2, ℤ)` when `(-1)^k D > 0` (Kohnen,
-Theorem 1, not proved here). -/
+(`ModularForm.jacobiDiscrCoeff`). Through the isomorphism of `J_{k+1,1}` with Kohnen's plus space of
+weight `k + 1/2`, `𝒮_D(φ) = ∑_{n ≥ 1} (∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²)) q^n` is Kohnen's `D`-th
+Shimura lift, a modular form of weight `2k` on `SL(2, ℤ)` when `(-1)^k D > 0` (Kohnen, Theorem 1,
+not proved here). -/
 noncomputable def jacobiShimuraCoeff (D : ℤ) (hD : D.IsFundamentalDiscr) (n : ℕ) : ℂ :=
   ∑ d ∈ n.divisors, (fundamentalDiscriminantChar D hD d : ℂ) * (d : ℂ) ^ (k - 1) *
     jacobiDiscrCoeff φ (D.natAbs * (n / d) ^ 2)
@@ -129,11 +128,10 @@ variable (k : ℤ) (f : Newform 1 (2 * k)) {F : SiegelUpperHalfSpace (Fin 2) →
 
 variable (F) in
 /-- `F` is a **Saito–Kurokawa lift** (LMFDB `mf.siegel.lift.saito_kurokawa`) of a normalised Hecke
-eigenform `f ∈ S_{2k}(SL(2, ℤ))`, a newform of level `1` (Tau Ceti's `HeckeRing.GL2.Newform`),
-if `F = Vφ` is the Maass lift (`SiegelUpperHalfSpace.maassLift`) of a nonzero Jacobi cusp form
+eigenform `f ∈ S_{2k}(SL(2, ℤ))`, a newform of level `1` (Tau Ceti's `HeckeRing.GL2.Newform`), if
+`F = Vφ` is the Maass lift (`SiegelUpperHalfSpace.maassLift`) of a nonzero Jacobi cusp form
 `φ ∈ J_{k+1,1}^cusp` whose `D`-th Shimura lifts are `𝒮_D(φ) = c(|D|) f` for every fundamental
-discriminant `D < 0`, that is,
-`∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²) = c(|D|) a_n(f)` for `n ≥ 1`
+discriminant `D < 0`, that is, `∑_{d ∣ n} (D/d) d^{k-1} c(|D| n²/d²) = c(|D|) a_n(f)` for `n ≥ 1`
 (`ModularForm.jacobiShimuraCoeff`), where `c(N)` are the coefficients of `φ` by discriminant. By the
 theorems of Kohnen and of Eichler and Zagier (see the module docstring) these `φ` are the nonzero
 multiples of the Jacobi eigenform corresponding to `f` through the Shimura–Kohnen correspondence, so

@@ -12,7 +12,7 @@ For skew maps `Aᵢ` of a real inner product space `E` and real `cᵢ`, the coef
 the `2 × 2` minors of `(x, y)`, and it is harmonic in `x` when `∑ᵢ cᵢ ‖Aᵢ y‖² = 0`. For
 `ℤ`-submodules `L₁, L₂` of `E` and vectors `μ, ν`, the theta series of degree 2 of the pair of
 cosets with this coefficient is
-`Θ(Ω) = ∑_{(u,v) ∈ L₁ × L₂} H(μ + u, ν + v) e^{πi(τ‖μ+u‖² + 2z⟪μ+u, ν+v⟫ + ω‖ν+v‖²)}` for
+`Θ(Ω) = ∑_{(u, v) ∈ L₁ × L₂} H(μ + u, ν + v) e^{πi(τ‖μ+u‖² + 2z⟪μ+u, ν+v⟫ + ω‖ν+v‖²)}` for
 `Ω = (τ, z; z, ω) ∈ ℋ₂`.
 
 The directional derivative of `⟪x, v⟫ e^{-b‖x‖²}` along `v` is `(‖v‖² - 2b⟪x, v⟫²) e^{-b‖x‖²}`, so
@@ -149,7 +149,7 @@ lemma abs_wedgeQuadForm_le :
 
 /-- The **theta series of degree 2 of a pair of cosets with a coefficient**: for `ℤ`-submodules
 `L₁, L₂` of `E`, vectors `μ, ν` and `H : E → E → ℂ`,
-`Θ(Ω) = ∑_{(u,v) ∈ L₁ × L₂} H(μ + u, ν + v) e^{πi(τ‖μ+u‖² + 2z⟪μ+u, ν+v⟫ + ω‖ν+v‖²)}` for
+`Θ(Ω) = ∑_{(u, v) ∈ L₁ × L₂} H(μ + u, ν + v) e^{πi(τ‖μ+u‖² + 2z⟪μ+u, ν+v⟫ + ω‖ν+v‖²)}` for
 `Ω = (τ, z; z, ω) ∈ ℋ₂`, with the junk value `0` where the series diverges. -/
 noncomputable def cosetPairTheta : ℂ :=
   ∑' p : L₁ × L₂, H (μ + p.1) (ν + p.2) * cexp (π * I * (Ω.val 0 0 * (‖μ + p.1‖ ^ 2 : ℝ) +

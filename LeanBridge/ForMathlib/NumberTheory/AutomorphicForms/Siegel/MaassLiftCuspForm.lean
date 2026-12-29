@@ -6,10 +6,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MaassLiftModul
 /-!
 # The theorem of Maass
 
-The Maass lift `F = Vφ` (`SiegelUpperHalfSpace.maassLift`, LMFDB `mf.siegel.lift.maass`) of a
-Jacobi cusp form `φ ∈ J_{k,1}^cusp` is the Gritsenko lift of level `1`
-(`SiegelUpperHalfSpace.maassLift_eq_gritsenkoLift`), so it is a Siegel cusp form:
-`Φ(F ∣ γ) = 0` for every `γ ∈ Sp(4, ℚ)` (`SiegelUpperHalfSpace.isCuspForm_gritsenkoLift`).
+The Maass lift `F = Vφ` (`SiegelUpperHalfSpace.maassLift`, LMFDB `mf.siegel.lift.maass`) of a Jacobi
+cusp form `φ ∈ J_{k,1}^cusp` is the Gritsenko lift of level `1`
+(`SiegelUpperHalfSpace.maassLift_eq_gritsenkoLift`), so it is a Siegel cusp form: `Φ(F ∣ γ) = 0` for
+every `γ ∈ Sp(4, ℚ)` (`SiegelUpperHalfSpace.isCuspForm_gritsenkoLift`).
 
 With `J_{2,1} = 0` (`ModularForm.eq_zero_of_mem_jacobiFormSpace_two`), this proves the theorem of
 Maass `SiegelUpperHalfSpace.MaassLiftTheorem` in full: the series of `Vφ` converges absolutely on
@@ -52,9 +52,9 @@ lemma isCuspForm_maassLift (hφ : φ ∈ jacobiCuspFormSpace k 1) :
   exact isCuspForm_gritsenkoLift (L := 1) hφ
 
 /-- **The theorem of Maass** (LMFDB `mf.siegel.lift.maass`; Eichler and Zagier, Theorem 6.2): for
-every Jacobi form `φ ∈ J_{k,1}` the series of the Maass lift `Vφ` converges absolutely on `ℋ₂`,
-`Vφ` is a Siegel modular form of weight `k` on `Sp(4, ℤ)`, and it is a cusp form if `φ` is one.
-So `V` is a map `J_{k,1} → M_k(Sp(4, ℤ))` sending `J_{k,1}^cusp` to `S_k(Sp(4, ℤ))`. -/
+every Jacobi form `φ ∈ J_{k,1}` the series of the Maass lift `Vφ` converges absolutely on `ℋ₂`, `Vφ`
+is a Siegel modular form of weight `k` on `Sp(4, ℤ)`, and it is a cusp form if `φ` is one. So `V` is
+a map `J_{k,1} → M_k(Sp(4, ℤ))` sending `J_{k,1}^cusp` to `S_k(Sp(4, ℤ))`. -/
 lemma maassLiftTheorem : MaassLiftTheorem := by
   have hm (k : ℤ) (φ : ℍ × ℂ → ℂ) (hφ : φ ∈ jacobiFormSpace k 1) :
       maassLift k φ ∈ scalarModularForms k (integral (Fin 2)) := by

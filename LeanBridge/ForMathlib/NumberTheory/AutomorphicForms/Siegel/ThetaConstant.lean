@@ -30,9 +30,9 @@ variable {l : Type*} [Fintype l] (μ ν : l → ℤ) (Ω : SiegelUpperHalfSpace 
 /-- The **theta constant** `θ_m` of characteristic `m = (μ, ν) ∈ ℤ^g × ℤ^g` (LMFDB
 `mf.siegel.theta_constant`) on the Siegel upper half-space:
 `θ_m(Ω) = ∑_{n ∈ ℤ^g} e^{πi ((n + μ/2)ᵀ Ω (n + μ/2) + (n + μ/2)ᵀ ν)}`, that is
-`e^{2πi (½ (n + μ/2)ᵀ Ω (n + μ/2) + (n + μ/2)ᵀ ν/2)}`. The knowl's formula omits the factor `2πi`
-in the exponent, without which the series diverges; this is the standard theta constant, as in
-the knowl `mf.siegel.family.gamma_2`. The series converges absolutely in every degree
+`e^{2πi (½ (n + μ/2)ᵀ Ω (n + μ/2) + (n + μ/2)ᵀ ν/2)}`. The knowl's formula omits the factor `2πi` in
+the exponent, without which the series diverges; this is the standard theta constant, as in the
+knowl `mf.siegel.family.gamma_2`. The series converges absolutely in every degree
 (`SiegelUpperHalfSpace.summable_norm_thetaConstant_term`): `θ_m(Ω) = θ[μ/2, ν/2](0|Ω)` is a value of
 the Riemann theta function with characteristic
 (`SiegelUpperHalfSpace.thetaConstant_eq_riemannThetaChar`). -/

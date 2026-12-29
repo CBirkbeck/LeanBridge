@@ -27,8 +27,8 @@ decomposition with no hypothesis
   modular forms whose Petersson integrals converge.
 * `SiegelUpperHalfSpace.flip_innerₛₗ_detPowerRep_pos`: the Petersson form is positive in scalar
   weight.
-* `SiegelUpperHalfSpace.isPeterssonDefinite_paramodularCuspForms_detPowerRep`: the Petersson
-  product of paramodular cusp forms of scalar weight is definite.
+* `SiegelUpperHalfSpace.isPeterssonDefinite_paramodularCuspForms_detPowerRep`: the Petersson product
+  of paramodular cusp forms of scalar weight is definite.
 * `SiegelUpperHalfSpace.disjoint_paramodularOldSubspace_paramodularNewSubspace_detPowerRep`,
   `SiegelUpperHalfSpace.paramodularOldSubspace_sup_paramodularNewSubspace_detPowerRep` (LMFDB
   `mf.siegel.newspace`, `mf.siegel.newform`): `S_k(K(N)) = S_k^old(K(N)) ⊕ S_k^new(K(N))`.

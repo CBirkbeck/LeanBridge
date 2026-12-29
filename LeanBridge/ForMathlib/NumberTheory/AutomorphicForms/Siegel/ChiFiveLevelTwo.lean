@@ -14,14 +14,14 @@ constants, `Γ[2]` is the normal closure of `ι₁(1, 0; 2, 1)` and `P(ℤ) ∩ 
   in weight 5 is normal. For `J₁` the constant is `-1`; an element `(A, B; 0, D)` of the Siegel
   parabolic subgroup `P(ℤ)` sends each `θ_m` to a constant times `±θ_{m'}`, where `m ↦ m'` is the
   affine action `(μ, ν) ↦ (Aᵀμ, Dᵀ(ν + Sμ + diag S))`, `S = BAᵀ`, which permutes the ten even
-  characteristics modulo 2, and `θ_{m'}` only depends on `m'` modulo 2 up to the sign
-  `(-1)^{μ'ᵀb}` of the shift `ν' + 2b`;
+  characteristics modulo 2, and `θ_{m'}` only depends on `m'` modulo 2 up to the sign `(-1)^{μ'ᵀb}`
+  of the shift `ν' + 2b`;
 * `ι₁(1, 0; 2, 1)` fixes `χ₅` in weight 5
   (`SiegelUpperHalfSpace.Ibukiyama.chi5_embedFirst_lowerUnipotent_smul`);
-* `p = (A, B; 0, D) ∈ P(ℤ) ∩ Γ[2]` fixes `χ₅` in weight 5. Writing `S = 2T` and `Dᵀ = 1 + 2N`,
-  `p` fixes the characteristics modulo 2, and `θ_m(pΩ) = e^{πi(μᵀw - μᵀTμ/2 - μᵀ diag T)} θ_m(Ω)`
-  with `w = Nν + Dᵀ(Tμ + diag T)`. Over the ten even characteristics the exponents add up to
-  `N₁₁ + N₂₂` modulo 2, so `χ₅(pΩ) = (-1)^{N₁₁ + N₂₂} χ₅(Ω) = det(D)⁵ χ₅(Ω)`, since
+* `p = (A, B; 0, D) ∈ P(ℤ) ∩ Γ[2]` fixes `χ₅` in weight 5. Writing `S = 2T` and `Dᵀ = 1 + 2N`, `p`
+  fixes the characteristics modulo 2, and `θ_m(pΩ) = e^{πi(μᵀw - μᵀTμ/2 - μᵀ diag T)} θ_m(Ω)` with
+  `w = Nν + Dᵀ(Tμ + diag T)`. Over the ten even characteristics the exponents add up to `N₁₁ + N₂₂`
+  modulo 2, so `χ₅(pΩ) = (-1)^{N₁₁ + N₂₂} χ₅(Ω) = det(D)⁵ χ₅(Ω)`, since
   `det D = det(1 + 2N) ≡ 1 + 2(N₁₁ + N₂₂) (mod 4)` and `det D = ±1`.
 
 The space here is `M₅(Γ[2])`, as in Igusa's theorem and in the knowl; `χ₅` is moreover a cusp form
@@ -36,10 +36,10 @@ The space here is `M₅(Γ[2])`, as in Igusa's theorem and in the knowl; `χ₅`
 
 ## Main results
 
-* `SiegelUpperHalfSpace.Ibukiyama.exists_slash_chi5_eq_smul`: every `γ ∈ Sp(4, ℤ)` sends `χ₅` to
-  a constant multiple of itself in weight 5.
-* `SiegelUpperHalfSpace.Ibukiyama.slash_chi5_of_mem_siegelParabolic_of_mem_Gamma_two`:
-  `P(ℤ) ∩ Γ[2]` fixes `χ₅` in weight 5.
+* `SiegelUpperHalfSpace.Ibukiyama.exists_slash_chi5_eq_smul`: every `γ ∈ Sp(4, ℤ)` sends `χ₅` to a
+  constant multiple of itself in weight 5.
+* `SiegelUpperHalfSpace.Ibukiyama.slash_chi5_of_mem_siegelParabolic_of_mem_Gamma_two`: `P(ℤ) ∩ Γ[2]`
+  fixes `χ₅` in weight 5.
 * `SiegelUpperHalfSpace.Ibukiyama.Gamma_two_le_chiFiveStabilizer`: `Γ[2]` fixes `χ₅` in weight 5.
 * `SiegelUpperHalfSpace.Ibukiyama.chi5_mem_scalarModularForms`: `χ₅ ∈ M₅(Γ[2])`.
 -/
@@ -51,8 +51,8 @@ namespace SiegelUpperHalfSpace.Ibukiyama
 variable (Ω : SiegelUpperHalfSpace (Fin 2)) {p γ : symplecticGroup (Fin 2) ℤ}
     {T N : Matrix (Fin 2) (Fin 2) ℤ}
 
-/-- The ten **even characteristics** `(μ, ν) ∈ (ℤ/2ℤ)² × (ℤ/2ℤ)²`, those with `μ ⬝ᵥ ν = 0`
-(LMFDB `mf.siegel.family.gamma_2`). -/
+/-- The ten **even characteristics** `(μ, ν) ∈ (ℤ/2ℤ)² × (ℤ/2ℤ)²`, those with `μ ⬝ᵥ ν = 0` (LMFDB
+`mf.siegel.family.gamma_2`). -/
 def evenChars : Finset ((Fin 2 → ZMod 2) × (Fin 2 → ZMod 2)) :=
   Finset.univ.filter fun v ↦ v.1 ⬝ᵥ v.2 = 0
 
@@ -334,8 +334,8 @@ lemma Gamma_two_le_chiFiveStabilizer : SymplecticGroup.Gamma (Fin 2) 2 ≤ chiFi
     fun _ hq ↦ mem_chiFiveStabilizer_iff.mpr <| slash_chi5_of_mem_siegelParabolic_of_mem_Gamma_two
       (Subgroup.mem_inf.mp hq).1 (Subgroup.mem_inf.mp hq).2
 
-/-- **`χ₅` is a Siegel modular form of weight 5 on `Γ[2]`** (LMFDB `mf.siegel.family.gamma_2`):
-the field `chi5_mem` of `SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure` holds. -/
+/-- **`χ₅` is a Siegel modular form of weight 5 on `Γ[2]`** (LMFDB `mf.siegel.family.gamma_2`): the
+field `chi5_mem` of `SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure` holds. -/
 lemma chi5_mem_scalarModularForms : chi5 ∈ scalarModularForms 5 IgusaLevelTwo.principal :=
   IgusaLevelTwo.mem_scalarModularForms_of_slash_eq isHolomorphic_chi5 fun _ hγ ↦
     mem_chiFiveStabilizer_iff.mp (Gamma_two_le_chiFiveStabilizer hγ)

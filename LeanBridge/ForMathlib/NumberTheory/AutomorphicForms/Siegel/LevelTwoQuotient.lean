@@ -15,13 +15,13 @@ symmetric matrix `S`. The block `A` gives `Γ₀[2]/Γ₁[2] ≅ P(ℤ/2ℤ)/U(�
 every transposition is realised (a finite check).
 
 Surjectivity: every `M = (A, B; C, D)` in `Sp(4, ℤ/2ℤ)` is sent into `P(ℤ/2ℤ)` by left
-multiplication by `(1, 0; N, 1) w` for a symmetric `N` and one of `w = 1, J₁, J₂, J`, where `J₁`
-and `J₂` are the partial inversions and `J = J₁J₂`: the Lagrangian subspace spanned by the columns
-of `(A; C)` is transverse to `w⁻¹⟨f₁, f₂⟩` for one of the four `w`, and then `N` exists. This is a
-finite check over the `2⁸` pairs `(A, C)`, made by `decide`. An element `(A, B; 0, D)` of
-`P(ℤ/2ℤ)` is `(A, 0; 0, D)(1, DᵀB; 0, 1)`, where `A ∈ GL(2, ℤ/2ℤ) = SL(2, ℤ/2ℤ)` lifts to one of
-six explicit elements of `SL(2, ℤ)`. The matrices `(1, 0; N, 1)` and `(1, S; 0, 1)` lift to `ℤ`
-with symmetric lifts of `N` and `S`, and `J₁`, `J₂`, `J` are reductions of integral elements.
+multiplication by `(1, 0; N, 1) w` for a symmetric `N` and one of `w = 1, J₁, J₂, J`, where `J₁` and
+`J₂` are the partial inversions and `J = J₁J₂`: the Lagrangian subspace spanned by the columns of
+`(A; C)` is transverse to `w⁻¹⟨f₁, f₂⟩` for one of the four `w`, and then `N` exists. This is a
+finite check over the `2⁸` pairs `(A, C)`, made by `decide`. An element `(A, B; 0, D)` of `P(ℤ/2ℤ)`
+is `(A, 0; 0, D)(1, DᵀB; 0, 1)`, where `A ∈ GL(2, ℤ/2ℤ) = SL(2, ℤ/2ℤ)` lifts to one of six explicit
+elements of `SL(2, ℤ)`. The matrices `(1, 0; N, 1)` and `(1, S; 0, 1)` lift to `ℤ` with symmetric
+lifts of `N` and `S`, and `J₁`, `J₂`, `J` are reductions of integral elements.
 
 The identification `Sp(4, ℤ/2ℤ) ≅ S₆` of the knowl, through the action on the six odd theta
 characteristics, is `SymplecticGroup.oddCharEquiv` in
@@ -38,19 +38,18 @@ identification `P(ℤ/2ℤ) ≅ ℤ/2ℤ × S₄` (so `Γ₀[2]/Γ[2] ≅ ℤ/2�
 * `SymplecticGroup.quotientGammaTwoGamma1Equiv`: `Γ₁[2]/Γ[2] ≅ (ℤ/2ℤ)³`.
 * `SymplecticGroup.siegelParabolicBlock`: the homomorphism `(A, B; 0, D) ↦ A` from `P(R)` onto
   `GL(2, R)`.
-* The instance `((Gamma1 (Fin 2) 2).subgroupOf (Gamma0 (Fin 2) 2)).Normal`: `Γ₁[2]` is normal
-  in `Γ₀[2]`, as a kernel.
+* The instance `((Gamma1 (Fin 2) 2).subgroupOf (Gamma0 (Fin 2) 2)).Normal`: `Γ₁[2]` is normal in
+  `Γ₀[2]`, as a kernel.
 * `SymplecticGroup.quotientGammaOneGamma0Equiv`: `Γ₀[2]/Γ₁[2] ≅ GL(2, ℤ/2ℤ)`.
 * `SymplecticGroup.NonzeroVecTwo`: the three nonzero vectors of `(ℤ/2ℤ)²`.
-* `SymplecticGroup.glTwoPerm`, `SymplecticGroup.glTwoHom`: the action of `GL(2, ℤ/2ℤ)` on the
-  three nonzero vectors of `(ℤ/2ℤ)²`.
+* `SymplecticGroup.glTwoPerm`, `SymplecticGroup.glTwoHom`: the action of `GL(2, ℤ/2ℤ)` on the three
+  nonzero vectors of `(ℤ/2ℤ)²`.
 * `SymplecticGroup.glTwoEquiv`: `GL(2, ℤ/2ℤ) ≅ S₃`.
 * `SymplecticGroup.quotientGammaOneGamma0EquivPerm`: `Γ₀[2]/Γ₁[2] ≅ S₃`.
 
 ## Main results
 
-* `SymplecticGroup.surjective_map_zmod_two`: reduction modulo 2 maps `Sp(4, ℤ)` onto
-  `Sp(4, ℤ/2ℤ)`.
+* `SymplecticGroup.surjective_map_zmod_two`: reduction modulo 2 maps `Sp(4, ℤ)` onto `Sp(4, ℤ/2ℤ)`.
 -/
 
 open Equiv Matrix
@@ -267,8 +266,8 @@ noncomputable def quotientGammaTwoGamma1Equiv : Gamma1 (Fin 2) 2 ⧸
     (Gamma (Fin 2) 2).subgroupOf (Gamma1 (Fin 2) 2) ≃* Multiplicative (Fin 3 → ZMod 2) :=
   (comapQuotientEquiv _ surjective_map_zmod_two _).trans siegelUnipotentEquiv
 
-/-- The block `A` of `(A, B; 0, D)`, a homomorphism from the Siegel parabolic subgroup of
-`Sp(4, R)` onto `GL(2, R)`: the symplectic relation `AᵀD = 1` makes `A` invertible. -/
+/-- The block `A` of `(A, B; 0, D)`, a homomorphism from the Siegel parabolic subgroup of `Sp(4, R)`
+onto `GL(2, R)`: the symplectic relation `AᵀD = 1` makes `A` invertible. -/
 def siegelParabolicBlock : siegelParabolic (Fin 2) R →* GL (Fin 2) R where
   toFun p := ⟨p.1.1.toBlocks₁₁, p.1.1.toBlocks₂₂ᵀ, toBlocks₁₁_mul_transpose_toBlocks₂₂ p.2,
     by rw [← transpose_transpose p.1.1.toBlocks₁₁, ← transpose_mul,
@@ -370,14 +369,14 @@ lemma surjective_glTwoHom : Function.Surjective glTwoHom := by
 lemma card_nonzeroVecTwo : Fintype.card NonzeroVecTwo = 3 := by
   decide
 
-/-- The isomorphism **`GL(2, ℤ/2ℤ) ≅ S₃`** given by the faithful action on the three nonzero
-vectors of `(ℤ/2ℤ)²`, numbered by an arbitrary bijection with `Fin 3`. -/
+/-- The isomorphism **`GL(2, ℤ/2ℤ) ≅ S₃`** given by the faithful action on the three nonzero vectors
+of `(ℤ/2ℤ)²`, numbered by an arbitrary bijection with `Fin 3`. -/
 noncomputable def glTwoEquiv : GL (Fin 2) (ZMod 2) ≃* Equiv.Perm (Fin 3) :=
   (MulEquiv.ofBijective glTwoHom ⟨injective_glTwoHom, surjective_glTwoHom⟩).trans
     (Fintype.equivFinOfCardEq card_nonzeroVecTwo).permCongrHom
 
-/-- The isomorphism **`Γ₀[2]/Γ₁[2] ≅ S₃`** (LMFDB `mf.siegel.family.gamma_2`):
-`(A, B; C, D) ↦ A` modulo 2, followed by `GL(2, ℤ/2ℤ) ≅ S₃`. -/
+/-- The isomorphism **`Γ₀[2]/Γ₁[2] ≅ S₃`** (LMFDB `mf.siegel.family.gamma_2`): `(A, B; C, D) ↦ A`
+modulo 2, followed by `GL(2, ℤ/2ℤ) ≅ S₃`. -/
 noncomputable def quotientGammaOneGamma0EquivPerm :
     Gamma0 (Fin 2) 2 ⧸ (Gamma1 (Fin 2) 2).subgroupOf (Gamma0 (Fin 2) 2) ≃* Equiv.Perm (Fin 3) :=
   quotientGammaOneGamma0Equiv.trans glTwoEquiv

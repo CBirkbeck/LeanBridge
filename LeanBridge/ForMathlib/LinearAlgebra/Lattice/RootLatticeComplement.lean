@@ -15,8 +15,8 @@ In coordinates with respect to the simple roots `α₁, …, α₈` of Bourbaki,
 The highest root `θ` has `B(θ, y) = y₈`, and `B(-α₈, y) = y₇ - 2 y₈`, so these sublattices are the
 orthogonal complements of `θ`, and of `θ` and `-α₈`, and `B(θ, -α₈) = -1`. The general case follows,
 because the isometry group of `E₈` acts transitively on the roots, by Tau Ceti's
-`TauCeti.IntegralLattice.exists_carrierEquiv_typeE₈RootVector_eq`, and on the pairs of roots `(a,b)`
-with `B(a, b) = -1`.
+`TauCeti.IntegralLattice.exists_carrierEquiv_typeE₈RootVector_eq`, and on the pairs of roots
+`(a, b)` with `B(a, b) = -1`.
 
 Two lattices with primitive embeddings in a third lattice that have the same rational image are
 isometric. So a lattice with a primitive embedding in `E₈` whose rational image is the orthogonal
@@ -32,7 +32,7 @@ complement of `a`, or of `a` and `b`, is isometric to `E₇`, or to `E₆`.
 * `LeanBridge.IntegralLattice.isPrimitiveEmbedding_extendByZero`: the lattice of a principal
   submatrix of a Gram matrix embeds primitively in the lattice of that Gram matrix.
 * `LeanBridge.IntegralLattice.exists_carrierEquiv_typeE₈RootLattice_eq_and_eq`: the isometries of
-  `E₈` act transitively on the pairs of roots `(a,b)` with `B(a, b) = -1`.
+  `E₈` act transitively on the pairs of roots `(a, b)` with `B(a, b) = -1`.
 * `LeanBridge.IntegralLattice.exists_isPrimitiveEmbedding_typeE₇RootLattice`: the orthogonal
   complement of a root of `E₈` is `E₇`.
 * `LeanBridge.IntegralLattice.exists_isPrimitiveEmbedding_typeE₆RootLattice`: the orthogonal
@@ -159,7 +159,7 @@ lemma exists_carrierEquiv_typeE₈RootLattice_eq {a b : typeE₈RootLattice}
   rcases (norm_typeE₈RootLattice_eq_two_iff b).mp (by simp [← integralNorm_cast, hb]) with ⟨j, rfl⟩
   exact exists_carrierEquiv_typeE₈RootVector_eq i j
 
-/-- **The isometries of `E₈` act transitively on the pairs of roots `(a,b)` with `B(a, b) = -1`**,
+/-- **The isometries of `E₈` act transitively on the pairs of roots `(a, b)` with `B(a, b) = -1`**,
 the bases of its root sublattices `A₂`. -/
 lemma exists_carrierEquiv_typeE₈RootLattice_eq_and_eq {a b c d : typeE₈RootLattice}
     (ha : typeE₈RootLattice.integralNorm a = 2) (hb : typeE₈RootLattice.integralNorm b = 2)

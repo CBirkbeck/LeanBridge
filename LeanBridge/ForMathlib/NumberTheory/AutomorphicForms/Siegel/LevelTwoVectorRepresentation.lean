@@ -3,21 +3,20 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoSymmet
 /-!
 # The actions of `S₆` and `S₃` on the vector-valued Siegel modular forms of level 2
 
-The slash operator `(f ∣_{k,j} g)(Ω) = ρ_{k,j}(CΩ + D)⁻¹ f(gΩ)` of weight
-`ρ_{k,j} = det^k ⊗ Sym^j` by an element `g` of `Sp(4, ℝ)` preserves holomorphy on the Siegel upper
-half-space of degree 2. For a linear form `φ` on `Sym^j(ℂ²)` and a pure tensor `v₁ ⋯ v_j`,
-`φ(Sym^j(M)(v₁ ⋯ v_j)) = φ(Mv₁ ⋯ Mv_j)` is a polynomial in the entries of `M` (expand every `Mvᵢ`
-in the standard basis), so `M ↦ φ(Sym^j(M) v)` is holomorphic for every `v`, since the pure
-tensors span `Sym^j(ℂ²)`. The entries of `(CΩ + D)⁻¹` and `det(CΩ + D)^{-k}` are holomorphic in
-`Ω`, and the coordinates of `f(gΩ)` in a basis of `Sym^j(ℂ²)` are holomorphic too. Hence the slash
-operator of an element of `Sp(4, ℤ)` normalising a subgroup `H` maps `M_{k,j}(H)` and `S_{k,j}(H)`
-to themselves.
+The slash operator `(f ∣_{k,j} g)(Ω) = ρ_{k,j}(CΩ + D)⁻¹ f(gΩ)` of weight `ρ_{k,j} = det^k ⊗ Sym^j`
+by an element `g` of `Sp(4, ℝ)` preserves holomorphy on the Siegel upper half-space of degree 2. For
+a linear form `φ` on `Sym^j(ℂ²)` and a pure tensor `v₁ ⋯ v_j`,
+`φ(Sym^j(M)(v₁ ⋯ v_j)) = φ(Mv₁ ⋯ Mv_j)` is a polynomial in the entries of `M` (expand every `Mvᵢ` in
+the standard basis), so `M ↦ φ(Sym^j(M) v)` is holomorphic for every `v`, since the pure tensors
+span `Sym^j(ℂ²)`. The entries of `(CΩ + D)⁻¹` and `det(CΩ + D)^{-k}` are holomorphic in `Ω`, and the
+coordinates of `f(gΩ)` in a basis of `Sym^j(ℂ²)` are holomorphic too. Hence the slash operator of an
+element of `Sp(4, ℤ)` normalising a subgroup `H` maps `M_{k,j}(H)` and `S_{k,j}(H)` to themselves.
 
 This gives the actions of the knowl `mf.siegel.family.gamma_2` on the vector-valued forms. The
 principal congruence subgroup `Γ[2]` is normal in `Sp(4, ℤ)`, so `Sp(4, ℤ)/Γ[2] ≅ S₆` acts on
 `M_{k,j}(Γ[2])` by `f ↦ f ∣_{k,j} g⁻¹`, with `S_{k,j}(Γ[2])` a subrepresentation; and `Γ₁[2]` is
-normal in `Γ₀[2]`, so `Γ₀[2]/Γ₁[2] ≅ S₃` acts on `M_{k,j}(Γ₁[2])`. The isotypic multiplicities
-are defined in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoIsotypic`; the
+normal in `Γ₀[2]`, so `Γ₀[2]/Γ₁[2] ≅ S₃` acts on `M_{k,j}(Γ₁[2])`. The isotypic multiplicities are
+defined in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoIsotypic`; the
 Eisenstein subspace `E_{k,j}(Γ[2])` is `SiegelUpperHalfSpace.levelTwoEisenstein`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein`, whose stability
 under `S₆` is not proved here.
@@ -28,12 +27,9 @@ under `S₆` is not proved here.
   `M_{k,j}(H)` of a group mapped by `ι` into the normaliser of `H` in `Sp(4, ℤ)`.
 * `SiegelUpperHalfSpace.levelTwoVectorRep`: the representation of `Sp(4, ℤ)/Γ[2]` on
   `M_{k,j}(Γ[2])`.
-* `SiegelUpperHalfSpace.levelTwoVectorSymmetricRep`: the representation of `S₆` on
-  `M_{k,j}(Γ[2])`.
-* `SiegelUpperHalfSpace.gammaOneVectorRep`: the representation of `Γ₀[2]/Γ₁[2]` on
-  `M_{k,j}(Γ₁[2])`.
-* `SiegelUpperHalfSpace.gammaOneVectorSymmetricRep`: the representation of `S₃` on
-  `M_{k,j}(Γ₁[2])`.
+* `SiegelUpperHalfSpace.levelTwoVectorSymmetricRep`: the representation of `S₆` on `M_{k,j}(Γ[2])`.
+* `SiegelUpperHalfSpace.gammaOneVectorRep`: the representation of `Γ₀[2]/Γ₁[2]` on `M_{k,j}(Γ₁[2])`.
+* `SiegelUpperHalfSpace.gammaOneVectorSymmetricRep`: the representation of `S₃` on `M_{k,j}(Γ₁[2])`.
 
 ## Main results
 
@@ -163,9 +159,9 @@ lemma slash_mem_cuspFormsKJ
     exact hf.2 _⟩
 
 variable (j) {G : Type*} [Group G] (ι : G →* symplecticGroup (Fin 2) ℤ) in
-/-- The **representation `g ↦ (f ↦ f ∣_{k,j} ι(g)⁻¹)`** on `M_{k,j}(H)` of a group `G` mapped by
-`ι` into the normaliser of `H` in `Sp(4, ℤ)` (LMFDB `mf.siegel.family.gamma_2`), a representation
-since the slash operator is a right action. -/
+/-- The **representation `g ↦ (f ↦ f ∣_{k,j} ι(g)⁻¹)`** on `M_{k,j}(H)` of a group `G` mapped by `ι`
+into the normaliser of `H` in `Sp(4, ℤ)` (LMFDB `mf.siegel.family.gamma_2`), a representation since
+the slash operator is a right action. -/
 noncomputable def normalizerSlashRep
     (hι : ∀ x, ι x ∈ Subgroup.normalizer (H : Set (symplecticGroup (Fin 2) ℤ))) :
     Representation ℂ G (modularFormsKJ k j (H.map (SymplecticGroup.map (Int.castRingHom ℚ)))) where
@@ -201,11 +197,11 @@ lemma levelTwoVectorRep_mk_apply (F : modularFormsKJ k j IgusaLevelTwo.principal
   rfl
 
 variable (j) in
-/-- The **representation of `S₆` on `M_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the
-action `f ↦ f ∣_{k,j} γ⁻¹` of `Sp(4, ℤ)/Γ[2]` on the vector-valued Siegel modular forms of weight
-`ρ_{k,j}` on `Γ[2]`, transported through `Sp(4, ℤ)/Γ[2] ≅ S₆`, the action on the six odd theta
-characteristics numbered by `Fin 6`. For `j = 0` it is `levelTwoSymmetricRep` up to the
-identification of `ρ_{k,0}` with `det^k`. -/
+/-- The **representation of `S₆` on `M_{k,j}(Γ[2])`** (LMFDB `mf.siegel.family.gamma_2`): the action
+`f ↦ f ∣_{k,j} γ⁻¹` of `Sp(4, ℤ)/Γ[2]` on the vector-valued Siegel modular forms of weight `ρ_{k,j}`
+on `Γ[2]`, transported through `Sp(4, ℤ)/Γ[2] ≅ S₆`, the action on the six odd theta characteristics
+numbered by `Fin 6`. For `j = 0` it is `levelTwoSymmetricRep` up to the identification of `ρ_{k,0}`
+with `det^k`. -/
 noncomputable def levelTwoVectorSymmetricRep :
     Representation ℂ (Equiv.Perm (Fin 6)) (modularFormsKJ k j IgusaLevelTwo.principal) :=
   (levelTwoVectorRep k j).comp quotientGammaTwoEquivPerm.symm.toMonoidHom

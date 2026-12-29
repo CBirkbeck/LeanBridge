@@ -6,7 +6,7 @@ import Mathlib
 Tau-Ceti-style spec: we do not construct Shimura curves; we record the properties any
 correct construction must satisfy, as `sorry`-ed goals (goals, not proofs).
 
-A **Shimura curve** is the quotient `Γ \ ℍ` where `Γ ≤ SL(2,ℝ)` is the image of the
+A **Shimura curve** is the quotient `Γ \ ℍ` where `Γ ≤ SL(2, ℝ)` is the image of the
 norm-1 units of a maximal order in an *indefinite* quaternion algebra `B/ℚ` (split at
 the archimedean place, via `B ⊗ ℝ ≅ M₂(ℝ)`). When `B` is a division algebra the quotient
 is **compact with no cusps** — the key contrast with modular curves.
@@ -21,10 +21,10 @@ namespace LeanBridge.Spec.ShimuraCurve
 open UpperHalfPlane Matrix
 open scoped MatrixGroups
 
-/-- Orbit relation of `Γ ≤ SL(2,ℝ)` on `ℍ`. -/
+/-- Orbit relation of `Γ ≤ SL(2, ℝ)` on `ℍ`. -/
 def OrbitRel (Γ : Subgroup SL(2, ℝ)) (z w : ℍ) : Prop := ∃ γ ∈ Γ, γ • z = w
 
-/-- **Wanted data.** `Γ ≤ SL(2,ℝ)` is (the image of) the norm-1 unit group of a maximal
+/-- **Wanted data.** `Γ ≤ SL(2, ℝ)` is (the image of) the norm-1 unit group of a maximal
 order in an indefinite quaternion *division* algebra over `ℚ`. Supplying this means
 constructing the quaternion algebra, the order, its units, and the real splitting. -/
 opaque IsQuaternionic (Γ : Subgroup SL(2, ℝ)) : Prop

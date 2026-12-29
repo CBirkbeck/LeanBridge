@@ -13,8 +13,8 @@ multiplicity `m(Γ₃g₂⁻¹Γ₂, Γ₂g₁⁻¹Γ₁; Γ₃d⁻¹Γ₁)` (Ta
 `DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`). The two are equal: the first counts the
 left cosets `aΓ₂ ⊆ Γ₁g₁Γ₂` with `a⁻¹d ∈ Γ₂g₂Γ₃`, the second the left cosets `cΓ₂ ⊆ Γ₃g₂⁻¹Γ₂` with
 `dc ∈ Γ₁g₁Γ₂`, and `aΓ₂ ↦ d⁻¹aΓ₂` matches them. (Tau Ceti's `HeckeSlash/Composition.lean` records
-the two counts as different; they run over the two degrees of a double coset, which can differ,
-but the counts themselves agree.)
+the two counts as different; they run over the two degrees of a double coset, which can differ, but
+the counts themselves agree.)
 
 So for a Hecke pair `(Γ, Δ)` and a function `f` on the group with `f(γx) = f(x)` for `γ ∈ Γ`, the
 sum of `f` over the products `aᵥb_w` of the right coset representatives of two double cosets
@@ -31,8 +31,8 @@ only; here they hold in any group.
 
 * `HeckeCoset.rightCosetSum`: the sum `∑_{Γx ⊆ D} f(x)` over the right cosets of a double coset.
 * `HeckeCoset.rightCosetSumLinear`: its linear extension to the Hecke ring.
-* `SiegelUpperHalfSpace.IsHeckeEigenform.eigencharacter`: the eigenvalues of a Hecke eigenform,
-  as a ring homomorphism on the Hecke ring.
+* `SiegelUpperHalfSpace.IsHeckeEigenform.eigencharacter`: the eigenvalues of a Hecke eigenform, as a
+  ring homomorphism on the Hecke ring.
 
 ## Main results
 
@@ -70,10 +70,10 @@ private lemma image_mk_out_mul (P : G → Prop) (hP : ∀ a, ∀ γ ∈ Γ₂, P
     refine ⟨i, (hP _ _ hi).mp ?_, QuotientGroup.eq.mpr hi⟩
     rwa [mul_inv_cancel_left]
 
-/-- **Shimura's multiplicity counted with left cosets equals the one counted with right
-cosets**: `m(Γ₁g₁Γ₂, Γ₂g₂Γ₃; Γ₁dΓ₃) = m(Γ₃g₂⁻¹Γ₂, Γ₂g₁⁻¹Γ₁; Γ₃d⁻¹Γ₁)`. The left side counts the
-left cosets `aΓ₂ ⊆ Γ₁g₁Γ₂` with `a⁻¹d ∈ Γ₂g₂Γ₃`, the right side the left cosets
-`cΓ₂ ⊆ Γ₃g₂⁻¹Γ₂` with `dc ∈ Γ₁g₁Γ₂`, and `aΓ₂ ↦ d⁻¹aΓ₂` matches them. -/
+/-- **Shimura's multiplicity counted with left cosets equals the one counted with right cosets**:
+`m(Γ₁g₁Γ₂, Γ₂g₂Γ₃; Γ₁dΓ₃) = m(Γ₃g₂⁻¹Γ₂, Γ₂g₁⁻¹Γ₁; Γ₃d⁻¹Γ₁)`. The left side counts the left cosets
+`aΓ₂ ⊆ Γ₁g₁Γ₂` with `a⁻¹d ∈ Γ₂g₂Γ₃`, the right side the left cosets `cΓ₂ ⊆ Γ₃g₂⁻¹Γ₂` with
+`dc ∈ Γ₁g₁Γ₂`, and `aΓ₂ ↦ d⁻¹aΓ₂` matches them. -/
 lemma multiplicity_eq_multiplicity_inv (h d : G) [Finite (DecompQuotient Γ₁ Γ₂ g)]
     [Finite (DecompQuotient Γ₂ Γ₃ h)] [Finite (DecompQuotient Γ₃ Γ₂ h⁻¹)]
     [Finite (DecompQuotient Γ₂ Γ₁ g⁻¹)] :
@@ -120,8 +120,8 @@ chosen representatives `aᵥ` (`DoubleCoset.rightCosetRep`); it does not depend 
 noncomputable def rightCosetSum : M :=
   ∑ v : DecompQuotient Γ Γ (D.out : G)⁻¹, f (rightCosetRep D v)
 
-/-- The double coset `Γ(aᵥb_w)Γ` of the product of the right coset representatives `aᵥ` of `D₁`
-and `b_w` of `D₂`, over which the sum of a product of two right coset sums is regrouped. -/
+/-- The double coset `Γ(aᵥb_w)Γ` of the product of the right coset representatives `aᵥ` of `D₁` and
+`b_w` of `D₂`, over which the sum of a product of two right coset sums is regrouped. -/
 noncomputable def pairRightCoset
     (q : DecompQuotient Γ Γ (D₁.out : G)⁻¹ × DecompQuotient Γ Γ (D₂.out : G)⁻¹) :
     HeckeCoset Δ Γ Γ :=
@@ -193,8 +193,8 @@ lemma sum_mul_rightCosetRep (hf : ∀ γ ∈ Γ, ∀ x, f (γ * x) = f x) :
 
 variable (k : Type*) [CommSemiring k] [Module k M]
 
-/-- The **linear extension** `∑_D c_D D ↦ ∑_D c_D ∑_{Γx ⊆ D} f(x)` of
-`HeckeCoset.rightCosetSum` to the Hecke ring `𝓗(Γ, Δ)` with coefficients in `k`. -/
+/-- The **linear extension** `∑_D c_D D ↦ ∑_D c_D ∑_{Γx ⊆ D} f(x)` of `HeckeCoset.rightCosetSum` to
+the Hecke ring `𝓗(Γ, Δ)` with coefficients in `k`. -/
 noncomputable def rightCosetSumLinear : HeckeRing Δ Γ k →ₗ[k] M :=
   Finsupp.linearCombination k fun D ↦ rightCosetSum D f
 
@@ -245,8 +245,8 @@ variable {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℂ V]
 attribute [local instance] Fintype.ofFinite
 
 open scoped Classical in
-/-- The slash `F ∣_ρ x` of a `Γ`-invariant function `F` by the elements `x` of `Δ`, and `0` off
-`Δ`; it only depends on the right coset `Γx`. -/
+/-- The slash `F ∣_ρ x` of a `Γ`-invariant function `F` by the elements `x` of `Δ`, and `0` off `Δ`;
+it only depends on the right coset `Γx`. -/
 noncomputable def slashOn (x : GL (Fin n ⊕ Fin n) ℚ) : SiegelUpperHalfSpace (Fin n) → V :=
   if hx : x ∈ Δ then heckeMonoidSlash ρ ⟨x, hx⟩ F else 0
 

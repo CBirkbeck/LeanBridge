@@ -688,8 +688,8 @@ private lemma integrableOn_peterssonIntegrand_heckeMonoidSlash
     rw [lintegral_finsetSum' _ fun v _ ↦ hm (heckeTerm x v)]
     exact ENNReal.sum_lt_top.mpr fun v _ ↦ lintegral_siegelSet_peterssonIntegrand_lt_top _ hb hF hG
 
-/-- The double coset of the adjoint `x^* = r(x) x⁻¹` of a representative `x` of a double coset
-`D`. It does not depend on the representative (`SiegelUpperHalfSpace.heckeAdjointCoset_mk`). -/
+/-- The double coset of the adjoint `x^* = r(x) x⁻¹` of a representative `x` of a double coset `D`.
+It does not depend on the representative (`SiegelUpperHalfSpace.heckeAdjointCoset_mk`). -/
 noncomputable def heckeAdjointCoset
     (D : HeckeCoset (heckeMonoid (Fin 2)) (heckeGamma (Fin 2)) (heckeGamma (Fin 2))) :
     HeckeCoset (heckeMonoid (Fin 2)) (heckeGamma (Fin 2)) (heckeGamma (Fin 2)) :=
@@ -826,8 +826,8 @@ lemma peterssonProduct_heckeOperator (hadm : IsAdmissibleForm (rhoKJ k j) c)
     (isModerateForm_rhoKJ k c) hadm D hF hG
     (isFundamentalDomain_fundamentalDomain (isArithmetic_integral (Fin 2)))
 
-/-- **The Hecke operator `T(p)` is self-adjoint on `M_{j,k}(Γ₂)`**:
-`⟨T(p) F, G⟩ = ⟨F, T(p) G⟩` for a modular form `F`, a cusp form `G` and an admissible form `c`. -/
+/-- **The Hecke operator `T(p)` is self-adjoint on `M_{j,k}(Γ₂)`**: `⟨T(p) F, G⟩ = ⟨F, T(p) G⟩` for
+a modular form `F`, a cusp form `G` and an admissible form `c`. -/
 lemma peterssonProduct_heckeT (hadm : IsAdmissibleForm (rhoKJ k j) c) (p : ℕ) (hp : p.Prime)
     {F G : slashInvariants (rhoKJ k j)}
     (hF : (F : SiegelUpperHalfSpace (Fin 2) → Sym[ℂ]^j (Fin 2 → ℂ)) ∈
@@ -839,8 +839,8 @@ lemma peterssonProduct_heckeT (hadm : IsAdmissibleForm (rhoKJ k j) c) (p : ℕ) 
         (heckeOperator (rhoKJ k j) (heckeT _ p hp) G) := by
   rw [peterssonProduct_heckeOperator hadm _ hF hG, heckeAdjointCoset_heckeT]
 
-/-- **The Hecke operators preserve `N_{j,k}(Γ₂)`** (LMFDB `mf.siegel.subspace.degree.two`), in
-every weight: `⟨T_D F, G⟩ = ⟨F, T_{D^*} G⟩ = 0` for `F ∈ N_{j,k}(Γ₂)` and a cusp form `G`, the Hecke
+/-- **The Hecke operators preserve `N_{j,k}(Γ₂)`** (LMFDB `mf.siegel.subspace.degree.two`), in every
+weight: `⟨T_D F, G⟩ = ⟨F, T_{D^*} G⟩ = 0` for `F ∈ N_{j,k}(Γ₂)` and a cusp form `G`, the Hecke
 operators preserving the cusp forms. -/
 lemma heckeOperator_mem_cuspFormsOrthogonalKJ (hadm : IsAdmissibleForm (rhoKJ k j) c)
     (D : HeckeCoset (heckeMonoid (Fin 2)) (heckeGamma (Fin 2)) (heckeGamma (Fin 2)))

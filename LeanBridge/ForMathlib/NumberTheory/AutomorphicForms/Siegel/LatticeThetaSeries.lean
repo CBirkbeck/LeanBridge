@@ -23,8 +23,7 @@ equal to `det(D)^{m/2+2}` on the Siegel parabolic subgroup and to `1` at `ι₁(
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.latticeTheta` (LMFDB `mf.siegel.theta_series`): the theta series
-  `θ_{Q,P}`.
+* `SiegelUpperHalfSpace.latticeTheta` (LMFDB `mf.siegel.theta_series`): the theta series `θ_{Q,P}`.
 * `SiegelUpperHalfSpace.IsPluriharmonic` (LMFDB `mf.siegel.theta_series`): pluriharmonic
   polynomials.
 -/

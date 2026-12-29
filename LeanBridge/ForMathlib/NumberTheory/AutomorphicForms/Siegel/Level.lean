@@ -32,8 +32,8 @@ def integral : Subgroup (symplecticGroup l ℚ) :=
 
 variable {l} in
 /-- A subgroup `Γ` of `Sp(2g, ℚ)` is **arithmetic** if it is commensurable with `Sp(2g, ℤ)`: both
-`Γ ∩ Sp(2g, ℤ)` has finite index in `Γ` and in `Sp(2g, ℤ)`. The LMFDB's Siegel modular forms live
-on arithmetic subgroups (LMFDB `mf.siegel`). -/
+`Γ ∩ Sp(2g, ℤ)` has finite index in `Γ` and in `Sp(2g, ℤ)`. The LMFDB's Siegel modular forms live on
+arithmetic subgroups (LMFDB `mf.siegel`). -/
 def IsArithmetic : Prop :=
   Γ.Commensurable (integral l)
 
@@ -43,8 +43,8 @@ lemma isArithmetic_integral : IsArithmetic (integral l) :=
 variable {l} in
 /-- A subgroup `Γ` of `Sp(2g, ℚ)` is a **congruence subgroup of level `N`** (LMFDB
 `group.sp2gr.subgroup.congn`, `mf.siegel.level`) if it contains the principal congruence subgroup
-`Γ(N)`; a Siegel modular form on such a `Γ` is said to be of level `N`. The level is not unique:
-a congruence subgroup of level `N` is also one of every multiple of `N`. The LMFDB's level is
+`Γ(N)`; a Siegel modular form on such a `Γ` is said to be of level `N`. The level is not unique: a
+congruence subgroup of level `N` is also one of every multiple of `N`. The LMFDB's level is
 positive: for `N = 0`, `Γ(0)` is trivial and every subgroup has level `0`. -/
 def IsCongruenceOfLevel : Prop :=
   (Gamma l N).map (map (Int.castRingHom ℚ)) ≤ Γ

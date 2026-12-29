@@ -89,10 +89,10 @@ def etaSp : symplecticGroup (Fin 2) ℚ :=
     ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
       simp [etaDiag, diagSimilitude, J]⟩
 
-/-- **The level raising operator `η` maps `S_ρ(K(M))` to `S_ρ(K(Mp²))`** when the slash operator
-of `GSp(4, ℚ)⁺` preserves holomorphy, as it does for the holomorphic representations `ρ` of the
-LMFDB: `ηF = F ∣_ρ η` (`SiegelUpperHalfSpace.coe_levelRaisingEta`) is `K(Mp²)`-invariant,
-holomorphic, and a cusp form since `η ∈ Sp(4, ℚ)`. -/
+/-- **The level raising operator `η` maps `S_ρ(K(M))` to `S_ρ(K(Mp²))`** when the slash operator of
+`GSp(4, ℚ)⁺` preserves holomorphy, as it does for the holomorphic representations `ρ` of the LMFDB:
+`ηF = F ∣_ρ η` (`SiegelUpperHalfSpace.coe_levelRaisingEta`) is `K(Mp²)`-invariant, holomorphic, and
+a cusp form since `η ∈ Sp(4, ℚ)`. -/
 lemma levelRaisingEta_mem_paramodularCuspForms
     (hρ : ∀ α f, IsHolomorphic f → IsHolomorphic (gspSlash ρ α f))
     (hF : (F : SiegelUpperHalfSpace (Fin 2) → V) ∈ paramodularCuspForms ρ M) :

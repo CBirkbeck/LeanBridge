@@ -12,18 +12,18 @@ the character `χ` of the embedded form, and `i` distinguishes the embeddings wi
 character.
 
 The Conrey index `n` of `χ` is `DirichletCharacter.lmfdbConreyIndex`, built on Tau Ceti's Conrey
-labelling `TauCeti.conreyCharacter`. It determines `χ`, and with it the part `N.a` of the label:
-the Galois orbit labelled `N.a` is that of the character `χ_N(n, ·)` of Conrey label `N.n`. The
-label `x` of the Galois orbit of `f` and the index `i` remain database numberings: the knowl
-specifies neither the ordering of the Galois orbits of Siegel newforms (the knowl
+labelling `TauCeti.conreyCharacter`. It determines `χ`, and with it the part `N.a` of the label: the
+Galois orbit labelled `N.a` is that of the character `χ_N(n, ·)` of Conrey label `N.n`. The label
+`x` of the Galois orbit of `f` and the index `i` remain database numberings: the knowl specifies
+neither the ordering of the Galois orbits of Siegel newforms (the knowl
 `mf.siegel.hecke_galois_orbit` that it links does not exist) nor that of the embeddings.
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.EmbeddedNewformLabel` (LMFDB `mf.siegel.label`): the mathematically
-  defined part `g.F.N.k₁…k_d.a.n` of the label of an embedded Siegel newform.
-* `SiegelUpperHalfSpace.embeddedNewformLabel` (LMFDB `mf.siegel.label`): that of an embedded
-  newform in `S_k^new(Γ_F(N), χ)`.
+* `SiegelUpperHalfSpace.EmbeddedNewformLabel` (LMFDB `mf.siegel.label`): the mathematically defined
+  part `g.F.N.k₁…k_d.a.n` of the label of an embedded Siegel newform.
+* `SiegelUpperHalfSpace.embeddedNewformLabel` (LMFDB `mf.siegel.label`): that of an embedded newform
+  in `S_k^new(Γ_F(N), χ)`.
 
 ## Main results
 
@@ -49,9 +49,9 @@ structure EmbeddedNewformLabel where
 variable (g : ℕ) (F : Family) (N : ℕ) (k : List ℕ) (χ ψ : DirichletCharacter ℂ N)
 
 /-- The mathematically defined part `g.F.N.k₁…k_d.a.n` of the **label** `g.F.N.k₁…k_d.a.x.n.i`
-(LMFDB `mf.siegel.label`) of a modular form over `ℂ` of degree `g` in `S_k^new(Γ_F(N), χ)`, given
-by an embedding of the coefficient field of a Siegel newform into `ℂ`: the part `g.F.N.k₁…k_d.a` of
-the label of the newform (`newformLabel`) and the Conrey index `n` of `χ`
+(LMFDB `mf.siegel.label`) of a modular form over `ℂ` of degree `g` in `S_k^new(Γ_F(N), χ)`, given by
+an embedding of the coefficient field of a Siegel newform into `ℂ`: the part `g.F.N.k₁…k_d.a` of the
+label of the newform (`newformLabel`) and the Conrey index `n` of `χ`
 (`DirichletCharacter.lmfdbConreyIndex`), so that `N.n` is the Conrey label of `χ`. -/
 noncomputable def embeddedNewformLabel : EmbeddedNewformLabel where
   newformLabel := newformLabel g F N k χ

@@ -5,30 +5,29 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
 /-!
 # The vanishing of `N_{j,0}(Γ₂)` for `j > 0`
 
-Let `F ∈ M_{j,0}(Γ₂)` have weight `Sym^j` (`k = 0`) and Fourier coefficients `a`, and let `ψ₀`,
-`ψ₁` be the linear forms on `Sym^j(ℂ²)` reading off the constant and linear coefficients of the
-dehomogenisation `u₁ ⋯ u_j ↦ ∏ᵢ (uᵢ₀ + uᵢ₁ X)`. The Witt restriction `τ₂ ↦ ψ₀(F(diag(τ₁, τ₂)))` is
-a modular form of weight `0`, hence the constant `Φ(F)(τ₁)`. The derivative
+Let `F ∈ M_{j,0}(Γ₂)` have weight `Sym^j` (`k = 0`) and Fourier coefficients `a`, and let `ψ₀`, `ψ₁`
+be the linear forms on `Sym^j(ℂ²)` reading off the constant and linear coefficients of the
+dehomogenisation `u₁ ⋯ u_j ↦ ∏ᵢ (uᵢ₀ + uᵢ₁ X)`. The Witt restriction `τ₂ ↦ ψ₀(F(diag(τ₁, τ₂)))` is a
+modular form of weight `0`, hence the constant `Φ(F)(τ₁)`. The derivative
 `D(τ₁, τ₂) = ∂_z ψ₁(F(τ₁, z; z, τ₂))` at `z = 0` is the series
-`∑ ψ₁(a(n)) 2πi 2n₀₁ e^{2πi(n₀₀ τ₁ + n₁₁ τ₂)}`, holomorphic and bounded at `i∞` in `τ₂`, with
-limit `0`; the second embedding of `g = (a, b; c, d) ∈ SL(2, ℤ)` has automorphy factor
+`∑ ψ₁(a(n)) 2πi 2n₀₁ e^{2πi(n₀₀ τ₁ + n₁₁ τ₂)}`, holomorphic and bounded at `i∞` in `τ₂`, with limit
+`0`; the second embedding of `g = (a, b; c, d) ∈ SL(2, ℤ)` has automorphy factor
 `(1, 0; cz, cτ₂ + d)`, on which `ψ₁ ∘ Sym^j` is `jcz ψ₀ + (cτ₂ + d) ψ₁`, and differentiating the
 transformation law of `F` in `z` at `z = 0` gives
 `D(τ₁, gτ₂) = (cτ₂ + d)² D(τ₁, τ₂) + jc(cτ₂ + d) Φ(F)(τ₁)`. This is the transformation law of a
 multiple of `E₂`, which transforms with the correction `-κc(cτ₂ + d)`, `κ = 2πi / 2ζ(2)`, so
-`D(τ₁, ·) + (j Φ(F)(τ₁) / κ) E₂` is a modular form of weight `2` on `SL(2, ℤ)`, hence `0`. Its
-limit at `i∞` is `j Φ(F)(τ₁) / κ`, so `Φ(F) = 0` for `j > 0`, and `N_{j,0}(Γ₂) = 0`, the Siegel
-operator being injective on it.
+`D(τ₁, ·) + (j Φ(F)(τ₁) / κ) E₂` is a modular form of weight `2` on `SL(2, ℤ)`, hence `0`. Its limit
+at `i∞` is `j Φ(F)(τ₁) / κ`, so `Φ(F) = 0` for `j > 0`, and `N_{j,0}(Γ₂) = 0`, the Siegel operator
+being injective on it.
 
 Together with `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWitt` (`k = 2`
 and `k < 0`) and the known vanishing for odd `k`, this proves `N_{j,k}(Γ₂) = 0` for every `k < 4`
 apart from `(j, k) = (0, 0)`, where `N_{0,0}(Γ₂)` is the space of constants (not proved here). This
 is the claim behind the corrected range `k > 4` and `(j, k) = (0, 4)` of the decomposition
-`N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)` of the knowl `mf.siegel.subspace.degree.two`, the
-weights `(10, 2)`, `(12, 0)` and `(16, -2)` among them. In these weights `E_{j,k}(Γ₂)` vanishes
-for `j > 0` (`SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ_eq_bot`), but `E_{0,k}(Γ₂)` and
-`KE_{j,k}(Γ₂)`, spanned by series shown to converge only for `k > 3` and `k > 4`, are not shown to
-vanish.
+`N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)` of the knowl `mf.siegel.subspace.degree.two`, the weights
+`(10, 2)`, `(12, 0)` and `(16, -2)` among them. In these weights `E_{j,k}(Γ₂)` vanishes for `j > 0`
+(`SiegelUpperHalfSpace.siegelEisensteinSubspaceKJ_eq_bot`), but `E_{0,k}(Γ₂)` and `KE_{j,k}(Γ₂)`,
+spanned by series shown to converge only for `k > 3` and `k > 4`, are not shown to vanish.
 
 ## Main definitions
 
@@ -338,10 +337,10 @@ private noncomputable def e2Correction : ℂ :=
 private lemma e2Correction_ne_zero : e2Correction ≠ 0 :=
   div_ne_zero (mul_ne_zero (by norm_num) I_ne_zero) (ofReal_ne_zero.mpr Real.pi_ne_zero)
 
-/-- **`Φ(F) = 0` for `F ∈ M_{j,0}(Γ₂)` with `j > 0`**: the Witt restriction `ψ₀(F(diag(τ₁, ·)))`
-is a modular form of weight `0`, hence the constant `Φ(F)(τ₁)`, and then
-`D(τ₁, ·) + (j Φ(F)(τ₁) / κ) E₂`, `κ = 2πi / 2ζ(2)`, is a modular form of weight `2` on
-`SL(2, ℤ)`, hence `0`; its limit `j Φ(F)(τ₁) / κ` at `i∞` vanishes. -/
+/-- **`Φ(F) = 0` for `F ∈ M_{j,0}(Γ₂)` with `j > 0`**: the Witt restriction `ψ₀(F(diag(τ₁, ·)))` is
+a modular form of weight `0`, hence the constant `Φ(F)(τ₁)`, and then
+`D(τ₁, ·) + (j Φ(F)(τ₁) / κ) E₂`, `κ = 2πi / 2ζ(2)`, is a modular form of weight `2` on `SL(2, ℤ)`,
+hence `0`; its limit `j Φ(F)(τ₁) / κ` at `i∞` vanishes. -/
 lemma siegelOperatorSeries_eq_zero_of_weight_zero (hF : F ∈ modularFormsKJ 0 j (integral (Fin 2)))
     (hb : HasSiegelFourierExpansion (integral (Fin 2)) F b) (hj : j ≠ 0) :
     siegelOperatorSeries b τ₁ = 0 := by
@@ -436,12 +435,11 @@ lemma cuspFormsOrthogonalKJ_eq_bot_of_weight_zero (hadm : IsAdmissibleForm (rhoK
   cuspFormsOrthogonalKJ_eq_bot_of_forall_siegelOperatorSeries_eq_zero hadm hpos fun _ hG _ ha τ' ↦
     siegelOperatorSeries_eq_zero_of_weight_zero τ' hG ha hj
 
-/-- **`N_{j,k}(Γ₂) = 0` for `k < 4` and `(j, k) ≠ (0, 0)`** (LMFDB
-`mf.siegel.subspace.degree.two`), for an admissible positive definite form `c`: for odd `k`
-there are no non-cusp forms, for `k = 2` and `k < 0` the Witt restrictions vanish, and for `k = 0`
-the Siegel operator vanishes by the comparison with `E₂`. This is the claim behind the corrected
-range `k > 4` and `(j, k) = (0, 4)` of the decomposition
-`N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)`. -/
+/-- **`N_{j,k}(Γ₂) = 0` for `k < 4` and `(j, k) ≠ (0, 0)`** (LMFDB `mf.siegel.subspace.degree.two`),
+for an admissible positive definite form `c`: for odd `k` there are no non-cusp forms, for `k = 2`
+and `k < 0` the Witt restrictions vanish, and for `k = 0` the Siegel operator vanishes by the
+comparison with `E₂`. This is the claim behind the corrected range `k > 4` and `(j, k) = (0, 4)` of
+the decomposition `N_{j,k}(Γ₂) = E_{j,k}(Γ₂) ⊕ KE_{j,k}(Γ₂)`. -/
 lemma cuspFormsOrthogonalKJ_eq_bot_of_lt_four (hadm : IsAdmissibleForm (rhoKJ k j) c)
     (hpos : ∀ v, v ≠ 0 → 0 < c v v) (hk : k < 4) (hjk : j ≠ 0 ∨ k ≠ 0) :
     cuspFormsOrthogonalKJ (integral (Fin 2)) k j c = ⊥ := by

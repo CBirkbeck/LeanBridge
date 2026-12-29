@@ -7,8 +7,8 @@ Roberts and Schmidt (*On modular forms for the paramodular group*, in *Automorph
 functions*, World Scientific 2006, §4, equation (10);
 https://sites.math.unt.edu/~schmidt/papers/arakawa.pdf) define the level raising operator
 `θ_p F = ∑_γ F ∣_k diag(1, 1, p⁻¹, p⁻¹) ι(γ)` from `M_k(K(M))` to `M_k(K(Mp))`, the sum running over
-`γ ∈ Γ₀(p) \ SL(2, ℤ)`, where `ι(a, b; c, d)` is `(a, b; c, d)` acting on the coordinates
-`(e₁, f₁)` and trivially on `(e₂, f₂)`. This file proves that, for a prime `p`, the double coset
+`γ ∈ Γ₀(p) \ SL(2, ℤ)`, where `ι(a, b; c, d)` is `(a, b; c, d)` acting on the coordinates `(e₁, f₁)`
+and trivially on `(e₂, f₂)`. This file proves that, for a prime `p`, the double coset
 `K(M) diag(p, p, 1, 1) K(Mp)` is the disjoint union of the `p + 1` right cosets
 `K(M) diag(p, p, 1, 1) ι(γ)`, `γ = (1, 0; c, 1)` for `0 ≤ c < p` and `γ = (0, -1; 1, 0)`, so that
 the double coset operator `SiegelUpperHalfSpace.levelRaisingThetaPrime` is
@@ -25,9 +25,8 @@ and `M₀` coprime, in
 `θ` and `θ'` of the two existing operators are swapped with respect to Roberts and Schmidt.
 
 The file then proves that `θ_p` maps the cusp forms `S_ρ(K(M))` to `S_ρ(K(Mp))` when the slash
-operator preserves holomorphy: each term is `(F ∣ diag(p, p, 1, 1)) ∣ ι(γ)`, and
-`diag(p, p, 1, 1)`, which acts by `τ ↦ pτ`, preserves the vanishing of the Siegel operator and
-normalises `Sp(4, ℚ)`.
+operator preserves holomorphy: each term is `(F ∣ diag(p, p, 1, 1)) ∣ ι(γ)`, and `diag(p, p, 1, 1)`,
+which acts by `τ ↦ pτ`, preserves the vanishing of the Siegel operator and normalises `Sp(4, ℚ)`.
 
 ## Main definitions
 
@@ -41,18 +40,18 @@ normalises `Sp(4, ℚ)`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.thetaPrimeDiag_mul_mul_inv_mem_heckeGammaOf`: `diag(p, p, 1, 1)`
-  conjugates the elements of `K(Mp)` with `(f₁, e₁)`-entry divisible by `p` into `K(M)`.
+* `SiegelUpperHalfSpace.thetaPrimeDiag_mul_mul_inv_mem_heckeGammaOf`: `diag(p, p, 1, 1)` conjugates
+  the elements of `K(Mp)` with `(f₁, e₁)`-entry divisible by `p` into `K(M)`.
 * `SiegelUpperHalfSpace.doubleCoset_thetaPrimeDiag`:
   `K(M) diag(p, p, 1, 1) K(Mp) = ⋃_γ K(M) diag(p, p, 1, 1) ι(γ)`.
 * `SiegelUpperHalfSpace.thetaRep_injective`: these right cosets are pairwise distinct.
-* `SiegelUpperHalfSpace.coe_levelRaisingThetaPrime`: `levelRaisingThetaPrime` is the operator
-  `θ_p` of Roberts and Schmidt, `F ↦ ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)`.
+* `SiegelUpperHalfSpace.coe_levelRaisingThetaPrime`: `levelRaisingThetaPrime` is the operator `θ_p`
+  of Roberts and Schmidt, `F ↦ ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)`.
 * `SiegelUpperHalfSpace.SiegelOperatorVanishes.heckeMonoidSlash_thetaPrimeDiag`,
   `SiegelUpperHalfSpace.IsCuspForm.heckeMonoidSlash_thetaPrimeDiag`: the slash operator of
   `diag(p, p, 1, 1)` preserves the vanishing of the Siegel operator and cusp forms.
-* `SiegelUpperHalfSpace.levelRaisingThetaPrime_mem_paramodularCuspForms`: `θ_p` maps `S_ρ(K(M))`
-  to `S_ρ(K(Mp))` when the slash operator preserves holomorphy.
+* `SiegelUpperHalfSpace.levelRaisingThetaPrime_mem_paramodularCuspForms`: `θ_p` maps `S_ρ(K(M))` to
+  `S_ρ(K(Mp))` when the slash operator preserves holomorphy.
 -/
 
 open Filter Matrix Sum
@@ -64,8 +63,8 @@ namespace SiegelUpperHalfSpace
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (GL (Fin 2) ℂ) V)
     (M p : ℕ+)
 
-/-- The integral matrix `ι(a, b; c, d)` of `(a, b; c, d)`, acting on the coordinates `(e₁, f₁)`
-and trivially on `(e₂, f₂)`. -/
+/-- The integral matrix `ι(a, b; c, d)` of `(a, b; c, d)`, acting on the coordinates `(e₁, f₁)` and
+trivially on `(e₂, f₂)`. -/
 def iotaMatrix (a b c d : ℤ) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ :=
   fromBlocks (diagonal ![a, 1]) (diagonal ![b, 0]) (diagonal ![c, 0]) (diagonal ![d, 1])
 
@@ -285,8 +284,8 @@ lemma coe_spToGSpPlusGL (γ : symplecticGroup (Fin 2) ℚ) :
     (spToGSpPlusGL γ : GL (Fin 2 ⊕ Fin 2) ℚ) = spRatToGL (Fin 2) γ :=
   rfl
 
-/-- `ι(γ)` for the representatives `γ` of `Γ₀(p) \ SL(2, ℤ)` (`SiegelUpperHalfSpace.thetaIota`),
-as an element of `Sp(4, ℚ)`. -/
+/-- `ι(γ)` for the representatives `γ` of `Γ₀(p) \ SL(2, ℤ)` (`SiegelUpperHalfSpace.thetaIota`), as
+an element of `Sp(4, ℚ)`. -/
 def thetaIotaSp (i : Option (Fin p)) : symplecticGroup (Fin 2) ℚ :=
   SymplecticGroup.paramodularConj ![1, 1] ⟨thetaIota p i, thetaIota_mem_paramodularGL p 1 i⟩
 
@@ -394,8 +393,8 @@ lemma doubleCoset_thetaPrimeDiag (hp : (p : ℕ).Prime) :
 
 /-- **The right cosets `K(M) diag(p, p, 1, 1) ι(γ)` are pairwise distinct**: if
 `y diag(p, p, 1, 1) ι(γ') = diag(p, p, 1, 1) ι(γ)` with `y ∈ K(M)`, the `(f₁, e₁)`- and
-`(f₁, f₁)`-entries of `y` are integers, and comparing the `(f₁, e₁)`- and `(f₁, f₁)`-entries of
-both sides forces `γ = γ'`. -/
+`(f₁, f₁)`-entries of `y` are integers, and comparing the `(f₁, e₁)`- and `(f₁, f₁)`-entries of both
+sides forces `γ = γ'`. -/
 lemma thetaRep_injective (hp : (p : ℕ).Prime) :
     Function.Injective fun i ↦ MulOpposite.op (thetaRep p i : GL (Fin 2 ⊕ Fin 2) ℚ) •
       (heckeGammaOf (paramodularLevel M) : Set (GL (Fin 2 ⊕ Fin 2) ℚ)) := by
@@ -460,8 +459,8 @@ lemma thetaRep_injective (hp : (p : ℕ).Prime) :
 
 /-- **The level raising operator `θ_p` of Roberts and Schmidt**: the double coset operator
 `SiegelUpperHalfSpace.levelRaisingThetaPrime` of `K(M) diag(p, p, 1, 1) K(Mp)` is
-`F ↦ ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)` over the representatives `γ = (1, 0; c, 1)`, `0 ≤ c < p`,
-and `γ = (0, -1; 1, 0)` of `Γ₀(p) \ SL(2, ℤ)` (Roberts–Schmidt, equation (10)). -/
+`F ↦ ∑_γ F ∣_ρ diag(p, p, 1, 1) ι(γ)` over the representatives `γ = (1, 0; c, 1)`, `0 ≤ c < p`, and
+`γ = (0, -1; 1, 0)` of `Γ₀(p) \ SL(2, ℤ)` (Roberts–Schmidt, equation (10)). -/
 lemma coe_levelRaisingThetaPrime (hp : (p : ℕ).Prime)
     (F : slashInvariantsOf ρ (gspPlusGL (Fin 2)) (heckeGammaOf (paramodularLevel M))) :
     (levelRaisingThetaPrime ρ M p F : SiegelUpperHalfSpace (Fin 2) → V) =
@@ -563,10 +562,10 @@ private lemma isCuspForm_sum {ι : Type*} (s : Finset ι) {f : ι → SiegelUppe
       rw [slash_zero]
       exact siegelOperatorVanishes_zero) hf
 
-/-- **The level raising operator `θ_p` maps `S_ρ(K(M))` to `S_ρ(K(Mp))`** when the slash
-operator of `GSp(4, ℚ)⁺` preserves holomorphy, as it does for the holomorphic representations `ρ`
-of the LMFDB: `θ_p F = ∑_γ (F ∣_ρ diag(p, p, 1, 1)) ∣_ρ ι(γ)` is `K(Mp)`-invariant, holomorphic,
-and a cusp form, the slash operator of `diag(p, p, 1, 1)` preserving cusp forms. -/
+/-- **The level raising operator `θ_p` maps `S_ρ(K(M))` to `S_ρ(K(Mp))`** when the slash operator of
+`GSp(4, ℚ)⁺` preserves holomorphy, as it does for the holomorphic representations `ρ` of the LMFDB:
+`θ_p F = ∑_γ (F ∣_ρ diag(p, p, 1, 1)) ∣_ρ ι(γ)` is `K(Mp)`-invariant, holomorphic, and a cusp form,
+the slash operator of `diag(p, p, 1, 1)` preserving cusp forms. -/
 lemma levelRaisingThetaPrime_mem_paramodularCuspForms (hp : (p : ℕ).Prime)
     (hρ : ∀ α f, IsHolomorphic f → IsHolomorphic (gspSlash ρ α f))
     {F : slashInvariantsOf ρ (gspPlusGL (Fin 2)) (heckeGammaOf (paramodularLevel M))}

@@ -95,7 +95,7 @@ lemma symm_circleMap_div_notMem :
     D.eq_of_symm_mem _ (D.circleMap_div_mem_closedBall s θ) h
 
 /-- **Polar coordinates** on a disc isolating `b` in `B`, without its centre: for the chart `e` and
-the radius `r` of the disc, the map `(s,θ) ↦ e⁻¹(e b + r / (1 + s²) exp(iθ))` from the plane to
+the radius `r` of the disc, the map `(s, θ) ↦ e⁻¹(e b + r / (1 + s²) exp(iθ))` from the plane to
 `Y - B`. The line `s = 0` goes to the boundary circle. -/
 noncomputable def polarMap : C(ℝ × ℝ, ↥Bᶜ) where
   toFun p := ⟨D.chart.symm (circleMap (D.chart b) (D.radius / (1 + p.1 ^ 2)) p.2),
@@ -106,20 +106,20 @@ noncomputable def polarMap : C(ℝ × ℝ, ↥Bᶜ) where
     exact (D.chart.continuousOn_symm.comp_continuous h fun p ↦
       D.closedBall_subset_target <| D.circleMap_div_mem_closedBall p.1 p.2).subtype_mk _
 
-lemma polarMap_zero_left : D.polarMap (0,θ) =
+lemma polarMap_zero_left : D.polarMap (0, θ) =
     ⟨D.chart.symm (circleMap (D.chart b) D.radius θ), D.symm_circleMap_notMem θ⟩ := by
   simp [polarMap]
 
-lemma polarMap_add_natCast_mul : D.polarMap (s,θ + n * (2 * π)) = D.polarMap (s,θ) :=
+lemma polarMap_add_natCast_mul : D.polarMap (s, θ + n * (2 * π)) = D.polarMap (s, θ) :=
   Subtype.ext <| congrArg D.chart.symm <| (periodic_circleMap _ _).nat_mul n θ
 
 variable {s n} in
 /-- If a lift of polar coordinates closes up after `n` turns over one circle around the centre, then
 it does so over all of them. -/
 lemma lift_polarMap_natCast_mul (hf : IsCoveringMap (Bᶜ.restrictPreimage f))
-    (hF : Bᶜ.restrictPreimage f ∘ F = D.polarMap) (h : F (s,n * (2 * π)) = F (s,0)) (t : ℝ) :
-    F (t,n * (2 * π)) = F (t,0) := by
-  refine congrFun (hf.eq_of_comp_eq (g₁ := fun t ↦ F (t,n * (2 * π))) (g₂ := fun t ↦ F (t,0))
+    (hF : Bᶜ.restrictPreimage f ∘ F = D.polarMap) (h : F (s, n * (2 * π)) = F (s, 0)) (t : ℝ) :
+    F (t, n * (2 * π)) = F (t, 0) := by
+  refine congrFun (hf.eq_of_comp_eq (g₁ := fun t ↦ F (t, n * (2 * π))) (g₂ := fun t ↦ F (t, 0))
     (by fun_prop) (by fun_prop) (funext fun t ↦ ?_) s h) t
   exact (congrFun hF _).trans <| .trans (by simpa using D.polarMap_add_natCast_mul t 0 n)
     (congrFun hF _).symm
@@ -130,7 +130,7 @@ if and only if `m` divides `n`. -/
 lemma exists_lift_polarMap (hf : IsCoveringMap (Bᶜ.restrictPreimage f)) (he₀ : 0 ∈ e.target)
     (hm : m ≠ 0) (he : ∀ z ∈ e.source, f z ∈ D.chart.source ∧ D.chart (f z) - D.chart b = e z ^ m) :
     ∃ F : C(ℝ × ℝ, f ⁻¹' Bᶜ), Bᶜ.restrictPreimage f ∘ F = D.polarMap ∧
-      ∀ n : ℕ, m ∣ n ↔ F (0,n * (2 * π)) = F (0,0) := by
+      ∀ n : ℕ, m ∣ n ↔ F (0, n * (2 * π)) = F (0, 0) := by
   rcases isOpen_iff.mp e.open_target 0 he₀ with ⟨δ, hδ, hδe⟩
   rcases exists_between (lt_min hδ <| lt_min one_pos D.radius_pos) with ⟨w, hw₀, hw⟩
   rw [lt_min_iff, lt_min_iff] at hw
@@ -140,7 +140,7 @@ lemma exists_lift_polarMap (hf : IsCoveringMap (Bᶜ.restrictPreimage f)) (he₀
   have hs : D.radius / (1 + s ^ 2) = w ^ m := by
     rw [sq_sqrt <| sub_nonneg.mpr hwm, add_sub_cancel, div_div_cancel₀ D.radius_pos.ne']
   have hwe (θ : ℝ) : circleMap 0 w θ ∈ e.target := hδe <| by simp [abs_of_pos hw₀, hw.1]
-  have hfe (θ : ℝ) : f (e.symm (circleMap 0 w (θ / m))) = D.polarMap (s,θ) := by
+  have hfe (θ : ℝ) : f (e.symm (circleMap 0 w (θ / m))) = D.polarMap (s, θ) := by
     rcases he _ (e.map_target <| hwe <| θ / m) with ⟨h, h'⟩
     rw [e.right_inv (hwe _), circleMap_zero_pow, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hm), ← hs,
       ← circleMap_sub_center (D.chart b) (_ / _), sub_left_inj] at h'
@@ -148,15 +148,15 @@ lemma exists_lift_polarMap (hf : IsCoveringMap (Bᶜ.restrictPreimage f)) (he₀
     rfl
   let g : ℝ → f ⁻¹' Bᶜ := fun θ ↦ ⟨e.symm (circleMap 0 w (θ / m)), by
     rw [mem_preimage, hfe]
-    exact (D.polarMap (s,θ)).2⟩
+    exact (D.polarMap (s, θ)).2⟩
   have hg : Continuous g :=
     (e.continuousOn_symm.comp_continuous (by fun_prop) fun θ ↦ hwe _).subtype_mk _
-  rcases (hf.existsUnique_continuousMap_lifts D.polarMap (s,0) (g 0) <|
+  rcases (hf.existsUnique_continuousMap_lifts D.polarMap (s, 0) (g 0) <|
     Subtype.ext <| hfe 0).exists with ⟨F, hF₀, hF⟩
-  have hFg (θ : ℝ) : F (s,θ) = g θ :=
+  have hFg (θ : ℝ) : F (s, θ) = g θ :=
     congrFun (hf.eq_of_comp_eq (by fun_prop) hg (funext fun θ ↦ (congrFun hF _).trans
       (Subtype.ext <| hfe θ).symm) 0 hF₀) θ
-  have hFs (n : ℕ) : F (s,n * (2 * π)) = F (s,0) ↔ m ∣ n := by
+  have hFs (n : ℕ) : F (s, n * (2 * π)) = F (s, 0) ↔ m ∣ n := by
     rw [hFg, hFg, Subtype.ext_iff, e.symm.injOn.eq_iff (hwe _) (hwe _), zero_div,
       circleMap_natCast_mul_div_eq_iff hw₀.ne' hm]
   exact ⟨F, hF, fun n ↦ ⟨fun h ↦ D.lift_polarMap_natCast_mul hf hF ((hFs n).mpr h) 0, fun h ↦
@@ -167,18 +167,18 @@ the starting point of the boundary circle of `D`, the permutation of the fibre g
 leads to the point of `F` after `n` turns. -/
 lemma coe_iterate_monodromyPerm_loop (hf : IsCoveringMap (Bᶜ.restrictPreimage f))
     (hF : Bᶜ.restrictPreimage f ∘ F = D.polarMap)
-    (hF₀ : Bᶜ.restrictPreimage f (F (0,0)) = D.basePoint) :
-    ((hf.monodromyPerm D.basePoint (.fromPath (.mk D.loop)))^[n] ⟨F (0,0), hF₀⟩ : f ⁻¹' Bᶜ) =
-      F (0,n * (2 * π)) := by
+    (hF₀ : Bᶜ.restrictPreimage f (F (0, 0)) = D.basePoint) :
+    ((hf.monodromyPerm D.basePoint (.fromPath (.mk D.loop)))^[n] ⟨F (0, 0), hF₀⟩ : f ⁻¹' Bᶜ) =
+      F (0, n * (2 * π)) := by
   induction n with
   | zero => simp
   | succ n ih =>
-    let Γ : C(unitInterval, f ⁻¹' Bᶜ) := ⟨fun t ↦ F (0,2 * π * t + n * (2 * π)), by fun_prop⟩
+    let Γ : C(unitInterval, f ⁻¹' Bᶜ) := ⟨fun t ↦ F (0, 2 * π * t + n * (2 * π)), by fun_prop⟩
     have hΓ : Bᶜ.restrictPreimage f ∘ Γ = D.loop :=
       funext fun t ↦ (congrFun hF _).trans <|
         (D.polarMap_add_natCast_mul 0 (2 * π * t) n).trans <| D.polarMap_zero_left (2 * π * t)
     rw [iterate_succ_apply']
-    refine (hf.monodromy_eq_apply_one hΓ ?_).trans <| congrArg (fun θ ↦ F (0,θ)) ?_
+    refine (hf.monodromy_eq_apply_one hΓ ?_).trans <| congrArg (fun θ ↦ F (0, θ)) ?_
     · simpa [Γ] using ih.symm
     · push_cast
       ring1
@@ -194,10 +194,10 @@ lemma exists_minimalPeriod_monodromyPerm_loop (hf : IsCoveringMap (Bᶜ.restrict
     (he : ∀ z ∈ e.source, f z ∈ D.chart.source ∧ D.chart (f z) - D.chart b = e z ^ m) :
     ∃ z, minimalPeriod (hf.monodromyPerm D.basePoint (.fromPath (.mk D.loop))) z = m := by
   rcases D.exists_lift_polarMap hf he₀ hm he with ⟨F, hF, hFm⟩
-  have hF₀ : Bᶜ.restrictPreimage f (F (0,0)) = D.basePoint :=
+  have hF₀ : Bᶜ.restrictPreimage f (F (0, 0)) = D.basePoint :=
     (congrFun hF _).trans <| D.polarMap_zero_left 0
   have h (n : ℕ) : IsPeriodicPt (hf.monodromyPerm D.basePoint (.fromPath (.mk D.loop))) n
-      ⟨F (0,0), hF₀⟩ ↔ m ∣ n := by
+      ⟨F (0, 0), hF₀⟩ ↔ m ∣ n := by
     rw [IsPeriodicPt, IsFixedPt, Subtype.ext_iff, D.coe_iterate_monodromyPerm_loop n hf hF, ← hFm]
   exact ⟨_, Nat.dvd_antisymm (isPeriodicPt_iff_minimalPeriod_dvd.mp <| (h m).mpr dvd_rfl) <|
     (h _).mp <| isPeriodicPt_minimalPeriod ..⟩

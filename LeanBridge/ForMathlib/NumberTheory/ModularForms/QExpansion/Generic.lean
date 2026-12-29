@@ -22,7 +22,7 @@ def monomialEisList (a b : ℕ) (c : ℚ) (N : ℕ) : List ℚ :=
   smulTrunc N c
     (mulTrunc N (powTrunc N (E4_qexpList N) a) (powTrunc N (E6_qexpList N) b))
 
-/-- Truncated q-expansion of `Σ (a,b,c) ∈ P, c · E₄^a · E₆^b`. -/
+/-- Truncated q-expansion of `Σ (a, b, c) ∈ P, c · E₄^a · E₆^b`. -/
 def evalEisList (P : List (ℕ × ℕ × ℚ)) (N : ℕ) : List ℚ :=
   P.foldr (fun abc acc => addTrunc N (monomialEisList abc.1 abc.2.1 abc.2.2 N) acc) []
 
@@ -30,7 +30,7 @@ def evalEisList (P : List (ℕ × ℕ × ℚ)) (N : ℕ) : List ℚ :=
 noncomputable def monomialEisPS (a b : ℕ) (c : ℚ) : PowerSeries ℂ :=
   (c : ℂ) • ((qExpansion 1 (↑E₄ : ℍ → ℂ)) ^ a * (qExpansion 1 (↑E₆ : ℍ → ℂ)) ^ b)
 
-/-- The `PowerSeries ℂ` corresponding to `Σ (a,b,c) ∈ P, c · (qE₄)^a · (qE₆)^b`. -/
+/-- The `PowerSeries ℂ` corresponding to `Σ (a, b, c) ∈ P, c · (qE₄)^a · (qE₆)^b`. -/
 noncomputable def evalEisPS (P : List (ℕ × ℕ × ℚ)) : PowerSeries ℂ :=
   P.foldr (fun abc acc => monomialEisPS abc.1 abc.2.1 abc.2.2 + acc) 0
 

@@ -5,16 +5,15 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwo
 # The representation of `Sp(2g, ℤ)/Γ` on `Γ`-invariant functions
 
 For a normal subgroup `Γ` of `Sp(2g, ℤ)`, such as the principal congruence subgroup `Γ(N)`, the
-slash operator of `g ∈ Sp(2g, ℤ)` preserves the functions `f : ℋ_g → V` with `f ∣_ρ γ = f` for
-all `γ ∈ Γ`, since `f ∣ gγ = f ∣ (gγg⁻¹)g`; so `g ↦ (f ↦ f ∣_ρ g⁻¹)` is a representation of
-`Sp(2g, ℤ)` on them in which `Γ` acts trivially, a representation of `Sp(2g, ℤ)/Γ`. The Siegel
-modular forms on `Γ` are such functions. For `Γ = Γ[2]` in degree 2 this is the action of
-`Sp(4, ℤ)/Γ[2]`, a group isomorphic to `S₆`, on `M_{k,j}(Γ[2])` of the knowl
-`mf.siegel.family.gamma_2`; the isomorphism with `S₆` and the preservation of holomorphy by the
-slash operator are in
+slash operator of `g ∈ Sp(2g, ℤ)` preserves the functions `f : ℋ_g → V` with `f ∣_ρ γ = f` for all
+`γ ∈ Γ`, since `f ∣ gγ = f ∣ (gγg⁻¹)g`; so `g ↦ (f ↦ f ∣_ρ g⁻¹)` is a representation of `Sp(2g, ℤ)`
+on them in which `Γ` acts trivially, a representation of `Sp(2g, ℤ)/Γ`. The Siegel modular forms on
+`Γ` are such functions. For `Γ = Γ[2]` in degree 2 this is the action of `Sp(4, ℤ)/Γ[2]`, a group
+isomorphic to `S₆`, on `M_{k,j}(Γ[2])` of the knowl `mf.siegel.family.gamma_2`; the isomorphism with
+`S₆` and the preservation of holomorphy by the slash operator are in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics` and
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoVectorRepresentation`, and
-the isotypic multiplicities are defined in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoVectorRepresentation`, and the
+isotypic multiplicities are defined in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoIsotypic`.
 
 ## Main definitions
@@ -24,16 +23,16 @@ the isotypic multiplicities are defined in
   `N ≠ 0`, as the kernel of a map to the finite group `Sp(2g, ℤ/Nℤ)`.
 * `SiegelUpperHalfSpace.intSlashInvariants`: the functions invariant under a subgroup of
   `Sp(2g, ℤ)`.
-* `SiegelUpperHalfSpace.intSlashRep`: the representation `g ↦ (f ↦ f ∣_ρ g⁻¹)` of `Sp(2g, ℤ)` on
-  the functions invariant under a normal subgroup.
+* `SiegelUpperHalfSpace.intSlashRep`: the representation `g ↦ (f ↦ f ∣_ρ g⁻¹)` of `Sp(2g, ℤ)` on the
+  functions invariant under a normal subgroup.
 * `SiegelUpperHalfSpace.quotientSlashRep`: the induced representation of `Sp(2g, ℤ)/Γ`.
-* `SiegelUpperHalfSpace.levelTwoSlashRep` (LMFDB `mf.siegel.family.gamma_2`): the representation
-  of `Sp(4, ℤ)/Γ[2]` on the `Γ[2]`-invariant functions of weight `ρ_{k,j}`.
+* `SiegelUpperHalfSpace.levelTwoSlashRep` (LMFDB `mf.siegel.family.gamma_2`): the representation of
+  `Sp(4, ℤ)/Γ[2]` on the `Γ[2]`-invariant functions of weight `ρ_{k,j}`.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.mem_intSlashInvariants_of_mem_modularForms`: the Siegel modular forms on
-  a subgroup `Γ` of `Sp(2g, ℤ)` are invariant under the slash operator of `Γ`.
+* `SiegelUpperHalfSpace.mem_intSlashInvariants_of_mem_modularForms`: the Siegel modular forms on a
+  subgroup `Γ` of `Sp(2g, ℤ)` are invariant under the slash operator of `Γ`.
 -/
 
 open Matrix hiding mul_inv_rev
@@ -88,9 +87,9 @@ lemma intSlashRep_apply [Γ.Normal] (g : symplecticGroup l ℤ) (f : intSlashInv
       slash ρ (SymplecticGroup.map (Int.castRingHom ℝ) g⁻¹) f :=
   rfl
 
-/-- The **representation of `Sp(2g, ℤ)/Γ`** on the functions `f : ℋ_g → V` invariant under the
-slash operator of a normal subgroup `Γ` of `Sp(2g, ℤ)`, by `f ↦ f ∣_ρ g⁻¹`, in which `Γ` acts
-trivially. -/
+/-- The **representation of `Sp(2g, ℤ)/Γ`** on the functions `f : ℋ_g → V` invariant under the slash
+operator of a normal subgroup `Γ` of `Sp(2g, ℤ)`, by `f ↦ f ∣_ρ g⁻¹`, in which `Γ` acts trivially.
+-/
 noncomputable def quotientSlashRep [Γ.Normal] :
     Representation ℂ (symplecticGroup l ℤ ⧸ Γ) (intSlashInvariants ρ Γ) :=
   QuotientGroup.lift Γ (intSlashRep ρ Γ) fun γ hγ ↦ LinearMap.ext fun f ↦ Subtype.ext <|
@@ -116,8 +115,8 @@ lemma mem_intSlashInvariants_of_mem_modularForms {f : SiegelUpperHalfSpace l →
       simp
   simpa [e] using h
 
-/-- The **representation of `Sp(4, ℤ)/Γ[2]`** on the functions `f : ℋ₂ → Sym^j(ℂ²)` invariant
-under the slash operator of weight `ρ_{k,j}` of the principal congruence subgroup `Γ[2]` (LMFDB
+/-- The **representation of `Sp(4, ℤ)/Γ[2]`** on the functions `f : ℋ₂ → Sym^j(ℂ²)` invariant under
+the slash operator of weight `ρ_{k,j}` of the principal congruence subgroup `Γ[2]` (LMFDB
 `mf.siegel.family.gamma_2`), which contain `M_{k,j}(Γ[2])`
 (`mem_intSlashInvariants_of_mem_modularForms`). The knowl identifies `Sp(4, ℤ)/Γ[2]` with `S₆`
 (`SymplecticGroup.quotientGammaTwoEquivPerm`). -/

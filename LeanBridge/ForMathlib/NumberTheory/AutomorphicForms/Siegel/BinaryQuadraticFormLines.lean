@@ -11,11 +11,11 @@ The `p + 1` sublattices of index `p` of `ℤ²` are the `g_ℓ ℤ²` above the 
 `T(p)` and `T_1(p²)` of `Sp(4, ℤ)` act on the Fourier coefficients of a Siegel modular form of
 degree `2` through the forms `Q ∘ g_ℓ`, `(Q ∘ g_ℓ)/p` and `(Q ∘ g_ℓ)/p²`; the Maass lifts have
 coefficients that only depend on the content and the discriminant, so what matters is the number
-`ν_i(Q)` of lines with `p^i ∣ Q ∘ g_ℓ` (`TauCeti.BinaryQuadraticForm.lineCount`). For `Q`
-primitive at `p`: `ν_1 = 1 + (-Δ/p)`, `Δ = -disc Q`, the number of roots of `Q` on `P¹(𝔽_p)`,
-with the Kronecker symbol `ModularForm.negKronecker`; `ν_2 = 1` when `Δ/p²` is again a
-discriminant; and `ν_3 = 0`. For `p^a Q`, `ν_i = p + 1` for `i ≤ a` and `ν_{a+i}(p^a Q) = ν_i(Q)`.
-These counts were checked by brute force for `p ≤ 7`.
+`ν_i(Q)` of lines with `p^i ∣ Q ∘ g_ℓ` (`TauCeti.BinaryQuadraticForm.lineCount`). For `Q` primitive
+at `p`: `ν_1 = 1 + (-Δ/p)`, `Δ = -disc Q`, the number of roots of `Q` on `P¹(𝔽_p)`, with the
+Kronecker symbol `ModularForm.negKronecker`; `ν_2 = 1` when `Δ/p²` is again a discriminant; and
+`ν_3 = 0`. For `p^a Q`, `ν_i = p + 1` for `i ≤ a` and `ν_{a+i}(p^a Q) = ν_i(Q)`. These counts were
+checked by brute force for `p ≤ 7`.
 
 ## Main definitions
 
@@ -315,8 +315,8 @@ lemma isCoprime_pow_two_of_not_dvd (hp2 : p ≠ 2) {x : ℤ} (hx : ¬(p : ℤ) �
       ((Nat.prime_iff.mp Fact.out).dvd_of_dvd_pow h'))
   · exact hx h
 
-/-- **The form `Q ∘ g_ℓ` divisible by `p²`**: if `Q` is primitive at `p` and its discriminant
-`-Δ` is `p²` times a discriminant, then exactly one line `ℓ` has `p² ∣ Q ∘ g_ℓ`. -/
+/-- **The form `Q ∘ g_ℓ` divisible by `p²`**: if `Q` is primitive at `p` and its discriminant `-Δ`
+is `p²` times a discriminant, then exactly one line `ℓ` has `p² ∣ Q ∘ g_ℓ`. -/
 lemma lineCount_two (hf : ¬p ∣ f.content) (hD : (p : ℤ) ^ 2 ∣ f.discrim)
     (h4 : -f.discrim / p ^ 2 % 4 = 0 ∨ -f.discrim / p ^ 2 % 4 = 3) : f.lineCount p 2 = 1 := by
   have hp : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out

@@ -11,12 +11,11 @@ representative `b = (A, B; 0, D)` in the Borel subgroup (`A` upper triangular, `
 triangular), unique up to `B ∩ Γ`; with `r(b) = p^δ` and `D_jj = ±p^{d_j}`, the vector
 `(δ; d_0, …, d_{g-1})` is the valuation of `Γx`. For `α = (α₀; α_0, …, α_{g-1}) ∈ (ℂˣ)^{g+1}` the
 **Satake map** is the spherical map (`HeckeCoset.sphericalMap`) of the unramified character
-`b ↦ α₀^δ ∏_j (α_j p^{-(g-j)})^{d_j}`:
-`ω_α(ΓαΓ) = ∑_{Γx ⊆ ΓαΓ} α₀^δ ∏_j (α_j p^{-(g-j)})^{d_j}`, a ring homomorphism `𝓗_p → ℂ`. It is
-Andrianov's spherical map (*Quadratic forms and Hecke operators*, §3.3.3, with the Borel subgroup of
-upper triangular `D`, there `x_0^δ ∏_j (x_j p^{-j})^{d_j}` with `j = 1, …, g`) evaluated at
-`(α₀; α_{g-1}, …, α_0)`: conjugating by the reversal of the coordinates, which lies in `Γ`,
-exchanges the two Borel subgroups and reverses the indices.
+`b ↦ α₀^δ ∏_j (α_j p^{-(g-j)})^{d_j}`: `ω_α(ΓαΓ) = ∑_{Γx ⊆ ΓαΓ} α₀^δ ∏_j (α_j p^{-(g-j)})^{d_j}`, a
+ring homomorphism `𝓗_p → ℂ`. It is Andrianov's spherical map (*Quadratic forms and Hecke operators*,
+§3.3.3, with the Borel subgroup of upper triangular `D`, there `x_0^δ ∏_j (x_j p^{-j})^{d_j}` with
+`j = 1, …, g`) evaluated at `(α₀; α_{g-1}, …, α_0)`: conjugating by the reversal of the coordinates,
+which lies in `Γ`, exchanges the two Borel subgroups and reverses the indices.
 
 The **Satake parameters** of a Hecke eigenform `F` at `p` are the `α` with `F ∣ T = ω_α(T) F` for
 every `T ∈ 𝓗_p`, that is, the points at which the Satake map is the eigencharacter of `F`; by
@@ -52,8 +51,8 @@ of `χ₁₀` and of the Siegel Eisenstein series of degree `2` computed from th
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.spinorEulerFactor`, `SiegelUpperHalfSpace.standardEulerFactor`: the
-  spinor and standard Euler factors of Satake parameters.
+* `SiegelUpperHalfSpace.spinorEulerFactor`, `SiegelUpperHalfSpace.standardEulerFactor`: the spinor
+  and standard Euler factors of Satake parameters.
 * `SiegelUpperHalfSpace.satakeValuation`: the valuation `(δ; d)` of the Borel subgroup.
 * `SiegelUpperHalfSpace.satakeCharacter`: the unramified character
   `(δ; d) ↦ α₀^δ ∏ (α_j p^{-(g-j)})^{d_j}`.
@@ -232,8 +231,8 @@ lemma borelMultiplier_eq_one (hb : (b : GL (Fin n ⊕ Fin n) ℚ) ∈ heckeGamma
 variable [Fact p.Prime]
 
 /-- The **valuation** `(δ; d_0, …, d_{g-1})` of `b = (A, B; 0, D)` in the Borel subgroup:
-`δ = v_p(r(b))` and `d_j = v_p(D_jj) = v_p(r(b)) - v_p(A_jj)`, a homomorphism to `ℤ × ℤ^g`
-(LMFDB `mf.siegel.lift`, through the Satake map). -/
+`δ = v_p(r(b))` and `d_j = v_p(D_jj) = v_p(r(b)) - v_p(A_jj)`, a homomorphism to `ℤ × ℤ^g` (LMFDB
+`mf.siegel.lift`, through the Satake map). -/
 noncomputable def satakeValuation : siegelBorel n →* Multiplicative (ℤ × (Fin n → ℤ)) where
   toFun b := .ofAdd (padicValRat p (borelMultiplier b),
     fun j ↦ padicValRat p (borelMultiplier b) - padicValRat p (borelDiag b j))
@@ -265,8 +264,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (G
   (f : SiegelUpperHalfSpace (Fin n) → V) (α₀ : ℂˣ) (α : Fin n → ℂˣ)
 
 /-- The **unramified character** `(δ; d_0, …, d_{g-1}) ↦ α₀^δ ∏_j (α_j p^{-(g-j)})^{d_j}` of
-`ℤ × ℤ^g` with Satake parameters `(α₀; α_0, …, α_{g-1})`, the shift `p^{-(g-j)}` being the
-half sum of the positive roots for the Borel subgroup `SiegelUpperHalfSpace.siegelBorel`. -/
+`ℤ × ℤ^g` with Satake parameters `(α₀; α_0, …, α_{g-1})`, the shift `p^{-(g-j)}` being the half sum
+of the positive roots for the Borel subgroup `SiegelUpperHalfSpace.siegelBorel`. -/
 noncomputable def satakeCharacter : Multiplicative (ℤ × (Fin n → ℤ)) →* ℂˣ where
   toFun m := α₀ ^ m.toAdd.1 * ∏ i, (α i * (primeUnit p)⁻¹ ^ (n - (i : ℕ))) ^ m.toAdd.2 i
   map_one' := by simp
@@ -304,12 +303,12 @@ lemma satakeMap_single (D : HeckeCoset (heckeMonoidAt (Fin n) p) (heckeGamma (Fi
 
 /-! ### Satake parameters -/
 
-/-- `α = (α₀; α_0, …, α_{g-1})` is a **Satake parameter** (LMFDB `mf.siegel.lift`, through the
-Euler factors) at `p` of a function `f : ℋ_g → V`: `f` is a nonzero `Sp(2g, ℤ)`-invariant function
-of weight `ρ`, an eigenvector of every Hecke operator `T ∈ 𝓗_p` with eigenvalue the Satake map
-`ω_α(T)` (`SiegelUpperHalfSpace.satakeMap`). For a Hecke eigenform the Satake parameters exist and
-form one orbit of the Weyl group of signed permutations, by Satake's theorem. They exist in every
-degree (`SiegelUpperHalfSpace.IsHeckeEigenform.exists_satakeParameter`,
+/-- `α = (α₀; α_0, …, α_{g-1})` is a **Satake parameter** (LMFDB `mf.siegel.lift`, through the Euler
+factors) at `p` of a function `f : ℋ_g → V`: `f` is a nonzero `Sp(2g, ℤ)`-invariant function of
+weight `ρ`, an eigenvector of every Hecke operator `T ∈ 𝓗_p` with eigenvalue the Satake map `ω_α(T)`
+(`SiegelUpperHalfSpace.satakeMap`). For a Hecke eigenform the Satake parameters exist and form one
+orbit of the Weyl group of signed permutations, by Satake's theorem. They exist in every degree
+(`SiegelUpperHalfSpace.IsHeckeEigenform.exists_satakeParameter`,
 `SiegelUpperHalfSpace.satakeParametersExist`); that they form one orbit is not proved. -/
 def IsSatakeParameter : Prop :=
   ∃ hf : f ∈ slashInvariantsOf ρ (heckeMonoidAt (Fin n) p) (heckeGamma (Fin n)), f ≠ 0 ∧

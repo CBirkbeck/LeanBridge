@@ -10,12 +10,12 @@ For a positive integer `n` with `4 ∤ n`, the complete 2-descent bounds the ran
 number curve `E_n : y² = x³ - n² x`. If the 2-descent leaves only the trivial class
 (`WeierstrassCurve.IsTrivialCongruentDescent n`, whose local conditions are proved in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.DescentClass`), then every
-point `(x,y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)` has descent class `(1, 1)`: `x`, `x - n`
-and `x + n` are squares, so `(x,y)` is twice a rational point.
+point `(x, y)` of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)` has descent class `(1, 1)`: `x`, `x - n`
+and `x + n` are squares, so `(x, y)` is twice a rational point.
 
 Translating by a point of order `2` changes neither `2 P` nor whether `y ≠ 0`, and brings every
-point to one with `v₂(x) < v₂(n)`: by `(0,0)` when `v₂(x) > v₂(n)`, and by `(n,0)` or `(-n,0)` when
-`v₂(x) = v₂(n)`, as then `v₂(x - n) ≠ v₂(x + n)`. Hence `2 E_n(ℚ) ⊆ 4 E_n(ℚ)`, so that, by
+point to one with `v₂(x) < v₂(n)`: by `(0, 0)` when `v₂(x) > v₂(n)`, and by `(n, 0)` or `(-n, 0)`
+when `v₂(x) = v₂(n)`, as then `v₂(x - n) ≠ v₂(x + n)`. Hence `2 E_n(ℚ) ⊆ 4 E_n(ℚ)`, so that, by
 Nakayama's lemma for the finitely generated group `E_n(ℚ)` (Tau Ceti's Mordell–Weil theorem),
 `E_n(ℚ)` has rank `0` and `n t²` is not a congruent number for any rational `t ≠ 0`.
 
@@ -35,7 +35,7 @@ certificates in the files `LeanBridge.LMFDB.EllipticCurves.CongruentNumberSecond
 * `Module.finrank_eq_zero_of_two_nsmul_eq_four_nsmul`: a finitely generated abelian group with
   `2 G ⊆ 4 G` has rank `0`.
 * `WeierstrassCurve.exists_two_nsmul_eq_zero_and_padicValRat_lt`: up to a point of order dividing
-  `2`, every point of `E_r(ℚ)` is `O` or a point `(x,y)` with `y ≠ 0` and `v₂(x) < v₂(r)`.
+  `2`, every point of `E_r(ℚ)` is `O` or a point `(x, y)` with `y ≠ 0` and `v₂(x) < v₂(r)`.
 * `WeierstrassCurve.exists_congruentDescent_of_padicValRat_lt`: the integers of such a point of
   `E_n(ℚ)`, with `x = A / D²`, `A = U² b₁` and `A - n D² = V² b₂` for squarefree `b₁` and `b₂`.
 * `WeierstrassCurve.exists_mem_congruentDescentClasses`: its descent class `(b₁, b₂)` lies in
@@ -184,9 +184,9 @@ lemma addX_slope_neg_congruentNumberCurve (h : v ^ 2 = u ^ 3 - m ^ 2 * u) (hu : 
   linear_combination (u + m) * h
 
 /-- **A translate by `2`-torsion with `v₂(x) < v₂(r)`**: for `r ≠ 0`, every point `P` of `E_r(ℚ)`
-has a translate `P + t` by a point `t` with `2 t = O` that is `O` or a point `(x,y)` with `y ≠ 0`
-and `v₂(x) < v₂(r)`. Translate a point `(x,y)` by `(0,0)` when `v₂(x) > v₂(r)`, and by `(r,0)` or
-`(-r,0)` when `v₂(x) = v₂(r)`, as then `v₂(x - r) ≠ v₂(x + r)`. -/
+has a translate `P + t` by a point `t` with `2 t = O` that is `O` or a point `(x, y)` with `y ≠ 0`
+and `v₂(x) < v₂(r)`. Translate a point `(x, y)` by `(0, 0)` when `v₂(x) > v₂(r)`, and by `(r, 0)` or
+`(-r, 0)` when `v₂(x) = v₂(r)`, as then `v₂(x - r) ≠ v₂(x + r)`. -/
 lemma exists_two_nsmul_eq_zero_and_padicValRat_lt (hr : r ≠ 0)
     (P : (congruentNumberCurve r).toAffine.Point) : ∃ t, 2 • t = 0 ∧ (P + t = 0 ∨
       ∃ x y h, P + t = Point.some x y h ∧ y ≠ 0 ∧ padicValRat 2 x < padicValRat 2 r) := by
@@ -240,8 +240,8 @@ lemma exists_two_nsmul_eq_zero_and_padicValRat_lt (hr : r ≠ 0)
     linarith
 
 /-- **The integers of the descent class of a point**: for `n > 0` with `4 ∤ n`, a rational point
-`(x,y)` of `E_n` with `y ≠ 0` and `v₂(x) < v₂(n)` has `x = A / D²` with `A` and `D` coprime, `A` odd
-and `D` or `n` even, and `A = U² b₁` and `A - n D² = V² b₂` with `b₁` and `b₂` squarefree. Then
+`(x, y)` of `E_n` with `y ≠ 0` and `v₂(x) < v₂(n)` has `x = A / D²` with `A` and `D` coprime, `A`
+odd and `D` or `n` even, and `A = U² b₁` and `A - n D² = V² b₂` with `b₁` and `b₂` squarefree. Then
 `A (A - n D²) (A + n D²)` is a nonzero square, and `b₁ x`, `b₂ (x - n)` and `b₁ b₂ (x + n)` are
 squares. -/
 lemma exists_congruentDescent_of_padicValRat_lt (hn : 0 < n) (h4 : ¬4 ∣ n)
@@ -330,7 +330,7 @@ lemma exists_congruentDescent_of_padicValRat_lt (hn : 0 < n) (h4 : ¬4 ∣ n)
       (b₁ : ℚ) ^ 2 * b₂ ^ 2 * he)
 
 /-- **The descent class of a point meets the local conditions**: for `n > 0` with `4 ∤ n`, a
-rational point `(x,y)` of `E_n` with `y ≠ 0` and `v₂(x) < v₂(n)` has a class `(b₁, b₂)` in
+rational point `(x, y)` of `E_n` with `y ≠ 0` and `v₂(x) < v₂(n)` has a class `(b₁, b₂)` in
 `congruentDescentClasses n`, that is with `b₁ x`, `b₂ (x - n)` and `b₁ b₂ (x + n)` squares. Writing
 `x = A / D²` in lowest terms, `b₁` and `b₂` are the squarefree parts of `A` and `A - n D²`. -/
 lemma exists_mem_congruentDescentClasses (hn : 0 < n) (h4 : ¬4 ∣ n) (he : y ^ 2 = x ^ 3 - n ^ 2 * x)

@@ -7,17 +7,17 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoHecke
 The Maass lift of a Jacobi cusp form of index `1` and weight `k + 1` has the Fourier coefficient
 `A(f) = ∑_{d ∣ cont f} d^k C(Δ/d²)` at a positive definite binary quadratic form `f`, with
 `Δ = -disc f` and `C(N)` the coefficients of the Jacobi form by discriminant
-(`SiegelUpperHalfSpace.maassFormCoeff`). The Hecke operators `T(p)` and `T_1(p²)` of `Sp(4, ℤ)`
-act on Fourier coefficients through the forms `f/p`, `pf`, the forms `f ∘ g_ℓ` on the sublattices
-of index `p` and their quotients by `p` and `p²` (`SiegelUpperHalfSpace.heckeTpCoeff`,
+(`SiegelUpperHalfSpace.maassFormCoeff`). The Hecke operators `T(p)` and `T_1(p²)` of `Sp(4, ℤ)` act
+on Fourier coefficients through the forms `f/p`, `pf`, the forms `f ∘ g_ℓ` on the sublattices of
+index `p` and their quotients by `p` and `p²` (`SiegelUpperHalfSpace.heckeTpCoeff`,
 `SiegelUpperHalfSpace.heckeT₁Coeff`). Writing `f = p^v f₀` with `f₀` primitive at `p`, splitting
 each divisor of the content into its prime-to-`p` part `d` and a power of `p`, and counting the
 lines with `TauCeti.BinaryQuadraticForm.lineCount`, both actions reduce to local identities in the
 coefficients `u_j = C(p²Δ/(d p^j)²)`. These follow from the Jacobi relation
-`C(p²N) + (-N/p) p^{k-1} C(N) + p^{2k-1} C(N/p²) = a_p C(N)`
-(`ModularForm.jacobiDiscrCoeff_hecke`), used at `N = Δ/(d p^j)²`, where `(-N/p) = 0` for `j < v`,
-and from the vanishing of `C(N)` at `N ≡ 1, 2 (mod 4)`. Both identities were checked numerically on
-the Fourier coefficients of `χ₁₀` at `p = 2, 3`.
+`C(p²N) + (-N/p) p^{k-1} C(N) + p^{2k-1} C(N/p²) = a_p C(N)` (`ModularForm.jacobiDiscrCoeff_hecke`),
+used at `N = Δ/(d p^j)²`, where `(-N/p) = 0` for `j < v`, and from the vanishing of `C(N)` at
+`N ≡ 1, 2 (mod 4)`. Both identities were checked numerically on the Fourier coefficients of `χ₁₀` at
+`p = 2, 3`.
 
 ## Main definitions
 
@@ -143,8 +143,8 @@ lemma posDef_lineForm_iff (hp : p ≠ 0) (ℓ : Option (Fin p)) :
 variable (f) in
 /-- The **Maass coefficient** of weight `k + 1` at a binary quadratic form `f = [n, r, m]`, for
 coefficients `C(N)` by discriminant: `∑_{d ∣ gcd(n, r, m)} d^k C(Δ/d²)` with
-`Δ = 4nm - r² = -disc f` for `f` positive definite, and `0` otherwise. For a Jacobi cusp form `φ`
-of index `1` with `C(N) = c(N)` this is the coefficient `a(n, r, m)` of its Maass lift
+`Δ = 4nm - r² = -disc f` for `f` positive definite, and `0` otherwise. For a Jacobi cusp form `φ` of
+index `1` with `C(N) = c(N)` this is the coefficient `a(n, r, m)` of its Maass lift
 (`SiegelUpperHalfSpace.maassCoeff`). -/
 noncomputable def maassFormCoeff : ℂ :=
   if 0 < f.a ∧ f.discrim < 0 then
@@ -1000,8 +1000,8 @@ lemma lineCount_swapForm_one_of_eq_zero (hf : 0 < f.a ∧ f.discrim < 0)
 
 /-- **The Hecke operator `T_1(p²)` on the Maass coefficients**: if the coefficients `C(N)` satisfy
 the Jacobi relation and vanish at the positive `N ≡ 1, 2 (mod 4)`, then for every binary quadratic
-form `f`, `p^{3k-3} ∑_ℓ A((f ∘ g_ℓ)/p²) + p^{2k-4} (p ν - p - 1) A(f) + p^{k-2} ∑_ℓ A(f ∘ g_ℓ)`
-is `((p + 1) p^{k-2} a_p + p^{2k-2} - p^{2k-4}) A(f)` for the Maass coefficients `A`, with `ν` the
+form `f`, `p^{3k-3} ∑_ℓ A((f ∘ g_ℓ)/p²) + p^{2k-4} (p ν - p - 1) A(f) + p^{k-2} ∑_ℓ A(f ∘ g_ℓ)` is
+`((p + 1) p^{k-2} a_p + p^{2k-2} - p^{2k-4}) A(f)` for the Maass coefficients `A`, with `ν` the
 number of roots of `f` on `P¹(𝔽_p)`. -/
 lemma heckeT₁_maassFormCoeff (hJ : ∀ N : ℤ, 0 < N → (N % 4 = 0 ∨ N % 4 = 3) →
       C ((p : ℤ) ^ 2 * N) + negKronecker p N * (p : ℂ) ^ (k - 1) * C N +

@@ -7,7 +7,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Sec
 Let `q ≡ 1 (mod 8)` be a prime and `n = q` or `n = 2 q`. The 2-descent for `E_n : y² = x³ - n² x` of
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Descent` does not decide the
 rank of `E_n(ℚ)`: besides `(1, 1)`, the classes `(1, q)`, `(q, 1)` and `(q, q)` meet all the local
-conditions. Let `(x,y)` be a point of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)`, with `x = A / D²`
+conditions. Let `(x, y)` be a point of `E_n(ℚ)` with `y ≠ 0` and `v₂(x) < v₂(n)`, with `x = A / D²`
 in lowest terms, `A = U² b₁` and `A - n D² = V² b₂`. This file proves that its class `(b₁, b₂)` is
 one of these four, by the conditions at `2` and the divisibility of `n` and `2 n`, and that a class
 other than `(1, 1)` gives an integral point of the 2-covering of the class, which

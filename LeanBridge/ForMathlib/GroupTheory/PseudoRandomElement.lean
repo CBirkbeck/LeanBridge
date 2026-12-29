@@ -9,7 +9,7 @@ import Mathlib.Tactic.ReduceModChar
 
 To label the divisions and the conjugacy classes of a finite group, the LMFDB picks pseudo-random
 elements of the group (LMFDB `group.pseudo_random_elements`). This file defines the sequence of
-these elements, for any nonempty tuple `(g₁,…,g_k)` of elements of any group, as the LMFDB's code
+these elements, for any nonempty tuple `(g₁, …, g_k)` of elements of any group, as the LMFDB's code
 computes it (`Code/random.m` and `Code/orderCC.m` of `roed314/FiniteGroups`, commit `39b5995`).
 
 * The pseudo-random integers are `a_j = a₀ b ^ j mod p`, where `a₀ = 123`,

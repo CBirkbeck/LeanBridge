@@ -4,12 +4,12 @@ import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 /-!
 # The congruence subgroup `Γ₁(N)` of `Sp(2g, ℤ)`
 
-The subgroup `Γ₁(N)` of `Sp(2g, ℤ)` consists of the matrices congruent to `(1_g, *; 0, 1_g)`
-modulo `N`: it is the preimage of the subgroup of the `(1, b; 0, 1)` of `Sp(2g, ℤ/Nℤ)`, the
-unipotent radical of the Siegel parabolic subgroup. It lies between the principal congruence
-subgroup `Γ(N)` and the Siegel congruence subgroup `Γ₀(N)`. For `g = 1`, the isomorphism
-`Sp(2, R) ≅ SL(2, R)` (a `2 × 2` matrix is symplectic exactly when its determinant is `1`) maps it
-onto Mathlib's `Γ₁(N)`, as the knowl says.
+The subgroup `Γ₁(N)` of `Sp(2g, ℤ)` consists of the matrices congruent to `(1_g, *; 0, 1_g)` modulo
+`N`: it is the preimage of the subgroup of the `(1, b; 0, 1)` of `Sp(2g, ℤ/Nℤ)`, the unipotent
+radical of the Siegel parabolic subgroup. It lies between the principal congruence subgroup `Γ(N)`
+and the Siegel congruence subgroup `Γ₀(N)`. For `g = 1`, the isomorphism `Sp(2, R) ≅ SL(2, R)` (a
+`2 × 2` matrix is symplectic exactly when its determinant is `1`) maps it onto Mathlib's `Γ₁(N)`, as
+the knowl says.
 
 ## Main definitions
 
@@ -118,8 +118,8 @@ lemma Gamma1_fin_one : Gamma1 (Fin 1) N = (CongruenceSubgroup.Gamma1 N).comap (t
   simp [← Matrix.ext_iff, toBlocks₁₁, h₀]
   exact fun _ ↦ and_comm
 
-/-- **For `g = 1`, the isomorphism `Sp(2, ℤ) → SL(2, ℤ)` maps `Γ₁(N)` onto the subgroup `Γ₁(N)`
-of `SL(2, ℤ)`** (Mathlib's `CongruenceSubgroup.Gamma1`). -/
+/-- **For `g = 1`, the isomorphism `Sp(2, ℤ) → SL(2, ℤ)` maps `Γ₁(N)` onto the subgroup `Γ₁(N)` of
+`SL(2, ℤ)`** (Mathlib's `CongruenceSubgroup.Gamma1`). -/
 lemma map_toSL_Gamma1 : (Gamma1 (Fin 1) N).map (toSL ℤ) = CongruenceSubgroup.Gamma1 N := by
   rw [Gamma1_fin_one, Subgroup.map_comap_eq_self_of_surjective toSL_surjective]
 

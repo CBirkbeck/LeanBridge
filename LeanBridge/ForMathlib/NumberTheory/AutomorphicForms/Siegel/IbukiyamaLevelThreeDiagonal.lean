@@ -17,11 +17,11 @@ bracket `[u, v] = u Dv - 3 (Du) v` of weights 1 and 3. The forms `G₁` and `G�
 independent: the Fricke matrix `W₃ = (0, -1; 3, 0)` maps `A` to a multiple of `A`, as `3A₂⁻¹` is
 equivalent to `A₂`, and exchanges `E` and `F` up to constants, so that `G₁ ∣[9] W₃ = κG₂` and
 `G₂ ∣[9] W₃ = κG₁` with `κ = 81i/√3`, and a relation between `G₁` and `G₂` forces `G₁ + G₂ = 0` or
-`G₁ - G₂ = 0`. But `A⁵(G₁ + G₂)` and `-A(G₁ - G₂)` are the Wronskians of `(A⁶, EF)` and
-`(AE, AF)`, which are linearly independent by their Fourier coefficients 0 and 1 at the cusp: `A₂`
-has at most 6 roots, `E₆` at least 37 and `E₆^*` none, as `xᵀE₆^*x ≡ (x₁ + 2x₂ + x₄ + 2x₅)²`
-modulo 3. So the Jacobian determinant does not vanish at some point `(it, is)` with `t, s > T`,
-for every `T`, by the identity theorem.
+`G₁ - G₂ = 0`. But `A⁵(G₁ + G₂)` and `-A(G₁ - G₂)` are the Wronskians of `(A⁶, EF)` and `(AE, AF)`,
+which are linearly independent by their Fourier coefficients 0 and 1 at the cusp: `A₂` has at most 6
+roots, `E₆` at least 37 and `E₆^*` none, as `xᵀE₆^*x ≡ (x₁ + 2x₂ + x₄ + 2x₅)²` modulo 3. So the
+Jacobian determinant does not vanish at some point `(it, is)` with `t, s > T`, for every `T`, by the
+identity theorem.
 
 ## Main definitions
 
@@ -30,8 +30,8 @@ for every `T`, by the identity theorem.
 
 ## Main results
 
-* `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_alpha1`: the coefficient of `z` in `α₁`
-  along the diagonal vanishes.
+* `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_alpha1`: the coefficient of `z` in `α₁` along
+  the diagonal vanishes.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_beta3`: the same for `β₃`.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_delta3`: the same for `δ₃`.
 * `SiegelUpperHalfSpace.IbukiyamaThree.exists_diagonalJacobian_ne_zero`: the Jacobian determinant
@@ -502,9 +502,9 @@ private lemma diagonalJacobian_eq : diagonalJacobian τ ω = -18 * (G1 τ * G2 �
   field_simp
   ring1
 
-/-- **The Jacobian determinant of `α₁, β₃, δ₃` on the diagonal does not vanish near the cusp**:
-for every `T` it is nonzero at some `(it, is)` with `t, s > T`. It is
-`-18 (G₁(τ)G₂(ω) - G₂(τ)G₁(ω))` for linearly independent forms `G₁, G₂` of weight 9. -/
+/-- **The Jacobian determinant of `α₁, β₃, δ₃` on the diagonal does not vanish near the cusp**: for
+every `T` it is nonzero at some `(it, is)` with `t, s > T`. It is `-18 (G₁(τ)G₂(ω) - G₂(τ)G₁(ω))`
+for linearly independent forms `G₁, G₂` of weight 9. -/
 lemma exists_diagonalJacobian_ne_zero :
     ∃ t s : ℝ, T < t ∧ T < s ∧ diagonalJacobian (ofComplex (I * t)) (ofComplex (I * s)) ≠ 0 := by
   rcases exists_G1_mul_G2_ne T with ⟨t, s, ht, hs, h⟩

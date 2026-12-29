@@ -22,14 +22,14 @@ points of `2 E_n(ℚ)` come from triangles, and for `n ≠ 0` a rational point `
 `2 E_n(ℚ)` if and only if `x`, `x - n` and `x + n` are all squares, in which case it is the point of
 a triangle.
 
-That the torsion subgroup of `E_n(ℚ)` is exactly `{O, (0,0), (±n,0)}`, so that a positive integer
+That the torsion subgroup of `E_n(ℚ)` is exactly `{O, (0, 0), (±n, 0)}`, so that a positive integer
 `n` is congruent if and only if `E_n(ℚ)` is infinite, that is if and only if its rank is positive,
 is proved in the file `CongruentNumber/Torsion.lean`, and that `E_6(ℚ)` has rank `1` in
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberExactRank6`. The knowl's other facts are not
-formalised: `(-3,9)` generates `E_6(ℚ)` modulo torsion, the conductor of `E_n` is `32 n₀²` or
+formalised: `(-3, 9)` generates `E_6(ℚ)` modulo torsion, the conductor of `E_n` is `32 n₀²` or
 `16 n₀²` for the squarefree part `n₀` of `n`, and `E_n` lies in an isogeny class of four curves
 linked by `2`-isogenies. In that last statement the knowl gives `[0, ± 12 n, 0, n², 0]` for two of
-the curves `2`-isogenous to `E_n = [0, 0, 0, -n², 0]`. Vélu's formulae for the kernels `⟨(±n,0)⟩`
+the curves `2`-isogenous to `E_n = [0, 0, 0, -n², 0]`. Vélu's formulae for the kernels `⟨(±n, 0)⟩`
 give `[0, ∓ 6 n, 0, n², 0]` instead: the curve `[0, 12 n, 0, n², 0]` has discriminant
 `2240 n⁶ = 2⁶ · 5 · 7 · n⁶`, so for `n = 1` it has bad reduction at `5` and `7` and cannot be
 isogenous to `E_1`, which has conductor `32`.
@@ -244,7 +244,7 @@ lemma exists_two_nsmul_eq_some_congruentNumberCurve_iff (hn : n ≠ 0)
       congr 1 <;> ring1
 
 /-- **The knowl's example on `E_6`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`):
-`2 (-3,9) = (25/4,-35/8)` on `E_6 : y² = x³ - 36 x`, the point of the triangle `(3,4,5)`. -/
+`2 (-3, 9) = (25/4, -35/8)` on `E_6 : y² = x³ - 36 x`, the point of the triangle `(3, 4, 5)`. -/
 lemma two_nsmul_congruentNumberCurve_six : 2 • Point.some (-3) 9
     (nonsingular_congruentNumberCurve_of_equation (n := 6) (by norm_num)
     ((equation_congruentNumberCurve_iff _ _).mpr (by norm_num))) = congruentNumberPoint (n := 6)

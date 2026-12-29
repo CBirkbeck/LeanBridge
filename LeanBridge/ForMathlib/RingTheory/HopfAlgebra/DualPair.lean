@@ -10,10 +10,10 @@ Let `φ : A × B → R` be a perfect `R`-bilinear pairing of finite locally free
 commutative algebras over a commutative ring `R`. The isomorphism `A ≅ B^∨`, `a ↦ φ(a, ·)`, makes
 `A` a cocommutative coalgebra, with the comultiplication `μ₁` (`LinearMap.leftComul`) and the counit
 `φ(·, 1)`, and `b ↦ φ(·, b)` is then an isomorphism of algebras from `B` to the convolution algebra
-`A^∨`. If `(A,B,φ)` is a dual pair of algebras (LMFDB `modlgal.dual_pair_of_algebras`,
+`A^∨`. If `(A, B, φ)` is a dual pair of algebras (LMFDB `modlgal.dual_pair_of_algebras`,
 `LinearMap.IsDualPairOfAlgebras`), then `A` is a bialgebra. If moreover `A` has an antipode
 (`LinearMap.HasAntipode`), then `A` is a Hopf algebra. Both conditions are symmetric in `A` and `B`:
-they pass to the transpose `(B,A,φᵗ)`, where `φᵗ(b, a) = φ(a, b)`.
+they pass to the transpose `(B, A, φᵗ)`, where `φᵗ(b, a) = φ(a, b)`.
 
 Conversely, the evaluation `H × H^∨ → R` makes a finite locally free commutative and cocommutative
 bialgebra `H` and its convolution dual `H^∨` (Tau Ceti's `TauCeti.ConvolutionDual`) a dual pair of
@@ -41,8 +41,8 @@ The resulting equivalence of categories is in `LeanBridge.ForMathlib.Algebra.Cat
 * `LinearMap.eq_leftComul`: `μ₁(a)` is the only element of `A ⊗ A` with
   `Φ⁽²⁾(μ₁(a), b ⊗ b') = φ(a, b b')` for all `b` and `b'`.
 * `LinearMap.HasAntipode.flip`: if `A` has an antipode for `μ₁`, then `B` has one for `μ₂`.
-* `LinearMap.IsDualPairOfAlgebras.flip`: if `(A,B,φ)` is a dual pair of algebras, then so is its
-  transpose `(B,A,φᵗ)`.
+* `LinearMap.IsDualPairOfAlgebras.flip`: if `(A, B, φ)` is a dual pair of algebras, then so is its
+  transpose `(B, A, φᵗ)`.
 * `LinearMap.map_leftComul`: algebra homomorphisms `f` and `g` with `φ(f(a'), b) = φ'(a', g(b))`
   respect the comultiplications `μ₁`.
 * `LeanBridge.isDualPairOfAlgebras_convolutionDualPairing`: a finite locally free commutative and
@@ -179,8 +179,9 @@ lemma HasAntipode.flip [Module.Finite R A] [Module.Projective R A] (h : φ.HasAn
   simp [algebraMap_eq_smul_one, mul_comm]
 
 variable {φ} in
-/-- **The transpose `(B,A,φᵗ)` of a dual pair of algebras `(A,B,φ)` is a dual pair of algebras**,
-where `φᵗ(b, a) = φ(a, b)`. Its maps `μ₁` and `μ₂` are the maps `μ₂` and `μ₁` of `(A,B,φ)`. -/
+/-- **The transpose `(B, A, φᵗ)` of a dual pair of algebras `(A, B, φ)` is a dual pair of
+algebras**, where `φᵗ(b, a) = φ(a, b)`. Its maps `μ₁` and `μ₂` are the maps `μ₂` and `μ₁` of
+`(A, B, φ)`. -/
 lemma IsDualPairOfAlgebras.flip [Module.Finite R A] [Module.Projective R A]
     (h : φ.IsDualPairOfAlgebras) : φ.flip.IsDualPairOfAlgebras where
   apply_one_one := h.apply_one_one
@@ -210,7 +211,7 @@ namespace IsDualPairOfAlgebras
 
 variable {φ} [Module.Finite R A] [Module.Projective R A] (h : φ.IsDualPairOfAlgebras)
 
-/-- The **bialgebra `A`** of a dual pair of algebras `(A,B,φ)`: the algebra `A` with the
+/-- The **bialgebra `A`** of a dual pair of algebras `(A, B, φ)`: the algebra `A` with the
 comultiplication `μ₁` (`LinearMap.leftComul`) and the counit `φ(·, 1)`. -/
 @[instance_reducible]
 noncomputable def leftBialgebra : Bialgebra R A :=
@@ -220,8 +221,8 @@ noncomputable def leftBialgebra : Bialgebra R A :=
       rw [TensorProduct.one_def, tensorPairing_tmul_tmul, h.apply_one_mul]).symm
     fun {a a'} ↦ (φ.eq_leftComul <| h.tensorPairing_leftComul_mul a a').symm
 
-/-- The **Hopf algebra `A`** of a dual pair of algebras `(A,B,φ)` with an antipode: the algebra `A`
-with the comultiplication `μ₁` (`LinearMap.leftComul`) and the counit `φ(·, 1)`. -/
+/-- The **Hopf algebra `A`** of a dual pair of algebras `(A, B, φ)` with an antipode: the algebra
+`A` with the comultiplication `μ₁` (`LinearMap.leftComul`) and the counit `φ(·, 1)`. -/
 @[instance_reducible]
 noncomputable def leftHopfAlgebra (hφ : φ.HasAntipode) : HopfAlgebra R A :=
   letI : Bialgebra R A := h.leftBialgebra
@@ -287,14 +288,14 @@ lemma isDualPairOfAlgebras_convolutionDualPairing :
     rw [rightComul_convolutionDualPairing, ← Bialgebra.comul_mul,
       ← rightComul_convolutionDualPairing, tensorPairing_rightComul, mul'_apply]
 
-/-- **The dual pair of algebras `(H,H^∨)` of a bialgebra `H` has an antipode if and only if `H` has
+/-- **The dual pair of algebras `(H, H^∨)` of a bialgebra `H` has an antipode if and only if `H` has
 one**: an `R`-linear map `S : H → H` that is a convolution inverse of the identity. -/
 lemma hasAntipode_convolutionDualPairing : (convolutionDualPairing R H).HasAntipode ↔
     ∃ S : H →ₗ[R] H, mul' R H ∘ₗ S.rTensor H ∘ₗ comul = Algebra.linearMap R H ∘ₗ counit := by
   rw [HasAntipode, leftComul_convolutionDualPairing]
   rfl
 
-/-- If the dual pair of algebras `(R[M],R[M]^∨)` of the monoid algebra of a finite commutative
+/-- If the dual pair of algebras `(R[M], R[M]^∨)` of the monoid algebra of a finite commutative
 monoid `M` over a nontrivial ring `R` has an antipode, then `M` is a group. -/
 lemma isUnit_of_hasAntipode_convolutionDualPairing [Nontrivial R] {M : Type*} [CommMonoid M]
     [Finite M] (h : (convolutionDualPairing R (MonoidAlgebra R M)).HasAntipode) (m : M) :
@@ -305,7 +306,7 @@ lemma isUnit_of_hasAntipode_convolutionDualPairing [Nontrivial R] {M : Type*} [C
   simpa [hm'] using congr(($hS (.single m 1)).coeff 1)
 
 /-- **The identities of a dual pair of algebras do not provide an antipode**: over a nontrivial ring
-`R`, the dual pair of algebras `(R[M],R[M]^∨)` (`isDualPairOfAlgebras_convolutionDualPairing`) of
+`R`, the dual pair of algebras `(R[M], R[M]^∨)` (`isDualPairOfAlgebras_convolutionDualPairing`) of
 the multiplicative monoid `M = {0, 1}` of `ℤ/2ℤ` has none, as `0` is not a unit. -/
 lemma not_hasAntipode_convolutionDualPairing [Nontrivial R] :
     ¬(convolutionDualPairing R (MonoidAlgebra R (ZMod 2))).HasAntipode :=

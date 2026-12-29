@@ -31,7 +31,7 @@ this theta constant vanishes on the diagonal and its coefficient of `z` is
 * `SiegelUpperHalfSpace.thetaConstant_diagonalPoint`: the theta constants on the diagonal.
 * `SiegelUpperHalfSpace.taylorCoeff_thetaConstant`: their coefficients of `zⁱ` along the diagonal.
 * `SiegelUpperHalfSpace.taylorCoeff_one_thetaConstant`: their coefficient of `z` along the diagonal.
-* `SiegelUpperHalfSpace.taylorCoeff_one_thetaConstant_zero_zero`: `θ_{(0,0),(c,d)}` has no term in
+* `SiegelUpperHalfSpace.taylorCoeff_one_thetaConstant_zero_zero`: `θ_{(0, 0),(c, d)}` has no term in
   `z` along the diagonal.
 * `SiegelUpperHalfSpace.taylorCoeff_two_thetaConstant_zero_zero`: its coefficient of `z²`.
 * `SiegelUpperHalfSpace.thetaConstant_one_one_diagonalPoint`: `θ₁₁₁₁` vanishes on the diagonal.
@@ -84,8 +84,8 @@ lemma hasSum_mul_cexp_jacobiTheta₂ (hw : 0 < w.im) : HasSum
 
 /-! ### Theta constants on the diagonal -/
 
-/-- **Theta constants of degree 2 on the diagonal**: `θ_{(a,b),(c,d)}(diag(τ, ω))` is the product of
-the series `J_{a,c}(τ) = ∑ₘ e^{πi((m + a/2)²τ + (m + a/2)c)}` and `J_{b,d}(ω)`. -/
+/-- **Theta constants of degree 2 on the diagonal**: `θ_{(a, b),(c, d)}(diag(τ, ω))` is the product
+of the series `J_{a,c}(τ) = ∑ₘ e^{πi((m + a/2)²τ + (m + a/2)c)}` and `J_{b,d}(ω)`. -/
 lemma thetaConstant_diagonalPoint
     (hs : HasSum (fun m : ℤ ↦ cexp (π * I * ((m + a / 2 : ℂ) ^ 2 * τ + (m + a / 2 : ℂ) * c))) s)
     (ht : HasSum (fun m : ℤ ↦ cexp (π * I * ((m + b / 2 : ℂ) ^ 2 * ω + (m + b / 2 : ℂ) * d))) t) :
@@ -112,10 +112,11 @@ private lemma norm_cexp_le {x y δ : ℝ} (hτ : 2 * δ ≤ τ.im) (hω : 2 * δ
       (sq_nonneg (x + y)), mul_nonneg (by linarith : 0 ≤ δ - w.im) (sq_nonneg (x - y))]
 
 /-- **The coefficients of a theta constant of degree 2 along the diagonal**: at the points
-`(τ, z; z, ω)`, the coefficient of `zⁱ` in `θ_{(a,b),(c,d)}` is `(2πi)ⁱ Kⁱ_{a,c}(τ) Kⁱ_{b,d}(ω)/i!`,
-where `Kⁱ_{a,c}(τ) = ∑ₘ (m + a/2)ⁱ e^{πi((m + a/2)²τ + (m + a/2)c)}`: the theta series is
-differentiated `i` times term by term on the strip `|Im z| < δ`, `δ = min(Im τ, Im ω)/2`, where its
-terms are bounded by `e^{-πδ(x₁² + x₂²)}`. -/
+`(τ, z; z, ω)`, the coefficient of `zⁱ` in `θ_{(a, b),(c, d)}` is
+`(2πi)ⁱ Kⁱ_{a,c}(τ) Kⁱ_{b,d}(ω)/i!`, where
+`Kⁱ_{a,c}(τ) = ∑ₘ (m + a/2)ⁱ e^{πi((m + a/2)²τ + (m + a/2)c)}`: the theta series is differentiated
+`i` times term by term on the strip `|Im z| < δ`, `δ = min(Im τ, Im ω)/2`, where its terms are
+bounded by `e^{-πδ(x₁² + x₂²)}`. -/
 lemma taylorCoeff_thetaConstant (i : ℕ) (hs : HasSum (fun m : ℤ ↦ (m + a / 2 : ℂ) ^ i *
       cexp (π * I * ((m + a / 2 : ℂ) ^ 2 * τ + (m + a / 2 : ℂ) * c))) s)
     (ht : HasSum (fun m : ℤ ↦ (m + b / 2 : ℂ) ^ i *
@@ -153,7 +154,7 @@ lemma taylorCoeff_thetaConstant (i : ℕ) (hs : HasSum (fun m : ℤ ↦ (m + a /
   rw [taylorCoeff, h₂.iteratedDeriv_eq i, h₁.unique h₃]
 
 /-- **The coefficient of `z` of a theta constant of degree 2 along the diagonal**: at the points
-`(τ, z; z, ω)`, the coefficient of `z` in `θ_{(a,b),(c,d)}` is `2πi K_{a,c}(τ) K_{b,d}(ω)`, where
+`(τ, z; z, ω)`, the coefficient of `z` in `θ_{(a, b),(c, d)}` is `2πi K_{a,c}(τ) K_{b,d}(ω)`, where
 `K_{a,c}(τ) = ∑ₘ (m + a/2) e^{πi((m + a/2)²τ + (m + a/2)c)}`. -/
 lemma taylorCoeff_one_thetaConstant (hs : HasSum (fun m : ℤ ↦ (m + a / 2 : ℂ) *
       cexp (π * I * ((m + a / 2 : ℂ) ^ 2 * τ + (m + a / 2 : ℂ) * c))) s)
@@ -185,7 +186,7 @@ private lemma hasSum_sq_mul_cexp (hw : 0 < w.im) : HasSum
   simp [jacobiTheta₂_term_fderiv]
   field_simp
 
-/-- **`θ_{(0,0),(c,d)}` has no term in `z` along the diagonal**, for integers `c`, `d`: the series
+/-- **`θ_{(0, 0),(c, d)}` has no term in `z` along the diagonal**, for integers `c`, `d`: the series
 `K_{0,c}(w) = θ′(c/2, w)/(2πi)` vanishes, as `θ′ = jacobiTheta₂'` is odd and `1`-periodic in its
 first variable. -/
 lemma taylorCoeff_one_thetaConstant_zero_zero :
@@ -194,7 +195,7 @@ lemma taylorCoeff_one_thetaConstant_zero_zero :
     (hasSum_mul_cexp_jacobiTheta₂ 0 d ω.im_pos)]
   simp [jacobiTheta₂'_int_div_two]
 
-/-- **The coefficient of `z²` of `θ_{(0,0),(c,d)}` along the diagonal** is
+/-- **The coefficient of `z²` of `θ_{(0, 0),(c, d)}` along the diagonal** is
 `2 ∂_τθ(c/2, τ) ∂_ωθ(d/2, ω)`, for integers `c`, `d` and `θ = jacobiTheta₂`: the series
 `K²_{0,c}(w) = ∑ₘ m² e^{πi(m²w + mc)}` is `∂_wθ(c/2, w)/(πi)`. -/
 lemma taylorCoeff_two_thetaConstant_zero_zero : taylorCoeff (thetaConstant ![0, 0] ![c, d]) 2 τ ω =

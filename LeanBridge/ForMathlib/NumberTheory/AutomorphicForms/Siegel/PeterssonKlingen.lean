@@ -86,8 +86,8 @@ private lemma half_le_imLam (hZ : Z ∈ siegelSet) : 1 / 2 ≤ imLam Z.val := by
   rw [le_div_iff₀ (by linarith)]
   nlinarith
 
-/-- **The constant of the estimate of the Klingen–Eisenstein series is bounded on the Siegel
-set.** -/
+/-- **The constant of the estimate of the Klingen–Eisenstein series is bounded on the Siegel set.**
+-/
 lemma klingenConst_le (j : ℕ) {k : ℤ} (hk : 0 ≤ k) (hZ : Z ∈ siegelSet) :
     klingenConst j k Z.val ≤ 2 ^ j * 27 ^ k := by
   have h₁ : 1 / 2 ≤ imLam Z.val := half_le_imLam hZ
