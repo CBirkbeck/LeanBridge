@@ -184,6 +184,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Des
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.DescentRank
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescent
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescentClass
+import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescentEuler
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.Torsion
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EllipticScheme
 import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.EndomorphismRing

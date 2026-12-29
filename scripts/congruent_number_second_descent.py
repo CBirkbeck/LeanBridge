@@ -12,15 +12,22 @@ last three when three conditions on squares modulo q hold, with q = x^2 + 2 y^2:
            t^2 = -4 are not squares
            (WeierstrassCurve.finrank_congruentNumberCurve_two_mul_eq_zero_of_prime).
 The script checks the three conditions in Python, exactly as the Lean statements quantify over
-ZMod q (0 is a square), and refuses m unless all three hold. The file then proves them by
-`decide +kernel`, that E_m(Q) has rank 0, and that m t^2 is not a congruent number for t = 1 and for
-each t >= 2 with m t^2 < 100. Each file can be checked on its own with `lake env lean FILE`.
+ZMod q (0 is a square), and refuses m unless all three hold. The file then uses the forms of
+LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescentEuler, which
+take one square root of each kind, the least, and the non-squares by Euler's criterion,
+a^((q - 1) / 2) = -1 modulo q
+(WeierstrassCurve.finrank_congruentNumberCurve_eq_zero_of_pow_div_two_eq_neg_one and
+WeierstrassCurve.finrank_congruentNumberCurve_two_mul_eq_zero_of_pow_div_two_eq_neg_one). It
+proves the roots and the powers by `decide +kernel`, that E_m(Q) has rank 0, and that m t^2 is not
+a congruent number for t = 1 and for each t >= 2 with m t^2 < 100. Each file can be checked on its
+own with `lake env lean FILE`.
 
 The conditions hold for m = 17, 73, 82, 89 and 97, the squarefree parts of 17, 68, 73, 82, 89 and
 97, the six integers below 100 that neither the LMFDB lists as congruent numbers (knowl
 ec.congruent_number) nor the 2-descent proves not congruent. The summary file imports the files
 of these five m and the two files of the integers below 100, and proves that an integer below 100
-is a congruent number if and only if the LMFDB lists it.
+is a congruent number if and only if the LMFDB lists it. Of the 101 primes q = 1 (mod 8) below
+3000, the conditions hold for 53 values m = q and 52 values m = 2 q.
 
 Files are created, never overwritten.
 
@@ -40,7 +47,7 @@ import os
 import sys
 
 MODULE = "LeanBridge.LMFDB.EllipticCurves.CongruentNumberSecondDescent"
-GENERAL = "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescent"
+GENERAL = "LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.CongruentNumber.SecondDescentEuler"
 LISTED = "LeanBridge.LMFDB.EllipticCurves.CongruentNumberBelowHundred"
 DESCENT = "LeanBridge.LMFDB.EllipticCurves.CongruentNumberDescentBelowHundred"
 BELOW = 100
@@ -152,6 +159,16 @@ def conditions(q, k, y):
     return [(sorted({a % q for a in vs}), not any(is_square_mod(a, q) for a in vs)) for vs in vals]
 
 
+def certificate(q, k, y):
+    """The least square roots that the file names, (v, s) for k = 1 and (s, r, t) for k = 2, and
+    the three values at them that Euler's criterion shows to be non-squares."""
+    if k == 1:
+        v, s = roots(q, -1)[0], roots(q, 2)[0]
+        return [("v", v), ("s", s)], [2 * (1 + v), 2 * (1 + s), y * (1 + v)]
+    s, r, t = roots(q, 2)[0], roots(q, -2)[0], roots(q, -4)[0]
+    return [("s", s), ("r", r), ("t", t)], [y * (s + r), 2 + s, y * (r + t)]
+
+
 def check(m):
     """The data of the file of E_m, or the reason the script refuses m."""
     qk = prime_and_k(m)
@@ -165,7 +182,10 @@ def check(m):
     conds = conditions(q, k, y)
     if not all(ok for _, ok in conds):
         return None, "a condition of the second descent fails for E_%d: %s" % (m, conds)
-    return (q, k, x, y, conds), None
+    named, vals = certificate(q, k, y)
+    if any(pow(a % q, q // 2, q) != q - 1 for a in vals):
+        return None, "Euler's criterion fails for E_%d at %s: %s" % (m, named, vals)
+    return (q, k, x, y, conds, named), None
 
 
 def words(text):
@@ -215,24 +235,26 @@ def docstring(docs):
 
 
 def curve_file(m, data):
-    q, k, x, y, _ = data
+    q, k, x, y, _, named = data
     ks = multiples(m)
     classes = "`(1, %d)`, `(%d, 1)` and `(%d, %d)`" % (q, q, q, q)
     if k == 1:
-        conds = ("none of `2 (1 + v)`, `2 (1 + s)` and `y (1 + v)` is a square modulo `%d` for "
-                 "`v² = -1` and `s² = 2`" % q)
-        theorem = "finrank_congruentNumberCurve_eq_zero_of_prime"
+        roots_ = "`v = %d` of `-1` and `s = %d` of `2`" % (named[0][1], named[1][1])
+        values = "`2 (1 + v)`, `2 (1 + s)` and `y (1 + v)`"
+        theorem = "finrank_congruentNumberCurve_eq_zero_of_pow_div_two_eq_neg_one"
     else:
-        conds = ("none of `y (s + r)`, `2 + s` and `y (r + t)` is a square modulo `%d` for "
-                 "`s² = 2`, `r² = -2` and `t² = -4`" % q)
-        theorem = "finrank_congruentNumberCurve_two_mul_eq_zero_of_prime"
+        roots_ = "`s = %d` of `2`, `r = %d` of `-2` and `t = %d` of `-4`" % tuple(
+            root for _, root in named)
+        values = "`y (s + r)`, `2 + s` and `y (r + t)`"
+        theorem = "finrank_congruentNumberCurve_two_mul_eq_zero_of_pow_div_two_eq_neg_one"
     docs = ["# Rank zero for `E_%d` by a second descent" % m, "",
             "The 2-descent for the congruent number curve `E_%d : y² = x³ - %d² x` leaves the "
-            "classes %s besides `(1, 1)`. With `%d = x² + 2 y²` for `x = %d` and `y = %d`, the "
-            "kernel checks that %s, so that the second descent of `%s` excludes them. Hence "
-            "`E_%d(ℚ)` has rank `0`, and %s %s not %s (LMFDB `ec.congruent_number`)."
-            % (m, m, classes, q, x, y, conds, GENERAL, m, names([kk for kk, _ in ks]),
-               "is" if len(ks) == 1 else "are",
+            "classes %s besides `(1, 1)`. With `%d = x² + 2 y²` for `x = %d` and `y = %d`, and "
+            "with the square roots %s modulo `%d`, the kernel checks by Euler's criterion that "
+            "none of %s is a square modulo `%d`, so that the second descent of `%s` excludes them. "
+            "Hence `E_%d(ℚ)` has rank `0`, and %s %s not %s (LMFDB `ec.congruent_number`)."
+            % (m, m, classes, q, x, y, roots_, q, values, q, GENERAL, m,
+               names([kk for kk, _ in ks]), "is" if len(ks) == 1 else "are",
                "a congruent number" if len(ks) == 1 else "congruent numbers"), "",
             "This file is generated by `scripts/congruent_number_second_descent.py`.", "",
             "## Main results", "",
@@ -247,16 +269,14 @@ def curve_file(m, data):
                               "classes %s that the 2-descent leaves. -/" % (m, classes)), 0),
             "lemma finrank_congruentNumberCurve_%d :" % m,
             "    Module.finrank ℤ (congruentNumberCurve (%d : ℚ)).toAffine.Point = 0 := by" % m]
+    given = ["(%s := %d)" % (name, root) for name, root in named]
     if k == 1:
-        out += [pack("  simpa using", ["%s (q := %d) (x := %d) (y := %d)" % (theorem, q, x, y),
-                                       "(by norm_num)", "(by norm_num)", "(by norm_num)",
-                                       "(by decide +kernel)", "(by decide +kernel)",
-                                       "(by decide +kernel)"], 4)]
+        out += [pack("  simpa using", [theorem, "(q := %d)" % q, "(x := %d)" % x, "(y := %d)" % y]
+                     + given + ["(by norm_num)"] * 3 + ["(by decide +kernel)"] * 5, 4)]
     else:
         out += ["  rw [show (%d : ℚ) = 2 * (%d : ℕ) by norm_num]" % (m, q),
-                pack("  exact", ["%s (x := %d) (y := %d)" % (theorem, x, y), "(by norm_num)",
-                                 "(by norm_num)", "(by norm_num)", "(by decide +kernel)",
-                                 "(by decide +kernel)", "(by decide +kernel)"], 4)]
+                pack("  exact", [theorem, "(x := %d)" % x, "(y := %d)" % y] + given
+                     + ["(by norm_num)"] * 3 + ["(by decide +kernel)"] * 6, 4)]
     out += ["", "end WeierstrassCurve", "", "namespace Rat"]
     for kk, t in ks:
         why = ("`E_%d(ℚ)` has rank `0`" % m if t == 1
@@ -356,10 +376,10 @@ def main():
             if data is None:
                 print("m = %d: refused: %s" % (m, why))
                 continue
-            q, k, x, y, conds = data
+            q, k, x, y, conds, named = data
             print("m = %d = %d * %d: survivors %s; %d = %d^2 + 2 * %d^2; the values that must not "
-                  "be squares modulo %d: %s" % (m, k, q, survivors(m), q, x, y, q,
-                                                [vs for vs, _ in conds]))
+                  "be squares modulo %d: %s; the roots named: %s"
+                  % (m, k, q, survivors(m), q, x, y, q, [vs for vs, _ in conds], named))
         return
     if args.summary:
         write(summary(), args.out, "CongruentNumberSecondDescentBelowHundred.lean")

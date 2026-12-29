@@ -8,8 +8,8 @@ place (b1 b2 > 0), the condition at 2 (CongruentDescentAtTwo) and the condition 
 p | m (CongruentDescentAt). It refuses m unless (1, 1) is the only such pair. The file then proves
 IsTrivialCongruentDescent m by `decide +kernel` over the divisors of m, that E_m(Q) has rank 0
 (finrank_congruentNumberCurve_eq_zero_of_isTrivialCongruentDescent), and that m t^2 is not a
-congruent number for each t >= 1 with m t^2 < 100. Each file can be checked on its own with
-`lake env lean FILE`.
+congruent number for t = 1 and for each t >= 2 with m t^2 < 100. Each file can be checked on its own
+with `lake env lean FILE`.
 
 The summary file imports the files of the squarefree m whose 2-descent leaves only (1, 1), and
 proves that the integers below 100 with such a squarefree part are not congruent numbers: 43 of the
@@ -130,7 +130,7 @@ def pack(first, fragments, indent, width=100):
 
 
 def multiples(m):
-    return [(m * t * t, t) for t in range(1, math.isqrt(BELOW) + 1) if m * t * t < BELOW]
+    return [(m * t * t, t) for t in range(1, math.isqrt(BELOW) + 1) if t == 1 or m * t * t < BELOW]
 
 
 def names(ks):
@@ -162,12 +162,20 @@ def curve_file(m):
         out.append(pack("", d.split(" "), 2) if d.startswith("* ") else pack("", d.split(" "), 0))
     out += ["-/", "", "namespace WeierstrassCurve", ""]
     icc = "Finset.Icc (-%d : ℤ) %d," % (m, m)
+    conds = ["CongruentDescentAt %d %d b₁ b₂" % (m, p) for p in ps]
+    hps = ["(hp %d (by norm_num) (by norm_num) (by norm_num) (by norm_num))" % p for p in ps]
+    if len(ps) < 3:
+        conds = [c + " →" for c in conds]
+    else:
+        # With three odd primes or more, the conditions at them form one conjunction: as nested
+        # implications, the Decidable instance of `key` exceeds the default synthInstance.maxSize.
+        conds = [c + " ∧" for c in conds[:-1]] + [conds[-1] + " →"]
+        hps = [h[1:-1] for h in hps]
+        hps = ["⟨" + hps[0] + ","] + [h + "," for h in hps[1:-1]] + [hps[-1] + "⟩"]
     stmt = (["∀ b₁ ∈ " + icc, "b₁ ∣ %d →" % m, "∀ b₂ ∈ " + icc, "b₂ ∣ %d →" % m, "0 < b₁ * b₂ →",
-             "CongruentDescentAtTwo %d b₁ b₂ →" % m]
-            + ["CongruentDescentAt %d %d b₁ b₂ →" % (m, p) for p in ps] + ["b₁ = 1 ∧ b₂ = 1 := by"])
+             "CongruentDescentAtTwo %d b₁ b₂ →" % m] + conds + ["b₁ = 1 ∧ b₂ = 1 := by"])
     args = (["key", "b₁", "(Int.mem_Icc_of_dvd (by norm_num) hb₁)", "hb₁", "b₂",
-             "(Int.mem_Icc_of_dvd (by norm_num) hb₂)", "hb₂", "hr", "h2"]
-            + ["(hp %d (by norm_num) (by norm_num) (by norm_num) (by norm_num))" % p for p in ps])
+             "(Int.mem_Icc_of_dvd (by norm_num) hb₂)", "hb₂", "hr", "h2"] + hps)
     out += ["lemma isTrivialCongruentDescent_%d : IsTrivialCongruentDescent %d := by" % (m, m),
             "  intro b₁ b₂ hb₁ hb₂ hr h2 %s" % ("hp" if ps else "_"),
             pack("  have key :", stmt, 6),

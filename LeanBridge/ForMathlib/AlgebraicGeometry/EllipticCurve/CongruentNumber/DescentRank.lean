@@ -30,6 +30,12 @@ rank at most `1`, and exactly `1` since `E_6(ℚ)` has a point of infinite order
 `scripts/congruent_number_exact_rank.py`). That `(-3,9)` generates `E_6(ℚ)` modulo torsion is not
 proved: it would need heights.
 
+The same script proves the rank of `E_m` for the 35 other squarefree congruent numbers `m < 100`,
+`2` for `34`, `41` and `65` and `1` for the others, in the files
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberExactRank<m>`, and
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankBelowHundred` collects the ranks of all the
+squarefree `m < 100`.
+
 ## Main results
 
 * `WeierstrassCurve.Affine.two_pow_finrank_le_card_of_forall_μ_eq_mul`: if every value of the
