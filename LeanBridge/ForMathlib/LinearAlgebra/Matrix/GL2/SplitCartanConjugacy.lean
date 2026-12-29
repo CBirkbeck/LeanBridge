@@ -94,8 +94,8 @@ lemma leftMulMatrix_eq_of_isDiag {u : A} (hu : (Algebra.leftMulMatrix b u).IsDia
     ring1
 
 lemma exists_isDiag_ne_of_le (h : cartanSubgroup b ≤ diagonalTorus F 2) {c : F} (hc : c ≠ 0)
-    (hc₁ : c ≠ 1) : ∃ u : A, (Algebra.leftMulMatrix b u).IsDiag ∧ Algebra.leftMulMatrix b u 0 0 ≠
-    Algebra.leftMulMatrix b u 1 1 := by
+    (hc₁ : c ≠ 1) : ∃ u : A, (Algebra.leftMulMatrix b u).IsDiag ∧
+      Algebra.leftMulMatrix b u 0 0 ≠ Algebra.leftMulMatrix b u 1 1 := by
   have : Nontrivial A := nontrivial_of_ne _ _ (b.ne_zero 0)
   have : Module.Free F A := .of_basis b
   have hbot : (⊥ : Subalgebra F A) < ⊤ := by
@@ -157,8 +157,8 @@ lemma IsSplitCartanSubgroup.exists_map_conj_eq (hH : IsSplitCartanSubgroup H) :
 
 /-- **The split Cartan subgroups of `GL₂(F)` are exactly the conjugates of the subgroup of diagonal
 matrices** (LMFDB `gl2.split_cartan`). -/
-lemma isSplitCartanSubgroup_iff : IsSplitCartanSubgroup H ↔ ∃ g : GL (Fin 2) F,
-    H.map (MulAut.conj g).toMonoidHom = diagonalTorus F 2 := by
+lemma isSplitCartanSubgroup_iff : IsSplitCartanSubgroup H ↔
+    ∃ g : GL (Fin 2) F, H.map (MulAut.conj g).toMonoidHom = diagonalTorus F 2 := by
   refine ⟨fun hH ↦ hH.exists_map_conj_eq, fun ⟨g, hg⟩ ↦ ⟨?_, g, hg.le⟩⟩
   have hH : (diagonalTorus F 2).map (MulAut.conj g⁻¹).toMonoidHom = H := by
     have hid : (MulAut.conj g⁻¹).toMonoidHom.comp (MulAut.conj g).toMonoidHom = MonoidHom.id _ :=

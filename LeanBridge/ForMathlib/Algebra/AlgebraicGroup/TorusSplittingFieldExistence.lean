@@ -100,8 +100,8 @@ lemma basis_repr_map_toAlgHom (x : E ⊗[k] A) : (TensorProduct.basis (Algebraic
     simp
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, Finsupp.mapRange_add (map_add _)]
 
-lemma mem_range_map_iff_forall_basis_repr_mem (v : AlgebraicClosure k ⊗[k] A) : v ∈ Set.range
-    (map (IsScalarTower.toAlgHom k E (AlgebraicClosure k)) (AlgHom.id k A)) ↔
+lemma mem_range_map_iff_forall_basis_repr_mem (v : AlgebraicClosure k ⊗[k] A) :
+    v ∈ Set.range (map (IsScalarTower.toAlgHom k E (AlgebraicClosure k)) (AlgHom.id k A)) ↔
       ∀ i, (TensorProduct.basis (AlgebraicClosure k) b).repr v i ∈ E := by
   refine ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨x, rfl⟩ i

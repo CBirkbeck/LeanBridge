@@ -66,8 +66,8 @@ lemma maassLiftTheorem : MaassLiftTheorem := by
     fun k φ hφ ↦ ⟨hm k φ hφ.1, isCuspForm_maassLift hφ⟩⟩
 
 private lemma exists_hasSiegelFourierExpansion_maassLift (hφ : φ ∈ jacobiCuspFormSpace k 1) : ∃ b,
-    HasSiegelFourierExpansion (integral (Fin 2)) (maassLift k φ) b ∧ ∀ n, b n ≠ 0 →
-      (n : Matrix (Fin 2) (Fin 2) ℚ).PosDef := by
+    HasSiegelFourierExpansion (integral (Fin 2)) (maassLift k φ) b ∧
+      ∀ n, b n ≠ 0 → (n : Matrix (Fin 2) (Fin 2) ℚ).PosDef := by
   have hF : maassLift k φ ∈ scalarModularForms k (integral (Fin 2)) :=
     maassLiftTheorem.mem_modularForms k φ hφ.1
   rcases exists_hasSiegelFourierExpansion _ (isArithmetic_integral (Fin 2)) hF with ⟨b, hb⟩

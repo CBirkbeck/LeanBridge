@@ -58,8 +58,8 @@ variable {P}
 bounded by it**, over an exact constant field: the function `f`, transcendental over `k`, with
 `div f + x ≥ 0` is a morphism to `ℙ¹` of degree `deg x` with fibre `x` above `∞`. -/
 lemma isP1Parametrized_iff (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) :
-    P.IsP1Parametrized ↔ ∃ f ∈ riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F),
-      Transcendental k f := by
+    P.IsP1Parametrized ↔
+      ∃ f ∈ riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F), Transcendental k f := by
   have hfin : FiniteDimensional k (riemannRochSpace (WeilDivisor.ofPoint P : Divisor k F)) :=
     finiteDimensional_riemannRochSpace hF _
   refine ⟨fun h ↦ ?_, fun ⟨f, hf, hft⟩ ↦ ?_⟩

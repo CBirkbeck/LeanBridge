@@ -150,9 +150,10 @@ negative eigenvalue), so Minkowski's theorem forces vectors of `L` below the min
 first time that a vector outside the minimal vectors reaches it, and
 `det (1 + t H) ≤ exp (t tr H) ≤ 1`. -/
 lemma exists_deformation (hH0 : H ≠ 0) (hS : ∀ x ∈ minimalVectors L, ⟪H x, x⟫_ℝ = 0)
-    (htr : LinearMap.trace ℝ E H ≤ 0) : ∃ t, ∃ y ∈ L, ⟪H y, y⟫_ℝ < 0 ∧ minimum
-      (L.map ((deformation hH t).restrictScalars ℤ)) = minimum L ∧ MapsTo (deformation hH t)
-        (minimalVectors L) (minimalVectors (L.map ((deformation hH t).restrictScalars ℤ))) ∧
+    (htr : LinearMap.trace ℝ E H ≤ 0) : ∃ t, ∃ y ∈ L, ⟪H y, y⟫_ℝ < 0 ∧
+      minimum (L.map ((deformation hH t).restrictScalars ℤ)) = minimum L ∧
+      MapsTo (deformation hH t) (minimalVectors L)
+        (minimalVectors (L.map ((deformation hH t).restrictScalars ℤ))) ∧
       deformation hH t y ∈ minimalVectors (L.map ((deformation hH t).restrictScalars ℤ)) ∧
       0 < LinearMap.det (deformation hH t) ∧ LinearMap.det (deformation hH t) ≤ 1 := by
   have : Nontrivial E := by

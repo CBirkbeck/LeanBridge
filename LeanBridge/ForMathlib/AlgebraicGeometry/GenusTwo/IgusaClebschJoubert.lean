@@ -266,8 +266,8 @@ variable {r} in
 private lemma exists_prod_eq_binaryComp_of_mul_sub_mul_eq_zero {s : Fin 6 → L × L} {a b c d : L}
     (hdet : a * d - b * c ≠ 0) (hr : ∀ i, r i ≠ 0) (hs : ∀ i, s i ≠ 0) (h : ∀ i,
       (binaryRootComp a b c d (r i)).1 * (s i).2 - (s i).1 * (binaryRootComp a b c d (r i)).2 = 0) :
-    ∃ u : L, u ≠ 0 ∧ ∏ i, binaryRootForm (s i) =
-      C u * (∏ i, binaryRootForm (r i)).binaryComp 6 a b c d := by
+    ∃ u : L, u ≠ 0 ∧
+      ∏ i, binaryRootForm (s i) = C u * (∏ i, binaryRootForm (r i)).binaryComp 6 a b c d := by
   have hq (q q' : L × L) (hq' : q' ≠ 0) (he : q.1 * q'.2 - q'.1 * q.2 = 0) :
       ∃ t : L, q = t • q' := by
     rcases eq_or_ne q'.2 0 with h₂ | h₂

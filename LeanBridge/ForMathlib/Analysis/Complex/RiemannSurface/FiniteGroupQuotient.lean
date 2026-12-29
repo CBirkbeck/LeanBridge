@@ -129,8 +129,8 @@ variable (G) in
 on a connected Riemann surface `X`. At every point `x` there is a coordinate `e` centred at `x` in
 which the stabiliser of `x` acts by multiplication with the values of an injective character `χ`. -/
 lemma exists_linearCoordinate (x : X) : ∃ χ : stabilizer G x →* ℂ, ∃ e ∈ maximalAtlas 𝓘(ℂ) 1 X,
-    Injective χ ∧ x ∈ e.source ∧ e x = 0 ∧ ∀ g : stabilizer G x, ∀ y ∈ e.source, g • y ∈ e.source ∧
-      e (g • y) = χ g * e y := by
+    Injective χ ∧ x ∈ e.source ∧ e x = 0 ∧
+      ∀ g : stabilizer G x, ∀ y ∈ e.source, g • y ∈ e.source ∧ e (g • y) = χ g * e y := by
   have hG (g : stabilizer G x) : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (g • · : X → X) := contMDiff_const_smul g
   rcases exists_equivariant_contMDiff_chart hG le_rfl fun g ↦ g.2 with
     ⟨σ, e, hx, hex, he, hesymm, hσ, hker⟩

@@ -69,8 +69,8 @@ variable {G : SiegelUpperHalfSpace (Fin 2) → V}
 private lemma exists_heckeMonoidSlash_eq (x : heckeMonoid (Fin 2)) :
     ∃ (A : Matrix (Fin 2) (Fin 2) ℚ) (s : ℚ)
       (T : SiegelUpperHalfSpace (Fin 2) → SiegelUpperHalfSpace (Fin 2)) (L : V →ₗ[ℂ] V), A.det ≠ 0 ∧
-      0 < s ∧ (∀ Z i j, ((T Z).val i j).im =
-        s * ∑ k, ∑ l, (A i k : ℝ) * (Z.val k l).im * (A j l : ℝ)) ∧
+      0 < s ∧
+      (∀ Z i j, ((T Z).val i j).im = s * ∑ k, ∑ l, (A i k : ℝ) * (Z.val k l).im * (A j l : ℝ)) ∧
       ∀ G ∈ modularForms ρ (integral (Fin 2)) 1, ∀ Z, heckeMonoidSlash ρ x G Z = L (G (T Z)) := by
   rcases exists_eq_thetaPrimeDiag_mul x with ⟨r, γ, hx⟩
   rcases exists_mem_integral_inv_mul_mem_siegelParabolic (thetaPrimeDiagConj r γ) with ⟨g, hg, hp⟩

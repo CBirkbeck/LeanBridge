@@ -185,8 +185,8 @@ lemma comp_reindex_mem_siegelCuspForms_iff {ρ : Representation ℂ (GL (Fin (n 
     {Γ : Subgroup (symplecticGroup (Fin (n + 1)) ℚ)} {f : SiegelUpperHalfSpace (Fin (n + 1)) → V} :
     f ∘ reindex (finSumUnitEquiv n) ∈ siegelCuspForms
       (ρ.comp ((finSumUnitEquiv n).reindexGL ℂ).toMonoidHom)
-      (Γ.comap (SymplecticGroup.reindex (finSumUnitEquiv n)).toMonoidHom) 1 ↔ f ∈ siegelCuspFormsFin
-      ρ Γ 1 :=
+      (Γ.comap (SymplecticGroup.reindex (finSumUnitEquiv n)).toMonoidHom) 1 ↔
+      f ∈ siegelCuspFormsFin ρ Γ 1 :=
   and_congr_left' <| comp_reindex_mem_modularForms_iff _
 
 lemma hasSiegelPhi_comp_reindex_iff_siegelOperatorVanishes {f : SiegelUpperHalfSpace (Fin 2) → V} :

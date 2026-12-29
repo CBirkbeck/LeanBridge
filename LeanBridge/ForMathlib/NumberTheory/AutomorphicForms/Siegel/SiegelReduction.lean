@@ -146,9 +146,9 @@ private lemma re_mul_conj {t p q r s : ℝ} (ha : a ≠ 0) (ht : t ^ 2 = a * c -
   linear_combination p * r * ht
 
 private lemma exists_gauss_reduced (ha : 0 < a) (hD : 0 < a * c - b ^ 2) : ∃ p q r s : ℤ,
-    s * p - r * q = 1 ∧ 2 * |a * s * q + b * (s * p + r * q) + c * r * p| ≤
-      a * s ^ 2 + 2 * b * s * r + c * r ^ 2 ∧ a * s ^ 2 + 2 * b * s * r + c * r ^ 2 ≤
-        a * q ^ 2 + 2 * b * q * p + c * p ^ 2 := by
+    s * p - r * q = 1 ∧
+      2 * |a * s * q + b * (s * p + r * q) + c * r * p| ≤ a * s ^ 2 + 2 * b * s * r + c * r ^ 2 ∧
+      a * s ^ 2 + 2 * b * s * r + c * r ^ 2 ≤ a * q ^ 2 + 2 * b * q * p + c * p ^ 2 := by
   have ht : (√(a * c - b ^ 2)) ^ 2 = a * c - b ^ 2 := Real.sq_sqrt hD.le
   have ht₀ : 0 < √(a * c - b ^ 2) := Real.sqrt_pos.mpr hD
   generalize √(a * c - b ^ 2) = t at ht ht₀

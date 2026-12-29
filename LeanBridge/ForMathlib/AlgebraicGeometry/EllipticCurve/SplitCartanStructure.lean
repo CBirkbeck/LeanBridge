@@ -192,8 +192,8 @@ lemma toLin'_symm_eq_zero_of_zmultiples_eq {k : Fin 2} (hik : i ≠ k)
   rw [toLin'_symm_apply_apply, ← b.mem_zmultiples_iff hik, ← h]
   exact AddSubgroup.mem_zmultiples _
 
-lemma toLin'_symm_mem_extendedCartanSubgroup_iff : (toLin' b).symm φ ∈
-    extendedCartanSubgroup (Pi.basisFun (ZMod N) (Fin 2)) ↔
+lemma toLin'_symm_mem_extendedCartanSubgroup_iff :
+    (toLin' b).symm φ ∈ extendedCartanSubgroup (Pi.basisFun (ZMod N) (Fin 2)) ↔
     (AddSubgroup.zmultiples (b 0)).map φ.val.toAddMonoidHom = AddSubgroup.zmultiples (b 0) ∧
     (AddSubgroup.zmultiples (b 1)).map φ.val.toAddMonoidHom = AddSubgroup.zmultiples (b 1) ∨
     (AddSubgroup.zmultiples (b 0)).map φ.val.toAddMonoidHom = AddSubgroup.zmultiples (b 1) ∧

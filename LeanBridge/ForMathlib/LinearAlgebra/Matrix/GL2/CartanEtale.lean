@@ -428,8 +428,8 @@ def diagonalOrAntidiagonal : Subgroup (GL (Fin 2) R) where
 `gl2.cartan`): it consists of the diagonal and the antidiagonal matrices of `GL₂(R)`, the Cartan
 subgroup of diagonal matrices together with its coset of antidiagonal ones. -/
 lemma mem_extendedCartanSubgroup_piBasisFun_iff {g : GL (Fin 2) R} :
-    g ∈ extendedCartanSubgroup (Pi.basisFun R (Fin 2)) ↔ (g 0 1 = 0 ∧ g 1 0 = 0) ∨
-      (g 0 0 = 0 ∧ g 1 1 = 0) := by
+    g ∈ extendedCartanSubgroup (Pi.basisFun R (Fin 2)) ↔
+      (g 0 1 = 0 ∧ g 1 0 = 0) ∨ (g 0 0 = 0 ∧ g 1 1 = 0) := by
   rw [extendedCartanSubgroup, cartanSubgroup_piBasisFun, canonicalInvolutionGL_piBasisFun]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · have hle : diagonalTorus R 2 ⊔ Subgroup.zpowers (swapGL R) ≤ diagonalOrAntidiagonal := by
@@ -447,8 +447,8 @@ lemma mem_extendedCartanSubgroup_piBasisFun_iff {g : GL (Fin 2) R} :
 standard basis `(1, 0), (0, 1)` it consists of the invertible diagonal and antidiagonal matrices,
 the Cartan subgroup together with its coset of antidiagonal matrices. -/
 lemma mem_extendedCartanSubgroup_finTwoProd_iff {g : GL (Fin 2) R} :
-    g ∈ extendedCartanSubgroup (Basis.finTwoProd R) ↔ (g 0 1 = 0 ∧ g 1 0 = 0) ∨
-      (g 0 0 = 0 ∧ g 1 1 = 0) := by
+    g ∈ extendedCartanSubgroup (Basis.finTwoProd R) ↔
+      (g 0 1 = 0 ∧ g 1 0 = 0) ∨ (g 0 0 = 0 ∧ g 1 1 = 0) := by
   rw [finTwoProd_eq_map, extendedCartanSubgroup_basis_map,
     mem_extendedCartanSubgroup_piBasisFun_iff]
 

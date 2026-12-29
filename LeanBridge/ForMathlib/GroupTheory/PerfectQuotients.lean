@@ -120,8 +120,8 @@ lemma isPerfect_iff_forall_isSolvable : IsPerfect G ↔ ∀ (H : Type u) [Group 
 
 /-- **A finite group is perfect if and only if it has no nontrivial cyclic quotient** (LMFDB
 `group.perfect`). -/
-lemma isPerfect_iff_forall_isCyclic [Finite G] : IsPerfect G ↔ ∀ (H : Type u) [Group H]
-    [IsCyclic H] (f : G →* H), Function.Surjective f → Subsingleton H := by
+lemma isPerfect_iff_forall_isCyclic [Finite G] : IsPerfect G ↔
+    ∀ (H : Type u) [Group H] [IsCyclic H] (f : G →* H), Function.Surjective f → Subsingleton H := by
   refine ⟨fun hG H _ _ f hf ↦ isPerfect_iff_forall_commutative.mp hG H f hf
     (IsCyclic.commGroup : CommGroup H).mul_comm, fun h ↦ ?_⟩
   refine isPerfect_def.mpr <| QuotientGroup.subsingleton_iff.mp ?_

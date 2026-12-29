@@ -183,8 +183,8 @@ variable [IsPrincipalIdealRing (𝓞 K)]
 variable (σ) in
 /-- **`ℋ₃` is covered by the translates under `Γ₀(𝔑)` of a set of finite volume.** -/
 lemma exists_hyperbolicVolume_lt_top_forall_exists (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) :
-    ∃ U : Set HyperbolicThreeSpace, hyperbolicVolume U < ⊤ ∧ ∀ z : HyperbolicThreeSpace,
-      ∃ γ ∈ 𝔑.gamma0GL, ∃ w ∈ U, z = glToPSL σ γ • w := by
+    ∃ U : Set HyperbolicThreeSpace, hyperbolicVolume U < ⊤ ∧
+      ∀ z : HyperbolicThreeSpace, ∃ γ ∈ 𝔑.gamma0GL, ∃ w ∈ U, z = glToPSL σ γ • w := by
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   rcases exists_le_height_smul (σ := σ) hK with ⟨y₀, hy₀, hred⟩
   rcases exists_finite_gamma0GL_cosets h𝔑 with ⟨R, hR, hcos⟩
@@ -328,8 +328,8 @@ lemma bianchiOldforms_le_bianchiCuspForms (hK : finrank ℚ K = 2) (h𝔑 : 𝔑
 
 /-- **The newspace is the orthogonal complement of the oldforms** (LMFDB `mf.bianchi.spaces`) in
 `S_k(𝔑)` for the Petersson product, for `K` imaginary quadratic of class number `1` and `𝔑 ≠ 0`. -/
-lemma mem_bianchiNewSubspace_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) : F ∈
-    bianchiNewSubspace σ k 𝔑 ↔ F ∈ bianchiCuspForms σ 𝔑.gamma0GL k ∧
+lemma mem_bianchiNewSubspace_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) :
+    F ∈ bianchiNewSubspace σ k 𝔑 ↔ F ∈ bianchiCuspForms σ 𝔑.gamma0GL k ∧
       ∀ G ∈ bianchiOldforms σ k 𝔑, bianchiPetersson σ k 𝔑 F G = 0 := by
   have hinv {H : HyperbolicThreeSpace → Fin (k + 1) → ℂ}
       (hH : H ∈ bianchiCuspForms σ 𝔑.gamma0GL k) :

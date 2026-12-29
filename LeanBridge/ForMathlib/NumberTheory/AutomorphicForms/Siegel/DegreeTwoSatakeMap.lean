@@ -400,8 +400,8 @@ lemma eq_of_tpRep_mul_inv_mem {i j : TpIndex p} (h : tpRep i * (tpRep j)⁻¹ �
 
 lemma exists_borelNF_of_mem_doubleCoset {a s t : ℕ} {x : GL₄}
     (hx : x ∈ DoubleCoset.doubleCoset ((heckeCosetDiag p a s t).rep : GL₄) (Γ₂ : Set GL₄) Γ₂) :
-    ∃ γ ∈ Γ₂, ∃ d₀ d₁ c x₀₀ x₀₁ x₁₁ : ℚ, 0 < d₀ ∧ 0 < d₁ ∧ 0 ≤ c ∧ c < d₀ ∧
-      0 ≤ x₀₀ ∧ x₀₀ < 1 ∧ 0 ≤ x₀₁ ∧ x₀₁ < 1 ∧ 0 ≤ x₁₁ ∧ x₁₁ < 1 ∧
+    ∃ γ ∈ Γ₂, ∃ d₀ d₁ c x₀₀ x₀₁ x₁₁ : ℚ, 0 < d₀ ∧ 0 < d₁ ∧ 0 ≤ c ∧ c < d₀ ∧ 0 ≤ x₀₀ ∧ x₀₀ < 1 ∧
+      0 ≤ x₀₁ ∧ x₀₁ < 1 ∧ 0 ≤ x₁₁ ∧ x₁₁ < 1 ∧
         (∃ M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ, (Int.castRingHom ℚ).mapMatrix M =
           borelNF ((p : ℚ) ^ (2 * a + 2 * s + t)) d₀ d₁ c x₀₀ x₀₁ x₁₁) ∧
         γ * x = borelNFGL ((p : ℚ) ^ (2 * a + 2 * s + t)) d₀ d₁ c x₀₀ x₀₁ x₁₁ := by

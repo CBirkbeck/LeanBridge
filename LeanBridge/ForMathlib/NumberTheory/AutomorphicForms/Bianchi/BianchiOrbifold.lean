@@ -80,8 +80,8 @@ lemma localGroup_bianchiOrbifoldAtlas_basePoint_ne_bot (hK : finrank ℚ K = 2) 
   simpa [slInversion] using congrFun (congrFun hr 1) 0
 
 lemma exists_mem_bianchiSubgroup_smul_mem_of_finrank (hK : finrank ℚ K = 2) :
-    ∃ U : Set HyperbolicThreeSpace, hyperbolicVolume U < ⊤ ∧ ∀ z : HyperbolicThreeSpace,
-      ∃ γ ∈ bianchiSubgroup σ, γ • z ∈ U := by
+    ∃ U : Set HyperbolicThreeSpace, hyperbolicVolume U < ⊤ ∧
+      ∀ z : HyperbolicThreeSpace, ∃ γ ∈ bianchiSubgroup σ, γ • z ∈ U := by
   choose r hr hint using exists_cuspClass_eq (K := K)
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
   rcases exists_le_height_inv_smul_smul (σ := σ) hK hr with ⟨y₀, hy₀, hred⟩

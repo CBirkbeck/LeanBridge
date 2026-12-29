@@ -347,9 +347,10 @@ lemma minimum_martinetSchurmannLattice : (martinetSchurmannLattice k).minimum = 
 
 variable (x) in
 /-- **The minimal vectors of `Λₖ`** are the `±x`, `±eᵢ` and `±fₗ`. -/
-lemma mem_minimalVectors_martinetSchurmannLattice_iff : x ∈
-    (martinetSchurmannLattice k).minimalVectors ↔ ∃ p, (x : Fin 10 ⊕ Fin k → ℚ) = msGenerator k p ∨
-    (x : Fin 10 ⊕ Fin k → ℚ) = -msGenerator k p := by
+lemma mem_minimalVectors_martinetSchurmannLattice_iff :
+    x ∈ (martinetSchurmannLattice k).minimalVectors ↔
+      ∃ p, (x : Fin 10 ⊕ Fin k → ℚ) = msGenerator k p ∨
+        (x : Fin 10 ⊕ Fin k → ℚ) = -msGenerator k p := by
   rw [mem_minimalVectors_iff, minimum_martinetSchurmannLattice]
   refine ⟨fun h ↦ exists_coe_eq_msGenerator k h.1, fun ⟨p, hp⟩ ↦ ?_⟩
   have h72 : (martinetSchurmannLattice k).integralNorm x = 72 := by

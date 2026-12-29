@@ -61,8 +61,8 @@ lemma modGaloisImageLabel_eq
 lemma modGaloisImageLabel_eq_iff {F' K' : Type*} [Field F'] [Field K'] [DecidableEq K']
     [Algebra F' K'] (W' : WeierstrassCurve F')
     (b' : Module.Basis (Fin 2) (ZMod ℓ) (AddSubgroup.torsionBy (W'⁄K').toAffine.Point (ℓ : ℤ))) :
-    W.modGaloisImageLabel ℓ b = W'.modGaloisImageLabel ℓ b' ↔ W'.modGaloisImageGL ℓ b' ∈
-      GeneralLinearGroup.subgroupConjClass ℓ (W.modGaloisImageGL ℓ b) :=
+    W.modGaloisImageLabel ℓ b = W'.modGaloisImageLabel ℓ b' ↔
+      W'.modGaloisImageGL ℓ b' ∈ GeneralLinearGroup.subgroupConjClass ℓ (W.modGaloisImageGL ℓ b) :=
   GeneralLinearGroup.sutherlandLabel_eq_sutherlandLabel_iff
 
 /-- **The label has class `G` exactly when the image contains `SL₂(𝔽_ℓ)`**: the classes of the

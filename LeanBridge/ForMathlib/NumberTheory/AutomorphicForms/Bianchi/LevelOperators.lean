@@ -337,10 +337,10 @@ lemma ne_bot_span : Ideal.span {(N : 𝓞 K)} ≠ ⊥ := by
   simp
 
 lemma glLower_mul_inv_mem_gamma0GL_iff {c : 𝓞 K} (hc : γ.val 1 0 = (M : 𝓞 K) * c)
-    (i : 𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) : glLower ((M : 𝓞 K) * Quotient.out i) * γ⁻¹ ∈
-      (Ideal.span {((M * q : (𝓞 K)⁰) : 𝓞 K)}).gamma0GL ↔
-        i * quotientMk (Ideal.span {(q : 𝓞 K)}) (γ.val 1 1) =
-          quotientMk (Ideal.span {(q : 𝓞 K)}) c := by
+    (i : 𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}) :
+    glLower ((M : 𝓞 K) * Quotient.out i) * γ⁻¹ ∈ (Ideal.span {((M * q : (𝓞 K)⁰) : 𝓞 K)}).gamma0GL ↔
+      i * quotientMk (Ideal.span {(q : 𝓞 K)}) (γ.val 1 1) =
+        quotientMk (Ideal.span {(q : 𝓞 K)}) c := by
   have h : (glLower ((M : 𝓞 K) * Quotient.out i) * γ⁻¹).val 1 0 =
       ((GeneralLinearGroup.det γ)⁻¹ : (𝓞 K)ˣ).val *
         ((M : 𝓞 K) * (Quotient.out i * γ.val 1 1 - c)) := by

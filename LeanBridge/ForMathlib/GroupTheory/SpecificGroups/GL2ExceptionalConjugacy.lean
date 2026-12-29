@@ -138,8 +138,8 @@ lemma exists_lifts_of_order_five (hneg : (-1 : GL (Fin 2) (ZMod p)) ∈ K)
     (hs₂ : s ^ 2 = 1) (hs₁ : s ≠ 1) (ht₃ : t ^ 3 = 1) (ht₁ : t ≠ 1) (hu₅ : (s * t) ^ 5 = 1)
     (hu₁ : s * t ≠ 1) : ∃ S ∈ K, ∃ X ∈ K, ProjGenLinGroup.mk S = (e.symm s : PGL(Fin 2, ZMod p)) ∧
       ProjGenLinGroup.mk X = (e.symm t : PGL(Fin 2, ZMod p)) ∧ S.val.trace = 0 ∧ S.val.det = 1 ∧
-        X.val.trace = 1 ∧ X.val.det = 1 ∧ (S.val * X.val).trace * (S.val * X.val).trace =
-          (S.val * X.val).trace + 1 := by
+      X.val.trace = 1 ∧ X.val.det = 1 ∧
+      (S.val * X.val).trace * (S.val * X.val).trace = (S.val * X.val).trace + 1 := by
   rcases exists_lift_det_eq_one e hs with ⟨S₀, hS₀, hmS₀, hdS₀⟩
   have hval : S₀.val.det = 1 := val_det_eq_one_of_det hdS₀
   have htrS : S₀.val.trace = 0 := trace_eq_zero_of_sq_mem_center
@@ -263,8 +263,8 @@ private lemma exists_lifts_a5s_a5t (hneg : (-1 : GL (Fin 2) (ZMod p)) ∈ K)
     (f : projectiveImage K ≃* alternatingGroup (Fin 5)) :
     ∃ S ∈ K, ∃ X ∈ K, ProjGenLinGroup.mk S = (f.symm a5s : PGL(Fin 2, ZMod p)) ∧
       ProjGenLinGroup.mk X = (f.symm a5t : PGL(Fin 2, ZMod p)) ∧ S.val.trace = 0 ∧ S.val.det = 1 ∧
-        X.val.trace = 1 ∧ X.val.det = 1 ∧ (S.val * X.val).trace * (S.val * X.val).trace =
-          (S.val * X.val).trace + 1 :=
+      X.val.trace = 1 ∧ X.val.det = 1 ∧
+      (S.val * X.val).trace * (S.val * X.val).trace = (S.val * X.val).trace + 1 :=
   exists_lifts_of_order_five f hneg ⟨a5c₁, a5c₂, by decide⟩ ⟨a5c₃, a5c₂, by decide⟩ (by decide)
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
@@ -634,10 +634,9 @@ lemma neg_one_mem_of_S4 (hp : p ≠ 2) (f : projectiveImage K ≃* Perm (Fin 4))
 
 private lemma exists_lifts_of_S4 (hp : p ≠ 2) (f : projectiveImage K ≃* Perm (Fin 4)) :
     ∃ S ∈ K, ∃ X ∈ K, ∃ D : (ZMod p)ˣ, ProjGenLinGroup.mk S = (f.symm s4s : PGL(Fin 2, ZMod p)) ∧
-      ProjGenLinGroup.mk X = (f.symm s4t : PGL(Fin 2, ZMod p)) ∧ S.val.trace = 0 ∧
-        X.val.trace = 1 ∧ X.val.det = 1 ∧ S.val.det = D ∧
-          (S.val * X.val).trace * (S.val * X.val).trace = 2 * D ∧ scalar (Fin 2) D ∈ K ∧
-            (detCenterIndex p K = 1 ↔ ∃ w, scalar (Fin 2) w ∈ K ∧ w ^ 2 = D) := by
+      ProjGenLinGroup.mk X = (f.symm s4t : PGL(Fin 2, ZMod p)) ∧ S.val.trace = 0 ∧ X.val.trace = 1 ∧
+      X.val.det = 1 ∧ S.val.det = D ∧ (S.val * X.val).trace * (S.val * X.val).trace = 2 * D ∧
+      scalar (Fin 2) D ∈ K ∧ (detCenterIndex p K = 1 ↔ ∃ w, scalar (Fin 2) w ∈ K ∧ w ^ 2 = D) := by
   have hneg : (-1 : GL (Fin 2) (ZMod p)) ∈ K := neg_one_mem_of_S4 hp f
   rcases exists_lift_trace_eq_one f hneg (t := s4t) ⟨Equiv.swap 2 3, Equiv.swap 1 2, by decide⟩
     (by decide) (by decide) with ⟨X, hX, hmX, htrX, hdX⟩

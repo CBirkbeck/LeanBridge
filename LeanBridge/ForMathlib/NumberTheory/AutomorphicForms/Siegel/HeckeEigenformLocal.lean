@@ -88,8 +88,8 @@ every prime** (LMFDB `mf.siegel.lift`, through the Euler factors): Satake parame
 for the eigenvectors of the local Hecke algebra `𝓗_p`, by Satake's theorem, and an eigenvector of
 all `𝓗_p` is an eigenvector of every Hecke operator. -/
 lemma isHeckeEigenform_iff_forall_isSatakeParameter (hF : F ∈ slashInvariants ρ) :
-    IsHeckeEigenform ρ (⟨F, hF⟩ : slashInvariants ρ) ↔ IsHolomorphic F ∧ ∀ (p : ℕ) [Fact p.Prime],
-      ∃ α₀ α, IsSatakeParameter p ρ F α₀ α := by
+    IsHeckeEigenform ρ (⟨F, hF⟩ : slashInvariants ρ) ↔
+      IsHolomorphic F ∧ ∀ (p : ℕ) [Fact p.Prime], ∃ α₀ α, IsSatakeParameter p ρ F α₀ α := by
   refine ⟨fun h ↦ ⟨h.1, fun p _ ↦ ?_⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, fun h ↦ ?_, fun T ↦ ?_⟩⟩
   · have h' : IsHeckeEigenform ρ (⟨F, fun γ hγ ↦ hF γ hγ⟩ :
         slashInvariantsOf ρ (heckeMonoidAt (Fin n) p) Γₙ) :=

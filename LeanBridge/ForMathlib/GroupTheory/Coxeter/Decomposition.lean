@@ -98,8 +98,8 @@ end CoxeterSystem
 Coxeter group exactly when it has a Coxeter presentation with finitely many generators `s₁, …, sₙ`
 and finite exponents, that is `mᵢᵢ = 1` and `mᵢⱼ = mⱼᵢ ≥ 2` for `i ≠ j`. The exponents of a finite
 Coxeter group are finite since `mᵢⱼ` is the order of `sᵢ sⱼ`. -/
-lemma isCoxeterGroup_iff_of_finite [Finite W] : IsCoxeterGroup W ↔ ∃ n, ∃ M : CoxeterMatrix (Fin n),
-    (∀ i j, M i j ≠ 0) ∧ Nonempty (CoxeterSystem M W) := by
+lemma isCoxeterGroup_iff_of_finite [Finite W] : IsCoxeterGroup W ↔
+    ∃ n, ∃ M : CoxeterMatrix (Fin n), (∀ i j, M i j ≠ 0) ∧ Nonempty (CoxeterSystem M W) := by
   refine ⟨fun ⟨B, M, ⟨cs⟩⟩ ↦ ?_, fun ⟨n, M, _, ⟨cs⟩⟩ ↦ ⟨_, _, ⟨cs.reindex Equiv.ulift.symm⟩⟩⟩
   have hB : Finite B := .of_injective _ cs.simple_injective
   exact ⟨Nat.card B, M.reindex (Finite.equivFin B),

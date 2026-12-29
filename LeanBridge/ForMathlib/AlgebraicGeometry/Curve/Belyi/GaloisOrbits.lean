@@ -101,8 +101,9 @@ variable [IsAlgClosed F] [Algebra K₀ F'] in
 changes are**: for an embedding `i : F → F'` over `K₀` of algebraically closed fields, where `F'`
 embeds into `ℂ`, two classes over `F` are conjugate under `Aut(F/K₀)` if and only if their base
 changes are conjugate under `Aut(F'/K₀)`. -/
-lemma baseChange_mem_orbit_iff (i : F →ₐ[K₀] F') : d.baseChange (i : F →+* F') ∈
-    orbit (F' ≃ₐ[K₀] F') (e.baseChange (i : F →+* F')) ↔ d ∈ orbit (F ≃ₐ[K₀] F) e := by
+lemma baseChange_mem_orbit_iff (i : F →ₐ[K₀] F') :
+    d.baseChange (i : F →+* F') ∈ orbit (F' ≃ₐ[K₀] F') (e.baseChange (i : F →+* F')) ↔
+      d ∈ orbit (F ≃ₐ[K₀] F) e := by
   let _ : Algebra F F' := (i : F →+* F').toAlgebra
   have : IsScalarTower K₀ F F' := .of_algebraMap_eq fun x ↦ (i.commutes x).symm
   constructor

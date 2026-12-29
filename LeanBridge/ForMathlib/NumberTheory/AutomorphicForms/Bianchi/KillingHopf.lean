@@ -71,8 +71,9 @@ noncomputable def killingHopfIsometry (hE : finrank ℝ E = 3)
 and only if it is complete, simply connected, of dimension 3 and of constant sectional curvature
 `-1`. So `ℋ₃` is a complete, simply connected Riemannian manifold of dimension 3 and constant
 sectional curvature `-1` (take `M = ℋ₃`), and the only one up to isometry. -/
-lemma nonempty_riemannianIsometry_iff : Nonempty (RiemannianIsometry I 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) M
-    HyperbolicThreeSpace) ↔ CompleteSpace M ∧ SimplyConnectedSpace M ∧ finrank ℝ E = 3 ∧
+lemma nonempty_riemannianIsometry_iff :
+    Nonempty (RiemannianIsometry I 𝓘(ℝ, WithLp 2 (ℂ × ℝ)) M HyperbolicThreeSpace) ↔
+      CompleteSpace M ∧ SimplyConnectedSpace M ∧ finrank ℝ E = 3 ∧
       (leviCivitaConnection I M).HasConstantSectionalCurvature
         (isMetricCompatible_leviCivitaConnection I) (-1) := by
   refine ⟨fun ⟨Φ⟩ ↦ ⟨(Φ : M ≃ᵢ HyperbolicThreeSpace).completeSpace,

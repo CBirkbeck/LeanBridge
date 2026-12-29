@@ -84,8 +84,8 @@ variable {L}
 
 /-- **An integral lattice is primitive exactly when the entries `g_ij`, `i ≤ j`, of a Gram matrix
 have greatest common divisor `1`** (LMFDB `lattice.primitive`). -/
-lemma isPrimitive_iff_gcd_eq_one : L.IsPrimitive ↔ ({ij | ij.1 ≤ ij.2} : Finset (ι × ι)).gcd
-    (fun ij ↦ L.gramMatrix b ij.1 ij.2) = 1 := by
+lemma isPrimitive_iff_gcd_eq_one : L.IsPrimitive ↔
+    ({ij | ij.1 ≤ ij.2} : Finset (ι × ι)).gcd (fun ij ↦ L.gramMatrix b ij.1 ij.2) = 1 := by
   rw [IsPrimitive, L.scaleIdeal_eq_span_gcd b, Ideal.span_singleton_eq_top, ← normalize_eq_one,
     Finset.normalize_gcd]
 

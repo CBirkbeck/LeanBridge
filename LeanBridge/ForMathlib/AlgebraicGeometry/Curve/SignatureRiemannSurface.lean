@@ -110,8 +110,8 @@ lemma r_quotientSignature : (quotientSignature G X).r = Nat.card (branchPoints G
   simp [quotientSignature]
 
 /-- **The periods are the orders of the nontrivial stabilisers.** -/
-lemma mem_periods_quotientSignature_iff {m : ℕ} : m ∈ (quotientSignature G X).periods ↔ ∃ x : X,
-    stabilizer G x ≠ ⊥ ∧ Nat.card (stabilizer G x) = m := by
+lemma mem_periods_quotientSignature_iff {m : ℕ} : m ∈ (quotientSignature G X).periods ↔
+    ∃ x : X, stabilizer G x ≠ ⊥ ∧ Nat.card (stabilizer G x) = m := by
   rw [quotientSignature, periods_ofList, List.mem_mergeSort, List.mem_map]
   refine ⟨fun ⟨b, _, hb⟩ ↦ ⟨b.1.out, (mk_mem_branchPoints_iff _).mp ?_, hb⟩, fun ⟨x, hx, hm⟩ ↦
     ⟨⟨_, (mk_mem_branchPoints_iff x).mpr hx⟩, by simp, .trans ?_ hm⟩⟩

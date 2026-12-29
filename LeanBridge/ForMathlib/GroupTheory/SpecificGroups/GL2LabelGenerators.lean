@@ -138,8 +138,9 @@ lemma exists_zpowers_det_eq (D : Subgroup (ZMod p)ˣ) :
   exact Nat.eq_of_mul_eq_mul_left hpos (hcard.trans (Nat.div_mul_cancel hd).symm)
 
 variable (K) in
-lemma exists_mem_det_eq : ∃ R : (ZMod p)ˣ, (R : ZMod p) =
-    (ZMod.leastGenOfIndex p (K.map det).index : ZMod p) ∧ Subgroup.zpowers R = K.map det :=
+lemma exists_mem_det_eq : ∃ R : (ZMod p)ˣ,
+    (R : ZMod p) = (ZMod.leastGenOfIndex p (K.map det).index : ZMod p) ∧
+      Subgroup.zpowers R = K.map det :=
   exists_zpowers_det_eq _
 
 /-- **A subgroup containing the determinant-one part of `K` and an element of `K` whose determinant

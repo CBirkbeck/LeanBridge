@@ -352,8 +352,8 @@ lemma slope_eq_of_segment_eq_edgeOfSlope (hfin : {n | h n ≠ ⊤}.Finite)
 with finitely many finite heights, the segments of its polygon are the segments `edgeOfSlope h s`
 for the slopes `s` of its unit edges. -/
 lemma mem_polygonEdges_polygonGraph_iff (hh : IsConvexSeq h) (hfin : {n | h n ≠ ⊤}.Finite) :
-    σ ∈ polygonEdges (polygonGraph h) ↔ ∃ s ∈ unitSlope h '' finiteEdges h,
-      edgeOfSlope h s = σ := by
+    σ ∈ polygonEdges (polygonGraph h) ↔
+      ∃ s ∈ unitSlope h '' finiteEdges h, edgeOfSlope h s = σ := by
   refine ⟨?_, ?_⟩
   · rintro ⟨⟨q, q', hq, rfl⟩, hsub, hmax⟩
     have hs : (q'.2 - q.2) / (q'.1 - q.1) ∈ unitSlope h '' finiteEdges h :=

@@ -70,8 +70,8 @@ lemma reductionType_eq_good_iff : W.reductionType R = .good ↔ (W.minimal R).Ha
 /-- **The reduction type is multiplicative exactly at multiplicative reduction**, and it is split
 exactly at split multiplicative reduction. -/
 lemma reductionType_eq_multiplicative_iff {b : Bool} : W.reductionType R = .multiplicative b ↔
-    (W.minimal R).HasMultiplicativeReduction R ∧ ((W.minimal R).HasSplitMultiplicativeReduction R ↔
-    b = true) := by
+    (W.minimal R).HasMultiplicativeReduction R ∧
+      ((W.minimal R).HasSplitMultiplicativeReduction R ↔ b = true) := by
   unfold reductionType
   split_ifs with h₁ h₂
   · simp [h₁.not_hasMultiplicativeReduction]

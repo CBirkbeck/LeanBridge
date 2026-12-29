@@ -228,8 +228,8 @@ lemma bianchiUnit_eq_bianchiIdealGenerator {𝔭 : Ideal (𝓞 K)} (h𝔭 : 𝔭
 variable [IsTotallyComplex K] in
 lemma heckeLower_conj_mem_iff {x : GL (Fin 2) (𝓞 K)} : heckeLower (bianchiUnit q) *
     GeneralLinearGroup.map (algebraMap (𝓞 K) K) x * (heckeLower (bianchiUnit q))⁻¹ ∈
-      bianchiGammaZero (Ideal.span {(M : 𝓞 K)}) ↔ x ∈
-        (Ideal.span {((M * q : (𝓞 K)⁰) : 𝓞 K)}).gamma0GL := by
+      bianchiGammaZero (Ideal.span {(M : 𝓞 K)}) ↔
+    x ∈ (Ideal.span {((M * q : (𝓞 K)⁰) : 𝓞 K)}).gamma0GL := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rcases (mem_bianchiGammaZero_iff _).mp h with ⟨δ', hδ', he⟩
     refine dvd_of_heckeLower_mul_map_eq hδ' ?_
@@ -290,8 +290,8 @@ lemma isRightTransversal_gamma0_mul (hq : Prime (q : 𝓞 K)) {w : GL (Fin 2) (�
 variable [IsTotallyComplex K] in
 lemma heckeUpper_conj_mem_iff {x : GL (Fin 2) (𝓞 K)} (hx : x ∈ (Ideal.span {(M : 𝓞 K)}).gamma0GL) :
     heckeUpper (bianchiUnit q) 0 * GeneralLinearGroup.map (algebraMap (𝓞 K) K) x *
-      (heckeUpper (bianchiUnit q) 0)⁻¹ ∈ bianchiGammaZero (Ideal.span {(M : 𝓞 K)}) ↔ x ∈
-        gamma0Upper M q := by
+      (heckeUpper (bianchiUnit q) 0)⁻¹ ∈ bianchiGammaZero (Ideal.span {(M : 𝓞 K)}) ↔
+      x ∈ gamma0Upper M q := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rcases (mem_bianchiGammaZero_iff _).mp h with ⟨δ', -, he⟩
     refine ⟨mem_gamma0GL_span_iff.mp hx, dvd_of_heckeUpper_mul_map_eq (δ' := δ') ?_⟩

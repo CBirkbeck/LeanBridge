@@ -201,8 +201,8 @@ lemma IsUnimodular.exists_isUnimodular_of_finrank_add_three_le [L.IsNondegenerat
 lattice of rank `m`, for every `m ≥ n + 3`**: a neighbour of the unit lattice `I_m`. -/
 lemma IsPosDef.exists_isUnimodular_of_finrank_add_three_le (hL : L.IsPosDef) {m : ℕ}
     (hm : finrank ℤ L + 3 ≤ m) : ∃ (U : IntegralLattice (Fin m → ℚ)) (f : V →ₗ[ℚ] Fin m → ℚ),
-      U.IsPosDef ∧ U.IsUnimodular ∧ (∀ x y, U.form (f x) (f y) = L.form x y) ∧ ∀ x ∈ L.carrier,
-        f x ∈ U.carrier := by
+      U.IsPosDef ∧ U.IsUnimodular ∧ (∀ x y, U.form (f x) (f y) = L.form x y) ∧
+        ∀ x ∈ L.carrier, f x ∈ U.carrier := by
   have : FiniteDimensional ℚ V := L.finiteDimensional
   have hI : (unitLattice (Fin m)).IsPosDef := isPosDef_unitLattice _
   rcases (isUnimodular_unitLattice (Fin m)).exists_isUnimodular_of_isRepresentedBy <|

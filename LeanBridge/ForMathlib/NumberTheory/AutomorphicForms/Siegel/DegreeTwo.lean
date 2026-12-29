@@ -19,12 +19,6 @@ slash operator of `ρ` and `Φ(G)(τ') = lim_{t → ∞} G(diag(τ', it))` is th
 * `SiegelUpperHalfSpace.IsCuspForm` (LMFDB `mf.siegel.cusp_form_degree2`): cusp forms of degree 2.
 * `SiegelUpperHalfSpace.cuspForms` and `SiegelUpperHalfSpace.cuspFormsKJ` (LMFDB
   `mf.siegel.cusp_form_degree2`): the spaces `S_ρ(Γ, ψ)` and `S_{k,j}(Γ)` of degree 2.
-
-## Main results
-
-* `SiegelUpperHalfSpace.IsCuspForm.add`, `SiegelUpperHalfSpace.isCuspForm_zero` and
-  `SiegelUpperHalfSpace.IsCuspForm.const_smul`: sums, zero and multiples of cusp forms are cusp
-  forms.
 -/
 
 open Filter Module
@@ -109,17 +103,17 @@ def IsCuspForm : Prop :=
     SiegelOperatorVanishes (slash ρ (SymplecticGroup.map (algebraMap ℚ ℝ) γ) F)
 
 variable {ρ} in
-/-- **Sums of cusp forms are cusp forms** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+/-- Sums of cusp forms are cusp forms (LMFDB `mf.siegel.cusp_form_degree2`). -/
 lemma IsCuspForm.add (hF : IsCuspForm ρ F) (hG : IsCuspForm ρ G) : IsCuspForm ρ (F + G) :=
   fun γ ↦ slash_add ρ _ F G ▸ (hF γ).add (hG γ)
 
 variable {ρ} in
-/-- **The zero function is a cusp form** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+/-- The zero function is a cusp form (LMFDB `mf.siegel.cusp_form_degree2`). -/
 lemma isCuspForm_zero : IsCuspForm ρ 0 :=
   fun γ ↦ by simpa [slash_zero] using siegelOperatorVanishes_zero
 
 variable {ρ} in
-/-- **Multiples of cusp forms are cusp forms** (LMFDB `mf.siegel.cusp_form_degree2`). -/
+/-- Multiples of cusp forms are cusp forms (LMFDB `mf.siegel.cusp_form_degree2`). -/
 lemma IsCuspForm.const_smul (hF : IsCuspForm ρ F) (c : ℂ) : IsCuspForm ρ (c • F) :=
   fun γ ↦ slash_smul ρ _ F c ▸ (hF γ).const_smul c
 

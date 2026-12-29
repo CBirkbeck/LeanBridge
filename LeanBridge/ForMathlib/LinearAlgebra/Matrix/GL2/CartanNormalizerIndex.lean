@@ -298,8 +298,7 @@ lemma isCartanNormalizer_iff_exists_relIndex_eq_two : IsCartanNormalizer H ↔
 a split Cartan subgroup with index `2`** (LMFDB `gl2.normalizer_split_cartan`), for every prime
 `p`. -/
 lemma isSplitCartanNormalizer_iff_exists_relIndex_eq_two : IsSplitCartanNormalizer H ↔
-    ∃ C : Subgroup (GL (Fin 2) (ZMod p)), IsSplitCartanSubgroup C ∧ C ≤ H ∧
-      C.relIndex H = 2 := by
+    ∃ C : Subgroup (GL (Fin 2) (ZMod p)), IsSplitCartanSubgroup C ∧ C ≤ H ∧ C.relIndex H = 2 := by
   refine ⟨IsSplitCartanNormalizer.exists_relIndex_eq_two, fun ⟨C, hC, hCH, hH⟩ ↦ ⟨C, hC, ?_⟩⟩
   split_ifs with hp
   · exact ⟨hCH, hH⟩

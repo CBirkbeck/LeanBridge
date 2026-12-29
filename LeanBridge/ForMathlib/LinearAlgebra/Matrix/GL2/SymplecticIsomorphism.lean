@@ -48,8 +48,8 @@ def IsSymplectic : Prop :=
 
 /-- **An isomorphism is symplectic exactly when it preserves the alternating pairings**
 `(x, y) ↦ α (x ∧ y)` defined by the symplectic structures. -/
-lemma isSymplectic_iff : f.IsSymplectic α α' ↔ ∀ x y : M, α' (ιMulti (ZMod N) 2 ![f x, f y]) =
-    α (ιMulti (ZMod N) 2 ![x, y]) := by
+lemma isSymplectic_iff : f.IsSymplectic α α' ↔
+    ∀ x y : M, α' (ιMulti (ZMod N) 2 ![f x, f y]) = α (ιMulti (ZMod N) 2 ![x, y]) := by
   have hf (x y : M) : ⇑f.toLinearMap ∘ ![x, y] = ![f x, f y] :=
     funext fun i ↦ by fin_cases i <;> rfl
   refine ⟨fun h x y ↦ ?_, fun h ↦ exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)⟩

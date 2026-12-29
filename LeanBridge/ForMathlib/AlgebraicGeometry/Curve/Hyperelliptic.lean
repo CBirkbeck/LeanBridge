@@ -87,10 +87,10 @@ class IsHyperellipticCurveOver : Prop extends X.IsAlgebraicCurveOver K, Smooth (
 `K̄(X_K̄)` of its base change to the algebraic closure has genus at least two and contains a
 rational function field `K̄(x)` of index two, that is `X_K̄` admits a 2-to-1 map to `ℙ¹`. -/
 lemma isHyperellipticCurveOver_iff [X.IsAlgebraicCurveOver K] [Smooth (X ↘ Spec (.of K))]
-    [IsProper (X ↘ Spec (.of K))] : X.IsHyperellipticCurveOver K ↔ 2 ≤ genus (AlgebraicClosure K)
-    (X.geometricBaseChange K).left.functionField ∧ ∃ x : (X.geometricBaseChange
-    K).left.functionField, Transcendental (AlgebraicClosure K) x ∧ Module.finrank (AlgebraicClosure
-    K)⟮x⟯ (X.geometricBaseChange K).left.functionField = 2 :=
+    [IsProper (X ↘ Spec (.of K))] : X.IsHyperellipticCurveOver K ↔
+      2 ≤ genus (AlgebraicClosure K) (X.geometricBaseChange K).left.functionField ∧
+        ∃ x : (X.geometricBaseChange K).left.functionField, Transcendental (AlgebraicClosure K) x ∧
+          Module.finrank (AlgebraicClosure K)⟮x⟯ (X.geometricBaseChange K).left.functionField = 2 :=
   (Iff.intro (·.isHyperellipticFunctionField) fun h ↦ ⟨h⟩).trans
     isHyperellipticFunctionField_iff_two_le_genus_and_exists_finrank_adjoin_eq_two
 

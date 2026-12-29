@@ -292,8 +292,8 @@ lemma exists_mul_mem_stalk (K : Type u) [Field K] [X.Over (Spec (.of K))]
 
 lemma exists_ne_zero_forall_mem_maximalIdeal (K : Type u) [Field K] [X.Over (Spec (.of K))]
     [LocallyOfFiniteType (X ↘ Spec (.of K))] (hX : topologicalKrullDim X = 1) (hS : S.Finite)
-    (hη : genericPoint X ∉ S) : ∃ y : X.functionField, y ≠ 0 ∧ ∀ x ∈ S,
-      ∃ w ∈ maximalIdeal (X.presheaf.stalk x), algebraMap _ X.functionField w = y := by
+    (hη : genericPoint X ∉ S) : ∃ y : X.functionField, y ≠ 0 ∧
+      ∀ x ∈ S, ∃ w ∈ maximalIdeal (X.presheaf.stalk x), algebraMap _ X.functionField w = y := by
   classical
   have hF : IsFunctionField K X.functionField := (isFunctionField_functionField_iff K).mpr hX
   have hinj (x : X) : Function.Injective (algebraMap (X.presheaf.stalk x) X.functionField) :=

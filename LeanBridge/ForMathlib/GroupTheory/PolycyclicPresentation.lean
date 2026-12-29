@@ -468,8 +468,8 @@ lemma mem_series_iff {x : G} : x ∈ s.series i ↔ ∃ e : Fin s.length → ℤ
 `group.presentation`) with its relative orders: `g_i ^ r_i = ∏_{k > i} g_k ^ a_{i,k}` and
 `g_j⁻¹ g_i g_j = ∏_{k > j} g_k ^ b_{i,j,k}` for `j < i`, for some exponents `a` and `b`. -/
 lemma exists_relations : ∃ (a : Fin s.length → Fin s.length → ℤ) (b : Fin s.length → Fin s.length →
-    Fin s.length → ℤ), (∀ l, s l ^ s.relOrder l = prodFrom s (a l) (l + 1)) ∧ ∀ l m, m < l → (s
-    m)⁻¹ * s l * s m = prodFrom s (b l m) (m + 1) := by
+    Fin s.length → ℤ), (∀ l, s l ^ s.relOrder l = prodFrom s (a l) (l + 1)) ∧
+      ∀ l m, m < l → (s m)⁻¹ * s l * s m = prodFrom s (b l m) (m + 1) := by
   have hpow (l : Fin s.length) : ∃ e, prodFrom s e (l + 1) = s l ^ s.relOrder l := by
     refine s.mem_series_iff.mp ?_
     have h : (⟨s l, s.mem_series l le_rfl⟩ : s.series l) ^ s.relOrder l ∈ (s.series (l +

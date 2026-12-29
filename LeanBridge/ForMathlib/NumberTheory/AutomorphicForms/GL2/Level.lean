@@ -59,8 +59,7 @@ def adelicIdeal (𝔑 : Ideal (𝓞 F)) : AddSubgroup 𝔸ᶠ[F] where
 variable {𝔑 : Ideal (𝓞 F)} {r s : 𝔸ᶠ[F]}
 
 lemma mem_adelicIdeal_iff : r ∈ adelicIdeal 𝔑 ↔
-    ∀ (v : HeightOneSpectrum (𝓞 F)) (n : ℕ), v.asIdeal ^ n ∣ 𝔑 →
-      Valued.v (r v) ≤ exp (-(n : ℤ)) :=
+    ∀ (v : HeightOneSpectrum (𝓞 F)) (n : ℕ), v.asIdeal ^ n ∣ 𝔑 → Valued.v (r v) ≤ exp (-(n : ℤ)) :=
   Iff.rfl
 
 lemma mem_integralAdeles_of_mem_adelicIdeal (hr : r ∈ adelicIdeal 𝔑) : r ∈ integralAdeles (𝓞 F) F :=

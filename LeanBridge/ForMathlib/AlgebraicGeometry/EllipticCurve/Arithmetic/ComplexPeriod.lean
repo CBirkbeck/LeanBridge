@@ -278,8 +278,8 @@ lemma complexPeriod_map_conj : (W.map conj).complexPeriod = W.complexPeriod := b
 
 variable [W.IsElliptic]
 
-private lemma exists_norm_eval_Ψ₂Sq_eq : ∃ e₁ e₂ e₃ : ℂ, e₁ ≠ e₂ ∧ e₁ ≠ e₃ ∧ e₂ ≠ e₃ ∧ ∀ x : ℂ,
-    ‖W.Ψ₂Sq.eval x‖ = 4 * (‖x - e₁‖ * ‖x - e₂‖ * ‖x - e₃‖) := by
+private lemma exists_norm_eval_Ψ₂Sq_eq : ∃ e₁ e₂ e₃ : ℂ, e₁ ≠ e₂ ∧ e₁ ≠ e₃ ∧ e₂ ≠ e₃ ∧
+    ∀ x : ℂ, ‖W.Ψ₂Sq.eval x‖ = 4 * (‖x - e₁‖ * ‖x - e₂‖ * ‖x - e₃‖) := by
   have ha : W.twoTorsionPolynomial.a ≠ 0 := by norm_num [twoTorsionPolynomial]
   rcases (Cubic.splits_iff_roots_eq_three (φ := RingHom.id ℂ) ha).mp (IsAlgClosed.splits _) with
     ⟨e₁, e₂, e₃, h3⟩

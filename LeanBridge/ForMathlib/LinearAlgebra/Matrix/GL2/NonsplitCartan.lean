@@ -76,9 +76,9 @@ end QuadraticAlgebra
 /-- **The Cartan subgroup of a quadratic field** `K[ω]`, `ω² = a + b ω`, in the basis `(1, ω)`
 consists of the invertible matrices `!![x, a * y; y, x + b * y]`. -/
 lemma mem_cartanSubgroup_quadraticAlgebra_iff {K : Type*} [Field K] {a b : K}
-    [Fact (∀ r : K, r ^ 2 ≠ a + b * r)] {g : GL (Fin 2) K} : g ∈
-    cartanSubgroup (QuadraticAlgebra.basis a b) ↔ g 0 1 = a * g 1 0 ∧ g 1 1 = g 0 0 + b *
-    g 1 0 := by
+    [Fact (∀ r : K, r ^ 2 ≠ a + b * r)] {g : GL (Fin 2) K} :
+    g ∈ cartanSubgroup (QuadraticAlgebra.basis a b) ↔
+      g 0 1 = a * g 1 0 ∧ g 1 1 = g 0 0 + b * g 1 0 := by
   refine ⟨?_, fun ⟨h₀₁, h₁₁⟩ ↦ ?_⟩
   · rintro ⟨u, rfl⟩
     simp [leftMulMatrix_quadraticAlgebra]

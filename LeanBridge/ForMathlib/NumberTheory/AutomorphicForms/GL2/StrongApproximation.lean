@@ -194,8 +194,8 @@ totally positive determinant and `u ∈ K₁(𝔑)`. -/
 lemma exists_eq_map_mul_diagFin_mul (h𝔑 : 𝔑 ≠ ⊥) (y : GL (Fin 2) 𝔸ᶠ[F])
     (hx : NarrowClassGroup.mk (toFractionalIdeal x) =
       NarrowClassGroup.mk (toFractionalIdeal y.det)) : ∃ γ : GL (Fin 2) F,
-    IsTotallyPositive γ.det.val ∧ ∃ u ∈ levelOne 𝔑, y =
-      GeneralLinearGroup.map (algebraMap F 𝔸ᶠ[F]) γ * diagFin x * u := by
+    IsTotallyPositive γ.det.val ∧
+      ∃ u ∈ levelOne 𝔑, y = GeneralLinearGroup.map (algebraMap F 𝔸ᶠ[F]) γ * diagFin x * u := by
   rcases NarrowClassGroup.mk_eq_mk_iff.mp hx with ⟨_, hz, hzeq⟩
   rcases mem_narrowPrincipalSubgroup.mp hz with ⟨q, hq, rfl⟩
   let q₀ : 𝔸ᶠ[F]ˣ := unitEmbedding (𝓞 F) F q

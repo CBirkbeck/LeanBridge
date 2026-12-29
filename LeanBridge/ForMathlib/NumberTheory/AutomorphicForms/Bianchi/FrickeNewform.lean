@@ -142,9 +142,9 @@ lemma isSLRepresentative_inv_conj {x : GL (Fin 2) K} {y : SL(2, ℂ)}
 
 variable [IsTotallyComplex K]
 
-lemma frickeMatrix_mul_mul_inv_mem_iff {x : GL (Fin 2) K} : frickeMatrix n * x *
-    (frickeMatrix n)⁻¹ ∈ bianchiGammaZero (Ideal.span {n}) ↔ x ∈
-      bianchiGammaZero (Ideal.span {n}) := by
+lemma frickeMatrix_mul_mul_inv_mem_iff {x : GL (Fin 2) K} :
+    frickeMatrix n * x * (frickeMatrix n)⁻¹ ∈ bianchiGammaZero (Ideal.span {n}) ↔
+      x ∈ bianchiGammaZero (Ideal.span {n}) := by
   refine ⟨fun h ↦ ?_, frickeMatrix_mul_mul_inv_mem n⟩
   have h₁ : frickeMatrix n * (frickeMatrix n * x * (frickeMatrix n)⁻¹) * (frickeMatrix n)⁻¹ ∈
       bianchiGammaZero (Ideal.span {n}) := frickeMatrix_mul_mul_inv_mem n h

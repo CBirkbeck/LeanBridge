@@ -156,8 +156,8 @@ variable [NeZero (2 : K)] in
 /-- **Two quartic twists of a curve with `j`-invariant `1728` are isomorphic exactly when the ratio
 of their parameters is a fourth power**, so that the twists are parametrised by `K*/(K*)⁴`. -/
 lemma exists_smul_quarticTwist_eq_quarticTwist_iff (h₁₇₂₈ : W.j = 1728) :
-    (∃ C : VariableChange K, C • W.quarticTwist D = W.quarticTwist D') ↔ ∃ u : K, u ≠ 0 ∧
-    D' = u ^ 4 * D := by
+    (∃ C : VariableChange K, C • W.quarticTwist D = W.quarticTwist D') ↔
+      ∃ u : K, u ≠ 0 ∧ D' = u ^ 4 * D := by
   rw [quarticTwist, quarticTwist, exists_smul_short_eq_short_iff]
   refine exists_congr fun u ↦ and_congr_right fun _ ↦ ?_
   rw [mul_zero, and_iff_left rfl, mul_left_comm, mul_right_inj' <|
@@ -199,8 +199,8 @@ variable [NeZero (2 : K)] in
 /-- **Two sextic twists of a curve with `j`-invariant `0` are isomorphic exactly when the ratio of
 their parameters is a sixth power**, so that the twists are parametrised by `K*/(K*)⁶`. -/
 lemma exists_smul_sexticTwist_eq_sexticTwist_iff (h₀ : W.j = 0) :
-    (∃ C : VariableChange K, C • W.sexticTwist D = W.sexticTwist D') ↔ ∃ u : K, u ≠ 0 ∧
-    D' = u ^ 6 * D := by
+    (∃ C : VariableChange K, C • W.sexticTwist D = W.sexticTwist D') ↔
+      ∃ u : K, u ≠ 0 ∧ D' = u ^ 6 * D := by
   rw [sexticTwist, sexticTwist, exists_smul_short_eq_short_iff]
   refine exists_congr fun u ↦ and_congr_right fun _ ↦ ?_
   rw [mul_zero, and_iff_right rfl, mul_left_comm, mul_right_inj' <|

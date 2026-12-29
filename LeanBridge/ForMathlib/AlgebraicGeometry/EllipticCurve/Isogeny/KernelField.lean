@@ -76,8 +76,8 @@ lemma kernelField_le_iff :
 
 /-- **The points in the kernel are defined over an extension `L` of `K` exactly when `L` contains
 `K(ker φ)`** (LMFDB `ec.isogeny`). -/
-lemma kernelField_le_iff_forall_exists_map_eq : φ.kernelField ≤ L ↔ ∀ P ∈ φ.geometricKer,
-    ∃ Q : (W₁⁄L).Point, Point.map (W' := W₁) L.val Q = P := by
+lemma kernelField_le_iff_forall_exists_map_eq : φ.kernelField ≤ L ↔
+    ∀ P ∈ φ.geometricKer, ∃ Q : (W₁⁄L).Point, Point.map (W' := W₁) L.val Q = P := by
   refine kernelField_le_iff.trans <| forall₂_congr fun P _ ↦ ?_
   exact ((Point.exists_map_eq_iff (W := W₁) P L.val).trans <|
     and_congr (Set.ext_iff.mp Subtype.range_coe _) (Set.ext_iff.mp Subtype.range_coe _)).symm

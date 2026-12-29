@@ -574,8 +574,8 @@ lemma exists_norm_dual_le_of_mem_modularForms (hf : f ∈ modularForms ρ (integ
 /-- **A cusp form on `Sp(4, ℤ)` decays exponentially on the Siegel set**, through every linear
 form. -/
 lemma exists_norm_dual_le_of_mem_cuspForms (hf : f ∈ cuspForms ρ (integral (Fin 2)) 1)
-    (φ : Dual ℂ V) : ∃ C, 0 ≤ C ∧ ∀ Z ∈ siegelSet, ‖φ (f Z)‖ ≤
-      C * rexp (-π * ((Z.val 0 0).im + (Z.val 1 1).im)) := by
+    (φ : Dual ℂ V) : ∃ C, 0 ≤ C ∧
+      ∀ Z ∈ siegelSet, ‖φ (f Z)‖ ≤ C * rexp (-π * ((Z.val 0 0).im + (Z.val 1 1).im)) := by
   rcases exists_hasSiegelFourierExpansion ρ (isArithmetic_integral (Fin 2)) hf.1 with ⟨a, ha⟩
   have hv : SiegelOperatorVanishes f := by
     have h : SiegelOperatorVanishes (slash ρ (map (algebraMap ℚ ℝ) 1) f) := hf.2 1

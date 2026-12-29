@@ -160,10 +160,10 @@ lemma globalPeriod_eq_realPeriod_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 
 minimal equation: `L⁽ʳ⁾(E, 1) / r! = #Ш(E / ℚ) Ω_E Reg(E / ℚ) ∏_p c_p / #E(ℚ)_tors ^ 2`, where `Ω_E`
 is the real period of the equation. -/
 lemma strongBirchSwinnertonDyer_iff_of_isGlobalMinimal (hE : IsGlobalMinimal (𝓞 ℚ) E) :
-    E.StrongBirchSwinnertonDyer ↔ (∃ L, E.IsAnalyticLFunction L) ∧ E.analyticRank =
-    Module.finrank ℤ E.toAffine.Point ∧ Finite E.numberFieldSha ∧ E.specialValue =
-    ↑(Nat.card E.numberFieldSha * (E⁄ℝ).realPeriod * E.toAffine.regulator *
-    E.numberFieldTamagawaProduct / Nat.card (AddCommGroup.torsion E.toAffine.Point) ^ 2) := by
+    E.StrongBirchSwinnertonDyer ↔ (∃ L, E.IsAnalyticLFunction L) ∧
+      E.analyticRank = Module.finrank ℤ E.toAffine.Point ∧ Finite E.numberFieldSha ∧
+      E.specialValue = ↑(Nat.card E.numberFieldSha * (E⁄ℝ).realPeriod * E.toAffine.regulator *
+          E.numberFieldTamagawaProduct / Nat.card (AddCommGroup.torsion E.toAffine.Point) ^ 2) := by
   rw [StrongBirchSwinnertonDyer, globalPeriod_eq_realPeriod_of_isGlobalMinimal hE, discr_rat]
   simp
 

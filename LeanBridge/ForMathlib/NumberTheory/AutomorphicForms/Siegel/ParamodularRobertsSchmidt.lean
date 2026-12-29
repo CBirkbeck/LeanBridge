@@ -824,8 +824,8 @@ variable (f : SiegelUpperHalfSpace (Fin 2) → ℂ)
 private lemma mem_levelRaisingModularImage_iff {K : ℕ+}
     (T : slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k) (gspPlusGL (Fin 2))
       (heckeGammaOf (paramodularLevel M)) →ₗ[ℂ] slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k)
-        (gspPlusGL (Fin 2)) (heckeGammaOf (paramodularLevel K))) : f ∈
-    levelRaisingModularImage (TauCeti.detPowerRep ℂ 2 k) T ↔
+        (gspPlusGL (Fin 2)) (heckeGammaOf (paramodularLevel K))) :
+    f ∈ levelRaisingModularImage (TauCeti.detPowerRep ℂ 2 k) T ↔
       ∃ G : slashInvariantsOf (TauCeti.detPowerRep ℂ 2 k) (gspPlusGL (Fin 2))
         (heckeGammaOf (paramodularLevel M)),
         (G : SiegelUpperHalfSpace (Fin 2) → ℂ) ∈

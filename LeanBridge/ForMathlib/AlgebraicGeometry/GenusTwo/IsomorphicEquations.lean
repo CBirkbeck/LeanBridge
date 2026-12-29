@@ -289,8 +289,8 @@ function fields, then the second is obtained from the first by the change of var
 `t` of degree at most `g + 1`. -/
 lemma exists_changeOfVariables_of_algEquiv (hg : 2 ≤ g) (hE : E.discriminant ≠ 0)
     (hE' : E'.discriminant ≠ 0) (τ : E.FunctionField ≃ₐ[K] E'.FunctionField) :
-    ∃ (a b c d e : K) (t : K[X]) (ht : t.natDegree ≤ g + 1), a * d - b * c ≠ 0 ∧ e ≠ 0 ∧ E' =
-      E.changeOfVariables a b c d e t ht := by
+    ∃ (a b c d e : K) (t : K[X]) (ht : t.natDegree ≤ g + 1), a * d - b * c ≠ 0 ∧ e ≠ 0 ∧
+      E' = E.changeOfVariables a b c d e t ht := by
   have hfE : Fact (Irreducible E.equationPolynomial) := ⟨irreducible_equationPolynomial hE⟩
   have hfE' : Fact (Irreducible E'.equationPolynomial) := ⟨irreducible_equationPolynomial hE'⟩
   rcases exists_mobiusOf_eq_of_algEquiv τ hg hE' with ⟨a, b, c, d, hdet, hτ⟩

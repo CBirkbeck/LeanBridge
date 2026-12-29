@@ -145,9 +145,8 @@ private lemma coprime_three_discriminant_binaryDeterminant23Principal :
 -- A `3`-neighbour of a lattice with carrier `ℤ²` has a vector `y` outside it, with `3 y = (a, b)`
 -- integral and the norm of `y` integral.
 private lemma exists_coords_of_isNeighbor (hL : ∀ x, x ∈ L.carrier ↔ ∀ i, ∃ n : ℤ, (n : ℚ) = x i)
-    (h : L.IsNeighbor M 3) :
-    ∃ y ∈ M.carrier, y ∉ L.carrier ∧ ∃ a b n : ℤ, (a : ℚ) = 3 * y 0 ∧ (b : ℚ) = 3 * y 1 ∧
-      L.form y y = n := by
+    (h : L.IsNeighbor M 3) : ∃ y ∈ M.carrier, y ∉ L.carrier ∧
+      ∃ a b n : ℤ, (a : ℚ) = 3 * y 0 ∧ (b : ℚ) = 3 * y 1 ∧ L.form y y = n := by
   rcases h.exists_mem_notMem (by norm_num) with ⟨y, hyM, hyL⟩
   have h3 : 3 • y ∈ L.carrier := (Submodule.mem_inf.mp (h.nsmul_mem_right hyM)).1
   rcases (hL _).mp h3 0 with ⟨a, ha⟩

@@ -213,8 +213,8 @@ lemma map_conj_inf_eq (hC : ∀ y ∈ C, y * w = w * y) :
 
 lemma forall_neg_det_notMem_map_conj_iff (hw : w ∈ C) (hC : ∀ y ∈ C, y * w = w * y) :
     (∀ x ∈ K.map (MulAut.conj w).toMonoidHom, x ∉ C →
-      -det x ∉ (K.map (MulAut.conj w).toMonoidHom ⊓ C).map det) ↔ ∀ x ∈ K, x ∉ C →
-        -det x ∉ (K ⊓ C).map det := by
+      -det x ∉ (K.map (MulAut.conj w).toMonoidHom ⊓ C).map det) ↔
+      ∀ x ∈ K, x ∉ C → -det x ∉ (K ⊓ C).map det := by
   have hnorm {y : GL (Fin 2) (ZMod p)} : MulAut.conj w y ∈ C ↔ y ∈ C := by
     constructor
     · intro h
@@ -346,8 +346,8 @@ lemma trace_eq_zero_of_mem_labelNn (hp : p ≠ 2) (hx : x ∈ labelNn p) (hxC : 
 
 lemma exists_mul_sq_eq_pow_relIndex {g₀ t : (ZMod p)ˣ} (hgen : ∀ u, u ∈ Subgroup.zpowers g₀)
     (ht : scalar (Fin 2) t ∈ K) (hns : ∀ u, scalar (Fin 2) u ∈ K → u ^ 2 ≠ t) :
-    ∃ s, scalar (Fin 2) s ∈ K ∧ t * s ^ 2 = g₀ ^ (K ⊓ Subgroup.center _).relIndex
-      (Subgroup.center _) := by
+    ∃ s, scalar (Fin 2) s ∈ K ∧
+      t * s ^ 2 = g₀ ^ (K ⊓ Subgroup.center _).relIndex (Subgroup.center _) := by
   generalize he : (K ⊓ Subgroup.center _).relIndex (Subgroup.center _) = e
   have hindex : (K.comap (scalar (Fin 2))).index = e :=
     relIndex_inf_center_eq_index_comap_scalar.symm.trans he

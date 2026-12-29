@@ -102,8 +102,8 @@ lemma closure_eq_top (h : IsMordellWeilGenerators P T) :
 end IsMordellWeilGenerators
 
 private lemma exists_independent_closure_eq_top (G : Type*) [AddCommGroup G] [Finite G] : ∃ (s : ℕ)
-    (g : Fin s → G), AddSubgroup.closure (Set.range g) = ⊤ ∧ ∀ b : Fin s → ℤ, ∑ j, b j • g j = 0 → ∀
-    j, b j • g j = 0 := by
+    (g : Fin s → G), AddSubgroup.closure (Set.range g) = ⊤ ∧
+      ∀ b : Fin s → ℤ, ∑ j, b j • g j = 0 → ∀ j, b j • g j = 0 := by
   classical
   rcases AddCommGroup.equiv_directSum_zmod_of_finite' G with ⟨ι, _, n, -, ⟨e⟩⟩
   let σ : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm

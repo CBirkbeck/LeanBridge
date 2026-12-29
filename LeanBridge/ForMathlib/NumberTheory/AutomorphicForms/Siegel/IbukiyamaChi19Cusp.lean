@@ -44,8 +44,8 @@ lemma chi19_mem_cuspForms : chi19 ∈ cuspForms (TauCeti.detPowerRep ℂ 2 19) (
 `mf.siegel.family.gamma0_2`): as `X`, `Y`, `Z`, `K` are modular and `χ₁₉` is a cusp form, the
 statement holds if and only if `X`, `Y`, `Z`, `K` are algebraically independent and
 `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. -/
-lemma gamma0TwoStructure_iff : Gamma0TwoStructure ↔ IsFreeOverAdjoin (gradedModularForms (gamma0 2))
-    ![X, Y, Z, K] ![1, chi19] :=
+lemma gamma0TwoStructure_iff : Gamma0TwoStructure ↔
+    IsFreeOverAdjoin (gradedModularForms (gamma0 2)) ![X, Y, Z, K] ![1, chi19] :=
   ⟨Gamma0TwoStructure.isFreeOverAdjoin, fun h ↦ ⟨X_mem_gamma0_two, Y_mem_gamma0_two,
     Z_mem_gamma0_two, K_mem_gamma0_two, chi19_mem_cuspForms, h⟩⟩
 

@@ -129,8 +129,8 @@ lemma lift_polarMap_natCast_mul (hf : IsCoveringMap (Bᶜ.restrictPreimage f))
 if and only if `m` divides `n`. -/
 lemma exists_lift_polarMap (hf : IsCoveringMap (Bᶜ.restrictPreimage f)) (he₀ : 0 ∈ e.target)
     (hm : m ≠ 0) (he : ∀ z ∈ e.source, f z ∈ D.chart.source ∧ D.chart (f z) - D.chart b = e z ^ m) :
-    ∃ F : C(ℝ × ℝ, f ⁻¹' Bᶜ), Bᶜ.restrictPreimage f ∘ F = D.polarMap ∧ ∀ n : ℕ, m ∣ n ↔
-      F (0,n * (2 * π)) = F (0,0) := by
+    ∃ F : C(ℝ × ℝ, f ⁻¹' Bᶜ), Bᶜ.restrictPreimage f ∘ F = D.polarMap ∧
+      ∀ n : ℕ, m ∣ n ↔ F (0,n * (2 * π)) = F (0,0) := by
   rcases isOpen_iff.mp e.open_target 0 he₀ with ⟨δ, hδ, hδe⟩
   rcases exists_between (lt_min hδ <| lt_min one_pos D.radius_pos) with ⟨w, hw₀, hw⟩
   rw [lt_min_iff, lt_min_iff] at hw

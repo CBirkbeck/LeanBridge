@@ -381,8 +381,8 @@ lemma adelicLift_mul_ofFin
 variable (N) in
 lemma exists_adelicLift_mul_ofInf
     (hf : ∀ g ∈ CongruenceSubgroup.Gamma1 N, f ∣[k] SpecialLinearGroup.mapGL ℝ g = f)
-    (g : AdelicGL2 ℚ) : ∃ h₀ : GL (Fin 2) ℝ, 0 < (h₀.det : ℝ) ∧ ∀ y,
-      adelicLift N k f (g * ofInf ℚ y) = classicalFun k f (h₀ * ratInfEquiv y) := by
+    (g : AdelicGL2 ℚ) : ∃ h₀ : GL (Fin 2) ℝ, 0 < (h₀.det : ℝ) ∧
+      ∀ y, adelicLift N k f (g * ofInf ℚ y) = classicalFun k f (h₀ * ratInfEquiv y) := by
   rcases exists_eq_ofGlobal_mul_ofInf_mul_ofFin_of_pos N g with ⟨γ, x, hx, u, hu, rfl⟩
   refine ⟨ratInfEquiv x, hx, fun y ↦ ?_⟩
   rw [mul_assoc, ofFin_mul_ofInf, ← mul_assoc, mul_assoc (ofGlobal ℚ γ), ← map_mul,

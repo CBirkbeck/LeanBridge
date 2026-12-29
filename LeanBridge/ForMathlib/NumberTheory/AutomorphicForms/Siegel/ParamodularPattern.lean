@@ -158,8 +158,8 @@ lemma mem_paramodularLevel_of_isParamodularShape {X : symplecticGroup (Fin 2) �
 
 /-- **The elements of `K(N)` in `GL(4, ℚ)`** are the symplectic matrices of the shape
 `[ℤ, Nℤ, ℤ, ℤ; ℤ, ℤ, ℤ, N⁻¹ℤ; ℤ, Nℤ, ℤ, ℤ; Nℤ, Nℤ, Nℤ, ℤ]`. -/
-lemma mem_heckeGammaOf_paramodularLevel_iff {Y : GL (Fin 2 ⊕ Fin 2) ℚ} : Y ∈
-    heckeGammaOf (paramodularLevel N) ↔
+lemma mem_heckeGammaOf_paramodularLevel_iff {Y : GL (Fin 2 ⊕ Fin 2) ℚ} :
+    Y ∈ heckeGammaOf (paramodularLevel N) ↔
       (Y : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℚ) ∈ symplecticGroup (Fin 2) ℚ ∧
         IsParamodularShape N Y := by
   refine ⟨?_, fun ⟨h₁, h₂⟩ ↦ ?_⟩

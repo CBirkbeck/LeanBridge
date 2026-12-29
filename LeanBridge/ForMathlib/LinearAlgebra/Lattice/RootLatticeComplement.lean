@@ -179,8 +179,8 @@ the lattice `E₇` has a primitive embedding in `E₈` whose rational image cons
 orthogonal to `a`. -/
 lemma exists_isPrimitiveEmbedding_typeE₇RootLattice {a : typeE₈RootLattice}
     (ha : typeE₈RootLattice.integralNorm a = 2) : ∃ f : (Fin 7 → ℚ) →ₗ[ℚ] Fin 8 → ℚ,
-      IsPrimitiveEmbedding typeE₇RootLattice typeE₈RootLattice f ∧ ∀ y, y ∈ LinearMap.range f ↔
-        typeE₈RootLattice.form a y = 0 := by
+      IsPrimitiveEmbedding typeE₇RootLattice typeE₈RootLattice f ∧
+        ∀ y, y ∈ LinearMap.range f ↔ typeE₈RootLattice.form a y = 0 := by
   rcases exists_carrierEquiv_typeE₈RootLattice_eq (integralNorm_typeE₈RootVector 119) ha with
     ⟨g, rfl⟩
   refine ⟨_, g.isPrimitiveEmbedding.comp <| isPrimitiveEmbedding_extendByZero _ _

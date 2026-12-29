@@ -271,9 +271,9 @@ variable [IsTotallyComplex K]
 /-- **The cusp forms of level `Γ₀(𝔑)` are the invariant cuspidal functions**: for an imaginary
 quadratic field `K` of class number `1` and `𝔑 ≠ 0`, a function `F : ℋ₃ → ℂ^{k+1}` lies in
 `S_k(Γ₀(𝔑))` exactly when it is cuspidal (`IsBianchiCuspFunction`) and invariant under `Γ₀(𝔑)`. -/
-lemma mem_bianchiCuspForms_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) : F ∈
-    bianchiCuspForms σ 𝔑.gamma0GL k ↔ IsBianchiCuspFunction σ k F ∧
-      IsBianchiSlashInvariant σ 𝔑.gamma0GL k F := by
+lemma mem_bianchiCuspForms_iff (hK : finrank ℚ K = 2) (h𝔑 : 𝔑 ≠ ⊥) :
+    F ∈ bianchiCuspForms σ 𝔑.gamma0GL k ↔
+      IsBianchiCuspFunction σ k F ∧ IsBianchiSlashInvariant σ 𝔑.gamma0GL k F := by
   refine ⟨fun hF ↦ ⟨⟨hF.1.analyticAt, hF.1.harmonic, hF.1.growth, fun g ↦ ?_⟩, hF.1.invariant⟩,
     fun ⟨hF, hinv⟩ ↦ ⟨⟨hF.analyticAt, hinv, hF.harmonic, hF.growth⟩, fun g y P hy hP ↦ ?_⟩⟩
   · rcases exists_cuspTranslationSubmodule_eq_span g 𝔑 h𝔑 with ⟨u, hu, hS⟩

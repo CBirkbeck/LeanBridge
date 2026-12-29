@@ -96,8 +96,8 @@ variable {ρ} [CharZero K]
 /-- **An Artin representation is a representation factoring through a finite Galois quotient**:
 a representation on a finite-dimensional space is an Artin representation if and only if it is
 trivial on `Gal(K̄/L)` for a finite Galois extension `L` of `K`. -/
-lemma isArtin_iff_exists_finiteGaloisIntermediateField : ρ.IsArtin ↔ FiniteDimensional ℂ V ∧ ∃ L :
-    FiniteGaloisIntermediateField K (AlgebraicClosure K), L.fixingSubgroup ≤ ρ.ker := by
+lemma isArtin_iff_exists_finiteGaloisIntermediateField : ρ.IsArtin ↔ FiniteDimensional ℂ V ∧
+    ∃ L : FiniteGaloisIntermediateField K (AlgebraicClosure K), L.fixingSubgroup ≤ ρ.ker := by
   refine ⟨fun h ↦ ⟨h.1, ?_⟩, fun ⟨hV, L, hL⟩ ↦ ⟨hV, Subgroup.isOpen_mono hL ?_⟩⟩
   · exact (InfiniteGalois.krullTopology_mem_nhds_one_iff_of_isGalois _).mp
       (h.2.mem_nhds ρ.ker.one_mem)

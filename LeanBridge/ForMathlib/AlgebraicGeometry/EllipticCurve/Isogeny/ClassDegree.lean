@@ -45,8 +45,8 @@ def IsomorphismClass.cyclicIsogenyDegrees : Set ℕ :=
 /-- **The cyclic degrees between two isomorphism classes are those between any of their curves**:
 composing with isomorphisms keeps an isogeny cyclic and its degree. -/
 lemma IsomorphismClass.mk_mem_cyclicIsogenyDegrees_iff {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic]
-    [W₂.IsElliptic] : n ∈ cyclicIsogenyDegrees ⟦W₁⟧ ⟦W₂⟧ ↔ ∃ φ : Isogeny W₁.toAffine W₂.toAffine,
-    φ.IsCyclic ∧ φ.degree = n := by
+    [W₂.IsElliptic] : n ∈ cyclicIsogenyDegrees ⟦W₁⟧ ⟦W₂⟧ ↔
+      ∃ φ : Isogeny W₁.toAffine W₂.toAffine, φ.IsCyclic ∧ φ.degree = n := by
   refine ⟨?_, fun ⟨φ, hφ, hn⟩ ↦ ⟨W₁, W₂, ‹_›, ‹_›, rfl, rfl, φ, hφ, hn⟩⟩
   rintro ⟨V₁, V₂, _, _, h₁, h₂, φ, hφ, rfl⟩
   rcases mk_eq_mk_iff.mp h₁ with ⟨C₁, rfl⟩

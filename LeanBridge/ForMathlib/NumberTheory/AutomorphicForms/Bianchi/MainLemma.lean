@@ -105,8 +105,8 @@ lemma ite_exists_mem_cons_dvd (α : 𝓞 K) (a : ℂ) : (if ∃ p ∈ q :: S, (p
 variable [IsPrincipalIdealRing (𝓞 K)] (N) in
 lemma exists_list_prime_factors : ∃ S : List (𝓞 K)⁰,
     (S.Pairwise fun p p' : (𝓞 K)⁰ ↦ ¬Associated (p : 𝓞 K) p') ∧
-      (∀ p ∈ S, Prime (p : 𝓞 K) ∧ (p : 𝓞 K) ∣ N) ∧ ∀ α : 𝓞 K, (∀ p ∈ S, ¬(p : 𝓞 K) ∣ α) →
-        IsCoprime α N := by
+      (∀ p ∈ S, Prime (p : 𝓞 K) ∧ (p : 𝓞 K) ∣ N) ∧
+      ∀ α : 𝓞 K, (∀ p ∈ S, ¬(p : 𝓞 K) ∣ α) → IsCoprime α N := by
   suffices h : ∀ a : 𝓞 K, a ≠ 0 → ∃ S : List (𝓞 K)⁰,
       (S.Pairwise fun p p' : (𝓞 K)⁰ ↦ ¬Associated (p : 𝓞 K) p') ∧
         (∀ p ∈ S, Prime (p : 𝓞 K) ∧ (p : 𝓞 K) ∣ a) ∧

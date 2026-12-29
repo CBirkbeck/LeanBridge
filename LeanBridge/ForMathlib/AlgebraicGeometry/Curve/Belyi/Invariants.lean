@@ -83,8 +83,8 @@ def IsMonodromyGroup : Prop :=
   ∃ t : PermutationTriple n, c.IsMonodromyTriple t ∧ Subgroup.closure {t.σ0, t.σ1, t.σinf} = G
 
 /-- A monodromy group of a class is the monodromy group of one of its permutation triples. -/
-lemma isMonodromyGroup_iff : c.IsMonodromyGroup G ↔ ∃ t : PermutationTriple n,
-    c.IsMonodromyTriple t ∧ t.monodromyGroup = G := by
+lemma isMonodromyGroup_iff : c.IsMonodromyGroup G ↔
+    ∃ t : PermutationTriple n, c.IsMonodromyTriple t ∧ t.monodromyGroup = G := by
   simp [IsMonodromyGroup, PermutationTriple.closure_triple_eq_monodromyGroup]
 
 variable (c) in
@@ -222,22 +222,22 @@ lemma IsMonodromyTriple.geometryType_eq (h : c.IsMonodromyTriple t) :
 
 variable (c) in
 /-- A Belyi map is **spherical** when `1 / a + 1 / b + 1 / c > 1`. -/
-lemma geometryType_eq_spherical_iff : c.geometryType = .spherical ↔ 1 < (c.orderTriple.1 : ℚ)⁻¹ +
-    (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ := by
+lemma geometryType_eq_spherical_iff : c.geometryType = .spherical ↔
+    1 < (c.orderTriple.1 : ℚ)⁻¹ + (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ := by
   rw [geometryType, orderTriple, PermutationTriple.geometryType_eq_spherical_iff]
   simp
 
 variable (c) in
 /-- A Belyi map is **Euclidean** when `1 / a + 1 / b + 1 / c = 1`. -/
-lemma geometryType_eq_euclidean_iff : c.geometryType = .euclidean ↔ (c.orderTriple.1 : ℚ)⁻¹ +
-    (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ = 1 := by
+lemma geometryType_eq_euclidean_iff : c.geometryType = .euclidean ↔
+    (c.orderTriple.1 : ℚ)⁻¹ + (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ = 1 := by
   rw [geometryType, orderTriple, PermutationTriple.geometryType_eq_euclidean_iff]
   simp
 
 variable (c) in
 /-- A Belyi map is **hyperbolic** when `1 / a + 1 / b + 1 / c < 1`. -/
-lemma geometryType_eq_hyperbolic_iff : c.geometryType = .hyperbolic ↔ (c.orderTriple.1 : ℚ)⁻¹ +
-    (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ < 1 := by
+lemma geometryType_eq_hyperbolic_iff : c.geometryType = .hyperbolic ↔
+    (c.orderTriple.1 : ℚ)⁻¹ + (c.orderTriple.2.1 : ℚ)⁻¹ + (c.orderTriple.2.2 : ℚ)⁻¹ < 1 := by
   rw [geometryType, orderTriple, PermutationTriple.geometryType_eq_hyperbolic_iff]
   simp
 

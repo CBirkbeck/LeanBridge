@@ -220,8 +220,9 @@ noncomputable abbrev gassmannClassLinearOrder : LinearOrder (Quotient (gassmannS
     (isGassmannEquivalent_iff_gassmannVector_eq e).mp) fun c₁ c₂ ↦ Quotient.inductionOn₂ c₁ c₂
       fun _ _ h ↦ Quotient.sound <| (isGassmannEquivalent_iff_gassmannVector_eq e).mpr h
 
-lemma gassmannClassLinearOrder_le_iff : (gassmannClassLinearOrder e).le (Quotient.mk _ H₁)
-    (Quotient.mk _ H₂) ↔ gassmannVector e H₁ ≤ gassmannVector e H₂ :=
+lemma gassmannClassLinearOrder_le_iff :
+    (gassmannClassLinearOrder e).le (Quotient.mk _ H₁) (Quotient.mk _ H₂) ↔
+      gassmannVector e H₁ ≤ gassmannVector e H₂ :=
   Iff.rfl
 
 end Subgroup

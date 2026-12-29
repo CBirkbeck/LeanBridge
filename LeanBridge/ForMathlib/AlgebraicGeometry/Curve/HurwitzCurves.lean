@@ -74,8 +74,8 @@ isomorphic to `Δ(2, 3, 7) / N`. By Riemann's existence theorem, it is the field
 functions of a Galois cover of `ℙ¹(ℂ)` with group `Δ(2, 3, 7) / N`, branched over `0`, `1` and `∞`
 with ramification indices `2`, `3` and `7`. -/
 lemma exists_natCard_algEquiv_eq_index [N.FiniteIndex] (hN : N ≠ ⊤) : ∃ (F : Type) (_ : Field F)
-    (_ : Algebra ℂ F), IsFunctionField ℂ F ∧ N.index = 84 * (genus ℂ F - 1) ∧ Nat.card (F ≃ₐ[ℂ] F) =
-    N.index ∧ Nonempty ((F ≃ₐ[ℂ] F) ≃* TriangleGroup 2 3 7 ⧸ N) := by
+    (_ : Algebra ℂ F), IsFunctionField ℂ F ∧ N.index = 84 * (genus ℂ F - 1) ∧
+      Nat.card (F ≃ₐ[ℂ] F) = N.index ∧ Nonempty ((F ≃ₐ[ℂ] F) ≃* TriangleGroup 2 3 7 ⧸ N) := by
   let e : TriangleGroup 2 3 7 ⧸ N ≃ Fin N.index := Finite.equivFin _
   let C : ConnectedIsoClass N.index := .mk (TriangleGroup.cosetConnectedTriple N e)
   rcases Quotient.exists_rep ((AnalyticBelyiPair.isoClassEquivConnectedIsoClass _).symm C) with
@@ -138,8 +138,8 @@ with `|G| = 84 (g - 1)`, has exactly `|G|` automorphisms over `ℂ`, and they fo
 to `G`. -/
 lemma exists_natCard_algEquiv_eq_natCard {G : Type*} [Group G] [Finite G] [Nontrivial G]
     {f : TriangleGroup 2 3 7 →* G} (hf : Function.Surjective f) : ∃ (F : Type) (_ : Field F)
-    (_ : Algebra ℂ F), IsFunctionField ℂ F ∧ Nat.card G = 84 * (genus ℂ F - 1) ∧ Nat.card
-    (F ≃ₐ[ℂ] F) = Nat.card G ∧ Nonempty ((F ≃ₐ[ℂ] F) ≃* G) := by
+    (_ : Algebra ℂ F), IsFunctionField ℂ F ∧ Nat.card G = 84 * (genus ℂ F - 1) ∧
+      Nat.card (F ≃ₐ[ℂ] F) = Nat.card G ∧ Nonempty ((F ≃ₐ[ℂ] F) ≃* G) := by
   have h : f.ker.index = Nat.card G := by
     rw [Subgroup.index_ker, MonoidHom.range_eq_top.mpr hf, Subgroup.card_top]
   have : f.ker.FiniteIndex := ⟨h ▸ Nat.card_pos.ne'⟩
@@ -173,8 +173,8 @@ function field of genus `3` over `ℂ` has exactly `168 = 84 (3 - 1)` automorphi
 form a group isomorphic to `PSL(2, 7)`, as for Klein's quartic `x³y + y³z + z³x = 0`. That it is the
 function field of Klein's quartic is not proved here. -/
 lemma exists_genus_eq_three_natCard_algEquiv_eq : ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F),
-    IsFunctionField ℂ F ∧ genus ℂ F = 3 ∧ Nat.card (F ≃ₐ[ℂ] F) = 168 ∧ Nonempty
-    ((F ≃ₐ[ℂ] F) ≃* PSL(2, ZMod 7)) := by
+    IsFunctionField ℂ F ∧ genus ℂ F = 3 ∧ Nat.card (F ≃ₐ[ℂ] F) = 168 ∧
+      Nonempty ((F ≃ₐ[ℂ] F) ≃* PSL(2, ZMod 7)) := by
   have h : Nat.card PSL(2, ZMod 7) = 168 := ProjectiveSpecialLinearGroup.card_two_zmod_seven
   have : Nontrivial PSL(2, ZMod 7) := Finite.one_lt_card_iff_nontrivial.mp (by omega)
   rcases TriangleGroup.exists_natCard_algEquiv_eq_natCard
@@ -187,8 +187,8 @@ form a group isomorphic to `SL(2, 8) = PSL(2, 8)` (its centre is trivial), as fo
 Fricke–Macbeath curve. That it is the function field of the Fricke–Macbeath curve is not proved
 here. -/
 lemma exists_genus_eq_seven_natCard_algEquiv_eq : ∃ (F : Type) (_ : Field F) (_ : Algebra ℂ F),
-    IsFunctionField ℂ F ∧ genus ℂ F = 7 ∧ Nat.card (F ≃ₐ[ℂ] F) = 504 ∧ Nonempty
-    ((F ≃ₐ[ℂ] F) ≃* SL(2, GaloisField 2 3)) := by
+    IsFunctionField ℂ F ∧ genus ℂ F = 7 ∧ Nat.card (F ≃ₐ[ℂ] F) = 504 ∧
+      Nonempty ((F ≃ₐ[ℂ] F) ≃* SL(2, GaloisField 2 3)) := by
   have h₈ : Nat.card (GaloisField 2 3) = 8 := GaloisField.card 2 3 (by norm_num)
   have h₇ : Nat.card (GaloisField 2 3)ˣ = 7 := by rw [Nat.card_units, h₈]
   have : Nontrivial (GaloisField 2 3)ˣ := Finite.one_lt_card_iff_nontrivial.mp (by omega)

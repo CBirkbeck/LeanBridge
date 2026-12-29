@@ -83,8 +83,8 @@ local notation "GL₂ₙ" => GL (Fin n ⊕ Fin n) ℚ
 
 /-- **The double coset `T(p)`** (LMFDB `mf.siegel.hecke_operator`) consists of the integral
 symplectic similitudes of multiplier `p`. -/
-lemma mem_doubleCoset_elementaryDiag_one_iff {h0 : ∀ j, (0 : Fin n → ℕ) j ≤ 1} : x ∈
-    doubleCoset (elementaryDiag p 1 0 h0 : GL₂ₙ) Γₙ Γₙ ↔
+lemma mem_doubleCoset_elementaryDiag_one_iff {h0 : ∀ j, (0 : Fin n → ℕ) j ≤ 1} :
+    x ∈ doubleCoset (elementaryDiag p 1 0 h0 : GL₂ₙ) Γₙ Γₙ ↔
       ∃ M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ, (Int.castRingHom ℚ).mapMatrix M = x ∧
         Mᵀ * J (Fin n) ℤ * M = ((p : ℤ) ^ 1) • J (Fin n) ℤ := by
   constructor

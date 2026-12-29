@@ -183,8 +183,8 @@ variable {D} in
 point with homogeneous coordinates the inclusion `L(D) ⊆ F`.** -/
 lemma eq_linearSystemMap_iff
     (f : X ⟶ Proj (SymmetricAlgebra.homogeneousSubmodule k (riemannRochSpace D)))
-    [f.IsOver (Spec (.of k))] : f = linearSystemMap D hD ↔ X.fromSpecStalk (genericPoint X) ≫ f =
-    genericLinearSystemPoint D hs hs0 :=
+    [f.IsOver (Spec (.of k))] : f = linearSystemMap D hD ↔
+      X.fromSpecStalk (genericPoint X) ≫ f = genericLinearSystemPoint D hs hs0 :=
   (eq_homOfFunctionField_iff _ _ _ f).trans <| Eq.congr_right <|
     genericLinearSystemPoint_eq D _ _ hs hs0
 

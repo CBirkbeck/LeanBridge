@@ -227,8 +227,8 @@ lemma isUnramifiedAt_iff (hp : p.Prime) {𝔯 : Ideal (𝓞 K)} (h𝔯 : 𝔯.Is
     hf.pow_dvd_iff_le_multiplicity]
   omega
 
-lemma not_dvd_discr_iff_forall (hp : p.Prime) : ¬(p : ℤ) ∣ discr K ↔ ∀ 𝔯 : Ideal (𝓞 K), 𝔯.IsPrime →
-    (p : 𝓞 K) ∈ 𝔯 → ¬Ideal.span {(p : 𝓞 K)} ≤ 𝔯 ^ 2 := by
+lemma not_dvd_discr_iff_forall (hp : p.Prime) : ¬(p : ℤ) ∣ discr K ↔
+    ∀ 𝔯 : Ideal (𝓞 K), 𝔯.IsPrime → (p : 𝓞 K) ∈ 𝔯 → ¬Ideal.span {(p : 𝓞 K)} ≤ 𝔯 ^ 2 := by
   rw [NumberField.not_dvd_discr_iff_forall_mem K (𝓞 K) (Nat.prime_iff_prime_int.mp hp)]
   refine forall_congr' fun 𝔯 ↦ forall_congr' fun h𝔯 ↦ ?_
   rw [Int.cast_natCast]

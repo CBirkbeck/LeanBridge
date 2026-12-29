@@ -54,8 +54,9 @@ def HasPrimitiveTorsionGrowth : Prop :=
     AddCommGroup.torsion (W⁄K).toAffine.Point
 
 private lemma map_torsion_lt_torsion_iff {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    {f : A →+ B} (hf : Function.Injective f) : (AddCommGroup.torsion A).map f < AddCommGroup.torsion
-    B ↔ ∃ P : B, IsOfFinAddOrder P ∧ P ∉ Set.range f := by
+    {f : A →+ B} (hf : Function.Injective f) :
+    (AddCommGroup.torsion A).map f < AddCommGroup.torsion B ↔
+      ∃ P : B, IsOfFinAddOrder P ∧ P ∉ Set.range f := by
   rw [lt_iff_le_and_exists_mem_notMem]
   constructor
   · rintro ⟨-, P, hP, hPf⟩
@@ -69,8 +70,8 @@ private lemma map_torsion_lt_torsion_iff {A B : Type*} [AddCommGroup A] [AddComm
 
 /-- **Torsion growth is a new torsion point**: there is torsion growth from `k` to `K` exactly when
 some torsion point of `E(K)` is not the base change of a point of `E(k)`. -/
-lemma hasTorsionGrowth_iff : W.HasTorsionGrowth K ↔ ∃ P : (W⁄K).toAffine.Point, IsOfFinAddOrder P ∧
-    P ∉ Set.range (Point.baseChange k K) :=
+lemma hasTorsionGrowth_iff : W.HasTorsionGrowth K ↔
+    ∃ P : (W⁄K).toAffine.Point, IsOfFinAddOrder P ∧ P ∉ Set.range (Point.baseChange k K) :=
   map_torsion_lt_torsion_iff (Point.map_injective (Algebra.ofId k K))
 
 variable {W K} in

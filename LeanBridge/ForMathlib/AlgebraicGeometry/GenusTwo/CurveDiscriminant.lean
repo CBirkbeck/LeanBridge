@@ -69,8 +69,8 @@ variable {g : ℕ}
 over `ℚ` becomes the integral equation `Y² + μh(X)Y = μ²f(X)` under the change of variables
 `x = X`, `y = Y / μ`, for a suitable `μ ≠ 0`. -/
 lemma exists_toRat_eq_changeOfVariables (E : HyperellipticEquation g ℚ) :
-    ∃ (E₀ : HyperellipticEquation g ℤ) (μ : ℚ), μ ≠ 0 ∧ E₀.toRat =
-      E.changeOfVariables 1 0 0 1 μ⁻¹ 0 (natDegree_zero.trans_le (Nat.zero_le _)) := by
+    ∃ (E₀ : HyperellipticEquation g ℤ) (μ : ℚ), μ ≠ 0 ∧
+      E₀.toRat = E.changeOfVariables 1 0 0 1 μ⁻¹ 0 (natDegree_zero.trans_le (Nat.zero_le _)) := by
   rcases IsLocalization.integerNormalization_spec (nonZeroDivisors ℤ) E.h with ⟨b₁, hb₁, h₁⟩
   rcases IsLocalization.integerNormalization_spec (nonZeroDivisors ℤ) E.f with ⟨b₂, hb₂, h₂⟩
   generalize IsLocalization.integerNormalization (nonZeroDivisors ℤ) E.h = P at h₁

@@ -343,8 +343,8 @@ are the same point of weighted projective space: `J₂ₖ' = λᵏ J₂ₖ` for 
 some `λ ≠ 0`. -/
 lemma nonempty_algEquiv_iff_exists_igusa_eq (h3 : (3 : K) ≠ 0) (hE : E.discriminant ≠ 0)
     (hE' : E'.discriminant ≠ 0) : Nonempty ((E.map (algebraMap K L)).FunctionField ≃ₐ[L]
-      (E'.map (algebraMap K L)).FunctionField) ↔ ∃ l : L, l ≠ 0 ∧ ∀ k : Fin 5, φ' (E'.igusa k) =
-        l ^ ((k : ℕ) + 1) * φ (E.igusa k) := by
+      (E'.map (algebraMap K L)).FunctionField) ↔
+      ∃ l : L, l ≠ 0 ∧ ∀ k : Fin 5, φ' (E'.igusa k) = l ^ ((k : ℕ) + 1) * φ (E.igusa k) := by
   refine ⟨fun ⟨τ⟩ ↦ exists_igusa_eq_of_algEquiv φ φ' hE hE' τ, ?_⟩
   rintro ⟨l, hl, h⟩
   have h₀ : φ' (E'.simplifiedPolynomial.igusa 0) = l ^ 1 * φ (E.simplifiedPolynomial.igusa 0) :=
@@ -371,8 +371,8 @@ isomorphic over an algebraically closed field `L` containing `K` if and only if 
 read in `L`, are equal. -/
 lemma nonempty_algEquiv_iff_g2Invariants_eq (h3 : (3 : K) ≠ 0) (hE : E.discriminant ≠ 0)
     (hE' : E'.discriminant ≠ 0) : Nonempty ((E.map (algebraMap K L)).FunctionField ≃ₐ[L]
-      (E'.map (algebraMap K L)).FunctionField) ↔ ∀ k, φ' (E'.g2Invariants k) =
-        φ (E.g2Invariants k) := by
+      (E'.map (algebraMap K L)).FunctionField) ↔
+      ∀ k, φ' (E'.g2Invariants k) = φ (E.g2Invariants k) := by
   refine ⟨fun ⟨τ⟩ ↦ g2Invariants_eq_of_algEquiv φ φ' hE hE' τ, fun h ↦ ?_⟩
   refine (nonempty_algEquiv_iff_exists_igusa_eq φ φ' h3 hE hE').mpr <|
     exists_eq_of_g2OfIgusa_eq (x := fun j ↦ φ (E.simplifiedPolynomial.igusa j))
@@ -398,8 +398,8 @@ lemma nonempty_algEquiv_iff_exists_igusaClebsch_eq (h3 : (3 : K) ≠ 0) {C C' : 
     {I I' : Fin 4 → K} (hI : ∀ k, C.igusaClebsch k = algebraMap K _ (I k))
     (hI' : ∀ k, C'.igusaClebsch k = algebraMap K _ (I' k)) :
     Nonempty ((C.map (algebraMap K L)).FunctionField ≃ₐ[L]
-      (C'.map (algebraMap K L)).FunctionField) ↔ ∃ l : L, l ≠ 0 ∧ ∀ k, algebraMap K L (I' k) =
-        l ^ ![1, 2, 3, 5] k * algebraMap K L (I k) := by
+      (C'.map (algebraMap K L)).FunctionField) ↔
+      ∃ l : L, l ≠ 0 ∧ ∀ k, algebraMap K L (I' k) = l ^ ![1, 2, 3, 5] k * algebraMap K L (I k) := by
   rw [HyperellipticEquation.nonempty_algEquiv_iff_exists_igusaClebsch_eq (L := L) IsAlgClosed.lift
     IsAlgClosed.lift h3 C.discriminant_ne_zero C'.discriminant_ne_zero]
   simp [hI, hI']
