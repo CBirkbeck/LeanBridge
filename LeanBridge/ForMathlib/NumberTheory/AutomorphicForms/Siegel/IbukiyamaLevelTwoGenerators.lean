@@ -31,7 +31,7 @@ namespace SiegelUpperHalfSpace.Ibukiyama
 `mf.siegel.family.gamma0_2`), by the Jacobian criterion: their Jacobian is `χ₁₉ ≠ 0`. -/
 lemma algebraicIndependent_X_Y_Z_K : AlgebraicIndependent ℂ ![X, Y, Z, K] := by
   refine algebraicIndependent_of_jacobianDet_ne_zero (isArithmetic_Gamma0 2) (fun i ↦ ?_)
-    (by decide) chi19_ne_zero
+    chi19_ne_zero
   fin_cases i
   exacts [X_mem_gamma0_two, Y_mem_gamma0_two, Z_mem_gamma0_two, K_mem_gamma0_two]
 

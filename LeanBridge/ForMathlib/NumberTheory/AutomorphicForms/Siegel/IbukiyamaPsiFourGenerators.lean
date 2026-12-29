@@ -262,7 +262,7 @@ lemma jacobianDet_f1_comp_double_X_X_comp_double_f3_comp_double_ne_zero :
 lemma algebraicIndependent_f1_comp_double_X_X_comp_double_f3_comp_double :
     AlgebraicIndependent ℂ ![f1 ∘ double, X, X ∘ double, f3 ∘ double] := by
   refine algebraicIndependent_of_jacobianDet_ne_zero isArithmetic_gamma0Psi4 (fun j ↦ ?_)
-    (by decide) jacobianDet_f1_comp_double_X_X_comp_double_f3_comp_double_ne_zero
+    jacobianDet_f1_comp_double_X_X_comp_double_f3_comp_double_ne_zero
   fin_cases j
   exacts [modularForms_le_modularForms_ker f1_comp_double_mem_gamma0_four,
     modularForms_anti (Subgroup.map_subtype_le _) X_mem_gamma0_four,

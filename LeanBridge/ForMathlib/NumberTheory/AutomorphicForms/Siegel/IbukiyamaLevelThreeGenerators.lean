@@ -70,7 +70,7 @@ lemma chi14_mem_cuspForms :
 their Jacobian is a multiple of `χ₁₄ ≠ 0`. -/
 lemma algebraicIndependent_generators : AlgebraicIndependent ℂ ![alpha1, beta3, gamma4, delta3] :=
   algebraicIndependent_of_jacobianDet_ne_zero isArithmetic_ker mem_scalarModularForms_ker
-    (by decide) (right_ne_zero_of_smul chi14_ne_zero)
+    (right_ne_zero_of_smul chi14_ne_zero)
 
 /-- **The generators on `Γ₀(3)`** (LMFDB `mf.siegel.family.gamma0_3`,
 `mf.siegel.family.gamma0_3_psi_3`): `α₁`, `β₃`, `δ₃` are Siegel modular forms on `Γ₀(3)` of weights

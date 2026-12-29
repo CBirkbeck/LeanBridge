@@ -60,7 +60,7 @@ private lemma two_le_columnGram_of_eval_ne_zero (hN : eval (fun p ↦ (N p.1 p.2
 /-- **`γ₄` is holomorphic**: it is the theta series of the even positive definite matrix `2S` with
 the polynomial coefficient `P`. -/
 lemma isHolomorphic_gamma4 : IsHolomorphic gamma4 :=
-  isHolomorphic_latticeTheta P posDef_two_smul_S two_smul_S_eq
+  isHolomorphic_latticeTheta P posDef_two_smul_S
 
 /-- **`γ₄` is even in `z`**: its coefficient of `z` along the diagonal vanishes, as
 `P(x, -y) = P(x, y)`. -/

@@ -16,10 +16,10 @@ is a Siegel modular form of weight `m/2 + ν` on `Γ₀(ℓ)`, where `ℓQ⁻¹`
 is not proved here, but `LatticeThetaModular.lean` proves it for `g = 2`, `P = 1` and `ℓ ≤ 4`, for
 every character equal to `det(D)^{m/2}` on the Siegel parabolic subgroup and to `1` at
 `ι₁(1, 0; ℓ, 1)` (`SiegelUpperHalfSpace.latticeTheta_mem_modularForms`), and
-`LatticeThetaHarmonicModular.lean` for `g = 2`, `ν = 2` and `ℓ ≤ 4`, with `P(N) = ∑ᵢ tᵢ (xᵀMᵢy)²` in
-the columns `x, y` of `N` for antisymmetric `Mᵢ` with `∑ᵢ tᵢ MᵢᵀQ⁻¹Mᵢ = 0`, for every character
-equal to `det(D)^{m/2+2}` on the Siegel parabolic subgroup and to `1` at `ι₁(1, 0; ℓ, 1)`
-(`SiegelUpperHalfSpace.latticeTheta_mem_cuspForms`).
+`LatticeThetaHarmonicModular.lean` for `g = 2`, `ν = 2` and `ℓ ≤ 4`, with a pluriharmonic
+`P(N) = ∑ᵢ tᵢ (xᵀMᵢy)²` in the columns `x, y` of `N` for antisymmetric `Mᵢ`, that is with
+`∑ᵢ tᵢ MᵢᵀQ⁻¹Mᵢ = 0`, for every character equal to `det(D)^{m/2+2}` on the Siegel parabolic subgroup
+and to `1` at `ι₁(1, 0; ℓ, 1)` (`SiegelUpperHalfSpace.latticeTheta_mem_cuspForms`).
 
 ## Main definitions
 

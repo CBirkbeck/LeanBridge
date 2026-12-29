@@ -8,10 +8,9 @@ import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 /-!
 # The Jacobian criterion for Siegel modular forms of degree 2
 
-Let `f₁, f₂, f₃, f₄` be scalar-valued Siegel modular forms of degree `2` and positive weights
-`k₁, …, k₄` on an arithmetic subgroup `Γ` of `Sp(4, ℚ)`. If their Jacobian
-`det(kᵢfᵢ, ∂fᵢ/∂τ, ∂fᵢ/∂z, ∂fᵢ/∂ω)` is not identically zero, then they are algebraically independent
-over `ℂ`.
+Let `f₁, f₂, f₃, f₄` be scalar-valued Siegel modular forms of degree `2` and weights `k₁, …, k₄` on
+an arithmetic subgroup `Γ` of `Sp(4, ℚ)`. If their Jacobian `det(kᵢfᵢ, ∂fᵢ/∂τ, ∂fᵢ/∂z, ∂fᵢ/∂ω)` is
+not identically zero, then they are algebraically independent over `ℂ`.
 
 The relations `R(f₁, …, f₄) = 0` form an ideal that is homogeneous for the weights `kᵢ`: `Γ`
 contains the images `γ` of `!![1, 0; c, 1]` for the multiples `c` of some `N ≠ 0`, and
@@ -22,7 +21,8 @@ many roots `cτ + 1`. Let `R` be a weighted homogeneous relation of weight `n`. 
 `(∂R/∂Xᵢ)(f)` form a vector in the left kernel of the Jacobian matrix at `Ω`, so the Jacobian times
 each `(∂R/∂Xᵢ)(f)` vanishes. The holomorphic functions on `ℋ_g` have no zero divisors, by Osgood's
 lemma and the identity theorem on the convex set of the coordinates of `ℋ_g`, so the relations
-`∂R/∂Xᵢ`, of smaller weights, are zero by induction, and so is `nR`.
+`∂R/∂Xᵢ`, weighted homogeneous of smaller total degrees, are zero by induction, and `R` is a
+constant relation, hence zero.
 
 By this criterion, Ibukiyama's generators are algebraically independent: `X`, `Y`, `Z`, `K` on
 `Γ₀(2)`, whose Jacobian is `χ₁₉`; `α₁`, `β₃`, `γ₄`, `δ₃` on `Γ₀(3)`, whose Jacobian is a nonzero
@@ -202,34 +202,38 @@ private lemma jacobianDet_mul_aeval_pderiv_eq_zero (hf : ∀ i, IsHolomorphic (f
     · simpa [A, vecMul, dotProduct] using hE !![0, 0; 0, 1]
   simpa [jacobianDet, mul_adjugate, vecMul_smul] using congrFun (congrArg (· ᵥ* adjugate A) hA) i
 
-private lemma eq_zero_of_isWeightedHomogeneous (hf : ∀ i, IsHolomorphic (f i)) (hk : ∀ i, k i ≠ 0)
+private lemma totalDegree_pderiv_lt {i : Fin 4} (h : pderiv i R ≠ 0) :
+    (pderiv i R).totalDegree < R.totalDegree :=
+  (totalDegree_pderiv_le i R).trans_lt <| Nat.sub_one_lt fun h₀ ↦ h <| by
+    rw [totalDegree_eq_zero_iff_eq_C.mp h₀, pderiv_C]
+
+private lemma eq_zero_of_isWeightedHomogeneous (hf : ∀ i, IsHolomorphic (f i))
     (hJ : IsHolomorphic (jacobianDet f k)) (hJ₀ : jacobianDet f k ≠ 0)
     (hR : R.IsWeightedHomogeneous k n) (h : aeval f R = 0) : R = 0 := by
-  induction n using Nat.strong_induction_on generalizing R with
-  | _ n ih =>
-    rcases eq_or_ne n 0 with rfl | hn
-    · rcases Function.ne_iff.mp hJ₀ with ⟨Ω, -⟩
-      rw [hR.eq_C_coeff_zero fun i ↦ Nat.pos_of_ne_zero (hk i)] at h ⊢
-      simpa using congrFun h Ω
-    · have hd (i : Fin 4) : pderiv i R = 0 := by
-        have hi : aeval f (pderiv i R) = 0 := (hJ.eq_zero_or_eq_zero_of_mul_eq_zero (.aeval _ hf)
-          (jacobianDet_mul_aeval_pderiv_eq_zero hf hR h i)).resolve_left hJ₀
-        rcases le_or_gt (k i) n with hle | hlt
-        · exact ih _ (Nat.sub_lt (Nat.pos_of_ne_zero hn) (Nat.pos_of_ne_zero (hk i)))
-            (hR.pderiv (Nat.sub_add_cancel hle)) hi
-        · exact ((hR.comp_weight (Nat.castAddMonoidHom ℤ)).pderiv
-            (sub_add_cancel _ _)).eq_zero_of_neg (fun j ↦ (k j).cast_nonneg)
-            (sub_neg.mpr <| Nat.cast_lt.mpr hlt)
-      simpa [hd, hn] using hR.sum_weight_X_mul_pderiv.symm
+  induction hd : R.totalDegree using Nat.strong_induction_on generalizing R n with
+  | _ d ih =>
+    have hp (i : Fin 4) : pderiv i R = 0 := by
+      have hi : aeval f (pderiv i R) = 0 := (hJ.eq_zero_or_eq_zero_of_mul_eq_zero (.aeval _ hf)
+        (jacobianDet_mul_aeval_pderiv_eq_zero hf hR h i)).resolve_left hJ₀
+      rcases le_or_gt (k i) n with hle | hlt
+      · by_contra hi₀
+        exact hi₀ (ih _ (hd ▸ totalDegree_pderiv_lt hi₀) (hR.pderiv (Nat.sub_add_cancel hle))
+          hi rfl)
+      · exact ((hR.comp_weight (Nat.castAddMonoidHom ℤ)).pderiv
+          (sub_add_cancel _ _)).eq_zero_of_neg (fun j ↦ (k j).cast_nonneg)
+          (sub_neg.mpr <| Nat.cast_lt.mpr hlt)
+    rcases Function.ne_iff.mp hJ₀ with ⟨Ω, -⟩
+    rw [eq_C_constantCoeff_of_forall_pderiv_eq_zero hp] at h ⊢
+    simpa using congrFun h Ω
 
-/-- **The Jacobian criterion**: Siegel modular forms `f₁, f₂, f₃, f₄` of degree `2` and positive
-weights `k₁, …, k₄` on an arithmetic subgroup `Γ` of `Sp(4, ℚ)` whose Jacobian
+/-- **The Jacobian criterion**: Siegel modular forms `f₁, f₂, f₃, f₄` of degree `2` and weights
+`k₁, …, k₄` on an arithmetic subgroup `Γ` of `Sp(4, ℚ)` whose Jacobian
 `det(kᵢfᵢ, ∂fᵢ/∂τ, ∂fᵢ/∂z, ∂fᵢ/∂ω)` is not identically zero are algebraically independent. -/
 lemma algebraicIndependent_of_jacobianDet_ne_zero (hΓ : IsArithmetic Γ)
-    (hf : ∀ i, f i ∈ scalarModularForms (k i) Γ) (hk : ∀ i, k i ≠ 0) (hJ : jacobianDet f k ≠ 0) :
+    (hf : ∀ i, f i ∈ scalarModularForms (k i) Γ) (hJ : jacobianDet f k ≠ 0) :
     AlgebraicIndependent ℂ f :=
   algebraicIndependent_iff.mpr fun R hR ↦ (sum_weightedHomogeneousComponent k R).symm.trans <|
-    finsum_eq_zero_of_forall_eq_zero fun n ↦ eq_zero_of_isWeightedHomogeneous (fun i ↦ (hf i).1) hk
+    finsum_eq_zero_of_forall_eq_zero fun n ↦ eq_zero_of_isWeightedHomogeneous (fun i ↦ (hf i).1)
       (jacobianDet_mem_scalarModularForms hf).1 hJ
       (weightedHomogeneousComponent_isWeightedHomogeneous n R)
       (aeval_weightedHomogeneousComponent_eq_zero hΓ hf hR)

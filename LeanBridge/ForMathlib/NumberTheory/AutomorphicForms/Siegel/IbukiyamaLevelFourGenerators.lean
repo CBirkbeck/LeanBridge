@@ -189,7 +189,7 @@ arithmetic group `Γ₀(4)`: their Jacobian is nonzero. -/
 lemma algebraicIndependent_X_X_comp_double_f2_comp_double_K_comp_double :
     AlgebraicIndependent ℂ ![X, X ∘ double, f2 ∘ double, K ∘ double] := by
   refine algebraicIndependent_of_jacobianDet_ne_zero (isArithmetic_Gamma0 4) (fun j ↦ ?_)
-    (by decide) jacobianDet_X_X_comp_double_f2_comp_double_K_comp_double_ne_zero
+    jacobianDet_X_X_comp_double_f2_comp_double_K_comp_double_ne_zero
   fin_cases j
   exacts [X_mem_gamma0_four, X_comp_double_mem_gamma0_four, f2_comp_double_mem_gamma0_four,
     K_comp_double_mem_gamma0_four]

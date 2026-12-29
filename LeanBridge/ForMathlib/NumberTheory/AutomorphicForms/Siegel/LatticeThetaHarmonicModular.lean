@@ -17,11 +17,11 @@ and `ψ(ι₁(1, 0; N, 1)) = 1`:
 * `Θ` is holomorphic, grouping its terms by `(‖x‖²/2, ⟪x, y⟫, ‖y‖²/2)`;
 * `Θ` satisfies the cusp condition (`SiegelUpperHalfSpace.isCuspForm_of_mem_cosetPairThetaSpan`).
 
-For a positive definite even Gram matrix `Q = U + Uᵀ` with `NQ⁻¹ = V + Vᵀ` even, and
-`P(X) = ∑ᵢ tᵢ (xᵀMᵢy)²` for the columns `x, y` of `X`, with antisymmetric `Mᵢ` and
-`∑ᵢ tᵢ Mᵢᵀ Q⁻¹ Mᵢ = 0` (which is the pluriharmonicity of `P` with respect to `Q`), `θ_{Q,P}` is such
-a theta series, of a lattice with Gram matrix `Q` and `Aᵢ` the operator with matrix `Q⁻¹Mᵢ` in a
-basis of the lattice.
+For a positive definite even Gram matrix `Q = U + Uᵀ` with `NQ⁻¹ = V + Vᵀ` even, and a polynomial
+`P(X) = ∑ᵢ tᵢ (xᵀMᵢy)²` in the columns `x, y` of `X` with antisymmetric `Mᵢ` that is pluriharmonic
+with respect to `Q`, which holds exactly when `∑ᵢ tᵢ Mᵢᵀ Q⁻¹ Mᵢ = 0`, `θ_{Q,P}` is such a theta
+series, of a lattice with Gram matrix `Q` and `Aᵢ` the operator with matrix `Q⁻¹Mᵢ` in a basis of
+the lattice.
 
 ## Main results
 
@@ -31,6 +31,8 @@ basis of the lattice.
 * `SiegelUpperHalfSpace.cosetPairTheta_mem_cuspForms`: `Θ ∈ S_{k+2}(Γ₀(N), ψ)` for `N ≤ 4`.
 * `SiegelUpperHalfSpace.latticeTheta_eq_cosetPairTheta`: `θ_{Q,P} = Θ` for a lattice with Gram
   matrix `Q`.
+* `SiegelUpperHalfSpace.isPluriharmonic_iff_sum_smul_eq_zero`: `P(X) = ∑ᵢ tᵢ (xᵀMᵢy)²` is
+  pluriharmonic with respect to `Q` exactly when `∑ᵢ tᵢ Mᵢᵀ Q⁻¹ Mᵢ = 0`.
 * `SiegelUpperHalfSpace.latticeTheta_mem_cuspForms`: `θ_{Q,P} ∈ S_{k+2}(Γ₀(N), ψ)` for `N ≤ 4`.
 
 ## References
@@ -41,7 +43,7 @@ basis of the lattice.
   Wissenschaften 286, Springer, 1987.
 -/
 
-open Complex Matrix Module Real SymplecticGroup SpecialLinearGroup TauCeti ZLattice
+open Complex Matrix Module MvPolynomial Real SymplecticGroup SpecialLinearGroup TauCeti ZLattice
 
 open scoped RealInnerProductSpace
 
@@ -186,7 +188,7 @@ lattice with that coefficient** (LMFDB `mf.siegel.theta_series`): if `b` is a ba
 matrix `Q` and `P(X) = H(x, y)` for the vectors `x = ∑ Xᵢ₀ bᵢ` and `y = ∑ Xᵢ₁ bᵢ` of every
 `X ∈ ℤ^{ι × 2}`, then `θ_{Q,P} = Θ_{L,L;H}(0, 0)` for the lattice `L` spanned by `b`. -/
 lemma latticeTheta_eq_cosetPairTheta (hb : ∀ i j, ⟪b i, b j⟫ = (Q i j : ℝ))
-    (hP : ∀ X : Matrix ι (Fin 2) ℤ, MvPolynomial.eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
+    (hP : ∀ X : Matrix ι (Fin 2) ℤ, eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
       H (b.equivFun.symm fun i ↦ (X i 0 : ℝ)) (b.equivFun.symm fun i ↦ (X i 1 : ℝ))) :
     latticeTheta Q P =
       cosetPairTheta (Submodule.span ℤ (Set.range b)) (Submodule.span ℤ (Set.range b)) H 0 0 := by
@@ -262,18 +264,93 @@ private lemma sum_mul_norm_gramOp_sq (hb : ∀ i j, ⟪b i, b j⟫ = (Q i j : �
     simp [h, sum_mulVec, dotProduct_sum, smul_mulVec]
   rw [e, h₀, zero_mulVec, dotProduct_zero]
 
+variable [DecidableEq ι] in
+/-- **The pluriharmonic polynomials `∑ᵢ tᵢ (xᵀMᵢy)²`**: for a symmetric `Q` and antisymmetric `Mᵢ`,
+`P(X) = ∑ᵢ tᵢ (xᵀMᵢy)²` in the columns `x, y` of `X` is pluriharmonic with respect to `Q` exactly
+when `∑ᵢ tᵢ Mᵢᵀ Q⁻¹ Mᵢ = 0`: with `σ₀ = y` and `σ₁ = -x`, `∑_{a,b} (Q⁻¹)_{ab} ∂²P/∂X_{ai}∂X_{bj}` is
+`2σᵢᵀ(∑ₖ tₖ Mₖᵀ Q⁻¹ Mₖ)σⱼ`, as `tr(Q⁻¹Mₖ) = 0`. -/
+lemma isPluriharmonic_iff_sum_smul_eq_zero (hQ : Q.IsSymm) (hM : ∀ i, (M i)ᵀ = -M i)
+    (hP : ∀ X : Matrix ι (Fin 2) ℤ, eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
+      ∑ i, (t i : ℂ) * (∑ a, ∑ a', (X a 0 : ℂ) * M i a a' * X a' 1) ^ 2) :
+    IsPluriharmonic Q P ↔ ∑ i, t i • ((M i)ᵀ * Q⁻¹ * M i) = 0 := by
+  let L (k : K) : MvPolynomial (ι × Fin 2) ℂ :=
+    ∑ a, ∑ a', X (a, 0) * C (M k a a' : ℂ) * X (a', 1)
+  let s (v : ι × Fin 2 → ℂ) : Fin 2 → ι → ℂ := ![fun c ↦ v (c, 1), fun c ↦ -v (c, 0)]
+  let g : ℚ →+* ℂ := Rat.castHom ℂ
+  have hP₀ : P = ∑ k, C (t k : ℂ) * L k ^ 2 := by
+    refine funext_set (fun _ ↦ Set.range ((↑) : ℤ → ℂ))
+      (fun _ ↦ Set.infinite_range_of_injective Int.cast_injective) fun x hx ↦ ?_
+    choose z hz using Set.mem_univ_pi.mp hx
+    rw [← funext hz]
+    simpa [L] using hP (of fun a c ↦ z (a, c))
+  have hM' (k : K) (a b : ι) : (M k a b : ℂ) = -M k b a := by
+    exact_mod_cast (by simpa using congrFun (congrFun (hM k) b) a : M k a b = -M k b a)
+  have h₁ (v : ι × Fin 2 → ℂ) (k : K) (b : ι) (j : Fin 2) :
+      eval v (pderiv (b, j) (L k)) = ((M k).map g *ᵥ s v j) b := by
+    fin_cases j <;> simp [L, s, Pi.single_apply, mulVec, dotProduct, hM' k _ b, mul_comm]
+  have h₂ (v : ι × Fin 2 → ℂ) (k : K) (a b : ι) (i j : Fin 2) :
+      eval v (pderiv (a, i) (pderiv (b, j) (L k))) = !![0, -1; 1, 0] i j * M k b a := by
+    fin_cases i <;> fin_cases j <;> simp [L, Pi.single_apply, hM' k a b]
+  have htr (k : K) (c : ℂ) : ∑ a, ∑ b, (Q⁻¹ a b : ℂ) * (c * M k b a) = 0 := by
+    have h : (Q⁻¹ * M k)ᵀ.trace = (Q⁻¹ * M k).trace := trace_transpose _
+    rw [transpose_mul, hM, transpose_nonsing_inv, hQ.eq, neg_mul, trace_neg, trace_mul_comm] at h
+    have h' : (Q⁻¹ * M k).trace = 0 := by linarith
+    have h'' : ∑ a, ∑ b, (Q⁻¹ a b : ℂ) * M k b a = 0 := by
+      simpa [trace, Matrix.mul_apply] using congrArg ((↑) : ℚ → ℂ) h'
+    simp [mul_left_comm _ c, ← Finset.mul_sum, h'']
+  have hk (v : ι × Fin 2 → ℂ) (k : K) (i j : Fin 2) :
+      ∑ a, ∑ b, (Q⁻¹ a b : ℂ) * eval v (pderiv (a, i) (pderiv (b, j) (C (t k : ℂ) * L k ^ 2))) =
+        2 * t k * (((M k).map g *ᵥ s v i) ⬝ᵥ (Q⁻¹.map g *ᵥ ((M k).map g *ᵥ s v j))) := by
+    have h (a b : ι) : eval v (pderiv (a, i) (pderiv (b, j) (C (t k : ℂ) * L k ^ 2))) =
+        2 * t k * (((M k).map g *ᵥ s v i) a * ((M k).map g *ᵥ s v j) b) +
+          2 * t k * eval v (L k) * !![0, -1; 1, 0] i j * M k b a := by
+      simp [sq, h₁, h₂]
+      ring1
+    simp only [h, mul_add, Finset.sum_add_distrib, htr]
+    simp [dotProduct, mulVec, Finset.mul_sum, mul_left_comm]
+  have key (v : ι × Fin 2 → ℂ) (i j : Fin 2) :
+      eval v (∑ a, ∑ b, (Q⁻¹ a b : ℂ) • pderiv (a, i) (pderiv (b, j) P)) =
+        2 * (s v i ⬝ᵥ ((∑ k, t k • ((M k)ᵀ * Q⁻¹ * M k)).map g *ᵥ s v j)) := by
+    have hT (k : K) : ((M k).map g *ᵥ s v i) ⬝ᵥ (Q⁻¹.map g *ᵥ ((M k).map g *ᵥ s v j)) =
+        s v i ⬝ᵥ (((M k)ᵀ * Q⁻¹ * M k).map g *ᵥ s v j) := by
+      rw [Matrix.map_mul, Matrix.map_mul, transpose_map, ← mulVec_mulVec, ← mulVec_mulVec,
+        dotProduct_mulVec (s v i), vecMul_transpose]
+    have hW : (∑ k, t k • ((M k)ᵀ * Q⁻¹ * M k)).map g =
+        ∑ k, (t k : ℂ) • ((M k)ᵀ * Q⁻¹ * M k).map g := by
+      ext a b
+      simp [g]
+    rw [hP₀, hW]
+    simp only [map_sum, smul_eval, Finset.mul_sum, Finset.sum_comm (t := (Finset.univ : Finset K)),
+      hk, hT, sum_mulVec, dotProduct_sum, smul_mulVec, dotProduct_smul, smul_eq_mul,
+      mul_assoc (2 : ℂ)]
+  refine ⟨fun h ↦ ?_, fun h i j ↦ MvPolynomial.funext fun v ↦ ?_⟩
+  · ext a b
+    refine Rat.cast_injective (α := ℂ) ?_
+    have h' : eval (Pi.single (a, 1) 1 + Pi.single (b, 0) 1)
+        (∑ a', ∑ b', (Q⁻¹ a' b' : ℂ) • pderiv (a', 0) (pderiv (b', 1) P)) = 0 := by
+      rw [h 0 1, map_zero]
+    have hs₀ : s (Pi.single (a, 1) 1 + Pi.single (b, 0) 1) 0 = Pi.single a 1 := by
+      ext c
+      simp [s, Pi.single_apply]
+    have hs₁ : s (Pi.single (a, 1) 1 + Pi.single (b, 0) 1) 1 = -Pi.single b 1 := by
+      ext c
+      simp [s, Pi.single_apply]
+    rw [key, hs₀, hs₁] at h'
+    simpa [mulVec_neg] using h'
+  · simp [key, h]
+
 variable [DecidableEq ι] (t M) in
 /-- **Theta series of even Gram matrices with a pluriharmonic coefficient of degree 2 in the minors
 are Siegel cusp forms of degree 2 on `Γ₀(N)`** for `1 ≤ N ≤ 4` (LMFDB `mf.siegel.theta_series`,
 `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`; Freitag, Andrianov): if `Q = U + Uᵀ`
 is positive definite of size `2k`, `NQ⁻¹ = V + Vᵀ` is even, and `P(X) = ∑ᵢ tᵢ (xᵀMᵢy)²` for the
-columns `x, y` of `X`, with antisymmetric `Mᵢ` and `∑ᵢ tᵢ Mᵢᵀ Q⁻¹ Mᵢ = 0`, then
+columns `x, y` of `X`, with antisymmetric `Mᵢ`, is pluriharmonic with respect to `Q`, then
 `θ_{Q,P} ∈ S_{k+2}(Γ₀(N), ψ)` for every character `ψ` of `Γ₀(N)` with `ψ(γ) = det(D)^{k+2}` on
 `P(ℤ)` and `ψ(ι₁(1, 0; N, 1)) = 1`. -/
 lemma latticeTheta_mem_cuspForms (hN : 0 < N) (hN₄ : N ≤ 4) (hk : Fintype.card ι = 2 * k)
     (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) (hV : (N : ℚ) • Q⁻¹ = (V + Vᵀ).map (↑))
-    (hM : ∀ i, (M i)ᵀ = -M i) (htM : ∑ i, t i • ((M i)ᵀ * Q⁻¹ * M i) = 0)
-    (hP : ∀ X : Matrix ι (Fin 2) ℤ, MvPolynomial.eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
+    (hM : ∀ i, (M i)ᵀ = -M i) (hPh : IsPluriharmonic Q P)
+    (hP : ∀ X : Matrix ι (Fin 2) ℤ, eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
       ∑ i, (t i : ℂ) * (∑ a, ∑ a', (X a 0 : ℂ) * M i a a' * X a' 1) ^ 2)
     (hψ : ∀ p (hp : p ∈ siegelParabolic (Fin 2) ℤ), (ψ ⟨p, siegelParabolic_le_Gamma0 hp⟩ : ℂ) =
       (p.1.toBlocks₂₂.det : ℂ) ^ (k + 2))
@@ -283,11 +360,13 @@ lemma latticeTheta_mem_cuspForms (hN : 0 < N) (hN₄ : N ≤ 4) (hk : Fintype.ca
   rcases hQ.exists_basis_inner_eq with ⟨b, hb⟩
   have hQu : IsUnit Q.det := isUnit_iff_ne_zero.mpr hQ.det_pos.ne'
   have hQt : Qᵀ = Q := (conjTranspose_eq_transpose_of_trivial Q).symm.trans hQ.isHermitian
+  have htM : ∑ i, t i • ((M i)ᵀ * Q⁻¹ * M i) = 0 :=
+    (isPluriharmonic_iff_sum_smul_eq_zero hQt hM hP).mp hPh
   have hA (i : K) (y : EuclideanSpace ℝ (Fin (Fintype.card ι))) : ⟪y, gramOp b Q (M i) y⟫ = 0 := by
     rw [inner_gramOp hb hQu]
     refine dotProduct_mulVec_self_eq_zero_of_transpose_eq_neg ?_ _
     rw [← transpose_map, hM, Matrix.map_neg _ (map_neg _)]
-  have hP' (X : Matrix ι (Fin 2) ℤ) : MvPolynomial.eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
+  have hP' (X : Matrix ι (Fin 2) ℤ) : eval (fun p ↦ (X p.1 p.2 : ℂ)) P =
       wedgeQuadForm (fun i ↦ (t i : ℝ)) (fun i ↦ gramOp b Q (M i))
         (b.equivFun.symm fun i ↦ (X i 0 : ℝ)) (b.equivFun.symm fun i ↦ (X i 1 : ℝ)) := by
     rw [hP, wedgeQuadForm]

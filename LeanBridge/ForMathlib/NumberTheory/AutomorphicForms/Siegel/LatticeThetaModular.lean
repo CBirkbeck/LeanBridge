@@ -19,11 +19,13 @@ values of `ψ` on generators of `Γ₀(N)`:
   lattice of level dividing `N`
   (`SiegelUpperHalfSpace.latticePairTheta_embedFirst_lowerUnipotent_smul`), as `θ_Q` is the theta
   series of degree 2 of a lattice with Gram matrix `Q`, built from a Cholesky factorisation of `Q`;
-* `θ_Q` is holomorphic, and so is `θ_{Q,P}(Ω) = ∑_X P(X) e^{πi tr(XᵀQXΩ)}` for every polynomial `P`:
-  with `XᵀQX = (a, b; b, c)` the Gram matrix of the columns of `X`, the series converges absolutely,
-  since `|P(X)| ≤ C(1 + |X|)^d` and `|X|² ≤ tr(XᵀQX) tr(Q⁻¹)`, and grouping its terms by
-  `(a/2, b, c/2) = (n, r, m)` writes it as `∑ c(n, r, m) e^{2πi(nτ + rz + mω)}` with coefficients
-  supported on the positive semidefinite `(n, r/2; r/2, m)`.
+* `θ_Q` is holomorphic, and so is `θ_{Q,P}(Ω) = ∑_X P(X) e^{πi tr(XᵀQXΩ)}` for every polynomial `P`
+  and every positive definite rational `Q`: with `XᵀQX = (a, b; b, c)` the Gram matrix of the
+  columns of `X`, the series converges absolutely, since `|P(X)| ≤ C(1 + |X|)^d` and
+  `|X|² ≤ tr(XᵀQX) tr(Q⁻¹)`, for even `Q` grouping its terms by `(a/2, b, c/2) = (n, r, m)` writes
+  it as `∑ c(n, r, m) e^{2πi(nτ + rz + mω)}` with coefficients supported on the positive
+  semidefinite `(n, r/2; r/2, m)`, and in general `θ_{Q,P}(Ω) = θ_{sQ,P}(Ω/s)` for an integer
+  `s > 0` with `sQ` even.
 
 As `P(ℤ)` and `ι₁(1, 0; N, 1)` generate `Γ₀(N)` for `N ≤ 4`, `θ_Q ∈ M_k(Γ₀(N), ψ)` as soon as
 `ψ(γ) = det(D)^k` on `P(ℤ)` and `ψ(ι₁(1, 0; N, 1)) = 1`.
@@ -47,7 +49,7 @@ As `P(ℤ)` and `ι₁(1, 0; N, 1)` generate `Γ₀(N)` for `N ≤ 4`, `θ_Q ∈
 * `SiegelUpperHalfSpace.summable_norm_eval_mul_rexp`: `∑_X |P(X)| e^{-ε tr(XᵀQX)} < ∞` for `ε > 0`.
 * `SiegelUpperHalfSpace.summable_latticeTheta`: the series `θ_{Q,P}` converges absolutely.
 * `SiegelUpperHalfSpace.latticeTheta_eq_tsum`: `θ_{Q,P}(Ω) = ∑_X P(X) e^{πi(aτ + 2bz + cω)}`.
-* `SiegelUpperHalfSpace.isHolomorphic_latticeTheta`: `θ_{Q,P}` is holomorphic for even `Q`.
+* `SiegelUpperHalfSpace.isHolomorphic_latticeTheta`: `θ_{Q,P}` is holomorphic.
 * `SiegelUpperHalfSpace.inner_equivFun_symm_eq_dotProduct`: a basis with Gram matrix `Q` has
   `⟪∑ xᵢ bᵢ, ∑ yᵢ bᵢ⟫ = xᵀQy`.
 * `SiegelUpperHalfSpace.latticeTheta_one_eq_latticePairTheta`: `θ_Q` is the theta series of degree 2
@@ -354,12 +356,7 @@ lemma latticeTheta_eq_tsum (hQ : Q.IsSymm) : latticeTheta Q P Ω = ∑' X : Matr
     congr 3
     ring1
 
-/-- **The theta series of degree 2 of an even Gram matrix with a polynomial coefficient is
-holomorphic** (LMFDB `mf.siegel.theta_series`): for positive definite `Q = U + Uᵀ` and any
-polynomial `P`, grouping the terms by `(a/2, b, c/2)` for `XᵀQX = (a, b; b, c)` writes `θ_{Q,P}` as
-a series `∑ c(n, r, m) e^{2πi(nτ + rz + mω)}` with coefficients supported on the positive
-semidefinite `(n, r/2; r/2, m)`. -/
-lemma isHolomorphic_latticeTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
+private lemma isHolomorphic_latticeTheta_of_eq (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
     IsHolomorphic (latticeTheta Q P : SiegelUpperHalfSpace (Fin 2) → ℂ) := by
   let g : Matrix ι (Fin 2) ℤ → ℤ × ℤ × ℤ := fun X ↦
     ((Xᵀ * U * X) 0 0, (Xᵀ * (U + Uᵀ) * X) 0 1, (Xᵀ * U * X) 1 1)
@@ -400,6 +397,52 @@ lemma isHolomorphic_latticeTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑))
     · exact (by push_cast; linarith : ((Xᵀ * (U + Uᵀ) * X) 0 1) ^ 2 ≤
         4 * (Xᵀ * U * X) 0 0 * (((1 : ℕ) : ℤ) * (Xᵀ * U * X) 1 1))
   exact tsum_empty
+
+/-- **The theta series of degree 2 with a polynomial coefficient is holomorphic** (LMFDB
+`mf.siegel.theta_series`): for positive definite `Q` and any polynomial `P`,
+`θ_{Q,P}(Ω) = θ_{sQ,P}(Ω/s)` for an integer `s > 0` with `sQ = U + Uᵀ` even, and grouping the terms
+of `θ_{sQ,P}` by `(a/2, b, c/2)` for `XᵀsQX = (a, b; b, c)` writes it as a series
+`∑ c(n, r, m) e^{2πi(nτ + rz + mω)}` with coefficients supported on the positive semidefinite
+`(n, r/2; r/2, m)`. -/
+lemma isHolomorphic_latticeTheta (hQ : Q.PosDef) :
+    IsHolomorphic (latticeTheta Q P : SiegelUpperHalfSpace (Fin 2) → ℂ) := by
+  rcases IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ)
+    (fun p : ι × ι ↦ Q p.1 p.2) with ⟨m, hm⟩
+  choose B hB using hm
+  let s : ℚ := 2 * (m : ℤ) ^ 2
+  let U : Matrix ι ι ℤ := of fun a b ↦ m * B (a, b)
+  have hm₀ : ((m : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr (nonZeroDivisors.coe_ne_zero m)
+  have hs : 0 < s := by positivity
+  have hU : s • Q = (U + Uᵀ).map (↑) := by
+    ext a b
+    have hB' (a b : ι) : (B (a, b) : ℚ) = (m : ℤ) * Q a b := by simpa using hB (a, b)
+    simp [U, hB', hQ.isHermitian.isSymm.apply a b]
+    ring1
+  have h : IsHolomorphic (latticeTheta (s • Q) P : SiegelUpperHalfSpace (Fin 2) → ℂ) :=
+    isHolomorphic_latticeTheta_of_eq P (hQ.smul hs) hU
+  rw [isHolomorphic_iff_differentiableOn] at h ⊢
+  let t : ℝ := (s : ℝ)⁻¹
+  have hS (W : Fin 2 → Fin 2 → ℂ) : symmetrize ((t : ℂ) • W) = (t : ℂ) • symmetrize W := by
+    ext a b
+    simp [symmetrize, Function.swap]
+    ring1
+  have hmaps : Set.MapsTo (fun W : Fin 2 → Fin 2 → ℂ ↦ (t : ℂ) • W) (symmetrizePreimage (Fin 2))
+      (symmetrizePreimage (Fin 2)) := fun W hW ↦ by
+    have hW' : ((symmetrize W).map im).PosDef := hW
+    have h' : ((t : ℂ) • symmetrize W).map im = t • (symmetrize W).map im := by
+      ext a b
+      exact im_ofReal_mul _ _
+    rw [symmetrizePreimage, Set.mem_ofPred_eq, hS, h']
+    exact hW'.smul (inv_pos.mpr (Rat.cast_pos.mpr hs))
+  have hQs : (s • Q).map ((↑) : ℚ → ℂ) = (s : ℂ) • Q.map (↑) := by
+    ext a b
+    simp
+  have hts : (t : ℂ) * s = 1 := by
+    simp [t, hs.ne']
+  refine (h.comp (differentiable_id.const_smul (t : ℂ)).differentiableOn hmaps).congr fun W hW ↦ ?_
+  rw [extend_of_mem _ hW, Function.comp_apply, Pi.smul_apply, id, extend_of_mem _ (hmaps hW)]
+  refine tsum_congr fun X ↦ ?_
+  simp only [hQs, hS, Matrix.mul_smul, Matrix.smul_mul, smul_smul, hts, one_smul]
 
 /-- **The inner products in the lattice spanned by a basis with Gram matrix `Q`**: for `x, y ∈ ℤ^ι`,
 `⟪∑ xᵢ bᵢ, ∑ yᵢ bᵢ⟫ = xᵀQy`. -/
@@ -551,7 +594,6 @@ lemma latticeTheta_mem_modularForms (hN : 0 < N) (hN₄ : N ≤ 4) (hk : Fintype
         rfl
       rw [latticeTheta_smul_of_mem_siegelParabolic τ hU hp, hψ p hp, detPowerRep_denomGL, hdet,
         zpow_natCast, smul_eq_mul, ← mul_assoc, ← mul_pow, ← Int.cast_mul, hd, one_pow, one_mul]
-  exact mem_modularForms_map_of_le_slashCharStabilizer _ _ _ ψ (isHolomorphic_latticeTheta 1 hQ hU)
-    hle
+  exact mem_modularForms_map_of_le_slashCharStabilizer _ _ _ ψ (isHolomorphic_latticeTheta 1 hQ) hle
 
 end SiegelUpperHalfSpace
