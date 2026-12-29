@@ -40,5 +40,7 @@
 blueprint/src/flasklog
 ## Pip
 .venv/*
+## Python
+__pycache__/
 ## Update script
 blueprint/src/cycles.txt
