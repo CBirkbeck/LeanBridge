@@ -227,7 +227,7 @@ Siegel modular forms of degree $`g` transform under the action of a discrete sub
 - *Paramodular subgroup*: {bpref "paramodulargroup.sp2gr"}[$`\Gamma^{\mathrm{para}}(d)`].
 :::
 
-:::definition "mf.siegel.family.gamma0_2"
+:::definition "mf.siegel.family.gamma0_2" (lean := "SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure, SiegelUpperHalfSpace.gradedModularForms, SiegelUpperHalfSpace.IsFreeOverAdjoin, SiegelUpperHalfSpace.Ibukiyama.X, SiegelUpperHalfSpace.Ibukiyama.Y, SiegelUpperHalfSpace.Ibukiyama.Z, SiegelUpperHalfSpace.Ibukiyama.K, SiegelUpperHalfSpace.Ibukiyama.chi19, SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero, SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure")
 *The ring of Siegel modular forms of degree 2 for $`\Gamma_0(2)`.* ([LMFDB](https://beta.lmfdb.org/knowledge/show/mf.siegel.family.gamma0_2))
 
 By a result of Tomoyoshi Ibukiyama \[[MR:1082834](https://www.ams.org/mathscinet-getitem?mr=1082834), [10.1142/S0129167X9100003X](https://doi.org/10.1142/S0129167X9100003X)\], the ring $`M_{*}(\Gamma_0(2))` of {bpref "mf.siegel"}[Siegel modular forms] of {bpref "mf.siegel.degree"}[degree] 2  with respect to the group
@@ -254,8 +254,6 @@ The generators $`X, Y, Z, K` are algebraically independent.
 The ring of modular forms is
 
 $$`M(\Gamma_0(2)) = \C[X,Y,Z,K] + \chi_{19}\,\C[X,Y,Z,K].`
-
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure`, `SiegelUpperHalfSpace.gradedModularForms`, `SiegelUpperHalfSpace.IsFreeOverAdjoin`, `SiegelUpperHalfSpace.Ibukiyama.X`, `SiegelUpperHalfSpace.Ibukiyama.Y`, `SiegelUpperHalfSpace.Ibukiyama.Z`, `SiegelUpperHalfSpace.Ibukiyama.K`, `SiegelUpperHalfSpace.Ibukiyama.chi19`, `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`, `SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure`.
 
 Depends on: {uses "mf.siegel"}[] {uses "mf.siegel.degree"}[] {uses "mf.siegel.theta_constant"}[]
 :::

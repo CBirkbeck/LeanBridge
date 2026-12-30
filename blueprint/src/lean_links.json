@@ -5795,6 +5795,18 @@
     "SymplecticGroup.paramodularGL": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups",
     "SymplecticGroup.paramodularDelta_mul_mul_mem": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.CongruenceSubgroups"
   },
+  "mf.siegel.family.gamma0_2": {
+    "SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.gradedModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.IsFreeOverAdjoin": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.X": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.Y": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.Z": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.K": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.chi19": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
+    "SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero",
+    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoStructure"
+  },
   "mf.siegel.family.gamma0_3": {
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeGenerators": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",

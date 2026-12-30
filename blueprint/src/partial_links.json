@@ -2118,18 +2118,6 @@
     "SiegelUpperHalfSpace.newformDimension_le_finrank": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewformDimension",
     "SiegelUpperHalfSpace.finrank_span_eq_finrank_paramodularNewSubspace": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularNewformDimension"
   },
-  "mf.siegel.family.gamma0_2": {
-    "SiegelUpperHalfSpace.Ibukiyama.Gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.gradedModularForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.IsFreeOverAdjoin": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.X": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.Y": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.Z": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.K": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.chi19": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoStructure"
-  },
   "mf.siegel.family.gamma_2": {
     "SymplecticGroup.quotientGammaTwoEquivPerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics",
     "SiegelUpperHalfSpace.levelTwoMultiplicity": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoIsotypic",
