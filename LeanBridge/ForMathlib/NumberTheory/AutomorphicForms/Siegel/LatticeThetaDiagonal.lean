@@ -33,6 +33,8 @@ matrix `NQ⁻¹` and the lattice spanned by `b` has covolume `(det Q)^{1/2}`. Fo
   `W_N`.
 * `SiegelUpperHalfSpace.tendsto_gramTheta_sub_one_mul`: `(θ_Q(it) - 1) e^{2πt} → r_Q(2)`.
 * `SiegelUpperHalfSpace.tendsto_gramTheta`: `θ_Q(it) → 1`.
+* `SiegelUpperHalfSpace.tendsto_gramTheta_sub_one_div_exp`,
+  `SiegelUpperHalfSpace.tendsto_gramTheta_atImInfty`: the same as `Im τ → ∞`.
 
 ## References
 
@@ -44,7 +46,7 @@ open Complex Filter Matrix Module Real TauCeti Topology ZLattice
 
 open LinearMap (BilinForm)
 
-open UpperHalfPlane (ofComplex ofComplex_apply_of_im_pos)
+open UpperHalfPlane (atImInfty ofComplex ofComplex_apply_of_im_pos)
 
 open scoped Manifold ModularForm Pointwise RealInnerProductSpace UpperHalfPlane
 
@@ -246,5 +248,59 @@ lemma tendsto_gramTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
   simpa only [Function.comp_apply, id, h, ofReal_zero, mul_zero, zero_add] using
     ((tendsto_gramTheta_sub_one_mul hQ hU).mul ((continuous_ofReal.tendsto 0).comp
       (tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop two_pi_pos)))).add_const 1
+
+/-- **The first Fourier coefficient of `θ_Q` at the cusp**: for `Q` positive definite and even,
+`(θ_Q(τ) - 1) / e^{2πiτ} → r_Q(2)` as `Im τ → ∞`, where `r_Q(2)` counts the `x` with `xᵀQx = 2`. -/
+lemma tendsto_gramTheta_sub_one_div_exp (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
+    Tendsto (fun τ : ℍ ↦ (gramTheta Q τ - 1) / cexp (2 * π * I * τ)) atImInfty
+      (𝓝 (∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0 : ℝ)) := by
+  let n : (ι → ℤ) → ℝ := fun x ↦ columnGram Q (replicateCol (Fin 1) x) 0 0
+  let F : ℍ → (ι → ℤ) → ℂ := fun τ x ↦
+    (cexp (π * I * n x * τ) - if x = 0 then 1 else 0) / cexp (2 * π * I * τ)
+  have h₀ : n 0 = 0 := by
+    simp [n, columnGram_apply]
+  have hF (x : ι → ℤ) (hx : x ≠ 0) (τ : ℍ) : F τ x = cexp (π * I * (n x - 2 : ℝ) * τ) := by
+    simp only [F, hx, ↓reduceIte, sub_zero, ← Complex.exp_sub]
+    congr 1
+    push_cast
+    ring1
+  have hθ (τ : ℍ) : ∑' x, F τ x = (gramTheta Q τ - 1) / cexp (2 * π * I * τ) := by
+    rw [tsum_div_const, (summable_norm_cexp τ hQ).of_norm.tsum_sub
+      (summable_of_ne_finset_zero (s := {0}) fun _ _ ↦ by simp_all), tsum_ite_eq, gramTheta]
+  have hlim : Tendsto (fun τ ↦ ∑' x, F τ x) atImInfty
+      (𝓝 (∑' x, ((if n x = 2 then 1 else 0 : ℝ) : ℂ))) := by
+    refine tendsto_tsum_of_dominated_convergence (bound := fun x ↦ rexp (2 * π) * rexp (-π * n x))
+      ((summable_rexp_neg_mul_columnGram hQ pi_pos).mul_left _) (fun x ↦ ?_) ?_
+    · by_cases hx : x = 0
+      · simp [F, hx, h₀]
+      have hn : 2 ≤ n x := two_le_columnGram hQ hU (by simpa using hx)
+      simp only [hF x hx]
+      by_cases h₂ : n x = 2
+      · simp [h₂]
+      have h₄ : 0 < π * (n x - 2) := mul_pos pi_pos (sub_pos.mpr (hn.lt_of_ne' h₂))
+      simp only [h₂]
+      refine tendsto_zero_iff_norm_tendsto_zero.mpr ((tendsto_exp_neg_atTop_nhds_zero.comp
+        (tendsto_comap.const_mul_atTop h₄)).congr fun τ ↦ ?_)
+      rw [norm_cexp_mul, Function.comp_apply]
+      congr 1
+      ring1
+    · filter_upwards [tendsto_comap.eventually_ge_atTop 1] with τ hτ x
+      by_cases hx : x = 0
+      · simp [F, hx, h₀, Real.exp_nonneg]
+      have h₂ : 2 ≤ n x := two_le_columnGram hQ hU (by simpa using hx)
+      rw [hF x hx, norm_cexp_mul, ← Real.exp_add]
+      have h₃ : 0 ≤ π * ((n x - 2) * (τ.im - 1)) :=
+        mul_nonneg pi_pos.le (mul_nonneg (sub_nonneg.mpr h₂) (sub_nonneg.mpr hτ))
+      exact Real.exp_le_exp.mpr (by nlinarith)
+  rw [ofReal_tsum]
+  exact hlim.congr hθ
+
+/-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even, `θ_Q(τ) → 1` as
+`Im τ → ∞`. -/
+lemma tendsto_gramTheta_atImInfty (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
+    Tendsto (gramTheta Q) atImInfty (𝓝 1) := by
+  have hq : Tendsto (fun τ : ℍ ↦ cexp (2 * π * I * τ)) atImInfty (𝓝 0) := by
+    simpa [Function.Periodic.qParam] using UpperHalfPlane.qParam_tendsto_atImInfty one_pos
+  simpa using ((tendsto_gramTheta_sub_one_div_exp hQ hU).mul hq).add_const 1
 
 end SiegelUpperHalfSpace

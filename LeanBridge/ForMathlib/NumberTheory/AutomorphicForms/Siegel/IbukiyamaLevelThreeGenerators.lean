@@ -34,15 +34,17 @@ open SymplecticGroup
 
 namespace SiegelUpperHalfSpace.IbukiyamaThree
 
-private lemma isArithmetic_ker :
-    IsArithmetic ((psi3Rat (Fin 2)).ker.map (Ibukiyama.gamma0 3).subtype) := by
+/-- The kernel of `ψ₃` is arithmetic, as `ψ₃` takes the values `±1`. -/
+lemma isArithmetic_ker : IsArithmetic ((psi3Rat (Fin 2)).ker.map (Ibukiyama.gamma0 3).subtype) := by
   have h : Finite (psi3Rat (Fin 2)).range := by
     refine ((Set.finite_range (Units.map (Int.castRingHom ℂ).toMonoidHom)).subset ?_).to_subtype
     rintro _ ⟨_, rfl⟩
     exact ⟨_, rfl⟩
   exact (isArithmetic_Gamma0 3).map_subtype _
 
-private lemma mem_scalarModularForms_ker (i : Fin 4) : ![alpha1, beta3, gamma4, delta3] i ∈
+/-- `α₁`, `β₃`, `γ₄`, `δ₃` are modular forms of weights `1, 3, 4, 3` without character on the kernel
+of `ψ₃`. -/
+lemma mem_scalarModularForms_ker (i : Fin 4) : ![alpha1, beta3, gamma4, delta3] i ∈
     scalarModularForms (![1, 3, 4, 3] i : ℕ)
       ((psi3Rat (Fin 2)).ker.map (Ibukiyama.gamma0 3).subtype) := by
   fin_cases i

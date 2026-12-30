@@ -27,6 +27,8 @@ twelve roots of `2S`, with `∑ P(x, y) (xᵀ2Sy)² = 48`. As `J(it, is) ≠ 0` 
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_zero_gamma4`: `γ₄` vanishes on the diagonal.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_chi14`: the coefficient of `z` in `χ₁₄` along
   the diagonal.
+* `SiegelUpperHalfSpace.IbukiyamaThree.exists_taylorCoeff_one_chi14_ne_zero`: it does not vanish at
+  some point.
 * `SiegelUpperHalfSpace.IbukiyamaThree.chi14_ne_zero` (LMFDB `mf.siegel.family.gamma0_3`,
   `mf.siegel.family.gamma0_3_psi_3`): `χ₁₄ ≠ 0`.
 
@@ -272,7 +274,9 @@ private lemma tendsto_taylorCoeff_two_gamma4 : Tendsto (fun p : ℝ × ℝ ↦
   rw [← tsum_leading]
   exact hlim.congr' hθ
 
-private lemma exists_taylorCoeff_two_gamma4_ne_zero : ∃ T : ℝ, ∀ t s : ℝ, T ≤ t → T ≤ s →
+/-- The coefficient `f` of `z²` in `γ₄` along the diagonal does not vanish at `(it, is)` for large
+`t, s`, as `f(it, is) e^{2πt} e^{2πs} → -96π²`. -/
+lemma exists_taylorCoeff_two_gamma4_ne_zero : ∃ T : ℝ, ∀ t s : ℝ, T ≤ t → T ≤ s →
     taylorCoeff gamma4 2 (ofComplex (I * t)) (ofComplex (I * s)) ≠ 0 := by
   have h : ∀ᶠ p : ℝ × ℝ in atTop, taylorCoeff gamma4 2 (ofComplex (I * p.1)) (ofComplex (I * p.2)) *
       rexp (2 * π * p.1) * rexp (2 * π * p.2) ≠ 0 := by
@@ -302,16 +306,20 @@ lemma taylorCoeff_one_chi14 : taylorCoeff chi14 1 τ ω =
   rw [I_sq]
   ring1
 
-/-- **`χ₁₄` is nonzero** (LMFDB `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`): its
-coefficient of `z` along the diagonal is `(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where
-`f(it, is) e^{2πt} e^{2πs} → -96π²` as `t, s → ∞` and `J(it, is) ≠ 0` for some arbitrarily large
-`t, s`. -/
-lemma chi14_ne_zero : chi14 ≠ 0 := by
+/-- **The coefficient of `z` in `χ₁₄` along the diagonal does not vanish at some point**: it is
+`(2⁹3¹⁰πi)⁻¹ f(τ, ω) J(τ, ω)`, where `f(it, is) e^{2πt} e^{2πs} → -96π²` as `t, s → ∞` and
+`J(it, is) ≠ 0` for some arbitrarily large `t, s`. -/
+lemma exists_taylorCoeff_one_chi14_ne_zero : ∃ τ ω : ℍ, taylorCoeff chi14 1 τ ω ≠ 0 := by
   rcases exists_taylorCoeff_two_gamma4_ne_zero with ⟨T, hT⟩
   rcases exists_diagonalJacobian_ne_zero T with ⟨t, s, ht, hs, h⟩
-  have h' : taylorCoeff chi14 1 (ofComplex (I * t)) (ofComplex (I * s)) ≠ 0 := by
-    rw [taylorCoeff_one_chi14]
-    exact mul_ne_zero (mul_ne_zero (by simp) (hT t s ht.le hs.le)) h
-  exact fun h₀ ↦ h' (by simp [h₀, taylorCoeff, extend])
+  refine ⟨ofComplex (I * t), ofComplex (I * s), ?_⟩
+  rw [taylorCoeff_one_chi14]
+  exact mul_ne_zero (mul_ne_zero (by simp) (hT t s ht.le hs.le)) h
+
+/-- **`χ₁₄` is nonzero** (LMFDB `mf.siegel.family.gamma0_3`, `mf.siegel.family.gamma0_3_psi_3`): its
+coefficient of `z` along the diagonal does not vanish at some point. -/
+lemma chi14_ne_zero : chi14 ≠ 0 := by
+  rcases exists_taylorCoeff_one_chi14_ne_zero with ⟨τ, ω, h⟩
+  exact fun h₀ ↦ h (by simp [h₀, taylorCoeff, extend])
 
 end SiegelUpperHalfSpace.IbukiyamaThree

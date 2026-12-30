@@ -25,11 +25,15 @@ identity theorem.
 
 ## Main definitions
 
+* `SiegelUpperHalfSpace.IbukiyamaThree.rootCount`: the number `r_Q(2)` of the roots of `Q`.
 * `SiegelUpperHalfSpace.IbukiyamaThree.diagonalJacobian`: the Jacobian determinant
   `det(kᵢfᵢ, D_τ fᵢ, D_ω fᵢ)` of `α₁, β₃, δ₃` on the diagonal.
 
 ## Main results
 
+* `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_zero_alpha1`,
+  `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_zero_beta3`,
+  `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_zero_delta3`: `α₁, β₃, δ₃` on the diagonal.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_alpha1`: the coefficient of `z` in `α₁` along
   the diagonal vanishes.
 * `SiegelUpperHalfSpace.IbukiyamaThree.taylorCoeff_one_beta3`: the same for `β₃`.
@@ -54,8 +58,9 @@ variable {u v f : ℍ → ℂ} {τ ω : ℍ} (T : ℝ)
 
 /-! ### The roots -/
 
-/-- The number `r_Q(2)` of the vectors `x` with `xᵀQx = 2`. -/
-private noncomputable def rootCount {ι : Type*} [Fintype ι] (Q : Matrix ι ι ℚ) : ℝ :=
+/-- The number `r_Q(2)` of the vectors `x` with `xᵀQx = 2`, as a real number (`0` if they are
+infinitely many, which does not happen for `Q` positive definite). -/
+noncomputable def rootCount {ι : Type*} [Fintype ι] (Q : Matrix ι ι ℚ) : ℝ :=
   ∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0
 
 /-- The six roots of `A₂`. -/
@@ -93,14 +98,26 @@ private lemma mem_rootsA2 {x : Fin 2 → ℤ} (hx : columnGram A2 (replicateCol 
   exact (by decide : ∀ a ∈ Finset.Icc (-1 : ℤ) 1, ∀ b ∈ Finset.Icc (-1 : ℤ) 1,
     a ^ 2 + a * b + b ^ 2 = 1 → ![a, b] ∈ rootsA2) _ h₀ _ h₁ h
 
-private lemma rootCount_A2_le : rootCount A2 ≤ 6 := by
+/-- `A₂` has at most six roots: `r_{A₂}(2) ≤ 6`. -/
+lemma rootCount_A2_le : rootCount A2 ≤ 6 := by
   rw [rootCount, tsum_eq_sum (s := rootsA2) fun _ hx ↦ ite_eq_right fun h ↦ hx (mem_rootsA2 h)]
   refine (Finset.sum_le_card_nsmul _ _ 1 fun _ _ ↦ ?_).trans ?_
   · split_ifs <;> norm_num
   · rw [(by decide : rootsA2.card = 6)]
     norm_num
 
-private lemma le_rootCount_E6 : 37 ≤ rootCount E6 := by
+/-- `A₂` has a root: `1 ≤ r_{A₂}(2)`, from the root `(1, 0)`. -/
+lemma one_le_rootCount_A2 : 1 ≤ rootCount A2 := by
+  have h : columnGram A2 (replicateCol (Fin 1) ![1, 0]) 0 0 = 2 := by
+    rw [columnGram_replicateCol _ A2_eq]
+    exact_mod_cast (by decide : ![1, 0] ⬝ᵥ (A2Upper + A2Upperᵀ) *ᵥ ![1, 0] = 2)
+  rw [rootCount, tsum_eq_sum (s := rootsA2) fun _ hx ↦ ite_eq_right fun h ↦ hx (mem_rootsA2 h)]
+  refine (Finset.single_le_sum (fun _ _ ↦ ?_) (by decide : ![1, 0] ∈ rootsA2)).trans'
+    (ite_eq_left h).ge
+  split_ifs <;> norm_num
+
+/-- `E₆` has at least 37 roots: `37 ≤ r_{E₆}(2)`. -/
+lemma le_rootCount_E6 : 37 ≤ rootCount E6 := by
   have hs : Summable fun x : Fin 6 → ℤ ↦
       if columnGram E6 (replicateCol (Fin 1) x) 0 0 = 2 then (1 : ℝ) else 0 := by
     refine Summable.of_nonneg_of_le (fun _ ↦ by split_ifs <;> norm_num) (fun _ ↦ ?_)
@@ -124,7 +141,8 @@ private lemma sq_add_three_mul_ne_two (a b : ℤ) : a ^ 2 + 3 * b ≠ 2 := by
   rw [Int.cast_add, Int.cast_mul, Int.cast_pow] at h'
   exact (by decide : ∀ a b : ZMod 3, a ^ 2 + ((3 : ℤ) : ZMod 3) * b ≠ ((2 : ℤ) : ZMod 3)) _ _ h'
 
-private lemma rootCount_E6dual : rootCount E6dual = 0 := by
+/-- `E₆^*` has no roots: `r_{E₆^*}(2) = 0`, as `xᵀE₆^*x ≡ (x₁ + 2x₂ + x₄ + 2x₅)²` modulo 3. -/
+lemma rootCount_E6dual : rootCount E6dual = 0 := by
   have h (x : Fin 6 → ℤ) : columnGram E6dual (replicateCol (Fin 1) x) 0 0 ≠ 2 := by
     rw [columnGram_replicateCol x E6dual_eq]
     intro hx
@@ -414,18 +432,22 @@ private lemma exists_G1_mul_G2_ne : ∃ t s : ℝ, T < t ∧ T < s ∧
 
 /-! ### The restrictions to the diagonal -/
 
-private lemma taylorCoeff_zero_alpha1 :
-    taylorCoeff alpha1 0 τ ω = gramTheta A2 τ * gramTheta A2 ω := by
+/-- **`α₁` on the diagonal**: `α₁(diag(τ, ω)) = A(τ)A(ω)`, `A = θ_{A₂}`. -/
+lemma taylorCoeff_zero_alpha1 : taylorCoeff alpha1 0 τ ω = gramTheta A2 τ * gramTheta A2 ω := by
   rw [taylorCoeff_zero, alpha1, latticeTheta_diagonalPoint posDef_A2]
 
-private lemma taylorCoeff_zero_beta3 : taylorCoeff beta3 0 τ ω = gramTheta E6 τ * gramTheta E6 ω -
+/-- **`β₃` on the diagonal**: `β₃(diag(τ, ω)) = E(τ)E(ω) - 10 (A(τ)A(ω))³ + 9 F(τ)F(ω)`,
+`A = θ_{A₂}`, `E = θ_{E₆}`, `F = θ_{E₆^*}`. -/
+lemma taylorCoeff_zero_beta3 : taylorCoeff beta3 0 τ ω = gramTheta E6 τ * gramTheta E6 ω -
     10 * (gramTheta A2 τ * gramTheta A2 ω) ^ 3 + 9 * (gramTheta E6dual τ * gramTheta E6dual ω) := by
   rw [taylorCoeff_zero, beta3]
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.pow_apply, smul_eq_mul,
     latticeTheta_diagonalPoint posDef_A2, latticeTheta_diagonalPoint posDef_E6,
     latticeTheta_diagonalPoint posDef_E6dual]
 
-private lemma taylorCoeff_zero_delta3 : taylorCoeff delta3 0 τ ω = gramTheta E6 τ * gramTheta E6 ω -
+/-- **`δ₃` on the diagonal**: `δ₃(diag(τ, ω)) = E(τ)E(ω) - 9 F(τ)F(ω)`, `E = θ_{E₆}`,
+`F = θ_{E₆^*}`. -/
+lemma taylorCoeff_zero_delta3 : taylorCoeff delta3 0 τ ω = gramTheta E6 τ * gramTheta E6 ω -
     9 * (gramTheta E6dual τ * gramTheta E6dual ω) := by
   rw [taylorCoeff_zero, delta3]
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, latticeTheta_diagonalPoint posDef_E6,
