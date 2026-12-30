@@ -50,6 +50,9 @@ Eichler and Zagier is a cusp form of weight `k + 2 < 12`, so it is `0`.
   `SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_psi_six_one_one_one`,
   `SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_psi_six_one_zero_one`: the coefficients of `ψ₄` and
   `ψ₆` at `(1, 1, 1)` and `(1, 0, 1)`.
+* `SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_psi_four_mul_psi_six_one_one_one`,
+  `SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_psi_four_mul_psi_six_two_two_two`: the coefficients of
+  `ψ₄ψ₆` at `(1, 1, 1)` and `(2, 2, 2)`.
 * `SiegelUpperHalfSpace.Igusa.chi10_mem`, `SiegelUpperHalfSpace.Igusa.chi12_mem`: `χ₁₀` and `χ₁₂`
   are cusp forms.
 * `SiegelUpperHalfSpace.Igusa.chi10_ne_zero`, `SiegelUpperHalfSpace.Igusa.chi12_ne_zero`: `χ₁₀` and
@@ -393,6 +396,16 @@ lemma degreeTwoCoeff_psi_six_one_one_one : degreeTwoCoeff (psi 6) (1, 1, 1) = 44
 /-- **The Fourier coefficient of `ψ₆` at `X² + Y²`** is `166320`. -/
 lemma degreeTwoCoeff_psi_six_one_zero_one : degreeTwoCoeff (psi 6) (1, 0, 1) = 166320 :=
   hasCoeffs_psi_six.four
+
+/-- **The Fourier coefficient of `ψ₄ψ₆` at `X² + XY + Y²`** is `57792`. -/
+lemma degreeTwoCoeff_psi_four_mul_psi_six_one_one_one :
+    degreeTwoCoeff (psi 4 * psi 6) (1, 1, 1) = 57792 :=
+  hasCoeffs_psi_four_mul_psi_six.three
+
+/-- **The Fourier coefficient of `ψ₄ψ₆` at `2X² + 2XY + 2Y²`** is `695604672`. -/
+lemma degreeTwoCoeff_psi_four_mul_psi_six_two_two_two :
+    degreeTwoCoeff (psi 4 * psi 6) (2, 2, 2) = 695604672 :=
+  hasCoeffs_psi_four_mul_psi_six.twelve
 
 /-- **`χ₁₀ ≠ 0`**: if `ψ₄ψ₆` were `ψ₁₀`, it would be an eigenform of `T(2)` with the eigenvalue
 `(1 + 2⁹)(1 + 2⁸) = 131841`, but its coefficients at `(2, 2, 2)` and `(1, 1, 1)` are `695604672` and

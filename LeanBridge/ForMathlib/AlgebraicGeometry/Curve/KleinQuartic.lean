@@ -81,11 +81,12 @@ variable {K F G : Type*} [Field K] [Field F] [Algebra K F] [FunLike G F F] [AlgH
   {ζ c : K} {x y a b : F} {M N : Matrix (Fin 3) (Fin 3) K} {v w : Fin 3 → F} {φ : G}
   {σ τ : F ≃ₐ[K] F}
 
-variable (a b) in
-private lemma aeval_dehomogenize_two :
-    aeval ![a, b] (dehomogenize 2 (kleinQuartic K)) = a ^ 3 * b + b ^ 3 + a := by
+/-- The equation `x³y + y³ + x = 0` of Klein's quartic in the chart `z = 1`: the dehomogenisation of
+`TauCeti.kleinQuartic` at `X₂` takes the value `s³t + t³ + s` at `(s, t)`. -/
+lemma aeval_dehomogenize_two {A : Type*} [CommRing A] [Algebra K A] (s t : A) :
+    aeval ![s, t] (dehomogenize 2 (kleinQuartic K)) = s ^ 3 * t + t ^ 3 + s := by
   rw [aeval_dehomogenize,
-    show Fin.insertNth 2 1 ![a, b] = ![a, b, 1] from funext fun i ↦ by fin_cases i <;> rfl]
+    show Fin.insertNth 2 1 ![s, t] = ![s, t, 1] from funext fun i ↦ by fin_cases i <;> rfl]
   simp
 
 private lemma irreducible_dehomogenize (h7 : (7 : K) ≠ 0) :

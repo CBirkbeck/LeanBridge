@@ -23,13 +23,17 @@ by Igusa's theorem (a consequence that is not stated in Lean). Any normalisation
 
 The formulas of the knowl were checked exactly on Fourier coefficients `a(n, r, m)` (of
 `e^{2πi(nτ + rz + mω)}`), those of `ψ_k` being `-2k / B_k` times those of the Maass lift of the
-Jacobi Eisenstein series `E_{k,1}`, whose coefficients are given by Cohen's function: `χ₁₀` and
-`χ₁₂` have no coefficient at a singular `T`, and `a(1, 1, 1) = -1/4`, `a(1, 0, 1) = 1/2` for `χ₁₀`,
-`a(1, 1, 1) = 1/12`, `a(1, 0, 1) = 5/6` for `χ₁₂`. So `C = -4χ₁₀` and `D = 12χ₁₂`, the knowl's names
-on the modular form pages, are the Maass lifts of the Jacobi cusp forms `φ_{10,1}` and `φ_{12,1}`
-normalised by `c(1, 1) = 1`, the Saito–Kurokawa lifts of the cusp forms of weight 18 and 22 (that
-`χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts is proved in `IgusaSaitoKurokawa.lean`). The Jacobian above
-has `a(2, 1, 3) = -864` and `a(3, 1, 2) = 864`.
+Jacobi Eisenstein series `E_{k,1}`, whose coefficients are given by Cohen's function:
+`a(1, 0, 1) = 1/2` for `χ₁₀`, and `a(1, 1, 1) = 1/12`, `a(1, 0, 1) = 5/6` for `χ₁₂`. Two facts of
+that check are proved: `χ₁₀` and `χ₁₂` are cusp forms, so that they have no coefficient at a
+singular `T` (`SiegelUpperHalfSpace.Igusa.chi10_mem` and `SiegelUpperHalfSpace.Igusa.chi12_mem` in
+`IgusaCuspForms.lean`, with `SiegelUpperHalfSpace.degreeTwoCoeff_eq_zero_of_mem_cuspForms`), and
+`a(1, 1, 1) = -1/4` for `χ₁₀` (`SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_chi10_one_one_one` in
+`IgusaSaitoKurokawa.lean`). So `C = -4χ₁₀` and `D = 12χ₁₂`, the knowl's names on the modular form
+pages, are the Maass lifts of the Jacobi cusp forms `φ_{10,1}` and `φ_{12,1}` normalised by
+`c(1, 1) = 1`, the Saito–Kurokawa lifts of the cusp forms of weight 18 and 22 (that `χ₁₀` and `χ₁₂`
+are Saito–Kurokawa lifts is proved in `IgusaSaitoKurokawa.lean`). The same check gives
+`a(2, 1, 3) = -864` and `a(3, 1, 2) = 864` for the Jacobian above.
 
 ## Main definitions
 

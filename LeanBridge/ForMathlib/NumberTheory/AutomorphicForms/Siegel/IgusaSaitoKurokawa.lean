@@ -18,6 +18,13 @@ only one newform of level `1` and weight `18`, and one of weight `22`, `χ₁₀
 Saito–Kurokawa lifts of the cusp forms of weights `18` and `22` for `SL(2, ℤ)`, as the LMFDB says
 (`mf.siegel.family.sp4z`), and `χ₁₀` is a lift in the sense of `mf.siegel.lift`.
 
+The Fourier coefficient `a(1, 1, 1)` of `χ₁₀` at `X² + XY + Y²` is `-1/4`, so that `C = -4χ₁₀` has
+the coefficient `1` there. As `χ₁₀` is a Saito–Kurokawa lift, Kohnen's identity at `D = -3` and
+`n = 2`, with the coefficient `-528` of the newform of weight `18` at `q²`, gives
+`a(2, 2, 2) = 240 a(1, 1, 1)`, while `χ₁₀` is a multiple of `ψ₄ψ₆ - ψ₁₀`, where `ψ₄ψ₆` has the
+coefficients `57792` and `695604672` at `(1, 1, 1)` and `(2, 2, 2)`, and `ψ₁₀`, an eigenform of
+`T(2)`, has `a(2, 2, 2) = 131841 a(1, 1, 1)`.
+
 ## Main results
 
 * `SiegelUpperHalfSpace.fourierJacobiCoeff_one_ne_zero_of_taylorCoeff_eq`: if the first Taylor
@@ -36,6 +43,8 @@ Saito–Kurokawa lifts of the cusp forms of weights `18` and `22` for `SL(2, ℤ
   `mf.siegel.family.sp4z`): `χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts of exactly one newform of level
   `1`, of weight `18` and `22`.
 * `SiegelUpperHalfSpace.Igusa.exists_isLift_chi10` (LMFDB `mf.siegel.lift`): `χ₁₀` is a lift.
+* `SiegelUpperHalfSpace.Igusa.degreeTwoCoeff_chi10_one_one_one`: the Fourier coefficient of `χ₁₀` at
+  `(1, 1, 1)` is `-1/4`.
 
 ## References
 
@@ -46,6 +55,8 @@ Saito–Kurokawa lifts of the cusp forms of weights `18` and `22` for `SL(2, ℤ
 -/
 
 open HeckeRing GL2 ModularForm Module SymplecticGroup TauCeti UpperHalfPlane
+
+open scoped MatrixGroups
 
 variable {k : ℤ} {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {ν : ℕ}
 
@@ -194,6 +205,72 @@ lemma exists_isLift_chi10 :
     ∃ (f : Newform 1 (2 * 9)) (h : IsSaitoKurokawaLift 9 f chi10), h.siegelEigenform.IsLift := by
   rcases existsUnique_isSaitoKurokawaLift_chi10 with ⟨f, hf, -⟩
   exact ⟨f, hf, hf.isLift⟩
+
+/-- The newform of level `1` and weight `18` has the coefficient `-528` at `q²`: it is `ΔE₆`, as the
+cusp forms of weight `18` are `Δ` times the modular forms of weight `6`, the multiples of `E₆`, and
+`Δ = q - 24q² + ⋯`, `E₆ = 1 - 504q + ⋯`. -/
+lemma qExpansion_coeff_two_newform_eighteen (f : Newform 1 (2 * 9)) :
+    (qExpansion 1 f.toCuspForm).coeff 2 = -528 := by
+  let g : ModularForm 𝒮ℒ 6 :=
+    (CuspForm.discriminantEquiv (levelOneNewformBasis _ f)).mcast (by norm_num)
+  have hg : g = (qExpansion 1 g).coeff 0 • E₆ := by
+    refine eq_of_sturm_bound_levelOne _ _ fun i _ ↦ ?_
+    rw [show i = 0 by omega, FunLike.coe_smul,
+      qExpansion_coeff_smul one_pos one_mem_strictPeriods_SL,
+      EisensteinSeries.E_qExpansion_coeff_zero _ ⟨3, rfl⟩, mul_one]
+  have h : qExpansion 1 f.toCuspForm = qExpansion 1 discriminant * qExpansion 1 g := by
+    rw [← coe_levelOneNewformBasis_apply, ← discriminant_mul_discriminantEquiv,
+      ← CuspForm.coe_discriminant]
+    exact ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_SL _ _
+  have h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1 := f.qExpansion_coeff_one
+  rw [h, hg, FunLike.coe_smul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL] at h₁ ⊢
+  simp [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ,
+    ModularForm.discriminant_qExpansion_coeff_zero, discriminant_qExpansion_coeff_one,
+    ModularForm.discriminant_qExpansion_coeff_two, E₆_qExpansion_coeff_one,
+    EisensteinSeries.E_qExpansion_coeff_zero _ ⟨3, rfl⟩] at h₁ ⊢
+  linear_combination -528 * h₁
+
+/-- `a(2, 2, 2) = 240 a(1, 1, 1)` for the Fourier coefficients of `χ₁₀`: as the Maass lift of a
+Jacobi cusp form with coefficients `c(N)` by discriminant, `χ₁₀` has `a(1, 1, 1) = c(3)` and
+`a(2, 2, 2) = c(12) + 2⁹c(3)`, and Kohnen's identity at `D = -3` and `n = 2`, for the Saito–Kurokawa
+lift of the newform of weight `18`, is `c(12) - 2⁸c(3) = -528c(3)`. -/
+lemma degreeTwoCoeff_chi10_two_two_two :
+    degreeTwoCoeff chi10 (2, 2, 2) = 240 * degreeTwoCoeff chi10 (1, 1, 1) := by
+  rcases existsUnique_isSaitoKurokawaLift_chi10 with ⟨_, ⟨φ, hφ, -, hS, hχ⟩, -⟩
+  have hD : (-3 : ℤ).IsFundamentalDiscr :=
+    mod_cast Multiquadratic.isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three Nat.prime_three rfl
+  have h : jacobiShimuraCoeff 9 φ (-3) hD 2 = jacobiDiscrCoeff φ 3 * -528 := by
+    rw [hS (-3) hD (by norm_num) 2 (by norm_num), qExpansion_coeff_two_newform_eighteen]
+    rfl
+  simp [jacobiShimuraCoeff, Nat.prime_two.divisors,
+    (Multiquadratic.fundamentalDiscriminantChar_two_eq_neg_one_iff hD).mpr (by norm_num)] at h
+  rw [hχ, degreeTwoCoeff_eq (hasSum_maassLift hφ)]
+  simp [maassFormCoeff, BinaryQuadraticForm.discrim_def, discrim, BinaryQuadraticForm.content_def,
+    Nat.prime_two.divisors]
+  linear_combination h
+
+/-- **The Fourier coefficient of `χ₁₀` at `X² + XY + Y²`** is `-1/4`, so that `C = -4χ₁₀` has the
+coefficient `1` there. Indeed `χ₁₀ = κ(ψ₄ψ₆ - ψ₁₀)` with `κ = -43867 · 2⁻¹² 3⁻⁵ 5⁻² 7⁻¹ 53⁻¹`, the
+coefficients of `ψ₄ψ₆` at `(1, 1, 1)` and `(2, 2, 2)` are `57792` and `695604672`, those of `ψ₁₀`
+are `b` and `131841b` for some `b`, and `a(2, 2, 2) = 240 a(1, 1, 1)` for `χ₁₀`
+(`degreeTwoCoeff_chi10_two_two_two`). -/
+lemma degreeTwoCoeff_chi10_one_one_one : degreeTwoCoeff chi10 (1, 1, 1) = -1 / 4 := by
+  have h₄₆ : psi 4 * psi 6 ∈ scalarModularForms (4 + 6) gamma2 :=
+    mul_mem_scalarModularForms (psi_mem (by norm_num) (by decide))
+      (psi_mem (by norm_num) (by decide))
+  have h₁₀ : psi 10 ∈ scalarModularForms 10 gamma2 := psi_mem (by norm_num) (by decide)
+  have h : degreeTwoCoeff chi10 = fun T ↦ -43867 / (2 ^ 12 * 3 ^ 5 * 5 ^ 2 * 7 * 53) *
+      (degreeTwoCoeff (psi 4 * psi 6) T - degreeTwoCoeff (psi 10) T) :=
+    degreeTwoCoeff_eq fun Z ↦ (hasSum_degreeTwoCoeff h₄₆ Z).sub (hasSum_degreeTwoCoeff h₁₀ Z)
+      |>.mul_left (-43867 / (2 ^ 12 * 3 ^ 5 * 5 ^ 2 * 7 * 53)) |>.congr_fun fun _ ↦ by ring1
+  have hψ : degreeTwoCoeff (psi 10) (2, 2, 2) = 131841 * degreeTwoCoeff (psi 10) (1, 1, 1) := by
+    rw [degreeTwoCoeff_siegelEisensteinSeries_two_two_two (by norm_num) (by decide)]
+    norm_num
+  have h₃ : degreeTwoCoeff chi10 (2, 2, 2) = 240 * degreeTwoCoeff chi10 (1, 1, 1) :=
+    degreeTwoCoeff_chi10_two_two_two
+  simp only [h, degreeTwoCoeff_psi_four_mul_psi_six_one_one_one,
+    degreeTwoCoeff_psi_four_mul_psi_six_two_two_two, hψ] at h₃ ⊢
+  linear_combination h₃ / 131601
 
 end Igusa
 
