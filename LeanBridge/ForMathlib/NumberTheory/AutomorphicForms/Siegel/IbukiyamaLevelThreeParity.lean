@@ -27,10 +27,6 @@ namespace SymplecticGroup
 
 variable (l : Type*) [Fintype l] [DecidableEq l] {k : ℤ}
 
-/-- `ψ₃² = 1`, as `ψ₃` takes the values `±1`. -/
-lemma psi3Rat_sq : psi3Rat l ^ 2 = 1 :=
-  mul_eq_right.mp ((pow_succ (psi3Rat l) 2).symm.trans (psi3Rat_pow_three l))
-
 /-- `ψ₃^k = 1` for even `k`. -/
 lemma psi3Rat_zpow_of_even (hk : Even k) : psi3Rat l ^ k = 1 := by
   rcases hk with ⟨_, rfl⟩
@@ -172,11 +168,7 @@ private lemma mul_mem_map_parityPart (hA : iSupIndep fun n : ℕ ↦ scalarModul
       rw [parityPart, parityPart, show (e + n) % 2 = n % 2 by omega]]
     exact Submodule.mem_map_of_mem
       (aeval_mem_parityPart (weightedHomogeneousComponent_isWeightedHomogeneous n P))
-  rw [iSup_split_single _ k] at hP
-  rcases Submodule.mem_sup.mp hP with ⟨_, hy, z, hz, hyz⟩
-  rw [← hyz, Submodule.disjoint_def.mp ((hA k).mono_right (iSup₂_mono fun _ _ ↦ inf_le_left)) z
-    ((Submodule.add_mem_iff_right _ hy.1).mp (hyz ▸ hF)) hz, add_zero]
-  exact hy.2
+  exact (hA.mem_of_mem_iSup (fun _ ↦ inf_le_left) hF hP).2
 
 private lemma mem_scalarModularForms_ker_of_mem
     (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (Ibukiyama.gamma0 3) (psi3Rat (Fin 2) ^ m)) :

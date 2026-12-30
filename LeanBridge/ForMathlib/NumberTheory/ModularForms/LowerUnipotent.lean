@@ -11,6 +11,8 @@ forms, and which multiply by adding the entries `c`.
 * `Matrix.SpecialLinearGroup.lowerUnipotent`: the matrix `!![1, 0; c, 1]`.
 -/
 
+open Matrix
+
 open scoped MatrixGroups
 
 namespace Matrix.SpecialLinearGroup
@@ -29,4 +31,17 @@ lemma lowerUnipotent_add : lowerUnipotent (c + d) = lowerUnipotent c * lowerUnip
   rw [coe_mul, coe_lowerUnipotent, coe_lowerUnipotent, coe_lowerUnipotent]
   fin_cases i <;> fin_cases j <;> simp
 
+lemma lowerUnipotent_zero : lowerUnipotent 0 = 1 :=
+  Subtype.ext <| (coe_lowerUnipotent 0).trans one_fin_two.symm
+
+lemma lowerUnipotent_zpow (m : ℤ) : lowerUnipotent c ^ m = lowerUnipotent (m * c) := by
+  simpa using (map_zpow (MonoidHom.mk' (fun x : Multiplicative ℤ ↦ lowerUnipotent x.toAdd)
+    fun x y ↦ lowerUnipotent_add x.toAdd y.toAdd) (.ofAdd c) m).symm
+
+lemma lowerUnipotent_pow (m : ℕ) : lowerUnipotent c ^ m = lowerUnipotent (m * c) :=
+  (zpow_natCast _ m).symm.trans (lowerUnipotent_zpow c m)
+
 end Matrix.SpecialLinearGroup
+
+@[deprecated (since := "2026-12-30")]
+protected alias SymplecticGroup.lowerUnipotent_zero := SpecialLinearGroup.lowerUnipotent_zero

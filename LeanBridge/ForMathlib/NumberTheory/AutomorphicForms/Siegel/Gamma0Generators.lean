@@ -220,11 +220,6 @@ lemma embedSecond_upperUnipotent_mem (b : ℤ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedSecond, upperUnipotent]
 
-lemma lowerUnipotent_zero : lowerUnipotent 0 = 1 :=
-  Subtype.ext <| by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [lowerUnipotent]
-
 private lemma exists_two_mul_abs_add_mul_le (a : ℤ) {c : ℤ} (hc : c ≠ 0) :
     ∃ t : ℤ, 2 * |a + t * c| ≤ |c| := by
   have hm : 0 < c.natAbs := Int.natAbs_pos.mpr hc
@@ -306,19 +301,8 @@ private lemma mem_gen_of_mem (hγ : γ ∈ siegelParabolic (Fin 2) ℤ) : γ ∈
 
 private lemma embedFirst_lowerUnipotent_mem_gen (s : ℤ) :
     embedFirst (lowerUnipotent (N * s)) ∈ gen N := by
-  have h₁ : embedFirst (lowerUnipotent N) ∈ gen N := Subgroup.subset_closure (Set.mem_insert _ _)
-  refine Int.induction_on s ?_ (fun k ih ↦ ?_) fun k ih ↦ ?_
-  · rw [mul_zero, lowerUnipotent_zero, map_one]
-    exact one_mem _
-  · rw [mul_add_one, lowerUnipotent_add, map_mul]
-    exact mul_mem ih h₁
-  · have h : lowerUnipotent (N * (-k - 1)) = lowerUnipotent (N * -k) * (lowerUnipotent N)⁻¹ :=
-      eq_mul_inv_of_mul_eq <| by
-        rw [← lowerUnipotent_add]
-        congr 1
-        ring1
-    rw [h, map_mul, map_inv]
-    exact mul_mem ih (inv_mem h₁)
+  rw [mul_comm, ← lowerUnipotent_zpow, map_zpow]
+  exact zpow_mem (Subgroup.subset_closure (Set.mem_insert _ _)) s
 
 private lemma embedSecond_lowerUnipotent_mem_gen (s : ℤ) :
     embedSecond (lowerUnipotent (N * s)) ∈ gen N := by

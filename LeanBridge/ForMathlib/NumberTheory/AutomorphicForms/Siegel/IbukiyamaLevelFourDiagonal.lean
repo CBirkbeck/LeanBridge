@@ -52,7 +52,7 @@ open Complex Filter Real SymplecticGroup Topology UpperHalfPlane TauCeti Modular
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 
-variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {k : ℕ} {τ ω : ℍ} {w : ℂ}
+variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {k : ℕ} {τ ω : ℍ}
 
 /-! ### The elliptic generators -/
 
@@ -162,11 +162,6 @@ lemma f3_comp_double_add_ne_zero : f3 ∘ double + (2 : ℂ) • (f1 ∘ double)
 
 /-! ### `f₁₁(2Ω)` is nonzero -/
 
-private lemma thetaDiag_one_zero_ne_zero (hw : 0 < w.im) : thetaDiag w 1 0 ≠ 0 := by
-  have h : jacobiThetaTwo 0 w ≠ 0 := jacobiThetaTwo_zero_ne_zero hw
-  rw [jacobiThetaTwo_def, zero_div, zero_add] at h
-  simpa [thetaDiag] using right_ne_zero_of_mul h
-
 private lemma taylorCoeff_zero_f6 : taylorCoeff f6 0 τ ω = (jacobiTheta τ * jacobiTheta ω) ^ 12 *
     (modularLambda τ - modularLambda ω) * (modularLambda τ * (1 - modularLambda ω)) *
     ((1 - modularLambda τ) * modularLambda ω) := by
@@ -197,8 +192,8 @@ private lemma taylorCoeff_one_f11_ne_zero (h : modularLambda τ ≠ modularLambd
     jacobiTheta_ne_zero τ.im_pos, jacobiTheta_ne_zero ω.im_pos, modularLambda_ne_zero τ.im_pos,
     modularLambda_ne_zero ω.im_pos, (modularLambda_ne_one τ.im_pos).symm,
     (modularLambda_ne_one ω.im_pos).symm, jacobiThetaFour_zero_ne_zero τ.im_pos,
-    jacobiThetaFour_zero_ne_zero ω.im_pos, thetaDiag_one_zero_ne_zero τ.im_pos,
-    thetaDiag_one_zero_ne_zero ω.im_pos, deriv_jacobiThetaOne_zero_ne_zero τ.im_pos,
+    jacobiThetaFour_zero_ne_zero ω.im_pos, thetaDiag_one_zero, jacobiThetaTwo_zero_ne_zero τ.im_pos,
+    jacobiThetaTwo_zero_ne_zero ω.im_pos, deriv_jacobiThetaOne_zero_ne_zero τ.im_pos,
     deriv_jacobiThetaOne_zero_ne_zero ω.im_pos]
 
 /-- On the diagonal, the coefficient of `z` in `f₁₁(2Ω)` does not vanish at some point `(τ, ω)`: it

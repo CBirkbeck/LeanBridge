@@ -51,14 +51,6 @@ open Matrix SymplecticGroup
 
 variable (m : ℕ) {n k j : ℕ} {a b F : SiegelUpperHalfSpace (Fin 2) → ℂ}
 
-private lemma iSupIndep.mem_of_mem_iSup {ι R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
-    {A P : ι → Submodule R M} (hA : iSupIndep A) (hP : ∀ i, P i ≤ A i) {i : ι} {x : M}
-    (hx : x ∈ A i) (hx' : x ∈ ⨆ i, P i) : x ∈ P i := by
-  rw [iSup_split_single P i] at hx'
-  rcases Submodule.mem_sup.mp hx' with ⟨_, hy, z, hz, rfl⟩
-  rwa [Submodule.disjoint_def.mp (hA i) z ((Submodule.add_mem_iff_right _ (hP i hy)).mp hx)
-    (iSup₂_mono (fun i _ ↦ hP i) hz), add_zero]
-
 private lemma mul_mem_sup_map_mulLeft {A : Type*} [CommRing A] [Algebra ℂ A] {S : Subalgebra ℂ A}
     {y s t u v : A} (hs : s ∈ S) (ht : t ∈ S) (hy : y * y = s + y * t)
     (hu : u ∈ S.toSubmodule ⊔ S.toSubmodule.map (LinearMap.mulLeft ℂ y))

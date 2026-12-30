@@ -54,18 +54,6 @@ namespace SiegelUpperHalfSpace.IbukiyamaThree
 
 variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {k : ℤ} {τ ω : ℍ}
 
-/-- The character `ψ₃` of `Γ₀(3)` is through `det D (mod 3)`. -/
-lemma isDetModCharacter_psi3Rat : Ibukiyama.IsDetModCharacter (psi3Rat (Fin 2)) :=
-  pow_one (psi3Rat (Fin 2)) ▸ Ibukiyama.isDetModCharacter_psi3Rat_pow 1
-
-private lemma exists_coe_eq {ψ : Ibukiyama.gamma0 3 →* ℂˣ} (hψ : Ibukiyama.IsDetModCharacter ψ)
-    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (Ibukiyama.gamma0 3) ψ) {g : ℍ → ℂ}
-    (hg : ∀ τ ω, taylorCoeff F 0 τ ω = g τ * g ω) (h : g ≠ 0) :
-    ∃ f : ModularForm (Gamma1 3) k, ⇑f = g := by
-  rcases Function.ne_iff.mp h with ⟨τ₀, hτ₀⟩
-  refine ⟨(Ibukiyama.pureFactor hψ hF (ν := 0) (by simp) g τ₀).mcast (by simp), ?_⟩
-  rw [coe_mcast, Ibukiyama.coe_pureFactor hψ hF _ hg hτ₀]
-
 private lemma alpha1_pow_three_mem_zpow : alpha1 ^ 3 ∈
     modularForms (TauCeti.detPowerRep ℂ 2 3) (Ibukiyama.gamma0 3) (psi3Rat (Fin 2) ^ (3 : ℤ)) :=
   pow_three alpha1 ▸ (mul_mem_modularForms_zpow alpha1_mem_zpow
@@ -108,19 +96,20 @@ private lemma taylorCoeff_zero_formF :
   ring1
 
 private lemma exists_coe_eq_pThree : ∃ f : ModularForm (Gamma1 3) (1 : ℕ), ⇑f = pThree :=
-  exists_coe_eq isDetModCharacter_psi3Rat alpha1_mem_modularForms
+  Ibukiyama.exists_coe_eq Ibukiyama.isDetModCharacter_psi3Rat alpha1_mem_modularForms
     (fun _ _ ↦ taylorCoeff_zero_alpha1) pThree_ne_zero
 
 private lemma exists_coe_eq_gramTheta_E6 :
     ∃ f : ModularForm (Gamma1 3) (3 : ℕ), ⇑f = gramTheta E6 :=
-  exists_coe_eq (isDetModCharacter_psi3Rat.zpow 3) formE_mem (fun _ _ ↦ taylorCoeff_zero_formE)
-    fun h ↦ one_ne_zero (tendsto_nhds_unique (h ▸ tendsto_gramTheta_atImInfty posDef_E6 E6_eq)
-      tendsto_const_nhds)
+  Ibukiyama.exists_coe_eq (Ibukiyama.isDetModCharacter_psi3Rat.zpow 3) formE_mem
+    (fun _ _ ↦ taylorCoeff_zero_formE) fun h ↦ one_ne_zero (tendsto_nhds_unique
+      (h ▸ tendsto_gramTheta_atImInfty posDef_E6 E6_eq) tendsto_const_nhds)
 
 private lemma exists_coe_eq_gramTheta_E6dual :
     ∃ f : ModularForm (Gamma1 3) (3 : ℕ), ⇑f = gramTheta E6dual :=
-  exists_coe_eq (isDetModCharacter_psi3Rat.zpow 3) formF_mem (fun _ _ ↦ taylorCoeff_zero_formF)
-    fun h ↦ one_ne_zero (tendsto_nhds_unique (h ▸ tendsto_gramTheta_E6dual) tendsto_const_nhds)
+  Ibukiyama.exists_coe_eq (Ibukiyama.isDetModCharacter_psi3Rat.zpow 3) formF_mem
+    (fun _ _ ↦ taylorCoeff_zero_formF) fun h ↦ one_ne_zero (tendsto_nhds_unique
+      (h ▸ tendsto_gramTheta_E6dual) tendsto_const_nhds)
 
 private lemma exists_coe_eq_cThree : ∃ f : ModularForm (Gamma1 3) (3 : ℕ), ⇑f = cThree := by
   rcases exists_coe_eq_pThree with ⟨P, hP⟩
@@ -281,7 +270,7 @@ noncomputable def diagonalDataThree : Ibukiyama.DiagonalData 3 where
 
 private lemma exists_taylorCoeff_two_gamma4_eq : ∃ a ≠ 0, ∀ τ ω, taylorCoeff gamma4 2 τ ω =
     a * diagonalDataThree.D τ * diagonalDataThree.D ω := by
-  rcases diagonalDataThree.exists_taylorCoeff_two_eq (isDetModCharacter_psi3Rat.zpow _)
+  rcases diagonalDataThree.exists_taylorCoeff_two_eq (Ibukiyama.isDetModCharacter_psi3Rat.zpow _)
     gamma4_mem_zpow (Ibukiyama.zpow_reflectionGamma0_mul_neg_one_zpow psi3Rat_reflectionGamma0)
     fun _ _ ↦ taylorCoeff_zero_gamma4 with ⟨a, ha⟩
   refine ⟨a, fun h ↦ ?_, ha⟩
@@ -290,7 +279,7 @@ private lemma exists_taylorCoeff_two_gamma4_eq : ∃ a ≠ 0, ∀ τ ω, taylorC
 
 private lemma exists_taylorCoeff_one_chi14_eq : ∃ b ≠ 0, ∀ τ ω, taylorCoeff chi14 1 τ ω =
     b * (diagonalDataThree.D τ * diagonalDataThree.D ω) ^ 2 * diagonalDataThree.anti τ ω := by
-  rcases diagonalDataThree.exists_taylorCoeff_one_eq (isDetModCharacter_psi3Rat.zpow _)
+  rcases diagonalDataThree.exists_taylorCoeff_one_eq (Ibukiyama.isDetModCharacter_psi3Rat.zpow _)
     chi14_mem_zpow_add_one
     (Ibukiyama.zpow_add_one_reflectionGamma0_mul_neg_one_zpow psi3Rat_reflectionGamma0)
     with ⟨b, hb⟩
@@ -312,8 +301,8 @@ noncomputable def generatorsThree : diagonalDataThree.Generators
   ψ' k := psi3Rat (Fin 2) ^ (k + 1)
   le_modularForms _ := le_rfl
   le_modularForms' _ := le_rfl
-  isDetModCharacter k := isDetModCharacter_psi3Rat.zpow k
-  isDetModCharacter' k := isDetModCharacter_psi3Rat.zpow (k + 1)
+  isDetModCharacter k := Ibukiyama.isDetModCharacter_psi3Rat.zpow k
+  isDetModCharacter' k := Ibukiyama.isDetModCharacter_psi3Rat.zpow (k + 1)
   mul_mem := mul_mem_modularForms_zpow_add_one
   U := alpha1
   V := formV

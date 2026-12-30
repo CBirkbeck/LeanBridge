@@ -64,15 +64,6 @@ lemma tendsto_factorZ_div_exp :
       rw [show (2 * π * I * τ : ℂ) = π * I * τ + π * I * τ by ring1, Complex.exp_add]
       ring1).mono_right (by norm_num)
 
-/-- A form of weight `w` on `Γ₀(2)` that is `g(τ)g(ω)` on the diagonal, with `g(τ₀) ≠ 0`, makes `g`
-a modular form of weight `w` on `Γ₁(2)`. -/
-private lemma exists_coe_eq {w : ℕ} {F : SiegelUpperHalfSpace (Fin 2) → ℂ}
-    (hF : F ∈ scalarModularForms w (gamma0 2)) {g : ℍ → ℂ}
-    (hg : ∀ τ ω, taylorCoeff F 0 τ ω = g τ * g ω) {τ₀ : ℍ} (h : g τ₀ ≠ 0) :
-    ∃ P : ModularForm (Gamma1 2) w, ⇑P = g :=
-  ⟨pureFactor isDetModCharacter_one hF (fun _ hi ↦ absurd hi (Nat.not_lt_zero _)) g τ₀,
-    coe_pureFactor isDetModCharacter_one hF _ hg h⟩
-
 /-- **The modular forms on `Γ₁(2)` are polynomials in `a = θ₃⁴(2 - λ)/2` and `c = θ₃⁸λ²/128`**, of
 weights 2 and 4: they are modular forms on `Γ₁(2)` as `X` and `Z` are `a(τ)a(ω)` and `c(τ)c(ω)` on
 the diagonal, their q-orders are 0 and 1 by their limits at `i∞`, and the Sturm bound gives the
@@ -83,9 +74,10 @@ lemma mem_span_factorX_pow_mul_factorZ_pow (w : ℕ) (f : ModularForm (Gamma1 2)
   rcases Nat.even_or_odd w with hw | hw
   · rcases ((tendsto_factorX.eventually_ne one_ne_zero).and
       (tendsto_factorZ_div_exp.eventually_ne two_ne_zero)).exists with ⟨τ₀, hX, hZ⟩
-    rcases exists_coe_eq X_mem_gamma0_two (fun _ _ ↦ taylorCoeff_zero_X) hX with ⟨_, hP⟩
-    rcases exists_coe_eq Z_mem_gamma0_two (fun _ _ ↦ taylorCoeff_zero_Z) (div_ne_zero_iff.mp hZ).1
-      with ⟨_, hC⟩
+    rcases exists_coe_eq isDetModCharacter_one X_mem_gamma0_two (fun _ _ ↦ taylorCoeff_zero_X)
+      (Function.ne_iff.mpr ⟨τ₀, hX⟩) with ⟨_, hP⟩
+    rcases exists_coe_eq isDetModCharacter_one Z_mem_gamma0_two (fun _ _ ↦ taylorCoeff_zero_Z)
+      (Function.ne_iff.mpr ⟨τ₀, (div_ne_zero_iff.mp hZ).1⟩) with ⟨_, hC⟩
     rw [← hP, ← hC]
     exact mem_span_pow_mul_pow (by decide)
       (qExpansion_order_eq_zero_of_tendsto (one_mem_strictPeriods_Gamma1_map 2)

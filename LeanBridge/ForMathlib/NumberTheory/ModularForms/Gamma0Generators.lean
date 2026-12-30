@@ -46,13 +46,6 @@ private lemma eq_T_zpow_or_neg_eq_T_zpow (hc : γ 1 0 = 0) : γ = T ^ γ 0 1 ∨
   rcases Int.eq_one_or_neg_one_of_mul_eq_one' had with ⟨ha, hd⟩ | ⟨ha, hd⟩ <;> [left; right] <;>
     ext i j <;> fin_cases i <;> fin_cases j <;> simp [ha, hc, hd, coe_T_zpow]
 
-private lemma lowerUnipotent_mul (m c : ℤ) : lowerUnipotent (m * c) = lowerUnipotent c ^ m := by
-  simpa using map_zpow (MonoidHom.mk' (fun x : Multiplicative ℤ ↦ lowerUnipotent x.toAdd)
-    fun x y ↦ lowerUnipotent_add x.toAdd y.toAdd) (.ofAdd c) m
-
-private lemma lowerUnipotent_zero : lowerUnipotent 0 = 1 := by
-  simpa using lowerUnipotent_mul 0 0
-
 private lemma closure_le_Gamma1 : Subgroup.closure {T, lowerUnipotent N} ≤ Gamma1 N :=
   (Subgroup.closure_le _).mpr <| by rintro _ (rfl | rfl) <;> simp [coe_lowerUnipotent]
 
@@ -84,7 +77,7 @@ private lemma mem_closure_or_neg_mem_closure (h₂ : 2 ≤ N) (h₄ : N ≤ 4) (
       omega
     rcases exists_two_mul_natAbs_add_mul_le (γ 1 0) hd with ⟨m, hm⟩
     have hg : T ^ n * lowerUnipotent (m * N) ∈ Subgroup.closure {T, lowerUnipotent N} :=
-      lowerUnipotent_mul m N ▸ mul_mem (zpow_mem hT n) (zpow_mem hL m)
+      lowerUnipotent_zpow N m ▸ mul_mem (zpow_mem hT n) (zpow_mem hL m)
     have he : (γ * (T ^ n * lowerUnipotent (m * N))) 1 0 = γ 1 0 + (γ 1 1 + γ 1 0 * n) * N * m := by
       simp [coe_T_zpow, coe_lowerUnipotent, Matrix.mul_apply]
       ring1
@@ -102,7 +95,7 @@ lemma Gamma0_eq_closure (hN : 0 < N) (h₄ : N ≤ 4) :
   refine le_antisymm (fun γ hγ ↦ ?_) ((Subgroup.closure_le _).mpr ?_)
   · rcases (by omega : N = 1 ∨ 2 ≤ N) with h₁ | h₂
     · have hS : S = -1 * (T * lowerUnipotent N ^ (-1 : ℤ) * T) := by
-        rw [← lowerUnipotent_mul, h₁]
+        rw [lowerUnipotent_zpow, h₁]
         ext i j
         fin_cases i <;> fin_cases j <;> simp [coe_lowerUnipotent]
       refine (Subgroup.closure_le _).mpr ?_ (SL2Z_generators ▸ Subgroup.mem_top γ)

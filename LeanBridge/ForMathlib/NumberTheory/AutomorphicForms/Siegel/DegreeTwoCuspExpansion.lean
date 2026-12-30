@@ -94,6 +94,10 @@ lemma isDetModCharacter_psi3Rat_pow (e : ℕ) : IsDetModCharacter (psi3Rat (Fin 
     rfl
   rw [MonoidHom.mem_ker, MonoidHom.pow_apply, h, MonoidHom.mem_ker.mp hγ, map_one, one_pow]
 
+/-- The character `ψ₃` of `Γ₀(3)` is through `det D (mod 3)`. -/
+lemma isDetModCharacter_psi3Rat : IsDetModCharacter (psi3Rat (Fin 2)) :=
+  pow_one (psi3Rat (Fin 2)) ▸ isDetModCharacter_psi3Rat_pow 1
+
 /-! ### The conjugate group -/
 
 variable (N) in
@@ -356,5 +360,8 @@ lemma hasKoecherExpansion_of_mem_modularForms [NeZero N] (hψ : IsDetModCharacte
   exact e ▸ hasKoecherExpansion_scaleSecond_slash 1 hψ hF
 
 end Ibukiyama
+
+@[deprecated (since := "2026-12-30")]
+alias IbukiyamaThree.isDetModCharacter_psi3Rat := Ibukiyama.isDetModCharacter_psi3Rat
 
 end SiegelUpperHalfSpace

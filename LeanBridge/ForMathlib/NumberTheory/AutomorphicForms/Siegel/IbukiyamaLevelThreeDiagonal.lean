@@ -25,7 +25,6 @@ identity theorem.
 
 ## Main definitions
 
-* `SiegelUpperHalfSpace.IbukiyamaThree.rootCount`: the number `r_Q(2)` of the roots of `Q`.
 * `SiegelUpperHalfSpace.IbukiyamaThree.diagonalJacobian`: the Jacobian determinant
   `det(kᵢfᵢ, D_τ fᵢ, D_ω fᵢ)` of `α₁, β₃, δ₃` on the diagonal.
 
@@ -57,11 +56,6 @@ namespace SiegelUpperHalfSpace.IbukiyamaThree
 variable {u v f : ℍ → ℂ} {τ ω : ℍ} (T : ℝ)
 
 /-! ### The roots -/
-
-/-- The number `r_Q(2)` of the vectors `x` with `xᵀQx = 2`, as a real number (`0` if they are
-infinitely many, which does not happen for `Q` positive definite). -/
-noncomputable def rootCount {ι : Type*} [Fintype ι] (Q : Matrix ι ι ℚ) : ℝ :=
-  ∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0
 
 /-- The six roots of `A₂`. -/
 private def rootsA2 : Finset (Fin 2 → ℤ) :=
@@ -338,7 +332,7 @@ private lemma exists_G1_add_G2_ne_zero : ∃ τ, G1 τ + G2 τ ≠ 0 := by
           (tendsto_gramTheta_sub_one_mul posDef_E6dual E6dual_eq)) using 2
     · simp only [Pi.pow_apply, Pi.mul_apply]
       ring1
-    · push_cast [rootCount]
+    · push_cast
       ring1
   rcases exists_wronskian_ne_zero (mA.pow 6) (mE.mul mF) hli with ⟨τ, hτ⟩
   refine ⟨τ, fun h ↦ hτ ?_⟩
@@ -366,7 +360,7 @@ private lemma exists_G1_sub_G2_ne_zero : ∃ τ, G1 τ - G2 τ ≠ 0 := by
       (tendsto_gramTheta_sub_one_mul posDef_E6dual E6dual_eq)) using 2
     · simp only [Pi.mul_apply]
       ring1
-    · push_cast [rootCount]
+    · push_cast
       ring1
   rcases exists_wronskian_ne_zero (mA.mul mE) (mA.mul mF) hli with ⟨τ, hτ⟩
   refine ⟨τ, fun h ↦ hτ ?_⟩

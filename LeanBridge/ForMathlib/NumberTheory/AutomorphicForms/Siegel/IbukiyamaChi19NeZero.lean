@@ -82,15 +82,6 @@ variable (N) in
 def coordSwapGamma0 : gamma0 N :=
   ⟨_, coordSwap, siegelParabolic_le_Gamma0 coordSwap_mem_siegelParabolic, rfl⟩
 
-/-- The transformation law of a Siegel modular form `F` of weight `k` on `Γ₀(N)` with character `ψ`:
-`F(γZ) = ψ(γ) det(CZ + D)^k F(Z)` for `γ = (A, B; C, D) ∈ Γ₀(N)`. -/
-lemma apply_smul_of_mem_modularForms
-    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) {γ : symplecticGroup (Fin 2) ℤ}
-    (hγ : γ ∈ Gamma0 (Fin 2) N) (Z : SiegelUpperHalfSpace (Fin 2)) :
-    F (map (Int.castRingHom ℝ) γ • Z) =
-      ψ ⟨_, γ, hγ, rfl⟩ * ((denom (map (Int.castRingHom ℝ) γ) Z.val).det ^ k * F Z) := by
-  simpa [map_algebraMap_map_intCast] using hF.2 ⟨_, γ, hγ, rfl⟩ Z
-
 /-- **The Taylor coefficients `f_i` along the diagonal of a Siegel modular form of weight `k` on
 `Γ₀(N)` with character `ψ` vanish unless `(-1)^i = ψ(U, 0; 0, U) (-1)^k`**, `U = diag(1, -1)`: this
 element maps `(τ, z; z, ω)` to `(τ, -z; -z, ω)` with automorphy factor `det U = -1`. -/
@@ -179,7 +170,8 @@ lemma thetaDiag_zero_zero : thetaDiag w 0 0 = jacobiTheta w := by
 lemma thetaDiag_zero_one : thetaDiag w 0 1 = jacobiThetaFour 0 w := by
   simp [thetaDiag, jacobiThetaFour_def]
 
-private lemma thetaDiag_one_zero : thetaDiag w 1 0 = jacobiThetaTwo 0 w := by
+/-- The theta constant of characteristic `(1, 0)` is `θ₂(0, w)` (`TauCeti.jacobiThetaTwo`). -/
+lemma thetaDiag_one_zero : thetaDiag w 1 0 = jacobiThetaTwo 0 w := by
   rw [thetaDiag, jacobiThetaTwo_def, thetaMultiplier_def]
   push_cast
   congr 2 <;> ring1

@@ -20,6 +20,7 @@ matrix `NQ⁻¹` and the lattice spanned by `b` has covolume `(det Q)^{1/2}`. Fo
 ## Main definitions
 
 * `SiegelUpperHalfSpace.gramTheta`: the theta series `θ_Q` of degree 1.
+* `SiegelUpperHalfSpace.rootCount`: the number `r_Q(2)` of the `x` with `xᵀQx = 2`.
 
 ## Main results
 
@@ -184,76 +185,20 @@ lemma gramTheta_smul_inv_slash_frickeGL (hQ : Q.PosDef) {k : ℕ} (hk : Fintype.
 
 /-! ### The limit at the cusp -/
 
-/-- **The first Fourier coefficient of `θ_Q` at the cusp**: for `Q` positive definite and even,
-`(θ_Q(it) - 1) e^{2πt} → r_Q(2)` as `t → ∞`, where `r_Q(2)` counts the `x` with `xᵀQx = 2`. -/
-lemma tendsto_gramTheta_sub_one_mul (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
-    Tendsto (fun t : ℝ ↦ (gramTheta Q (ofComplex (I * t)) - 1) * rexp (2 * π * t)) atTop
-      (𝓝 (∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0 : ℝ)) := by
-  let n : (ι → ℤ) → ℝ := fun x ↦ columnGram Q (replicateCol (Fin 1) x) 0 0
-  let F : ℝ → (ι → ℤ) → ℂ := fun t x ↦
-    ((rexp (-(π * n x * t)) : ℂ) - if x = 0 then 1 else 0) * rexp (2 * π * t)
-  have h₀ : n 0 = 0 := by
-    simp [n, columnGram_apply]
-  have hF (x : ι → ℤ) (hx : x ≠ 0) (t : ℝ) : F t x = rexp (-(π * (n x - 2) * t)) := by
-    simp only [F, hx, ↓reduceIte, sub_zero, ← ofReal_mul, ← Real.exp_add]
-    congr 2
-    ring1
-  have hθ : ∀ᶠ t : ℝ in atTop, ∑' x, F t x =
-      (gramTheta Q (ofComplex (I * t)) - 1) * rexp (2 * π * t) := by
-    filter_upwards [eventually_gt_atTop 0] with t ht
-    have hs : Summable fun x ↦ (rexp (-(π * n x * t)) : ℂ) := by
-      refine summable_ofReal.mpr ((summable_rexp_neg_mul_columnGram hQ (mul_pos pi_pos ht)).congr
-        fun x ↦ ?_)
-      congr 1
-      ring1
-    rw [tsum_mul_right, hs.tsum_sub (summable_of_ne_finset_zero (s := {0}) fun _ _ ↦ by
-      simp_all), tsum_ite_eq, gramTheta, ofComplex_apply_of_im_pos (by simpa using ht)]
-    refine congrArg (· * _) (congrArg (· - _) (tsum_congr fun x ↦ ?_))
-    rw [ofReal_exp]
-    push_cast
-    exact congrArg cexp (by linear_combination -(π * n x * t : ℂ) * I_sq)
-  have hlim :
-      Tendsto (fun t ↦ ∑' x, F t x) atTop (𝓝 (∑' x, ((if n x = 2 then 1 else 0 : ℝ) : ℂ))) := by
-    refine tendsto_tsum_of_dominated_convergence (bound := fun x ↦ rexp (2 * π) * rexp (-π * n x))
-      ((summable_rexp_neg_mul_columnGram hQ pi_pos).mul_left _) (fun x ↦ ?_) ?_
-    · by_cases hx : x = 0
-      · simp [F, hx, h₀]
-      have hn : 2 ≤ n x := two_le_columnGram hQ hU (by simpa using hx)
-      simp only [hF x hx]
-      by_cases h₂ : n x = 2
-      · simp [h₂]
-      have h₄ : 0 < π * (n x - 2) := mul_pos pi_pos (sub_pos.mpr (hn.lt_of_ne' h₂))
-      simp only [h₂]
-      exact (continuous_ofReal.tendsto 0).comp
-        (tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop h₄))
-    · filter_upwards [eventually_ge_atTop 1] with t ht x
-      by_cases hx : x = 0
-      · simp [F, hx, h₀, Real.exp_nonneg]
-      have h₂ : 2 ≤ n x := two_le_columnGram hQ hU (by simpa using hx)
-      rw [hF x hx, norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, ← Real.exp_add]
-      have h₃ : 0 ≤ π * ((n x - 2) * (t - 1)) :=
-        mul_nonneg pi_pos.le (mul_nonneg (sub_nonneg.mpr h₂) (sub_nonneg.mpr ht))
-      exact Real.exp_le_exp.mpr (by nlinarith)
-  rw [ofReal_tsum]
-  exact hlim.congr' hθ
+variable (Q) in
+/-- The number `r_Q(2)` of the vectors `x` with `xᵀQx = 2`, as a real number (`0` if they are
+infinitely many, which does not happen for `Q` positive definite). -/
+noncomputable def rootCount : ℝ :=
+  ∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0
 
-/-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even, `θ_Q(it) → 1` as
-`t → ∞`. -/
-lemma tendsto_gramTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
-    Tendsto (fun t : ℝ ↦ gramTheta Q (ofComplex (I * t))) atTop (𝓝 1) := by
-  have h (t : ℝ) : (gramTheta Q (ofComplex (I * t)) - 1) * rexp (2 * π * t) * rexp (-(2 * π * t)) +
-      1 = gramTheta Q (ofComplex (I * t)) := by
-    rw [mul_assoc, ← ofReal_mul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, ofReal_one, mul_one,
-      sub_add_cancel]
-  simpa only [Function.comp_apply, id, h, ofReal_zero, mul_zero, zero_add] using
-    ((tendsto_gramTheta_sub_one_mul hQ hU).mul ((continuous_ofReal.tendsto 0).comp
-      (tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop two_pi_pos)))).add_const 1
+@[deprecated (since := "2026-12-30")]
+protected noncomputable alias IbukiyamaThree.rootCount := rootCount
 
 /-- **The first Fourier coefficient of `θ_Q` at the cusp**: for `Q` positive definite and even,
 `(θ_Q(τ) - 1) / e^{2πiτ} → r_Q(2)` as `Im τ → ∞`, where `r_Q(2)` counts the `x` with `xᵀQx = 2`. -/
 lemma tendsto_gramTheta_sub_one_div_exp (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
     Tendsto (fun τ : ℍ ↦ (gramTheta Q τ - 1) / cexp (2 * π * I * τ)) atImInfty
-      (𝓝 (∑' x : ι → ℤ, if columnGram Q (replicateCol (Fin 1) x) 0 0 = 2 then 1 else 0 : ℝ)) := by
+      (𝓝 (rootCount Q : ℂ)) := by
   let n : (ι → ℤ) → ℝ := fun x ↦ columnGram Q (replicateCol (Fin 1) x) 0 0
   let F : ℍ → (ι → ℤ) → ℂ := fun τ x ↦
     (cexp (π * I * n x * τ) - if x = 0 then 1 else 0) / cexp (2 * π * I * τ)
@@ -292,7 +237,7 @@ lemma tendsto_gramTheta_sub_one_div_exp (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map
       have h₃ : 0 ≤ π * ((n x - 2) * (τ.im - 1)) :=
         mul_nonneg pi_pos.le (mul_nonneg (sub_nonneg.mpr h₂) (sub_nonneg.mpr hτ))
       exact Real.exp_le_exp.mpr (by nlinarith)
-  rw [ofReal_tsum]
+  rw [rootCount, ofReal_tsum]
   exact hlim.congr hθ
 
 /-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even, `θ_Q(τ) → 1` as
@@ -302,5 +247,29 @@ lemma tendsto_gramTheta_atImInfty (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)
   have hq : Tendsto (fun τ : ℍ ↦ cexp (2 * π * I * τ)) atImInfty (𝓝 0) := by
     simpa [Function.Periodic.qParam] using UpperHalfPlane.qParam_tendsto_atImInfty one_pos
   simpa using ((tendsto_gramTheta_sub_one_div_exp hQ hU).mul hq).add_const 1
+
+private lemma tendsto_ofComplex_I_mul_atTop :
+    Tendsto (fun t : ℝ ↦ ofComplex (I * t)) atTop atImInfty :=
+  UpperHalfPlane.tendsto_comap_im_ofComplex.comp <| tendsto_comap_iff.mpr <| tendsto_id.congr
+    fun _ ↦ by simp
+
+/-- **The first Fourier coefficient of `θ_Q` at the cusp**: for `Q` positive definite and even,
+`(θ_Q(it) - 1) e^{2πt} → r_Q(2)` as `t → ∞`, where `r_Q(2)` counts the `x` with `xᵀQx = 2`. -/
+lemma tendsto_gramTheta_sub_one_mul (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
+    Tendsto (fun t : ℝ ↦ (gramTheta Q (ofComplex (I * t)) - 1) * rexp (2 * π * t)) atTop
+      (𝓝 (rootCount Q : ℂ)) := by
+  refine ((tendsto_gramTheta_sub_one_div_exp hQ hU).comp tendsto_ofComplex_I_mul_atTop).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  rw [Function.comp_apply, ofComplex_apply_of_im_pos (by simpa using ht), div_eq_mul_inv,
+    ← Complex.exp_neg, ofReal_exp]
+  push_cast
+  congr 2
+  linear_combination (-2 * π * t : ℂ) * I_sq
+
+/-- **The constant term of `θ_Q` at the cusp**: for `Q` positive definite and even, `θ_Q(it) → 1` as
+`t → ∞`. -/
+lemma tendsto_gramTheta (hQ : Q.PosDef) (hU : Q = (U + Uᵀ).map (↑)) :
+    Tendsto (fun t : ℝ ↦ gramTheta Q (ofComplex (I * t))) atTop (𝓝 1) :=
+  (tendsto_gramTheta_atImInfty hQ hU).comp tendsto_ofComplex_I_mul_atTop
 
 end SiegelUpperHalfSpace

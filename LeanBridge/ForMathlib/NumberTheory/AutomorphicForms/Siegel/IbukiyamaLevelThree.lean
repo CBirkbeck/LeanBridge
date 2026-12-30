@@ -87,6 +87,10 @@ lemma psi3Rat_pow_three : psi3Rat l ^ 3 = psi3Rat l := by
   rw [MonoidHom.pow_apply, pow_succ, psi3Rat, MonoidHom.comp_apply, psi3, MonoidHom.comp_apply,
     ← map_pow, Int.units_sq, map_one, one_mul]
 
+/-- `ψ₃² = 1`, as `ψ₃` takes the values `±1`. -/
+lemma psi3Rat_sq : psi3Rat l ^ 2 = 1 :=
+  mul_eq_right.mp ((pow_succ (psi3Rat l) 2).symm.trans (psi3Rat_pow_three l))
+
 end SymplecticGroup
 
 namespace SiegelUpperHalfSpace

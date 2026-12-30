@@ -53,21 +53,22 @@ open Complex Matrix MvPolynomial SpecialLinearGroup SymplecticGroup Topology
 
 open scoped MatrixGroups
 
+/-- An element of `A i` in the supremum of submodules `P j ≤ A j` lies in `P i`, if the `A j` are
+independent. -/
+lemma iSupIndep.mem_of_mem_iSup {ι R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    {A P : ι → Submodule R M} (hA : iSupIndep A) (hP : ∀ i, P i ≤ A i) {i : ι} {x : M}
+    (hx : x ∈ A i) (hx' : x ∈ ⨆ i, P i) : x ∈ P i := by
+  rw [iSup_split_single P i] at hx'
+  rcases Submodule.mem_sup.mp hx' with ⟨_, hy, z, hz, rfl⟩
+  rwa [Submodule.disjoint_def.mp (hA i) z ((Submodule.add_mem_iff_right _ (hP i hy)).mp hx)
+    (iSup₂_mono (fun i _ ↦ hP i) hz), add_zero]
+
 variable {H : Subgroup (symplecticGroup (Fin 2) ℤ)} [H.Normal]
     {Γ : Subgroup (symplecticGroup (Fin 2) ℚ)} {l σ : Type*} {u v : SiegelUpperHalfSpace l → ℂ}
     {g : σ → SiegelUpperHalfSpace l → ℂ} (P : MvPolynomial σ ℂ) (τ : SiegelUpperHalfSpace l)
     {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {w : ℤ} {M : SL(2, ℤ)} (m : ℕ) {N n : ℕ}
     (Z : SiegelUpperHalfSpace (Fin 2)) {f : Fin 4 → SiegelUpperHalfSpace (Fin 2) → ℂ}
     {k : Fin 4 → ℕ} {R : MvPolynomial (Fin 4) ℂ}
-
-namespace Matrix.SpecialLinearGroup
-
-lemma lowerUnipotent_pow (c : ℤ) : lowerUnipotent c ^ m = lowerUnipotent (m * c) := by
-  induction m with
-  | zero => rw [pow_zero, Nat.cast_zero, zero_mul, lowerUnipotent_zero]
-  | succ m ih => rw [pow_succ, ih, Nat.cast_succ, add_one_mul, lowerUnipotent_add]
-
-end Matrix.SpecialLinearGroup
 
 namespace SymplecticGroup
 

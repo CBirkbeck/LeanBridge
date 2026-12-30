@@ -450,13 +450,21 @@ private lemma det_denom_twiceUpper (hp : p ∈ siegelParabolic (Fin 2) ℤ) :
   rw [denom_of_mem_siegelParabolic _ (twiceUpper_mem hp), denom_of_mem_siegelParabolic Ω hp]
   simp [twiceUpper]
 
+variable {k} in
+/-- The transformation law of a Siegel modular form `F` of weight `k` on `Γ₀(N)` with character `χ`:
+`F(γZ) = χ(γ) det(CZ + D)^k F(Z)` for `γ = (A, B; C, D) ∈ Γ₀(N)`. -/
+lemma apply_smul_of_mem_modularForms {N : ℕ} {χ : gamma0 N →* ℂˣ}
+    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) χ) {γ : symplecticGroup (Fin 2) ℤ}
+    (hγ : γ ∈ Gamma0 (Fin 2) N) (Z : SiegelUpperHalfSpace (Fin 2)) :
+    F (map (Int.castRingHom ℝ) γ • Z) =
+      χ ⟨_, γ, hγ, rfl⟩ * ((denom (map (Int.castRingHom ℝ) γ) Z.val).det ^ k * F Z) := by
+  simpa [map_algebraMap_map_intCast] using hF.2 ⟨_, γ, hγ, rfl⟩ Z
+
 variable {Ω k} in
 lemma apply_smul_of_mem_gamma0 {N : ℕ} (hF : F ∈ scalarModularForms k (gamma0 N))
     {γ : symplecticGroup (Fin 2) ℤ} (hγ : γ ∈ Gamma0 (Fin 2) N) :
-    F (map (Int.castRingHom ℝ) γ • Ω) =
-      (denom (map (Int.castRingHom ℝ) γ) Ω.val).det ^ k * F Ω := by
-  simpa only [map_algebraMap_map_intCast] using
-    ((mem_scalarModularForms_iff k _ F).mp hF).2 ⟨map (Int.castRingHom ℚ) γ, γ, hγ, rfl⟩ Ω
+    F (map (Int.castRingHom ℝ) γ • Ω) = (denom (map (Int.castRingHom ℝ) γ) Ω.val).det ^ k * F Ω :=
+  (apply_smul_of_mem_modularForms hF hγ Ω).trans (one_mul _)
 
 variable {k} in
 /-- **From level 2 to level 4 by doubling**: if `F ∈ M_k(Γ₀(2))`, then `F(2Ω) ∈ M_k(Γ₀(4))`. The

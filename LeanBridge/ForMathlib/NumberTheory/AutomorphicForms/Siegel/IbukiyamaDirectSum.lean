@@ -341,9 +341,6 @@ lemma gamma0ThreePsi3Structure_iff_iSup_eq : Gamma0ThreePsi3Structure ↔ ⨆ i,
   ⟨fun h ↦ h.isFreeOverAdjoin.iSup_eq, fun h ↦ ⟨gamma0ThreeGenerators,
     algebraicIndependent_alpha1_sq_beta3_sq_gamma4_delta3_sq, iSupIndep_gamma0ThreePsi3, h⟩⟩
 
-private lemma psi3Rat_mul_self : psi3Rat (Fin 2) * psi3Rat (Fin 2) = 1 :=
-  mul_eq_right.mp ((pow_three' _).symm.trans (psi3Rat_pow_three _))
-
 private lemma alpha1_mem_gradedModularFormsChar :
     alpha1 ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2)) :=
   Submodule.mem_iSup_of_mem 1 alpha1_mem_modularForms
@@ -364,7 +361,7 @@ private lemma mul_mem_one_of_psi3
     (hf : f ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2)))
     (hg : g ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2))) :
     f * g ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) 1 :=
-  mul_mem_gradedModularFormsChar psi3Rat_mul_self hf hg
+  mul_mem_gradedModularFormsChar ((sq _).symm.trans (psi3Rat_sq _)) hf hg
 
 private lemma mul_mem_psi3_of_one (hf : f ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) 1)
     (hg : g ∈ gradedModularFormsChar (Ibukiyama.gamma0 3) (psi3Rat (Fin 2))) :

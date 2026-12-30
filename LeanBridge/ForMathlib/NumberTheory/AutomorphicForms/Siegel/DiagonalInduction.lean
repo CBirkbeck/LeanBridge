@@ -68,6 +68,15 @@ lemma coe_pureFactor [NeZero N] (hψ : IsDetModCharacter ψ)
     ⇑(pureFactor hψ hF hν g τ₀) = g :=
   funext fun ω ↦ by simp [pureFactor, hg, hτ₀]
 
+/-- A form `F` on `Γ₀(N)` that is `g(τ)g(ω)` on the diagonal, with `g ≠ 0`, makes `g` a modular form
+of the same weight on `Γ₁(N)`. -/
+lemma exists_coe_eq [NeZero N] (hψ : IsDetModCharacter ψ)
+    (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) {g : ℍ → ℂ}
+    (hg : ∀ τ ω, taylorCoeff F 0 τ ω = g τ * g ω) (h : g ≠ 0) :
+    ∃ f : ModularForm (Gamma1 N) k, ⇑f = g :=
+  (Function.ne_iff.mp h).elim fun τ₀ hτ₀ ↦
+    ⟨(pureFactor hψ hF (ν := 0) nofun g τ₀).mcast (by simp), coe_pureFactor hψ hF _ hg hτ₀⟩
+
 /-- The elliptic data of the induction along the diagonal at level `N`: functions `p` and `c` on `ℍ`
 of weights `wp` and `wc = wp e` whose monomials of weight `w` span the modular forms of weight `w`
 on `Γ₁(N)`, and a modular form `D` of weight `wG + 2` on `Γ₁(N)` that vanishes nowhere on `ℍ` with
