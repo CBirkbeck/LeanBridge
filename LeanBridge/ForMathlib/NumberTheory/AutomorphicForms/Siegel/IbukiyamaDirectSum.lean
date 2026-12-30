@@ -17,7 +17,10 @@ inclusion: the forms are algebraically independent, the sum of the products of t
 polynomial ring is direct, and it lies in the module of forms. So each statement is equivalent to
 the inclusion of the module of forms in that sum, which the induction along the diagonal of
 `DiagonalInduction.lean` proves on `Γ₀(2)` (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure`, in
-`IbukiyamaLevelTwoStructure.lean`); on `Γ₀(3)` it is not proved.
+`IbukiyamaLevelTwoStructure.lean`) and on `Γ₀(3)`
+(`SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreeStructure` and
+`SiegelUpperHalfSpace.IbukiyamaThree.gamma0ThreePsi3Structure`, in
+`IbukiyamaLevelThreeStructure.lean`).
 
 The sums are direct by parity in `z`. The element `r = (U, 0; 0, U)` of `P(ℤ) ⊆ Γ₀(N)`, with
 `U = diag(1, -1)`, maps `(τ, z; z, ω)` to `(τ, -z; -z, ω)`, with `det (CΩ + D) = det U = -1`, so
