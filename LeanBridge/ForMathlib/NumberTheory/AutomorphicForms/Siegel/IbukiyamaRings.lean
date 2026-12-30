@@ -247,11 +247,13 @@ the sum lies in `M_*(Γ₀(4))`
 `SiegelUpperHalfSpace.Ibukiyama.f11_comp_double_mem_cuspForms`, in
 `IbukiyamaLevelFourCuspForm.lean`. So the statement comes down to the inclusion of `M_*(Γ₀(4))` in
 the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup`, in the same file), which
-is not proved. It follows from `f₁₁(2Ω)² ∈ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω)]` and
+follows from `f₁₁(2Ω)² ∈ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω)]` and
 `M_*(Γ₀^{ψ₄}(4)) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω), f₁₁(2Ω)]`
 (`SiegelUpperHalfSpace.Ibukiyama.gradedModularForms_gamma0_four_le_iSup`, in
 `IbukiyamaLevelFourGrading.lean`), so the statement follows from the theorem on `Γ₀(4)` with the
-character `ψ₄` (`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`). -/
+character `ψ₄` (`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`).
+The statement is proved in `IbukiyamaLevelFourStructure.lean`
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure`). -/
 structure Gamma0FourStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 4)
   X_comp_double_mem : X ∘ double ∈ scalarModularForms 2 (gamma0 4)

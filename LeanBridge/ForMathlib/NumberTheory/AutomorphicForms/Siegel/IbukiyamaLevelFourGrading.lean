@@ -13,8 +13,8 @@ and Ibukiyama on `Γ₀(4)` (`mf.siegel.family.gamma0_4`) to the inclusion
 (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le` and
 `SiegelUpperHalfSpace.Ibukiyama.gamma0FourStructure_iff_le_iSup`). This file proves that the first
 two inclusions give the other two, so that the first theorem amounts to them and implies the second.
-Of the first inclusion, only `f₁₁(2Ω)² ∈ R` is used. The first two inclusions rest on dimension
-formulas and are not proved.
+Of the first inclusion, only `f₁₁(2Ω)² ∈ R` is used. The first two inclusions are proved in
+`IbukiyamaLevelFourStructure.lean`, by the induction along the diagonal.
 
 Let `E = B + Y(2Ω) B` and `O = f₁(2Ω) B + f₃(2Ω) B`. As `f₁(2Ω)² = f₂(2Ω)`, `f₁(2Ω) f₃(2Ω) = Y(2Ω)`
 and `f₃(2Ω)² ∈ E` by the relation of weight 6 for `K(2Ω)`
@@ -339,8 +339,11 @@ lemma gradedModularForms_gamma0_four_le_iSup
 inclusions** (LMFDB `mf.siegel.family.gamma0_4_psi_4`):
 `⊕_k M_k(Γ₀(4), ψ₄^k) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω)]` and
 `M_*(Γ₀^{ψ₄}(4)) ⊆ ℂ[f₁(2Ω), X, X(2Ω), f₃(2Ω), f₁₁(2Ω)]`, which give the decomposition of
-`⊕_k M_{2k}(Γ₀(4), ψ₄)` (`SiegelUpperHalfSpace.Ibukiyama.evenWeightModularForms_le_iSup`). Both rest
-on dimension formulas and are not proved. -/
+`⊕_k M_{2k}(Γ₀(4), ψ₄)` (`SiegelUpperHalfSpace.Ibukiyama.evenWeightModularForms_le_iSup`). Both are
+proved by the induction along the diagonal
+(`SiegelUpperHalfSpace.Ibukiyama.iSup_modularForms_psi4_pow_le_adjoin_toSubmodule` and
+`SiegelUpperHalfSpace.Ibukiyama.gradedModularForms_gamma0Psi4_le_adjoin_toSubmodule`, in
+`IbukiyamaLevelFourStructure.lean`). -/
 lemma gamma0FourPsiFourStructure_iff_le_and_le : Gamma0FourPsiFourStructure ↔
     ⨆ k : ℕ, modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 4) (psi4Rat (Fin 2) ^ k) ≤
         (Algebra.adjoin ℂ {f1 ∘ double, X, X ∘ double, f3 ∘ double}).toSubmodule ∧

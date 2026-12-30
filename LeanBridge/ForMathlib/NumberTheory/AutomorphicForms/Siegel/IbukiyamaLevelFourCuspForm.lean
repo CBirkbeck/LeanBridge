@@ -12,9 +12,9 @@ This is the cusp condition in the field `f11_comp_double_mem` of
 `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure`, so each of these statements is
 equivalent to the inclusions of modules of forms in the sums and rings on its right. In
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading`, the
-inclusions of `⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the two rings, which rest on dimension
-formulas and are not proved, give the others, so the second statement amounts to them and implies
-the first.
+inclusions of `⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the two rings give the others, so the
+second statement amounts to them and implies the first. Both inclusions, and so both statements, are
+proved in `IbukiyamaLevelFourStructure.lean`.
 
 * `χ₅` is a cusp form on `Γ[2]`. As `diag(τ', it) = 2 diag(τ'/2, it/2)`, the bounds on the theta
   constants at `2 diag(τ', it)` show that the factor `θ₀₁₀₀` of `χ₅` tends to `0` along

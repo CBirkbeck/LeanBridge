@@ -39,9 +39,12 @@ cusp condition at every cusp in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourCuspForm`, which
 reduces the statement to the other inclusions
 (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le`). Of these, the inclusions of
-`⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the rings, which are not proved, give the third, in
+`⊕_k M_k(Γ₀(4), ψ₄^k)` and `M_*(Γ₀^{ψ₄}(4))` in the rings give the third, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading`
-(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`).
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`). They are proved by the
+induction along the diagonal, and with them the structure theorem
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure`), in
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourStructure`.
 
 ## Main definitions
 
@@ -493,8 +496,11 @@ forms in the rings and the sum (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFou
 in the same file). The inclusions in the rings give the one in the sum without the theorem on
 `Γ₀(4)`, as `f₃² ∈ B + Y(2Ω) B` by a relation of weight 6 for `K(2Ω)`, so the statement comes down
 to them (`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure_iff_le_and_le`, in
-`IbukiyamaLevelFourGrading.lean`), which are not proved, and it implies the theorem on `Γ₀(4)`
-(`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`). -/
+`IbukiyamaLevelFourGrading.lean`), and it implies the theorem on `Γ₀(4)`
+(`SiegelUpperHalfSpace.Ibukiyama.Gamma0FourPsiFourStructure.gamma0FourStructure`). The two
+inclusions, and so the statement, are proved by the induction along the diagonal
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0FourPsiFourStructure`, in
+`IbukiyamaLevelFourStructure.lean`). -/
 structure Gamma0FourPsiFourStructure : Prop where
   f1_comp_double_mem :
     f1 ∘ double ∈ modularForms (TauCeti.detPowerRep ℂ 2 1) (gamma0 4) (psi4Rat (Fin 2))

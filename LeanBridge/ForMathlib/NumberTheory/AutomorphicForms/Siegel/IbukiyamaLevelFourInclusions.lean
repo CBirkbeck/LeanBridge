@@ -15,9 +15,9 @@ these are the statements `SiegelUpperHalfSpace.Ibukiyama.Gamma0FourStructure` an
 on the right lies in the module on the left, as a product of modular forms is a modular form of the
 sum of their weights with the product of their characters, and `ψ₄² = 1`. The other parts of the two
 statements are proved, the cusp condition for `f₁₁(2Ω)` in `IbukiyamaLevelFourCuspForm.lean`, so
-each statement is equivalent to the inclusions of the modules on the left in the right-hand sides,
-which rest on dimension formulas; the equivalences here keep the cusp condition, which
-`IbukiyamaLevelFourCuspForm.lean` drops.
+each statement is equivalent to the inclusions of the modules on the left in the right-hand sides;
+the equivalences here keep the cusp condition, which `IbukiyamaLevelFourCuspForm.lean` drops. Both
+statements are proved in `IbukiyamaLevelFourStructure.lean`.
 
 ## Main results
 
