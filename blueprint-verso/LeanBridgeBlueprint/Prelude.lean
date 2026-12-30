@@ -73,6 +73,7 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityNonNormal
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.HurwitzCurves
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Hyperelliptic
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuartic
+import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.KleinQuarticScheme
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.LocallySolvable
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy
 import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyRiemannSurface
