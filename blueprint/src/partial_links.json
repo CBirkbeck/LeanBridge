@@ -2127,19 +2127,8 @@
     "SiegelUpperHalfSpace.Ibukiyama.Z": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
     "SiegelUpperHalfSpace.Ibukiyama.K": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
     "SiegelUpperHalfSpace.Ibukiyama.chi19": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings",
-    "SiegelUpperHalfSpace.Ibukiyama.X_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
-    "SiegelUpperHalfSpace.Ibukiyama.Y_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
-    "SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRelation",
-    "SiegelUpperHalfSpace.Ibukiyama.K_mem_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0",
-    "SiegelUpperHalfSpace.thetaConstant_pow_four_sub_eq_one_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.RiemannThetaRelation",
-    "SiegelUpperHalfSpace.Ibukiyama.chi19_mem_cuspForms": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19Cusp",
     "SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19NeZero",
-    "SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoGenerators",
-    "SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaDirectSum",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_iSup_eq": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaDirectSum",
-    "SiegelUpperHalfSpace.Ibukiyama.iSup_le_gradedModularForms_gamma0_two": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaDirectSum",
-    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaDirectSum"
+    "SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelTwoStructure"
   },
   "mf.siegel.family.gamma0_3": {
     "SiegelUpperHalfSpace.IbukiyamaThree.Gamma0ThreeStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree",
