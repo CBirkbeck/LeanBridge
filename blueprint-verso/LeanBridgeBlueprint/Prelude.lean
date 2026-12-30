@@ -506,6 +506,11 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeOperator
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HeckeTensorProduct
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.HolomorphicRational
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaGamma0
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourStructure
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaPsiFour
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaRings
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaStructureTheorem
@@ -541,6 +546,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelEisenste
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SiegelLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SimilitudeSlash
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SlashHolomorphy
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstant
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.TranslationLattice
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.UpperHalfSpace
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.VectorKlingenEisenstein
