@@ -11,7 +11,8 @@ The graded rings of Siegel modular forms of degree 2 on the congruence subgroups
 of `Sp(4, ℤ)` were determined by Ibukiyama, Aoki and Hayashida. Their generators are polynomials in
 the ten even theta constants `θ_{abcd}` of degree 2 (`thetaConstant`), evaluated at `Ω` or at `2Ω`,
 and the rings are free modules over polynomial rings in four algebraically independent generators.
-The structure theorems rest on dimension formulas; they are stated here, not proved.
+The structure theorems are stated here and proved, by the induction along the diagonal, in
+`IbukiyamaLevelTwoStructure.lean` and `IbukiyamaLevelFourStructure.lean`.
 
 The formulas of the knowls were checked numerically: `X`, `Y`, `Z`, `K` transform as modular forms
 of weights 2, 4, 4, 6 under generators of `Γ₀(2)`, and `X`, `X(2Ω)`, `f₂(2Ω)`, `K(2Ω)`, `Y(2Ω)`,
@@ -213,14 +214,16 @@ noncomputable def f1 : SiegelUpperHalfSpace (Fin 2) → ℂ :=
 /-- **Ibukiyama's theorem on `Γ₀(2)`** (LMFDB `mf.siegel.family.gamma0_2`), as a statement: `X`,
 `Y`, `Z`, `K` are modular forms of weights 2, 4, 4, 6 on `Γ₀(2)` and `χ₁₉` is a cusp form of weight
 19, the forms `X`, `Y`, `Z`, `K` are algebraically independent, and the graded ring of modular forms
-on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of Ibukiyama, whose
-proof rests on dimension formulas. Its first five fields are proved, so it is equivalent to the last
+on `Γ₀(2)` is `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`. It is a theorem of Ibukiyama
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure`, in `IbukiyamaLevelTwoStructure.lean`). Its
+first five fields are proved, so it is equivalent to the last
 (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff`), of which the algebraic independence of
 `X`, `Y`, `Z`, `K` (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`, in
 `IbukiyamaLevelTwoGenerators.lean`) and the directness of the sum
 (`SiegelUpperHalfSpace.Ibukiyama.iSupIndep_one_chi19`, in `IbukiyamaDirectSum.lean`) are proved: it
 comes down to the inclusion of `M_*(Γ₀(2))` in the sum
-(`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup`), which is not proved. -/
+(`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure_iff_le_iSup`), proved by the induction along the
+diagonal of Aoki and Ibukiyama. -/
 structure Gamma0TwoStructure : Prop where
   X_mem : X ∈ scalarModularForms 2 (gamma0 2)
   Y_mem : Y ∈ scalarModularForms 4 (gamma0 2)

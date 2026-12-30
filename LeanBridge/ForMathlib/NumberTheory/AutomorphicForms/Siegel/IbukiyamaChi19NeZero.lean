@@ -211,11 +211,15 @@ noncomputable def factorX : ℂ :=
   jacobiTheta w ^ 4 * (2 - modularLambda w) / 2
 
 variable (w) in
-private noncomputable def factorY : ℂ :=
+/-- The function `θ₃(w)⁸(1 - λ(w))`: `Y(τ, 0; 0, ω) = factorY τ * factorY ω` at the diagonal points
+of `ℋ₂` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_zero_Y`). -/
+noncomputable def factorY : ℂ :=
   jacobiTheta w ^ 8 * (1 - modularLambda w)
 
 variable (w) in
-private noncomputable def factorZ : ℂ :=
+/-- The function `θ₃(w)⁸λ(w)²/128`: `Z(τ, 0; 0, ω) = factorZ τ * factorZ ω` at the diagonal points
+of `ℋ₂` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_zero_Z`). -/
+noncomputable def factorZ : ℂ :=
   jacobiTheta w ^ 8 * modularLambda w ^ 2 / 128
 
 lemma taylorCoeff_zero_X : taylorCoeff X 0 τ ω = factorX τ * factorX ω := by
@@ -224,14 +228,16 @@ lemma taylorCoeff_zero_X : taylorCoeff X 0 τ ω = factorX τ * factorX ω := by
     jacobiThetaFour_pow_four, factorX]
   ring1
 
-private lemma taylorCoeff_zero_Y : taylorCoeff Y 0 τ ω = factorY τ * factorY ω := by
+/-- On the diagonal, `Y` is `factorY ⊗ factorY`, by `θ₄⁴ = (1 - λ)θ₃⁴`. -/
+lemma taylorCoeff_zero_Y : taylorCoeff Y 0 τ ω = factorY τ * factorY ω := by
   rw [taylorCoeff_zero]
   simp [Y, theta_diagonalPoint, thetaDiag_zero_zero, thetaDiag_zero_one, factorY]
   linear_combination jacobiTheta τ ^ 4 * jacobiTheta ω ^ 4 * (jacobiThetaFour 0 ω ^ 4 *
     jacobiThetaFour_pow_four τ + (1 - modularLambda τ) * jacobiTheta τ ^ 4 *
     jacobiThetaFour_pow_four ω)
 
-private lemma taylorCoeff_zero_Z : taylorCoeff Z 0 τ ω = factorZ τ * factorZ ω := by
+/-- On the diagonal, `Z` is `factorZ ⊗ factorZ`, by `θ₂⁴ = λθ₃⁴` and `θ₄⁴ = (1 - λ)θ₃⁴`. -/
+lemma taylorCoeff_zero_Z : taylorCoeff Z 0 τ ω = factorZ τ * factorZ ω := by
   rw [taylorCoeff_zero]
   simp [Z, theta_diagonalPoint, thetaDiag_zero_zero, thetaDiag_zero_one, thetaDiag_one_zero,
     mul_pow, jacobiThetaTwo_pow_four, jacobiThetaFour_pow_four, factorZ]
@@ -371,7 +377,10 @@ private lemma pow_mul_deriv_modularLambda_ne_zero (hw : 0 < w.im) (h : deriv mod
   mul_ne_zero (mul_ne_zero (pow_ne_zero 3 (modularLambda_ne_zero hw))
     (sub_ne_zero.mpr (modularLambda_ne_one hw).symm)) h
 
-private lemma exists_taylorCoeff_one_chi19_ne_zero : ∃ τ ω : ℍ, taylorCoeff chi19 1 τ ω ≠ 0 := by
+/-- The coefficient of `z` in `χ₁₉` along the diagonal does not vanish at some point `(τ, ω)`: near
+a point `τ` with `λ′(τ) ≠ 0`, neither `λ(ω) - λ(τ)` nor `λ(τ) + λ(ω) - λ(τ)λ(ω)` vanishes at
+`ω ≠ τ`. -/
+lemma exists_taylorCoeff_one_chi19_ne_zero : ∃ τ ω : ℍ, taylorCoeff chi19 1 τ ω ≠ 0 := by
   rcases exists_deriv_modularLambda_ne_zero with ⟨τ, h⟩
   have h₁ : ∀ᶠ v in 𝓝[≠] (τ : ℂ), modularLambda v ≠ modularLambda τ :=
     (hasDerivAt_modularLambda τ).eventually_ne h

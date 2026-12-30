@@ -13,7 +13,8 @@ comes down to its last field: `X`, `Y`, `Z`, `K` are algebraically independent, 
 `IbukiyamaLevelTwoGenerators.lean` proves
 (`SiegelUpperHalfSpace.Ibukiyama.algebraicIndependent_X_Y_Z_K`), and
 `M_*(Γ₀(2)) = ℂ[X, Y, Z, K] ⊕ χ₁₉ ℂ[X, Y, Z, K]`, of which `IbukiyamaDirectSum.lean` proves all but
-the inclusion of `M_*(Γ₀(2))` in the sum. The form `χ₁₉` is nonzero by
+the inclusion of `M_*(Γ₀(2))` in the sum, which `IbukiyamaLevelTwoStructure.lean` proves, and with
+it the theorem (`SiegelUpperHalfSpace.Ibukiyama.gamma0TwoStructure`). The form `χ₁₉` is nonzero by
 `SiegelUpperHalfSpace.Ibukiyama.chi19_ne_zero`; its normalisation in the LMFDB is not proved here.
 
 ## Main results
