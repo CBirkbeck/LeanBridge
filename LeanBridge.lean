@@ -914,6 +914,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoTaylo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWeightFour
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWeightZero
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWitt
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DiagonalInduction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DirectSum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DiscreteProperAction
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.EisensteinSubspace
@@ -956,6 +957,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDiagonal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourDirectSum
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGraded
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGrading
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourInclusions
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelThree
@@ -1020,6 +1022,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MinimalLevel
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MiyawakiConjecture
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.MiyawakiLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularForm
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularFormsGraded
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ModularFormsMul
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParabolicDecomposition
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ParamodularArithmetic
@@ -1382,6 +1385,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaMultiplier
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQSeries
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotient
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotientCusp
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotientGamma1
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.EtaQuotientLevelTwo
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.CharPoly
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Conjugate
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Division
@@ -1392,6 +1397,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Gamma1
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Holomorphic
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.LevelOne
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GaloisAction.Trace
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma0Generators
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1Index
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1TwoGenerators
@@ -1518,6 +1524,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceBoundExists
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.TraceForm
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.NonvanishingDivision
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.PlusMinusSubspace
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.QExpansionOrder
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.CuspForm
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.Discriminant
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LFunction
