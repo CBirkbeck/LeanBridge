@@ -4071,7 +4071,6 @@
     "LeanBridge.IntegralLattice.not_isAdditivelyIndecomposable_typeARootLattice_two": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "TauCeti.IntegralLattice.IsOrthogonallyIndecomposable.isAdditivelyIndecomposable_of_isUnimodular": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "LeanBridge.IntegralLattice.isAdditivelyIndecomposable_iff_of_finrank_le_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification",
-    "TauCeti.IntegralLattice.IsAdditivelyIndecomposable.nonempty_isometry_of_finrank_le_eight": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification",
     "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_of_finrank_eq_one": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "LeanBridge.IntegralLattice.isOrthogonallyIndecomposable_typeE₈RootLattice": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse",
     "TauCeti.IntegralLattice.IsRootLattice.isAdditivelyIndecomposable_iff_of_one_lt_form_self": "LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual"
@@ -6364,10 +6363,7 @@
     "NumberField.galoisClosure_eq_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
     "NumberField.isSibling_of_dedekindZeta_eq": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
     "NumberField.hasArithmeticallyEquivalentSibling_iff": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
-    "NumberField.hasArithmeticallyEquivalentSibling_qEighthRootThree": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants",
-    "LeanBridge.completedDedekindZeta_one_sub": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
-    "LeanBridge.meromorphicOrderAt_dedekindZetaC_zero": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
-    "LeanBridge.meromorphicOrderAt_dedekindZetaC_neg_one": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation"
+    "NumberField.hasArithmeticallyEquivalentSibling_qEighthRootThree": "LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentInvariants"
   },
   "nf.class_number_formula": {
     "NumberField.ClassNumberFormula": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation",

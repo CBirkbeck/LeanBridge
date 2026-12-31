@@ -155,7 +155,7 @@ An *isogeny* of {bpref "ag.abelian_variety"}[abelian varieties] is a surjective 
 
 Two abelian varieties are *isogenous* if there is an isogeny between them. This defines an equivalence relation on the set of isomorphism classes.  Equivalence classes are called {bpref "av.isogeny_class"}[isogeny classes].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_mulBy_of_ne_zero`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Tau Ceti · LeanBridge): `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence`, `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual`.
 
 Tau Ceti Review: [`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`](https://taucetiproject.org/review/#/d/TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny).
 

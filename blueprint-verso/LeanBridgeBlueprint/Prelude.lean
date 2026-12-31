@@ -835,7 +835,6 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentIn
 import LeanBridge.ForMathlib.NumberTheory.NumberField.ArithmeticallyEquivalentOctic
 import LeanBridge.ForMathlib.NumberTheory.NumberField.CompletionRootField
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaContinuation
-import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation
 import LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EmbeddingGenerator
 import LeanBridge.ForMathlib.NumberTheory.NumberField.EuclideanImaginaryQuadratic
