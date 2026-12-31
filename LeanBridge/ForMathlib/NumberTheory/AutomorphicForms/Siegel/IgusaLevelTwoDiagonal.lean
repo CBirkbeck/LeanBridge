@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoLeadingForm
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GammaTwoForms
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.NonvanishingDivision
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.SymmetricTensors
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
 
 /-!
@@ -16,13 +17,19 @@ modular forms of weight 2 on `Γ(2)`. As `θ₃⁴ → 1` and `(θ₃⁴ - θ₄
 on `Γ[2]` whose Taylor coefficients `f_i` along the diagonal vanish for `i < ν`, and let
 `n = ⌈ν / 4⌉`, or `⌈(ν + 3) / 4⌉` if `k` is odd. Then `f_ν(τ, ·) ∣_{k + ν} σ = O(e^{-πn Im(ω)})` at
 `i∞` for every `σ ∈ SL(2, ℤ)`, which is `O((η¹² ∣_6 σ)^n)`, so `f_ν(τ, ·) / η¹²ⁿ` is a modular form
-of weight `k + ν - 6n` on `Γ(2)`. If `k + ν < 6n`, it is zero, and so is `f_ν`.
+of weight `k + ν - 6n` on `Γ(2)`. If `k + ν < 6n`, it is zero, and so is `f_ν`. Otherwise, if
+`k + ν = 6n + 2j`, then `f_ν(τ, ω) / (η(τ)¹² η(ω)¹²)^n` is a modular form of weight `2j` on `Γ(2)`
+in `ω`, and in `τ` as well by the swap of the variables, so it is a homogeneous polynomial of degree
+`j` in the four Segre products `θ₃⁴(τ) θ₃⁴(ω)`, `θ₃⁴(τ) θ₄⁴(ω)`, `θ₄⁴(τ) θ₃⁴(ω)` and
+`θ₄⁴(τ) θ₄⁴(ω)`. If `2k < ν`, then `k + i < 6n` holds at every `i ≥ ν` as well, so every `f_i`
+vanishes and `F = 0`.
 
 ## Main definitions
 
 * `SiegelUpperHalfSpace.IgusaLevelTwo.thetaThreeFourth`: `θ₃⁴`, a modular form of weight 2 on
   `Γ(2)`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.thetaFourFourth`: `θ₄⁴`, a modular form of weight 2 on `Γ(2)`.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.segre`: the four Segre products of `θ₃⁴` and `θ₄⁴`.
 
 ## Main results
 
@@ -30,6 +37,11 @@ of weight `k + ν - 6n` on `Γ(2)`. If `k + ν < 6n`, it is zero, and so is `f_�
   forms of weight `w` on `Γ(2)` are combinations of the monomials `θ₃^{4a} θ₄^{4i}` with
   `2a + 2i = w`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.taylorCoeff_eq_zero_of_lt`: `f_ν = 0` if `k + ν < 6n`.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.exists_taylorCoeff_eq_pow_mul_aeval`: if `k + ν = 6n + 2j`,
+  then `f_ν` is `(η(τ)¹² η(ω)¹²)^n` times a homogeneous polynomial of degree `j` in the Segre
+  products.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.eq_zero_of_two_mul_lt`: `F = 0` if `f_i = 0` for every `i < ν`
+  and `2k < ν`.
 
 ## References
 
@@ -38,9 +50,11 @@ of weight `k + ν - 6n` on `Γ(2)`. If `k + ν < 6n`, it is zero, and so is `f_�
 
 open Filter Real Topology UpperHalfPlane TauCeti
 
+open MvPolynomial (aeval)
+
 open scoped MatrixGroups ModularForm
 
-variable {k : ℤ} {ν n : ℕ} (σ : SL(2, ℤ)) {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {τ ω : ℍ}
+variable {k : ℤ} {ν n j : ℕ} (σ : SL(2, ℤ)) {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {τ ω : ℍ}
 
 namespace SiegelUpperHalfSpace.IgusaLevelTwo
 
@@ -130,5 +144,69 @@ lemma taylorCoeff_eq_zero_of_lt (hF : F ∈ scalarModularForms k principal)
           isBigO_taylorCoeff_slash_etaTwelve_pow σ τ hF hν hn)) ω
   exact (div_eq_zero_iff.mp h₁).resolve_right
     (pow_ne_zero _ (ModularForm.etaTwelve_apply_ne_zero ω))
+
+variable (τ ω) in
+/-- **The Segre products** `θ₃⁴(τ) θ₃⁴(ω)`, `θ₃⁴(τ) θ₄⁴(ω)`, `θ₄⁴(τ) θ₃⁴(ω)` and `θ₄⁴(τ) θ₄⁴(ω)` of
+`θ₃⁴` and `θ₄⁴`. -/
+noncomputable def segre : Fin 4 → ℂ :=
+  ![jacobiTheta τ ^ 4 * jacobiTheta ω ^ 4, jacobiTheta τ ^ 4 * jacobiThetaFour 0 ω ^ 4,
+    jacobiThetaFour 0 τ ^ 4 * jacobiTheta ω ^ 4, jacobiThetaFour 0 τ ^ 4 * jacobiThetaFour 0 ω ^ 4]
+
+variable (τ) in
+/-- The leading form `f_ν(τ, ·)` divided by `(η(τ)¹² η¹²)^n`, a modular form of weight `2j` on
+`Γ(2)` if `k + ν = 6n + 2j`. -/
+private noncomputable def leadingQuotient (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0)
+    (hn : n = if Even k then (ν + 3) / 4 else (ν + 6) / 4) (hj : k + ν = 6 * n + 2 * j) :
+    ModularForm (CongruenceSubgroup.Gamma 2) (2 * j : ℕ) :=
+  ((ModularForm.etaTwelve τ ^ n)⁻¹ • ModularForm.divPow (Subgroup.map_le_range _ _)
+    ModularForm.etaTwelve_apply_ne_zero (f := leadingFormGamma2 hF hν τ) fun σ ↦
+      (isBigO_taylorCoeff_slash_etaTwelve_pow σ τ hF hν hn).congr_left fun _ ↦ rfl).mcast (by omega)
+
+/-- The value `f_ν(τ, ω) / (η(τ)¹² η(ω)¹²)^n` of `leadingQuotient`. -/
+private lemma leadingQuotient_apply (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0)
+    (hn : n = if Even k then (ν + 3) / 4 else (ν + 6) / 4) (hj : k + ν = 6 * n + 2 * j) :
+    leadingQuotient τ hF hν hn hj ω =
+      taylorCoeff F ν τ ω / (ModularForm.etaTwelve τ ^ n * ModularForm.etaTwelve ω ^ n) := by
+  simp [leadingQuotient]
+  ring1
+
+/-- **The leading Taylor coefficient is a polynomial in the Segre products**: if `f_i = 0` for every
+`i < ν`, `n = ⌈ν / 4⌉`, or `⌈(ν + 3) / 4⌉` if `k` is odd, and `k + ν = 6n + 2j`, then `f_ν(τ, ω)` is
+`(η(τ)¹² η(ω)¹²)^n` times a homogeneous polynomial of degree `j` in the four Segre products of `θ₃⁴`
+and `θ₄⁴`, as `f_ν(τ, ω) / (η(τ)¹² η(ω)¹²)^n` is a modular form of weight `2j` on `Γ(2)` in each
+variable. -/
+lemma exists_taylorCoeff_eq_pow_mul_aeval (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0)
+    (hn : n = if Even k then (ν + 3) / 4 else (ν + 6) / 4) (hj : k + ν = 6 * n + 2 * j) :
+    ∃ P : MvPolynomial (Fin 4) ℂ, P.IsHomogeneous j ∧
+      ∀ τ ω, taylorCoeff F ν τ ω = (η τ ^ 12 * η ω ^ 12) ^ n * aeval (segre τ ω) P := by
+  have hg (ω : ℍ) : ∃ f : ModularForm (CongruenceSubgroup.Gamma 2) (2 * j : ℕ), ∀ τ,
+      f τ = leadingQuotient τ hF hν hn hj ω := by
+    refine ⟨(-1 : ℂ) ^ k • leadingQuotient ω (slash_mem_scalarModularForms_principal
+      SymplecticGroup.coordSwap hF) (fun i hi _ _ ↦ by
+        rw [taylorCoeff_slash_coordSwap, hν i hi, mul_zero]) hn hj, fun τ ↦ ?_⟩
+    rw [smul_apply, leadingQuotient_apply, leadingQuotient_apply, taylorCoeff_slash_coordSwap,
+      smul_eq_mul, ← mul_div_assoc, ← mul_assoc, ← mul_zpow]
+    simp [mul_comm]
+  rcases ModularForm.exists_isHomogeneous_forall_apply_eq_aeval_segre two_pos
+    (mem_span_thetaThreeFourth_pow_mul_thetaFourFourth_pow (2 * j)) hg with ⟨P, hP, hPg⟩
+  refine ⟨P, by simpa using hP, fun τ ω ↦ ?_⟩
+  have h : taylorCoeff F ν τ ω / (ModularForm.etaTwelve τ ^ n * ModularForm.etaTwelve ω ^ n) =
+      aeval (segre τ ω) P :=
+    (leadingQuotient_apply hF hν hn hj).symm.trans (hPg τ ω)
+  rw [div_eq_iff (mul_ne_zero (pow_ne_zero n (ModularForm.etaTwelve_apply_ne_zero τ))
+    (pow_ne_zero n (ModularForm.etaTwelve_apply_ne_zero ω)))] at h
+  rw [h, ModularForm.etaTwelve_apply, ModularForm.etaTwelve_apply]
+  ring1
+
+/-- **A form on `Γ[2]` that vanishes to an order greater than twice its weight along the diagonal is
+zero**: if `f_i = 0` for every `i < ν` and `2k < ν`, then `F = 0`, as `k + i < 6n` at every `i ≥ ν`
+and `taylorCoeff_eq_zero_of_lt` makes every `f_i` vanish in turn. -/
+lemma eq_zero_of_two_mul_lt (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (h : 2 * k < ν) : F = 0 :=
+  eq_zero_of_taylorCoeff hF.1 fun i ↦ i.strong_induction_on fun m ih ↦ (lt_or_ge m ν).elim (hν m)
+    fun _ _ _ ↦ taylorCoeff_eq_zero_of_lt hF ih rfl (by split_ifs <;> omega)
 
 end SiegelUpperHalfSpace.IgusaLevelTwo

@@ -1,7 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.LevelOne.SymmetricPair
 
 /-!
-# Symmetric and antisymmetric families of modular forms in two generators
+# Families of modular forms in two generators
 
 Let `Γ` be a group for which `M_w(Γ)` is finite-dimensional, and let `p` and `c` be functions on
 `ℍ`, of weights `w_p > 0` and `w_c = e w_p`, such that every modular form of weight `w` on `Γ` is a
@@ -10,7 +10,10 @@ modular forms on `Γ₁(N)` for `N = 2, 3, 4` (`ModularForm.mem_span_pow_mul_pow
 be a family of modular forms, for `τ ∈ ℍ`. If it is symmetric, `g τ ω = g ω τ`, then `g τ ω` is a
 polynomial in `p(τ) p(ω)`, `c(τ) c(ω)` and `p(τ)^e c(ω) + c(τ) p(ω)^e`, weighted homogeneous of
 weight `w` for the weights `w_p, w_c, w_c`. If it is antisymmetric, `g τ ω = -g ω τ`, then `g τ ω`
-is `p(τ)^e c(ω) - c(τ) p(ω)^e` times such a polynomial of weight `w - w_c`.
+is `p(τ)^e c(ω) - c(τ) p(ω)^e` times such a polynomial of weight `w - w_c`. If `e = 1` and `g` is
+modular in `τ` as well, so that `τ ↦ g τ ω` is a modular form of weight `w` for every `ω`, then
+`g τ ω` is a homogeneous polynomial of degree `w / w_p` in the four Segre products `p(τ) p(ω)`,
+`p(τ) c(ω)`, `c(τ) p(ω)` and `c(τ) c(ω)`.
 
 A linear form of the second variable of `g` is a modular form in the first
 (`ModularForm.exists_forall_apply_eq_dual`), so in a basis `(b_k)` of `M_w(Γ)` one has
@@ -19,13 +22,19 @@ A linear form of the second variable of `g` is a modular form in the first
 For `i ≤ j = i + n` one has `a = b + e n`, and with `x = p(τ)^e c(ω)` and `y = c(τ) p(ω)^e` the
 symmetrised product is `(p(τ) p(ω))^b (c(τ) c(ω))^i (x^n ± y^n)`. Since
 `x y = (p(τ) p(ω))^e c(τ) c(ω)`, the sum `x^n + y^n` is a polynomial in `x + y` and `x y`, and the
-difference `x^n - y^n` is `x - y` times one.
+difference `x^n - y^n` is `x - y` times one. A family `g` that is modular in `τ` as well is half the
+sum of the symmetric family `g τ ω + g ω τ` and the antisymmetric family `g τ ω - g ω τ`. For
+`e = 1` the symmetrised products `(p(τ) p(ω))^b (c(τ) c(ω))^i (x^n ± y^n)` are homogeneous
+polynomials of degree `b + i + n` in the four Segre products, two of which are `x` and `y`, and so
+are both families.
 
 ## Main results
 
 * `ModularForm.exists_isWeightedHomogeneous_forall_apply_eq_aeval_of_symm`: the symmetric families.
 * `ModularForm.exists_isWeightedHomogeneous_forall_apply_eq_mul_aeval_of_antisymm`: the
   antisymmetric families.
+* `ModularForm.exists_isHomogeneous_forall_apply_eq_aeval_segre`: the families that are modular in
+  both variables, for `e = 1`.
 -/
 
 open Module MvPolynomial Submodule UpperHalfPlane
@@ -195,6 +204,43 @@ lemma exists_isWeightedHomogeneous_forall_apply_eq_mul_aeval_of_antisymm (hwp : 
     ring1
   rcases mem_map.mp (mem_of_forall_mem hwp he hW hS (fun τ ω ↦ (hg τ ω).trans (neg_one_mul _).symm)
     (by norm_num)) with ⟨P, hP, hPg⟩
+  exact ⟨P, hP, fun τ ω ↦ (congrFun (congrFun hPg τ) ω).symm⟩
+
+/-- **Families of modular forms in two generators that are modular in both variables**: if the
+monomials `p^a c^i` of weight `w_p a + w_p i = w` span `M_w(Γ)` and `w_p > 0`, then a family `g τ ω`
+of modular forms of weight `w` in `ω` that is a modular form of weight `w` in `τ` as well is a
+homogeneous polynomial of degree `w / w_p` in the Segre products `p(τ) p(ω)`, `p(τ) c(ω)`,
+`c(τ) p(ω)` and `c(τ) c(ω)`. -/
+lemma exists_isHomogeneous_forall_apply_eq_aeval_segre (hwp : 0 < wp)
+    (hS : ∀ f : ModularForm Γ w, ⇑f ∈ span ℂ {h | ∃ a i, wp * a + wp * i = w ∧ h = p ^ a * c ^ i})
+    (hg : ∀ ω, ∃ f : ModularForm Γ w, ∀ τ, f τ = g τ ω) : ∃ P : MvPolynomial (Fin 4) ℂ,
+      P.IsHomogeneous (w / wp) ∧
+        ∀ τ ω, g τ ω = aeval ![p τ * p ω, p τ * c ω, c τ * p ω, c τ * c ω] P := by
+  choose G hG using hg
+  let W : Submodule ℂ (ℍ → ℍ → ℂ) := (homogeneousSubmodule (Fin 4) ℂ (w / wp)).map
+    (LinearMap.pi fun τ ↦ LinearMap.pi fun ω ↦
+      (aeval ![p τ * p ω, p τ * c ω, c τ * p ω, c τ * c ω]).toLinearMap)
+  have hW (ε : ℂ) (b i n : ℕ) (hb : wp * b + wp * (i + n) = w) :
+      (fun τ ω ↦ (p ^ (b + 1 * n) * c ^ i) τ * (p ^ b * c ^ (i + n)) ω +
+        ε * ((p ^ (b + 1 * n) * c ^ i) ω * (p ^ b * c ^ (i + n)) τ)) ∈ W := by
+    have hd : w / wp = b + i + n := Nat.div_eq_of_eq_mul_left hwp (by rw [← hb]; ring1)
+    refine ⟨X 0 ^ b * X 3 ^ i * (X 1 ^ n + C ε * X 2 ^ n), hd ▸ ((isHomogeneous_X_pow 0 b).mul
+      (isHomogeneous_X_pow 3 i)).mul ((isHomogeneous_X_pow 1 n).add
+        (isHomogeneous_C_mul_X_pow ε 2 n)), ?_⟩
+    ext τ ω
+    simp
+    ring1
+  have h (ε : ℂ) (hε : ε * ε = 1) : (fun τ ω ↦ (g τ + ε • G τ) ω) ∈ W :=
+    mem_of_forall_mem hwp (mul_one wp).symm (hW ε) hS (fun τ ω ↦ by
+      simp [hG]
+      linear_combination -g τ ω * hε) hε
+  have h₁ : (fun τ ω ↦ g τ ω) =
+      (2⁻¹ : ℂ) • ((fun τ ω ↦ (g τ + (1 : ℂ) • G τ) ω) + fun τ ω ↦ (g τ + (-1 : ℂ) • G τ) ω) := by
+    ext τ ω
+    simp
+    ring1
+  rcases mem_map.mp (h₁ ▸ W.smul_mem 2⁻¹ (add_mem (h 1 (one_mul 1)) (h (-1) (by norm_num))))
+    with ⟨P, hP, hPg⟩
   exact ⟨P, hP, fun τ ω ↦ (congrFun (congrFun hPg τ) ω).symm⟩
 
 end ModularForm
