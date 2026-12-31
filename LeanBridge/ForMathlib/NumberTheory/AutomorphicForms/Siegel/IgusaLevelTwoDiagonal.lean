@@ -201,6 +201,18 @@ lemma exists_taylorCoeff_eq_pow_mul_aeval (hF : F ∈ scalarModularForms k princ
   rw [h, ModularForm.etaTwelve_apply, ModularForm.etaTwelve_apply]
   ring1
 
+/-- The case `j = 0` of `exists_taylorCoeff_eq_pow_mul_aeval`: if `f_i = 0` for every `i < ν`,
+`n = ⌈ν / 4⌉`, or `⌈(ν + 3) / 4⌉` if `k` is odd, and `k + ν = 6n`, then `f_ν(τ, ω)` is a constant
+times `(η(τ)¹² η(ω)¹²)^n`. -/
+lemma exists_taylorCoeff_eq_mul_pow (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0)
+    (hn : n = if Even k then (ν + 3) / 4 else (ν + 6) / 4) (hk : k + ν = 6 * n) :
+    ∃ c : ℂ, ∀ τ ω, taylorCoeff F ν τ ω = c * (η τ ^ 12 * η ω ^ 12) ^ n := by
+  rcases exists_taylorCoeff_eq_pow_mul_aeval hF hν hn (j := 0) (by omega) with ⟨P, hP, hPF⟩
+  refine ⟨P.coeff 0, fun τ ω ↦ ?_⟩
+  rw [hPF, MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp hP.totalDegree_le)]
+  simp [mul_comm]
+
 /-- **A form on `Γ[2]` that vanishes to an order greater than twice its weight along the diagonal is
 zero**: if `f_i = 0` for every `i < ν` and `2k < ν`, then `F = 0`, as `k + i < 6n` at every `i ≥ ν`
 and `taylorCoeff_eq_zero_of_lt` makes every `f_i` vanish in turn. -/
