@@ -981,6 +981,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaChi35
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaCuspForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaFiltration
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwo
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoDiagonal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoExpansion
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoLeadingForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoModularity
@@ -1409,6 +1410,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma0Generators
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1Index
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1TwoGenerators
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.GammaTwoForms
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.GrowthCondition
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.HeckeAlgebra
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.BaseChange
