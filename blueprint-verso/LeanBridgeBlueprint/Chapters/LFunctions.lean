@@ -677,7 +677,7 @@ and their functional equations
 appear in a two-paper series beginning in 1918 \[[MR:1544392](https://www.ams.org/mathscinet-getitem?mr=1544392)\]. It is only in the second of these
 papers (1920) that Hecke uses the  term "Gro&beta;encharaktere".
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `NumberField.dedekindZeta`, `TauCeti.LFunctions.dedekindZetaC`, `LeanBridge.analyticAt_dedekindZetaC`, `LeanBridge.completedDedekindZeta_one_sub`, `LeanBridge.dedekindZetaC_one_sub`, `TauCeti.GlobalNumberFields.HeckeCharacter`, `TauCeti.LFunctions.heckeLFunctionC`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (Mathlib · Tau Ceti · LeanBridge): `NumberField.dedekindZeta`, `TauCeti.LFunctions.dedekindZetaC`, `LeanBridge.analyticAt_dedekindZetaC`, `LeanBridge.completedDedekindZeta_one_sub`, `TauCeti.GlobalNumberFields.HeckeCharacter`, `TauCeti.LFunctions.heckeLFunctionC`.
 
 Tau Ceti Review: [`NumberField.dedekindZeta`](https://taucetiproject.org/review/#/d/NumberField.dedekindZeta), [`TauCeti.GlobalNumberFields.HeckeCharacter`](https://taucetiproject.org/review/#/d/TauCeti.GlobalNumberFields.HeckeCharacter).
 

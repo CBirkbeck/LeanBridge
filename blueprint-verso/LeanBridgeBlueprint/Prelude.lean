@@ -326,7 +326,6 @@ import LeanBridge.ForMathlib.LinearAlgebra.IntegralLattice.LevelGenusSymbol
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecomposition
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionClassification
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionConverse
-import LeanBridge.ForMathlib.LinearAlgebra.Lattice.AdditiveDecompositionDual
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Algebraic
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.Density
 import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
@@ -1834,7 +1833,6 @@ run_meta do
     "TauCeti.AlgebraicGeometry.AbelianVariety.GeometricEnd",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsGeometricallySimple",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.symm",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsomorphismClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealEndAlgebra",
     "TauCeti.AlgebraicGeometry.AbelianVariety.RealGeometricEndAlgebra",

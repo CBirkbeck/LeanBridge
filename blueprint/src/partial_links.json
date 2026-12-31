@@ -403,11 +403,13 @@
   "av.isogeny": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny": "TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyKernel",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous",
     "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
-    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass"
+    "TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isIsogeny_factorisationDual": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass",
+    "TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_congr": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Isogenous"
   },
   "av.squarefree": {
     "TauCeti.AlgebraicGeometry.AbelianVariety.IsSquarefree": "LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyDecomposition",
@@ -1798,7 +1800,6 @@
     "TauCeti.LFunctions.dedekindZetaC": "TauCeti.NumberTheory.LFunctions.DedekindZeta.Basic",
     "LeanBridge.analyticAt_dedekindZetaC": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke",
     "LeanBridge.completedDedekindZeta_one_sub": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
-    "LeanBridge.dedekindZetaC_one_sub": "LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaFunctionalEquation",
     "TauCeti.GlobalNumberFields.HeckeCharacter": "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Basic",
     "TauCeti.LFunctions.heckeLFunctionC": "TauCeti.NumberTheory.LFunctions.Hecke.Basic"
   },
