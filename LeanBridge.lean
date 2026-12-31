@@ -982,6 +982,7 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaCuspForms
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaFiltration
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwo
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoExpansion
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoLeadingForm
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoModularity
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaRing
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaSaitoKurokawa

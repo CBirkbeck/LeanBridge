@@ -65,7 +65,9 @@ lemma taylorCoeff_scaleSecond (h : (ω' : ℂ) = l * ω) :
     fin_cases a <;> fin_cases b <;> simp [ofEntries, h]
   rw [taylorCoeff, e.iteratedDeriv_eq i, taylorCoeff]
 
-private lemma isBigO_rexp_of_hasSum {d : ℕ → ℂ} {f : ℍ → ℂ} {m₀ : ℕ}
+/-- If `f(ω) = ∑_{m ≥ 0} d(m) e^{2πimω}` on `ℍ` with `d(m) = 0` for every `m < m₀`, then
+`f(ω) = O(e^{-2πm₀ Im(ω)})` as `Im(ω) → ∞`. -/
+lemma isBigO_rexp_of_hasSum {d : ℕ → ℂ} {f : ℍ → ℂ} {m₀ : ℕ}
     (hf : ∀ ω : ℍ, HasSum (fun m : ℕ ↦ d m * cexp (2 * π * I * m * ω)) (f ω))
     (hd : ∀ m < m₀, d m = 0) : f =O[atImInfty] fun ω ↦ rexp (-2 * π * m₀ * ω.im) := by
   have hs : Summable fun m : ℕ ↦ ‖d m‖ * rexp (-2 * π * m) :=

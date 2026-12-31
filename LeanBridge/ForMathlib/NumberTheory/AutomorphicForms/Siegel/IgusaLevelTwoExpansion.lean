@@ -110,6 +110,28 @@ lemma HasKoecherExpansion.scaleSecond (hG : HasKoecherExpansion G) :
   exact hT ⟨h₁, mul_nonneg l.cast_nonneg h₂,
     h₃.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left h₂ hl) (by linarith))⟩
 
+/-! ### The point `τ / 2` -/
+
+variable (τ) in
+/-- The point `τ / 2` of `ℍ`, the inverse of `SiegelUpperHalfSpace.Ibukiyama.twice`. -/
+noncomputable def half : ℍ :=
+  ⟨τ / 2, by simpa using τ.im_pos⟩
+
+/-- `SiegelUpperHalfSpace.Ibukiyama.twice` maps `τ / 2` to `τ`. -/
+lemma twice_half : Ibukiyama.twice (half τ) = τ :=
+  UpperHalfPlane.ext <| mul_div_cancel₀ (τ : ℂ) two_ne_zero
+
+/-- The point `τ / 2` tends to `i∞` as `τ` does. -/
+lemma tendsto_half_atImInfty : Tendsto half UpperHalfPlane.atImInfty UpperHalfPlane.atImInfty :=
+  tendsto_comap_iff.mpr <| (tendsto_comap.atTop_div_const two_pos).congr fun _ ↦ by simp [half]
+
+/-- Along the diagonal, the Taylor coefficients `f_i` of `F` at `(τ, ω)` are `2^{-i}` times those of
+`F(2Ω)` at `(τ / 2, ω / 2)`. -/
+lemma taylorCoeff_eq_inv_mul_comp_double :
+    taylorCoeff F i τ ω = (2 ^ i)⁻¹ * taylorCoeff (F ∘ double) i (half τ) (half ω) := by
+  rw [Ibukiyama.taylorCoeff_comp_double, twice_half, twice_half,
+    inv_mul_cancel_left₀ (pow_ne_zero i two_ne_zero)]
+
 namespace IgusaLevelTwo
 
 /-! ### The dual lattice of the translation lattice of `Γ[2]` -/
@@ -307,19 +329,6 @@ lemma degreeTwoCoeff_scaleSecond_comp_double_eq_zero_of_odd
 
 /-! ### Taylor coefficients along the diagonal -/
 
-variable (τ) in
-/-- The point `τ / 2` of `ℍ`, the inverse of `SiegelUpperHalfSpace.Ibukiyama.twice`. -/
-private noncomputable def half : ℍ :=
-  ⟨τ / 2, by simpa using τ.im_pos⟩
-
-private lemma twice_half : Ibukiyama.twice (half τ) = τ :=
-  UpperHalfPlane.ext <| mul_div_cancel₀ (τ : ℂ) two_ne_zero
-
-private lemma taylorCoeff_eq_inv_mul_comp_double :
-    taylorCoeff F i τ ω = (2 ^ i)⁻¹ * taylorCoeff (F ∘ double) i (half τ) (half ω) := by
-  rw [Ibukiyama.taylorCoeff_comp_double, twice_half, twice_half,
-    inv_mul_cancel_left₀ (pow_ne_zero i two_ne_zero)]
-
 private lemma extend_comp_double_half (hz : z.im ^ 2 < τ.im * ω.im) :
     extend (F ∘ double) !![(half τ : ℂ), z / 2; z / 2, half ω] = extend F !![(τ : ℂ), z; z, ω] := by
   have h : (z / 2).im ^ 2 < (half τ : ℂ).im * (half ω : ℂ).im := by
@@ -393,11 +402,10 @@ protected lemma mdifferentiable_taylorCoeff (hF : F ∈ scalarModularForms k pri
 /-- **The Taylor coefficients `f_ν(τ, ω)` of a Siegel modular form on `Γ[2]` are bounded as
 `ω → i∞`.** -/
 protected lemma isBoundedAtImInfty_taylorCoeff (hF : F ∈ scalarModularForms k principal) :
-    UpperHalfPlane.IsBoundedAtImInfty (taylorCoeff F ν τ) := by
-  have hu : Tendsto half UpperHalfPlane.atImInfty UpperHalfPlane.atImInfty :=
-    tendsto_comap_iff.mpr <| (tendsto_comap.atTop_div_const two_pos).congr fun _ ↦ by simp [half]
-  exact (((isBoundedAtImInfty_taylorCoeff (hasKoecherExpansion_comp_double hF)).comp_tendsto
-    hu).const_mul_left ((2 : ℂ) ^ ν)⁻¹).congr_left fun _ ↦ taylorCoeff_eq_inv_mul_comp_double.symm
+    UpperHalfPlane.IsBoundedAtImInfty (taylorCoeff F ν τ) :=
+  (((isBoundedAtImInfty_taylorCoeff (hasKoecherExpansion_comp_double hF)).comp_tendsto
+    tendsto_half_atImInfty).const_mul_left ((2 : ℂ) ^ ν)⁻¹).congr_left fun _ ↦
+      taylorCoeff_eq_inv_mul_comp_double.symm
 
 end IgusaLevelTwo
 
