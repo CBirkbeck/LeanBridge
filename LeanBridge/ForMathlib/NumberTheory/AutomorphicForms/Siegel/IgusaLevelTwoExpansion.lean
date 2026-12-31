@@ -1,7 +1,9 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoCuspExpansion
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoTaylorSlash
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaLevelFourGenerators
 
 /-!
-# Fourier expansions of Siegel modular forms on `Γ[2]`
+# Fourier expansions and Taylor coefficients of Siegel modular forms on `Γ[2]`
 
 Let `F` be a Siegel modular form of degree 2 and weight `k` on the principal congruence subgroup
 `Γ[2]` of `Sp(4, ℤ)` (`SiegelUpperHalfSpace.IgusaLevelTwo.principal`). Its translation lattice is
@@ -15,6 +17,13 @@ whose coefficients vanish unless `n, m ≥ 0` and `r² ≤ 4nm`, by Koecher's pr
 satisfy `b(n + 2(rj + mj²), r + 2mj, m) = b(n, r, m)`, by `D = (1, 2j; 0, 1)`, and
 `b(n, -r, m) = (-1)^k b(n, r, m)`, by `D = (1, 0; 0, -1)`.
 
+Along the diagonal, the Taylor coefficients `f_i` of `F` are `2^{-i}` times those of `F(2Ω)` at
+`(τ / 2, ω / 2)`. Hence `f_ν(τ, ·)` is holomorphic and bounded at `i∞`, and if `f_i = 0` for
+`i < ν`, then `F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`, as for the
+functions with a Fourier expansion with Koecher's support. So the Taylor coefficients of
+`F ∣_k ι₂(σ)` vanish below `ν`, and the `ν`-th is `f_ν(τ, ·) ∣_{k + ν} σ`, for the second embedding
+`ι₂(σ)` of `σ ∈ SL(2, ℤ)` in `Sp(4, ℤ)`.
+
 ## Main results
 
 * `SiegelUpperHalfSpace.IgusaLevelTwo.hasKoecherExpansion_comp_double`: `F(2Ω)` has a Fourier
@@ -27,17 +36,24 @@ satisfy `b(n + 2(rj + mj²), r + 2mj, m) = b(n, r, m)`, by `D = (1, 2j; 0, 1)`, 
   `b(n, -r, m) = (-1)^k b(n, r, m)`.
 * `SiegelUpperHalfSpace.IgusaLevelTwo.degreeTwoCoeff_scaleSecond_comp_double_eq_zero_of_odd`: they
   vanish at odd `m`.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.taylorCoeff_slash_embedSecond`: the `ν`-th Taylor coefficient
+  of `F ∣_k ι₂(σ)` is `f_ν(τ, ·) ∣_{k + ν} σ` if `f_i = 0` for `i < ν`.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.taylorCoeff_slash_embedSecond_of_lt`: the lower ones vanish.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.mdifferentiable_taylorCoeff`: `f_ν(τ, ·)` is holomorphic.
+* `SiegelUpperHalfSpace.IgusaLevelTwo.isBoundedAtImInfty_taylorCoeff`: it is bounded at `i∞`.
 -/
 
-open Matrix SymplecticGroup
+open Filter Matrix SymplecticGroup Topology
 
 open GeneralLinearGroup (transposeGL upperRightHom)
+
+open scoped Manifold MatrixGroups ModularForm UpperHalfPlane
 
 namespace SiegelUpperHalfSpace
 
 variable {k n r m : ℤ} {l : ℕ} [NeZero l] {F G : SiegelUpperHalfSpace (Fin 2) → ℂ} (T : ℤ × ℤ × ℤ)
     (Z : SiegelUpperHalfSpace (Fin 2)) {b : dualLattice IgusaLevelTwo.principal → ℂ}
-    {D : GL (Fin 2) ℤ}
+    {D : GL (Fin 2) ℤ} {i ν : ℕ} {τ ω : ℍ} {z : ℂ} (σ : SL(2, ℤ))
 
 /-! ### Scaling the second variable -/
 
@@ -288,6 +304,100 @@ lemma degreeTwoCoeff_scaleSecond_comp_double_eq_zero_of_odd
     degreeTwoCoeff (scaleSecond 2 (F ∘ double)) (n, r, m) = 0 :=
   (degreeTwoCoeff_scaleSecond (hasKoecherExpansion_comp_double hF)).trans <| ite_eq_right
     (Int.not_even_iff_odd.mpr hm ∘ even_iff_two_dvd.mpr)
+
+/-! ### Taylor coefficients along the diagonal -/
+
+variable (τ) in
+/-- The point `τ / 2` of `ℍ`, the inverse of `SiegelUpperHalfSpace.Ibukiyama.twice`. -/
+private noncomputable def half : ℍ :=
+  ⟨τ / 2, by simpa using τ.im_pos⟩
+
+private lemma twice_half : Ibukiyama.twice (half τ) = τ :=
+  UpperHalfPlane.ext <| mul_div_cancel₀ (τ : ℂ) two_ne_zero
+
+private lemma taylorCoeff_eq_inv_mul_comp_double :
+    taylorCoeff F i τ ω = (2 ^ i)⁻¹ * taylorCoeff (F ∘ double) i (half τ) (half ω) := by
+  rw [Ibukiyama.taylorCoeff_comp_double, twice_half, twice_half,
+    inv_mul_cancel_left₀ (pow_ne_zero i two_ne_zero)]
+
+private lemma extend_comp_double_half (hz : z.im ^ 2 < τ.im * ω.im) :
+    extend (F ∘ double) !![(half τ : ℂ), z / 2; z / 2, half ω] = extend F !![(τ : ℂ), z; z, ω] := by
+  have h : (z / 2).im ^ 2 < (half τ : ℂ).im * (half ω : ℂ).im := by
+    simp [half]
+    linarith
+  rw [← ofEntries_val (half τ) (z / 2) (half ω) (half τ).im_pos h, extend_val, Function.comp_apply,
+    ← extend_val F, double_val]
+  congr 1
+  ext a b
+  fin_cases a <;> fin_cases b <;> exact mul_div_cancel₀ _ two_ne_zero
+
+/-- If the Taylor coefficients `f_i` of a Siegel modular form `F` on `Γ[2]` vanish for `i < ν`, then
+`F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`. -/
+protected lemma tendsto_extend_div_pow (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : Tendsto (fun x : ℍ × ℂ ↦
+      extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν) (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω)) := by
+  have hG : ∀ i < ν, ∀ τ ω, taylorCoeff (F ∘ double) i τ ω = 0 := fun i hi _ _ ↦ by
+    rw [Ibukiyama.taylorCoeff_comp_double, hν i hi, mul_zero]
+  have h₁ : Tendsto (fun z : ℂ ↦ z / 2) (𝓝[≠] 0) (𝓝[≠] 0) := by
+    simpa using ((hasDerivAt_id (0 : ℂ)).div_const 2).tendsto_nhdsNE (one_div_ne_zero two_ne_zero)
+  have h₂ : Continuous half :=
+    UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr (UpperHalfPlane.continuous_coe.div_const 2)
+  have h₃ : ∀ᶠ x : ℍ × ℂ in 𝓝 τ ×ˢ 𝓝[≠] 0, x.2.im ^ 2 < x.1.im * ω.im :=
+    (((Complex.continuous_im.pow 2).tendsto 0).comp (tendsto_snd.mono_right
+      nhdsWithin_le_nhds)).eventually_lt (((UpperHalfPlane.continuous_im.tendsto τ).comp
+        tendsto_fst).mul_const _) (by simpa using mul_pos τ.im_pos ω.im_pos)
+  rw [taylorCoeff_eq_inv_mul_comp_double]
+  refine (((tendsto_extend_div_pow (hasKoecherExpansion_comp_double hF) hG).comp
+    (((h₂.tendsto τ).comp tendsto_fst).prodMk (h₁.comp tendsto_snd))).const_mul _).congr' ?_
+  filter_upwards [h₃] with x hx
+  simp only [Function.comp_apply]
+  rw [extend_comp_double_half hx, div_pow]
+  field_simp
+
+/-- **The Taylor coefficients of `F ∣_k ι₂(σ)` along the diagonal, for a Siegel modular form `F` on
+`Γ[2]`**: if `f_i = 0` for `i < ν`, then the `ν`-th Taylor coefficient of `F ∣_k ι₂(σ)` at `(τ, ω)`
+is `(f_ν(τ, ·) ∣_{k + ν} σ)(ω)`, for `σ ∈ SL(2, ℤ)`. -/
+protected lemma taylorCoeff_slash_embedSecond (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
+      (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) ν τ ω =
+        (taylorCoeff F ν τ ∣[k + ν] σ) ω :=
+  taylorCoeff_slash_embedSecond_of_tendsto σ hF.1
+    (fun _ _ ↦ IgusaLevelTwo.tendsto_extend_div_pow hF hν)
+
+/-- **The lower Taylor coefficients of `F ∣_k ι₂(σ)` vanish, for a Siegel modular form `F` on
+`Γ[2]`**: if `f_i = 0` for `i < ν`, then the Taylor coefficients of `F ∣_k ι₂(σ)` below `ν` vanish
+too, for `σ ∈ SL(2, ℤ)`. -/
+protected lemma taylorCoeff_slash_embedSecond_of_lt (hF : F ∈ scalarModularForms k principal)
+    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (hi : i < ν) :
+    taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
+      (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) i τ ω = 0 :=
+  taylorCoeff_slash_embedSecond_of_lt_of_tendsto σ hF.1
+    (fun _ _ ↦ IgusaLevelTwo.tendsto_extend_div_pow hF hν) hi
+
+/-- **The Taylor coefficients `f_ν(τ, ω)` of a Siegel modular form on `Γ[2]` are holomorphic in
+`ω`.** -/
+protected lemma mdifferentiable_taylorCoeff (hF : F ∈ scalarModularForms k principal) :
+    MDiff (taylorCoeff F ν τ) := by
+  have h : DifferentiableOn ℂ ((taylorCoeff (F ∘ double) ν (half τ) ∘ UpperHalfPlane.ofComplex) ∘
+      fun z : ℂ ↦ z / 2) {z | 0 < z.im} :=
+    (UpperHalfPlane.mdifferentiable_iff.mp <| mdifferentiable_taylorCoeff
+      (hasKoecherExpansion_comp_double hF)).comp (by fun_prop) fun _ hz ↦ by simpa using hz
+  refine UpperHalfPlane.mdifferentiable_iff.mpr <| (h.const_mul ((2 : ℂ) ^ ν)⁻¹).congr fun z hz ↦ ?_
+  have hz' : half (UpperHalfPlane.ofComplex z) = UpperHalfPlane.ofComplex (z / 2) := by
+    ext
+    simp [half, UpperHalfPlane.ofComplex_apply_of_im_pos hz,
+      UpperHalfPlane.ofComplex_apply_of_im_pos (by simpa using hz : 0 < (z / 2).im)]
+  rw [Function.comp_apply, taylorCoeff_eq_inv_mul_comp_double, hz']
+  rfl
+
+/-- **The Taylor coefficients `f_ν(τ, ω)` of a Siegel modular form on `Γ[2]` are bounded as
+`ω → i∞`.** -/
+protected lemma isBoundedAtImInfty_taylorCoeff (hF : F ∈ scalarModularForms k principal) :
+    UpperHalfPlane.IsBoundedAtImInfty (taylorCoeff F ν τ) := by
+  have hu : Tendsto half UpperHalfPlane.atImInfty UpperHalfPlane.atImInfty :=
+    tendsto_comap_iff.mpr <| (tendsto_comap.atTop_div_const two_pos).congr fun _ ↦ by simp [half]
+  exact (((isBoundedAtImInfty_taylorCoeff (hasKoecherExpansion_comp_double hF)).comp_tendsto
+    hu).const_mul_left ((2 : ℂ) ^ ν)⁻¹).congr_left fun _ ↦ taylorCoeff_eq_inv_mul_comp_double.symm
 
 end IgusaLevelTwo
 

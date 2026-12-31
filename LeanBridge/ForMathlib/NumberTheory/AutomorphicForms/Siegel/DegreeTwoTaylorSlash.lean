@@ -12,8 +12,15 @@ uniformly in a neighbourhood of `τ` gives `G(τ, z; z, ω) / z^ν → j^{-(k + 
 `z → 0`, and the Taylor coefficients of a holomorphic function `g` with `g(z) / z^ν → L` are `0`
 below `ν` and `L` at `ν`. For the forms on `Γ₀(N)`, this describes `f_ν` at every cusp.
 
+The proof uses only that `F` is holomorphic and that `F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as
+`(τ', z) → (τ, 0)` with `z ≠ 0`, for all `τ` and `ω`, so the results are first proved under these
+two assumptions.
+
 ## Main results
 
+* `SiegelUpperHalfSpace.taylorCoeff_slash_embedSecond_of_tendsto`: the `ν`-th Taylor coefficient of
+  `F ∣_k ι₂(σ)` is `f_ν(τ, ·) ∣_{k + ν} σ`, under these two assumptions.
+* `SiegelUpperHalfSpace.taylorCoeff_slash_embedSecond_of_lt_of_tendsto`: the lower ones vanish.
 * `SiegelUpperHalfSpace.taylorCoeff_slash_embedSecond`: the `ν`-th Taylor coefficient of
   `F ∣_k ι₂(σ)` is `f_ν(τ, ·) ∣_{k + ν} σ`.
 * `SiegelUpperHalfSpace.taylorCoeff_slash_embedSecond_of_lt`: the lower ones vanish.
@@ -73,8 +80,9 @@ private lemma extend_slash_embedSecond (hz : z.im ^ 2 < τ.im * ω.im) :
     simp [UpperHalfPlane.denom]
   rw [← hZ, extend_val, slash_detPowerRep_apply, hd, ← h, extend_val]
 
-private lemma tendsto_extend_slash_embedSecond_div_pow (hF : HasKoecherExpansion F)
-    (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : Tendsto (fun z ↦
+private lemma tendsto_extend_slash_embedSecond_div_pow
+    (hlim : ∀ τ ω : ℍ, Tendsto (fun x : ℍ × ℂ ↦ extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν)
+      (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω))) : Tendsto (fun z ↦
       extend (slash (TauCeti.detPowerRep ℂ 2 k)
         (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) !![(τ : ℂ), z; z, ω] /
           z ^ ν) (𝓝[≠] 0) (𝓝 ((taylorCoeff F ν τ ∣[k + ν] σ) ω)) := by
@@ -90,13 +98,37 @@ private lemma tendsto_extend_slash_embedSecond_div_pow (hF : HasKoecherExpansion
     nhdsWithin_le_nhds <| (isOpen_lt (by fun_prop) continuous_const).mem_nhds <| by
       simpa using mul_pos τ.im_pos ω.im_pos
   rw [ModularForm.SL_slash_apply, mul_comm]
-  refine (((tendsto_extend_div_pow hF hν).comp ((h₃.comp h₁).prodMk h₂)).const_mul _).congr' ?_
+  refine (((hlim τ _).comp ((h₃.comp h₁).prodMk h₂)).const_mul _).congr' ?_
   filter_upwards [h₄, self_mem_nhdsWithin,
     h₁.eventually (UpperHalfPlane.eventuallyEq_coe_comp_ofComplex τ.im_pos)] with z hz hz₀ hw
   simp only [Function.comp_apply, id_eq] at hw ⊢
   rw [hw, extend_slash_embedSecond σ hz, neg_add, zpow_add₀ hj, zpow_neg, zpow_neg, zpow_natCast,
     div_pow]
   field_simp
+
+/-- **The Taylor coefficients of `F ∣_k ι₂(σ)` along the diagonal, by the joint limit**: if `F` is
+holomorphic and `F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`, for all `τ`
+and `ω`, then the `ν`-th Taylor coefficient of `F ∣_k ι₂(σ)` at `(τ, ω)` is
+`(f_ν(τ, ·) ∣_{k + ν} σ)(ω)`, for `σ ∈ SL(2, ℤ)`. -/
+lemma taylorCoeff_slash_embedSecond_of_tendsto (hF : IsHolomorphic F)
+    (hlim : ∀ τ ω : ℍ, Tendsto (fun x : ℍ × ℂ ↦ extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν)
+      (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω))) : taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
+      (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) ν τ ω =
+        (taylorCoeff F ν τ ∣[k + ν] σ) ω :=
+  (iteratedDeriv_div_factorial_eq (analyticAt_extend (hF.slash_detPowerRep _ k))
+    (tendsto_extend_slash_embedSecond_div_pow σ hlim) le_rfl).trans (by simp)
+
+/-- **The lower Taylor coefficients of `F ∣_k ι₂(σ)` vanish, by the joint limit**: if `F` is
+holomorphic and `F(τ', z; z, ω) / z^ν → f_ν(τ, ω)` as `(τ', z) → (τ, 0)` with `z ≠ 0`, for all `τ`
+and `ω`, then the Taylor coefficients of `F ∣_k ι₂(σ)` below `ν` vanish, for `σ ∈ SL(2, ℤ)`. -/
+lemma taylorCoeff_slash_embedSecond_of_lt_of_tendsto (hF : IsHolomorphic F)
+    (hlim : ∀ τ ω : ℍ, Tendsto (fun x : ℍ × ℂ ↦ extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν)
+      (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω))) (hi : i < ν) :
+    taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
+      (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) i τ ω = 0 :=
+  (iteratedDeriv_div_factorial_eq (analyticAt_extend (hF.slash_detPowerRep _ k))
+    (tendsto_extend_slash_embedSecond_div_pow σ hlim) hi.le).trans <| by
+      rw [zero_pow (Nat.sub_ne_zero_of_lt hi), zero_mul]
 
 /-- **The Taylor coefficients of `F ∣_k ι₂(σ)` along the diagonal**: if `F` has a Fourier expansion
 with Koecher's support and `f_i = 0` for `i < ν`, then the `ν`-th Taylor coefficient of
@@ -105,8 +137,7 @@ lemma taylorCoeff_slash_embedSecond (hF : HasKoecherExpansion F)
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
       (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) ν τ ω =
         (taylorCoeff F ν τ ∣[k + ν] σ) ω :=
-  (iteratedDeriv_div_factorial_eq (analyticAt_extend (hF.isHolomorphic.slash_detPowerRep _ k))
-    (tendsto_extend_slash_embedSecond_div_pow σ hF hν) le_rfl).trans (by simp)
+  taylorCoeff_slash_embedSecond_of_tendsto σ hF.isHolomorphic fun _ _ ↦ tendsto_extend_div_pow hF hν
 
 /-- **The lower Taylor coefficients of `F ∣_k ι₂(σ)` vanish**: if `F` has a Fourier expansion with
 Koecher's support and `f_i = 0` for `i < ν`, then the Taylor coefficients of `F ∣_k ι₂(σ)` below `ν`
@@ -115,8 +146,7 @@ lemma taylorCoeff_slash_embedSecond_of_lt (hF : HasKoecherExpansion F)
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (hi : i < ν) :
     taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
       (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) i τ ω = 0 :=
-  (iteratedDeriv_div_factorial_eq (analyticAt_extend (hF.isHolomorphic.slash_detPowerRep _ k))
-    (tendsto_extend_slash_embedSecond_div_pow σ hF hν) hi.le).trans <| by
-      rw [zero_pow (Nat.sub_ne_zero_of_lt hi), zero_mul]
+  taylorCoeff_slash_embedSecond_of_lt_of_tendsto σ hF.isHolomorphic
+    (fun _ _ ↦ tendsto_extend_div_pow hF hν) hi
 
 end SiegelUpperHalfSpace
