@@ -351,6 +351,7 @@ import LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.CompactRiemannSurfa
 import LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient
 import LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FunctionFieldGenus
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.Completed
+import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.FourierSeriesBound
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.PortraitMoebius
 import LeanBridge.ForMathlib.Analysis.Complex.UpperHalfPlane.StripIntegral
@@ -1437,6 +1438,7 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeU
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.KoecherPrinciple
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.Label
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.JacobiTheta.EtaQuotient
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.LevelOne.Newforms
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.LevelOne.SymmetricPair
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.LowerUnipotent
 import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.Basic

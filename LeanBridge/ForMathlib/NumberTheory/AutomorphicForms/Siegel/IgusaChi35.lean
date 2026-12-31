@@ -25,9 +25,10 @@ in each variable, and tends to `1`. So `ψ₄`, `ψ₆` and `ψ₁₀` restrict 
 column of the `∂/∂z`, and Ramanujan's formulas for the derivatives of `E₄`, `E₆` and `Δ` give
 `χ₃₅ = -4cc' / (2πi) · (Δ(τ)Δ(ω))² (E₄(τ)³E₆(ω)² - E₆(τ)²E₄(ω)³) z + ⋯`.
 
-The Fourier coefficients of `χ₁₀` and `χ₁₂` give `c = -(2πi)² / 4` and `c' = 1`, which is not proved
-here. With these values the factor `-4cc' / (2πi)` is `2πi`. The coefficient at `e^{2πi(2τ + 3ω)}`
-is then `-1728 · 2πi`, in accordance with the Fourier coefficients `a(2, ±1, 3) = ∓864` of `χ₃₅`.
+The Fourier coefficients of `χ₁₀` and `χ₁₂` give `c = -(2πi)² / 4` and `c' = 1`; the first is
+`SiegelUpperHalfSpace.Igusa.taylorCoeff_two_chi10`, the second is not proved. With these values the
+factor `-4cc' / (2πi)` is `2πi`. The coefficient at `e^{2πi(2τ + 3ω)}` is then `-1728 · 2πi`, in
+accordance with the Fourier coefficients `a(2, ±1, 3) = ∓864` of `χ₃₅`.
 
 ## Main results
 

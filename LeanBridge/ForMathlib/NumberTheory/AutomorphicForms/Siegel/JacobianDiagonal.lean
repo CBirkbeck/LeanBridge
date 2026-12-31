@@ -75,6 +75,10 @@ lemma taylorCoeff_const_smul (c : ℂ) : taylorCoeff (c • F) i τ ω = c * tay
     split_ifs <;> simp
   rw [taylorCoeff, h, iteratedDeriv_const_mul_field, mul_div_assoc, taylorCoeff]
 
+/-- The Taylor coefficients along the diagonal of the zero function vanish. -/
+lemma taylorCoeff_zero_left : taylorCoeff (0 : SiegelUpperHalfSpace (Fin 2) → ℂ) i τ ω = 0 := by
+  simpa using taylorCoeff_const_smul (F := 0) 0
+
 /-- The coefficient `f_1(τ, ω)` is the derivative of `z ↦ F(τ, z; z, ω)` at `z = 0`. -/
 lemma hasDerivAt_extend (hF : IsHolomorphic F) :
     HasDerivAt (fun z ↦ extend F !![(τ : ℂ), z; z, ω]) (taylorCoeff F 1 τ ω) 0 := by

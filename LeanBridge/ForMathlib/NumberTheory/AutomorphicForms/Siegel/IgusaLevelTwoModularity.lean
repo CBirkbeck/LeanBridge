@@ -27,8 +27,8 @@ the factor `p` lies in `P(ℤ) ∩ Γ[2]`. Let `H` be the subgroup of the `γ �
 
 The same laws make Ibukiyama's form `Z = (θ₀₁₀₀⁴ - θ₀₁₁₀⁴)² / 16384` of the knowl
 `mf.siegel.family.gamma0_2` a modular form of weight 4 on `Γ[2]`, and reduce its modularity on
-`Γ₀(2)` to its invariance under `P(ℤ)`, that is to the Riemann theta relations, which are not
-proved.
+`Γ₀(2)` to its invariance under `P(ℤ)`, that is to the Riemann theta relations. These are proved
+later, with `Z ∈ M₄(Γ₀(2))` (`SiegelUpperHalfSpace.Ibukiyama.Z_mem_gamma0_two`).
 
 ## Main definitions
 
@@ -358,7 +358,8 @@ lemma Z_embedFirst_lowerUnipotent_smul (Ω : SiegelUpperHalfSpace (Fin 2)) (k : 
 /-- **The modularity of `Z` on `Γ₀(2)` reduces to the Siegel parabolic subgroup**: `Z` transforms
 with weight 4 under `ι₁(1, 0; 2, 1)`, since the fourth powers of the theta constants transform with
 weight 2, so `Z ∈ M₄(Γ₀(2))` as soon as `Z ∈ M₄(P(ℤ))`. The latter is the Riemann theta relation
-`θ₀₁₀₀⁴ - θ₀₁₁₀⁴ = ±(θ₁₀₀₀⁴ - θ₁₀₀₁⁴)` and its images, which is not proved. -/
+`θ₀₁₀₀⁴ - θ₀₁₁₀⁴ = ±(θ₁₀₀₀⁴ - θ₁₀₀₁⁴)` and its images
+(`SiegelUpperHalfSpace.Ibukiyama.Z_mem_parabolic`). -/
 lemma Z_mem_gamma0_two_of_mem_parabolic (h : Z ∈ scalarModularForms 4 parabolic) :
     Z ∈ scalarModularForms 4 (gamma0 2) :=
   mem_gamma0_two_of_mem_parabolic h fun τ ↦ by

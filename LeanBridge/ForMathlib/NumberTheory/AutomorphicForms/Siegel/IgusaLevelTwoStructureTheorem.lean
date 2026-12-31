@@ -179,8 +179,7 @@ lemma exists_sub_mem_of_step (hk : Even k) (hF : F ∈ scalarModularForms k prin
   have hk₂ : k % 2 = 0 := Int.even_iff.mp hk
   rcases exists_taylorCoeff_two_minor with ⟨_, hc, hG⟩
   rcases exists_sub_mul_mem_of_step (j := k.toNat / 2 - r * 2 - s) hF hν hn (by omega)
-    (minor_pow_mul_x_nine_pow_mem_scalarModularForms r s) (by omega)
-    (mul_ne_zero (pow_ne_zero r hc) (pow_ne_zero s (by simp)))
+    (minor_pow_mul_x_nine_pow_mem_scalarModularForms r s) (by omega) (by simp [hc])
     (taylorCoeff_minor_pow_mul_x_nine_pow_of_lt r s)
     (fun τ ω ↦ taylorCoeff_minor_pow_mul_x_nine_pow r s (hG τ ω)) with ⟨_, hQ, hFQ⟩
   exact ⟨_, mul_mem hQ (mul_mem (pow_mem minor_mem_adjoin r) (pow_mem (x_mem_adjoin 9) s)), hFQ⟩

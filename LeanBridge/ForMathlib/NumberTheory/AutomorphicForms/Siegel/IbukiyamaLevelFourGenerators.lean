@@ -35,35 +35,11 @@ constant), `λ′(ω) ≠ 0` and `λ(ω) ≠ λ(τ)` for all `ω ≠ τ` near `�
   Borcherds products*, Internat. J. Math. 16 (2005), 249–279.
 -/
 
-open Complex Derivative Matrix Real Topology UpperHalfPlane TauCeti ModularForm
+open Complex Derivative Matrix Real UpperHalfPlane TauCeti ModularForm
 
 namespace SiegelUpperHalfSpace.Ibukiyama
 
-variable {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {i : ℕ} {τ ω : ℍ} {g : ℂ → ℂ} {c w : ℂ}
-
-/-! ### Doubling on the diagonal -/
-
-variable (τ) in
-/-- The point `2τ` of `ℍ`: along the diagonal, the Taylor coefficients of `F(2Ω)` at `(τ, ω)` are
-`2ⁱ` times those of `F` at `(2τ, 2ω)` (`SiegelUpperHalfSpace.Ibukiyama.taylorCoeff_comp_double`). -/
-def twice : ℍ :=
-  ⟨2 * τ, by simpa using τ.im_pos⟩
-
-lemma taylorCoeff_comp_double :
-    taylorCoeff (F ∘ double) i τ ω = 2 ^ i * taylorCoeff F i (twice τ) (twice ω) := by
-  have h : (fun z ↦ extend (F ∘ double) !![(τ : ℂ), z; z, ω]) =ᶠ[𝓝 0] fun z ↦ extend F
-      !![(twice τ : ℂ), 2 * z; 2 * z, twice ω] := by
-    filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
-      (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
-      with z hz
-    rw [← ofEntries_val τ z ω τ.im_pos hz, extend_val, Function.comp_apply, ← extend_val F,
-      double_val]
-    congr 1
-    ext a b
-    fin_cases a <;> fin_cases b <;> rfl
-  rw [taylorCoeff, h.iteratedDeriv_eq i, iteratedDeriv_comp_mul_left i 2 fun z ↦ extend F
-    !![(twice τ : ℂ), z; z, twice ω]]
-  simp [mul_div_assoc, taylorCoeff]
+variable {τ ω : ℍ} {g : ℂ → ℂ} {c w : ℂ}
 
 /-! ### The forms on the diagonal -/
 

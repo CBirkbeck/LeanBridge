@@ -219,4 +219,11 @@ with the character `ψ₄`
 lemma gamma0FourStructure : Gamma0FourStructure :=
   gamma0FourPsiFourStructure.gamma0FourStructure
 
+/-- Multiplication by `f₁₁(2Ω)` is injective on the holomorphic functions on `ℋ₂`: `f₁₁(2Ω) ≠ 0`,
+and these functions have no zero divisors. -/
+lemma injOn_f11_comp_double_mul : Set.InjOn ((f11 ∘ double) * ·) {F | IsHolomorphic F} :=
+  fun _ hF _ hG h ↦ sub_eq_zero.mp <|
+    (isHolomorphic_f11.comp_double.eq_zero_or_eq_zero_of_mul_eq_zero (IsHolomorphic.sub hF hG)
+      (by rwa [mul_sub, sub_eq_zero])).resolve_left f11_comp_double_ne_zero
+
 end SiegelUpperHalfSpace.Ibukiyama

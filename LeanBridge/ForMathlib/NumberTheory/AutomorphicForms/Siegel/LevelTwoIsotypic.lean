@@ -24,11 +24,12 @@ here; so its multiplicities are taken in the quotient `M_{k,j}(Γ[2]) / S_{k,j}(
 isomorphic to `E_{k,j}(Γ[2])` as a vector space. The labels `s[λ]` do not depend on the numbering of
 the six odd theta characteristics (an inner automorphism of `S₆`), but they depend on the action on
 the odd characteristics among the two classes of isomorphisms `Sp(4, ℤ/2ℤ) ≅ S₆`, which differ by
-the outer automorphism of `S₆`; the one used has not been checked formally against the knowl's
-`M₂(Γ[2]) = s[2³]`, which needs `dim M₂(Γ[2]) = 5` (Igusa). By hand it agrees: the translation
-`Ω ↦ Ω + diag(1, 0)` is a transvection, hence a transposition, and has trace `-1` on the span of
-`x₁, …, x₅`, the value on a transposition of the character of `s[2³]` and of no other irreducible
-representation of dimension 5.
+the outer automorphism of `S₆`; the one used has not been checked formally against
+`M₂(Γ[2]) = s[2³]`, which needs `dim M₂(Γ[2]) = 5`
+(`SiegelUpperHalfSpace.IgusaLevelTwo.finrank_scalarModularForms_two`). By hand it agrees: the
+translation `Ω ↦ Ω + diag(1, 0)` is a transvection, hence a transposition, and has trace `-1` on the
+span of `x₁, …, x₅`, the value on a transposition of the character of `s[2³]` and of no other
+irreducible representation of dimension 5.
 
 ## Main definitions
 

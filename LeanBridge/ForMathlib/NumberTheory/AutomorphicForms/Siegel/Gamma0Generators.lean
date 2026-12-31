@@ -287,6 +287,14 @@ lemma embedSecond_lowerUnipotent_mem_Gamma0 (s : ℤ) :
   mem_Gamma0_iff.mpr fun i j ↦ by
     fin_cases i <;> fin_cases j <;> simp [embedSecond, lowerUnipotent]
 
+/-- The second embedding `ι₂` maps the principal congruence subgroup `Γ(N)` of `SL(2, ℤ)` into that
+of `Sp(4, ℤ)`. -/
+lemma embedSecond_mem_Gamma {g : SL(2, ℤ)} (hg : g ∈ CongruenceSubgroup.Gamma N) :
+    embedSecond g ∈ Gamma (Fin 2) N := by
+  rcases CongruenceSubgroup.Gamma_mem.mp hg with ⟨h₀₀, h₀₁, h₁₀, h₁₁⟩
+  refine mem_Gamma_iff.mpr ?_
+  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp [embedSecond, h₀₀, h₀₁, h₁₀, h₁₁]
+
 lemma embedFirst_lowerUnipotent_natCast_mem_Gamma0 :
     embedFirst (lowerUnipotent N) ∈ Gamma0 (Fin 2) N := by
   simpa using embedFirst_lowerUnipotent_mem_Gamma0 (N := N) 1

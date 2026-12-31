@@ -382,4 +382,10 @@ lemma gamma0ThreePsi3Structure : Gamma0ThreePsi3Structure :=
         rwa [psi3Rat_zpow_of_odd (Fin 2) ((Int.odd_natCast k).mpr hk)]
       exact mem_iSup_gamma0ThreePsi3 hFk (.inl ⟨hk, mem_adjoin_of_mem hFk⟩)
 
+/-- Multiplication by `χ₁₄` is injective on the holomorphic functions on `ℋ₂`: `χ₁₄ ≠ 0`, and these
+functions have no zero divisors. -/
+lemma injOn_chi14_mul : Set.InjOn (chi14 * ·) {F | IsHolomorphic F} :=
+  fun _ hF _ hG h ↦ sub_eq_zero.mp <| (chi14_mem_cuspForms.1.1.eq_zero_or_eq_zero_of_mul_eq_zero
+    (IsHolomorphic.sub hF hG) (by rwa [mul_sub, sub_eq_zero])).resolve_left chi14_ne_zero
+
 end SiegelUpperHalfSpace.IbukiyamaThree

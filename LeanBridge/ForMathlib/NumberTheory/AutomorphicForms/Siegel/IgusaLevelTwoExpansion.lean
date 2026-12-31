@@ -51,74 +51,19 @@ open scoped Manifold MatrixGroups ModularForm UpperHalfPlane
 
 namespace SiegelUpperHalfSpace
 
-variable {k n r m : ℤ} {l : ℕ} [NeZero l] {F G : SiegelUpperHalfSpace (Fin 2) → ℂ} (T : ℤ × ℤ × ℤ)
+variable {k n r m : ℤ} {F : SiegelUpperHalfSpace (Fin 2) → ℂ} (T : ℤ × ℤ × ℤ)
     (Z : SiegelUpperHalfSpace (Fin 2)) {b : dualLattice IgusaLevelTwo.principal → ℂ}
     {D : GL (Fin 2) ℤ} {i ν : ℕ} {τ ω : ℍ} {z : ℂ} (σ : SL(2, ℤ))
-
-/-! ### Scaling the second variable -/
-
-variable (l) in
-private lemma injective_scaleIndex :
-    Function.Injective fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2) :=
-  fun ⟨_, _, _⟩ ⟨_, _, _⟩ h ↦ by simpa [NeZero.ne l] using h
-
-private lemma liftExp_ofEntries (c : ℕ) (hp : 0 < (Z.val 0 0).im)
-    (hq : (Z.val 0 1).im ^ 2 < (Z.val 0 0).im * ((c : ℂ) * Z.val 1 1).im) :
-    liftExp 1 n r m (ofEntries (Z.val 0 0) (Z.val 0 1) (c * Z.val 1 1) hp hq) =
-      liftExp 1 n r (c * m) Z := by
-  rw [liftExp, liftExp, ofEntries_val]
-  congr 2
-  simp
-  ring1
-
-private lemma hasSum_scaleSecond (hG : HasKoecherExpansion G) :
-    HasSum (fun T : ℤ × ℤ × ℤ ↦ Function.extend (fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2))
-      (degreeTwoCoeff G) 0 T * liftExp 1 T.1 T.2.1 T.2.2 Z) (scaleSecond l G Z) := by
-  refine ((injective_scaleIndex l).hasSum_iff fun _ hT ↦ ?_).mp ?_
-  · rw [Function.extend_apply' _ _ _ hT, Pi.zero_apply, zero_mul]
-  · refine (hG.hasSum _).congr_fun fun _ ↦ ?_
-    rw [Function.comp_apply, (injective_scaleIndex l).extend_apply, liftExp_ofEntries]
-
-private lemma degreeTwoCoeff_scaleSecond_eq_extend (hG : HasKoecherExpansion G) :
-    degreeTwoCoeff (scaleSecond l G) =
-      Function.extend (fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2)) (degreeTwoCoeff G) 0 :=
-  degreeTwoCoeff_eq (hasSum_scaleSecond · hG)
-
-/-- If `G` has a Fourier expansion with Koecher's support, the Fourier coefficients of
-`(τ, z; z, ω) ↦ G(τ, z; z, lω)` are `a(n, r, m / l)` if `l ∣ m`, where `a(n, r, m)` are those of
-`G`, and `0` otherwise. -/
-lemma degreeTwoCoeff_scaleSecond (hG : HasKoecherExpansion G) :
-    degreeTwoCoeff (scaleSecond l G) (n, r, m) =
-      if (l : ℤ) ∣ m then degreeTwoCoeff G (n, r, m / l) else 0 := by
-  rw [degreeTwoCoeff_scaleSecond_eq_extend hG]
-  split_ifs with h
-  · rcases h with ⟨m, rfl⟩
-    rw [Int.mul_ediv_cancel_left _ (NeZero.ne (l : ℤ))]
-    exact (injective_scaleIndex l).extend_apply _ _ (n, r, m)
-  · exact Function.extend_apply' _ _ _ fun ⟨T, hT⟩ ↦ h ⟨T.2.2, (congrArg (·.2.2) hT).symm⟩
-
-/-- If `G` has a Fourier expansion with Koecher's support, so has `G(τ, z; z, lω)`. -/
-lemma HasKoecherExpansion.scaleSecond (hG : HasKoecherExpansion G) :
-    HasKoecherExpansion (scaleSecond l G) := by
-  refine ⟨fun Z ↦ ?_, fun {T} hT ↦ ?_⟩ <;> rw [degreeTwoCoeff_scaleSecond_eq_extend hG]
-  · exact hasSum_scaleSecond Z hG
-  by_contra h
-  rcases not_imp_comm.mp (Function.extend_apply' _ _ T) h with ⟨T', rfl⟩
-  rw [(injective_scaleIndex l).extend_apply] at h
-  rcases not_imp_comm.mp hG.degreeTwoCoeff_eq_zero h with ⟨h₁, h₂, h₃⟩
-  have hl : (1 : ℤ) ≤ l := Nat.one_le_cast.mpr NeZero.one_le
-  exact hT ⟨h₁, mul_nonneg l.cast_nonneg h₂,
-    h₃.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left h₂ hl) (by linarith))⟩
 
 /-! ### The point `τ / 2` -/
 
 variable (τ) in
-/-- The point `τ / 2` of `ℍ`, the inverse of `SiegelUpperHalfSpace.Ibukiyama.twice`. -/
+/-- The point `τ / 2` of `ℍ`, the inverse of `SiegelUpperHalfSpace.twice`. -/
 noncomputable def half : ℍ :=
   ⟨τ / 2, by simpa using τ.im_pos⟩
 
-/-- `SiegelUpperHalfSpace.Ibukiyama.twice` maps `τ / 2` to `τ`. -/
-lemma twice_half : Ibukiyama.twice (half τ) = τ :=
+/-- `SiegelUpperHalfSpace.twice` maps `τ / 2` to `τ`. -/
+lemma twice_half : twice (half τ) = τ :=
   UpperHalfPlane.ext <| mul_div_cancel₀ (τ : ℂ) two_ne_zero
 
 /-- The point `τ / 2` tends to `i∞` as `τ` does. -/
@@ -129,7 +74,7 @@ lemma tendsto_half_atImInfty : Tendsto half UpperHalfPlane.atImInfty UpperHalfPl
 `F(2Ω)` at `(τ / 2, ω / 2)`. -/
 lemma taylorCoeff_eq_inv_mul_comp_double :
     taylorCoeff F i τ ω = (2 ^ i)⁻¹ * taylorCoeff (F ∘ double) i (half τ) (half ω) := by
-  rw [Ibukiyama.taylorCoeff_comp_double, twice_half, twice_half,
+  rw [taylorCoeff_comp_double, twice_half, twice_half,
     inv_mul_cancel_left₀ (pow_ne_zero i two_ne_zero)]
 
 namespace IgusaLevelTwo
@@ -139,13 +84,9 @@ namespace IgusaLevelTwo
 variable (n r m) in
 private lemma mem_translationLattice :
     !![(2 * n : ℚ), 2 * r; 2 * r, 2 * m] ∈ translationLattice principal := by
-  have hs : !![2 * n, 2 * r; 2 * r, 2 * m]ᵀ = !![2 * n, 2 * r; 2 * r, 2 * m] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
   have h₂ : (2 : ZMod 2) = 0 := rfl
-  refine ⟨?_, _, ⟨symTranslation _ hs, mem_Gamma_iff.mpr ?_, rfl⟩, ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;> rfl
+  refine ⟨Ibukiyama.transpose_symm _ _ _, _, ⟨symTranslation !![2 * n, 2 * r; 2 * r, 2 * m]
+    (Ibukiyama.transpose_symm _ _ _), mem_Gamma_iff.mpr ?_, rfl⟩, ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [coe_symTranslation, h₂]
   · ext i j
@@ -153,9 +94,7 @@ private lemma mem_translationLattice :
 
 private lemma mem_dualLattice_principal :
     !![(T.1 : ℚ) / 2, T.2.1 / 4; T.2.1 / 4, T.2.2 / 2] ∈ dualLattice principal := by
-  refine ⟨?_, fun s hs ↦ ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;> rfl
+  refine ⟨Ibukiyama.transpose_symm _ _ _, fun s hs ↦ ?_⟩
   rcases hs with ⟨hs, _, ⟨δ, hδ, rfl⟩, hδs⟩
   have h (i j : Fin 2) : ∃ t : ℤ, s i j = 2 * t := by
     have h₁ : s i j = (δ : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ) (.inl i) (.inr j) := by
@@ -346,7 +285,7 @@ protected lemma tendsto_extend_div_pow (hF : F ∈ scalarModularForms k principa
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) : Tendsto (fun x : ℍ × ℂ ↦
       extend F !![(x.1 : ℂ), x.2; x.2, ω] / x.2 ^ ν) (𝓝 τ ×ˢ 𝓝[≠] 0) (𝓝 (taylorCoeff F ν τ ω)) := by
   have hG : ∀ i < ν, ∀ τ ω, taylorCoeff (F ∘ double) i τ ω = 0 := fun i hi _ _ ↦ by
-    rw [Ibukiyama.taylorCoeff_comp_double, hν i hi, mul_zero]
+    rw [taylorCoeff_comp_double, hν i hi, mul_zero]
   have h₁ : Tendsto (fun z : ℂ ↦ z / 2) (𝓝[≠] 0) (𝓝[≠] 0) := by
     simpa using ((hasDerivAt_id (0 : ℂ)).div_const 2).tendsto_nhdsNE (one_div_ne_zero two_ne_zero)
   have h₂ : Continuous half :=

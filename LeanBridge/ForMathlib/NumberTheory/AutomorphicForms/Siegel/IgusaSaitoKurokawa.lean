@@ -1,6 +1,7 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaFiltration
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaIsLift
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.SaitoKurokawaSpan
+import LeanBridge.ForMathlib.NumberTheory.ModularForms.LevelOne.Newforms
 
 /-!
 # `χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts
@@ -35,9 +36,6 @@ coefficients `57792` and `695604672` at `(1, 1, 1)` and `(2, 2, 2)`, and `ψ₁�
   `S₁₂(Sp(4, ℤ)) = ℂχ₁₂`.
 * `SiegelUpperHalfSpace.Igusa.finrank_cuspForms_ten`,
   `SiegelUpperHalfSpace.Igusa.finrank_cuspForms_twelve`: both spaces have dimension `1`.
-* `SiegelUpperHalfSpace.Igusa.natCard_newform_eighteen`,
-  `SiegelUpperHalfSpace.Igusa.natCard_newform_twentyTwo`: there is exactly one newform of level `1`
-  and weight `18`, and one of weight `22`.
 * `SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi10`,
   `SiegelUpperHalfSpace.Igusa.existsUnique_isSaitoKurokawaLift_chi12` (LMFDB
   `mf.siegel.family.sp4z`): `χ₁₀` and `χ₁₂` are Saito–Kurokawa lifts of exactly one newform of level
@@ -55,8 +53,6 @@ coefficients `57792` and `695604672` at `(1, 1, 1)` and `(2, 2, 2)`, and `ψ₁�
 -/
 
 open HeckeRing GL2 ModularForm Module SymplecticGroup TauCeti UpperHalfPlane
-
-open scoped MatrixGroups
 
 variable {k : ℤ} {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {ν : ℕ}
 
@@ -166,24 +162,11 @@ lemma fourierJacobiCoeff_one_chi12_ne_zero : fourierJacobiCoeff chi12 1 ≠ 0 :=
   fourierJacobiCoeff_one_ne_zero_of_taylorCoeff_eq chi12_mem.1 (by simp)
     exists_taylorCoeff_zero_chi12
 
-/-- **There is exactly one newform of level `1` and weight `18`**: the newforms are a basis of the
-cusp forms of weight `18` for `SL(2, ℤ)`, which are `Δ` times the modular forms of weight `6`, a
-space of dimension `1`. -/
-lemma natCard_newform_eighteen : Nat.card (Newform 1 (2 * 9)) = 1 := by
-  rw [← finrank_eq_nat_card_basis (levelOneNewformBasis _), CuspForm.discriminantEquiv.finrank_eq]
-  exact finrank_eq_of_rank_eq (by simpa [Nat.ModEq] using dimension_level_one 6 ⟨3, rfl⟩)
-
-/-- **There is exactly one newform of level `1` and weight `22`**: the newforms are a basis of the
-cusp forms of weight `22` for `SL(2, ℤ)`, which are `Δ` times the modular forms of weight `10`, a
-space of dimension `1`. -/
-lemma natCard_newform_twentyTwo : Nat.card (Newform 1 (2 * 11)) = 1 := by
-  rw [← finrank_eq_nat_card_basis (levelOneNewformBasis _), CuspForm.discriminantEquiv.finrank_eq]
-  exact finrank_eq_of_rank_eq (by simpa [Nat.ModEq] using dimension_level_one 10 ⟨5, rfl⟩)
-
 /-- **`χ₁₀` is a Saito–Kurokawa lift coming from the cusp form of weight `18` for `SL(2, ℤ)`**
 (LMFDB `mf.siegel.family.sp4z`): it is the Saito–Kurokawa lift of exactly one newform of level `1`
 and weight `18`, as it spans `S₁₀(Sp(4, ℤ))` and its first Fourier–Jacobi coefficient is not zero,
-and there is no other newform of level `1` and weight `18` (`natCard_newform_eighteen`). -/
+and there is no other newform of level `1` and weight `18`
+(`HeckeRing.GL2.natCard_newform_eighteen`). -/
 lemma existsUnique_isSaitoKurokawaLift_chi10 :
     ∃! f : Newform 1 (2 * 9), IsSaitoKurokawaLift 9 f chi10 :=
   existsUnique_isSaitoKurokawaLift_of_fourierJacobiCoeff_ne_zero (by simpa using chi10_mem)
@@ -192,7 +175,8 @@ lemma existsUnique_isSaitoKurokawaLift_chi10 :
 /-- **`χ₁₂` is a Saito–Kurokawa lift coming from the cusp form of weight `22` for `SL(2, ℤ)`**
 (LMFDB `mf.siegel.family.sp4z`): it is the Saito–Kurokawa lift of exactly one newform of level `1`
 and weight `22`, as it spans `S₁₂(Sp(4, ℤ))` and its first Fourier–Jacobi coefficient is not zero,
-and there is no other newform of level `1` and weight `22` (`natCard_newform_twentyTwo`). -/
+and there is no other newform of level `1` and weight `22`
+(`HeckeRing.GL2.natCard_newform_twentyTwo`). -/
 lemma existsUnique_isSaitoKurokawaLift_chi12 :
     ∃! f : Newform 1 (2 * 11), IsSaitoKurokawaLift 11 f chi12 :=
   existsUnique_isSaitoKurokawaLift_of_fourierJacobiCoeff_ne_zero (by simpa using chi12_mem)
@@ -205,30 +189,6 @@ lemma exists_isLift_chi10 :
     ∃ (f : Newform 1 (2 * 9)) (h : IsSaitoKurokawaLift 9 f chi10), h.siegelEigenform.IsLift := by
   rcases existsUnique_isSaitoKurokawaLift_chi10 with ⟨f, hf, -⟩
   exact ⟨f, hf, hf.isLift⟩
-
-/-- The newform of level `1` and weight `18` has the coefficient `-528` at `q²`: it is `ΔE₆`, as the
-cusp forms of weight `18` are `Δ` times the modular forms of weight `6`, the multiples of `E₆`, and
-`Δ = q - 24q² + ⋯`, `E₆ = 1 - 504q + ⋯`. -/
-lemma qExpansion_coeff_two_newform_eighteen (f : Newform 1 (2 * 9)) :
-    (qExpansion 1 f.toCuspForm).coeff 2 = -528 := by
-  let g : ModularForm 𝒮ℒ 6 :=
-    (CuspForm.discriminantEquiv (levelOneNewformBasis _ f)).mcast (by norm_num)
-  have hg : g = (qExpansion 1 g).coeff 0 • E₆ := by
-    refine eq_of_sturm_bound_levelOne _ _ fun i _ ↦ ?_
-    rw [show i = 0 by omega, FunLike.coe_smul,
-      qExpansion_coeff_smul one_pos one_mem_strictPeriods_SL,
-      EisensteinSeries.E_qExpansion_coeff_zero _ ⟨3, rfl⟩, mul_one]
-  have h : qExpansion 1 f.toCuspForm = qExpansion 1 discriminant * qExpansion 1 g := by
-    rw [← coe_levelOneNewformBasis_apply, ← discriminant_mul_discriminantEquiv,
-      ← CuspForm.coe_discriminant]
-    exact ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_SL _ _
-  have h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1 := f.qExpansion_coeff_one
-  rw [h, hg, FunLike.coe_smul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL] at h₁ ⊢
-  simp [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ,
-    ModularForm.discriminant_qExpansion_coeff_zero, discriminant_qExpansion_coeff_one,
-    ModularForm.discriminant_qExpansion_coeff_two, E₆_qExpansion_coeff_one,
-    EisensteinSeries.E_qExpansion_coeff_zero _ ⟨3, rfl⟩] at h₁ ⊢
-  linear_combination -528 * h₁
 
 /-- `a(2, 2, 2) = 240 a(1, 1, 1)` for the Fourier coefficients of `χ₁₀`: as the Maass lift of a
 Jacobi cusp form with coefficients `c(N)` by discriminant, `χ₁₀` has `a(1, 1, 1) = c(3)` and

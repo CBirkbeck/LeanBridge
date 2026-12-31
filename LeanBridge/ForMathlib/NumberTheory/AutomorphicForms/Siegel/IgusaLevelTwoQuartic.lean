@@ -139,4 +139,11 @@ lemma igusaLevelTwoStructure : IgusaLevelTwoStructure where
   sup_eq := sup_eq
   disjoint := disjoint
 
+/-- Multiplication by `χ₅` is injective on the holomorphic functions on `ℋ₂`: `χ₅ ≠ 0`, and these
+functions have no zero divisors. -/
+lemma injOn_chi5_mul : Set.InjOn (Ibukiyama.chi5 * ·) {F | IsHolomorphic F} :=
+  fun _ hF _ hG h ↦ sub_eq_zero.mp <|
+    (Ibukiyama.isHolomorphic_chi5.eq_zero_or_eq_zero_of_mul_eq_zero (IsHolomorphic.sub hF hG)
+      (by rwa [mul_sub, sub_eq_zero])).resolve_left Ibukiyama.chi5_ne_zero
+
 end SiegelUpperHalfSpace.IgusaLevelTwo

@@ -36,50 +36,13 @@ to `(ω, z; z, τ)` with automorphy factor `det V = -1`, and `Γ[2]` is normal i
   `O(e^{-π⌈(ν + 3)/4⌉ Im(ω)})` at every cusp if `k` is odd.
 -/
 
-open Complex Real SymplecticGroup Topology UpperHalfPlane
+open Complex Real SymplecticGroup UpperHalfPlane
 
 open scoped MatrixGroups ModularForm
 
-variable {N : ℕ} {g : SL(2, ℤ)} {k : ℤ} {i ν : ℕ} (σ : SL(2, ℤ))
-    {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {τ ω : ℍ}
-
-namespace SymplecticGroup
-
-/-- The second embedding `ι₂` maps the principal congruence subgroup `Γ(N)` of `SL(2, ℤ)` into that
-of `Sp(4, ℤ)`. -/
-lemma embedSecond_mem_Gamma (hg : g ∈ CongruenceSubgroup.Gamma N) :
-    embedSecond g ∈ Gamma (Fin 2) N := by
-  rcases CongruenceSubgroup.Gamma_mem.mp hg with ⟨h₀₀, h₀₁, h₁₀, h₁₁⟩
-  refine mem_Gamma_iff.mpr ?_
-  ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp [embedSecond, h₀₀, h₀₁, h₁₀, h₁₁]
-
-end SymplecticGroup
-
 namespace SiegelUpperHalfSpace
 
-/-- The Taylor coefficients along the diagonal of `F ∣_k (V, 0; 0, V)`, `V = (0, 1; 1, 0)`, are
-`(τ, ω) ↦ (-1)^k f_i(ω, τ)`, for the Taylor coefficients `f_i` of `F`. -/
-lemma taylorCoeff_slash_coordSwap : taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
-    (SymplecticGroup.map (Int.castRingHom ℝ) coordSwap) F) i τ ω =
-      (-1) ^ k * taylorCoeff F i ω τ := by
-  have h₁ : (fun z ↦ extend (slash (TauCeti.detPowerRep ℂ 2 k)
-      (SymplecticGroup.map (Int.castRingHom ℝ) coordSwap) F) !![(τ : ℂ), z; z, ω]) =ᶠ[𝓝 0]
-        fun z ↦ (-1) ^ k * extend F !![(ω : ℂ), z; z, τ] := by
-    filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
-      (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
-      with z hz
-    have h₂ : (map (Int.castRingHom ℝ) coordSwap • ofEntries τ z ω τ.im_pos hz).val =
-        !![(ω : ℂ), z; z, τ] := by
-      rw [val_smul_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
-      ext a b
-      fin_cases a <;> fin_cases b <;> simp [coordSwap, ofEntries, Matrix.mul_apply]
-    have h₃ :
-        (denom (map (Int.castRingHom ℝ) coordSwap) (ofEntries τ z ω τ.im_pos hz).val).det = -1 := by
-      rw [denom_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
-      simp [coordSwap, Matrix.det_fin_two]
-    rw [← ofEntries_val τ z ω τ.im_pos hz, extend_val, slash_detPowerRep_apply, h₃, ← inv_zpow',
-      inv_neg_one, ← h₂, extend_val]
-  rw [taylorCoeff, taylorCoeff, h₁.iteratedDeriv_eq i, iteratedDeriv_const_mul_field, mul_div_assoc]
+variable {k : ℤ} {i ν : ℕ} (σ : SL(2, ℤ)) {F : SiegelUpperHalfSpace (Fin 2) → ℂ} {τ ω : ℍ}
 
 namespace IgusaLevelTwo
 
@@ -87,7 +50,7 @@ namespace IgusaLevelTwo
 
 private lemma taylorCoeff_eq_inv_mul_scaleSecond : taylorCoeff F i τ ω =
     (2 ^ i)⁻¹ * taylorCoeff (scaleSecond 2 (F ∘ double)) i (half τ) (half (half ω)) := by
-  rw [taylorCoeff_scaleSecond (ω' := Ibukiyama.twice _) rfl, twice_half]
+  rw [taylorCoeff_scaleSecond (ω' := twice _) rfl, twice_half]
   exact taylorCoeff_eq_inv_mul_comp_double
 
 /-- **The Taylor coefficients `f_i` along the diagonal of a Siegel modular form of weight `k` on
@@ -114,8 +77,7 @@ protected lemma taylorCoeff_eq_zero_of_odd (hF : F ∈ scalarModularForms k prin
 private lemma taylorCoeff_scaleSecond_comp_double_of_lt
     (hν : ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0) (hi : i < ν) :
     taylorCoeff (scaleSecond 2 (F ∘ double)) i τ ω = 0 := by
-  rw [taylorCoeff_scaleSecond (ω' := Ibukiyama.twice ω) rfl, Ibukiyama.taylorCoeff_comp_double,
-    hν i hi, mul_zero]
+  rw [taylorCoeff_scaleSecond (ω' := twice ω) rfl, taylorCoeff_comp_double, hν i hi, mul_zero]
 
 /-! ### The bound at the cusps -/
 

@@ -1,3 +1,4 @@
+import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoTaylorSlash
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IbukiyamaChi19
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.JacobianDiagonal
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.ThetaConstantDiagonal
@@ -129,25 +130,14 @@ lemma taylorCoeff_eq_zero_of_odd_of_mem_gamma0 (hF : F ∈ scalarModularForms k 
 lemma taylorCoeff_comm_of_mem_modularForms
     (hF : F ∈ modularForms (TauCeti.detPowerRep ℂ 2 k) (gamma0 N) ψ) :
     taylorCoeff F i ω τ = (ψ (coordSwapGamma0 N) : ℂ) * (-1) ^ k * taylorCoeff F i τ ω := by
-  have h₁ : (fun z ↦ extend F !![(ω : ℂ), z; z, τ]) =ᶠ[𝓝 0]
-      fun z ↦ (ψ (coordSwapGamma0 N) : ℂ) * (-1) ^ k * extend F !![(τ : ℂ), z; z, ω] := by
-    filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
-      (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
-      with z hz
-    have h₂ : (map (Int.castRingHom ℝ) coordSwap • ofEntries τ z ω τ.im_pos hz).val =
-        !![(ω : ℂ), z; z, τ] := by
-      rw [val_smul_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
-      ext a b
-      fin_cases a <;> fin_cases b <;> simp [coordSwap, ofEntries, Matrix.mul_apply]
-    have h₃ : (denom (map (Int.castRingHom ℝ) coordSwap) (ofEntries τ z ω τ.im_pos hz).val).det =
-        -1 := by
-      rw [denom_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
-      simp [coordSwap, det_fin_two]
-    rw [← h₂, extend_val, apply_smul_of_mem_modularForms hF
-      (siegelParabolic_le_Gamma0 coordSwap_mem_siegelParabolic), h₃,
-      ← extend_val F (ofEntries τ z ω τ.im_pos hz), mul_assoc]
-    rfl
-  rw [taylorCoeff, taylorCoeff, h₁.iteratedDeriv_eq i, iteratedDeriv_const_mul_field, mul_div_assoc]
+  have h : slash (TauCeti.detPowerRep ℂ 2 k) (map (algebraMap ℚ ℝ)
+      (map (Int.castRingHom ℚ) coordSwap)) F = (ψ (coordSwapGamma0 N) : ℂ) • F :=
+    ((mem_modularForms_iff_slash _ _ _ _).mp hF).2 (coordSwapGamma0 N)
+  have h₁ : (-1) ^ k * taylorCoeff F i ω τ = (ψ (coordSwapGamma0 N) : ℂ) * taylorCoeff F i τ ω := by
+    rw [← taylorCoeff_slash_coordSwap, ← map_algebraMap_map_intCast, h, taylorCoeff_const_smul]
+  have h₂ : (-1 : ℂ) ^ k * (-1) ^ k = 1 := by
+    simp [← mul_zpow]
+  linear_combination (-1) ^ k * h₁ - taylorCoeff F i ω τ * h₂
 
 /-! ### The theta constants and the forms on the diagonal -/
 

@@ -57,6 +57,66 @@ def scaleSecond (l : ℕ) [NeZero l] (G : SiegelUpperHalfSpace (Fin 2) → ℂ)
     (Z : SiegelUpperHalfSpace (Fin 2)) : ℂ :=
   G (ofEntries (Z.val 0 0) (Z.val 0 1) (l * Z.val 1 1) Z.im_zero_zero_pos (im_sq_lt_mul_im l Z))
 
+section
+
+variable {n r m : ℤ} {l : ℕ} [NeZero l] {G : SiegelUpperHalfSpace (Fin 2) → ℂ}
+    (Z : SiegelUpperHalfSpace (Fin 2))
+
+variable (l) in
+private lemma injective_scaleIndex :
+    Function.Injective fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2) :=
+  fun ⟨_, _, _⟩ ⟨_, _, _⟩ h ↦ by simpa [NeZero.ne l] using h
+
+private lemma liftExp_ofEntries (c : ℕ) (hp : 0 < (Z.val 0 0).im)
+    (hq : (Z.val 0 1).im ^ 2 < (Z.val 0 0).im * ((c : ℂ) * Z.val 1 1).im) :
+    liftExp 1 n r m (ofEntries (Z.val 0 0) (Z.val 0 1) (c * Z.val 1 1) hp hq) =
+      liftExp 1 n r (c * m) Z := by
+  rw [liftExp, liftExp, ofEntries_val]
+  congr 2
+  simp
+  ring1
+
+private lemma hasSum_scaleSecond (hG : HasKoecherExpansion G) :
+    HasSum (fun T : ℤ × ℤ × ℤ ↦ Function.extend (fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2))
+      (degreeTwoCoeff G) 0 T * liftExp 1 T.1 T.2.1 T.2.2 Z) (scaleSecond l G Z) := by
+  refine ((injective_scaleIndex l).hasSum_iff fun _ hT ↦ ?_).mp ?_
+  · rw [Function.extend_apply' _ _ _ hT, Pi.zero_apply, zero_mul]
+  · refine (hG.hasSum _).congr_fun fun _ ↦ ?_
+    rw [Function.comp_apply, (injective_scaleIndex l).extend_apply, liftExp_ofEntries]
+
+private lemma degreeTwoCoeff_scaleSecond_eq_extend (hG : HasKoecherExpansion G) :
+    degreeTwoCoeff (scaleSecond l G) =
+      Function.extend (fun T : ℤ × ℤ × ℤ ↦ (T.1, T.2.1, (l : ℤ) * T.2.2)) (degreeTwoCoeff G) 0 :=
+  degreeTwoCoeff_eq (hasSum_scaleSecond · hG)
+
+/-- If `G` has a Fourier expansion with Koecher's support, the Fourier coefficients of
+`(τ, z; z, ω) ↦ G(τ, z; z, lω)` are `a(n, r, m / l)` if `l ∣ m`, where `a(n, r, m)` are those of
+`G`, and `0` otherwise. -/
+lemma degreeTwoCoeff_scaleSecond (hG : HasKoecherExpansion G) :
+    degreeTwoCoeff (scaleSecond l G) (n, r, m) =
+      if (l : ℤ) ∣ m then degreeTwoCoeff G (n, r, m / l) else 0 := by
+  rw [degreeTwoCoeff_scaleSecond_eq_extend hG]
+  split_ifs with h
+  · rcases h with ⟨m, rfl⟩
+    rw [Int.mul_ediv_cancel_left _ (NeZero.ne (l : ℤ))]
+    exact (injective_scaleIndex l).extend_apply _ _ (n, r, m)
+  · exact Function.extend_apply' _ _ _ fun ⟨T, hT⟩ ↦ h ⟨T.2.2, (congrArg (·.2.2) hT).symm⟩
+
+/-- If `G` has a Fourier expansion with Koecher's support, so has `G(τ, z; z, lω)`. -/
+lemma HasKoecherExpansion.scaleSecond (hG : HasKoecherExpansion G) :
+    HasKoecherExpansion (scaleSecond l G) := by
+  refine ⟨fun Z ↦ ?_, fun {T} hT ↦ ?_⟩ <;> rw [degreeTwoCoeff_scaleSecond_eq_extend hG]
+  · exact hasSum_scaleSecond Z hG
+  by_contra h
+  rcases not_imp_comm.mp (Function.extend_apply' _ _ T) h with ⟨T', rfl⟩
+  rw [(injective_scaleIndex l).extend_apply] at h
+  rcases not_imp_comm.mp hG.degreeTwoCoeff_eq_zero h with ⟨h₁, h₂, h₃⟩
+  have hl : (1 : ℤ) ≤ l := Nat.one_le_cast.mpr NeZero.one_le
+  exact hT ⟨h₁, mul_nonneg l.cast_nonneg h₂,
+    h₃.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left h₂ hl) (by linarith))⟩
+
+end
+
 namespace Ibukiyama
 
 /-! ### Characters through `det D (mod N)` -/
@@ -114,7 +174,8 @@ private lemma dvd_mul_cuspPeriod : (N : ℤ) ∣ σ 1 0 * cuspPeriod N σ := by
     ← Nat.mul_div_assoc _ (Nat.gcd_dvd_left _ _), Nat.gcd_comm]
   exact Nat.dvd_lcm_right _ _
 
-private lemma transpose_symm {R : Type*} (p q r : R) : !![p, q; q, r]ᵀ = !![p, q; q, r] := by
+/-- The `2 × 2` matrix `(p, q; q, r)` is symmetric. -/
+lemma transpose_symm {R : Type*} (p q r : R) : !![p, q; q, r]ᵀ = !![p, q; q, r] := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 

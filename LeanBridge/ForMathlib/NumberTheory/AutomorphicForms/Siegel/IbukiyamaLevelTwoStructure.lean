@@ -229,4 +229,11 @@ lemma scalarModularForms_nineteen_gamma0_two_eq_span :
         omega
       exact fun τ ω ↦ by rw [h, hP₀, map_zero, mul_zero]
 
+/-- Multiplication by `χ₁₉` is injective on the holomorphic functions on `ℋ₂`: `χ₁₉ ≠ 0`, and these
+functions have no zero divisors. -/
+lemma injOn_chi19_mul : Set.InjOn (chi19 * ·) {F | IsHolomorphic F} :=
+  fun _ hF _ hG h ↦ sub_eq_zero.mp <|
+    (chi19_mem_scalarModularForms.1.eq_zero_or_eq_zero_of_mul_eq_zero (IsHolomorphic.sub hF hG)
+      (by rwa [mul_sub, sub_eq_zero])).resolve_left chi19_ne_zero
+
 end SiegelUpperHalfSpace.Ibukiyama

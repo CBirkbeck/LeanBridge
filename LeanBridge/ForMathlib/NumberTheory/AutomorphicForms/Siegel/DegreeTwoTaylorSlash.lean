@@ -16,6 +16,10 @@ The proof uses only that `F` is holomorphic and that `F(τ', z; z, ω) / z^ν �
 `(τ', z) → (τ, 0)` with `z ≠ 0`, for all `τ` and `ω`, so the results are first proved under these
 two assumptions.
 
+The element `(V, 0; 0, V)` of `Sp(4, ℤ)`, `V = (0, 1; 1, 0)`, maps `(τ, z; z, ω)` to `(ω, z; z, τ)`
+with automorphy factor `det V = -1`, so the Taylor coefficients of `F ∣_k (V, 0; 0, V)` are
+`(τ, ω) ↦ (-1)^k f_i(ω, τ)`.
+
 ## Main results
 
 * `SiegelUpperHalfSpace.taylorCoeff_slash_embedSecond_of_tendsto`: the `ν`-th Taylor coefficient of
@@ -148,5 +152,29 @@ lemma taylorCoeff_slash_embedSecond_of_lt (hF : HasKoecherExpansion F)
       (SymplecticGroup.map (Int.castRingHom ℝ) (embedSecond σ)) F) i τ ω = 0 :=
   taylorCoeff_slash_embedSecond_of_lt_of_tendsto σ hF.isHolomorphic
     (fun _ _ ↦ tendsto_extend_div_pow hF hν) hi
+
+/-- The Taylor coefficients along the diagonal of `F ∣_k (V, 0; 0, V)`, `V = (0, 1; 1, 0)`, are
+`(τ, ω) ↦ (-1)^k f_i(ω, τ)`, for the Taylor coefficients `f_i` of `F`. -/
+lemma taylorCoeff_slash_coordSwap : taylorCoeff (slash (TauCeti.detPowerRep ℂ 2 k)
+    (SymplecticGroup.map (Int.castRingHom ℝ) coordSwap) F) i τ ω =
+      (-1) ^ k * taylorCoeff F i ω τ := by
+  have h₁ : (fun z ↦ extend (slash (TauCeti.detPowerRep ℂ 2 k)
+      (SymplecticGroup.map (Int.castRingHom ℝ) coordSwap) F) !![(τ : ℂ), z; z, ω]) =ᶠ[𝓝 0]
+        fun z ↦ (-1) ^ k * extend F !![(ω : ℂ), z; z, τ] := by
+    filter_upwards [(isOpen_lt (by fun_prop) continuous_const).mem_nhds
+      (by simpa using mul_pos τ.im_pos ω.im_pos : (0 : ℂ) ∈ {z : ℂ | z.im ^ 2 < τ.im * ω.im})]
+      with z hz
+    have h₂ : (map (Int.castRingHom ℝ) coordSwap • ofEntries τ z ω τ.im_pos hz).val =
+        !![(ω : ℂ), z; z, τ] := by
+      rw [val_smul_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
+      ext a b
+      fin_cases a <;> fin_cases b <;> simp [coordSwap, ofEntries, Matrix.mul_apply]
+    have h₃ :
+        (denom (map (Int.castRingHom ℝ) coordSwap) (ofEntries τ z ω τ.im_pos hz).val).det = -1 := by
+      rw [denom_of_mem_siegelParabolic _ coordSwap_mem_siegelParabolic]
+      simp [coordSwap, Matrix.det_fin_two]
+    rw [← ofEntries_val τ z ω τ.im_pos hz, extend_val, slash_detPowerRep_apply, h₃, ← inv_zpow',
+      inv_neg_one, ← h₂, extend_val]
+  rw [taylorCoeff, taylorCoeff, h₁.iteratedDeriv_eq i, iteratedDeriv_const_mul_field, mul_div_assoc]
 
 end SiegelUpperHalfSpace

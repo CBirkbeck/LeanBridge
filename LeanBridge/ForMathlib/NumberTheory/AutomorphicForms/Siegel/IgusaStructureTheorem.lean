@@ -59,10 +59,6 @@ variable {k m : ℤ} {F G b x : SiegelUpperHalfSpace (Fin 2) → ℂ} {i j p q :
 
 namespace SiegelUpperHalfSpace
 
-/-- The Taylor coefficients along the diagonal of the zero function vanish. -/
-lemma taylorCoeff_zero_left : taylorCoeff (0 : SiegelUpperHalfSpace (Fin 2) → ℂ) i τ ω = 0 := by
-  simpa using taylorCoeff_const_smul 0 (F := 0) (i := i) (τ := τ) (ω := ω)
-
 /-- The value on the diagonal of a product is the product of the values. -/
 lemma taylorCoeff_zero_mul :
     taylorCoeff (F * G) 0 τ ω = taylorCoeff F 0 τ ω * taylorCoeff G 0 τ ω := by
@@ -111,7 +107,7 @@ private noncomputable def c₁₀ : ℂ :=
 private lemma c₁₀_ne_zero : c₁₀ ≠ 0 :=
   exists_taylorCoeff_two_chi10.choose_spec.1
 
-private lemma taylorCoeff_two_chi10 :
+private lemma taylorCoeff_two_chi10_eq_mul :
     taylorCoeff chi10 2 τ ω = c₁₀ * (discriminant τ * discriminant ω) :=
   exists_taylorCoeff_two_chi10.choose_spec.2 τ ω
 
@@ -138,7 +134,7 @@ private lemma chi35_mem_scalarModularForms : chi35 ∈ scalarModularForms 35 gam
 
 private lemma taylorCoeff_one_chi35_eq_mul : taylorCoeff chi35 1 τ ω =
     c₃₅ * ((discriminant τ * discriminant ω) ^ 2 * (E₄ τ ^ 3 * E₆ ω ^ 2 - E₆ τ ^ 2 * E₄ ω ^ 3)) :=
-  taylorCoeff_one_chi35 chi10_mem.1 chi12_mem.1 taylorCoeff_two_chi10
+  taylorCoeff_one_chi35 chi10_mem.1 chi12_mem.1 taylorCoeff_two_chi10_eq_mul
     fun _ _ ↦ taylorCoeff_zero_chi12
 
 /-- **`χ₃₅` is not zero**: as `E₆(i) = 0`, its Taylor coefficient `f₁(τ, i)` along the diagonal is a
@@ -173,7 +169,7 @@ private lemma taylorCoeff_chi10_pow_mul (hG : IsHolomorphic G)
   rw [mul_comm 2 j, taylorCoeff_mul_add_eq_mul (chi10_mem.1.1.pow j) hG
     (fun _ ↦ taylorCoeff_pow_eq_zero_of_lt_mul chi10_mem.1.1 fun _ ↦ taylorCoeff_chi10_of_lt_two)
     hq, taylorCoeff_pow_mul_eq_pow chi10_mem.1.1 fun _ ↦ taylorCoeff_chi10_of_lt_two,
-    taylorCoeff_two_chi10]
+    taylorCoeff_two_chi10_eq_mul]
 
 variable (P) in
 /-- The form `P(ψ₄, ψ₆, χ₁₂ / c')`, which restricts to `P(E₄ ⊗ E₄, E₆ ⊗ E₆, Δ ⊗ Δ)` on the diagonal.
@@ -600,6 +596,13 @@ lemma igusaStructure : IgusaStructure where
   chi35_mem := chi35_mem chi10_mem.1 chi12_mem.1
   isFreeOverAdjoin := ⟨algebraicIndependent_chi, iSupIndep_map, iSup_eq_gradedModularForms⟩
   iSup_cuspForms_eq := iSup_cuspForms_eq
+
+/-- Multiplication by `χ₃₅` is injective on the holomorphic functions on `ℋ₂`: `χ₃₅ ≠ 0`, and these
+functions have no zero divisors. -/
+lemma injOn_chi35_mul : Set.InjOn (chi35 * ·) {F | IsHolomorphic F} :=
+  fun _ hF _ hG h ↦ sub_eq_zero.mp <|
+    (chi35_mem_scalarModularForms.1.eq_zero_or_eq_zero_of_mul_eq_zero (IsHolomorphic.sub hF hG)
+      (by rwa [mul_sub, sub_eq_zero])).resolve_left chi35_ne_zero
 
 end Igusa
 

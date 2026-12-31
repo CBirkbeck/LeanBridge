@@ -159,8 +159,7 @@ private def filtration : Submodule ℂ (SiegelUpperHalfSpace (Fin 2) → ℂ) wh
   carrier := {F | F ∈ scalarModularForms k principal ∧ ∀ i < ν, ∀ τ ω, taylorCoeff F i τ ω = 0}
   add_mem' hF hG := ⟨add_mem hF.1 hG.1, fun i hi τ ω ↦ by
     rw [taylorCoeff_add hF.1.1 hG.1.1, hF.2 i hi τ ω, hG.2 i hi τ ω, add_zero]⟩
-  zero_mem' := ⟨zero_mem _, fun i _ τ ω ↦ by
-    simpa using taylorCoeff_const_smul (F := 0) 0⟩
+  zero_mem' := ⟨zero_mem _, fun _ _ _ _ ↦ taylorCoeff_zero_left⟩
   smul_mem' c F hF := ⟨Submodule.smul_mem _ c hF.1, fun i hi τ ω ↦ by
     rw [taylorCoeff_const_smul, hF.2 i hi τ ω, mul_zero]⟩
 

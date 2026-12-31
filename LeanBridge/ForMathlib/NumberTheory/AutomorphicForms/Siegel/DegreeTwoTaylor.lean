@@ -1,5 +1,6 @@
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoCoeff
 import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.DegreeTwoWitt
+import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Complex.IteratedDeriv
 
 /-!
@@ -209,6 +210,33 @@ lemma eq_zero_of_taylorCoeff (hF : IsHolomorphic F) (h : ∀ i τ ω, taylorCoef
   exact ((differentiableOn_extend hF).analyticOnNhd isOpen_strip)
     |>.eqOn_zero_of_preconnected_of_eventuallyEq_zero hconv.isPreconnected zero_mem_strip h₀ hZ
 
+/-! ### Doubling on the diagonal -/
+
+variable (τ) in
+/-- The point `2τ` of `ℍ`: along the diagonal, the Taylor coefficients of `F(2Ω)` at `(τ, ω)` are
+`2ⁱ` times those of `F` at `(2τ, 2ω)` (`SiegelUpperHalfSpace.taylorCoeff_comp_double`). -/
+def twice : ℍ :=
+  ⟨2 * τ, by simpa using τ.im_pos⟩
+
+@[deprecated (since := "2026-12-31")] protected alias Ibukiyama.twice := twice
+
+lemma taylorCoeff_comp_double :
+    taylorCoeff (F ∘ double) i τ ω = 2 ^ i * taylorCoeff F i (twice τ) (twice ω) := by
+  have h : (fun z ↦ extend (F ∘ double) !![(τ : ℂ), z; z, ω]) =ᶠ[𝓝 0] fun z ↦ extend F
+      !![(twice τ : ℂ), 2 * z; 2 * z, twice ω] := by
+    filter_upwards [isOpen_strip.mem_nhds zero_mem_strip] with z hz
+    rw [← ofEntries_val τ z ω τ.im_pos hz, extend_val, Function.comp_apply, ← extend_val F,
+      double_val]
+    congr 1
+    ext a b
+    fin_cases a <;> fin_cases b <;> rfl
+  rw [taylorCoeff, h.iteratedDeriv_eq i, TauCeti.iteratedDeriv_comp_mul_left i 2 fun z ↦ extend F
+    !![(twice τ : ℂ), z; z, twice ω]]
+  simp [mul_div_assoc, taylorCoeff]
+
+@[deprecated (since := "2026-12-31")]
+protected alias Ibukiyama.taylorCoeff_comp_double := taylorCoeff_comp_double
+
 /-! ### The Fourier expansion of the Taylor coefficients -/
 
 /-- **The Fourier expansion at `(τ, z; z, ω)`**:
@@ -307,8 +335,7 @@ lemma taylorCoeff_eq_zero_of_odd (hF : F ∈ scalarModularForms k (integral (Fin
   have h₁ : (-1 : ℂ) ^ k * (-1) ^ i = -1 := by
     rw [← zpow_natCast, ← zpow_add₀ (neg_ne_zero.mpr one_ne_zero), h.neg_one_zpow]
   have h₂ : (2 * π * I * (-T.2.1 : ℤ)) ^ i = (-1) ^ i * (2 * π * I * T.2.1) ^ i := by
-    rw [← mul_pow]
-    simp
+    simp [← mul_pow]
   rw [Function.comp_apply, he.coe_toPerm, degreeTwoCoeff_neg hF, h₂]
   linear_combination (degreeTwoCoeff F T * (2 * π * I * T.2.1) ^ i / i ! *
     cexp (2 * π * I * (T.1 * τ + T.2.2 * ω))) * h₁
